@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/sme/loans/working-capital/saderatyar",
+  "final_url": "https://www.sb24.com/sme/loans/working-capital/saderatyar",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 220914,
+  "sha256": "6a823f83094e9c78e78968d4c3f03bb77fe1b4e5cddf840a6e51379c27e4e567",
+  "observed_at": "2026-11-28T20:01:04.679469+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "96953fbfd7eb61daa31ee73a19b2e377cfef5386723d741c9f32775da0a2f35c",
+    "published_body_sha256": "6a823f83094e9c78e78968d4c3f03bb77fe1b4e5cddf840a6e51379c27e4e567",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

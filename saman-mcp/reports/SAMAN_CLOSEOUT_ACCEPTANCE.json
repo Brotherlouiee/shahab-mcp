@@ -1,0 +1,51 @@
+{
+  "mission": "SHAHAB-SAMAN-PUBLIC-MCP-ONE-PASS-CLOSEOUT",
+  "date": "2026-11-29",
+  "reference_project": "E:\\SHAHAB-MCP\\saman-mcp",
+  "scope": "anonymous public read-only; official HTTPS; TLS verification enabled; no login, form, write, financial transaction, Git, or second bank",
+  "uat_baseline_modified": false,
+  "independent_model_execution_proven": false,
+  "end_user_gui_experience_proven": false,
+  "gates": {"G1": "PASS_WITHIN_CLOSEOUT_SCOPE", "G2": "PASS", "G3": "NOT_RUN"},
+  "issues": {
+    "F01": {
+      "status": "PASS",
+      "root_cause": "Branch handler only read .DGItem/.DGAlt and .FormField; official county table was skipped.",
+      "files_lines": [{"path": "src/saman_mcp/server.py", "lines": "1355-1436"}],
+      "change": "Parse a bounded official HTML table by observed header cells (branch code, city, name, address); do not report not_found when a recognized table has zero parsed rows.",
+      "before_evidence": "UAT Q16 returned zero rows; prior audit read_page output showed codes 9101, 9103, 9104.",
+      "after_test": "Live MCP/STDIO sb_branches(city=شیراز) returned all three codes with official names, addresses, and city=شیراز.",
+      "source": {"url": "https://www.sb24.com/contact-us/branches/counties-branches", "sha256": "70df4b85c249db8fd1b6e90dfc08f0edbe5e0d46d5c5afc0a334aa8486280297", "kind": "live", "capture": "evidence/raw/70df4b85c249db8fd1b6e90dfc08f0edbe5e0d46d5c5afc0a334aa8486280297.body"},
+      "limitation": "The source page's current rows and fields are the evidence; this does not establish whole-site completeness."
+    },
+    "F02": {
+      "status": "PASS_WITH_SOURCE_SCOPE_LIMIT",
+      "root_cause": "The document route profile omitted the official circular-letters route; search did not project registered DOCUMENTS.",
+      "files_lines": [{"path": "src/saman_mcp/data/bank_profile.json", "lines": "26"}, {"path": "src/saman_mcp/server.py", "lines": "1070-1080,1094-1167"}],
+      "change": "Register /circular-letters, list documents without a category filter, project registered document metadata into sb_search(content_type=document); no crawler and no PDF parser rewrite.",
+      "before_evidence": "UAT Q18 search produced no document entry.",
+      "after_tests": ["Cold live list returned three official document records and actual IDs.", "Exact title query 'کارت' returned three search items whose IDs matched the registry.", "The first returned document_id was read over HTTPS; 4-page PDF native text extraction succeeded."],
+      "sources": [{"url": "https://www.sb24.com/circular-letters", "sha256": "9df38fec1c53924836891e9c966bda229e9ea544308b15d34b7e1858b8e97416", "kind": "live"}, {"url": "https://www.sb24.com/portal/file/?436799/final_edition-000125.pdf", "sha256": "16e3d540d020841d20a1ab723c3bfcbbb9daf619eca4f7dc0f73705b41509ac6", "kind": "live", "pages": 4, "extraction": "native_text_extracted"}],
+      "limitation": "An initial query for 'بخشنامه' matched none of the returned titles and correctly produced no search matches; exact title term 'کارت' passed in the focused online trace. The route yielded card-related documents, not an exhaustive circular archive."
+    },
+    "F03": {
+      "status": "PASS_WITH_CONTENT_LIMIT",
+      "root_cause": "Deposit profile exposed only /deposit and official_index detail responses did not enumerate child cards.",
+      "files_lines": [{"path": "src/saman_mcp/data/bank_profile.json", "lines": "12"}, {"path": "src/saman_mcp/server.py", "lines": "992-1020"}],
+      "change": "Register the official short-term and long-term index routes and return/register one level of existing-parser cards with stable service IDs.",
+      "after_test": "Live catalog returned short/long indexes; index detail returned 3/4 cards; returned child IDs were followed to investment-account pages, live HTTP 200, status partial with page content.",
+      "sources": [{"url": "https://www.sb24.com/deposit/short-term", "sha256": "2df4a09097b58968cba86d95865518fbf91ed25349351d2f9c9f3518f1b0cc0c", "kind": "cached-in-process"}, {"url": "https://www.sb24.com/deposit/long-term", "sha256": "8feee8ed446023ffb0603d0a24db4fb0fdb9b3a1ec825f5e074ea5349b49143c", "kind": "cached-in-process"}, {"url": "https://www.sb24.com/deposit/short-term/investment-account", "sha256": "079acb51524e7a858ee2e73f94c4c34f6f614116d18f840413bca0b57a5f3acb", "kind": "live"}, {"url": "https://www.sb24.com/deposit/long-term/investment-account", "sha256": "d9682ebee52aa326b648d35f6b7c05d8178bfc767ffbe0daf9e044c54d2f54ff", "kind": "live"}],
+      "limitation": "Only published page content is asserted. Rates, requirements, and any financial interpretation absent from source remain unobserved."
+    }
+  },
+  "operational_items": {
+    "A01_Q09": {"status": "PASS_WITH_SOURCE_LIMIT", "live": true, "financing_ratio_percent": 80, "repayment_period": "monthly instalments, up to 3 years", "rate": null, "maximum_amount": null, "source_url": "https://www.sb24.com/sme/loans/working-capital/equipment-loan", "source_sha256": "8d924e9e9ed5d77d28cc7b1c2189e2cae149027645ab36e2308208d8370553c2"},
+    "A02_Q15": {"status": "PASS_FOR_SEPARATE_OFFICIAL_NAMES", "live_queries": {"موبایلت": 2, "نت‌بانک": 2}, "login_or_destination_fetch": false},
+    "A03_Q19": {"status": "PASS", "discovery_then_feed_id_read": true, "xml_valid": true, "items": 9, "parser_changed": false}
+  },
+  "online_tests": [{"evidence": "reports/saman_closeout_live_stdio.json", "type": "MCP SDK Client over real STDIO plus live official HTTPS", "duration_seconds": 60.375, "calls": 13, "registered_tools": 15, "tls_verify": true, "writes": 0}, {"evidence": "reports/saman_closeout_followup.json", "type": "focused MCP/STDIO live search and Q09", "duration_seconds": 21.234, "tls_verify": true, "writes": 0}],
+  "regression": {"command": "python -m unittest discover -s tests -v", "result": "PASS_BEFORE_LAST_BRANCH_EDGE_REFINEMENT", "tests_run": 55, "tests_passed": 55, "tests_failed": 0, "test_duration_seconds": 212.457, "wall_seconds": 217.144, "raw_output": "reports/saman_closeout_regression_output.txt", "affected_tests_after_assertion_refresh": "3/3 PASS; reports/saman_closeout_affected_tests.txt", "after_final_edge_refinement": {"offline_test": "test_w04_public_content.py PASS", "live_mcp_stdio": "reports/saman_closeout_branch_edge.json PASS", "full_suite_rerun": false, "reason": "45-minute one-pass wall-time cap"}},
+  "timing_limit": "Active authoring time was not instrumented separately from network/test waiting. No speed or cost reduction claim is made.",
+  "known_limits": ["Independent LLM agent tool selection was not tested.", "End-user GUI/product host experience was not tested; this is real MCP/STDIO and online HTTPS evidence.", "G3 and a second bank were not run.", "No production/operational banking readiness or whole-site completeness is claimed."],
+  "artifacts": {"runner_main": "tests/run_saman_closeout_live_stdio.py", "runner_followup": "tests/run_saman_closeout_followup.py", "runner_branch_edge": "tests/run_saman_closeout_branch_edge.py", "checkpoint": "CHECKPOINT.md", "manifest": "PROJECT_FILE_MANIFEST.csv", "playbook": "reports/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md", "next_prompt": "reports/NEXT_BANK_PUBLIC_MCP_PROMPT.md"}
+}

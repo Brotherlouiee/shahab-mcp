@@ -1,0 +1,1151 @@
+{
+  "profile": "Saman",
+  "profile_path": "[REDACTED_LOCAL_PATH]",
+  "official_domains": [
+    "www.sb24.com",
+    "www.sb24.ir"
+  ],
+  "tool_prefix": "sb",
+  "started_at_utc": "2026-11-29T09:54:08.721051+00:00",
+  "transport": "MCP STDIO",
+  "scenarios": [
+    {
+      "family": "deposits",
+      "status": "PASS",
+      "steps": [
+        {
+          "tool": "sb_services",
+          "status": "ok",
+          "coverage": {
+            "observed_service_pages": 10,
+            "linked_service_pages": 11,
+            "observed_family_count": 1,
+            "complete_catalog": false,
+            "site_wide_completeness": false
+          }
+        },
+        {
+          "tool": "sb_service_details",
+          "input_service_id_from_prior_output": "cf38df1baf92d50bcf6b6bd3",
+          "status": "partial",
+          "coverage": {
+            "service_details": true,
+            "page_read": true,
+            "structured_loan_fields": false
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sb24.com/deposit",
+          "sha256": "1556da8bf004df61777efe101ab855005b5ef4f09b26e656cf80d14cb40dab38",
+          "observed_at": "2026-11-29T09:54:17.035057+00:00",
+          "transport": "HTTPS GET",
+          "source_kind": "live",
+          "response_bytes": 174428,
+          "latency_ms": 4406.0
+        },
+        {
+          "url": "https://www.sb24.com/deposit/short-term",
+          "sha256": "3332f1f9519bab1765bff1e89683979012827f9f91bf733a0ce7615013dc47bf",
+          "observed_at": "2026-11-29T09:54:17.003807+00:00",
+          "transport": "HTTPS GET",
+          "source_kind": "live",
+          "response_bytes": 175274,
+          "latency_ms": 4391.0
+        },
+        {
+          "url": "https://www.sb24.com/deposit/long-term",
+          "sha256": "b669cbac9c96b8e6bcb31724a16fdd327b6240d6008e0a1875fac9f41ce5affb",
+          "observed_at": "2026-11-29T09:54:17.168987+00:00",
+          "transport": "HTTPS GET",
+          "source_kind": "live",
+          "response_bytes": 175207,
+          "latency_ms": 4547.0
+        },
+        {
+          "url": "https://www.sb24.com/deposit/short-term",
+          "sha256": "3332f1f9519bab1765bff1e89683979012827f9f91bf733a0ce7615013dc47bf",
+          "observed_at": "2026-11-29T09:54:17.003807+00:00",
+          "transport": "process-cache",
+          "source_kind": "cached",
+          "response_bytes": 175274,
+          "latency_ms": 0.0
+        }
+      ],
+      "content_assertions": [
+        {
+          "id": "short_term_index_present",
+          "path": "data.services",
+          "op": "contains_object",
+          "passed": true,
+          "observed_count": 10
+        },
+        {
+          "id": "long_term_index_present",
+          "path": "data.services",
+          "op": "contains_object",
+          "passed": true,
+          "observed_count": 10
+        },
+        {
+          "id": "selected_service_id_round_trip",
+          "path": "data.service_id",
+          "op": "equals_output",
+          "passed": true
+        },
+        {
+          "id": "official_detail_source",
+          "path": "data.source_url",
+          "op": "equals",
+          "passed": true
+        },
+        {
+          "id": "detail_contains_index_cards",
+          "path": "data.index_cards",
+          "op": "non_empty",
+          "passed": true,
+          "observed_count": 3
+        }
+      ],
+      "service_count": 10,
+      "selected_service_id_from_list_output": "cf38df1baf92d50bcf6b6bd3",
+      "detail_completeness": "page_content_only",
+      "elapsed_seconds": 6.578
+    }
+  ],
+  "limitations": [],
+  "tools": [
+    {
+      "name": "sb_sitemap",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "refresh": {
+            "default": false,
+            "title": "Refresh",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 100,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "page_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page Token"
+          }
+        },
+        "title": "sb_sitemapArguments"
+      },
+      "schema_valid": true
+    },
+    {
+      "name": "sb_categories",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Parent Id"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "limit": {
+            "default": 50,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "sb_categoriesArguments"
+      },
+      "schema_valid": true
+    },
+    {
+      "name": "sb_list_pages",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "category_id": {
+            "title": "Category Id",
+            "type": "string"
+          },
+          "include_descendants": {
+            "default": false,
+            "title": "Include Descendants",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 50,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "page_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page Token"
+          }
+        },
+        "required": [
+          "category_id"
+        ],
+        "title": "sb_list_pagesArguments"
+      },
+      "schema_valid": true
+    },
+    {
+      "name": "sb_read_page",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "page_id": {
+            "title": "Page Id",
+            "type": "string"
+          },
+          "max_chars": {
+            "default": 12000,
+            "title": "Max Chars",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "page_id"
+        ],
+        "title": "sb_read_pageArguments"
+      },
+      "schema_valid": true
+    },
+    {
+      "name": "sb_services",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category Id"
+          },
+          "limit": {
+            "default": 50,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "page_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page Token"
+          }
+        },
+        "title": "sb_servicesArguments"
+      },
+      "schema_valid": true
+    },
+    {
+      "name": "sb_service_details",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "service_id": {
+            "title": "Service Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "service_id"
+        ],
+        "title": "sb_service_detailsArguments"
+      },
+      "schema_valid": true
+    },
+    {
+      "name": "sb_search",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category Id"
+          },
+          "content_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Content Type"
+          },
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "sb_searchArguments"
+      },
+      "schema_valid": true
+    },
+    {
+      "name": "sb_documents",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category Id"
+          },
+          "service_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Service Id"
+          },
+          "page_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page Id"
+          },
+          "document_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Document Type"
+          },
+          "limit": {
+            "default": 50,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "sb_documentsArguments"
+      },
+      "schema_valid": true
+    },
+    {
+      "name": "sb_read_document",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "title": "Document Id",
+            "type": "string"
+          },
+          "page_range": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page Range"
+          },
+          "sheet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sheet"
+          },
+          "max_rows": {
+            "default": 100,
+            "title": "Max Rows",
+            "type": "integer"
+          },
+          "max_chars": {
+            "default": 12000,
+            "title": "Max Chars",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "document_id"
+        ],
+        "title": "sb_read_documentArguments"
+      },
+      "schema_valid": true
+    },
+    {
+      "name": "sb_digital_systems",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Platform"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "service_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Service Id"
+          }
+        },
+        "title": "sb_digital_systemsArguments"
+      },
+      "schema_valid": true
+    },
+    {
+      "name": "sb_contact",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "channel_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Channel Type"
+          },
+          "department": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Department"
+          }
+        },
+        "title": "sb_contactArguments"
+      },
+      "schema_valid": true
+    },
+    {
+      "name": "sb_branches",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "province": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Province"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "City"
+          },
+          "branch_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Branch Code"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "limit": {
+            "default": 50,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "page_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page Token"
+          }
+        },
+        "title": "sb_branchesArguments"
+      },
+      "schema_valid": true
+    },
+    {
+      "name": "sb_news",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category Id"
+          },
+          "from_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "From Date"
+          },
+          "to_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "To Date"
+          },
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "page_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page Token"
+          }
+        },
+        "title": "sb_newsArguments"
+      },
+      "schema_valid": true
+    },
+    {
+      "name": "sb_rss",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "feed_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Feed Id"
+          },
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "sb_rssArguments"
+      },
+      "schema_valid": true
+    },
+    {
+      "name": "sb_faq",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category Id"
+          },
+          "service_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Service Id"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "sb_faqArguments"
+      },
+      "schema_valid": true
+    }
+  ],
+  "registration": {
+    "count": 15,
+    "expected_count": 15,
+    "prefix_matches": true,
+    "schemas_valid": true,
+    "status": "PASS"
+  },
+  "content_scenarios": [
+    {
+      "id": "shiraz_branch_content_and_city_filter",
+      "status": "PASS",
+      "steps": [
+        {
+          "tool": "sb_branches",
+          "status": "ok",
+          "coverage": {
+            "matched": 3,
+            "source_pages": 2,
+            "source_rows_parsed": 3
+          }
+        }
+      ],
+      "content_assertions": [
+        {
+          "id": "all_rows_match_requested_city",
+          "path": "data.branches",
+          "op": "all_match",
+          "passed": true,
+          "observed_count": 3
+        },
+        {
+          "id": "branch_9101_present",
+          "path": "data.branches",
+          "op": "contains_object",
+          "passed": true,
+          "observed_count": 3
+        },
+        {
+          "id": "branch_9103_present",
+          "path": "data.branches",
+          "op": "contains_object",
+          "passed": true,
+          "observed_count": 3
+        },
+        {
+          "id": "branch_9104_present",
+          "path": "data.branches",
+          "op": "contains_object",
+          "passed": true,
+          "observed_count": 3
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sb24.com/contact-us/branches/tehran-branches",
+          "sha256": "fc1dc19e04335366c3dc37e5a90e0968a30ee9cd47629232e35b7cc8a694ef30",
+          "observed_at": "2026-11-29T09:54:21.824918+00:00",
+          "transport": "HTTPS GET",
+          "source_kind": "live",
+          "response_bytes": 283715,
+          "latency_ms": 2656.0
+        },
+        {
+          "url": "https://www.sb24.com/contact-us/branches/counties-branches",
+          "sha256": "40c66c5ba1342a9edd13065ba77bea825a5922b7e179e67596641ba25d0986da",
+          "observed_at": "2026-11-29T09:54:26.599348+00:00",
+          "transport": "HTTPS GET",
+          "source_kind": "live",
+          "response_bytes": 327395,
+          "latency_ms": 4266.0
+        }
+      ],
+      "elapsed_seconds": 8.078
+    },
+    {
+      "id": "official_document_discovery_and_read_by_returned_id",
+      "status": "PASS",
+      "steps": [
+        {
+          "tool": "sb_documents",
+          "status": "ok",
+          "coverage": {
+            "discovered_documents": 3,
+            "exhaustive": false
+          }
+        },
+        {
+          "tool": "sb_read_document",
+          "input_id_from_prior_output": "23a4917ec84fe7c571e4",
+          "status": "ok",
+          "coverage": {
+            "document_read": true,
+            "format": "application/pdf",
+            "extraction_quality": "native_text_extracted"
+          }
+        }
+      ],
+      "content_assertions": [
+        {
+          "id": "official_card_document_discovered",
+          "path": "data.documents",
+          "op": "contains_object",
+          "passed": true,
+          "observed_count": 3
+        },
+        {
+          "id": "read_uses_discovered_id",
+          "path": "data.document_id",
+          "op": "equals_output",
+          "passed": true
+        },
+        {
+          "id": "document_content_returned",
+          "path": "data.content",
+          "op": "non_empty",
+          "passed": true
+        },
+        {
+          "id": "document_title_returned",
+          "path": "data.title",
+          "op": "starts_with",
+          "passed": true
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sb24.com/",
+          "sha256": "e296abbcb9c7abfe1aa9f8c3356f5c8289299e6df91456fc41c09451a86cc725",
+          "observed_at": "2026-11-29T09:54:29.367876+00:00",
+          "transport": "HTTPS GET",
+          "source_kind": "live",
+          "response_bytes": 212121,
+          "latency_ms": 2094.0
+        },
+        {
+          "url": "https://www.sb24.com/circular-letters",
+          "sha256": "1b9e65dd6ea3870e53fef58d1c2c606027b5ae34fd658ee245ccaa3dda845d14",
+          "observed_at": "2026-11-29T09:54:32.106170+00:00",
+          "transport": "HTTPS GET",
+          "source_kind": "live",
+          "response_bytes": 177612,
+          "latency_ms": 2406.0
+        },
+        {
+          "url": "https://www.sb24.com/portal/file/?436799/final_edition-000125.pdf",
+          "sha256": "16e3d540d020841d20a1ab723c3bfcbbb9daf619eca4f7dc0f73705b41509ac6",
+          "observed_at": "2026-11-29T09:54:33.239614+00:00",
+          "transport": "HTTPS GET",
+          "source_kind": "live",
+          "response_bytes": 592972,
+          "latency_ms": 672.0
+        }
+      ],
+      "elapsed_seconds": 6.203
+    },
+    {
+      "id": "independent_mobillet_search",
+      "status": "PASS",
+      "steps": [
+        {
+          "tool": "sb_digital_systems",
+          "status": "ok",
+          "coverage": {
+            "entities_observed": 16,
+            "external_references_observed": 26,
+            "external_reference_types": {
+              "external_investment_or_market_reference": 11,
+              "public_authority_or_information_reference": 3,
+              "bank_domain_entrypoint_unverified": 2,
+              "external_recruitment_reference": 1,
+              "external_social_channel": 5,
+              "external_corporate_portal_reference": 2,
+              "external_reference_unclassified": 2
+            },
+            "unclassified_external_routes": 2,
+            "independent_systems_identified": 2,
+            "officially_published_platform_claims": 3,
+            "unverified_platform_claims": 2,
+            "platforms_confirmed": false,
+            "complete_digital_system_inventory": false,
+            "systems_returned": 2,
+            "external_references_returned": 26,
+            "unclassified_routes_returned": 2,
+            "source_pages_read": 6
+          }
+        }
+      ],
+      "content_assertions": [
+        {
+          "id": "mobillet_official_name_returned",
+          "path": "data.systems",
+          "op": "contains_object",
+          "passed": true,
+          "observed_count": 2
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sb24.com/mobillet",
+          "sha256": "71d92a74d2e84ece391329837f5bfa43431297eb311d4120a442fc43e95140e6",
+          "observed_at": "2026-11-29T09:54:35.605524+00:00",
+          "transport": "HTTPS GET",
+          "source_kind": "live",
+          "response_bytes": 281555,
+          "latency_ms": 2156.0
+        },
+        {
+          "url": "https://www.sb24.com/e-services",
+          "sha256": "e8f31cceff426b74fac9623f00408fa6db465b5d8487feecb7dbab13f9858b83",
+          "observed_at": "2026-11-29T09:54:37.335087+00:00",
+          "transport": "HTTPS GET",
+          "source_kind": "live",
+          "response_bytes": 174905,
+          "latency_ms": 1484.0
+        },
+        {
+          "url": "https://www.sb24.com/e-services/e-banking",
+          "sha256": "f5e9df583e1b2d683ec1526f483c4e38bf88c2cb43177482490af2b53b37fd52",
+          "observed_at": "2026-11-29T09:54:38.843427+00:00",
+          "transport": "HTTPS GET",
+          "source_kind": "live",
+          "response_bytes": 178665,
+          "latency_ms": 1407.0
+        },
+        {
+          "url": "https://www.sb24.com/e-services/e-banking/netbank",
+          "sha256": "540cf63ca465370ae833265b3a16968de9f2b07a61fffbefcfcc2658dec250ea",
+          "observed_at": "2026-11-29T09:54:40.413060+00:00",
+          "transport": "HTTPS GET",
+          "source_kind": "live",
+          "response_bytes": 193515,
+          "latency_ms": 1453.0
+        },
+        {
+          "url": "https://www.sb24.com/e-services/e-banking/mobillet/open-account",
+          "sha256": "c4be900a524fb95ca54a50f644d96828ad0891ccb425f7066634ff247e0b2b20",
+          "observed_at": "2026-11-29T09:54:42.560785+00:00",
+          "transport": "HTTPS GET",
+          "source_kind": "live",
+          "response_bytes": 208746,
+          "latency_ms": 2078.0
+        },
+        {
+          "url": "https://www.sb24.com/e-services/e-banking/blubank",
+          "sha256": "4eddf83e40f3988d02ccd14c22d1bfc0b11f84816f694cb7fdbe1f48b78fe614",
+          "observed_at": "2026-11-29T09:54:45.559776+00:00",
+          "transport": "HTTPS GET",
+          "source_kind": "live",
+          "response_bytes": 192284,
+          "latency_ms": 2687.0
+        }
+      ],
+      "elapsed_seconds": 15.453
+    },
+    {
+      "id": "independent_netbank_search",
+      "status": "PASS",
+      "steps": [
+        {
+          "tool": "sb_digital_systems",
+          "status": "ok",
+          "coverage": {
+            "entities_observed": 16,
+            "external_references_observed": 26,
+            "external_reference_types": {
+              "external_investment_or_market_reference": 11,
+              "public_authority_or_information_reference": 3,
+              "bank_domain_entrypoint_unverified": 2,
+              "external_recruitment_reference": 1,
+              "external_social_channel": 5,
+              "external_corporate_portal_reference": 2,
+              "external_reference_unclassified": 2
+            },
+            "unclassified_external_routes": 2,
+            "independent_systems_identified": 2,
+            "officially_published_platform_claims": 3,
+            "unverified_platform_claims": 2,
+            "platforms_confirmed": false,
+            "complete_digital_system_inventory": false,
+            "systems_returned": 2,
+            "external_references_returned": 26,
+            "unclassified_routes_returned": 2,
+            "source_pages_read": 6
+          }
+        }
+      ],
+      "content_assertions": [
+        {
+          "id": "netbank_official_name_returned",
+          "path": "data.systems",
+          "op": "contains_object",
+          "passed": true,
+          "observed_count": 2
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sb24.com/mobillet",
+          "sha256": "71d92a74d2e84ece391329837f5bfa43431297eb311d4120a442fc43e95140e6",
+          "observed_at": "2026-11-29T09:54:35.605524+00:00",
+          "transport": "process-cache",
+          "source_kind": "cached",
+          "response_bytes": 281555,
+          "latency_ms": 0.0
+        },
+        {
+          "url": "https://www.sb24.com/e-services",
+          "sha256": "e8f31cceff426b74fac9623f00408fa6db465b5d8487feecb7dbab13f9858b83",
+          "observed_at": "2026-11-29T09:54:37.335087+00:00",
+          "transport": "process-cache",
+          "source_kind": "cached",
+          "response_bytes": 174905,
+          "latency_ms": 0.0
+        },
+        {
+          "url": "https://www.sb24.com/e-services/e-banking",
+          "sha256": "f5e9df583e1b2d683ec1526f483c4e38bf88c2cb43177482490af2b53b37fd52",
+          "observed_at": "2026-11-29T09:54:38.843427+00:00",
+          "transport": "process-cache",
+          "source_kind": "cached",
+          "response_bytes": 178665,
+          "latency_ms": 0.0
+        },
+        {
+          "url": "https://www.sb24.com/e-services/e-banking/netbank",
+          "sha256": "540cf63ca465370ae833265b3a16968de9f2b07a61fffbefcfcc2658dec250ea",
+          "observed_at": "2026-11-29T09:54:40.413060+00:00",
+          "transport": "process-cache",
+          "source_kind": "cached",
+          "response_bytes": 193515,
+          "latency_ms": 0.0
+        },
+        {
+          "url": "https://www.sb24.com/e-services/e-banking/mobillet/open-account",
+          "sha256": "c4be900a524fb95ca54a50f644d96828ad0891ccb425f7066634ff247e0b2b20",
+          "observed_at": "2026-11-29T09:54:42.560785+00:00",
+          "transport": "process-cache",
+          "source_kind": "cached",
+          "response_bytes": 208746,
+          "latency_ms": 0.0
+        },
+        {
+          "url": "https://www.sb24.com/e-services/e-banking/blubank",
+          "sha256": "4eddf83e40f3988d02ccd14c22d1bfc0b11f84816f694cb7fdbe1f48b78fe614",
+          "observed_at": "2026-11-29T09:54:45.559776+00:00",
+          "transport": "process-cache",
+          "source_kind": "cached",
+          "response_bytes": 192284,
+          "latency_ms": 0.0
+        }
+      ],
+      "elapsed_seconds": 2.344
+    }
+  ],
+  "negative_cases": [
+    {
+      "case": "unknown_family",
+      "status": "not_found",
+      "passed": true,
+      "sources": []
+    }
+  ],
+  "finished_at_utc": "2026-11-29T09:54:51.803164+00:00",
+  "elapsed_seconds": 43.078,
+  "summary": {
+    "status": "PASS",
+    "families_total": 1,
+    "families_passed": 1,
+    "families_source_limited": 0,
+    "content_scenarios_total": 4,
+    "content_scenarios_passed": 4,
+    "content_assertions_total": 15,
+    "content_assertions_passed": 15,
+    "negative_cases_passed": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/e-services",
+  "final_url": "https://www.sb24.com/e-services",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 174715,
+  "sha256": "a9e5070bc9e8da81b7bc1a3aacc16439563b6c1136fbe59db5fcdc067559436a",
+  "observed_at": "2026-11-28T17:48:32.542787+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "3dcb212f90cf40f025187ae2943b1e38566f7ae53c6e0176c6ba2a66d8b36e39",
+    "published_body_sha256": "a9e5070bc9e8da81b7bc1a3aacc16439563b6c1136fbe59db5fcdc067559436a",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

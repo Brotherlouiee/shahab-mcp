@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/e-services/e-banking/mobillet/open-account",
+  "final_url": "https://www.sb24.com/e-services/e-banking/mobillet/open-account",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 208556,
+  "sha256": "b3ff093a2528dec849451960ef6b9280def6ed5553e11d3bf57f81a2096a8f41",
+  "observed_at": "2026-11-28T07:18:00.346290+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "d806e23e9c9be962b1455c9cb8535358178e4ca5f84ca193d623e51d0cf498a5",
+    "published_body_sha256": "b3ff093a2528dec849451960ef6b9280def6ed5553e11d3bf57f81a2096a8f41",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

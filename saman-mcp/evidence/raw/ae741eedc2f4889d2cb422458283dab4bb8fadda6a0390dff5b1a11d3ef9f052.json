@@ -1,0 +1,11 @@
+{
+  "requested_url": "https://www.sb24.com/portal/rsspage/?fa-ir/news/251692/275856/%D8%A2%D8%AE%D8%B1%DB%8C%D9%86-%D8%AE%D8%A8%D8%B1%D9%87%D8%A7",
+  "final_url": "https://www.sb24.com/portal/rsspage/?fa-ir/news/251692/275856/%D8%A2%D8%AE%D8%B1%DB%8C%D9%86-%D8%AE%D8%A8%D8%B1%D9%87%D8%A7",
+  "status_code": 200,
+  "content_type": "text/xml",
+  "response_bytes": 11005,
+  "sha256": "ae741eedc2f4889d2cb422458283dab4bb8fadda6a0390dff5b1a11d3ef9f052",
+  "observed_at": "2026-11-28T18:29:30.812444+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop"
+}

@@ -1,0 +1,11 @@
+{
+  "requested_url": "https://www.sb24.com/robots.txt",
+  "final_url": "https://www.sb24.com/robots.txt",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 247,
+  "sha256": "371843cbb4876b73697a0e389c0a9e6817fc6044d5efbd7d0d9dbeb86dcc79dd",
+  "observed_at": "2026-11-28T07:17:29.800368+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop"
+}

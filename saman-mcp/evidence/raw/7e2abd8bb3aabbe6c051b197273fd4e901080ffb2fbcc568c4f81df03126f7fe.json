@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/sme/loans/special-plans/hospital-loan",
+  "final_url": "https://www.sb24.com/sme/loans/special-plans/hospital-loan",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 217497,
+  "sha256": "7e2abd8bb3aabbe6c051b197273fd4e901080ffb2fbcc568c4f81df03126f7fe",
+  "observed_at": "2026-11-28T07:18:15.343188+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "33fc72c5075ab603e2c61e68837602365f9388ca948451d01054bafd426020b1",
+    "published_body_sha256": "7e2abd8bb3aabbe6c051b197273fd4e901080ffb2fbcc568c4f81df03126f7fe",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

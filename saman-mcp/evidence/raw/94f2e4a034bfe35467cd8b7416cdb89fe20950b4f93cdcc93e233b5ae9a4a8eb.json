@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/portal/home/?281475/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D8%B9%D8%AA%D8%A8%D8%A7%D8%B1%DB%8C",
+  "final_url": "https://www.sb24.com/portal/home/?281475/%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D8%B9%D8%AA%D8%A8%D8%A7%D8%B1%DB%8C",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 212743,
+  "sha256": "94f2e4a034bfe35467cd8b7416cdb89fe20950b4f93cdcc93e233b5ae9a4a8eb",
+  "observed_at": "2026-11-28T06:27:11.831612+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "0e727c94a717b2c0c1c9827e539d77fb471012f2e704641e4d977f4464d81ce7",
+    "published_body_sha256": "94f2e4a034bfe35467cd8b7416cdb89fe20950b4f93cdcc93e233b5ae9a4a8eb",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

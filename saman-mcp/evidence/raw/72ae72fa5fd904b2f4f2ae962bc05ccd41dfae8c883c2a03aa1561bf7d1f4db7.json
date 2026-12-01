@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/sme/loans/working-capital/loan",
+  "final_url": "https://www.sb24.com/sme/loans/working-capital/loan",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 221820,
+  "sha256": "72ae72fa5fd904b2f4f2ae962bc05ccd41dfae8c883c2a03aa1561bf7d1f4db7",
+  "observed_at": "2026-11-28T07:18:57.770723+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "6a492d7441a92b75d00d352c83d457e5671e55fc90dabc6afea578924eae7ac7",
+    "published_body_sha256": "72ae72fa5fd904b2f4f2ae962bc05ccd41dfae8c883c2a03aa1561bf7d1f4db7",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

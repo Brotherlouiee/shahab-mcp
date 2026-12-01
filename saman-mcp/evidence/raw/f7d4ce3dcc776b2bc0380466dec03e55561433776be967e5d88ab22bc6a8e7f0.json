@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/deposit/long-term",
+  "final_url": "https://www.sb24.com/deposit/long-term",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 175017,
+  "sha256": "f7d4ce3dcc776b2bc0380466dec03e55561433776be967e5d88ab22bc6a8e7f0",
+  "observed_at": "2026-11-29T08:51:00.260709+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "8feee8ed446023ffb0603d0a24db4fb0fdb9b3a1ec825f5e074ea5349b49143c",
+    "published_body_sha256": "f7d4ce3dcc776b2bc0380466dec03e55561433776be967e5d88ab22bc6a8e7f0",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/contact-us/branches/tehran-branches",
+  "final_url": "https://www.sb24.com/contact-us/branches/tehran-branches",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 283525,
+  "sha256": "34d42906ecd90225215d5b7a4200b83a4c7a304972dac3aa385b96521d1ccffc",
+  "observed_at": "2026-11-28T07:17:45.148611+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "a2fbb383835ba3d65e4ed7e5b0e866e4572cd5795a66d73c1b6c3fe6687fc35b",
+    "published_body_sha256": "34d42906ecd90225215d5b7a4200b83a4c7a304972dac3aa385b96521d1ccffc",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

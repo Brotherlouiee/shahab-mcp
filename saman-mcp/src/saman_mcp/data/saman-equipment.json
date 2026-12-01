@@ -1,0 +1,11 @@
+{
+  "url": "https://www.sb24.com/sme/loans/working-capital/equipment-loan",
+  "sha256": "87cc0a90a9d803e7d82bc2927d528a4f288b49c52a7073b8193da8b63f7afe54",
+  "excerpt_sha256": "a6794a82f83f1edbfae4751bc7680872c54b77ddd5b5f88efc36f73b3b6582e4",
+  "original_lines": [
+    677,
+    707
+  ],
+  "time": "2026-11-27T17:39:16.663058+00:00",
+  "transport": "curl TLS verified"
+}

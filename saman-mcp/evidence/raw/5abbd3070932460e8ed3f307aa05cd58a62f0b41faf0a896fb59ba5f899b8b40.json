@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/mobillet",
+  "final_url": "https://www.sb24.com/mobillet",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 281419,
+  "sha256": "5abbd3070932460e8ed3f307aa05cd58a62f0b41faf0a896fb59ba5f899b8b40",
+  "observed_at": "2026-11-28T17:44:18.044113+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "0c000c3b131ddf35b4d9c6a55e9fb5aaba2705d0ac2e6b8e4086876217a84ca7",
+    "published_body_sha256": "5abbd3070932460e8ed3f307aa05cd58a62f0b41faf0a896fb59ba5f899b8b40",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

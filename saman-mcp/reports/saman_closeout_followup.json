@@ -1,0 +1,768 @@
+{
+  "mission": "SHAHAB-SAMAN-PUBLIC-MCP-ONE-PASS-CLOSEOUT",
+  "test_name": "focused live MCP/STDIO follow-up for exact document query and Q09; independent model execution not asserted",
+  "online": true,
+  "tls_verification": "default verify=True",
+  "duration_seconds": 21.234,
+  "checks": {
+    "document_title_search": {
+      "listed": 3,
+      "matches": 3,
+      "match_ids_from_registry": true,
+      "status": "ok"
+    },
+    "equipment_service_found": true,
+    "Q09": {
+      "status": "partial",
+      "freshness": "live",
+      "financing_ratio": {
+        "percentage": 80,
+        "basis_statement": "امکان دریافت تسهیلات به میزان 80 درصد بهای تجهیزات و ماشین آلات؛",
+        "display_text": "80 درصد"
+      },
+      "repayment_period": "امکان تسویه تسهیلات به صورت اقساطی و ماهانه حداکثر ظرف مدت 3 سال.",
+      "rate": null,
+      "maximum_amount": null,
+      "sources": [
+        {
+          "url": "https://www.sb24.com/sme/loans/working-capital/equipment-loan",
+          "sha256": "8d924e9e9ed5d77d28cc7b1c2189e2cae149027645ab36e2308208d8370553c2",
+          "observed_at": "2026-11-29T08:54:13.495088+00:00",
+          "transport": "HTTPS GET",
+          "source_kind": "live",
+          "response_bytes": 181373,
+          "latency_ms": 2390.0
+        }
+      ]
+    }
+  },
+  "trace": [
+    {
+      "tool": "sb_documents",
+      "arguments": {
+        "limit": 100
+      },
+      "elapsed_seconds": 7.422,
+      "is_error": false,
+      "response": {
+        "status": "ok",
+        "data": {
+          "documents": [
+            {
+              "document_id": "23a4917ec84fe7c571e4",
+              "title": "دستورالعمل نحوه صدور کارت پرداخت ریالی برای اشخاص حقیقی خارجی",
+              "document_type": "application/pdf",
+              "file_format": "application/pdf",
+              "source_url": "https://www.sb24.com/circular-letters",
+              "download_url": "https://www.sb24.com/portal/file/?436799/final_edition-000125.pdf",
+              "related_page_id": "fba382b21829c0239c59",
+              "related_service_id": null,
+              "category_id": "site",
+              "discovery_source_sha256": "e299e7b9504b008c3ff93fa850ec9d5d73b65f58ec0a954d7a173b545e2de582",
+              "discovery_observed_at": "2026-11-29T08:54:03.615895+00:00"
+            },
+            {
+              "document_id": "0d36c213822a4b179e83",
+              "title": "صدور کارت برداشت ریالی اشخاص حقوقی",
+              "document_type": "application/pdf",
+              "file_format": "application/pdf",
+              "source_url": "https://www.sb24.com/circular-letters",
+              "download_url": "https://www.sb24.com/portal/file/?436801/%D8%B4%D9%8A%D9%88%D9%87_%D9%86%D8%A7%D9%85%D9%87_%D8%B5%D8%AF%D9%88%D8%B1_%D9%83%D8%A7%D8%B1%D8%AA_%D8%A8%D8%B1%D8%AF%D8%A7%D8%B4%D8%AA_%D8%A7%D8%B4%D8%AE%D8%A7%D8%B5_%D8%AD%D9%82%D9%88%D9%82%D9%8A1-1.pdf",
+              "related_page_id": "fba382b21829c0239c59",
+              "related_service_id": null,
+              "category_id": "site",
+              "discovery_source_sha256": "e299e7b9504b008c3ff93fa850ec9d5d73b65f58ec0a954d7a173b545e2de582",
+              "discovery_observed_at": "2026-11-29T08:54:03.615895+00:00"
+            },
+            {
+              "document_id": "3813c1f049bcfce20365",
+              "title": "صدورکارت هدیه و بنکارت ریالی",
+              "document_type": "application/pdf",
+              "file_format": "application/pdf",
+              "source_url": "https://www.sb24.com/circular-letters",
+              "download_url": "https://www.sb24.com/portal/file/?436802/%D9%BE%D9%8A%D9%88%D8%B3%D8%AA-%D8%A8%D8%AE%D8%B4%D9%86%D8%A7%D9%85%D9%87-177707-00-%D8%B4%D9%8A%D9%88%D9%87-%D8%B5%D8%AF%D9%88%D8%B1-%D9%83%D8%A7%D8%B1%D8%AA-%D9%87%D8%AF%D9%8A%D9%87-%D9%88-%D8%A8%D9%86-%D9%83%D8%A7%D8%B1%D8%AA-%D8%A8%D8%A7%D9%86%DA%A9-%D9%85%D8%B1%DA%A9%D8%B2%D9%8A-%D9%86%D8%B3%D8%AE%D9%87-%D8%A7%D8%B5%D9%84%D8%A7%D8%AD%D9%8A-%D8%AA%D9%8A%D8%B1%D9%85%D8%A7%D9%87-1400.pdf",
+              "related_page_id": "fba382b21829c0239c59",
+              "related_service_id": null,
+              "category_id": "site",
+              "discovery_source_sha256": "e299e7b9504b008c3ff93fa850ec9d5d73b65f58ec0a954d7a173b545e2de582",
+              "discovery_observed_at": "2026-11-29T08:54:03.615895+00:00"
+            }
+          ]
+        },
+        "sources": [
+          {
+            "url": "https://www.sb24.com/",
+            "sha256": "d5146e1955278935330d83586a885f0c8461001a55fc75ef1ad1ba320de9c275",
+            "observed_at": "2026-11-29T08:54:00.400525+00:00",
+            "transport": "HTTPS GET",
+            "source_kind": "live",
+            "response_bytes": 212125,
+            "latency_ms": 3641.0
+          },
+          {
+            "url": "https://www.sb24.com/circular-letters",
+            "sha256": "e299e7b9504b008c3ff93fa850ec9d5d73b65f58ec0a954d7a173b545e2de582",
+            "observed_at": "2026-11-29T08:54:03.615895+00:00",
+            "transport": "HTTPS GET",
+            "source_kind": "live",
+            "response_bytes": 177612,
+            "latency_ms": 2687.0
+          }
+        ],
+        "observed_at": "2026-11-29T08:54:04.015797+00:00",
+        "freshness": "live",
+        "coverage": {
+          "discovered_documents": 3,
+          "exhaustive": false
+        },
+        "warnings": [],
+        "error": null
+      }
+    },
+    {
+      "tool": "sb_search",
+      "arguments": {
+        "query": "کارت",
+        "content_type": "document",
+        "limit": 20
+      },
+      "elapsed_seconds": 0.0,
+      "is_error": false,
+      "response": {
+        "status": "ok",
+        "data": {
+          "items": [
+            {
+              "item_id": "23a4917ec84fe7c571e4",
+              "item_type": "document",
+              "title": "دستورالعمل نحوه صدور کارت پرداخت ریالی برای اشخاص حقیقی خارجی",
+              "snippet": "سند عمومی ثبت‌شده از پیوند رسمی",
+              "category_id": "site",
+              "source_url": "https://www.sb24.com/portal/file/?436799/final_edition-000125.pdf",
+              "match_type": "registered_official_document"
+            },
+            {
+              "item_id": "0d36c213822a4b179e83",
+              "item_type": "document",
+              "title": "صدور کارت برداشت ریالی اشخاص حقوقی",
+              "snippet": "سند عمومی ثبت‌شده از پیوند رسمی",
+              "category_id": "site",
+              "source_url": "https://www.sb24.com/portal/file/?436801/%D8%B4%D9%8A%D9%88%D9%87_%D9%86%D8%A7%D9%85%D9%87_%D8%B5%D8%AF%D9%88%D8%B1_%D9%83%D8%A7%D8%B1%D8%AA_%D8%A8%D8%B1%D8%AF%D8%A7%D8%B4%D8%AA_%D8%A7%D8%B4%D8%AE%D8%A7%D8%B5_%D8%AD%D9%82%D9%88%D9%82%D9%8A1-1.pdf",
+              "match_type": "registered_official_document"
+            },
+            {
+              "item_id": "3813c1f049bcfce20365",
+              "item_type": "document",
+              "title": "صدورکارت هدیه و بنکارت ریالی",
+              "snippet": "سند عمومی ثبت‌شده از پیوند رسمی",
+              "category_id": "site",
+              "source_url": "https://www.sb24.com/portal/file/?436802/%D9%BE%D9%8A%D9%88%D8%B3%D8%AA-%D8%A8%D8%AE%D8%B4%D9%86%D8%A7%D9%85%D9%87-177707-00-%D8%B4%D9%8A%D9%88%D9%87-%D8%B5%D8%AF%D9%88%D8%B1-%D9%83%D8%A7%D8%B1%D8%AA-%D9%87%D8%AF%D9%8A%D9%87-%D9%88-%D8%A8%D9%86-%D9%83%D8%A7%D8%B1%D8%AA-%D8%A8%D8%A7%D9%86%DA%A9-%D9%85%D8%B1%DA%A9%D8%B2%D9%8A-%D9%86%D8%B3%D8%AE%D9%87-%D8%A7%D8%B5%D9%84%D8%A7%D8%AD%D9%8A-%D8%AA%D9%8A%D8%B1%D9%85%D8%A7%D9%87-1400.pdf",
+              "match_type": "registered_official_document"
+            }
+          ]
+        },
+        "sources": [
+          {
+            "url": "https://www.sb24.com/",
+            "sha256": "d5146e1955278935330d83586a885f0c8461001a55fc75ef1ad1ba320de9c275",
+            "observed_at": "2026-11-29T08:54:00.400525+00:00",
+            "transport": "persistent-catalog",
+            "source_kind": "cached_registry"
+          }
+        ],
+        "observed_at": "2026-11-29T08:54:04.182465+00:00",
+        "freshness": "offline",
+        "coverage": {
+          "searched_pages": 245,
+          "searched_captured_services": 1,
+          "live_service_links": 0,
+          "whole_site_search": false
+        },
+        "warnings": [
+          "search is limited to official navigation titles and captured product text"
+        ],
+        "error": null
+      }
+    },
+    {
+      "tool": "sb_services",
+      "arguments": {
+        "category_id": "loans",
+        "limit": 100
+      },
+      "elapsed_seconds": 6.922,
+      "is_error": false,
+      "response": {
+        "status": "ok",
+        "data": {
+          "services": [
+            {
+              "service_id": "a963cb4d867ffbe5faafe1a0",
+              "title": "صادرات یار",
+              "service_type": "official_service_page",
+              "family_id": "loans",
+              "source_family_id": "loans",
+              "source_url": "https://www.sb24.com/sme/loans/working-capital/saderatyar",
+              "source_page_title": "تامین سرمایه در گردش | بانک سامان",
+              "source_index_url": "https://www.sb24.com/sme/loans/working-capital",
+              "source_sha256": "f3612d4ffd32bcef968df3cd4278c05ad265cdb5083a4bf624185e9a917de2cf",
+              "observed_at": "2026-11-29T08:54:09.732571+00:00",
+              "description": "اگر به منظور صادرات خود نیاز به نقدینگی برای تولید یا خرید کالا دارید و از سویی فروش ارز صادراتی شما از محل صادرات پیشین فرآیندی زمان بر است، بانک می¬تواند با پرداخت تسهیلات، امکانات لازم برای تأمین سرمایه در گردش موردنیاز و تسهیل امور صادراتی شما را فراهم آورد.",
+              "link_text": "اطلاعات بیشتر",
+              "card_number": 1,
+              "completeness": "link_only",
+              "family_ids": [
+                "loans"
+              ],
+              "source_relations": [
+                {
+                  "family_id": "loans",
+                  "source_index_url": "https://www.sb24.com/sme/loans/working-capital",
+                  "source_sha256": "f3612d4ffd32bcef968df3cd4278c05ad265cdb5083a4bf624185e9a917de2cf",
+                  "observed_at": "2026-11-29T08:54:09.732571+00:00",
+                  "card_number": 1,
+                  "published_outbound_url": null
+                }
+              ]
+            },
+            {
+              "service_id": "b512bc0e45cadc17136d444f",
+              "title": "تنزیل چک های تجاری",
+              "service_type": "official_service_page",
+              "family_id": "loans",
+              "source_family_id": "loans",
+              "source_url": "https://www.sb24.com/sme/loans/working-capital/commercial-documents-discounting-loan",
+              "source_page_title": "تامین سرمایه در گردش | بانک سامان",
+              "source_index_url": "https://www.sb24.com/sme/loans/working-capital",
+              "source_sha256": "f3612d4ffd32bcef968df3cd4278c05ad265cdb5083a4bf624185e9a917de2cf",
+              "observed_at": "2026-11-29T08:54:09.732571+00:00",
+              "description": "اگر نقدینگی شما در اثر معاملات تجاری به دارایی های غیر نقدی و مطالبات از اشخاص حقیقی و حقوقی تبدیل شده، بانک می¬تواند با خرید و تنزیل چک های تجاری در قالب عقد خرید دین، امکانات لازم برای تأمین نیازهای مالی کوتاه مدت شما را فراهم کند.",
+              "link_text": "اطلاعات بیشتر",
+              "card_number": 2,
+              "completeness": "link_only",
+              "family_ids": [
+                "loans"
+              ],
+              "source_relations": [
+                {
+                  "family_id": "loans",
+                  "source_index_url": "https://www.sb24.com/sme/loans/working-capital",
+                  "source_sha256": "f3612d4ffd32bcef968df3cd4278c05ad265cdb5083a4bf624185e9a917de2cf",
+                  "observed_at": "2026-11-29T08:54:09.732571+00:00",
+                  "card_number": 2,
+                  "published_outbound_url": null
+                }
+              ]
+            },
+            {
+              "service_id": "aaf2e86e7e470ee94e4bc1b0",
+              "title": "تسهیلات خرید تجهیزات و ماشین آلات",
+              "service_type": "official_service_page",
+              "family_id": "loans",
+              "source_family_id": "loans",
+              "source_url": "https://www.sb24.com/sme/loans/working-capital/equipment-loan",
+              "source_page_title": "تامین سرمایه در گردش | بانک سامان",
+              "source_index_url": "https://www.sb24.com/sme/loans/working-capital",
+              "source_sha256": "f3612d4ffd32bcef968df3cd4278c05ad265cdb5083a4bf624185e9a917de2cf",
+              "observed_at": "2026-11-29T08:54:09.732571+00:00",
+              "description": "درصورتی که برای خرید تجهیزات و ماشین آلات مورد نیاز خود کمبود نقدینگی دارید، با استفاده از این تسهیلات می توانید تجهیزات و ماشین آلات موردنیاز خود را خریداری کرده و به صورت اقساطی با بانک تسویه کنید.",
+              "link_text": "اطلاعات بیشتر",
+              "card_number": 3,
+              "completeness": "link_only",
+              "family_ids": [
+                "loans"
+              ],
+              "source_relations": [
+                {
+                  "family_id": "loans",
+                  "source_index_url": "https://www.sb24.com/sme/loans/working-capital",
+                  "source_sha256": "f3612d4ffd32bcef968df3cd4278c05ad265cdb5083a4bf624185e9a917de2cf",
+                  "observed_at": "2026-11-29T08:54:09.732571+00:00",
+                  "card_number": 3,
+                  "published_outbound_url": null
+                }
+              ]
+            },
+            {
+              "service_id": "7a8c250a695db13b8b24fcbc",
+              "title": "تنزیل اعتبار اسنادی داخلی",
+              "service_type": "official_service_page",
+              "family_id": "loans",
+              "source_family_id": "loans",
+              "source_url": "https://www.sb24.com/sme/loans/working-capital/credit-discounting-loan",
+              "source_page_title": "تامین سرمایه در گردش | بانک سامان",
+              "source_index_url": "https://www.sb24.com/sme/loans/working-capital",
+              "source_sha256": "f3612d4ffd32bcef968df3cd4278c05ad265cdb5083a4bf624185e9a917de2cf",
+              "observed_at": "2026-11-29T08:54:09.732571+00:00",
+              "description": "اگر نقدینگی شما در اثر معاملات تجاری به دارایی¬های غیر نقدی و مطالبات از اشخاص حقیقی و حقوقی تبدیل گردیده، بانک می¬تواند با خرید و تنزیل اسناد و اوراق تجاری در قالب عقد خرید دین، امکانات لازم جهت تأمین نیازهای مالی کوتاه مدت شما را فراهم آورد.",
+              "link_text": "اطلاعات بیشتر",
+              "card_number": 4,
+              "completeness": "link_only",
+              "family_ids": [
+                "loans"
+              ],
+              "source_relations": [
+                {
+                  "family_id": "loans",
+                  "source_index_url": "https://www.sb24.com/sme/loans/working-capital",
+                  "source_sha256": "f3612d4ffd32bcef968df3cd4278c05ad265cdb5083a4bf624185e9a917de2cf",
+                  "observed_at": "2026-11-29T08:54:09.732571+00:00",
+                  "card_number": 4,
+                  "published_outbound_url": null
+                }
+              ]
+            },
+            {
+              "service_id": "e09ce293528ee3f444b39dd5",
+              "title": "تسهیلات سرمایه در گردش",
+              "service_type": "official_service_page",
+              "family_id": "loans",
+              "source_family_id": "loans",
+              "source_url": "https://www.sb24.com/sme/loans/working-capital/loan",
+              "source_page_title": "تامین سرمایه در گردش | بانک سامان",
+              "source_index_url": "https://www.sb24.com/sme/loans/working-capital",
+              "source_sha256": "f3612d4ffd32bcef968df3cd4278c05ad265cdb5083a4bf624185e9a917de2cf",
+              "observed_at": "2026-11-29T08:54:09.732571+00:00",
+              "description": "درصورتی که برای پرداخت هزینه های کوتاه مدت خود شامل: حقوق و دستمزد کارکنان و هزینه های جاری نظیر آب، برق، گاز، خرید مواد اولیه، لوازم یدکی، ابزار کار و اتمام کالای نیم ساخته یا در جریان ساخت خود با کمبود نقدینگی مواجه شده اید می توانید معادل سرمایه موردنیاز خود را از بانک درخواست کنید.",
+              "link_text": "اطلاعات بیشتر",
+              "card_number": 5,
+              "completeness": "link_only",
+              "family_ids": [
+                "loans"
+              ],
+              "source_relations": [
+                {
+                  "family_id": "loans",
+                  "source_index_url": "https://www.sb24.com/sme/loans/working-capital",
+                  "source_sha256": "f3612d4ffd32bcef968df3cd4278c05ad265cdb5083a4bf624185e9a917de2cf",
+                  "observed_at": "2026-11-29T08:54:09.732571+00:00",
+                  "card_number": 5,
+                  "published_outbound_url": null
+                }
+              ]
+            },
+            {
+              "service_id": "aecb8b4791b3221b42393150",
+              "title": "تسهیلات خط اعتباری",
+              "service_type": "official_service_page",
+              "family_id": "loans",
+              "source_family_id": "loans",
+              "source_url": "https://www.sb24.com/sme/loans/working-capital/credit-line-loan",
+              "source_page_title": "تامین سرمایه در گردش | بانک سامان",
+              "source_index_url": "https://www.sb24.com/sme/loans/working-capital",
+              "source_sha256": "f3612d4ffd32bcef968df3cd4278c05ad265cdb5083a4bf624185e9a917de2cf",
+              "observed_at": "2026-11-29T08:54:09.732571+00:00",
+              "description": "درصورتی که در بانک سامان حساب جاری دارید و نگران کمبود موجودی برای پاس کردن چک های خود هستید، با استفاده از تسهیلات خط اعتباری می توانید کمبود موجودی خود را از این محل تأمین کنید.",
+              "link_text": "اطلاعات بیشتر",
+              "card_number": 6,
+              "completeness": "link_only",
+              "family_ids": [
+                "loans"
+              ],
+              "source_relations": [
+                {
+                  "family_id": "loans",
+                  "source_index_url": "https://www.sb24.com/sme/loans/working-capital",
+                  "source_sha256": "f3612d4ffd32bcef968df3cd4278c05ad265cdb5083a4bf624185e9a917de2cf",
+                  "observed_at": "2026-11-29T08:54:09.732571+00:00",
+                  "card_number": 6,
+                  "published_outbound_url": null
+                }
+              ]
+            },
+            {
+              "service_id": "5a8aea333e5734d3991a149e",
+              "title": "تسهیلات خرید ارز به منظور واردات",
+              "service_type": "official_service_page",
+              "family_id": "loans",
+              "source_family_id": "loans",
+              "source_url": "https://www.sb24.com/sme/loans/working-capital/import-currency-sales-purchase",
+              "source_page_title": "تامین سرمایه در گردش | بانک سامان",
+              "source_index_url": "https://www.sb24.com/sme/loans/working-capital",
+              "source_sha256": "f3612d4ffd32bcef968df3cd4278c05ad265cdb5083a4bf624185e9a917de2cf",
+              "observed_at": "2026-11-29T08:54:09.732571+00:00",
+              "description": "درصورتی که برای واردات کالای خود با کمبود نقدینگی مواجه هستید، با استفاده از تسهیلات خرید ارز در بانک سامان می توانید نقدینگی موردنیاز خود را تأمین کرده و در سررسید مشخص تسویه حساب خود را با بانک انجام دهید.",
+              "link_text": "اطلاعات بیشتر",
+              "card_number": 7,
+              "completeness": "link_only",
+              "family_ids": [
+                "loans"
+              ],
+              "source_relations": [
+                {
+                  "family_id": "loans",
+                  "source_index_url": "https://www.sb24.com/sme/loans/working-capital",
+                  "source_sha256": "f3612d4ffd32bcef968df3cd4278c05ad265cdb5083a4bf624185e9a917de2cf",
+                  "observed_at": "2026-11-29T08:54:09.732571+00:00",
+                  "card_number": 7,
+                  "published_outbound_url": null
+                }
+              ]
+            },
+            {
+              "service_id": "d9e8f2c50e686a111e77df52",
+              "title": "کارت اعتباری",
+              "service_type": "official_service_page",
+              "family_id": "loans",
+              "source_family_id": "loans",
+              "source_url": "https://www.sb24.com/top-clients/loans/personal-loans/credit-card",
+              "source_page_title": "وام شخصی | بانک سامان",
+              "source_index_url": "https://www.sb24.com/top-clients/loans/personal-loans",
+              "source_sha256": "6d512d299e181ee8273f0818e0d72edea57f8aff97d9c328cd143bfcd6330ca4",
+              "observed_at": "2026-11-29T08:54:08.336064+00:00",
+              "description": "درصورتی که برای خرید کالا و خدمات موردنیاز خود کمبود نقدینگی دارید با دریافت کارت اعتباری می توانید کالای موردنظر را خریداری کرده و وجه کارت اعتباری را به صورت یکجا یا به صورت اقساطی با بانک تسویه کنید.",
+              "link_text": "اطلاعات بیشتر",
+              "card_number": 1,
+              "completeness": "link_only",
+              "family_ids": [
+                "loans"
+              ],
+              "source_relations": [
+                {
+                  "family_id": "loans",
+                  "source_index_url": "https://www.sb24.com/top-clients/loans/personal-loans",
+                  "source_sha256": "6d512d299e181ee8273f0818e0d72edea57f8aff97d9c328cd143bfcd6330ca4",
+                  "observed_at": "2026-11-29T08:54:08.336064+00:00",
+                  "card_number": 1,
+                  "published_outbound_url": null
+                }
+              ]
+            }
+          ],
+          "families": [
+            {
+              "family_id": "loans",
+              "index_id": "5a41d4edccf7a59a8000",
+              "title": "انواع وام ها و تسهیلات بانکی | بانک سامان",
+              "source_url": "https://www.sb24.com/loans",
+              "source_sha256": "88691172361849dae416550f098575cb1e08d98424c80aa004fba2d109cad219",
+              "observed_at": "2026-11-29T08:54:06.521785+00:00",
+              "linked_page_count": 1,
+              "index_read": true
+            },
+            {
+              "family_id": "loans",
+              "index_id": "4a39b2ea05532d8e500d",
+              "title": "تامین سرمایه در گردش | بانک سامان",
+              "source_url": "https://www.sb24.com/sme/loans/working-capital",
+              "source_sha256": "f3612d4ffd32bcef968df3cd4278c05ad265cdb5083a4bf624185e9a917de2cf",
+              "observed_at": "2026-11-29T08:54:09.732571+00:00",
+              "linked_page_count": 7,
+              "index_read": true
+            },
+            {
+              "family_id": "loans",
+              "index_id": "f763f5a660e212cdb155",
+              "title": "وام شخصی | بانک سامان",
+              "source_url": "https://www.sb24.com/top-clients/loans/personal-loans",
+              "source_sha256": "6d512d299e181ee8273f0818e0d72edea57f8aff97d9c328cd143bfcd6330ca4",
+              "observed_at": "2026-11-29T08:54:08.336064+00:00",
+              "linked_page_count": 1,
+              "index_read": true
+            }
+          ],
+          "next_page_token": null
+        },
+        "sources": [
+          {
+            "url": "https://www.sb24.com/loans",
+            "sha256": "88691172361849dae416550f098575cb1e08d98424c80aa004fba2d109cad219",
+            "observed_at": "2026-11-29T08:54:06.521785+00:00",
+            "transport": "HTTPS GET",
+            "source_kind": "live",
+            "response_bytes": 172974,
+            "latency_ms": 2313.0
+          },
+          {
+            "url": "https://www.sb24.com/sme/loans/working-capital",
+            "sha256": "f3612d4ffd32bcef968df3cd4278c05ad265cdb5083a4bf624185e9a917de2cf",
+            "observed_at": "2026-11-29T08:54:09.732571+00:00",
+            "transport": "HTTPS GET",
+            "source_kind": "live",
+            "response_bytes": 215883,
+            "latency_ms": 5531.0
+          },
+          {
+            "url": "https://www.sb24.com/top-clients/loans/personal-loans",
+            "sha256": "6d512d299e181ee8273f0818e0d72edea57f8aff97d9c328cd143bfcd6330ca4",
+            "observed_at": "2026-11-29T08:54:08.336064+00:00",
+            "transport": "HTTPS GET",
+            "source_kind": "live",
+            "response_bytes": 209542,
+            "latency_ms": 4125.0
+          }
+        ],
+        "observed_at": "2026-11-29T08:54:11.055181+00:00",
+        "freshness": "live",
+        "coverage": {
+          "observed_service_pages": 8,
+          "linked_service_pages": 9,
+          "observed_family_count": 1,
+          "complete_catalog": false,
+          "site_wide_completeness": false
+        },
+        "warnings": [],
+        "error": null
+      }
+    },
+    {
+      "tool": "sb_service_details",
+      "arguments": {
+        "service_id": "aaf2e86e7e470ee94e4bc1b0"
+      },
+      "elapsed_seconds": 2.922,
+      "is_error": false,
+      "response": {
+        "status": "partial",
+        "data": {
+          "service_id": "aaf2e86e7e470ee94e4bc1b0",
+          "title": "تسهیلات تجهیزات و ماشین آلات",
+          "service_type": "loan",
+          "conditions": [
+            "اشخاص حقوقی و حقیقی دارای 18 سال تمام؛",
+            "عدم وجود چک برگشتی یا بدهی غیر جاری در سیستم بانکی کشور؛",
+            "توجیه پذیری درخواست برای دریافت تسهیلات؛",
+            "تأیید نتیجه ارزیابی و اعتبارسنجی شما توسط بانک."
+          ],
+          "documents": [
+            "گواهی مالیاتی موضوع ماده 186 قانون مالیات های مستقیم؛",
+            "مجوز فعالیت حرفه ای، از قبیل جواز کسب یا کارت بازرگانی؛",
+            "پیش فاکتور تجهیزات و ماشین آلات خریداری شده."
+          ],
+          "rate": null,
+          "rate_terms": null,
+          "fee_rate": null,
+          "fee_terms": null,
+          "repayment_period": "امکان تسویه تسهیلات به صورت اقساطی و ماهانه حداکثر ظرف مدت 3 سال.",
+          "maximum_amount": null,
+          "financing_ratio": {
+            "percentage": 80,
+            "basis_statement": "امکان دریافت تسهیلات به میزان 80 درصد بهای تجهیزات و ماشین آلات؛",
+            "display_text": "80 درصد"
+          },
+          "description": null,
+          "eligibility": [
+            "اشخاص حقوقی و حقیقی دارای 18 سال تمام؛",
+            "عدم وجود چک برگشتی یا بدهی غیر جاری در سیستم بانکی کشور؛",
+            "توجیه پذیری درخواست برای دریافت تسهیلات؛",
+            "تأیید نتیجه ارزیابی و اعتبارسنجی شما توسط بانک."
+          ],
+          "requirements": [
+            "اشخاص حقوقی و حقیقی دارای 18 سال تمام؛",
+            "عدم وجود چک برگشتی یا بدهی غیر جاری در سیستم بانکی کشور؛",
+            "توجیه پذیری درخواست برای دریافت تسهیلات؛",
+            "تأیید نتیجه ارزیابی و اعتبارسنجی شما توسط بانک."
+          ],
+          "required_documents": [
+            "گواهی مالیاتی موضوع ماده 186 قانون مالیات های مستقیم؛",
+            "مجوز فعالیت حرفه ای، از قبیل جواز کسب یا کارت بازرگانی؛",
+            "پیش فاکتور تجهیزات و ماشین آلات خریداری شده."
+          ],
+          "fees": null,
+          "restrictions": null,
+          "application_channels": [],
+          "attachments": [],
+          "source_url": "https://www.sb24.com/sme/loans/working-capital/equipment-loan",
+          "observed_at": "2026-11-29T08:54:13.495088+00:00",
+          "field_status": {
+            "conditions": "verified",
+            "documents": "verified",
+            "rate": "not_observed",
+            "rate_terms": "not_observed",
+            "fee_rate": "not_observed",
+            "fee_terms": "not_observed",
+            "repayment_period": "verified",
+            "maximum_amount": "not_observed",
+            "financing_ratio": "verified"
+          },
+          "source_sha256": "8d924e9e9ed5d77d28cc7b1c2189e2cae149027645ab36e2308208d8370553c2",
+          "field_evidence": {
+            "financing_ratio": {
+              "source_url": "https://www.sb24.com/sme/loans/working-capital/equipment-loan",
+              "source_sha256": "8d924e9e9ed5d77d28cc7b1c2189e2cae149027645ab36e2308208d8370553c2",
+              "observed_at": "2026-11-29T08:54:13.495088+00:00",
+              "section_heading": "مزایا تسهیلات تجهیزات و ماشین آلات",
+              "value": {
+                "percentage": 80,
+                "basis_statement": "امکان دریافت تسهیلات به میزان 80 درصد بهای تجهیزات و ماشین آلات؛",
+                "display_text": "80 درصد"
+              }
+            },
+            "repayment_period": {
+              "source_url": "https://www.sb24.com/sme/loans/working-capital/equipment-loan",
+              "source_sha256": "8d924e9e9ed5d77d28cc7b1c2189e2cae149027645ab36e2308208d8370553c2",
+              "observed_at": "2026-11-29T08:54:13.495088+00:00",
+              "section_heading": "مزایا تسهیلات تجهیزات و ماشین آلات",
+              "value": "امکان تسویه تسهیلات به صورت اقساطی و ماهانه حداکثر ظرف مدت 3 سال."
+            },
+            "documents": {
+              "source_url": "https://www.sb24.com/sme/loans/working-capital/equipment-loan",
+              "source_sha256": "8d924e9e9ed5d77d28cc7b1c2189e2cae149027645ab36e2308208d8370553c2",
+              "observed_at": "2026-11-29T08:54:13.495088+00:00",
+              "section_heading": "خوب است بدانید",
+              "value": [
+                "گواهی مالیاتی موضوع ماده 186 قانون مالیات های مستقیم؛",
+                "مجوز فعالیت حرفه ای، از قبیل جواز کسب یا کارت بازرگانی؛",
+                "پیش فاکتور تجهیزات و ماشین آلات خریداری شده."
+              ]
+            },
+            "conditions": {
+              "source_url": "https://www.sb24.com/sme/loans/working-capital/equipment-loan",
+              "source_sha256": "8d924e9e9ed5d77d28cc7b1c2189e2cae149027645ab36e2308208d8370553c2",
+              "observed_at": "2026-11-29T08:54:13.495088+00:00",
+              "section_heading": "برای دریافت این محصول چه شرایطی باید داشته باشیم؟",
+              "value": [
+                "اشخاص حقوقی و حقیقی دارای 18 سال تمام؛",
+                "عدم وجود چک برگشتی یا بدهی غیر جاری در سیستم بانکی کشور؛",
+                "توجیه پذیری درخواست برای دریافت تسهیلات؛",
+                "تأیید نتیجه ارزیابی و اعتبارسنجی شما توسط بانک."
+              ]
+            }
+          },
+          "completeness": "partial",
+          "section_schema": "published_sections_v2",
+          "published_sections": [
+            {
+              "heading": "مزایا تسهیلات تجهیزات و ماشین آلات",
+              "text": "امکان دریافت تسهیلات به میزان 80 درصد بهای تجهیزات و ماشین آلات؛ امکان تسویه تسهیلات به صورت اقساطی و ماهانه حداکثر ظرف مدت 3 سال.",
+              "items": [
+                "امکان دریافت تسهیلات به میزان 80 درصد بهای تجهیزات و ماشین آلات؛",
+                "امکان تسویه تسهیلات به صورت اقساطی و ماهانه حداکثر ظرف مدت 3 سال."
+              ],
+              "content": [
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    "امکان دریافت تسهیلات به میزان 80 درصد بهای تجهیزات و ماشین آلات؛",
+                    "امکان تسویه تسهیلات به صورت اقساطی و ماهانه حداکثر ظرف مدت 3 سال."
+                  ]
+                }
+              ],
+              "evidence": {
+                "source_url": "https://www.sb24.com/sme/loans/working-capital/equipment-loan",
+                "source_sha256": "8d924e9e9ed5d77d28cc7b1c2189e2cae149027645ab36e2308208d8370553c2",
+                "observed_at": "2026-11-29T08:54:13.495088+00:00"
+              }
+            },
+            {
+              "heading": "خوب است بدانید",
+              "text": "مبلغ تسهیلات پرداختی متناسب با توان بازپرداخت مشتری تعیین می شود. برای دریافت این محصول لازم است متقاضی مدارک و مستندات زیر را به بانک ارائه کند: گواهی مالیاتی موضوع ماده 186 قانون مالیات های مستقیم؛ مجوز فعالیت حرفه ای، از قبیل جواز کسب یا کارت بازرگانی؛ پیش فاکتور تجهیزات و ماشین آلات خریداری شده.",
+              "items": [
+                "مبلغ تسهیلات پرداختی متناسب با توان بازپرداخت مشتری تعیین می شود.",
+                "برای دریافت این محصول لازم است متقاضی مدارک و مستندات زیر را به بانک ارائه کند: گواهی مالیاتی موضوع ماده 186 قانون مالیات های مستقیم؛ مجوز فعالیت حرفه ای، از قبیل جواز کسب یا کارت بازرگانی؛ پیش فاکتور تجهیزات و ماشین آلات خریداری شده."
+              ],
+              "content": [
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    "مبلغ تسهیلات پرداختی متناسب با توان بازپرداخت مشتری تعیین می شود.",
+                    "برای دریافت این محصول لازم است متقاضی مدارک و مستندات زیر را به بانک ارائه کند: گواهی مالیاتی موضوع ماده 186 قانون مالیات های مستقیم؛ مجوز فعالیت حرفه ای، از قبیل جواز کسب یا کارت بازرگانی؛ پیش فاکتور تجهیزات و ماشین آلات خریداری شده."
+                  ]
+                }
+              ],
+              "evidence": {
+                "source_url": "https://www.sb24.com/sme/loans/working-capital/equipment-loan",
+                "source_sha256": "8d924e9e9ed5d77d28cc7b1c2189e2cae149027645ab36e2308208d8370553c2",
+                "observed_at": "2026-11-29T08:54:13.495088+00:00"
+              }
+            },
+            {
+              "heading": "برای دریافت این محصول چه شرایطی باید داشته باشیم؟",
+              "text": "اشخاص حقوقی و حقیقی دارای 18 سال تمام؛ عدم وجود چک برگشتی یا بدهی غیر جاری در سیستم بانکی کشور؛ توجیه پذیری درخواست برای دریافت تسهیلات؛ تأیید نتیجه ارزیابی و اعتبارسنجی شما توسط بانک.",
+              "items": [
+                "اشخاص حقوقی و حقیقی دارای 18 سال تمام؛",
+                "عدم وجود چک برگشتی یا بدهی غیر جاری در سیستم بانکی کشور؛",
+                "توجیه پذیری درخواست برای دریافت تسهیلات؛",
+                "تأیید نتیجه ارزیابی و اعتبارسنجی شما توسط بانک."
+              ],
+              "content": [
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    "اشخاص حقوقی و حقیقی دارای 18 سال تمام؛",
+                    "عدم وجود چک برگشتی یا بدهی غیر جاری در سیستم بانکی کشور؛",
+                    "توجیه پذیری درخواست برای دریافت تسهیلات؛",
+                    "تأیید نتیجه ارزیابی و اعتبارسنجی شما توسط بانک."
+                  ]
+                }
+              ],
+              "evidence": {
+                "source_url": "https://www.sb24.com/sme/loans/working-capital/equipment-loan",
+                "source_sha256": "8d924e9e9ed5d77d28cc7b1c2189e2cae149027645ab36e2308208d8370553c2",
+                "observed_at": "2026-11-29T08:54:13.495088+00:00"
+              }
+            },
+            {
+              "heading": "درگاه دریافت محصول",
+              "text": "مراجعه حضوری به شعبه",
+              "items": [],
+              "content": [
+                {
+                  "type": "link",
+                  "text": "شعبه",
+                  "url": "https://www.sb24.com/contact-us/branches"
+                }
+              ],
+              "evidence": {
+                "source_url": "https://www.sb24.com/sme/loans/working-capital/equipment-loan",
+                "source_sha256": "8d924e9e9ed5d77d28cc7b1c2189e2cae149027645ab36e2308208d8370553c2",
+                "observed_at": "2026-11-29T08:54:13.495088+00:00"
+              }
+            },
+            {
+              "heading": "محصولاتی که ممکن است برای شما مفید باشد",
+              "text": "تسهیلات خط اعتباری تسهیلات سرمایه در گردش",
+              "items": [
+                "تسهیلات خط اعتباری",
+                "تسهیلات سرمایه در گردش"
+              ],
+              "content": [
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    "تسهیلات خط اعتباری",
+                    "تسهیلات سرمایه در گردش"
+                  ]
+                }
+              ],
+              "evidence": {
+                "source_url": "https://www.sb24.com/sme/loans/working-capital/equipment-loan",
+                "source_sha256": "8d924e9e9ed5d77d28cc7b1c2189e2cae149027645ab36e2308208d8370553c2",
+                "observed_at": "2026-11-29T08:54:13.495088+00:00"
+              }
+            }
+          ]
+        },
+        "sources": [
+          {
+            "url": "https://www.sb24.com/sme/loans/working-capital/equipment-loan",
+            "sha256": "8d924e9e9ed5d77d28cc7b1c2189e2cae149027645ab36e2308208d8370553c2",
+            "observed_at": "2026-11-29T08:54:13.495088+00:00",
+            "transport": "HTTPS GET",
+            "source_kind": "live",
+            "response_bytes": 181373,
+            "latency_ms": 2390.0
+          }
+        ],
+        "observed_at": "2026-11-29T08:54:14.000133+00:00",
+        "freshness": "live",
+        "coverage": {
+          "service_details": true,
+          "source_link_verified": true,
+          "structured_loan_fields": true,
+          "published_sections": 5,
+          "section_schema": "published_sections_v2"
+        },
+        "warnings": [
+          "fields absent from the public page remain null",
+          "generic sections are retained for independent interpretation; no additional financial meaning was inferred"
+        ],
+        "error": null
+      }
+    }
+  ]
+}

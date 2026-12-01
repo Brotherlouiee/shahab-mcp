@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/personal-banking1",
+  "final_url": "https://www.sb24.com/personal-banking1",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 187713,
+  "sha256": "ff2b9639fe55757e68fbbdcbdca8c1d6e29077c8eb1535f7dd53309a45e054cd",
+  "observed_at": "2026-11-28T07:17:55.763710+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "6170f5368305d4f18261135f11e32eb6590112a4f114c409c0acbfcf23512b8f",
+    "published_body_sha256": "ff2b9639fe55757e68fbbdcbdca8c1d6e29077c8eb1535f7dd53309a45e054cd",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

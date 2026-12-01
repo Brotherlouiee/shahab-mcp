@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/sme/loans/working-capital/credit-line-loan",
+  "final_url": "https://www.sb24.com/sme/loans/working-capital/credit-line-loan",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 223373,
+  "sha256": "65577c4f0aafa37658e045921202577cdaebf4dff19de284190b392a39a69d35",
+  "observed_at": "2026-11-28T06:27:21.433782+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "3a6b4ad783702f44a64f345409b9cb9c96dc6237486ab30e826fc89a0cf0a857",
+    "published_body_sha256": "65577c4f0aafa37658e045921202577cdaebf4dff19de284190b392a39a69d35",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

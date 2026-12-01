@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/contact-us/branches/counties-branches",
+  "final_url": "https://www.sb24.com/contact-us/branches/counties-branches",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 327204,
+  "sha256": "95802230de20be881841be9c6d0672be2fab05ba22da0bcf4f7694e902f93b95",
+  "observed_at": "2026-11-29T08:48:40.931668+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "881583adad529befe4a67aad6f52248a6bd41090ff4fa8750b4267b4274c00e1",
+    "published_body_sha256": "95802230de20be881841be9c6d0672be2fab05ba22da0bcf4f7694e902f93b95",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

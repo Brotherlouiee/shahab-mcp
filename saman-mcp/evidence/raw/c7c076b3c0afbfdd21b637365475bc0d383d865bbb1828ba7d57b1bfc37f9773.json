@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/loans",
+  "final_url": "https://www.sb24.com/loans",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 172784,
+  "sha256": "c7c076b3c0afbfdd21b637365475bc0d383d865bbb1828ba7d57b1bfc37f9773",
+  "observed_at": "2026-11-29T07:08:38.534754+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "7cd79bb8bd0c24cb9000b89d2e7774d9ef3951f8f73d253990d15515865c7307",
+    "published_body_sha256": "c7c076b3c0afbfdd21b637365475bc0d383d865bbb1828ba7d57b1bfc37f9773",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

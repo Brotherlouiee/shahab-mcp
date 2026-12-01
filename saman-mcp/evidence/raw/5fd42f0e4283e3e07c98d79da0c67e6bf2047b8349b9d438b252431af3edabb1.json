@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/contact-us",
+  "final_url": "https://www.sb24.com/contact-us",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 173869,
+  "sha256": "5fd42f0e4283e3e07c98d79da0c67e6bf2047b8349b9d438b252431af3edabb1",
+  "observed_at": "2026-11-28T07:17:35.882571+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "14b79bdf028a068204996c4d33c203c8acb8401c0373fcb122c669f19a7aa604",
+    "published_body_sha256": "5fd42f0e4283e3e07c98d79da0c67e6bf2047b8349b9d438b252431af3edabb1",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

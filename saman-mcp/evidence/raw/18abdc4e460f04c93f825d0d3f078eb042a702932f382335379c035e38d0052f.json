@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/insurance/personal-insurance",
+  "final_url": "https://www.sb24.com/insurance/personal-insurance",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 173427,
+  "sha256": "18abdc4e460f04c93f825d0d3f078eb042a702932f382335379c035e38d0052f",
+  "observed_at": "2026-11-28T20:01:30.466507+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "b77a356437d1442bb0a93386f9e6c2c6c6a249e5207c55c2110bc664baac6419",
+    "published_body_sha256": "18abdc4e460f04c93f825d0d3f078eb042a702932f382335379c035e38d0052f",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

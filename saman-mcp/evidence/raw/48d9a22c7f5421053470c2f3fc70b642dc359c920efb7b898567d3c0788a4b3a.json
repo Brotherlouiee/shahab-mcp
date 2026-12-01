@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/top-clients/loans/personal-loans",
+  "final_url": "https://www.sb24.com/top-clients/loans/personal-loans",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 209352,
+  "sha256": "48d9a22c7f5421053470c2f3fc70b642dc359c920efb7b898567d3c0788a4b3a",
+  "observed_at": "2026-11-29T07:09:25.552164+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "7c7d210e3d3741427e269e9b89d0971ee05c43fb36ea60294bc5c75a19073ed1",
+    "published_body_sha256": "48d9a22c7f5421053470c2f3fc70b642dc359c920efb7b898567d3c0788a4b3a",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

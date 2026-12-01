@@ -1,0 +1,11 @@
+{
+  "requested_url": "https://www.sb24.com/sitemap.xml",
+  "final_url": "https://www.sb24.com/sitemap.xml",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 247,
+  "sha256": "01a90b0e1ec659e334d27047ad5a0994e2a1a942bdbd49293bbe45477c7748e5",
+  "observed_at": "2026-11-28T07:18:26.958303+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop"
+}

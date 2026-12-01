@@ -1,0 +1,11 @@
+{
+  "requested_url": "https://www.sb24.com/portal/file/?436799/final_edition-000125.pdf",
+  "final_url": "https://www.sb24.com/portal/file/?436799/final_edition-000125.pdf",
+  "status_code": 200,
+  "content_type": "application/pdf",
+  "response_bytes": 592972,
+  "sha256": "16e3d540d020841d20a1ab723c3bfcbbb9daf619eca4f7dc0f73705b41509ac6",
+  "observed_at": "2026-11-29T08:50:57.524566+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop"
+}

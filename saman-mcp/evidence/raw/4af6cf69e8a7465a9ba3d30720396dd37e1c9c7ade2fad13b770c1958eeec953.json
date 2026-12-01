@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/e-services/pay-service",
+  "final_url": "https://www.sb24.com/e-services/pay-service",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 172621,
+  "sha256": "4af6cf69e8a7465a9ba3d30720396dd37e1c9c7ade2fad13b770c1958eeec953",
+  "observed_at": "2026-11-29T07:06:51.795530+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "bd576abb9866e93c5a91cc637ca2889ec0c769a62cdd033b941a681b9ef0b724",
+    "published_body_sha256": "4af6cf69e8a7465a9ba3d30720396dd37e1c9c7ade2fad13b770c1958eeec953",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

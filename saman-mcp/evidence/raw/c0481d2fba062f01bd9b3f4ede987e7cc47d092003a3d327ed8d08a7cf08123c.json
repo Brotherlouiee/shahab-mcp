@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/",
+  "final_url": "https://www.sb24.com/",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 211931,
+  "sha256": "c0481d2fba062f01bd9b3f4ede987e7cc47d092003a3d327ed8d08a7cf08123c",
+  "observed_at": "2026-11-28T06:47:13.796782+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "059c0748d36df26639435570bca629a97ddc299fcf63072d222474b905dbb26a",
+    "published_body_sha256": "c0481d2fba062f01bd9b3f4ede987e7cc47d092003a3d327ed8d08a7cf08123c",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

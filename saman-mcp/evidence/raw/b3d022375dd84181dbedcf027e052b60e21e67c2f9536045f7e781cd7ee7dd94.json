@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/top-clients/loans/personal-loans/credit-card",
+  "final_url": "https://www.sb24.com/top-clients/loans/personal-loans/credit-card",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 218367,
+  "sha256": "b3d022375dd84181dbedcf027e052b60e21e67c2f9536045f7e781cd7ee7dd94",
+  "observed_at": "2026-11-28T06:27:06.196662+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "e90a5b3843913142b5632a164cb4cf6138e5157013a836c87fb11d9bb8092607",
+    "published_body_sha256": "b3d022375dd84181dbedcf027e052b60e21e67c2f9536045f7e781cd7ee7dd94",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

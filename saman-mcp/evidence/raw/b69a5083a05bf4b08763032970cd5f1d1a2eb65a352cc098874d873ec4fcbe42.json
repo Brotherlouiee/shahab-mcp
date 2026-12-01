@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/contact-us/branches",
+  "final_url": "https://www.sb24.com/contact-us/branches",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 179597,
+  "sha256": "b69a5083a05bf4b08763032970cd5f1d1a2eb65a352cc098874d873ec4fcbe42",
+  "observed_at": "2026-11-28T07:17:41.165581+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "d2955fcf81b7616fdf3a21ae5b4fa3ee60a7cb1f0f3f99ee57e2ffe96238d0cb",
+    "published_body_sha256": "b69a5083a05bf4b08763032970cd5f1d1a2eb65a352cc098874d873ec4fcbe42",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

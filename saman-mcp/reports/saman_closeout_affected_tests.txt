@@ -1,0 +1,42 @@
+﻿===== test_service_catalog_stdio.py =====
+python.exe : test_real_stdio_catalog_uses_observed_family_indexes_and_reads_details (test_service_catalog_stdio.Service
+CatalogMCPTests.test_real_stdio_catalog_uses_observed_family_indexes_and_reads_details) ... ok
+At line:2 char:506
++ ... tent.py')){ & "$p\.venv\Scripts\python.exe" -m unittest discover -s t ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_real_stdio...details) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+----------------------------------------------------------------------
+Ran 1 test in 7.344s
+
+OK
+===== test_replay_isolation.py =====
+python.exe : test_each_tool_works_in_a_fresh_mcp_process 
+(test_replay_isolation.LiveIsolationAcceptance.test_each_tool_works_in_a_fresh_mcp_process) ... ok
+At line:2 char:506
++ ... tent.py')){ & "$p\.venv\Scripts\python.exe" -m unittest discover -s t ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_each_tool_...process) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+----------------------------------------------------------------------
+Ran 1 test in 75.775s
+
+OK
+===== test_w04_public_content.py =====
+python.exe : test_news_documents_rss_contact_branches_and_faq 
+(test_w04_public_content.W04PublicContentTests.test_news_documents_rss_contact_branches_and_faq) ... ok
+At line:2 char:506
++ ... tent.py')){ & "$p\.venv\Scripts\python.exe" -m unittest discover -s t ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_news_docum...and_faq) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+----------------------------------------------------------------------
+Ran 1 test in 12.238s
+
+OK

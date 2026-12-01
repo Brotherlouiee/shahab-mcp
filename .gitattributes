@@ -1,3 +1,4 @@
 # Core files are byte-verified by PROJECT_FILE_MANIFEST.csv.
 "mcp core/**" -text
 *.whl binary
+saman-mcp/** -text

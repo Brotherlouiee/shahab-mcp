@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/circular-letters",
+  "final_url": "https://www.sb24.com/circular-letters",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 177422,
+  "sha256": "19ada4c4e3d3aba269d1df093e2a559a0cba3a0a88b696e02ae970ee0cae5905",
+  "observed_at": "2026-11-29T08:54:03.615895+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "e299e7b9504b008c3ff93fa850ec9d5d73b65f58ec0a954d7a173b545e2de582",
+    "published_body_sha256": "19ada4c4e3d3aba269d1df093e2a559a0cba3a0a88b696e02ae970ee0cae5905",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

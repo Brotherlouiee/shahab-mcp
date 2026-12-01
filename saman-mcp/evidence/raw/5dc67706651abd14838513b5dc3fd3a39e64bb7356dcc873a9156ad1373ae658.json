@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/guide",
+  "final_url": "https://www.sb24.com/guide",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 202592,
+  "sha256": "5dc67706651abd14838513b5dc3fd3a39e64bb7356dcc873a9156ad1373ae658",
+  "observed_at": "2026-11-28T07:18:53.956323+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "fc8a98ff3e497daa2ede63013ea0d802dbb408186b4ac1302325565bfe034c05",
+    "published_body_sha256": "5dc67706651abd14838513b5dc3fd3a39e64bb7356dcc873a9156ad1373ae658",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

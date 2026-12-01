@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/e-services/e-banking/blubank",
+  "final_url": "https://www.sb24.com/e-services/e-banking/blubank",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 192094,
+  "sha256": "ec910d14894ac6450e4f5d1fdd4075bc08de7344679b62a9ef000b5c96f50250",
+  "observed_at": "2026-11-28T18:25:58.498736+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "27df1f66b558093d593c8db9a4ade3f4118f7deec8d625b7a75e7a5c751ba7f8",
+    "published_body_sha256": "ec910d14894ac6450e4f5d1fdd4075bc08de7344679b62a9ef000b5c96f50250",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

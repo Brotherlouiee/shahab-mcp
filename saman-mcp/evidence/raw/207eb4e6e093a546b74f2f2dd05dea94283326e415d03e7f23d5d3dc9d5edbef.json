@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/sme/e-services/e-banking/tariff",
+  "final_url": "https://www.sb24.com/sme/e-services/e-banking/tariff",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 225646,
+  "sha256": "207eb4e6e093a546b74f2f2dd05dea94283326e415d03e7f23d5d3dc9d5edbef",
+  "observed_at": "2026-11-28T13:50:56.466411+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "18664192d42d6d8b0a4382a1db07fc7d719de6c2e0c841d273489ad5f95e8dbd",
+    "published_body_sha256": "207eb4e6e093a546b74f2f2dd05dea94283326e415d03e7f23d5d3dc9d5edbef",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "test_name": "live MCP/STDIO branch table positive filter and valid no-match negative",
+  "online": true,
+  "tls_verification": "default verify=True",
+  "duration_seconds": 14.406,
+  "positive": {
+    "status": "ok",
+    "codes": [
+      "9101",
+      "9103",
+      "9104"
+    ]
+  },
+  "negative": {
+    "status": "not_found",
+    "matched": 0,
+    "sources_present": true
+  },
+  "trace": [
+    {
+      "city": "شیراز",
+      "result": {
+        "status": "ok",
+        "data": {
+          "branches": [
+            {
+              "branch_id": "a27cb5d33e7ebeb51db0",
+              "branch_code": "9101",
+              "name": "شیراز",
+              "province": null,
+              "city": "شیراز",
+              "address": "شیراز، خیابان زند، بین خیابان فلسطین و هفت تیر، شماره 396",
+              "phone": "071-32319521~7",
+              "fax": "071-32319513",
+              "postal_code": "7134765154",
+              "operating_hours": "شنبه تا چهارشنبه :7:30-15:30 پنج شنبه :7:30-12:30",
+              "available_services": [],
+              "latitude": null,
+              "longitude": null,
+              "source_url": "https://www.sb24.com/contact-us/branches/counties-branches",
+              "observed_at": "2026-11-29T09:22:00.461139+00:00"
+            },
+            {
+              "branch_id": "1eb16a3511319c5f0820",
+              "branch_code": "9103",
+              "name": "قصرالدشت",
+              "province": null,
+              "city": "شیراز",
+              "address": "شیراز، خیابان قصردشت، سه راه خلد برین، پلاک 75",
+              "phone": "071-36279226 071-36279180",
+              "fax": "071-36279216",
+              "postal_code": "7193669574",
+              "operating_hours": "شنبه تا چهارشنبه :7:30-15:30 پنج شنبه :7:30-12:30",
+              "available_services": [],
+              "latitude": null,
+              "longitude": null,
+              "source_url": "https://www.sb24.com/contact-us/branches/counties-branches",
+              "observed_at": "2026-11-29T09:22:00.461139+00:00"
+            },
+            {
+              "branch_id": "37fffef687425aa07085",
+              "branch_code": "9104",
+              "name": "معالی آباد شیراز",
+              "province": null,
+              "city": "شیراز",
+              "address": "شیراز، معالی آباد، بلوار شریعتی، نبش کوچه 27",
+              "phone": "071-36341397",
+              "fax": "071-36341406",
+              "postal_code": "7187711645",
+              "operating_hours": "شنبه تا چهارشنبه :7:30-15:30 پنج شنبه :7:30-12:30",
+              "available_services": [],
+              "latitude": null,
+              "longitude": null,
+              "source_url": "https://www.sb24.com/contact-us/branches/counties-branches",
+              "observed_at": "2026-11-29T09:22:00.461139+00:00"
+            }
+          ],
+          "next_page_token": null
+        },
+        "sources": [
+          {
+            "url": "https://www.sb24.com/contact-us/branches/tehran-branches",
+            "sha256": "d3092103579db31acdc65f87908ea06a3bf51ac7b8b1a055f187b8733cf60987",
+            "observed_at": "2026-11-29T09:21:55.443663+00:00",
+            "transport": "HTTPS GET",
+            "source_kind": "live",
+            "response_bytes": 283715,
+            "latency_ms": 3843.0
+          },
+          {
+            "url": "https://www.sb24.com/contact-us/branches/counties-branches",
+            "sha256": "27937e72a014c184d73cfac2c3a7e09ec769a79be10f2652f002c60106927ec9",
+            "observed_at": "2026-11-29T09:22:00.461139+00:00",
+            "transport": "HTTPS GET",
+            "source_kind": "live",
+            "response_bytes": 327395,
+            "latency_ms": 4187.0
+          }
+        ],
+        "observed_at": "2026-11-29T09:22:01.075794+00:00",
+        "freshness": "live",
+        "coverage": {
+          "matched": 3,
+          "source_pages": 2,
+          "source_rows_parsed": 3
+        },
+        "warnings": [],
+        "error": null
+      }
+    },
+    {
+      "city": "این-شهر-وجود-ندارد",
+      "result": {
+        "status": "not_found",
+        "data": {
+          "branches": [],
+          "next_page_token": null
+        },
+        "sources": [
+          {
+            "url": "https://www.sb24.com/contact-us/branches/tehran-branches",
+            "sha256": "d3092103579db31acdc65f87908ea06a3bf51ac7b8b1a055f187b8733cf60987",
+            "observed_at": "2026-11-29T09:21:55.443663+00:00",
+            "transport": "process-cache",
+            "source_kind": "cached",
+            "response_bytes": 283715,
+            "latency_ms": 0.0
+          },
+          {
+            "url": "https://www.sb24.com/contact-us/branches/counties-branches",
+            "sha256": "27937e72a014c184d73cfac2c3a7e09ec769a79be10f2652f002c60106927ec9",
+            "observed_at": "2026-11-29T09:22:00.461139+00:00",
+            "transport": "process-cache",
+            "source_kind": "cached",
+            "response_bytes": 327395,
+            "latency_ms": 0.0
+          }
+        ],
+        "observed_at": "2026-11-29T09:22:02.595755+00:00",
+        "freshness": "cached",
+        "coverage": {
+          "matched": 0,
+          "source_pages": 2,
+          "source_rows_parsed": 0
+        },
+        "warnings": [],
+        "error": null
+      }
+    }
+  ]
+}

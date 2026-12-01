@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/deposit",
+  "final_url": "https://www.sb24.com/deposit",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 174238,
+  "sha256": "79358837ab07a5a28b1a4083dd7319c27771fd571d34dd7ab938d4aa64584384",
+  "observed_at": "2026-11-28T11:31:59.613042+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "acade33e175d265afb5782ad3ced31920a718982e8abaa1111f4ad5e1be8aadb",
+    "published_body_sha256": "79358837ab07a5a28b1a4083dd7319c27771fd571d34dd7ab938d4aa64584384",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

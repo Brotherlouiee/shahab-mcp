@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/deposit/short-term/investment-account",
+  "final_url": "https://www.sb24.com/deposit/short-term/investment-account",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 183014,
+  "sha256": "9fb89706d06c49a81ed7ab932ad269b8b0cf0f9eca51eb1fca924c0428df8655",
+  "observed_at": "2026-11-29T08:51:04.592743+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "079acb51524e7a858ee2e73f94c4c34f6f614116d18f840413bca0b57a5f3acb",
+    "published_body_sha256": "9fb89706d06c49a81ed7ab932ad269b8b0cf0f9eca51eb1fca924c0428df8655",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

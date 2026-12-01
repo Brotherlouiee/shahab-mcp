@@ -1,0 +1,11 @@
+{
+  "requested_url": "https://www.sb24.com/File/ShowFile.aspx?ID=f354eca5-ca9e-4766-bb6c-d5d35b6b9b3b",
+  "final_url": "https://www.sb24.com/File/ShowFile.aspx?ID=f354eca5-ca9e-4766-bb6c-d5d35b6b9b3b",
+  "status_code": 200,
+  "content_type": "application/pdf",
+  "response_bytes": 2930880,
+  "sha256": "295b892d8370fba9d5d6d73b8ebf5ffc40412a476283d7a1b38c276d448ecd2e",
+  "observed_at": "2026-11-28T14:02:32.529698+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop"
+}

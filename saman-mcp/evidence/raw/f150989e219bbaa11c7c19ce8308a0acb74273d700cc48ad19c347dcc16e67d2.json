@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/contact-us/address-phone/central-offices",
+  "final_url": "https://www.sb24.com/contact-us/address-phone/central-offices",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 208138,
+  "sha256": "f150989e219bbaa11c7c19ce8308a0acb74273d700cc48ad19c347dcc16e67d2",
+  "observed_at": "2026-11-28T07:18:44.407917+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "b019bf655959c7f99c3096ec0a8ef5d2d54b66fe02a457530f6b2d77b0d1f22b",
+    "published_body_sha256": "f150989e219bbaa11c7c19ce8308a0acb74273d700cc48ad19c347dcc16e67d2",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

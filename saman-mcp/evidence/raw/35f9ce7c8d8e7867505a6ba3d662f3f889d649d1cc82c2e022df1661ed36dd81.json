@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/faq",
+  "final_url": "https://www.sb24.com/faq",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 284436,
+  "sha256": "35f9ce7c8d8e7867505a6ba3d662f3f889d649d1cc82c2e022df1661ed36dd81",
+  "observed_at": "2026-11-28T07:18:30.809068+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "30ed035cd70804f7f679792ba90a02cc409336c9eaf8e23abee5cc8e82342c9d",
+    "published_body_sha256": "35f9ce7c8d8e7867505a6ba3d662f3f889d649d1cc82c2e022df1661ed36dd81",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

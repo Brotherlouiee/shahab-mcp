@@ -1,0 +1,46 @@
+{
+  "bank_id": "saman",
+  "bank_name": "بانک سامان",
+  "tool_prefix": "sb",
+  "official_domains": ["www.sb24.com", "www.sb24.ir"],
+  "base_url": "https://www.sb24.com",
+  "source_routes": {
+    "home": "https://www.sb24.com/",
+    "loans": "https://www.sb24.com/loans",
+    "service_families": {
+      "loans": ["https://www.sb24.com/loans", "https://www.sb24.com/sme/loans/working-capital", "https://www.sb24.com/top-clients/loans/personal-loans"],
+      "deposits": ["https://www.sb24.com/deposit", "https://www.sb24.com/deposit/short-term", "https://www.sb24.com/deposit/long-term"],
+      "deposit_services": ["https://www.sb24.com/deposit/deposit-services"],
+      "guarantees": ["https://www.sb24.com/guarantee"],
+      "savings_investments": ["https://www.sb24.com/saving"],
+      "insurance": ["https://www.sb24.com/insurance"],
+      "digital_services": ["https://www.sb24.com/e-services"],
+      "payments": ["https://www.sb24.com/e-services/pay-service"]
+    },
+    "digital_systems": ["https://www.sb24.com/mobillet", "https://www.sb24.com/e-services", "https://www.sb24.com/e-services/e-banking", "https://www.sb24.com/e-services/e-banking/netbank", "https://www.sb24.com/e-services/e-banking/mobillet/open-account", "https://www.sb24.com/e-services/e-banking/blubank"],
+    "contact": ["https://www.sb24.com/contact-us", "https://www.sb24.com/contact-us/address-phone/central-offices"],
+    "branches": [
+      {"url": "https://www.sb24.com/contact-us/branches/tehran-branches", "province": "تهران"},
+      {"url": "https://www.sb24.com/contact-us/branches/counties-branches", "province": null}
+    ],
+    "documents": ["https://www.sb24.com/circular-letters"],
+    "news": ["https://www.sb24.com/"],
+    "rss": ["https://www.sb24.com/"],
+    "faq": "https://www.sb24.com/faq"
+  },
+  "parser_profile": {
+    "service_index": "saman_box_list_v1",
+    "loan_detail": "saman_more_desc_v1",
+    "digital_systems": "saman_public_links_v1",
+    "branches": "saman_datagrid_v1",
+    "faq": "saman_faq_v1",
+    "pdf_low_text_chars_per_page": 20
+  },
+  "runtime": {
+    "server_name": "saman-public-read-mcp",
+    "state_namespace": "SamanPublicMCP",
+    "fixture_html": "saman-equipment.html",
+    "fixture_metadata": "saman-equipment.json",
+    "capture_directory": "evidence/raw", "id_scheme": "legacy_url_v1"
+  }
+}

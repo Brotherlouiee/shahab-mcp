@@ -1,0 +1,18 @@
+{
+  "requested_url": "https://www.sb24.com/portal/file/?435089/new-kart.mp4",
+  "final_url": "https://www.sb24.com/portal/file/?435089/new-kart.mp4",
+  "method": "HEAD",
+  "status_code": 404,
+  "content_type": null,
+  "content_length": "0",
+  "response_bytes": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "observed_at": "2026-11-28T13:39:47.780007+00:00",
+  "tls_verification": "default verify=True; certificate verified",
+  "redirect_policy": "follow_redirects=False; none followed",
+  "source_kind": "live",
+  "discovered_from": {
+    "url": "https://www.sb24.com/",
+    "sha256": "a7d12a5e7338f76a77ae023327d23e1ba89b967e887c87bdfb6e68ea3ff66d2d"
+  }
+}

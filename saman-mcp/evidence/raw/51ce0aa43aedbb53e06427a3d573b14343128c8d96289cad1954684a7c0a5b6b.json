@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/deposit/short-term",
+  "final_url": "https://www.sb24.com/deposit/short-term",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 175084,
+  "sha256": "51ce0aa43aedbb53e06427a3d573b14343128c8d96289cad1954684a7c0a5b6b",
+  "observed_at": "2026-11-29T08:48:52.223511+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "3a6f2828d3140c6d203c9803896e211de7302a7cf8e36aa37e4da30ccdd3edb1",
+    "published_body_sha256": "51ce0aa43aedbb53e06427a3d573b14343128c8d96289cad1954684a7c0a5b6b",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

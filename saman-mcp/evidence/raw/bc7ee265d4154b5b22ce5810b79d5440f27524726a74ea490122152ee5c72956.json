@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/sme/loans/working-capital/equipment-loan",
+  "final_url": "https://www.sb24.com/sme/loans/working-capital/equipment-loan",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 181183,
+  "sha256": "bc7ee265d4154b5b22ce5810b79d5440f27524726a74ea490122152ee5c72956",
+  "observed_at": "2026-11-28T18:29:17.998102+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "073c7e458b6f287201c72b6b6e0c2e85770350a8d34b27fd60de74d2282a2199",
+    "published_body_sha256": "bc7ee265d4154b5b22ce5810b79d5440f27524726a74ea490122152ee5c72956",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

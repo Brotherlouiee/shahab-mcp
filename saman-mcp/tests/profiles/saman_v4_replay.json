@@ -1,0 +1,95 @@
+{
+  "bank_name": "Saman",
+  "official_domains": [
+    "www.sb24.com",
+    "www.sb24.ir"
+  ],
+  "tool_prefix": "sb",
+  "project_root": "${PROJECT_ROOT}",
+  "cwd": "${PROJECT_ROOT}",
+  "mcp_command": "${PYTHON}",
+  "mcp_args": [
+    "-m",
+    "saman_mcp.server"
+  ],
+  "state_dir": "${PROJECT_ROOT}/test-state-v4-acceptance-runner",
+  "replay_dir": "${PROJECT_ROOT}/evidence/raw",
+  "expected_tool_count": 15,
+  "read_timeout_seconds": 60,
+  "families": [
+    "loans",
+    "deposits",
+    "deposit_services",
+    "guarantees",
+    "savings_investments",
+    "insurance",
+    "digital_services",
+    "payments"
+  ],
+  "family_content_assertions": [
+    {
+      "family": "deposits",
+      "service_selector": {"source_url": "https://www.sb24.com/deposit/short-term"},
+      "list_assertions": [
+        {"id": "short_term_index_present", "path": "data.services", "op": "contains_object", "expected": {"source_url": "https://www.sb24.com/deposit/short-term", "service_id": {"op": "non_empty"}}},
+        {"id": "long_term_index_present", "path": "data.services", "op": "contains_object", "expected": {"source_url": "https://www.sb24.com/deposit/long-term", "service_id": {"op": "non_empty"}}}
+      ],
+      "detail_assertions": [
+        {"id": "selected_service_id_round_trip", "path": "data.service_id", "op": "equals_output", "expected_from": "selected_service_deposits.service_id"},
+        {"id": "official_detail_source", "path": "data.source_url", "op": "equals", "expected": "https://www.sb24.com/deposit/short-term"},
+        {"id": "detail_contains_index_cards", "path": "data.index_cards", "op": "non_empty"}
+      ]
+    }
+  ],
+  "content_scenarios": [
+    {
+      "id": "shiraz_branch_content_and_city_filter",
+      "tool_suffix": "branches",
+      "arguments": {"city": "شیراز", "limit": 200},
+      "output_key": "branch_result",
+      "assertions": [
+        {"id": "all_rows_match_requested_city", "path": "data.branches", "op": "all_match", "expected": {"city": "شیراز"}},
+        {"id": "branch_9101_present", "path": "data.branches", "op": "contains_object", "expected": {"branch_code": "9101", "city": "شیراز"}},
+        {"id": "branch_9103_present", "path": "data.branches", "op": "contains_object", "expected": {"branch_code": "9103", "city": "شیراز"}},
+        {"id": "branch_9104_present", "path": "data.branches", "op": "contains_object", "expected": {"branch_code": "9104", "city": "شیراز"}}
+      ]
+    },
+    {
+      "id": "official_document_discovery_and_read_by_returned_id",
+      "tool_suffix": "documents",
+      "arguments": {"limit": 100},
+      "output_key": "document_result",
+      "assertions": [
+        {"id": "official_card_document_discovered", "path": "data.documents", "op": "contains_object", "expected": {"title": {"op": "contains", "value": "صدور کارت پرداخت ریالی"}, "document_id": {"op": "non_empty"}}}
+      ],
+      "followup": {
+        "tool_suffix": "read_document",
+        "argument_name": "document_id",
+        "argument_from": "document_result.data.documents[0].document_id",
+        "output_key": "read_document_result",
+        "arguments": {"page_range": "1-2", "max_chars": 1200},
+        "assertions": [
+          {"id": "read_uses_discovered_id", "path": "data.document_id", "op": "equals_output", "expected_from": "document_result.data.documents[0].document_id"},
+          {"id": "document_content_returned", "path": "data.content", "op": "non_empty"},
+          {"id": "document_title_returned", "path": "data.title", "op": "starts_with", "expected": "دستورالعمل نحوه صدور کارت"}
+        ]
+      }
+    },
+    {
+      "id": "independent_mobillet_search",
+      "tool_suffix": "digital_systems",
+      "arguments": {"query": "موبایلت"},
+      "output_key": "mobillet_result",
+      "assertions": [{"id": "mobillet_official_name_returned", "path": "data.systems", "op": "contains_object", "expected": {"official_name": {"op": "contains", "value": "موبایلت"}}}]
+    },
+    {
+      "id": "independent_netbank_search",
+      "tool_suffix": "digital_systems",
+      "arguments": {"query": "نت‌بانک"},
+      "output_key": "netbank_result",
+      "assertions": [{"id": "netbank_official_name_returned", "path": "data.systems", "op": "contains_object", "expected": {"official_name": {"op": "contains", "value": "نت‌بانک"}}}]
+    }
+  ],
+  "state_env_var": "SAMAN_MCP_STATE_DIR",
+  "replay_env_var": "SAMAN_MCP_REPLAY_DIR"
+}

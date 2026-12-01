@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/saving/certificate",
+  "final_url": "https://www.sb24.com/saving/certificate",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 172120,
+  "sha256": "533342b1d53ef202451e09ade9beaa7af03e5cc16d709b91813e64f7f0893f29",
+  "observed_at": "2026-11-28T20:01:25.353140+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "f1331a7f9dd0e86448f29be4142e18247fd7745a059d0667718ef099cd9b966b",
+    "published_body_sha256": "533342b1d53ef202451e09ade9beaa7af03e5cc16d709b91813e64f7f0893f29",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

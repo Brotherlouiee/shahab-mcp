@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/e-services/e-banking",
+  "final_url": "https://www.sb24.com/e-services/e-banking",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 178475,
+  "sha256": "f7c677f877374bff1fd23fb0fc0d3b176ad1097bdb8080c429a3b8133556b3fe",
+  "observed_at": "2026-11-29T07:09:32.940172+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "343c930fd3357e05dcb47340958f27ccc859df53169bc77986d83a160e0316f5",
+    "published_body_sha256": "f7c677f877374bff1fd23fb0fc0d3b176ad1097bdb8080c429a3b8133556b3fe",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/about/transparency-report",
+  "final_url": "https://www.sb24.com/about/transparency-report",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 182613,
+  "sha256": "0202ac1b7c282aad2d91fb4fbe768f4804e9e390afe81e57ddc4a6acd06065da",
+  "observed_at": "2026-11-28T13:51:05.704709+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "3e5fe43faf98d797c20db8b428a7933485cc7883ecd5b934c9601846ade3c839",
+    "published_body_sha256": "0202ac1b7c282aad2d91fb4fbe768f4804e9e390afe81e57ddc4a6acd06065da",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

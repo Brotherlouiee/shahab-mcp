@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/sme/loans/working-capital/credit-discounting-loan",
+  "final_url": "https://www.sb24.com/sme/loans/working-capital/credit-discounting-loan",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 219878,
+  "sha256": "1fe296be7716dd6d794ee834648ba3ddea16061e356ea4f65ee4cfabc701107d",
+  "observed_at": "2026-11-28T06:27:27.675640+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "ca547b0103a2e72a3f4ef5cd2e563759bce7457a50302d14521e3f7b3ed31c2d",
+    "published_body_sha256": "1fe296be7716dd6d794ee834648ba3ddea16061e356ea4f65ee4cfabc701107d",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

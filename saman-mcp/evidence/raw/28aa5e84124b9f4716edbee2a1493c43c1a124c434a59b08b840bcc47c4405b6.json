@@ -1,0 +1,25 @@
+{
+  "requested_url": "https://www.sb24.com/corporate/contact",
+  "final_url": "https://www.sb24.com/corporate/contact",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 181858,
+  "sha256": "28aa5e84124b9f4716edbee2a1493c43c1a124c434a59b08b840bcc47c4405b6",
+  "observed_at": "2026-11-28T07:17:38.432648+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value",
+      "individual_work_email_on_public_contact_page",
+      "named_individual_email"
+    ],
+    "original_body_sha256": "41fc624b1afbe5f4d93e1777460cbb5b1abde847b955bc70e1a15e8bc6a12fce",
+    "published_body_sha256": "28aa5e84124b9f4716edbee2a1493c43c1a124c434a59b08b840bcc47c4405b6",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained.",
+    "additional_redactions": {
+      "previous_published_body_sha256": "8702893aeaffe8dd2f3f1d41938dd4269dcb5bd91dd2b74891f5b7f314a46158",
+      "individual_email_occurrences": 9
+    }
+  }
+}

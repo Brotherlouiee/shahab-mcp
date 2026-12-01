@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/top-clients/loans/personal-loans/essential-needs-loan",
+  "final_url": "https://www.sb24.com/top-clients/loans/personal-loans/essential-needs-loan",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 220194,
+  "sha256": "249fdc9f5e714c2d7aee08824ba7801b5d9fa888cfea9caece2266dab5f6bcd9",
+  "observed_at": "2026-11-28T06:27:03.297142+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "252de4d9180efb7660890e2ee00f8f6956b07b34607b93940f7becbc77a66125",
+    "published_body_sha256": "249fdc9f5e714c2d7aee08824ba7801b5d9fa888cfea9caece2266dab5f6bcd9",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

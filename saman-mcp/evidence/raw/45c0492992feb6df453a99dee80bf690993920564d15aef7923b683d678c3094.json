@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/about/annual-reports",
+  "final_url": "https://www.sb24.com/about/annual-reports",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 193595,
+  "sha256": "45c0492992feb6df453a99dee80bf690993920564d15aef7923b683d678c3094",
+  "observed_at": "2026-11-28T13:51:01.257603+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "a94f6fd28fafc068fe12fdd9361767ae2bdb19cea222ef001fda4fbdc5fbde65",
+    "published_body_sha256": "45c0492992feb6df453a99dee80bf690993920564d15aef7923b683d678c3094",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

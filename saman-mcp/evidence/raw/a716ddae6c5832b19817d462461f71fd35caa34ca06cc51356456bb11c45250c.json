@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/portal/home/?news/251692/275856/436022/d8a7d981d8aad8aed8a7d8b1d8a2d981d8b1db8cd986db8c-d8acd987d8a7d986db8c-d8a8d8a7d986daa9-d8b3d8a7d985d8a7d986-d8a8d8a7-daa9d8b3d8a8-dbb5-d985d8afd8a7d984-d8a7d8b2-d8acd988d8a7db8cd8b2-d8acd987d8a7d986db8c-stevie-2025",
+  "final_url": "https://www.sb24.com/portal/home/?news/251692/275856/436022/d8a7d981d8aad8aed8a7d8b1d8a2d981d8b1db8cd986db8c-d8acd987d8a7d986db8c-d8a8d8a7d986daa9-d8b3d8a7d985d8a7d986-d8a8d8a7-daa9d8b3d8a8-dbb5-d985d8afd8a7d984-d8a7d8b2-d8acd988d8a7db8cd8b2-d8acd987d8a7d986db8c-stevie-2025",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 184156,
+  "sha256": "a716ddae6c5832b19817d462461f71fd35caa34ca06cc51356456bb11c45250c",
+  "observed_at": "2026-11-28T18:26:22.429347+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "ab0d4f4606ab5eb402246dbcf02a7d0ee86be0bec8ab01bcaf4ce5e4a5e0698d",
+    "published_body_sha256": "a716ddae6c5832b19817d462461f71fd35caa34ca06cc51356456bb11c45250c",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/guarantee",
+  "final_url": "https://www.sb24.com/guarantee",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 177583,
+  "sha256": "f7d9ff768042bfd03218374c622248029976158c9196f22300f6ac31e79b5993",
+  "observed_at": "2026-11-28T20:01:16.579063+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "dfd4c586640a8d2977c18813c59d247acd00cbb177b42dbed622e8bfed4cfe4c",
+    "published_body_sha256": "f7d9ff768042bfd03218374c622248029976158c9196f22300f6ac31e79b5993",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

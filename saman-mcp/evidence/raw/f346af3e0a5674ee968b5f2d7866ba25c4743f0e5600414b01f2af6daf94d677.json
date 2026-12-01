@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/loans/credit-loans/credit-card-university-members",
+  "final_url": "https://www.sb24.com/loans/credit-loans/credit-card-university-members",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 181591,
+  "sha256": "f346af3e0a5674ee968b5f2d7866ba25c4743f0e5600414b01f2af6daf94d677",
+  "observed_at": "2026-11-28T07:18:55.755758+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "e6d17a24fd0cf8db2b25d84df0d455198509d75f3b7e246fb304c921639e9daa",
+    "published_body_sha256": "f346af3e0a5674ee968b5f2d7866ba25c4743f0e5600414b01f2af6daf94d677",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}

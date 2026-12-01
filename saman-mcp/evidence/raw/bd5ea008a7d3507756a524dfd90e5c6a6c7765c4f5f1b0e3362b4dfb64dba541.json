@@ -1,0 +1,19 @@
+{
+  "requested_url": "https://www.sb24.com/e-services/e-banking/netbank",
+  "final_url": "https://www.sb24.com/e-services/e-banking/netbank",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 193329,
+  "sha256": "bd5ea008a7d3507756a524dfd90e5c6a6c7765c4f5f1b0e3362b4dfb64dba541",
+  "observed_at": "2026-11-28T17:48:40.477112+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop",
+  "publication_redactions": {
+    "items": [
+      "anonymous_page_antiforgery_value"
+    ],
+    "original_body_sha256": "24ecea69d7873dee52afa5e8e32d12dad07d7f671fe181681c5bfd43b16c0467",
+    "published_body_sha256": "bd5ea008a7d3507756a524dfd90e5c6a6c7765c4f5f1b0e3362b4dfb64dba541",
+    "note": "Only volatile hidden anti-forgery values and named individual work email fields were removed; public page text used by tests was retained."
+  }
+}
