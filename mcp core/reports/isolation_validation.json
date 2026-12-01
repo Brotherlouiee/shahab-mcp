@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "source_code_roots_scanned": [
+    "src",
+    "template"
+  ],
+  "forbidden_reference_matches": [],
+  "source_projects_modified": false,
+  "bank_state_in_core_source": false
+}

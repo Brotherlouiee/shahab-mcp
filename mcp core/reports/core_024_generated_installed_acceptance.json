@@ -1,0 +1,762 @@
+{
+  "started_at": "2026-12-01T11:53:13.424249+00:00",
+  "core_version": "0.2.4",
+  "status": "PARTIAL",
+  "offline": {
+    "status": "PASS",
+    "initial": {
+      "command": "/tmp/bank024-test/bin/python",
+      "args": [
+        "-I",
+        "-m",
+        "bank_project",
+        "--profile",
+        "/tmp/bank-installed-acceptance-8ylhlzcx/bank/config/bank_profile.json"
+      ],
+      "cwd": "/tmp/bank-installed-acceptance-8ylhlzcx/unrelated",
+      "tool_count": 15,
+      "tools": [
+        "syntheti_branches",
+        "syntheti_categories",
+        "syntheti_contact",
+        "syntheti_digital_systems",
+        "syntheti_documents",
+        "syntheti_faq",
+        "syntheti_list_pages",
+        "syntheti_news",
+        "syntheti_read_document",
+        "syntheti_read_page",
+        "syntheti_rss",
+        "syntheti_search",
+        "syntheti_service_details",
+        "syntheti_services",
+        "syntheti_sitemap"
+      ],
+      "calls": [
+        {
+          "tool": "syntheti_services",
+          "arguments": {},
+          "is_error": false,
+          "response": {
+            "status": "not_supported",
+            "data": {},
+            "sources": [],
+            "observed_at": "2026-12-01T11:53:19.442962+00:00",
+            "freshness": "offline",
+            "coverage": {
+              "route": "services",
+              "configured": false
+            },
+            "warnings": [
+              "public_route_not_configured"
+            ],
+            "error": null
+          }
+        }
+      ]
+    },
+    "default_profile": {
+      "command": "/tmp/bank024-test/bin/python",
+      "args": [
+        "-I",
+        "-m",
+        "bank_project"
+      ],
+      "cwd": "/tmp/bank-installed-acceptance-8ylhlzcx/bank",
+      "tool_count": 15,
+      "tools": [
+        "syntheti_branches",
+        "syntheti_categories",
+        "syntheti_contact",
+        "syntheti_digital_systems",
+        "syntheti_documents",
+        "syntheti_faq",
+        "syntheti_list_pages",
+        "syntheti_news",
+        "syntheti_read_document",
+        "syntheti_read_page",
+        "syntheti_rss",
+        "syntheti_search",
+        "syntheti_service_details",
+        "syntheti_services",
+        "syntheti_sitemap"
+      ],
+      "calls": [
+        {
+          "tool": "syntheti_services",
+          "arguments": {},
+          "is_error": false,
+          "response": {
+            "status": "not_supported",
+            "data": {},
+            "sources": [],
+            "observed_at": "2026-12-01T11:53:22.030144+00:00",
+            "freshness": "offline",
+            "coverage": {
+              "route": "services",
+              "configured": false
+            },
+            "warnings": [
+              "public_route_not_configured"
+            ],
+            "error": null
+          }
+        }
+      ]
+    },
+    "chain": {
+      "command": "/tmp/bank024-test/bin/python",
+      "args": [
+        "-I",
+        "-m",
+        "bank_project",
+        "--profile",
+        "/tmp/bank-installed-acceptance-8ylhlzcx/bank/config/bank_profile.json"
+      ],
+      "cwd": "/tmp/bank-installed-acceptance-8ylhlzcx/unrelated",
+      "tool_count": 15,
+      "tools": [
+        "syntheti_branches",
+        "syntheti_categories",
+        "syntheti_contact",
+        "syntheti_digital_systems",
+        "syntheti_documents",
+        "syntheti_faq",
+        "syntheti_list_pages",
+        "syntheti_news",
+        "syntheti_read_document",
+        "syntheti_read_page",
+        "syntheti_rss",
+        "syntheti_search",
+        "syntheti_service_details",
+        "syntheti_services",
+        "syntheti_sitemap"
+      ],
+      "calls": [
+        {
+          "tool": "syntheti_services",
+          "arguments": {},
+          "is_error": false,
+          "response": {
+            "status": "ok",
+            "data": {
+              "items": [
+                {
+                  "service_id": "8923f7d5d1300a38a766bc4e",
+                  "title": "تسهیلات نمونه",
+                  "service_type": "unclassified",
+                  "category_id": "services",
+                  "source_url": "https://bank.example.test/services",
+                  "source_sha256": "9bfc1d57e758f59408cbff8b3bcd55f47ac3da6af79bc85fe05d22191c992612",
+                  "observed_at": "2026-12-01T11:53:22.203764+00:00",
+                  "url": "https://bank.example.test/loan",
+                  "bank_id": "synthetic_bank"
+                }
+              ],
+              "services": [
+                {
+                  "service_id": "8923f7d5d1300a38a766bc4e",
+                  "title": "تسهیلات نمونه",
+                  "service_type": "unclassified",
+                  "category_id": "services",
+                  "source_url": "https://bank.example.test/services",
+                  "source_sha256": "9bfc1d57e758f59408cbff8b3bcd55f47ac3da6af79bc85fe05d22191c992612",
+                  "observed_at": "2026-12-01T11:53:22.203764+00:00",
+                  "url": "https://bank.example.test/loan",
+                  "bank_id": "synthetic_bank"
+                }
+              ],
+              "next_page_token": null
+            },
+            "sources": [
+              {
+                "requested_url": "https://bank.example.test/services",
+                "url": "https://bank.example.test/services",
+                "sha256": "9bfc1d57e758f59408cbff8b3bcd55f47ac3da6af79bc85fe05d22191c992612",
+                "observed_at": "2026-12-01T11:53:22.203764+00:00",
+                "status_code": 200,
+                "content_type": "text/html",
+                "response_bytes": 128,
+                "latency_ms": 0.0,
+                "freshness": "offline",
+                "tls_verification": "verified"
+              }
+            ],
+            "observed_at": "2026-12-01T11:53:23.290321+00:00",
+            "freshness": "offline",
+            "coverage": {},
+            "warnings": [],
+            "error": null
+          }
+        },
+        {
+          "tool": "syntheti_service_details",
+          "arguments": {
+            "service_id": "8923f7d5d1300a38a766bc4e"
+          },
+          "is_error": false,
+          "response": {
+            "status": "ok",
+            "data": {
+              "service_id": "8923f7d5d1300a38a766bc4e",
+              "title": "تسهیلات نمونه",
+              "text": "تسهیلات نمونه مدارک هویتی الزامی است. شرط مدرک هویتی",
+              "headings": [
+                "تسهیلات نمونه"
+              ],
+              "tables": [
+                {
+                  "rows": [
+                    {
+                      "header": true,
+                      "cells": [
+                        "شرط"
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "cells": [
+                        "مدرک هویتی"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "lists": [],
+              "key_values": [],
+              "structured_data": [],
+              "links": [],
+              "completeness": "observed_structure_only"
+            },
+            "sources": [
+              {
+                "requested_url": "https://bank.example.test/loan",
+                "url": "https://bank.example.test/loan",
+                "sha256": "4bea7be426d7c0453fcc46adfafc43e2ab408d902c73775602cda1dc98912587",
+                "observed_at": "2026-12-01T11:53:22.205696+00:00",
+                "status_code": 200,
+                "content_type": "text/html",
+                "response_bytes": 172,
+                "latency_ms": 0.0,
+                "freshness": "offline",
+                "tls_verification": "verified"
+              }
+            ],
+            "observed_at": "2026-12-01T11:53:23.301882+00:00",
+            "freshness": "offline",
+            "coverage": {},
+            "warnings": [],
+            "error": null
+          }
+        },
+        {
+          "tool": "syntheti_search",
+          "arguments": {
+            "query": "مدارک هویتی"
+          },
+          "is_error": false,
+          "response": {
+            "status": "ok",
+            "data": {
+              "items": [
+                {
+                  "service_id": "8923f7d5d1300a38a766bc4e",
+                  "title": "تسهیلات نمونه",
+                  "service_type": "unclassified",
+                  "category_id": "services",
+                  "source_url": "https://bank.example.test/services",
+                  "source_sha256": "9bfc1d57e758f59408cbff8b3bcd55f47ac3da6af79bc85fe05d22191c992612",
+                  "observed_at": "2026-12-01T11:53:22.203764+00:00",
+                  "url": "https://bank.example.test/loan",
+                  "bank_id": "synthetic_bank",
+                  "search_content": "title text تسهیلات نمونه مدارک هویتی الزامی است. شرط مدرک هویتی headings تسهیلات نمونه heading_rows level 1 text تسهیلات نمونه links external_references tables rows header cells شرط header cells مدرک هویتی lists key_values structured_data contact_channels truncated",
+                  "content_source_url": "https://bank.example.test/loan",
+                  "content_source_sha256": "4bea7be426d7c0453fcc46adfafc43e2ab408d902c73775602cda1dc98912587",
+                  "content_observed_at": "2026-12-01T11:53:22.205696+00:00",
+                  "matched_fields": [
+                    "search_content"
+                  ],
+                  "match_type": "previously_read_content",
+                  "snippet": "title text تسهیلات نمونه مدارک هویتی الزامی است. شرط مدرک هویتی headings تسهیلات نمونه heading_rows level 1 text تسهیلات نمونه links external_references tables rows header cells شرط header cells مدرک هویتی lists key_"
+                }
+              ],
+              "search_scope": "registered_and_previously_read_content",
+              "whole_site_search": false
+            },
+            "sources": [],
+            "observed_at": "2026-12-01T11:53:23.310101+00:00",
+            "freshness": "cached",
+            "coverage": {
+              "indexed_items": 2,
+              "whole_site_search": false
+            },
+            "warnings": [],
+            "error": null
+          }
+        }
+      ]
+    },
+    "restart": {
+      "command": "/tmp/bank024-test/bin/python",
+      "args": [
+        "-I",
+        "-m",
+        "bank_project",
+        "--profile",
+        "/tmp/bank-installed-acceptance-8ylhlzcx/bank/config/bank_profile.json"
+      ],
+      "cwd": "/tmp/bank-installed-acceptance-8ylhlzcx/unrelated",
+      "tool_count": 15,
+      "tools": [
+        "syntheti_branches",
+        "syntheti_categories",
+        "syntheti_contact",
+        "syntheti_digital_systems",
+        "syntheti_documents",
+        "syntheti_faq",
+        "syntheti_list_pages",
+        "syntheti_news",
+        "syntheti_read_document",
+        "syntheti_read_page",
+        "syntheti_rss",
+        "syntheti_search",
+        "syntheti_service_details",
+        "syntheti_services",
+        "syntheti_sitemap"
+      ],
+      "calls": [
+        {
+          "tool": "syntheti_service_details",
+          "arguments": {
+            "service_id": "8923f7d5d1300a38a766bc4e"
+          },
+          "is_error": false,
+          "response": {
+            "status": "ok",
+            "data": {
+              "service_id": "8923f7d5d1300a38a766bc4e",
+              "title": "تسهیلات نمونه",
+              "text": "تسهیلات نمونه مدارک هویتی الزامی است. شرط مدرک هویتی",
+              "headings": [
+                "تسهیلات نمونه"
+              ],
+              "tables": [
+                {
+                  "rows": [
+                    {
+                      "header": true,
+                      "cells": [
+                        "شرط"
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "cells": [
+                        "مدرک هویتی"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "lists": [],
+              "key_values": [],
+              "structured_data": [],
+              "links": [],
+              "completeness": "observed_structure_only"
+            },
+            "sources": [
+              {
+                "requested_url": "https://bank.example.test/loan",
+                "url": "https://bank.example.test/loan",
+                "sha256": "4bea7be426d7c0453fcc46adfafc43e2ab408d902c73775602cda1dc98912587",
+                "observed_at": "2026-12-01T11:53:22.205696+00:00",
+                "status_code": 200,
+                "content_type": "text/html",
+                "response_bytes": 172,
+                "latency_ms": 0.0,
+                "freshness": "offline",
+                "tls_verification": "verified"
+              }
+            ],
+            "observed_at": "2026-12-01T11:53:24.565454+00:00",
+            "freshness": "offline",
+            "coverage": {},
+            "warnings": [],
+            "error": null
+          }
+        }
+      ]
+    },
+    "state_isolation": true,
+    "replay_is_not_live": true
+  },
+  "live": [
+    {
+      "status": "BLOCKED",
+      "route": "https://www.tourismbank.ir/fa/sis_static_pages/86180-لیست-خدمات-محصولات-بانک-گردشگری.html",
+      "evidence_verified": false,
+      "trace": {
+        "command": "/tmp/bank024-test/bin/python",
+        "args": [
+          "-I",
+          "-m",
+          "bank_project",
+          "--profile",
+          "/tmp/bank-installed-acceptance-8ylhlzcx/live_1/config/bank_profile.json"
+        ],
+        "cwd": "/tmp/bank-installed-acceptance-8ylhlzcx/unrelated",
+        "tool_count": 15,
+        "tools": [
+          "tb_branches",
+          "tb_categories",
+          "tb_contact",
+          "tb_digital_systems",
+          "tb_documents",
+          "tb_faq",
+          "tb_list_pages",
+          "tb_news",
+          "tb_read_document",
+          "tb_read_page",
+          "tb_rss",
+          "tb_search",
+          "tb_service_details",
+          "tb_services",
+          "tb_sitemap"
+        ],
+        "calls": [
+          {
+            "tool": "tb_services",
+            "arguments": {},
+            "is_error": false,
+            "response": {
+              "status": "blocked",
+              "data": null,
+              "sources": [],
+              "observed_at": "2026-12-01T11:53:25.819760+00:00",
+              "freshness": "offline",
+              "coverage": {},
+              "warnings": [
+                "network_unavailable"
+              ],
+              "error": {
+                "code": "network_unavailable",
+                "message": "Public source could not be read or validated"
+              }
+            }
+          }
+        ]
+      },
+      "scope": "one explicitly configured services route; not full bank acceptance"
+    },
+    {
+      "status": "BLOCKED",
+      "route": "https://www.sb24.com/loans",
+      "evidence_verified": false,
+      "trace": {
+        "command": "/tmp/bank024-test/bin/python",
+        "args": [
+          "-I",
+          "-m",
+          "bank_project",
+          "--profile",
+          "/tmp/bank-installed-acceptance-8ylhlzcx/live_2/config/bank_profile.json"
+        ],
+        "cwd": "/tmp/bank-installed-acceptance-8ylhlzcx/unrelated",
+        "tool_count": 15,
+        "tools": [
+          "sb_branches",
+          "sb_categories",
+          "sb_contact",
+          "sb_digital_systems",
+          "sb_documents",
+          "sb_faq",
+          "sb_list_pages",
+          "sb_news",
+          "sb_read_document",
+          "sb_read_page",
+          "sb_rss",
+          "sb_search",
+          "sb_service_details",
+          "sb_services",
+          "sb_sitemap"
+        ],
+        "calls": [
+          {
+            "tool": "sb_services",
+            "arguments": {},
+            "is_error": false,
+            "response": {
+              "status": "blocked",
+              "data": null,
+              "sources": [],
+              "observed_at": "2026-12-01T11:53:27.027808+00:00",
+              "freshness": "offline",
+              "coverage": {},
+              "warnings": [
+                "network_unavailable"
+              ],
+              "error": {
+                "code": "network_unavailable",
+                "message": "Public source could not be read or validated"
+              }
+            }
+          }
+        ]
+      },
+      "scope": "one explicitly configured services route; not full bank acceptance"
+    }
+  ],
+  "core_wheel_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
+  "bank_wheel": {
+    "name": "bank_synthetic_bank_mcp-0.1.0-py3-none-any.whl",
+    "sha256": "6bb993df10f39a9c22f662e90af8ed0537a9de0fdffcbf1bcc8cd2113bff40da",
+    "dependencies": [
+      "shahab-mcp-core==0.2.4"
+    ],
+    "contains_core_source": false
+  },
+  "installed": {
+    "core_metadata": "0.2.4",
+    "core_runtime": "0.2.4",
+    "core_module": "/tmp/bank024-test/lib/python3.13/site-packages/shahab_mcp_core/__init__.py",
+    "bank_module": "/tmp/bank024-test/lib/python3.13/site-packages/bank_project/__init__.py",
+    "prefix": "/tmp/bank024-test",
+    "bank_version": "0.1.0",
+    "sdk_version": "2.3.0"
+  },
+  "pip_check": {
+    "returncode": 1,
+    "stdout": "httpcore2 2.16.2 requires truststore, which is not installed.\nhttpx2 2.16.2 requires truststore, which is not installed.\nhttpx2 2.16.2 has requirement idna>=3.18, but you have idna 3.17.\nshahab-mcp-core 0.2.4 has requirement beautifulsoup4==4.15.0, but you have beautifulsoup4 4.14.3.\nshahab-mcp-core 0.2.4 has requirement httpx==0.29.0, but you have httpx 0.28.1.\nshahab-mcp-core 0.2.4 has requirement pypdf==7.2.0, but you have pypdf 5.9.0.\nmoviepy 2.2.1 has requirement pillow<12.0,>=9.2.0, but you have pillow 12.3.0.\n",
+    "stderr": "WARNING: The directory '/home/[REDACTED]/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.\n"
+  },
+  "python": "3.13.5 (main, Jun 25 2025, 18:55:22) [GCC 14.2.0]",
+  "platform": "linux",
+  "installed_versions": {
+    "annotated-types": "0.8.0",
+    "anyio": "4.13.0",
+    "attrs": "26.1.0",
+    "beautifulsoup4": "4.14.3",
+    "certifi": "2026.5.20",
+    "cffi": "2.0.0",
+    "click": "8.1.8",
+    "cryptography": "46.0.4",
+    "et_xmlfile": "2.0.0",
+    "h11": "0.16.0",
+    "httpcore": "1.0.9",
+    "httpcore2": "2.16.2",
+    "httpx": "0.28.1",
+    "httpx2": "2.16.2",
+    "idna": "3.17",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "mcp": "2.3.0",
+    "mcp-types": "2.3.0",
+    "openpyxl": "3.1.5",
+    "opentelemetry-api": "1.42.1",
+    "pycparser": "3.0",
+    "pydantic": "2.13.5",
+    "pydantic_core": "2.46.5",
+    "PyJWT": "2.13.0",
+    "pypdf": "5.9.0",
+    "python-multipart": "0.0.29",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.5.1",
+    "soupsieve": "2.8.4",
+    "sse-starlette": "3.7.1",
+    "starlette": "0.50.0",
+    "truststore": null,
+    "typing-inspection": "0.4.4",
+    "typing_extensions": "4.16.0",
+    "uvicorn": "0.48.0"
+  },
+  "lock_mismatches": [
+    {
+      "package": "annotated-types",
+      "expected": "0.8.0",
+      "actual": "0.8.0",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "anyio",
+      "expected": "4.16.0",
+      "actual": "4.13.0",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "attrs",
+      "expected": "26.1.0",
+      "actual": "26.1.0",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "beautifulsoup4",
+      "expected": "4.15.0",
+      "actual": "4.14.3",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "certifi",
+      "expected": "2026.11.20",
+      "actual": "2026.5.20",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "cffi",
+      "expected": "2.1.1",
+      "actual": "2.0.0",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "click",
+      "expected": "8.5.1",
+      "actual": "8.1.8",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "cryptography",
+      "expected": "50.0.2",
+      "actual": "46.0.4",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "et_xmlfile",
+      "expected": "2.0.0",
+      "actual": "2.0.0",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "h11",
+      "expected": "0.16.0",
+      "actual": "0.16.0",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "httpcore",
+      "expected": "1.0.9",
+      "actual": "1.0.9",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "httpx",
+      "expected": "0.29.0",
+      "actual": "0.28.1",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "idna",
+      "expected": "3.20",
+      "actual": "3.17",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "jsonschema",
+      "expected": "4.26.0",
+      "actual": "4.26.0",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "jsonschema-specifications",
+      "expected": "2025.9.1",
+      "actual": "2025.9.1",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "openpyxl",
+      "expected": "3.1.5",
+      "actual": "3.1.5",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "opentelemetry-api",
+      "expected": "1.45.2",
+      "actual": "1.42.1",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "pycparser",
+      "expected": "3.12",
+      "actual": "3.0",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "pydantic",
+      "expected": "2.14.4",
+      "actual": "2.13.5",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "pydantic_core",
+      "expected": "2.50.5",
+      "actual": "2.46.5",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "PyJWT",
+      "expected": "2.15.1",
+      "actual": "2.13.0",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "pypdf",
+      "expected": "7.2.0",
+      "actual": "5.9.0",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "python-multipart",
+      "expected": "0.0.34",
+      "actual": "0.0.29",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "referencing",
+      "expected": "0.37.0",
+      "actual": "0.37.0",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "rpds-py",
+      "expected": "2026.9.1",
+      "actual": "2026.5.1",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "soupsieve",
+      "expected": "4.1.3",
+      "actual": "2.8.4",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "starlette",
+      "expected": "1.10.0",
+      "actual": "0.50.0",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "truststore",
+      "expected": "0.10.5",
+      "actual": null,
+      "path": null
+    },
+    {
+      "package": "typing-inspection",
+      "expected": "0.4.5",
+      "actual": "0.4.4",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "typing_extensions",
+      "expected": "4.16.0",
+      "actual": "4.16.0",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    },
+    {
+      "package": "uvicorn",
+      "expected": "0.55.0",
+      "actual": "0.48.0",
+      "path": "/opt/pyvenv/lib/python3.13/site-packages"
+    }
+  ],
+  "missing_profile_rejected": true,
+  "finished_at": "2026-12-01T11:53:27.191370+00:00"
+}

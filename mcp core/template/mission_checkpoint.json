@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "mission_id": null,
+  "started_utc": null,
+  "budget_minutes": null,
+  "wall_timer_token": null,
+  "bank": null,
+  "inputs": {
+    "core_version": null,
+    "wheel_sha256": null,
+    "playbook_sha256": null,
+    "lessons_sha256": null,
+    "plan_sha256": null,
+    "profile_sha256": null
+  },
+  "capabilities": [],
+  "capability_record_fields": [
+    "tool_suffix",
+    "status",
+    "knowledge_refs",
+    "core_function",
+    "changed_files",
+    "test_result",
+    "evidence_path",
+    "blocker",
+    "next_action"
+  ],
+  "next_action": null,
+  "metrics": {
+    "wall_seconds": "NOT_MEASURED",
+    "knowledge_seconds": "NOT_MEASURED",
+    "install_seconds": "NOT_MEASURED",
+    "implementation_seconds": "NOT_MEASURED",
+    "debug_seconds": "NOT_MEASURED",
+    "test_seconds": "NOT_MEASURED",
+    "tool_wait_seconds": "NOT_MEASURED",
+    "first_capability_seconds": "NOT_MEASURED",
+    "redundant_tool_calls": "NOT_MEASURED",
+    "redundant_installs": "NOT_MEASURED",
+    "redundant_builds": "NOT_MEASURED",
+    "repeated_known_errors": "NOT_MEASURED",
+    "parallel_shared_functions": "NOT_MEASURED",
+    "bank_python_loc": "NOT_MEASURED",
+    "owner_interventions": "NOT_MEASURED",
+    "score_20q": "NOT_MEASURED",
+    "input_tokens": "NOT_MEASURED",
+    "output_tokens": "NOT_MEASURED",
+    "actual_cost": "NOT_MEASURED"
+  },
+  "learning_candidates": [],
+  "learning_record_fields": [
+    "problem",
+    "cause",
+    "solution",
+    "owning_layer",
+    "evidence",
+    "prevention_test"
+  ],
+  "timer_store_absolute_path": null
+}

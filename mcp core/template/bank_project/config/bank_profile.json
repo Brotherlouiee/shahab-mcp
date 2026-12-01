@@ -1,0 +1,12 @@
+﻿{
+  "schema_version": 1,
+  "bank_id": "{{BANK_ID}}",
+  "bank_name": "{{BANK_NAME}}",
+  "tool_prefix": "{{TOOL_PREFIX}}",
+  "official_domains": ["{{DOMAIN}}"],
+  "base_url": "https://{{DOMAIN}}/",
+  "source_routes": {},
+  "category_routes": {},
+  "selectors": {},
+  "runtime": {"state_dir":"state","evidence_dir":"evidence","cache_ttl_seconds":300,"max_response_bytes":4000000,"timeout_seconds":12,"connect_timeout_seconds":5,"max_redirects":4}
+}

@@ -1,0 +1,61 @@
+test_access_denied_is_a_blocked_result (test_adapter_e2e.AdapterE2ETests.test_access_denied_is_a_blocked_result) ... ok
+test_contact_tool_returns_phone_text_and_tel_with_provenance (test_adapter_e2e.AdapterE2ETests.test_contact_tool_returns_phone_text_and_tel_with_provenance) ... ok
+test_digital_links_are_not_reported_as_verified_systems (test_adapter_e2e.AdapterE2ETests.test_digital_links_are_not_reported_as_verified_systems) ... ok
+test_discovery_services_details_and_evidence (test_adapter_e2e.AdapterE2ETests.test_discovery_services_details_and_evidence) ... ok
+test_news_only_returns_articles_and_applies_dates_honestly (test_adapter_e2e.AdapterE2ETests.test_news_only_returns_articles_and_applies_dates_honestly) ... ok
+test_read_document_content_is_searchable_after_registration (test_adapter_e2e.AdapterE2ETests.test_read_document_content_is_searchable_after_registration) ... ok
+test_01_exactly_fifteen_unique_tools (test_core.CoreTests.test_01_exactly_fifteen_unique_tools) ... ok
+test_02_profile_rejects_non_https_and_parent_paths (test_core.CoreTests.test_02_profile_rejects_non_https_and_parent_paths) ... ok
+test_03_url_allowlist_and_no_non_get (test_core.CoreTests.test_03_url_allowlist_and_no_non_get) ... ok
+test_04_redirect_to_unlisted_host_blocked (test_core.CoreTests.test_04_redirect_to_unlisted_host_blocked) ... ok
+test_05_evidence_hash_matches_saved_body_and_cache (test_core.CoreTests.test_05_evidence_hash_matches_saved_body_and_cache) ... ok
+test_06_registry_survives_restart_and_isolates_bank (test_core.CoreTests.test_06_registry_survives_restart_and_isolates_bank) ... ok
+test_07_structured_html_and_sitemap_filters_hosts (test_core.CoreTests.test_07_structured_html_and_sitemap_filters_hosts) ... ok
+test_08_xlsx_is_not_guessed_for_arbitrary_zip (test_core.CoreTests.test_08_xlsx_is_not_guessed_for_arbitrary_zip) ... ok
+test_09_fixture_service_card_selector (test_core.CoreTests.test_09_fixture_service_card_selector) ... ok
+test_10_json_and_jsonld_structured_extract_and_secret_filter (test_core.CoreTests.test_10_json_and_jsonld_structured_extract_and_secret_filter) ... ok
+test_11_external_links_with_credentials_are_not_emitted (test_core.CoreTests.test_11_external_links_with_credentials_are_not_emitted) ... ok
+test_12_positive_document_rss_and_faq_parsers (test_core.CoreTests.test_12_positive_document_rss_and_faq_parsers) ... ok
+test_13_persian_arabic_letters_and_digits_normalize (test_core.CoreTests.test_13_persian_arabic_letters_and_digits_normalize) ... ok
+test_14_contact_numbers_extract_from_text_and_tel_links (test_core.CoreTests.test_14_contact_numbers_extract_from_text_and_tel_links) ... ok
+test_15_news_sort_shared_core_newest_first (test_core.CoreTests.test_15_news_sort_shared_core_newest_first) ... ok
+test_evidence_keeps_same_body_origins_and_replays_each (test_core.CoreTests.test_evidence_keeps_same_body_origins_and_replays_each) ... ok
+test_public_date_parser_handles_gregorian_and_jalali_dates (test_core.CoreTests.test_public_date_parser_handles_gregorian_and_jalali_dates) ... ok
+test_registry_instances_merge_concurrent_updates_and_refresh_reads (test_core.CoreTests.test_registry_instances_merge_concurrent_updates_and_refresh_reads) ... ok
+test_source_rejects_unrequested_content_type (test_core.CoreTests.test_source_rejects_unrequested_content_type) ... ok
+test_generated_project_is_independent_and_runs_stdio (test_generator.GeneratorTests.test_generated_project_is_independent_and_runs_stdio) ... Executing <Task pending name='Task-2' coro=<GeneratorTests.test_generated_project_is_independent_and_runs_stdio() running at /mnt/data/CORE_RELEASE_024/mcp core/tests/test_generator.py:19> wait_for=<Future pending cb=[Task.task_wakeup()] created at /usr/lib/python3.13/asyncio/base_events.py:459> cb=[_run_until_complete_cb() at /usr/lib/python3.13/asyncio/base_events.py:181] created at /usr/lib/python3.13/asyncio/runners.py:100> took 1.026 seconds
+ok
+test_generator_refuses_core_directory (test_generator.GeneratorTests.test_generator_refuses_core_directory) ... ok
+test_generator_refuses_existing_nonempty_destination (test_generator.GeneratorTests.test_generator_refuses_existing_nonempty_destination) ... ok
+test_template_uses_current_core_version_and_preserves_bank_name (test_generator.GeneratorTests.test_template_uses_current_core_version_and_preserves_bank_name) ... ok
+test_configured_categories_keep_stable_ids_without_discovery (test_restart_stdio.RestartStdioTests.test_configured_categories_keep_stable_ids_without_discovery) ... ok
+test_copied_runner_with_independent_raw_replay (test_runner_replay.AcceptanceRunnerTests.test_copied_runner_with_independent_raw_replay) ... ok
+test_generic_source_blocks_unlisted_redirect (test_site_profile.GenericSiteProfileTests.test_generic_source_blocks_unlisted_redirect) ... ok
+test_generic_source_records_verified_public_get (test_site_profile.GenericSiteProfileTests.test_generic_source_records_verified_public_get) ... ok
+test_profile_has_no_bank_identity_and_rejects_extra_bank_fields (test_site_profile.GenericSiteProfileTests.test_profile_has_no_bank_identity_and_rejects_extra_bank_fields) ... ok
+test_actual_sdk_registration_and_stdio_roundtrip (test_stdio.StdioTests.test_actual_sdk_registration_and_stdio_roundtrip) ... [12/01/26 11:51:48] INFO     execute program                 base_events.py:1798
+                             '/tmp/core024-test/bin/python':                    
+                             <_UnixSubprocessTransport                          
+                             pid=2513 running                                   
+                             stdin=<_UnixWritePipeTransport                     
+                             fd=7 idle bufsize=0>                               
+                             stdout=<_UnixReadPipeTransport                     
+                             fd=8 polling>>                                     
+[12/01/26 11:51:49] INFO     Tool 'sample_sitemap' rejected        server.py:450
+                             arguments: ['limit']                               
+[12/01/26 11:51:50] INFO     <_UnixReadPipeTransport fd=8     unix_events.py:570
+                             polling> was closed by peer                        
+                    INFO     <_UnixSubprocessTransport    base_subprocess.py:234
+                             pid=2513 running                                   
+                             stdin=<_UnixWritePipeTranspo                       
+                             rt closed fd=7 closed>                             
+                             stdout=<_UnixReadPipeTranspo                       
+                             rt closed fd=8 closed>>                            
+                             exited with return code 0                          
+ok
+test_neutral_contract_is_injected_without_changing_bank_contract (test_stdio.StdioTests.test_neutral_contract_is_injected_without_changing_bank_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 10.665s
+
+OK

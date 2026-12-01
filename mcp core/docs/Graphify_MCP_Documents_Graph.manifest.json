@@ -1,0 +1,12 @@
+{
+  "graphify_version": "0.9.124",
+  "graphify_command": "Reported: uv tool run --from graphifyy graphify --version; diagnose multigraph; explain; export html. Semantic extraction and build_from_json/cluster/score_all/to_json reported in supplied Markdown; not independently rerun.",
+  "inputs": {
+    "SHAHAB_MCP_ENGINEERING_LESSONS.md": "32210d0013c9f7261500a72e78e7bd9799c0ae727d300c53a346ec69bfe5b447",
+    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "bd313dfee9dcaaa717f30908fdd99a5f04790e0453923590e3cb8eea42ca606a"
+  },
+  "outputs": {
+    "Graphify_MCP_Documents_Graph.json": "854bea0059bdd4c93f2f0e1ea1fad744ef9e47a290503507c1ac83f1ccd6eab7",
+    "Graphify_MCP_Documents_Graph.md": "c582ba8711afaf6f49f4fddf5db0196a36816bfce2bfd4d510c6f972fb4e7688"
+  }
+}

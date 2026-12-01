@@ -1,0 +1,113 @@
+{
+  "version": "0.2.4",
+  "python": "/tmp/core024-test/bin/python",
+  "module": "/tmp/core024-test/lib/python3.13/site-packages/shahab_mcp_core/__init__.py",
+  "results": [
+    {
+      "bank": "tourism",
+      "url": "https://www.tourismbank.ir/fa/sis_static_pages/86180-لیست-خدمات-محصولات-بانک-گردشگری.html",
+      "started_at": "2026-12-01T11:57:18.075692+00:00",
+      "tools": [
+        "tb_sitemap",
+        "tb_categories",
+        "tb_list_pages",
+        "tb_read_page",
+        "tb_services",
+        "tb_service_details",
+        "tb_search",
+        "tb_documents",
+        "tb_read_document",
+        "tb_digital_systems",
+        "tb_contact",
+        "tb_branches",
+        "tb_news",
+        "tb_rss",
+        "tb_faq"
+      ],
+      "is_error": false,
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"status\": \"blocked\",\n  \"data\": null,\n  \"sources\": [],\n  \"observed_at\": \"2026-12-01T11:57:19.536720+00:00\",\n  \"freshness\": \"offline\",\n  \"coverage\": {},\n  \"warnings\": [\n    \"network_unavailable\"\n  ],\n  \"error\": {\n    \"code\": \"network_unavailable\",\n    \"message\": \"Public source could not be read or validated\"\n  }\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "status": "blocked",
+          "data": null,
+          "sources": [],
+          "observed_at": "2026-12-01T11:57:19.536720+00:00",
+          "freshness": "offline",
+          "coverage": {},
+          "warnings": [
+            "network_unavailable"
+          ],
+          "error": {
+            "code": "network_unavailable",
+            "message": "Public source could not be read or validated"
+          }
+        },
+        "isError": false,
+        "resultType": "complete"
+      },
+      "seconds": 2.784305828000015,
+      "dns_error": "[Errno -3] Temporary failure in name resolution"
+    },
+    {
+      "bank": "saman",
+      "url": "https://www.sb24.com/loans",
+      "started_at": "2026-12-01T11:57:18.079610+00:00",
+      "tools": [
+        "sb_sitemap",
+        "sb_categories",
+        "sb_list_pages",
+        "sb_read_page",
+        "sb_services",
+        "sb_service_details",
+        "sb_search",
+        "sb_documents",
+        "sb_read_document",
+        "sb_digital_systems",
+        "sb_contact",
+        "sb_branches",
+        "sb_news",
+        "sb_rss",
+        "sb_faq"
+      ],
+      "is_error": false,
+      "response": {
+        "_meta": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"status\": \"blocked\",\n  \"data\": null,\n  \"sources\": [],\n  \"observed_at\": \"2026-12-01T11:57:20.757791+00:00\",\n  \"freshness\": \"offline\",\n  \"coverage\": {},\n  \"warnings\": [\n    \"network_unavailable\"\n  ],\n  \"error\": {\n    \"code\": \"network_unavailable\",\n    \"message\": \"Public source could not be read or validated\"\n  }\n}",
+            "annotations": null,
+            "_meta": null
+          }
+        ],
+        "structuredContent": {
+          "status": "blocked",
+          "data": null,
+          "sources": [],
+          "observed_at": "2026-12-01T11:57:20.757791+00:00",
+          "freshness": "offline",
+          "coverage": {},
+          "warnings": [
+            "network_unavailable"
+          ],
+          "error": {
+            "code": "network_unavailable",
+            "message": "Public source could not be read or validated"
+          }
+        },
+        "isError": false,
+        "resultType": "complete"
+      },
+      "seconds": 7.793779508000171,
+      "dns_error": "[Errno -3] Temporary failure in name resolution"
+    }
+  ]
+}

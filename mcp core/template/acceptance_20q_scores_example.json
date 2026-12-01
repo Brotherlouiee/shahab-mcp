@@ -1,0 +1,447 @@
+{
+  "note": "قالب ۲۰ سؤالی بدون امتیاز؛ تمام پاسخ‌ها، ابعاد، شواهد و کسری‌ها باید از raw معتبر تکمیل شوند.",
+  "raw_sha256": "TODO_SHA256",
+  "total": null,
+  "questions": [
+    {
+      "id": 1,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "answer": "TODO_EVIDENCE_BASED_ANSWER",
+      "status": "PARTIAL",
+      "evidence_keys": [],
+      "dimensions": {
+        "correctness": null,
+        "completeness": null,
+        "source": null,
+        "freshness": null,
+        "execution": null
+      },
+      "losses": [
+        {
+          "dimension": "completeness",
+          "points": 1,
+          "cause": "unknown",
+          "reason": "TODO_OBSERVED_GAP",
+          "evidence_keys": []
+        }
+      ]
+    }
+  ]
+}

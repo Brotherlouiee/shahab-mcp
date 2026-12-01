@@ -1,0 +1,234 @@
+# گزارش پاک‌سازی و ممیزی هسته — ۱ دسامبر ۲۰۲۶
+
+## نتیجه
+
+- آرشیو ورودی: ۶۱۸۴ مدخل شامل پوشه‌ها؛ ۲۴۴ فایل غیر از محیط مجازی استخراج و CRC/اندازه هر فایل بررسی شد. تمام این ۲۴۴ فایل با مسیر اصلی در آرشیو پشتیبان ثبت و بایت‌به‌بایت تطبیق شدند. محیط مجازی از بسته جدید و پشتیبان استخراج‌شده حذف شد؛ اصل RAR نزد مالک محفوظ است.
+- نسخه جاری: ۰٫۲٫۳. SHA-256: `8e700fa288e7778734f01e3ee49a29abf3a690d0ad6c2e859b290759a9f97679`. ۱۴ فایل Python داخل Wheel و سورس یکسان؛ همه فایل‌های Python حفظ‌شده (سورس، آزمون‌ها، اسکریپت‌ها و قالب) بایت‌به‌بایت بدون تغییرند. بررسی syntax موفق، فراخوانی آفلاین ژنراتور و تطبیق وابستگی قالب موفق. آزمون زنده و رگرسیون اجرا نشدند: SDK MCP در محیط ممیزی نصب نیست و lock مربوط Windows است.
+- دو سند ارسالی اولیه دقیقاً با نسخه‌های references داخل RAR برابر بودند. دو سند جدید و اسکیل جایگزین مرجع فعال شدند. دو دفتر آزمایش و بنچمارک حفظ و با شواهد جدید به‌روزرسانی شدند. در گزارش‌های تاریخی عدد قبلی بازنویسی نشد.
+- چهار Wheel قدیمی، build، egg-info، cache، گراف‌های قدیمی، نسخه‌های مرجع تکراری، گزارش‌های خام گذشته و پنج اسکریپت مخصوص بانک‌های قدیمی از مسیر فعال خارج شدند؛ اسکریپت بسته‌بندی با نام مأموریت تاریخی نیز فقط در پشتیبان باقی ماند. همه فایل‌های خارج‌شده در پشتیبان هستند. گزارش‌های تاریخچه به مسیرهای اصلی در آرشیو یا پروژه قبلی ارجاع دارند؛ اجرای خودکار آن‌ها ممنوع است.
+- تغییر دو فایل پیکربندی: pin قالب از ۰٫۱٫۰ به ۰٫۲٫۳، حذف ارجاع editable مطلق قدیمی از lock؛ هیچ نسخه وابستگی ثالث تغییر نکرد. نسخه داخلی `__version__` قدیمی است و مسیر Profile قالب در نصب Wheel مستقل آزموده نشده؛ در STATE و README و اسناد ثبت شد. هیچ تغییر اجرایی یا بازسازی Wheel صورت نگرفت.
+- گراف جدید تولید نشده؛ مالک آن را اضافه می‌کند. پس از افزودن فایل‌ها، manifest را بازتولید کنید. بسته فعال باید جایگزین پوشه شود، نه merge روی پوشه قبلی.
+
+## فهرست تغییرات فایل‌ها (قبل از Manifest نهایی)
+
+- بدون تغییر: 42
+- اصلاح در محل: 4
+- اضافه: 9
+- خارج از مسیر فعال: 198
+
+### اصلاح در محل
+- `README.md`
+- `STATE.md`
+- `requirements.lock`
+- `template/bank_project/pyproject.toml`
+
+### اضافه
+- `.agents/skills/bank-mcp-builder/SKILL.md`
+- `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md`
+- `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md`
+- `evidence/README.md`
+- `reports/G03_FINAL_14_DEFECT_STATUS_20261201.md`
+- `reports/README.md`
+- `reports/TOURISM_CORE_INTEGRATION_FINAL_STATUS.md`
+- `reports/history/SHAHAB_MCP_BENCHMARK.md`
+- `reports/history/SHAHAB_MCP_EXPERIMENTS.md`
+
+### خارج از مسیر فعال (تماماً در پشتیبان)
+- `Graphify_MCP_Documents_Graph (1).json`
+- `Graphify_MCP_Documents_Graph (1).md`
+- `MCP_CORE_MISSION_01.zip`
+- `MISSION_01_RESULT.json`
+- `PACKAGE_SHA256.txt`
+- `PROJECT_FILE_MANIFEST.csv`
+- `PROJECT_FILE_MANIFEST_E05_E06.csv`
+- `build/lib/shahab_mcp_core/__init__.py`
+- `build/lib/shahab_mcp_core/__main__.py`
+- `build/lib/shahab_mcp_core/adapter.py`
+- `build/lib/shahab_mcp_core/adapter_base.py`
+- `build/lib/shahab_mcp_core/catalog.py`
+- `build/lib/shahab_mcp_core/cli.py`
+- `build/lib/shahab_mcp_core/content.py`
+- `build/lib/shahab_mcp_core/contracts.py`
+- `build/lib/shahab_mcp_core/models.py`
+- `build/lib/shahab_mcp_core/parsers.py`
+- `build/lib/shahab_mcp_core/profile.py`
+- `build/lib/shahab_mcp_core/registry.py`
+- `build/lib/shahab_mcp_core/server.py`
+- `build/lib/shahab_mcp_core/source.py`
+- `dist/shahab_mcp_core-0.1.0-py3-none-any.whl`
+- `dist/shahab_mcp_core-0.2.0-py3-none-any.whl`
+- `dist/shahab_mcp_core-0.2.1-py3-none-any.whl`
+- `dist/shahab_mcp_core-0.2.2-py3-none-any.whl`
+- `evidence/EVIDENCE_MANIFEST.csv`
+- `evidence/dependency_check.txt`
+- `evidence/unittest_final.txt`
+- `evidence/wheel_install.txt`
+- `references/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md`
+- `references/Graphify_MCP_Documents_Graph.json`
+- `references/Graphify_MCP_Documents_Graph.md`
+- `references/REFERENCE_COPY_VERIFICATION.json`
+- `references/REFERENCE_INPUT_MANIFEST.csv`
+- `references/SHAHAB_MCP_BENCHMARK.md`
+- `references/SHAHAB_MCP_CORE_MISSION_01_EXECUTION_DIRECTIVE.txt`
+- `references/SHAHAB_MCP_ENGINEERING_LESSONS.md`
+- `references/SHAHAB_MCP_EXPERIMENTS.md`
+- `reports/FINAL_AUDIT.md`
+- `reports/TRACEABILITY_E01_E04.md`
+- `reports/benchmark_scope.md`
+- `reports/development_timers.json`
+- `reports/e04_generated_project_acceptance.json`
+- `reports/e04_template_test/generated_bank/config/bank_profile.json`
+- `reports/e04_template_test/generated_bank/pyproject.toml`
+- `reports/e04_template_test/generated_bank/replay/home.body`
+- `reports/e04_template_test/generated_bank/replay/home.json`
+- `reports/e04_template_test/generated_bank/src/bank_project/__init__.py`
+- `reports/e04_template_test/generated_bank/src/bank_project/__main__.py`
+- `reports/e04_template_test/generated_bank/src/bank_project/__pycache__/__init__.cpython-312.pyc`
+- `reports/e04_template_test/generated_bank/src/bank_project/__pycache__/__main__.cpython-312.pyc`
+- `reports/e04_template_test/generated_bank/src/bank_project/__pycache__/adapter.cpython-312.pyc`
+- `reports/e04_template_test/generated_bank/src/bank_project/adapter.py`
+- `reports/e04_template_test/generated_bank/state/public-catalog.json`
+- `reports/e04_template_test/generated_bank_20261130T075103Z/config/bank_profile.json`
+- `reports/e04_template_test/generated_bank_20261130T075103Z/pyproject.toml`
+- `reports/e04_template_test/generated_bank_20261130T075103Z/replay/home.body`
+- `reports/e04_template_test/generated_bank_20261130T075103Z/replay/home.json`
+- `reports/e04_template_test/generated_bank_20261130T075103Z/src/bank_project/__init__.py`
+- `reports/e04_template_test/generated_bank_20261130T075103Z/src/bank_project/__main__.py`
+- `reports/e04_template_test/generated_bank_20261130T075103Z/src/bank_project/__pycache__/__init__.cpython-312.pyc`
+- `reports/e04_template_test/generated_bank_20261130T075103Z/src/bank_project/__pycache__/__main__.cpython-312.pyc`
+- `reports/e04_template_test/generated_bank_20261130T075103Z/src/bank_project/__pycache__/adapter.cpython-312.pyc`
+- `reports/e04_template_test/generated_bank_20261130T075103Z/src/bank_project/adapter.py`
+- `reports/e04_template_test/generated_bank_20261130T075103Z/state/public-catalog.json`
+- `reports/e04_template_test/generated_bank_20261130T075310Z/config/bank_profile.json`
+- `reports/e04_template_test/generated_bank_20261130T075310Z/pyproject.toml`
+- `reports/e04_template_test/generated_bank_20261130T075310Z/replay/home.body`
+- `reports/e04_template_test/generated_bank_20261130T075310Z/replay/home.json`
+- `reports/e04_template_test/generated_bank_20261130T075310Z/src/bank_project/__init__.py`
+- `reports/e04_template_test/generated_bank_20261130T075310Z/src/bank_project/__main__.py`
+- `reports/e04_template_test/generated_bank_20261130T075310Z/src/bank_project/__pycache__/__init__.cpython-312.pyc`
+- `reports/e04_template_test/generated_bank_20261130T075310Z/src/bank_project/__pycache__/__main__.cpython-312.pyc`
+- `reports/e04_template_test/generated_bank_20261130T075310Z/src/bank_project/__pycache__/adapter.cpython-312.pyc`
+- `reports/e04_template_test/generated_bank_20261130T075310Z/src/bank_project/adapter.py`
+- `reports/e04_template_test/generated_bank_20261130T075310Z/state/public-catalog.json`
+- `reports/e04_template_test/generated_bank_20261130T080819Z/config/bank_profile.json`
+- `reports/e04_template_test/generated_bank_20261130T080819Z/pyproject.toml`
+- `reports/e04_template_test/generated_bank_20261130T080819Z/replay/home.body`
+- `reports/e04_template_test/generated_bank_20261130T080819Z/replay/home.json`
+- `reports/e04_template_test/generated_bank_20261130T080819Z/src/bank_project/__init__.py`
+- `reports/e04_template_test/generated_bank_20261130T080819Z/src/bank_project/__main__.py`
+- `reports/e04_template_test/generated_bank_20261130T080819Z/src/bank_project/__pycache__/__init__.cpython-312.pyc`
+- `reports/e04_template_test/generated_bank_20261130T080819Z/src/bank_project/__pycache__/__main__.cpython-312.pyc`
+- `reports/e04_template_test/generated_bank_20261130T080819Z/src/bank_project/__pycache__/adapter.cpython-312.pyc`
+- `reports/e04_template_test/generated_bank_20261130T080819Z/src/bank_project/adapter.py`
+- `reports/e04_template_test/generated_bank_20261130T080819Z/state/public-catalog.json`
+- `reports/e05_e06_core_unittest.txt`
+- `reports/e05_e06_core_unittest_final.txt`
+- `reports/e06_r01/BASELINE.json`
+- `reports/e06_r01/prechange_core_20261130T111104Z.zip`
+- `reports/final_regression_20261201.json`
+- `reports/final_regression_20261201.txt`
+- `reports/isolation_validation.json`
+- `reports/live_public_acceptance/RESULT_SUMMARY.md`
+- `reports/live_public_acceptance/live_public_probe.json`
+- `reports/live_public_acceptance/saman/acceptance_profile.json`
+- `reports/live_public_acceptance/saman/config/bank_profile.json`
+- `reports/live_public_acceptance/saman/evidence/raw/b94b2f2306d41e35f465537abf34abddf2cd32f9de0945313cbf2a9fe06515f2.body`
+- `reports/live_public_acceptance/saman/evidence/raw/b94b2f2306d41e35f465537abf34abddf2cd32f9de0945313cbf2a9fe06515f2.json`
+- `reports/live_public_acceptance/saman/evidence/raw/c7699669669d7e267a81370fa170831e1c234e9948c9c034799fe5a08f291901.body`
+- `reports/live_public_acceptance/saman/evidence/raw/c7699669669d7e267a81370fa170831e1c234e9948c9c034799fe5a08f291901.json`
+- `reports/live_public_acceptance/saman/evidence/raw/e9eed6ea1b85378d51e432a67b6fe7f7d8ecd4df870a7c3d04c2bd1b0acb1e57.body`
+- `reports/live_public_acceptance/saman/evidence/raw/e9eed6ea1b85378d51e432a67b6fe7f7d8ecd4df870a7c3d04c2bd1b0acb1e57.json`
+- `reports/live_public_acceptance/saman/evidence/raw/f21346fb402d75af046db792c4358b2f9a4a6dcd651268b21e949ea58f8919be.body`
+- `reports/live_public_acceptance/saman/evidence/raw/f21346fb402d75af046db792c4358b2f9a4a6dcd651268b21e949ea58f8919be.json`
+- `reports/live_public_acceptance/saman/mcp_acceptance.json`
+- `reports/live_public_acceptance/saman/run2/acceptance_profile.json`
+- `reports/live_public_acceptance/saman/run2/config/bank_profile.json`
+- `reports/live_public_acceptance/saman/run2/evidence_run2/raw/3338310f90b7c146417952c9ac176622fd711455dc87d2eb15a0adcea42c93a4.body`
+- `reports/live_public_acceptance/saman/run2/evidence_run2/raw/3338310f90b7c146417952c9ac176622fd711455dc87d2eb15a0adcea42c93a4.json`
+- `reports/live_public_acceptance/saman/run2/evidence_run2/raw/627a6ec3969865675008ca021252b618ee836f6bac54d3a27902082d0674c923.body`
+- `reports/live_public_acceptance/saman/run2/evidence_run2/raw/627a6ec3969865675008ca021252b618ee836f6bac54d3a27902082d0674c923.json`
+- `reports/live_public_acceptance/saman/run2/mcp_acceptance.json`
+- `reports/live_public_acceptance/saman/run2/state_run2/public-catalog.json`
+- `reports/live_public_acceptance/saman/state/public-catalog.json`
+- `reports/live_public_acceptance/tourism/acceptance_profile.json`
+- `reports/live_public_acceptance/tourism/config/bank_profile.json`
+- `reports/live_public_acceptance/tourism/evidence/raw/03915cc9a0f09c2589adff2b3af6cc69ac752d609f56fc931d445249fea88d1d.body`
+- `reports/live_public_acceptance/tourism/evidence/raw/03915cc9a0f09c2589adff2b3af6cc69ac752d609f56fc931d445249fea88d1d.json`
+- `reports/live_public_acceptance/tourism/evidence/raw/7681a1d1649a3221a07019f9577d64681d646a39c24f798ce81877a0067a62be.body`
+- `reports/live_public_acceptance/tourism/evidence/raw/7681a1d1649a3221a07019f9577d64681d646a39c24f798ce81877a0067a62be.json`
+- `reports/live_public_acceptance/tourism/evidence/raw/d57c89010df70c8ecbadfd5ee0c75a3397377394cafe2d7469803027f2e6c2d0.body`
+- `reports/live_public_acceptance/tourism/evidence/raw/d57c89010df70c8ecbadfd5ee0c75a3397377394cafe2d7469803027f2e6c2d0.json`
+- `reports/live_public_acceptance/tourism/evidence/raw/e177a52c967b58772523f74b25ba8a1697dda0d2ba12b53e7ee141d33ffb0ef6.body`
+- `reports/live_public_acceptance/tourism/evidence/raw/e177a52c967b58772523f74b25ba8a1697dda0d2ba12b53e7ee141d33ffb0ef6.json`
+- `reports/live_public_acceptance/tourism/mcp_acceptance.json`
+- `reports/live_public_acceptance/tourism/run2/acceptance_profile.json`
+- `reports/live_public_acceptance/tourism/run2/config/bank_profile.json`
+- `reports/live_public_acceptance/tourism/run2/evidence_run2/raw/703514963954f95671d6a6fb8e266f3f3b73f3312647f3253b449a6db5b0567d.body`
+- `reports/live_public_acceptance/tourism/run2/evidence_run2/raw/703514963954f95671d6a6fb8e266f3f3b73f3312647f3253b449a6db5b0567d.json`
+- `reports/live_public_acceptance/tourism/run2/evidence_run2/raw/8196e9176746f2e159e5b98e0cb1d432342c1eaf0abed659c0c68521d49326dd.body`
+- `reports/live_public_acceptance/tourism/run2/evidence_run2/raw/8196e9176746f2e159e5b98e0cb1d432342c1eaf0abed659c0c68521d49326dd.json`
+- `reports/live_public_acceptance/tourism/run2/mcp_acceptance.json`
+- `reports/live_public_acceptance/tourism/run2/state_run2/public-catalog.json`
+- `reports/live_public_acceptance/tourism/state/public-catalog.json`
+- `reports/mission_clock.json`
+- `reports/reference_integrity_baseline.json`
+- `reports/reference_integrity_final.json`
+- `reports/reference_integrity_post_live.json`
+- `reports/reuse_manifest.csv`
+- `reports/source_architecture_reuse.md`
+- `reports/synthetic_acceptance/acceptance_profile.json`
+- `reports/synthetic_acceptance/config/bank_profile.json`
+- `reports/synthetic_acceptance/evidence/acceptance_report.json`
+- `reports/synthetic_acceptance/evidence/runner_stderr.txt`
+- `reports/synthetic_acceptance/evidence/runner_stdout.txt`
+- `reports/synthetic_acceptance/replay/loan.body`
+- `reports/synthetic_acceptance/replay/loan.json`
+- `reports/synthetic_acceptance/replay/services.body`
+- `reports/synthetic_acceptance/replay/services.json`
+- `reports/synthetic_acceptance/state/public-catalog.json`
+- `scripts/__pycache__/build_result.cpython-312.pyc`
+- `scripts/__pycache__/copy_reference_inputs.cpython-312.pyc`
+- `scripts/__pycache__/create_evidence_manifest.cpython-312.pyc`
+- `scripts/__pycache__/create_project_manifest.cpython-312.pyc`
+- `scripts/__pycache__/development_timer.cpython-312.pyc`
+- `scripts/__pycache__/new_bank.cpython-312.pyc`
+- `scripts/__pycache__/package_project.cpython-312.pyc`
+- `scripts/__pycache__/run_profile_acceptance.cpython-312.pyc`
+- `scripts/__pycache__/run_synthetic_acceptance.cpython-312.pyc`
+- `scripts/__pycache__/validate_isolation.cpython-312.pyc`
+- `scripts/__pycache__/verify_generated_project.cpython-312.pyc`
+- `scripts/__pycache__/verify_reference_integrity.cpython-312.pyc`
+- `scripts/__pycache__/verify_wheel.cpython-312.pyc`
+- `scripts/build_result.py`
+- `scripts/copy_reference_inputs.py`
+- `scripts/inspect_live_dom.py`
+- `scripts/live_public_probe.py`
+- `scripts/package_project.py`
+- `scripts/verify_reference_integrity.py`
+- `src/shahab_mcp_core.egg-info/PKG-INFO`
+- `src/shahab_mcp_core.egg-info/SOURCES.txt`
+- `src/shahab_mcp_core.egg-info/dependency_links.txt`
+- `src/shahab_mcp_core.egg-info/entry_points.txt`
+- `src/shahab_mcp_core.egg-info/requires.txt`
+- `src/shahab_mcp_core.egg-info/top_level.txt`
+- `src/shahab_mcp_core/__pycache__/__init__.cpython-312.pyc`
+- `src/shahab_mcp_core/__pycache__/__main__.cpython-312.pyc`
+- `src/shahab_mcp_core/__pycache__/adapter.cpython-312.pyc`
+- `src/shahab_mcp_core/__pycache__/adapter_base.cpython-312.pyc`
+- `src/shahab_mcp_core/__pycache__/catalog.cpython-312.pyc`
+- `src/shahab_mcp_core/__pycache__/cli.cpython-312.pyc`
+- `src/shahab_mcp_core/__pycache__/content.cpython-312.pyc`
+- `src/shahab_mcp_core/__pycache__/contracts.cpython-312.pyc`
+- `src/shahab_mcp_core/__pycache__/models.cpython-312.pyc`
+- `src/shahab_mcp_core/__pycache__/parsers.cpython-312.pyc`
+- `src/shahab_mcp_core/__pycache__/profile.cpython-312.pyc`
+- `src/shahab_mcp_core/__pycache__/registry.cpython-312.pyc`
+- `src/shahab_mcp_core/__pycache__/server.cpython-312.pyc`
+- `src/shahab_mcp_core/__pycache__/source.cpython-312.pyc`
+- `tests/__pycache__/test_adapter_e2e.cpython-312.pyc`
+- `tests/__pycache__/test_core.cpython-312.pyc`
+- `tests/__pycache__/test_generator.cpython-312.pyc`
+- `tests/__pycache__/test_restart_stdio.cpython-312.pyc`
+- `tests/__pycache__/test_runner_replay.cpython-312.pyc`
+- `tests/__pycache__/test_site_profile.cpython-312.pyc`
+- `tests/__pycache__/test_stdio.cpython-312.pyc`

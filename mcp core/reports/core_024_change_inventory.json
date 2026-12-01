@@ -1,0 +1,38 @@
+{
+  "modified": [
+    ".agents/skills/bank-mcp-builder/SKILL.md",
+    "README.md",
+    "STATE.md",
+    "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "pyproject.toml",
+    "reports/README.md",
+    "reports/history/SHAHAB_MCP_BENCHMARK.md",
+    "reports/history/SHAHAB_MCP_EXPERIMENTS.md",
+    "scripts/build_core_wheel.py",
+    "scripts/new_bank.py",
+    "scripts/verify_generated_project.py",
+    "scripts/verify_wheel.py",
+    "src/shahab_mcp_core/__init__.py",
+    "template/bank_project/pyproject.toml",
+    "template/bank_project/src/bank_project/__main__.py",
+    "tests/test_generator.py"
+  ],
+  "added": [
+    "dist/shahab_mcp_core-0.2.4-py3-none-any.whl",
+    "reports/core_024_environment.json",
+    "reports/core_024_generated_installed_acceptance.json",
+    "reports/core_024_generated_installed_acceptance.log",
+    "reports/core_024_regression.log",
+    "reports/core_024_wheel_verification.json",
+    "reports/isolation_validation.json"
+  ],
+  "archived_or_replaced": [
+    "dist/shahab_mcp_core-0.2.3-py3-none-any.whl",
+    "src/shahab_mcp_core/banking.py",
+    "src/shahab_mcp_core/banking_products.py"
+  ],
+  "previous_wheel": "0.2.3",
+  "new_wheel": "0.2.4",
+  "runtime_change": "Only __init__.py compared with 0.2.3 wheel; two unreleased modules excluded and preserved externally."
+}

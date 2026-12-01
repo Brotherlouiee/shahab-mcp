@@ -1,0 +1,453 @@
+{
+  "status": "DRAFT",
+  "approval_ref": "",
+  "note": "طرح نمونه؛ پرسش‌ها نمونه عمومی‌اند نه متن دقیق آزمون تاریخی. پیش از تصویب، دسته‌ها، همه جزئیات سپرده‌ها، شناسه‌ها و گردش فراخوانی‌ها را مطابق بانک و نیاز هر سؤال تکمیل کنید. از شناسه واقعی مشاهده‌شده یا $ref استفاده کنید.",
+  "mode": "live",
+  "core_version": "0.2.4",
+  "python": "TODO_ABSOLUTE_BANK_VENV_PYTHON",
+  "module": "bank_project",
+  "project_root": "TODO_ABSOLUTE_BANK_ROOT",
+  "profile_path": "TODO_ABSOLUTE_BANK_PROFILE",
+  "tool_prefix": "TODO_PREFIX",
+  "deadline_seconds": 600,
+  "questions": [
+    {
+      "id": 1,
+      "text": "انواع حساب و سپرده بانک کدام‌اند؟"
+    },
+    {
+      "id": 2,
+      "text": "شرایط، مدارک و فرم افتتاح حساب چیست؟"
+    },
+    {
+      "id": 3,
+      "text": "شرایط و مدارک و فرم افتتاح سپرده ارزی چیست؟"
+    },
+    {
+      "id": 4,
+      "text": "نرخ سود، مدت و شرایط برداشت سپرده کوتاه‌مدت و بلندمدت چیست؟"
+    },
+    {
+      "id": 5,
+      "text": "انواع تسهیلات اشخاص حقیقی و حقوقی چیست؟"
+    },
+    {
+      "id": 6,
+      "text": "شرایط، مبلغ، هزینه، مدت بازپرداخت و ضمانت وام ازدواج چیست؟"
+    },
+    {
+      "id": 7,
+      "text": "شرایط، مدارک، نرخ و مدت تسهیلات سرمایه در گردش شرکت چیست؟"
+    },
+    {
+      "id": 8,
+      "text": "مبلغ، شرایط، مدارک و مدت وام تعمیر مسکن در تهران و شهرستان‌ها چیست؟"
+    },
+    {
+      "id": 9,
+      "text": "انواع و شرایط تسهیلات ارزی چیست؟"
+    },
+    {
+      "id": 10,
+      "text": "وام ازدواج، تعمیر مسکن و سرمایه در گردش را از نظر مخاطب، هدف، مبلغ، هزینه، مدارک و بازپرداخت مقایسه کن."
+    },
+    {
+      "id": 11,
+      "text": "خدمات دیجیتال و غیرحضوری و پیوندهای رسمی آن‌ها چیست؟"
+    },
+    {
+      "id": 12,
+      "text": "روش دانلود و فعال‌سازی همراه‌بانک، نسخه‌ها و امکانات چیست؟"
+    },
+    {
+      "id": 13,
+      "text": "روش ثبت، تأیید و مدیریت چک صیادی چیست؟"
+    },
+    {
+      "id": 14,
+      "text": "شماره تماس، تلفن گویا و سایر راه‌های ارتباط چیست؟"
+    },
+    {
+      "id": 15,
+      "text": "نام، نشانی و تلفن شعب شهر موردنظر چیست؟"
+    },
+    {
+      "id": 16,
+      "text": "فهرست مدارک و فرم‌های افتتاح حساب و تسهیلات با پیوند رسمی چیست؟"
+    },
+    {
+      "id": 17,
+      "text": "در منابع رسمی، ضمانت، ضامن و وثیقه چه شرایطی دارند؟"
+    },
+    {
+      "id": 18,
+      "text": "پنج خبر اخیر با تاریخ، عنوان و پیوند رسمی چیست؟"
+    },
+    {
+      "id": 19,
+      "text": "اخبار ۳۰ روز اخیر درباره تسهیلات، حساب و خدمات دیجیتال چیست؟"
+    },
+    {
+      "id": 20,
+      "text": "مراحل پیشنهادی برای مشتری جدید از افتتاح حساب تا فعال‌سازی خدمات و درخواست تعمیر مسکن چیست؟"
+    }
+  ],
+  "calls": [
+    {
+      "key": "accounts",
+      "questions": [
+        1,
+        2,
+        3,
+        4,
+        20
+      ],
+      "tool": "services",
+      "arguments": {
+        "category_id": "accounts",
+        "limit": 100
+      }
+    },
+    {
+      "key": "deposits",
+      "questions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "tool": "services",
+      "arguments": {
+        "category_id": "deposits",
+        "limit": 100
+      }
+    },
+    {
+      "key": "account_docs",
+      "questions": [
+        2,
+        3,
+        16,
+        20
+      ],
+      "tool": "documents",
+      "arguments": {
+        "category_id": "accounts",
+        "limit": 100
+      }
+    },
+    {
+      "key": "deposit_detail_example",
+      "questions": [
+        2,
+        3,
+        4
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$ref": "deposits.data.services[0].service_id"
+        }
+      }
+    },
+    {
+      "key": "loans",
+      "questions": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        20
+      ],
+      "tool": "services",
+      "arguments": {
+        "category_id": "loans",
+        "limit": 100
+      }
+    },
+    {
+      "key": "marriage",
+      "questions": [
+        6,
+        10
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": "TODO_SELECT_FROM_OBSERVED_MARRIAGE"
+      }
+    },
+    {
+      "key": "working_capital",
+      "questions": [
+        7,
+        10
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": "TODO_SELECT_FROM_OBSERVED_WORKING_CAPITAL"
+      }
+    },
+    {
+      "key": "repair",
+      "questions": [
+        8,
+        10,
+        20
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": "TODO_SELECT_FROM_OBSERVED_REPAIR"
+      }
+    },
+    {
+      "key": "fx",
+      "questions": [
+        9
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": "TODO_SELECT_FROM_OBSERVED_FX"
+      }
+    },
+    {
+      "key": "digital",
+      "questions": [
+        11,
+        12,
+        13,
+        20
+      ],
+      "tool": "digital_systems",
+      "arguments": {}
+    },
+    {
+      "key": "mobile",
+      "questions": [
+        12,
+        20
+      ],
+      "tool": "digital_systems",
+      "arguments": {
+        "query": "همراه بانک"
+      }
+    },
+    {
+      "key": "cheque",
+      "questions": [
+        13
+      ],
+      "tool": "digital_systems",
+      "arguments": {
+        "query": "مدیریت چک"
+      }
+    },
+    {
+      "key": "contact",
+      "questions": [
+        14
+      ],
+      "tool": "contact",
+      "arguments": {}
+    },
+    {
+      "key": "branches",
+      "questions": [
+        15
+      ],
+      "tool": "branches",
+      "arguments": {
+        "city": "TODO_CITY",
+        "limit": 100
+      }
+    },
+    {
+      "key": "loan_docs",
+      "questions": [
+        16
+      ],
+      "tool": "documents",
+      "arguments": {
+        "category_id": "loans",
+        "limit": 100
+      }
+    },
+    {
+      "key": "read_doc",
+      "questions": [
+        16
+      ],
+      "tool": "read_document",
+      "arguments": {
+        "document_id": {
+          "$ref": "account_docs.data.items[0].document_id"
+        },
+        "max_chars": 4000
+      }
+    },
+    {
+      "key": "guarantee",
+      "questions": [
+        17
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "ضمانت",
+        "limit": 100
+      }
+    },
+    {
+      "key": "guarantor",
+      "questions": [
+        17
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "ضامن",
+        "limit": 100
+      }
+    },
+    {
+      "key": "collateral",
+      "questions": [
+        17
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "وثیقه",
+        "limit": 100
+      }
+    },
+    {
+      "key": "news",
+      "questions": [
+        18
+      ],
+      "tool": "news",
+      "arguments": {
+        "limit": 5
+      }
+    },
+    {
+      "key": "news_loans",
+      "questions": [
+        19
+      ],
+      "tool": "news",
+      "arguments": {
+        "query": "تسهیلات",
+        "from_date": {
+          "$date_offset": -29
+        },
+        "to_date": {
+          "$date_offset": 0
+        },
+        "limit": 50
+      }
+    },
+    {
+      "key": "news_accounts",
+      "questions": [
+        19
+      ],
+      "tool": "news",
+      "arguments": {
+        "query": "حساب",
+        "from_date": {
+          "$date_offset": -29
+        },
+        "to_date": {
+          "$date_offset": 0
+        },
+        "limit": 50
+      }
+    },
+    {
+      "key": "news_digital",
+      "questions": [
+        19
+      ],
+      "tool": "news",
+      "arguments": {
+        "query": "خدمات دیجیتال",
+        "from_date": {
+          "$date_offset": -29
+        },
+        "to_date": {
+          "$date_offset": 0
+        },
+        "limit": 50
+      }
+    },
+    {
+      "key": "sitemap",
+      "questions": [],
+      "tool": "sitemap",
+      "arguments": {
+        "refresh": false,
+        "limit": 50
+      }
+    },
+    {
+      "key": "categories",
+      "questions": [],
+      "tool": "categories",
+      "arguments": {
+        "limit": 50
+      }
+    },
+    {
+      "key": "pages",
+      "questions": [],
+      "tool": "list_pages",
+      "arguments": {
+        "category_id": "TODO_OBSERVED_CATEGORY",
+        "limit": 20
+      }
+    },
+    {
+      "key": "page",
+      "questions": [],
+      "tool": "read_page",
+      "arguments": {
+        "page_id": {
+          "$ref": "pages.data.items[0].page_id"
+        },
+        "max_chars": 4000
+      }
+    },
+    {
+      "key": "faq",
+      "questions": [
+        12,
+        13,
+        20
+      ],
+      "tool": "faq",
+      "arguments": {
+        "query": "فعال سازی",
+        "limit": 30
+      }
+    },
+    {
+      "key": "rss_list",
+      "questions": [],
+      "tool": "rss",
+      "arguments": {
+        "limit": 10
+      }
+    },
+    {
+      "key": "rss_read",
+      "questions": [],
+      "tool": "rss",
+      "arguments": {
+        "feed_id": {
+          "$ref": "rss_list.data.items[0].feed_id"
+        },
+        "limit": 20
+      }
+    }
+  ]
+}

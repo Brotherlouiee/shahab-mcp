@@ -1,0 +1,45 @@
+"""Verify the reference wheel against source, project metadata and an installed import."""
+from __future__ import annotations
+import base64,csv,hashlib,io,json,os,subprocess,sys,tempfile,tomllib,venv,zipfile
+from email.parser import BytesParser
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+PROJECT=tomllib.loads((ROOT/'pyproject.toml').read_text(encoding='utf-8'))['project']
+VERSION=PROJECT['version']
+wheels=list((ROOT/'dist').glob('shahab_mcp_core-*.whl'))
+if len(wheels)!=1 or wheels[0].name!=f'shahab_mcp_core-{VERSION}-py3-none-any.whl':
+    raise SystemExit('Expected one wheel with the project version')
+wheel=wheels[0]
+source=ROOT/'src'/'shahab_mcp_core'
+expected={p.relative_to(source.parent).as_posix():p.read_bytes() for p in source.rglob('*')
+          if p.is_file() and p.suffix in {'.py','.json'} and '__pycache__' not in p.parts}
+with zipfile.ZipFile(wheel) as archive:
+    if archive.testzip() is not None:raise SystemExit('Wheel CRC mismatch')
+    actual={n:archive.read(n) for n in archive.namelist() if n.startswith('shahab_mcp_core/') and not n.endswith('/')}
+    if actual!=expected:raise SystemExit('Wheel/source contents differ')
+    metadata=BytesParser().parsebytes(archive.read(next(n for n in archive.namelist() if n.endswith('.dist-info/METADATA'))))
+    if metadata['Name']!=PROJECT['name'] or metadata['Version']!=VERSION or metadata['Requires-Python']!=PROJECT['requires-python']:
+        raise SystemExit('Wheel/project metadata mismatch')
+    if {s.replace(' ','') for s in metadata.get_all('Requires-Dist',[])}!={s.replace(' ','') for s in PROJECT['dependencies']}:
+        raise SystemExit('Wheel dependency metadata mismatch')
+    record=next(n for n in archive.namelist() if n.endswith('.dist-info/RECORD'))
+    seen=set()
+    for name,digest,size in csv.reader(io.StringIO(archive.read(record).decode())):
+        if name in seen:raise SystemExit('Duplicate RECORD path')
+        seen.add(name)
+        if name==record:continue
+        body=archive.read(name); calculated='sha256='+base64.urlsafe_b64encode(hashlib.sha256(body).digest()).decode().rstrip('=')
+        if digest!=calculated or size!=str(len(body)):raise SystemExit(f'Wheel RECORD mismatch: {name}')
+    if seen!={n for n in archive.namelist() if not n.endswith('/')}:raise SystemExit('Wheel RECORD coverage mismatch')
+with tempfile.TemporaryDirectory(prefix='core-wheel-') as td:
+    env_dir=Path(td)/'venv';venv.EnvBuilder(with_pip=True).create(env_dir)
+    python=env_dir/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
+    subprocess.run([str(python),'-m','pip','install','--no-index','--no-deps',str(wheel)],cwd=td,check=True,capture_output=True,timeout=60)
+    code='import shahab_mcp_core,json,sys;from importlib.metadata import version;print(json.dumps({"runtime":shahab_mcp_core.__version__,"metadata":version("shahab-mcp-core"),"module":shahab_mcp_core.__file__}))'
+    probe=json.loads(subprocess.check_output([str(python),'-I','-c',code],cwd=td,text=True,timeout=15))
+    if probe['runtime']!=VERSION or probe['metadata']!=VERSION or env_dir.resolve() not in Path(probe['module']).resolve().parents:
+        raise SystemExit('Installed version/import mismatch')
+print(json.dumps({'status':'PASS','wheel':wheel.name,'sha256':hashlib.sha256(wheel.read_bytes()).hexdigest(),
+                  'source_files':len(expected),'metadata':VERSION,'installed_runtime':probe['runtime'],
+                  'isolated_import':True,'record_verified':True},indent=2))

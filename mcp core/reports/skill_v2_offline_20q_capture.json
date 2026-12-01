@@ -1,0 +1,915 @@
+{
+  "plan_sha256": "287a45402dafa319ae053f7b1a097d36e2d7d486fd330fc7cee4bdc8f905b289",
+  "profile_sha256": "55b784064961cad28c331b8c86dfaa6793a507ff7123643fa483f356503551f6",
+  "mode": "offline",
+  "questions": [
+    {
+      "id": 1,
+      "text": "سؤال آزمایشی 1"
+    },
+    {
+      "id": 2,
+      "text": "سؤال آزمایشی 2"
+    },
+    {
+      "id": 3,
+      "text": "سؤال آزمایشی 3"
+    },
+    {
+      "id": 4,
+      "text": "سؤال آزمایشی 4"
+    },
+    {
+      "id": 5,
+      "text": "سؤال آزمایشی 5"
+    },
+    {
+      "id": 6,
+      "text": "سؤال آزمایشی 6"
+    },
+    {
+      "id": 7,
+      "text": "سؤال آزمایشی 7"
+    },
+    {
+      "id": 8,
+      "text": "سؤال آزمایشی 8"
+    },
+    {
+      "id": 9,
+      "text": "سؤال آزمایشی 9"
+    },
+    {
+      "id": 10,
+      "text": "سؤال آزمایشی 10"
+    },
+    {
+      "id": 11,
+      "text": "سؤال آزمایشی 11"
+    },
+    {
+      "id": 12,
+      "text": "سؤال آزمایشی 12"
+    },
+    {
+      "id": 13,
+      "text": "سؤال آزمایشی 13"
+    },
+    {
+      "id": 14,
+      "text": "سؤال آزمایشی 14"
+    },
+    {
+      "id": 15,
+      "text": "سؤال آزمایشی 15"
+    },
+    {
+      "id": 16,
+      "text": "سؤال آزمایشی 16"
+    },
+    {
+      "id": 17,
+      "text": "سؤال آزمایشی 17"
+    },
+    {
+      "id": 18,
+      "text": "سؤال آزمایشی 18"
+    },
+    {
+      "id": 19,
+      "text": "سؤال آزمایشی 19"
+    },
+    {
+      "id": 20,
+      "text": "سؤال آزمایشی 20"
+    }
+  ],
+  "installed": {
+    "core_version": "0.2.4",
+    "core_origin": "/tmp/bank024-test/lib/python3.13/site-packages/shahab_mcp_core/__init__.py",
+    "bank_origin": "/tmp/bank024-test/lib/python3.13/site-packages/bank_project/__init__.py",
+    "prefix": "/tmp/bank024-test",
+    "base_prefix": "/usr",
+    "bank_distributions": {
+      "bank-synthetic-bank-mcp": "0.1.0"
+    },
+    "core_wheel_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
+    "core_files_verified": 14
+  },
+  "started_utc": "2026-12-01T12:22:16.619189+00:00",
+  "calls": [
+    {
+      "key": "services",
+      "questions": [
+        1
+      ],
+      "tool": "syntheti_services",
+      "called": true,
+      "arguments": {},
+      "is_error": false,
+      "result": {
+        "status": "ok",
+        "data": {
+          "items": [
+            {
+              "service_id": "8923f7d5d1300a38a766bc4e",
+              "title": "تسهیلات نمونه",
+              "service_type": "unclassified",
+              "category_id": "services",
+              "source_url": "https://bank.example.test/services",
+              "source_sha256": "9bfc1d57e758f59408cbff8b3bcd55f47ac3da6af79bc85fe05d22191c992612",
+              "observed_at": "2026-12-01T12:22:14.370194+00:00",
+              "url": "https://bank.example.test/loan",
+              "bank_id": "synthetic_bank"
+            }
+          ],
+          "services": [
+            {
+              "service_id": "8923f7d5d1300a38a766bc4e",
+              "title": "تسهیلات نمونه",
+              "service_type": "unclassified",
+              "category_id": "services",
+              "source_url": "https://bank.example.test/services",
+              "source_sha256": "9bfc1d57e758f59408cbff8b3bcd55f47ac3da6af79bc85fe05d22191c992612",
+              "observed_at": "2026-12-01T12:22:14.370194+00:00",
+              "url": "https://bank.example.test/loan",
+              "bank_id": "synthetic_bank"
+            }
+          ],
+          "next_page_token": null
+        },
+        "sources": [
+          {
+            "requested_url": "https://bank.example.test/services",
+            "url": "https://bank.example.test/services",
+            "sha256": "9bfc1d57e758f59408cbff8b3bcd55f47ac3da6af79bc85fe05d22191c992612",
+            "observed_at": "2026-12-01T12:22:14.370194+00:00",
+            "status_code": 200,
+            "content_type": "text/html",
+            "response_bytes": 128,
+            "latency_ms": 0.0,
+            "freshness": "offline",
+            "tls_verification": "verified"
+          }
+        ],
+        "observed_at": "2026-12-01T12:22:17.850196+00:00",
+        "freshness": "offline",
+        "coverage": {},
+        "warnings": [],
+        "error": null
+      },
+      "seconds": 1.285422
+    },
+    {
+      "key": "service_details",
+      "questions": [
+        2
+      ],
+      "tool": "syntheti_service_details",
+      "called": true,
+      "arguments": {
+        "service_id": "8923f7d5d1300a38a766bc4e"
+      },
+      "is_error": false,
+      "result": {
+        "status": "ok",
+        "data": {
+          "service_id": "8923f7d5d1300a38a766bc4e",
+          "title": "تسهیلات نمونه",
+          "text": "تسهیلات نمونه مدارک هویتی الزامی است.",
+          "headings": [
+            "تسهیلات نمونه"
+          ],
+          "tables": [],
+          "lists": [],
+          "key_values": [],
+          "structured_data": [],
+          "links": [],
+          "completeness": "observed_structure_only"
+        },
+        "sources": [
+          {
+            "requested_url": "https://bank.example.test/loan",
+            "url": "https://bank.example.test/loan",
+            "sha256": "55a70f42c372c992bb1c576a4ff8cbf68237dbfa3d51a17b458cb42600bb744d",
+            "observed_at": "2026-12-01T12:22:14.370458+00:00",
+            "status_code": 200,
+            "content_type": "text/html",
+            "response_bytes": 96,
+            "latency_ms": 0.0,
+            "freshness": "offline",
+            "tls_verification": "verified"
+          }
+        ],
+        "observed_at": "2026-12-01T12:22:19.146255+00:00",
+        "freshness": "offline",
+        "coverage": {},
+        "warnings": [],
+        "error": null
+      },
+      "seconds": 0.017196
+    },
+    {
+      "key": "search",
+      "questions": [
+        3
+      ],
+      "tool": "syntheti_search",
+      "called": true,
+      "arguments": {
+        "query": "مدارک هویتی"
+      },
+      "is_error": false,
+      "result": {
+        "status": "ok",
+        "data": {
+          "items": [
+            {
+              "service_id": "8923f7d5d1300a38a766bc4e",
+              "title": "تسهیلات نمونه",
+              "service_type": "unclassified",
+              "category_id": "services",
+              "source_url": "https://bank.example.test/services",
+              "source_sha256": "9bfc1d57e758f59408cbff8b3bcd55f47ac3da6af79bc85fe05d22191c992612",
+              "observed_at": "2026-12-01T12:22:14.370194+00:00",
+              "url": "https://bank.example.test/loan",
+              "bank_id": "synthetic_bank",
+              "search_content": "title text تسهیلات نمونه مدارک هویتی الزامی است. headings تسهیلات نمونه heading_rows level 1 text تسهیلات نمونه links external_references tables lists key_values structured_data contact_channels truncated",
+              "content_source_url": "https://bank.example.test/loan",
+              "content_source_sha256": "55a70f42c372c992bb1c576a4ff8cbf68237dbfa3d51a17b458cb42600bb744d",
+              "content_observed_at": "2026-12-01T12:22:14.370458+00:00",
+              "matched_fields": [
+                "search_content"
+              ],
+              "match_type": "previously_read_content",
+              "snippet": "title text تسهیلات نمونه مدارک هویتی الزامی است. headings تسهیلات نمونه heading_rows level 1 text تسهیلات نمونه links external_references tables lists key_values structured_data contact_channels truncated"
+            }
+          ],
+          "search_scope": "registered_and_previously_read_content",
+          "whole_site_search": false
+        },
+        "sources": [],
+        "observed_at": "2026-12-01T12:22:19.155946+00:00",
+        "freshness": "cached",
+        "coverage": {
+          "indexed_items": 2,
+          "whole_site_search": false
+        },
+        "warnings": [],
+        "error": null
+      },
+      "seconds": 0.008942
+    },
+    {
+      "key": "sitemap",
+      "questions": [
+        4
+      ],
+      "tool": "syntheti_sitemap",
+      "called": true,
+      "arguments": {},
+      "is_error": false,
+      "result": {
+        "status": "partial",
+        "data": {
+          "items": [
+            {
+              "title": "services",
+              "category_type": "configured_route",
+              "source_url": "https://bank.example.test/services",
+              "source_sha256": "9bfc1d57e758f59408cbff8b3bcd55f47ac3da6af79bc85fe05d22191c992612",
+              "observed_at": "2026-12-01T12:22:14.370194+00:00",
+              "evidence_status": "observed",
+              "url": "https://bank.example.test/services",
+              "category_id": "d503e37727a3ff2d99ee0da4",
+              "bank_id": "synthetic_bank"
+            },
+            {
+              "title": "https://bank.example.test/services",
+              "summary": "تسهیلات نمونه جزئیات",
+              "category_id": "d503e37727a3ff2d99ee0da4",
+              "node_type": "category",
+              "source_url": "https://bank.example.test/services",
+              "source_sha256": "9bfc1d57e758f59408cbff8b3bcd55f47ac3da6af79bc85fe05d22191c992612",
+              "observed_at": "2026-12-01T12:22:14.370194+00:00",
+              "access_status": "observed",
+              "parent_ids": [],
+              "content_type": "text/html",
+              "search_content": "title text تسهیلات نمونه جزئیات headings تسهیلات نمونه heading_rows level 2 text تسهیلات نمونه links text جزئیات url https://bank.example.test/loan external_references tables lists key_values structured_data contact_channels truncated",
+              "content_source_url": "https://bank.example.test/services",
+              "content_source_sha256": "9bfc1d57e758f59408cbff8b3bcd55f47ac3da6af79bc85fe05d22191c992612",
+              "content_observed_at": "2026-12-01T12:22:14.370194+00:00",
+              "url": "https://bank.example.test/services",
+              "page_id": "65b8e61b936f45220206d893",
+              "bank_id": "synthetic_bank"
+            }
+          ],
+          "next_page_token": null
+        },
+        "sources": [],
+        "observed_at": "2026-12-01T12:22:19.164036+00:00",
+        "freshness": "cached",
+        "coverage": {
+          "observed_nodes": 2,
+          "automatic_discovery": false
+        },
+        "warnings": [
+          "sitemap returns registered observations only; automatic link traversal is disabled"
+        ],
+        "error": null
+      },
+      "seconds": 0.008754
+    },
+    {
+      "key": "categories",
+      "questions": [
+        5
+      ],
+      "tool": "syntheti_categories",
+      "called": true,
+      "arguments": {},
+      "is_error": false,
+      "result": {
+        "status": "ok",
+        "data": {
+          "items": [
+            {
+              "title": "https://bank.example.test/services",
+              "summary": "تسهیلات نمونه جزئیات",
+              "category_id": "d503e37727a3ff2d99ee0da4",
+              "node_type": "category",
+              "source_url": "https://bank.example.test/services",
+              "source_sha256": "9bfc1d57e758f59408cbff8b3bcd55f47ac3da6af79bc85fe05d22191c992612",
+              "observed_at": "2026-12-01T12:22:14.370194+00:00",
+              "access_status": "observed",
+              "parent_ids": [],
+              "content_type": "text/html",
+              "search_content": "title text تسهیلات نمونه جزئیات headings تسهیلات نمونه heading_rows level 2 text تسهیلات نمونه links text جزئیات url https://bank.example.test/loan external_references tables lists key_values structured_data contact_channels truncated",
+              "content_source_url": "https://bank.example.test/services",
+              "content_source_sha256": "9bfc1d57e758f59408cbff8b3bcd55f47ac3da6af79bc85fe05d22191c992612",
+              "content_observed_at": "2026-12-01T12:22:14.370194+00:00",
+              "url": "https://bank.example.test/services",
+              "page_id": "65b8e61b936f45220206d893",
+              "bank_id": "synthetic_bank"
+            }
+          ]
+        },
+        "sources": [],
+        "observed_at": "2026-12-01T12:22:19.172304+00:00",
+        "freshness": "cached",
+        "coverage": {
+          "automatic_discovery": false
+        },
+        "warnings": [
+          "only configured or previously observed categories are returned"
+        ],
+        "error": null
+      },
+      "seconds": 0.006318
+    },
+    {
+      "key": "list_pages",
+      "questions": [
+        6
+      ],
+      "tool": "syntheti_list_pages",
+      "called": true,
+      "arguments": {
+        "category_id": "synthetic_missing"
+      },
+      "is_error": false,
+      "result": {
+        "status": "not_found",
+        "data": {
+          "items": [],
+          "next_page_token": null
+        },
+        "sources": [],
+        "observed_at": "2026-12-01T12:22:19.179320+00:00",
+        "freshness": "cached",
+        "coverage": {
+          "registered_pages": 0
+        },
+        "warnings": [],
+        "error": null
+      },
+      "seconds": 0.009408
+    },
+    {
+      "key": "read_page",
+      "questions": [
+        7
+      ],
+      "tool": "syntheti_read_page",
+      "called": true,
+      "arguments": {
+        "page_id": "synthetic_missing"
+      },
+      "is_error": false,
+      "result": {
+        "status": "not_found",
+        "data": null,
+        "sources": [],
+        "observed_at": "2026-12-01T12:22:19.189965+00:00",
+        "freshness": "offline",
+        "coverage": {},
+        "warnings": [
+          "page_id_not_observed"
+        ],
+        "error": null
+      },
+      "seconds": 0.008744
+    },
+    {
+      "key": "documents",
+      "questions": [
+        8
+      ],
+      "tool": "syntheti_documents",
+      "called": true,
+      "arguments": {},
+      "is_error": false,
+      "result": {
+        "status": "not_supported",
+        "data": {},
+        "sources": [],
+        "observed_at": "2026-12-01T12:22:19.197212+00:00",
+        "freshness": "offline",
+        "coverage": {
+          "route": "documents",
+          "configured": false
+        },
+        "warnings": [
+          "public_route_not_configured"
+        ],
+        "error": null
+      },
+      "seconds": 0.008181
+    },
+    {
+      "key": "read_document",
+      "questions": [
+        9
+      ],
+      "tool": "syntheti_read_document",
+      "called": true,
+      "arguments": {
+        "document_id": "synthetic_missing"
+      },
+      "is_error": false,
+      "result": {
+        "status": "not_found",
+        "data": null,
+        "sources": [],
+        "observed_at": "2026-12-01T12:22:19.205072+00:00",
+        "freshness": "offline",
+        "coverage": {},
+        "warnings": [
+          "document_id_not_observed"
+        ],
+        "error": null
+      },
+      "seconds": 0.006649
+    },
+    {
+      "key": "digital_systems",
+      "questions": [
+        10
+      ],
+      "tool": "syntheti_digital_systems",
+      "called": true,
+      "arguments": {},
+      "is_error": false,
+      "result": {
+        "status": "not_supported",
+        "data": {
+          "systems": [],
+          "external_references": []
+        },
+        "sources": [],
+        "observed_at": "2026-12-01T12:22:19.211480+00:00",
+        "freshness": "offline",
+        "coverage": {
+          "route": "digital_systems",
+          "configured": false
+        },
+        "warnings": [
+          "public_route_not_configured"
+        ],
+        "error": null
+      },
+      "seconds": 0.007208
+    },
+    {
+      "key": "contact",
+      "questions": [
+        11
+      ],
+      "tool": "syntheti_contact",
+      "called": true,
+      "arguments": {},
+      "is_error": false,
+      "result": {
+        "status": "not_supported",
+        "data": {},
+        "sources": [],
+        "observed_at": "2026-12-01T12:22:19.218769+00:00",
+        "freshness": "offline",
+        "coverage": {
+          "route": "contact",
+          "configured": false
+        },
+        "warnings": [
+          "public_route_not_configured"
+        ],
+        "error": null
+      },
+      "seconds": 0.006624
+    },
+    {
+      "key": "branches",
+      "questions": [
+        12
+      ],
+      "tool": "syntheti_branches",
+      "called": true,
+      "arguments": {},
+      "is_error": false,
+      "result": {
+        "status": "not_supported",
+        "data": {},
+        "sources": [],
+        "observed_at": "2026-12-01T12:22:19.225319+00:00",
+        "freshness": "offline",
+        "coverage": {
+          "route": "branches",
+          "configured": false
+        },
+        "warnings": [
+          "public_route_not_configured"
+        ],
+        "error": null
+      },
+      "seconds": 0.006018
+    },
+    {
+      "key": "news",
+      "questions": [
+        13
+      ],
+      "tool": "syntheti_news",
+      "called": true,
+      "arguments": {},
+      "is_error": false,
+      "result": {
+        "status": "not_supported",
+        "data": {},
+        "sources": [],
+        "observed_at": "2026-12-01T12:22:19.231278+00:00",
+        "freshness": "offline",
+        "coverage": {
+          "route": "news",
+          "configured": false
+        },
+        "warnings": [
+          "public_route_not_configured"
+        ],
+        "error": null
+      },
+      "seconds": 0.006429
+    },
+    {
+      "key": "rss",
+      "questions": [
+        14
+      ],
+      "tool": "syntheti_rss",
+      "called": true,
+      "arguments": {},
+      "is_error": false,
+      "result": {
+        "status": "not_supported",
+        "data": {},
+        "sources": [],
+        "observed_at": "2026-12-01T12:22:19.237870+00:00",
+        "freshness": "offline",
+        "coverage": {
+          "route": "rss",
+          "configured": false
+        },
+        "warnings": [
+          "public_route_not_configured"
+        ],
+        "error": null
+      },
+      "seconds": 0.007769
+    },
+    {
+      "key": "faq",
+      "questions": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "tool": "syntheti_faq",
+      "called": true,
+      "arguments": {
+        "query": "فعال سازی"
+      },
+      "is_error": false,
+      "result": {
+        "status": "not_supported",
+        "data": {},
+        "sources": [],
+        "observed_at": "2026-12-01T12:22:19.245576+00:00",
+        "freshness": "offline",
+        "coverage": {
+          "route": "faq",
+          "configured": false
+        },
+        "warnings": [
+          "public_route_not_configured"
+        ],
+        "error": null
+      },
+      "seconds": 0.006457
+    }
+  ],
+  "registered_tools": [
+    "syntheti_branches",
+    "syntheti_categories",
+    "syntheti_contact",
+    "syntheti_digital_systems",
+    "syntheti_documents",
+    "syntheti_faq",
+    "syntheti_list_pages",
+    "syntheti_news",
+    "syntheti_read_document",
+    "syntheti_read_page",
+    "syntheti_rss",
+    "syntheti_search",
+    "syntheti_service_details",
+    "syntheti_services",
+    "syntheti_sitemap"
+  ],
+  "transport": "MCP SDK STDIO",
+  "run_status": "CAPTURE_COMPLETE",
+  "seconds": 2.785621,
+  "called_tools": [
+    "syntheti_branches",
+    "syntheti_categories",
+    "syntheti_contact",
+    "syntheti_digital_systems",
+    "syntheti_documents",
+    "syntheti_faq",
+    "syntheti_list_pages",
+    "syntheti_news",
+    "syntheti_read_document",
+    "syntheti_read_page",
+    "syntheti_rss",
+    "syntheti_search",
+    "syntheti_service_details",
+    "syntheti_services",
+    "syntheti_sitemap"
+  ],
+  "finished_utc": "2026-12-01T12:22:19.404851+00:00",
+  "test_scope": "Synthetic offline transport/capture test; unsupported/missing fixture cases intentional; no semantic score or live acceptance.",
+  "test_plan": {
+    "status": "APPROVED",
+    "approval_ref": "synthetic_test_only_not_owner_approval",
+    "mode": "offline",
+    "core_version": "0.2.4",
+    "python": "/tmp/bank024-test/bin/python",
+    "module": "bank_project",
+    "project_root": "/tmp/skill-v2-jpzb0fhw/bank",
+    "profile_path": "/tmp/skill-v2-jpzb0fhw/bank/config/bank_profile.json",
+    "tool_prefix": "syntheti",
+    "deadline_seconds": 60,
+    "questions": [
+      {
+        "id": 1,
+        "text": "سؤال آزمایشی 1"
+      },
+      {
+        "id": 2,
+        "text": "سؤال آزمایشی 2"
+      },
+      {
+        "id": 3,
+        "text": "سؤال آزمایشی 3"
+      },
+      {
+        "id": 4,
+        "text": "سؤال آزمایشی 4"
+      },
+      {
+        "id": 5,
+        "text": "سؤال آزمایشی 5"
+      },
+      {
+        "id": 6,
+        "text": "سؤال آزمایشی 6"
+      },
+      {
+        "id": 7,
+        "text": "سؤال آزمایشی 7"
+      },
+      {
+        "id": 8,
+        "text": "سؤال آزمایشی 8"
+      },
+      {
+        "id": 9,
+        "text": "سؤال آزمایشی 9"
+      },
+      {
+        "id": 10,
+        "text": "سؤال آزمایشی 10"
+      },
+      {
+        "id": 11,
+        "text": "سؤال آزمایشی 11"
+      },
+      {
+        "id": 12,
+        "text": "سؤال آزمایشی 12"
+      },
+      {
+        "id": 13,
+        "text": "سؤال آزمایشی 13"
+      },
+      {
+        "id": 14,
+        "text": "سؤال آزمایشی 14"
+      },
+      {
+        "id": 15,
+        "text": "سؤال آزمایشی 15"
+      },
+      {
+        "id": 16,
+        "text": "سؤال آزمایشی 16"
+      },
+      {
+        "id": 17,
+        "text": "سؤال آزمایشی 17"
+      },
+      {
+        "id": 18,
+        "text": "سؤال آزمایشی 18"
+      },
+      {
+        "id": 19,
+        "text": "سؤال آزمایشی 19"
+      },
+      {
+        "id": 20,
+        "text": "سؤال آزمایشی 20"
+      }
+    ],
+    "calls": [
+      {
+        "key": "services",
+        "tool": "services",
+        "questions": [
+          1
+        ],
+        "arguments": {}
+      },
+      {
+        "key": "service_details",
+        "tool": "service_details",
+        "questions": [
+          2
+        ],
+        "arguments": {
+          "service_id": {
+            "$ref": "services.data.services[0].service_id"
+          }
+        }
+      },
+      {
+        "key": "search",
+        "tool": "search",
+        "questions": [
+          3
+        ],
+        "arguments": {
+          "query": "مدارک هویتی"
+        }
+      },
+      {
+        "key": "sitemap",
+        "tool": "sitemap",
+        "questions": [
+          4
+        ],
+        "arguments": {}
+      },
+      {
+        "key": "categories",
+        "tool": "categories",
+        "questions": [
+          5
+        ],
+        "arguments": {}
+      },
+      {
+        "key": "list_pages",
+        "tool": "list_pages",
+        "questions": [
+          6
+        ],
+        "arguments": {
+          "category_id": "synthetic_missing"
+        }
+      },
+      {
+        "key": "read_page",
+        "tool": "read_page",
+        "questions": [
+          7
+        ],
+        "arguments": {
+          "page_id": "synthetic_missing"
+        }
+      },
+      {
+        "key": "documents",
+        "tool": "documents",
+        "questions": [
+          8
+        ],
+        "arguments": {}
+      },
+      {
+        "key": "read_document",
+        "tool": "read_document",
+        "questions": [
+          9
+        ],
+        "arguments": {
+          "document_id": "synthetic_missing"
+        }
+      },
+      {
+        "key": "digital_systems",
+        "tool": "digital_systems",
+        "questions": [
+          10
+        ],
+        "arguments": {}
+      },
+      {
+        "key": "contact",
+        "tool": "contact",
+        "questions": [
+          11
+        ],
+        "arguments": {}
+      },
+      {
+        "key": "branches",
+        "tool": "branches",
+        "questions": [
+          12
+        ],
+        "arguments": {}
+      },
+      {
+        "key": "news",
+        "tool": "news",
+        "questions": [
+          13
+        ],
+        "arguments": {}
+      },
+      {
+        "key": "rss",
+        "tool": "rss",
+        "questions": [
+          14
+        ],
+        "arguments": {}
+      },
+      {
+        "key": "faq",
+        "tool": "faq",
+        "questions": [
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "arguments": {
+          "query": "فعال سازی"
+        }
+      }
+    ]
+  }
+}

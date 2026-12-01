@@ -1,0 +1,41 @@
+# Local-only legacy projects and archives
+/MCP گردشگری/
+/_mission02_deliverables/
+/_mission02_backups/
+/_archive/
+**/snapshots/
+**/reference_input/saman/
+# Virtual environments, generated runtime state
+**/.venv/
+**/venv/
+**/__pycache__/
+*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/build/
+**/*.egg-info/
+**/test-state*/
+**/test_state*/
+**/.graphify/
+**/graphify-out/
+*.tmp
+*.bak
+*.swp
+*.zip
+*.rar
+*.7z
+# Credentials and private settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+secrets.json
+# Distribution artifacts; keep only the canonical Core wheel
+**/dist/*
+*.whl
+!/mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl
