@@ -1,0 +1,17 @@
+{
+  "rea_version": "7.0.0",
+  "session_mcp_tool_advertised": false,
+  "attempts": [
+    {
+      "command": "rea list-browser-targets http://127.0.0.1:9225 --json",
+      "result": "provider_unavailable",
+      "reason": "endpoint_unreachable"
+    },
+    {
+      "command": "rea inspect-web-page http://127.0.0.1:9225 <local-catalog-target> --detail summary",
+      "result": "provider_unavailable",
+      "reason": "endpoint_unreachable"
+    }
+  ],
+  "interpretation": "No REA Evidence ID produced. Local inert replay was available but CDP transport was unreachable to the REA CLI process."
+}
