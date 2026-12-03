@@ -4,3 +4,4 @@
 {"mission": "step04", "activity": "graphify-extract", "status": "BLOCKED", "cause": "missing OPENAI_API_KEY for selected backend", "evidence": "GRAPHIFY_VALIDATION_REPORT.md"}
 {"mission": "step04", "activity": "windows-runtime", "status": "UNAVAILABLE", "evidence": "Linux-only executor"}
 {"mission": "step04", "activity": "license-review", "status": "BLOCKED", "cause": "no project license/metadata license"}
+{"mission": "step04", "activity": "total-wall-time", "status": "MEASURED", "started_utc": "2026-12-03T17:12:07.660343+00:00", "finished_utc": "2026-12-03T17:36:58.744230+00:00", "elapsed_seconds": 1491.083887, "timer_basis": "UTC wall clock; includes interruption; clock adjustments possible"}
