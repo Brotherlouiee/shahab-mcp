@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "shahab-mcp-core"
-version = "0.2.4"
+version = "0.2.5.dev4"
 description = "Reusable, read-only MCP core for public bank information"
 requires-python = ">=3.11"
 dependencies = [

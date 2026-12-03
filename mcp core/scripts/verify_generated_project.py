@@ -34,6 +34,7 @@ def clean_env():
     env = dict(os.environ)
     for key in ('PYTHONPATH', 'PYTHONHOME', 'SHAHAB_BANK_PROFILE'):
         env.pop(key, None)
+    env.setdefault('SOURCE_DATE_EPOCH', '0')
     return env
 
 
@@ -169,10 +170,11 @@ def main():
     report = {'started_at': datetime.now(timezone.utc).isoformat(), 'core_version': VERSION,
               'status': 'FAIL', 'offline': {'status': 'NOT_RUN'}, 'live': []}
     try:
-        wheels = list((ROOT / 'dist').glob('shahab_mcp_core-*.whl'))
         expected = f'shahab_mcp_core-{VERSION}-py3-none-any.whl'
-        assert len(wheels) == 1 and wheels[0].name == expected, 'Expected one reference Core wheel matching project metadata'
-        core = wheels[0]
+        core = ROOT / 'dist' / expected
+        assert core.is_file(), 'Expected reference Core wheel matching project metadata'
+        stable = ROOT / 'dist' / 'shahab_mcp_core-0.2.4-py3-none-any.whl'
+        assert stable.is_file() and sha256(stable) == 'c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db', 'Stable 0.2.4 reference wheel missing or changed'
         report['core_wheel_sha256'] = sha256(core)
         with tempfile.TemporaryDirectory(prefix='bank-installed-acceptance-') as td:
             lab = Path(td)
@@ -190,7 +192,7 @@ def main():
             assert prefix_info[0] != prefix_info[1] and Path(prefix_info[0]).resolve() != Path(sys.prefix).resolve(), 'Use a distinct disposable venv'
             out = lab / 'dist'
             out.mkdir()
-            run([sys.executable, '-m', 'pip', 'wheel', '--no-deps', '--no-build-isolation', '--no-index', '--wheel-dir', out, bank], cwd=unrelated)
+            run([sys.executable, '-m', 'pip', 'wheel', '--no-deps', '--wheel-dir', out, bank], cwd=unrelated)
             bank_wheel, = out.glob('*.whl')
             with zipfile.ZipFile(bank_wheel) as archive:
                 assert archive.testzip() is None

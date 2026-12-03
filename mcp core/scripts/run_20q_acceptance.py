@@ -14,9 +14,9 @@ def read(p):return json.loads(Path(p).read_text(encoding='utf-8-sig'))
 def reference_core_wheel(plan):
  spec=plan.get('core_wheel')
  if spec is None:
-  wheels=list((ROOT/'dist').glob('shahab_mcp_core-*.whl'))
-  if len(wheels)!=1 or wheels[0].name!=f"shahab_mcp_core-{plan['core_version']}-py3-none-any.whl":raise ValueError('single reference Core wheel required')
-  return wheels[0],'repository_reference'
+  wheel=ROOT/'dist'/f"shahab_mcp_core-{plan['core_version']}-py3-none-any.whl"
+  if not wheel.is_file():raise ValueError('reference Core wheel for requested version is missing')
+  return wheel,'repository_reference'
  if not isinstance(spec,dict) or set(spec)!={'path','sha256'}:raise ValueError('core_wheel_requires_path_and_sha256')
  path=Path(spec['path'])
  if not path.is_absolute():raise ValueError('core_wheel_path_must_be_absolute')

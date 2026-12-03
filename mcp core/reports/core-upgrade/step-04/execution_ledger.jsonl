@@ -1,0 +1,6 @@
+{"mission": "step04", "activity": "reproducible-build", "status": "PASS", "evidence": "FINAL_PACKAGE_REPRODUCIBILITY.md", "elapsed_seconds": "NOT_MEASURED_PER_ACTIVITY"}
+{"mission": "step04", "activity": "full-regression", "status": "PASS", "evidence": "artifacts/full_test_output.txt", "result": "71 passed; 16 subtests; 7.49s"}
+{"mission": "step04", "activity": "generated-project-mcp-stdio", "status": "PASS_OFFLINE_ONLY", "evidence": "artifacts/generated_project_acceptance.json"}
+{"mission": "step04", "activity": "graphify-extract", "status": "BLOCKED", "cause": "missing OPENAI_API_KEY for selected backend", "evidence": "GRAPHIFY_VALIDATION_REPORT.md"}
+{"mission": "step04", "activity": "windows-runtime", "status": "UNAVAILABLE", "evidence": "Linux-only executor"}
+{"mission": "step04", "activity": "license-review", "status": "BLOCKED", "cause": "no project license/metadata license"}

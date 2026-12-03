@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 import csv,hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -12,6 +12,6 @@ for p in ROOT.rglob('*'):
  h=hashlib.sha256(p.read_bytes()).hexdigest()
  rows.append((rel.as_posix(),p.stat().st_size,h))
 with OUT.open('w',encoding='utf-8-sig',newline='') as f:
- w=csv.writer(f);w.writerow(['relative_path','size_bytes','sha256']);w.writerows(sorted(rows))
+ w=csv.writer(f,lineterminator='\n');w.writerow(['relative_path','size_bytes','sha256']);w.writerows(sorted(rows))
 print(f'manifest={OUT} entries={len(rows)}')
 

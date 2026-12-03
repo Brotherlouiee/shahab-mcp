@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "stable_wheel_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
+  "candidate_wheel_sha256": "f71ab4dcb8ea418117970f1fdca3f4b7802cf993c1849a93e9e259ea5a4def97",
+  "tool_count": 15,
+  "tool_names": [
+    "branches",
+    "categories",
+    "contact",
+    "digital_systems",
+    "documents",
+    "faq",
+    "list_pages",
+    "news",
+    "read_document",
+    "read_page",
+    "rss",
+    "search",
+    "service_details",
+    "services",
+    "sitemap"
+  ],
+  "input_schema_changes": [],
+  "response_envelope_changed_fields": [
+    "responded_at"
+  ],
+  "response_required_removed": [],
+  "source_ref_changed_fields": [],
+  "freshness_schema_changed": true,
+  "response_status_schema_changed": false
+}

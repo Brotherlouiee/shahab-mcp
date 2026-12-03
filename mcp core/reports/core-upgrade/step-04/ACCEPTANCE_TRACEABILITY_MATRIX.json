@@ -1,0 +1,81 @@
+{
+  "mission": "core-upgrade-step-04",
+  "base_commit": "c43b117ff5e8a22f85b14d8bc56582056873d8f8",
+  "main_base": "7a0cefbf64c8efc424abf4c8c5c08c1c7fb84628",
+  "candidate_version": "0.2.5.dev4",
+  "overall": "PARTIAL",
+  "criteria": [
+    {
+      "criterion": "C01",
+      "name": "identity, categories, migration",
+      "status": "PASS",
+      "evidence": "full test suite, existing C01 regression",
+      "limitation": "ambiguous legacy cases require data-specific review",
+      "release_gate": false
+    },
+    {
+      "criterion": "C02",
+      "name": "classification and filtering",
+      "status": "PASS",
+      "evidence": "full test suite",
+      "limitation": "fixture/profile scope",
+      "release_gate": false
+    },
+    {
+      "criterion": "C03",
+      "name": "typed relations, provenance, restart, isolation",
+      "status": "PASS",
+      "evidence": "full test suite and generated SDK/STDIO replay",
+      "limitation": "concurrency only within exercised tests",
+      "release_gate": false
+    },
+    {
+      "criterion": "C04",
+      "name": "document candidate/read and validation",
+      "status": "PASS",
+      "evidence": "full test suite and generated acceptance",
+      "limitation": "offline fixture only",
+      "release_gate": false
+    },
+    {
+      "criterion": "C05",
+      "name": "evidence levels and no unsupported verification",
+      "status": "PARTIAL",
+      "evidence": "full test suite; synthetic SDK/STDIO",
+      "limitation": "no live bank capability proof",
+      "release_gate": true
+    },
+    {
+      "criterion": "C06",
+      "name": "Persian search/retrieval",
+      "status": "PASS",
+      "evidence": "full suite and SDK/STDIO Persian fixture",
+      "limitation": "offline only",
+      "release_gate": false
+    },
+    {
+      "criterion": "C07",
+      "name": "root/removal and extraction fallback",
+      "status": "PASS",
+      "evidence": "full suite and generated replay",
+      "limitation": "synthetic page fixtures",
+      "release_gate": false
+    },
+    {
+      "criterion": "C08",
+      "name": "freshness/cache/offline/RSS",
+      "status": "PASS",
+      "evidence": "full suite and replay tool calls",
+      "limitation": "no live freshness check",
+      "release_gate": false
+    },
+    {
+      "criterion": "C09",
+      "name": "locked install, wheel, pip check, platforms",
+      "status": "PARTIAL",
+      "evidence": "Linux lock install, pip check, candidate wheel and reproducible builds",
+      "limitation": "Windows runtime unavailable",
+      "release_gate": true
+    }
+  ]
+}

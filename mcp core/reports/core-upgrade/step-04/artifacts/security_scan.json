@@ -1,0 +1,15 @@
+{
+  "scope": "all staged Step04 files (core untouched historical files are excluded)",
+  "status": "PASS",
+  "patterns": [
+    "private_key",
+    "github_token",
+    "aws_access_key",
+    "credential_assignment",
+    "windows_user_profile",
+    "/home_user_path"
+  ],
+  "findings": [],
+  "inherited_out_of_scope": "A pre-existing Step03 report contains a /home/<user> path; it is not changed by Step04 and is not included in the new Step04 payload.",
+  "limitations": "Regex scanning is not a legal review or proof of zero undiscovered secrets; no bank live data was used."
+}

@@ -1,0 +1,187 @@
+{
+  "status": "PASS",
+  "started_at_utc": "2026-12-03T17:23:40.604961+00:00",
+  "finished_at_utc": "2026-12-03T17:23:41.904929+00:00",
+  "installed_core_version": "0.2.5.dev4",
+  "installed_module": "/tmp/shahab-step04-venv/lib/python3.12/site-packages/shahab_mcp_core/__init__.py",
+  "mode": "synthetic_replay_only",
+  "server_starts": 2,
+  "runs": [
+    {
+      "tool_list_count": 15,
+      "unique_tool_calls": 15,
+      "call_count": 16,
+      "calls": [
+        {
+          "tool": "categories",
+          "status": "ok",
+          "freshness": "cached"
+        },
+        {
+          "tool": "services",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "list_pages",
+          "status": "ok",
+          "freshness": "cached"
+        },
+        {
+          "tool": "read_page",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "service_details",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "search",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "documents",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "read_document",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "digital_systems",
+          "status": "partial",
+          "freshness": "offline"
+        },
+        {
+          "tool": "contact",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "branches",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "news",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "rss",
+          "status": "ok",
+          "freshness": "cached"
+        },
+        {
+          "tool": "rss",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "faq",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "sitemap",
+          "status": "partial",
+          "freshness": "cached"
+        }
+      ],
+      "stable_ids_after_restart": true
+    },
+    {
+      "tool_list_count": 15,
+      "unique_tool_calls": 15,
+      "call_count": 16,
+      "calls": [
+        {
+          "tool": "categories",
+          "status": "ok",
+          "freshness": "cached"
+        },
+        {
+          "tool": "services",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "list_pages",
+          "status": "ok",
+          "freshness": "cached"
+        },
+        {
+          "tool": "read_page",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "service_details",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "search",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "documents",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "read_document",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "digital_systems",
+          "status": "partial",
+          "freshness": "offline"
+        },
+        {
+          "tool": "contact",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "branches",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "news",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "rss",
+          "status": "ok",
+          "freshness": "cached"
+        },
+        {
+          "tool": "rss",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "faq",
+          "status": "ok",
+          "freshness": "offline"
+        },
+        {
+          "tool": "sitemap",
+          "status": "partial",
+          "freshness": "cached"
+        }
+      ],
+      "stable_ids_after_restart": true
+    }
+  ]
+}
