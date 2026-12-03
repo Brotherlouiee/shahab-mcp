@@ -43,7 +43,9 @@
       "https://www.tourismbank.ir/fa/sis_static_pages/86180-????-?????-???????-????-???????.html"
     ]
   },
-  "selectors": {},
+  "selectors": {
+    "service_card": "span.cnt-cnt a[href*=\"/fa/sis_products_services/\"], li > a[href*=\"/fa/general_content/381742\"], li > a[href*=\"/s/\"]"
+  },
   "runtime": {
     "state_dir": "state",
     "evidence_dir": "evidence",
@@ -54,4 +56,3 @@
     "max_redirects": 4
   }
 }
-
