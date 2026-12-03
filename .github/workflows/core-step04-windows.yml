@@ -1,6 +1,11 @@
 name: Core Step 04 Windows validation
 
 on:
+  push:
+    branches: [mission/core-upgrade-c01-c09]
+    paths:
+      - "mcp core/**"
+      - ".github/workflows/core-step04-windows.yml"
   pull_request:
     branches: [main]
     paths:
