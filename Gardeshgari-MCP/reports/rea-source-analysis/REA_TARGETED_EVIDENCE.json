@@ -1,0 +1,84 @@
+{
+  "rea_version": "7.0.0",
+  "browser": "Chrome/158.0.8127.107",
+  "replay": {
+    "origin": "http://127.0.0.1:8765",
+    "javascript_enabled": false,
+    "external_host_resolution_blocked": true
+  },
+  "source_hashes_reference": "Gardeshgari-MCP/reports/rea-source-analysis/SOURCE_ROUTES.json",
+  "findings": [
+    {
+      "page": "faq",
+      "tool": "inspect_web_page",
+      "evidence_id": "ev_250bcfa3c3366e31240b38a444edc549b7d1e0d71efeb4a0a923eb5ebcebcc55",
+      "output_sha256": "64f4321d5cc4a6d900cb0c6618d70067a851cc4a1f563e4d312208a7412c99fd",
+      "source_sha256": "f41e07242a0d8b03ad67b06c41867553464bfe1011f9508ae7bc3d9450644176",
+      "observed_selector_or_result": "ul.sm-accordion a[href]",
+      "dom_nodes": 1107,
+      "accessibility_nodes": 928,
+      "completeness": "policy_filtered",
+      "meaning": "Rendered DOM evidence only; no full output included."
+    },
+    {
+      "page": "loan_working_capital",
+      "tool": "inspect_web_page",
+      "evidence_id": "ev_b893efb75a6a1b17fead4ff9b47351104a9dad3d4c0de4db62f467b872df2050",
+      "output_sha256": "6c2b5852e2e7dad2e22ee6e907e306aba44d3b5fe1b0d98025faa334a95e453e",
+      "source_sha256": "6e16f3f2589d2704de38eaf6f628bbfed2ddd6dca66cb3c9209cfde611330a77",
+      "observed_selector_or_result": "h1; span.cnt-cnt",
+      "dom_nodes": 1227,
+      "accessibility_nodes": 1044,
+      "completeness": "policy_filtered",
+      "meaning": "Rendered DOM evidence only; no full output included."
+    },
+    {
+      "page": "deposit_savings",
+      "tool": "inspect_web_page",
+      "evidence_id": "ev_2254a1791d9cbc081bf612d52edb50b74d79a9afe0150c1aca3c52d34c51a929",
+      "output_sha256": "e44b85ae44091a96da5530ca5ec987c3df06d6f51de938f8db25e58378bd2e86",
+      "source_sha256": "ed2943702a08cdb0abb72679cbfd72193a2ad5adddc1bd8e6aa426193353cd99",
+      "observed_selector_or_result": "h1; span.cnt-cnt",
+      "dom_nodes": 1143,
+      "accessibility_nodes": 983,
+      "completeness": "policy_filtered",
+      "meaning": "Rendered DOM evidence only; no full output included."
+    },
+    {
+      "page": "deposit_short_term",
+      "tool": "inspect_web_page",
+      "evidence_id": "ev_af439494b698a367589d6e9de507fe0518ecba8607a7ca616b72996c7e24000b",
+      "output_sha256": "db3b22d485c9f80dd33c30cf20304531d5925fdac1c5ad14117b7d2d8d7a8864",
+      "source_sha256": "14727298e489d7ef2328c919f73324fcd6b7678c750566dd44de9b4daf1cc011",
+      "observed_selector_or_result": "h1; no .cnt-cnt matches",
+      "dom_nodes": 1122,
+      "accessibility_nodes": 951,
+      "completeness": "policy_filtered",
+      "meaning": "Rendered DOM evidence only; no full output included."
+    },
+    {
+      "page": "documents",
+      "tool": "inspect_web_page",
+      "evidence_id": "ev_443265e285f034c11cb50df5c405849ee0449b5802baa555715cffe2bcbb08b7",
+      "output_sha256": "3a3958b507c40f510956ec8ce9fa5cd08f3646e12accadc7b7cfef67e0b4233f",
+      "source_sha256": "1ae809a8627c9b8d7fb8530438dc78755c26a2bcde1088bf1dd3da0703d9c102",
+      "observed_selector_or_result": "article.sis-view-template2; article.sis-bullet-list.sis-list-template9",
+      "dom_nodes": 1082,
+      "accessibility_nodes": 955,
+      "completeness": "policy_filtered",
+      "meaning": "Rendered DOM evidence only; no full output included."
+    },
+    {
+      "page": "branches",
+      "tool": "inspect_web_page",
+      "evidence_id": "ev_a3b48d2278b97ecf73ec125470aa490dbc51c9fc483607eb51ea40ea1d772a75",
+      "output_sha256": "608ebb3c90271ff88c89450189a5ed0767110cbf47c5e85772e64cab35d3fbdf",
+      "source_sha256": "1753ca5f9a94272dc55d643914b1862c77d0d5d9fc5faf5ad542e76789e9fd2c",
+      "observed_selector_or_result": "no results table; five POST forms (not submitted)",
+      "dom_nodes": 5874,
+      "accessibility_nodes": 3170,
+      "completeness": "policy_filtered",
+      "meaning": "Rendered DOM evidence only; no full output included."
+    }
+  ]
+}
