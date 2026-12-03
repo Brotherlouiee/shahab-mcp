@@ -1,0 +1,17 @@
+{
+  "tool": "rea-agents 7.0.0 analyze-javascript-application",
+  "source_page": "https://www.tourismbank.ir/fa/sis_static_pages/86180-%D9%84%DB%8C%D8%B3%D8%AA-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%86%DA%A9-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C.html",
+  "scope": "Longest inline script in the directly fetched official service-index page; static analysis only. No script was executed and no links were traversed.",
+  "inline_scripts_observed": 6,
+  "selected_script_bytes": 11195,
+  "rea_subject_sha256": "f3ed8796c1b95f624e0381396a6cc8904a59c2fb8d2a4455d18f2201e0342bc9",
+  "summary_evidence_id": "ev_78d7367af95689932a4828dc7db73b3ab311587e8ddf2a58825c0ee2ef94fb8e",
+  "parent_evidence_id": "ev_11ba023c07f58418488f91633711e0025af314daf8e61ca34005e25882edba82",
+  "result": "REA_EXIT=0; complete evidence 1557186 bytes retained in local private cache; not published as it may include third-party script and local paths.",
+  "useful_observation": "HTML inspection separately identified product links under /fa/sis_products_services/ inside span.cnt-cnt; selector configured. REA static analysis alone does not establish a banking API or GET-only behavior.",
+  "limitations": [
+    "REA was invoked as installed CLI because REA MCP tools were unavailable in this Codex session.",
+    "The complete REA evidence is not included in GitHub; retained summary and source hash do not reproduce the entire analysis.",
+    "No claim of full application graph or live runtime behavior."
+  ]
+}
