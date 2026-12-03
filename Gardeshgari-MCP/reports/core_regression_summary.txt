@@ -1,0 +1,4 @@
+Core unittest discovery on installed shahab-mcp-core 0.2.4
+Command: python -B -m unittest discover -s <base checkout>/mcp core/tests -p test_*.py
+Outcome: Ran 43 tests in 32.304s; OK; exit 0.
+Limitations: pytest unavailable; unittest discovery does not establish full tourism project regression. Environment reused dependencies via read-only reference to a prior local venv. Absolute paths were removed from the published summary.
