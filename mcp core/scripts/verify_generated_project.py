@@ -213,7 +213,12 @@ def main():
                 assert Path(installed['prefix']).resolve() in Path(installed[key]).resolve().parents, installed
             report['pip_check'] = dict(returncode=(check := run([python, '-m', 'pip', 'check'], cwd=unrelated, check=False)).returncode,
                                        stdout=check.stdout, stderr=check.stderr)
-            # Capture actual versions without relying on the Windows lock for Linux diagnostics.
+            env_probe = ('import sys,json;from importlib.metadata import distributions;'
+                         'print(json.dumps({"platform":sys.platform,"python":sys.version,'
+                         '"distributions":{d.metadata["Name"].lower().replace("_","-"): {"version":d.version,'
+                         '"path":str(d.locate_file(""))} for d in distributions() if d.metadata["Name"]}}))')
+            environment = json.loads(run([python, '-I', '-c', env_probe], cwd=unrelated).stdout)
+            # Capture exact lock pins applying only their declared platform markers.
             lock = {}
             for raw in (ROOT / 'requirements.lock').read_text(encoding='utf-8-sig').splitlines():
                 line = raw.strip()
@@ -229,11 +234,6 @@ def main():
                     raise RuntimeError(f'Lock entry is not one exact pin: {line}')
                 name, locked = requirement.split('==', 1)
                 lock[name.strip()] = locked.strip()
-            env_probe = ('import sys,json;from importlib.metadata import distributions;'
-                         'print(json.dumps({"platform":sys.platform,"python":sys.version,'
-                         '"distributions":{d.metadata["Name"].lower().replace("_","-"): {"version":d.version,'
-                         '"path":str(d.locate_file(""))} for d in distributions() if d.metadata["Name"]}}))')
-            environment = json.loads(run([python, '-I', '-c', env_probe], cwd=unrelated).stdout)
             dist = environment['distributions']
             report['python'] = environment['python']
             report['platform'] = environment['platform']
