@@ -1,0 +1,64 @@
+{
+  "source_url": "https://www.tourismbank.ir/fa/page/100550.html",
+  "source_sha256": "1753ca5f9a94272dc55d643914b1862c77d0d5d9fc5faf5ad542e76789e9fd2c",
+  "table_count": 0,
+  "article_count": 0,
+  "branch_result_rows": 0,
+  "visible_branch_text_candidates": 0,
+  "forms_by_method": {
+    "POST": 5
+  },
+  "script_srcs": [
+    "/../config/themes/tourismbank/compiledfiles/b06061a284b6e2977e2461a73bddec3b.js?v=3.1.2.1_65",
+    "/../config/themes/tourismbank/compiledfiles/dd267b018622491784a3d39c422faa17.js?v=3.1.2.1_65",
+    "/../config/themes/tourismbank/compiledfiles/5cf6f5b36ae5730bf3507ad6a6c713fa.js?v=3.1.2.1_65",
+    "/../config/themes/tourismbank/compiledfiles/496281f824261c2df111daaf8401871b.js?v=3.1.2.1_65"
+  ],
+  "inline_scripts": [
+    {
+      "characters": 287,
+      "sha256": "93a35c1b0e59df7a059a313a22027b6b04ef9edc612d6b609bdee62581a8850c",
+      "contains_url_like": true,
+      "route_strings": [
+        "https://www.tourismbank.ir/fa/",
+        "https://www.tourismbank.ir/fa/../config/themes/tourismbank/",
+        "https://www.tourismbank.ir/fa/../config/themes/tourismbank/images/fa/"
+      ],
+      "handler_names": [],
+      "snippet": "var themePath='https://www.tourismbank.ir/fa/../config/themes/tourismbank/';\r\n\t\t\t\t\tvar imgPath='https://www.tourismbank.ir/fa/../config/themes/tourismbank/images/fa/';\r\n\t\t\t\t\tvar basePath='https://www.tourismbank.ir/fa/';\r\n\t\t\t\t\tvar sisVersion = '3.1.2.1_65';\r\n\t\t\t\t\tvar efdw = '6';"
+    },
+    {
+      "characters": 465,
+      "sha256": "223c0a17fba2e13d8fa1ecde21aa6e0d9bd1616982ba8c390afddc66adf3bf6a",
+      "contains_url_like": false,
+      "route_strings": [],
+      "handler_names": [],
+      "snippet": "$(function() {\n\t\t\tvar acClickFunc = function(a){\n\t\t\t\t\t$(this).parent().next().slideToggle();\n\t\t\t\t\tif($(this).parent().hasClass(\"acMenuActive\")) {\n\t\t\t\t\t\t$(this).parent().removeClass(\"acMenuActive\")\n\t\t\t\t\t}\n\t\t\t\t\telse {\n\t\t\t\t\t\t$(this).parent().addClass(\"acMenuActive\")\n\t\t\t\t\t}\n\t\t\t\t\ta.preventDefault();\n\t\t\t\t};\n\t\t\t$(\".acMenuBid- ul li.facMenuHasChild > a .acMenuIcon\").click(acClickFunc);\n\t\t\t$(\".acMenuBid- ul li.oacMenuHasChild > a .acMenuIcon\").click(acClickFunc);\n\t\t\t});"
+    },
+    {
+      "characters": 12640,
+      "sha256": "894e460d76d29c89febff917003e1efcaacfe561e751e2c24fd650c0e129a2f5",
+      "contains_url_like": true,
+      "route_strings": [
+        "/fa//index.php?module=cdk&func=loadobject&system=cdk&sismodule=",
+        "/fa/portlets/sisRapid/dream/libs/V2.56/module/sisLoadClientImage.php",
+        "/fa/portlets/sisRapid/dream/libs/V2.56/vcl/sisLoadLOV.php",
+        "/fa/portlets/sisRapid/dream/libs/V2.56/vcl/sisLoadWizard.php",
+        "/fa/portlets/sisRapid/dream/packs/services/cdk/objects/lookup/",
+        "/fa/toolbar/open.gif",
+        "/index.php?module=cdk&func=loadlibmodule&system=cdk&sismodule=",
+        "https://www.tourismbank.ir/../config/themes/tourismbank/images/",
+        "https://www.tourismbank.ir/../config/themes/tourismbank/sisRapid/",
+        "https://www.tourismbank.ir/fa/../config/themes/tourismbank/images/fa/toolbar/close.gif",
+        "https://www.tourismbank.ir/fa//index.php?module=cdk&func=loadlibmodule&system=cdk&sismodule="
+      ],
+      "handler_names": [
+        "ChkFormcontent_search_form_210660",
+        "ChkFormcontent_search_form_210662",
+        "ChkFormf8023",
+        "ChkFormf7532"
+      ],
+      "snippet": "function __ShowErrorStack(imgObj,trId){if($(\"#\"+trId).css(\"display\")==\"none\"){imgObj.src=\"https://www.tourismbank.ir/fa/../config/themes/tourismbank/images/fa/toolbar/close.gif\";$(\"#\"+trId).css(\"display\",\"\")}\nelse{imgObj.src=\"../config/themes/tourismbank/images/fa/toolbar/open.gif\";$(\"#\"+trId).css(\"display\",\"none\")}};var sisTHEMEPATH_HTTP=\"https://www.tourismbank.ir/../config/themes/tourismbank/sisRapid/\";var sisIMAGEPATH=\"https://www.tourismbank.ir/../config/themes/tourismbank/images/\";var sisS"
+    }
+  ]
+}
