@@ -1,0 +1,12 @@
+{
+    "url":  "https://www.tourismbank.ir/",
+    "note":  "time approximate; original response from curl command",
+    "method":  "GET",
+    "tls_verification":  true,
+    "sha256":  "d2f3248e236af1852e62108da014269ca8ff216906c1e111b8a77f225905a3ed",
+    "bytes":  86250,
+    "content_type":  "text/html; charset=UTF-8",
+    "status":  200,
+    "observed_at_utc":  "2026-12-03T09:52:00Z"
+}
+
