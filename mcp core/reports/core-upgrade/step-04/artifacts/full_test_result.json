@@ -1,9 +1,9 @@
 {
   "status": "PASS",
-  "tests_passed": 71,
+  "tests_passed": 73,
   "tests_failed": 0,
   "tests_skipped": 0,
   "subtests_passed": 16,
   "command": "/tmp/shahab-step04-venv/bin/python -B -m pytest -q \"mcp core/tests\"",
-  "result": "71 passed, 16 subtests passed in 7.49s; actual final run in Python 3.12.16 Linux"
+  "result": "73 passed; 16 subtests passed in 7.58s on Linux, Python 3.12.16"
 }

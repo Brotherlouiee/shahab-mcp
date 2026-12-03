@@ -5,13 +5,20 @@ from pathlib import Path
 from datetime import date
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from run_20q_acceptance import validate_plan, validate_scores, resolve, reference_core_wheel, TOOLS, DIMS
+from run_20q_acceptance import validate_plan, validate_scores, resolve, reference_core_wheel, _is_within_prefix, TOOLS, DIMS
 from lookup_knowledge import lookup, DOCS, GRAPHS, MANIFEST, sha
 
 def plan():
  return {'status':'APPROVED','approval_ref':'synthetic_test_only','questions':[{'id':i,'text':f'سؤال آزمایشی {i}'} for i in range(1,21)],'calls':[{'key':t,'tool':t,'questions':[i+1] if i<14 else list(range(15,21)),'arguments':{}} for i,t in enumerate(sorted(TOOLS))],'mode':'offline','deadline_seconds':60}
 
 class WorkflowTests(unittest.TestCase):
+ def test_import_origin_check_accepts_resolved_venv_paths(self):
+  with tempfile.TemporaryDirectory() as td:
+   prefix=Path(td)/'venv';origin=prefix/'Lib'/'site-packages'/'bank_project'/'__init__.py'
+   origin.parent.mkdir(parents=True);origin.write_text('')
+   self.assertTrue(_is_within_prefix(prefix,origin))
+   outside=Path(td)/'external.py';outside.write_text('')
+   self.assertFalse(_is_within_prefix(prefix,outside))
  def test_lookup_valid_stale_and_missing(self):
   with tempfile.TemporaryDirectory() as td:
    d=Path(td);self.assertEqual(lookup(d,'RSS')['status'],'FALLBACK_TO_TEXT')

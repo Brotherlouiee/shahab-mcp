@@ -35,6 +35,20 @@ def outside(p):
  p=Path(p).resolve()
  if p==ROOT or ROOT in p.parents:raise ValueError('output must be outside Core')
  return p
+
+def _is_within_prefix(prefix, origin):
+ """Check import provenance across Windows 8.3 aliases and resolved paths."""
+ try:
+  root=Path(prefix).resolve(strict=True)
+  target=Path(origin).resolve(strict=True)
+ except (OSError,RuntimeError):
+  return False
+ for parent in (target,*target.parents):
+  try:
+   if os.path.samefile(root,parent):return True
+  except OSError:
+   continue
+ return False
 def save(p,x):
  p=outside(p);p.parent.mkdir(parents=True,exist_ok=True)
  if p.exists():raise FileExistsError(p)
@@ -82,7 +96,7 @@ async def capture(plan, path, output):
  import subprocess
  probe_code='import importlib,importlib.metadata as m,json,sys; c=importlib.import_module("shahab_mcp_core"); b=importlib.import_module(sys.argv[1]); print(json.dumps({"core_version":m.version("shahab-mcp-core"),"core_origin":c.__file__,"bank_origin":b.__file__,"prefix":sys.prefix,"base_prefix":sys.base_prefix,"bank_distributions":{n:m.version(n) for n in m.packages_distributions().get(sys.argv[1].split(".")[0],[])}}))'
  probe=json.loads(subprocess.check_output([str(python),'-I','-c',probe_code,module],cwd=project,env=env,text=True,timeout=15))
- if probe['prefix']==probe['base_prefix'] or probe['core_version']!=p['core_version'] or not all(Path(probe['prefix']).resolve() in Path(probe[k]).resolve().parents for k in ('core_origin','bank_origin')):raise ValueError('installed version/origin mismatch')
+ if probe['prefix']==probe['base_prefix'] or probe['core_version']!=p['core_version'] or not all(_is_within_prefix(probe['prefix'],probe[k]) for k in ('core_origin','bank_origin')):raise ValueError('installed version/origin mismatch')
  reference_wheel,wheel_source=reference_core_wheel(p)
  installed=Path(probe['core_origin']).parent
  with zipfile.ZipFile(reference_wheel) as z:

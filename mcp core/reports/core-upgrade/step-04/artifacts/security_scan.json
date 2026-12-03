@@ -1,5 +1,5 @@
 {
-  "scope": "all staged Step04 files (core untouched historical files are excluded)",
+  "scope": "all Step04-changed files including hosted runner workflow (scan manifest excludes this self-report)",
   "status": "PASS",
   "patterns": [
     "private_key",
@@ -10,6 +10,6 @@
     "/home_user_path"
   ],
   "findings": [],
-  "inherited_out_of_scope": "A pre-existing Step03 report contains a /home/<user> path; it is not changed by Step04 and is not included in the new Step04 payload.",
-  "limitations": "Regex scanning is not a legal review or proof of zero undiscovered secrets; no bank live data was used."
+  "inherited_out_of_scope": "Pre-existing step-03 report path was not changed.",
+  "limitations": "Regex scan, not legal review or proof of zero undiscovered secrets; no bank live data."
 }

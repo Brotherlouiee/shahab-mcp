@@ -1,8 +1,8 @@
 {
   "status": "PASS",
-  "started_at_utc": "2026-12-03T17:23:40.604961+00:00",
-  "finished_at_utc": "2026-12-03T17:23:41.904929+00:00",
-  "installed_core_version": "0.2.5.dev4",
+  "started_at_utc": "2026-12-03T17:49:18.952864+00:00",
+  "finished_at_utc": "2026-12-03T17:49:20.464009+00:00",
+  "installed_core_version": "0.2.5.dev5",
   "installed_module": "/tmp/shahab-step04-venv/lib/python3.12/site-packages/shahab_mcp_core/__init__.py",
   "mode": "synthetic_replay_only",
   "server_starts": 2,

@@ -32,7 +32,7 @@ jobs:
           python -m pip check
       - name: Install candidate wheel and verify metadata
         run: |
-          python -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.5.dev4-py3-none-any.whl"
+          python -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.5.dev5-py3-none-any.whl"
           python -I -c "import importlib.metadata as m; import shahab_mcp_core; print(m.version('shahab-mcp-core')); print(shahab_mcp_core.__file__)"
       - name: Verify stable and candidate wheels
         working-directory: mcp core

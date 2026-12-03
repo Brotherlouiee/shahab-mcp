@@ -159,6 +159,30 @@ class BankingDomainTests(unittest.TestCase):
             self.assertEqual(len(retained), 1)
             self.assertEqual(retained[0]["validity_status"], "retracted")
 
+    def test_registry_instance_refresh_detects_timestamp_collision(self):
+        import os
+        with tempfile.TemporaryDirectory() as td:
+            profile = make_profile(Path(td))
+            left, right = PublicRegistry(profile), PublicRegistry(profile)
+            category = left.put("categories", "category", "https://bank.example.test/c",
+                {"title": "Loans"}, "category_id", identity_key="loans")
+            service = left.put("services", "service", "https://bank.example.test/loan",
+                {"title": "Loan"}, "service_id")
+            # Load the initial file in right so its cached state is stale but valid.
+            right.get("services", service["service_id"])
+            # Keep right's cached timestamp equal to the file timestamp after left's
+            # first relation write, simulating coarse timestamp resolution/collision.
+            stale_ns = right._loaded_mtime_ns
+            left.put_relation("service_member_of_category", service["service_id"],
+                category["category_id"], witness(digest=f"{0:064x}", sequence=0))
+            stat = left.path.stat()
+            os.utime(left.path, ns=(stat.st_atime_ns, stale_ns))
+            right.put_relation("service_member_of_category", service["service_id"],
+                category["category_id"], witness(digest=f"{1:064x}", sequence=1))
+            reopened = PublicRegistry(profile)
+            edge = reopened.relations(source_id=service["service_id"])[0]
+            self.assertEqual({x["details"]["sequence"] for x in edge["witnesses"]}, {0, 1})
+
     def test_relation_witness_updates_from_registry_instances_are_not_lost_in_process(self):
         from concurrent.futures import ThreadPoolExecutor
         with tempfile.TemporaryDirectory() as td:

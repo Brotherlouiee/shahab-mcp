@@ -60,8 +60,9 @@ class PublicRegistry:
                    **{k:{} for k in self.BUCKETS},"relations":{}}
         if self.path.exists():self._load()
 
-    def _load(self):
-        payload=self.store.read()
+    def _load(self, payload: dict[str, Any] | None = None):
+        if payload is None:
+            payload=self.store.read()
         if payload is None: raise StateError("registry_unreadable")
         version=payload.get("version")
         if version not in {1,self.VERSION} or payload.get("bank_id")!=self.bank_id:
@@ -271,9 +272,13 @@ class PublicRegistry:
             return [dict(row) for row in self.data[bucket].values()]
 
     def _refresh_if_changed(self):
-        try:mtime=self.path.stat().st_mtime_ns
-        except OSError:return
-        if mtime!=self._loaded_mtime_ns:self._load()
+        # Timestamp-only invalidation loses rapid atomic replacements on filesystems
+        # whose timestamp granularity is coarser than concurrent registry writes.
+        # The registry is intentionally small metadata; compare its persisted value
+        # before each operation so another instance's committed witness is not lost.
+        payload=self.store.read()
+        if payload is not None and payload!=self.data:
+            self._load(payload)
 
     def _persist(self):
         self.data["version"]=self.VERSION
