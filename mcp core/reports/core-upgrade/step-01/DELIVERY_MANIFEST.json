@@ -3,7 +3,7 @@
   "mission_id": "core-upgrade-c01-c03",
   "branch": "mission/core-upgrade-c01-c09",
   "base_commit": "7a0cefbf64c8efc424abf4c8c5c08c1c7fb84628",
-  "artifact_count": 11,
+  "artifact_count": 12,
   "artifacts": [
     {
       "path": "reports/core-upgrade/step-01/BANKING_CLASSIFICATION_DESIGN.md",
@@ -37,13 +37,13 @@
     },
     {
       "path": "reports/core-upgrade/step-01/STEP_01_COMPLETION_REPORT.md",
-      "size_bytes": 2026,
-      "sha256": "6218133dbb262a7f75d80d60bf4caa32141ec77dfd3248e913b60dff091a4559"
+      "size_bytes": 2195,
+      "sha256": "bf5b0a9d777b259486651e0c6e43b9707f1e83e72a0d3637098f44d20e8790a7"
     },
     {
       "path": "reports/core-upgrade/step-01/TEST_EXECUTION_REPORT.md",
-      "size_bytes": 1980,
-      "sha256": "9ecf7569e296ef07d0affc7d8d7587558953d5170f4ff81f88c6d7c5aa8aff2a"
+      "size_bytes": 2077,
+      "sha256": "5e3b3980f69785c237f658e392338c3138f862bff0878d7356a5746cd1437c45"
     },
     {
       "path": "reports/core-upgrade/step-01/artifacts/shahab_mcp_core-0.2.4.dev0+c01c03.7a0cefb-py3-none-any.whl",
@@ -52,13 +52,18 @@
     },
     {
       "path": "reports/core-upgrade/step-01/execution_ledger.jsonl",
-      "size_bytes": 3178,
-      "sha256": "147751442f3dfaf6afa43b8147c89cc3905d33dcc4e327b2e357aa268b76ebfe"
+      "size_bytes": 3391,
+      "sha256": "bfbd6ebf5a60c887f14de4bf05a76220c60c8a2bdca8fdd811c12940af274e25"
     },
     {
       "path": "reports/core-upgrade/step-01/mission_checkpoint.json",
-      "size_bytes": 3874,
-      "sha256": "b22b762be1212f262dfb5eff77fe207d814c82d5eb275d5e64c4adbb48c2fd38"
+      "size_bytes": 3797,
+      "sha256": "5c763a882fd9ecaff8931b198754ee0f8e863e9b77981875c758511f291feb4e"
+    },
+    {
+      "path": "reports/core-upgrade/step-01/timer_final.json",
+      "size_bytes": 395,
+      "sha256": "e29d3c015e8e7342e354160ec235448fba077ecf3c8217b0715340daa4643a19"
     }
   ],
   "self_hash_excluded": true,
