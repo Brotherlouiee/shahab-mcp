@@ -8,7 +8,7 @@
 - آزمون افزوده `test_step04_all_tools_stdio.py`: همه ۱۵ ابزار با SDK/STDIO در دو راه‌اندازی واقعی و ۱۶ فراخوانی در هر راه‌اندازی؛ داده‌ها مصنوعی/replay هستند، نه زنده.
 - قرارداد ۱۵ ابزار در `artifacts/tool_contract_comparison.json`: نام‌ها و input schema بدون تغییر؛ فیلد پاسخ `responded_at` افزایشی؛ freshness مقدار `mixed` را می‌پذیرد.
 - کنترل منفی امنیتی آزمون‌های موجود و assertions transport اجرا شدند؛ هیچ درخواست بانکی واقعی، POST یا crawl انجام نشد.
-- Windows واقعی، پذیرش ۲۰ سؤال گردشگری، تست زنده و سازگاری کامل با پروژه‌های قدیمی بانک اجرا نشدند.
+- آزمون ۲۰ سؤال گردشگری، تست زنده بانک و سازگاری کامل read-only پروژه‌های قدیمی اجرا نشدند.
 
 - GitHub Actions برای commit نهایی workflow run برنگرداند؛ CI سبز ادعا نمی‌شود.
 
@@ -17,4 +17,4 @@
 - GitHub Actions run اول (commit `acdd5949249436684974aec20aa9a3c790b0b6b6`) نصب lock، نصب Wheel و verifier را موفق گذراند؛ suite ویندوز ۶۹ موفق و ۲ ناموفق داشت.
 - شکست اول: `test_relation_witness_updates_from_registry_instances_are_not_lost_in_process` — دو شاهد به‌علت اتکای refresh رجیستری به `mtime_ns` از دست می‌رفتند. اصلاح: پیش از هر عملیات، payload پایدار با state حافظه مقایسه می‌شود؛ آزمون deterministic timestamp collision افزوده شد.
 - شکست دوم: `test_real_stdio_capture_with_persian_replay` — alias کوتاه/بلند مسیر venv در Windows باعث رد منشأ import می‌شد. اصلاح: کنترل ancestor با `os.path.samefile` و آزمون مسیر مثبت/منفی افزوده شد.
-- اجرای مجدد Windows روی نامزد `.dev5` لازم است؛ نتیجه نهایی پس از تکمیل Actions در همین گزارش ثبت می‌شود.
+- اجرای نهایی با venv مستقل: Python 3.12.10، نصب lock، `pip check`، نصب Wheel، verifier و suite کامل موفق؛ ۷۳ passed، صفر failed/skipped و ۱۶ زیرآزمون. زمان suite: ۱۷٫۹۷ ثانیه. شاهد خام ساختاریافته: `artifacts/windows_regression_result.json`; [run](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47167830601).

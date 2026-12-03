@@ -25,8 +25,8 @@
       "criterion": "C03",
       "name": "typed relations, provenance, restart, isolation",
       "status": "PASS",
-      "evidence": "73-test Linux suite, deterministic timestamp-collision regression, GitHub Windows rerun",
-      "limitation": "concurrency only within exercised tests",
+      "evidence": "Linux + Windows full suite, deterministic timestamp-collision test, per-Windows-run artifact windows_regression_result.json",
+      "limitation": "Same-process registry instances covered; no cross-process lock guarantee claimed",
       "release_gate": false
     },
     {
@@ -72,9 +72,9 @@
     {
       "criterion": "C09",
       "name": "locked install, wheel, pip check, platforms",
-      "status": "PARTIAL",
-      "evidence": "Linux and initial Windows Actions run; corrected Windows rerun pending",
-      "limitation": "Final hosted Windows rerun pending",
+      "status": "PASS",
+      "evidence": "Linux Python 3.12.16 and Windows Python 3.12.10: lock install, pip check, wheel install, import origin, verifier and full suite passed",
+      "limitation": "Only the listed hosted Linux/Windows versions were exercised",
       "release_gate": true
     }
   ]

@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "workflow": "Core Step 04 Windows validation",
+  "run_id": 47167830601,
+  "run_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47167830601",
+  "workflow_commit": "7cb70bd5cda1062a8c2ca13b73203625485e0856",
+  "source_candidate_commit": "7e5da0037beea800a408de29621b11c63a3b30d4",
+  "runner": "windows-latest",
+  "python": "3.12.10",
+  "isolated_venv": true,
+  "steps": {
+    "locked_dependency_install": "PASS",
+    "pip_check": "PASS",
+    "candidate_wheel_install_and_import": "PASS",
+    "verify_wheel": "PASS",
+    "full_regression": "PASS"
+  },
+  "tests_passed": 73,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "subtests_passed": 16,
+  "suite_elapsed_seconds": 17.97,
+  "wheel_sha256": "7515c968c1c8505f46c699cc5741a219c44afc467dc3ed2904a90da93c602165",
+  "failed_attempts": [
+    {
+      "run_id": 47165556949,
+      "tests_passed": 69,
+      "tests_failed": 2,
+      "reason": "Found C03 lost witness under rapid registry replacements and the workflow ran the replay test using the system interpreter rather than a venv."
+    },
+    {
+      "run_id": 47167461151,
+      "tests_passed": 72,
+      "tests_failed": 1,
+      "reason": "The updated C03 concurrency test passed; the replay runner correctly rejected the system interpreter. Workflow was corrected to create and use an isolated venv."
+    }
+  ],
+  "interpretation": "First run exposed and led to fixes for a real C03 concurrency defect. The remaining runner failures were due to the CI harness using a global interpreter; the final venv run passed. No assertions were weakened."
+}

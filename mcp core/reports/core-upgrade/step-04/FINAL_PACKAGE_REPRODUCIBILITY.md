@@ -6,4 +6,4 @@
 - Stable 0.2.4 Wheel unchanged; SHA-256 مطابق مرجع: `c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db`.
 - نصب Wheel، metadata/runtime، import path، RECORD و `pip check` موفق. Lock دقیق نصب شد؛ marker ویندوز در Linux اعمال نمی‌شود.
 - Generated bank wheel مستقل به Core نامزد وابسته است و سورس Core را شامل نمی‌شود؛ SHA در `artifacts/generated_project_acceptance.json`.
-- Windows runner installation, wheel verification and regression are executed by GitHub Actions; the first run exposed two defects, followed by corrected rerun (details in FULL_REGRESSION_REPORT.md).
+- Windows Python 3.12.10 installed the locked dependencies and candidate Wheel, passed `pip check`, import-origin verification, wheel verification, and 73/73 tests (16 subtests); see `artifacts/windows_regression_result.json`.
