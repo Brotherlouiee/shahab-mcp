@@ -52,12 +52,15 @@ class CatalogMixin:
             return response('ok',{'page_id':page_id,'title':row.get('title'),'structured_data':structured,
                 'lists':[],'key_values':[]},sources=[result.source_ref()],freshness=result.freshness)
         if not result.content_type.startswith(('text/','application/xhtml+xml','application/xml')):return response('error',sources=[result.source_ref()],freshness=result.freshness,warnings=['source_not_html'])
-        parsed=parse_html(result.body,url=result.final_url,allowed_domains=self.bank.official_domains,max_text=self._limit(max_chars,40000))
-        self._register_page(url,parsed,row.get('category_id'),result,node_type=row.get('node_type','page'))
-        return response('ok',{'page_id':page_id,'title':parsed['title'],'text':parsed['text'],'headings':parsed['headings'],
+        parsed=self._parse_html(result.body,url=result.final_url,route=row.get('source_route'),operation='read_page',max_text=self._limit(max_chars,40000))
+        self._register_page(url,parsed,row.get('category_id'),result,node_type=row.get('node_type','page'),source_route=row.get('source_route'))
+        data={'page_id':page_id,'title':parsed['title'],'text':parsed['text'],'headings':parsed['headings'],
             'links':parsed['links'],'tables':parsed['tables'],'lists':parsed.get('lists',[]),
-            'key_values':parsed.get('key_values',[]),'structured_data':parsed.get('structured_data',[])},
-            sources=[result.source_ref()],freshness=result.freshness)
+            'key_values':parsed.get('key_values',[]),'structured_data':parsed.get('structured_data',[]),
+            'extraction':{'status':parsed['extraction_status'],'rule_id':parsed.get('extraction_rule_id'),
+                'root_selector':parsed.get('content_root_selector'),'remove_selectors':parsed.get('remove_selectors')}}
+        return response('partial' if parsed['extraction_status']=='partial' else 'ok',data,
+            sources=[result.source_ref()],freshness=result.freshness,warnings=parsed['extraction_warnings'])
 
     def _services(self,category_id=None,limit=50,page_token=None):
         urls=self._urls('services')
@@ -139,15 +142,32 @@ class CatalogMixin:
         row=self.registry.get('services',service_id)
         if not row:return response('not_found',warnings=['service_id_not_observed'])
         result=self.client.fetch(row['url'])
-        parsed=parse_html(result.body,url=result.final_url,allowed_domains=self.bank.official_domains)
+        parsed=self._parse_html(result.body,url=result.final_url,route=row.get('source_route','services'),
+                                operation='service_details')
         stored=self.registry.put("services","service",row["url"],{**row,
             "search_content":searchable_text(parsed),"content_source_url":result.final_url,
             "content_source_sha256":result.sha256,"content_observed_at":result.observed_at},"service_id")
-        return response('ok',{'service_id':stored["service_id"],'title':parsed['title'] or row.get('title'),
+        detail_page=self._register_page(result.final_url,parsed,row.get('category_id'),result,
+            node_type='page',parent_id=service_id,source_route=row.get('source_route','services'))
+        self.registry.put_relation('page_mentions_service',detail_page['page_id'],service_id,{
+            'source_url':result.final_url,'source_sha256':result.sha256,'observed_at':result.observed_at,
+            'evidence_type':'observed_service_detail_page','details':{'service_url':row['url']}})
+        from .parsers import entity_id
+        for link in parsed.get('links',[]):
+            doc=self._document_candidate(link,{'result':result,'page':detail_page},route=row.get('source_route') or 'services')
+            if not doc:continue
+            self.registry.put_relation('service_has_document',service_id,doc['document_id'],{
+                'source_url':result.final_url,'source_sha256':result.sha256,'observed_at':result.observed_at,
+                'evidence_type':'service_detail_document_link','details':{'document_url':doc['url'],'anchor_text':link.get('text')}})
+        data={'service_id':stored["service_id"],'title':parsed['title'] or row.get('title'),
             'text':parsed['text'],'headings':parsed['headings'],'tables':parsed['tables'],
             'lists':parsed.get('lists',[]),'key_values':parsed.get('key_values',[]),
             'structured_data':parsed.get('structured_data',[]),'links':parsed['links'],
-            'completeness':'observed_structure_only'},sources=[result.source_ref()],freshness=result.freshness)
+            'completeness':'observed_structure_only','extraction':{'status':parsed['extraction_status'],
+                'rule_id':parsed.get('extraction_rule_id'),'root_selector':parsed.get('content_root_selector'),
+                'remove_selectors':parsed.get('remove_selectors')}}
+        return response('partial' if parsed['extraction_status']=='partial' else 'ok',data,
+            sources=[result.source_ref()],freshness=result.freshness,warnings=parsed['extraction_warnings'])
 
     def _category_ids_for(self,bucket,row):
         if bucket=="services":kind,relation="service","service_member_of_category"
@@ -177,7 +197,7 @@ class CatalogMixin:
                 if not matches:continue
                 matched=next((fields[key] for key in matches if fields[key]),"")
                 pos=matched.find(normalized)
-                rows.append({**item,"matched_fields":matches,"match_type":"previously_read_content" if "search_content" in matches else "metadata",
+                rows.append({**item,"service_id":item.get("service_id"),"matched_fields":matches,"match_type":"previously_read_content" if "search_content" in matches else "metadata",
                     "snippet":matched[max(0,pos-120):pos+len(normalized)+180] if pos>=0 else matched[:300]})
         return response('ok' if rows else 'not_found',{'items':rows[:self._limit(limit,100)],
             'search_scope':'registered_and_previously_read_content','whole_site_search':False},

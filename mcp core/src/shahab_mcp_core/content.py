@@ -5,48 +5,68 @@ from .parsers import parse_contact_channels, parse_document, parse_faq, parse_ht
 
 class ContentMixin:
     def _documents(self,category_id=None,service_id=None,page_id=None,document_type=None,limit=50):
-        if service_id:return response('not_supported',{'items':[]},warnings=['document_service_association_not_configured'])
-        urls=self._urls('documents')
-        if not urls:return self._unconfigured('documents')
-        results,records=self._fetch_html_route('documents');rows=[]
-        allowed=set(self.bank.official_domains)
-        for rec in records:
-            parsed=rec['parsed'];source=rec['result']
-            if not parsed:continue
-            for link in parsed['links']:
-                path=urlsplit(link['url']).path.lower()
-                ext=path.rsplit('.',1)[-1] if '.' in path else ''
-                if ext not in {'pdf','xlsx','csv','txt'}:continue
-                doc_type='spreadsheet' if ext=='xlsx' else ext
-                if document_type and document_type.casefold() not in {ext,doc_type}:continue
-                item={'title':link['text'] or link['url'],'document_type':doc_type,'category_id':rec['page'].get('category_id'),'page_id':rec['page']['page_id'],'source_url':source.final_url,'source_sha256':source.sha256,'observed_at':source.observed_at,'url':link['url']}
-                rows.append(self.registry.put('documents','document',link['url'],item,'document_id'))
+        results=[]
+        if service_id:
+            service=self.registry.get('services',service_id)
+            if not service:return response('not_found',{'items':[]},warnings=['service_id_not_observed'])
+            related={edge['target_id'] for edge in self.registry.relations(source_id=service_id,relation_type='service_has_document')}
+            rows=[row for row in self.registry.values('documents') if row.get('document_id') in related]
+            if not rows:return response('partial',{'items':[],'association_status':'association_not_observed'},freshness='cached',warnings=['no_service_document_relation_was_observed'])
+        else:
+            urls=self._urls('documents')
+            if not urls:return self._unconfigured('documents')
+            results,records=self._fetch_html_route('documents');rows=[]
+            for rec in records:
+                parsed=rec['parsed'];source=rec['result']
+                if not parsed:continue
+                for link in parsed['links']:
+                    doc=self._document_candidate(link,rec,route='documents')
+                    if doc:rows.append(doc)
         if category_id:rows=[r for r in rows if r.get('category_id')==category_id]
         if page_id:rows=[r for r in rows if r.get('page_id')==page_id]
+        if document_type:rows=[r for r in rows if document_type.casefold() in {r.get('claimed_document_type','').casefold(),r.get('document_type','').casefold()}]
         selected=rows[:self._limit(limit,200)]
         return response('ok' if selected else 'not_found',{'items':selected},sources=self._source_rows(results),freshness=self._freshness(results))
+
+    def _document_candidate(self,link,rec,*,route):
+        url=link.get('url') or '';path=urlsplit(url).path.lower();ext=path.rsplit('.',1)[-1] if '.' in path else ''
+        claimed=ext if ext in {'pdf','xlsx','csv','txt'} else None;rule_ids=[]
+        label=(link.get('text') or '').casefold()
+        for rule in self.bank.banking.document_discovery_rules:
+            if route not in rule.source_routes:continue
+            if rule.document_type!=claimed and claimed is not None:continue
+            if claimed is None and not any(path.startswith(prefix.casefold()) for prefix in rule.url_path_prefixes) and not any(term.casefold() in label for term in rule.title_terms):continue
+            claimed=rule.document_type;rule_ids.append(rule.rule_id)
+        if not claimed:return None
+        source=rec['result'];page=rec.get('page') or {}
+        item={'title':link.get('text') or url,'document_type':'spreadsheet' if claimed=='xlsx' else claimed,
+              'claimed_document_type':claimed,'verification_status':'unverified_candidate','verification_method':None,
+              'discovery_rule_ids':rule_ids,'page_id':page.get('page_id'),'category_id':page.get('category_id'),
+              'source_url':source.final_url,'source_sha256':source.sha256,'observed_at':source.observed_at,
+              'url':url,'anchor_text':link.get('text')}
+        return self.registry.put('documents','document',url,item,'document_id')
 
     def _read_document(self,document_id,page_range=None,sheet=None,max_rows=100,max_chars=12000):
         row=self.registry.get('documents',document_id)
         if not row:return response('not_found',warnings=['document_id_not_observed'])
         result=self.client.fetch(row['url'],accept='application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain,application/octet-stream')
-        data=parse_document(result.body,url=result.final_url,content_type=result.content_type,page_range=page_range,sheet=sheet,max_rows=self._limit(max_rows,1000),max_chars=self._limit(max_chars,40000))
+        data=parse_document(result.body,url=result.final_url,content_type=result.content_type,page_range=page_range,sheet=sheet,max_rows=self._limit(max_rows,1000),max_chars=self._limit(max_chars,40000),claimed_type=row.get('claimed_document_type'))
         stored=self.registry.put("documents","document",row["url"],{**row,"search_content":searchable_text(data),
             "content_source_url":result.final_url,"content_source_sha256":result.sha256,
-            "content_observed_at":result.observed_at},"document_id")
+            "content_observed_at":result.observed_at,"actual_content_type":result.content_type,
+            "detected_document_type":data.get('document_type'),'verification_method':'content_signature_and_parser' if data.get('document_type') in {'pdf','xlsx','csv','text'} else 'unsupported',
+            "verification_status":'verified_content' if data.get('document_type') in {'pdf','xlsx','csv','text'} else 'unsupported'},"document_id")
         data["document_id"]=stored["document_id"]
         return response('ok' if data.get('document_type')!='unsupported' else 'not_supported',data,sources=[result.source_ref()],freshness=result.freshness)
 
     def _digital_systems(self,platform=None,query=None,service_id=None):
-        if platform:
-            return response("not_supported",{"systems":[],"external_references":[]},
-                            warnings=["platform classification is not configured for this profile"])
-        if service_id:
-            return response("not_supported",{"systems":[],"external_references":[]},
-                            warnings=["service to digital system relation is not configured"])
+        if service_id and not self.registry.get('services',service_id):return response('not_found',{'systems':[],'external_references':[]},warnings=['service_id_not_observed'])
+        applicable=[rule for rule in self.bank.banking.digital_system_rules if 'digital_systems' in rule.source_routes]
+        if (platform or service_id) and not applicable:
+            return response('not_supported',{'systems':[],'external_references':[]},warnings=['digital_system_classification_not_configured'])
         urls=self._urls("digital_systems")
         if not urls:return self._unconfigured("digital_systems",{"systems":[],"external_references":[]})
-        results,records=self._fetch_html_route("digital_systems");refs=[];seen=set()
+        results,records=self._fetch_html_route("digital_systems");refs=[];systems=[];seen=set()
         for rec in records:
             parsed=rec.get("parsed")
             if not parsed:continue
@@ -59,14 +79,46 @@ class ContentMixin:
                 key=(url,rec["result"].sha256)
                 if not url or key in seen:continue
                 seen.add(key)
-                refs.append({"label":label or None,"url":url,"reference_type":identity,
+                ref={"label":label or None,"url":url,"reference_type":identity,
                     "identity_status":"unverified_as_digital_system","destination_fetched":False,
                     "source_url":rec["result"].final_url,"source_sha256":rec["result"].sha256,
-                    "observed_at":rec["result"].observed_at})
-        status="partial" if refs else "not_found"
-        return response(status,{"systems":[],"external_references":refs,"items":refs},
+                    "observed_at":rec["result"].observed_at}
+                matched=[]
+                for rule in self.bank.banking.digital_system_rules:
+                    if 'digital_systems' not in rule.source_routes:continue
+                    if not any(term.casefold() in label.casefold() for term in rule.anchor_terms):continue
+                    context=(parsed.get('text') or '').casefold()
+                    if not any(term.casefold() in context for term in rule.context_terms):continue
+                    matched.append(rule)
+                if matched:
+                    types={x.system_type for x in matched}
+                    names={x.system_name for x in matched};platforms={x.platform for x in matched}
+                    if len(types)==1 and len(names)==1 and len(platforms)==1 and (not platform or next(iter(platforms))==platform):
+                        rule=matched[0]
+                        entity=self.registry.put('systems','system',url,{'title':rule.system_name,'system_name':rule.system_name,
+                            'system_type':rule.system_type,'platform':rule.platform,'official_source_link_observed':True,
+                            'official_source_names_system':True,'destination_independently_verified':False,
+                            'capability_independently_verified':False,'destination_fetched':False,
+                            'matched_rule_ids':[x.rule_id for x in matched],'source_url':ref['source_url'],
+                            'source_sha256':ref['source_sha256'],'observed_at':ref['observed_at']},'system_id')
+                        systems.append(entity);ref['identity_status']='official_source_names_system'
+                        if service_id:
+                            for rule in matched:
+                                if rule.service_url and self.registry.get('services',self.registry.get('services',service_id).get('service_id')) and self.registry.get('services',service_id).get('url')==rule.service_url and all(t.casefold() in context for t in rule.service_relation_terms):
+                                    self.registry.put_relation('service_uses_system',service_id,entity['system_id'],{'source_url':ref['source_url'],'source_sha256':ref['source_sha256'],'observed_at':ref['observed_at'],'evidence_type':'profile_digital_system_rule','details':{'rule_id':rule.rule_id,'matched_terms':rule.service_relation_terms}})
+                    elif len(types)>1 or len(names)>1 or len(platforms)>1:
+                        ref['identity_status']='conflicting_profile_rules'
+                refs.append(ref)
+        if platform:systems=[x for x in systems if x.get('platform')==platform]
+        if query:systems=[x for x in systems if query.casefold() in (x.get('system_name','')+' '+x.get('url','')).casefold()]
+        if service_id:
+            related={e['target_id'] for e in self.registry.relations(source_id=service_id,relation_type='service_uses_system')}
+            systems=[x for x in systems if x['system_id'] in related]
+            if not systems:return response('partial',{'systems':[],'external_references':refs,'association_status':'association_not_observed'},warnings=['service_system_relation_not_observed'])
+        status="ok" if systems else "partial" if refs else "not_found"
+        return response(status,{"systems":systems,"external_references":refs,"items":systems},
             sources=self._source_rows(results),freshness=self._freshness(results),
-            coverage={"identified_systems":0,"unverified_references":len(refs),
+            coverage={"identified_systems":len(systems),"unverified_references":len(refs),
                       "destination_fetched":False,"complete_inventory":False},
             warnings=["public links are evidence of links only; destination identity and operation were not verified"])
 

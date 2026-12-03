@@ -32,6 +32,7 @@ class WorkflowTests(unittest.TestCase):
    core_version=installed_version('shahab-mcp-core')
    wheel_candidates=list((ROOT/'dist').glob(f'shahab_mcp_core-{core_version}-py3-none-any.whl'))
    wheel_candidates+=list((ROOT/'reports'/'core-upgrade'/'step-01'/'artifacts').glob(f'shahab_mcp_core-{core_version}-py3-none-any.whl'))
+   wheel_candidates+=list((ROOT/'reports'/'core-upgrade'/'step-02'/'artifacts').glob(f'shahab_mcp_core-{core_version}-py3-none-any.whl'))
    self.assertEqual(len(wheel_candidates),1,'one wheel matching the installed Core version is required')
    wheel=wheel_candidates[0]
    q=plan();q.update(core_version=core_version,python=sys.executable,module='shahab_mcp_core',project_root=str(bank),profile_path=str(cfg),tool_prefix=p['tool_prefix'],calls=[{'key':t,'tool':t,'questions':[j+1] if j<14 else list(range(15,21)),'arguments':a} for j,(t,a) in enumerate(specs)],core_wheel={'path':str(wheel.resolve()),'sha256':hashlib.sha256(wheel.read_bytes()).hexdigest()})

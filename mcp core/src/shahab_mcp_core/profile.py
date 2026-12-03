@@ -6,9 +6,48 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+import soupsieve
 from .banking import BankingConfig
 
 ROUTE_KEYS = {"home", "sitemap", "services", "documents", "news", "faq", "contact", "branches", "digital_systems", "rss"}
+
+class ContentExtractionRule(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    rule_id: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9_-]{1,63}$")
+    root_selector: str | None = Field(default=None, min_length=1, max_length=500)
+    remove_selectors: list[str] = Field(default_factory=list, max_length=32)
+
+    @field_validator("root_selector")
+    @classmethod
+    def valid_root_selector(cls, value):
+        if value is not None:
+            try: soupsieve.compile(value)
+            except Exception as exc: raise ValueError("content_root_selector_invalid") from exc
+        return value
+
+    @field_validator("remove_selectors")
+    @classmethod
+    def valid_remove_selectors(cls, values):
+        if len(set(values)) != len(values): raise ValueError("duplicate_content_removal_selector")
+        for value in values:
+            if not isinstance(value, str) or not value.strip() or len(value) > 500:
+                raise ValueError("content_removal_selector_invalid")
+            try: soupsieve.compile(value)
+            except Exception as exc: raise ValueError("content_removal_selector_invalid") from exc
+        return values
+
+class ContentExtractionConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    default: ContentExtractionRule = Field(default_factory=ContentExtractionRule)
+    by_route: dict[str, ContentExtractionRule] = Field(default_factory=dict)
+    by_operation: dict[str, ContentExtractionRule] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def validate_scopes(self):
+        if set(self.by_route) - ROUTE_KEYS: raise ValueError("unknown_content_extraction_route")
+        if set(self.by_operation) - {"read_page", "service_details"}:
+            raise ValueError("unknown_content_extraction_operation")
+        return self
 
 class RuntimeConfig(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -40,6 +79,7 @@ class BankProfile(BaseModel):
     source_routes: dict[str, list[str]] = Field(default_factory=dict)
     category_routes: dict[str, list[str]] = Field(default_factory=dict)
     selectors: dict[str, str] = Field(default_factory=dict)
+    content_extraction: ContentExtractionConfig = Field(default_factory=ContentExtractionConfig)
     # Optional additive banking-domain rules; old Profiles remain valid.
     banking: BankingConfig = Field(default_factory=BankingConfig)
     runtime: RuntimeConfig = Field(default_factory=RuntimeConfig)
@@ -92,9 +132,19 @@ class BankProfile(BaseModel):
                 raise ValueError("service_classification_category_not_configured")
             if any(not self.category_routes.get(key) for key in rule.category_keys):
                 raise ValueError("service_classification_category_source_missing")
+        for rule in self.banking.document_discovery_rules:
+            if set(rule.source_routes) - set(self.source_routes):
+                raise ValueError("document_discovery_source_route_not_configured")
+        for rule in self.banking.digital_system_rules:
+            if set(rule.source_routes) - set(self.source_routes):
+                raise ValueError("digital_system_source_route_not_configured")
+            if rule.service_url:
+                check_url(rule.service_url, "digital_system_service_url")
         for key, selector in self.selectors.items():
             if not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", key) or not selector.strip() or len(selector) > 500:
                 raise ValueError("invalid_selector_definition")
+            try: soupsieve.compile(selector)
+            except Exception as exc: raise ValueError("invalid_selector_definition") from exc
         return self
 
 @dataclass(frozen=True)

@@ -2,6 +2,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 from bs4 import BeautifulSoup, Tag
+import soupsieve
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 from io import BytesIO
@@ -140,7 +141,8 @@ def parse_structured_json(raw: bytes, *, max_bytes: int=4_000_000, max_nodes: in
 
 def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
                content_root_selector: str | None = None,
-               remove_selectors: tuple[str, ...] = ("script", "style", "noscript", "template")) -> dict:
+               remove_selectors: tuple[str, ...] = ("script", "style", "noscript", "template"),
+               extraction_rule_id: str | None = None) -> dict:
     """Extract common visible HTML text, lists, tables, links and contact data.
 
     Bank adapters may select an observed content root and add controls to remove;
@@ -151,14 +153,33 @@ def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
     for script in soup.select('script[type="application/ld+json"]')[:50]:
         try: structured.append(parse_structured_json(script.string.encode('utf-8') if script.string else script.get_text().encode('utf-8'),max_bytes=250_000,max_nodes=2000))
         except (ValueError,UnicodeError): continue
+    title=normalize(soup.title.get_text(" ",strip=True)) if soup.title else ""
+    warnings=[]
     if content_root_selector:
-        root=soup.select_one(content_root_selector)
+        try: root=soup.select_one(content_root_selector)
+        except soupsieve.SelectorSyntaxError:
+            root=None; warnings.append("content_root_selector_invalid")
+        if root is None:
+            return {"title":title or None,"text":"","headings":[],"heading_rows":[],"links":[],
+                "external_references":[],"tables":[],"lists":[],"key_values":[],
+                "structured_data":structured,"contact_channels":[],"truncated":False,
+                "extraction_status":"partial","extraction_warnings":warnings or ["content_root_selector_not_matched"],
+                "extraction_rule_id":extraction_rule_id,"content_root_selector":content_root_selector,
+                "remove_selectors":list(remove_selectors)}
     else:
         root=soup.find("main") or soup.find(id="main") or soup.find("article") or soup.body or soup
-    if root is None: root=soup.body or soup
+    selected_removals=[];invalid_removal=False
     for selector in remove_selectors:
-        for node in root.select(selector): node.decompose()
-    title=normalize(soup.title.get_text(" ",strip=True)) if soup.title else ""
+        try:
+            soupsieve.compile(selector)
+            selected_removals.append((selector,root.select(selector)))
+        except (soupsieve.SelectorSyntaxError,TypeError):
+            invalid_removal=True
+    if invalid_removal:
+        warnings.append("content_removal_selector_invalid; removals_skipped")
+    else:
+        for _,nodes in selected_removals:
+            for node in nodes: node.decompose()
     text=normalize(root.get_text(" ",strip=True))[:max_text]
     heading_nodes=[x for x in root.select("h1,h2,h3,h4") if normalize(x.get_text(" ",strip=True))]
     headings=[normalize(x.get_text(" ",strip=True)) for x in heading_nodes]
@@ -193,10 +214,14 @@ def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
         items=[normalize(li.get_text(" ",strip=True)) for li in node.find_all("li",recursive=False)]
         items=[item for item in items if item]
         if items:lists.append({"ordered":node.name=="ol","items":items})
+    contact_html=str(root).encode("utf-8") if content_root_selector or remove_selectors != ("script", "style", "noscript", "template") else raw
     return {"title":title or None,"text":text,"headings":headings,"heading_rows":heading_rows,
             "links":links,"external_references":external,"tables":tables,"lists":lists,
-            "key_values":key_values,"structured_data":structured,"contact_channels":parse_contact_channels(raw),
-            "truncated":len(normalize(root.get_text(" ",strip=True)))>max_text}
+            "key_values":key_values,"structured_data":structured,"contact_channels":parse_contact_channels(contact_html),
+            "truncated":len(normalize(root.get_text(" ",strip=True)))>max_text,
+            "extraction_status":"partial" if warnings else "complete","extraction_warnings":warnings,
+            "extraction_rule_id":extraction_rule_id,"content_root_selector":content_root_selector,
+            "remove_selectors":list(remove_selectors)}
 
 def _persian_month_names():
     words=("0641 0631 0648 0631 062f 06cc 0646","0627 0631 062f 06cc 0628 0647 0634 062a",
@@ -421,9 +446,21 @@ def parse_rss(raw: bytes, *, feed_url: str, profile: BankProfile, source_sha256:
     return items
 
 def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str | None=None, sheet: str | None=None,
-                  max_rows: int=100, max_chars: int=12000) -> dict:
+                  max_rows: int=100, max_chars: int=12000, claimed_type: str | None=None) -> dict:
     mime=content_type.split(";",1)[0].strip().lower(); low=url.lower()
-    if raw.startswith(b"%PDF-") or mime=="application/pdf" or low.endswith(".pdf"):
+    if len(raw)>20_000_000: raise ValueError("document_too_large")
+    extension=low.rsplit(".",1)[-1].split("?",1)[0] if "." in low.rsplit("/",1)[-1] else None
+    url_claim=extension if extension in {"pdf","xlsx","csv","txt"} else None
+    mime_claim={"application/pdf":"pdf","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":"xlsx","text/csv":"csv","text/plain":"txt"}.get(mime)
+    effective_claim=claimed_type or url_claim
+    if claimed_type and url_claim and claimed_type!=url_claim: raise ValueError("document_claim_mismatch")
+    if mime_claim and effective_claim and mime_claim!=effective_claim: raise ValueError("document_type_mismatch")
+    pdf_magic=raw.startswith(b"%PDF-")
+    xlsx_mime=mime=="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    xlsx_claim=xlsx_mime or low.endswith(".xlsx") or claimed_type=="xlsx"
+    if pdf_magic or mime=="application/pdf" or low.endswith(".pdf") or claimed_type=="pdf":
+        if not pdf_magic or (mime not in {"application/pdf","application/octet-stream",""}):
+            raise ValueError("document_type_mismatch")
         from pypdf import PdfReader
         try: reader=PdfReader(BytesIO(raw),strict=False)
         except Exception as exc: raise ValueError("invalid_pdf") from exc
@@ -435,7 +472,21 @@ def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str |
             if start<0 or end<start or end>total:raise ValueError("page_range_out_of_bounds")
         text="\n".join(reader.pages[i].extract_text() or "" for i in range(start,end))
         return {"document_type":"pdf","pages_total":total,"page_range":{"start":start+1,"end":end},"text":text[:max_chars],"ocr_performed":False,"ocr_available":False}
-    if mime.endswith("spreadsheetml.sheet") or low.endswith(".xlsx"):
+    if xlsx_claim:
+        if mime not in {"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","application/octet-stream",""}:
+            raise ValueError("document_type_mismatch")
+        import zipfile
+        try:
+            with zipfile.ZipFile(BytesIO(raw)) as archive:
+                names=archive.namelist()
+                info=archive.infolist()
+                if len(info)>2000 or sum(x.file_size for x in info)>40_000_000 or any(x.file_size>10_000_000 for x in info):
+                    raise ValueError("xlsx_archive_limits_exceeded")
+                if any(x.flag_bits & 1 for x in info) or any(x.filename.startswith(("/","\\")) or ".." in x.filename.split("/") for x in info):
+                    raise ValueError("xlsx_archive_unsafe")
+                if not {"[Content_Types].xml","xl/workbook.xml"}.issubset(names):
+                    raise ValueError("invalid_xlsx")
+        except zipfile.BadZipFile as exc: raise ValueError("invalid_xlsx") from exc
         from openpyxl import load_workbook
         try: book=load_workbook(BytesIO(raw),read_only=True,data_only=True)
         except Exception as exc: raise ValueError("invalid_xlsx") from exc
@@ -447,9 +498,18 @@ def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str |
             if len(rows)>=max(1,min(max_rows,1000)):break
         book.close()
         return {"document_type":"xlsx","sheet":ws.title,"rows":rows,"max_rows":max_rows,"truncated":ws.max_row>len(rows)}
-    if mime.startswith("text/") or low.endswith((".txt",".csv")):
-        text=raw.decode("utf-8-sig",errors="replace")
-        if low.endswith(".csv") or mime=="text/csv":
+    if mime.startswith("text/") or low.endswith((".txt",".csv")) or claimed_type in {"txt","csv"}:
+        declared_text_type=claimed_type or ("csv" if low.endswith(".csv") else "txt" if low.endswith(".txt") else None)
+        allowed_mimes={"application/octet-stream",""}
+        if declared_text_type=="csv":allowed_mimes.add("text/csv")
+        elif declared_text_type=="txt":allowed_mimes.add("text/plain")
+        else:allowed_mimes.update({"text/plain","text/csv"})
+        if mime not in allowed_mimes:
+            raise ValueError("document_type_mismatch")
+        try: text=raw.decode("utf-8-sig",errors="strict")
+        except UnicodeDecodeError as exc: raise ValueError("text_encoding_invalid") from exc
+        if "\x00" in text: raise ValueError("text_content_not_readable")
+        if low.endswith(".csv") or mime=="text/csv" or claimed_type=="csv":
             rows=list(csv.reader(text.splitlines()))[:max(1,min(max_rows,1000))]
             return {"document_type":"csv","rows":rows,"truncated":len(text.splitlines())>len(rows)}
         return {"document_type":"text","text":text[:max_chars],"truncated":len(text)>max_chars}

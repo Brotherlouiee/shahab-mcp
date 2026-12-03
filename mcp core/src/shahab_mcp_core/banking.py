@@ -15,6 +15,7 @@ SERVICE_TYPES = frozenset({
     "account", "deposit", "loan", "card", "payment", "guarantee",
     "digital_service", "other", "unclassified",
 })
+DOCUMENT_TYPES = frozenset({"pdf", "xlsx", "csv", "txt"})
 
 
 class ServiceClassificationRule(BaseModel):
@@ -44,16 +45,66 @@ class ServiceClassificationRule(BaseModel):
         return self
 
 
+class DocumentDiscoveryRule(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    rule_id: str = Field(pattern=r"^[a-z][a-z0-9_-]{1,63}$")
+    source_routes: list[str] = Field(min_length=1)
+    document_type: Literal["pdf", "xlsx", "csv", "txt"]
+    url_path_prefixes: list[str] = Field(default_factory=list)
+    title_terms: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_rule(self):
+        if not self.url_path_prefixes and not self.title_terms:
+            raise ValueError("document_discovery_match_required")
+        if len(set(self.source_routes)) != len(self.source_routes):
+            raise ValueError("duplicate_document_discovery_route")
+        if any(not x.startswith("/") or "?" in x or "#" in x for x in self.url_path_prefixes):
+            raise ValueError("document_discovery_path_prefix_invalid")
+        if any(not x.strip() for x in self.title_terms):
+            raise ValueError("document_discovery_title_term_empty")
+        return self
+
+
+class DigitalSystemRule(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    rule_id: str = Field(pattern=r"^[a-z][a-z0-9_-]{1,63}$")
+    source_routes: list[str] = Field(min_length=1)
+    system_name: str = Field(min_length=1, max_length=120)
+    system_type: str = Field(pattern=r"^[a-z][a-z0-9_-]{1,63}$")
+    platform: Literal["web", "android", "ios", "other"] = "other"
+    anchor_terms: list[str] = Field(min_length=1, max_length=20)
+    context_terms: list[str] = Field(min_length=1, max_length=20)
+    service_url: str | None = None
+    service_relation_terms: list[str] = Field(default_factory=list, max_length=20)
+
+    @model_validator(mode="after")
+    def validate_rule(self):
+        if any(not x.strip() for x in self.anchor_terms + self.context_terms + self.service_relation_terms):
+            raise ValueError("digital_system_rule_term_empty")
+        if bool(self.service_url) != bool(self.service_relation_terms):
+            raise ValueError("digital_system_service_relation_needs_url_and_terms")
+        return self
+
+
 class BankingConfig(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     service_classification_rules: list[ServiceClassificationRule] = Field(default_factory=list)
+    document_discovery_rules: list[DocumentDiscoveryRule] = Field(default_factory=list)
+    digital_system_rules: list[DigitalSystemRule] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_unique_rule_ids(self):
         ids = [rule.rule_id for rule in self.service_classification_rules]
         if len(ids) != len(set(ids)):
             raise ValueError("duplicate_service_classification_rule_id")
+        for field, rules in (("document", self.document_discovery_rules), ("digital_system", self.digital_system_rules)):
+            ids = [rule.rule_id for rule in rules]
+            if len(ids) != len(set(ids)):
+                raise ValueError(f"duplicate_{field}_rule_id")
         return self
 
 
