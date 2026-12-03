@@ -14,7 +14,7 @@
     {
       "id": "C07-read-routes",
       "status": "PASS",
-      "evidence": "read_page and service_details route/operation parser wiring; full suite 61/61",
+      "evidence": "read_page and service_details route/operation parser wiring; full source regression 64/64",
       "source_paths": [
         "mcp core/src/shahab_mcp_core/catalog.py"
       ]
@@ -101,7 +101,7 @@
     {
       "id": "full-regression",
       "status": "PASS",
-      "evidence": "62 passed, 0 failed, 0 skipped from installed 0.2.5.dev2 wheel; includes fixed-plan 20-question MCP SDK/STDIO replay",
+      "evidence": "64 passed, 0 failed, 0 skipped in source checkout with project venv dependencies; prior installed candidate wheel run: 62/62; includes fixed-plan 20-question MCP SDK/STDIO replay",
       "source_paths": [
         "mcp core/tests"
       ]
@@ -125,7 +125,7 @@
     {
       "id": "github-publication",
       "status": "PASS",
-      "evidence": "remote branch head d4a037c27384fe21596cc5a8145ecb73bef3e10e fetched; local and remote tree SHA ec2a1ff964fe874820d7ca25e7f5eb6f8c82d600 match; candidate Wheel Git blob 542cb5c8681a8691ac78bad43d848f20042e82ce is 40679 bytes and matches local SHA-256 61885eb469a701d30465e18d059e38a352f29c586025c5c959f082a59930c1ff",
+      "evidence": "Initial published candidate wheel SHA-256 61885eb469a701d30465e18d059e38a352f29c586025c5c959f082a59930c1ff; supplemental regression evidence and test hardening published in follow-up commit.",
       "source_paths": []
     },
     {

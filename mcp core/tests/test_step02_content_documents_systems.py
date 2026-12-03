@@ -11,8 +11,8 @@ from shahab_mcp_core.source import SourceClient
 from shahab_mcp_core.server import build_server
 
 class Step02Tests(unittest.TestCase):
- def make(self, root, routes, *, content_extraction=None, banking=None, selectors=None):
-  config={'schema_version':1,'bank_id':'sample_bank','bank_name':'Sample Bank','tool_prefix':'sample','official_domains':['bank.example.test'],'base_url':'https://bank.example.test/','source_routes':routes,'category_routes':{},'selectors':selectors or {},'runtime':{'state_dir':'state','evidence_dir':'evidence'}}
+ def make(self, root, routes, *, content_extraction=None, banking=None, selectors=None, runtime=None):
+  config={'schema_version':1,'bank_id':'sample_bank','bank_name':'Sample Bank','tool_prefix':'sample','official_domains':['bank.example.test'],'base_url':'https://bank.example.test/','source_routes':routes,'category_routes':{},'selectors':selectors or {},'runtime':runtime or {'state_dir':'state','evidence_dir':'evidence'}}
   if content_extraction:config['content_extraction']=content_extraction
   if banking:config['banking']=banking
   path=root/'config'/'bank_profile.json';path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(config),encoding='utf-8')
@@ -57,6 +57,22 @@ class Step02Tests(unittest.TestCase):
    parse_document(b'Name,Value\nFee,None',url='https://bank.example.test/a.txt',content_type='text/csv')
   with self.assertRaisesRegex(ValueError,'document_type_mismatch'):
    parse_document(b'%PDF-1.4',url='https://bank.example.test/a.pdf',content_type='text/html')
+  with self.assertRaisesRegex(ValueError,'document_too_large'):
+   parse_document(b'x'*20_000_001,url='https://bank.example.test/a.txt',content_type='text/plain')
+  from zipfile import ZipFile
+  bomb=BytesIO()
+  with ZipFile(bomb,'w') as archive:
+   archive.writestr('[Content_Types].xml','0'*10_000_001)
+   archive.writestr('xl/workbook.xml','<workbook/>')
+  with self.assertRaisesRegex(ValueError,'xlsx_archive_limits_exceeded'):
+   parse_document(bomb.getvalue(),url='https://bank.example.test/a.xlsx',content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+  traversal=BytesIO()
+  with ZipFile(traversal,'w') as archive:
+   archive.writestr('[Content_Types].xml','types');archive.writestr('xl/workbook.xml','<workbook/>');archive.writestr('../outside.txt','x')
+  with self.assertRaisesRegex(ValueError,'xlsx_archive_unsafe'):
+   parse_document(traversal.getvalue(),url='https://bank.example.test/a.xlsx',content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+  text=parse_document('راهنما'.encode(),url='https://bank.example.test/guide.txt',content_type='text/plain')
+  self.assertEqual(text['document_type'],'text');self.assertEqual(text['text'],'راهنما')
   with self.assertRaisesRegex(ValueError,'invalid_xlsx'):
    parse_document(b'PK\x03\x04broken',url='https://bank.example.test/a.xlsx',content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
  def test_extraction_operation_overrides_route_and_unmatched_root_is_partial(self):
@@ -79,6 +95,14 @@ class Step02Tests(unittest.TestCase):
    sdk_result=asyncio.run(build_server(profile,adapter).call_tool('sample_digital_systems',{'platform':'android'}))
    self.assertEqual(sdk_result.structured_content['status'],'ok')
    self.assertEqual(calls,['https://bank.example.test/digital']);client.close()
+ def test_source_response_size_guard_remains_active_for_documents(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td);profile=self.make(root,{'documents':['https://bank.example.test/docs']},runtime={'state_dir':'state','evidence_dir':'evidence','max_response_bytes':1024})
+   client=SourceClient(profile,transport=httpx.MockTransport(lambda req:httpx.Response(200,headers={'content-type':'application/pdf'},content=b'x'*2048)))
+   from shahab_mcp_core.source import SourceError
+   with self.assertRaisesRegex(SourceError,'response_too_large'):
+    client.fetch('https://bank.example.test/large.pdf',accept='application/pdf')
+   client.close()
  def test_system_service_relation_requires_exact_profile_url_and_source_terms(self):
   with tempfile.TemporaryDirectory() as td:
    root=Path(td);profile=self.make(root,{'services':['https://bank.example.test/services'],'digital_systems':['https://bank.example.test/digital']},selectors={'service_card':'.card','service_title':'h2','service_link':'a'},banking={'digital_system_rules':[{'rule_id':'loan-mobile','source_routes':['digital_systems'],'system_name':'Loan Mobile','system_type':'mobile_banking','platform':'android','anchor_terms':['mobile banking'],'context_terms':['mobile banking access'],'service_url':'https://bank.example.test/loan','service_relation_terms':['loan services']}]})
@@ -89,6 +113,16 @@ class Step02Tests(unittest.TestCase):
    service=adapter.call('services',{}).data['items'][0];result=adapter.call('digital_systems',{'service_id':service['service_id']})
    self.assertEqual(result.status,'ok');self.assertEqual(len(result.data['systems']),1)
    edges=registry.relations(source_id=service['service_id'],relation_type='service_uses_system');self.assertEqual(len(edges),1);self.assertEqual(edges[0]['witnesses'][0]['evidence_type'],'profile_digital_system_rule')
+   client.close()
+ def test_conflicting_digital_system_rules_do_not_create_named_system(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td);base={'source_routes':{'digital_systems':['https://bank.example.test/digital']},'runtime':{'state_dir':'state','evidence_dir':'evidence'}}
+   rules=[{'rule_id':'mobile-one','source_routes':['digital_systems'],'system_name':'App One','system_type':'mobile_banking','anchor_terms':['mobile banking'],'context_terms':['mobile services']},{'rule_id':'mobile-two','source_routes':['digital_systems'],'system_name':'App Two','system_type':'mobile_banking','anchor_terms':['mobile banking'],'context_terms':['mobile services']}]
+   profile=self.make(root,base['source_routes'],banking={'digital_system_rules':rules})
+   client=SourceClient(profile,transport=httpx.MockTransport(lambda req:httpx.Response(200,headers={'content-type':'text/html'},content=b'<main><p>Mobile services</p><a href="https://app.example.test/">Mobile banking</a></main>')))
+   adapter=GenericBankAdapter(profile,client,PublicRegistry(profile));result=adapter.call('digital_systems',{})
+   self.assertEqual(result.status,'partial');self.assertEqual(result.data['systems'],[])
+   self.assertEqual(result.data['external_references'][0]['identity_status'],'conflicting_profile_rules');self.assertFalse(result.data['external_references'][0]['destination_fetched'])
    client.close()
 
 class Step02SDKTests(unittest.IsolatedAsyncioTestCase):

@@ -3,3 +3,4 @@
 {"utc": "2026-12-03T14:43:00Z", "event": "implementation", "details": "profile selectors, document discovery/validation, typed relations, evidence-driven digital systems"}
 {"utc": "2026-12-03T14:52:00Z", "event": "candidate_build_install", "details": "0.2.5.dev2 wheel built; clean venv with pinned lock excluding Windows-only pywin32; pip check passed"}
 {"utc": "2026-12-03T15:02:22Z", "event": "regression", "details": "62/62 tests passed from installed candidate wheel; no test skips"}
+{"utc": "2026-12-03T15:22:30Z", "event": "extended_regression", "details": "Added adversarial coverage for oversized text, oversized XLSX entry, ZIP traversal, UTF-8 Persian, conflicting system rules, and HTTP response cap. Targeted Step 02: 9/9 passed; full source suite: 64/64 passed in 6.296s. Full MIME/redirect matrix remains outstanding."}

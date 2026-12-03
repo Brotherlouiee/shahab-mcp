@@ -1,11 +1,61 @@
 {
   "format_version": 1,
-  "scope": "step-02 changed files, reports, immutable stable wheel; excludes this manifest and whole-project manifest",
+  "scope": "step-02 changed files, reports, immutable stable wheel; excludes this manifest and the whole-project manifest to avoid circular hashes",
   "files": [
     {
-      "path": "mcp core/PROJECT_FILE_MANIFEST.csv",
-      "size_bytes": 11325,
-      "sha256": "f3e6c86c7edb07c9d50a745d9962a14df179cabb0980a4fa2542745271fb53f7"
+      "path": "mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl",
+      "size_bytes": 31304,
+      "sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-02/ACCEPTANCE_TRACEABILITY_MATRIX.json",
+      "size_bytes": 5232,
+      "sha256": "8bbbfee2993144daddccc2584e85e95a36a44a99273778b73aaf162cd56f3919"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-02/COMPATIBILITY_REPORT.md",
+      "size_bytes": 1549,
+      "sha256": "23f1fd3e3760f7312247896607b3003af58a4ec391a2b8c621acb522bf23cbda"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-02/CONTENT_EXTRACTION_DESIGN.md",
+      "size_bytes": 1562,
+      "sha256": "24a39baa92d1f83c57c938c502d18f7a7c67083567a936c70a9de27ea454436c"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-02/DIGITAL_SYSTEM_EVIDENCE_MODEL.md",
+      "size_bytes": 1419,
+      "sha256": "9209146d456f5f6d7248b9f624c2a1df138dc1c30b823d0f3557ecf3592f54e0"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-02/DOCUMENT_DISCOVERY_AND_VALIDATION.md",
+      "size_bytes": 2067,
+      "sha256": "3526911d0e55443b9e9509ad6c27ef8b38238b0af6bf964317720a1785fe4b45"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-02/KNOWLEDGE_UPDATE_REGISTER.md",
+      "size_bytes": 1066,
+      "sha256": "67310ad002a59364baa5dd5bc16c37e68fa007c43583a31fd901ca63045cf797"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-02/STEP_02_BASELINE_REPORT.md",
+      "size_bytes": 1476,
+      "sha256": "c14e8ba4de69d890f6fbdd14143fcff17d5de909a0b9e920cdb576e4e375350e"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-02/STEP_02_COMPLETION_REPORT.md",
+      "size_bytes": 1937,
+      "sha256": "1304339381e0b9f1df194d1dd6b5c783a8dcc355e38569a87c3bedc31de96a85"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-02/TEST_EXECUTION_REPORT.md",
+      "size_bytes": 1983,
+      "sha256": "2388c6f029f257582fed40a3ad50a0d54b5867bf0e2074297b17276604b4e54c"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-02/execution_ledger.jsonl",
+      "size_bytes": 1134,
+      "sha256": "41fc21036f1494544858b50cf42e33b13375014ceaf03418033239ea92dc9bac"
     },
     {
       "path": "mcp core/src/shahab_mcp_core/adapter_base.py",
@@ -44,63 +94,8 @@
     },
     {
       "path": "mcp core/tests/test_step02_content_documents_systems.py",
-      "size_bytes": 12715,
-      "sha256": "afd32ab813a0e8afeb595a011f1f9a990c8088855dc496b636a9e893b6561f21"
-    },
-    {
-      "path": "mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl",
-      "size_bytes": 31304,
-      "sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db"
-    },
-    {
-      "path": "mcp core/reports/core-upgrade/step-02/ACCEPTANCE_TRACEABILITY_MATRIX.json",
-      "size_bytes": 5282,
-      "sha256": "26c704b5302df8d82f2ac41e6b52fcf51f9202dc5b25e15cfe32e23f805cab65"
-    },
-    {
-      "path": "mcp core/reports/core-upgrade/step-02/COMPATIBILITY_REPORT.md",
-      "size_bytes": 1549,
-      "sha256": "23f1fd3e3760f7312247896607b3003af58a4ec391a2b8c621acb522bf23cbda"
-    },
-    {
-      "path": "mcp core/reports/core-upgrade/step-02/CONTENT_EXTRACTION_DESIGN.md",
-      "size_bytes": 1562,
-      "sha256": "24a39baa92d1f83c57c938c502d18f7a7c67083567a936c70a9de27ea454436c"
-    },
-    {
-      "path": "mcp core/reports/core-upgrade/step-02/DIGITAL_SYSTEM_EVIDENCE_MODEL.md",
-      "size_bytes": 1419,
-      "sha256": "9209146d456f5f6d7248b9f624c2a1df138dc1c30b823d0f3557ecf3592f54e0"
-    },
-    {
-      "path": "mcp core/reports/core-upgrade/step-02/DOCUMENT_DISCOVERY_AND_VALIDATION.md",
-      "size_bytes": 2067,
-      "sha256": "3526911d0e55443b9e9509ad6c27ef8b38238b0af6bf964317720a1785fe4b45"
-    },
-    {
-      "path": "mcp core/reports/core-upgrade/step-02/KNOWLEDGE_UPDATE_REGISTER.md",
-      "size_bytes": 1066,
-      "sha256": "67310ad002a59364baa5dd5bc16c37e68fa007c43583a31fd901ca63045cf797"
-    },
-    {
-      "path": "mcp core/reports/core-upgrade/step-02/STEP_02_BASELINE_REPORT.md",
-      "size_bytes": 1476,
-      "sha256": "c14e8ba4de69d890f6fbdd14143fcff17d5de909a0b9e920cdb576e4e375350e"
-    },
-    {
-      "path": "mcp core/reports/core-upgrade/step-02/STEP_02_COMPLETION_REPORT.md",
-      "size_bytes": 1676,
-      "sha256": "e388e5b48fe9c12e8c4d3fd1d95a915695050abb6dd57c17b256e56e333176a7"
-    },
-    {
-      "path": "mcp core/reports/core-upgrade/step-02/TEST_EXECUTION_REPORT.md",
-      "size_bytes": 1560,
-      "sha256": "9c8e4a2145f05af3a70b6e2b9813795f723325384fa91eb74a35b72142592ad2"
-    },
-    {
-      "path": "mcp core/reports/core-upgrade/step-02/execution_ledger.jsonl",
-      "size_bytes": 788,
-      "sha256": "245f33d93a1356137ed08be0194cb1a944e861fb74b6c334b1a427a0330731e8"
+      "size_bytes": 16009,
+      "sha256": "213b20647c38c24a720fe26d8032ff60e8855a607d494dd061aa8f9c91654846"
     }
   ]
 }
