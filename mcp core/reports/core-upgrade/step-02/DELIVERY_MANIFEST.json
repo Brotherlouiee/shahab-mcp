@@ -9,8 +9,8 @@
     },
     {
       "path": "mcp core/reports/core-upgrade/step-02/ACCEPTANCE_TRACEABILITY_MATRIX.json",
-      "size_bytes": 5232,
-      "sha256": "8bbbfee2993144daddccc2584e85e95a36a44a99273778b73aaf162cd56f3919"
+      "size_bytes": 5293,
+      "sha256": "649e2b4ad263d8d3c72a8cfc306c732c4f4857c1cde9cf8a544d18c6e33fa370"
     },
     {
       "path": "mcp core/reports/core-upgrade/step-02/COMPATIBILITY_REPORT.md",

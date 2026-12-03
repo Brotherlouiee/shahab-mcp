@@ -48,7 +48,7 @@
     {
       "id": "C04-type-validation",
       "status": "PARTIAL",
-      "evidence": "PDF/XLSX/CSV/TXT paths and mismatch/corrupt cases partly tested; exhaustive adversarial corpus, zip bomb and MIME matrix not run",
+      "evidence": "PDF/XLSX/CSV/TXT plus oversized text, per-entry oversized XLSX ZIP, ZIP traversal, corrupt format, Persian UTF-8, and HTTP response cap exercised; full MIME/redirect matrix remains untested",
       "source_paths": [
         "mcp core/src/shahab_mcp_core/parsers.py",
         "mcp core/tests/test_step02_content_documents_systems.py"
