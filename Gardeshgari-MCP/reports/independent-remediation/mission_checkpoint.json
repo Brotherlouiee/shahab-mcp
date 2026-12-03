@@ -51,12 +51,11 @@
   "github": {
     "pull_request": 3,
     "pull_request_url": "https://github.com/Brotherlouiee/shahab-mcp/pull/3",
-    "remote_head_sha": "b3ca6446bf822792cc7e027ea53ba0f571652e68",
-    "tree_sha": "dc3af2a33a6595fd9df860b23042ed900463fec3",
     "base": "main",
     "merged": false,
     "retrieval_manifest_entries": 39,
-    "retrieval_manifest_mismatches": 0
+    "retrieval_manifest_mismatches": 0,
+    "retrieval_wheel_sha256": "be0429b5917a10f303b80036114368e7deb0662f238bdf49f8dd6e043095608f"
   },
   "completed_utc": "2026-12-03T12:15:06.221723+00:00",
   "elapsed_seconds": 2367.174728
