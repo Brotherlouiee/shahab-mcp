@@ -1,0 +1,78 @@
+{
+  "evidence_type_labels": [
+    "online official GET",
+    "local parsing",
+    "REA partial static analysis"
+  ],
+  "sources": [
+    {
+      "id": "faq_rial",
+      "url": "https://www.tourismbank.ir/fa/page/100998-پرسش-و-پاسخ-های-ریالی.html",
+      "sha256": "47f70b4a5fabb086e93f073f7851012694093f0af8abd00681b3337eec323f83",
+      "status": 200,
+      "pairs": 10,
+      "snippet_file": "evidence/faq_samples.json"
+    },
+    {
+      "id": "faq_credit",
+      "url": "https://www.tourismbank.ir/fa/page/100999-پرسش-و-پاسخ-های-اعتباری.html",
+      "sha256": "db8fa24169440c112731ba286576a6fd38d0c5829a73a1396bb7ce4fe2c48634",
+      "status": 200,
+      "pairs": 10,
+      "snippet_file": "evidence/faq_samples.json"
+    },
+    {
+      "id": "faq_internet_banking",
+      "url": "https://www.tourismbank.ir/fa/page/100992-پرسش-و-پاسخ-های-اینترنت‌بانک.html",
+      "sha256": "45e1286a7ccdac951498fe1e9d771e651ee04c50a094568fa0a5987419d27600",
+      "status": 200,
+      "pairs": 10,
+      "snippet_file": "evidence/faq_samples.json"
+    },
+    {
+      "id": "loan_working_capital",
+      "source_sha256": "6e16f3f2589d2704de38eaf6f628bbfed2ddd6dca66cb3c9209cfde611330a77",
+      "snippet_file": "evidence/product_samples.json"
+    },
+    {
+      "id": "deposit_savings",
+      "source_sha256": "ed2943702a08cdb0abb72679cbfd72193a2ad5adddc1bd8e6aa426193353cd99",
+      "snippet_file": "evidence/product_samples.json"
+    },
+    {
+      "id": "deposit_short_term",
+      "source_sha256": "14727298e489d7ef2328c919f73324fcd6b7678c750566dd44de9b4daf1cc011",
+      "snippet_file": "evidence/product_samples.json"
+    },
+    {
+      "id": "branch_initial_html",
+      "source_sha256": "1753ca5f9a94272dc55d643914b1862c77d0d5d9fc5faf5ad542e76789e9fd2c",
+      "snippet_file": "evidence/branch_source_structure.json"
+    },
+    {
+      "id": "pdf_qard_contract",
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 5898513,
+      "sha256": "3aa7ac35dad8e59f50d9ccac24e52ee688cc09a474bfa64d9e8fafec0a1d8433",
+      "pdf_magic": true,
+      "pypdf_pages": 4,
+      "snippet_file": "evidence/pdf_validation.json"
+    },
+    {
+      "id": "rea_js_static_partial",
+      "rea_evidence_id": "ev_22d3f24271888280aa3dc4a38b1a3bf778f89df04ba61473c7bea80b175aca09",
+      "artifact_sha256": "321c1c02a71b14291d267b01249412fbd45406b9f635da629cbae3cd9b7dd25a",
+      "status": "partial; three files inventoried, none parsed",
+      "error": "Win32 5: Open Windows path component C:\\Users\\SEVENC~1 access denied"
+    }
+  ],
+  "browser_replay": {
+    "file": "DYNAMIC_BEHAVIOR.json",
+    "status": "completed_local_controlled_replay",
+    "probe_verified": true,
+    "external_attempts_rejected": 18,
+    "click_effect_observed": false,
+    "limitation": "offline replay only; no live-site behavior"
+  }
+}
