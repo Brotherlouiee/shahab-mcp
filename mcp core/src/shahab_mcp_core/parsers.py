@@ -9,7 +9,6 @@ from io import BytesIO
 import csv
 import json
 import re
-import unicodedata
 from .profile import BankProfile
 
 _DIGIT_TRANSLATION = str.maketrans("\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669", "01234567890123456789")
@@ -17,11 +16,19 @@ _DIGIT_TRANSLATION = str.maketrans("\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u
 
 def normalize(text: str) -> str:
     """Normalize Persian/Arabic letters and numerals for parsing and matching."""
-    text=(text or "").translate(_DIGIT_TRANSLATION)
-    text="".join(ch for ch in unicodedata.normalize("NFKC",text) if unicodedata.category(ch) not in {"Mn","Cf"})
-    return " ".join(text
+    return " ".join((text or "").translate(_DIGIT_TRANSLATION)
                     .replace("\u064a", "\u06cc").replace("\u0649", "\u06cc").replace("\u0643", "\u06a9")
                     .replace("\u200c", " ").replace("\u200f", " ").split())
+
+
+def normalize_search(text: str) -> str:
+    """Search-only Unicode normalization; never use this to rewrite source output."""
+    import unicodedata
+    text=(text or "").translate(_DIGIT_TRANSLATION).replace("\u200c", " ").replace("\u200f", " ")
+    text="".join(ch for ch in unicodedata.normalize("NFKC",text)
+                 if unicodedata.category(ch) not in {"Mn","Cf"})
+    return " ".join(text.replace("\u064a", "\u06cc").replace("\u0649", "\u06cc")
+                    .replace("\u0643", "\u06a9").split())
 
 
 def searchable_text(value, *, max_chars: int = 40000) -> str:

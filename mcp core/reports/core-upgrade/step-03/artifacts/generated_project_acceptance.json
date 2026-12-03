@@ -1,0 +1,563 @@
+{
+  "started_at": "2026-12-03T16:13:57.664026+00:00",
+  "core_version": "0.2.5.dev3",
+  "status": "PASS_OFFLINE_ONLY",
+  "offline": {
+    "status": "PASS",
+    "initial": {
+      "command": "/tmp/shahab step03 generated bank venv/bin/python",
+      "args": [
+        "-I",
+        "-m",
+        "bank_project",
+        "--profile",
+        "/tmp/bank-installed-acceptance-sza8b1mn/bank/config/bank_profile.json"
+      ],
+      "cwd": "/tmp/bank-installed-acceptance-sza8b1mn/unrelated",
+      "tool_count": 15,
+      "tools": [
+        "syntheti_branches",
+        "syntheti_categories",
+        "syntheti_contact",
+        "syntheti_digital_systems",
+        "syntheti_documents",
+        "syntheti_faq",
+        "syntheti_list_pages",
+        "syntheti_news",
+        "syntheti_read_document",
+        "syntheti_read_page",
+        "syntheti_rss",
+        "syntheti_search",
+        "syntheti_service_details",
+        "syntheti_services",
+        "syntheti_sitemap"
+      ],
+      "calls": [
+        {
+          "tool": "syntheti_services",
+          "arguments": {},
+          "is_error": false,
+          "response": {
+            "status": "not_supported",
+            "data": {},
+            "sources": [],
+            "observed_at": "2026-12-03T16:13:59.209176+00:00",
+            "responded_at": "2026-12-03T16:13:59.209176+00:00",
+            "freshness": "offline",
+            "coverage": {
+              "route": "services",
+              "configured": false
+            },
+            "warnings": [
+              "public_route_not_configured"
+            ],
+            "error": null
+          }
+        }
+      ]
+    },
+    "default_profile": {
+      "command": "/tmp/shahab step03 generated bank venv/bin/python",
+      "args": [
+        "-I",
+        "-m",
+        "bank_project"
+      ],
+      "cwd": "/tmp/bank-installed-acceptance-sza8b1mn/bank",
+      "tool_count": 15,
+      "tools": [
+        "syntheti_branches",
+        "syntheti_categories",
+        "syntheti_contact",
+        "syntheti_digital_systems",
+        "syntheti_documents",
+        "syntheti_faq",
+        "syntheti_list_pages",
+        "syntheti_news",
+        "syntheti_read_document",
+        "syntheti_read_page",
+        "syntheti_rss",
+        "syntheti_search",
+        "syntheti_service_details",
+        "syntheti_services",
+        "syntheti_sitemap"
+      ],
+      "calls": [
+        {
+          "tool": "syntheti_services",
+          "arguments": {},
+          "is_error": false,
+          "response": {
+            "status": "not_supported",
+            "data": {},
+            "sources": [],
+            "observed_at": "2026-12-03T16:13:59.768007+00:00",
+            "responded_at": "2026-12-03T16:13:59.768007+00:00",
+            "freshness": "offline",
+            "coverage": {
+              "route": "services",
+              "configured": false
+            },
+            "warnings": [
+              "public_route_not_configured"
+            ],
+            "error": null
+          }
+        }
+      ]
+    },
+    "chain": {
+      "command": "/tmp/shahab step03 generated bank venv/bin/python",
+      "args": [
+        "-I",
+        "-m",
+        "bank_project",
+        "--profile",
+        "/tmp/bank-installed-acceptance-sza8b1mn/bank/config/bank_profile.json"
+      ],
+      "cwd": "/tmp/bank-installed-acceptance-sza8b1mn/unrelated",
+      "tool_count": 15,
+      "tools": [
+        "syntheti_branches",
+        "syntheti_categories",
+        "syntheti_contact",
+        "syntheti_digital_systems",
+        "syntheti_documents",
+        "syntheti_faq",
+        "syntheti_list_pages",
+        "syntheti_news",
+        "syntheti_read_document",
+        "syntheti_read_page",
+        "syntheti_rss",
+        "syntheti_search",
+        "syntheti_service_details",
+        "syntheti_services",
+        "syntheti_sitemap"
+      ],
+      "calls": [
+        {
+          "tool": "syntheti_services",
+          "arguments": {},
+          "is_error": false,
+          "response": {
+            "status": "ok",
+            "data": {
+              "items": [
+                {
+                  "service_id": "8923f7d5d1300a38a766bc4e",
+                  "title": "تسهیلات نمونه",
+                  "service_type": "unclassified",
+                  "classification_status": "unclassified",
+                  "category_id": null,
+                  "category_ids": [],
+                  "source_url": "https://bank.example.test/services",
+                  "source_sha256": "9bfc1d57e758f59408cbff8b3bcd55f47ac3da6af79bc85fe05d22191c992612",
+                  "observed_at": "2026-12-03T16:13:59.905054+00:00",
+                  "url": "https://bank.example.test/loan",
+                  "category_keys": [],
+                  "primary_category_key": null,
+                  "classification_evidence": [],
+                  "bank_id": "synthetic_bank"
+                }
+              ],
+              "services": [
+                {
+                  "service_id": "8923f7d5d1300a38a766bc4e",
+                  "title": "تسهیلات نمونه",
+                  "service_type": "unclassified",
+                  "classification_status": "unclassified",
+                  "category_id": null,
+                  "category_ids": [],
+                  "source_url": "https://bank.example.test/services",
+                  "source_sha256": "9bfc1d57e758f59408cbff8b3bcd55f47ac3da6af79bc85fe05d22191c992612",
+                  "observed_at": "2026-12-03T16:13:59.905054+00:00",
+                  "url": "https://bank.example.test/loan",
+                  "category_keys": [],
+                  "primary_category_key": null,
+                  "classification_evidence": [],
+                  "bank_id": "synthetic_bank"
+                }
+              ],
+              "next_page_token": null
+            },
+            "sources": [
+              {
+                "requested_url": "https://bank.example.test/services",
+                "url": "https://bank.example.test/services",
+                "sha256": "9bfc1d57e758f59408cbff8b3bcd55f47ac3da6af79bc85fe05d22191c992612",
+                "observed_at": "2026-12-03T16:13:59.905054+00:00",
+                "status_code": 200,
+                "content_type": "text/html",
+                "response_bytes": 128,
+                "latency_ms": 0.0,
+                "freshness": "offline",
+                "tls_verification": "verified",
+                "served_at": "2026-12-03T16:14:00.381989+00:00",
+                "age_seconds": 0.476935,
+                "timestamp_valid": true,
+                "cache_origin": "replay",
+                "ttl_seconds": null,
+                "ttl_remaining_seconds": null,
+                "ttl_valid": null
+              }
+            ],
+            "observed_at": "2026-12-03T16:14:00.403310+00:00",
+            "responded_at": "2026-12-03T16:14:00.403310+00:00",
+            "freshness": "offline",
+            "coverage": {},
+            "warnings": [],
+            "error": null
+          }
+        },
+        {
+          "tool": "syntheti_service_details",
+          "arguments": {
+            "service_id": "8923f7d5d1300a38a766bc4e"
+          },
+          "is_error": false,
+          "response": {
+            "status": "ok",
+            "data": {
+              "service_id": "8923f7d5d1300a38a766bc4e",
+              "title": "تسهیلات نمونه",
+              "text": "تسهیلات نمونه مدارک هویتی الزامی است. شرط مدرک هویتی",
+              "headings": [
+                "تسهیلات نمونه"
+              ],
+              "tables": [
+                {
+                  "rows": [
+                    {
+                      "header": true,
+                      "cells": [
+                        "شرط"
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "cells": [
+                        "مدرک هویتی"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "lists": [],
+              "key_values": [],
+              "structured_data": [],
+              "links": [],
+              "completeness": "observed_structure_only",
+              "extraction": {
+                "status": "complete",
+                "rule_id": null,
+                "root_selector": null,
+                "remove_selectors": [
+                  "script",
+                  "style",
+                  "noscript",
+                  "template"
+                ]
+              }
+            },
+            "sources": [
+              {
+                "requested_url": "https://bank.example.test/loan",
+                "url": "https://bank.example.test/loan",
+                "sha256": "4bea7be426d7c0453fcc46adfafc43e2ab408d902c73775602cda1dc98912587",
+                "observed_at": "2026-12-03T16:13:59.905125+00:00",
+                "status_code": 200,
+                "content_type": "text/html",
+                "response_bytes": 172,
+                "latency_ms": 0.0,
+                "freshness": "offline",
+                "tls_verification": "verified",
+                "served_at": "2026-12-03T16:14:00.407752+00:00",
+                "age_seconds": 0.502627,
+                "timestamp_valid": true,
+                "cache_origin": "replay",
+                "ttl_seconds": null,
+                "ttl_remaining_seconds": null,
+                "ttl_valid": null
+              }
+            ],
+            "observed_at": "2026-12-03T16:14:00.408908+00:00",
+            "responded_at": "2026-12-03T16:14:00.408908+00:00",
+            "freshness": "offline",
+            "coverage": {},
+            "warnings": [],
+            "error": null
+          }
+        },
+        {
+          "tool": "syntheti_search",
+          "arguments": {
+            "query": "مدارک هویتی"
+          },
+          "is_error": false,
+          "response": {
+            "status": "ok",
+            "data": {
+              "items": [
+                {
+                  "service_id": "8923f7d5d1300a38a766bc4e",
+                  "title": "تسهیلات نمونه",
+                  "service_type": "unclassified",
+                  "classification_status": "unclassified",
+                  "category_id": null,
+                  "category_ids": [],
+                  "source_url": "https://bank.example.test/services",
+                  "source_sha256": "9bfc1d57e758f59408cbff8b3bcd55f47ac3da6af79bc85fe05d22191c992612",
+                  "observed_at": "2026-12-03T16:13:59.905054+00:00",
+                  "url": "https://bank.example.test/loan",
+                  "category_keys": [],
+                  "primary_category_key": null,
+                  "classification_evidence": [],
+                  "bank_id": "synthetic_bank",
+                  "search_content": "title text تسهیلات نمونه مدارک هویتی الزامی است. شرط مدرک هویتی headings تسهیلات نمونه heading_rows level 1 text تسهیلات نمونه links external_references tables rows header cells شرط header cells مدرک هویتی lists key_values structured_data contact_channels truncated extraction_status complete extraction_warnings extraction_rule_id content_root_selector remove_selectors script style noscript template",
+                  "content_source_url": "https://bank.example.test/loan",
+                  "content_source_sha256": "4bea7be426d7c0453fcc46adfafc43e2ab408d902c73775602cda1dc98912587",
+                  "content_observed_at": "2026-12-03T16:13:59.905125+00:00",
+                  "matched_fields": [
+                    "search_content"
+                  ],
+                  "match_type": "previously_read_content",
+                  "rank_score": 32,
+                  "snippet": "title text تسهیلات نمونه مدارک هویتی الزامی است. شرط مدرک هویتی headings تسهیلات نمونه heading_rows level 1 text تسهیلات نمونه links external_references tables rows header cells شرط header cells مدرک هویتی lists key_",
+                  "snippet_source_url": "https://bank.example.test/loan",
+                  "snippet_source_sha256": "4bea7be426d7c0453fcc46adfafc43e2ab408d902c73775602cda1dc98912587",
+                  "snippet_observed_at": "2026-12-03T16:13:59.905125+00:00"
+                },
+                {
+                  "title": "https://bank.example.test/loan",
+                  "summary": "تسهیلات نمونه مدارک هویتی الزامی است. شرط مدرک هویتی",
+                  "category_id": null,
+                  "node_type": "page",
+                  "source_url": "https://bank.example.test/loan",
+                  "source_sha256": "4bea7be426d7c0453fcc46adfafc43e2ab408d902c73775602cda1dc98912587",
+                  "observed_at": "2026-12-03T16:13:59.905125+00:00",
+                  "source_route": "services",
+                  "access_status": "observed",
+                  "parent_ids": [
+                    "8923f7d5d1300a38a766bc4e"
+                  ],
+                  "content_type": "text/html",
+                  "search_content": "title text تسهیلات نمونه مدارک هویتی الزامی است. شرط مدرک هویتی headings تسهیلات نمونه heading_rows level 1 text تسهیلات نمونه links external_references tables rows header cells شرط header cells مدرک هویتی lists key_values structured_data contact_channels truncated extraction_status complete extraction_warnings extraction_rule_id content_root_selector remove_selectors script style noscript template",
+                  "content_source_url": "https://bank.example.test/loan",
+                  "content_source_sha256": "4bea7be426d7c0453fcc46adfafc43e2ab408d902c73775602cda1dc98912587",
+                  "content_observed_at": "2026-12-03T16:13:59.905125+00:00",
+                  "url": "https://bank.example.test/loan",
+                  "page_id": "d57bf2b88826194e845567b6",
+                  "bank_id": "synthetic_bank",
+                  "service_id": null,
+                  "matched_fields": [
+                    "summary",
+                    "search_content"
+                  ],
+                  "match_type": "previously_read_content",
+                  "rank_score": 32,
+                  "snippet": "title text تسهیلات نمونه مدارک هویتی الزامی است. شرط مدرک هویتی headings تسهیلات نمونه heading_rows level 1 text تسهیلات نمونه links external_references tables rows header cells شرط header cells مدرک هویتی lists key_",
+                  "snippet_source_url": "https://bank.example.test/loan",
+                  "snippet_source_sha256": "4bea7be426d7c0453fcc46adfafc43e2ab408d902c73775602cda1dc98912587",
+                  "snippet_observed_at": "2026-12-03T16:13:59.905125+00:00"
+                }
+              ],
+              "search_scope": "registered_and_previously_read_content",
+              "whole_site_search": false
+            },
+            "sources": [],
+            "observed_at": "2026-12-03T16:14:00.412691+00:00",
+            "responded_at": "2026-12-03T16:14:00.412691+00:00",
+            "freshness": "offline",
+            "coverage": {
+              "indexed_items": 3,
+              "returned": 2,
+              "whole_site_search": false,
+              "ranking": "exact-title-phrase, title-term-coverage, exact-content-phrase, content-term-coverage; stable-id-tiebreak"
+            },
+            "warnings": [],
+            "error": null
+          }
+        }
+      ]
+    },
+    "restart": {
+      "command": "/tmp/shahab step03 generated bank venv/bin/python",
+      "args": [
+        "-I",
+        "-m",
+        "bank_project",
+        "--profile",
+        "/tmp/bank-installed-acceptance-sza8b1mn/bank/config/bank_profile.json"
+      ],
+      "cwd": "/tmp/bank-installed-acceptance-sza8b1mn/unrelated",
+      "tool_count": 15,
+      "tools": [
+        "syntheti_branches",
+        "syntheti_categories",
+        "syntheti_contact",
+        "syntheti_digital_systems",
+        "syntheti_documents",
+        "syntheti_faq",
+        "syntheti_list_pages",
+        "syntheti_news",
+        "syntheti_read_document",
+        "syntheti_read_page",
+        "syntheti_rss",
+        "syntheti_search",
+        "syntheti_service_details",
+        "syntheti_services",
+        "syntheti_sitemap"
+      ],
+      "calls": [
+        {
+          "tool": "syntheti_service_details",
+          "arguments": {
+            "service_id": "8923f7d5d1300a38a766bc4e"
+          },
+          "is_error": false,
+          "response": {
+            "status": "ok",
+            "data": {
+              "service_id": "8923f7d5d1300a38a766bc4e",
+              "title": "تسهیلات نمونه",
+              "text": "تسهیلات نمونه مدارک هویتی الزامی است. شرط مدرک هویتی",
+              "headings": [
+                "تسهیلات نمونه"
+              ],
+              "tables": [
+                {
+                  "rows": [
+                    {
+                      "header": true,
+                      "cells": [
+                        "شرط"
+                      ]
+                    },
+                    {
+                      "header": false,
+                      "cells": [
+                        "مدرک هویتی"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "lists": [],
+              "key_values": [],
+              "structured_data": [],
+              "links": [],
+              "completeness": "observed_structure_only",
+              "extraction": {
+                "status": "complete",
+                "rule_id": null,
+                "root_selector": null,
+                "remove_selectors": [
+                  "script",
+                  "style",
+                  "noscript",
+                  "template"
+                ]
+              }
+            },
+            "sources": [
+              {
+                "requested_url": "https://bank.example.test/loan",
+                "url": "https://bank.example.test/loan",
+                "sha256": "4bea7be426d7c0453fcc46adfafc43e2ab408d902c73775602cda1dc98912587",
+                "observed_at": "2026-12-03T16:13:59.905125+00:00",
+                "status_code": 200,
+                "content_type": "text/html",
+                "response_bytes": 172,
+                "latency_ms": 0.0,
+                "freshness": "offline",
+                "tls_verification": "verified",
+                "served_at": "2026-12-03T16:14:00.963999+00:00",
+                "age_seconds": 1.058874,
+                "timestamp_valid": true,
+                "cache_origin": "replay",
+                "ttl_seconds": null,
+                "ttl_remaining_seconds": null,
+                "ttl_valid": null
+              }
+            ],
+            "observed_at": "2026-12-03T16:14:00.986357+00:00",
+            "responded_at": "2026-12-03T16:14:00.986357+00:00",
+            "freshness": "offline",
+            "coverage": {},
+            "warnings": [],
+            "error": null
+          }
+        }
+      ]
+    },
+    "state_isolation": true,
+    "replay_is_not_live": true
+  },
+  "live": [],
+  "core_wheel_sha256": "0e9665820db3cad208818485f2c29484911897dbd80f57db334ef4aeda4b5afa",
+  "bank_wheel": {
+    "name": "bank_synthetic_bank_mcp-0.1.0-py3-none-any.whl",
+    "sha256": "5d0ad8931855d9e23c75a7e15c36f9027408851db47649ac2f3dbd289c4a5304",
+    "dependencies": [
+      "shahab-mcp-core==0.2.5.dev3"
+    ],
+    "contains_core_source": false
+  },
+  "installed": {
+    "core_metadata": "0.2.5.dev3",
+    "core_runtime": "0.2.5.dev3",
+    "core_module": "/tmp/shahab step03 generated bank venv/lib/python3.12/site-packages/shahab_mcp_core/__init__.py",
+    "bank_module": "/tmp/shahab step03 generated bank venv/lib/python3.12/site-packages/bank_project/__init__.py",
+    "prefix": "/tmp/shahab step03 generated bank venv",
+    "bank_version": "0.1.0",
+    "sdk_version": "2.3.0"
+  },
+  "pip_check": {
+    "returncode": 0,
+    "stdout": "No broken requirements found.\n",
+    "stderr": ""
+  },
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "linux",
+  "installed_versions": {
+    "annotated-types": "0.8.0",
+    "anyio": "4.16.0",
+    "attrs": "26.1.0",
+    "beautifulsoup4": "4.15.0",
+    "certifi": "2026.11.20",
+    "cffi": "2.1.1",
+    "click": "8.5.1",
+    "cryptography": "50.0.2",
+    "et_xmlfile": "2.0.0",
+    "h11": "0.16.0",
+    "httpcore": "1.0.9",
+    "httpcore2": "2.16.2",
+    "httpx": "0.29.0",
+    "httpx2": "2.16.2",
+    "idna": "3.20",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "mcp": "2.3.0",
+    "mcp-types": "2.3.0",
+    "openpyxl": "3.1.5",
+    "opentelemetry-api": "1.45.2",
+    "pycparser": "3.12",
+    "pydantic": "2.14.4",
+    "pydantic_core": "2.50.5",
+    "PyJWT": "2.15.1",
+    "pypdf": "7.2.0",
+    "python-multipart": "0.0.34",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.9.1",
+    "soupsieve": "4.1.3",
+    "sse-starlette": "3.7.1",
+    "starlette": "1.10.0",
+    "truststore": "0.10.5",
+    "typing-inspection": "0.4.5",
+    "typing_extensions": "4.16.0",
+    "uvicorn": "0.55.0"
+  },
+  "lock_mismatches": [],
+  "missing_profile_rejected": true,
+  "finished_at": "2026-12-03T16:14:01.103734+00:00"
+}

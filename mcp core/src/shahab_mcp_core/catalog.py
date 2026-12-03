@@ -1,6 +1,6 @@
 from __future__ import annotations
 from .models import response
-from .parsers import parse_html, parse_service_cards, searchable_text, searchable_content, normalize
+from .parsers import parse_html, parse_service_cards, searchable_text, searchable_content, normalize_search
 from .source import SourceError
 from .banking import classify_service
 
@@ -182,7 +182,7 @@ class CatalogMixin:
         return identifiers
 
     def _search(self,query,category_id=None,content_type=None,limit=20):
-        normalized=normalize(query)[:500]
+        normalized=normalize_search(query)[:500]
         if not normalized:raise ValueError('query_required')
         terms=normalized.split();rows=[];indexed=0
         for bucket in ('pages','services','documents'):
@@ -191,7 +191,7 @@ class CatalogMixin:
                 if category_id and category_id not in self._category_ids_for(bucket,item):continue
                 actual_type=item.get('content_type') or item.get('service_type') or item.get('document_type')
                 if content_type and actual_type!=content_type:continue
-                fields={key:normalize(str(item.get(key) or ""))[:40000] for key in
+                fields={key:normalize_search(str(item.get(key) or ""))[:40000] for key in
                         ('title','summary','url','document_type','search_content')}
                 combined=" ".join(fields.values())
                 if not all(term in combined for term in terms):continue
@@ -202,7 +202,7 @@ class CatalogMixin:
                 source_url=item.get('content_source_url') or item.get('source_url') or item.get('url')
                 source_hash=item.get('content_source_sha256') or item.get('source_sha256')
                 snippet_source=str(item.get('search_content') or item.get('title') or item.get('summary') or '')
-                snippet_match=normalize(snippet_source)
+                snippet_match=normalize_search(snippet_source)
                 pos=snippet_match.find(normalized)
                 if pos<0:pos=min((snippet_match.find(term) for term in terms if snippet_match.find(term)>=0),default=0)
                 snippet=snippet_source[max(0,pos-120):pos+len(normalized)+180][:300]

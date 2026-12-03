@@ -1,0 +1,157 @@
+{
+  "manifest_version": 1,
+  "mission_id": "core-step-03-c06-c08-c09",
+  "overall_status": "PARTIAL",
+  "generated_at_utc": "2026-12-03T16:23:10.957171+00:00",
+  "repository": "https://github.com/Brotherlouiee/shahab-mcp",
+  "branch": "mission/core-upgrade-c01-c09",
+  "base_head_before_final_commit": "a97d5f524ff0c69b3dbe443b943954894fac2d85",
+  "base_tree_before_final_commit": "285aa21f97eaf86edf68e7680f448ff19bec7393",
+  "candidate_wheel": {
+    "path": "mcp core/reports/core-upgrade/step-03/artifacts/shahab_mcp_core-0.2.5.dev3-py3-none-any.whl",
+    "sha256": "0e9665820db3cad208818485f2c29484911897dbd80f57db334ef4aeda4b5afa",
+    "size_bytes": 42195
+  },
+  "stable_wheel_0_2_4": {
+    "sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
+    "size_bytes": 31304,
+    "changed": false
+  },
+  "security_scan": {
+    "files_scanned": 26,
+    "findings": 0
+  },
+  "files": [
+    {
+      "path": "mcp core/reports/core-upgrade/step-03/ACCEPTANCE_TRACEABILITY_MATRIX.json",
+      "size_bytes": 3726,
+      "sha256": "753d6f13d0397e46eb8e7fe8a83799f72ab1dbb33c6a6fc08bf101a66e696cfd"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-03/COMPATIBILITY_REPORT.md",
+      "size_bytes": 1721,
+      "sha256": "1dcd0d3c424e20ad584ffe34a79b0d15e10d86adc7740ec3cbd975a92cb8f110"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-03/FRESHNESS_AND_PROVENANCE.md",
+      "size_bytes": 3397,
+      "sha256": "f5b61985c05b9e65ce82f8dac74a2e8eaeab4e9b3b0162719275bea188144f07"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-03/KNOWLEDGE_UPDATE_REGISTER.md",
+      "size_bytes": 1496,
+      "sha256": "9f91471b520897bee94de98e334304e1c42bece7697e427c86377b8735d313d1"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-03/PLATFORM_DEPENDENCY_REPORT.md",
+      "size_bytes": 2265,
+      "sha256": "12c5ae1c35adc35798c446ef8c32ffd30a642368d21be387c88d43c09be01a6f"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-03/SEARCH_DESIGN.md",
+      "size_bytes": 2878,
+      "sha256": "a26519a997d3cfdc4554c79ed697428917c1331037c9037ec2af4a931b68b541"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-03/STEP_03_BASELINE_REPORT.md",
+      "size_bytes": 3095,
+      "sha256": "fad4beb180453b7af5dd6385f79621f70ce0140fed3bee473f1ec0a347c33ade"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-03/STEP_03_COMPLETION_REPORT.md",
+      "size_bytes": 1939,
+      "sha256": "bed0f3fba6001da09993d234166da7e7ee33954f179feb68a6ad2bfd08f1596b"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-03/TEST_EXECUTION_REPORT.md",
+      "size_bytes": 3064,
+      "sha256": "f78c717dac9e7643d44f25d7287f7552b609ba9012dc0febe7965c05b614d707"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-03/artifacts/final_test_result.json",
+      "size_bytes": 502,
+      "sha256": "f24f31110a76f7d29d7575774c4acfa67c722da7ca163e23565bb23de21ffae8"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-03/artifacts/full_test_output.txt",
+      "size_bytes": 12526,
+      "sha256": "ce69dae2e8c84ebde4c93b142e1c7f867f8623fda5e00d18758e2143de002a55"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-03/artifacts/generated_project_acceptance.json",
+      "size_bytes": 21471,
+      "sha256": "89d979ed628f39a33df0f31d327eed9cf34871d0ec4452ced383f92371236edd"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-03/artifacts/path_compatibility_probe.json",
+      "size_bytes": 638,
+      "sha256": "670228734360bbe3ee20546a5debab0f23753ee99601424a0930f6234c65c012"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-03/artifacts/security_scan.json",
+      "size_bytes": 384,
+      "sha256": "921fc11a7d3d1af9f1495cbfab1ad04b2cad6fb85cbaf5f622f185c55647ab85"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-03/artifacts/shahab_mcp_core-0.2.5.dev3-py3-none-any.whl",
+      "size_bytes": 42195,
+      "sha256": "0e9665820db3cad208818485f2c29484911897dbd80f57db334ef4aeda4b5afa"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-03/execution_ledger.jsonl",
+      "size_bytes": 2791,
+      "sha256": "a7f42264c177e22511d32d59b27dd93bf71dc4c0d308aaff7872feb94ec8eec8"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/step-03/mission_checkpoint.json",
+      "size_bytes": 3882,
+      "sha256": "ca937d6dcf46816209139ebd09d452bfbb580990403cd158983913762b699000"
+    },
+    {
+      "path": "mcp core/requirements.lock",
+      "size_bytes": 828,
+      "sha256": "37294d602fe5b50dde5fea39a2cce2009a01e29b77776934d9a99b17d083570e"
+    },
+    {
+      "path": "mcp core/scripts/verify_generated_project.py",
+      "size_bytes": 16797,
+      "sha256": "7081eca38826ca9ebd45b6c6f549d38cef6270c1a10efc596658900b43bdbc0b"
+    },
+    {
+      "path": "mcp core/src/shahab_mcp_core/adapter_base.py",
+      "size_bytes": 10487,
+      "sha256": "b360558dae93fc07c58cbb197c3d9ddcb43a5b04d9ea988f9c9e65c7e99002c0"
+    },
+    {
+      "path": "mcp core/src/shahab_mcp_core/catalog.py",
+      "size_bytes": 17388,
+      "sha256": "61b0a78e8adf0ef1e55b862f087fcdd93f7b3001d00d0ead444f5f5df60c5a67"
+    },
+    {
+      "path": "mcp core/src/shahab_mcp_core/content.py",
+      "size_bytes": 18311,
+      "sha256": "4f56f1d3e110547ba8c59426016a9c8cd1b3a60ef0aa95e426e9cfa5ebc794d1"
+    },
+    {
+      "path": "mcp core/src/shahab_mcp_core/models.py",
+      "size_bytes": 1450,
+      "sha256": "f48b557368808e3d43a04c7c76b5c0ad3d70ae1118ec2d7bae5805c21dba2df3"
+    },
+    {
+      "path": "mcp core/src/shahab_mcp_core/parsers.py",
+      "size_bytes": 34183,
+      "sha256": "60b3a4b6151cea6ca89c297ff2828858c76eda84a05f6cac9df6527be30737c9"
+    },
+    {
+      "path": "mcp core/src/shahab_mcp_core/source.py",
+      "size_bytes": 14494,
+      "sha256": "f7efbcf4daeca4bed74fbcf9ff1f428e4e9b7c708ad2409b127c340f6c494667"
+    },
+    {
+      "path": "mcp core/tests/test_step03_search_freshness.py",
+      "size_bytes": 8803,
+      "sha256": "871c48b409543f7e50fc1b5009cbf6b886d419a50333504ebc7343a457a8cb1e"
+    }
+  ],
+  "self_hash": "omitted by design"
+}

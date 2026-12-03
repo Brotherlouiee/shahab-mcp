@@ -5,9 +5,11 @@ from pathlib import Path
 from unittest.mock import patch
 import httpx
 from shahab_mcp_core.adapter import GenericBankAdapter
+from shahab_mcp_core.adapter_base import AdapterBase
 from shahab_mcp_core.profile import load_profile
 from shahab_mcp_core.registry import PublicRegistry
 from shahab_mcp_core.source import SourceClient
+from shahab_mcp_core.parsers import normalize, normalize_search
 
 
 def make_profile(root):
@@ -20,6 +22,11 @@ def make_profile(root):
 
 
 class Step03SearchTests(unittest.TestCase):
+    def test_normalization_handles_arabic_letters_marks_and_zwnj(self):
+        source='كِتاب‌خانه'
+        self.assertEqual(normalize_search(source), 'کتاب خانه')
+        self.assertEqual(normalize(source), 'کِتاب خانه')
+
     def test_persian_arabic_phrase_ranking_provenance_and_no_fetch(self):
         with tempfile.TemporaryDirectory() as td:
             profile=make_profile(Path(td));registry=PublicRegistry(profile);calls=[]
@@ -93,6 +100,7 @@ class Step03FreshnessTests(unittest.TestCase):
             cached=client.fetch('https://bank.example.test/x',accept='text/plain',ttl_seconds=10)
             ref=cached.source_ref()
             self.assertEqual(live.freshness,'live');self.assertEqual(cached.freshness,'cached')
+            self.assertEqual(AdapterBase._freshness([live,cached]),'mixed')
             self.assertEqual(live.observed_at,cached.observed_at)
             self.assertEqual(ref['cache_origin'],'memory');self.assertTrue(ref['ttl_valid'])
             self.assertGreaterEqual(ref['age_seconds'],2.9);self.assertEqual(len(calls),1)
