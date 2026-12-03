@@ -8,12 +8,65 @@
   "inputs": {
     "core_version": "0.2.4",
     "wheel_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
-    "playbook_sha256": null,
-    "lessons_sha256": null,
+    "playbook_sha256": "bd313dfee9dcaaa717f30908fdd99a5f04790e0453923590e3cb8eea42ca606a",
+    "lessons_sha256": "32210d0013c9f7261500a72e78e7bd9799c0ae727d300c53a346ec69bfe5b447",
     "plan_sha256": null,
     "profile_sha256": null
   },
-  "capabilities": [],
+  "capabilities": [
+    {
+      "tool_suffix": "stable_category_identity",
+      "status": "PASS",
+      "knowledge_refs": [
+        "playbook §4",
+        "lessons §4"
+      ],
+      "core_function": "semantic bank-scoped category identity",
+      "changed_files": [
+        "mcp core/src/shahab_mcp_core/banking.py",
+        "mcp core/src/shahab_mcp_core/registry.py",
+        "mcp core/src/shahab_mcp_core/adapter_base.py"
+      ],
+      "test_result": "PASS",
+      "evidence_path": "mcp core/tests/test_banking_domain.py",
+      "blocker": null,
+      "next_action": "review migration boundary"
+    },
+    {
+      "tool_suffix": "service_classification",
+      "status": "PASS",
+      "knowledge_refs": [
+        "playbook §4"
+      ],
+      "core_function": "explicit multi-category service classification",
+      "changed_files": [
+        "mcp core/src/shahab_mcp_core/profile.py",
+        "mcp core/src/shahab_mcp_core/catalog.py",
+        "mcp core/src/shahab_mcp_core/parsers.py"
+      ],
+      "test_result": "PASS",
+      "evidence_path": "mcp core/tests/test_banking_domain.py",
+      "blocker": null,
+      "next_action": "review bank-profile rule examples in later step"
+    },
+    {
+      "tool_suffix": "typed_evidence_relations",
+      "status": "PASS",
+      "knowledge_refs": [
+        "lessons §4"
+      ],
+      "core_function": "bank-scoped typed provenance relations with retraction",
+      "changed_files": [
+        "mcp core/src/shahab_mcp_core/registry.py",
+        "mcp core/src/shahab_mcp_core/catalog.py",
+        "mcp core/src/shahab_mcp_core/adapter_base.py"
+      ],
+      "test_result": "PASS",
+      "evidence_path": "mcp core/tests/test_banking_domain.py",
+      "blocker": null,
+      "next_action": "review"
+    }
+  ],
   "capability_record_fields": [
     "tool_suffix",
     "status",
@@ -25,14 +78,14 @@
     "blocker",
     "next_action"
   ],
-  "next_action": "Record baseline manifest and tests; inspect lessons, playbook, knowledge graph, current-main C01-C03 reports, source and tests; then implement on mission branch.",
+  "next_action": "Create final delivery manifest, publish branch through GitHub API, open draft PR and verify remote hashes.",
   "metrics": {
-    "wall_seconds": "NOT_MEASURED",
+    "wall_seconds": "PENDING_FINAL_TIMER",
     "knowledge_seconds": "NOT_MEASURED",
-    "install_seconds": "NOT_MEASURED",
-    "implementation_seconds": "NOT_MEASURED",
+    "install_seconds": "MEASURED_IN_EXECUTION_LEDGER",
+    "implementation_seconds": "MEASURED_IN_EXECUTION_LEDGER",
     "debug_seconds": "NOT_MEASURED",
-    "test_seconds": "NOT_MEASURED",
+    "test_seconds": "MEASURED_IN_EXECUTION_LEDGER",
     "tool_wait_seconds": "NOT_MEASURED",
     "first_capability_seconds": "NOT_MEASURED",
     "redundant_tool_calls": "NOT_MEASURED",
@@ -41,7 +94,7 @@
     "repeated_known_errors": "NOT_MEASURED",
     "parallel_shared_functions": "NOT_MEASURED",
     "bank_python_loc": "NOT_MEASURED",
-    "owner_interventions": "NOT_MEASURED",
+    "owner_interventions": 0,
     "score_20q": "NOT_MEASURED",
     "input_tokens": "NOT_MEASURED",
     "output_tokens": "NOT_MEASURED",
@@ -59,5 +112,5 @@
   "timer_store_absolute_path": "/tmp/shahab-core-step01.timer.json",
   "base_commit": "7a0cefbf64c8efc424abf4c8c5c08c1c7fb84628",
   "branch": "mission/core-upgrade-c01-c09",
-  "status": "IN_PROGRESS"
+  "status": "READY_FOR_REVIEW"
 }

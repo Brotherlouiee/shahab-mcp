@@ -2,6 +2,7 @@ from __future__ import annotations
 from .models import response
 from .parsers import parse_html, parse_service_cards, searchable_text
 from .source import SourceError
+from .banking import classify_service
 
 class CatalogMixin:
     def _sitemap(self, refresh=False, limit=100, page_token=None):
@@ -31,7 +32,8 @@ class CatalogMixin:
         return response('ok' if unique else 'not_found',{'items':list(unique.values())[:self._limit(limit,200)]},freshness='cached',coverage={'automatic_discovery':False},warnings=['only configured or previously observed categories are returned'])
 
     def _list_pages(self,category_id,include_descendants=False,limit=50,page_token=None):
-        rows=[r for r in self.registry.values('pages') if r.get('category_id')==category_id or (include_descendants and category_id in r.get('parent_ids',[]))]
+        rows=[r for r in self.registry.values('pages') if category_id in self._category_ids_for('pages',r)
+              or (include_descendants and category_id in r.get('parent_ids',[]))]
         page,next_token=self._page_slice(rows,page_token,self._limit(limit,200))
         return response('ok' if page else 'not_found',{'items':page,'next_page_token':next_token},freshness='cached',coverage={'registered_pages':len(rows)})
 
@@ -61,23 +63,75 @@ class CatalogMixin:
         urls=self._urls('services')
         if not urls:return self._unconfigured('services')
         results,records=self._fetch_html_route('services')
-        rows=[]
+        observations={}
         for rec in records:
             result=rec['result']
             if not result.content_type.startswith(('text/','application/xhtml+xml')):continue
-            rows.extend(parse_service_cards(result.body,url=result.final_url,profile=self.bank,source_sha256=result.sha256,observed_at=result.observed_at))
+            for item in parse_service_cards(result.body,url=result.final_url,profile=self.bank,
+                    source_sha256=result.sha256,observed_at=result.observed_at):
+                item.update(classify_service(item.get("title",""),"services",
+                    self.bank.banking.service_classification_rules))
+                category_ids=[]
+                for key in item["category_keys"]:
+                    for category_url in self.bank.category_routes.get(key,[]):
+                        category=self._category(key,category_url,title=key.replace("_"," "))
+                        category_ids.append(category["category_id"])
+                item["category_ids"]=list(dict.fromkeys(category_ids))
+                primary=item["primary_category_key"]
+                if primary and self.bank.category_routes.get(primary):
+                    item["category_id"]=self._category(primary,self.bank.category_routes[primary][0],
+                        title=primary.replace("_"," "))["category_id"]
+                elif len(item["category_ids"])==1:item["category_id"]=item["category_ids"][0]
+                else:item["category_id"]=None
+                observations.setdefault(item["service_id"],[]).append((item,rec.get("page")))
         unique={}
-        for item in rows:
-            existing=next((r for r in self.registry.values("services") if r.get("url")==item["url"]),None)
+        for service_id,items in observations.items():
+            service_rows=[item for item,_ in items]
+            stored_item=dict(service_rows[-1])
+            category_ids=list(dict.fromkeys(key for item in service_rows for key in item["category_ids"]))
+            type_values={item["service_type"] for item in service_rows if item["classification_status"]=="classified"}
+            status_values={item["classification_status"] for item in service_rows}
+            if len(type_values)==1 and "conflict" not in status_values:
+                stored_item["service_type"]=next(iter(type_values));stored_item["classification_status"]="classified"
+            elif len(type_values)>1 or "conflict" in status_values:
+                stored_item["service_type"]="unclassified";stored_item["classification_status"]="conflict"
+            elif "classified" not in status_values:
+                stored_item["service_type"]="unclassified";stored_item["classification_status"]="unclassified"
+            stored_item["category_ids"]=category_ids
+            primary_ids=list(dict.fromkeys(item["category_id"] for item in service_rows if item.get("category_id")))
+            stored_item["category_id"]=primary_ids[0] if len(primary_ids)==1 else None
+            stored_item["classification_evidence"]=[]
+            for item in service_rows:
+                for evidence in item["classification_evidence"]:
+                    if evidence not in stored_item["classification_evidence"]:
+                        stored_item["classification_evidence"].append(evidence)
+            existing=self.registry.get("services",service_id)
             if existing:
                 for key in ("search_content","content_source_url","content_source_sha256","content_observed_at"):
-                    if key in existing:item[key]=existing[key]
-            stored=self.registry.put('services','service',item['url'],item,'service_id')
+                    if key in existing:stored_item[key]=existing[key]
+            stored=self.registry.put('services','service',stored_item['url'],stored_item,'service_id')
+            for item,page in items:
+                witness={"source_url":item["source_url"],"source_sha256":item["source_sha256"],
+                    "observed_at":item["observed_at"],"evidence_type":"service_card_link",
+                    "details":{"title":item["title"]}}
+                if page and page.get("page_id"):
+                    self.registry.put_relation("page_mentions_service",page["page_id"],service_id,witness)
+                for key in item.get("category_keys",[]):
+                    for category_url in self.bank.category_routes.get(key,[]):
+                        category=self._category(key,category_url,title=key.replace("_"," "))
+                        rule_ids=[e["rule_id"] for e in item["classification_evidence"]
+                                  if key in e.get("category_keys",[])]
+                        terms=list(dict.fromkeys(t for e in item["classification_evidence"]
+                                  if key in e.get("category_keys",[]) for t in e.get("matched_title_terms",[])))
+                        membership={**witness,"evidence_type":"profile_classification_rule",
+                                    "details":{"category_key":key,"rule_ids":rule_ids,"matched_title_terms":terms}}
+                        self.registry.put_relation("service_member_of_category",service_id,
+                                                   category["category_id"],membership)
             unique[stored["service_id"]]=stored
         rows=list(unique.values())
         if not self.bank.selectors.get('service_card'):
             return response('not_supported',{'items':[]},sources=self._source_rows(results),freshness=self._freshness(results),warnings=['service_card_selector_not_configured'])
-        if category_id:rows=[x for x in rows if x.get('category_id')==category_id]
+        if category_id:rows=[x for x in rows if category_id in self._category_ids_for('services',x)]
         selected,next_token=self._page_slice(rows,page_token,self._limit(limit,200))
         return response('ok' if selected else 'not_found',{'items':selected,'services':selected,'next_page_token':next_token},sources=self._source_rows(results),freshness=self._freshness(results))
 
@@ -95,6 +149,18 @@ class CatalogMixin:
             'structured_data':parsed.get('structured_data',[]),'links':parsed['links'],
             'completeness':'observed_structure_only'},sources=[result.source_ref()],freshness=result.freshness)
 
+    def _category_ids_for(self,bucket,row):
+        if bucket=="services":kind,relation="service","service_member_of_category"
+        elif bucket=="pages":kind,relation="page","page_belongs_to_category"
+        else:kind,relation=None,None
+        identifier=row.get(kind+"_id") if kind else None
+        identifiers={edge["target_id"] for edge in self.registry.relations(
+            source_id=identifier,relation_type=relation)} if identifier else set()
+        legacy=row.get("category_id")
+        if legacy and self.registry.get("categories",legacy):identifiers.add(legacy)
+        identifiers.update(x for x in row.get("category_ids",[]) if self.registry.get("categories",x))
+        return identifiers
+
     def _search(self,query,category_id=None,content_type=None,limit=20):
         normalized=searchable_text(query,max_chars=500)
         if not normalized:raise ValueError('query_required')
@@ -102,7 +168,7 @@ class CatalogMixin:
         for bucket in ('pages','services','documents'):
             for item in self.registry.values(bucket):
                 indexed+=1
-                if category_id and item.get('category_id')!=category_id:continue
+                if category_id and category_id not in self._category_ids_for(bucket,item):continue
                 actual_type=item.get('content_type') or item.get('service_type') or item.get('document_type')
                 if content_type and actual_type!=content_type:continue
                 fields={key:searchable_text(item.get(key),max_chars=40000) for key in

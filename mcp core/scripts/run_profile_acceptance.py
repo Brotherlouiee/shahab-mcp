@@ -117,7 +117,12 @@ async def run(profile, profile_path, output_path):
             scenario={"family":family,"status":"NOT_RUN","steps":[],"sources":[],"content_assertions":[]}; t=time.monotonic()
             list_name=prefix+"services"
             if list_name not in toolset: raise RuntimeError("services_tool_missing")
-            listed=(await client.call_tool(list_name,{"category_id":family,"limit":100})).structured_content
+            # A family label is descriptive, not a registry category ID. Plans
+            # may provide an actual observed category ID when they need a filter.
+            list_args={"limit":100}
+            if case.get("category_id"):
+                list_args["category_id"]=case["category_id"]
+            listed=(await client.call_tool(list_name,list_args)).structured_content
             outputs["list_"+family]=listed
             scenario["steps"].append({"tool":list_name,"status":listed.get("status"),"coverage":listed.get("coverage")})
             scenario["sources"].extend(listed.get("sources") or [])

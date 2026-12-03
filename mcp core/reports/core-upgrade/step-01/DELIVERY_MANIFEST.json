@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "mission_id": "core-upgrade-c01-c03",
+  "branch": "mission/core-upgrade-c01-c09",
+  "base_commit": "7a0cefbf64c8efc424abf4c8c5c08c1c7fb84628",
+  "artifact_count": 11,
+  "artifacts": [
+    {
+      "path": "reports/core-upgrade/step-01/BANKING_CLASSIFICATION_DESIGN.md",
+      "size_bytes": 1072,
+      "sha256": "64e2554ad0041caf6fd2c1f0a8994ce0209871d41a84fdab3977a96c41a15332"
+    },
+    {
+      "path": "reports/core-upgrade/step-01/COMPATIBILITY_AND_MIGRATION.md",
+      "size_bytes": 1155,
+      "sha256": "6d77d613fcff7d2d72b77d0aeff3ef70103de31444e49447056e5b7e2bcb350c"
+    },
+    {
+      "path": "reports/core-upgrade/step-01/CORE_BASELINE_REPORT.md",
+      "size_bytes": 1241,
+      "sha256": "1f95024d38316a99d69042bdc33e3b016fa5629aa1e9a87f6ee4a0191bc4e8a2"
+    },
+    {
+      "path": "reports/core-upgrade/step-01/ENTITY_IDENTITY_DESIGN.md",
+      "size_bytes": 1317,
+      "sha256": "8d3300c9d949f786e3d099f0efdba8cfe775490660f10e9b7d808604e894b121"
+    },
+    {
+      "path": "reports/core-upgrade/step-01/ENTITY_RELATION_MODEL.md",
+      "size_bytes": 1501,
+      "sha256": "134b23db396aa7f42ee33586d6d2a1ed9a1af00eb7b02020fc1bb7e6f700aba2"
+    },
+    {
+      "path": "reports/core-upgrade/step-01/KNOWLEDGE_UPDATE_REGISTER.md",
+      "size_bytes": 1908,
+      "sha256": "78f5b559550ffef100d969458a911f89ef2522ed1b492b175f5e374c53b08c06"
+    },
+    {
+      "path": "reports/core-upgrade/step-01/STEP_01_COMPLETION_REPORT.md",
+      "size_bytes": 2026,
+      "sha256": "6218133dbb262a7f75d80d60bf4caa32141ec77dfd3248e913b60dff091a4559"
+    },
+    {
+      "path": "reports/core-upgrade/step-01/TEST_EXECUTION_REPORT.md",
+      "size_bytes": 1980,
+      "sha256": "9ecf7569e296ef07d0affc7d8d7587558953d5170f4ff81f88c6d7c5aa8aff2a"
+    },
+    {
+      "path": "reports/core-upgrade/step-01/artifacts/shahab_mcp_core-0.2.4.dev0+c01c03.7a0cefb-py3-none-any.whl",
+      "size_bytes": 37073,
+      "sha256": "a5988f6f50c6068c4bc5fd171d7f471d1baf6cbcaa55188b87baefdd42f62580"
+    },
+    {
+      "path": "reports/core-upgrade/step-01/execution_ledger.jsonl",
+      "size_bytes": 3178,
+      "sha256": "147751442f3dfaf6afa43b8147c89cc3905d33dcc4e327b2e357aa268b76ebfe"
+    },
+    {
+      "path": "reports/core-upgrade/step-01/mission_checkpoint.json",
+      "size_bytes": 3874,
+      "sha256": "b22b762be1212f262dfb5eff77fe207d814c82d5eb275d5e64c4adbb48c2fd38"
+    }
+  ],
+  "self_hash_excluded": true,
+  "note": "PROJECT_FILE_MANIFEST.csv independently covers the full Core tree and is verified separately."
+}

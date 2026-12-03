@@ -52,13 +52,21 @@ class AdapterBase:
              "access_status":"observed","parent_ids":[parent_id] if parent_id else [],"content_type":source.content_type,
               "search_content":searchable_text(parsed),"content_source_url":source.final_url,
               "content_source_sha256":source.sha256,"content_observed_at":source.observed_at}
-        return self.registry.put("pages","page",url,row,"page_id")
+        stored=self.registry.put("pages","page",url,row,"page_id")
+        if category_id:
+            self.registry.put_relation("page_belongs_to_category",stored["page_id"],category_id,{
+                "source_url":source.final_url,"source_sha256":source.sha256,"observed_at":source.observed_at,
+                "evidence_type":"configured_source_route","details":{"node_type":node_type}})
+        return stored
     def _category(self,key,url=None,*,title=None,source=None):
-        canonical=url or (self.bank.base_url.rstrip("/")+"/#category="+key)
-        row={"title":title or key.replace("_"," ").title(),"category_type":"configured_route" if url else "configured_profile_category",
+        if not url:raise ValueError("category_source_url_required")
+        row={"title":title or key.replace("_"," ").title(),"category_type":"configured_route",
              "source_url":source.final_url if source else url,"source_sha256":source.sha256 if source else None,
-             "observed_at":source.observed_at if source else None,"evidence_status":"observed" if source else "configured_not_fetched"}
-        return self.registry.put("categories","category",canonical,row,"category_id")
+             "observed_at":source.observed_at if source else None,"evidence_status":"observed" if source else "configured_not_fetched",
+             "source_urls":[{"url":url,"source_url":source.final_url if source else url,
+                 "source_sha256":source.sha256 if source else None,"observed_at":source.observed_at if source else None,
+                 "evidence_status":"observed" if source else "configured_not_fetched"}]}
+        return self.registry.put("categories","category",url,row,"category_id",identity_key=key)
     def _fetch_html_route(self,route,*,refresh=False):
         urls=self._urls(route);results=[];records=[]
         for url in urls[:50]:

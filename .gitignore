@@ -39,3 +39,4 @@ secrets.json
 **/dist/*
 *.whl
 !/mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl
+!/mcp core/reports/core-upgrade/step-01/artifacts/shahab_mcp_core-0.2.4.dev0+c01c03.7a0cefb-py3-none-any.whl

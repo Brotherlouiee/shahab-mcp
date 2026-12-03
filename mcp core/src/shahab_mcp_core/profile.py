@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from .banking import BankingConfig
 
 ROUTE_KEYS = {"home", "sitemap", "services", "documents", "news", "faq", "contact", "branches", "digital_systems", "rss"}
 
@@ -39,6 +40,8 @@ class BankProfile(BaseModel):
     source_routes: dict[str, list[str]] = Field(default_factory=dict)
     category_routes: dict[str, list[str]] = Field(default_factory=dict)
     selectors: dict[str, str] = Field(default_factory=dict)
+    # Optional additive banking-domain rules; old Profiles remain valid.
+    banking: BankingConfig = Field(default_factory=BankingConfig)
     runtime: RuntimeConfig = Field(default_factory=RuntimeConfig)
 
     @field_validator("bank_id")
@@ -82,6 +85,13 @@ class BankProfile(BaseModel):
                 if not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", key): raise ValueError(f"invalid_{mapping_name}_key")
                 if not isinstance(urls, list): raise ValueError(f"{mapping_name}_values_must_be_lists")
                 for url in urls: check_url(url, mapping_name)
+        for rule in self.banking.service_classification_rules:
+            if set(rule.source_routes) - set(self.source_routes):
+                raise ValueError("service_classification_source_route_not_configured")
+            if set(rule.category_keys) - set(self.category_routes):
+                raise ValueError("service_classification_category_not_configured")
+            if any(not self.category_routes.get(key) for key in rule.category_keys):
+                raise ValueError("service_classification_category_source_missing")
         for key, selector in self.selectors.items():
             if not re.fullmatch(r"[a-z][a-z0-9_]{0,63}", key) or not selector.strip() or len(selector) > 500:
                 raise ValueError("invalid_selector_definition")

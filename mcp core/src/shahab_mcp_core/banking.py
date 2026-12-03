@@ -1,0 +1,123 @@
+"""Banking-domain classification and typed relation contracts.
+
+This module contains shared mechanics only. Bank-specific labels and rules are
+provided by each bank Profile; no bank's vocabulary is inferred here.
+"""
+from __future__ import annotations
+
+import re
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+
+SERVICE_TYPES = frozenset({
+    "account", "deposit", "loan", "card", "payment", "guarantee",
+    "digital_service", "other", "unclassified",
+})
+
+
+class ServiceClassificationRule(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    rule_id: str = Field(pattern=r"^[a-z][a-z0-9_-]{1,63}$")
+    service_type: str
+    source_routes: list[str] = Field(default_factory=list)
+    title_terms: list[str] = Field(default_factory=list)
+    category_keys: list[str] = Field(default_factory=list)
+    primary_category_key: str | None = None
+
+    @model_validator(mode="after")
+    def validate_rule(self):
+        if self.service_type not in SERVICE_TYPES - {"unclassified"}:
+            raise ValueError("service_classification_type_invalid")
+        if not self.source_routes and not self.title_terms:
+            raise ValueError("service_classification_match_required")
+        if len(set(self.source_routes)) != len(self.source_routes):
+            raise ValueError("duplicate_service_classification_source_route")
+        if len(set(self.category_keys)) != len(self.category_keys):
+            raise ValueError("duplicate_service_classification_category")
+        if self.primary_category_key and self.primary_category_key not in self.category_keys:
+            raise ValueError("primary_category_must_be_a_rule_category")
+        if any(not x.strip() for x in self.title_terms):
+            raise ValueError("empty_service_classification_term")
+        return self
+
+
+class BankingConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    service_classification_rules: list[ServiceClassificationRule] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_unique_rule_ids(self):
+        ids = [rule.rule_id for rule in self.service_classification_rules]
+        if len(ids) != len(set(ids)):
+            raise ValueError("duplicate_service_classification_rule_id")
+        return self
+
+
+# The tuple values are the required source and destination entity kinds.
+RELATION_TYPES: dict[str, tuple[str, str]] = {
+    "service_member_of_category": ("service", "category"),
+    "page_belongs_to_category": ("page", "category"),
+    "page_mentions_service": ("page", "service"),
+    # Reserved contracts for the later document and system work; no extraction
+    # or unverified-system assertion is performed in this step.
+    "service_has_document": ("service", "document"),
+    "service_uses_system": ("service", "system"),
+}
+
+
+def category_identifier(bank_id: str, category_key: str) -> str:
+    """Stable category ID independent of title and source URL."""
+    if not isinstance(category_key, str) or not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", category_key):
+        raise ValueError("category_key_invalid")
+    from .parsers import entity_id
+    return entity_id(bank_id, "category", "semantic-key:" + category_key)
+
+
+def classify_service(title: str, source_route: str, rules: list[ServiceClassificationRule]) -> dict:
+    """Apply explicit Profile rules; unmatched and conflicting results stay explicit."""
+    from .parsers import normalize
+
+    normalized_title = normalize(title or "").casefold()
+    matches = []
+    for rule in rules:
+        if rule.source_routes and source_route not in rule.source_routes:
+            continue
+        terms = [term for term in rule.title_terms if normalize(term).casefold() in normalized_title]
+        if rule.title_terms and not terms:
+            continue
+        matches.append({
+            "rule_id": rule.rule_id,
+            "service_type": rule.service_type,
+            "category_keys": list(rule.category_keys),
+            "primary_category_key": rule.primary_category_key,
+            "matched_source_route": source_route if rule.source_routes else None,
+            "matched_title_terms": terms,
+        })
+
+    types = {match["service_type"] for match in matches}
+    category_keys = list(dict.fromkeys(key for match in matches for key in match["category_keys"]))
+    primary_keys = list(dict.fromkeys(match["primary_category_key"] for match in matches
+                                      if match["primary_category_key"]))
+    primary = primary_keys[0] if len(primary_keys) == 1 else None
+    if primary and primary not in category_keys:
+        primary = None
+    if len(types) == 1:
+        service_type = next(iter(types))
+        status = "classified"
+    elif len(types) > 1:
+        service_type = "unclassified"
+        status = "conflict"
+    else:
+        service_type = "unclassified"
+        status = "unclassified"
+    return {
+        "service_type": service_type,
+        "classification_status": status,
+        "category_keys": category_keys,
+        "primary_category_key": primary,
+        "classification_evidence": matches,
+    }
