@@ -1,0 +1,350 @@
+{
+  "status": "HISTORICAL_HEADINGS_ONLY_EXACT_TEXT_UNVERIFIED",
+  "questions": [
+    "## ۱) انواع حساب و سپرده",
+    "## ۲) مدارک افتتاح حساب و فرم",
+    "## ۳) سپرده ارزی و فرم آن",
+    "## ۴) کوتاه‌مدت و بلندمدت، سود و برداشت",
+    "## ۵) انواع تسهیلات و مخاطبان",
+    "## ۶) وام ازدواج",
+    "## ۷) سرمایه در گردش شرکت",
+    "## ۸) تسهیلات تعمیر مسکن",
+    "## ۹) تسهیلات ارزی",
+    "## ۱۰) مقایسه ازدواج، تعمیر مسکن و سرمایه در گردش",
+    "## ۱۱) خدمات غیرحضوری و سامانه‌های دیجیتال",
+    "## ۱۲) دریافت و فعال‌سازی همراه‌بانک",
+    "## ۱۳) سامانه چک صیادی",
+    "## ۱۴) راه‌های تماس",
+    "## ۱۵) شعب تهران",
+    "## ۱۶) فرم‌ها و اسناد مرتبط",
+    "## ۱۷) ضمانت، ضامن و وثیقه",
+    "## ۱۸) پنج خبر اخیر",
+    "## ۱۹) اخبار ۳۰ روزه با موضوع و تاریخ",
+    "## ۲۰) مسیر ترکیبی مشتری جدید"
+  ],
+  "calls": [
+    {
+      "key": "q01_accounts",
+      "question": 1,
+      "tool": "tb_services",
+      "arguments": {
+        "category_id": "accounts",
+        "limit": 100
+      }
+    },
+    {
+      "key": "q01_deposits",
+      "question": 1,
+      "tool": "tb_services",
+      "arguments": {
+        "category_id": "deposits",
+        "limit": 100
+      }
+    },
+    {
+      "key": "q02_account_docs",
+      "question": 2,
+      "tool": "tb_documents",
+      "arguments": {
+        "category_id": "accounts",
+        "limit": 100
+      }
+    },
+    {
+      "key": "q03_fx_forms",
+      "question": 3,
+      "tool": "tb_documents",
+      "arguments": {
+        "category_id": "accounts",
+        "limit": 100
+      }
+    },
+    {
+      "key": "q04_deposit_detail_1",
+      "question": 4,
+      "tool": "tb_service_details",
+      "arguments": {
+        "service_id": "bfc28a19a24e3f2cf6479860"
+      }
+    },
+    {
+      "key": "q04_deposit_detail_2",
+      "question": 4,
+      "tool": "tb_service_details",
+      "arguments": {
+        "service_id": "8ae0445681281c8a86b5688a"
+      }
+    },
+    {
+      "key": "q04_deposit_detail_3",
+      "question": 4,
+      "tool": "tb_service_details",
+      "arguments": {
+        "service_id": "37172401611749019cb15031"
+      }
+    },
+    {
+      "key": "q04_deposit_detail_4",
+      "question": 4,
+      "tool": "tb_service_details",
+      "arguments": {
+        "service_id": "de730c2f2d5ad174d368af2e"
+      }
+    },
+    {
+      "key": "q04_deposit_detail_5",
+      "question": 4,
+      "tool": "tb_service_details",
+      "arguments": {
+        "service_id": "70f44e4ed249ab3fcee2b17e"
+      }
+    },
+    {
+      "key": "q04_deposit_detail_6",
+      "question": 4,
+      "tool": "tb_service_details",
+      "arguments": {
+        "service_id": "0e8268fd4784d6588fa06465"
+      }
+    },
+    {
+      "key": "q04_deposit_detail_7",
+      "question": 4,
+      "tool": "tb_service_details",
+      "arguments": {
+        "service_id": "6fc139b354eb7ff152bc9409"
+      }
+    },
+    {
+      "key": "q05_loans",
+      "question": 5,
+      "tool": "tb_services",
+      "arguments": {
+        "category_id": "loans",
+        "limit": 100
+      }
+    },
+    {
+      "key": "q6_marriage",
+      "question": 6,
+      "tool": "tb_service_details",
+      "arguments": {
+        "service_id": "d6905045e03666bf36d7aa6c"
+      }
+    },
+    {
+      "key": "q7_working_capital",
+      "question": 7,
+      "tool": "tb_service_details",
+      "arguments": {
+        "service_id": "82ed723d6905244b221f4e7a"
+      }
+    },
+    {
+      "key": "q8_housing_repair",
+      "question": 8,
+      "tool": "tb_service_details",
+      "arguments": {
+        "service_id": "fbff6b87c2b09a30c5a9156f"
+      }
+    },
+    {
+      "key": "q9_fx",
+      "question": 9,
+      "tool": "tb_service_details",
+      "arguments": {
+        "service_id": "8d8dc2de1ab61a75670e3803"
+      }
+    },
+    {
+      "key": "q11_digital_all",
+      "question": 11,
+      "tool": "tb_digital_systems",
+      "arguments": {}
+    },
+    {
+      "key": "q12_mobile",
+      "question": 12,
+      "tool": "tb_digital_systems",
+      "arguments": {
+        "query": "همراه بانک"
+      }
+    },
+    {
+      "key": "q13_cheque",
+      "question": 13,
+      "tool": "tb_digital_systems",
+      "arguments": {
+        "query": "مدیریت چک"
+      }
+    },
+    {
+      "key": "q14_contact",
+      "question": 14,
+      "tool": "tb_contact",
+      "arguments": {}
+    },
+    {
+      "key": "q15_branches",
+      "question": 15,
+      "tool": "tb_branches",
+      "arguments": {
+        "city": "تهران",
+        "limit": 100
+      }
+    },
+    {
+      "key": "q16_loan_docs",
+      "question": 16,
+      "tool": "tb_documents",
+      "arguments": {
+        "category_id": "loans",
+        "limit": 100
+      }
+    },
+    {
+      "key": "q16_read_form",
+      "question": 16,
+      "tool": "tb_read_document",
+      "arguments": {
+        "document_id": "92917ab18a59e53cc754",
+        "max_chars": 4000
+      }
+    },
+    {
+      "key": "q17_guarantee",
+      "question": 17,
+      "tool": "tb_search",
+      "arguments": {
+        "query": "ضمانت",
+        "limit": 100
+      }
+    },
+    {
+      "key": "q17_guarantor",
+      "question": 17,
+      "tool": "tb_search",
+      "arguments": {
+        "query": "ضامن",
+        "limit": 100
+      }
+    },
+    {
+      "key": "q17_collateral",
+      "question": 17,
+      "tool": "tb_search",
+      "arguments": {
+        "query": "وثیقه",
+        "limit": 100
+      }
+    },
+    {
+      "key": "q18_news",
+      "question": 18,
+      "tool": "tb_news",
+      "arguments": {
+        "limit": 5
+      }
+    },
+    {
+      "key": "q19_loans",
+      "question": 19,
+      "tool": "tb_news",
+      "arguments": {
+        "query": "تسهیلات",
+        "from_date": "2026-11-02",
+        "to_date": "2026-12-01",
+        "limit": 50
+      }
+    },
+    {
+      "key": "q19_accounts",
+      "question": 19,
+      "tool": "tb_news",
+      "arguments": {
+        "query": "حساب",
+        "from_date": "2026-11-02",
+        "to_date": "2026-12-01",
+        "limit": 50
+      }
+    },
+    {
+      "key": "q19_digital",
+      "question": 19,
+      "tool": "tb_news",
+      "arguments": {
+        "query": "خدمات دیجیتال",
+        "from_date": "2026-11-02",
+        "to_date": "2026-12-01",
+        "limit": 50
+      }
+    },
+    {
+      "key": "supp_sitemap",
+      "question": null,
+      "tool": "tb_sitemap",
+      "arguments": {
+        "refresh": false,
+        "limit": 50
+      }
+    },
+    {
+      "key": "supp_categories",
+      "question": null,
+      "tool": "tb_categories",
+      "arguments": {
+        "limit": 50
+      }
+    },
+    {
+      "key": "supp_list_pages",
+      "question": null,
+      "tool": "tb_list_pages",
+      "arguments": {
+        "category_id": "services",
+        "limit": 20
+      }
+    },
+    {
+      "key": "supp_read_page",
+      "question": null,
+      "tool": "tb_read_page",
+      "arguments": {
+        "page_id": "9129f5c21ece4308df2f",
+        "max_chars": 4000
+      }
+    },
+    {
+      "key": "supp_faq",
+      "question": null,
+      "tool": "tb_faq",
+      "arguments": {
+        "limit": 30
+      }
+    },
+    {
+      "key": "supp_rss_list",
+      "question": null,
+      "tool": "tb_rss",
+      "arguments": {
+        "limit": 10
+      }
+    },
+    {
+      "key": "supp_rss_read",
+      "question": null,
+      "tool": "tb_rss",
+      "arguments": {
+        "feed_id": "894066a689b104eda061",
+        "limit": 20
+      }
+    }
+  ],
+  "rubric": [
+    "accuracy",
+    "completeness",
+    "source",
+    "freshness",
+    "tool_execution"
+  ]
+}
