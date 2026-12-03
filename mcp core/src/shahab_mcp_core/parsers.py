@@ -9,6 +9,7 @@ from io import BytesIO
 import csv
 import json
 import re
+import unicodedata
 from .profile import BankProfile
 
 _DIGIT_TRANSLATION = str.maketrans("\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669", "01234567890123456789")
@@ -16,7 +17,9 @@ _DIGIT_TRANSLATION = str.maketrans("\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u
 
 def normalize(text: str) -> str:
     """Normalize Persian/Arabic letters and numerals for parsing and matching."""
-    return " ".join((text or "").translate(_DIGIT_TRANSLATION)
+    text=(text or "").translate(_DIGIT_TRANSLATION)
+    text="".join(ch for ch in unicodedata.normalize("NFKC",text) if unicodedata.category(ch) not in {"Mn","Cf"})
+    return " ".join(text
                     .replace("\u064a", "\u06cc").replace("\u0649", "\u06cc").replace("\u0643", "\u06a9")
                     .replace("\u200c", " ").replace("\u200f", " ").split())
 
@@ -40,6 +43,27 @@ def searchable_text(value, *, max_chars: int = 40000) -> str:
                 parts.append(value);budget[0]+=len(value)+1
     visit(value)
     return normalize(" ".join(parts))[:max_chars]
+
+
+def searchable_content(value, *, max_chars: int = 40000) -> str:
+    """Boundedly flatten observed content while preserving its original Unicode for snippets."""
+    parts=[];used=0
+    secret_keys={"password","token","authorization","cookie","secret","access_token","refresh_token"}
+    def visit(node,depth=0):
+        nonlocal used
+        if used>=max_chars or depth>24:return
+        if isinstance(node,dict):
+            for key,item in node.items():
+                if str(key).casefold() in secret_keys:continue
+                visit(str(key),depth+1);visit(item,depth+1)
+        elif isinstance(node,(list,tuple)):
+            for item in node:visit(item,depth+1)
+        elif isinstance(node,(str,int,float)) and not isinstance(node,bool):
+            text=str(node).strip()
+            if text:
+                text=text[:max_chars-used];parts.append(text);used+=len(text)+1
+    visit(value)
+    return " ".join(parts)[:max_chars]
 
 
 def parse_contact_channels(raw: bytes) -> list[dict]:

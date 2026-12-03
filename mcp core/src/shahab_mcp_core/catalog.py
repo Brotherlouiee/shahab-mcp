@@ -1,6 +1,6 @@
 from __future__ import annotations
 from .models import response
-from .parsers import parse_html, parse_service_cards, searchable_text
+from .parsers import parse_html, parse_service_cards, searchable_text, searchable_content, normalize
 from .source import SourceError
 from .banking import classify_service
 
@@ -46,7 +46,7 @@ class CatalogMixin:
         if result.content_type in {'application/json','application/ld+json'} or result.content_type.endswith('+json'):
             from .parsers import parse_structured_json
             structured=parse_structured_json(result.body,max_bytes=self.bank.runtime.max_response_bytes,max_nodes=2000)
-            self.registry.put("pages","page",url,{**row,"search_content":searchable_text(structured),
+            self.registry.put("pages","page",url,{**row,"search_content":searchable_content(structured),
                 "content_source_url":result.final_url,"content_source_sha256":result.sha256,
                 "content_observed_at":result.observed_at}, "page_id")
             return response('ok',{'page_id':page_id,'title':row.get('title'),'structured_data':structured,
@@ -133,10 +133,10 @@ class CatalogMixin:
             unique[stored["service_id"]]=stored
         rows=list(unique.values())
         if not self.bank.selectors.get('service_card'):
-            return response('not_supported',{'items':[]},sources=self._source_rows(results),freshness=self._freshness(results),warnings=['service_card_selector_not_configured'])
+            return response(self._route_status(results,'not_supported'),{'items':[]},sources=self._source_rows(results),freshness=self._freshness(results),warnings=['service_card_selector_not_configured',*self._route_warnings(results)],error=self._route_error(results))
         if category_id:rows=[x for x in rows if category_id in self._category_ids_for('services',x)]
         selected,next_token=self._page_slice(rows,page_token,self._limit(limit,200))
-        return response('ok' if selected else 'not_found',{'items':selected,'services':selected,'next_page_token':next_token},sources=self._source_rows(results),freshness=self._freshness(results))
+        return response(self._route_status(results,'ok' if selected else 'not_found'),{'items':selected,'services':selected,'next_page_token':next_token},sources=self._source_rows(results),freshness=self._freshness(results),warnings=self._route_warnings(results))
 
     def _service_details(self,service_id):
         row=self.registry.get('services',service_id)
@@ -145,7 +145,7 @@ class CatalogMixin:
         parsed=self._parse_html(result.body,url=result.final_url,route=row.get('source_route','services'),
                                 operation='service_details')
         stored=self.registry.put("services","service",row["url"],{**row,
-            "search_content":searchable_text(parsed),"content_source_url":result.final_url,
+            "search_content":searchable_content(parsed),"content_source_url":result.final_url,
             "content_source_sha256":result.sha256,"content_observed_at":result.observed_at},"service_id")
         detail_page=self._register_page(result.final_url,parsed,row.get('category_id'),result,
             node_type='page',parent_id=service_id,source_route=row.get('source_route','services'))
@@ -182,25 +182,41 @@ class CatalogMixin:
         return identifiers
 
     def _search(self,query,category_id=None,content_type=None,limit=20):
-        normalized=searchable_text(query,max_chars=500)
+        normalized=normalize(query)[:500]
         if not normalized:raise ValueError('query_required')
-        rows=[];indexed=0
+        terms=normalized.split();rows=[];indexed=0
         for bucket in ('pages','services','documents'):
             for item in self.registry.values(bucket):
                 indexed+=1
                 if category_id and category_id not in self._category_ids_for(bucket,item):continue
                 actual_type=item.get('content_type') or item.get('service_type') or item.get('document_type')
                 if content_type and actual_type!=content_type:continue
-                fields={key:searchable_text(item.get(key),max_chars=40000) for key in
+                fields={key:normalize(str(item.get(key) or ""))[:40000] for key in
                         ('title','summary','url','document_type','search_content')}
-                matches=[key for key,value in fields.items() if normalized in value]
-                if not matches:continue
-                matched=next((fields[key] for key in matches if fields[key]),"")
-                pos=matched.find(normalized)
-                rows.append({**item,"service_id":item.get("service_id"),"matched_fields":matches,"match_type":"previously_read_content" if "search_content" in matches else "metadata",
-                    "snippet":matched[max(0,pos-120):pos+len(normalized)+180] if pos>=0 else matched[:300]})
-        return response('ok' if rows else 'not_found',{'items':rows[:self._limit(limit,100)],
+                combined=" ".join(fields.values())
+                if not all(term in combined for term in terms):continue
+                matches=[key for key,value in fields.items() if all(term in value for term in terms)]
+                title=fields['title'];body=fields['search_content']
+                score=(100 if normalized in title else 0)+sum(term in title for term in terms)*10+(30 if normalized in body else 0)+sum(term in body for term in terms)
+                observed=item.get('content_observed_at') or item.get('observed_at')
+                source_url=item.get('content_source_url') or item.get('source_url') or item.get('url')
+                source_hash=item.get('content_source_sha256') or item.get('source_sha256')
+                snippet_source=str(item.get('search_content') or item.get('title') or item.get('summary') or '')
+                snippet_match=normalize(snippet_source)
+                pos=snippet_match.find(normalized)
+                if pos<0:pos=min((snippet_match.find(term) for term in terms if snippet_match.find(term)>=0),default=0)
+                snippet=snippet_source[max(0,pos-120):pos+len(normalized)+180][:300]
+                row={**item,"service_id":item.get("service_id"),"matched_fields":matches,
+                    "match_type":"previously_read_content" if body and 'search_content' in matches else "metadata",
+                    "rank_score":score,"snippet":snippet,"snippet_source_url":source_url,
+                    "snippet_source_sha256":source_hash,"snippet_observed_at":observed}
+                stable_id=str(item.get('page_id') or item.get('service_id') or item.get('document_id') or item.get('url') or '')
+                rows.append((row,score,stable_id))
+        rows.sort(key=lambda pair:(-pair[1],pair[2]))
+        selected=[row for row,_,_ in rows[:self._limit(limit,100)]]
+        return response('ok' if rows else 'not_found',{'items':selected,
             'search_scope':'registered_and_previously_read_content','whole_site_search':False},
-            freshness='cached',coverage={'indexed_items':indexed,'whole_site_search':False})
+            freshness='offline',coverage={'indexed_items':indexed,'returned':len(selected),'whole_site_search':False,
+                'ranking':'exact-title-phrase, title-term-coverage, exact-content-phrase, content-term-coverage; stable-id-tiebreak'})
 
 

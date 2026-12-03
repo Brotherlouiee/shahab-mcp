@@ -1,7 +1,7 @@
 from __future__ import annotations
 from urllib.parse import urlsplit
 from .models import response
-from .parsers import parse_contact_channels, parse_document, parse_faq, parse_html, parse_rss, safe_link, searchable_text, parse_public_date, parse_public_news, sort_public_news
+from .parsers import parse_contact_channels, parse_document, parse_faq, parse_html, parse_rss, safe_link, searchable_content, parse_public_date, parse_public_news, sort_public_news
 
 class ContentMixin:
     def _documents(self,category_id=None,service_id=None,page_id=None,document_type=None,limit=50):
@@ -26,7 +26,7 @@ class ContentMixin:
         if page_id:rows=[r for r in rows if r.get('page_id')==page_id]
         if document_type:rows=[r for r in rows if document_type.casefold() in {r.get('claimed_document_type','').casefold(),r.get('document_type','').casefold()}]
         selected=rows[:self._limit(limit,200)]
-        return response('ok' if selected else 'not_found',{'items':selected},sources=self._source_rows(results),freshness=self._freshness(results))
+        return response(self._route_status(results,'ok' if selected else 'not_found'),{'items':selected},sources=self._source_rows(results),freshness=self._freshness(results),warnings=self._route_warnings(results))
 
     def _document_candidate(self,link,rec,*,route):
         url=link.get('url') or '';path=urlsplit(url).path.lower();ext=path.rsplit('.',1)[-1] if '.' in path else ''
@@ -51,7 +51,7 @@ class ContentMixin:
         if not row:return response('not_found',warnings=['document_id_not_observed'])
         result=self.client.fetch(row['url'],accept='application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain,application/octet-stream')
         data=parse_document(result.body,url=result.final_url,content_type=result.content_type,page_range=page_range,sheet=sheet,max_rows=self._limit(max_rows,1000),max_chars=self._limit(max_chars,40000),claimed_type=row.get('claimed_document_type'))
-        stored=self.registry.put("documents","document",row["url"],{**row,"search_content":searchable_text(data),
+        stored=self.registry.put("documents","document",row["url"],{**row,"search_content":searchable_content(data),
             "content_source_url":result.final_url,"content_source_sha256":result.sha256,
             "content_observed_at":result.observed_at,"actual_content_type":result.content_type,
             "detected_document_type":data.get('document_type'),'verification_method':'content_signature_and_parser' if data.get('document_type') in {'pdf','xlsx','csv','text'} else 'unsupported',
@@ -116,11 +116,11 @@ class ContentMixin:
             systems=[x for x in systems if x['system_id'] in related]
             if not systems:return response('partial',{'systems':[],'external_references':refs,'association_status':'association_not_observed'},warnings=['service_system_relation_not_observed'])
         status="ok" if systems else "partial" if refs else "not_found"
-        return response(status,{"systems":systems,"external_references":refs,"items":systems},
+        return response(self._route_status(results,status),{"systems":systems,"external_references":refs,"items":systems},
             sources=self._source_rows(results),freshness=self._freshness(results),
             coverage={"identified_systems":len(systems),"unverified_references":len(refs),
                       "destination_fetched":False,"complete_inventory":False},
-            warnings=["public links are evidence of links only; destination identity and operation were not verified"])
+            warnings=["public links are evidence of links only; destination identity and operation were not verified",*self._route_warnings(results)])
 
     def _contact(self,channel_type=None,department=None):
         urls=self._urls('contact')
@@ -132,7 +132,7 @@ class ContentMixin:
                 items.append({**contact,'source_url':rec['result'].final_url,'source_sha256':rec['result'].sha256,'observed_at':rec['result'].observed_at})
         if channel_type:items=[x for x in items if channel_type.casefold()==str(x.get('channel_type','')).casefold()]
         if department:items=[x for x in items if department.casefold() in str(x.get('label') or '').casefold()]
-        return response('ok' if items else 'not_found',{'items':items[:200]},sources=self._source_rows(results),freshness=self._freshness(results))
+        return response(self._route_status(results,'ok' if items else 'not_found'),{'items':items[:200]},sources=self._source_rows(results),freshness=self._freshness(results),warnings=self._route_warnings(results))
 
     def _branches(self,province=None,city=None,branch_code=None,query=None,limit=50,page_token=None):
         urls=self._urls('branches')
@@ -149,7 +149,7 @@ class ContentMixin:
             text=str(item.get('fields',item)).casefold()
             return all(not val or val.casefold() in text for val in (province,city,branch_code,query))
         items=[x for x in items if match(x)];selected,next_token=self._page_slice(items,page_token,self._limit(limit,200))
-        return response('ok' if selected else 'not_found',{'items':selected,'next_page_token':next_token},sources=self._source_rows(results),freshness=self._freshness(results))
+        return response(self._route_status(results,'ok' if selected else 'not_found'),{'items':selected,'next_page_token':next_token},sources=self._source_rows(results),freshness=self._freshness(results),warnings=self._route_warnings(results))
 
     def _news(self,query=None,category_id=None,from_date=None,to_date=None,limit=20,page_token=None):
         urls=self._urls("news")
@@ -187,12 +187,13 @@ class ContentMixin:
         items=sort_public_news(items)
         selected,next_token=self._page_slice(items,page_token,self._limit(limit,100))
         status="partial" if warnings and selected else "ok" if selected else "not_found"
+        status=self._route_status(results,status)
         return response(status,{"items":selected,"next_page_token":next_token,
             "date_filters_applied":date_requested,"whole_site_search":False},
             sources=self._source_rows(results),freshness=self._freshness(results),
             coverage={"news_candidates":len(items)+undated,"dated_candidates":sum(bool(item.get("date_verified")) for item in items),
                       "undated_candidates_excluded":undated if date_requested else 0,
-                      "date_filters_applied":date_requested,"whole_site_search":False},warnings=warnings)
+                      "date_filters_applied":date_requested,"whole_site_search":False},warnings=[*warnings,*self._route_warnings(results)])
 
     def _rss(self,feed_id=None,limit=20):
         if not feed_id:
@@ -205,7 +206,8 @@ class ContentMixin:
         if not feed:return response('not_found',warnings=['feed_id_not_configured'])
         result=self.client.fetch(feed['url'],accept='application/rss+xml,application/atom+xml,application/xml,text/xml')
         items=parse_rss(result.body,feed_url=result.final_url,profile=self.bank,source_sha256=result.sha256,observed_at=result.observed_at,limit=self._limit(limit,100))
-        return response('ok' if items else 'not_found',{'items':items},sources=[result.source_ref()],freshness=result.freshness)
+        return response('ok',{'items':items},sources=[result.source_ref()],freshness=result.freshness,
+            coverage={'configured_feed':True,'feed_empty':not bool(items)})
 
     def _faq(self,category_id=None,service_id=None,query=None,limit=20):
         if service_id:return response('not_supported',{'items':[]},warnings=['faq_service_association_not_configured'])
@@ -219,4 +221,4 @@ class ContentMixin:
             items.extend(parsed_items)
         if category_id:items=[x for x in items if x.get('category_id')==category_id]
         if query:items=[x for x in items if query.casefold() in (x['question']+' '+x['answer']).casefold()]
-        return response('ok' if items else 'not_found',{'items':items[:self._limit(limit,100)]},sources=self._source_rows(results),freshness=self._freshness(results))
+        return response(self._route_status(results,'ok' if items else 'not_found'),{'items':items[:self._limit(limit,100)]},sources=self._source_rows(results),freshness=self._freshness(results),warnings=self._route_warnings(results))

@@ -214,8 +214,21 @@ def main():
             report['pip_check'] = dict(returncode=(check := run([python, '-m', 'pip', 'check'], cwd=unrelated, check=False)).returncode,
                                        stdout=check.stdout, stderr=check.stderr)
             # Capture actual versions without relying on the Windows lock for Linux diagnostics.
-            lock = dict(line.split('==', 1) for raw in (ROOT / 'requirements.lock').read_text(encoding='utf-8-sig').splitlines()
-                        if (line := raw.strip()) and not line.startswith('#'))
+            lock = {}
+            for raw in (ROOT / 'requirements.lock').read_text(encoding='utf-8-sig').splitlines():
+                line = raw.strip()
+                if not line or line.startswith('#'):
+                    continue
+                requirement, separator, marker = line.partition(';')
+                requirement = requirement.strip()
+                if separator and marker.strip() != 'sys_platform == "win32"':
+                    raise RuntimeError(f'Unsupported lock marker: {line}')
+                if separator and environment['platform'] != 'win32':
+                    continue
+                if requirement.count('==') != 1:
+                    raise RuntimeError(f'Lock entry is not one exact pin: {line}')
+                name, locked = requirement.split('==', 1)
+                lock[name.strip()] = locked.strip()
             env_probe = ('import sys,json;from importlib.metadata import distributions;'
                          'print(json.dumps({"platform":sys.platform,"python":sys.version,'
                          '"distributions":{d.metadata["Name"].lower().replace("_","-"): {"version":d.version,'
@@ -227,8 +240,6 @@ def main():
             report['installed_versions'] = {}
             mismatches = []
             for name, locked in lock.items():
-                if name.lower() == 'pywin32' and environment['platform'] != 'win32':
-                    continue
                 info = dist.get(name.lower().replace('_', '-'), {})
                 report['installed_versions'][name] = info.get('version')
                 if info.get('version') != locked or not info.get('path') or not (Path(info['path']).resolve() == Path(installed['prefix']).resolve() or Path(installed['prefix']).resolve() in Path(info['path']).resolve().parents):

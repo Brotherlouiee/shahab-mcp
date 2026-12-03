@@ -4,10 +4,13 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 from .contracts import TOOLS
 from .models import MCPResponse, response
-from .parsers import entity_id, parse_html, parse_structured_json, searchable_text
+from .parsers import entity_id, parse_html, parse_structured_json, searchable_text, searchable_content
 from .profile import LoadedProfile
 from .registry import PublicRegistry
 from .source import FetchResult, SourceClient, SourceError
+
+class RouteResults(list):
+    def __init__(self):super().__init__();self.failures=[]
 
 class AdapterBase:
     def __init__(self, profile: LoadedProfile, client: SourceClient | None = None, registry: PublicRegistry | None = None, tool_specs=TOOLS):
@@ -30,13 +33,36 @@ class AdapterBase:
     def _source_rows(results: list[FetchResult]) -> list[dict]:
         found={}
         for result in results:
+            if isinstance(result,dict):
+                found[(result.get('requested_url'),result.get('status'),result.get('error_code'))]=result
+                continue
             ref=result.source_ref()
             key=(ref.get("requested_url"),ref.get("url"),ref.get("observed_at"),ref.get("status_code"))
             found[key]=ref
-        return list(found.values())
+        return list(found.values())+list(getattr(results,'failures',[]))
     @staticmethod
     def _freshness(results: list[FetchResult]) -> str:
-        states={x.freshness for x in results};return "live" if "live" in states else "cached" if "cached" in states else "offline"
+        states={x.freshness for x in results}
+        if not states:return "offline"
+        if len(states)>1:return "mixed"
+        return next(iter(states))
+    @staticmethod
+    def _route_status(results, success_status):
+        failures=getattr(results,'failures',[])
+        if not failures:return success_status
+        if results:return 'partial'
+        blocked={'blocked','timeout','network_unavailable','transport_error','redirect_limit','redirect_invalid'}
+        return 'blocked' if any(x.get('error_code') in blocked or x.get('status_code') in {401,403,429} for x in failures) else 'error'
+    @staticmethod
+    def _route_warnings(results):
+        return ['one_or_more_configured_sources_failed'] if getattr(results,'failures',[]) else []
+    @staticmethod
+    def _route_error(results):
+        failures=getattr(results,'failures',[])
+        if failures and not results:
+            code=failures[0].get('error_code','source_unavailable')
+            return {'code':code,'message':'Public source could not be read or validated'}
+        return None
     def _unconfigured(self, route: str, data=None) -> MCPResponse:
         return response("not_supported",data or {},coverage={"route":route,"configured":False},warnings=["public_route_not_configured"])
     @staticmethod
@@ -77,7 +103,7 @@ class AdapterBase:
              "node_type":node_type,"source_url":source.final_url,"source_sha256":source.sha256,"observed_at":source.observed_at,
              "source_route":source_route,
              "access_status":"observed","parent_ids":[parent_id] if parent_id else [],"content_type":source.content_type,
-              "search_content":searchable_text(parsed),"content_source_url":source.final_url,
+              "search_content":searchable_content(parsed),"content_source_url":source.final_url,
               "content_source_sha256":source.sha256,"content_observed_at":source.observed_at}
         stored=self.registry.put("pages","page",url,row,"page_id")
         if category_id:
@@ -95,9 +121,14 @@ class AdapterBase:
                  "evidence_status":"observed" if source else "configured_not_fetched"}]}
         return self.registry.put("categories","category",url,row,"category_id",identity_key=key)
     def _fetch_html_route(self,route,*,refresh=False):
-        urls=self._urls(route);results=[];records=[]
+        urls=self._urls(route);results=RouteResults();records=[]
         for url in urls[:50]:
-            result=self.client.fetch(url,force_refresh=refresh);results.append(result);category=self._category(route,url,title=route.replace("_"," "),source=result)
+            try:result=self.client.fetch(url,force_refresh=refresh)
+            except SourceError as exc:
+                results.failures.append({'requested_url':url,'url':url,'status':'error','error_code':exc.code,
+                    'status_code':exc.status_code,'freshness':'offline','observed_at':None,'sha256':None})
+                continue
+            results.append(result);category=self._category(route,url,title=route.replace("_"," "),source=result)
             if result.content_type in {"application/json","application/ld+json"} or result.content_type.endswith("+json"):
                 structured=parse_structured_json(result.body,max_bytes=self.bank.runtime.max_response_bytes)
                 parsed={"title":route,"text":"","headings":[],"links":[],"external_references":[],"tables":[],"structured_data":structured}

@@ -33,13 +33,29 @@ class FetchResult:
     response_bytes: int
     latency_ms: float
     tls_verification: str = "verified"
+    served_at: str | None = None
+    cache_origin: str = "network"
+    ttl_seconds: int | None = None
+    ttl_remaining_seconds: float | None = None
 
     def source_ref(self) -> dict:
+        served=self.served_at or datetime.now(timezone.utc).isoformat()
+        try:
+            observed=datetime.fromisoformat(self.observed_at.replace("Z", "+00:00"))
+            if observed.tzinfo is None: raise ValueError("naive timestamp")
+            measured=(datetime.fromisoformat(served.replace("Z", "+00:00"))-observed).total_seconds()
+            valid=measured>=0
+            age=measured if valid else None
+        except (ValueError,TypeError):
+            age=None;valid=False
         return {"requested_url": self.requested_url, "url": self.final_url, "sha256": self.sha256,
                 "observed_at": self.observed_at, "status_code": self.status_code,
                 "content_type": self.content_type, "response_bytes": self.response_bytes,
                 "latency_ms": self.latency_ms, "freshness": self.freshness,
-                "tls_verification": self.tls_verification}
+                "tls_verification": self.tls_verification,"served_at":served,"age_seconds":age,
+                "timestamp_valid":valid,"cache_origin":self.cache_origin,"ttl_seconds":self.ttl_seconds,
+                "ttl_remaining_seconds":self.ttl_remaining_seconds,
+                "ttl_valid": self.ttl_remaining_seconds > 0 if self.freshness == "cached" and self.ttl_remaining_seconds is not None else None}
 
 _EVIDENCE_LOCK_GUARD = RLock()
 _EVIDENCE_LOCKS: dict[str, RLock] = {}
@@ -96,10 +112,13 @@ class EvidenceRecorder:
 
 class SourceClient:
     """GET-only HTTPS client with exact host allowlists, bounded retries/cache and response evidence."""
-    def __init__(self, profile: LoadedProfile | LoadedSiteProfile, *, transport: httpx.BaseTransport | None = None):
+    def __init__(self, profile: LoadedProfile | LoadedSiteProfile, *, transport: httpx.BaseTransport | None = None,
+                 clock=None, monotonic_clock=None):
         self.profile = profile
         self.allowed_hosts = frozenset(profile.profile.official_domains)
         self._transport = transport
+        self._clock = clock or (lambda: datetime.now(timezone.utc))
+        self._monotonic = monotonic_clock or monotonic
         self._client: httpx.Client | None = None
         self._cache: OrderedDict[tuple[str, str, str], tuple[float, FetchResult]] = OrderedDict()
         self._cache_lock = RLock()
@@ -161,7 +180,8 @@ class SourceClient:
         if ctype and "*/*" not in accepted and ctype not in accepted: raise SourceError("unsupported_content_type")
         if meta.get("status_code") != 200 or not body: raise SourceError("replay_not_successful")
         return FetchResult(url, final, 200, ctype, meta.get("content_encoding"), body, digest,
-                           observed or meta.get("observed_at", ""), "offline", len(body), 0.0)
+                           observed or meta.get("observed_at", ""), "offline", len(body), 0.0,
+                           served_at=self._clock().isoformat(),cache_origin="replay")
 
     def fetch(self, url: str, *, accept: str = "text/html,application/xhtml+xml,application/xml,text/xml,application/json,application/ld+json,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain",
               ttl_seconds: int | None = None, max_bytes: int | None = None, force_refresh: bool = False) -> FetchResult:
@@ -170,7 +190,7 @@ class SourceClient:
         ttl=cfg.cache_ttl_seconds if ttl_seconds is None else max(0, ttl_seconds)
         limit=cfg.max_response_bytes if max_bytes is None else min(max_bytes, cfg.max_response_bytes)
         if cfg.replay_directory: return self._replay(url, accept=accept, max_bytes=limit)
-        key=self._cache_key(url, accept); now=monotonic()
+        key=self._cache_key(url, accept); now=self._monotonic()
         with self._cache_lock:
             if force_refresh: self._cache.pop(key, None)
             cached=self._cache.get(key)
@@ -180,9 +200,10 @@ class SourceClient:
                 if len(old.body)>limit: raise SourceError("response_too_large")
                 return FetchResult(old.requested_url, old.final_url, old.status_code, old.content_type,
                                    old.content_encoding, old.body, old.sha256, old.observed_at, "cached",
-                                   old.response_bytes, 0.0)
+                                   old.response_bytes, 0.0, served_at=self._clock().isoformat(),
+                                   cache_origin="memory",ttl_seconds=ttl,ttl_remaining_seconds=max(0.0,cached[0]-now))
             if cached: self._cache.pop(key, None)
-        started=monotonic(); current=url; redirects=0; retried=False
+        started=self._monotonic(); current=url; redirects=0; retried=False
         try:
             client=self._http()
             while True:
@@ -210,11 +231,12 @@ class SourceClient:
                         raise SourceError("unsupported_content_type")
                     result=FetchResult(url, str(response.url), response.status_code, ctype,
                         response.headers.get("content-encoding"), body, sha256(body).hexdigest(),
-                        datetime.now(timezone.utc).isoformat(), "live", len(body), round((monotonic()-started)*1000,3))
+                        self._clock().isoformat(), "live", len(body), round((self._monotonic()-started)*1000,3),
+                        served_at=self._clock().isoformat(),cache_origin="network",ttl_seconds=ttl)
                     self.evidence.save(result)
                     if ttl:
                         with self._cache_lock:
-                            self._cache[key]=(monotonic()+ttl,result); self._cache.move_to_end(key)
+                            self._cache[key]=(self._monotonic()+ttl,result); self._cache.move_to_end(key)
                             while len(self._cache)>self._capacity: self._cache.popitem(last=False)
                     return result
         except SourceError: raise
