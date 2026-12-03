@@ -1,0 +1,5 @@
+{"utc": "2026-12-03T14:37:14Z", "event": "mission_started", "details": "branch/PR/main and step-01 baseline checked"}
+{"utc": "2026-12-03T14:39:00Z", "event": "baseline_reproduction", "details": "C07 extraction noise; extensionless documents; missing service association; empty systems reproduced"}
+{"utc": "2026-12-03T14:43:00Z", "event": "implementation", "details": "profile selectors, document discovery/validation, typed relations, evidence-driven digital systems"}
+{"utc": "2026-12-03T14:52:00Z", "event": "candidate_build_install", "details": "0.2.5.dev2 wheel built; clean venv with pinned lock excluding Windows-only pywin32; pip check passed"}
+{"utc": "2026-12-03T15:02:22Z", "event": "regression", "details": "62/62 tests passed from installed candidate wheel; no test skips"}

@@ -1,0 +1,536 @@
+from __future__ import annotations
+from dataclasses import dataclass
+from typing import Any
+from bs4 import BeautifulSoup, Tag
+import soupsieve
+from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree
+from io import BytesIO
+import csv
+import json
+import re
+from .profile import BankProfile
+
+_DIGIT_TRANSLATION = str.maketrans("\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669", "01234567890123456789")
+
+
+def normalize(text: str) -> str:
+    """Normalize Persian/Arabic letters and numerals for parsing and matching."""
+    return " ".join((text or "").translate(_DIGIT_TRANSLATION)
+                    .replace("\u064a", "\u06cc").replace("\u0649", "\u06cc").replace("\u0643", "\u06a9")
+                    .replace("\u200c", " ").replace("\u200f", " ").split())
+
+
+def searchable_text(value, *, max_chars: int = 40000) -> str:
+    """Flatten previously observed public structures for bounded local search."""
+    parts=[]
+    budget=[0]
+    secret_keys={"password","token","authorization","cookie","secret","access_token","refresh_token"}
+    def visit(node, depth=0):
+        if budget[0]>=max_chars or depth>24:return
+        if isinstance(node,dict):
+            for key,item in node.items():
+                if str(key).casefold() in secret_keys:continue
+                visit(str(key),depth+1);visit(item,depth+1)
+        elif isinstance(node,(list,tuple)):
+            for item in node:visit(item,depth+1)
+        elif isinstance(node,(str,int,float)) and not isinstance(node,bool):
+            value=normalize(str(node))
+            if value:
+                parts.append(value);budget[0]+=len(value)+1
+    visit(value)
+    return normalize(" ".join(parts))[:max_chars]
+
+
+def parse_contact_channels(raw: bytes) -> list[dict]:
+    """Extract phone, fax, email, and address values only when marked as contact data."""
+    soup = BeautifulSoup(raw, "html.parser")
+    for node in soup.select("script,style,noscript,template"):
+        node.decompose()
+    rows: list[dict] = []
+    seen: set[tuple[str, str]] = set()
+    label_pattern = re.compile(r"(\u062a\u0644\u0641\u0646\s*\u06af\u0648\u06cc\u0627|\u062a\u0644\u0641\u0646|\u0634\u0645\u0627\u0631\u0647\s*\u062a\u0645\u0627\u0633|\u0634\u0645\u0627\u0631\u0647\s*\u062a\u0644\u0641\u0646|\u062a\u0645\u0627\u0633(?:\s*\u0628\u0627)?|\u0641\u06a9\u0633|\u0646\u0645\u0627\u0628\u0631|fax|telephone|phone|contact(?:\\s+center)?|email|\u067e\u0633\u062a\s*\u0627\u0644\u06a9\u062a\u0631\u0648\u0646\u06cc\u06a9|\u0631\u0627\u06cc\u0627\u0646\u0627\u0645\u0647|\u0622\u062f\u0631\u0633|\u0646\u0634\u0627\u0646\u06cc|address)", re.I)
+    phone_pattern = re.compile(r"(?<!\d)(?:(?:\+?98|0098)[\s().-]*)?0?\d(?:[\s().-]*\d){6,11}(?!\d)")
+    email_pattern = re.compile(r"(?<![\w.+-])[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}(?![\w.-])", re.I)
+
+    def add(kind: str, value: str, label: str | None, evidence_type: str) -> None:
+        normalized = normalize(value).strip(" \t.,;:??()[]")
+        if kind in {"phone", "fax"}:
+            digits = re.sub(r"\D", "", normalized)
+            if not 8 <= len(digits) <= 13: return
+            key = (kind, digits)
+        elif kind == "email":
+            if not re.fullmatch(r"[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+", normalized): return
+            key = (kind, normalized.casefold())
+        else:
+            if len(normalized) < 5: return
+            key = (kind, normalized.casefold())
+        if key in seen: return
+        seen.add(key)
+        rows.append({"channel_type": kind, "value": normalized,
+                     "label": normalize(label or "") or None, "evidence_type": evidence_type})
+
+    def scan_labeled(text: str, evidence_type: str = "visible_text") -> None:
+        text = normalize(text)
+        labels = list(label_pattern.finditer(text))
+        for index, label_match in enumerate(labels):
+            label = label_match.group(0)
+            end = labels[index + 1].start() if index + 1 < len(labels) else min(len(text), label_match.end() + 48)
+            segment = text[label_match.end():end]
+            folded = label.casefold()
+            if folded in {"\u0641\u06a9\u0633", "\u0646\u0645\u0627\u0628\u0631", "fax"}:
+                kind = "fax"
+            elif any(x in folded for x in ("email", "\u0627\u0644\u06a9\u062a\u0631\u0648\u0646\u06cc\u06a9", "\u0631\u0627\u06cc\u0627\u0646\u0627\u0645\u0647")):
+                kind = "email"
+            elif folded in {"\u0622\u062f\u0631\u0633", "\u0646\u0634\u0627\u0646\u06cc", "address"}:
+                kind = "address"
+            else:
+                kind = "phone"
+            if kind in {"phone", "fax"}:
+                match = phone_pattern.search(segment)
+                if match: add(kind, match.group(0), label, evidence_type)
+            elif kind == "email":
+                match = email_pattern.search(segment)
+                if match: add(kind, match.group(0), label, evidence_type)
+            else:
+                value = re.split(r"(?:\u06a9\u062f\s*\u067e\u0633\u062a\u06cc|\u062a\u0644\u0641\u0646|\u0646\u0645\u0627\u0628\u0631|email)", segment, maxsplit=1, flags=re.I)[0]
+                candidate = value.strip(" :?;-")
+                if candidate and not re.search(r"(?:https?://|www\.)", candidate, re.I):
+                    add(kind, candidate, label, evidence_type)
+        for match in email_pattern.finditer(text):
+            prefix = text[max(0, match.start()-40):match.start()]
+            if re.search(r"(?:email|\u067e\u0633\u062a\s*\u0627\u0644\u06a9\u062a\u0631\u0648\u0646\u06cc\u06a9|\u0631\u0627\u06cc\u0627\u0646\u0627\u0645\u0647)\s*[:?]?\s*$", prefix, re.I):
+                add("email", match.group(0), "email", evidence_type)
+
+    for anchor in soup.select('a[href^="tel:"]'):
+        href = anchor.get("href", "")[4:].strip()
+        label = anchor.get_text(" ", strip=True) or anchor.parent.get_text(" ", strip=True)
+        add("phone", href, label, "tel_link")
+    for anchor in soup.select('a[href^="mailto:"]'):
+        href = anchor.get("href", "")[7:].split("?", 1)[0].strip()
+        label = anchor.get_text(" ", strip=True) or anchor.parent.get_text(" ", strip=True)
+        add("email", href, label, "mailto_link")
+    scan_labeled(soup.get_text(" ", strip=True))
+    for row in soup.select("tr"):
+        cells = [normalize(cell.get_text(" ", strip=True)) for cell in row.find_all(["th", "td"], recursive=False)]
+        for index, label in enumerate(cells[:-1]):
+            if label_pattern.search(label): scan_labeled(f"{label}: {cells[index+1]}", "table_header_value")
+    return rows
+
+def safe_link(base_url: str, href: str | None, domains: set[str] | frozenset[str]) -> str | None:
+    if not href: return None
+    parsed=urlsplit(urljoin(base_url, href))
+    if parsed.scheme != "https" or parsed.hostname not in domains or parsed.username or parsed.password or parsed.port not in (None,443) or parsed.fragment:
+        return None
+    return parsed.geturl()
+
+def parse_structured_json(raw: bytes, *, max_bytes: int=4_000_000, max_nodes: int=2000) -> Any:
+    if len(raw)>max_bytes: raise ValueError("structured_data_too_large")
+    parsed=json.loads(raw.decode("utf-8-sig"))
+    count=[0]
+    def clean(value,depth=0):
+        count[0]+=1
+        if count[0]>max_nodes or depth>24: return "[truncated]"
+        if isinstance(value,dict):
+            return {str(k)[:200]:clean(v,depth+1) for k,v in list(value.items())[:500] if str(k).casefold() not in {"password","token","authorization","cookie","secret","access_token","refresh_token"}}
+        if isinstance(value,list): return [clean(v,depth+1) for v in value[:500]]
+        if isinstance(value,str): return value[:8000]
+        if value is None or isinstance(value,(bool,int,float)): return value
+        return str(value)[:8000]
+    return clean(parsed)
+
+def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
+               content_root_selector: str | None = None,
+               remove_selectors: tuple[str, ...] = ("script", "style", "noscript", "template"),
+               extraction_rule_id: str | None = None) -> dict:
+    """Extract common visible HTML text, lists, tables, links and contact data.
+
+    Bank adapters may select an observed content root and add controls to remove;
+    selectors remain adapter configuration and no links are fetched here.
+    """
+    soup=BeautifulSoup(raw,"html.parser")
+    structured=[]
+    for script in soup.select('script[type="application/ld+json"]')[:50]:
+        try: structured.append(parse_structured_json(script.string.encode('utf-8') if script.string else script.get_text().encode('utf-8'),max_bytes=250_000,max_nodes=2000))
+        except (ValueError,UnicodeError): continue
+    title=normalize(soup.title.get_text(" ",strip=True)) if soup.title else ""
+    warnings=[]
+    if content_root_selector:
+        try: root=soup.select_one(content_root_selector)
+        except soupsieve.SelectorSyntaxError:
+            root=None; warnings.append("content_root_selector_invalid")
+        if root is None:
+            return {"title":title or None,"text":"","headings":[],"heading_rows":[],"links":[],
+                "external_references":[],"tables":[],"lists":[],"key_values":[],
+                "structured_data":structured,"contact_channels":[],"truncated":False,
+                "extraction_status":"partial","extraction_warnings":warnings or ["content_root_selector_not_matched"],
+                "extraction_rule_id":extraction_rule_id,"content_root_selector":content_root_selector,
+                "remove_selectors":list(remove_selectors)}
+    else:
+        root=soup.find("main") or soup.find(id="main") or soup.find("article") or soup.body or soup
+    selected_removals=[];invalid_removal=False
+    for selector in remove_selectors:
+        try:
+            soupsieve.compile(selector)
+            selected_removals.append((selector,root.select(selector)))
+        except (soupsieve.SelectorSyntaxError,TypeError):
+            invalid_removal=True
+    if invalid_removal:
+        warnings.append("content_removal_selector_invalid; removals_skipped")
+    else:
+        for _,nodes in selected_removals:
+            for node in nodes: node.decompose()
+    text=normalize(root.get_text(" ",strip=True))[:max_text]
+    heading_nodes=[x for x in root.select("h1,h2,h3,h4") if normalize(x.get_text(" ",strip=True))]
+    headings=[normalize(x.get_text(" ",strip=True)) for x in heading_nodes]
+    heading_rows=[{"level":int(x.name[1]),"text":normalize(x.get_text(" ",strip=True))} for x in heading_nodes]
+    links=[]; external=[]
+    for a in root.select("a[href]"):
+        label=normalize(a.get_text(" ",strip=True))[:300]
+        resolved=urljoin(url,a.get("href","")); parsed=urlsplit(resolved)
+        if parsed.scheme not in {"http","https"} or not parsed.hostname or parsed.username or parsed.password: continue
+        resolved=parsed._replace(fragment="").geturl(); parsed=urlsplit(resolved)
+        row={"text":label or None,"url":resolved}
+        if parsed.scheme=="https" and parsed.hostname in allowed_domains and not parsed.username and not parsed.password and parsed.port in (None,443) and not parsed.fragment: links.append(row)
+        else: external.append({**row,"destination_fetched":False,"identity_status":"unverified_external_reference"})
+    tables=[];key_values=[];lists=[]
+    for table in root.select("table"):
+        rows=[]
+        for tr in table.select("tr"):
+            cells=[normalize(c.get_text(" ",strip=True)) for c in tr.find_all(["th","td"],recursive=False)]
+            if any(cells):
+                header=bool(tr.find("th",recursive=False));rows.append({"header":header,"cells":cells})
+                header_cells=tr.find_all("th",recursive=False);data_cells=tr.find_all("td",recursive=False)
+                if len(header_cells)==1 and data_cells and tr.find(["th","td"],recursive=False) is header_cells[0] and cells[0] and any(cells[1:]):
+                    key_values.append({"label":cells[0],"value":" ".join(x for x in cells[1:] if x),"evidence_type":"table_header_value"})
+        if rows: tables.append({"rows":rows})
+    for node in root.select("dl"):
+        terms=node.find_all("dt",recursive=False);values=node.find_all("dd",recursive=False)
+        for term,value in zip(terms,values):
+            label=normalize(term.get_text(" ",strip=True));item=normalize(value.get_text(" ",strip=True))
+            if label and item:key_values.append({"label":label,"value":item,"evidence_type":"definition_list"})
+    for node in root.select("ul,ol"):
+        if node.find_parent(["ul","ol"]) is not None:continue
+        items=[normalize(li.get_text(" ",strip=True)) for li in node.find_all("li",recursive=False)]
+        items=[item for item in items if item]
+        if items:lists.append({"ordered":node.name=="ol","items":items})
+    contact_html=str(root).encode("utf-8") if content_root_selector or remove_selectors != ("script", "style", "noscript", "template") else raw
+    return {"title":title or None,"text":text,"headings":headings,"heading_rows":heading_rows,
+            "links":links,"external_references":external,"tables":tables,"lists":lists,
+            "key_values":key_values,"structured_data":structured,"contact_channels":parse_contact_channels(contact_html),
+            "truncated":len(normalize(root.get_text(" ",strip=True)))>max_text,
+            "extraction_status":"partial" if warnings else "complete","extraction_warnings":warnings,
+            "extraction_rule_id":extraction_rule_id,"content_root_selector":content_root_selector,
+            "remove_selectors":list(remove_selectors)}
+
+def _persian_month_names():
+    words=("0641 0631 0648 0631 062f 06cc 0646","0627 0631 062f 06cc 0628 0647 0634 062a",
+           "062e 0631 062f 0627 062f","062a 06cc 0631","0645 0631 062f 0627 062f",
+           "0634 0647 0631 06cc 0648 0631","0645 0647 0631","0622 0628 0627 0646",
+           "0622 0630 0631","062f 06cc","0628 0647 0645 0646","0627 0633 0641 0646 062f")
+    return {"".join(chr(int(part,16)) for part in word.split()):index
+            for index,word in enumerate(words,start=1)}
+
+
+_PERSIAN_MONTHS=_persian_month_names()
+_ENGLISH_MONTHS={name.casefold():index for index,name in enumerate(
+    ("January","February","March","April","May","June","July","August","September","October","November","December"),start=1)}
+
+
+def _jalali_to_gregorian(year: int, month: int, day: int):
+    from datetime import date
+    if not 1<=month<=12 or not 1<=day<=(31 if month<=6 else 30 if month<=11 else 30):
+        return None
+    leap=year%33 in {1,5,9,13,17,22,26,30}
+    if month==12 and day==30 and not leap:return None
+    jy=year+1595
+    days=-355668+365*jy+(jy//33)*8+((jy%33+3)//4)+day
+    days+=(month-1)*31 if month<7 else (month-7)*30+186
+    gy=400*(days//146097);days%=146097
+    if days>36524:
+        gy+=100*((days-1)//36524);days=(days-1)%36524
+        if days>=365:days+=1
+    gy+=4*(days//1461);days%=1461
+    if days>365:
+        gy+=(days-1)//365;days=(days-1)%365
+    gd=days+1
+    leap_greg=(gy%4==0 and (gy%100!=0 or gy%400==0))
+    month_days=[0,31,29 if leap_greg else 28,31,30,31,30,31,31,30,31,30,31]
+    gm=1
+    while gm<=12 and gd>month_days[gm]:
+        gd-=month_days[gm];gm+=1
+    try:return date(gy,gm,gd)
+    except ValueError:return None
+
+
+def parse_public_date(value: str | None):
+    """Parse Gregorian, numeric Jalali, or Persian/English month-name dates."""
+    from datetime import date
+    if not value:return None
+    text=normalize(value).casefold()
+    match=re.search(r"(?<!\d)(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?!\d)",text)
+    if match:
+        year,month,day=map(int,match.groups())
+        return _jalali_to_gregorian(year,month,day) if 1300<=year<1600 else _valid_gregorian(year,month,day)
+    match=re.search(r"(?<!\d)(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?!\d)",text)
+    if match:
+        day,month,year=map(int,match.groups())
+        return _jalali_to_gregorian(year,month,day) if 1300<=year<1600 else _valid_gregorian(year,month,day)
+    match=re.search(r"(?<!\d)(\d{1,2})\s+([\w]+)\s+(\d{4})(?!\d)",text,re.UNICODE)
+    if match:
+        day,word,year=int(match.group(1)),match.group(2),int(match.group(3))
+        month=_PERSIAN_MONTHS.get(word)
+        if month:return _jalali_to_gregorian(year,month,day)
+        month=_ENGLISH_MONTHS.get(word)
+        if month:return _valid_gregorian(year,month,day)
+    match=re.search(r"(?<!\d)(\d{4})\s+([\w]+)\s+(\d{1,2})(?!\d)",text,re.UNICODE)
+    if match:
+        year,word,day=int(match.group(1)),match.group(2),int(match.group(3))
+        month=_PERSIAN_MONTHS.get(word)
+        if month:return _jalali_to_gregorian(year,month,day)
+        month=_ENGLISH_MONTHS.get(word)
+        if month:return _valid_gregorian(year,month,day)
+    return None
+
+
+def _valid_gregorian(year: int, month: int, day: int):
+    from datetime import date
+    try:return date(year,month,day)
+    except ValueError:return None
+
+
+def sort_public_news(items: list[dict]) -> list[dict]:
+    """Return public news cards newest first using their verified ISO date."""
+    return sorted(items, key=lambda item: item.get("published_date") or "", reverse=True)
+
+
+def parse_public_news(raw: bytes, *, url: str, profile, source_sha256: str,
+                      observed_at: str, limit: int=500) -> list[dict]:
+    """Extract only article/card structures with title, official link, and optional observed date."""
+    soup=BeautifulSoup(raw,"html.parser")
+    item_selector=profile.selectors.get("news_item")
+    title_selector=profile.selectors.get("news_title")
+    date_selector=profile.selectors.get("news_date")
+    summary_selector=profile.selectors.get("news_summary")
+    news_path_prefix=profile.selectors.get("news_path_prefix")
+    if item_selector:
+        try:nodes=soup.select(item_selector)
+        except Exception as exc:raise ValueError("invalid_news_item_selector") from exc
+    else:nodes=soup.select("article,[itemtype*=NewsArticle],[data-news-item]")
+    output=[];seen=set()
+    for node in nodes[:max(1,min(limit,1000))]:
+        title_node=node.select_one(title_selector) if title_selector else None
+        if title_node is None:title_node=node.select_one("h1,h2,h3,h4,[itemprop=headline]")
+        if title_node is None:title_node=node.select_one("a[href]")
+        anchor=title_node if title_node and title_node.name=="a" else (title_node.find("a",href=True) if title_node else None)
+        if anchor is None:anchor=node.find("a",href=True)
+        if anchor is None:continue
+        target=safe_link(url,anchor.get("href"),profile.official_domains)
+        title=normalize((title_node or anchor).get_text(" ",strip=True))
+        if not target or not title:continue
+        if news_path_prefix and not urlsplit(target).path.startswith(news_path_prefix):continue
+        date_node=node.select_one(date_selector) if date_selector else None
+        if date_node is None:date_node=node.select_one("time[datetime],time,[itemprop=datePublished],[itemprop=dateModified]")
+        date_text=(date_node.get("datetime") or date_node.get("content") or date_node.get_text(" ",strip=True)) if date_node else ""
+        published=parse_public_date(date_text)
+        if published is None and not date_selector:
+            text=normalize(node.get_text(" ",strip=True))
+            for candidate in re.finditer(r"(?<!\d)(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4}|\d{1,2}\s+[\w]+\s+\d{4})(?!\d)",text,re.UNICODE):
+                published=parse_public_date(candidate.group(0))
+                if published:
+                    date_text=candidate.group(0);break
+        summary_node=node.select_one(summary_selector) if summary_selector else node.select_one("[itemprop=description],p")
+        summary=normalize(summary_node.get_text(" ",strip=True)) if summary_node else ""
+        if not summary:
+            summary=normalize(node.get_text(" ",strip=True))
+        key=target
+        if key in seen:continue
+        seen.add(key)
+        output.append({"title":title,"url":target,"summary":summary[:1000] or None,
+                       "published_date":published.isoformat() if published else None,
+                       "date_source_text":date_text or None,"source_url":url,
+                       "source_sha256":source_sha256,"observed_at":observed_at,
+                       "date_verified":published is not None})
+    return output
+
+
+def parse_sitemap_xml(raw: bytes, *, base_url: str, allowed_domains, limit: int=1000) -> list[str]:
+    if len(raw)>10_000_000: raise ValueError("sitemap_too_large")
+    root=ElementTree.fromstring(raw); urls=[]
+    for element in root.iter():
+        if element.tag.rsplit("}",1)[-1].lower()=="loc" and element.text:
+            value=element.text.strip()
+            if safe_link(base_url,value,allowed_domains): urls.append(value)
+            if len(urls)>=limit: break
+    return list(dict.fromkeys(urls))
+
+def parse_service_cards(raw: bytes, *, url: str, profile: BankProfile, source_sha256: str, observed_at: str) -> list[dict]:
+    selector=profile.selectors.get("service_card")
+    if not selector: return []
+    soup=BeautifulSoup(raw,"html.parser"); out=[]
+    try: cards=soup.select(selector)
+    except Exception as exc: raise ValueError("invalid_service_card_selector") from exc
+    title_selector=profile.selectors.get("service_title")
+    link_selector=profile.selectors.get("service_link")
+    for card in cards:
+        try:
+            title_node=card.select_one(title_selector) if title_selector else card
+            link_node=card.select_one(link_selector) if link_selector else (card if card.name=="a" else card.select_one("a[href]"))
+        except Exception as exc: raise ValueError("invalid_service_item_selector") from exc
+        title=normalize(title_node.get_text(" ",strip=True)) if title_node else ""
+        item_url=safe_link(url,link_node.get("href") if link_node else None,set(profile.official_domains))
+        if not title or not item_url: continue
+        sid=entity_id(profile.bank_id,"service",item_url)
+        out.append({"service_id":sid,"title":title,"service_type":"unclassified","classification_status":"unclassified",
+                    "category_id":None,"category_ids":[],"source_url":url,
+                    "source_sha256":source_sha256,"observed_at":observed_at,"url":item_url})
+    # Keep repeated cards for the same service: each card can carry distinct
+    # source evidence or category context. The registry/adapter deduplicates the
+    # service entity while preserving all evidenced relations.
+    return out
+
+def parse_public_sections(raw: bytes, *, url: str, profile: BankProfile, source_sha256: str, observed_at: str) -> dict:
+    parsed=parse_html(raw,url=url,allowed_domains=profile.official_domains)
+    soup=BeautifulSoup(raw,"html.parser"); sections=[]
+    for node in soup.select("main section, main article, #main section, #main article"):
+        heading=node.find(["h1","h2","h3","h4"])
+        body=parse_html(str(node).encode("utf-8"),url=url,allowed_domains=profile.official_domains)
+        if heading or body["text"]:
+            sections.append({"heading":normalize(heading.get_text(" ",strip=True)) if heading else None,"text":body["text"],
+                             "headings":body["headings"],"tables":body["tables"],"links":body["links"],
+                             "evidence":{"source_url":url,"source_sha256":source_sha256,"observed_at":observed_at}})
+    if not sections and parsed["text"]:
+        sections=[{"heading":None,"text":parsed["text"],"headings":parsed["headings"],"tables":parsed["tables"],"links":parsed["links"],
+                   "evidence":{"source_url":url,"source_sha256":source_sha256,"observed_at":observed_at}}]
+    return {"title":parsed["title"],"sections":sections,"source_url":url,"source_sha256":source_sha256,
+            "observed_at":observed_at,"completeness":"observed_structure_only"}
+
+def parse_faq(raw: bytes, *, url: str, profile: BankProfile, source_sha256: str, observed_at: str) -> list[dict]:
+    soup=BeautifulSoup(raw,"html.parser"); item_sel=profile.selectors.get("faq_item"); q_sel=profile.selectors.get("faq_question"); a_sel=profile.selectors.get("faq_answer")
+    if item_sel:
+        try: items=soup.select(item_sel)
+        except Exception as exc: raise ValueError("invalid_faq_selector") from exc
+    else: items=[]
+    pairs=[]
+    for item in items:
+        q=item.select_one(q_sel) if q_sel else item.find(["h2","h3","h4","dt"])
+        a=item.select_one(a_sel) if a_sel else item.find(["p","dd"])
+        question=normalize(q.get_text(" ",strip=True)) if q else ""
+        answer=normalize(a.get_text(" ",strip=True)) if a else ""
+        if question and answer: pairs.append((question,answer))
+    if not pairs:
+        for dt in soup.select("dt"):
+            dd=dt.find_next_sibling("dd")
+            if dd:
+                q=normalize(dt.get_text(" ",strip=True)); a=normalize(dd.get_text(" ",strip=True))
+                if q and a:pairs.append((q,a))
+    return [{"faq_id":entity_id(profile.bank_id,"faq",url+"#"+str(i)),"question":q,"answer":a,
+             "source_url":url,"source_sha256":source_sha256,"observed_at":observed_at} for i,(q,a) in enumerate(pairs)]
+
+def parse_rss(raw: bytes, *, feed_url: str, profile: BankProfile, source_sha256: str, observed_at: str, limit: int) -> list[dict]:
+    if len(raw)>profile.runtime.max_response_bytes: raise ValueError("feed_too_large")
+    root=ElementTree.fromstring(raw); items=[]
+    def child_text(node, names):
+        for child in node:
+            if child.tag.rsplit("}",1)[-1].lower() in names:
+                if child.tag.rsplit("}",1)[-1].lower()=="link" and child.get("href"):return child.get("href")
+                return normalize("".join(child.itertext()))
+        return None
+    for node in root.iter():
+        if node.tag.rsplit("}",1)[-1].lower() not in {"item","entry"}:continue
+        title=child_text(node,{"title"}); link=child_text(node,{"link"}); summary=child_text(node,{"description","summary","content"}); date=child_text(node,{"pubdate","published","updated","date"})
+        if title or link:
+            items.append({"title":title,"url":safe_link(feed_url,link,set(profile.official_domains)) if link else None,
+                          "summary":summary,"published_at":date,"source_url":feed_url,"source_sha256":source_sha256,"observed_at":observed_at})
+        if len(items)>=max(1,min(limit,100)):break
+    return items
+
+def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str | None=None, sheet: str | None=None,
+                  max_rows: int=100, max_chars: int=12000, claimed_type: str | None=None) -> dict:
+    mime=content_type.split(";",1)[0].strip().lower(); low=url.lower()
+    if len(raw)>20_000_000: raise ValueError("document_too_large")
+    extension=low.rsplit(".",1)[-1].split("?",1)[0] if "." in low.rsplit("/",1)[-1] else None
+    url_claim=extension if extension in {"pdf","xlsx","csv","txt"} else None
+    mime_claim={"application/pdf":"pdf","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":"xlsx","text/csv":"csv","text/plain":"txt"}.get(mime)
+    effective_claim=claimed_type or url_claim
+    if claimed_type and url_claim and claimed_type!=url_claim: raise ValueError("document_claim_mismatch")
+    if mime_claim and effective_claim and mime_claim!=effective_claim: raise ValueError("document_type_mismatch")
+    pdf_magic=raw.startswith(b"%PDF-")
+    xlsx_mime=mime=="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    xlsx_claim=xlsx_mime or low.endswith(".xlsx") or claimed_type=="xlsx"
+    if pdf_magic or mime=="application/pdf" or low.endswith(".pdf") or claimed_type=="pdf":
+        if not pdf_magic or (mime not in {"application/pdf","application/octet-stream",""}):
+            raise ValueError("document_type_mismatch")
+        from pypdf import PdfReader
+        try: reader=PdfReader(BytesIO(raw),strict=False)
+        except Exception as exc: raise ValueError("invalid_pdf") from exc
+        total=len(reader.pages); start,end=0,total
+        if page_range:
+            match=re.fullmatch(r"(\d+)(?:-(\d+))?",page_range.strip())
+            if not match:raise ValueError("invalid_page_range")
+            start=int(match.group(1))-1;end=int(match.group(2) or match.group(1))
+            if start<0 or end<start or end>total:raise ValueError("page_range_out_of_bounds")
+        text="\n".join(reader.pages[i].extract_text() or "" for i in range(start,end))
+        return {"document_type":"pdf","pages_total":total,"page_range":{"start":start+1,"end":end},"text":text[:max_chars],"ocr_performed":False,"ocr_available":False}
+    if xlsx_claim:
+        if mime not in {"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","application/octet-stream",""}:
+            raise ValueError("document_type_mismatch")
+        import zipfile
+        try:
+            with zipfile.ZipFile(BytesIO(raw)) as archive:
+                names=archive.namelist()
+                info=archive.infolist()
+                if len(info)>2000 or sum(x.file_size for x in info)>40_000_000 or any(x.file_size>10_000_000 for x in info):
+                    raise ValueError("xlsx_archive_limits_exceeded")
+                if any(x.flag_bits & 1 for x in info) or any(x.filename.startswith(("/","\\")) or ".." in x.filename.split("/") for x in info):
+                    raise ValueError("xlsx_archive_unsafe")
+                if not {"[Content_Types].xml","xl/workbook.xml"}.issubset(names):
+                    raise ValueError("invalid_xlsx")
+        except zipfile.BadZipFile as exc: raise ValueError("invalid_xlsx") from exc
+        from openpyxl import load_workbook
+        try: book=load_workbook(BytesIO(raw),read_only=True,data_only=True)
+        except Exception as exc: raise ValueError("invalid_xlsx") from exc
+        ws=book[sheet] if sheet and sheet in book.sheetnames else book.active
+        if sheet and sheet not in book.sheetnames:raise ValueError("sheet_not_found")
+        rows=[]
+        for row in ws.iter_rows(values_only=True):
+            rows.append([str(v) if v is not None else None for v in row])
+            if len(rows)>=max(1,min(max_rows,1000)):break
+        book.close()
+        return {"document_type":"xlsx","sheet":ws.title,"rows":rows,"max_rows":max_rows,"truncated":ws.max_row>len(rows)}
+    if mime.startswith("text/") or low.endswith((".txt",".csv")) or claimed_type in {"txt","csv"}:
+        declared_text_type=claimed_type or ("csv" if low.endswith(".csv") else "txt" if low.endswith(".txt") else None)
+        allowed_mimes={"application/octet-stream",""}
+        if declared_text_type=="csv":allowed_mimes.add("text/csv")
+        elif declared_text_type=="txt":allowed_mimes.add("text/plain")
+        else:allowed_mimes.update({"text/plain","text/csv"})
+        if mime not in allowed_mimes:
+            raise ValueError("document_type_mismatch")
+        try: text=raw.decode("utf-8-sig",errors="strict")
+        except UnicodeDecodeError as exc: raise ValueError("text_encoding_invalid") from exc
+        if "\x00" in text: raise ValueError("text_content_not_readable")
+        if low.endswith(".csv") or mime=="text/csv" or claimed_type=="csv":
+            rows=list(csv.reader(text.splitlines()))[:max(1,min(max_rows,1000))]
+            return {"document_type":"csv","rows":rows,"truncated":len(text.splitlines())>len(rows)}
+        return {"document_type":"text","text":text[:max_chars],"truncated":len(text)>max_chars}
+    return {"document_type":"unsupported","text":None,"warning":"document_type_not_supported_no_ocr"}
+
+def stable_digest_id(material: str, length: int=24) -> str:
+    """Hash caller-normalized identity material without inventing domain semantics."""
+    import hashlib
+    if not isinstance(material,str) or not material: raise ValueError("identity_material_required")
+    if not 8<=length<=64: raise ValueError("identity_length_out_of_range")
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()[:length]
+
+
+def stable_url_id(url: str, *, site_id: str | None=None, scheme: str="bank_scoped_v1", length: int=20) -> str:
+    """Stable URL identity; supports legacy unscoped IDs and bank-scoped IDs."""
+    if scheme not in {"legacy_url_v1","bank_scoped_v1"}: raise ValueError("identity_scheme_invalid")
+    if scheme=="bank_scoped_v1" and not site_id: raise ValueError("site_id_required_for_scoped_identity")
+    material=url if scheme=="legacy_url_v1" else f"{site_id}\0{url}"
+    return stable_digest_id(material,length)
+
+
+def entity_id(bank_id: str, kind: str, value: str, length: int=24) -> str:
+    import hashlib
+    return hashlib.sha256(f"{bank_id}\0{kind}\0{value}".encode("utf-8")).hexdigest()[:length]

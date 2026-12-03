@@ -1,0 +1,85 @@
+from __future__ import annotations
+import json, subprocess, sys, tempfile, unittest, hashlib
+from importlib.metadata import version as installed_version
+from pathlib import Path
+from datetime import date
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+from run_20q_acceptance import validate_plan, validate_scores, resolve, reference_core_wheel, TOOLS, DIMS
+from lookup_knowledge import lookup, DOCS, GRAPHS, MANIFEST, sha
+
+def plan():
+ return {'status':'APPROVED','approval_ref':'synthetic_test_only','questions':[{'id':i,'text':f'سؤال آزمایشی {i}'} for i in range(1,21)],'calls':[{'key':t,'tool':t,'questions':[i+1] if i<14 else list(range(15,21)),'arguments':{}} for i,t in enumerate(sorted(TOOLS))],'mode':'offline','deadline_seconds':60}
+
+class WorkflowTests(unittest.TestCase):
+ def test_lookup_valid_stale_and_missing(self):
+  with tempfile.TemporaryDirectory() as td:
+   d=Path(td);self.assertEqual(lookup(d,'RSS')['status'],'FALLBACK_TO_TEXT')
+   for name in DOCS:(d/name).write_text('Synthetic test document')
+   (d/GRAPHS[0]).write_text(json.dumps({'nodes':[{'id':'a','label':'RSS','source_file':DOCS[0],'source_location':'L1'},{'id':'b','label':'XML','source_file':DOCS[1],'source_location':'L1'}],'links':[{'source':'a','target':'b','relation':'references','confidence':'EXTRACTED'}]}));(d/GRAPHS[1]).write_text('Synthetic fixture only; not a Graphify output')
+   (d/MANIFEST).write_text(json.dumps({'graphify_version':'synthetic_test_only','graphify_command':'synthetic_test_only','inputs':{n:sha(d/n) for n in DOCS},'outputs':{n:sha(d/n) for n in GRAPHS}}))
+   result=lookup(d,'RSS');self.assertEqual(result['status'],'VERIFIED_FILES_LOOKUP');self.assertEqual(result['matches'][0]['related'][0]['label'],'XML')
+   (d/DOCS[0]).write_text('changed');self.assertEqual(lookup(d,'RSS')['status'],'FALLBACK_TO_TEXT')
+ def test_real_stdio_capture_with_persian_replay(self):
+  from new_bank import generate
+  from verify_generated_project import capture_fixture
+  with tempfile.TemporaryDirectory() as td:
+   bank=Path(td)/'bank';generate('بانک نمونه','synthetic_bank','bank.example.test',bank)
+   cfg=bank/'config'/'bank_profile.json';p=json.loads(cfg.read_text(encoding='utf-8'));p['source_routes']={'services':['https://bank.example.test/services']};p['selectors']={'service_card':'.card','service_title':'h2','service_link':'a'};p['runtime']['replay_directory']='replay';cfg.write_text(json.dumps(p,ensure_ascii=False),encoding='utf-8')
+   capture_fixture(bank,'services','https://bank.example.test/services','<main><div class="card"><h2>تسهیلات نمونه</h2><a href="https://bank.example.test/loan">جزئیات</a></div></main>'.encode())
+   capture_fixture(bank,'loan','https://bank.example.test/loan','<main><h1>تسهیلات نمونه</h1><p>مدارک هویتی الزامی است.</p></main>'.encode())
+   specs=[('services',{}),('service_details',{'service_id':{'$ref':'services.data.services[0].service_id'}}),('search',{'query':'مدارک هویتی'}),('sitemap',{}),('categories',{}),('list_pages',{'category_id':'synthetic_missing'}),('read_page',{'page_id':'synthetic_missing'}),('documents',{}),('read_document',{'document_id':'synthetic_missing'}),('digital_systems',{}),('contact',{}),('branches',{}),('news',{}),('rss',{}),('faq',{'query':'فعال سازی'})]
+   core_version=installed_version('shahab-mcp-core')
+   wheel_candidates=list((ROOT/'dist').glob(f'shahab_mcp_core-{core_version}-py3-none-any.whl'))
+   wheel_candidates+=list((ROOT/'reports'/'core-upgrade'/'step-01'/'artifacts').glob(f'shahab_mcp_core-{core_version}-py3-none-any.whl'))
+   wheel_candidates+=list((ROOT/'reports'/'core-upgrade'/'step-02'/'artifacts').glob(f'shahab_mcp_core-{core_version}-py3-none-any.whl'))
+   self.assertEqual(len(wheel_candidates),1,'one wheel matching the installed Core version is required')
+   wheel=wheel_candidates[0]
+   q=plan();q.update(core_version=core_version,python=sys.executable,module='shahab_mcp_core',project_root=str(bank),profile_path=str(cfg),tool_prefix=p['tool_prefix'],calls=[{'key':t,'tool':t,'questions':[j+1] if j<14 else list(range(15,21)),'arguments':a} for j,(t,a) in enumerate(specs)],core_wheel={'path':str(wheel.resolve()),'sha256':hashlib.sha256(wheel.read_bytes()).hexdigest()})
+   pp=bank/'plan.json';pp.write_text(json.dumps(q,ensure_ascii=False),encoding='utf-8');out=bank/'raw.json'
+   proc=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/run_20q_acceptance.py'),'--plan',str(pp),'--output',str(out)],capture_output=True,text=True,timeout=80)
+   self.assertEqual(proc.returncode,0,proc.stderr+proc.stdout);r=json.loads(out.read_text(encoding='utf-8'));self.assertEqual(r['mode'],'offline');self.assertEqual(len(r['called_tools']),15);self.assertEqual(r['calls'][1]['result']['status'],'ok');self.assertIn('مدارک هویتی',r['calls'][1]['result']['data']['text']);self.assertEqual(r['calls'][1]['result']['freshness'],'offline');self.assertEqual(r['calls'][2]['result']['status'],'ok')
+   self.assertEqual(r['installed']['core_wheel_source'],'plan_pinned')
+ def test_reference_core_wheel_is_explicitly_hash_pinned(self):
+  wheel=ROOT/'reports'/'core-upgrade'/'step-01'/'artifacts'/'shahab_mcp_core-0.2.4.dev0+c01c03.7a0cefb-py3-none-any.whl'
+  p={'core_version':'0.2.4.dev0+c01c03.7a0cefb','core_wheel':{'path':str(wheel.resolve()),'sha256':hashlib.sha256(wheel.read_bytes()).hexdigest()}}
+  self.assertEqual(reference_core_wheel(p),(wheel.resolve(),'plan_pinned'))
+  p['core_wheel']['sha256']='0'*64
+  with self.assertRaisesRegex(ValueError,'core_wheel_sha256_mismatch'):reference_core_wheel(p)
+ def test_reference_core_wheel_defaults_to_immutable_stable_wheel(self):
+  wheel=ROOT/'dist'/'shahab_mcp_core-0.2.4-py3-none-any.whl'
+  self.assertEqual(reference_core_wheel({'core_version':'0.2.4'}),(wheel,'repository_reference'))
+ def test_valid_plan_and_draft_rejected(self):
+  p=plan();self.assertEqual(validate_plan(p),p)
+  p['status']='DRAFT'
+  with self.assertRaises(ValueError):validate_plan(p)
+ def test_missing_tool_and_bad_question_rejected(self):
+  p=plan();p['calls'].pop()
+  with self.assertRaises(ValueError):validate_plan(p)
+  p=plan();p['questions'][0]['text']='?????'
+  with self.assertRaises(ValueError):validate_plan(p)
+ def test_dynamic_reference_and_date(self):
+  x={'id':{'$ref':'a.data.items[0].id'},'from':{'$date_offset':-29}}
+  self.assertEqual(resolve(x,{'a':{'data':{'items':[{'id':'abc'}]}}},date(2026,12,1)),{'id':'abc','from':'2026-11-02'})
+ def test_timer_resume_and_no_core_write(self):
+  with tempfile.TemporaryDirectory() as td:
+   store=Path(td)/'timer.json';base=[sys.executable,str(ROOT/'scripts/development_timer.py'),'--store',str(store)]
+   def run(*a):return subprocess.run(base+list(a),capture_output=True,text=True)
+   start=run('start','m1','--category','wall');self.assertEqual(start.returncode,0,start.stderr);token=json.loads(start.stdout)['token']
+   self.assertNotEqual(run('start','m1','--category','wall').returncode,0)
+   self.assertIn(token,json.loads(run('status').stdout)['running'])
+   self.assertEqual(run('stop',token).returncode,0)
+   self.assertNotEqual(run('start','m1','--category','wall').returncode,0)
+   self.assertNotEqual(subprocess.run([sys.executable,str(ROOT/'scripts/development_timer.py'),'--store',str(ROOT/'never_timer.json'),'status'],capture_output=True).returncode,0)
+   self.assertFalse((ROOT/'never_timer.json').exists())
+ def test_scores_hash_and_loss_reconciliation(self):
+  with tempfile.TemporaryDirectory() as td:
+   path=Path(td)/'raw.json';raw={'mode':'live','run_status':'CAPTURE_COMPLETE','called_tools':list(TOOLS),'calls':[{'key':'x','called':True,'questions':list(range(1,21))}]};path.write_text(json.dumps(raw));scores={'raw_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'total':180,'questions':[{'id':i,'answer':'پاسخ آزمایشی','status':'PARTIAL','evidence_keys':['x'],'dimensions':{d:1 if d=='completeness' else 2 for d in DIMS},'losses':[{'dimension':'completeness','points':1,'cause':'unknown','reason':'داده ناکامل'}]} for i in range(1,21)]}
+   self.assertEqual(validate_scores(scores,path)['total'],180)
+   scores['questions'][0]['losses'][0]['cause']='source_limitation'
+   with self.assertRaises(ValueError):validate_scores(scores,path)
+   scores['questions'][0]['losses'][0]['cause']='unknown';scores['total']=181
+   with self.assertRaises(ValueError):validate_scores(scores,path)
+   scores['total']=180;raw['mode']='offline';path.write_text(json.dumps(raw));scores['raw_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
+   with self.assertRaises(ValueError):validate_scores(scores,path)
+if __name__=='__main__':unittest.main()
