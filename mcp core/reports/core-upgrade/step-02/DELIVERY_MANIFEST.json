@@ -9,8 +9,8 @@
     },
     {
       "path": "mcp core/reports/core-upgrade/step-02/ACCEPTANCE_TRACEABILITY_MATRIX.json",
-      "size_bytes": 5293,
-      "sha256": "649e2b4ad263d8d3c72a8cfc306c732c4f4857c1cde9cf8a544d18c6e33fa370"
+      "size_bytes": 5911,
+      "sha256": "6ed712d14ede46fce3586b0cbefd9eb717c3646c91b60559b972b88cc302a992"
     },
     {
       "path": "mcp core/reports/core-upgrade/step-02/COMPATIBILITY_REPORT.md",
@@ -44,18 +44,18 @@
     },
     {
       "path": "mcp core/reports/core-upgrade/step-02/STEP_02_COMPLETION_REPORT.md",
-      "size_bytes": 1937,
-      "sha256": "1304339381e0b9f1df194d1dd6b5c783a8dcc355e38569a87c3bedc31de96a85"
+      "size_bytes": 2196,
+      "sha256": "f68ba7d4c2824c96061ce5315b2a75f7072bf1d5d1da1c97e65d89f8a4edb9c5"
     },
     {
       "path": "mcp core/reports/core-upgrade/step-02/TEST_EXECUTION_REPORT.md",
-      "size_bytes": 1983,
-      "sha256": "2388c6f029f257582fed40a3ad50a0d54b5867bf0e2074297b17276604b4e54c"
+      "size_bytes": 2164,
+      "sha256": "0ed7754eef53c0c05181e938c75429e5143a04509b1d07fe4d414e860fe1f258"
     },
     {
       "path": "mcp core/reports/core-upgrade/step-02/execution_ledger.jsonl",
-      "size_bytes": 1134,
-      "sha256": "41fc21036f1494544858b50cf42e33b13375014ceaf03418033239ea92dc9bac"
+      "size_bytes": 1872,
+      "sha256": "b58f77ee549ed85ffa9d74b0be9173275d608e6934519a00770a5dc5c005afd9"
     },
     {
       "path": "mcp core/src/shahab_mcp_core/adapter_base.py",
@@ -88,14 +88,19 @@
       "sha256": "953f51129c33fcdfab6a1a6fec00280c9c651d840635888bb967c2b1dd89c5a4"
     },
     {
+      "path": "mcp core/tests/test_core.py",
+      "size_bytes": 14501,
+      "sha256": "85e78738086228a622817472031d60ddcbd94d6fc8e9ba8374f6e9e1de6146df"
+    },
+    {
       "path": "mcp core/tests/test_skill_workflow.py",
       "size_bytes": 8703,
       "sha256": "059f9ffb9181d7d0ceee9b00b72b51ebf2c800c8087a242690a5cc0ba3821afa"
     },
     {
       "path": "mcp core/tests/test_step02_content_documents_systems.py",
-      "size_bytes": 16009,
-      "sha256": "213b20647c38c24a720fe26d8032ff60e8855a607d494dd061aa8f9c91654846"
+      "size_bytes": 17916,
+      "sha256": "724790e1fe3f0e76e7bf71df9dd2cb60654651be6cdedaeb0ab99a0c25ead678"
     }
   ]
 }

@@ -73,6 +73,33 @@ class Step02Tests(unittest.TestCase):
    parse_document(traversal.getvalue(),url='https://bank.example.test/a.xlsx',content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
   text=parse_document('راهنما'.encode(),url='https://bank.example.test/guide.txt',content_type='text/plain')
   self.assertEqual(text['document_type'],'text');self.assertEqual(text['text'],'راهنما')
+  from openpyxl import Workbook
+  from pypdf import PdfWriter
+  workbook=Workbook();workbook.active.append(['نام','مقدار']);workbook.active.append(['کارمزد','بدون'])
+  xlsx_io=BytesIO();workbook.save(xlsx_io);xlsx=xlsx_io.getvalue();workbook.close()
+  pdf_writer=PdfWriter();pdf_writer.add_blank_page(width=100,height=100);pdf_io=BytesIO();pdf_writer.write(pdf_io);pdf=pdf_io.getvalue()
+  accepted=(
+   (pdf,'/a.pdf','application/pdf; charset=binary','pdf'),
+   (pdf,'/a.pdf','application/octet-stream','pdf'),
+   (xlsx,'/a.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','xlsx'),
+   (xlsx,'/a.xlsx','application/octet-stream','xlsx'),
+   ('نام,مقدار\nکارمزد,بدون'.encode(),'/a.csv','text/csv; charset=utf-8','csv'),
+   ('نام,مقدار\nکارمزد,بدون'.encode(),'/a.csv','application/octet-stream','csv'),
+   ('راهنما'.encode(),'/a.txt','text/plain; charset=utf-8','text'),
+   ('راهنما'.encode(),'/a.txt','application/octet-stream','text'),
+  )
+  for body,path,mime,kind in accepted:
+   with self.subTest(path=path,mime=mime):self.assertEqual(parse_document(body,url='https://bank.example.test'+path,content_type=mime)['document_type'],kind)
+  rejected=(
+   (pdf,'/a.pdf','text/html'),(pdf,'/a.pdf','application/json'),
+   (xlsx,'/a.xlsx','text/html'),(xlsx,'/a.xlsx','application/pdf'),
+   (b'a,b\n1,2','/a.csv','text/plain'),(b'a,b\n1,2','/a.csv','application/pdf'),
+   (b'guide','/a.txt','text/csv'),(b'guide','/a.txt','application/json'),
+  )
+  for body,path,mime in rejected:
+   with self.subTest(path=path,mime=mime),self.assertRaisesRegex(ValueError,'document_type_mismatch'):
+    parse_document(body,url='https://bank.example.test'+path,content_type=mime)
+  self.assertEqual(parse_document(b'opaque',url='https://bank.example.test/file.bin',content_type='application/octet-stream')['document_type'],'unsupported')
   with self.assertRaisesRegex(ValueError,'invalid_xlsx'):
    parse_document(b'PK\x03\x04broken',url='https://bank.example.test/a.xlsx',content_type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
  def test_extraction_operation_overrides_route_and_unmatched_root_is_partial(self):
