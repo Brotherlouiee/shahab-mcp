@@ -1,0 +1,16 @@
+{
+  "url": "https://www.tourismbank.ir/fa/cdk/func/getFile/file_ctp_id/602/file_id/31/file_field/cnt_file/file/%D9%81%D8%B1%D9%85+%D9%82%D8%B1%D8%A7%D8%B1%D8%AF%D8%A7%D8%AF+%D9%82%D8%B1%D8%B6+%D8%A7%D9%84%D8%AD%D8%B3%D9%86%D9%87.pdf/",
+  "label": "فرم قرارداد قرض الحسنه.pdf",
+  "page_selector": ".sis-view-template2 a[href*=\"/fa/cdk/func/getFile/\"]",
+  "source_page_sha256": "1ae809a8627c9b8d7fb8530438dc78755c26a2bcde1088bf1dd3da0703d9c102",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "content_length": "5898513",
+  "bytes_saved": 5898513,
+  "sha256_saved": "3aa7ac35dad8e59f50d9ccac24e52ee688cc09a474bfa64d9e8fafec0a1d8433",
+  "pdf_magic": true,
+  "pdf_readable": true,
+  "page_count": 4,
+  "text_sample": "www.tourismbank.ir 1 ﻗﺮارداد ﺗﺴﻬﯿﻼت ﻗﺮض اﻟﺤﺴﻨﻪ /uni06CC.f/uni063A.i/uni06440627.f/uni0628.i/ی اuni0627.f/uni0647.i /uni0647.f/uni0645.i/uni0627.f/uni0646.m/uni0634.m/uni062E.m/uni0628.i / وuni0627.f/uni0647.i /uni0644.f/uni0645.m/uni0639.m/uni0644.i/راuni0648.f/uni062A.m/uni0633.i/، دuni0627.f/uni0647.i /uni0647.f/uni0645.i/uni0627.f/uni0646.i /uni064A0646.f/uni064A.i/ و آuni06CC.f/uni0645.i/uni06440627.f/uni0633.i/رای اuni0648.f/uni0634.i /uni0633.f/uni0644.m/uni062C.m/uni0645.i ۱۳۶۲/۶/۸ /بuni0",
+  "capture_limited": null
+}
