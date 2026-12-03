@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "bank_id": "tourism",
+  "bank_name": "بانک گردشگری",
+  "tool_prefix": "tb",
+  "official_domains": [
+    "www.tourismbank.ir"
+  ],
+  "base_url": "https://www.tourismbank.ir/",
+  "source_routes": {
+    "home": [
+      "https://www.tourismbank.ir/"
+    ],
+    "services": [
+      "https://www.tourismbank.ir/fa/sis_static_pages/86180-????-?????-???????-????-???????.html"
+    ],
+    "digital_systems": [
+      "https://www.tourismbank.ir/fa/general_content/45609.html",
+      "https://www.tourismbank.ir/fa/page/50904.html"
+    ],
+    "contact": [
+      "https://www.tourismbank.ir/fa/general_content/45609.html",
+      "https://www.tourismbank.ir/fa/sis_contact_us/45800-a-2-s-2-quot-fa-quot-s-32-quot-????-????.html"
+    ],
+    "documents": [
+      "https://www.tourismbank.ir/fa/general_content/45790-???-??-?????????.html"
+    ],
+    "news": [
+      "https://www.tourismbank.ir/fa/page/50421.html"
+    ],
+    "faq": [
+      "https://www.tourismbank.ir/fa/page/50904-????-???-??????.html"
+    ]
+  },
+  "category_routes": {
+    "loans": [
+      "https://www.tourismbank.ir/fa/sis_static_pages/86180-????-?????-???????-????-???????.html"
+    ],
+    "accounts": [
+      "https://www.tourismbank.ir/fa/sis_static_pages/86180-????-?????-???????-????-???????.html"
+    ],
+    "deposits": [
+      "https://www.tourismbank.ir/fa/sis_static_pages/86180-????-?????-???????-????-???????.html"
+    ]
+  },
+  "selectors": {},
+  "runtime": {
+    "state_dir": "state",
+    "evidence_dir": "evidence",
+    "cache_ttl_seconds": 300,
+    "max_response_bytes": 4000000,
+    "timeout_seconds": 12,
+    "connect_timeout_seconds": 5,
+    "max_redirects": 4
+  }
+}
+
