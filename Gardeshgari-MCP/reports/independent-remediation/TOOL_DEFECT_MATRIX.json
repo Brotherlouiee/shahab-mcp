@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "scope": "Tourism project and shared Core behavior observed at baseline; no live tests in this mission",
+  "tools": [
+    {
+      "tool": "sitemap",
+      "capabilities": "Returns configured/previously registered pages and categories; paginates.",
+      "incomplete": "Does not discover by crawling; Tourism has no sitemap route.",
+      "unimplemented": "Arbitrary site-wide sitemap discovery.",
+      "tourism_configuration": "No sitemap route; shared service catalog only seeds categories.",
+      "security_boundary": "Automatic link traversal disabled.",
+      "test_coverage": "Core test_core/test_adapter_e2e; Tourism offline runner only lists tool, not sitemap source fetch.",
+      "evidence": "mcp core/src/shahab_mcp_core/catalog.py:_sitemap; contracts.py",
+      "correct_layer": "Core behavior plus Profile routes"
+    },
+    {
+      "tool": "categories",
+      "capabilities": "Seeds and filters configured or observed category records.",
+      "incomplete": "Same-URL category keys collide because registry identity uses bank+kind+URL.",
+      "unimplemented": "Semantic category identity independent of source URL.",
+      "tourism_configuration": "loans/accounts/deposits all map to one configured catalog URL.",
+      "security_boundary": "Configured/observed data only; no inferred categories from site traversal.",
+      "test_coverage": "Core restart stability and Core profile tests; Tourism test validates category ID chaining only, not distinct-ID defect.",
+      "evidence": "catalog.py:_categories; registry.py:PublicRegistry.put; config/bank_profile.json",
+      "correct_layer": "Core registry mechanics; category facts in Banking Domain/Bank Profile"
+    },
+    {
+      "tool": "list_pages",
+      "capabilities": "Lists pages already in registry filtered by category/parent.",
+      "incomplete": "Empty registry means no observed pages, not no site pages.",
+      "unimplemented": "Independent page acquisition beyond configured/profile flows.",
+      "tourism_configuration": "No known page ID source unless registered by tool call.",
+      "security_boundary": "No crawl.",
+      "test_coverage": "Core restart/stdio and adapter tests; Tourism dynamically passes category ID.",
+      "evidence": "catalog.py:_list_pages; contracts.py",
+      "correct_layer": "Core"
+    },
+    {
+      "tool": "read_page",
+      "capabilities": "Fetches previously observed page ID; parses HTML or structured JSON; emits source reference.",
+      "incomplete": "Content root/removal selector API in parse_html is not wired through normal Core read path.",
+      "unimplemented": "Bank-specific main-content extraction without observed selector.",
+      "tourism_configuration": "No page-root selector configured.",
+      "security_boundary": "Only registered URL through allowlisted GET.",
+      "test_coverage": "Core adapter/evidence/structured-content tests; Tourism has no live read_page run in this mission.",
+      "evidence": "catalog.py:_read_page; parsers.py:parse_html; source.py:SourceClient",
+      "correct_layer": "Core parser mechanics; Profile/Adapter selector"
+    },
+    {
+      "tool": "services",
+      "capabilities": "Fetches explicitly configured service-index GET pages and parses links matching configured service_card selector; registers dynamic service IDs.",
+      "incomplete": "Generic fixed/default service category/type values; classification rules not pluggable/evidence-rich.",
+      "unimplemented": "Shared evidence-based classifier and relation/filter engine.",
+      "tourism_configuration": "Uses service_card selector; category routes all share the same URL.",
+      "security_boundary": "No link traversal beyond matched cards.",
+      "test_coverage": "Core selector fixture; Core adapter discovery/details tests; no current live Tourism call.",
+      "evidence": "catalog.py:_services; parsers.py:parse_service_cards; config/bank_profile.json",
+      "correct_layer": "Banking Domain classification API; Profile/Adapter rules"
+    },
+    {
+      "tool": "service_details",
+      "capabilities": "Fetches registered service by observed service_id and extracts bounded content, tables/lists/key-values/links.",
+      "incomplete": "Requires a prior services observation; completeness is labeled observed_structure_only.",
+      "unimplemented": "Tourism-specific parser/classification, deferred to evidence.",
+      "tourism_configuration": "Uses service catalog link selector, no adapter override.",
+      "security_boundary": "Only registered service URL, allowlisted GET.",
+      "test_coverage": "Core discovery/details/evidence test; Tourism offline run checks invalid ID yields not_found.",
+      "evidence": "catalog.py:_service_details; parsers.py:parse_html",
+      "correct_layer": "Core generic; bank-specific parsing in Adapter"
+    },
+    {
+      "tool": "search",
+      "capabilities": "Substring search over registered pages/services/documents and previously read content with scope/snippet.",
+      "incomplete": "No token ranking, relation traversal or whole-site search; scope bounded.",
+      "unimplemented": "Ranked local index and entity-aware query expansion.",
+      "tourism_configuration": "No bank-specific index/classifier.",
+      "security_boundary": "No external search/crawl; whole_site_search false.",
+      "test_coverage": "Core read-document searchable test and workflow tests; no Tourism semantics run.",
+      "evidence": "catalog.py:_search",
+      "correct_layer": "Core search mechanics; Banking Domain searchable fields"
+    },
+    {
+      "tool": "documents",
+      "capabilities": "Lists links from configured routes with .pdf/.xlsx/.csv/.txt URL extensions and source provenance.",
+      "incomplete": "Extension-based candidates; service_id association returns not_supported.",
+      "unimplemented": "MIME/signature-verified type and evidence-backed service-document relations.",
+      "tourism_configuration": "One explicit forms/contracts route.",
+      "security_boundary": "Allowlisted fetch routes/GET; bounded by Core.",
+      "test_coverage": "Core positive document parser and fixture flows; Tourism has no new live document call.",
+      "evidence": "content.py:_documents; contracts.py",
+      "correct_layer": "Core document machinery; typed domain relation extension"
+    },
+    {
+      "tool": "read_document",
+      "capabilities": "Reads registry-known document, extracts bounded PDF/XLSX/CSV/TXT content, records source.",
+      "incomplete": "Unsupported fetched type becomes not_supported; listing type inferred from extension.",
+      "unimplemented": "Content signature cross-validation at discovery and evidence-strength field.",
+      "tourism_configuration": "Only documents observed from configured forms route can be read.",
+      "security_boundary": "Requires registered ID; allowlisted HTTPS GET; parser limits.",
+      "test_coverage": "Core document/RSS/FAQ parser tests and document search; no Tourism actual document read.",
+      "evidence": "content.py:_read_document; parsers.py:parse_document",
+      "correct_layer": "Core"
+    },
+    {
+      "tool": "digital_systems",
+      "capabilities": "Returns links/references found on configured official pages; query filter.",
+      "incomplete": "Destination not fetched; all identity unverified; platform and service associations not_supported.",
+      "unimplemented": "Evidence-level model separating link, official mention, verified destination, verified capability.",
+      "tourism_configuration": "Two routes configured; no classification rule.",
+      "security_boundary": "No external link fetch.",
+      "test_coverage": "Core test_digital_links_are_not_reported_as_verified_systems; no Tourism semantic extraction.",
+      "evidence": "content.py:_digital_systems; contracts.py",
+      "correct_layer": "Core evidence model; banking domain relationship rules"
+    },
+    {
+      "tool": "contact",
+      "capabilities": "Extracts public contact channels from configured routes with source hash/time.",
+      "incomplete": "Dependent on configured pages and parsing formats; no department taxonomy.",
+      "unimplemented": "Tourism-specific contact semantics without source evidence.",
+      "tourism_configuration": "Two explicit contact pages.",
+      "security_boundary": "No private data or login; official routes only.",
+      "test_coverage": "Core contact numbers/text/tel provenance; historical Tourism evidence sanitized, not rerun.",
+      "evidence": "content.py:_contact; parsers.py:parse_contact_channels",
+      "correct_layer": "Core parse mechanics; profile routes"
+    },
+    {
+      "tool": "branches",
+      "capabilities": "Parses tables from configured GET routes; filters text by province/city/code/query.",
+      "incomplete": "Assumes configured page tables and header rows; no structured branch schema.",
+      "unimplemented": "Tourism branch source configuration and validation.",
+      "tourism_configuration": "No branches route configured; currently returns unconfigured.",
+      "security_boundary": "Configured GET only, no POST.",
+      "test_coverage": "Core generic table parser is covered; no Tourism branch route/test.",
+      "evidence": "content.py:_branches; profile.py:ROUTE_KEYS; Tourism Profile omits branches",
+      "correct_layer": "Core table mechanics; Profile route/Adapter table mapping"
+    },
+    {
+      "tool": "news",
+      "capabilities": "Parses configured news candidates, sorts and filters by query/date when dates parse.",
+      "incomplete": "Only explicit pages; undated items excluded when date filter is requested and may yield not_supported.",
+      "unimplemented": "Whole-site coverage and bank-specific categories without source evidence.",
+      "tourism_configuration": "One explicit news route.",
+      "security_boundary": "No crawl; source-bound.",
+      "test_coverage": "Core news/date/ordering tests; no Tourism live test in mission.",
+      "evidence": "content.py:_news; parsers.py:parse_public_news/parse_public_date",
+      "correct_layer": "Core generic; profile routes and optional adapter"
+    },
+    {
+      "tool": "rss",
+      "capabilities": "Lists explicitly configured feed records and reads feed by feed_id.",
+      "incomplete": "No automatic discovery; Tourism has no route configured.",
+      "unimplemented": "Tourism feed endpoint evidence.",
+      "tourism_configuration": "No rss route.",
+      "security_boundary": "No feed crawl/discovery; explicit configured GET only.",
+      "test_coverage": "Core positive RSS parser tests; no Tourism feed configuration/test.",
+      "evidence": "content.py:_rss",
+      "correct_layer": "Profile config plus Core parser"
+    },
+    {
+      "tool": "faq",
+      "capabilities": "Parses question-answer pairs from configured FAQ routes; query/category filters.",
+      "incomplete": "Service association returns not_supported; parser depends on observed markup.",
+      "unimplemented": "Tourism-specific FAQ extraction validation.",
+      "tourism_configuration": "One explicit FAQ route.",
+      "security_boundary": "Configured route only.",
+      "test_coverage": "Core positive FAQ parser; no Tourism live FAQ call in mission.",
+      "evidence": "content.py:_faq; contracts.py",
+      "correct_layer": "Core generic parser; Profile/Adapter specifics"
+    }
+  ],
+  "historic_live_counts": {
+    "tool_calls": 15,
+    "ok": 6,
+    "partial": 2,
+    "not_found": 5,
+    "not_supported": 2,
+    "classification": "historical report only; not rerun or current acceptance"
+  }
+}

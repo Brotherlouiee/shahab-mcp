@@ -8,6 +8,7 @@
 - مرجع واحد دانش: [آموخته‌های مهندسی](mcp%20core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md) و [راهنمای اجرایی](mcp%20core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md).
 - [اسکیل توسعه بانک](mcp%20core/.agents/skills/bank-mcp-builder/SKILL.md) و [گراف دانش](mcp%20core/docs/Graphify_MCP_Documents_Graph.md) در هسته نگهداری می‌شوند.
 - پروژه بانک سامان در پوشهٔ `saman-mcp/` با سورس مستقل، آزمون‌ها، Profile و شواهد پالایش‌شده نگهداری می‌شود؛ کپی هسته در این پوشه وجود ندارد.
+- پروژه مستقل بانک گردشگری در پوشهٔ `Gardeshgari-MCP/` نگهداری می‌شود؛ خروجی این مأموریت در PR مستقل و بدون مرج ارائه می‌شود.
 - پروژه قدیمی گردشگری و آرشیوهای محلی خارج از مخزن نگهداری می‌شوند؛ بازسازی گردشگری در پوشهٔ `Gardeshgari-MCP` مأموریت مستقلی است.
 
 ## توسعه

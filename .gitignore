@@ -39,3 +39,5 @@ secrets.json
 **/dist/*
 *.whl
 !/mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl
+!/Gardeshgari-MCP/artifacts/bank_tourism_mcp-0.1.0-py3-none-any.whl
+Gardeshgari-MCP/reports/all_tools_live.json
