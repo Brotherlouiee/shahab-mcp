@@ -124,8 +124,8 @@
     },
     {
       "id": "github-publication",
-      "status": "NOT_RUN",
-      "evidence": "commit is being prepared; remote hash verification pending",
+      "status": "PASS",
+      "evidence": "remote branch head d4a037c27384fe21596cc5a8145ecb73bef3e10e fetched; local and remote tree SHA ec2a1ff964fe874820d7ca25e7f5eb6f8c82d600 match; candidate Wheel Git blob 542cb5c8681a8691ac78bad43d848f20042e82ce is 40679 bytes and matches local SHA-256 61885eb469a701d30465e18d059e38a352f29c586025c5c959f082a59930c1ff",
       "source_paths": []
     },
     {

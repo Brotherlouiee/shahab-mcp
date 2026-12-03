@@ -3,6 +3,11 @@
   "scope": "step-02 changed files, reports, immutable stable wheel; excludes this manifest and whole-project manifest",
   "files": [
     {
+      "path": "mcp core/PROJECT_FILE_MANIFEST.csv",
+      "size_bytes": 11325,
+      "sha256": "f3e6c86c7edb07c9d50a745d9962a14df179cabb0980a4fa2542745271fb53f7"
+    },
+    {
       "path": "mcp core/src/shahab_mcp_core/adapter_base.py",
       "size_bytes": 8923,
       "sha256": "4f13367ce862a4b603f7442f5bc64dbee5036fa5bac9bcb1e4b7e8979a197e17"
@@ -49,8 +54,8 @@
     },
     {
       "path": "mcp core/reports/core-upgrade/step-02/ACCEPTANCE_TRACEABILITY_MATRIX.json",
-      "size_bytes": 5029,
-      "sha256": "b5926284d5783bc210b9d4d77051095baaa37cde47668e7ca350126e776c128c"
+      "size_bytes": 5282,
+      "sha256": "26c704b5302df8d82f2ac41e6b52fcf51f9202dc5b25e15cfe32e23f805cab65"
     },
     {
       "path": "mcp core/reports/core-upgrade/step-02/COMPATIBILITY_REPORT.md",
@@ -84,8 +89,8 @@
     },
     {
       "path": "mcp core/reports/core-upgrade/step-02/STEP_02_COMPLETION_REPORT.md",
-      "size_bytes": 1514,
-      "sha256": "6cf33bb2a06d80cf4ffd1470cdb75437bfdd04d4318776494ed80c31dc33edb6"
+      "size_bytes": 1676,
+      "sha256": "e388e5b48fe9c12e8c4d3fd1d95a915695050abb6dd57c17b256e56e333176a7"
     },
     {
       "path": "mcp core/reports/core-upgrade/step-02/TEST_EXECUTION_REPORT.md",
