@@ -1,6 +1,6 @@
 {
   "mission": "GARDESHGARI-INDEPENDENT-REMEDIATION-20261203",
-  "status": "READY_TO_PUBLISH",
+  "status": "PUBLISHED_AWAIT_FINAL_RETRIEVAL_VERIFICATION",
   "scope": "Independent architecture/audit/test/reproducibility/packaging preparation; no live bank tests, no REA, no Core/other-bank edits, no merge.",
   "start_utc": "2026-12-03T11:35:39.046995+00:00",
   "time_budget": {
@@ -39,13 +39,20 @@
     "source_changes": "COMPLETE_TOURISM_ONLY",
     "tests": "PASS_8_TOURISM_AND_43_CORE",
     "wheel": "BUILT_SHA256_be0429b5917a10f303b80036114368e7deb0662f238bdf49f8dd6e043095608f",
-    "pr": "NOT_CREATED"
+    "pr": "OPEN_3_NOT_MERGED"
   },
-  "next": "Commit, push and create separate pull request; do not merge.",
+  "next": "Verify GitHub branch tree, candidate Wheel and Manifest by retrieval; record final completion and elapsed time.",
   "tests": {
     "tourism_offline": "8 passed, 0 failed",
     "core_regression": "43 passed, 0 failed",
     "live_tourism": "NOT_RUN_BY_SCOPE",
     "pip_check": "PASS"
+  },
+  "github": {
+    "pull_request": 3,
+    "pull_request_url": "https://github.com/Brotherlouiee/shahab-mcp/pull/3",
+    "remote_head_sha": "55092ae009df771e365ff6323ed7e790fb7a3231",
+    "base": "main",
+    "merged": false
   }
 }

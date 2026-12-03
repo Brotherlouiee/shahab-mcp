@@ -86,8 +86,8 @@
     },
     {
       "path": "reports/independent-remediation/PHASE_1_COMPLETION_REPORT.md",
-      "size_bytes": 3678,
-      "sha256": "62927bd3c880202e2e8b57f178aeb3cddadad26455bb093e9e6d94e6cd14c9f2"
+      "size_bytes": 3790,
+      "sha256": "68ca58c236741e64e84ab705889d44a6bb79df0ed1332183db7f9a07946e52a6"
     },
     {
       "path": "reports/independent-remediation/REA_DEPENDENCY_REGISTER.json",
@@ -111,13 +111,13 @@
     },
     {
       "path": "reports/independent-remediation/execution_ledger.jsonl",
-      "size_bytes": 6934,
-      "sha256": "09a4f8e34f491bb778c138b53f4ae4305a0965e6b56e0bd82362f7b834db50d5"
+      "size_bytes": 7698,
+      "sha256": "3e95e2781a277a27be8df50677ef77c4a75db27b2c162f26dc1446793fe1cdc2"
     },
     {
       "path": "reports/independent-remediation/mission_checkpoint.json",
-      "size_bytes": 2087,
-      "sha256": "574b4190fad220a05f2e39a5404697716d285d278848da34d59399c327d7bcee"
+      "size_bytes": 2399,
+      "sha256": "53729a8f9b6653121fd016cc64dc565910f4f277cb5730f60ccb43f30b6dd914"
     },
     {
       "path": "reports/mission_checkpoint.json",

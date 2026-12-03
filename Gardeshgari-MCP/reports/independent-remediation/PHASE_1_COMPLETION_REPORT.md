@@ -29,4 +29,4 @@
 
 ## GitHub state
 
-All deliverables are committed on `mission/gardeshgari-independent-remediation`. PR #1 remains open, draft, unmerged and unchanged. This change is published as a separate review request; it is not merged. The PR base is `main`; the branch starts at PR #1's final experiment commit, as required, so the PR comparison includes that unmerged baseline as ancestry. Review the PR's displayed file delta and `Files changed` view with that dependency in mind.
+All deliverables are published on `mission/gardeshgari-independent-remediation`. PR #3 is open and unmerged: https://github.com/Brotherlouiee/shahab-mcp/pull/3. PR #1 remains open, draft, unmerged and unchanged. The PR base is `main`; the branch starts at PR #1's final experiment commit, as required, so the PR comparison includes that unmerged baseline as ancestry. The remote API commit is `55092ae009df771e365ff6323ed7e790fb7a3231`; remote retrieval/hash validation is the final pending check. Review the PR's displayed file delta with that dependency in mind.
