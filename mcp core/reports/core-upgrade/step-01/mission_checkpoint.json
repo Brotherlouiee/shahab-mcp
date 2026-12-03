@@ -78,7 +78,7 @@
     "blocker",
     "next_action"
   ],
-  "next_action": "Review draft PR #4; no merge performed.",
+  "next_action": "Review updated draft PR #4; no merge performed.",
   "metrics": {
     "wall_seconds": 2632.496612,
     "knowledge_seconds": "NOT_MEASURED",
@@ -112,5 +112,12 @@
   "timer_store_absolute_path": "/tmp/shahab-core-step01.timer.json",
   "base_commit": "7a0cefbf64c8efc424abf4c8c5c08c1c7fb84628",
   "branch": "mission/core-upgrade-c01-c09",
-  "status": "READY_FOR_REVIEW"
+  "status": "READY_FOR_REVIEW",
+  "follow_up_validation": {
+    "scope": "20-question acceptance Wheel identity",
+    "result": "PASS",
+    "full_regression": "55/55 PASS",
+    "dev_wheel": "0.2.4.dev0+c01c03.7a0cefb",
+    "behavior": "explicit path+SHA-256 pin supported; stable dist Wheel remains default"
+  }
 }

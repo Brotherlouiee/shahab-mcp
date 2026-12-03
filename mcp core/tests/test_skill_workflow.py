@@ -1,10 +1,11 @@
 from __future__ import annotations
 import json, subprocess, sys, tempfile, unittest, hashlib
+from importlib.metadata import version as installed_version
 from pathlib import Path
 from datetime import date
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from run_20q_acceptance import validate_plan, validate_scores, resolve, TOOLS, DIMS
+from run_20q_acceptance import validate_plan, validate_scores, resolve, reference_core_wheel, TOOLS, DIMS
 from lookup_knowledge import lookup, DOCS, GRAPHS, MANIFEST, sha
 
 def plan():
@@ -28,11 +29,25 @@ class WorkflowTests(unittest.TestCase):
    capture_fixture(bank,'services','https://bank.example.test/services','<main><div class="card"><h2>تسهیلات نمونه</h2><a href="https://bank.example.test/loan">جزئیات</a></div></main>'.encode())
    capture_fixture(bank,'loan','https://bank.example.test/loan','<main><h1>تسهیلات نمونه</h1><p>مدارک هویتی الزامی است.</p></main>'.encode())
    specs=[('services',{}),('service_details',{'service_id':{'$ref':'services.data.services[0].service_id'}}),('search',{'query':'مدارک هویتی'}),('sitemap',{}),('categories',{}),('list_pages',{'category_id':'synthetic_missing'}),('read_page',{'page_id':'synthetic_missing'}),('documents',{}),('read_document',{'document_id':'synthetic_missing'}),('digital_systems',{}),('contact',{}),('branches',{}),('news',{}),('rss',{}),('faq',{'query':'فعال سازی'})]
-   from new_bank import CORE_VERSION
-   q=plan();q.update(core_version=CORE_VERSION,python=sys.executable,module='shahab_mcp_core',project_root=str(bank),profile_path=str(cfg),tool_prefix=p['tool_prefix'],calls=[{'key':t,'tool':t,'questions':[j+1] if j<14 else list(range(15,21)),'arguments':a} for j,(t,a) in enumerate(specs)])
+   core_version=installed_version('shahab-mcp-core')
+   wheel_candidates=list((ROOT/'dist').glob(f'shahab_mcp_core-{core_version}-py3-none-any.whl'))
+   wheel_candidates+=list((ROOT/'reports'/'core-upgrade'/'step-01'/'artifacts').glob(f'shahab_mcp_core-{core_version}-py3-none-any.whl'))
+   self.assertEqual(len(wheel_candidates),1,'one wheel matching the installed Core version is required')
+   wheel=wheel_candidates[0]
+   q=plan();q.update(core_version=core_version,python=sys.executable,module='shahab_mcp_core',project_root=str(bank),profile_path=str(cfg),tool_prefix=p['tool_prefix'],calls=[{'key':t,'tool':t,'questions':[j+1] if j<14 else list(range(15,21)),'arguments':a} for j,(t,a) in enumerate(specs)],core_wheel={'path':str(wheel.resolve()),'sha256':hashlib.sha256(wheel.read_bytes()).hexdigest()})
    pp=bank/'plan.json';pp.write_text(json.dumps(q,ensure_ascii=False),encoding='utf-8');out=bank/'raw.json'
    proc=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/run_20q_acceptance.py'),'--plan',str(pp),'--output',str(out)],capture_output=True,text=True,timeout=80)
    self.assertEqual(proc.returncode,0,proc.stderr+proc.stdout);r=json.loads(out.read_text(encoding='utf-8'));self.assertEqual(r['mode'],'offline');self.assertEqual(len(r['called_tools']),15);self.assertEqual(r['calls'][1]['result']['status'],'ok');self.assertIn('مدارک هویتی',r['calls'][1]['result']['data']['text']);self.assertEqual(r['calls'][1]['result']['freshness'],'offline');self.assertEqual(r['calls'][2]['result']['status'],'ok')
+   self.assertEqual(r['installed']['core_wheel_source'],'plan_pinned')
+ def test_reference_core_wheel_is_explicitly_hash_pinned(self):
+  wheel=ROOT/'reports'/'core-upgrade'/'step-01'/'artifacts'/'shahab_mcp_core-0.2.4.dev0+c01c03.7a0cefb-py3-none-any.whl'
+  p={'core_version':'0.2.4.dev0+c01c03.7a0cefb','core_wheel':{'path':str(wheel.resolve()),'sha256':hashlib.sha256(wheel.read_bytes()).hexdigest()}}
+  self.assertEqual(reference_core_wheel(p),(wheel.resolve(),'plan_pinned'))
+  p['core_wheel']['sha256']='0'*64
+  with self.assertRaisesRegex(ValueError,'core_wheel_sha256_mismatch'):reference_core_wheel(p)
+ def test_reference_core_wheel_defaults_to_immutable_stable_wheel(self):
+  wheel=ROOT/'dist'/'shahab_mcp_core-0.2.4-py3-none-any.whl'
+  self.assertEqual(reference_core_wheel({'core_version':'0.2.4'}),(wheel,'repository_reference'))
  def test_valid_plan_and_draft_rejected(self):
   p=plan();self.assertEqual(validate_plan(p),p)
   p['status']='DRAFT'

@@ -37,13 +37,13 @@
     },
     {
       "path": "reports/core-upgrade/step-01/STEP_01_COMPLETION_REPORT.md",
-      "size_bytes": 2195,
-      "sha256": "bf5b0a9d777b259486651e0c6e43b9707f1e83e72a0d3637098f44d20e8790a7"
+      "size_bytes": 2191,
+      "sha256": "630190b45477cd1ec08d65412a13ed38afc8a2684f739cddb9b362321aa6f583"
     },
     {
       "path": "reports/core-upgrade/step-01/TEST_EXECUTION_REPORT.md",
-      "size_bytes": 2077,
-      "sha256": "5e3b3980f69785c237f658e392338c3138f862bff0878d7356a5746cd1437c45"
+      "size_bytes": 2166,
+      "sha256": "561c3f77f729447e35c9e9ae875dec21a23958c7333f7103b1fc766778abfbd3"
     },
     {
       "path": "reports/core-upgrade/step-01/artifacts/shahab_mcp_core-0.2.4.dev0+c01c03.7a0cefb-py3-none-any.whl",
@@ -52,13 +52,13 @@
     },
     {
       "path": "reports/core-upgrade/step-01/execution_ledger.jsonl",
-      "size_bytes": 3391,
-      "sha256": "bfbd6ebf5a60c887f14de4bf05a76220c60c8a2bdca8fdd811c12940af274e25"
+      "size_bytes": 3777,
+      "sha256": "a91b8af71762fe272b68bc97cde36d2568160131d388edcf480557f1e676b63f"
     },
     {
       "path": "reports/core-upgrade/step-01/mission_checkpoint.json",
-      "size_bytes": 3797,
-      "sha256": "5c763a882fd9ecaff8931b198754ee0f8e863e9b77981875c758511f291feb4e"
+      "size_bytes": 4086,
+      "sha256": "0569b2505438ea796c7e0775fe04146dabd2aa607968d39b3c9d32587f1fb54a"
     },
     {
       "path": "reports/core-upgrade/step-01/timer_final.json",
