@@ -91,8 +91,8 @@
     },
     {
       "path": "mcp core/reports/core-upgrade/graphify-v3-integration/GRAPHIFY_V3_INTEGRATION_REPORT.md",
-      "size_bytes": 8982,
-      "sha256": "9eb6a147414a10419b8795065ab9ad5e7c7fd2105b5e69cceb5cc72374debdb8"
+      "size_bytes": 9117,
+      "sha256": "9d07965217c49b97af893d775655e715d59eac3ee99c5bc8e5988a81c59eaefd"
     },
     {
       "path": "mcp core/reports/core-upgrade/graphify-v3-integration/GRAPHIFY_V3_REVALIDATION.json",
