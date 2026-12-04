@@ -1,37 +1,37 @@
-# گزارش کنترل آفلاین طرح آزمون ۲۰سؤالی
+# گزارش اعتبارسنجی آفلاین نسخهٔ ۳ آزمون ۲۰سؤالی
 
-**وضعیت: OFFLINE_STRUCTURE_VALID**. این گزارش فقط ساختار plan را با fixture مصنوعی بررسی می‌کند؛ هیچ سرور MCP بانک، Profile، اتصال شبکه یا امتیاز پذیرشی اجرا نشده است.
+**نتیجه: READY_FOR_OWNER_APPROVAL؛ آزمون پذیرش بانک اجرا نشده است.** امتیاز زنده `NOT_MEASURED` و معادل‌بودن با امتیاز تاریخی ۱۴۶/۲۰۰ رد می‌شود. هیچ درخواست زنده‌ای به بانک ارسال نشد.
 
-- SHA-256 طرح: `63b010f64cfb232f53aeb9616b006eee00731b30212b04a8e3156f4bc16b83f2`
-- سؤال: 20، توزیع: `{"accounts_deposits": 4, "loans": 6, "digital": 3, "contact_branches": 2, "docs_search": 2, "news": 2, "combined": 1}`
-- فراخوانی یکتا: 42 از سقف ۲۰۰؛ ابزارهای پوشش‌داده‌شده: 15/۱۵.
-- ارجاع‌های `$ref`: 24؛ تاریخ‌های نسبی: 6.
-- runner: accepted synthetic schema; no capture invoked.
-- نمونهٔ ساختگی فقط IDهای `SYNTH_*` را مصرف کرد؛ امتیازدهی مصنوعی اجرا نشد.
+## شواهد واقعی اجرا
 
-## نتایج کنترل
+| کنترل | نتیجه و زمان اندازه‌گیری‌شده |
+|---|---|
+| Wheel نامزد | `0.2.5.dev6`؛ SHA-256 `22ae932ed6e66b67c53639056472db09afeae59319a6182d92d0c8dc4efb46c3`؛ کنترل SHA: ۰٫۰۰۲ ثانیه |
+| محیط | venv مستقل `/tmp/shahab-closure-venv`؛ نسخهٔ نصب‌شده dev6؛ `pip check` پاک: ۰٫۲۰۸ ثانیه |
+| آزمون اختصاصی طرح/انتخاب معنایی | ۱۸ موفق، صفر ناموفق؛ ۰٫۰۸۴ ثانیهٔ دیواری. schema واقعی Wheel، ۲۰ سؤال/۴۲ فراخوانی/۱۵ ابزار، ارجاع بی‌چرخه، انتخاب نتیجهٔ دوم منطبق، رد بانک/دستهٔ اشتباه، tie مبهم، خالی/بدشکل/شناسهٔ غایب، Unicode و gate تصویب/hash آزموده شد. |
+| مجموعهٔ کامل آزمون هسته | ۷۳ موفق، صفر ناموفق، صفر skip و ۱۶ subtest؛ ۸٫۵۶۰ ثانیهٔ دیواری (۸٫۷۶۴ ثانیهٔ گزارش داخلی unittest). فرمان: `python -m unittest discover -s tests -v`. |
+| STDIO fixture هسته | آزمون هدفمند ۱٫۹۲۷ ثانیهٔ دیواری؛ دو راه‌اندازی سرور MCP SDK، هر بار ۱۵ ابزار و ۱۶ فراخوانی شامل کشف و خواندن RSS؛ شناسه‌ها پس از Restart پایدار. فقط replay مصنوعی. |
 
-- PASS — 20 ordered questions
-- PASS — family distribution exact
-- PASS — 42 unique calls / within 200
-- PASS — all 15 runner tools covered
-- PASS — question coverage complete
-- PASS — 600 second budget
-- PASS — all refs target earlier keys and resolve with synthetic fixture
-- PASS — relative date offsets valid
-- PASS — no hard-coded bank IDs in arguments
-- PASS — local paths intentionally unresolved until approval
-- PASS — draft remains unapproved
-- PASS — runner synthetic schema validation
-- PASS — score arithmetic contract 20x5x0..2 = 200
-- PASS — 37 lock packages and expected direct/transitive
-- PASS — license artifact hashes consistent
+مجموع آزمون‌های متمایز: **۹۱ موفق، صفر ناموفق** (۷۳ رگرسیون + ۱۸ اختصاصی). آزمون هدفمند STDIO یکی از ۷۳ آزمون است و دوباره به مجموع افزوده نشده. یک تلاش اولیهٔ اجرای هدفمند پیش از جمع‌آوری آزمون، به‌علت تنظیم‌نشدن `PYTHONPATH=tests` ماژول را پیدا نکرد؛ همان آزمون با مسیر صحیح اجرا و موفق شد. این خطای فرمان در ledger ثبت شده است.
 
-## محدودیت‌های اعتبارسنجی
+## نتیجهٔ کنترل طرح
 
-- synthetic output shape validates reference syntax/resolution, not actual bank responses
-- first-item refs may be absent in real results; runner will record skipped dependent calls; human scoring must treat them as incomplete
-- Profile snapshot lacks branches/rss route configuration; tool coverage does not establish source availability
-- Core runner requires owner approval and valid absolute project/profile/python paths before capture
+- همهٔ پارامترهای ۴۲ فراخوانی با نام و schema واقعی ۱۵ ابزار Wheel dev6 تطبیق داده شد؛ پوشش ۲۰ سؤال و ۱۵ ابزار حفظ شده است.
+- ۲۳ ارجاع وابستهٔ شناسه‌ای از `items[0]` به selector معنایی اجرایی تبدیل شده‌اند. شناسه از خروجی همان اجرا انتخاب می‌شود؛ انطباق بانک/دسته/عبارت، شناسهٔ غایب و ابهام بررسی می‌شوند و در انتخاب tie فراخوانی وابسته رد می‌شود.
+- wrapper اجرای زنده plan را تا زمانی که رکورد تصویب جداگانه به هش دقیق طرح متصل نباشد، رد می‌کند؛ همچنین Wheel و شناسهٔ Profile را pin می‌کند. این اجرا عمداً gate زنده را باز نکرد.
+- Regression هسته آزمون‌های SDK/STDIO، restart، freshness/cache، parser تاریخ، جداسازی نام سامانه از مقصد تأییدشده و validator امتیاز خام/حالت آفلاین را هم اجرا کرد.
 
-امتیاز واقعی `NOT_MEASURED` و اجرای زنده `NOT_RUN` است. اجرای نهایی فقط بعد از تصویب مالک و تعیین مسیرهای محلی مجاز خواهد بود.
+## محدودیت‌های باقی‌مانده
+
+- هیچ fixture یا اجرای آفلاینی دسترسی جاری بانک، پاسخ صحیح بانکی، تازگی live یا امتیاز ۲۰۰/۲۰۰ را اثبات نمی‌کند.
+- capture کامل ۴۲ فراخوانی plan از مسیر runner اختصاصی با fixture انتهابه‌انتها اجرا نشده؛ فقط selector، gate، schema و STDIO مستقل هسته آزموده شدند. پذیرش زنده تا تصویب مالک و آماده‌شدن Profile معتبر `NOT_RUN` است.
+- رفتار timeout واقعی ۶۰۰ثانیه و قطع بودجه با انتظار طولانی شبیه‌سازی نشد. سقف در wrapper اعمال و خروجی دیرهنگام `PARTIAL` می‌شود؛ اجرای طولانی عمداً انجام نشد.
+- Profile فعلی route شعب و RSS ندارد و FAQ/دیجیتال/اسناد پوشش محدود دارند. این نقص پیکربندی است، نه شاهد نبود داده در بانک. Profile/Adapter در این کار تغییر نکردند.
+- مسیرهای محلی پروژه و Python گردشگری عمداً در plan خالی مانده‌اند و باید هنگام اجرا از محیط واقعی داده شوند.
+
+## بازتولید
+
+- آزمون اختصاصی: `python -m unittest -v test_semantic_selection.py` از `tourism_20q_tool` با venv دارای Wheel dev6.
+- Regression کامل: `python -m unittest discover -s tests -v` از `mcp core`.
+- آزمون هدفمند: `PYTHONPATH=tests python -m unittest -v test_step04_all_tools_stdio.AllToolsStdioTests.test_all_fifteen_tools_with_replay_across_two_server_starts`.
+- `pip check` و تطبیق SHA Wheel موفق بودند.
