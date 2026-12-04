@@ -61,3 +61,10 @@
 | `uvicorn` | `0.55.0` | انتقالی | BSD-3-Clause |
 
 فهرست کامل فایل‌های notice/license، وضعیت نصب Linux و هش Wheel pywin32 در `artifacts/license_inventory.json` است. تا تصمیم مجوز پروژه، PR برای بازبینی Draft می‌ماند و Tag/Release ساخته نمی‌شود.
+
+
+## تکمیل ممیزی در closure نهایی
+
+در بستهٔ `license-and-20q/` بررسی سطح metadata با بررسی فایل‌های واقعی artifactهای قفل‌شده تکمیل شد. ۳۷ wheel دقیق نسخه‌های `requirements.lock` دریافت و SHA-256 آن‌ها ثبت شد؛ hash فایل‌های license داخل wheel در برابر `RECORD` کنترل شد. فایل‌های مجوز sdist دقیق `et_xmlfile` و `openpyxl` نیز برای جبران نبود متن مجوز در wheel بررسی شدند. Wheel دقیق Windows برای `pywin32==312` بررسی component به component شد (از جمله اعلان LGPL-2.1 برای adodbapi و noticeهای مجزا). Wheel build backend `setuptools==84.2.1` نیز از وابستگی‌های زمان اجرا تفکیک و فایل‌های قانونی داخل wheel ثبت شد.
+
+این شواهد، منشأ حقوقی سورس Core یا مجوز پروژه را اثبات نمی‌کنند. وضعیت مجوز پروژه همچنان `BLOCKED — تصمیم مالک` است و تا آن زمان فایل `LICENSE` یا metadata نافذ اضافه نمی‌شود. شرح توزیع و تصمیم موردنیاز: `license-and-20q/PROJECT_LICENSE_DECISION.md` و `THIRD_PARTY_NOTICES.md`.

@@ -1,0 +1,95 @@
+{
+  "status": "OFFLINE_STRUCTURE_VALID",
+  "validated_utc": "2026-12-04T10:00:00Z",
+  "plan_path": "TOURISM_20Q_PLAN.json",
+  "plan_sha256": "63b010f64cfb232f53aeb9616b006eee00731b30212b04a8e3156f4bc16b83f2",
+  "question_count": 20,
+  "family_counts": {
+    "accounts_deposits": 4,
+    "loans": 6,
+    "digital": 3,
+    "contact_branches": 2,
+    "docs_search": 2,
+    "news": 2,
+    "combined": 1
+  },
+  "call_count": 42,
+  "unique_call_keys": 42,
+  "tool_count": 15,
+  "reference_count": 24,
+  "date_offset_count": 6,
+  "synthetic_fixture": "synthetic IDs/outputs only; no bank profile, network or live capture",
+  "runner_validation": "accepted synthetic schema; no capture invoked",
+  "score_validation": "NOT_RUN: no live raw output exists; synthetic score is not meaningful",
+  "live_execution": "NOT_RUN",
+  "score": "NOT_MEASURED",
+  "checks": [
+    {
+      "check": "20 ordered questions",
+      "passed": true
+    },
+    {
+      "check": "family distribution exact",
+      "passed": true
+    },
+    {
+      "check": "42 unique calls / within 200",
+      "passed": true
+    },
+    {
+      "check": "all 15 runner tools covered",
+      "passed": true
+    },
+    {
+      "check": "question coverage complete",
+      "passed": true
+    },
+    {
+      "check": "600 second budget",
+      "passed": true
+    },
+    {
+      "check": "all refs target earlier keys and resolve with synthetic fixture",
+      "passed": true
+    },
+    {
+      "check": "relative date offsets valid",
+      "passed": true
+    },
+    {
+      "check": "no hard-coded bank IDs in arguments",
+      "passed": true
+    },
+    {
+      "check": "local paths intentionally unresolved until approval",
+      "passed": true
+    },
+    {
+      "check": "draft remains unapproved",
+      "passed": true
+    },
+    {
+      "check": "runner synthetic schema validation",
+      "passed": true
+    },
+    {
+      "check": "score arithmetic contract 20x5x0..2 = 200",
+      "passed": true
+    },
+    {
+      "check": "37 lock packages and expected direct/transitive",
+      "passed": true
+    },
+    {
+      "check": "license artifact hashes consistent",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "synthetic output shape validates reference syntax/resolution, not actual bank responses",
+    "first-item refs may be absent in real results; runner will record skipped dependent calls; human scoring must treat them as incomplete",
+    "Profile snapshot lacks branches/rss route configuration; tool coverage does not establish source availability",
+    "Core runner requires owner approval and valid absolute project/profile/python paths before capture"
+  ]
+}

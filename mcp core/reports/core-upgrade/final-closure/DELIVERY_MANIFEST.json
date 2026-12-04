@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "purpose": "C01-C09 closure evidence delivery; graph is excluded from this closure and its acceptance.",
+  "purpose": "C01-C09 closure evidence and owner-review license/20Q package; graph excluded.",
   "branch": "mission/core-upgrade-c01-c09",
   "base_commit": "eee51ce0b723dfb4cd960d06d159167f345c85e2",
   "files": [
@@ -16,8 +16,8 @@
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/FINAL_CLOSURE_REPORT.md",
-      "size_bytes": 6665,
-      "sha256": "63384c384ce2d9ee380fcadb0ef405de0c81236121597c0b90c9b1a41c50d3ba"
+      "size_bytes": 7227,
+      "sha256": "9ee066f701dc63082083e8804f982257f83c4bec1b9a60ab57ac83b88fb5562e"
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/FINAL_REGRESSION_REPORT.md",
@@ -26,13 +26,13 @@
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/LICENSE_AND_NOTICE_AUDIT.md",
-      "size_bytes": 5179,
-      "sha256": "9c051e09bf1f086cec845506d6ed3cef00ad6574da3730f159ec5941f5ba2a57"
+      "size_bytes": 6488,
+      "sha256": "6bbd36a0f82a5b86e1134e9807d8d48563e2ffe09645a198675e6670115f9373"
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/OPEN_DECISIONS_AND_BLOCKERS.md",
-      "size_bytes": 1435,
-      "sha256": "156d0244f4882fcf793122055d47f6206209e6bf3da4f748d3dbb126c0208739"
+      "size_bytes": 1642,
+      "sha256": "1ff541a88f0fbef0f0559e6440d467ca331af0e1efd9ef531d96332f3113abb4"
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/SKILL_V9_READINESS_AUDIT.md",
@@ -78,6 +78,76 @@
       "path": "mcp core/reports/core-upgrade/final-closure/execution_ledger.jsonl",
       "size_bytes": 2124,
       "sha256": "7e705f26b3991472c54084d7a479dfa009f111a2a866afcd4af5f8e80e5746c8"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/20Q_LOCAL_RUN_GUIDE.md",
+      "size_bytes": 3616,
+      "sha256": "3dc759a7f06122cb7fd453c3ef2678d63b1e1c186b66d76d4f8b84ca50ba7fa8"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/20Q_PLAN_VALIDATION_REPORT.json",
+      "size_bytes": 2652,
+      "sha256": "5a5d63d9abd9ce65afb84d440e1e6a02a9075c58557978b2641e075a67c075ea"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/20Q_PLAN_VALIDATION_REPORT.md",
+      "size_bytes": 2330,
+      "sha256": "1bee7550f529de224f32bf61780b8ec09ad52c388749f50f39e1788c1cdc73e2"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/20Q_SCORING_RUBRIC.json",
+      "size_bytes": 3930,
+      "sha256": "ec180f47ebc9d9306d0de6ccf33308b88dbc7a49f7eb081515f3edbc1d71805b"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/DELIVERY_MANIFEST.json",
+      "size_bytes": 2604,
+      "sha256": "2da4f9b75c4102e92c3f00db9ee711a80232507318c847113a21d779be6c70d0"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/FINAL_STATUS.md",
+      "size_bytes": 1754,
+      "sha256": "bae7d6a50cda40eca525232dd012ab31f2bc42a7ae370fc76fdaccae28cd5de9"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/HISTORICAL_20Q_RECOVERY_REPORT.md",
+      "size_bytes": 3102,
+      "sha256": "e7c6f6b34da946d75e04f84d03543e0c0636c7eb004967a132ca545444ad9e97"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/OWNER_DECISIONS.md",
+      "size_bytes": 1656,
+      "sha256": "d446e59479cd32e642e7929e561244f858e669397d15ab00cfdf2467ce2b9847"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/PROJECT_LICENSE_DECISION.md",
+      "size_bytes": 3890,
+      "sha256": "bfc454e3c84a19690f1aeb50946b303936057add798e93100cc78d9d36ae1f38"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/THIRD_PARTY_LICENSE_AUDIT.json",
+      "size_bytes": 60303,
+      "sha256": "c4a13d93b3e32d256f75463b84f275c13ccb22550ae1221a1742fef92efc62b8"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/THIRD_PARTY_NOTICES.md",
+      "size_bytes": 4231,
+      "sha256": "e461acd37f0fd02e6043ac08733dbf363bfdaa794272fc3d1226ca45f3be0efc"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/TOURISM_20Q_PLAN.json",
+      "size_bytes": 35241,
+      "sha256": "63b010f64cfb232f53aeb9616b006eee00731b30212b04a8e3156f4bc16b83f2"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/TOURISM_20Q_QUESTIONNAIRE.md",
+      "size_bytes": 24269,
+      "sha256": "3016b84e3de4383c795dd78a17eeea5a827f1637608f3662c46a30c0fbcd8fca"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/execution_ledger.jsonl",
+      "size_bytes": 856,
+      "sha256": "859df69cd757d8c706745f606cae41fbf131122e72fb15c919604ea7bd809c2b"
     }
   ],
   "manifest_self_hash": "omitted to avoid recursive hashing"
