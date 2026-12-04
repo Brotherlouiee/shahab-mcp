@@ -1,0 +1,45 @@
+{
+  "mission": "C05 root cause closure",
+  "source_archive": {
+    "format": "RAR4 with nested ZIP",
+    "rar_sha256": "d9088d254bf0424a7e6ddccb00d2d3bf6dc7a472da2a71e4dc725355c8336027",
+    "nested_zip_sha256": "68262cebf78277c5392e09142808ca82094c7af0fce99f4ebeaa03734732ecd9",
+    "nested_entries": 56,
+    "nested_uncompressed_bytes": 882590,
+    "nested_file_hashes_validated": "56/56"
+  },
+  "published_files": [
+    {
+      "path": "Gardeshgari-MCP/reports/c05-closure/C05_ROOT_CAUSE_REPORT.md",
+      "kind": "sanitized analysis/report"
+    },
+    {
+      "path": "Gardeshgari-MCP/reports/c05-closure/C05_TEST_MATRIX.json",
+      "kind": "sanitized analysis/report"
+    },
+    {
+      "path": "Gardeshgari-MCP/reports/c05-closure/C05_OFFLINE_REGRESSION.md",
+      "kind": "sanitized analysis/report"
+    },
+    {
+      "path": "Gardeshgari-MCP/reports/c05-closure/C05_LOCAL_RETEST.md",
+      "kind": "sanitized analysis/report"
+    }
+  ],
+  "excluded": {
+    "raw_archive": "contains Windows virtual environment, repeated artifacts and personal machine path/identity",
+    "raw_bank_responses": "not necessary to publish; minimize public exposure",
+    "temporary_venv_cache_bytecode": "excluded"
+  },
+  "security_review": "No credentials, personal path, machine identity, raw bank response bodies, or unrelated tourism/archive project content included.",
+  "changes": {
+    "code": false,
+    "profile": false,
+    "core": false,
+    "graph": false,
+    "dependencies": false
+  },
+  "branch": "mission/gardeshgari-independent-remediation",
+  "parent_sha": "9deeb027413c101370dd2460f5f7a26477cc1438",
+  "main_and_pr4_unchanged_expected": true
+}

@@ -1,0 +1,83 @@
+{
+  "mission": "C05",
+  "source_test_count": 10,
+  "source_counts": {
+    "pass": 3,
+    "partial": 6,
+    "not_supported_evidenced": 1,
+    "fail": 0,
+    "not_run": 0
+  },
+  "classification_note": "Owner package says seven incomplete/non-PASS, not seven PARTIAL. The seven are L02-L05,L07-L09; L03 is NOT_SUPPORTED_EVIDENCED.",
+  "tests": [
+    {
+      "id": "L01",
+      "status": "PASS",
+      "original_criterion_id": "L01",
+      "evidence": "tools/list exposed 15 expected names over SDK/STDIO per supplied evidence."
+    },
+    {
+      "id": "L02",
+      "status": "PARTIAL",
+      "original_criterion_id": "L02",
+      "evidence": "Two configured official pages HTTP 200; 0 systems, 83 unverified references. Cause of zero is not isolated because raw HTML and extraction trace are absent."
+    },
+    {
+      "id": "L03",
+      "status": "NOT_SUPPORTED_EVIDENCED",
+      "original_criterion_id": "L03",
+      "evidence": "Current Profile has no digital-system rules; mobile classified unsupported. This does not prove bank capability absent; query transport corrupted."
+    },
+    {
+      "id": "L04",
+      "status": "PARTIAL",
+      "original_criterion_id": "L04",
+      "evidence": "Persian query returned cached not_found with no sources; does not establish live absence."
+    },
+    {
+      "id": "L05",
+      "status": "PARTIAL",
+      "original_criterion_id": "L05",
+      "evidence": "Live services/detail same-run succeeded; no verified system target, so no relation."
+    },
+    {
+      "id": "L06",
+      "status": "PASS",
+      "original_criterion_id": "L06",
+      "evidence": "Unverified links stayed unverified; destination_fetched=false."
+    },
+    {
+      "id": "L07",
+      "status": "PARTIAL",
+      "original_criterion_id": "L07",
+      "evidence": "Observed same-host GET 302; no follow; target unknown."
+    },
+    {
+      "id": "L08",
+      "status": "PARTIAL",
+      "original_criterion_id": "L08",
+      "evidence": "Negative query cached not_found; no live absence proof."
+    },
+    {
+      "id": "L09",
+      "status": "PARTIAL",
+      "original_criterion_id": "L09",
+      "evidence": "Observed request logs show scoped GETs/no POST-login; process-wide egress capture absent."
+    },
+    {
+      "id": "L10",
+      "status": "PASS",
+      "original_criterion_id": "L10",
+      "evidence": "Supplied evidence records fresh process restart followed by live digital_systems response and two HTTP 200 sources."
+    }
+  ],
+  "cloud_retests": {
+    "live_requests": "prohibited and not performed",
+    "offline_regression": "not run: this cloud workspace lacks pytest and the archived Windows venv is not portable; no dependencies were installed",
+    "code_or_profile_change": "none; no confirmed defect/reproducer"
+  },
+  "source_package_integrity": {
+    "nested_zip_sha256": "68262cebf78277c5392e09142808ca82094c7af0fce99f4ebeaa03734732ecd9",
+    "core_wheel_sha256": "22ae932ed6e66b67c53639056472db09afeae59319a6182d92d0c8dc4efb46c3"
+  }
+}

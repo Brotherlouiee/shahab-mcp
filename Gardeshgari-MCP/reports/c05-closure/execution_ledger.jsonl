@@ -1,0 +1,4 @@
+{"at_utc":"2026-12-04T15:17:41Z","event":"mission_start","evidence":"start time supplied by prior execution context"}
+{"at_utc":"2026-12-04T15:22:41Z","event":"checkpoint","evidence":"RAR safely inventoried; nested ZIP and manifest SHA checks passed; Git refs verified; no live requests"}
+{"at_utc":"2026-12-04T15:26:05Z","event":"checkpoint","evidence":"reconciled 10 IDs and counts; identified stale report contradiction; started focused cause analysis"}
+{"at_utc":"2026-12-04T15:28:11.151Z","event":"deliverables_prepared","evidence":"reports-only closure; no code changes; offline regression unavailable in current environment"}
