@@ -81,15 +81,13 @@
     "The exact Core wheel declares dependencies; it does not vendor them. Publishing only the Core wheel does not copy dependency code into that wheel. Any application bundle or vendored distribution needs a separate notice/package analysis.",
     "setuptools==84.2.1 is build-time only and is not included in the Core wheel. Its own wheel vendors packages with separate license files, including LGPL-3 code; this matters if setuptools itself is redistributed, not merely used to build Core."
   ],
-  "project_license": "UNDECLARED; owner decision required.",
+  "project_license": "OWNER_DECIDED_PROPRIETARY_INTERNAL_COMMERCIAL_SHAHAB_PRODUCT",
   "source_code_provenance": "Repository source scan found no vendored third-party dependency tree or copied license text in Core src; this is a repository scan, not proof of authorship/ownership history.",
   "bank_data_rights": "Not assessed or presumed; bank data and site content redistribution rights are separate.",
   "unresolved": [
-    "No project rights-holder identity or legal authority supplied.",
-    "No explicit owner license decision.",
     "No formal legal review.",
     "requirements.lock pins versions but has no artifact hashes; audited wheel hashes are recorded here but are not lock-enforced.",
-    "Distribution mode is not approved (source-only, Core Wheel, application bundle, or commercial customer package)."
+    "No formal legal review; exact legal entity/year not supplied, and no third-party ownership provenance analysis was performed."
   ],
   "packages": [
     {
@@ -1273,5 +1271,28 @@
     "result": "SUCCESS; pywin32==312 correctly skipped by sys_platform==win32 marker",
     "pip_check": "PASS — No broken requirements found",
     "build_backend": "setuptools==84.2.1 exact wheel separately inspected; not installed as runtime requirement"
-  }
+  },
+  "project_license_file": "mcp core/LICENSE",
+  "project_license_metadata": "LicenseRef-Shahab-Proprietary; license-files=[\"LICENSE\"]",
+  "project_license_decision_evidence": "Explicit owner decision in this conversation, 2026-12-04",
+  "project_license_open_decisions": [],
+  "project_license_scope": "Internal development, testing, integration and packaging for the Shahab product, including commercial use of that product; no open-source/public grant or external distribution permission.",
+  "project_wheel_validation": {
+    "status": "PASS",
+    "candidate": "shahab-mcp-core 0.2.5.dev6",
+    "wheel_path": "mcp core/dist/shahab_mcp_core-0.2.5.dev6-py3-none-any.whl",
+    "wheel_size_bytes": 43070,
+    "wheel_sha256": "22ae932ed6e66b67c53639056472db09afeae59319a6182d92d0c8dc4efb46c3",
+    "reproducible_rebuild": "PASS; second isolated build produced identical bytes",
+    "setuptools_build_backend": "84.2.1 exact wheel, offline build isolation",
+    "stable_wheel_0_2_4_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
+    "prior_candidate_0_2_5_dev5_sha256": "7515c968c1c8505f46c699cc5741a219c44afc467dc3ed2904a90da93c602165",
+    "source_vs_wheel_verifier": "PASS; 15 Python/JSON source files, exact metadata/version, isolated import and RECORD checks",
+    "license_metadata": "PASS; License-Expression: LicenseRef-Shahab-Proprietary",
+    "license_file_in_wheel": "PASS; shahab_mcp_core-0.2.5.dev6.dist-info/licenses/LICENSE",
+    "locked_environment_install": "PASS; installed version 0.2.5.dev6 in isolated Python 3.12 venv",
+    "pip_check": "PASS — No broken requirements found",
+    "runtime_source_changed": false
+  },
+  "project_license_file_sha256": "3dd8c37df1102a9d117f19d595e9a77350b88a0fbe11017351d4c6e43b5975b4"
 }

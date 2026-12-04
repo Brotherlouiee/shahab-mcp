@@ -4,9 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "shahab-mcp-core"
-version = "0.2.5.dev5"
+version = "0.2.5.dev6"
 description = "Reusable, read-only MCP core for public bank information"
 requires-python = ">=3.11"
+license = "LicenseRef-Shahab-Proprietary"
+license-files = ["LICENSE"]
 dependencies = [
   "mcp==2.3.0",
   "httpx==0.29.0",

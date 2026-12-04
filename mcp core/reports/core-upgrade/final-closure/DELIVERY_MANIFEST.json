@@ -16,8 +16,8 @@
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/FINAL_CLOSURE_REPORT.md",
-      "size_bytes": 7227,
-      "sha256": "9ee066f701dc63082083e8804f982257f83c4bec1b9a60ab57ac83b88fb5562e"
+      "size_bytes": 8404,
+      "sha256": "d2c765f9869896c24ace6c92d6e2cd9f7cf029c72557f34ac3250124252150e9"
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/FINAL_REGRESSION_REPORT.md",
@@ -26,13 +26,13 @@
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/LICENSE_AND_NOTICE_AUDIT.md",
-      "size_bytes": 6488,
-      "sha256": "6bbd36a0f82a5b86e1134e9807d8d48563e2ffe09645a198675e6670115f9373"
+      "size_bytes": 7440,
+      "sha256": "2c65ef9a5b6e3c93070e19a9241ebe7aece680ba2927fdda7ed0590d671f9c3f"
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/OPEN_DECISIONS_AND_BLOCKERS.md",
-      "size_bytes": 1642,
-      "sha256": "1ff541a88f0fbef0f0559e6440d467ca331af0e1efd9ef531d96332f3113abb4"
+      "size_bytes": 1758,
+      "sha256": "1f2ac38b4ded1ae611f95d7e7062e6daebfb27052f78e198991905a9df308e97"
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/SKILL_V9_READINESS_AUDIT.md",
@@ -100,14 +100,19 @@
       "sha256": "ec180f47ebc9d9306d0de6ccf33308b88dbc7a49f7eb081515f3edbc1d71805b"
     },
     {
+      "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/CANDIDATE_WHEEL_VALIDATION.json",
+      "size_bytes": 1112,
+      "sha256": "84aa25d67310e277a2f2d213daa6908235f92b4c15ece894bda7af4d17d8d664"
+    },
+    {
       "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/DELIVERY_MANIFEST.json",
-      "size_bytes": 2605,
-      "sha256": "3958486304260b1131212c797e321cf16ab38cccea50efdd86398189bdb6a0d1"
+      "size_bytes": 2832,
+      "sha256": "d977c4d80e27119103eb27e7df56c5b7188c8aa75001960a7bceff08286bf5de"
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/FINAL_STATUS.md",
-      "size_bytes": 1754,
-      "sha256": "bae7d6a50cda40eca525232dd012ab31f2bc42a7ae370fc76fdaccae28cd5de9"
+      "size_bytes": 1912,
+      "sha256": "44f8d0f40dda34f56c2421d9e82e8b97ea75a35bf2d29e7dca0c1e0b1a9af545"
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/HISTORICAL_20Q_RECOVERY_REPORT.md",
@@ -116,23 +121,23 @@
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/OWNER_DECISIONS.md",
-      "size_bytes": 1656,
-      "sha256": "d446e59479cd32e642e7929e561244f858e669397d15ab00cfdf2467ce2b9847"
+      "size_bytes": 1094,
+      "sha256": "2c1d50054074b69bb7e61710f22026afb2cc29e4d36ceb85498ddac4b20492ce"
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/PROJECT_LICENSE_DECISION.md",
-      "size_bytes": 3890,
-      "sha256": "bfc454e3c84a19690f1aeb50946b303936057add798e93100cc78d9d36ae1f38"
+      "size_bytes": 3100,
+      "sha256": "4320436e79e26fd1cecac41c889e1bff14c39bb0f2f31a6d86e4fa3d9ef8161a"
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/THIRD_PARTY_LICENSE_AUDIT.json",
-      "size_bytes": 60303,
-      "sha256": "c4a13d93b3e32d256f75463b84f275c13ccb22550ae1221a1742fef92efc62b8"
+      "size_bytes": 61998,
+      "sha256": "48ed547ee7196cbb1cefdaea26d0fe8fc7353259c7a47628534d62ad42379b05"
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/THIRD_PARTY_NOTICES.md",
-      "size_bytes": 4231,
-      "sha256": "e461acd37f0fd02e6043ac08733dbf363bfdaa794272fc3d1226ca45f3be0efc"
+      "size_bytes": 4598,
+      "sha256": "aac0852b51a2af192a09ba7ea44f10b18b6590071ab551e1172c9d37b0050e7e"
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/TOURISM_20Q_PLAN.json",
@@ -146,8 +151,8 @@
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/execution_ledger.jsonl",
-      "size_bytes": 1063,
-      "sha256": "c215cec0ceccd5c5e63c30ba0b5cdfa3aa1c9d22cba26f6645cd21c9164dac01"
+      "size_bytes": 1462,
+      "sha256": "d718327645c939295d3969d51e9c1b837b0d00776eaa9386d91976704020a052"
     }
   ],
   "manifest_self_hash": "omitted to avoid recursive hashing"
