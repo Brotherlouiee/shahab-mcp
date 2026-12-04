@@ -1,0 +1,3 @@
+{"event":"preflight","detail":"PR4 baseline, archive hashes/manifests, dev6 wheel hash checked; zero live requests"}
+{"event":"offline_replay","detail":"MCP SDK 2.3.0 STDIO + HTTPX MockTransport: 15 tools, 0 systems, 116 unverified refs, 2 mock GETs"}
+{"event":"decision","detail":"No speculative Core change; test matrix marks incomplete items; child draft PR based on PR4"}

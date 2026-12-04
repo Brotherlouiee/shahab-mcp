@@ -1,0 +1,124 @@
+{
+  "mission": "C05 cumulative architecture review",
+  "scope": "offline only; zero live bank requests",
+  "wheel": {
+    "version": "0.2.5.dev6",
+    "sha256": "22ae932ed6e66b67c53639056472db09afeae59319a6182d92d0c8dc4efb46c3"
+  },
+  "tests": [
+    [
+      "A01",
+      "minimal profile generic candidate classification",
+      "NOT_RUN",
+      "baseline 0 systems; no candidate patch"
+    ],
+    [
+      "A02",
+      "Persian aliases/Unicode normalization",
+      "NOT_RUN",
+      "no implementation or regression"
+    ],
+    [
+      "A03",
+      "bank-specific supplemental rule",
+      "NOT_RUN",
+      "no profile regression"
+    ],
+    [
+      "A04",
+      "news/guide/ad exclusion",
+      "NOT_RUN",
+      "no false-positive assertions"
+    ],
+    [
+      "A05",
+      "insufficient evidence stays unverified",
+      "PARTIAL",
+      "current code retains unverified refs; candidate stage absent"
+    ],
+    [
+      "A06",
+      "identity/destination/capability; no destination GET",
+      "PARTIAL",
+      "refs state destination_fetched=false; synthetic candidate not tested"
+    ],
+    [
+      "A07",
+      "relation requires source/config evidence",
+      "PARTIAL",
+      "condition inspected; regression not run"
+    ],
+    [
+      "A08",
+      "conflicts conservative",
+      "PARTIAL",
+      "existing tests identified; execution incomplete"
+    ],
+    [
+      "A09",
+      "two-profile isolation",
+      "NOT_RUN",
+      "not executed"
+    ],
+    [
+      "A10",
+      "third synthetic bank reuses generic rule",
+      "NOT_RUN",
+      "not implemented"
+    ],
+    [
+      "A11",
+      "profiles and 15 STDIO tools",
+      "PARTIAL",
+      "prior capture reports tools/list=15; no new run"
+    ],
+    [
+      "A12",
+      "C01-C09 regression incl security/cache/freshness/redirect",
+      "NOT_RUN",
+      "not run"
+    ],
+    [
+      "A13",
+      "Saman/Tourism unchanged; Core independent of REA",
+      "PARTIAL",
+      "no such files modified; no full-tree diff"
+    ],
+    [
+      "A14",
+      "before/after customization and error rates",
+      "NOT_MEASURED",
+      "no labeled independent dataset"
+    ],
+    [
+      "A15",
+      "same clean fixture offline before/after",
+      "PARTIAL",
+      "baseline only: SDK 2.3.0 STDIO; 15 tools, 0 systems, 116 refs, 2 mock GETs"
+    ],
+    [
+      "A16",
+      "SDK collector serialization",
+      "PARTIAL",
+      "alias mismatch inspected; corrected regression not executed"
+    ],
+    [
+      "A17",
+      "mock/live provenance and egress",
+      "PARTIAL",
+      "provenance ambiguity identified; HTTPX cannot prove OS-wide egress"
+    ]
+  ],
+  "prior_live_acceptance": {
+    "pass": 3,
+    "partial": 6,
+    "not_supported_evidenced": 1,
+    "fail": 0,
+    "note": "historical evidence, not this mission"
+  },
+  "this_mission": {
+    "passed": 0,
+    "failed": 0,
+    "unrun_or_unmeasured": 17
+  }
+}
