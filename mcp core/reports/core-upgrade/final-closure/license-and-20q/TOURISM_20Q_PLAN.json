@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "plan_id": "tourism-20q-v2-draft",
-  "status": "DRAFT_FOR_OWNER_APPROVAL",
+  "plan_id": "tourism-20q-v3-draft",
+  "status": "READY_FOR_OWNER_APPROVAL",
   "approval_ref": null,
   "historical_equivalence": false,
   "historical_score_146_comparable": false,
-  "note": "پیشنهاد جدید بر پایهٔ عناوین تاریخی و موضوعات مصوب در مأموریت؛ متن تاریخی کامل بازیابی نشد. تا تصویب صریح مالک و تکمیل مسیرهای محلی اجرا/امتیازدهی نشود.",
+  "note": "نسخه v3 پیشنهاد جدید است، تاریخی نیست؛ پیش از اجرا به تصویب صریح مالک نیاز دارد. انتخاب شناسه‌های وابسته با runner اختصاصی و selectorهای معنایی همین بسته انجام می‌شود. امتیاز زنده اندازه‌گیری نشده است.",
   "project_root": null,
   "profile_path": null,
   "python": null,
   "module": "bank_project",
   "tool_prefix": "tb",
-  "core_version": "0.2.4",
+  "core_version": "0.2.5.dev6",
   "mode": "live",
   "deadline_seconds": 600,
   "rubric_dimensions": [
@@ -78,7 +78,7 @@
     },
     {
       "id": 4,
-      "text": "برای محصول سپرده‌ای که جزئیاتش در همین اجرا خوانده شده، مدت، نرخ و شرایط برداشت صریحاً منتشرشده را نقلِ معنایی کن؛ هر فیلدِ ذکرنشده را «در شاهد بازیابی‌شده مشخص نیست» علامت بزن.",
+      "text": "برای یک نمونهٔ مشخص از محصول سپرده‌ای که جزئیاتش در همین اجرا خوانده شده، مدت، نرخ و شرایط برداشت صریحاً منتشرشده را نقل معنایی کن؛ هر فیلد ذکرنشده را «در شاهد بازیابی‌شده مشخص نیست» علامت بزن.",
       "historical_heading": "کوتاه‌مدت، بلندمدت، سود و برداشت",
       "family": "accounts_deposits",
       "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
@@ -369,7 +369,14 @@
       "tool": "services",
       "arguments": {
         "category_id": {
-          "$ref": "categories_accounts.data.items[0].category_id"
+          "$select": {
+            "source": "categories_accounts.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "accounts"
+          }
         },
         "limit": 100
       }
@@ -383,7 +390,14 @@
       "tool": "services",
       "arguments": {
         "category_id": {
-          "$ref": "categories_deposits.data.items[0].category_id"
+          "$select": {
+            "source": "categories_deposits.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "deposits"
+          }
         },
         "limit": 100
       }
@@ -397,7 +411,14 @@
       "tool": "services",
       "arguments": {
         "category_id": {
-          "$ref": "categories_loans.data.items[0].category_id"
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
         },
         "limit": 100
       }
@@ -412,7 +433,14 @@
       "tool": "documents",
       "arguments": {
         "category_id": {
-          "$ref": "categories_accounts.data.items[0].category_id"
+          "$select": {
+            "source": "categories_accounts.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "accounts"
+          }
         },
         "limit": 100
       }
@@ -425,7 +453,14 @@
       "tool": "documents",
       "arguments": {
         "category_id": {
-          "$ref": "categories_loans.data.items[0].category_id"
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
         },
         "limit": 100
       }
@@ -439,7 +474,18 @@
       "tool": "read_document",
       "arguments": {
         "document_id": {
-          "$ref": "account_documents.data.items[0].document_id"
+          "$select": {
+            "source": "account_documents.data.items",
+            "entity_type": "document",
+            "id_field": "document_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "افتتاح حساب",
+              "افتتاح سپرده",
+              "فرم افتتاح"
+            ]
+          }
         },
         "max_chars": 12000
       }
@@ -453,7 +499,14 @@
       "arguments": {
         "query": "سپرده ارزی",
         "category_id": {
-          "$ref": "categories_deposits.data.items[0].category_id"
+          "$select": {
+            "source": "categories_deposits.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "deposits"
+          }
         },
         "limit": 20
       }
@@ -466,7 +519,17 @@
       "tool": "service_details",
       "arguments": {
         "service_id": {
-          "$ref": "search_fx_deposit.data.items[0].service_id"
+          "$select": {
+            "source": "search_fx_deposit.data.items",
+            "entity_type": "search_result",
+            "id_field": "service_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "سپرده ارزی"
+            ],
+            "require_service_id": true
+          }
         }
       }
     },
@@ -478,7 +541,16 @@
       "tool": "service_details",
       "arguments": {
         "service_id": {
-          "$ref": "services_deposits.data.items[0].service_id"
+          "$select": {
+            "source": "services_deposits.data.items",
+            "entity_type": "service",
+            "id_field": "service_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "سپرده"
+            ]
+          }
         }
       }
     },
@@ -492,7 +564,14 @@
       "arguments": {
         "query": "وام ازدواج",
         "category_id": {
-          "$ref": "categories_loans.data.items[0].category_id"
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
         },
         "limit": 20
       }
@@ -506,7 +585,18 @@
       "tool": "service_details",
       "arguments": {
         "service_id": {
-          "$ref": "search_marriage.data.items[0].service_id"
+          "$select": {
+            "source": "search_marriage.data.items",
+            "entity_type": "search_result",
+            "id_field": "service_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "وام ازدواج",
+              "تسهیلات ازدواج"
+            ],
+            "require_service_id": true
+          }
         }
       }
     },
@@ -520,7 +610,14 @@
       "arguments": {
         "query": "سرمایه در گردش",
         "category_id": {
-          "$ref": "categories_loans.data.items[0].category_id"
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
         },
         "limit": 20
       }
@@ -534,7 +631,17 @@
       "tool": "service_details",
       "arguments": {
         "service_id": {
-          "$ref": "search_working_capital.data.items[0].service_id"
+          "$select": {
+            "source": "search_working_capital.data.items",
+            "entity_type": "search_result",
+            "id_field": "service_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "سرمایه در گردش"
+            ],
+            "require_service_id": true
+          }
         }
       }
     },
@@ -549,7 +656,14 @@
       "arguments": {
         "query": "تعمیر مسکن",
         "category_id": {
-          "$ref": "categories_loans.data.items[0].category_id"
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
         },
         "limit": 20
       }
@@ -564,7 +678,18 @@
       "tool": "service_details",
       "arguments": {
         "service_id": {
-          "$ref": "search_repair.data.items[0].service_id"
+          "$select": {
+            "source": "search_repair.data.items",
+            "entity_type": "search_result",
+            "id_field": "service_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "تعمیر مسکن",
+              "تعمیر و بازسازی مسکن"
+            ],
+            "require_service_id": true
+          }
         }
       }
     },
@@ -591,7 +716,14 @@
       "arguments": {
         "query": "تسهیلات ارزی",
         "category_id": {
-          "$ref": "categories_loans.data.items[0].category_id"
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
         },
         "limit": 20
       }
@@ -604,7 +736,17 @@
       "tool": "service_details",
       "arguments": {
         "service_id": {
-          "$ref": "search_fx_loan.data.items[0].service_id"
+          "$select": {
+            "source": "search_fx_loan.data.items",
+            "entity_type": "search_result",
+            "id_field": "service_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "تسهیلات ارزی"
+            ],
+            "require_service_id": true
+          }
         }
       }
     },
@@ -711,7 +853,14 @@
       "arguments": {
         "query": "ضمانت",
         "category_id": {
-          "$ref": "categories_loans.data.items[0].category_id"
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
         },
         "limit": 20
       }
@@ -725,7 +874,14 @@
       "arguments": {
         "query": "ضامن",
         "category_id": {
-          "$ref": "categories_loans.data.items[0].category_id"
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
         },
         "limit": 20
       }
@@ -739,7 +895,14 @@
       "arguments": {
         "query": "وثیقه",
         "category_id": {
-          "$ref": "categories_loans.data.items[0].category_id"
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
         },
         "limit": 20
       }
@@ -820,7 +983,14 @@
       "tool": "list_pages",
       "arguments": {
         "category_id": {
-          "$ref": "categories_accounts.data.items[0].category_id"
+          "$select": {
+            "source": "categories_accounts.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "accounts"
+          }
         },
         "limit": 100
       }
@@ -831,7 +1001,17 @@
       "tool": "read_page",
       "arguments": {
         "page_id": {
-          "$ref": "list_pages_supplement.data.items[0].page_id"
+          "$select": {
+            "source": "list_pages_supplement.data.items",
+            "entity_type": "page",
+            "id_field": "page_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "حساب",
+              "سپرده"
+            ]
+          }
         },
         "max_chars": 12000
       }
@@ -850,10 +1030,56 @@
       "tool": "rss",
       "arguments": {
         "feed_id": {
-          "$ref": "rss_discover_supplement.data.items[0].feed_id"
+          "$select": {
+            "source": "rss_discover_supplement.data.items",
+            "entity_type": "feed",
+            "id_field": "feed_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "خبر",
+              "اخبار",
+              "tourism"
+            ]
+          }
         },
         "limit": 20
       }
     }
-  ]
+  ],
+  "core_wheel": {
+    "path": null,
+    "sha256": "22ae932ed6e66b67c53639056472db09afeae59319a6182d92d0c8dc4efb46c3"
+  },
+  "runtime_configuration_required": [
+    "project_root",
+    "profile_path",
+    "python",
+    "core_wheel_path",
+    "approval_record_path",
+    "output_path"
+  ],
+  "date_window": {
+    "timezone": "Asia/Tehran",
+    "calendar_days_inclusive": 30,
+    "published_from": "local_run_date-29d",
+    "published_through": "local_run_date",
+    "published_at_distinct_from": "observed_at"
+  },
+  "selection_policy": {
+    "runner": "tourism_20q_tool/run_tourism_20q.py",
+    "select_from_same_run": true,
+    "first_item_fallback": false,
+    "ambiguity": "record and fail dependent call",
+    "no_guess_ids": true
+  },
+  "call_limit": 200,
+  "execution_rules": {
+    "monotonic_deadline_seconds": 600,
+    "no_mutation_after_start": true,
+    "continue_independent_calls_after_dependency_failure": true,
+    "news_timezone": "Asia/Tehran",
+    "call_timeout_seconds": 45,
+    "incomplete_output_status": "PARTIAL"
+  }
 }
