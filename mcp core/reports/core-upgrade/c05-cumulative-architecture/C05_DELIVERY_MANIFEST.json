@@ -1,28 +1,104 @@
 {
+  "mission": "C05 cumulative architecture and offline regression",
+  "branch": "mission/c05-cumulative-architecture",
   "base_commit": "d8cb89b1009617800aa2886fa545370b8a12aad1",
+  "previous_pr6_head": "bcf951b77895d33c820be30d3e978201e5c737a4",
   "files": [
     {
-      "path": "C05_ARCHITECTURE_ROOT_CAUSE.md",
-      "git_blob_sha": "fd212e817b040f064aa96dcd984a3c71e0f8b58e"
+      "path": "AGENTS.md",
+      "size_bytes": 1939,
+      "sha256": "982fa251cd6da20ebecd309e42ed3a00e99d0951c2ac49d0cad5fef77a50810a"
     },
     {
-      "path": "C05_TEST_MATRIX.json",
-      "git_blob_sha": "3f92670b1e41babe627ba276a9a44d0077f5d33d"
+      "path": ".github/workflows/core-step04-windows.yml",
+      "size_bytes": 1654,
+      "sha256": "ddcdc434a3e7478b77477dc87b7664bb684baa90791652796519fdc751db95ec"
     },
     {
-      "path": "C05_OFFLINE_REGRESSION.md",
-      "git_blob_sha": "8a9b7a41de1054fceaa21c80c40b2b26bb2e4f2b"
+      "path": "mcp core/pyproject.toml",
+      "size_bytes": 649,
+      "sha256": "090210081d7fd63a9895497b3a58ee6e49b4f17f92b2a590f0b3d69180d17fcd"
     },
     {
-      "path": "C05_CUMULATIVE_EVOLUTION.md",
-      "git_blob_sha": "b91ad16ecc930cc6e8521a6a9b18dfbe32f1a4fa"
+      "path": "mcp core/src/shahab_mcp_core/banking.py",
+      "size_bytes": 11032,
+      "sha256": "53c66d1c0ea3b2d1d793479196ac225d218bbf2aefa35151d2d39e6f868ec552"
     },
     {
-      "path": "execution_ledger.jsonl",
-      "git_blob_sha": "fbff9c831d43e797c0a82a59b0103abe2eb56561"
+      "path": "mcp core/src/shahab_mcp_core/content.py",
+      "size_bytes": 19009,
+      "sha256": "232cb3d31763e6d75c0f0e07614145108b72bea0af81d2e37a9cd1ae341c35cc"
+    },
+    {
+      "path": "mcp core/tests/test_banking_domain.py",
+      "size_bytes": 29775,
+      "sha256": "6d8c7fde8439a75922dc89c4c795c7a984d796a1a389d6e0ee244fa68dd19ed8"
+    },
+    {
+      "path": "mcp core/tests/test_step02_content_documents_systems.py",
+      "size_bytes": 23489,
+      "sha256": "f4ad1ee79521c47323535ccb6b5325e2f3d76493a8af838a985d545189e7dd74"
+    },
+    {
+      "path": "mcp core/tests/test_step04_all_tools_stdio.py",
+      "size_bytes": 11362,
+      "sha256": "ed3d233795df091e3a13a0005f6fccb9e2b2a12c39b055d50efb511962cb6700"
+    },
+    {
+      "path": "mcp core/scripts/c05_sdk_collector.py",
+      "size_bytes": 1034,
+      "sha256": "15807fa075fd846f8a624a66e2504dd3237f6f3b71f57190515593c70f4ac4a7"
+    },
+    {
+      "path": "mcp core/scripts/c05_regression_runner.py",
+      "size_bytes": 1158,
+      "sha256": "73036d105ef44af0f03dcd5bfd1eeb8d33a2f4e9b5046c78392b7e60722aa9fd"
+    },
+    {
+      "path": "mcp core/dist/shahab_mcp_core-0.2.5.dev7-py3-none-any.whl",
+      "size_bytes": 44314,
+      "sha256": "7e19ee7164940666f575f1d405938e47a0912e953bb06d234a545fb515e3758e"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/C05_ARCHITECTURE_ROOT_CAUSE.md",
+      "size_bytes": 13183,
+      "sha256": "4afa76a6772948538d131b04fc9c8857fe7c6a773c9d384bc2af68365c84beae"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/C05_TEST_MATRIX.json",
+      "size_bytes": 18209,
+      "sha256": "7e5b6364cc52815414ce7be52aa75efb903713857938539bd7b65140d96d6806"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/C05_OFFLINE_REGRESSION.md",
+      "size_bytes": 5216,
+      "sha256": "10b5dea8202f24b2e632c408d7322eafc1edb41f336d0d5dc42f467c0a2a00cb"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/C05_CUMULATIVE_EVOLUTION.md",
+      "size_bytes": 3669,
+      "sha256": "6b2ff5060a6ce078d1b98408b96e5e8c983fdc62133e91a0364fad64cd839c90"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/C05_LOCAL_RETEST.md",
+      "size_bytes": 6086,
+      "sha256": "3fc5ac0563356fbb23c6d6765742fc6ed61d8aa90ff98f5b047c80c90fcc746c"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/execution_ledger.jsonl",
+      "size_bytes": 4113,
+      "sha256": "cb33d52a88b9c213caafd011d559b165e5dc8baa78d07011424c022018b03253"
     }
   ],
-  "raw_archives_published": false,
-  "code_changes": 0,
-  "tests": "baseline replay only; see C05_TEST_MATRIX.json"
+  "file_count": 17,
+  "total_bytes": 195891,
+  "manifest_exclusions": {
+    "this_file": "self-hash is intentionally omitted",
+    "mcp core/PROJECT_FILE_MANIFEST.csv": "excluded from this manifest to prevent reciprocal hashing; it records the hashes/sizes of C05 core deliverables and excludes itself, consistent with the repository generator"
+  },
+  "raw_evidence_archives_published": false,
+  "live_bank_requests_this_mission": 0,
+  "live_c05_status": "PARTIAL",
+  "windows_ci": "pending on published PR6 head",
+  "final_remote_readback": "pending"
 }

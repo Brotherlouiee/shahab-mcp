@@ -1,124 +1,389 @@
 {
-  "mission": "C05 cumulative architecture review",
-  "scope": "offline only; zero live bank requests",
+  "mission": "C05 cumulative architecture and offline regression",
+  "scope": "No live bank requests in this cloud run. Original L01-L10 kept unchanged; A01-A17 evaluated separately.",
+  "source_refs": {
+    "PR4": "d8cb89b1009617800aa2886fa545370b8a12aad1",
+    "PR6_previous_head": "bcf951b77895d33c820be30d3e978201e5c737a4",
+    "PR5": "1ff9a8ad3ddad85f20257a24cb070fb505e6f96f",
+    "PR3": "59768dd94d186ee09b270f7a95525f74644cd3f8",
+    "PR2": "2a2ccdd743f6d7312e7af02ea5023fd5ff4a6438",
+    "main": "7a0cefbf64c8efc424abf4c8c5c08c1c7fb84628"
+  },
   "wheel": {
-    "version": "0.2.5.dev6",
-    "sha256": "22ae932ed6e66b67c53639056472db09afeae59319a6182d92d0c8dc4efb46c3"
+    "baseline": "0.2.5.dev6",
+    "baseline_sha256": "22ae932ed6e66b67c53639056472db09afeae59319a6182d92d0c8dc4efb46c3",
+    "candidate": "0.2.5.dev7",
+    "candidate_sha256": "7e19ee7164940666f575f1d405938e47a0912e953bb06d234a545fb515e3758e",
+    "candidate_size_bytes": 44314,
+    "stable_0_2_4_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db"
   },
-  "tests": [
-    [
-      "A01",
-      "minimal profile generic candidate classification",
-      "NOT_RUN",
-      "baseline 0 systems; no candidate patch"
-    ],
-    [
-      "A02",
-      "Persian aliases/Unicode normalization",
-      "NOT_RUN",
-      "no implementation or regression"
-    ],
-    [
-      "A03",
-      "bank-specific supplemental rule",
-      "NOT_RUN",
-      "no profile regression"
-    ],
-    [
-      "A04",
-      "news/guide/ad exclusion",
-      "NOT_RUN",
-      "no false-positive assertions"
-    ],
-    [
-      "A05",
-      "insufficient evidence stays unverified",
-      "PARTIAL",
-      "current code retains unverified refs; candidate stage absent"
-    ],
-    [
-      "A06",
-      "identity/destination/capability; no destination GET",
-      "PARTIAL",
-      "refs state destination_fetched=false; synthetic candidate not tested"
-    ],
-    [
-      "A07",
-      "relation requires source/config evidence",
-      "PARTIAL",
-      "condition inspected; regression not run"
-    ],
-    [
-      "A08",
-      "conflicts conservative",
-      "PARTIAL",
-      "existing tests identified; execution incomplete"
-    ],
-    [
-      "A09",
-      "two-profile isolation",
-      "NOT_RUN",
-      "not executed"
-    ],
-    [
-      "A10",
-      "third synthetic bank reuses generic rule",
-      "NOT_RUN",
-      "not implemented"
-    ],
-    [
-      "A11",
-      "profiles and 15 STDIO tools",
-      "PARTIAL",
-      "prior capture reports tools/list=15; no new run"
-    ],
-    [
-      "A12",
-      "C01-C09 regression incl security/cache/freshness/redirect",
-      "NOT_RUN",
-      "not run"
-    ],
-    [
-      "A13",
-      "Saman/Tourism unchanged; Core independent of REA",
-      "PARTIAL",
-      "no such files modified; no full-tree diff"
-    ],
-    [
-      "A14",
-      "before/after customization and error rates",
-      "NOT_MEASURED",
-      "no labeled independent dataset"
-    ],
-    [
-      "A15",
-      "same clean fixture offline before/after",
-      "PARTIAL",
-      "baseline only: SDK 2.3.0 STDIO; 15 tools, 0 systems, 116 refs, 2 mock GETs"
-    ],
-    [
-      "A16",
-      "SDK collector serialization",
-      "PARTIAL",
-      "alias mismatch inspected; corrected regression not executed"
-    ],
-    [
-      "A17",
-      "mock/live provenance and egress",
-      "PARTIAL",
-      "provenance ambiguity identified; HTTPX cannot prove OS-wide egress"
-    ]
-  ],
-  "prior_live_acceptance": {
-    "pass": 3,
-    "partial": 6,
-    "not_supported_evidenced": 1,
-    "fail": 0,
-    "note": "historical evidence, not this mission"
-  },
-  "this_mission": {
-    "passed": 0,
+  "full_suite": {
+    "command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+    "started_at_utc": "2026-12-04T18:12:00.451974+00:00",
+    "ended_at_utc": "2026-12-04T18:12:16.404353+00:00",
+    "elapsed_seconds": 15.952,
+    "passed": 78,
     "failed": 0,
-    "unrun_or_unmeasured": 17
-  }
+    "errors": 0,
+    "skipped": 0,
+    "subtests": 30,
+    "subtest_failures": 0,
+    "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; dev7 installed in disposable environment"
+  },
+  "prior_live_acceptance": [
+    {
+      "id": "L01",
+      "status": "PASS",
+      "expected": "15 MCP STDIO tools list",
+      "observed": "15 expected tools"
+    },
+    {
+      "id": "L02",
+      "status": "PARTIAL",
+      "expected": "evidence-backed digital-system inventory",
+      "observed": "0 systems, 83 unverified refs, two configured official GETs HTTP 200"
+    },
+    {
+      "id": "L03",
+      "status": "NOT_SUPPORTED_EVIDENCED",
+      "expected": "mobile/platform capability",
+      "observed": "Profile had no digital-system classification rules; query transport was corrupted in that call"
+    },
+    {
+      "id": "L04",
+      "status": "PARTIAL",
+      "expected": "fresh, semantically valid Persian service search",
+      "observed": "correct Unicode query returned not_found from cached data"
+    },
+    {
+      "id": "L05",
+      "status": "PARTIAL",
+      "expected": "same-run service-to-system relation",
+      "observed": "live service and details; no valid system ID, so no edge"
+    },
+    {
+      "id": "L06",
+      "status": "PASS",
+      "expected": "preserve evidence levels",
+      "observed": "links unverified; destination_fetched=false"
+    },
+    {
+      "id": "L07",
+      "status": "PARTIAL",
+      "expected": "verify short-link destination/capability",
+      "observed": "same-host link returned 302; redirect not followed"
+    },
+    {
+      "id": "L08",
+      "status": "PARTIAL",
+      "expected": "live negative control",
+      "observed": "not_found from cache; absence not established"
+    },
+    {
+      "id": "L09",
+      "status": "PARTIAL",
+      "expected": "prove no disallowed egress",
+      "observed": "application logs showed GET only; no complete process-wide egress capture"
+    },
+    {
+      "id": "L10",
+      "status": "PASS",
+      "expected": "fresh call after process restart",
+      "observed": "two HTTP 200 sources after restart"
+    }
+  ],
+  "a01_a17": [
+    {
+      "id": "A01",
+      "criterion": "Minimal Profile; generic positive candidate; no identity fabrication",
+      "status": "PASS",
+      "test_ids": [
+        "test_minimal_profile_adds_candidate_annotation_without_identity_or_destination_fetch"
+      ],
+      "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+      "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
+      "actual": "one candidate annotation; identity_status remains unverified; systems empty; only configured source URL requested",
+      "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
+      "evidence_files": [
+        "tests/test_step02_content_documents_systems.py"
+      ]
+    },
+    {
+      "id": "A02",
+      "criterion": "Persian normalization and aliases; preserve source witness",
+      "status": "PASS",
+      "test_ids": [
+        "test_generic_digital_system_candidate_is_conservative_and_unicode_safe",
+        "test_minimal_profile_adds_candidate_annotation_without_identity_or_destination_fetch"
+      ],
+      "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+      "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
+      "actual": "4/4 positive aliases across Persian ZWNJ, Arabic variants and English; exact anchor text retained in integration output",
+      "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
+      "evidence_files": [
+        "tests/test_banking_domain.py",
+        "tests/test_step02_content_documents_systems.py"
+      ]
+    },
+    {
+      "id": "A03",
+      "criterion": "Profile supplementation, precedence/conflicts, legacy behavior",
+      "status": "PASS",
+      "test_ids": [
+        "test_profile_named_system_stays_unverified_and_destination_is_never_fetched",
+        "test_conflicting_digital_system_rules_do_not_create_named_system",
+        "full regression"
+      ],
+      "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+      "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
+      "actual": "configured exact Profile rule remains the only route to named identity; conflicting rules stay unverified; legacy suite passes",
+      "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
+      "evidence_files": [
+        "tests/test_step02_content_documents_systems.py",
+        "tests/test_banking_domain.py"
+      ]
+    },
+    {
+      "id": "A04",
+      "criterion": "Generic/FAQ/news/guide/ad/third-party negatives",
+      "status": "PASS",
+      "test_ids": [
+        "test_generic_digital_system_candidate_is_conservative_and_unicode_safe"
+      ],
+      "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+      "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
+      "actual": "7/7 negatives rejected including generic term, FAQ/news/guide, no context, nonofficial host, English FAQ",
+      "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
+      "evidence_files": [
+        "tests/test_banking_domain.py"
+      ]
+    },
+    {
+      "id": "A05",
+      "criterion": "Insufficient evidence remains candidate/reference only",
+      "status": "PASS",
+      "test_ids": [
+        "test_minimal_profile_adds_candidate_annotation_without_identity_or_destination_fetch",
+        "identical fixture replay"
+      ],
+      "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+      "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
+      "actual": "candidate cannot create system; replay with no qualifying term remains at 0 systems and 0 candidates; absence is not claimed",
+      "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
+      "evidence_files": [
+        "tests/test_step02_content_documents_systems.py"
+      ]
+    },
+    {
+      "id": "A06",
+      "criterion": "Identity/destination/capability separation; no candidate target GET",
+      "status": "PASS",
+      "test_ids": [
+        "test_minimal_profile_adds_candidate_annotation_without_identity_or_destination_fetch",
+        "test_step04_all_tools_stdio"
+      ],
+      "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+      "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
+      "actual": "asserted all verification fields false; mock call list contains only configured source page; target not fetched",
+      "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
+      "evidence_files": [
+        "tests/test_step02_content_documents_systems.py",
+        "tests/test_step04_all_tools_stdio.py"
+      ]
+    },
+    {
+      "id": "A07",
+      "criterion": "Positive/negative service-system relation witness",
+      "status": "PASS",
+      "test_ids": [
+        "test_system_service_relation_requires_exact_profile_url_and_source_terms",
+        "test_service_system_relation_stays_absent_without_exact_profile_url"
+      ],
+      "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+      "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
+      "actual": "exact URL plus source terms creates evidenced edge; mismatch leaves edge absent",
+      "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
+      "evidence_files": [
+        "tests/test_step02_content_documents_systems.py"
+      ]
+    },
+    {
+      "id": "A08",
+      "criterion": "Name/rule/host conflicts remain unverified",
+      "status": "PASS",
+      "test_ids": [
+        "test_conflicting_digital_system_rules_do_not_create_named_system",
+        "candidate negative fixtures"
+      ],
+      "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+      "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
+      "actual": "conflicting Profile names/types create no named entity; nonofficial target does not receive candidate annotation",
+      "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
+      "evidence_files": [
+        "tests/test_step02_content_documents_systems.py",
+        "tests/test_banking_domain.py"
+      ]
+    },
+    {
+      "id": "A09",
+      "criterion": "Two-bank Profile, state/cache/registry separation and restart",
+      "status": "PASS",
+      "test_ids": [
+        "test_06_registry_survives_restart_and_isolates_bank",
+        "test_generic_candidate_rule_reuses_across_three_isolated_synthetic_banks",
+        "test_all_fifteen_tools_with_replay_across_two_server_starts"
+      ],
+      "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+      "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
+      "actual": "isolated state directories; registry isolation regression passes; deterministic IDs survive two process starts; no candidate/system state crossed",
+      "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
+      "evidence_files": [
+        "tests/test_core.py",
+        "tests/test_step02_content_documents_systems.py",
+        "tests/test_step04_all_tools_stdio.py"
+      ]
+    },
+    {
+      "id": "A10",
+      "criterion": "Third independent synthetic bank reuses generic logic",
+      "status": "PASS",
+      "test_ids": [
+        "test_generic_candidate_rule_reuses_across_three_isolated_synthetic_banks"
+      ],
+      "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+      "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
+      "actual": "three distinct synthetic Profiles use shared rule with zero copied digital-system Profile rules; all isolated",
+      "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
+      "evidence_files": [
+        "tests/test_step02_content_documents_systems.py"
+      ]
+    },
+    {
+      "id": "A11",
+      "criterion": "Actual SDK/STDIO, 15 tools, schema, calls, restart, old/new Profile",
+      "status": "PASS",
+      "test_ids": [
+        "test_all_fifteen_tools_with_replay_across_two_server_starts",
+        "test_mcp_sdk_python_fields_and_unicode_payload_roundtrip"
+      ],
+      "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+      "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
+      "actual": "SDK 2.3.0 real STDIO; 15 expected names and schemas; 15 unique calls each start; two server starts; stable IDs",
+      "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
+      "evidence_files": [
+        "tests/test_step04_all_tools_stdio.py",
+        "tests/test_banking_domain.py"
+      ]
+    },
+    {
+      "id": "A12",
+      "criterion": "Full C01-C09 regression including Windows and security cases",
+      "status": "PARTIAL",
+      "test_ids": [
+        "scripts/c05_regression_runner.py",
+        ".github/workflows/core-step04-windows.yml"
+      ],
+      "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+      "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
+      "actual": "Linux: 78 tests, 0 failures/errors/skips, 30 subtests, 0 failed. Windows run is triggered on PR6 head; final status awaited.",
+      "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
+      "evidence_files": [
+        "scripts/c05_regression_runner.py",
+        "tests/"
+      ]
+    },
+    {
+      "id": "A13",
+      "criterion": "Diff isolation; no Saman/Tourism/stable wheel/REA dependency changes",
+      "status": "PARTIAL",
+      "test_ids": [
+        "PR6 commit comparison and file-hash manifest"
+      ],
+      "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+      "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
+      "actual": "local candidate changes are restricted to shared Core classifier/collector/tests/package/workflow/reports. Post-push remote tree comparison and hash readback not yet complete at report generation.",
+      "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
+      "evidence_files": [
+        "C05_DELIVERY_MANIFEST.json"
+      ]
+    },
+    {
+      "id": "A14",
+      "criterion": "Independent labeled real-world before/after; FP/FN and saved work",
+      "status": "NOT_MEASURED",
+      "test_ids": [
+        "synthetic candidate test",
+        "same-hash Tourism replay"
+      ],
+      "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+      "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
+      "actual": "small authored fixture has 4/4 positives and 7/7 negatives, but no independent real-bank labeled set, comparable setup-time logs, or meaningful real-world precision/recall denominator. No savings claim.",
+      "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
+      "evidence_files": [
+        "C05_OFFLINE_REGRESSION.md"
+      ]
+    },
+    {
+      "id": "A15",
+      "criterion": "Same-hash replay before/after with SDK/STDIO/MockTransport",
+      "status": "PASS",
+      "test_ids": [
+        "baseline.json",
+        "after.json",
+        "C05_OFFLINE_REGRESSION.md"
+      ],
+      "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+      "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
+      "actual": "two exact body SHA-256 values unchanged; before/after 15 tools, 0 systems, 116 refs (94/22), 2 MockTransport GETs; candidate count remains 0. Provenance explicitly offline_mocktransport despite response freshness label.",
+      "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
+      "evidence_files": [
+        "C05_OFFLINE_REGRESSION.md"
+      ]
+    },
+    {
+      "id": "A16",
+      "criterion": "Correct SDK collector serialization; error, structured content, Unicode",
+      "status": "PASS",
+      "test_ids": [
+        "test_mcp_sdk_python_fields_and_unicode_payload_roundtrip",
+        "scripts/c05_sdk_collector.py"
+      ],
+      "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+      "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
+      "actual": "real SDK 2.3.0 model fields used; success/error, JSON aliases and Persian content serialize correctly; no Core wire contract change",
+      "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
+      "evidence_files": [
+        "tests/test_banking_domain.py",
+        "scripts/c05_sdk_collector.py"
+      ]
+    },
+    {
+      "id": "A17",
+      "criterion": "Mock/live provenance, allowlist, egress capture completeness",
+      "status": "PARTIAL",
+      "test_ids": [
+        "C05_OFFLINE_REGRESSION.md",
+        "C05_LOCAL_RETEST.md",
+        "execution ledger"
+      ],
+      "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
+      "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
+      "actual": "offline replay explicitly labeled offline_mocktransport and HTTPX requests limited to fixture URLs. Host rejected unshare network namespace with Operation not permitted; OS-wide/process egress is not proven. No evidence of unauthorized traffic.",
+      "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
+      "evidence_files": [
+        "C05_LOCAL_RETEST.md",
+        "C05_OFFLINE_REGRESSION.md"
+      ]
+    }
+  ],
+  "counts": {
+    "pass": 13,
+    "partial": 3,
+    "fail": 0,
+    "blocked": 0,
+    "not_measured": 1,
+    "total": 17
+  },
+  "count_note": "A13 becomes PASS only after remote compare and readback. A12 remains PARTIAL until Windows CI on the final published candidate SHA. Counts must be refreshed if those gates change.",
+  "live_status": "PARTIAL; this mission made zero live bank requests. Offline outcomes are not live acceptance."
 }

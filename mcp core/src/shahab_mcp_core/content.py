@@ -1,6 +1,7 @@
 from __future__ import annotations
 from urllib.parse import urlsplit
 from .models import response
+from .banking import classify_digital_system_candidate
 from .parsers import parse_contact_channels, parse_document, parse_faq, parse_html, parse_rss, safe_link, searchable_content, parse_public_date, parse_public_news, sort_public_news
 
 class ContentMixin:
@@ -108,6 +109,16 @@ class ContentMixin:
                                     self.registry.put_relation('service_uses_system',service_id,entity['system_id'],{'source_url':ref['source_url'],'source_sha256':ref['source_sha256'],'observed_at':ref['observed_at'],'evidence_type':'profile_digital_system_rule','details':{'rule_id':rule.rule_id,'matched_terms':rule.service_relation_terms}})
                     elif len(types)>1 or len(names)>1 or len(platforms)>1:
                         ref['identity_status']='conflicting_profile_rules'
+                if ref['identity_status']=='unverified_as_digital_system':
+                    candidate=classify_digital_system_candidate(
+                        label, parsed.get('text') or '',
+                        target_host_is_official=urlsplit(url).hostname in self.bank.official_domains,
+                    )
+                    if candidate:
+                        ref['candidate_classification']={**candidate,'evidence':{
+                            'anchor_text':label,'source_url':ref['source_url'],
+                            'source_sha256':ref['source_sha256'],'observed_at':ref['observed_at'],
+                        }}
                 refs.append(ref)
         if platform:systems=[x for x in systems if x.get('platform')==platform]
         if query:systems=[x for x in systems if query.casefold() in (x.get('system_name','')+' '+x.get('url','')).casefold()]

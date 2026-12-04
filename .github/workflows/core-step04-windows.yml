@@ -2,7 +2,7 @@ name: Core Step 04 Windows validation
 
 on:
   push:
-    branches: [mission/core-upgrade-c01-c09]
+    branches: [mission/core-upgrade-c01-c09, mission/c05-cumulative-architecture]
     paths:
       - "mcp core/**"
       - ".github/workflows/core-step04-windows.yml"
@@ -34,7 +34,7 @@ jobs:
           .step04-venv\Scripts\python.exe -m pip check
       - name: Install candidate wheel and verify metadata
         run: |
-          .step04-venv\Scripts\python.exe -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.5.dev5-py3-none-any.whl"
+          .step04-venv\Scripts\python.exe -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.5.dev7-py3-none-any.whl"
           .step04-venv\Scripts\python.exe -I -c "import importlib.metadata as m; import shahab_mcp_core; print(m.version('shahab-mcp-core')); print(shahab_mcp_core.__file__)"
       - name: Verify stable and candidate wheels
         working-directory: mcp core

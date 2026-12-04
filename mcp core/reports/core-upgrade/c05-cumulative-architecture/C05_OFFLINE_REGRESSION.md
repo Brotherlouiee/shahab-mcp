@@ -1,9 +1,48 @@
-# Offline regression record
+# C05 offline regression and package validation
 
-Executed baseline: MCP SDK 2.3.0 over actual STDIO subprocess, Core wheel 0.2.5.dev6 in isolated target, HTTPX MockTransport restricted to two configured URLs and GET. No external network or bank request.
+## Source and package under test
 
-Result: 15 tools exposed; no MCP protocol error; 0 system entities; 116 unverified references; exactly 2 mock requests. This is offline fixture replay, not live retrieval. Wheel SHA-256: 22ae932ed6e66b67c53639056472db09afeae59319a6182d92d0c8dc4efb46c3. Fixture hashes: 4bdd5a447b5845867e73e0d2bdf591e7d46bb1a6313b839cd754333db6939f21 and 16f806453efa466f3542a056dd9c8f7edd2c45a2b456ec646f131ddc8baad32f.
+- PR4 baseline source: `d8cb89b1009617800aa2886fa545370b8a12aad1`.
+- Candidate source in this PR6 commit: changes to `banking.py`, `content.py`, tests, and the two C05 helper scripts; PR6 remains based on PR4.
+- Runtime metadata: `0.2.5.dev7` (new candidate). Stable `0.2.4` SHA-256 remains `c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db`; prior `0.2.5.dev6` SHA-256 remains `22ae932ed6e66b67c53639056472db09afeae59319a6182d92d0c8dc4efb46c3`.
+- New Wheel: `shahab_mcp_core-0.2.5.dev7-py3-none-any.whl`, 44,314 bytes, SHA-256 `7e19ee7164940666f575f1d405938e47a0912e953bb06d234a545fb515e3758e`.
+- Python 3.12.16, MCP SDK 2.3.0, Linux x86_64, disposable copy of the already prepared environment. The original prepared Tourism environment and PR3 source/Profile were not modified. Its copied bank package distribution was removed from the disposable clone because it pinned stable 0.2.4 while the candidate Wheel was intentionally 0.2.5.dev7; no dependency pin or lock was changed. `pip check` then passed.
 
-Step02 unittest and full C01-C09 suite were not completed. No before/after implementation comparison exists. Prepared Tourism venv inspected read-only: Python 3.12.16; mcp 2.3.0; pip check clean; pytest/wheel/build absent. No dependency versions changed.
+## Executed commands and results
 
-This demonstrates SDK/STDIO with mocked HTTP and reference wheel. It does not prove live retrieval, identity, generic candidate classification or OS-wide egress. No code, wheel, profile, graph, stable 0.2.4, Saman or Tourism source changed.
+Working directory: `mcp core/` in a temporary PR4 source snapshot. Executed with the isolated environment interpreter (the path is relative to `mcp core/`):
+
+```bash
+../.venv/bin/python -m pip check
+../.venv/bin/python -I -c "import importlib.metadata as m, shahab_mcp_core; print(m.version('shahab-mcp-core')); print(shahab_mcp_core.__version__); print(shahab_mcp_core.__file__)"
+../.venv/bin/python -B scripts/verify_wheel.py
+SOURCE_DATE_EPOCH=0 ../.venv/bin/python -B scripts/build_core_wheel.py
+SOURCE_DATE_EPOCH=0 ../.venv/bin/python -B scripts/build_core_wheel.py
+../.venv/bin/python -B scripts/c05_regression_runner.py
+```
+
+Recorded durations (UTC, 2026-12-04):
+
+| Stage | Start–end UTC | Duration | Result |
+|---|---|---:|---|
+| `pip check` | 18:11:52.167–18:11:52.592 | 0.424 s | 0 broken requirements |
+| isolated import-origin/version | 18:11:52.592–18:11:52.675 | 0.084 s | metadata/runtime both 0.2.5.dev7; import from disposable venv site-packages |
+| Wheel verifier | 18:11:52.675–18:11:56.425 | 3.750 s | PASS; 15 source modules match; metadata, RECORD, isolated install/import checked |
+| deterministic build 1 | 18:11:56.425–18:11:58.340 | 1.915 s | PASS; SHA above |
+| deterministic build 2 | 18:11:58.340–18:12:00.452 | 2.112 s | PASS; byte-identical, same SHA |
+| complete Core unittest suite | 18:12:00.452–18:12:16.404 | 15.952 s | 78 run, 0 failures, 0 errors, 0 skipped; 30 subtests, 0 subtest failures |
+
+The full suite includes C01–C09 tests, HTTP/TLS/GET/allowlist/redirect and size limits, cache/freshness/provenance, registry and restart, generator, all-tool SDK/STDIO, relation rules, the new candidate and collector regressions. The all-tool STDIO scenario lists and calls all 15 tools across two server starts. All HTTP responses in synthetic tests are from test transports, not bank sites.
+
+## Focused acceptance evidence
+
+- Candidate classifier test: four contextual positive labels (Persian/ZWNJ, Arabic character variants, and English aliases) and seven negatives (generic term, FAQ/news/guide, insufficient context, nonofficial target, English FAQ). Results 4/4 candidate-only and 7/7 rejected.
+- Minimal Profile integration: one candidate annotation; no verified system and no destination call. The only mock GET is the configured source page.
+- Three synthetic bank Profiles reuse shared classification without bank-specific digital-system rules; each has isolated state.
+- Service relation: exact Profile service URL plus source context creates a witnessed edge; URL mismatch leaves the edge absent.
+- SDK collector regression uses real `mcp` 2.3.0 `Tool` and `CallToolResult` model objects. Python attributes are `input_schema`, `is_error`, and `structured_content`; output JSON aliases are `inputSchema`, `isError`, and `structuredContent`. Persian success content and an error result both round-trip. Provenance is explicit (`offline_mocktransport`/`live_tls_get`/`unknown`), never inferred from the SDK result.
+- Identical archived Tourism replay before/after used the same two body hashes: `4bdd5a447b5845867e73e0d2bdf591e7d46bb1a6313b839cd754333db6939f21` and `16f806453efa466f3542a056dd9c8f7edd2c45a2b456ec646f131ddc8baad32f`. Both runs used SDK 2.3.0/STDIO, exposed 15 tools, returned 0 systems and 116 references (94 official-page links, 22 unverified external references), and performed exactly two HTTPX MockTransport GETs. Candidate count remained 0. The after-record's response-level `freshness=live` is not live provenance: harness mode is `offline_mocktransport`; the mismatch is called out rather than accepted as live data.
+
+## CI
+
+The Windows workflow was amended in this PR6 branch to install the exact dev7 Wheel and run the existing verifier and complete pytest suite. Its push trigger explicitly includes `mission/c05-cumulative-architecture` so CI can run on the actual PR6 branch; PR4's branch workflow was not changed. Windows result is recorded in the final delivery manifest/ledger after the workflow run for the published commit. Linux is the local run above. No live bank request was made.

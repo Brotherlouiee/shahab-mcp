@@ -17,6 +17,64 @@ class Step02Tests(unittest.TestCase):
   if banking:config['banking']=banking
   path=root/'config'/'bank_profile.json';path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(config),encoding='utf-8')
   return load_profile(path)
+ def test_minimal_profile_adds_candidate_annotation_without_identity_or_destination_fetch(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td);profile=self.make(root,{'digital_systems':['https://bank.example.test/digital']})
+   calls=[]
+   body=('''<main><p>بانک خدمات بانکی و بانکداری الکترونیک ارائه می‌کند.</p>
+     <a href="https://bank.example.test/mobile">همراه‌بانک</a>
+     <a href="https://app-store.example.test/mobile">همراه بانک</a>
+     <a href="https://bank.example.test/faq">سوالات متداول همراه بانک</a>
+     <a href="https://bank.example.test/generic">سامانه</a></main>''').encode()
+   def handler(req):
+    calls.append((req.method,str(req.url)))
+    if req.url.path!='/digital':self.fail('candidate destination must not be fetched')
+    return httpx.Response(200,headers={'content-type':'text/html'},content=body)
+   client=SourceClient(profile,transport=httpx.MockTransport(handler));adapter=GenericBankAdapter(profile,client,PublicRegistry(profile))
+   result=adapter.call('digital_systems',{})
+   self.assertEqual(result.status,'partial');self.assertEqual(result.data['systems'],[])
+   refs=result.data['external_references'];annotated=[x for x in refs if x.get('candidate_classification')]
+   self.assertEqual(len(annotated),1);ref=annotated[0]
+   self.assertEqual(ref['label'],'همراه بانک')
+   self.assertEqual(ref['identity_status'],'unverified_as_digital_system')
+   self.assertFalse(ref['destination_fetched'])
+   self.assertEqual(ref['candidate_classification']['candidate_status'],'unverified_candidate')
+   self.assertFalse(ref['candidate_classification']['identity_verified'])
+   self.assertEqual(ref['candidate_classification']['evidence']['anchor_text'],'همراه بانک')
+   self.assertEqual(ref['candidate_classification']['evidence']['source_sha256'],result.sources[0]['sha256'])
+   self.assertEqual(calls,[('GET','https://bank.example.test/digital')])
+   client.close()
+ def test_generic_candidate_rule_reuses_across_three_isolated_synthetic_banks(self):
+  cases=[('alpha_bank','alpha.example.test','همراه بانک','mobile_banking'),
+         ('beta_bank','beta.example.test','اینترنت بانک','internet_banking'),
+         ('gamma_bank','gamma.example.test','Online banking','internet_banking')]
+  for bank_id,host,label,expected_type in cases:
+   with self.subTest(bank=bank_id),tempfile.TemporaryDirectory() as td:
+    root=Path(td);path=root/'config'/'bank_profile.json';path.parent.mkdir(parents=True)
+    profile_data={'schema_version':1,'bank_id':bank_id,'bank_name':bank_id.title(),'tool_prefix':'bank',
+      'official_domains':[host],'base_url':f'https://{host}/',
+      'source_routes':{'digital_systems':[f'https://{host}/digital']},'category_routes':{},'selectors':{},
+      'runtime':{'state_dir':'state','evidence_dir':'evidence'}}
+    path.write_text(json.dumps(profile_data,ensure_ascii=False),encoding='utf-8')
+    profile=load_profile(path);body=f'<main><p>خدمات بانکی برای مشتریان</p><a href="https://{host}/channel">{label}</a></main>'.encode()
+    calls=[];client=SourceClient(profile,transport=httpx.MockTransport(lambda req:(calls.append(str(req.url)) or httpx.Response(200,headers={'content-type':'text/html'},content=body))))
+    registry=PublicRegistry(profile);adapter=GenericBankAdapter(profile,client,registry);result=adapter.call('digital_systems',{})
+    candidates=[x for x in result.data['external_references'] if x.get('candidate_classification')]
+    self.assertEqual(len(candidates),1);self.assertEqual(candidates[0]['candidate_classification']['system_type'],expected_type)
+    self.assertEqual(candidates[0]['candidate_classification']['rule_version'],'banking-digital-candidate-v1')
+    self.assertEqual(result.data['systems'],[]);self.assertEqual(registry.values('systems'),[])
+    self.assertEqual(calls,[f'https://{host}/digital']);client.close()
+ def test_service_system_relation_stays_absent_without_exact_profile_url(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td);profile=self.make(root,{'services':['https://bank.example.test/services'],'digital_systems':['https://bank.example.test/digital']},selectors={'service_card':'.card','service_title':'h2','service_link':'a'},banking={'digital_system_rules':[{'rule_id':'mobile','source_routes':['digital_systems'],'system_name':'Sample Mobile','system_type':'mobile_banking','anchor_terms':['mobile banking'],'context_terms':['mobile banking access'],'service_url':'https://bank.example.test/other','service_relation_terms':['loan services']}]})
+   def handler(req):
+    if req.url.path=='/services':return httpx.Response(200,headers={'content-type':'text/html'},content=b'<main><div class="card"><h2>Loan</h2><a href="/loan">Details</a></div></main>')
+    return httpx.Response(200,headers={'content-type':'text/html'},content=b'<main><p>Mobile banking access for loan services.</p><a href="/mobile">Mobile banking</a></main>')
+   client=SourceClient(profile,transport=httpx.MockTransport(handler));registry=PublicRegistry(profile);adapter=GenericBankAdapter(profile,client,registry)
+   service=adapter.call('services',{}).data['items'][0];result=adapter.call('digital_systems',{'service_id':service['service_id']})
+   self.assertEqual(result.status,'partial');self.assertEqual(result.data['association_status'],'association_not_observed')
+   self.assertEqual(registry.relations(source_id=service['service_id'],relation_type='service_uses_system'),[])
+   client.close()
  def test_content_extraction_is_applied_and_raw_evidence_kept(self):
   with tempfile.TemporaryDirectory() as td:
    root=Path(td);profile=self.make(root,{'home':['https://bank.example.test/']},content_extraction={'by_route':{'home':{'rule_id':'home-body','root_selector':'#article','remove_selectors':['.ad']}}})
