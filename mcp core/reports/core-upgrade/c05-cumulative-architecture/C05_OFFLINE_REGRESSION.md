@@ -45,4 +45,4 @@ The full suite includes C01–C09 tests, HTTP/TLS/GET/allowlist/redirect and siz
 
 ## CI
 
-The Windows workflow was amended in this PR6 branch to install the exact dev7 Wheel and run the existing verifier and complete pytest suite. Its push trigger explicitly includes `mission/c05-cumulative-architecture` so CI can run on the actual PR6 branch; PR4's branch workflow was not changed. Windows result is recorded in the final delivery manifest/ledger after the workflow run for the published commit. Linux is the local run above. No live bank request was made.
+The PR6-specific Windows workflow installed the exact dev7 Wheel, passed `pip check`, confirmed import version/origin, ran the Wheel verifier, and executed the complete suite. GitHub Actions run #30 (`47397004798`) passed on source commit `fc7b0b8dd7237fc44d574875b002ecba859ee72c`: Windows Server 2025, Python 3.12.10, 78 passed, 30 subtests passed, zero failures/errors/skips; wall time 64 seconds. The Linux results above independently passed 78 tests and 30 subtests. This evidence covers offline CI only; it does not establish live bank acceptance. No live bank request was made.

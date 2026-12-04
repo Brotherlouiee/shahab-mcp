@@ -27,6 +27,6 @@ This PR6 update continues from the PR4 stable Core baseline and earlier C05 repo
 ## Review and next gates
 
 1. Review the additive candidate field and dev7 Wheel in PR6; do not merge automatically.
-2. Run Windows CI on the published PR6 head. Compare the exact resulting workflow SHA to that PR6 head.
+2. Windows CI run 47397004798 passed on source SHA `fc7b0b8dd7237fc44d574875b002ecba859ee72c` (78 tests, 30 subtests). The workflow now watches code, test, build, lock and workflow inputs, so reports-only closeout does not create redundant test runs.
 3. Perform the bounded, owner-authorized local C05 retest in `C05_LOCAL_RETEST.md`, with exact Wheel SHA and process-level egress evidence. Keep the run GET-only and do not follow redirects.
 4. Update the two knowledge source documents and regenerate the graph only in a separate owner-authorized knowledge-maintenance task. Proposed sections and graph lifecycle direction are in `C05_ARCHITECTURE_ROOT_CAUSE.md`; this PR does not write master knowledge/graph files.

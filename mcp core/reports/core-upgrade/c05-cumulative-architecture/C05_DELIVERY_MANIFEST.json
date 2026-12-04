@@ -11,8 +11,8 @@
     },
     {
       "path": ".github/workflows/core-step04-windows.yml",
-      "size_bytes": 1654,
-      "sha256": "ddcdc434a3e7478b77477dc87b7664bb684baa90791652796519fdc751db95ec"
+      "size_bytes": 1974,
+      "sha256": "46263d2184cab7fb4065c75a7e9bcab90bdf9072f09749b7666857dd0b2701c9"
     },
     {
       "path": "mcp core/pyproject.toml",
@@ -66,32 +66,32 @@
     },
     {
       "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/C05_TEST_MATRIX.json",
-      "size_bytes": 18209,
-      "sha256": "7e5b6364cc52815414ce7be52aa75efb903713857938539bd7b65140d96d6806"
+      "size_bytes": 18988,
+      "sha256": "8d35ca72ccc25ad1a645b9dd528b3a84218688c46ac95111af655cc1d2aa933c"
     },
     {
       "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/C05_OFFLINE_REGRESSION.md",
-      "size_bytes": 5216,
-      "sha256": "10b5dea8202f24b2e632c408d7322eafc1edb41f336d0d5dc42f467c0a2a00cb"
+      "size_bytes": 5331,
+      "sha256": "5775604a38b7f10d1006abae4b84b78519a685673fca40a64a76907f0136790d"
     },
     {
       "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/C05_CUMULATIVE_EVOLUTION.md",
-      "size_bytes": 3669,
-      "sha256": "6b2ff5060a6ce078d1b98408b96e5e8c983fdc62133e91a0364fad64cd839c90"
+      "size_bytes": 3816,
+      "sha256": "7aa09efcbb16c4dbfaede23ee65815952af61d81158d3fb2e6f6027f35ca70f1"
     },
     {
       "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/C05_LOCAL_RETEST.md",
-      "size_bytes": 6086,
-      "sha256": "3fc5ac0563356fbb23c6d6765742fc6ed61d8aa90ff98f5b047c80c90fcc746c"
+      "size_bytes": 6852,
+      "sha256": "b78271dd9b4bc4ab696cd2757c026c46465910c79fc23facc0743383d9718d1f"
     },
     {
       "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/execution_ledger.jsonl",
-      "size_bytes": 4113,
-      "sha256": "cb33d52a88b9c213caafd011d559b165e5dc8baa78d07011424c022018b03253"
+      "size_bytes": 5791,
+      "sha256": "87993047e05d48a7c6bc9d169c7231509640a22ae029a2d3e4c5f079326c8f92"
     }
   ],
   "file_count": 17,
-  "total_bytes": 195891,
+  "total_bytes": 199696,
   "manifest_exclusions": {
     "this_file": "self-hash is intentionally omitted",
     "mcp core/PROJECT_FILE_MANIFEST.csv": "excluded from this manifest to prevent reciprocal hashing; it records the hashes/sizes of C05 core deliverables and excludes itself, consistent with the repository generator"
@@ -99,6 +99,33 @@
   "raw_evidence_archives_published": false,
   "live_bank_requests_this_mission": 0,
   "live_c05_status": "PARTIAL",
-  "windows_ci": "pending on published PR6 head",
-  "final_remote_readback": "pending"
+  "windows_ci": {
+    "run_id": 47397004798,
+    "run_number": 30,
+    "commit_sha": "fc7b0b8dd7237fc44d574875b002ecba859ee72c",
+    "status": "success",
+    "tests": "78 passed; 30 subtests passed; 0 failures/errors/skips",
+    "os": "Windows Server 2025",
+    "python": "3.12.10",
+    "elapsed_seconds": 64,
+    "note": "This run verifies the exact Core code and tests delivered by the parent source commit; subsequent closeout edits are reports/manifests only."
+  },
+  "final_remote_readback": {
+    "source_commit_sha": "fc7b0b8dd7237fc44d574875b002ecba859ee72c",
+    "files_verified": 19,
+    "bytes_and_git_blob_sha": "match",
+    "note": "Final closeout commit will be fetched and verified independently; this manifest omits self-hash."
+  },
+  "security_review": {
+    "status": "PASS",
+    "files_scanned": 19,
+    "checks": [
+      "credential/token patterns",
+      "private keys",
+      "credential URLs and assignments",
+      "personal user paths"
+    ],
+    "matches": 0,
+    "tourism_project_included": false
+  }
 }

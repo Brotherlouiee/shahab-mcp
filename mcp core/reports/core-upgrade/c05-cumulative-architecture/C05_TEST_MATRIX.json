@@ -278,14 +278,14 @@
     {
       "id": "A12",
       "criterion": "Full C01-C09 regression including Windows and security cases",
-      "status": "PARTIAL",
+      "status": "PASS",
       "test_ids": [
         "scripts/c05_regression_runner.py",
         ".github/workflows/core-step04-windows.yml"
       ],
       "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
       "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
-      "actual": "Linux: 78 tests, 0 failures/errors/skips, 30 subtests, 0 failed. Windows run is triggered on PR6 head; final status awaited.",
+      "actual": "Linux: 78 passed, 0 failed/errors/skipped, 30 subtests passed. Windows Server 2025/Python 3.12.10 workflow run 47397004798 succeeded on exact source SHA fc7b0b8dd7237fc44d574875b002ecba859ee72c; verifier, pip check, install/import, and complete suite all passed (78 passed, 30 subtests).",
       "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
       "evidence_files": [
         "scripts/c05_regression_runner.py",
@@ -295,13 +295,13 @@
     {
       "id": "A13",
       "criterion": "Diff isolation; no Saman/Tourism/stable wheel/REA dependency changes",
-      "status": "PARTIAL",
+      "status": "PASS",
       "test_ids": [
         "PR6 commit comparison and file-hash manifest"
       ],
       "test_command": "../.venv/bin/python -B scripts/c05_regression_runner.py",
       "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
-      "actual": "local candidate changes are restricted to shared Core classifier/collector/tests/package/workflow/reports. Post-push remote tree comparison and hash readback not yet complete at report generation.",
+      "actual": "Remote compare against PR4 d8cb89b found exactly 19 intended paths and 0 deletions. All 19 changed files, including the binary Wheel, were fetched by base64 from GitHub at fc7b0b8dd7237fc44d574875b002ecba859ee72c and matched local bytes and uploaded blob SHAs. Stable 0.2.4/dev6 hashes match their references; PR3/Saman/main and knowledge graph unchanged.",
       "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
       "evidence_files": [
         "C05_DELIVERY_MANIFEST.json"
@@ -377,13 +377,27 @@
     }
   ],
   "counts": {
-    "pass": 13,
-    "partial": 3,
+    "pass": 15,
+    "partial": 1,
     "fail": 0,
     "blocked": 0,
     "not_measured": 1,
     "total": 17
   },
-  "count_note": "A13 becomes PASS only after remote compare and readback. A12 remains PARTIAL until Windows CI on the final published candidate SHA. Counts must be refreshed if those gates change.",
-  "live_status": "PARTIAL; this mission made zero live bank requests. Offline outcomes are not live acceptance."
+  "count_note": "A12 and A13 are supported by Linux/Windows execution and GitHub remote readback. A17 remains PARTIAL because process-wide egress isolation was not proven; A14 remains NOT_MEASURED.",
+  "live_status": "PARTIAL; this mission made zero live bank requests. Offline outcomes are not live acceptance.",
+  "windows_ci": {
+    "run_id": 47397004798,
+    "run_number": 30,
+    "status": "success",
+    "commit_sha": "fc7b0b8dd7237fc44d574875b002ecba859ee72c",
+    "os": "Windows Server 2025",
+    "python": "3.12.10",
+    "test_result": "78 passed; 30 subtests passed; complete job success"
+  },
+  "remote_readback": {
+    "commit_sha": "fc7b0b8dd7237fc44d574875b002ecba859ee72c",
+    "file_count": 19,
+    "result": "all content bytes and Git blob SHAs matched"
+  }
 }
