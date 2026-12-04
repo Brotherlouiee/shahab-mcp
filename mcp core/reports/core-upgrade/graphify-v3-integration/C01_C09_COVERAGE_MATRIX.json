@@ -1,0 +1,96 @@
+{
+  "controls": [
+    {
+      "control": "C01",
+      "source_explicit_node": "docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership",
+      "related_nodes": [
+        "tool_categories",
+        "service_category_identity_and_relations"
+      ],
+      "status": "PASS",
+      "note": "The source explicitly names C01 and category identity/multimembership."
+    },
+    {
+      "control": "C02",
+      "source_explicit_node": "docs_shahab_mcp_engineering_lessons_c02_classification_provenance_unknown_conflict",
+      "related_nodes": [
+        "c01_category_identity_multimembership",
+        "c03_typed_registry_lifecycle"
+      ],
+      "status": "PASS",
+      "note": "Source groups C01-C03 and specifies provenance, unknown/conflict."
+    },
+    {
+      "control": "C03",
+      "source_explicit_node": "docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle",
+      "related_nodes": [
+        "public_tool_registry_and_semantics",
+        "persistent_registry_and_restart"
+      ],
+      "status": "PASS",
+      "note": "Typed registry lifecycle and stable IDs/restart are source-backed."
+    },
+    {
+      "control": "C04",
+      "source_explicit_node": "docs_shahab_mcp_engineering_lessons_c04_document_candidate_and_verified_chain",
+      "related_nodes": [
+        "document_mime_signature_and_size",
+        "tool_read_document"
+      ],
+      "status": "PASS",
+      "note": "Candidate-to-verified chain and MIME/signature are explicit."
+    },
+    {
+      "control": "C05",
+      "source_explicit_node": "docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence",
+      "related_nodes": [
+        "digital_system_vs_link",
+        "tool_digital_systems"
+      ],
+      "status": "PASS",
+      "note": "System identity/capability and link distinction are explicit."
+    },
+    {
+      "control": "C06",
+      "source_explicit_node": "docs_shahab_mcp_engineering_lessons_c06_persian_search_scope_ranking",
+      "related_nodes": [
+        "generic_public_content_extraction",
+        "tool_search"
+      ],
+      "status": "PASS",
+      "note": "Persian search and valid-content scope are explicit."
+    },
+    {
+      "control": "C07",
+      "source_explicit_node": "docs_shahab_mcp_engineering_lessons_c07_content_root_selector_fallback",
+      "related_nodes": [
+        "generic_public_content_extraction",
+        "tool_read_page"
+      ],
+      "status": "PASS",
+      "note": "Content root/selector/fallback controls are explicit."
+    },
+    {
+      "control": "C08",
+      "source_explicit_node": "docs_shahab_mcp_engineering_lessons_c08_freshness_status_rss",
+      "related_nodes": [
+        "cache_freshness_per_item",
+        "rss_xml_and_date_validation",
+        "response_status_and_freshness_contract"
+      ],
+      "status": "PASS",
+      "note": "Per-item freshness and RSS processing are explicit."
+    },
+    {
+      "control": "C09",
+      "source_explicit_node": null,
+      "related_nodes": [
+        "repeatable_build_and_smoke",
+        "independent_installation_and_lock",
+        "wheel_version_hash_and_no_vendoring"
+      ],
+      "status": "PARTIAL",
+      "note": "Neither source labels a C09 section. The connected build/install/version/hash concepts are included without claiming a C09 source designation."
+    }
+  ]
+}
