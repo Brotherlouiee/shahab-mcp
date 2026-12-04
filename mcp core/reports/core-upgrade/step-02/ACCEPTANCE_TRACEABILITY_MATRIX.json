@@ -101,7 +101,7 @@
     {
       "id": "full-regression",
       "status": "PASS",
-      "evidence": "64 passed, 0 failed, 0 skipped from installed 0.2.5.dev2 candidate wheel in a fresh Python 3.12.16 venv; exact lock except Windows-only pywin32; includes fixed-plan 20-question MCP SDK/STDIO replay.",
+      "evidence": "64 passed, 0 failed, 0 skipped from installed 0.2.5.dev2 candidate wheel. The runner unit test used a synthetic offline plan with 20 placeholder questions and 15 tool calls; this is test-harness coverage, not an approved fixed bank questionnaire or bank acceptance.",
       "source_paths": [
         "mcp core/tests"
       ]

@@ -1,0 +1,20 @@
+{
+  "run_id": 47295043141,
+  "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47295043141",
+  "head_sha": "eee51ce0b723dfb4cd960d06d159167f345c85e2",
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "success",
+  "runner": "Windows Server 2025",
+  "python": "3.12.10",
+  "steps": [
+    "locked dependency install",
+    "pip check",
+    "candidate wheel install",
+    "isolated import metadata/path",
+    "wheel verifier",
+    "full pytest suite"
+  ],
+  "result": "73 passed; 0 failed; 0 skipped; 16 subtests passed",
+  "suite_seconds": 13.96
+}

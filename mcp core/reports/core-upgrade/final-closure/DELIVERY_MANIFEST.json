@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "purpose": "C01-C09 closure evidence delivery; graph is excluded from this closure and its acceptance.",
+  "branch": "mission/core-upgrade-c01-c09",
+  "base_commit": "eee51ce0b723dfb4cd960d06d159167f345c85e2",
+  "files": [
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/BANK_COMPATIBILITY_REPORT.md",
+      "size_bytes": 2094,
+      "sha256": "6f66504af34ed9a810947b144a0e0b084ceebdd025fbf2b7890e1559467bb618"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/C01_C09_TRACEABILITY_MATRIX.json",
+      "size_bytes": 8831,
+      "sha256": "d98143f013f80c7a1224dd944625f66b5a4924456eaa8464f03ef2fd908ecab1"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/FINAL_CLOSURE_REPORT.md",
+      "size_bytes": 6665,
+      "sha256": "63384c384ce2d9ee380fcadb0ef405de0c81236121597c0b90c9b1a41c50d3ba"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/FINAL_REGRESSION_REPORT.md",
+      "size_bytes": 2474,
+      "sha256": "f4e53ccc1c2bda37325ff440a30b5bf681662aa2d40fcd9239866f7eebd0891e"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/LICENSE_AND_NOTICE_AUDIT.md",
+      "size_bytes": 5179,
+      "sha256": "9c051e09bf1f086cec845506d6ed3cef00ad6574da3730f159ec5941f5ba2a57"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/OPEN_DECISIONS_AND_BLOCKERS.md",
+      "size_bytes": 1435,
+      "sha256": "156d0244f4882fcf793122055d47f6206209e6bf3da4f748d3dbb126c0208739"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/SKILL_V9_READINESS_AUDIT.md",
+      "size_bytes": 4604,
+      "sha256": "61ee1d527570d3885dbf3cf052b367d157c1f4fc0b80e2688e7d79f71708f427"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/artifacts/license_inventory.json",
+      "size_bytes": 11757,
+      "sha256": "d6bf8c0bb5086c97936a3027d4800fbb623203420029c4eb419b0e12ba85b254"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/artifacts/linux_environment.txt",
+      "size_bytes": 184,
+      "sha256": "299fc1c1bf42316d2954c49529c13b3eca301cd15f6ec2cd7b2ad8d094e08c8a"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/artifacts/linux_full_suite.txt",
+      "size_bytes": 175,
+      "sha256": "d68ad17a57777cdf37fece1c0b4dd97724441558088c1198113e51dbd2df854b"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/artifacts/linux_wheel_verification.json",
+      "size_bytes": 302,
+      "sha256": "e507a6d4e30370f6101670810fa123e45c419da9d8cdd7200f1e04e89b2d4fca"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/artifacts/security_scan.json",
+      "size_bytes": 386,
+      "sha256": "52f27602fd60e831a985a1aa617488b87017526827105e37f8065df822729803"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/artifacts/tourism_candidate_compatibility.json",
+      "size_bytes": 870,
+      "sha256": "3470d477b03b6c014832b633918d209b9270b4fa6babde76434cc88d3cc5f780"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/artifacts/windows_ci_summary.json",
+      "size_bytes": 578,
+      "sha256": "5062e512eafbf4da7a7d712a32b6e4038039abbe0b713f8f0687a466e4240e66"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/final-closure/execution_ledger.jsonl",
+      "size_bytes": 2124,
+      "sha256": "7e705f26b3991472c54084d7a479dfa009f111a2a866afcd4af5f8e80e5746c8"
+    }
+  ],
+  "manifest_self_hash": "omitted to avoid recursive hashing"
+}

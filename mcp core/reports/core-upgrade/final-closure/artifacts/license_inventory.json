@@ -1,0 +1,410 @@
+{
+  "python": "3.12.16 Linux",
+  "core_license_declared": false,
+  "core_license_files_found": [],
+  "runtime_lock_dependency_count": 37,
+  "dependencies": [
+    {
+      "package": "annotated-types",
+      "locked": "annotated-types==0.8.0",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": [
+        "annotated_types-0.8.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "anyio",
+      "locked": "anyio==4.16.0",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": [
+        "anyio-4.16.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "attrs",
+      "locked": "attrs==26.1.0",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": [
+        "attrs-26.1.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "beautifulsoup4",
+      "locked": "beautifulsoup4==4.15.0",
+      "direct": true,
+      "installed_linux": true,
+      "license_metadata": "MIT License",
+      "license_notice_files": [
+        "beautifulsoup4-4.15.0.dist-info/licenses/AUTHORS",
+        "beautifulsoup4-4.15.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "certifi",
+      "locked": "certifi==2026.11.20",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MPL-2.0",
+      "license_notice_files": [
+        "certifi-2026.11.20.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "cffi",
+      "locked": "cffi==2.1.1",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MIT-0",
+      "license_notice_files": [
+        "cffi-2.1.1.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "click",
+      "locked": "click==8.5.1",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "BSD-3-Clause",
+      "license_notice_files": [
+        "click-8.5.1.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "package": "cryptography",
+      "locked": "cryptography==50.0.2",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "Apache-2.0 OR BSD-3-Clause",
+      "license_notice_files": [
+        "cryptography-50.0.2.dist-info/licenses/LICENSE",
+        "cryptography-50.0.2.dist-info/licenses/LICENSE.APACHE",
+        "cryptography-50.0.2.dist-info/licenses/LICENSE.BSD"
+      ]
+    },
+    {
+      "package": "et_xmlfile",
+      "locked": "et_xmlfile==2.0.0",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": []
+    },
+    {
+      "package": "h11",
+      "locked": "h11==0.16.0",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": [
+        "h11-0.16.0.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "package": "httpcore",
+      "locked": "httpcore==1.0.9",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "BSD-3-Clause",
+      "license_notice_files": [
+        "httpcore-1.0.9.dist-info/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "package": "httpcore2",
+      "locked": "httpcore2==2.16.2",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "BSD-3-Clause",
+      "license_notice_files": [
+        "httpcore2-2.16.2.dist-info/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "package": "httpx",
+      "locked": "httpx==0.29.0",
+      "direct": true,
+      "installed_linux": true,
+      "license_metadata": "BSD-3-Clause",
+      "license_notice_files": [
+        "httpx-0.29.0.dist-info/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "package": "httpx2",
+      "locked": "httpx2==2.16.2",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "BSD-3-Clause",
+      "license_notice_files": [
+        "httpx2-2.16.2.dist-info/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "package": "idna",
+      "locked": "idna==3.20",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "BSD-3-Clause",
+      "license_notice_files": [
+        "idna-3.20.dist-info/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "package": "jsonschema",
+      "locked": "jsonschema==4.26.0",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": [
+        "jsonschema-4.26.0.dist-info/licenses/COPYING"
+      ]
+    },
+    {
+      "package": "jsonschema-specifications",
+      "locked": "jsonschema-specifications==2025.9.1",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": [
+        "jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING"
+      ]
+    },
+    {
+      "package": "mcp",
+      "locked": "mcp==2.3.0",
+      "direct": true,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": [
+        "mcp-2.3.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "mcp-types",
+      "locked": "mcp-types==2.3.0",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": [
+        "mcp_types-2.3.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "openpyxl",
+      "locked": "openpyxl==3.1.5",
+      "direct": true,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": []
+    },
+    {
+      "package": "opentelemetry-api",
+      "locked": "opentelemetry-api==1.45.2",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "Apache-2.0",
+      "license_notice_files": [
+        "opentelemetry_api-1.45.2.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "pycparser",
+      "locked": "pycparser==3.12",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "BSD-3-Clause",
+      "license_notice_files": [
+        "pycparser-3.12.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "pydantic",
+      "locked": "pydantic==2.14.4",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": [
+        "pydantic-2.14.4.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "pydantic_core",
+      "locked": "pydantic_core==2.50.5",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": [
+        "pydantic_core-2.50.5.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "PyJWT",
+      "locked": "PyJWT==2.15.1",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": [
+        "pyjwt-2.15.1.dist-info/licenses/AUTHORS.rst",
+        "pyjwt-2.15.1.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "pypdf",
+      "locked": "pypdf==7.2.0",
+      "direct": true,
+      "installed_linux": true,
+      "license_metadata": "BSD-3-Clause",
+      "license_notice_files": [
+        "pypdf-7.2.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "python-multipart",
+      "locked": "python-multipart==0.0.34",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "Apache-2.0",
+      "license_notice_files": [
+        "python_multipart-0.0.34.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "package": "pywin32",
+      "locked": "pywin32==312; sys_platform == \"win32\"",
+      "direct": false,
+      "installed_linux": false,
+      "license_metadata": "NOT_INSTALLED_ON_LINUX",
+      "license_notice_files": []
+    },
+    {
+      "package": "referencing",
+      "locked": "referencing==0.37.0",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": [
+        "referencing-0.37.0.dist-info/licenses/COPYING"
+      ]
+    },
+    {
+      "package": "rpds-py",
+      "locked": "rpds-py==2026.9.1",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": [
+        "rpds_py-2026.9.1.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "soupsieve",
+      "locked": "soupsieve==4.1.3",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": [
+        "soupsieve-4.1.3.dist-info/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "package": "sse-starlette",
+      "locked": "sse-starlette==3.7.1",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "BSD-3-Clause",
+      "license_notice_files": [
+        "sse_starlette-3.7.1.dist-info/licenses/AUTHORS",
+        "sse_starlette-3.7.1.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "starlette",
+      "locked": "starlette==1.10.0",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "BSD-3-Clause",
+      "license_notice_files": [
+        "starlette-1.10.0.dist-info/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "package": "truststore",
+      "locked": "truststore==0.10.5",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": [
+        "truststore-0.10.5.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "typing-inspection",
+      "locked": "typing-inspection==0.4.5",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "MIT",
+      "license_notice_files": [
+        "typing_inspection-0.4.5.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "typing_extensions",
+      "locked": "typing_extensions==4.16.0",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "PSF-2.0",
+      "license_notice_files": [
+        "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "package": "uvicorn",
+      "locked": "uvicorn==0.55.0",
+      "direct": false,
+      "installed_linux": true,
+      "license_metadata": "BSD-3-Clause",
+      "license_notice_files": [
+        "uvicorn-0.55.0.dist-info/licenses/LICENSE.md"
+      ]
+    }
+  ],
+  "windows_marker_dependency": {
+    "wheel": "pywin32-312-cp312-cp312-win_amd64.whl",
+    "size_bytes": 6914841,
+    "sha256": "b457f6d628a47e8a7346ce22acb7e1a46a4a78b52e1d17e1af56871bd19a93bc",
+    "license_metadata": "PSF",
+    "license_notice_files": [
+      "adodbapi/license.txt",
+      "pythonwin/License.txt",
+      "pythonwin/Scintilla-License.txt",
+      "pythonwin/pywin/idle/LICENSE.txt",
+      "pywin32-312.dist-info/licenses/adodbapi/license.txt",
+      "pywin32-312.dist-info/licenses/com/License.txt",
+      "pywin32-312.dist-info/licenses/com/win32comext/mapi/src/MAPIStubLibrary/LICENSE",
+      "pywin32-312.dist-info/licenses/isapi/README.txt",
+      "pywin32-312.dist-info/licenses/pythonwin/License.txt",
+      "pywin32-312.dist-info/licenses/pythonwin/Scintilla/License.txt",
+      "pywin32-312.dist-info/licenses/pythonwin/pywin/idle/LICENSE.txt",
+      "pywin32-312.dist-info/licenses/win32/License.txt",
+      "win32/License.txt",
+      "win32com/License.txt",
+      "win32comext/License.txt",
+      "win32comext/mapi/MAPIStubLibrary-License.txt",
+      "win32comext/mapi/NOTICE.md"
+    ]
+  },
+  "scope_note": "Metadata declarations and packaged notice/license paths recorded. Not a legal opinion; project owner must decide project license and publication/redistribution terms.",
+  "build_system_dependency": {
+    "package": "setuptools",
+    "version": "84.2.1",
+    "role": "PEP 517 build backend requirement from pyproject.toml",
+    "license_metadata": "MIT",
+    "installed_and_checked_in_temporary_compatibility_venv": true
+  }
+}

@@ -1,0 +1,5 @@
+python=Python 3.12.16
+platform=Linux x86_64
+pip check: No broken requirements found.
+version=0.2.5.dev5
+origin=<isolated-venv>/lib/python3.12/site-packages/shahab_mcp_core/__init__.py
