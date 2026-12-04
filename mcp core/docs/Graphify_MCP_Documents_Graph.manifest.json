@@ -1,12 +1,27 @@
 {
-  "graphify_version": "0.9.124",
-  "graphify_command": "Reported: uv tool run --from graphifyy graphify --version; diagnose multigraph; explain; export html. Semantic extraction and build_from_json/cluster/score_all/to_json reported in supplied Markdown; not independently rerun.",
+  "graphify_version": "0.9.125",
+  "graphify_command": "uv tool run --from 'graphifyy==0.9.125' graphify cluster-only <TEMP_CORPUS> --graph <TEMP_CORPUS>/graphify-out/graph.json --no-label --no-viz; uv tool run --from 'graphifyy==0.9.125' graphify diagnose multigraph --graph <TEMP_CORPUS>/graphify-out/graph.json --json",
+  "semantic_extraction": "Graphify extraction-spec host-agent workflow over only the two input documents; assembled and clustered with Graphify 0.9.125.",
   "inputs": {
-    "SHAHAB_MCP_ENGINEERING_LESSONS.md": "32210d0013c9f7261500a72e78e7bd9799c0ae727d300c53a346ec69bfe5b447",
-    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "bd313dfee9dcaaa717f30908fdd99a5f04790e0453923590e3cb8eea42ca606a"
+    "SHAHAB_MCP_ENGINEERING_LESSONS.md": "0e4ce7652623684e28687f06eb44fa8ee96cba5fecad53e85fadf96fae442581",
+    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "9c1ef86943c151e4135a3438acdbc96b2b5aad312fda06c589152b2407ef3968"
+  },
+  "input_sizes_bytes": {
+    "SHAHAB_MCP_ENGINEERING_LESSONS.md": 48170,
+    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": 43295
   },
   "outputs": {
-    "Graphify_MCP_Documents_Graph.json": "854bea0059bdd4c93f2f0e1ea1fad744ef9e47a290503507c1ac83f1ccd6eab7",
-    "Graphify_MCP_Documents_Graph.md": "c582ba8711afaf6f49f4fddf5db0196a36816bfce2bfd4d510c6f972fb4e7688"
+    "Graphify_MCP_Documents_Graph.json": "ab421797cd166c5dc8d1f26e1b554e14789f780cac6ee6585b3fa1f61973e210",
+    "Graphify_MCP_Documents_Graph.md": "efa47862db42c2521b438fb4daedf1784e9224929a17161612aeaf4c6bb40ff2"
+  },
+  "output_sizes_bytes": {
+    "Graphify_MCP_Documents_Graph.json": 64030,
+    "Graphify_MCP_Documents_Graph.md": 64530
+  },
+  "counts": {
+    "nodes": 56,
+    "edges": 76,
+    "hyperedges": 1,
+    "clusters": 6
   }
 }
