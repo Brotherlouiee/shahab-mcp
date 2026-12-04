@@ -1,95 +1,51 @@
 {
-  "status": "OFFLINE_STRUCTURE_VALID",
-  "validated_utc": "2026-12-04T10:00:00Z",
-  "plan_path": "TOURISM_20Q_PLAN.json",
-  "plan_sha256": "63b010f64cfb232f53aeb9616b006eee00731b30212b04a8e3156f4bc16b83f2",
-  "question_count": 20,
-  "family_counts": {
-    "accounts_deposits": 4,
-    "loans": 6,
-    "digital": 3,
-    "contact_branches": 2,
-    "docs_search": 2,
-    "news": 2,
-    "combined": 1
+  "status": "READY_FOR_OWNER_APPROVAL",
+  "live_acceptance": "NOT_RUN",
+  "real_score": "NOT_MEASURED",
+  "wheel": {
+    "version": "0.2.5.dev6",
+    "sha256": "22ae932ed6e66b67c53639056472db09afeae59319a6182d92d0c8dc4efb46c3",
+    "pip_check": "PASS",
+    "pip_check_seconds": 0.208
   },
-  "call_count": 42,
-  "unique_call_keys": 42,
-  "tool_count": 15,
-  "reference_count": 24,
-  "date_offset_count": 6,
-  "synthetic_fixture": "synthetic IDs/outputs only; no bank profile, network or live capture",
-  "runner_validation": "accepted synthetic schema; no capture invoked",
-  "score_validation": "NOT_RUN: no live raw output exists; synthetic score is not meaningful",
-  "live_execution": "NOT_RUN",
-  "score": "NOT_MEASURED",
-  "checks": [
-    {
-      "check": "20 ordered questions",
-      "passed": true
+  "plan": {
+    "questions": 20,
+    "calls": 42,
+    "distinct_tools": 15,
+    "semantic_selectors": 23,
+    "historical_equivalence": false,
+    "approved": false
+  },
+  "tests": {
+    "dedicated_selector_plan_and_gate": {
+      "passed": 18,
+      "failed": 0,
+      "wall_seconds": 0.084
     },
-    {
-      "check": "family distribution exact",
-      "passed": true
+    "core_regression_suite": {
+      "passed": 73,
+      "failed": 0,
+      "skipped": 0,
+      "subtests": 16,
+      "wall_seconds": 8.56
     },
-    {
-      "check": "42 unique calls / within 200",
-      "passed": true
+    "all_tools_stdio_fixture": {
+      "passed": 1,
+      "failed": 0,
+      "wall_seconds": 1.927,
+      "server_starts": 2,
+      "tools_list_count": 15,
+      "calls_per_start": 16,
+      "mode": "synthetic_replay_only"
     },
-    {
-      "check": "all 15 runner tools covered",
-      "passed": true
-    },
-    {
-      "check": "question coverage complete",
-      "passed": true
-    },
-    {
-      "check": "600 second budget",
-      "passed": true
-    },
-    {
-      "check": "all refs target earlier keys and resolve with synthetic fixture",
-      "passed": true
-    },
-    {
-      "check": "relative date offsets valid",
-      "passed": true
-    },
-    {
-      "check": "no hard-coded bank IDs in arguments",
-      "passed": true
-    },
-    {
-      "check": "local paths intentionally unresolved until approval",
-      "passed": true
-    },
-    {
-      "check": "draft remains unapproved",
-      "passed": true
-    },
-    {
-      "check": "runner synthetic schema validation",
-      "passed": true
-    },
-    {
-      "check": "score arithmetic contract 20x5x0..2 = 200",
-      "passed": true
-    },
-    {
-      "check": "37 lock packages and expected direct/transitive",
-      "passed": true
-    },
-    {
-      "check": "license artifact hashes consistent",
-      "passed": true
-    }
+    "unique_total_passed": 91,
+    "unique_total_failed": 0
+  },
+  "not_run": [
+    "live bank calls",
+    "600-second live wait/timeout simulation",
+    "actual acceptance score",
+    "live content/freshness"
   ],
-  "errors": [],
-  "limitations": [
-    "synthetic output shape validates reference syntax/resolution, not actual bank responses",
-    "first-item refs may be absent in real results; runner will record skipped dependent calls; human scoring must treat them as incomplete",
-    "Profile snapshot lacks branches/rss route configuration; tool coverage does not establish source availability",
-    "Core runner requires owner approval and valid absolute project/profile/python paths before capture"
-  ]
+  "note": "The targeted STDIO test is included in the 73-test suite and not double-counted."
 }
