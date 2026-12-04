@@ -1,10 +1,21 @@
 {
-  "schema_version": 1,
-  "created_utc": "2026-12-04T10:44:33.483752+00:00",
-  "scope": "Owner-review license and tourism 20Q package; no graph, source, profile or bank data; includes proprietary candidate wheel evidence.",
-  "file_count": 14,
-  "total_size_bytes": 150416,
+  "schema_version": 2,
+  "generated_utc": "2026-12-04T11:29:21.363730+00:00",
+  "scope": "Tourism 20-question approval package; no live requests; no Core/source/Profile/graph/Wheel changes.",
+  "self_hash_excluded": true,
+  "file_count": 21,
+  "total_size_bytes": 239076,
   "files": [
+    {
+      "path": "license-and-20q/20Q_EXECUTION_READINESS.md",
+      "size_bytes": 3836,
+      "sha256": "d7fcf4cf20484a6c43441c9de2f23d42e8df774db0a342240cd71edbaec0a74b"
+    },
+    {
+      "path": "license-and-20q/20Q_FREEZE_MANIFEST.json",
+      "size_bytes": 1806,
+      "sha256": "c197d9eaef7ca52f3bb4349b3e4335eb246ccb495d819d2eff297621ad352c63"
+    },
     {
       "path": "license-and-20q/20Q_LOCAL_RUN_GUIDE.md",
       "size_bytes": 3616,
@@ -12,13 +23,23 @@
     },
     {
       "path": "license-and-20q/20Q_PLAN_VALIDATION_REPORT.json",
-      "size_bytes": 2652,
-      "sha256": "5a5d63d9abd9ce65afb84d440e1e6a02a9075c58557978b2641e075a67c075ea"
+      "size_bytes": 1276,
+      "sha256": "affdff4626042a68f7004f3145e1e11a42a8692fb58a938894a96272cd0d94aa"
     },
     {
       "path": "license-and-20q/20Q_PLAN_VALIDATION_REPORT.md",
-      "size_bytes": 2330,
-      "sha256": "1bee7550f529de224f32bf61780b8ec09ad52c388749f50f39e1788c1cdc73e2"
+      "size_bytes": 5334,
+      "sha256": "3632829abf6efe9ba105e15ce1c3d05c75d5547d5116b0ce012fa1b5bf89a641"
+    },
+    {
+      "path": "license-and-20q/20Q_QUESTION_REVIEW_MATRIX.json",
+      "size_bytes": 53100,
+      "sha256": "f438d7b69b3d35399420576501abd8956d4e802ab6634cd4a51542d9d3a28011"
+    },
+    {
+      "path": "license-and-20q/20Q_SCORING_AND_FAILURE_ATTRIBUTION.md",
+      "size_bytes": 4239,
+      "sha256": "bea70814ad306faaac85594fb4d74df0a56b470544738b4589bd8ce0eb914f1c"
     },
     {
       "path": "license-and-20q/20Q_SCORING_RUBRIC.json",
@@ -32,8 +53,8 @@
     },
     {
       "path": "license-and-20q/FINAL_STATUS.md",
-      "size_bytes": 1912,
-      "sha256": "44f8d0f40dda34f56c2421d9e82e8b97ea75a35bf2d29e7dca0c1e0b1a9af545"
+      "size_bytes": 1314,
+      "sha256": "bd8456da9d18ad72df6ea86bd7ce95e38294b18d9e034f7fabaaeeca22e0247f"
     },
     {
       "path": "license-and-20q/HISTORICAL_20Q_RECOVERY_REPORT.md",
@@ -42,8 +63,8 @@
     },
     {
       "path": "license-and-20q/OWNER_DECISIONS.md",
-      "size_bytes": 1094,
-      "sha256": "2c1d50054074b69bb7e61710f22026afb2cc29e4d36ceb85498ddac4b20492ce"
+      "size_bytes": 913,
+      "sha256": "af410691bbe8e29e45b560a23cf6c1313a1b2aada693d121fc644595e7a315c6"
     },
     {
       "path": "license-and-20q/PROJECT_LICENSE_DECISION.md",
@@ -62,18 +83,35 @@
     },
     {
       "path": "license-and-20q/TOURISM_20Q_PLAN.json",
-      "size_bytes": 35241,
-      "sha256": "63b010f64cfb232f53aeb9616b006eee00731b30212b04a8e3156f4bc16b83f2"
+      "size_bytes": 42021,
+      "sha256": "96527e7ffcf5238711d549bc77b76b1d27c1e8a52bdeafa0ffbc7e20aea8b0a4"
     },
     {
       "path": "license-and-20q/TOURISM_20Q_QUESTIONNAIRE.md",
-      "size_bytes": 24269,
-      "sha256": "3016b84e3de4383c795dd78a17eeea5a827f1637608f3662c46a30c0fbcd8fca"
+      "size_bytes": 24321,
+      "sha256": "965b4dbe2d23b64fbea4a8b3f7992ee399f79942646f7bd9da2a92a5b59cddf4"
     },
     {
       "path": "license-and-20q/execution_ledger.jsonl",
-      "size_bytes": 1462,
-      "sha256": "d718327645c939295d3969d51e9c1b837b0d00776eaa9386d91976704020a052"
+      "size_bytes": 3192,
+      "sha256": "883b9349edc7f2a769709102b940863a5d529e33cd23db557ba9f8968d69836c"
+    },
+    {
+      "path": "license-and-20q/tourism_20q_tool/run_tourism_20q.py",
+      "size_bytes": 4700,
+      "sha256": "72295df0ce4ebe39caf311f372245bc872056fd4d2ce22df666c2d97507fa4bd"
+    },
+    {
+      "path": "license-and-20q/tourism_20q_tool/semantic_selection.py",
+      "size_bytes": 4150,
+      "sha256": "1d8870e8106a63ce827f5bd717ffeb801e2ff8af71138bfc6cc28ffec7228407"
+    },
+    {
+      "path": "license-and-20q/tourism_20q_tool/test_semantic_selection.py",
+      "size_bytes": 7418,
+      "sha256": "7d2f24f64365cc045df85ff7d1703b266dead0821644d1792fd54b8af7134f26"
     }
-  ]
+  ],
+  "live_status": "NOT_RUN",
+  "owner_approval": "PENDING"
 }
