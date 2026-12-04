@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "plan_id": "tourism-20q-v3-draft",
+  "status": "READY_FOR_OWNER_APPROVAL",
+  "approved": false,
+  "approval_ref": null,
+  "wheel": {
+    "version": "0.2.5.dev6",
+    "sha256": "22ae932ed6e66b67c53639056472db09afeae59319a6182d92d0c8dc4efb46c3"
+  },
+  "files": {
+    "TOURISM_20Q_QUESTIONNAIRE.md": {
+      "sha256": "965b4dbe2d23b64fbea4a8b3f7992ee399f79942646f7bd9da2a92a5b59cddf4",
+      "size_bytes": 24321
+    },
+    "TOURISM_20Q_PLAN.json": {
+      "sha256": "96527e7ffcf5238711d549bc77b76b1d27c1e8a52bdeafa0ffbc7e20aea8b0a4",
+      "size_bytes": 42021
+    },
+    "20Q_SCORING_AND_FAILURE_ATTRIBUTION.md": {
+      "sha256": "bea70814ad306faaac85594fb4d74df0a56b470544738b4589bd8ce0eb914f1c",
+      "size_bytes": 4239
+    },
+    "20Q_QUESTION_REVIEW_MATRIX.json": {
+      "sha256": "f438d7b69b3d35399420576501abd8956d4e802ab6634cd4a51542d9d3a28011",
+      "size_bytes": 53100
+    },
+    "20Q_PLAN_VALIDATION_REPORT.md": {
+      "sha256": "3632829abf6efe9ba105e15ce1c3d05c75d5547d5116b0ce012fa1b5bf89a641",
+      "size_bytes": 5334
+    },
+    "20Q_EXECUTION_READINESS.md": {
+      "sha256": "d7fcf4cf20484a6c43441c9de2f23d42e8df774db0a342240cd71edbaec0a74b",
+      "size_bytes": 3836
+    },
+    "tourism_20q_tool/semantic_selection.py": {
+      "sha256": "1d8870e8106a63ce827f5bd717ffeb801e2ff8af71138bfc6cc28ffec7228407",
+      "size_bytes": 4150
+    },
+    "tourism_20q_tool/run_tourism_20q.py": {
+      "sha256": "72295df0ce4ebe39caf311f372245bc872056fd4d2ce22df666c2d97507fa4bd",
+      "size_bytes": 4700
+    },
+    "tourism_20q_tool/test_semantic_selection.py": {
+      "sha256": "7d2f24f64365cc045df85ff7d1703b266dead0821644d1792fd54b8af7134f26",
+      "size_bytes": 7418
+    }
+  },
+  "note": "Any edit to these frozen inputs requires a new owner review and approval."
+}
