@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/Brotherlouiee/shahab-mcp",
+  "pr3": {"branch":"mission/gardeshgari-independent-remediation","head":"9deeb027413c101370dd2460f5f7a26477cc1438","project_version":"0.1.0"},
+  "pr4": {"branch":"mission/core-upgrade-c01-c09","head":"d8cb89b1009617800aa2886fa545370b8a12aad1","core_wheel":"0.2.5.dev6","core_wheel_sha256":"22ae932ed6e66b67c53639056472db09afeae59319a6182d92d0c8dc4efb46c3"},
+  "git_blob_sha1": {
+    "pr3_profile":"038e71ece75e06a76663dc9bc8a1892e393a9a72",
+    "pr3_adapter":"2291e04f2d97952c20bc6b99e11b003bb919e0a1",
+    "pr4_contracts":"e9aa09d0ca6e428049719e1887ce1959bc1bdd4d",
+    "pr4_content":"c80c8ca2b862969ac21d959be028c471ad3db872",
+    "pr4_source":"1d7e58d0096e4999e164687923c9ac17f2154091"
+  },
+  "bank_mcp_calls": 0,
+  "verified_live_bank_contacts": 0
+}

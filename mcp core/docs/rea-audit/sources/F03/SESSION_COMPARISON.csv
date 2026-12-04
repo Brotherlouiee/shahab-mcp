@@ -1,0 +1,5 @@
+mission,scope,owner,UTC_timestamp,method,result,limitation
+F03,current Codex tool catalog,active session,2026-12-04,ALL_TOOLS inventory,REA not exposed,does not prove saved registration is broken
+F03,local REA STDIO MCP server,local child process,2026-12-04T10:59:22Z,SDK tools/list + analyze_javascript_application,274 tools and tool call status=ok,not a Codex-hosted session
+F02B,historical Codex MCP local fixture,prior session,2026-12-03,REA MCP browser Launch/Connect,previous report records pass,not re-executed in this mission
+F03,fresh independent Codex sessions,not run,2026-12-04,requires host restart/reopen,RESTART_REQUIRED,two-session acceptance remains open

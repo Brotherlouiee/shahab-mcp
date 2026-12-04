@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "package": "REA-AUDIT",
+  "content_revision": "R4 (owner supplied; historical baseline)",
+  "input_archive": {
+    "name": "REA-AUDIT-updated-2026-12-04-r4(1).zip",
+    "size_bytes": 110865,
+    "sha256": "de158f8d87e9ee057747518174bcc77d45cb313549131d55707dee76a7f8380b",
+    "payload_manifest_rows": 43,
+    "payload_manifest_verified": "43/43",
+    "zip_integrity": "passed",
+    "archive_sha_discrepancy": "REVISION_R4_VALIDATION.md records 4f569920538b388c4aa801978178c8b31edddf8227932525e8a691d6af9a84bf for a nested ZIP; uploaded ZIP SHA differs. Do not claim byte-identical archive provenance."
+  },
+  "published_file_count": 37,
+  "published_files": [
+    {
+      "path": "ACCEPTANCE_CRITERIA_MATRIX.csv",
+      "source_path": "REA-AUDIT/ACCEPTANCE_CRITERIA_MATRIX.csv",
+      "source_sha256": "a3b3d4f1a121defbc6bf2eeba687648951bf8506de6fbacf5aea98903b9632d3",
+      "size_bytes": 4673,
+      "sha256": "73d3e34f0661f1b978d25c8b2bc4c2bc034247a95fc51090c7285226200061d3",
+      "redacted": false
+    },
+    {
+      "path": "ERROR_AND_RETRY_REGISTER.csv",
+      "source_path": "REA-AUDIT/ERROR_AND_RETRY_REGISTER.csv",
+      "source_sha256": "4d5f5e11746e7909ce67ea35d4506c69ad4c7c60e0495c78ee0b3d8e33da9ec8",
+      "size_bytes": 8155,
+      "sha256": "d63b50dbf3bcc26961aa1434fd6597a77647328f10ede546aa4b317c80e7726d",
+      "redacted": true
+    },
+    {
+      "path": "EVIDENCE_INDEX.csv",
+      "source_path": "REA-AUDIT/EVIDENCE_INDEX.csv",
+      "source_sha256": "bc5006391ca7126e15e09f41a406938079e87d66f6d1d9fe3d9c3a5df71bab7e",
+      "size_bytes": 5786,
+      "sha256": "302b9d6ef8dfdbea6d3733e4d8a59ae4dbe766ccfe00aa9f63f8b2bff9c15372",
+      "redacted": true
+    },
+    {
+      "path": "EXECUTION_TIMELINE.csv",
+      "source_path": "REA-AUDIT/EXECUTION_TIMELINE.csv",
+      "source_sha256": "c3336738de197f949785d2048d7abc3886c3c457ff5be32cc6147ba9db3b9fc8",
+      "size_bytes": 4377,
+      "sha256": "ce04fd6ff84e6013f2f04e76e6e4982cc6d573a6f122dc7c39f66ad2968f5135",
+      "redacted": false
+    },
+    {
+      "path": "KG_ACCEPTANCE_TEST_MATRIX.json",
+      "source_path": "generated",
+      "size_bytes": 5682,
+      "sha256": "961e98019e325a9d5ca62d5e9ece6bc657b876619b6cf876e8931ecf09178e7c",
+      "redacted": false
+    },
+    {
+      "path": "README.md",
+      "source_path": "generated",
+      "size_bytes": 3640,
+      "sha256": "0c3c01001ede213bd1db7d5155e54dff8c19081372f8aff366054edd8d446fb7",
+      "redacted": false
+    },
+    {
+      "path": "REA_ANDROID_INSTALLATION_LESSONS_AND_RUNBOOK.md",
+      "source_path": "REA-AUDIT/REA_ANDROID_INSTALLATION_LESSONS_AND_RUNBOOK.md",
+      "source_sha256": "c39477ac12d9688aa9e68d952a1ec237279672ef587c3ed4898ff2a95df471d6",
+      "size_bytes": 89467,
+      "sha256": "eb310f360321cae7fee7fc8e4133483d37921c9f20be6be02140cd2daa444053",
+      "redacted": true
+    },
+    {
+      "path": "REA_INSTALLATION_FAILURE_AND_EFFICIENCY_AUDIT.md",
+      "source_path": "REA-AUDIT/REA_INSTALLATION_FAILURE_AND_EFFICIENCY_AUDIT.md",
+      "source_sha256": "d86fa4e716fdfb59f0f29d0b7a6b6f0e7ab8d9544900006359771452327abc35",
+      "size_bytes": 27980,
+      "sha256": "3936a423f8ec8ce01b97f4a12213f94088018699b6c3c03f423cf16805c119d0",
+      "redacted": true
+    },
+    {
+      "path": "REVISION_R3_VALIDATION.md",
+      "source_path": "REA-AUDIT/REVISION_R3_VALIDATION.md",
+      "source_sha256": "aec0fcf2040871d6726192621a21b3b6135311943deea9fedd4de0734c3d5f4e",
+      "size_bytes": 1584,
+      "sha256": "9f614b8999f950cab8353267f34956b7b3320e6e3e1ed340bc16312c25aec6d6",
+      "redacted": false
+    },
+    {
+      "path": "REVISION_R4_VALIDATION.md",
+      "source_path": "REA-AUDIT/REVISION_R4_VALIDATION.md",
+      "source_sha256": "af775577883f94bdca4395a599a33948fe9b23d443d87cc40c0ecf0cd8250852",
+      "size_bytes": 1751,
+      "sha256": "af775577883f94bdca4395a599a33948fe9b23d443d87cc40c0ecf0cd8250852",
+      "redacted": false
+    },
+    {
+      "path": "SKILL_REVISION_10_REPORT.md",
+      "source_path": "generated",
+      "size_bytes": 10576,
+      "sha256": "efd2e44fb86cf9f7e703365dc308adf734ff0b69548b6ccfd30e25ba2fac0d4d",
+      "redacted": false
+    },
+    {
+      "path": "SOURCE_PACKAGE_SHA256.csv",
+      "source_path": "REA-AUDIT/PACKAGE_SHA256.csv",
+      "source_sha256": "677fd212b31d0051a46ecdb3d28c686025d301d3fdcbafa706a1f0747897dd50",
+      "size_bytes": 4921,
+      "sha256": "677fd212b31d0051a46ecdb3d28c686025d301d3fdcbafa706a1f0747897dd50",
+      "redacted": false,
+      "note": "hashes refer to original unmodified package files"
+    },
+    {
+      "path": "TIME_AND_RESOURCE_METRICS.json",
+      "source_path": "REA-AUDIT/TIME_AND_RESOURCE_METRICS.json",
+      "source_sha256": "cbfaaa46ff83368abac21f7c66d39af82847f63481e1f0451fd8c68f11e5854e",
+      "size_bytes": 4099,
+      "sha256": "cbfaaa46ff83368abac21f7c66d39af82847f63481e1f0451fd8c68f11e5854e",
+      "redacted": false
+    },
+    {
+      "path": "sources/C05/C05_LIVE_REPORT.md",
+      "source_path": "REA-AUDIT/sources/C05/C05_LIVE_REPORT.md",
+      "source_sha256": "1696547781d280bd3d25eedc5d2687f7dc5fb74ba725140b66f47b240fef886e",
+      "size_bytes": 8252,
+      "sha256": "606b3b05a7935904d385514848c8cc70990bfe8896abbfd699ffa84d293af2ae",
+      "redacted": true
+    },
+    {
+      "path": "sources/C05/C05_NETWORK_AND_RUNTIME_LESSONS.md",
+      "source_path": "REA-AUDIT/sources/C05/C05_NETWORK_AND_RUNTIME_LESSONS.md",
+      "source_sha256": "2ea06c410e38aad94efaf169fae9a3035689b5257b8ebb2636427380d1d35c1a",
+      "size_bytes": 21943,
+      "sha256": "0ceeae276ce54ff1b2bf55fbd76131bc7e29b59d8a975904fad5109281236116",
+      "redacted": true
+    },
+    {
+      "path": "sources/C05/C05_TEST_RESULTS.json",
+      "source_path": "REA-AUDIT/sources/C05/C05_TEST_RESULTS.json",
+      "source_sha256": "3f3c1c35b6ff4ab84c79d2a0526f9624879ff200df5d601e396bd12054f8226e",
+      "size_bytes": 2227,
+      "sha256": "7be76d7f9d3811727969d359e2d952027cf51b63283bfda578501ee6d0530fce",
+      "redacted": false
+    },
+    {
+      "path": "sources/C05/DELIVERY_MANIFEST.json",
+      "source_path": "REA-AUDIT/sources/C05/DELIVERY_MANIFEST.json",
+      "source_sha256": "8e6851478eaa0f0400b785bd56ab56fa24b11d3c3136da45b89d0c3f35d0e1d5",
+      "size_bytes": 11237,
+      "sha256": "380aa35e32116a25f8a2d2c258baea21fa16eaa35683d3710034d7050c4195e0",
+      "redacted": false
+    },
+    {
+      "path": "sources/C05/evidence/c05_contract_and_safety_review.md",
+      "source_path": "REA-AUDIT/sources/C05/evidence/c05_contract_and_safety_review.md",
+      "source_sha256": "5b0ea7378c784a8fd9634a5fb5e02cc068a57183847e035de69a5d41e71179f6",
+      "size_bytes": 1118,
+      "sha256": "5b0ea7378c784a8fd9634a5fb5e02cc068a57183847e035de69a5d41e71179f6",
+      "redacted": false
+    },
+    {
+      "path": "sources/C05/evidence/dependency_install_attempts.txt",
+      "source_path": "REA-AUDIT/sources/C05/evidence/dependency_install_attempts.txt",
+      "source_sha256": "4e770c648dd22710a702815fea20d8bf93aa53488a5f9c46650c9326e149da84",
+      "size_bytes": 930,
+      "sha256": "4e770c648dd22710a702815fea20d8bf93aa53488a5f9c46650c9326e149da84",
+      "redacted": false
+    },
+    {
+      "path": "sources/C05/evidence/first_mcp_call.json",
+      "source_path": "REA-AUDIT/sources/C05/evidence/first_mcp_call.json",
+      "source_sha256": "a511da32926316c42c3835d0e9b17450ca1b3c189a62343f568375c8d0edada0",
+      "size_bytes": 2065,
+      "sha256": "29fcc86d22d8227cf30ce9af3c984a26004d5c66daabbc8a0c24004602c5252e",
+      "redacted": false
+    },
+    {
+      "path": "sources/C05/evidence/network_recovery_and_live_matrix.json",
+      "source_path": "REA-AUDIT/sources/C05/evidence/network_recovery_and_live_matrix.json",
+      "source_sha256": "276a9341a56309aaa6ed402fc0200fbac30f53790ffcf373e85e70d846b96fa3",
+      "size_bytes": 5041,
+      "sha256": "65c6188a0028f5b3600cfd7ae58fb36e36a66a93dadac6bd20a8d6b9e1937cf0",
+      "redacted": true
+    },
+    {
+      "path": "sources/C05/evidence/pr_refs.json",
+      "source_path": "REA-AUDIT/sources/C05/evidence/pr_refs.json",
+      "source_sha256": "2df7dcfeda5905ceeba74bff28b2ef82edf10e6507c95b3e10d8b31ce91415c7",
+      "size_bytes": 818,
+      "sha256": "2df7dcfeda5905ceeba74bff28b2ef82edf10e6507c95b3e10d8b31ce91415c7",
+      "redacted": false
+    },
+    {
+      "path": "sources/C05/evidence/rea_reference_review.md",
+      "source_path": "REA-AUDIT/sources/C05/evidence/rea_reference_review.md",
+      "source_sha256": "24f94761f557ef63e10f25b975e7f3a2145649686202f81eade23539a3d90e1f",
+      "size_bytes": 774,
+      "sha256": "24f94761f557ef63e10f25b975e7f3a2145649686202f81eade23539a3d90e1f",
+      "redacted": false
+    },
+    {
+      "path": "sources/C05/execution_ledger.jsonl",
+      "source_path": "REA-AUDIT/sources/C05/execution_ledger.jsonl",
+      "source_sha256": "9c4905010aa260f3a726e748285a1dabf8c2c8b27ed702a39859e24495dd0df0",
+      "size_bytes": 3369,
+      "sha256": "9c4905010aa260f3a726e748285a1dabf8c2c8b27ed702a39859e24495dd0df0",
+      "redacted": false
+    },
+    {
+      "path": "sources/F03/ACCEPTANCE_RESULTS.json",
+      "source_path": "REA-AUDIT/sources/F03/ACCEPTANCE_RESULTS.json",
+      "source_sha256": "9ecc6de94728a547fc66cefd682f2705fe31b4e9e1de721f7e821b0cdd66d1cf",
+      "size_bytes": 3627,
+      "sha256": "f96c3aa56a939df310489a4facfcbec769172d1d85ca8b262d133b17664e60ea",
+      "redacted": false
+    },
+    {
+      "path": "sources/F03/ARTIFACT_MANIFEST.csv",
+      "source_path": "REA-AUDIT/sources/F03/ARTIFACT_MANIFEST.csv",
+      "source_sha256": "794ae1a5303ff054827241a6e53b5c0f62f352e43331bb304231662df2ca04d8",
+      "size_bytes": 3316,
+      "sha256": "bc6d48fe72272724fa9449751c8b16776631a26a86938b4271fe92dc32c5f980",
+      "redacted": false
+    },
+    {
+      "path": "sources/F03/CHANGE_REGISTER.csv",
+      "source_path": "REA-AUDIT/sources/F03/CHANGE_REGISTER.csv",
+      "source_sha256": "9a9bbfa70a72ffad0cca423bea06ab4ac92ba30735f2a5c68d2e98ed7886bdce",
+      "size_bytes": 674,
+      "sha256": "566a80deead93277292b5e212e6b9f370314902171226d973b8165774ec2c988",
+      "redacted": true
+    },
+    {
+      "path": "sources/F03/DOCUMENTATION_UPDATE_REGISTER.md",
+      "source_path": "REA-AUDIT/sources/F03/DOCUMENTATION_UPDATE_REGISTER.md",
+      "source_sha256": "df7fa05cf9e8e5acf4cb8b4428bb4f2f17d59e587b5cee840a3de33494c72bae",
+      "size_bytes": 859,
+      "sha256": "9ca13946dd32ed1377f18592f4b9fedc61313c78929addf515029add101139e2",
+      "redacted": false
+    },
+    {
+      "path": "sources/F03/ENGINEERING_LESSONS.md",
+      "source_path": "REA-AUDIT/sources/F03/ENGINEERING_LESSONS.md",
+      "source_sha256": "5ce4b80930ad3c5740aeff3f36d44691e5153674ce521f26e244dd2cb79bcc01",
+      "size_bytes": 3906,
+      "sha256": "87cf53998e67755ef6825e58646c7f4359301b3b4f301560bff041f8110da69c",
+      "redacted": false
+    },
+    {
+      "path": "sources/F03/ENVIRONMENT_BASELINE.json",
+      "source_path": "REA-AUDIT/sources/F03/ENVIRONMENT_BASELINE.json",
+      "source_sha256": "7e5c47f6cbca9337e8afd5f420ccd0fc23ea5941fe1b4ad6e19ca64a30001784",
+      "size_bytes": 1173,
+      "sha256": "d60bfd77bb6ec391c40a6e487cea644b4293e9197b44816ce124c0ca3d6dc7a7",
+      "redacted": false
+    },
+    {
+      "path": "sources/F03/REA_F03_FINAL_REPORT.md",
+      "source_path": "REA-AUDIT/sources/F03/REA_F03_FINAL_REPORT.md",
+      "source_sha256": "dce6ab053725976d560250483b4dbc2d304460a7c3024333557455ce1b736b09",
+      "size_bytes": 8077,
+      "sha256": "4cde29ef8fe7242e949980a5d3eb48225276cec34c252a39f07788a20bdbbdaf",
+      "redacted": false
+    },
+    {
+      "path": "sources/F03/REA_OPERATIONAL_RUNBOOK.md",
+      "source_path": "REA-AUDIT/sources/F03/REA_OPERATIONAL_RUNBOOK.md",
+      "source_sha256": "0dac2c125783b417e97483470c1e13e91b9b44c43a60af9dd962f4daa28d6670",
+      "size_bytes": 2915,
+      "sha256": "029129468876422a238575a42790fb11a4e4f6051703931dee3ab6b421ea9112",
+      "redacted": true
+    },
+    {
+      "path": "sources/F03/ROOT_CAUSE_ANALYSIS.md",
+      "source_path": "REA-AUDIT/sources/F03/ROOT_CAUSE_ANALYSIS.md",
+      "source_sha256": "e3981aeeaadd26363dd527b137fd0126f58441a3d840b3e1a313316125b98d75",
+      "size_bytes": 4286,
+      "sha256": "810bdcfe48f7c08e69d9d07f5dc10f82ece798a45a4d17cdf6024f6cd55f8f9e",
+      "redacted": false
+    },
+    {
+      "path": "sources/F03/SESSION_COMPARISON.csv",
+      "source_path": "REA-AUDIT/sources/F03/SESSION_COMPARISON.csv",
+      "source_sha256": "4d08c5a45023cfacc184b133c1b04c7d3404ec207da19b150bca33e8494f6678",
+      "size_bytes": 672,
+      "sha256": "64f34fed8d477acca373b8880cbe864b699b2fb6b37a1b3656ee6fafe2044dac",
+      "redacted": false
+    },
+    {
+      "path": "sources/REA_F02_MANIFEST.csv",
+      "source_path": "REA-AUDIT/sources/REA_F02_MANIFEST.csv",
+      "source_sha256": "961802a863c122eef02f7d0af06cfbeeab254def749a5722b02ed4d203ccbab6",
+      "size_bytes": 1562,
+      "sha256": "e5130d5a2f61464638ca99c5ab32a45f819bb5ad6a5d0ca29a20c561204041a0",
+      "redacted": false
+    },
+    {
+      "path": "sources/REA_F02_REPORT.md",
+      "source_path": "REA-AUDIT/sources/REA_F02_REPORT.md",
+      "source_sha256": "df9e393f57399163a4ab75f3e49f45a0144651ba75fba17745e9de27a131f0d8",
+      "size_bytes": 9442,
+      "sha256": "df9e393f57399163a4ab75f3e49f45a0144651ba75fba17745e9de27a131f0d8",
+      "redacted": false
+    }
+  ],
+  "redaction_counts": {
+    "user_path": 20,
+    "linux_user_path": 0,
+    "display_or_account_identity": 15,
+    "session_guid": 4,
+    "email": 0,
+    "credential_uri": 0,
+    "credential_assignment": 0
+  },
+  "excluded_files": {
+    "sources/CONVERSATION_EVIDENCE_2026-12-04.md": "conversation transcript with user-specific context; not required technical reference",
+    "sources/C05/ENVIRONMENT.json": "device/account environment identity and machine paths",
+    "PACKAGE_SHA256.csv": "preserved separately as SOURCE_PACKAGE_SHA256.csv to distinguish original hashes from published hashes",
+    "sources/F03/Start-REAEnvironment.cmd": "local launcher script with machine-specific assumptions; not needed in reusable knowledge package",
+    "sources/F03/Test-REAEnvironment.cmd": "local test launcher script with machine-specific assumptions; not needed in reusable knowledge package",
+    "sources/F03/rea_mcp_health.mjs": "executable local health script; publishing source code is unnecessary for the knowledge reference",
+    "sources/C05/metadata/f94909ba70b4ebc2020ee89de0f865e1213970cdc7c1bc4a0bd1fbd4c2cf9af9.json": "raw per-source metadata identifiers; summaries and checksummed evidence indexes are retained",
+    "sources/C05/metadata/beaa97bb33f519e383b1f2a111bba39aef3d58384eae4f9e7229ae620bf45a1b.json": "raw per-source metadata identifiers; summaries and checksummed evidence indexes are retained",
+    "sources/C05/metadata/af846252555d85a445e90d45a58fb8e3ae7f0eb6cef1353986d7d4b59828005a.json": "raw per-source metadata identifiers; summaries and checksummed evidence indexes are retained",
+    "sources/C05/metadata/ad00d9e8d2f5179c5e69da4c1f6907ad0fad81dc88c4c241f8fb012c42da5b0b.json": "raw per-source metadata identifiers; summaries and checksummed evidence indexes are retained",
+    "sources/C05/metadata/6cf7dbc83f4668f6da037e1958c2f119ddf24b914a51a3d4f6dfb61086f17a31.json": "raw per-source metadata identifiers; summaries and checksummed evidence indexes are retained",
+    "sources/C05/metadata/3fe58a91ecc5d0bf628b30bcf1ec02db8402726e01f2a66d0b507e44ab1bfd36.json": "raw per-source metadata identifiers; summaries and checksummed evidence indexes are retained"
+  },
+  "limitations": [
+    "R4 values and commands are historical and must be checked against current versions and authorization.",
+    "Original package contains user/device paths and identifiers; published text was sanitized.",
+    "No credentials detected in scanned text after sanitization; scan is not a guarantee against all sensitive information.",
+    "No third-party executable/source code is included.",
+    "The source package SHA list describes original files; sanitized output hashes are listed here."
+  ],
+  "source_unchanged": true,
+  "graph_changed": false
+}

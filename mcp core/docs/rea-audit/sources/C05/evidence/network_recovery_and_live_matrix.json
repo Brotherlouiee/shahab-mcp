@@ -1,0 +1,102 @@
+{
+  "purpose": "C05 network recovery and live test continuation; summary of observed command output",
+  "rea_audit_review": {
+    "archive": "E:\\SHAHAB-MCP\\REA-AUDIT-updated-2026-12-04-r3.zip",
+    "section": "T08",
+    "guidance": "WinError 10013 is a pre-HTTP socket denial; sandbox/firewall component may be unresolved. Compare whoami, WinHTTP, HKCU and process proxy without printing credentials. The documented Android CLI wrapper reads the signed-in user proxy from HKCU and exports HTTP_PROXY/HTTPS_PROXY only to the child process. Do not change ACL/firewall or disable TLS."
+  },
+  "proxy_context": {
+    "sandbox_identity": "[LOCAL_IDENTITY_REDACTED]\\[LOCAL_IDENTITY_REDACTED]",
+    "sandbox_http_proxy_env": false,
+    "sandbox_user_proxy_enabled": false,
+    "sandbox_winhttp": "direct/no proxy",
+    "escalated_signed_in_user_proxy_used": true,
+    "permanent_settings_changed": false,
+    "credentials_logged": false
+  },
+  "sandbox_diagnostics": {
+    "dns_host": "www.tourismbank.ir",
+    "dns_ok": true,
+    "resolved_ip": "185.31.126.93",
+    "direct_tcp_error": "WinError 10013 / PermissionError before TCP connection",
+    "tls_reached": false,
+    "httpx_get_without_proxy": "ConnectError with same WinError 10013"
+  },
+  "https_get_via_signed_in_user_proxy": [
+    {
+      "url": "https://www.tourismbank.ir/fa/general_content/45609.html",
+      "method": "GET",
+      "verify_tls": true,
+      "follow_redirects": false,
+      "status": 200,
+      "bytes": 69266,
+      "elapsed_ms": 4438
+    },
+    {
+      "url": "https://www.tourismbank.ir/fa/page/50904.html",
+      "method": "GET",
+      "verify_tls": true,
+      "follow_redirects": false,
+      "status": 200,
+      "bytes": 72755,
+      "elapsed_ms": 2969
+    }
+  ],
+  "mcp_live": {
+    "python": "3.12.10",
+    "mcp_sdk": "2.3.0",
+    "core": "0.2.5.dev6",
+    "stdio_reinitialized": true,
+    "tools_list_count": 15,
+    "actual_tool_calls_this_continuation": 9,
+    "previous_blocked_call": 1,
+    "calls_total_c05": 10,
+    "all_new_source_requests_logged_as_get": true,
+    "verified_official_http_responses": 8
+  },
+  "matrix": {
+    "L01": {
+      "status": "PASS",
+      "evidence": "STDIO tools/list had 15 expected tools."
+    },
+    "L02": {
+      "status": "PARTIAL",
+      "evidence": "tb_digital_systems returned status=partial, freshness=live, systems=0, external_references=83; two configured source GETs returned HTTP 200, hashes and observed timestamps present; links correctly remained unverified."
+    },
+    "L03": {
+      "status": "NOT_SUPPORTED_EVIDENCED",
+      "evidence": "platform=mobile returned not_supported because digital-system classification is not configured in Profile. Persian query transport in that call was corrupted, so only platform result is relied on."
+    },
+    "L04": {
+      "status": "PARTIAL",
+      "evidence": "Unicode query code points U+0686 U+06A9 SPACE U+0635 U+06CC U+0627 U+062F U+06CC returned not_found with freshness=cached; it does not prove official-site absence."
+    },
+    "L05": {
+      "status": "PARTIAL",
+      "evidence": "tb_services and tb_service_details returned live with HTTP 200 for a service_id from the same run. No verified digital-system object/identifier was available, so no relation was inferred."
+    },
+    "L06": {
+      "status": "PASS",
+      "evidence": "Live response distinguishes identified systems (0) from unverified links, includes source hashes/timestamps, and does not claim linked destinations were fetched."
+    },
+    "L07": {
+      "status": "PARTIAL",
+      "evidence": "One GET to the observed same-origin official short link returned 302 to the same host; redirects were not followed, so destination identity remains unverified."
+    },
+    "L08": {
+      "status": "PARTIAL",
+      "evidence": "ASCII negative query returned not_found with cached freshness and no sources; negative behavior observed, live absence not established."
+    },
+    "L09": {
+      "status": "PARTIAL",
+      "evidence": "Observed MCP HTTP request logs were GETs to configured official sources; no login/POST occurred in these calls. No complete process-level egress capture, so universal absence of other requests is unverified."
+    },
+    "L10": {
+      "status": "PASS",
+      "evidence": "After server process restart, tb_digital_systems returned status=partial, freshness=live, with two HTTP 200 sources and hashes."
+    }
+  },
+  "network_root_cause": "Current sandbox identity had no account proxy settings and outbound socket connect was rejected with WinError 10013 before TCP/TLS. In the approved signed-in-user context, the documented T08 per-process proxy bridge exposed the existing user proxy to the child process; the same official HTTPS GETs then returned HTTP 200 with TLS verification enabled. This distinguishes an execution-context/proxy issue from a bank/TLS rejection; it does not identify which sandbox/firewall component denied the original socket.",
+  "no_code_or_project_source_changed": true,
+  "no_dependency_install_or_repository_fetch": true
+}
