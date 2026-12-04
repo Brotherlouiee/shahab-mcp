@@ -66,8 +66,8 @@
     },
     {
       "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/C05_TEST_MATRIX.json",
-      "size_bytes": 19436,
-      "sha256": "6623d0ec6e3512e5ff9c401695808c5e6ea05be0ab168c5f890f0db1172e4dcd"
+      "size_bytes": 19412,
+      "sha256": "5c2a6f0a1c91c9e85cbe301c8c926a7cd068574132562a0bccccb0da0146ce26"
     },
     {
       "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/C05_OFFLINE_REGRESSION.md",
@@ -86,12 +86,12 @@
     },
     {
       "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/execution_ledger.jsonl",
-      "size_bytes": 7061,
-      "sha256": "78a09b0e62d805a645958da962d678cd4abe813613a42d5503b57e6e048c52b3"
+      "size_bytes": 7727,
+      "sha256": "8c995d2401798c316de6fd405cc4e7e014937ace8531f614a47f799bda8d8cd0"
     }
   ],
   "file_count": 17,
-  "total_bytes": 201521,
+  "total_bytes": 202163,
   "manifest_exclusions": {
     "this_file": "self-hash is intentionally omitted",
     "mcp core/PROJECT_FILE_MANIFEST.csv": "excluded from this manifest to prevent reciprocal hashing; it records the hashes/sizes of C05 core deliverables and excludes itself, consistent with the repository generator"
@@ -112,10 +112,10 @@
     "test_result": "78 passed; 30 subtests passed; 0 failures/errors/skips; pytest 19.13 seconds"
   },
   "final_remote_readback": {
-    "commit_sha": "72f6c701512b6490188ceedd207d767e7a8b526d",
+    "commit_sha": "14f0463d465312cc46801187737249f657e59c89",
     "file_count": 19,
     "deletions": 0,
-    "result": "all 19 changed paths fetched from GitHub; exact bytes matched local source; SHA-256 and Git blob checks passed"
+    "result": "all changed paths fetched from GitHub and exact bytes matched local source; SHA-256/size manifests passed"
   },
   "security_review": {
     "status": "PASS",

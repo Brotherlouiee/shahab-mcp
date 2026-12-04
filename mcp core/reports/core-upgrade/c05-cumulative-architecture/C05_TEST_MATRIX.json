@@ -301,7 +301,7 @@
       ],
       "test_command": "GitHub compare PR4..PR6; fetch all 19 changed paths at final source SHA and compare exact bytes/SHA-256.",
       "environment": "Linux x86_64; Python 3.12.16; MCP SDK 2.3.0; disposable env installed with exact dev7 Wheel",
-      "actual": "Remote compare against PR4 d8cb89b found exactly 19 intended paths and 0 deletions. All 19 changed paths, including the binary Wheel, were fetched from GitHub at 72f6c701512b6490188ceedd207d767e7a8b526d and matched local bytes; Git blob IDs and SHA-256/size manifest checks passed. Stable 0.2.4/dev6 hashes match references. main, PR2, PR3, PR4, PR5 and Saman were read-only and their refs stayed unchanged.",
+      "actual": "Remote compare against PR4 d8cb89b found exactly 19 intended paths and 0 deletions. All 19 changed paths, including the binary Wheel, were fetched from GitHub at 14f0463d465312cc46801187737249f657e59c89 and matched local bytes; SHA-256/size manifest checks passed. Stable 0.2.4/dev6 hashes match references. main, PR2, PR3, PR4 and PR5 refs were verified unchanged; Saman was not changed.",
       "duration_seconds": "aggregate full-suite runner; per-test duration not separately measured",
       "evidence_files": [
         "C05_DELIVERY_MANIFEST.json"
@@ -399,9 +399,9 @@
     "test_result": "78 passed; 30 subtests passed; 0 failures/errors/skips; pytest 19.13 seconds"
   },
   "remote_readback": {
-    "commit_sha": "72f6c701512b6490188ceedd207d767e7a8b526d",
+    "commit_sha": "14f0463d465312cc46801187737249f657e59c89",
     "file_count": 19,
     "deletions": 0,
-    "result": "all 19 changed paths fetched from GitHub; exact bytes matched local source; SHA-256 and Git blob checks passed"
+    "result": "all changed paths fetched from GitHub and exact bytes matched local source; SHA-256/size manifests passed"
   }
 }
