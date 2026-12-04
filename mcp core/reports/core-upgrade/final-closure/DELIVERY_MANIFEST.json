@@ -101,8 +101,8 @@
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/DELIVERY_MANIFEST.json",
-      "size_bytes": 2604,
-      "sha256": "2da4f9b75c4102e92c3f00db9ee711a80232507318c847113a21d779be6c70d0"
+      "size_bytes": 2605,
+      "sha256": "3958486304260b1131212c797e321cf16ab38cccea50efdd86398189bdb6a0d1"
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/FINAL_STATUS.md",
@@ -146,8 +146,8 @@
     },
     {
       "path": "mcp core/reports/core-upgrade/final-closure/license-and-20q/execution_ledger.jsonl",
-      "size_bytes": 856,
-      "sha256": "859df69cd757d8c706745f606cae41fbf131122e72fb15c919604ea7bd809c2b"
+      "size_bytes": 1063,
+      "sha256": "c215cec0ceccd5c5e63c30ba0b5cdfa3aa1c9d22cba26f6645cd21c9164dac01"
     }
   ],
   "manifest_self_hash": "omitted to avoid recursive hashing"

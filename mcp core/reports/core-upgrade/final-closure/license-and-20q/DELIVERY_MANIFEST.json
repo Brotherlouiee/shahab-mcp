@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "created_utc": "2026-12-04T10:26:49.227069+00:00",
+  "created_utc": "2026-12-04T10:30:43.189666+00:00",
   "scope": "Owner-review license and tourism 20Q package; no graph, source, profile, wheel or bank data.",
   "file_count": 13,
-  "total_size_bytes": 147830,
+  "total_size_bytes": 148037,
   "files": [
     {
       "path": "license-and-20q/20Q_LOCAL_RUN_GUIDE.md",
@@ -67,8 +67,8 @@
     },
     {
       "path": "license-and-20q/execution_ledger.jsonl",
-      "size_bytes": 856,
-      "sha256": "859df69cd757d8c706745f606cae41fbf131122e72fb15c919604ea7bd809c2b"
+      "size_bytes": 1063,
+      "sha256": "c215cec0ceccd5c5e63c30ba0b5cdfa3aa1c9d22cba26f6645cd21c9164dac01"
     }
   ]
 }
