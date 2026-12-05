@@ -27,7 +27,7 @@
     {
       "id": "H5",
       "status": "OPEN_PR",
-      "evidence": "PR #8 is open against main at commit 80e4a52fa1c9d2a6872b070b81e21af3c7077b7c; CI passed; no merge performed."
+      "evidence": "PR #8 is open against main at final G02 commit; no merge performed."
     },
     {
       "id": "H6",
@@ -37,7 +37,7 @@
     {
       "id": "G02-01",
       "status": "PASS",
-      "evidence": "Per-tool semantic defaults, separate expected/advertised/call-started/success/failure/blocked/not-run counts; missing tool, invalid arguments, unresolved dependency, budget exhaustion, tool timeout, tool exception and startup failure emit result.json, invocation ledger, and evidence ZIP."
+      "evidence": "Per-tool outcomes and failure paths emit result.json, invocation ledger, evidence ZIP; 20/20 tests pass on Linux and Windows with MCP SDK 2.3.0; Windows PowerShell error paths pass."
     },
     {
       "id": "G02-02",
@@ -66,8 +66,8 @@
     },
     {
       "id": "G02-07",
-      "status": "PASS_LOCAL_LINUX_PENDING_CI",
-      "evidence": "Local Linux regression suite passes 20/20 with cloud MCP SDK 1.29.0. Latest commit must still pass GitHub Actions on pinned SDK 2.3.0 and Windows PowerShell error paths."
+      "status": "PASS",
+      "evidence": "GitHub Actions run 47523280074 on commit 9efc1bb05852a7e3040824a3dec0928d1438632f passed on Linux and Windows with locked MCP SDK 2.3.0; 20/20 tests each; PowerShell launcher success and expected rejection paths pass."
     },
     {
       "id": "G02-08",
