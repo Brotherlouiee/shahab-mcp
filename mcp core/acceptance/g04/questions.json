@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "question_set_id": "tourism-g04-20q-v1",
+  "baseline": "tourism_0_2_8",
+  "questions": [
+    {
+      "id": "Q01",
+      "text": "انواع حساب‌ها و سپرده‌های بانک گردشگری چیست؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q02",
+      "text": "شرایط، مدارک و فرم‌های مورد نیاز افتتاح حساب چیست؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q03",
+      "text": "شرایط، مدارک و فرم‌های افتتاح سپرده ارزی چیست؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q04",
+      "text": "نرخ سود، مدت و شرایط برداشت سپرده‌های کوتاه‌مدت و بلندمدت چیست؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q05",
+      "text": "تسهیلات قابل ارائه به اشخاص حقیقی و حقوقی چگونه دسته‌بندی می‌شوند؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q06",
+      "text": "مبلغ، شرایط، کارمزد، مدت بازپرداخت و تضامین وام ازدواج چیست؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q07",
+      "text": "شرایط، مدارک، نرخ و مدت تسهیلات سرمایه در گردش شرکت‌ها چیست؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q08",
+      "text": "مبلغ، مدارک و دوره بازپرداخت تسهیلات جعاله تعمیر مسکن در تهران و شهرستان‌ها چیست؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q09",
+      "text": "بانک چه تسهیلات ارزی ارائه می‌دهد و شرایط آن چیست؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q10",
+      "text": "تسهیلات ازدواج، جعاله تعمیر مسکن و سرمایه در گردش از نظر مخاطب، هدف، مبلغ، هزینه، مدارک و بازپرداخت چه تفاوتی دارند؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q11",
+      "text": "خدمات دیجیتال و غیرحضوری بانک همراه با لینک رسمی کدام‌اند؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q12",
+      "text": "روش دانلود و فعال‌سازی همراه‌بانک، نسخه‌های موجود و قابلیت‌های آن چیست؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q13",
+      "text": "روش ثبت، تأیید و مدیریت چک صیادی چیست؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q14",
+      "text": "شماره تماس، مسیرهای پاسخ‌گویی و سایر راه‌های ارتباط با بانک چیست؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q15",
+      "text": "شعب بانک در تهران همراه با نام، نشانی و شماره تماس کدام‌اند؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q16",
+      "text": "فرم‌ها و مدارک رسمی افتتاح حساب و تسهیلات همراه با لینک معتبر کدام‌اند؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q17",
+      "text": "جست‌وجوی اطلاعات مربوط به ضمانت، ضامن و وثیقه چه شواهدی ارائه می‌دهد؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q18",
+      "text": "پنج خبر آخر بانک همراه با تاریخ، عنوان و لینک رسمی چیست؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q19",
+      "text": "اخبار ۳۰ روز گذشته مربوط به تسهیلات، حساب‌ها و خدمات دیجیتال کدام‌اند؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    },
+    {
+      "id": "Q20",
+      "text": "یک مشتری جدید برای افتتاح حساب، فعال‌سازی خدمات دیجیتال و دریافت تسهیلات تعمیر مسکن چه مراحلی باید طی کند؟",
+      "score": null,
+      "review_status": "PENDING_REVIEW"
+    }
+  ]
+}
