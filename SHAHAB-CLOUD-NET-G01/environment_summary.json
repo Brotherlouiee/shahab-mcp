@@ -51,5 +51,39 @@
   "httpx_request_count": 0,
   "httpx_failure": "ImportError during client initialization: SOCKS proxy requires socksio; no request sent; no package installed",
   "tls": "cURL peer/host verification remained enabled; later response metadata explicitly reported verify result 0; all successful HTTPS cURL processes exited 0; TLS version not captured",
-  "policy_ui": "UNKNOWN; not introspectable by shell"
+  "policy_ui": "UNKNOWN; not introspectable by shell",
+  "supplemental_capture_at_utc": "2026-12-05T06:43:03.427Z",
+  "supplemental_network_requests": {
+    "count": 5,
+    "limit": 6,
+    "remaining": 1,
+    "all_get": true,
+    "redirect_followed": false
+  },
+  "proxy_tls_interception": {
+    "observed_on_supplemental_certificates": 5,
+    "issuer": "OpenAI, LLC / CN=openai.com",
+    "leaf_subject_san_matched_each_requested_host": true,
+    "curl_peer_verification_result": "0 for all five supplementary requests",
+    "interpretation": "TLS peer authenticated by the cloud runtime is a managed proxy-issued certificate; this does not prove end-to-end TLS to bank origin"
+  },
+  "proxy_connect_status": {
+    "http_200_captured_for": [
+      "www.day24.ir",
+      "mellat.ir"
+    ],
+    "unknown_for": [
+      "www.tourismbank.ir",
+      "www.sb24.com",
+      "www.bankmellat.ir"
+    ],
+    "interpretation": "prior parser booleans were unreliable and were replaced; no CONNECT denial is inferred"
+  },
+  "http_diagnostics": {
+    "tourismbank_ir": "503 text/plain; generic upstream connect timeout; 91 bytes; hash 2f85832e31ca57711e6107af6b142363351ae516adb71c69afc643fac26be7f6",
+    "sb24_com": "200 text/html; 213805 bytes; body hash recorded; semantic validation not performed",
+    "bankmellat_ir": "503 same 91-byte upstream timeout body/hash",
+    "mellat_ir": "503 same 91-byte upstream timeout body/hash",
+    "day24_ir": "503 text/plain; remote connection failure diagnostic; 98 bytes"
+  }
 }

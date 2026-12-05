@@ -1,28 +1,41 @@
 {
   "mission": "SHAHAB-CLOUD-NET-G01",
-  "created_at_utc": "2026-12-05T06:30:00Z",
-  "file_count": 12,
-  "total_bytes": 89123,
+  "created_at_utc": "2026-12-05T06:48:00Z",
+  "file_count": 16,
+  "total_bytes": 141772,
+  "http_requests_recorded": 15,
+  "supplemental_requests_used": 5,
+  "supplemental_limit": 6,
   "files": [
     {
+      "path": "LOCAL_POWERSHELL_RETEST.md",
+      "size_bytes": 2777,
+      "sha256": "143c05d87e00771fe78100d69a4b077a3a89c99a26d84b9751da1a158e2b6f6f"
+    },
+    {
       "path": "NETWORK_GATE_REPORT.md",
-      "size_bytes": 8177,
-      "sha256": "cbde2c8c770689e4d36330337273487a885097472facacaa0234386f08592def"
+      "size_bytes": 9946,
+      "sha256": "76344db87426e73402d3dc963a3d42f3bf2162f76d5f70945c2fa3d5086d266c"
     },
     {
       "path": "README_REPRODUCE.md",
-      "size_bytes": 1764,
-      "sha256": "c08d7cbb84d48ffbcddfb2035a5de4ec91cd3eebf3f2538a7760da896bf91dd0"
+      "size_bytes": 2550,
+      "sha256": "6289b33ca9ba13ec57ad036a0a284306207dae081c2c8479fb242170e1e735c7"
+    },
+    {
+      "path": "day_bank_evidence.jsonl",
+      "size_bytes": 2232,
+      "sha256": "e5e2502d3afdd1c897bfd88305a9b9a862a026135225535b0bd8004345aad591"
     },
     {
       "path": "environment_summary.json",
-      "size_bytes": 2197,
-      "sha256": "946bdea732a83d786b84f149e2396f34c74d86ae9300ce80dccd241ee8f89c5b"
+      "size_bytes": 3650,
+      "sha256": "768b89575a86fc5230181ef46aaaceeb3d0a065f759b09b4f2423e3c1ef4d049"
     },
     {
       "path": "execution_ledger.jsonl",
-      "size_bytes": 2245,
-      "sha256": "74704f04f8832e84122ebd6bed26285a01b0209db03cb1b756f98f86fbe6ed4e"
+      "size_bytes": 6905,
+      "sha256": "7bdf4d66da40e6a647df629c08497868745e85b378d9273664b52beec8fc0c19"
     },
     {
       "path": "fresh_process_results.json",
@@ -31,13 +44,13 @@
     },
     {
       "path": "http_evidence.jsonl",
-      "size_bytes": 17136,
-      "sha256": "a9206194ee2e996ec167d1e8666f9c4340591efa4d4865b032979ca83d2393db"
+      "size_bytes": 30854,
+      "sha256": "b2bd5a949c09538a61fa23e951a16931fee697a26ba9bf9718976750030e20e7"
     },
     {
       "path": "knowledge_retrieval.jsonl",
-      "size_bytes": 6807,
-      "sha256": "6e8ab9a913d1e416f42e4a746e748b611765055d58f86e4cb46d2d30f4e8a218"
+      "size_bytes": 9520,
+      "sha256": "98b78a825b5741997fa30b54ac87b7053ead7aa3eb0731be59aa9030a562761f"
     },
     {
       "path": "live_results.json",
@@ -56,13 +69,23 @@
     },
     {
       "path": "network_test_matrix.json",
-      "size_bytes": 5837,
-      "sha256": "6c605d0a56e71beef3f960638c286eae1d54d614857b02ed6c84a8b1fa717a4f"
+      "size_bytes": 10000,
+      "sha256": "a41863c3c4f86a1c51f057ec21d38cb7b693703aca31ece01e660cdc29b75b68"
     },
     {
       "path": "retry_p01_results.json",
       "size_bytes": 1952,
       "sha256": "ad6435d07aca978026bc51695dc97522144b468ff4868f7a397f849103d89c00"
+    },
+    {
+      "path": "supplemental_http_evidence.jsonl",
+      "size_bytes": 9280,
+      "sha256": "629ea5addb0421f463006e3d85c768b0f1a5c2d55463f205d86082cb40ed39dc"
+    },
+    {
+      "path": "supplemental_probe.py",
+      "size_bytes": 9098,
+      "sha256": "e9d06ebb11b50f03f5a82118ad2d1ffc59c01c3e3fdbdb768914eee364124d88"
     }
   ]
 }
