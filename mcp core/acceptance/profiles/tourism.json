@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "bank_id": "tourism",
+  "bank_name": "بانک گردشگری",
+  "official_domains": ["www.tourismbank.ir"],
+  "artifact": {
+    "kind": "source plus historical wheel",
+    "project_path": "Gardeshgari-MCP",
+    "source_ref": "refs/pull/3/head",
+    "source_commit": "59768dd94d186ee09b270f7a95525f74644cd3f8",
+    "application_source_commit_recorded_by_project": "2f1804e3b0c925bfe71bc36360f03b879bd2d9c9",
+    "project_version": "0.1.0",
+    "distribution_name": "bank-tourism-mcp",
+    "required_mcp_sdk": "2.3.0",
+    "core_wheel_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
+    "historical_wheel_sha256": "be0429b5917a10f303b80036114368e7deb0662f238bdf49f8dd6e043095608f",
+    "historical_wheel_path": "artifacts/bank_tourism_mcp-0.1.0-py3-none-any.whl",
+    "core_version": "0.2.4",
+    "core_wheel_path": "mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl",
+    "dependencies_lock": "requirements.lock",
+    "dependency_lock_sha256": "3b3896dd6ad03625a5b4d7eb393fee86ce54a897df3ceb5ab7166626ca6e39fa",
+    "project_manifest_path": "PROJECT_FILE_MANIFEST.json",
+    "project_manifest_sha256": "7917e72279623420938ac71c73407857082502c7a81cd8a4d09cdd64e3794ce9",
+    "bank_profile_path": "config/bank_profile.json",
+    "bank_profile_sha256": "7e38a7e438154de10e264ce401fe45368cb52e6c52a5e3ea810ad42813439464",
+    "status": "BLOCKED_ARTIFACT_ON_MAIN; project source is on open PR3"
+  },
+  "server": {
+    "command": "${BANK_PYTHON}",
+    "args": ["-m", "bank_project", "--profile", "${BANK_PROFILE_PATH}"],
+    "cwd": "${BANK_ROOT}",
+    "env": {},
+    "offline_guard": null
+  },
+  "tools": [
+    {"name":"tb_sitemap","output_key":"sitemap","arguments":{}},
+    {"name":"tb_categories","output_key":"categories","arguments":{}},
+    {"name":"tb_list_pages","output_key":"pages","arguments":{"category_id":{"$ref":"categories.data.categories.0.category_id"}}},
+    {"name":"tb_read_page","output_key":"page","arguments":{"page_id":{"$ref":"pages.data.pages.0.page_id"}}},
+    {"name":"tb_services","output_key":"services","arguments":{}},
+    {"name":"tb_service_details","output_key":"detail","arguments":{"service_id":{"$ref":"services.data.services.0.service_id"}}},
+    {"name":"tb_search","output_key":"search","arguments":{"query":"تسهیلات"}},
+    {"name":"tb_documents","output_key":"documents","arguments":{}},
+    {"name":"tb_read_document","output_key":"document","arguments":{"document_id":{"$ref":"documents.data.documents.0.document_id"}}},
+    {"name":"tb_digital_systems","output_key":"digital","arguments":{"query":"همراه بانک"}},
+    {"name":"tb_contact","output_key":"contact","arguments":{}},
+    {"name":"tb_branches","output_key":"branches","arguments":{"city":"تهران","limit":100}},
+    {"name":"tb_news","output_key":"news","arguments":{"limit":10}},
+    {"name":"tb_rss","output_key":"rss","arguments":{"limit":10}},
+    {"name":"tb_faq","output_key":"faq","arguments":{"query":"حساب"}}
+  ],
+  "gold_dataset": "mcp core/acceptance/gold/tourism.json"
+}

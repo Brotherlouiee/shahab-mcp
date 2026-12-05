@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "status": "OWNER_APPROVAL_REQUIRED_NOT_EXECUTED",
+  "bank": "tourism",
+  "mode": "reference",
+  "policy": {
+    "method": "explicit HTTPS GET only",
+    "host_allowlist": [
+      "www.tourismbank.ir"
+    ],
+    "tls_validation": true,
+    "redirect_each_hop_revalidated": true,
+    "max_get_per_run": 3,
+    "proposed_total_get_budget": 12,
+    "runs": 4,
+    "max_response_bytes_each": 1048576,
+    "timeout_seconds_each": 12,
+    "retry_count": 0,
+    "crawler_or_recursive_discovery": false,
+    "login_post_form_or_transactions": false,
+    "redirect_hops_count_as_http_requests": true,
+    "max_actual_http_request_per_run_including_redirects": 3
+  },
+  "historical_observed_urls": [
+    "https://www.tourismbank.ir/",
+    "https://www.tourismbank.ir/fa/cdk/func/getFile/file_ctp_id/602/file_id/31/file_field/cnt_file/file/8415+-+%D9%82%D8%B1%D8%A7%D8%B1%D8%AF%D8%A7%D8%AF+%DA%AF%D8%B4%D8%A7%D9%8A%D8%B4+%D8%A7%D8%B9%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%B3%D9%86%D8%A7%D8%AF%D9%8A+%D8%AF%D8%A7%D8%AE%D9%84%D9%8A+%D8%B1%D9%8A%D8%A7%D9%84%D9%8A+%D8%A8%D8%B1%D9%85%D8%A8%D9%86%D8%A7%D9%8A+%D9%85%D8%B1%D8%A7%D8%A8%D8%AD%D9%87.pdf/",
+    "https://www.tourismbank.ir/fa/general_content/45609.html",
+    "https://www.tourismbank.ir/fa/general_content/45790-%D9%81%D8%B1%D9%85-%D9%87%D8%A7-%D9%82%D8%B1%D8%A7%D8%B1%D8%AF%D8%A7%D8%AF%D9%87%D8%A7.html",
+    "https://www.tourismbank.ir/fa/index.php?wd_id=51243",
+    "https://www.tourismbank.ir/fa/news/429505-%D8%AD%D8%B6%D9%88%D8%B1-%D8%A8%D8%A7%D9%86%DA%A9-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D8%AF%D8%B1-%D9%87%D8%AC%D8%AF%D9%87%D9%85%DB%8C%D9%86-%D9%86%D9%85%D8%A7%DB%8C%D8%B4%DA%AF%D8%A7%D9%87-%D8%A8%DB%8C%D9%86.html",
+    "https://www.tourismbank.ir/fa/news/429525-%D8%A7%D9%86%D8%B9%D9%82%D8%A7%D8%AF-%D8%AA%D9%81%D8%A7%D9%87%D9%85%E2%80%8C%D9%86%D8%A7%D9%85%D9%87-%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C-%D9%85%DB%8C%D8%A7%D9%86-%D8%A8%D8%A7%D9%86%DA%A9-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C-%D8%A8%DB%8C%D9%85%D9%87-%D8%AF%DB%8C-%D8%A8%D8%A7-%D9%87%D8%AF%D9%81-%D8%AA%D9%88%D8%B3%D8%B9%D9%87-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A8%D8%A7%D9%86%DA%A9%DB%8C-%D8%A8%DB%8C%D9%85%D9%87%E2%80%8C%D8%A7%DB%8C.html",
+    "https://www.tourismbank.ir/fa/news/429525-%D8%A7%D9%86%D8%B9%D9%82%D8%A7%D8%AF-%D8%AA%D9%81%D8%A7%D9%87%D9%85.html",
+    "https://www.tourismbank.ir/fa/page/100550.html",
+    "https://www.tourismbank.ir/fa/page/50904-%D9%BE%D8%B1%D8%B3%D8%B4-%D9%87%D8%A7%DB%8C-%D9%85%D8%AA%D8%AF%D8%A7%D9%88%D9%84.html",
+    "https://www.tourismbank.ir/fa/sis_products_services/45631-%D8%AA%D8%B3%D9%87%DB%8C%D9%84%D8%A7%D8%AA-%D9%82%D8%B1%D8%B6%E2%80%8C%D8%A7%D9%84%D8%AD%D8%B3%D9%86%D9%87-%D8%B1%D9%81%D8%B9-%D8%A7%D8%AD%D8%AA%DB%8C%D8%A7%D8%AC%D8%A7%D8%AA-%D8%B6%D8%B1%D9%88%D8%B1%DB%8C.html",
+    "https://www.tourismbank.ir/fa/sis_static_pages/86180-%D9%84%DB%8C%D8%B3%D8%AA-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%86%DA%A9-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C.html"
+  ],
+  "purpose": "Collect current snapshots only for exact, previously observed official resources after owner approval. Do not follow links or discover new destinations. Raw captures stay on owner machine. A GET result does not itself become approved Gold.",
+  "approval_status": "pending",
+  "mission": "SHAHAB-MCP-ACCEPTANCE-HARNESS-G03",
+  "budgets": {
+    "target_urls_per_batch_max": 3,
+    "actual_http_requests_per_batch_max_including_redirects": 3,
+    "batch_count_max": 4,
+    "actual_http_requests_total_max": 12,
+    "bytes_per_response_max": 1048576,
+    "timeout_seconds_per_http_request": 12,
+    "retry_count": 0,
+    "redirect_hops_count_against_budget": true
+  },
+  "baselines": {
+    "saman_0_1_0": {
+      "status": "BLOCKED_EXACT_URLS_NOT_PROVIDED",
+      "url_count": 0,
+      "note": "No exact Saman public URL list was present in the G03 evidence. Do not infer or guess endpoints. Owner must provide and review exact HTTPS URLs before collection."
+    },
+    "tourism_pr3_0_1_0_core_0_2_4": {
+      "status": "SHARED_HISTORICAL_CANDIDATES_ONLY",
+      "note": "May use the same Tourism official source snapshots as 0.2.8 only after exact URL approval; evaluate expectations independently against this baseline contract."
+    },
+    "tourism_0_2_8_core_0_2_3": {
+      "status": "OWNER_APPROVAL_REQUIRED_NOT_EXECUTED",
+      "url_count": 12,
+      "eligible_under_standard_size_limit": 11,
+      "note": "The 12th historical URL is a PDF of 2.36 MB and is excluded under the 1 MiB cap pending separate explicit approval."
+    }
+  },
+  "excluded_resources": [
+    {
+      "url": "https://www.tourismbank.ir/fa/cdk/func/getFile/file_ctp_id/602/file_id/31/file_field/cnt_file/file/8415+-+%D9%82%D8%B1%D8%A7%D8%B1%D8%AF%D8%A7%D8%AF+%DA%AF%D8%B4%D8%A7%D9%8A%D8%B4+%D8%A7%D8%B9%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%B3%D9%86%D8%A7%D8%AF%D9%8A+%D8%AF%D8%A7%D8%AE%D9%84%D9%8A+%D8%B1%D9%8A%D8%A7%D9%84%D9%8A+%D8%A8%D8%B1%D9%85%D8%A8%D9%86%D8%A7%D9%8A+%D9%85%D8%B1%D8%A7%D8%A8%D8%AD%D9%87.pdf/",
+      "reason": "Historical body is 2.36 MB, above the 1 MiB standard cap; no automatic size increase or request is allowed. Separate owner approval would be required."
+    }
+  ],
+  "saman_url_policy": "No source URL supplied; deliberately blank. Never guess endpoints.",
+  "full_batch_proposal": {
+    "logical_bank_tool_calls": 225,
+    "calculation": "5 scenario classes × 15 tools × 3 independent baselines",
+    "scenario_classes": [
+      "valid smoke call",
+      "invalid input/schema-negative where contract supports an input",
+      "empty/missing/no-result boundary",
+      "pagination/limit where supported",
+      "relationship/dependent-ID or cross-field consistency where supported"
+    ],
+    "execution_batches": "15 calls per batch; 15 logical batches total; baseline/profile boundaries are never mixed in one run",
+    "status": "PROPOSED_ONLY_OWNER_APPROVAL_REQUIRED",
+    "note": "225 counts MCP tool calls only. It does not bound internal HTTP requests. The current launcher stays capped at 15 calls per run. Some cases are NOT_APPLICABLE only when the exact bank contract documents no such capability; record rationale."
+  },
+  "network_requests_sent_by_g03": 0,
+  "gold_policy": "Collection only creates source snapshots/candidates. It cannot approve Gold; expected values and criterion scopes require independent review."
+}

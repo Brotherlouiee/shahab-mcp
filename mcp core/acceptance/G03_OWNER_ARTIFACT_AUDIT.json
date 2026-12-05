@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "mission": "SHAHAB-MCP-ACCEPTANCE-HARNESS-G03",
+  "observed_at_utc": "2026-12-05T14:30:00Z",
+  "input_archives_sha256": {
+    "src.rar": "21d244a7cc1f42f1bd954f1cf4d73939053f2504550a76afecf26951741873eb",
+    "build.rar": "1243f1335c951287eae7638bd164edfe27ac2d690cae7b90c7a5263b0dedf771",
+    "dist.rar": "b06c5ce883d3edb334f672d4421b067530edcd215ee8aafd98f785ca649c0791",
+    "evidence.rar": "d67fae1d9cf74ef9fd08cc4470e753a62055ebbe2360b75987d24e5d3117f083",
+    "references(1).rar": "6fa71324960bc48d92355a144517e75f9cd008bc20efb14cb066dacc07ebcf20",
+    "reports(1).rar": "d7b6eaeb7c800a8f82b99b6b244b9b38c066303d803fdab9494a9108b1bf1a90",
+    "scripts.rar": "4a5f372b4a661f14e7ecff38dbeeffc2c5662810916fead8a745b5cd60f8f7a9",
+    "tests.rar": "b60ddc5f7b80c620bbf6108e89d8258fe4f9418ffab5b918c6adedfe88476c53",
+    "requirements.lock": "6bb5c192377f8dff703b699951322d4f2c2d15339bbfc4bb37d271a0b85ccc72"
+  },
+  "tourism_release_inventory": {
+    "latest_attached_version": "0.2.8",
+    "wheels": [
+      {
+        "filename": "shahab_tourism_public_mcp-0.2.0-py3-none-any.whl",
+        "bytes": 38974,
+        "sha256": "3fc18a88122a7a086b48fd64ef4625e4eb7aa30b6c7ac7b7214f5d58505b1fa8"
+      },
+      {
+        "filename": "shahab_tourism_public_mcp-0.2.1-py3-none-any.whl",
+        "bytes": 39693,
+        "sha256": "aac8183c2478e8139122fc10855de5df4d3bb247412ab6f1ddcc559056068b44"
+      },
+      {
+        "filename": "shahab_tourism_public_mcp-0.2.2-py3-none-any.whl",
+        "bytes": 40630,
+        "sha256": "9d27189914ba3d18d2e0abf39bdbd3a5a9ae21233752010cd58976f5fb73799e"
+      },
+      {
+        "filename": "shahab_tourism_public_mcp-0.2.3-py3-none-any.whl",
+        "bytes": 41099,
+        "sha256": "ac00e55bb8527926022d7a3b4d531c11f6933a7617a6680913e39408ad24acaf"
+      },
+      {
+        "filename": "shahab_tourism_public_mcp-0.2.4-py3-none-any.whl",
+        "bytes": 41363,
+        "sha256": "66a275afb47a95c01bdc1a3f3704a54e42b8b3b68ef42d88763d3afc6bad5193"
+      },
+      {
+        "filename": "shahab_tourism_public_mcp-0.2.5-py3-none-any.whl",
+        "bytes": 42258,
+        "sha256": "989a2613bea09ab346eff99bef3b9bc6446bf45642b0225b64f0358622581eea"
+      },
+      {
+        "filename": "shahab_tourism_public_mcp-0.2.6-py3-none-any.whl",
+        "bytes": 42945,
+        "sha256": "84b8a3542ab39b5896eb7cacb46450f58781f6e5f578ec8693b85f9539ee4cfa"
+      },
+      {
+        "filename": "shahab_tourism_public_mcp-0.2.7-py3-none-any.whl",
+        "bytes": 42989,
+        "sha256": "108ac0df7fa54e752591084795fc45db0f168f7dfd8c077bbaf8a22a73f55ae4"
+      },
+      {
+        "filename": "shahab_tourism_public_mcp-0.2.8-py3-none-any.whl",
+        "bytes": 43107,
+        "sha256": "724136493c2a1ca96a798abf89a1691a49269da0e0c3e4179d090a3222392f89"
+      }
+    ],
+    "latest_wheel": {
+      "file": "shahab_tourism_public_mcp-0.2.8-py3-none-any.whl",
+      "bytes": 43107,
+      "sha256": "724136493c2a1ca96a798abf89a1691a49269da0e0c3e4179d090a3222392f89",
+      "zip_crc_ok": true,
+      "record_rows_hashed": 12,
+      "record_mismatches": 0,
+      "package_members": 9
+    },
+    "wheel_vs_build": {
+      "matched_members": 9,
+      "package_member_count": 9,
+      "all_match": true
+    },
+    "src_vs_wheel": {
+      "source_package_files": 9,
+      "matched_files": 4,
+      "different_files": [
+        "tourism_mcp/digital_catalog.py",
+        "tourism_mcp/server.py",
+        "tourism_mcp/service_catalog.py",
+        "tourism_mcp/service_parser.py",
+        "tourism_mcp/tourism_adapter.py"
+      ],
+      "packaging_metadata_present": false,
+      "classification": "SOURCE_TREE_AND_WHEEL_ARE_SEPARATE_ARTIFACTS; current src bundle is not reproducibly bound to the 0.2.8 wheel"
+    },
+    "required_lock": {
+      "sha256": "6bb5c192377f8dff703b699951322d4f2c2d15339bbfc4bb37d271a0b85ccc72",
+      "contains_mcp_core_pin": false,
+      "classification": "INCOMPLETE; owner lock omits shahab-mcp-core==0.2.3"
+    },
+    "core_wheel_attachment": "NOT_PROVIDED; result metadata hash cannot be independently recomputed from supplied archives",
+    "installed_environment": "NOT_ATTACHED; capture reports direct_url origin hashes but no all-installed-files manifest was available"
+  },
+  "historical_project_manifest": {
+    "path": "reports/g03_r01/PROJECT_FILE_MANIFEST_G03_R01.csv",
+    "rows": 308,
+    "matched_provided_files": 222,
+    "mismatches": 19,
+    "unavailable_or_unmapped": 67,
+    "mismatch_paths": [
+      "CHECKPOINT.md",
+      "references/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "references/NEXT_BANK_PUBLIC_MCP_PROMPT.md",
+      "references/SHAHAB_MCP_BENCHMARK.md",
+      "references/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "references/SHAHAB_MCP_EXPERIMENTS.md",
+      "src/shahab_tourism_public_mcp.egg-info/PKG-INFO",
+      "src/shahab_tourism_public_mcp.egg-info/requires.txt",
+      "src/shahab_tourism_public_mcp.egg-info/SOURCES.txt",
+      "src/tourism_mcp/bank_profile.py",
+      "src/tourism_mcp/data/bank_profile.json",
+      "src/tourism_mcp/digital_catalog.py",
+      "src/tourism_mcp/http.py",
+      "src/tourism_mcp/server.py",
+      "src/tourism_mcp/service_catalog.py",
+      "src/tourism_mcp/service_parser.py",
+      "src/tourism_mcp/tourism_adapter.py",
+      "tests/test_g03_tourism_adapter.py",
+      "tests/test_g03_tourism_profile.py"
+    ],
+    "unavailable_sample": [
+      "pyproject.toml",
+      "README.md",
+      "reference_input/saman/CHECKPOINT.md",
+      "reference_input/saman/pyproject.toml",
+      "reference_input/saman/README.md",
+      "reference_input/saman/references/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "reference_input/saman/references/BANK_PUBLIC_MCP_PLAYBOOK_AUDIT.md",
+      "reference_input/saman/references/NEXT_BANK_PUBLIC_MCP_PROMPT.md",
+      "reference_input/saman/references/README.md",
+      "reference_input/saman/references/SAMAN_CLOSEOUT_PROMPT.md",
+      "reference_input/saman/references/SAMAN_UAT_CLOSEOUT_AUDIT.md",
+      "reference_input/saman/references/SHAHAB_MCP_BENCHMARK.md",
+      "reference_input/saman/references/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "reference_input/saman/references/SHAHAB_MCP_EXPERIMENTS.md",
+      "reference_input/saman/reports/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    ],
+    "status": "PARTIAL_MISMATCH; do not treat this old manifest as validating the separately uploaded current src/build/dist archives"
+  },
+  "historical_g03_r01_sources": {
+    "manifest_rows": 37,
+    "unique_body_files": 30,
+    "unique_final_urls": 12,
+    "all_manifest_rows_hash_size_filename_match": true,
+    "http_status_counts": {
+      "200": 37
+    },
+    "tls_verification_counts": {
+      "default-verified": 37
+    },
+    "official_host": "www.tourismbank.ir",
+    "capture_time_range_utc": [
+      "2026-11-29T18:49:28.487784+00:00",
+      "2026-11-29T19:16:48.846881+00:00"
+    ],
+    "live_acceptance_source_references": 17,
+    "source_reference_hashes_linked_to_manifest": 17,
+    "source_body_references_valid": true,
+    "raw_bodies_publishable_in_pr": false,
+    "unique_body_paths": 37,
+    "unique_body_content_hashes": 30,
+    "metadata_sidecars_present_and_consistent": true,
+    "metadata_sidecars_checked": 37,
+    "capture_directory_breakdown": [
+      {
+        "capture_directory": "evidence/g03_r01/raw",
+        "manifest_rows": 22,
+        "unique_hashes": 22,
+        "unique_final_urls": 12,
+        "time_utc": [
+          "2026-11-29T18:49:28.487784+00:00",
+          "2026-11-29T18:54:48.899216+00:00"
+        ],
+        "historical_acceptance_source_refs_linked": 1
+      },
+      {
+        "capture_directory": "evidence/g03_r01/raw_corrected",
+        "manifest_rows": 6,
+        "unique_hashes": 6,
+        "unique_final_urls": 6,
+        "time_utc": [
+          "2026-11-29T18:58:57.584099+00:00",
+          "2026-11-29T18:59:30.682333+00:00"
+        ],
+        "historical_acceptance_source_refs_linked": 0
+      },
+      {
+        "capture_directory": "evidence/g03_r01/raw_final_02",
+        "manifest_rows": 9,
+        "unique_hashes": 9,
+        "unique_final_urls": 9,
+        "time_utc": [
+          "2026-11-29T19:16:19.197152+00:00",
+          "2026-11-29T19:16:48.846881+00:00"
+        ],
+        "historical_acceptance_source_refs_linked": 17
+      }
+    ],
+    "source_reference_hashes_linked_to_final_02": 17,
+    "interpretation": "37 rows cover three capture attempts; 30 unique body hashes; the 9 rows in raw_final_02 cover all source references in the 9-scenario historical report. This validates source provenance for that historical capture, not the 2026-12-05 Tourism 0.2.8 capture."
+  },
+  "historical_acceptance_capture": {
+    "tools_registered": 15,
+    "content_scenarios": 9,
+    "stored_assertion_rows": 22,
+    "reported_assertion_total": 31,
+    "reported_assertion_passed": 31,
+    "raw_per_tool_responses_present": false,
+    "status": "NOT_REPLAYABLE_SEMANTICALLY; report assertions are claims without per-call response payloads; source evidence is independently hash-linked"
+  },
+  "interpretation": [
+    "Wheel 0.2.8 is internally intact and its package files exactly match the uploaded build/lib tree.",
+    "The uploaded src/ tree differs in five package modules from the wheel/build output and has no packaging manifest; source-to-wheel equivalence is not proven.",
+    "The installed wheel origin hashes in the owner result match the attached Tourism wheel, but this proves direct_url installation provenance only, not the hash of every installed file.",
+    "Historical source snapshots are valid candidates for snapshot-bound criteria only; they do not prove freshness in the 2026-12-05 owner pilot.",
+    "The current G03 archive set does not include .venv.rar or a Core wheel. A venv archive was included in an earlier G02 upload and is retained as historical evidence only; it cannot establish the exact contents of the current G03 environment."
+  ],
+  "latest_g03_upload_set": {
+    "mission_input_files": [
+      {
+        "file": "result(1).json",
+        "sha256": "434307bcffbffc1d889241d1d85d0648997794a8d5a11d33d7e189fae6459c5e"
+      },
+      {
+        "file": "invocations(1).jsonl",
+        "sha256": "33d146e6ecc64637eddad8d016e76514ca04d6583d359fc27e96b35ddf93c255"
+      },
+      {
+        "file": "report(1).md",
+        "sha256": "b886975c5001048574ffab7cbcf4a6005fcfac165866fd9c5acaa1be42d07bce"
+      },
+      {
+        "file": "evidence(1).zip",
+        "sha256": "5bd3e724af69c14cc6968f28a7ce5a779f306c1a3c3dcea2df22637a4753fe7e"
+      },
+      {
+        "file": "MANIFEST_SHA256(1).txt",
+        "sha256": "31ad6fe5987d7647a95a3174579ec017745d4fca52cdcfcd36afc4c4d0257715"
+      }
+    ],
+    "project_archives": [
+      {
+        "file": "src.rar",
+        "sha256": "21d244a7cc1f42f1bd954f1cf4d73939053f2504550a76afecf26951741873eb"
+      },
+      {
+        "file": "build.rar",
+        "sha256": "1243f1335c951287eae7638bd164edfe27ac2d690cae7b90c7a5263b0dedf771"
+      },
+      {
+        "file": "dist.rar",
+        "sha256": "b06c5ce883d3edb334f672d4421b067530edcd215ee8aafd98f785ca649c0791"
+      },
+      {
+        "file": "evidence.rar",
+        "sha256": "d67fae1d9cf74ef9fd08cc4470e753a62055ebbe2360b75987d24e5d3117f083"
+      },
+      {
+        "file": "references(1).rar",
+        "sha256": "6fa71324960bc48d92355a144517e75f9cd008bc20efb14cb066dacc07ebcf20"
+      },
+      {
+        "file": "reports(1).rar",
+        "sha256": "d7b6eaeb7c800a8f82b99b6b244b9b38c066303d803fdab9494a9108b1bf1a90"
+      },
+      {
+        "file": "scripts.rar",
+        "sha256": "4a5f372b4a661f14e7ecff38dbeeffc2c5662810916fead8a745b5cd60f8f7a9"
+      },
+      {
+        "file": "tests.rar",
+        "sha256": "b60ddc5f7b80c620bbf6108e89d8258fe4f9418ffab5b918c6adedfe88476c53"
+      },
+      {
+        "file": "requirements.lock",
+        "sha256": "6bb5c192377f8dff703b699951322d4f2c2d15339bbfc4bb37d271a0b85ccc72"
+      }
+    ],
+    "not_in_latest_g03_upload": [
+      ".venv.rar",
+      "shahab-mcp-core-0.2.3 wheel",
+      "complete installed-files manifest",
+      "current Saman project archive",
+      "current Tourism PR3 project archive"
+    ],
+    "historical_note": "A .venv.rar existed in the previously reviewed G02 upload set and is retained in the historical artifact inventory above. It was not included in this latest G03 upload set; do not cite it as current G03 evidence.",
+    "capture_runtime_observed": "Owner-supplied result declares live mode, Tourism 0.2.8, Core 0.2.3, client/server MCP 2.3.0 and direct_url origin hashes. The separately uploaded Core wheel and full installed-files manifest are absent, so complete runtime identity is not independently recomputed."
+  }
+}

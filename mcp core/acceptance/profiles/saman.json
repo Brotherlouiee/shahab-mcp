@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "bank_id": "saman",
+  "bank_name": "بانک سامان",
+  "official_domains": ["www.sb24.com", "www.sb24.ir"],
+  "artifact": {
+    "kind": "source",
+    "project_path": "saman-mcp",
+    "source_ref": "main",
+    "source_commit": "d7ad683cb29246ac12710976fcdc8b460cef7bab",
+    "project_version": "0.1.0",
+    "distribution_name": "shahab-saman-public-mcp",
+    "required_mcp_sdk": "2.3.0",
+    "wheel_sha256": null,
+    "dependencies_lock": "saman-mcp/requirements.lock",
+    "dependency_lock_sha256": "6bb5c192377f8dff703b699951322d4f2c2d15339bbfc4bb37d271a0b85ccc72",
+    "project_manifest_path": "PROJECT_FILE_MANIFEST.csv",
+    "project_manifest_sha256": "adbb6e2398f905ceda5329a1708167ea97a887c787791fba62a5a795e6772cf9",
+    "bank_profile_path": "src/saman_mcp/data/bank_profile.json",
+    "bank_profile_sha256": "245f9ca23f822e0dcb8513eda3bdc2249cbb1fc0962c367ca755b62fb15e90e0",
+    "status": "SOURCE_ON_MAIN; local venv required"
+  },
+  "server": {
+    "command": "${BANK_PYTHON}",
+    "args": ["-m", "saman_mcp.server"],
+    "cwd": "${PROJECT_ROOT}/saman-mcp",
+    "env": {
+      "SAMAN_MCP_REPLAY_DIR": "${PROJECT_ROOT}/saman-mcp/evidence/raw",
+      "SAMAN_MCP_STATE_DIR": "${RUN_DIR}/saman-state"
+    },
+    "offline_guard": "saman_replay"
+  },
+  "tools": [
+    {"name":"sb_sitemap","output_key":"sitemap","arguments":{}},
+    {"name":"sb_categories","output_key":"categories","arguments":{}},
+    {"name":"sb_list_pages","output_key":"pages","arguments":{"category_id":{"$ref":"categories.data.categories.0.category_id"}}},
+    {"name":"sb_read_page","output_key":"page","arguments":{"page_id":{"$ref":"pages.data.pages.0.page_id"}}},
+    {"name":"sb_services","output_key":"services","arguments":{}},
+    {"name":"sb_service_details","output_key":"detail","arguments":{"service_id":{"$ref":"services.data.services.0.service_id"}}},
+    {"name":"sb_search","output_key":"search","arguments":{"query":"سپرده"}},
+    {"name":"sb_documents","output_key":"documents","arguments":{}},
+    {"name":"sb_read_document","output_key":"document","arguments":{"document_id":{"$ref":"documents.data.documents.0.document_id"}}},
+    {"name":"sb_digital_systems","output_key":"digital","arguments":{"query":"همراه بانک"}},
+    {"name":"sb_contact","output_key":"contact","arguments":{}},
+    {"name":"sb_branches","output_key":"branches","arguments":{"city":"شیراز","limit":200}},
+    {"name":"sb_news","output_key":"news","arguments":{"limit":10}},
+    {"name":"sb_rss","output_key":"rss","arguments":{"limit":10}},
+    {"name":"sb_faq","output_key":"faq","arguments":{"query":"حساب"}}
+  ],
+  "gold_dataset": "mcp core/acceptance/gold/saman.json"
+}

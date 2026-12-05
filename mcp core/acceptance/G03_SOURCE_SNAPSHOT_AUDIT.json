@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "mission": "SHAHAB-MCP-ACCEPTANCE-HARNESS-G03",
+  "dataset": "owner-provided historical G03 R01 source captures",
+  "manifest_path": "evidence/g03_r01/raw_manifest.csv",
+  "manifest_sha256": "1b588884b0a648d69660ee860b5fd0ab01ae7c693db6b869a8581a4c18067413",
+  "status": "SOURCE_SNAPSHOT_INTEGRITY_PASS_HISTORICAL_ONLY",
+  "manifest_rows": 37,
+  "unique_body_paths": 37,
+  "unique_body_hashes": 30,
+  "unique_final_urls": 12,
+  "hosts": [
+    "www.tourismbank.ir"
+  ],
+  "all_https": true,
+  "http_status_counts": {
+    "200": 37
+  },
+  "tls_verification_counts": {
+    "default-verified": 37
+  },
+  "all_body_hash_size_filename_checks_pass": true,
+  "metadata_sidecars_checked": 37,
+  "metadata_sidecars_all_match_manifest": true,
+  "capture_directory_breakdown": [
+    {
+      "capture_directory": "evidence/g03_r01/raw",
+      "manifest_rows": 22,
+      "unique_hashes": 22,
+      "unique_final_urls": 12,
+      "time_utc": [
+        "2026-11-29T18:49:28.487784+00:00",
+        "2026-11-29T18:54:48.899216+00:00"
+      ],
+      "historical_acceptance_source_refs_linked": 1
+    },
+    {
+      "capture_directory": "evidence/g03_r01/raw_corrected",
+      "manifest_rows": 6,
+      "unique_hashes": 6,
+      "unique_final_urls": 6,
+      "time_utc": [
+        "2026-11-29T18:58:57.584099+00:00",
+        "2026-11-29T18:59:30.682333+00:00"
+      ],
+      "historical_acceptance_source_refs_linked": 0
+    },
+    {
+      "capture_directory": "evidence/g03_r01/raw_final_02",
+      "manifest_rows": 9,
+      "unique_hashes": 9,
+      "unique_final_urls": 9,
+      "time_utc": [
+        "2026-11-29T19:16:19.197152+00:00",
+        "2026-11-29T19:16:48.846881+00:00"
+      ],
+      "historical_acceptance_source_refs_linked": 17
+    }
+  ],
+  "historical_report": {
+    "run_start": "2026-11-29T19:16:12.200687+00:00",
+    "run_end": "2026-11-29T19:16:49.170923+00:00",
+    "registered_tools": 15,
+    "scenarios": 9,
+    "assertion_rows": 22,
+    "assertions_reported_by_summary": 31,
+    "assertions_reported_passed": 31,
+    "scenario_source_references": 17,
+    "scenario_source_refs_linked_to_final_snapshot_hashes": 17,
+    "per_tool_response_payloads_present": false,
+    "semantic_replay": "NOT_EVALUABLE_NO_PER_TOOL_RESPONSE_CAPTURE"
+  },
+  "independent_gold_approved": 0,
+  "candidate_rule": "Historical source bodies may support criterion-specific snapshot-bound candidates after independent extraction. They do not prove current freshness; owner/reviewer confirmation remains required before promotion.",
+  "raw_bodies_in_pr": false
+}

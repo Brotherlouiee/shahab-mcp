@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "bank_id": "third-synthetic-bank",
+  "bank_name": "بانک سوم مصنوعی برای آزمون هارنس",
+  "artifact": {
+    "kind": "synthetic fixture",
+    "project_path": ".",
+    "source_commit": "test-checkout",
+    "project_version": "0.0.0"
+  },
+  "server": {
+    "command": "${PYTHON}",
+    "args": [
+      "${PROJECT_ROOT}/mcp core/acceptance/fixture_server.py"
+    ],
+    "cwd": "${PROJECT_ROOT}",
+    "env": {
+      "FIXTURE_TOOL_PREFIX": "demo"
+    },
+    "offline_guard": "synthetic_fixture"
+  },
+  "tools": [
+    {
+      "name": "demo_sitemap",
+      "arguments": {}
+    },
+    {
+      "name": "demo_categories",
+      "arguments": {}
+    },
+    {
+      "name": "demo_list_pages",
+      "arguments": {}
+    },
+    {
+      "name": "demo_read_page",
+      "arguments": {}
+    },
+    {
+      "name": "demo_services",
+      "arguments": {}
+    },
+    {
+      "name": "demo_service_details",
+      "arguments": {}
+    },
+    {
+      "name": "demo_search",
+      "arguments": {
+        "query": "آزمایش فارسی"
+      }
+    },
+    {
+      "name": "demo_documents",
+      "arguments": {}
+    },
+    {
+      "name": "demo_read_document",
+      "arguments": {}
+    },
+    {
+      "name": "demo_digital_systems",
+      "arguments": {}
+    },
+    {
+      "name": "demo_contact",
+      "arguments": {}
+    },
+    {
+      "name": "demo_branches",
+      "arguments": {}
+    },
+    {
+      "name": "demo_news",
+      "arguments": {}
+    },
+    {
+      "name": "demo_rss",
+      "arguments": {}
+    },
+    {
+      "name": "demo_faq",
+      "arguments": {}
+    }
+  ]
+}

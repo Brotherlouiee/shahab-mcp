@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "bank_id": "tourism",
+  "records": [],
+  "coverage_status": "GOLD_PENDING",
+  "reason": "Existing sanitized C05 and historical captures are not a complete independently reviewed current reference dataset. No expectation has been promoted to verified gold in this harness."
+}

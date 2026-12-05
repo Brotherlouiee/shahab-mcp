@@ -1,0 +1,252 @@
+{
+  "schema_version": 2,
+  "mission": "SHAHAB-MCP-ACCEPTANCE-HARNESS-G03",
+  "status": "CONDITIONAL_READY_GOLD_PENDING",
+  "issues": [
+    {
+      "id": "G03-01",
+      "status": "OPEN_GOLD_PENDING",
+      "impact": "Independent approved Gold is 0 for Saman 0.1.0, Tourism PR3 0.1.0/Core 0.2.4, and Tourism 0.2.8/Core 0.2.3. Historical candidate snapshots do not establish current truth or approval.",
+      "next_action": "Owner/reviewer must independently curate criterion-level expected values with exact source quote, snapshot hash, scope, timestamp, extraction method and approval. Re-run the frozen evaluator offline."
+    },
+    {
+      "id": "G03-02",
+      "status": "OPEN_ARTIFACT_IDENTITY_PARTIAL",
+      "impact": "Latest G03 attachments lack Tourism Core wheel bytes, .venv.rar, and installed-files manifest. Result direct_url hashes identify claimed wheel origins, not every installed file. Tourism 0.2.8 supplied lock omits Core 0.2.3.",
+      "next_action": "Supply complete exact lock plus Core wheel and installed-files manifest, or retain identity as partial. Do not install or mutate the owner environment from this harness."
+    },
+    {
+      "id": "G03-03",
+      "status": "NOT_RUN_OWNER_SAMAN",
+      "impact": "No owner Saman live capture/project archive or exact URL source list was included in G03; no Saman server/network execution occurred.",
+      "next_action": "Owner supplies exact approved Saman public URLs and runs the matching pinned profile locally under external egress restrictions; do not guess endpoints."
+    },
+    {
+      "id": "G03-04",
+      "status": "NOT_RUN_OWNER_TOURISM_PR3",
+      "impact": "Tourism PR3 0.1.0/Core 0.2.4 remains a separate baseline and has no current G03 live capture.",
+      "next_action": "Owner runs the PR3 profile only after confirming the exact PR3 artifact/worktree and externally enforced official-host policy; capture remains separate from 0.2.8."
+    },
+    {
+      "id": "G03-05",
+      "status": "PARTIAL_TOURISM_028_CAPTURE",
+      "impact": "Owner capture run 20261205T133137Z-bdac152a has 15/15 protocol responses. The 211 exclusive criterion rows now reconcile: 104 PASS, 1 FAIL, 3 UNKNOWN, 102 GOLD_PENDING, 1 NOT_SUPPORTED_UNVERIFIED. Checked=106 is PASS+FAIL+NOT_SUPPORTED_EVIDENCED+NOT_SUPPORTED_UNVERIFIED; the capture still lacks independent current source bodies.",
+      "next_action": "After independent Gold/current source evidence is available, replay the exact original bytes. Keep the document-extraction failure and unsupported branches unverified; compare summary buckets against criterion_ledger."
+    },
+    {
+      "id": "G03-06",
+      "status": "OPEN_HISTORICAL_REPORT_DISCREPANCY",
+      "impact": "Tourism R01 historical report claims 31/31 assertions but stores 22 assertion rows and has no per-tool raw responses. Its 37 source captures validate source provenance, not semantic replay or current freshness.",
+      "next_action": "Do not use the report summary as acceptance. If needed, provide original per-tool responses and reconcile the 9-row discrepancy."
+    },
+    {
+      "id": "G03-07",
+      "status": "PENDING_OWNER_REFERENCE_APPROVAL",
+      "impact": "Tourism has 12 exact historical official URLs; one observed PDF is 2.36 MB and exceeds the standard 1 MiB limit. Redirect hops consume the actual request budget. No new GET was sent.",
+      "next_action": "Review REFERENCE_COLLECTION_PLAN.json; approve up to 12 actual HTTP requests in four batches of at most three including redirects, using only eligible ≤1 MiB URLs. Exclude the large PDF unless separately approved. Add Saman exact URLs before any Saman reference run."
+    },
+    {
+      "id": "G03-08",
+      "status": "PENDING_R3_CROSS_PLATFORM_CI",
+      "impact": "Run 22 (47535563213) validated the pre-remediation head only. R3 adds strict Windows Unicode, synthetic installed-wheel launcher and Full fixture workflow coverage; those changes are not proven until a new Linux/Windows run succeeds.",
+      "next_action": "Run the complete locked CI on the final R3 commit, including Windows PowerShell 5.1 and PowerShell 7.6.10. Preserve the PR open and unmerged."
+    },
+    {
+      "id": "G03-09",
+      "status": "PARTIAL_FULL_OFFLINE_FIXTURE_ONLY",
+      "impact": "A deterministic Full planner/executor and PowerShell launcher now exist for offline fixture mode. It expands 225 rows into 15 batches; 24 fully specified calls execute on fixtures (8 per baseline), 201 remain BLOCKED for unknown input/schema/dependency/operator contracts. No live/reference mode is implemented or run.",
+      "next_action": "Owner/maintainer must supply and review exact contracts/arguments/dependency resolvers for blocked scenarios and separately approve external egress/budget before any live Full design or execution."
+    },
+    {
+      "id": "G03-10",
+      "status": "OPEN_HISTORICAL_MANIFEST_MISMATCH",
+      "impact": "Historical 308-row Tourism project manifest has 19 mismatches and 67 unavailable/unmapped entries against the separately provided current archives; it does not validate the current src/build/dist bundle.",
+      "next_action": "Keep src.rar as separate source snapshot; owner supplies provenance/build inputs that bind it reproducibly to wheel 0.2.8 before treating them as one source release."
+    },
+    {
+      "id": "G03-11",
+      "status": "OPEN_NOT_MEASURED",
+      "impact": "No monotonic start/end timer was started at mission activation; total task duration is not measurable from the execution ledger.",
+      "next_action": "Report `NOT_MEASURED`; measure durations only for commands that were actually timed."
+    },
+    {
+      "id": "G03-12",
+      "status": "PENDING_R3_CROSS_PLATFORM_CI",
+      "impact": "U01 was corrected with ASCII-only PowerShell source, codepoint-built Persian oracles, strict path/JSON round-trips and a negative run22 mojibake assertion. A synthetic installed-wheel launcher test exercises version/hash and fail-closed paths. No Windows PowerShell runtime exists in the cloud executor.",
+      "next_action": "Confirm both scripts and the Full launcher path on Windows PowerShell 5.1 and PowerShell 7 in the new PR8 CI run."
+    },
+    {
+      "id": "G03-13",
+      "status": "OPEN_BLOCKED_FULL_SCENARIOS",
+      "impact": "Full offline fixture E2E attempted 24 of 225 planned rows; 201 are explicitly blocked rather than guessed. The implemented fixture cannot substitute for negative-input, empty/not-found, pagination and dependent-ID contracts missing from the current profiles/reference plan.",
+      "next_action": "Resolve each blocked row with pinned profile schema/arguments/output dependency and scenario-specific assertions; do not mark a row N/A without contract evidence and do not expand live budget implicitly."
+    },
+    {
+      "id": "G03-14",
+      "status": "OPEN_GOLD_OWNER_EVIDENCE",
+      "impact": "Synthetic snapshot-to-candidate/review/freeze/replay works and collector outputs can now be imported offline. Coverage audit enumerates all 306 Gold-dependent criterion IDs (102 per baseline) as missing. Real approved Gold remains 0; historical 37 Tourism candidates lack criterion mapping and raw bodies in this checkout.",
+      "next_action": "Owner supplies current allowlisted official snapshots and independent criterion-specific expected values, then personally reviews the candidate SHA and records approval. Keep fixtures outside canonical gold/ and do not claim cryptographic reviewer authentication."
+    },
+    {
+      "id": "R5-OWNER-CONTRACT",
+      "status": "PENDING_OWNER_CONTRACT",
+      "impact": "Exact historical Tourism 0.2.8/Core 0.2.3 runtime tools/list contract is unavailable in cloud checkout; fixture cannot establish it.",
+      "next_action": "Owner runs the read-only contract capture command in the artifact-matched bank environment with external egress restrictions and imports the verified JSON."
+    },
+    {
+      "id": "R5-FULL-LIVE-CI",
+      "status": "PENDING_CI",
+      "impact": "Full live runner is implemented but has not been run against a bank. Cross-platform locked CI is required before calling the framework ready.",
+      "next_action": "Wait for Linux and Windows CI on final R5 commit; owner-only live run remains separate."
+    }
+  ],
+  "remediation_r3": {
+    "updated_at_utc": "2026-12-05T16:02:41Z",
+    "branch": "mission/acceptance-harness-g01",
+    "pr": 8,
+    "network_requests": 0,
+    "new_ci_required": true,
+    "full_fixture": {
+      "planned": 225,
+      "applicable": 24,
+      "attempted": 24,
+      "succeeded": 24,
+      "failed": 0,
+      "blocked": 201,
+      "not_run": 0
+    },
+    "gold_coverage": {
+      "criteria": 306,
+      "approved": 0
+    },
+    "replay_criteria": {
+      "total": 211,
+      "checked": 106,
+      "pass": 104,
+      "fail": 1,
+      "unknown": 3,
+      "gold_pending": 102,
+      "not_supported_unverified": 1,
+      "reconciled": true
+    }
+  },
+  "remediation_r4": {
+    "updated_at_utc": "2026-12-05T17:39:05Z",
+    "pr": 8,
+    "branch": "mission/acceptance-harness-g01",
+    "start_head": "7fbec4afc0e0ab90b095ff2db8aec9be58e5b95e",
+    "state": "PARTIAL_FRAMEWORK",
+    "scenario_matrix": {
+      "contracts": 45,
+      "scenarios": 225,
+      "ready": 108,
+      "not_applicable": 42,
+      "blocked_contract": 75,
+      "blocked_input": 0,
+      "blocked_dependency": 0,
+      "by_baseline": {
+        "saman_0_1_0": {
+          "ready": 54,
+          "not_applicable": 21,
+          "blocked_contract": 0
+        },
+        "tourism_pr3_0_1_0_core_0_2_4": {
+          "ready": 54,
+          "not_applicable": 21,
+          "blocked_contract": 0
+        },
+        "tourism_0_2_8_core_0_2_3": {
+          "ready": 0,
+          "not_applicable": 0,
+          "blocked_contract": 75
+        }
+      }
+    },
+    "offline_full": {
+      "planned": 225,
+      "applicable": 108,
+      "scenarios_attempted": 108,
+      "mcp_calls": 128,
+      "succeeded": 108,
+      "failed": 0,
+      "blocked": 75,
+      "not_applicable": 42,
+      "not_run": 0,
+      "max_calls_per_batch": 15,
+      "retry_count": 0,
+      "live_requests": 0,
+      "reference_requests": 0,
+      "gold_real_created": 0
+    },
+    "gates": {
+      "R4-A": "PASS_WITH_028_BLOCKED_CONTRACT",
+      "R4-B": "PASS_FIXTURE_E2E",
+      "R4-C": "OPEN_FULL_LIVE_OWNER_APPROVAL_RUNNER_NOT_IMPLEMENTED",
+      "R4-D": "PASS_SYNTHETIC_GOLD_ONLY",
+      "R4-E": "PENDING_CI",
+      "R4-F": "PARTIAL_OWNER_RUNBOOK_READY"
+    },
+    "open_items": [
+      {
+        "id": "R4-028-CONTRACT",
+        "status": "BLOCKED_CONTRACT",
+        "required": "Exact Tourism 0.2.8/Core 0.2.3 installed tools/list schemas or source/Wheel plus hashes from owner environment."
+      },
+      {
+        "id": "R4-LIVE-FULL",
+        "status": "OPEN",
+        "required": "Plan-driven real-bank executor with explicit owner approval, identity, network domain, budget and batch enforcement in PowerShell; do not run in cloud."
+      },
+      {
+        "id": "R4-CI",
+        "status": "PENDING_CI",
+        "required": "Green Linux and Windows jobs, including Windows PowerShell 5.1 and PowerShell 7, on final R4 commit."
+      }
+    ],
+    "notes": "No live or reference requests were sent and no real Gold was created. Generic fixture success is not a bank acceptance.",
+    "local_tests": {
+      "passed": 53,
+      "failed": 0,
+      "python": "3.12.16",
+      "mcp_sdk_local": "1.29.0",
+      "mcp_sdk_locked_ci": "2.3.0"
+    }
+  },
+  "remediation_r5": {
+    "updated_at_utc": "2026-12-05T18:17:30Z",
+    "pr": 8,
+    "branch": "mission/acceptance-harness-g01",
+    "state": "PARTIAL_FRAMEWORK_PENDING_CI_AND_OWNER_CONTRACT",
+    "contract_capture": {
+      "implementation": "PowerShell contract mode; initialize + tools/list only",
+      "max_tools": 15,
+      "max_pages": 4,
+      "max_response_bytes": 1000000,
+      "tool_calls": 0,
+      "fixture_tests": "PASS",
+      "owner_contract": "PENDING_OWNER_CONTRACT",
+      "tourism_0_2_8_scenarios_blocked": 75
+    },
+    "full_live": {
+      "implementation": "shared plan/executor; fail-closed owner approval, identity, budget, deadline, GET/TLS/allowlist gates",
+      "executed_in_cloud": false,
+      "live_or_reference_requests": 0,
+      "real_gold_created": 0
+    },
+    "local_tests": {
+      "contract_and_full_targeted_passed": 12,
+      "failed": 0,
+      "python_compile": "PASS",
+      "python": "3.12",
+      "mcp_sdk_local": "1.29.0",
+      "mcp_sdk_locked_ci": "2.3.0",
+      "full_suite_passed": 58,
+      "full_suite_failed": 0,
+      "full_suite_duration_seconds": 25.569
+    },
+    "ci": "PENDING_FINAL_COMMIT",
+    "root_cause_r4_ci25": "PowerShell fixture assertion expected stale R3 counts 24/201 after R4 expanded to 108 ready scenarios and 128 MCP calls; assertions updated to exact R4 results.",
+    "root_cause_r5_ci26": "MCP SDK 2.3.0 ClientSession.list_tools accepts params=PaginatedRequestParams; local 1.29.0 accepts cursor=. Contract capture now supports both APIs; targeted tests pass under locked 2.3.0.",
+    "contract_capture_sdk_2_3_targeted_tests": "3/3 PASS"
+  }
+}

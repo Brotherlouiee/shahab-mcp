@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "bank_id": "tourism_0_2_8",
+  "bank_name": "بانک گردشگری نسخه ۰٫۲٫۸",
+  "official_domains": [
+    "www.tourismbank.ir"
+  ],
+  "artifact": {
+    "kind": "installed_wheel",
+    "project_path": "",
+    "source_ref": "dist.rar/build.rar supplied for G03; installed-environment metadata was in earlier G02 .venv.rar and is absent from the latest G03 upload",
+    "source_commit": "",
+    "project_version": "0.2.8",
+    "distribution_name": "shahab-tourism-public-mcp",
+    "required_mcp_sdk": "2.3.0",
+    "wheel_sha256": "724136493c2a1ca96a798abf89a1691a49269da0e0c3e4179d090a3222392f89",
+    "historical_wheel_path": "dist/shahab_tourism_public_mcp-0.2.8-py3-none-any.whl",
+    "historical_wheel_sha256": "724136493c2a1ca96a798abf89a1691a49269da0e0c3e4179d090a3222392f89",
+    "core_version": "0.2.3",
+    "core_wheel_sha256": "8e700fa288e7778734f01e3ee49a29abf3a690d0ad6c2e859b290759a9f97679",
+    "dependency_lock_sha256": "6bb5c192377f8dff703b699951322d4f2c2d15339bbfc4bb37d271a0b85ccc72",
+    "status": "Tourism 0.2.8 wheel hash is independently verified from current dist.rar; owner capture reports installed Tourism/Core direct_url hashes; the G02 venv archive is historical and not present in the latest G03 attachments; complete installed-file identity remains unverified",
+    "dependencies_lock": "requirements.lock",
+    "dependency_lock_complete": false
+  },
+  "server": {
+    "command": "${BANK_PYTHON}",
+    "args": [
+      "-m",
+      "tourism_mcp.server"
+    ],
+    "cwd": "${BANK_ROOT}",
+    "env": {
+      "TOURISM_MCP_STATE_DIR": "${RUN_DIR}/state"
+    },
+    "offline_guard": null,
+    "tool_timeout_seconds": 30,
+    "deadline_seconds": 300,
+    "max_response_bytes": 1000000
+  },
+  "tools": [
+    {
+      "name": "tb_sitemap",
+      "output_key": "sitemap",
+      "arguments": {}
+    },
+    {
+      "name": "tb_categories",
+      "output_key": "categories",
+      "arguments": {}
+    },
+    {
+      "name": "tb_list_pages",
+      "output_key": "pages",
+      "arguments": {
+        "category_id": {
+          "$ref": "categories.data.categories.0.category_id"
+        }
+      }
+    },
+    {
+      "name": "tb_read_page",
+      "output_key": "page",
+      "arguments": {
+        "page_id": {
+          "$ref": "pages.data.pages.0.page_id"
+        }
+      }
+    },
+    {
+      "name": "tb_services",
+      "output_key": "services",
+      "arguments": {}
+    },
+    {
+      "name": "tb_service_details",
+      "output_key": "detail",
+      "arguments": {
+        "service_id": {
+          "$ref": "services.data.services.0.service_id"
+        }
+      }
+    },
+    {
+      "name": "tb_search",
+      "output_key": "search",
+      "arguments": {
+        "query": "تسهیلات"
+      }
+    },
+    {
+      "name": "tb_documents",
+      "output_key": "documents",
+      "arguments": {}
+    },
+    {
+      "name": "tb_read_document",
+      "output_key": "document",
+      "arguments": {
+        "document_id": {
+          "$ref": "documents.data.documents.0.document_id"
+        }
+      }
+    },
+    {
+      "name": "tb_digital_systems",
+      "output_key": "digital",
+      "arguments": {
+        "query": "همراه بانک"
+      }
+    },
+    {
+      "name": "tb_contact",
+      "output_key": "contact",
+      "arguments": {}
+    },
+    {
+      "name": "tb_branches",
+      "output_key": "branches",
+      "arguments": {
+        "city": "تهران",
+        "limit": 100
+      }
+    },
+    {
+      "name": "tb_news",
+      "output_key": "news",
+      "arguments": {
+        "limit": 10
+      }
+    },
+    {
+      "name": "tb_rss",
+      "output_key": "rss",
+      "arguments": {
+        "limit": 10
+      }
+    },
+    {
+      "name": "tb_faq",
+      "output_key": "faq",
+      "arguments": {
+        "query": "حساب"
+      }
+    }
+  ],
+  "gold_dataset": "mcp core/acceptance/gold/tourism.json"
+}

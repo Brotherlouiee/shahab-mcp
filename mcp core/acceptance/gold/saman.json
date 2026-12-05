@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "bank_id": "saman",
+  "records": [],
+  "coverage_status": "GOLD_PENDING",
+  "reason": "Existing captures are historical parser/replay evidence, not an independently reviewed current reference dataset covering all criteria. No expectation has been promoted to verified gold in this harness."
+}
