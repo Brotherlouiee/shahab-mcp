@@ -88,8 +88,9 @@ if ($profile -and $Bank -ne 'fixture') {
 Add-Check 'network_probe' 'NOT_RUN' 'no network during preflight' '0 requests' 'For live mode, externally restrict egress to the exact approved official hosts; the launcher cannot enforce process-wide egress.'
 $failures = @($checks | Where-Object { $_.status -eq 'FAIL' })
 $status = if ($failures.Count) {'BLOCKED'} else {'READY_WITH_DECLARED_LIMITS'}
+$checkRows = $checks.ToArray()
 $report = [ordered]@{schema_version=1;mission='G03';bank=$Bank;mode='preflight';status=$status;
-  generated_at_utc=[DateTime]::UtcNow.ToString('o');network_requests=0;server_started=$false;checks=@($checks)}
+  generated_at_utc=[DateTime]::UtcNow.ToString('o');network_requests=0;server_started=$false;checks=$checkRows}
 $destination = Resolve-LocalPath $OutputPath
 New-Item -ItemType Directory -Force -Path $destination | Out-Null
 $reportFile = Join-Path $destination ("preflight-$Bank-" + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ') + '.json')
