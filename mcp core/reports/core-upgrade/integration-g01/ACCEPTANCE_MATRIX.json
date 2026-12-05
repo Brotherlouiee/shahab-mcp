@@ -50,8 +50,8 @@
     },
     {
       "id": "G3-CLEAN-CHECKOUT",
-      "status": "NOT_RUN",
-      "evidence": "Post-publication clean GitHub checkout is pending; independent fixture preflight passed but is not counted as repository checkout evidence."
+      "status": "PASS",
+      "evidence": "Detached clean worktree fetched from GitHub at 151e984adc433135b5569c5192c4d01e6f8eff47; validate_skill_discovery.py PASS; 5/5 targeted tests PASS; worktree status clean."
     },
     {
       "id": "G3-AUTOMATIC_AGENT_ACTIVATION",

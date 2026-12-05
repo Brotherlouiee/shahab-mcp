@@ -11,7 +11,7 @@ Skill v10 در `mcp core/.agents/skills/` قرار داشت؛ این مسیر ب
 - README و AGENTS ریشه، README و STATE هسته، و تولیدکنندهٔ Manifest با مسیر ریشه هماهنگ شدند. Manifest هسته مسیر نسبی `../.agents/...` را ثبت می‌کند.
 - `scripts/validate_skill_discovery.py` به‌همراه تست‌ها اضافه شد. پیش‌پرواز یکتایی نام Skill، مسیر استاندارد، نبود نسخه قدیمی/symlink، نسخه، هش، مسیرهای machine-specific، دسترسی و ۳۶ هش payload دانش R4، و ردیف Manifest هسته را کنترل می‌کند.
 - پنج سناریوی unittest شامل checkout معتبر، Skill غایب، نسخه تکراری، نسخه/هش اشتباه، مسیر قدیمی، مسیر machine-specific و فقدان R4 اجرا شدند؛ ۵ تست PASS.
-- همان پیش‌پرواز در fixture تمیز مستقل از checkout توسعه موفق شد؛ این شاهد معادل checkout تمیز GitHub نیست. آزمون checkout واقعی پس از انتشار انجام و جداگانه ثبت می‌شود.
+- همان پیش‌پرواز در fixture تمیز مستقل از checkout توسعه موفق شد؛ این شاهد معادل checkout تمیز GitHub نیست. پس از انتشار، checkout مستقل GitHub در commit `151e984adc433135b5569c5192c4d01e6f8eff47` ساخته شد؛ وضعیت Git آن پاک بود، پیش‌پرواز PASS و هر پنج آزمون PASS شدند.
 
 ## حد اثبات
 
