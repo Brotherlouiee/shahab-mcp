@@ -1,0 +1,96 @@
+test_access_denied_is_a_blocked_result (test_adapter_e2e.AdapterE2ETests.test_access_denied_is_a_blocked_result) ... ok
+test_contact_tool_returns_phone_text_and_tel_with_provenance (test_adapter_e2e.AdapterE2ETests.test_contact_tool_returns_phone_text_and_tel_with_provenance) ... ok
+test_digital_links_are_not_reported_as_verified_systems (test_adapter_e2e.AdapterE2ETests.test_digital_links_are_not_reported_as_verified_systems) ... ok
+test_discovery_services_details_and_evidence (test_adapter_e2e.AdapterE2ETests.test_discovery_services_details_and_evidence) ... ok
+test_news_only_returns_articles_and_applies_dates_honestly (test_adapter_e2e.AdapterE2ETests.test_news_only_returns_articles_and_applies_dates_honestly) ... ok
+test_read_document_content_is_searchable_after_registration (test_adapter_e2e.AdapterE2ETests.test_read_document_content_is_searchable_after_registration) ... ok
+test_bank_profile_without_rules_remains_valid_and_rejects_bad_rule_targets (test_banking_domain.BankingDomainTests.test_bank_profile_without_rules_remains_valid_and_rejects_bad_rule_targets) ... ok
+test_category_deletion_scrubs_references_and_retracts_relations (test_banking_domain.BankingDomainTests.test_category_deletion_scrubs_references_and_retracts_relations) ... ok
+test_category_identity_is_semantic_stable_and_keeps_multiple_sources (test_banking_domain.BankingDomainTests.test_category_identity_is_semantic_stable_and_keeps_multiple_sources) ... ok
+test_classification_is_rule_based_multi_category_unknown_and_conflict_safe (test_banking_domain.BankingDomainTests.test_classification_is_rule_based_multi_category_unknown_and_conflict_safe) ... ok
+test_end_to_end_categories_services_pages_and_search_use_real_ids_and_relations (test_banking_domain.BankingDomainTests.test_end_to_end_categories_services_pages_and_search_use_real_ids_and_relations) ... ok
+test_relation_witness_updates_from_registry_instances_are_not_lost_in_process (test_banking_domain.BankingDomainTests.test_relation_witness_updates_from_registry_instances_are_not_lost_in_process) ... ok
+test_reserved_document_and_system_relation_types_are_ready (test_banking_domain.BankingDomainTests.test_reserved_document_and_system_relation_types_are_ready) ... ok
+test_typed_relations_validate_evidence_are_idempotent_and_retract_on_delete (test_banking_domain.BankingDomainTests.test_typed_relations_validate_evidence_are_idempotent_and_retract_on_delete) ... ok
+test_v1_migration_preserves_ambiguous_legacy_ids_without_fake_mapping (test_banking_domain.BankingDomainTests.test_v1_migration_preserves_ambiguous_legacy_ids_without_fake_mapping) ... ok
+test_real_sdk_categories_services_and_page_filter_survive_restart (test_banking_domain.BankingStdioTests.test_real_sdk_categories_services_and_page_filter_survive_restart) ... ok
+test_01_exactly_fifteen_unique_tools (test_core.CoreTests.test_01_exactly_fifteen_unique_tools) ... ok
+test_02_profile_rejects_non_https_and_parent_paths (test_core.CoreTests.test_02_profile_rejects_non_https_and_parent_paths) ... ok
+test_03_url_allowlist_and_no_non_get (test_core.CoreTests.test_03_url_allowlist_and_no_non_get) ... ok
+test_04_redirect_to_unlisted_host_blocked (test_core.CoreTests.test_04_redirect_to_unlisted_host_blocked) ... ok
+test_05_evidence_hash_matches_saved_body_and_cache (test_core.CoreTests.test_05_evidence_hash_matches_saved_body_and_cache) ... ok
+test_06_registry_survives_restart_and_isolates_bank (test_core.CoreTests.test_06_registry_survives_restart_and_isolates_bank) ... ok
+test_07_structured_html_and_sitemap_filters_hosts (test_core.CoreTests.test_07_structured_html_and_sitemap_filters_hosts) ... ok
+test_08_xlsx_is_not_guessed_for_arbitrary_zip (test_core.CoreTests.test_08_xlsx_is_not_guessed_for_arbitrary_zip) ... ok
+test_09_fixture_service_card_selector (test_core.CoreTests.test_09_fixture_service_card_selector) ... ok
+test_10_json_and_jsonld_structured_extract_and_secret_filter (test_core.CoreTests.test_10_json_and_jsonld_structured_extract_and_secret_filter) ... ok
+test_11_external_links_with_credentials_are_not_emitted (test_core.CoreTests.test_11_external_links_with_credentials_are_not_emitted) ... ok
+test_12_positive_document_rss_and_faq_parsers (test_core.CoreTests.test_12_positive_document_rss_and_faq_parsers) ... ok
+test_13_persian_arabic_letters_and_digits_normalize (test_core.CoreTests.test_13_persian_arabic_letters_and_digits_normalize) ... ok
+test_14_contact_numbers_extract_from_text_and_tel_links (test_core.CoreTests.test_14_contact_numbers_extract_from_text_and_tel_links) ... ok
+test_15_news_sort_shared_core_newest_first (test_core.CoreTests.test_15_news_sort_shared_core_newest_first) ... ok
+test_evidence_keeps_same_body_origins_and_replays_each (test_core.CoreTests.test_evidence_keeps_same_body_origins_and_replays_each) ... ok
+test_public_date_parser_handles_gregorian_and_jalali_dates (test_core.CoreTests.test_public_date_parser_handles_gregorian_and_jalali_dates) ... ok
+test_registry_instances_merge_concurrent_updates_and_refresh_reads (test_core.CoreTests.test_registry_instances_merge_concurrent_updates_and_refresh_reads) ... ok
+test_source_rejects_unrequested_content_type (test_core.CoreTests.test_source_rejects_unrequested_content_type) ... ok
+test_generated_project_is_independent_and_runs_stdio (test_generator.GeneratorTests.test_generated_project_is_independent_and_runs_stdio) ... ok
+test_generator_refuses_core_directory (test_generator.GeneratorTests.test_generator_refuses_core_directory) ... ok
+test_generator_refuses_existing_nonempty_destination (test_generator.GeneratorTests.test_generator_refuses_existing_nonempty_destination) ... ok
+test_template_uses_current_core_version_and_preserves_bank_name (test_generator.GeneratorTests.test_template_uses_current_core_version_and_preserves_bank_name) ... ok
+test_configured_categories_keep_stable_ids_without_discovery (test_restart_stdio.RestartStdioTests.test_configured_categories_keep_stable_ids_without_discovery) ... ok
+test_copied_runner_with_independent_raw_replay (test_runner_replay.AcceptanceRunnerTests.test_copied_runner_with_independent_raw_replay) ... ok
+test_generic_source_blocks_unlisted_redirect (test_site_profile.GenericSiteProfileTests.test_generic_source_blocks_unlisted_redirect) ... ok
+test_generic_source_records_verified_public_get (test_site_profile.GenericSiteProfileTests.test_generic_source_records_verified_public_get) ... ok
+test_profile_has_no_bank_identity_and_rejects_extra_bank_fields (test_site_profile.GenericSiteProfileTests.test_profile_has_no_bank_identity_and_rejects_extra_bank_fields) ... ok
+test_dynamic_reference_and_date (test_skill_workflow.WorkflowTests.test_dynamic_reference_and_date) ... ok
+test_lookup_valid_stale_and_missing (test_skill_workflow.WorkflowTests.test_lookup_valid_stale_and_missing) ... ok
+test_missing_tool_and_bad_question_rejected (test_skill_workflow.WorkflowTests.test_missing_tool_and_bad_question_rejected) ... ok
+test_real_stdio_capture_with_persian_replay (test_skill_workflow.WorkflowTests.test_real_stdio_capture_with_persian_replay) ... ok
+test_reference_core_wheel_defaults_to_immutable_stable_wheel (test_skill_workflow.WorkflowTests.test_reference_core_wheel_defaults_to_immutable_stable_wheel) ... ok
+test_reference_core_wheel_is_explicitly_hash_pinned (test_skill_workflow.WorkflowTests.test_reference_core_wheel_is_explicitly_hash_pinned) ... ok
+test_scores_hash_and_loss_reconciliation (test_skill_workflow.WorkflowTests.test_scores_hash_and_loss_reconciliation) ... ok
+test_timer_resume_and_no_core_write (test_skill_workflow.WorkflowTests.test_timer_resume_and_no_core_write) ... ok
+test_valid_plan_and_draft_rejected (test_skill_workflow.WorkflowTests.test_valid_plan_and_draft_rejected) ... ok
+test_actual_sdk_registration_and_stdio_roundtrip (test_stdio.StdioTests.test_actual_sdk_registration_and_stdio_roundtrip) ... execute program '/tmp/shahab-step03-clean-venv/bin/python': <_UnixSubprocessTransport pid=69 running stdin=<_UnixWritePipeTransport fd=7 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=8 polling>>
+Tool 'sample_sitemap' rejected arguments: ['limit']
+<_UnixReadPipeTransport fd=8 polling> was closed by peer
+<_UnixSubprocessTransport pid=69 running stdin=<_UnixWritePipeTransport closed fd=7 closed> stdout=<_UnixReadPipeTransport closed fd=8 closed>> exited with return code 0
+ok
+test_neutral_contract_is_injected_without_changing_bank_contract (test_stdio.StdioTests.test_neutral_contract_is_injected_without_changing_bank_contract) ... ok
+test_sdk_service_document_chain_uses_real_ids_and_semantic_payload (test_step02_content_documents_systems.Step02SDKTests.test_sdk_service_document_chain_uses_real_ids_and_semantic_payload) ... HTTP Request: GET https://bank.example.test/services "HTTP/1.1 200 OK"
+HTTP Request: GET https://bank.example.test/loan "HTTP/1.1 200 OK"
+HTTP Request: GET https://bank.example.test/files/terms/ "HTTP/1.1 200 OK"
+ok
+test_conflicting_digital_system_rules_do_not_create_named_system (test_step02_content_documents_systems.Step02Tests.test_conflicting_digital_system_rules_do_not_create_named_system) ... HTTP Request: GET https://bank.example.test/digital "HTTP/1.1 200 OK"
+ok
+test_content_extraction_is_applied_and_raw_evidence_kept (test_step02_content_documents_systems.Step02Tests.test_content_extraction_is_applied_and_raw_evidence_kept) ... HTTP Request: GET https://bank.example.test/ "HTTP/1.1 200 OK"
+ok
+test_extensionless_document_rule_and_observed_service_relation (test_step02_content_documents_systems.Step02Tests.test_extensionless_document_rule_and_observed_service_relation) ... HTTP Request: GET https://bank.example.test/services "HTTP/1.1 200 OK"
+HTTP Request: GET https://bank.example.test/loan "HTTP/1.1 200 OK"
+HTTP Request: GET https://bank.example.test/files/loan-terms/ "HTTP/1.1 200 OK"
+ok
+test_extraction_operation_overrides_route_and_unmatched_root_is_partial (test_step02_content_documents_systems.Step02Tests.test_extraction_operation_overrides_route_and_unmatched_root_is_partial) ... ok
+test_invalid_claim_and_text_encoding_rejected (test_step02_content_documents_systems.Step02Tests.test_invalid_claim_and_text_encoding_rejected) ... ok
+test_profile_named_system_stays_unverified_and_destination_is_never_fetched (test_step02_content_documents_systems.Step02Tests.test_profile_named_system_stays_unverified_and_destination_is_never_fetched) ... HTTP Request: GET https://bank.example.test/digital "HTTP/1.1 200 OK"
+ok
+test_source_response_size_guard_remains_active_for_documents (test_step02_content_documents_systems.Step02Tests.test_source_response_size_guard_remains_active_for_documents) ... HTTP Request: GET https://bank.example.test/large.pdf "HTTP/1.1 200 OK"
+ok
+test_system_service_relation_requires_exact_profile_url_and_source_terms (test_step02_content_documents_systems.Step02Tests.test_system_service_relation_requires_exact_profile_url_and_source_terms) ... HTTP Request: GET https://bank.example.test/services "HTTP/1.1 200 OK"
+HTTP Request: GET https://bank.example.test/digital "HTTP/1.1 200 OK"
+ok
+test_live_cache_and_replay_provenance_keep_source_time (test_step03_search_freshness.Step03FreshnessTests.test_live_cache_and_replay_provenance_keep_source_time) ... HTTP Request: GET https://bank.example.test/x "HTTP/1.1 200 OK"
+HTTP Request: GET https://bank.example.test/x "HTTP/1.1 200 OK"
+ok
+test_multi_source_keeps_success_and_error_separate (test_step03_search_freshness.Step03FreshnessTests.test_multi_source_keeps_success_and_error_separate) ... HTTP Request: GET https://bank.example.test/good "HTTP/1.1 200 OK"
+HTTP Request: GET https://bank.example.test/bad "HTTP/1.1 404 Not Found"
+ok
+test_rss_empty_is_success_and_unconfigured_does_not_fetch (test_step03_search_freshness.Step03FreshnessTests.test_rss_empty_is_success_and_unconfigured_does_not_fetch) ... HTTP Request: GET https://bank.example.test/news.xml "HTTP/1.1 200 OK"
+ok
+test_normalization_handles_arabic_letters_marks_and_zwnj (test_step03_search_freshness.Step03SearchTests.test_normalization_handles_arabic_letters_marks_and_zwnj) ... ok
+test_persian_arabic_phrase_ranking_provenance_and_no_fetch (test_step03_search_freshness.Step03SearchTests.test_persian_arabic_phrase_ranking_provenance_and_no_fetch) ... ok
+test_unread_candidate_body_does_not_match_and_search_is_deterministic (test_step03_search_freshness.Step03SearchTests.test_unread_candidate_body_does_not_match_and_search_is_deterministic) ... ok
+
+----------------------------------------------------------------------
+Ran 70 tests in 6.665s
+
+OK

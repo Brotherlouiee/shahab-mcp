@@ -1,0 +1,129 @@
+{
+  "manifest_version": 1,
+  "package": {
+    "name": "Graphify_MCP_Documents_Graph_Package_V3(1).zip",
+    "sha256": "b0e0670783d18666c1ceaba6217d4086e6968d4305c702602927fba186b4e26b",
+    "size_bytes": 200275,
+    "entry_count": 15,
+    "uncompressed_bytes": 1850753
+  },
+  "source_documents": [
+    {
+      "path": "mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "sha256": "0e4ce7652623684e28687f06eb44fa8ee96cba5fecad53e85fadf96fae442581",
+      "size_bytes": 48170,
+      "lines": 212,
+      "git_blob": "3d4b7cc856c3c9f265758725c3ac7b7f7b6368d6"
+    },
+    {
+      "path": "mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "sha256": "9c1ef86943c151e4135a3438acdbc96b2b5aad312fda06c589152b2407ef3968",
+      "size_bytes": 43295,
+      "lines": 182,
+      "git_blob": "90f337bd58e41879174c104262979382ade0ea6a"
+    }
+  ],
+  "files": [
+    {
+      "path": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "size_bytes": 95795,
+      "sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee"
+    },
+    {
+      "path": "mcp core/docs/Graphify_MCP_Documents_Graph.manifest.json",
+      "size_bytes": 3135,
+      "sha256": "075a3a6d59a3d5b3892a204487d064aec0b06babbfd3a402ac09d18528469742"
+    },
+    {
+      "path": "mcp core/docs/Graphify_MCP_Documents_Graph.md",
+      "size_bytes": 95994,
+      "sha256": "8b057774196b6f7559570f6a31c9a3a36a6fcdb2961b34662d84107cbb2db2cc"
+    },
+    {
+      "path": "mcp core/docs/RELATION_SCHEMA.md",
+      "size_bytes": 2456,
+      "sha256": "e8773c4ae3bfa642a03fd83bf8a315d4251ecfd8d60030d91c776a29eee8ff66"
+    },
+    {
+      "path": "mcp core/docs/SEMANTIC_RELATION_MAP.json",
+      "size_bytes": 161785,
+      "sha256": "38fe803635233dd298f124bde00e6ca0d12034683fdeb9ce4acc66fd58f88be8"
+    },
+    {
+      "path": "mcp core/docs/semantic_map_traversal.py",
+      "size_bytes": 1644,
+      "sha256": "ea0d37b3a784af1fca965f2c30237ab339de04d84d678c18066d244264dc19d9"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/graphify-v3-integration/C01_C09_COVERAGE_MATRIX.json",
+      "size_bytes": 3309,
+      "sha256": "3b98a0494453b626addf7f976742b038a0f7be010ddae21c30a8392cad4a9331"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/graphify-v3-integration/GRAPHIFY_CLI_REPLAY.json",
+      "size_bytes": 581441,
+      "sha256": "a6c6fab070a7c67b79a538018a97b2fc4127ea94b84a0fc7ca915bbc2cc36505"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/graphify-v3-integration/GRAPHIFY_CLUSTER_OUTPUT.txt",
+      "size_bytes": 163,
+      "sha256": "cb2f9051186f24e6b47a1d28c1c655cc5d17258915142c5660e0d7457d7ace75"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/graphify-v3-integration/GRAPHIFY_DIAGNOSE.json",
+      "size_bytes": 3167,
+      "sha256": "a3040bcc1613dd5fc68be56ffde7776749d325be09b20475042e6bc46de37504"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/graphify-v3-integration/GRAPHIFY_DIAGNOSE_RERUN.json",
+      "size_bytes": 3278,
+      "sha256": "a3b33687d6130092aea1b3903f045ef31e5d72fb2e6628df39190b7d4b1d828f"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/graphify-v3-integration/GRAPHIFY_EXECUTION_EVIDENCE.jsonl",
+      "size_bytes": 549561,
+      "sha256": "3f7d4fbfa7a0c6c7efc73d70c8815f4c094c9dd8c22c4992c87ed111846e4905"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/graphify-v3-integration/GRAPHIFY_MCP_Documents_Graph.validation.md",
+      "size_bytes": 3920,
+      "sha256": "6870dcae0d8e6c33f504f56b7d5d1d2d3e52222c73463c05c7e462fdbb2d6f12"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/graphify-v3-integration/GRAPHIFY_V3_INTEGRATION_REPORT.md",
+      "size_bytes": 9117,
+      "sha256": "9d07965217c49b97af893d775655e715d59eac3ee99c5bc8e5988a81c59eaefd"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/graphify-v3-integration/GRAPHIFY_V3_REVALIDATION.json",
+      "size_bytes": 57136,
+      "sha256": "58364b78ca26f05d269129239ab5c57ead10050b4957b7bf3ca2eb3ad95375e2"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/graphify-v3-integration/GRAPHIFY_V3_USAGE.md",
+      "size_bytes": 2369,
+      "sha256": "f3d91de190b07f2a631553d925eca3253e0962475a7b10e60578d9c9cf660f04"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/graphify-v3-integration/GRAPH_REMEDIATION_DIFF.md",
+      "size_bytes": 3135,
+      "sha256": "1e2fcd0ae70ea540a75ec124822995bd875e7f040fd55e7390f6eecee5341182"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/graphify-v3-integration/MULTIHOP_TEST_RESULTS.json",
+      "size_bytes": 328935,
+      "sha256": "b7a00ea6bccb2f0165665532f1d1dc2963eea7d43115e82f199333a8ba258969"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/graphify-v3-integration/RELATION_AUDIT.json",
+      "size_bytes": 314365,
+      "sha256": "12270732ab071ee97b84f5a2b40aed7938cde6afafc1e76baa3902475af3b75b"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/graphify-v3-integration/RETRIEVAL_TEST_RESULTS.json",
+      "size_bytes": 283389,
+      "sha256": "40937ab1ebf0e1a0694e2a6feeb4a1ea4e987bd58241e615d9942250c8a1eab8"
+    }
+  ],
+  "hash_policy": "This manifest does not hash itself. File hashes cover all 20 graph and report artifacts; PROJECT_FILE_MANIFEST.csv is maintained separately."
+}

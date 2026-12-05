@@ -1,0 +1,9 @@
+{"mission": "step04", "activity": "reproducible-build", "status": "PASS", "evidence": "FINAL_PACKAGE_REPRODUCIBILITY.md", "elapsed_seconds": "NOT_MEASURED_PER_ACTIVITY"}
+{"mission": "step04", "activity": "full-regression", "status": "PASS", "evidence": "artifacts/full_test_output.txt", "result": "73 passed, 0 failed, 0 skipped; 16 subtests; 7.58s"}
+{"mission": "step04", "activity": "generated-project-mcp-stdio", "status": "PASS_OFFLINE_ONLY", "evidence": "artifacts/generated_project_acceptance.json"}
+{"mission": "step04", "activity": "graphify-extract", "status": "BLOCKED", "cause": "missing OPENAI_API_KEY for selected backend", "evidence": "GRAPHIFY_VALIDATION_REPORT.md"}
+{"mission": "step04", "activity": "license-review", "status": "BLOCKED", "cause": "no project license/metadata license"}
+{"mission": "step04", "activity": "windows-run-1", "status": "FAIL", "run_id": 47165556949, "tests_passed": 69, "tests_failed": 2, "cause": "C03 timestamp collision + CI invoked global interpreter", "evidence": "artifacts/windows_regression_result.json"}
+{"mission": "step04", "activity": "windows-run-2", "status": "FAIL", "run_id": 47167461151, "tests_passed": 72, "tests_failed": 1, "cause": "CI invoked global interpreter instead of venv", "evidence": "artifacts/windows_regression_result.json"}
+{"mission": "step04", "activity": "windows-final", "status": "PASS", "run_id": 47167830601, "tests_passed": 73, "tests_failed": 0, "tests_skipped": 0, "subtests_passed": 16, "python": "3.12.10", "evidence": "artifacts/windows_regression_result.json"}
+{"mission":"step04","activity":"total-wall-time","status":"MEASURED_APPROXIMATE","started_utc":"2026-12-03T17:12:07.660343+00:00","finished_utc":"2026-12-03T17:58:58+00:00","elapsed_seconds_approx":2001.78,"elapsed_human":"33m 22s","timer_basis":"sum of two measured wall-clock spans; includes pauses; second span rounded to captured second"}

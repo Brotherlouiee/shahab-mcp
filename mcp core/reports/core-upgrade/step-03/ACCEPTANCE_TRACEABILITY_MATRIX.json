@@ -1,0 +1,23 @@
+{
+  "mission": "core-step-03-c06-c08-c09",
+  "overall_status": "PARTIAL",
+  "criteria": [
+    {"id":"BASE-01","status":"PASS","evidence":"GitHub branch mission/core-upgrade-c01-c09 and existing Draft PR #4 verified; main base 7a0cefbf64c8efc424abf4c8c5c08c1c7fb84628; branch 12 commits ahead and 0 behind before Step 03 implementation."},
+    {"id":"BASE-02","status":"PASS","evidence":"Step 01/02 completion artifacts and acceptance matrix read; source-backed lookups performed for C06/C08; C09 fallback was documented and source read directly."},
+    {"id":"BASE-03","status":"PASS","evidence":"Reproduced substring multiword miss, configured-empty RSS not_found, multi-source error hiding, live+cached freshness collapse, and Linux pywin32==312 resolver failure."},
+    {"id":"C06-01-normalization","status":"PASS","evidence":"normalize_search handles NFKC, Persian/Arabic yeh/kaf, diacritics, ZWNJ and Persian/Arabic digits; generic parser normalization and source strings remain separate."},
+    {"id":"C06-02-scope-and-ranking","status":"PASS","evidence":"Deterministic bounded term coverage and title/phrase weights; stable id tie-break; registered pages/services/documents and previously-read content only; whole_site_search=false."},
+    {"id":"C06-03-provenance-and-no-fetch","status":"PASS","evidence":"Search result preserves entity id and source URL/hash/observed time; MockTransport confirms zero HTTP requests; discovered document body is absent until read."},
+    {"id":"C06-04-stdio-and-regression","status":"PASS","evidence":"70/70 tests passed from installed 0.2.5.dev3 Wheel, including Persian MCP SDK/STDIO replay and search regression."},
+    {"id":"C08-01-time-and-cache","status":"PASS","evidence":"Injectable UTC and monotonic clocks; cache preserves observed_at and reports served_at/age/cache_origin/TTL; malformed and future timestamps produce unknown age and invalid flag."},
+    {"id":"C08-02-replay-and-aggregation","status":"PASS","evidence":"Replay returns offline; live+cached aggregate returns mixed; multi-source success plus HTTP error is partial and retains per-source evidence; all-source 403 remains blocked."},
+    {"id":"C08-03-rss","status":"PASS","evidence":"Explicit profile routes only; unconfigured route makes no call; valid empty configured feed returns ok with feed_empty=true."},
+    {"id":"C08-04-envelope-and-regression","status":"PASS","evidence":"All previous 64 tests plus 6 targeted tests passed; additive responded_at and source provenance fields retained old envelope fields."},
+    {"id":"C09-01-linux-lock","status":"PASS","evidence":"Exact Linux requirements.lock installed in clean Python 3.12.16 venv; pywin32==312 marker excluded by pip on Linux; pip check clean and zero lock mismatches."},
+    {"id":"C09-02-candidate-wheel","status":"PASS","evidence":"Distinct 0.2.5.dev3 Wheel built, installed, import metadata/path verified, full 70-test suite passed; stable 0.2.4 Wheel SHA-256 unchanged."},
+    {"id":"C09-03-generated-bank-and-paths","status":"PASS","evidence":"Generated bank project built/installed in separate venv, MCP SDK/STDIO and all 15 tools validated; relative paths with spaces and isolated import passed."},
+    {"id":"C09-04-windows-runtime","status":"BLOCKED","evidence":"Only Linux x86_64 executor available; powershell, pwsh, cmd.exe and /mnt/c absent. Real Windows install, pip check and SDK startup cannot be evidenced here."}
+  ],
+  "not_run_or_out_of_scope": ["Live bank requests", "Windows runtime install", "Step 04 knowledge graph refresh", "Merge of PR #4"],
+  "reason_overall_not_pass": "Mandatory real Windows installation/runtime test was unavailable. Cross-platform resolver checks do not substitute for Windows execution."
+}

@@ -1,0 +1,146 @@
+{
+  "mission": "step-02 C04 C05 C07",
+  "status": "PASS",
+  "criteria": [
+    {
+      "id": "C07-profile-model",
+      "status": "PASS",
+      "evidence": "test_content_extraction_is_applied_and_raw_evidence_kept; test_extraction_operation_overrides_route_and_unmatched_root_is_partial",
+      "source_paths": [
+        "mcp core/src/shahab_mcp_core/profile.py",
+        "mcp core/src/shahab_mcp_core/adapter_base.py"
+      ]
+    },
+    {
+      "id": "C07-read-routes",
+      "status": "PASS",
+      "evidence": "read_page and service_details route/operation parser wiring; full source regression 64/64",
+      "source_paths": [
+        "mcp core/src/shahab_mcp_core/catalog.py"
+      ]
+    },
+    {
+      "id": "C07-raw-evidence-integrity",
+      "status": "PASS",
+      "evidence": "fixture body bytes equal EvidenceRecorder raw body; SHA-256 retained",
+      "source_paths": [
+        "mcp core/tests/test_step02_content_documents_systems.py"
+      ]
+    },
+    {
+      "id": "C04-profile-discovery",
+      "status": "PASS",
+      "evidence": "extensionless CMS path is discovered only by configured rule; no bytes fetched at listing",
+      "source_paths": [
+        "mcp core/src/shahab_mcp_core/banking.py",
+        "mcp core/src/shahab_mcp_core/content.py"
+      ]
+    },
+    {
+      "id": "C04-service-document-relation",
+      "status": "PASS",
+      "evidence": "service detail anchor creates service_has_document; documents(service_id) returns observed relation; SDK chain read_document",
+      "source_paths": [
+        "mcp core/src/shahab_mcp_core/catalog.py",
+        "mcp core/src/shahab_mcp_core/content.py"
+      ]
+    },
+    {
+      "id": "C04-type-validation",
+      "status": "PASS",
+      "evidence": "Full MIME matrix passed: PDF/XLSX/CSV/TXT accepted MIME and octet-stream cases plus eight MIME mismatches; oversized text, per-entry oversized XLSX ZIP, ZIP traversal, corrupt inputs, UTF-8 Persian and response cap passed. Redirect matrix: six unsafe targets blocked, missing location and redirect limit rejected, relative and allowlisted-host redirects accepted.",
+      "source_paths": [
+        "mcp core/src/shahab_mcp_core/parsers.py",
+        "mcp core/tests/test_step02_content_documents_systems.py"
+      ]
+    },
+    {
+      "id": "C04-provenance-and-network-guards",
+      "status": "PASS",
+      "evidence": "HTTP guard matrix passed: exact HTTPS allowlist, redirect-to-unlisted/HTTP/userinfo/nonstandard-port/fragment rejection; relative and exact allowlisted alternate-host redirect accepted; missing Location and redirect-count limit enforced; response size and request method guards passed.",
+      "source_paths": [
+        "mcp core/src/shahab_mcp_core/content.py",
+        "mcp core/src/shahab_mcp_core/source.py"
+      ]
+    },
+    {
+      "id": "C05-evidence-levels",
+      "status": "PASS",
+      "evidence": "profile-named system distinguishes official naming from unverified destination/capability",
+      "source_paths": [
+        "mcp core/src/shahab_mcp_core/content.py",
+        "mcp core/tests/test_step02_content_documents_systems.py"
+      ]
+    },
+    {
+      "id": "C05-no-destination-fetch",
+      "status": "PASS",
+      "evidence": "mock call log contains only official digital_systems page GET",
+      "source_paths": [
+        "mcp core/tests/test_step02_content_documents_systems.py"
+      ]
+    },
+    {
+      "id": "C05-service-relation",
+      "status": "PASS",
+      "evidence": "positive exact-URL + same-page terms witness creates typed service_uses_system relation; SDK tool invocation also passed",
+      "source_paths": [
+        "mcp core/src/shahab_mcp_core/content.py"
+      ]
+    },
+    {
+      "id": "15-tool-contract",
+      "status": "PASS",
+      "evidence": "existing MCP SDK lists exactly 15; schema regression and real SDK semantic calls passed",
+      "source_paths": [
+        "mcp core/tests/test_core.py",
+        "mcp core/tests/test_stdio.py",
+        "mcp core/tests/test_step02_content_documents_systems.py"
+      ]
+    },
+    {
+      "id": "full-regression",
+      "status": "PASS",
+      "evidence": "64 passed, 0 failed, 0 skipped from installed 0.2.5.dev2 candidate wheel. The runner unit test used a synthetic offline plan with 20 placeholder questions and 15 tool calls; this is test-harness coverage, not an approved fixed bank questionnaire or bank acceptance.",
+      "source_paths": [
+        "mcp core/tests"
+      ]
+    },
+    {
+      "id": "wheel-and-install",
+      "status": "PASS",
+      "evidence": "Fresh independent Python 3.12.16 venv; all locked dependencies installed except Windows-only pywin32==312; candidate 0.2.5.dev2 installed, version/import path verified, pip check clean; full 64-test suite passed.",
+      "source_paths": [
+        "mcp core/reports/core-upgrade/step-02/artifacts/shahab_mcp_core-0.2.5.dev2-py3-none-any.whl"
+      ]
+    },
+    {
+      "id": "stable-core-immutable",
+      "status": "PASS",
+      "evidence": "0.2.4 SHA-256 equals c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
+      "source_paths": [
+        "mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl"
+      ]
+    },
+    {
+      "id": "github-publication",
+      "status": "PASS",
+      "evidence": "Candidate wheel Git blob 542cb5c8681a8691ac78bad43d848f20042e82ce; SHA-256 61885eb469a701d30465e18d059e38a352f29c586025c5c959f082a59930c1ff. Follow-up test and report commits published; stable wheel and source unchanged.",
+      "source_paths": []
+    },
+    {
+      "id": "bank-live-test",
+      "status": "NOT_RUN",
+      "evidence": "explicitly excluded; fixture-only step",
+      "source_paths": []
+    },
+    {
+      "id": "step01-acceptance-matrix",
+      "status": "NOT_IN_SCOPE",
+      "evidence": "The previous step matrix is absent from the source branch; Step 02 did not fabricate it. This carry-over does not block the scoped C04/C05/C07 acceptance.",
+      "source_paths": [
+        "mcp core/reports/core-upgrade/step-01"
+      ]
+    }
+  ]
+}

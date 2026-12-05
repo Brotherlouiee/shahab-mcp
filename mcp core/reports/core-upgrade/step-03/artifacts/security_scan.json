@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "generated_at_utc": "2026-12-03T16:21:49.264877+00:00",
+  "files_scanned": 26,
+  "rules": [
+    "private_key_header",
+    "github_token",
+    "aws_access_key",
+    "long_bearer_literal",
+    "device_home_path"
+  ],
+  "findings": [],
+  "scope": "selected Step 03 source, tests, reports and artifacts; wheel contents scanned; generated fixtures are synthetic"
+}

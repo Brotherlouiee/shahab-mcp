@@ -1,0 +1,132 @@
+{
+  "mission": "C05 cumulative architecture and offline regression",
+  "branch": "mission/c05-cumulative-architecture",
+  "base_commit": "d8cb89b1009617800aa2886fa545370b8a12aad1",
+  "previous_pr6_head": "bcf951b77895d33c820be30d3e978201e5c737a4",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "size_bytes": 1939,
+      "sha256": "982fa251cd6da20ebecd309e42ed3a00e99d0951c2ac49d0cad5fef77a50810a"
+    },
+    {
+      "path": ".github/workflows/core-step04-windows.yml",
+      "size_bytes": 1974,
+      "sha256": "46263d2184cab7fb4065c75a7e9bcab90bdf9072f09749b7666857dd0b2701c9"
+    },
+    {
+      "path": "mcp core/pyproject.toml",
+      "size_bytes": 649,
+      "sha256": "090210081d7fd63a9895497b3a58ee6e49b4f17f92b2a590f0b3d69180d17fcd"
+    },
+    {
+      "path": "mcp core/src/shahab_mcp_core/banking.py",
+      "size_bytes": 11032,
+      "sha256": "53c66d1c0ea3b2d1d793479196ac225d218bbf2aefa35151d2d39e6f868ec552"
+    },
+    {
+      "path": "mcp core/src/shahab_mcp_core/content.py",
+      "size_bytes": 19009,
+      "sha256": "232cb3d31763e6d75c0f0e07614145108b72bea0af81d2e37a9cd1ae341c35cc"
+    },
+    {
+      "path": "mcp core/tests/test_banking_domain.py",
+      "size_bytes": 29775,
+      "sha256": "6d8c7fde8439a75922dc89c4c795c7a984d796a1a389d6e0ee244fa68dd19ed8"
+    },
+    {
+      "path": "mcp core/tests/test_step02_content_documents_systems.py",
+      "size_bytes": 23489,
+      "sha256": "f4ad1ee79521c47323535ccb6b5325e2f3d76493a8af838a985d545189e7dd74"
+    },
+    {
+      "path": "mcp core/tests/test_step04_all_tools_stdio.py",
+      "size_bytes": 11362,
+      "sha256": "ed3d233795df091e3a13a0005f6fccb9e2b2a12c39b055d50efb511962cb6700"
+    },
+    {
+      "path": "mcp core/scripts/c05_sdk_collector.py",
+      "size_bytes": 1034,
+      "sha256": "15807fa075fd846f8a624a66e2504dd3237f6f3b71f57190515593c70f4ac4a7"
+    },
+    {
+      "path": "mcp core/scripts/c05_regression_runner.py",
+      "size_bytes": 1158,
+      "sha256": "73036d105ef44af0f03dcd5bfd1eeb8d33a2f4e9b5046c78392b7e60722aa9fd"
+    },
+    {
+      "path": "mcp core/dist/shahab_mcp_core-0.2.5.dev7-py3-none-any.whl",
+      "size_bytes": 44314,
+      "sha256": "7e19ee7164940666f575f1d405938e47a0912e953bb06d234a545fb515e3758e"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/C05_ARCHITECTURE_ROOT_CAUSE.md",
+      "size_bytes": 13183,
+      "sha256": "4afa76a6772948538d131b04fc9c8857fe7c6a773c9d384bc2af68365c84beae"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/C05_TEST_MATRIX.json",
+      "size_bytes": 19412,
+      "sha256": "5c2a6f0a1c91c9e85cbe301c8c926a7cd068574132562a0bccccb0da0146ce26"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/C05_OFFLINE_REGRESSION.md",
+      "size_bytes": 5401,
+      "sha256": "92462fedf07bca7f4cb8dd9b26767f3e9c49b1fff3f17e28aee8fc6cd8334c6a"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/C05_CUMULATIVE_EVOLUTION.md",
+      "size_bytes": 3853,
+      "sha256": "fbde2de4b0819eea1b0208e4dc5b094a9505750239324ea835cc372761ecdc20"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/C05_LOCAL_RETEST.md",
+      "size_bytes": 6852,
+      "sha256": "b78271dd9b4bc4ab696cd2757c026c46465910c79fc23facc0743383d9718d1f"
+    },
+    {
+      "path": "mcp core/reports/core-upgrade/c05-cumulative-architecture/execution_ledger.jsonl",
+      "size_bytes": 7727,
+      "sha256": "8c995d2401798c316de6fd405cc4e7e014937ace8531f614a47f799bda8d8cd0"
+    }
+  ],
+  "file_count": 17,
+  "total_bytes": 202163,
+  "manifest_exclusions": {
+    "this_file": "self-hash is intentionally omitted",
+    "mcp core/PROJECT_FILE_MANIFEST.csv": "excluded from this manifest to prevent reciprocal hashing; it records the hashes/sizes of C05 core deliverables and excludes itself, consistent with the repository generator"
+  },
+  "raw_evidence_archives_published": false,
+  "live_bank_requests_this_mission": 0,
+  "live_c05_status": "PARTIAL",
+  "windows_ci": {
+    "run_id": 47399027615,
+    "run_number": 31,
+    "status": "success",
+    "commit_sha": "72f6c701512b6490188ceedd207d767e7a8b526d",
+    "started_at_utc": "2026-12-04T18:33:39Z",
+    "ended_at_utc": "2026-12-04T18:34:54Z",
+    "elapsed_seconds": 75,
+    "os": "Windows Server 2025",
+    "python": "3.12.10",
+    "test_result": "78 passed; 30 subtests passed; 0 failures/errors/skips; pytest 19.13 seconds"
+  },
+  "final_remote_readback": {
+    "commit_sha": "14f0463d465312cc46801187737249f657e59c89",
+    "file_count": 19,
+    "deletions": 0,
+    "result": "all changed paths fetched from GitHub and exact bytes matched local source; SHA-256/size manifests passed"
+  },
+  "security_review": {
+    "status": "PASS",
+    "files_scanned": 19,
+    "checks": [
+      "credential/token patterns",
+      "private keys",
+      "credential URLs and assignments",
+      "personal user paths"
+    ],
+    "matches": 0,
+    "tourism_project_included": false
+  }
+}

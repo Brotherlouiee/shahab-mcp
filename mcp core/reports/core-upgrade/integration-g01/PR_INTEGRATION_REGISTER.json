@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "repository": "Brotherlouiee/shahab-mcp",
+  "main_head_after_pr2": "904ff68b24f83058467505d799f2461aa71edf08",
+  "integration_branch": "mission/core-upgrade-c01-c09",
+  "integrated_branch_head_before_g01_evidence": "2522894a4a4ac0f48765c102f1b54dd2e978445f",
+  "pull_requests": [
+    {
+      "number": 2,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/pull/2",
+      "purpose": "Tourism public source research reports and sanitized evidence",
+      "merged": true,
+      "head_after_publication_redaction": "2ec0df3e8d1c5e07ce4fa26e9fed14d1771b99ef",
+      "merge_commit": "904ff68b24f83058467505d799f2461aa71edf08",
+      "files_after_redaction": 26,
+      "security_note": "Six local user-path occurrences redacted; evidence outcome and raw-evidence digest preserved"
+    },
+    {
+      "number": 5,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/pull/5",
+      "purpose": "Skill v10 and sanitized REA R4 technical knowledge",
+      "merged": true,
+      "head": "1ff9a8ad3ddad85f20257a24cb070fb505e6f96f",
+      "merge_commit": "e7f8675799af1b50d60ba28dda313d1a3b4f3ccc",
+      "published_payload_files_verified": 36,
+      "skill_sha256": "96490663041e9f57a345c4d3014f8e59459819b4f1a88494d7b52d1491af2cc6",
+      "known_provenance_note": "Input archive SHA discrepancy is documented; payload manifest hashes match"
+    },
+    {
+      "number": 6,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/pull/6",
+      "purpose": "C05 offline regression and Core dev7 candidate",
+      "merged": true,
+      "head_after_base_sync": "c74d7926d5e83fbf6a514531cddfdd08f73c3c94",
+      "sync_merge_commit": "c74d7926d5e83fbf6a514531cddfdd08f73c3c94",
+      "merge_commit": "4001eaeea6b6b0f03291fe10fbd0cbad6f7bd5bc",
+      "changed_paths_read_back": 18,
+      "changed_path_sha_matches": 18,
+      "wheel_sha256": "7e19ee7164940666f575f1d405938e47a0912e953bb06d234a545fb515e3758e"
+    },
+    {
+      "number": 4,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/pull/4",
+      "purpose": "Core C01-C09 development integration",
+      "merged": false,
+      "base": "main",
+      "base_sha_after_pr2": "904ff68b24f83058467505d799f2461aa71edf08",
+      "head_before_g01_evidence": "2522894a4a4ac0f48765c102f1b54dd2e978445f",
+      "status_before_evidence": "open_draft_mergeable"
+    }
+  ],
+  "main_changed_only_by_authorized_pr2_merge": true,
+  "force_push_used": false,
+  "pr4_merged_to_main": false
+}

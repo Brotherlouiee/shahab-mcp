@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "candidate": "shahab-mcp-core 0.2.5.dev6",
+  "wheel_path": "mcp core/dist/shahab_mcp_core-0.2.5.dev6-py3-none-any.whl",
+  "wheel_size_bytes": 43070,
+  "wheel_sha256": "22ae932ed6e66b67c53639056472db09afeae59319a6182d92d0c8dc4efb46c3",
+  "reproducible_rebuild": "PASS; second isolated build produced identical bytes",
+  "setuptools_build_backend": "84.2.1 exact wheel, offline build isolation",
+  "stable_wheel_0_2_4_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
+  "prior_candidate_0_2_5_dev5_sha256": "7515c968c1c8505f46c699cc5741a219c44afc467dc3ed2904a90da93c602165",
+  "source_vs_wheel_verifier": "PASS; 15 Python/JSON source files, exact metadata/version, isolated import and RECORD checks",
+  "license_metadata": "PASS; License-Expression: LicenseRef-Shahab-Proprietary",
+  "license_file_in_wheel": "PASS; shahab_mcp_core-0.2.5.dev6.dist-info/licenses/LICENSE",
+  "locked_environment_install": "PASS; installed version 0.2.5.dev6 in isolated Python 3.12 venv",
+  "pip_check": "PASS — No broken requirements found",
+  "runtime_source_changed": false
+}

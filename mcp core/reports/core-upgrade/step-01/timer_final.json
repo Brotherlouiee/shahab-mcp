@@ -1,0 +1,14 @@
+{
+  "running": {},
+  "completed": [
+    {
+      "token": "18edc004b738e323",
+      "label": "core-upgrade-c01-c03",
+      "category": "wall",
+      "started_utc": "2026-12-03T13:02:32.877013+00:00",
+      "finished_utc": "2026-12-03T13:46:25.373625+00:00",
+      "elapsed_seconds": 2632.496612,
+      "timer_basis": "UTC wall clock; includes interruption; clock adjustments possible"
+    }
+  ]
+}

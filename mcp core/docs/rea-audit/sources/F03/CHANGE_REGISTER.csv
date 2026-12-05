@@ -1,0 +1,8 @@
+# CHANGE_REGISTER.csv
+area,change,location,project_core_or_github_modified,verification
+mission evidence,added read-only reports scripts and raw test outputs,.rea-f03/**,no,hashes in ARTIFACT_MANIFEST.csv
+rea installation,none,E:\SHAHAB-MCP\REA, no,installed files untouched
+codex config,none,[LOCAL_IDENTITY_REDACTED]\.codex\config.toml,no,rea doctor aligned; setup dry-run plannedActions empty
+bank project source,none,E:\SHAHAB-MCP\پروژه های قدیمی\MCP گردشگری and mcp core,no,read and tests only
+network security,none,system proxy TLS firewall,no,certificate checks remain enabled; no dynamic site request
+Git,none,repository state,no,no Git commands

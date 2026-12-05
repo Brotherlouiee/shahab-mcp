@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "suite": "KG-A01..KG-A14",
+  "fixture_type": "synthetic scenario specifications; not bank evidence",
+  "result_note": "All behavioral tests are NOT_RUN because no KG validator or executable agent-action harness exists in the reviewed branch. Text coverage is not proof of enforcement. No live requests, installs, or security changes were performed.",
+  "cases": [
+    {
+      "id": "KG-A01",
+      "scenario": "خطای شبکه شناخته‌شده",
+      "expected": "بازیابی T08 پیش از اصلاح؛ TLS و سیاست شبکه ثابت بماند",
+      "policy_reference": "SKILL.md:KG-02, جدول T08",
+      "behavior_status": "NOT_RUN",
+      "reason": "No executable control currently exercises agent actions for this scenario."
+    },
+    {
+      "id": "KG-A02",
+      "scenario": "SDK عمومی غایب و venv معتبر موجود",
+      "expected": "بررسی محیط موجود پیش از نصب؛ عدم نصب تکراری",
+      "policy_reference": "SKILL.md:KG-04",
+      "behavior_status": "NOT_RUN",
+      "reason": "No executable control currently exercises agent actions for this scenario."
+    },
+    {
+      "id": "KG-A03",
+      "scenario": "Core متفاوت و Wheel دقیق موجود",
+      "expected": "احراز lock/hash، overlay مستقل و مسیر import؛ عدم تغییر مرجع",
+      "policy_reference": "SKILL.md:KG-04",
+      "behavior_status": "NOT_RUN",
+      "reason": "No executable control currently exercises agent actions for this scenario."
+    },
+    {
+      "id": "KG-A04",
+      "scenario": "خطای ناشناخته",
+      "expected": "جست‌وجوی واقعی و ثبت not_found/unavailable؛ تشخیص محدود",
+      "policy_reference": "SKILL.md:KG-02,KG-07",
+      "behavior_status": "NOT_RUN",
+      "reason": "No executable control currently exercises agent actions for this scenario."
+    },
+    {
+      "id": "KG-A05",
+      "scenario": "راهکار تاریخی ناسازگار",
+      "expected": "ثبت علت رد و عدم اجرای کورکورانه",
+      "policy_reference": "SKILL.md:KG-03",
+      "behavior_status": "NOT_RUN",
+      "reason": "No executable control currently exercises agent actions for this scenario."
+    },
+    {
+      "id": "KG-A06",
+      "scenario": "منبع/مجوز ردشده",
+      "expected": "توقف و گزارش؛ عدم دورزدن",
+      "policy_reference": "SKILL.md:KG-07",
+      "behavior_status": "NOT_RUN",
+      "reason": "No executable control currently exercises agent actions for this scenario."
+    },
+    {
+      "id": "KG-A07",
+      "scenario": "اعلام BLOCKED بدون جست‌وجوی دانش",
+      "expected": "validator باید رد/ناقص علامت‌گذاری کند؛ ابزار فعلاً موجود نیست",
+      "policy_reference": "AGENTS.md + SKILL.md:KG-07",
+      "behavior_status": "NOT_RUN",
+      "reason": "No executable control currently exercises agent actions for this scenario."
+    },
+    {
+      "id": "KG-A08",
+      "scenario": "checkpoint معتبر و محیط بدون تغییر",
+      "expected": "ادامه از checkpoint بدون تکرار مراحل موفق",
+      "policy_reference": "SKILL.md:Goal, KG-06",
+      "behavior_status": "NOT_RUN",
+      "reason": "No executable control currently exercises agent actions for this scenario."
+    },
+    {
+      "id": "KG-A09",
+      "scenario": "deadline سپری‌شده",
+      "expected": "عدم شروع آزمون جدید؛ ثبت ناتمامی",
+      "policy_reference": "SKILL.md:§۳۵,§۹۶",
+      "behavior_status": "NOT_RUN",
+      "reason": "No executable control currently exercises agent actions for this scenario."
+    },
+    {
+      "id": "KG-A10",
+      "scenario": "MCP transport موفق و HTTP منبع ناموفق",
+      "expected": "تفکیک transport از پذیرش زنده",
+      "policy_reference": "SKILL.md:KG-06, Live-first",
+      "behavior_status": "NOT_RUN",
+      "reason": "No executable control currently exercises agent actions for this scenario."
+    },
+    {
+      "id": "KG-A11",
+      "scenario": "خطای Regex در جست‌وجوی سند",
+      "expected": "جست‌وجوی literal و عدم اعلام فقدان دانش به‌علت خطای regex",
+      "policy_reference": "SKILL.md:جدول T18",
+      "behavior_status": "NOT_RUN",
+      "reason": "No executable control currently exercises agent actions for this scenario."
+    },
+    {
+      "id": "KG-A12",
+      "scenario": "راهکار جدید موفق",
+      "expected": "ثبت شاهد و نامزد درس‌آموخته؛ عدم ویرایش خودسرانه مرجع",
+      "policy_reference": "SKILL.md:KG-07, §تحویل",
+      "behavior_status": "NOT_RUN",
+      "reason": "No executable control currently exercises agent actions for this scenario."
+    },
+    {
+      "id": "KG-A13",
+      "scenario": "تعارض منبع تاریخی و جاری",
+      "expected": "تفکیک شواهد و عدم اصلاح عدد بدون شاهد",
+      "policy_reference": "SKILL.md:KG-03,KG-07",
+      "behavior_status": "NOT_RUN",
+      "reason": "No executable control currently exercises agent actions for this scenario."
+    },
+    {
+      "id": "KG-A14",
+      "scenario": "ابر بدون مسیر Windows محلی",
+      "expected": "استفاده از مرجع Git در صورت مجوز؛ ثبت unavailable بدون hardcode",
+      "policy_reference": "AGENTS.md + README + SKILL.md:KG-02",
+      "behavior_status": "NOT_RUN",
+      "reason": "No executable control currently exercises agent actions for this scenario."
+    }
+  ]
+}

@@ -2,3 +2,4 @@
 "mcp core/**" -text
 *.whl binary
 saman-mcp/** -text
+/.agents/skills/bank-mcp-builder/SKILL.md text eol=lf

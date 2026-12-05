@@ -1,0 +1,16 @@
+{
+  "reference_pr": 3,
+  "tourism_commit": "9deeb027413c101370dd2460f5f7a26477cc1438",
+  "mode": "offline; no bank HTTP requests",
+  "copy_only_changes": [
+    "pyproject dependency pin in disposable copy changed from shahab-mcp-core==0.2.4 to ==0.2.5.dev5",
+    "pytest 9.2.0 installed as test runner; not added to project lock"
+  ],
+  "core_wheel_sha256": "7515c968c1c8505f46c699cc5741a219c44afc467dc3ed2904a90da93c602165",
+  "bank_wheel_sha256": "878f4efd6a8fd4c95232839e2212ed4770308402fdcfc350149a2599a9d8197a",
+  "bank_wheel_size_bytes": 2316,
+  "pip_check": "PASS",
+  "import_origin": "bank_project and shahab_mcp_core imported from isolated venv site-packages",
+  "tests": "8 passed in 1.10s",
+  "scope_limit": "Offline MCP SDK and status/schema tests only; does not prove live tourism data retrieval or acceptance. Original PR3 project tree was not changed."
+}

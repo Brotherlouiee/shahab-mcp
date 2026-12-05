@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "wheel": "shahab_mcp_core-0.2.5.dev5-py3-none-any.whl",
+  "sha256": "7515c968c1c8505f46c699cc5741a219c44afc467dc3ed2904a90da93c602165",
+  "source_files": 15,
+  "metadata": "0.2.5.dev5",
+  "installed_runtime": "0.2.5.dev5",
+  "isolated_import": true,
+  "record_verified": true
+}

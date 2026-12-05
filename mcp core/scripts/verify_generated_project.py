@@ -34,6 +34,7 @@ def clean_env():
     env = dict(os.environ)
     for key in ('PYTHONPATH', 'PYTHONHOME', 'SHAHAB_BANK_PROFILE'):
         env.pop(key, None)
+    env.setdefault('SOURCE_DATE_EPOCH', '0')
     return env
 
 
@@ -169,10 +170,11 @@ def main():
     report = {'started_at': datetime.now(timezone.utc).isoformat(), 'core_version': VERSION,
               'status': 'FAIL', 'offline': {'status': 'NOT_RUN'}, 'live': []}
     try:
-        wheels = list((ROOT / 'dist').glob('shahab_mcp_core-*.whl'))
         expected = f'shahab_mcp_core-{VERSION}-py3-none-any.whl'
-        assert len(wheels) == 1 and wheels[0].name == expected, 'Expected one reference Core wheel matching project metadata'
-        core = wheels[0]
+        core = ROOT / 'dist' / expected
+        assert core.is_file(), 'Expected reference Core wheel matching project metadata'
+        stable = ROOT / 'dist' / 'shahab_mcp_core-0.2.4-py3-none-any.whl'
+        assert stable.is_file() and sha256(stable) == 'c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db', 'Stable 0.2.4 reference wheel missing or changed'
         report['core_wheel_sha256'] = sha256(core)
         with tempfile.TemporaryDirectory(prefix='bank-installed-acceptance-') as td:
             lab = Path(td)
@@ -190,7 +192,7 @@ def main():
             assert prefix_info[0] != prefix_info[1] and Path(prefix_info[0]).resolve() != Path(sys.prefix).resolve(), 'Use a distinct disposable venv'
             out = lab / 'dist'
             out.mkdir()
-            run([sys.executable, '-m', 'pip', 'wheel', '--no-deps', '--no-build-isolation', '--no-index', '--wheel-dir', out, bank], cwd=unrelated)
+            run([sys.executable, '-m', 'pip', 'wheel', '--no-deps', '--wheel-dir', out, bank], cwd=unrelated)
             bank_wheel, = out.glob('*.whl')
             with zipfile.ZipFile(bank_wheel) as archive:
                 assert archive.testzip() is None
@@ -213,22 +215,33 @@ def main():
                 assert Path(installed['prefix']).resolve() in Path(installed[key]).resolve().parents, installed
             report['pip_check'] = dict(returncode=(check := run([python, '-m', 'pip', 'check'], cwd=unrelated, check=False)).returncode,
                                        stdout=check.stdout, stderr=check.stderr)
-            # Capture actual versions without relying on the Windows lock for Linux diagnostics.
-            lock = dict(line.split('==', 1) for raw in (ROOT / 'requirements.lock').read_text(encoding='utf-8-sig').splitlines()
-                        if (line := raw.strip()) and not line.startswith('#'))
             env_probe = ('import sys,json;from importlib.metadata import distributions;'
                          'print(json.dumps({"platform":sys.platform,"python":sys.version,'
                          '"distributions":{d.metadata["Name"].lower().replace("_","-"): {"version":d.version,'
                          '"path":str(d.locate_file(""))} for d in distributions() if d.metadata["Name"]}}))')
             environment = json.loads(run([python, '-I', '-c', env_probe], cwd=unrelated).stdout)
+            # Capture exact lock pins applying only their declared platform markers.
+            lock = {}
+            for raw in (ROOT / 'requirements.lock').read_text(encoding='utf-8-sig').splitlines():
+                line = raw.strip()
+                if not line or line.startswith('#'):
+                    continue
+                requirement, separator, marker = line.partition(';')
+                requirement = requirement.strip()
+                if separator and marker.strip() != 'sys_platform == "win32"':
+                    raise RuntimeError(f'Unsupported lock marker: {line}')
+                if separator and environment['platform'] != 'win32':
+                    continue
+                if requirement.count('==') != 1:
+                    raise RuntimeError(f'Lock entry is not one exact pin: {line}')
+                name, locked = requirement.split('==', 1)
+                lock[name.strip()] = locked.strip()
             dist = environment['distributions']
             report['python'] = environment['python']
             report['platform'] = environment['platform']
             report['installed_versions'] = {}
             mismatches = []
             for name, locked in lock.items():
-                if name.lower() == 'pywin32' and environment['platform'] != 'win32':
-                    continue
                 info = dist.get(name.lower().replace('_', '-'), {})
                 report['installed_versions'][name] = info.get('version')
                 if info.get('version') != locked or not info.get('path') or not (Path(info['path']).resolve() == Path(installed['prefix']).resolve() or Path(installed['prefix']).resolve() in Path(info['path']).resolve().parents):

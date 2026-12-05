@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "issues": [
+    {
+      "id": "G01-OI-01",
+      "status": "NOT_VERIFIED",
+      "severity": "medium",
+      "item": "Automatic Skill activation by a newly started Codex agent",
+      "evidence": "Standard root path, exact hash and clean fixture preflight pass; no fresh agent session can be started/observed from this execution session",
+      "owner_action": "Open a new Codex session at repository root and confirm bank-mcp-builder appears in its project skill inventory and activates for a bank-MCP task"
+    },
+    {
+      "id": "G01-OI-02",
+      "status": "PASS",
+      "severity": "medium",
+      "item": "Windows CI after adding five G3 preflight tests",
+      "evidence": "Initial run 47505817204 failed 2 G3 tests at raw skill hash; after explicit eol=lf policy and guard test, Windows run 47506337602 passed full regression: 84 tests and 30 subtests.",
+      "owner_action": "No further Windows CI action for G3. Keep the cross-platform LF rule and guard test in place."
+    },
+    {
+      "id": "G01-OI-03",
+      "status": "NOT_RUN",
+      "severity": "medium",
+      "item": "KG-A01..A14 behavioral tests",
+      "evidence": "PR5 acceptance matrix marks them NOT_RUN; no validated agent behavior harness exists in this run",
+      "owner_action": "Use the approved Codex behavior harness when available; keep NOT_RUN until behavior is observed"
+    },
+    {
+      "id": "G01-OI-04",
+      "status": "PARTIAL",
+      "severity": "high",
+      "item": "C05 live acceptance",
+      "evidence": "PR6 and historic evidence retain PARTIAL; this integration mission made no bank requests",
+      "owner_action": "Run only the separately authorized local acceptance plan and publish sanitized evidence"
+    },
+    {
+      "id": "G01-OI-05",
+      "status": "OPEN",
+      "severity": "medium",
+      "item": "Fixed 20-question acceptance, A14, A17",
+      "evidence": "Open in PR6 reports; no result changed in G01",
+      "owner_action": "Complete under their own approved acceptance plans"
+    },
+    {
+      "id": "G01-OI-06",
+      "status": "NOT_RUN",
+      "severity": "low",
+      "item": "Graphify CLI real executable",
+      "evidence": "`graphify --version` returned command not found; current graph input/output hashes match manifest; lookup script fell back because manifest lacks `graphify_command` field expected by the script",
+      "owner_action": "Provide the approved real CLI/backend or retain text fallback; do not regenerate or hand-edit the reference graph"
+    },
+    {
+      "id": "G01-OI-07",
+      "status": "DOCUMENTED",
+      "severity": "low",
+      "item": "R4 archive provenance SHA discrepancy",
+      "evidence": "PR5 R4 validation explicitly says uploaded ZIP and previously recorded nested ZIP hashes differ; 36/36 published payload files match the release manifest",
+      "owner_action": "Keep caveat visible; do not claim byte-identical archive provenance"
+    }
+  ]
+}

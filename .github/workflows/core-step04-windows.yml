@@ -1,0 +1,54 @@
+name: Core Step 04 Windows validation
+
+on:
+  push:
+    branches: [mission/core-upgrade-c01-c09, mission/c05-cumulative-architecture]
+    paths:
+      - "mcp core/src/**"
+      - "mcp core/tests/**"
+      - "mcp core/scripts/**"
+      - "mcp core/pyproject.toml"
+      - "mcp core/requirements.lock"
+      - "mcp core/dist/**"
+      - ".github/workflows/core-step04-windows.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "mcp core/src/**"
+      - "mcp core/tests/**"
+      - "mcp core/scripts/**"
+      - "mcp core/pyproject.toml"
+      - "mcp core/requirements.lock"
+      - "mcp core/dist/**"
+      - ".github/workflows/core-step04-windows.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-python312:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Create isolated virtual environment
+        run: python -m venv .step04-venv
+      - name: Install exact Core lock and test runner
+        run: |
+          .step04-venv\Scripts\python.exe -m pip install -r "mcp core/requirements.lock"
+          .step04-venv\Scripts\python.exe -m pip install pytest
+          .step04-venv\Scripts\python.exe -m pip check
+      - name: Install candidate wheel and verify metadata
+        run: |
+          .step04-venv\Scripts\python.exe -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.5.dev7-py3-none-any.whl"
+          .step04-venv\Scripts\python.exe -I -c "import importlib.metadata as m; import shahab_mcp_core; print(m.version('shahab-mcp-core')); print(shahab_mcp_core.__file__)"
+      - name: Verify stable and candidate wheels
+        working-directory: mcp core
+        run: ..\.step04-venv\Scripts\python.exe -B scripts/verify_wheel.py
+      - name: Run complete Core regression
+        working-directory: mcp core
+        run: ..\.step04-venv\Scripts\python.exe -B -m pytest -q tests

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "project_output_arg": "relative bank project",
+  "wheel_output_arg": "relative wheel output",
+  "project_resolved": "/tmp/shahab relative path probe nmpqeelq/relative bank project",
+  "wheel": "bank_path_probe_mcp-0.1.0-py3-none-any.whl",
+  "wheel_sha256": "ab8f1b15a3796fb01d84f659656eaf9f1294cf3701f410ae8b1780dbf5345f3d",
+  "install_and_isolated_import": "PASS",
+  "pip_check": "No broken requirements found.",
+  "probe": {
+    "module": "/tmp/shahab bank venv with space ir5j_fb6/venv/lib/python3.12/site-packages/bank_project/__init__.py",
+    "prefix": "/tmp/shahab bank venv with space ir5j_fb6/venv"
+  }
+}

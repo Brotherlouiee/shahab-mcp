@@ -1,6 +1,6 @@
 """Fixed-plan MCP STDIO capture; human evidence-based scoring, never automatic credit."""
 from __future__ import annotations
-import argparse, asyncio, hashlib, json, os, sys, time, zipfile
+import argparse, asyncio, hashlib, json, os, re, sys, time, zipfile
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 sys.dont_write_bytecode=True
@@ -11,6 +11,19 @@ CAUSES={'software','integration','retrieval','source_limitation','test','unknown
 STATUSES={'PASS','PASS_WITH_SOURCE_LIMITATIONS','PARTIAL','FAIL'}
 def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def read(p):return json.loads(Path(p).read_text(encoding='utf-8-sig'))
+def reference_core_wheel(plan):
+ spec=plan.get('core_wheel')
+ if spec is None:
+  wheel=ROOT/'dist'/f"shahab_mcp_core-{plan['core_version']}-py3-none-any.whl"
+  if not wheel.is_file():raise ValueError('reference Core wheel for requested version is missing')
+  return wheel,'repository_reference'
+ if not isinstance(spec,dict) or set(spec)!={'path','sha256'}:raise ValueError('core_wheel_requires_path_and_sha256')
+ path=Path(spec['path'])
+ if not path.is_absolute():raise ValueError('core_wheel_path_must_be_absolute')
+ path=path.resolve()
+ if not path.is_file() or path.name!=f"shahab_mcp_core-{plan['core_version']}-py3-none-any.whl":raise ValueError('core_wheel_name_or_path_invalid')
+ if not isinstance(spec['sha256'],str) or not re.fullmatch(r'[0-9a-f]{64}',spec['sha256']) or digest(path)!=spec['sha256']:raise ValueError('core_wheel_sha256_mismatch')
+ return path,'plan_pinned'
 def clean(x):
  if isinstance(x,str):
   if '\ufffd' in x or '???' in x or x.startswith('TODO'):raise ValueError('invalid encoding or unresolved placeholder')
@@ -22,6 +35,20 @@ def outside(p):
  p=Path(p).resolve()
  if p==ROOT or ROOT in p.parents:raise ValueError('output must be outside Core')
  return p
+
+def _is_within_prefix(prefix, origin):
+ """Check import provenance across Windows 8.3 aliases and resolved paths."""
+ try:
+  root=Path(prefix).resolve(strict=True)
+  target=Path(origin).resolve(strict=True)
+ except (OSError,RuntimeError):
+  return False
+ for parent in (target,*target.parents):
+  try:
+   if os.path.samefile(root,parent):return True
+  except OSError:
+   continue
+ return False
 def save(p,x):
  p=outside(p);p.parent.mkdir(parents=True,exist_ok=True)
  if p.exists():raise FileExistsError(p)
@@ -69,15 +96,14 @@ async def capture(plan, path, output):
  import subprocess
  probe_code='import importlib,importlib.metadata as m,json,sys; c=importlib.import_module("shahab_mcp_core"); b=importlib.import_module(sys.argv[1]); print(json.dumps({"core_version":m.version("shahab-mcp-core"),"core_origin":c.__file__,"bank_origin":b.__file__,"prefix":sys.prefix,"base_prefix":sys.base_prefix,"bank_distributions":{n:m.version(n) for n in m.packages_distributions().get(sys.argv[1].split(".")[0],[])}}))'
  probe=json.loads(subprocess.check_output([str(python),'-I','-c',probe_code,module],cwd=project,env=env,text=True,timeout=15))
- if probe['prefix']==probe['base_prefix'] or probe['core_version']!=p['core_version'] or not all(Path(probe['prefix']).resolve() in Path(probe[k]).resolve().parents for k in ('core_origin','bank_origin')):raise ValueError('installed version/origin mismatch')
- wheels=list((ROOT/'dist').glob('shahab_mcp_core-*.whl'))
- if len(wheels)!=1 or wheels[0].name!=f"shahab_mcp_core-{p['core_version']}-py3-none-any.whl":raise ValueError('single reference Core wheel required')
+ if probe['prefix']==probe['base_prefix'] or probe['core_version']!=p['core_version'] or not all(_is_within_prefix(probe['prefix'],probe[k]) for k in ('core_origin','bank_origin')):raise ValueError('installed version/origin mismatch')
+ reference_wheel,wheel_source=reference_core_wheel(p)
  installed=Path(probe['core_origin']).parent
- with zipfile.ZipFile(wheels[0]) as z:
+ with zipfile.ZipFile(reference_wheel) as z:
   expected_files={n.removeprefix('shahab_mcp_core/'):z.read(n) for n in z.namelist() if n.startswith('shahab_mcp_core/') and n.endswith(('.py','.json'))}
   actual_files={f.relative_to(installed).as_posix():f.read_bytes() for f in installed.rglob('*') if f.is_file() and f.suffix in ('.py','.json')}
   if expected_files!=actual_files:raise ValueError('installed Core differs from reference wheel')
- probe['core_wheel_sha256']=digest(wheels[0]);probe['core_files_verified']=len(expected_files)
+ probe['core_wheel_sha256']=digest(reference_wheel);probe['core_files_verified']=len(expected_files);probe['core_wheel_source']=wheel_source
  start=datetime.now(timezone.utc); t=time.monotonic(); outputs={};report={'plan_sha256':digest(path),'profile_sha256':digest(profile),'mode':p['mode'],'questions':p['questions'],'installed':probe,'started_utc':start.isoformat(),'calls':[],'registered_tools':[],'transport':'MCP SDK STDIO','run_status':'PARTIAL'}
  try:
   async with asyncio.timeout(float(p['deadline_seconds'])):

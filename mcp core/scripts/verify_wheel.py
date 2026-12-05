@@ -8,9 +8,13 @@ ROOT=Path(__file__).resolve().parents[1]
 PROJECT=tomllib.loads((ROOT/'pyproject.toml').read_text(encoding='utf-8'))['project']
 VERSION=PROJECT['version']
 wheels=list((ROOT/'dist').glob('shahab_mcp_core-*.whl'))
-if len(wheels)!=1 or wheels[0].name!=f'shahab_mcp_core-{VERSION}-py3-none-any.whl':
-    raise SystemExit('Expected one wheel with the project version')
-wheel=wheels[0]
+wheel=ROOT/'dist'/f'shahab_mcp_core-{VERSION}-py3-none-any.whl'
+if not wheel.is_file():
+    raise SystemExit('Expected wheel with the project version is missing')
+stable=ROOT/'dist'/'shahab_mcp_core-0.2.4-py3-none-any.whl'
+stable_hash='c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db'
+if not stable.is_file() or hashlib.sha256(stable.read_bytes()).hexdigest()!=stable_hash:
+    raise SystemExit('Stable 0.2.4 reference wheel missing or changed')
 source=ROOT/'src'/'shahab_mcp_core'
 expected={p.relative_to(source.parent).as_posix():p.read_bytes() for p in source.rglob('*')
           if p.is_file() and p.suffix in {'.py','.json'} and '__pycache__' not in p.parts}

@@ -1,0 +1,15 @@
+{
+  "scope": "all Step04-changed files including hosted runner workflow (scan manifest excludes this self-report)",
+  "status": "PASS",
+  "patterns": [
+    "private_key",
+    "github_token",
+    "aws_access_key",
+    "credential_assignment",
+    "windows_user_profile",
+    "/home_user_path"
+  ],
+  "findings": [],
+  "inherited_out_of_scope": "Pre-existing step-03 report path was not changed.",
+  "limitations": "Regex scan, not legal review or proof of zero undiscovered secrets; no bank live data."
+}

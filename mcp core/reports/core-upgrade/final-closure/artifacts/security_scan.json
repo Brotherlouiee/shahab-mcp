@@ -1,0 +1,13 @@
+{
+  "scope": "new final-closure reports and evidence; no graph assets included",
+  "patterns_checked": [
+    "credential_like",
+    "private_key_header",
+    "windows_user_path",
+    "unix_home_path",
+    "email"
+  ],
+  "finding_count": 0,
+  "findings": [],
+  "manual_review": "No credentials, private keys, personal contact data, or identifying machine paths found in scoped files."
+}

@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "branch": "mission/core-upgrade-c01-c09",
+  "reviewed_head": "eee51ce0b723dfb4cd960d06d159167f345c85e2",
+  "code_candidate_commit": "7e5da0037beea800a408de29621b11c63a3b30d4",
+  "main_head": "7a0cefbf64c8efc424abf4c8c5c08c1c7fb84628",
+  "candidate": "0.2.5.dev5",
+  "overall": "PARTIAL",
+  "status_note": "C01–C04 and C06–C09 technical tests PASS; C05 overall PARTIAL because live bank capability evidence is NOT_RUN. C05 and C09 retain release_gate=true in the existing Step 04 matrix.",
+  "criteria": [
+    {
+      "id": "C01",
+      "name": "Identity and migration",
+      "status": "PASS",
+      "technical_status": "PASS",
+      "live_status": "NOT_RUN",
+      "implementation": [
+        "src/shahab_mcp_core/banking.py",
+        "src/shahab_mcp_core/registry.py"
+      ],
+      "tests": [
+        "tests/test_banking_domain.py::test_category_identity_is_semantic_stable_and_keeps_multiple_sources",
+        "tests/test_banking_domain.py::test_v1_migration_preserves_ambiguous_legacy_ids_without_fake_mapping"
+      ],
+      "evidence": "Final Linux+Windows suites passed on candidate dev5; exact test names above.",
+      "limitation": "Legacy ambiguous rows remain intentionally unmapped until data-specific review."
+    },
+    {
+      "id": "C02",
+      "name": "Classification and filtering",
+      "status": "PASS",
+      "technical_status": "PASS",
+      "live_status": "NOT_RUN",
+      "implementation": [
+        "src/shahab_mcp_core/banking.py",
+        "src/shahab_mcp_core/registry.py"
+      ],
+      "tests": [
+        "tests/test_banking_domain.py::test_classification_is_rule_based_multi_category_unknown_and_conflict_safe",
+        "tests/test_banking_domain.py::test_bank_profile_without_rules_remains_valid_and_rejects_bad_rule_targets"
+      ],
+      "evidence": "Deterministic profile-driven multi-category and unknown/conflict behavior passed full suite.",
+      "limitation": "Evidence is fixture/profile-level, not live bank coverage."
+    },
+    {
+      "id": "C03",
+      "name": "Typed relations, provenance, restart, isolation and same-process concurrency",
+      "status": "PASS",
+      "technical_status": "PASS",
+      "live_status": "NOT_RUN",
+      "implementation": [
+        "src/shahab_mcp_core/registry.py",
+        "src/shahab_mcp_core/banking.py"
+      ],
+      "tests": [
+        "tests/test_banking_domain.py::test_typed_relations_validate_evidence_are_idempotent_and_retract_on_delete",
+        "tests/test_banking_domain.py::test_registry_instance_refresh_detects_timestamp_collision",
+        "tests/test_banking_domain.py::test_relation_witness_updates_from_registry_instances_are_not_lost_in_process",
+        "tests/test_core.py::test_06_registry_survives_restart_and_isolates_bank"
+      ],
+      "evidence": "Windows first run found lost witnesses on rapid replacements; content comparison fix plus deterministic collision test; final Linux/Windows 73+16 passed.",
+      "limitation": "No cross-process locking guarantee is claimed."
+    },
+    {
+      "id": "C04",
+      "name": "Document discovery, read, validation and provenance",
+      "status": "PASS",
+      "technical_status": "PASS",
+      "live_status": "NOT_RUN",
+      "implementation": [
+        "src/shahab_mcp_core/content.py",
+        "src/shahab_mcp_core/parsers.py",
+        "src/shahab_mcp_core/adapter.py"
+      ],
+      "tests": [
+        "tests/test_step02_content_documents_systems.py::test_content_extraction_is_applied_and_raw_evidence_kept",
+        "tests/test_step02_content_documents_systems.py::test_extensionless_document_rule_and_observed_service_relation",
+        "tests/test_step02_content_documents_systems.py::test_invalid_claim_and_text_encoding_rejected"
+      ],
+      "evidence": "Profile selector/fallback, MIME/content validation and raw evidence tests passed.",
+      "limitation": "Synthetic documents/fixtures only."
+    },
+    {
+      "id": "C05",
+      "name": "Evidence level versus verified bank capability",
+      "status": "PARTIAL",
+      "technical_status": "PASS",
+      "live_status": "NOT_RUN",
+      "release_gate": true,
+      "implementation": [
+        "src/shahab_mcp_core/content.py",
+        "src/shahab_mcp_core/parsers.py",
+        "src/shahab_mcp_core/models.py"
+      ],
+      "tests": [
+        "tests/test_step02_content_documents_systems.py::test_profile_named_system_stays_unverified_and_destination_is_never_fetched",
+        "tests/test_step02_content_documents_systems.py::test_system_service_relation_requires_exact_profile_url_and_source_terms",
+        "tests/test_step02_content_documents_systems.py::test_conflicting_digital_system_rules_do_not_create_named_system"
+      ],
+      "evidence": "General evidence model is covered by regression; response does not promote a profile-named system or URL to verified capability.",
+      "limitation": "No live bank capability proof in this closure. Do not infer positive bank data from synthetic fixtures."
+    },
+    {
+      "id": "C06",
+      "name": "Persian search and provenance",
+      "status": "PASS",
+      "technical_status": "PASS",
+      "live_status": "NOT_RUN",
+      "implementation": [
+        "src/shahab_mcp_core/adapter_base.py",
+        "src/shahab_mcp_core/catalog.py",
+        "src/shahab_mcp_core/parsers.py"
+      ],
+      "tests": [
+        "tests/test_step03_search_freshness.py::test_normalization_handles_arabic_letters_marks_and_zwnj",
+        "tests/test_step03_search_freshness.py::test_persian_arabic_phrase_ranking_provenance_and_no_fetch",
+        "tests/test_step03_search_freshness.py::test_unread_candidate_body_does_not_match_and_search_is_deterministic"
+      ],
+      "evidence": "Normalized Persian search over registered/read content, deterministic ranking and no-fetch assertion passed.",
+      "limitation": "Offline fixtures; no live answer-quality measurement."
+    },
+    {
+      "id": "C07",
+      "name": "Content roots, removals and extraction fallback",
+      "status": "PASS",
+      "technical_status": "PASS",
+      "live_status": "NOT_RUN",
+      "implementation": [
+        "src/shahab_mcp_core/parsers.py",
+        "src/shahab_mcp_core/content.py"
+      ],
+      "tests": [
+        "tests/test_step02_content_documents_systems.py::test_extraction_operation_overrides_route_and_unmatched_root_is_partial",
+        "tests/test_core.py::test_09_fixture_service_card_selector",
+        "tests/test_core.py::test_12_positive_document_rss_and_faq_parsers"
+      ],
+      "evidence": "Configured roots/removals, explicit partial fallback and document/table parsing passed.",
+      "limitation": "No live profile confirmation in this closure."
+    },
+    {
+      "id": "C08",
+      "name": "Freshness, cache, replay, aggregation and RSS",
+      "status": "PASS",
+      "technical_status": "PASS",
+      "live_status": "NOT_RUN",
+      "implementation": [
+        "src/shahab_mcp_core/source.py",
+        "src/shahab_mcp_core/models.py",
+        "src/shahab_mcp_core/catalog.py"
+      ],
+      "tests": [
+        "tests/test_step03_search_freshness.py::test_live_cache_and_replay_provenance_keep_source_time",
+        "tests/test_step03_search_freshness.py::test_multi_source_keeps_success_and_error_separate",
+        "tests/test_step03_search_freshness.py::test_rss_empty_is_success_and_unconfigured_does_not_fetch"
+      ],
+      "evidence": "Fixture/replay tests and final suite pass. Step 04 completion prose previously conflicted with its matrix; corrected here: C08 offline technical status is PASS.",
+      "limitation": "Live freshness was not tested; this does not block technical C08 offline pass."
+    },
+    {
+      "id": "C09",
+      "name": "Locked install, candidate wheel and real Linux/Windows runtime",
+      "status": "PASS",
+      "technical_status": "PASS",
+      "live_status": "NOT_APPLICABLE",
+      "release_gate": true,
+      "implementation": [
+        "pyproject.toml",
+        "requirements.lock",
+        "scripts/verify_wheel.py",
+        ".github/workflows/core-step04-windows.yml"
+      ],
+      "tests": [
+        "full regression on Linux Python 3.12.16",
+        "full regression on Windows Server 2025 Python 3.12.10",
+        "pip check",
+        "scripts/verify_wheel.py"
+      ],
+      "evidence": "Exact locked environment, install and import origin, verifier and full suite pass on both platforms. Current-HEAD Windows run 47295043141.",
+      "limitation": "Only the listed hosted Linux/Windows versions exercised; release gate remains subject to project license approval."
+    }
+  ],
+  "count_corrections": {
+    "step02": "Initial 62/62 was superseded by final 64/64 after six tests were added; compatibility report amended.",
+    "20_question": "The unit test uses 20 synthetic placeholder questions; not an approved bank UAT plan, historical benchmark, or 200/200 score."
+  }
+}

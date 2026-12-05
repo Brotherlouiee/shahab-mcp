@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "mission": "SHAHAB-MCP-INTEGRATION-G01",
+  "overall": "CONDITIONAL_READY",
+  "criteria": [
+    {
+      "id": "G1-PR2-AUDIT",
+      "status": "PASS",
+      "evidence": "PR2 26 files, all report/evidence paths; 0 private-key/bearer/credential/header/email matches; local-user path redacted in 6 files"
+    },
+    {
+      "id": "G1-PR2-MERGE",
+      "status": "PASS",
+      "evidence": "merge 904ff68b24f83058467505d799f2461aa71edf08; main now 904ff68b24f83058467505d799f2461aa71edf08"
+    },
+    {
+      "id": "G2-PR5-SKILL-R4",
+      "status": "PASS_WITH_PROVENANCE_CAVEAT",
+      "evidence": "Skill SHA 96490663041e9f57a345c4d3014f8e59459819b4f1a88494d7b52d1491af2cc6; 36/36 published R4 payload hashes; archive SHA discrepancy retained"
+    },
+    {
+      "id": "G2-PR5-MERGE",
+      "status": "PASS",
+      "evidence": "PR5 merge e7f8675799af1b50d60ba28dda313d1a3b4f3ccc"
+    },
+    {
+      "id": "G2-PR6-SYNC",
+      "status": "PASS",
+      "evidence": "PR6 synchronized by non-force merge c74d7926d5e83fbf6a514531cddfdd08f73c3c94; 18/18 changed GitHub blob SHAs match"
+    },
+    {
+      "id": "G2-PR6-MERGE",
+      "status": "PASS",
+      "evidence": "PR6 merge 4001eaeea6b6b0f03291fe10fbd0cbad6f7bd5bc; dev7 wheel hash verified"
+    },
+    {
+      "id": "G2-MAIN-SYNC",
+      "status": "PASS",
+      "evidence": "main merged into PR4 without conflicts; sync commit 2522894a4a4ac0f48765c102f1b54dd2e978445f"
+    },
+    {
+      "id": "G3-CODEX-PROJECT-PATH",
+      "status": "PASS",
+      "evidence": "canonical Skill at .agents/skills/bank-mcp-builder/SKILL.md; official Codex project skill directory used; no symlink or duplicate"
+    },
+    {
+      "id": "G3-HASH-AND-PREFLIGHT",
+      "status": "PASS",
+      "evidence": "preflight PASS; exact Skill SHA; R4 manifest verified 36/36; 5 preflight unittest cases PASS"
+    },
+    {
+      "id": "G3-CLEAN-CHECKOUT",
+      "status": "PASS",
+      "evidence": "Detached clean worktree from GitHub at 6d7c5dacaedd34f141576521ed9961008d7a66eb; LF policy reported by git check-attr; preflight PASS with exact v10 SHA and R4 36/36; 6/6 tests PASS."
+    },
+    {
+      "id": "G3-AUTOMATIC_AGENT_ACTIVATION",
+      "status": "NOT_VERIFIED",
+      "evidence": "current agent session predates the repository path relocation; no fresh Codex agent session or skill inventory is observable in this environment"
+    },
+    {
+      "id": "G4-DEPENDENCY-LOCK",
+      "status": "PASS",
+      "evidence": "exact requirements.lock install completed; no versions changed"
+    },
+    {
+      "id": "G4-PIP-CHECK",
+      "status": "PASS",
+      "evidence": "No broken requirements found"
+    },
+    {
+      "id": "G4-WHEEL-DEV7",
+      "status": "PASS",
+      "evidence": "0.2.5.dev7 SHA 7e19ee7164940666f575f1d405938e47a0912e953bb06d234a545fb515e3758e; installed version/import/RECORD verified"
+    },
+    {
+      "id": "G4-STABLE-WHEEL",
+      "status": "PASS",
+      "evidence": "0.2.4 SHA c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db unchanged"
+    },
+    {
+      "id": "G4-FULL-REGRESSION",
+      "status": "PASS",
+      "evidence": "Linux Python 3.12.16: 84 tests, 30 subtests, 0 failures/errors/skips; runner 13.584s / wall 14.684s. Windows Server 2025/Python 3.12.10: 84 passed, 30 subtests passed after LF policy (run 47506337602)."
+    },
+    {
+      "id": "G4-CODEX-STYLE-KG-BEHAVIOR",
+      "status": "NOT_VERIFIED",
+      "evidence": "KG-A01..A14 historical status NOT_RUN; Graphify CLI missing; no agent behavior harness executed"
+    },
+    {
+      "id": "G4-WINDOWS-POST-G3",
+      "status": "PASS",
+      "evidence": "First attempt run 47505817204 exposed 2 hash-guard failures; after LF policy, final Windows run 47506337602 passed all steps: 84 tests, 30 subtests, 0 failures."
+    },
+    {
+      "id": "G4-LIVE-C05",
+      "status": "PARTIAL",
+      "evidence": "No new bank network requests; C05 live acceptance remains PARTIAL"
+    },
+    {
+      "id": "G4-20Q-A14-A17",
+      "status": "OPEN",
+      "evidence": "20Q, A14 and A17 remain as documented in PR6; no false PASS claimed"
+    },
+    {
+      "id": "G4-PR4-MAIN-MERGE",
+      "status": "NOT_PERFORMED",
+      "evidence": "PR4 intentionally remains open and unmerged; owner decision required"
+    }
+  ],
+  "open_acceptance_areas": [
+    "actual Codex skill activation",
+    "KG-A01..A14 behavioral harness",
+    "fresh Windows CI for G3",
+    "C05 live acceptance",
+    "20-question acceptance",
+    "A14",
+    "A17",
+    "Graphify CLI execution"
+  ]
+}

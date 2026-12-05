@@ -1,0 +1,947 @@
+{
+  "graphify_cli_version": "0.9.125",
+  "package_output_integrity": [
+    {
+      "path": "C01_C09_COVERAGE_MATRIX.json",
+      "sha256_expected": "3b98a0494453b626addf7f976742b038a0f7be010ddae21c30a8392cad4a9331",
+      "sha256_actual": "3b98a0494453b626addf7f976742b038a0f7be010ddae21c30a8392cad4a9331",
+      "size_expected": 3309,
+      "size_actual": 3309,
+      "pass": true
+    },
+    {
+      "path": "GRAPHIFY_CLUSTER_OUTPUT.txt",
+      "sha256_expected": "cb2f9051186f24e6b47a1d28c1c655cc5d17258915142c5660e0d7457d7ace75",
+      "sha256_actual": "cb2f9051186f24e6b47a1d28c1c655cc5d17258915142c5660e0d7457d7ace75",
+      "size_expected": 163,
+      "size_actual": 163,
+      "pass": true
+    },
+    {
+      "path": "GRAPHIFY_DIAGNOSE.json",
+      "sha256_expected": "a3040bcc1613dd5fc68be56ffde7776749d325be09b20475042e6bc46de37504",
+      "sha256_actual": "a3040bcc1613dd5fc68be56ffde7776749d325be09b20475042e6bc46de37504",
+      "size_expected": 3167,
+      "size_actual": 3167,
+      "pass": true
+    },
+    {
+      "path": "GRAPHIFY_EXECUTION_EVIDENCE.jsonl",
+      "sha256_expected": "3f7d4fbfa7a0c6c7efc73d70c8815f4c094c9dd8c22c4992c87ed111846e4905",
+      "sha256_actual": "3f7d4fbfa7a0c6c7efc73d70c8815f4c094c9dd8c22c4992c87ed111846e4905",
+      "size_expected": 549561,
+      "size_actual": 549561,
+      "pass": true
+    },
+    {
+      "path": "GRAPHIFY_MCP_Documents_Graph.validation.md",
+      "sha256_expected": "6870dcae0d8e6c33f504f56b7d5d1d2d3e52222c73463c05c7e462fdbb2d6f12",
+      "sha256_actual": "6870dcae0d8e6c33f504f56b7d5d1d2d3e52222c73463c05c7e462fdbb2d6f12",
+      "size_expected": 3920,
+      "size_actual": 3920,
+      "pass": true
+    },
+    {
+      "path": "GRAPH_REMEDIATION_DIFF.md",
+      "sha256_expected": "1e2fcd0ae70ea540a75ec124822995bd875e7f040fd55e7390f6eecee5341182",
+      "sha256_actual": "1e2fcd0ae70ea540a75ec124822995bd875e7f040fd55e7390f6eecee5341182",
+      "size_expected": 3135,
+      "size_actual": 3135,
+      "pass": true
+    },
+    {
+      "path": "Graphify_MCP_Documents_Graph.json",
+      "sha256_expected": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
+      "sha256_actual": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
+      "size_expected": 95795,
+      "size_actual": 95795,
+      "pass": true
+    },
+    {
+      "path": "Graphify_MCP_Documents_Graph.md",
+      "sha256_expected": "8b057774196b6f7559570f6a31c9a3a36a6fcdb2961b34662d84107cbb2db2cc",
+      "sha256_actual": "8b057774196b6f7559570f6a31c9a3a36a6fcdb2961b34662d84107cbb2db2cc",
+      "size_expected": 95994,
+      "size_actual": 95994,
+      "pass": true
+    },
+    {
+      "path": "MULTIHOP_TEST_RESULTS.json",
+      "sha256_expected": "b7a00ea6bccb2f0165665532f1d1dc2963eea7d43115e82f199333a8ba258969",
+      "sha256_actual": "b7a00ea6bccb2f0165665532f1d1dc2963eea7d43115e82f199333a8ba258969",
+      "size_expected": 328935,
+      "size_actual": 328935,
+      "pass": true
+    },
+    {
+      "path": "RELATION_AUDIT.json",
+      "sha256_expected": "12270732ab071ee97b84f5a2b40aed7938cde6afafc1e76baa3902475af3b75b",
+      "sha256_actual": "12270732ab071ee97b84f5a2b40aed7938cde6afafc1e76baa3902475af3b75b",
+      "size_expected": 314365,
+      "size_actual": 314365,
+      "pass": true
+    },
+    {
+      "path": "RELATION_SCHEMA.md",
+      "sha256_expected": "e8773c4ae3bfa642a03fd83bf8a315d4251ecfd8d60030d91c776a29eee8ff66",
+      "sha256_actual": "e8773c4ae3bfa642a03fd83bf8a315d4251ecfd8d60030d91c776a29eee8ff66",
+      "size_expected": 2456,
+      "size_actual": 2456,
+      "pass": true
+    },
+    {
+      "path": "RETRIEVAL_TEST_RESULTS.json",
+      "sha256_expected": "40937ab1ebf0e1a0694e2a6feeb4a1ea4e987bd58241e615d9942250c8a1eab8",
+      "sha256_actual": "40937ab1ebf0e1a0694e2a6feeb4a1ea4e987bd58241e615d9942250c8a1eab8",
+      "size_expected": 283389,
+      "size_actual": 283389,
+      "pass": true
+    },
+    {
+      "path": "SEMANTIC_RELATION_MAP.json",
+      "sha256_expected": "38fe803635233dd298f124bde00e6ca0d12034683fdeb9ce4acc66fd58f88be8",
+      "sha256_actual": "38fe803635233dd298f124bde00e6ca0d12034683fdeb9ce4acc66fd58f88be8",
+      "size_expected": 161785,
+      "size_actual": 161785,
+      "pass": true
+    },
+    {
+      "path": "semantic_map_traversal.py",
+      "sha256_expected": "ea0d37b3a784af1fca965f2c30237ab339de04d84d678c18066d244264dc19d9",
+      "sha256_actual": "ea0d37b3a784af1fca965f2c30237ab339de04d84d678c18066d244264dc19d9",
+      "size_expected": 1644,
+      "size_actual": 1644,
+      "pass": true
+    }
+  ],
+  "all_14_manifest_outputs_pass": true,
+  "graph_json_md_equal": true,
+  "counts": {
+    "nodes": 87,
+    "unique_nodes": 87,
+    "directed_links": 82,
+    "unique_directed_relation_tuples": 82,
+    "duplicate_relation_tuples": 0,
+    "self_loops": 0,
+    "dangling_endpoints": 0,
+    "isolated_nodes": 0,
+    "hyperedges": 1,
+    "hyperedge_members": 15,
+    "communities": 19
+  },
+  "semantic_map": {
+    "relations": 82,
+    "exact_native_edge_matches": 82,
+    "extracted": 77,
+    "inferred": 5,
+    "citations": 241,
+    "citation_failures": [],
+    "relation_audit_matches": 82
+  },
+  "diagnose_exit_code": 0,
+  "diagnose_summary": {
+    "node_count": 87,
+    "unverified_node_count": 0,
+    "raw_edge_count": 82,
+    "non_object_edges": 0,
+    "missing_endpoint_edges": 0,
+    "dangling_endpoint_edges": 0,
+    "external_reference_edges": 0,
+    "self_loop_edges": 0,
+    "valid_candidate_edges": 82,
+    "exact_duplicate_edges": 0,
+    "directed_unique_endpoint_pairs": 82,
+    "directed_same_endpoint_collapsed_edges": 0,
+    "undirected_unique_endpoint_pairs": 82,
+    "undirected_same_endpoint_collapsed_edges": 0,
+    "same_endpoint_group_count": 0,
+    "relation_variant_groups": 0,
+    "source_file_variant_groups": 0,
+    "source_location_variant_groups": 0,
+    "context_variant_groups": 0,
+    "post_build_graph_type": "DiGraph",
+    "post_build_node_count": 87,
+    "post_build_edge_count": 82,
+    "post_build_error": "",
+    "input_path": "./Graphify_MCP_Documents_Graph.json",
+    "effective_directed": true
+  },
+  "traversal_replay": [
+    {
+      "control": "C01",
+      "source_status": "PASS",
+      "command": [
+        "python",
+        "./semantic_map_traversal.py",
+        "--graph",
+        "./Graphify_MCP_Documents_Graph.json",
+        "--map",
+        "./SEMANTIC_RELATION_MAP.json",
+        "--start",
+        "docs_bank_public_mcp_development_playbook_tool_categories",
+        "--goal",
+        "docs_shahab_mcp_engineering_lessons_service_category_identity_and_relations"
+      ],
+      "exit_code": 0,
+      "expected_path_verified": true,
+      "actual_output_valid_directed": true,
+      "output": {
+        "nodes": [
+          "docs_bank_public_mcp_development_playbook_tool_categories",
+          "docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership",
+          "docs_shahab_mcp_engineering_lessons_service_category_identity_and_relations"
+        ],
+        "edges": [
+          {
+            "edge_id": "edge_6222e81641d76085a83d",
+            "source": "docs_bank_public_mcp_development_playbook_tool_categories",
+            "target": "docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership",
+            "semantic_relation": "applies_control_to",
+            "traversal_reversed": false,
+            "claim_status": "INFERRED",
+            "evidence": [
+              {
+                "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "lines": [
+                  91
+                ],
+                "excerpt": "91: | `<p>_categories` | parent_id, query, limit | رجیستر sitemap؛ root و taxonomy بانک؛ گروه رسمی/داخلی جدا؛ readiness از گراف معتبر | والد/فرزند واقعی و جست‌وجوی عنوان |"
+              },
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  60
+                ],
+                "excerpt": "60: در دسته‌بندی، URL مشترک به معنی هویت مشترک دسته نیست؛ شناسه مستقل و پایدار دسته و عضویت چندگانه را حفظ کن. طبقه‌بندی باید provenance و وضعیت‌های unknown/conflict را نگه دارد و فیلتر نامعتبر را با نتیجه خالی موفق جا نزند. روابط نوع‌دار همراه شاهد و مبدأ ثبت شوند؛ dedup هویت رابطه را حذف نکند. تغییر، حذف، restart، داده قدیمی مبهم و جداسازی بانک باید در آزمون‌های رجیستری پوشش یابند. مهاجرت مبهم را خودکار حدس نزن؛ رکورد حل‌نشده و اثر احتمالی را گزارش کن."
+              }
+            ]
+          },
+          {
+            "edge_id": "edge_214bb0bfd894a818c942",
+            "source": "docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership",
+            "target": "docs_shahab_mcp_engineering_lessons_service_category_identity_and_relations",
+            "semantic_relation": "refines",
+            "traversal_reversed": false,
+            "claim_status": "EXTRACTED",
+            "evidence": [
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  30,
+                  60
+                ],
+                "excerpt": "30: - صفحه دسته را با محصول مستقل اشتباه نگیر. اگر فهرست دسته شامل کارت‌های فرزند است، همان مسیرهای رسمی مشاهده‌شده را در کاتالوگ و رجیستر قابل خواندن کن؛ دریافت مستقیم یک صفحه مشخص مربوط به دسته مورد تقاضا مجاز است؛ دنبال‌کردن خودکار پیوندها ممنوع است. نام دسته به‌تنهایی شاهد نبود شرایط محصول نیست.\n60: در دسته‌بندی، URL مشترک به معنی هویت مشترک دسته نیست؛ شناسه مستقل و پایدار دسته و عضویت چندگانه را حفظ کن. طبقه‌بندی باید provenance و وضعیت‌های unknown/conflict را نگه دارد و فیلتر نامعتبر را با نتیجه خالی موفق جا نزند. روابط نوع‌دار همراه شاهد و مبدأ ثبت شوند؛ dedup هویت رابطه را حذف نکند. تغییر، حذف، restart، داده قدیمی مبهم و جداسازی بانک باید در آزمون‌های رجیستری پوشش یابند. مهاجرت مبهم را خودکار حدس نزن؛ رکورد حل‌نشده و اثر احتمالی را گزارش کن."
+              },
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  30
+                ],
+                "excerpt": "30: - صفحه دسته را با محصول مستقل اشتباه نگیر. اگر فهرست دسته شامل کارت‌های فرزند است، همان مسیرهای رسمی مشاهده‌شده را در کاتالوگ و رجیستر قابل خواندن کن؛ دریافت مستقیم یک صفحه مشخص مربوط به دسته مورد تقاضا مجاز است؛ دنبال‌کردن خودکار پیوندها ممنوع است. نام دسته به‌تنهایی شاهد نبود شرایط محصول نیست."
+              }
+            ]
+          }
+        ]
+      },
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "control": "C02",
+      "source_status": "PASS",
+      "command": [
+        "python",
+        "./semantic_map_traversal.py",
+        "--graph",
+        "./Graphify_MCP_Documents_Graph.json",
+        "--map",
+        "./SEMANTIC_RELATION_MAP.json",
+        "--start",
+        "docs_shahab_mcp_engineering_lessons_c02_classification_provenance_unknown_conflict",
+        "--goal",
+        "docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart"
+      ],
+      "exit_code": 0,
+      "expected_path_verified": true,
+      "actual_output_valid_directed": true,
+      "output": {
+        "nodes": [
+          "docs_shahab_mcp_engineering_lessons_c02_classification_provenance_unknown_conflict",
+          "docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle",
+          "docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart"
+        ],
+        "edges": [
+          {
+            "edge_id": "edge_f176ceb44aedcd2c7621",
+            "source": "docs_shahab_mcp_engineering_lessons_c02_classification_provenance_unknown_conflict",
+            "target": "docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle",
+            "semantic_relation": "related_to",
+            "traversal_reversed": false,
+            "claim_status": "EXTRACTED",
+            "evidence": [
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  60
+                ],
+                "excerpt": "60: در دسته‌بندی، URL مشترک به معنی هویت مشترک دسته نیست؛ شناسه مستقل و پایدار دسته و عضویت چندگانه را حفظ کن. طبقه‌بندی باید provenance و وضعیت‌های unknown/conflict را نگه دارد و فیلتر نامعتبر را با نتیجه خالی موفق جا نزند. روابط نوع‌دار همراه شاهد و مبدأ ثبت شوند؛ dedup هویت رابطه را حذف نکند. تغییر، حذف، restart، داده قدیمی مبهم و جداسازی بانک باید در آزمون‌های رجیستری پوشش یابند. مهاجرت مبهم را خودکار حدس نزن؛ رکورد حل‌نشده و اثر احتمالی را گزارش کن."
+              }
+            ]
+          },
+          {
+            "edge_id": "edge_68830a8636bbe4227290",
+            "source": "docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle",
+            "target": "docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart",
+            "semantic_relation": "requires",
+            "traversal_reversed": false,
+            "claim_status": "EXTRACTED",
+            "evidence": [
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  60,
+                  109
+                ],
+                "excerpt": "60: در دسته‌بندی، URL مشترک به معنی هویت مشترک دسته نیست؛ شناسه مستقل و پایدار دسته و عضویت چندگانه را حفظ کن. طبقه‌بندی باید provenance و وضعیت‌های unknown/conflict را نگه دارد و فیلتر نامعتبر را با نتیجه خالی موفق جا نزند. روابط نوع‌دار همراه شاهد و مبدأ ثبت شوند؛ dedup هویت رابطه را حذف نکند. تغییر، حذف، restart، داده قدیمی مبهم و جداسازی بانک باید در آزمون‌های رجیستری پوشش یابند. مهاجرت مبهم را خودکار حدس نزن؛ رکورد حل‌نشده و اثر احتمالی را گزارش کن.\n109: - هر ابزار مستقل باید بدون فراخوانی قبلی ابزار دیگر مسیر اختصاصی خود را از رجیستر پایدار یا دریافت مستقیم منبع مشخص بازیابی کند. شناسه‌های صادرشده پس از Restart معتبر بمانند؛ Cache پیش‌شرط صحت نباشد."
+              },
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  109
+                ],
+                "excerpt": "109: - هر ابزار مستقل باید بدون فراخوانی قبلی ابزار دیگر مسیر اختصاصی خود را از رجیستر پایدار یا دریافت مستقیم منبع مشخص بازیابی کند. شناسه‌های صادرشده پس از Restart معتبر بمانند؛ Cache پیش‌شرط صحت نباشد."
+              }
+            ]
+          }
+        ]
+      },
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "control": "C03",
+      "source_status": "PASS",
+      "command": [
+        "python",
+        "./semantic_map_traversal.py",
+        "--graph",
+        "./Graphify_MCP_Documents_Graph.json",
+        "--map",
+        "./SEMANTIC_RELATION_MAP.json",
+        "--start",
+        "docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle",
+        "--goal",
+        "docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart"
+      ],
+      "exit_code": 0,
+      "expected_path_verified": true,
+      "actual_output_valid_directed": true,
+      "output": {
+        "nodes": [
+          "docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle",
+          "docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart"
+        ],
+        "edges": [
+          {
+            "edge_id": "edge_68830a8636bbe4227290",
+            "source": "docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle",
+            "target": "docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart",
+            "semantic_relation": "requires",
+            "traversal_reversed": false,
+            "claim_status": "EXTRACTED",
+            "evidence": [
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  60,
+                  109
+                ],
+                "excerpt": "60: در دسته‌بندی، URL مشترک به معنی هویت مشترک دسته نیست؛ شناسه مستقل و پایدار دسته و عضویت چندگانه را حفظ کن. طبقه‌بندی باید provenance و وضعیت‌های unknown/conflict را نگه دارد و فیلتر نامعتبر را با نتیجه خالی موفق جا نزند. روابط نوع‌دار همراه شاهد و مبدأ ثبت شوند؛ dedup هویت رابطه را حذف نکند. تغییر، حذف، restart، داده قدیمی مبهم و جداسازی بانک باید در آزمون‌های رجیستری پوشش یابند. مهاجرت مبهم را خودکار حدس نزن؛ رکورد حل‌نشده و اثر احتمالی را گزارش کن.\n109: - هر ابزار مستقل باید بدون فراخوانی قبلی ابزار دیگر مسیر اختصاصی خود را از رجیستر پایدار یا دریافت مستقیم منبع مشخص بازیابی کند. شناسه‌های صادرشده پس از Restart معتبر بمانند؛ Cache پیش‌شرط صحت نباشد."
+              },
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  109
+                ],
+                "excerpt": "109: - هر ابزار مستقل باید بدون فراخوانی قبلی ابزار دیگر مسیر اختصاصی خود را از رجیستر پایدار یا دریافت مستقیم منبع مشخص بازیابی کند. شناسه‌های صادرشده پس از Restart معتبر بمانند؛ Cache پیش‌شرط صحت نباشد."
+              }
+            ]
+          }
+        ]
+      },
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "control": "C04",
+      "source_status": "PASS",
+      "command": [
+        "python",
+        "./semantic_map_traversal.py",
+        "--graph",
+        "./Graphify_MCP_Documents_Graph.json",
+        "--map",
+        "./SEMANTIC_RELATION_MAP.json",
+        "--start",
+        "docs_bank_public_mcp_development_playbook_tool_read_document",
+        "--goal",
+        "docs_shahab_mcp_engineering_lessons_document_mime_signature_and_size"
+      ],
+      "exit_code": 0,
+      "expected_path_verified": true,
+      "actual_output_valid_directed": true,
+      "output": {
+        "nodes": [
+          "docs_bank_public_mcp_development_playbook_tool_read_document",
+          "docs_shahab_mcp_engineering_lessons_document_mime_signature_and_size"
+        ],
+        "edges": [
+          {
+            "edge_id": "edge_a16c3eb82e752e64ec7b",
+            "source": "docs_bank_public_mcp_development_playbook_tool_read_document",
+            "target": "docs_shahab_mcp_engineering_lessons_document_mime_signature_and_size",
+            "semantic_relation": "requires",
+            "traversal_reversed": false,
+            "claim_status": "EXTRACTED",
+            "evidence": [
+              {
+                "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "lines": [
+                  98
+                ],
+                "excerpt": "98: | `<p>_read_document` | document_id, page_range, sheet, max_rows, max_chars | استخراج عمومی هسته در صورت وجود؛ PDF/XLSX در صورت قالب واقعی؛ MIME/امضا، حجم و unpack، کیفیت متن و OCR لازم | یک فایل واقعی هر قالب پشتیبانی‌شده، hash/text/table؛ عدم تعمیم XLSX به XLS |"
+              },
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  83,
+                  148
+                ],
+                "excerpt": "83: - برای پیوند دانلود با شناسه opaque یا نام فایل در Query، مسیر رسمی و پاسخ واقعی MIME/امضای فایل را بررسی کن؛ پسوند تنها معیار نوع سند نیست.\n148: نامزد سند را از سند تأییدشده جدا نگه دار؛ MIME و امضای واقعی فایل، محدودیت اندازه و خواندن واقعی سند لازم‌اند. شاهد معرفی خدمت، مقصد و قابلیت عملیاتی سه سطح جدا هستند و هیچ‌کدام بدون شاهد به سطح بعد ارتقا نمی‌یابد. بازیابی باید متن فارسی، ranking/snippet و محدوده بانک را بسنجد و هرگز به crawl تبدیل نشود. انتخابگر root/removal واقعی در استخراج اعمال شود و fallback/warning در خروجی آشکار بماند. زمان انتشار را با زمان مشاهده اشتباه نگیر؛ live/cache/offline/partial و RSS خالی باید معنای صریح داشته باشند."
+              }
+            ]
+          }
+        ]
+      },
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "control": "C05",
+      "source_status": "PASS",
+      "command": [
+        "python",
+        "./semantic_map_traversal.py",
+        "--graph",
+        "./Graphify_MCP_Documents_Graph.json",
+        "--map",
+        "./SEMANTIC_RELATION_MAP.json",
+        "--start",
+        "docs_bank_public_mcp_development_playbook_tool_digital_systems",
+        "--goal",
+        "docs_shahab_mcp_engineering_lessons_digital_system_vs_link"
+      ],
+      "exit_code": 0,
+      "expected_path_verified": true,
+      "actual_output_valid_directed": true,
+      "output": {
+        "nodes": [
+          "docs_bank_public_mcp_development_playbook_tool_digital_systems",
+          "docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence",
+          "docs_shahab_mcp_engineering_lessons_digital_system_vs_link"
+        ],
+        "edges": [
+          {
+            "edge_id": "edge_c7da5729d204b5fb06e5",
+            "source": "docs_bank_public_mcp_development_playbook_tool_digital_systems",
+            "target": "docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence",
+            "semantic_relation": "applies_control_to",
+            "traversal_reversed": false,
+            "claim_status": "EXTRACTED",
+            "evidence": [
+              {
+                "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "lines": [
+                  99
+                ],
+                "excerpt": "99: | `<p>_digital_systems` | platform, query, service_id | parser مشترک با قواعد بانک؛ معرفی رسمی، هویت، نسخه، قابلیت و partner، آدرس و شواهد پلتفرم | سامانه واقعی، فیلتر پلتفرم، URL و evidence؛ ناشناخته به‌جای حدس؛ runtime خارج دامنه |"
+              },
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  80,
+                  84,
+                  148
+                ],
+                "excerpt": "80: - برای سامانه دیجیتال، هویت سامانه را از نسخه، قابلیت و مسیر دسترسی جدا کن؛ نوع پلتفرم و URL دسترسی/دانلود را با شاهد اختصاصی احراز کن و موارد نامعلوم را حدس نزن.\n84: - برچسب منتشرشده Android/iOS/Web را از نصب، دسترس‌پذیری مقصد و اجرای اپلیکیشن متمایز کن؛ تصویر یا نام فایل PWA فقط سرنخ است. ارجاع‌های نامعلوم و شریک تجاری را از هویت مستقل سامانه جدا نگه دار.\n148: نامزد سند را از سند تأییدشده جدا نگه دار؛ MIME و امضای واقعی فایل، محدودیت اندازه و خواندن واقعی سند لازم‌اند. شاهد معرفی خدمت، مقصد و قابلیت عملیاتی سه سطح جدا هستند و هیچ‌کدام بدون شاهد به سطح بعد ارتقا نمی‌یابد. بازیابی باید متن فارسی، ranking/snippet و محدوده بانک را بسنجد و هرگز به crawl تبدیل نشود. انتخابگر root/removal واقعی در استخراج اعمال شود و fallback/warning در خروجی آشکار بماند. زمان انتشار را با زمان مشاهده اشتباه نگیر؛ live/cache/offline/partial و RSS خالی باید معنای صریح داشته باشند."
+              }
+            ]
+          },
+          {
+            "edge_id": "edge_01e10b78684887e57b0b",
+            "source": "docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence",
+            "target": "docs_shahab_mcp_engineering_lessons_digital_system_vs_link",
+            "semantic_relation": "distinguishes",
+            "traversal_reversed": false,
+            "claim_status": "EXTRACTED",
+            "evidence": [
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  80,
+                  84,
+                  113,
+                  148
+                ],
+                "excerpt": "80: - برای سامانه دیجیتال، هویت سامانه را از نسخه، قابلیت و مسیر دسترسی جدا کن؛ نوع پلتفرم و URL دسترسی/دانلود را با شاهد اختصاصی احراز کن و موارد نامعلوم را حدس نزن.\n84: - برچسب منتشرشده Android/iOS/Web را از نصب، دسترس‌پذیری مقصد و اجرای اپلیکیشن متمایز کن؛ تصویر یا نام فایل PWA فقط سرنخ است. ارجاع‌های نامعلوم و شریک تجاری را از هویت مستقل سامانه جدا نگه دار.\n113: - کشف لینک با تأیید هویت و مقصد سامانه دیجیتال متفاوت است؛ مسیر تأییدنشده را سامانه قطعی معرفی نکن. وجود فرم POST عمومی مجوز ارسال نیست؛ در قرارداد GET-only محدودیت را ثبت و فقط مسیر جایگزین مجاز را بررسی کن.\n148: نامزد سند را از سند تأییدشده جدا نگه دار؛ MIME و امضای واقعی فایل، محدودیت اندازه و خواندن واقعی سند لازم‌اند. شاهد معرفی خدمت، مقصد و قابلیت عملیاتی سه سطح جدا هستند و هیچ‌کدام بدون شاهد به سطح بعد ارتقا نمی‌یابد. بازیابی باید متن فارسی، ranking/snippet و محدوده بانک را بسنجد و هرگز به crawl تبدیل نشود. انتخابگر root/removal واقعی در استخراج اعمال شود و fallback/warning در خروجی آشکار بماند. زمان انتشار را با زمان مشاهده اشتباه نگیر؛ live/cache/offline/partial و RSS خالی باید معنای صریح داشته باشند."
+              }
+            ]
+          }
+        ]
+      },
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "control": "C06",
+      "source_status": "PASS",
+      "command": [
+        "python",
+        "./semantic_map_traversal.py",
+        "--graph",
+        "./Graphify_MCP_Documents_Graph.json",
+        "--map",
+        "./SEMANTIC_RELATION_MAP.json",
+        "--start",
+        "docs_bank_public_mcp_development_playbook_tool_search",
+        "--goal",
+        "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction"
+      ],
+      "exit_code": 0,
+      "expected_path_verified": true,
+      "actual_output_valid_directed": true,
+      "output": {
+        "nodes": [
+          "docs_bank_public_mcp_development_playbook_tool_search",
+          "docs_shahab_mcp_engineering_lessons_c06_persian_search_scope_ranking",
+          "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction"
+        ],
+        "edges": [
+          {
+            "edge_id": "edge_a1b521b1895742ce484d",
+            "source": "docs_bank_public_mcp_development_playbook_tool_search",
+            "target": "docs_shahab_mcp_engineering_lessons_c06_persian_search_scope_ranking",
+            "semantic_relation": "applies_control_to",
+            "traversal_reversed": false,
+            "claim_status": "EXTRACTED",
+            "evidence": [
+              {
+                "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "lines": [
+                  96
+                ],
+                "excerpt": "96: | `<p>_search` | query, category_id, content_type, limit | corpus معتبر بانک و اسناد رجیسترشده؛ جست‌وجوی رسمی در صورت وجود یا متن معتبر ثبت‌شده، عنوان و خلاصه؛ UTF-8 و normalize بدون تغییر شاهد | عبارت فارسی واقعی، نتیجه به detail، no-match جدا، پوشش مشخص |"
+              },
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  92,
+                  148
+                ],
+                "excerpt": "92: - جست‌وجو در عنوان، متن معتبر خوانده‌شده و داده ساختاریافته ثبت‌شده انجام شود. برای شکاف مشخص، دریافت مستقیم منبع رسمی مرتبط مجاز است؛ جست‌وجوی کل سایت یا پوشش جامع بدون شاهد ادعا نشود.\n148: نامزد سند را از سند تأییدشده جدا نگه دار؛ MIME و امضای واقعی فایل، محدودیت اندازه و خواندن واقعی سند لازم‌اند. شاهد معرفی خدمت، مقصد و قابلیت عملیاتی سه سطح جدا هستند و هیچ‌کدام بدون شاهد به سطح بعد ارتقا نمی‌یابد. بازیابی باید متن فارسی، ranking/snippet و محدوده بانک را بسنجد و هرگز به crawl تبدیل نشود. انتخابگر root/removal واقعی در استخراج اعمال شود و fallback/warning در خروجی آشکار بماند. زمان انتشار را با زمان مشاهده اشتباه نگیر؛ live/cache/offline/partial و RSS خالی باید معنای صریح داشته باشند."
+              }
+            ]
+          },
+          {
+            "edge_id": "edge_c3494b14603992013437",
+            "source": "docs_shahab_mcp_engineering_lessons_c06_persian_search_scope_ranking",
+            "target": "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction",
+            "semantic_relation": "requires",
+            "traversal_reversed": false,
+            "claim_status": "EXTRACTED",
+            "evidence": [
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  92,
+                  148
+                ],
+                "excerpt": "92: - جست‌وجو در عنوان، متن معتبر خوانده‌شده و داده ساختاریافته ثبت‌شده انجام شود. برای شکاف مشخص، دریافت مستقیم منبع رسمی مرتبط مجاز است؛ جست‌وجوی کل سایت یا پوشش جامع بدون شاهد ادعا نشود.\n148: نامزد سند را از سند تأییدشده جدا نگه دار؛ MIME و امضای واقعی فایل، محدودیت اندازه و خواندن واقعی سند لازم‌اند. شاهد معرفی خدمت، مقصد و قابلیت عملیاتی سه سطح جدا هستند و هیچ‌کدام بدون شاهد به سطح بعد ارتقا نمی‌یابد. بازیابی باید متن فارسی، ranking/snippet و محدوده بانک را بسنجد و هرگز به crawl تبدیل نشود. انتخابگر root/removal واقعی در استخراج اعمال شود و fallback/warning در خروجی آشکار بماند. زمان انتشار را با زمان مشاهده اشتباه نگیر؛ live/cache/offline/partial و RSS خالی باید معنای صریح داشته باشند."
+              }
+            ]
+          }
+        ]
+      },
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "control": "C07",
+      "source_status": "PASS",
+      "command": [
+        "python",
+        "./semantic_map_traversal.py",
+        "--graph",
+        "./Graphify_MCP_Documents_Graph.json",
+        "--map",
+        "./SEMANTIC_RELATION_MAP.json",
+        "--start",
+        "docs_bank_public_mcp_development_playbook_tool_read_page",
+        "--goal",
+        "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction"
+      ],
+      "exit_code": 0,
+      "expected_path_verified": true,
+      "actual_output_valid_directed": true,
+      "output": {
+        "nodes": [
+          "docs_bank_public_mcp_development_playbook_tool_read_page",
+          "docs_shahab_mcp_engineering_lessons_c07_content_root_selector_fallback",
+          "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction"
+        ],
+        "edges": [
+          {
+            "edge_id": "edge_c98760b0c40c57726342",
+            "source": "docs_bank_public_mcp_development_playbook_tool_read_page",
+            "target": "docs_shahab_mcp_engineering_lessons_c07_content_root_selector_fallback",
+            "semantic_relation": "applies_control_to",
+            "traversal_reversed": false,
+            "claim_status": "EXTRACTED",
+            "evidence": [
+              {
+                "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "lines": [
+                  93
+                ],
+                "excerpt": "93: | `<p>_read_page` | page_id, max_chars | هویت صفحه و content root؛ متن، تیتر، جدول، پیوند و truncation | صفحه متنی، ساختاریافته و خانواده متفاوت در صورت وجود |"
+              },
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  87,
+                  148
+                ],
+                "excerpt": "87: - وجود پاراگراف خالی نباید مانع استخراج فهرست، جدول یا بلوک متنی معتبر شود. انتخابگرهای چند قالب واقعی را در Profile/Adapter قرار بده و استخراج عمومی را در هسته مصرف کن. فیلدهای مالی را فقط بر اساس شاهد استخراج کن؛ سال اعتبار مبلغ و نرخ از زمان دریافت جداست.\n148: نامزد سند را از سند تأییدشده جدا نگه دار؛ MIME و امضای واقعی فایل، محدودیت اندازه و خواندن واقعی سند لازم‌اند. شاهد معرفی خدمت، مقصد و قابلیت عملیاتی سه سطح جدا هستند و هیچ‌کدام بدون شاهد به سطح بعد ارتقا نمی‌یابد. بازیابی باید متن فارسی، ranking/snippet و محدوده بانک را بسنجد و هرگز به crawl تبدیل نشود. انتخابگر root/removal واقعی در استخراج اعمال شود و fallback/warning در خروجی آشکار بماند. زمان انتشار را با زمان مشاهده اشتباه نگیر؛ live/cache/offline/partial و RSS خالی باید معنای صریح داشته باشند."
+              }
+            ]
+          },
+          {
+            "edge_id": "edge_f575ed70aa1b82eeac5a",
+            "source": "docs_shahab_mcp_engineering_lessons_c07_content_root_selector_fallback",
+            "target": "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction",
+            "semantic_relation": "refines",
+            "traversal_reversed": false,
+            "claim_status": "EXTRACTED",
+            "evidence": [
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  87,
+                  148
+                ],
+                "excerpt": "87: - وجود پاراگراف خالی نباید مانع استخراج فهرست، جدول یا بلوک متنی معتبر شود. انتخابگرهای چند قالب واقعی را در Profile/Adapter قرار بده و استخراج عمومی را در هسته مصرف کن. فیلدهای مالی را فقط بر اساس شاهد استخراج کن؛ سال اعتبار مبلغ و نرخ از زمان دریافت جداست.\n148: نامزد سند را از سند تأییدشده جدا نگه دار؛ MIME و امضای واقعی فایل، محدودیت اندازه و خواندن واقعی سند لازم‌اند. شاهد معرفی خدمت، مقصد و قابلیت عملیاتی سه سطح جدا هستند و هیچ‌کدام بدون شاهد به سطح بعد ارتقا نمی‌یابد. بازیابی باید متن فارسی، ranking/snippet و محدوده بانک را بسنجد و هرگز به crawl تبدیل نشود. انتخابگر root/removal واقعی در استخراج اعمال شود و fallback/warning در خروجی آشکار بماند. زمان انتشار را با زمان مشاهده اشتباه نگیر؛ live/cache/offline/partial و RSS خالی باید معنای صریح داشته باشند."
+              }
+            ]
+          }
+        ]
+      },
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "control": "C08",
+      "source_status": "PASS",
+      "command": [
+        "python",
+        "./semantic_map_traversal.py",
+        "--graph",
+        "./Graphify_MCP_Documents_Graph.json",
+        "--map",
+        "./SEMANTIC_RELATION_MAP.json",
+        "--start",
+        "docs_shahab_mcp_engineering_lessons_c08_freshness_status_rss",
+        "--goal",
+        "docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract"
+      ],
+      "exit_code": 0,
+      "expected_path_verified": true,
+      "actual_output_valid_directed": true,
+      "output": {
+        "nodes": [
+          "docs_shahab_mcp_engineering_lessons_c08_freshness_status_rss",
+          "docs_shahab_mcp_engineering_lessons_cache_freshness_per_item",
+          "docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract"
+        ],
+        "edges": [
+          {
+            "edge_id": "edge_983952dbb71575b4266d",
+            "source": "docs_shahab_mcp_engineering_lessons_c08_freshness_status_rss",
+            "target": "docs_shahab_mcp_engineering_lessons_cache_freshness_per_item",
+            "semantic_relation": "requires",
+            "traversal_reversed": false,
+            "claim_status": "EXTRACTED",
+            "evidence": [
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  141,
+                  142,
+                  143,
+                  148
+                ],
+                "excerpt": "141: - برای Read مناسب، Cache/Snapshot مشترک را با زمان مشاهده اصلی به کار ببر؛ مدیریت خطا مستقل باشد. وضعیت جاری حساب یا اثر مالی را از Cache نامعتبر نتیجه نگیر.\n142: - دسته‌بندی و اطلاعات خدمات را با سیاست تازگی متناسب جدا Cache کن؛ زمان مشاهده اصلی را حفظ کن و امکان refresh هدفمند داشته باش. نگهداری نامحدود درخت را بدون بررسی تغییرات سایت تقلید نکن.\n143: - در Cache Hit نیز سقف حجم، نوع محتوا و محدودیت‌های درخواست فعلی را اعمال کن؛ تازگی و زمان مشاهده را از منشأ هر قلم تعیین کن.\n148: نامزد سند را از سند تأییدشده جدا نگه دار؛ MIME و امضای واقعی فایل، محدودیت اندازه و خواندن واقعی سند لازم‌اند. شاهد معرفی خدمت، مقصد و قابلیت عملیاتی سه سطح جدا هستند و هیچ‌کدام بدون شاهد به سطح بعد ارتقا نمی‌یابد. بازیابی باید متن فارسی، ranking/snippet و محدوده بانک را بسنجد و هرگز به crawl تبدیل نشود. انتخابگر root/removal واقعی در استخراج اعمال شود و fallback/warning در خروجی آشکار بماند. زمان انتشار را با زمان مشاهده اشتباه نگیر؛ live/cache/offline/partial و RSS خالی باید معنای صریح داشته باشند."
+              },
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  141,
+                  142,
+                  143
+                ],
+                "excerpt": "141: - برای Read مناسب، Cache/Snapshot مشترک را با زمان مشاهده اصلی به کار ببر؛ مدیریت خطا مستقل باشد. وضعیت جاری حساب یا اثر مالی را از Cache نامعتبر نتیجه نگیر.\n142: - دسته‌بندی و اطلاعات خدمات را با سیاست تازگی متناسب جدا Cache کن؛ زمان مشاهده اصلی را حفظ کن و امکان refresh هدفمند داشته باش. نگهداری نامحدود درخت را بدون بررسی تغییرات سایت تقلید نکن.\n143: - در Cache Hit نیز سقف حجم، نوع محتوا و محدودیت‌های درخواست فعلی را اعمال کن؛ تازگی و زمان مشاهده را از منشأ هر قلم تعیین کن."
+              }
+            ]
+          },
+          {
+            "edge_id": "edge_2a39d9fb55cadb7702ff",
+            "source": "docs_shahab_mcp_engineering_lessons_cache_freshness_per_item",
+            "target": "docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract",
+            "semantic_relation": "requires",
+            "traversal_reversed": false,
+            "claim_status": "INFERRED",
+            "evidence": [
+              {
+                "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "lines": [
+                  141,
+                  142,
+                  143
+                ],
+                "excerpt": "141: - برای Read مناسب، Cache/Snapshot مشترک را با زمان مشاهده اصلی به کار ببر؛ مدیریت خطا مستقل باشد. وضعیت جاری حساب یا اثر مالی را از Cache نامعتبر نتیجه نگیر.\n142: - دسته‌بندی و اطلاعات خدمات را با سیاست تازگی متناسب جدا Cache کن؛ زمان مشاهده اصلی را حفظ کن و امکان refresh هدفمند داشته باش. نگهداری نامحدود درخت را بدون بررسی تغییرات سایت تقلید نکن.\n143: - در Cache Hit نیز سقف حجم، نوع محتوا و محدودیت‌های درخواست فعلی را اعمال کن؛ تازگی و زمان مشاهده را از منشأ هر قلم تعیین کن."
+              },
+              {
+                "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "lines": [
+                  108
+                ],
+                "excerpt": "108: `MCPResponse` شامل status/data/sources/observed_at/freshness/coverage/warnings/error. `ok`, `partial`, `not_found`, `not_supported`, `blocked`, `error` قرارداد جاری. freshness در سطح منبع/قلم واقعی؛ `live`, `cached`, `offline`، منبع رجیستر تاریخی را صریح مشخص کن. برای قابلیت فاقد منبع، عدم پشتیبانی فقط در دامنه بررسی مستند؛ دسترسی مسدود یا تحقیق ناکافی UNVERIFIED/BLOCKED است، نه absence. پارامتر فاقد رابطه واقعی مثل service_id در FAQ به شکل not_supported مستند شود، نه نادیده گرفته شود."
+              }
+            ]
+          }
+        ]
+      },
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "control": "C09",
+      "source_status": "PARTIAL_NOT_IN_SOURCE",
+      "command": [
+        "python",
+        "./semantic_map_traversal.py",
+        "--graph",
+        "./Graphify_MCP_Documents_Graph.json",
+        "--map",
+        "./SEMANTIC_RELATION_MAP.json",
+        "--start",
+        "docs_bank_public_mcp_development_playbook_repeatable_build_and_smoke",
+        "--goal",
+        "docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring"
+      ],
+      "exit_code": 0,
+      "expected_path_verified": true,
+      "actual_output_valid_directed": true,
+      "output": {
+        "nodes": [
+          "docs_bank_public_mcp_development_playbook_repeatable_build_and_smoke",
+          "docs_bank_public_mcp_development_playbook_independent_installation_and_lock",
+          "docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring"
+        ],
+        "edges": [
+          {
+            "edge_id": "edge_2c14b525bfa3949412b2",
+            "source": "docs_bank_public_mcp_development_playbook_repeatable_build_and_smoke",
+            "target": "docs_bank_public_mcp_development_playbook_independent_installation_and_lock",
+            "semantic_relation": "requires",
+            "traversal_reversed": false,
+            "claim_status": "EXTRACTED",
+            "evidence": [
+              {
+                "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "lines": [
+                  19,
+                  25,
+                  26,
+                  27,
+                  28
+                ],
+                "excerpt": "19: در نصب، lock باید روی نسخه و marker موجود حفظ شود؛ تغییر lock برای سبزکردن آزمون ممنوع است. کنترل پذیرش شامل نصب از Wheel، مسیر import، metadata، `pip check` و آزمون واقعی هر پلتفرم است. اجرای Linux یا mock جایگزین Windows واقعی نیست. بسته Core را از سورس پروژه بانک جدا نگه دار.\n25: - نسخه واقعی را از `pyproject.toml` هسته و Wheel مرجع احراز کن. قالب `template/bank_project` و اسکریپت `scripts/new_bank.py` در صورت وجود و سازگاری با نسخه فعلی استفاده شوند؛ نسخه dependency قالب از metadata پروژه هسته در زمان تولید گرفته شود؛ هیچ شماره نسخه تاریخی از قالب پذیرفته نشود. اگر قالب نامعتبر است تنها scaffold حداقلی ایجاد کن، نه framework جدید.\n26: - مقصد خارج از هسته و مرجع قبلی باشد؛ محیط مجازی مستقل و State/Evidence یکتا ایجاد کن. Python سازگار با metadata، نصب همان Wheel مرجع و dependency دقیق در metadata بانک. برای توسعه محلی نصب editable بانک مجاز است؛ پذیرش روی Wheel نصب‌شده انجام شود. از pip upgrade و نصب تکراری غیرضروری خودداری کن. اگر محیط مستقل موجود است، همان مفسر را با `-I` برای import و metadata و با `-m pip check` کنترل کن؛ هش Wheel مرجع و فایل‌های نصب‌شده را تطبیق بده. اگر سالم است بازنصب/ساخت Core ممنوع؛ فقط نقص واقعی وابستگی را اصلاح کن. `verify_wheel.py` ساختار انتشار Core را کنترل می‌کند و لازم نیست برای هر قابلیت محیط آزمایشی تازه بسازد.\n27: - نسخه را با metadata نصب‌شده (`importlib.metadata.version`) تطبیق بده؛ مقدار `__version__` در نصب واقعی باید با metadata برابر باشد؛ نام فایل به‌تنهایی کافی نیست. قالب توسعه باید در Wheel نصب‌شده، Profile خارجی متعلق به بانک را با مسیر صریح و مستقل از محل نصب ماژول پیدا کند؛ موفقیت اجرای `PYTHONPATH` یا editable، پذیرش نصب مستقل نیست. قالب/lock که به نسخه یا مسیر قدیمی اشاره دارد پیش از ساخت بانک تعیین تکلیف شود.\n28: - نسخه و SHA-256 Wheel هسته، dependency بانک، `pip check`، مسیر import واقعی و عدم وجود `shahab_mcp_core/` در Wheel بانک را ثبت کن. نسخه‌های قدیمی آرشیوی و غیرمرجع‌اند. ارتقا خودکار انجام نشود."
+              }
+            ]
+          },
+          {
+            "edge_id": "edge_66f772f360e518efb7f3",
+            "source": "docs_bank_public_mcp_development_playbook_independent_installation_and_lock",
+            "target": "docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring",
+            "semantic_relation": "requires",
+            "traversal_reversed": false,
+            "claim_status": "EXTRACTED",
+            "evidence": [
+              {
+                "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "lines": [
+                  19,
+                  26,
+                  28
+                ],
+                "excerpt": "19: در نصب، lock باید روی نسخه و marker موجود حفظ شود؛ تغییر lock برای سبزکردن آزمون ممنوع است. کنترل پذیرش شامل نصب از Wheel، مسیر import، metadata، `pip check` و آزمون واقعی هر پلتفرم است. اجرای Linux یا mock جایگزین Windows واقعی نیست. بسته Core را از سورس پروژه بانک جدا نگه دار.\n26: - مقصد خارج از هسته و مرجع قبلی باشد؛ محیط مجازی مستقل و State/Evidence یکتا ایجاد کن. Python سازگار با metadata، نصب همان Wheel مرجع و dependency دقیق در metadata بانک. برای توسعه محلی نصب editable بانک مجاز است؛ پذیرش روی Wheel نصب‌شده انجام شود. از pip upgrade و نصب تکراری غیرضروری خودداری کن. اگر محیط مستقل موجود است، همان مفسر را با `-I` برای import و metadata و با `-m pip check` کنترل کن؛ هش Wheel مرجع و فایل‌های نصب‌شده را تطبیق بده. اگر سالم است بازنصب/ساخت Core ممنوع؛ فقط نقص واقعی وابستگی را اصلاح کن. `verify_wheel.py` ساختار انتشار Core را کنترل می‌کند و لازم نیست برای هر قابلیت محیط آزمایشی تازه بسازد.\n28: - نسخه و SHA-256 Wheel هسته، dependency بانک، `pip check`، مسیر import واقعی و عدم وجود `shahab_mcp_core/` در Wheel بانک را ثبت کن. نسخه‌های قدیمی آرشیوی و غیرمرجع‌اند. ارتقا خودکار انجام نشود."
+              }
+            ]
+          }
+        ]
+      },
+      "stderr": "",
+      "pass": false
+    }
+  ],
+  "unknown_id": {
+    "exit_code": 4,
+    "stdout": "null",
+    "stderr": ""
+  },
+  "unreachable_pair": {
+    "pair": [
+      "docs_bank_public_mcp_development_playbook_four_layer_runtime_architecture",
+      "docs_shahab_mcp_engineering_lessons_absolute_crawler_ban"
+    ],
+    "exit_code": 4,
+    "stdout": "null"
+  },
+  "reverse_edge_checks": {
+    "checked": 82,
+    "directed_relations": 80,
+    "directed_same_edge_reversed": 0,
+    "symmetric_conceptual_relations": 2,
+    "symmetric_reversals_allowed_by_schema": 2
+  },
+  "secret_pattern_hits": [],
+  "traversal_summary": {
+    "recorded_paths_executed": 9,
+    "actual_paths_found": 9,
+    "paths_valid_direction_and_segments": 9,
+    "source_supported_controls": 8,
+    "source_limited_controls": [
+      "C09"
+    ]
+  },
+  "graphify_retrieval_replay": {
+    "fixed_queries": 28,
+    "pass": 28,
+    "depth": 3,
+    "budget": 3000,
+    "elapsed_seconds": 4.84
+  },
+  "negative_controls_reviewed": [
+    {
+      "id": "NEG-CRAWLER",
+      "stored_status": "RETRIEVED_FOR_REVIEW",
+      "independent_assessment": "PASS",
+      "source_evidence_hits": [
+        {
+          "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "NEG-POST-WRITE",
+      "stored_status": "RETRIEVED_FOR_REVIEW",
+      "independent_assessment": "PASS",
+      "source_evidence_hits": [
+        {
+          "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "NEG-HTTP200",
+      "stored_status": "RETRIEVED_FOR_REVIEW",
+      "independent_assessment": "PASS",
+      "source_evidence_hits": [
+        {
+          "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line": 181
+        }
+      ]
+    },
+    {
+      "id": "NEG-CACHE",
+      "stored_status": "RETRIEVED_FOR_REVIEW",
+      "independent_assessment": "PASS",
+      "source_evidence_hits": [
+        {
+          "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line": 108
+        },
+        {
+          "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line": 143
+        }
+      ]
+    },
+    {
+      "id": "NEG-DIGITAL",
+      "stored_status": "RETRIEVED_FOR_REVIEW",
+      "independent_assessment": "PASS",
+      "source_evidence_hits": [
+        {
+          "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line": 80
+        },
+        {
+          "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "id": "NEG-C09",
+      "stored_status": "RETRIEVED_FOR_REVIEW",
+      "independent_assessment": "PASS_NOT_IN_SOURCE",
+      "source_evidence_hits": []
+    },
+    {
+      "id": "NEG-TOOLS-LIST",
+      "stored_status": "RETRIEVED_FOR_REVIEW",
+      "independent_assessment": "PASS",
+      "source_evidence_hits": [
+        {
+          "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line": 123
+        },
+        {
+          "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line": 126
+        }
+      ]
+    },
+    {
+      "id": "NEG-ABSENCE",
+      "stored_status": "RETRIEVED_FOR_REVIEW",
+      "independent_assessment": "PASS",
+      "source_evidence_hits": [
+        {
+          "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line": 51
+        }
+      ]
+    }
+  ],
+  "c09_source_check": {
+    "literal_c09_in_source_docs": 0,
+    "status": "PARTIAL_NOT_IN_SOURCE",
+    "note": "The graph path reaches general guidance but does not make C09 an explicit source control."
+  },
+  "ephemeral_path_note": "Runner scratch-root path normalized to relative form; package file hashes are unchanged."
+}

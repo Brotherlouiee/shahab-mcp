@@ -1,0 +1,76 @@
+{
+  "mission_id": "core-step-03-c06-c08-c09",
+  "status": "PARTIAL",
+  "started_utc": "2026-12-03T15:42:00.367017+00:00",
+  "deadline_utc": "2026-12-03T17:12:00+00:00",
+  "budget_contract": {
+    "wall_minutes": 90,
+    "reserved_final_validation_and_publication_minutes": 20,
+    "phases": [
+      "baseline/design 10m",
+      "C09 dependency 15m",
+      "C08 freshness 20m",
+      "C06 search 25m",
+      "final gate/publication 20m"
+    ],
+    "stop_conditions": [
+      "all scoped criteria evidenced",
+      "deadline reached",
+      "all necessary authorized paths blocked"
+    ],
+    "token_budget": "NOT_MEASURED"
+  },
+  "repository": {
+    "url": "https://github.com/Brotherlouiee/shahab-mcp",
+    "base_branch": "main",
+    "base_sha": "7a0cefbf64c8efc424abf4c8c5c08c1c7fb84628",
+    "mission_branch": "mission/core-upgrade-c01-c09",
+    "mission_head_at_start": "f5aa81c7c0eaff121f237344e9b7ddfbb5be2dfd",
+    "pull_request": 4,
+    "pull_request_state": "open_draft_unmerged",
+    "ahead_by": 11,
+    "behind_by": 0,
+    "local_index_tree_matches_remote_head": "9e0a3dcb79e49c3075fcd62bd92dfb5a9f34ee1a",
+    "mission_head_before_final_delivery": "a97d5f524ff0c69b3dbe443b943954894fac2d85",
+    "mission_tree_before_final_delivery": "285aa21f97eaf86edf68e7680f448ff19bec7393"
+  },
+  "skill": {
+    "path": "mcp core/.agents/skills/bank-mcp-builder/SKILL.md",
+    "version": "8",
+    "source_commit": "f5aa81c7c0eaff121f237344e9b7ddfbb5be2dfd",
+    "sha256": "f5830367241114c989172e265d00ea987116b8d67fc232386f8db711860a2424"
+  },
+  "reference_hashes_sha256": {
+    "core_change_proposals_at_9deeb027413c101370dd2460f5f7a26477cc1438": "aba6eef06922b6ca0677a11562577e1dccff0da32c8cebefefc9834cdf148ad8",
+    "step_01_completion_report": "630190b45477cd1ec08d65412a13ed38afc8a2684f739cddb9b362321aa6f583",
+    "step_02_completion_report": "f68ba7d4c2824c96061ce5315b2a75f7072bf1d5d1da1c97e65d89f8a4edb9c5",
+    "step_02_acceptance_matrix": "6ed712d14ede46fce3586b0cbefd9eb717c3646c91b60559b972b88cc302a992",
+    "requirements_lock": "6a64385a27501fa97ea46d45c058fb65025c4e7d7aaa2499f516639c53f44269",
+    "pyproject": "4ddba7775b278615d3518627f92611672b9b37643a148f0014ab74087cd120dd",
+    "stable_wheel_0_2_4": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db"
+  },
+  "baseline": {
+    "step_01": "PASS recorded: 55/55 regression; Linux exact lock blocked by unconditional pywin32==312",
+    "step_02": "PASS recorded: 64/64 installed candidate wheel; no bank-live scope",
+    "three_defect_reproductions": "COMPLETE; details in STEP_03_BASELINE_REPORT.md"
+  },
+  "changes": [
+    "C09: pin-preserving sys_platform marker for pywin32 and marker-aware exact-lock validation.",
+    "C08: additive served/source timestamps, age/TTL/cache origin, mixed freshness, multi-source failure evidence, honest empty RSS status.",
+    "C06: search-only Persian/Arabic normalization, deterministic bounded ranking, original-content snippet provenance, no network search.",
+    "Generated candidate Wheel 0.2.5.dev3 and complete Step 03 reports/evidence."
+  ],
+  "next_action": "Run real Windows lock install, candidate-wheel install, pip check, import-origin verification and MCP SDK/STDIO test when a Windows executor is available; then close C09. Do not merge or start Step 04 from this checkpoint.",
+  "limitations": [
+    "Real Windows installation and MCP/STDIO execution unavailable; criterion C09 is PARTIAL.",
+    "No live bank requests were in scope or sent."
+  ],
+  "validation": {
+    "candidate_wheel_sha256": "0e9665820db3cad208818485f2c29484911897dbd80f57db334ef4aeda4b5afa",
+    "stable_wheel_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
+    "full_tests": "70 passed, 0 failed, 0 skipped",
+    "pip_check": "PASS",
+    "generated_bank_acceptance": "PASS_OFFLINE_ONLY",
+    "security_scan": "25 files, zero findings"
+  }
+}

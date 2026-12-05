@@ -1,0 +1,104 @@
+{
+  "mission": "REA-F03",
+  "baseline": {
+    "score": 66,
+    "max": 150,
+    "status": "historical_only",
+    "new_score_run": false
+  },
+  "overall": "PARTIAL",
+  "acceptance": [
+    {
+      "id": "P01-direct-https-get",
+      "status": "BLOCKED_ENV",
+      "evidence": "raw/direct_get_attempt.json",
+      "detail": "Two GETs denied before HTTP by WinError 10013; TLS verification stayed enabled."
+    },
+    {
+      "id": "P02-public-sources",
+      "status": "PARTIAL",
+      "evidence": "raw/public_sources.json",
+      "detail": "Public Telegram channel page available and self-claims official; official origin direct/web open unavailable; current bank statements not independently confirmed."
+    },
+    {
+      "id": "P03-core-regression",
+      "status": "PASS",
+      "evidence": "raw/core_unittest.txt",
+      "count": 19,
+      "duration_seconds": 6.031,
+      "detail": "Core 0.2.4 existing test_core.py via existing Python environment; no dependencies installed."
+    },
+    {
+      "id": "P04-core-real-snapshot-extraction",
+      "status": "PASS_HISTORICAL_INPUT_ONLY",
+      "evidence": "raw/core_parser_live_snapshots.json",
+      "pages": 6,
+      "faq_pairs": 20,
+      "loan_details": 4,
+      "fresh_online": false
+    },
+    {
+      "id": "P05-core-public-pdf",
+      "status": "PASS_LIMITED",
+      "evidence": "raw/core_document_extract.json",
+      "pages_total": 4,
+      "text_returned_chars": 20000,
+      "text_may_be_truncated": true,
+      "ocr_performed": false
+    },
+    {
+      "id": "P06-rea-cli-static-js",
+      "status": "PASS_STRUCTURE_ONLY",
+      "evidence": "raw/rea_js_structure.evidence",
+      "source_sha256": "7d04e052d555cbfddf402028cd94d70dd0a68808d4b42e9a7209300da77ac3ee",
+      "parsed_files": 1,
+      "bytes": 46534,
+      "ast_nodes": 6966,
+      "static_findings": 5,
+      "semantic_complete": false,
+      "code_executed": false
+    },
+    {
+      "id": "P07-rea-mcp-direct-stdio",
+      "status": "PASS_LOCAL_MCP",
+      "evidence": "raw/rea_mcp_probe.json",
+      "tool_count": 274,
+      "tool": "analyze_javascript_application",
+      "active_codex_tool_exposed": false
+    },
+    {
+      "id": "P08-rea-health-launcher",
+      "status": "PASS_LOCAL_ONLY",
+      "evidence": "raw/launcher_doctor_output.json",
+      "evidence_summary": "raw/rea_mcp_probe.json; Test-REAEnvironment.cmd output was READY_LOCAL_MCP with 274 tools",
+      "codex_registration": "aligned",
+      "live_server": "unknown"
+    },
+    {
+      "id": "P09-rea-semantic-analysis",
+      "status": "TIMEOUT_PARTIAL",
+      "evidence": "raw/rea_js_analysis_stdout.txt",
+      "timeout_ms": 20000,
+      "detail": "Provider deadline expired; partial evidence only."
+    },
+    {
+      "id": "P10-rea-dynamic-browser",
+      "status": "PAUSED",
+      "evidence": "raw/direct_get_attempt.json",
+      "detail": "No pre-send allowlist/redirect/subresource/websocket gate proved; no public-site browser execution."
+    },
+    {
+      "id": "P11-active-codex-integration",
+      "status": "RESTART_REQUIRED",
+      "evidence": "ENVIRONMENT_BASELINE.json; SESSION_COMPARISON.csv",
+      "detail": "Current ALL_TOOLS has no REA namespace; saved registration aligned; independent fresh Codex sessions not tested."
+    }
+  ],
+  "limitations": [
+    "No current official-site HTML response was captured.",
+    "No live browser behavior or current service state is established.",
+    "REA local MCP success is distinct from active Codex integration.",
+    "Two independent Codex sessions remain unverified.",
+    "The 66/150 historic score is not a new result and no comparative score is claimed."
+  ]
+}

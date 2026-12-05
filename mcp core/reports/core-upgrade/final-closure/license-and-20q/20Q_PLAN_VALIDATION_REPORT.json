@@ -1,0 +1,51 @@
+{
+  "status": "READY_FOR_OWNER_APPROVAL",
+  "live_acceptance": "NOT_RUN",
+  "real_score": "NOT_MEASURED",
+  "wheel": {
+    "version": "0.2.5.dev6",
+    "sha256": "22ae932ed6e66b67c53639056472db09afeae59319a6182d92d0c8dc4efb46c3",
+    "pip_check": "PASS",
+    "pip_check_seconds": 0.208
+  },
+  "plan": {
+    "questions": 20,
+    "calls": 42,
+    "distinct_tools": 15,
+    "semantic_selectors": 23,
+    "historical_equivalence": false,
+    "approved": false
+  },
+  "tests": {
+    "dedicated_selector_plan_and_gate": {
+      "passed": 18,
+      "failed": 0,
+      "wall_seconds": 0.084
+    },
+    "core_regression_suite": {
+      "passed": 73,
+      "failed": 0,
+      "skipped": 0,
+      "subtests": 16,
+      "wall_seconds": 8.56
+    },
+    "all_tools_stdio_fixture": {
+      "passed": 1,
+      "failed": 0,
+      "wall_seconds": 1.927,
+      "server_starts": 2,
+      "tools_list_count": 15,
+      "calls_per_start": 16,
+      "mode": "synthetic_replay_only"
+    },
+    "unique_total_passed": 91,
+    "unique_total_failed": 0
+  },
+  "not_run": [
+    "live bank calls",
+    "600-second live wait/timeout simulation",
+    "actual acceptance score",
+    "live content/freshness"
+  ],
+  "note": "The targeted STDIO test is included in the 73-test suite and not double-counted."
+}

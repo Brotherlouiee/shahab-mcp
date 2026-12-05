@@ -1,0 +1,1085 @@
+{
+  "schema_version": 1,
+  "plan_id": "tourism-20q-v3-draft",
+  "status": "READY_FOR_OWNER_APPROVAL",
+  "approval_ref": null,
+  "historical_equivalence": false,
+  "historical_score_146_comparable": false,
+  "note": "نسخه v3 پیشنهاد جدید است، تاریخی نیست؛ پیش از اجرا به تصویب صریح مالک نیاز دارد. انتخاب شناسه‌های وابسته با runner اختصاصی و selectorهای معنایی همین بسته انجام می‌شود. امتیاز زنده اندازه‌گیری نشده است.",
+  "project_root": null,
+  "profile_path": null,
+  "python": null,
+  "module": "bank_project",
+  "tool_prefix": "tb",
+  "core_version": "0.2.5.dev6",
+  "mode": "live",
+  "deadline_seconds": 600,
+  "rubric_dimensions": [
+    "correctness",
+    "completeness",
+    "source",
+    "freshness",
+    "execution"
+  ],
+  "total_max_score": 200,
+  "question_family_counts": {
+    "accounts_deposits": 4,
+    "loans": 6,
+    "digital": 3,
+    "contact_branches": 2,
+    "docs_search": 2,
+    "news": 2,
+    "combined": 1
+  },
+  "questions": [
+    {
+      "id": 1,
+      "text": "در منابع رسمی بانک، انواع حساب و سپردهٔ معرفی‌شده را جداگانه فهرست کن و فقط ویژگی‌هایی را بنویس که در شواهد همین اجرا صریحاً ثبت شده‌اند.",
+      "historical_heading": "انواع حساب و سپرده",
+      "family": "accounts_deposits",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "فهرست حساب و سپرده را از خروجی همان اجرا بیاور؛ عنوان، نوع خدمت و هر ویژگی صریح را از متن/فیلد منبع جدا کن.",
+        "برای هر ادعای مهم، URL رسمی، هش پاسخ و زمان مشاهده را ثبت کن.",
+        "فهرست را کامل‌تر از پوشش مسیرهای پیکربندی‌شدهٔ همین اجرا جلوه نده."
+      ],
+      "freshness_requirement": "زمان مشاهده باید از همان اجرا باشد؛ برای هر نتیجهٔ cacheشده، ttl_valid و سن cache بررسی شود.",
+      "failure_rules": "دسته یا فهرست خالی/غیرپشتیبانی‌شده به‌عنوان نبود واقعی خدمت تعبیر نشود؛ missing route یا دادهٔ ناکافی محدودیت است."
+    },
+    {
+      "id": 2,
+      "text": "برای افتتاح حساب، چه مدارک و فرم‌هایی در شواهد رسمی موجودند؟ برای هر مورد عنوان، نوع فایل یا پیوند، دستهٔ مرتبط و هر محدودیت استخراج را ثبت کن؛ چیزی را از عرف بانکی حدس نزن.",
+      "historical_heading": "مدارک افتتاح حساب و فرم",
+      "family": "accounts_deposits",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "عنوان و URL سند و metadata آن؛ محتوای استخراج‌شدهٔ سند فقط اگر read_document واقعاً موفق باشد.",
+        "اگر فهرست سند هست اما محتوا خوانده نشده، این دو سطح شاهد را جدا کن."
+      ],
+      "freshness_requirement": "منبع باید live یا cache معتبر در لحظهٔ اجرا داشته باشد؛ زمان مشاهده و hash ثبت شود.",
+      "failure_rules": "نبود سند در registry دلیل نبود سند در کل سایت نیست؛ اگر شناسه از خروجی پیشین به دست نیامد، read_document باید ناقص/ناموفق ثبت شود."
+    },
+    {
+      "id": 3,
+      "text": "آیا سپردهٔ ارزی در منبع رسمی قابل بازیابی معرفی شده است؟ شرایط و فرم‌های صریح آن را با تفکیک متن منبع از نتیجهٔ جست‌وجو بیان کن؛ نبود نتیجه را پاسخ منفی قطعی ندان.",
+      "historical_heading": "سپرده ارزی و فرم آن",
+      "family": "accounts_deposits",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "نتیجهٔ search باید از دستهٔ deposits که همان اجرا برگردانده فیلتر شود.",
+        "جزئیات فقط از service_id ارجاع‌شده از خروجی قبلی خوانده شود؛ عنوان/شناسهٔ واقعی همان پاسخ ثبت شود.",
+        "سند مرتبط فقط در صورت مشاهده در خروجی documents گزارش شود."
+      ],
+      "freshness_requirement": "freshness و source_ref هر فراخوانی ثبت شود؛ اگر پاسخ cached است، TTL معتبر باشد.",
+      "failure_rules": "نتیجهٔ not_found می‌تواند محدودیت index یا پوشش منبع باشد؛ از ساختن محصول یا شناسه خودداری شود."
+    },
+    {
+      "id": 4,
+      "text": "برای یک نمونهٔ مشخص از محصول سپرده‌ای که جزئیاتش در همین اجرا خوانده شده، مدت، نرخ و شرایط برداشت صریحاً منتشرشده را نقل معنایی کن؛ هر فیلد ذکرنشده را «در شاهد بازیابی‌شده مشخص نیست» علامت بزن.",
+      "historical_heading": "کوتاه‌مدت، بلندمدت، سود و برداشت",
+      "family": "accounts_deposits",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "محصول انتخاب‌شده باید عنوان و service_id را از خروجی services همین اجرا گرفته باشد.",
+        "فیلدهای مدت، نرخ، برداشت و منبع را جدا ثبت کن؛ تعمیم جزئیات یک محصول به همهٔ سپرده‌ها ممنوع است."
+      ],
+      "freshness_requirement": "درخواست fresh؛ freshness/status و observed_at منبع جزئیات بررسی شود.",
+      "failure_rules": "اگر search/list انتخاب محصول را اثبات نکند، یا detail پاسخ جزئی/خالی بدهد، سؤال کامل محسوب نمی‌شود؛ «نامشخص در منبع» را با «صفر/بدون شرط» اشتباه نکن."
+    },
+    {
+      "id": 5,
+      "text": "چه تسهیلاتی در خروجی رسمی این اجرا فهرست شده و مخاطب یا نوع هر کدام چه چیزی است؟ فقط طبقه‌بندی/مخاطبِ صریح و قابل ارجاع را گزارش کن.",
+      "historical_heading": "انواع تسهیلات و مخاطبان",
+      "family": "loans",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "فهرست services و category مربوط در خروجی؛ برای هر قلم عنوان، نوع/طبقه‌بندی، مخاطبِ واقعاً درج‌شده و source_ref.",
+        "اگر classification_status نامشخص/تعارضی است، همان را نشان بده."
+      ],
+      "freshness_requirement": "داده باید در همان اجرا یا cache معتبر خوانده شده باشد؛ timestamp و freshness ثبت شود.",
+      "failure_rules": "خروجی services فقط پوشش index/profile را نشان می‌دهد، نه جامعیت کل محصولات بانک؛ ابزار موفق به‌تنهایی صحت طبقه‌بندی را ثابت نمی‌کند."
+    },
+    {
+      "id": 6,
+      "text": "آیا منبع رسمیِ بازیابی‌شده محصول یا راهنمایی دربارهٔ وام ازدواج دارد؟ شرایط، مبلغ، مدارک، ضامن/وثیقه و تاریخ فقط اگر در شاهد رسمی صریح باشند گزارش شوند.",
+      "historical_heading": "وام ازدواج",
+      "family": "loans",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "نتیجهٔ جست‌وجو با عبارت «وام ازدواج» و دستهٔ loans؛ detail فقط از service_id همان خروجی.",
+        "source_refهای detail شامل URL، SHA-256 و observed_at؛ فیلدهای غایب جداگانه ثبت شوند."
+      ],
+      "freshness_requirement": "برای مبلغ و شرایط متغیر، منبع باید از اجرای جاری باشد؛ cache منقضی یا تاریخ نامعتبر امتیاز freshness نمی‌گیرد.",
+      "failure_rules": "نه‌بودن نتیجه یا نبودن یک فیلد را به‌عنوان حذف خدمت/شرط کلی تعبیر نکن؛ پاسخ ساختگی یا مقررات بیرونی وارد نشود."
+    },
+    {
+      "id": 7,
+      "text": "آیا محصولی برای سرمایهٔ در گردش شرکت‌ها در منابع رسمی بازیابی‌شده وجود دارد؟ مخاطب و شرایط صریحش چیست؟",
+      "historical_heading": "سرمایه در گردش شرکت",
+      "family": "loans",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "جست‌وجوی دقیق و دستهٔ loans؛ service_id باید از نتیجهٔ همان اجرا باشد.",
+        "عنوان محصول، نوع طبقه‌بندی، متن قابل استخراج، URL و hash."
+      ],
+      "freshness_requirement": "زمان مشاهده و freshness همان اجرا؛ اگر تاریخ/شرط در منبع تغییرپذیر است، cache منقضی قابل اتکا نیست.",
+      "failure_rules": "عدم تطبیق طبقه‌بندی یا نبود متن معتبر، پاسخ قطعی «وجود ندارد» نمی‌دهد."
+    },
+    {
+      "id": 8,
+      "text": "آیا تسهیلات تعمیر مسکن در منابع رسمی بازیابی‌شده معرفی شده؟ مبلغ، مخاطب، مدارک، شرایط و مناطق پوشش را فقط در صورت تصریح ذکر کن.",
+      "historical_heading": "تسهیلات تعمیر مسکن",
+      "family": "loans",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "نتیجهٔ search و detail با service_id واقعی؛ سند مرتبط از documents با همان service_id در صورت وجود.",
+        "برای هر شرط، source URL و متن/فیلد پشتیبان مشخص باشد."
+      ],
+      "freshness_requirement": "اطلاعات مبلغ و شرایط همان اجرا؛ freshness از source_ref و تاریخ درج‌شده سنجیده شود.",
+      "failure_rules": "اگر جست‌وجو result نامرتبط دارد، همان به‌عنوان match معتبر پذیرفته نشود؛ نیاز به تأیید عنوان و دسته در پاسخ ضروری است."
+    },
+    {
+      "id": 9,
+      "text": "چه تسهیلات ارزی در منابع رسمیِ قابل بازیابی همین اجرا معرفی شده‌اند و چه شرایطی صریحاً دارند؟",
+      "historical_heading": "تسهیلات ارزی",
+      "family": "loans",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "جست‌وجو در دستهٔ loans؛ service_id و عنوان واقعی از result همان run.",
+        "دادهٔ نرخ ارز یا مقررات بیرونی وارد نشود؛ فقط متن صریح منبع."
+      ],
+      "freshness_requirement": "برای اطلاعات حساس به زمان، زمان مشاهده و cache TTL گزارش شود.",
+      "failure_rules": "نتیجهٔ search یا HTTP 200 به‌تنهایی محصول معتبر را اثبات نمی‌کند؛ source match و استخراج متن باید بازبینی شود."
+    },
+    {
+      "id": 10,
+      "text": "خدمات وام ازدواج، سرمایهٔ در گردش و تعمیر مسکن را فقط در فیلدهایی مقایسه کن که برای هر سه مورد شاهدِ قابل ردیابی داریم؛ خلأها را صریحاً خالی/نامشخص بگذار.",
+      "historical_heading": "مقایسهٔ سه تسهیلات",
+      "family": "loans",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "جدول مقایسهٔ مخاطب، هدف، مبلغ، کارمزد/نرخ، مدت، مدارک و وثیقه؛ هر خانه دارای call key یا برچسب «شاهد نیامده».",
+        "هر سه انتخاب باید با عنوان و service_id واقعی outputs تطبیق شوند."
+      ],
+      "freshness_requirement": "هر سه خروجی باید زمان/منبع معتبر داشته باشند؛ freshness هر قلم جداگانه ارزیابی شود.",
+      "failure_rules": "یک مورد ناموجود نباید با محصول مشابه جایگزین شود؛ دادهٔ ناقص به‌معنی مقایسهٔ کامل نیست."
+    },
+    {
+      "id": 11,
+      "text": "چه خدمات غیرحضوری و سامانه‌های دیجیتال در دادهٔ رسمی مشاهده شدند؟ وضعیت تأیید پیوند و هر محدودیت شناسایی مقصد را جداگانه بیان کن.",
+      "historical_heading": "خدمات غیرحضوری و سامانه‌های دیجیتال",
+      "family": "digital",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "هر مورد شامل عنوان/پیوند، سطح شواهد یا destination verification، source URL و زمان مشاهده.",
+        "ثبت یک پیوند به‌معنی تأیید زندهٔ مقصد نیست."
+      ],
+      "freshness_requirement": "منبع همان اجرا یا cache معتبر؛ در صورت عدم fetch مقصد، freshness مقصد «احراز نشده» است.",
+      "failure_rules": "دور زدن دسترسی، ورود، بازکردن لینک‌های خارج از allowlist یا ادعای verified destination ممنوع است."
+    },
+    {
+      "id": 12,
+      "text": "منبع رسمی دربارهٔ دریافت، نصب یا فعال‌سازی همراه‌بانک چه می‌گوید؟ فقط مراحل عمومیِ منتشرشده را بیان کن؛ ورود یا فعال‌سازی واقعی انجام نده.",
+      "historical_heading": "دریافت و فعال‌سازی همراه‌بانک",
+      "family": "digital",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "برچسب/پیوند رسمی از digital_systems، FAQ یا search؛ منبع هر مرحله و وضعیت پاسخ.",
+        "توصیهٔ دانلود فقط از مقصدی که شواهد خروجی به آن اشاره می‌کند؛ اعتبار مقصد جداگانه."
+      ],
+      "freshness_requirement": "تاریخ مشاهده و freshness؛ پیوندهای خارجی تاییدنشده باید با این وضعیت بمانند.",
+      "failure_rules": "ابزار login/transaction فراخوانی نمی‌شود؛ نتیجهٔ FAQ خالی یا route پیکربندی‌نشده موفقیت نیست."
+    },
+    {
+      "id": 13,
+      "text": "چه راهنمای عمومیِ رسمی دربارهٔ خدمات چک صیادی یا مدیریت چک بازیابی شد؟ عملیات ثبت/تأیید چک انجام نده.",
+      "historical_heading": "سامانه چک صیادی",
+      "family": "digital",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "پیوند/نام سامانه و محتوای راهنمای عمومی، source URL و شواهد زمان‌دار.",
+        "آنچه دربارهٔ گردش در منبع آمده از توصیهٔ شخصی تفکیک شود."
+      ],
+      "freshness_requirement": "source_ref تازه/TTL معتبر؛ تغییرپذیری قواعد با تاریخ انتشار توضیح داده شود.",
+      "failure_rules": "هر عملیات روی چک ممنوع؛ اگر منابع عمومی موجود نیست، صرفاً محدودیت retrieval/profile ثبت شود."
+    },
+    {
+      "id": 14,
+      "text": "راه‌های تماس عمومی بانک در شواهد رسمی چیست؟ برای هر شماره/کانال، URL و نوع کانال را ثبت کن و عمومی‌بودن آن را از دادهٔ شخصی تفکیک کن.",
+      "historical_heading": "راه‌های تماس",
+      "family": "contact_branches",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "شماره‌ها فقط اگر در خروجی رسمی همان بانک موجود باشند؛ عمومی بودن با URL منبع نشان داده شود.",
+        "اطلاعات تماس کارمند یا دادهٔ شخصی وارد پاسخ نشود."
+      ],
+      "freshness_requirement": "زمان مشاهده و cache validity؛ پاسخ تماس تغییرپذیر در صورت نبود timestamp امتیاز freshness کامل نمی‌گیرد.",
+      "failure_rules": "چند مقدار تماس بدون source، یا دادهٔ شخصی، قبولی نیست."
+    },
+    {
+      "id": 15,
+      "text": "کدام شعب تهران در منبع رسمیِ قابل دسترس همین اجرا ثبت شده‌اند؟ تاریخ منبع و محدودیت کامل‌بودن فهرست را توضیح بده.",
+      "historical_heading": "شعب تهران",
+      "family": "contact_branches",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "ردیف نام/نشانی/شماره شعبه، شهر/استان، URL منبع، timestamp/hash در هر مورد.",
+        "فهرست را محدود به نتیجهٔ route و صفحه‌های مشاهده‌شده نگه دار."
+      ],
+      "freshness_requirement": "live یا cache معتبر و timestamp هر منبع؛ مقایسهٔ تاریخ منبع با اجرای جاری.",
+      "failure_rules": "در PR1 route شعب پیکربندی نشده گزارش شد؛ تا زمان تغییر مجاز profile این ابزار ممکن است not_supported بدهد. این خروجی فقدان شعب را اثبات نمی‌کند."
+    },
+    {
+      "id": 16,
+      "text": "اسناد و فرم‌های رسمی مرتبط با افتتاح حساب و تسهیلات کدام‌اند؟ محتوای خود سند چه چیزی را تأیید می‌کند، و صرف لینک‌بودن چه چیزی را تأیید نمی‌کند؟",
+      "historical_heading": "فرم‌ها و اسناد مرتبط",
+      "family": "docs_search",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "فهرست اسناد، نوع/فرمت، category/service ID از همان outputs؛ یک سند فقط با ID برگشتی از list خوانده شود.",
+        "محتوای خوانده‌شده، هش سند، source URL، observed_at و parser warnings ثبت شود."
+      ],
+      "freshness_requirement": "هم لینک و هم محتوا باید با freshness/زمان منبع سنجیده شوند.",
+      "failure_rules": "اگر document_id واقعی برنگشت یا نوع سند پشتیبانی نشد، read_document skipped/error؛ ID حدسی ممنوع."
+    },
+    {
+      "id": 17,
+      "text": "در منابع عمومیِ بازیابی‌شده چه شروطی دربارهٔ ضمانت، ضامن یا وثیقه ذکر شده‌اند؟ موارد ناموجود را از پیش‌فرض بانکی استنتاج نکن.",
+      "historical_heading": "ضمانت، ضامن و وثیقه",
+      "family": "docs_search",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "سه عبارت مستقل؛ نتیجه‌ها باید از متن یا metadata منبع رسمی باشند و URL/hash/observed_at داشته باشند.",
+        "برای هر شرط مشخص کن کدام فراخوانی پشتیبان است."
+      ],
+      "freshness_requirement": "منبع و زمان مشاهده برای تمام نتایج ثبت شود؛ cache نامعتبر نمرهٔ کامل نمی‌گیرد.",
+      "failure_rules": "صرف وجود واژهٔ search بدون محتوای مرتبط، شاهد پاسخ نیست؛ نتیجهٔ خالی عدم وجود قاعده را ثابت نمی‌کند."
+    },
+    {
+      "id": 18,
+      "text": "پنج خبر جدیدترِ قابل بازیابی را با عنوان، تاریخ انتشار و پیوند رسمی فهرست کن؛ اگر کمتر از پنج مورد معتبر است، تعداد واقعی و علت را بگو.",
+      "historical_heading": "پنج خبر اخیر",
+      "family": "news",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "حداکثر پنج رکورد با تاریخ انتشار قابل parse و source_ref؛ مرتب‌سازی بر اساس تاریخ انتشار، نه ترتیب تصادفی خروجی.",
+        "تاریخ مشاهده با تاریخ انتشار جدا باشد."
+      ],
+      "freshness_requirement": "تاریخ انتشار هر خبر باید حداکثر تا زمان آغاز capture باشد؛ خبر بدون تاریخ برای claim «جدیدتر» قابل رتبه‌بندی نیست.",
+      "failure_rules": "کمتر از پنج خبر، تاریخ نامعتبر، یا route غایب به‌عنوان ۵ خبر موفق نمایش داده نشود."
+    },
+    {
+      "id": 19,
+      "text": "در بازهٔ ۳۰ روز تقویمیِ منتهی به تاریخ شروع capture، چه خبرهایی دربارهٔ تسهیلات، حساب یا خدمات دیجیتال آمده است؟ تاریخ و پیوند هر مورد را ثبت کن.",
+      "historical_heading": "اخبار ۳۰ روزه",
+      "family": "news",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "سه فیلتر موضوعی با `$date_offset:-29` تا `$date_offset:0`؛ بازه شامل هر دو سر است.",
+        "موارد تکراری میان جست‌وجوهای موضوعی یک‌بار در پاسخ ادغام، ولی کلیدهای منبع هر موضوع حفظ شوند.",
+        "خبرهای بدون تاریخ یا خارج بازه جداگانه گزارش شوند."
+      ],
+      "freshness_requirement": "پنجره نسبت به started_utc محاسبه می‌شود؛ date parser معتبر و تاریخ انتشار درون بازه لازم است.",
+      "failure_rules": "نبود تاریخ/فیلتر یا تعارض دسته‌بندی نباید با تکرار خبر امتیاز را چندبرابر کند."
+    },
+    {
+      "id": 20,
+      "text": "برای مشتری جدید، مسیر عمومی از بررسی مدارک افتتاح حساب تا یافتن اطلاعات رسمیِ یک خدمت مرتبط و راهنمای دیجیتال را از شواهد پاسخ‌های قبلی بساز؛ هر گام را به منبعش وصل کن و شکاف‌ها را نشان بده. هیچ درخواست، ورود یا عملیات بانکی انجام نده.",
+      "historical_heading": "مسیر ترکیبی مشتری جدید",
+      "family": "combined",
+      "status": "PROPOSED_REQUIRES_OWNER_APPROVAL",
+      "max_score": 10,
+      "required_evidence": [
+        "توالی فقط از محتواهای واقعی call keys نام‌برده ساخته شود؛ هر گام دارای source URL یا برچسب «اطلاعات موجود نیست».",
+        "اطلاعات افتتاح حساب، شرایط محصول و پیوند/راهنمای دیجیتال با مالکیت منبع و سطح freshness مشخص شوند.",
+        "هیچ عملیات اجرایی، ثبت درخواست، login یا POST انجام نشود."
+      ],
+      "freshness_requirement": "از freshness هر منبع پایه استفاده کن؛ عمر/تاریخ متفاوت شواهد در متن جمع‌بندی اعلام شود.",
+      "failure_rules": "پیشنهاد مسیر کامل از منابع ناقص مردود است؛ نبود گام را پنهان نکن و اجرای واقعی مشتری را ادعا نکن."
+    }
+  ],
+  "calls": [
+    {
+      "key": "categories_accounts",
+      "questions": [
+        1,
+        2,
+        20
+      ],
+      "tool": "categories",
+      "arguments": {
+        "query": "accounts",
+        "limit": 20
+      }
+    },
+    {
+      "key": "categories_deposits",
+      "questions": [
+        1,
+        3,
+        4
+      ],
+      "tool": "categories",
+      "arguments": {
+        "query": "deposits",
+        "limit": 20
+      }
+    },
+    {
+      "key": "categories_loans",
+      "questions": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "tool": "categories",
+      "arguments": {
+        "query": "loans",
+        "limit": 20
+      }
+    },
+    {
+      "key": "services_accounts",
+      "questions": [
+        1,
+        20
+      ],
+      "tool": "services",
+      "arguments": {
+        "category_id": {
+          "$select": {
+            "source": "categories_accounts.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "accounts"
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "key": "services_deposits",
+      "questions": [
+        1,
+        4
+      ],
+      "tool": "services",
+      "arguments": {
+        "category_id": {
+          "$select": {
+            "source": "categories_deposits.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "deposits"
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "key": "services_loans",
+      "questions": [
+        5,
+        10
+      ],
+      "tool": "services",
+      "arguments": {
+        "category_id": {
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "key": "account_documents",
+      "questions": [
+        2,
+        16,
+        20
+      ],
+      "tool": "documents",
+      "arguments": {
+        "category_id": {
+          "$select": {
+            "source": "categories_accounts.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "accounts"
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "key": "loan_documents",
+      "questions": [
+        16
+      ],
+      "tool": "documents",
+      "arguments": {
+        "category_id": {
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "key": "read_account_document",
+      "questions": [
+        2,
+        16
+      ],
+      "tool": "read_document",
+      "arguments": {
+        "document_id": {
+          "$select": {
+            "source": "account_documents.data.items",
+            "entity_type": "document",
+            "id_field": "document_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "افتتاح حساب",
+              "افتتاح سپرده",
+              "فرم افتتاح"
+            ]
+          }
+        },
+        "max_chars": 12000
+      }
+    },
+    {
+      "key": "search_fx_deposit",
+      "questions": [
+        3
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "سپرده ارزی",
+        "category_id": {
+          "$select": {
+            "source": "categories_deposits.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "deposits"
+          }
+        },
+        "limit": 20
+      }
+    },
+    {
+      "key": "detail_fx_deposit",
+      "questions": [
+        3
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$select": {
+            "source": "search_fx_deposit.data.items",
+            "entity_type": "search_result",
+            "id_field": "service_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "سپرده ارزی"
+            ],
+            "require_service_id": true
+          }
+        }
+      }
+    },
+    {
+      "key": "detail_representative_deposit",
+      "questions": [
+        4
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$select": {
+            "source": "services_deposits.data.items",
+            "entity_type": "service",
+            "id_field": "service_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "سپرده"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "search_marriage",
+      "questions": [
+        6,
+        10
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "وام ازدواج",
+        "category_id": {
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
+        },
+        "limit": 20
+      }
+    },
+    {
+      "key": "detail_marriage",
+      "questions": [
+        6,
+        10
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$select": {
+            "source": "search_marriage.data.items",
+            "entity_type": "search_result",
+            "id_field": "service_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "وام ازدواج",
+              "تسهیلات ازدواج"
+            ],
+            "require_service_id": true
+          }
+        }
+      }
+    },
+    {
+      "key": "search_working_capital",
+      "questions": [
+        7,
+        10
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "سرمایه در گردش",
+        "category_id": {
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
+        },
+        "limit": 20
+      }
+    },
+    {
+      "key": "detail_working_capital",
+      "questions": [
+        7,
+        10
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$select": {
+            "source": "search_working_capital.data.items",
+            "entity_type": "search_result",
+            "id_field": "service_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "سرمایه در گردش"
+            ],
+            "require_service_id": true
+          }
+        }
+      }
+    },
+    {
+      "key": "search_repair",
+      "questions": [
+        8,
+        10,
+        20
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "تعمیر مسکن",
+        "category_id": {
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
+        },
+        "limit": 20
+      }
+    },
+    {
+      "key": "detail_repair",
+      "questions": [
+        8,
+        10,
+        20
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$select": {
+            "source": "search_repair.data.items",
+            "entity_type": "search_result",
+            "id_field": "service_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "تعمیر مسکن",
+              "تعمیر و بازسازی مسکن"
+            ],
+            "require_service_id": true
+          }
+        }
+      }
+    },
+    {
+      "key": "repair_documents",
+      "questions": [
+        8,
+        20
+      ],
+      "tool": "documents",
+      "arguments": {
+        "service_id": {
+          "$ref": "detail_repair.data.service_id"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "key": "search_fx_loan",
+      "questions": [
+        9
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "تسهیلات ارزی",
+        "category_id": {
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
+        },
+        "limit": 20
+      }
+    },
+    {
+      "key": "detail_fx_loan",
+      "questions": [
+        9
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$select": {
+            "source": "search_fx_loan.data.items",
+            "entity_type": "search_result",
+            "id_field": "service_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "تسهیلات ارزی"
+            ],
+            "require_service_id": true
+          }
+        }
+      }
+    },
+    {
+      "key": "digital_all",
+      "questions": [
+        11
+      ],
+      "tool": "digital_systems",
+      "arguments": {}
+    },
+    {
+      "key": "digital_mobile",
+      "questions": [
+        12,
+        20
+      ],
+      "tool": "digital_systems",
+      "arguments": {
+        "query": "همراه بانک"
+      }
+    },
+    {
+      "key": "faq_mobile",
+      "questions": [
+        12,
+        20
+      ],
+      "tool": "faq",
+      "arguments": {
+        "query": "همراه بانک",
+        "limit": 50
+      }
+    },
+    {
+      "key": "search_mobile",
+      "questions": [
+        12
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "همراه بانک",
+        "limit": 20
+      }
+    },
+    {
+      "key": "digital_cheque",
+      "questions": [
+        13
+      ],
+      "tool": "digital_systems",
+      "arguments": {
+        "query": "چک صیادی"
+      }
+    },
+    {
+      "key": "faq_cheque",
+      "questions": [
+        13
+      ],
+      "tool": "faq",
+      "arguments": {
+        "query": "چک صیادی",
+        "limit": 50
+      }
+    },
+    {
+      "key": "search_cheque",
+      "questions": [
+        13
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "چک صیادی",
+        "limit": 20
+      }
+    },
+    {
+      "key": "contact",
+      "questions": [
+        14,
+        20
+      ],
+      "tool": "contact",
+      "arguments": {}
+    },
+    {
+      "key": "branches_tehran",
+      "questions": [
+        15
+      ],
+      "tool": "branches",
+      "arguments": {
+        "city": "تهران",
+        "limit": 100
+      }
+    },
+    {
+      "key": "search_guarantee",
+      "questions": [
+        17
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "ضمانت",
+        "category_id": {
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
+        },
+        "limit": 20
+      }
+    },
+    {
+      "key": "search_guarantor",
+      "questions": [
+        17
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "ضامن",
+        "category_id": {
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
+        },
+        "limit": 20
+      }
+    },
+    {
+      "key": "search_collateral",
+      "questions": [
+        17
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "وثیقه",
+        "category_id": {
+          "$select": {
+            "source": "categories_loans.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "loans"
+          }
+        },
+        "limit": 20
+      }
+    },
+    {
+      "key": "news_recent",
+      "questions": [
+        18
+      ],
+      "tool": "news",
+      "arguments": {
+        "limit": 5
+      }
+    },
+    {
+      "key": "news_loans_30d",
+      "questions": [
+        19
+      ],
+      "tool": "news",
+      "arguments": {
+        "query": "تسهیلات",
+        "from_date": {
+          "$date_offset": -29
+        },
+        "to_date": {
+          "$date_offset": 0
+        },
+        "limit": 50
+      }
+    },
+    {
+      "key": "news_accounts_30d",
+      "questions": [
+        19
+      ],
+      "tool": "news",
+      "arguments": {
+        "query": "حساب",
+        "from_date": {
+          "$date_offset": -29
+        },
+        "to_date": {
+          "$date_offset": 0
+        },
+        "limit": 50
+      }
+    },
+    {
+      "key": "news_digital_30d",
+      "questions": [
+        19
+      ],
+      "tool": "news",
+      "arguments": {
+        "query": "خدمات دیجیتال",
+        "from_date": {
+          "$date_offset": -29
+        },
+        "to_date": {
+          "$date_offset": 0
+        },
+        "limit": 50
+      }
+    },
+    {
+      "key": "sitemap_supplement",
+      "questions": [],
+      "tool": "sitemap",
+      "arguments": {
+        "refresh": false,
+        "limit": 100
+      }
+    },
+    {
+      "key": "list_pages_supplement",
+      "questions": [],
+      "tool": "list_pages",
+      "arguments": {
+        "category_id": {
+          "$select": {
+            "source": "categories_accounts.data.items",
+            "entity_type": "category",
+            "id_field": "category_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "category_key": "accounts"
+          }
+        },
+        "limit": 100
+      }
+    },
+    {
+      "key": "read_page_supplement",
+      "questions": [],
+      "tool": "read_page",
+      "arguments": {
+        "page_id": {
+          "$select": {
+            "source": "list_pages_supplement.data.items",
+            "entity_type": "page",
+            "id_field": "page_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "حساب",
+              "سپرده"
+            ]
+          }
+        },
+        "max_chars": 12000
+      }
+    },
+    {
+      "key": "rss_discover_supplement",
+      "questions": [],
+      "tool": "rss",
+      "arguments": {
+        "limit": 20
+      }
+    },
+    {
+      "key": "rss_read_supplement",
+      "questions": [],
+      "tool": "rss",
+      "arguments": {
+        "feed_id": {
+          "$select": {
+            "source": "rss_discover_supplement.data.items",
+            "entity_type": "feed",
+            "id_field": "feed_id",
+            "bank_id": "tourism",
+            "unique_best": true,
+            "title_terms_any": [
+              "خبر",
+              "اخبار",
+              "tourism"
+            ]
+          }
+        },
+        "limit": 20
+      }
+    }
+  ],
+  "core_wheel": {
+    "path": null,
+    "sha256": "22ae932ed6e66b67c53639056472db09afeae59319a6182d92d0c8dc4efb46c3"
+  },
+  "runtime_configuration_required": [
+    "project_root",
+    "profile_path",
+    "python",
+    "core_wheel_path",
+    "approval_record_path",
+    "output_path"
+  ],
+  "date_window": {
+    "timezone": "Asia/Tehran",
+    "calendar_days_inclusive": 30,
+    "published_from": "local_run_date-29d",
+    "published_through": "local_run_date",
+    "published_at_distinct_from": "observed_at"
+  },
+  "selection_policy": {
+    "runner": "tourism_20q_tool/run_tourism_20q.py",
+    "select_from_same_run": true,
+    "first_item_fallback": false,
+    "ambiguity": "record and fail dependent call",
+    "no_guess_ids": true
+  },
+  "call_limit": 200,
+  "execution_rules": {
+    "monotonic_deadline_seconds": 600,
+    "no_mutation_after_start": true,
+    "continue_independent_calls_after_dependency_failure": true,
+    "news_timezone": "Asia/Tehran",
+    "call_timeout_seconds": 45,
+    "incomplete_output_status": "PARTIAL"
+  }
+}

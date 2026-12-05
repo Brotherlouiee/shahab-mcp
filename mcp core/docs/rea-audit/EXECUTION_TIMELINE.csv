@@ -1,0 +1,28 @@
+id,started_at,ended_at,duration_seconds,activity,tools,actual_result,retry_count,status,evidence,necessity
+A01,2026-12-02 10:36 local,2026-12-02 10:36 local,,REA doctor and client doctor,doctor checks,baseline files created,,partial,mcp-doctor.json;client-doctor.json,required
+A02,2026-12-02T07:15:00.230Z,2026-12-02T07:15:10.872Z,10.642,REA MCP STDIO smoke,tools/list;binary_session,274 tools server 7.0.0,1,pass,mcp-sdk-smoke.json,required
+A03,2026-12-02T07:27:14.999Z,,,browser MCP suite,12 browser tools,11 PASS 1 FAIL compare_web_captures,1 suite,partial,browser-mcp-test-results.json;browser-evidence-bundle.json,required
+A04,2026-12-02 11:44 local,,,C-drive AVD boot,emulator,failed 7629.72 MB available vs 12288 MB required,1,fail,emulator-stdout.log,required
+A05,2026-12-02 11:45 local,,,D-drive AVD boot,emulator,booted and connected,1,pass,emulator-attempt2-stdout.log;emulator-attempt2-stderr.log,required
+A06,2026-12-02 evening,,,Appium/UiAutomator2 setup,Appium 4.0.2; driver 10.4.2,early ANR and timeouts,not ascertainable,partial,appium-server.log,required
+A07,2026-12-02 21:47 local,2026-12-02 22:27 local,,Apktool decode,Apktool 3.0.3,successful APK decode output,1,pass,apktool-version.log;apktool-decode.log;apktool-out,required
+A08,2026-12-02 evening,,,JADX MCP analysis,tools/list;app info;manifest;classes,26 tools 3558 classes io.appium.settings,1+,pass,jadx-mcp-tools.json,required
+A09,2026-12-03 00:48 local,,,Appium UI scenario idle0,create session;source;screenshot;click,Settings and Network page observed,at least 2 scenarios,partial,appium-smoke-result.json;PNG/XML,required
+A10,2026-12-03 00:49,2026-12-03 01:10 local,,Command-line tools,official alias;jar tf;avdmanager,revision 24.0 installed; avdmanager succeeds,multiple,partial,ZIP and command outputs,initial goal only
+A11,2026-12-03 01:10,2026-12-03 01:42 local,,sdkmanager and Android CLI,shim/launcher/install script,10013 then 404,multiple,failed then excluded,conversation outputs,excluded by owner
+A12,2026-12-03 01:37,2026-12-03 01:42 local,,launcher download and verify,Authenticode/SHA/install.cmd,two identical Google-signed EXEs; nested payload 404,2 exe downloads,failed payload,Downloads/android.exe;android (1).exe;install.cmd,not essential
+A13,2026-12-03 01:59 onward,,,audit-time probes,binary_session;inspect_android_package;list_browser_targets,two MCP responses;CDP 9222 unreachable,3,policy deviation,conversation output,prohibited by audit instruction
+F01,2026-12-03,,,native diagnosis and JS fixture,CLI; STDIO,3 runs each pass; Codex absent,,partial,F01 report,required
+F01B,2026-12-03,,316,restart and actual MCP JS,Codex MCP,3 parsed zero failures,,pass technical,F01B report,required
+F02,2026-12-03,,2167,browser stabilization,CLI; Codex MCP,Launch pass; CDP blocked,,partial,F02 report; final correction,required
+F02B,2026-12-03,,1585,CDP mitigation,Chrome; Codex MCP,Connect pass; root cause unresolved,,partial,F02B report,required
+F02C,2026-12-03,2026-12-03,1412,passive and Connect,MCP/CLI,partial; minimum elapsed,,partial,conversation,bounded
+F02D,2026-12-03,2026-12-03,814,remaining browser checks,MCP/CLI,observe and CLI fail; WebMCP blocked,,partial,conversation,bounded
+B01,2026-12-03,2026-12-03,,live bank analysis,MCP,partial; extension duration unknown,,partial,conversation,bounded
+F03,2026-12-04,2026-12-04,,local checks and bank offline,STDIO/CLI/Python,client blocked; 30min reported,,partial,sources/F03,bounded
+F03-followup,2026-12-04,2026-12-04,,client startup diagnosis,logs/handshake,30s timeout reported; no fresh startup,,blocked,conversation,bounded
+F03-knowledge-checkpoint,2026-12-04,2026-12-04,,reuse prior reports and compare config,document review and tool inventory,274 exposed; no actual call or config change,,partial,V-CONV-05,required delta check
+F03-client-call,2026-12-04,2026-12-04,,actual client invocation,search_guidance; binary_session,search_guidance PASS; Apktool probe timeout; no config change,0,partial persistence,V-CONV-06,required client acceptance
+C05-A01,,2026-12-04T14:16:11Z,1736.320,initial blocked checkpoint,pip,zero calls,2,blocked,sources/C05/execution_ledger.jsonl,avoidable install
+C05-A02,,2026-12-04T14:43:44Z,,runtime recovery,STDIO,15 tools; blocked call,,partial,V-C05-02,required
+C05-A03,,2026-12-04T15:04:20Z,,proxy recovery and live matrix,HTTPX/STDIO,live HTTP 200,,partial,V-C05-01,required

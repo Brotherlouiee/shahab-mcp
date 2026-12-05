@@ -30,9 +30,27 @@ class CoreTests(unittest.TestCase):
    self.assertEqual(calls,['GET']);c.close()
  def test_04_redirect_to_unlisted_host_blocked(self):
   with tempfile.TemporaryDirectory() as d:
-   p=profile(Path(d));c=SourceClient(p,transport=httpx.MockTransport(lambda req:httpx.Response(302,headers={'location':'https://attacker.example.test/x'})))
+   for location in ('https://attacker.example.test/x','http://bank.example.test/x','//attacker.example.test/x','https://user@bank.example.test/x','https://bank.example.test:444/x','https://bank.example.test/x#fragment'):
+    p=profile(Path(d));c=SourceClient(p,transport=httpx.MockTransport(lambda req,target=location:httpx.Response(302,headers={'location':target})))
+    with self.assertRaises(SourceError) as cm:c.fetch('https://bank.example.test/')
+    self.assertEqual(cm.exception.code,'blocked',location);c.close()
+   p=profile(Path(d),runtime={'state_dir':'state','evidence_dir':'evidence','max_redirects':1})
+   c=SourceClient(p,transport=httpx.MockTransport(lambda req:httpx.Response(302,headers={'location':'/next'})))
    with self.assertRaises(SourceError) as cm:c.fetch('https://bank.example.test/')
-   self.assertEqual(cm.exception.code,'blocked');c.close()
+   self.assertEqual(cm.exception.code,'redirect_limit');c.close()
+   c=SourceClient(profile(Path(d)),transport=httpx.MockTransport(lambda req:httpx.Response(301)))
+   with self.assertRaises(SourceError) as cm:c.fetch('https://bank.example.test/')
+   self.assertEqual(cm.exception.code,'redirect_invalid');c.close()
+   calls=[]
+   def relative(req):
+    calls.append(req.url.path)
+    if req.url.path=='/start':return httpx.Response(302,headers={'location':'/final'})
+    return httpx.Response(200,headers={'content-type':'text/plain'},content=b'ok')
+   c=SourceClient(profile(Path(d)),transport=httpx.MockTransport(relative));result=c.fetch('https://bank.example.test/start',accept='text/plain')
+   self.assertEqual(result.final_url,'https://bank.example.test/final');self.assertEqual(calls,['/start','/final']);c.close()
+   p=profile(Path(d),official_domains=['bank.example.test','www.bank.example.test'])
+   c=SourceClient(p,transport=httpx.MockTransport(lambda req:httpx.Response(302,headers={'location':'https://www.bank.example.test/final'}) if req.url.host=='bank.example.test' else httpx.Response(200,headers={'content-type':'text/plain'},content=b'ok')))
+   self.assertEqual(c.fetch('https://bank.example.test/',accept='text/plain').final_url,'https://www.bank.example.test/final');c.close()
  def test_05_evidence_hash_matches_saved_body_and_cache(self):
   with tempfile.TemporaryDirectory() as d:
    p=profile(Path(d));calls=[]
