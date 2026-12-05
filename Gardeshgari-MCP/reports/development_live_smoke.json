@@ -1,0 +1,28 @@
+{
+  "started_at_utc": "2026-12-03T10:39:13.890513Z",
+  "finished_at_utc": "2026-12-03T10:39:20.620789Z",
+  "transport": "MCP SDK stdio",
+  "installed_core_version": "0.2.4",
+  "installed_bank_version": "0.1.0",
+  "registered_tool_count": 15,
+  "called_tool": "tb_services",
+  "is_error": false,
+  "status": "ok",
+  "freshness": "live",
+  "returned_items": 20,
+  "source_http_status": 200,
+  "tls_verification": "verified",
+  "source_sha256": "f33ef9dd4bf681a3e9849a59c45610b473675f00e682591a9934933e9d6f88a6",
+  "observed_titles": [
+    "اینترنت بانک",
+    "مدیریت سپرده های چند امضایی",
+    "وب سرویس های مالی",
+    "کارت اعتباری"
+  ],
+  "limitations": [
+    "Executed before commit 34e6896 profile correction: Persian path was corrupted into question marks. This smoke does not prove acceptance for the corrected profile.",
+    "Only one of 15 tools was invoked.",
+    "No semantic completeness or 20-question score asserted.",
+    "Execution environment used dependencies from an existing local virtualenv via a .pth reference; installed first-party packages themselves were in a separate venv."
+  ]
+}

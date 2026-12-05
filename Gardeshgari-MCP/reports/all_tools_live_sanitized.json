@@ -1,0 +1,623 @@
+{
+    "source_commit":  "2f1804e3b0c925bfe71bc36360f03b879bd2d9c9",
+    "profile_commit":  "34e6896e81c2080ab1721ab563f8995c488bdae7",
+    "transport":  "MCP SDK stdio",
+    "started_at_utc":  "2026-12-03T10:45:41.928716+00:00",
+    "finished_at_utc":  "2026-12-03T10:46:13.588144+00:00",
+    "registered_tools":  [
+                             "tb_sitemap",
+                             "tb_categories",
+                             "tb_list_pages",
+                             "tb_read_page",
+                             "tb_services",
+                             "tb_service_details",
+                             "tb_search",
+                             "tb_documents",
+                             "tb_read_document",
+                             "tb_digital_systems",
+                             "tb_contact",
+                             "tb_branches",
+                             "tb_news",
+                             "tb_rss",
+                             "tb_faq"
+                         ],
+    "calls":  [
+                  {
+                      "tool":  "tb_sitemap",
+                      "arguments":  {
+
+                                    },
+                      "started_at_utc":  "2026-12-03T10:45:44.100900+00:00",
+                      "finished_at_utc":  "2026-12-03T10:45:44.278171+00:00",
+                      "is_error":  false,
+                      "exception":  null,
+                      "status":  "partial",
+                      "freshness":  "cached",
+                      "warnings":  [
+                                       "sitemap returns registered observations only; automatic link traversal is disabled"
+                                   ],
+                      "coverage":  {
+                                       "observed_nodes":  1,
+                                       "automatic_discovery":  false
+                                   },
+                      "sources":  [
+
+                                  ],
+                      "items_count":  1,
+                      "sample":  [
+                                     {
+                                         "title":  "deposits",
+                                         "label":  null,
+                                         "url":  "https://www.tourismbank.ir/fa/sis_static_pages/86180-%D9%84%DB%8C%D8%B3%D8%AA-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%86%DA%A9-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C.html"
+                                     }
+                                 ]
+                  },
+                  {
+                      "tool":  "tb_categories",
+                      "arguments":  {
+
+                                    },
+                      "started_at_utc":  "2026-12-03T10:45:44.279170+00:00",
+                      "finished_at_utc":  "2026-12-03T10:45:44.297170+00:00",
+                      "is_error":  false,
+                      "exception":  null,
+                      "status":  "ok",
+                      "freshness":  "cached",
+                      "warnings":  [
+                                       "only configured or previously observed categories are returned"
+                                   ],
+                      "coverage":  {
+                                       "automatic_discovery":  false
+                                   },
+                      "sources":  [
+
+                                  ],
+                      "items_count":  1,
+                      "sample":  [
+                                     {
+                                         "title":  "deposits",
+                                         "label":  null,
+                                         "url":  "https://www.tourismbank.ir/fa/sis_static_pages/86180-%D9%84%DB%8C%D8%B3%D8%AA-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%86%DA%A9-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C.html"
+                                     }
+                                 ]
+                  },
+                  {
+                      "tool":  "tb_services",
+                      "arguments":  {
+
+                                    },
+                      "started_at_utc":  "2026-12-03T10:45:44.298171+00:00",
+                      "finished_at_utc":  "2026-12-03T10:45:53.514390+00:00",
+                      "is_error":  false,
+                      "exception":  null,
+                      "status":  "ok",
+                      "freshness":  "live",
+                      "warnings":  [
+
+                                   ],
+                      "coverage":  {
+
+                                   },
+                      "sources":  [
+                                      {
+                                          "requested_url":  "https://www.tourismbank.ir/fa/sis_static_pages/86180-%D9%84%DB%8C%D8%B3%D8%AA-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%86%DA%A9-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C.html",
+                                          "url":  "https://www.tourismbank.ir/fa/sis_static_pages/86180-%D9%84%DB%8C%D8%B3%D8%AA-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%86%DA%A9-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C.html",
+                                          "sha256":  "e4b2d245524d3c78f6bf83fa0c8ebd2f4fce1c589753995c13a98bebca2e8bb6",
+                                          "observed_at":  "2026-12-03T10:45:53.034828+00:00",
+                                          "status_code":  200,
+                                          "content_type":  "text/html",
+                                          "response_bytes":  60624,
+                                          "latency_ms":  8734.0,
+                                          "freshness":  "live",
+                                          "tls_verification":  "verified"
+                                      }
+                                  ],
+                      "items_count":  37,
+                      "sample":  [
+                                     {
+                                         "title":  "اینترنت بانک",
+                                         "label":  null,
+                                         "url":  "https://www.tourismbank.ir/fa/sis_products_services/45597-اینترنت%E2%80%8C-بانک-گردشگری.html"
+                                     },
+                                     {
+                                         "title":  "مدیریت سپرده های چند امضایی",
+                                         "label":  null,
+                                         "url":  "https://www.tourismbank.ir/fa/sis_products_services/45598-مدیریت-سپرده-های-چند-امضایی.html"
+                                     },
+                                     {
+                                         "title":  "وب سرویس های مالی",
+                                         "label":  null,
+                                         "url":  "https://www.tourismbank.ir/fa/sis_products_services/45599-وب-سرویس-های-مالی.html"
+                                     },
+                                     {
+                                         "title":  "کارت اعتباری",
+                                         "label":  null,
+                                         "url":  "https://www.tourismbank.ir/fa/sis_products_services/45610-کارت-اعتباری.html"
+                                     }
+                                 ]
+                  },
+                  {
+                      "tool":  "tb_list_pages",
+                      "arguments":  {
+                                        "category_id":  "services"
+                                    },
+                      "started_at_utc":  "2026-12-03T10:45:53.517391+00:00",
+                      "finished_at_utc":  "2026-12-03T10:45:53.530369+00:00",
+                      "is_error":  false,
+                      "exception":  null,
+                      "status":  "not_found",
+                      "freshness":  "cached",
+                      "warnings":  [
+
+                                   ],
+                      "coverage":  {
+                                       "registered_pages":  0
+                                   },
+                      "sources":  [
+
+                                  ],
+                      "items_count":  0,
+                      "sample":  [
+
+                                 ]
+                  },
+                  {
+                      "tool":  "tb_read_page",
+                      "arguments":  {
+                                        "page_id":  "unresolved"
+                                    },
+                      "started_at_utc":  "2026-12-03T10:45:53.533382+00:00",
+                      "finished_at_utc":  "2026-12-03T10:45:53.547390+00:00",
+                      "is_error":  false,
+                      "exception":  null,
+                      "status":  "not_found",
+                      "freshness":  "offline",
+                      "warnings":  [
+                                       "page_id_not_observed"
+                                   ],
+                      "coverage":  {
+
+                                   },
+                      "sources":  [
+
+                                  ],
+                      "items_count":  0,
+                      "sample":  [
+
+                                 ]
+                  },
+                  {
+                      "tool":  "tb_service_details",
+                      "arguments":  {
+                                        "service_id":  "72d35c2e3849aed6c748f1a0"
+                                    },
+                      "started_at_utc":  "2026-12-03T10:45:53.550391+00:00",
+                      "finished_at_utc":  "2026-12-03T10:46:00.964411+00:00",
+                      "is_error":  false,
+                      "exception":  null,
+                      "status":  "ok",
+                      "freshness":  "live",
+                      "warnings":  [
+
+                                   ],
+                      "coverage":  {
+
+                                   },
+                      "sources":  [
+                                      {
+                                          "requested_url":  "https://www.tourismbank.ir/fa/sis_products_services/45597-اینترنت%E2%80%8C-بانک-گردشگری.html",
+                                          "url":  "https://www.tourismbank.ir/fa/sis_products_services/45597-%D8%A7%DB%8C%D9%86%D8%AA%D8%B1%D9%86%D8%AA%E2%80%8C-%D8%A8%D8%A7%D9%86%DA%A9-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C.html",
+                                          "sha256":  "0c5c60a5e549e7f63c337e2cf63f37789928d8016ca8c824489f59a31bc2717a",
+                                          "observed_at":  "2026-12-03T10:46:00.838401+00:00",
+                                          "status_code":  200,
+                                          "content_type":  "text/html",
+                                          "response_bytes":  78238,
+                                          "latency_ms":  7296.0,
+                                          "freshness":  "live",
+                                          "tls_verification":  "verified"
+                                      }
+                                  ],
+                      "items_count":  0,
+                      "sample":  [
+
+                                 ]
+                  },
+                  {
+                      "tool":  "tb_search",
+                      "arguments":  {
+                                        "query":  "تسهیلات"
+                                    },
+                      "started_at_utc":  "2026-12-03T10:46:00.967413+00:00",
+                      "finished_at_utc":  "2026-12-03T10:46:00.996436+00:00",
+                      "is_error":  false,
+                      "exception":  null,
+                      "status":  "ok",
+                      "freshness":  "cached",
+                      "warnings":  [
+
+                                   ],
+                      "coverage":  {
+                                       "indexed_items":  38,
+                                       "whole_site_search":  false
+                                   },
+                      "sources":  [
+
+                                  ],
+                      "items_count":  9,
+                      "sample":  [
+                                     {
+                                         "title":  "بانک گردشگری:: خدمات و محصولات جدید 14001009",
+                                         "label":  null,
+                                         "url":  "https://www.tourismbank.ir/fa/sis_static_pages/86180-%D9%84%DB%8C%D8%B3%D8%AA-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%86%DA%A9-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C.html"
+                                     },
+                                     {
+                                         "title":  "اینترنت بانک",
+                                         "label":  null,
+                                         "url":  "https://www.tourismbank.ir/fa/sis_products_services/45597-اینترنت%E2%80%8C-بانک-گردشگری.html"
+                                     },
+                                     {
+                                         "title":  "قرض الحسنه رفع احتیاجات ضروری",
+                                         "label":  null,
+                                         "url":  "https://www.tourismbank.ir/fa/sis_products_services/45631-تسهیلات-قرض%E2%80%8Cالحسنه-رفع-احتیاجات-ضروری.html"
+                                     },
+                                     {
+                                         "title":  "تسهیلات قرض الحسنه ازدواج",
+                                         "label":  null,
+                                         "url":  "https://www.tourismbank.ir/s/mfabyEz"
+                                     }
+                                 ]
+                  },
+                  {
+                      "tool":  "tb_documents",
+                      "arguments":  {
+
+                                    },
+                      "started_at_utc":  "2026-12-03T10:46:01.000438+00:00",
+                      "finished_at_utc":  "2026-12-03T10:46:08.708752+00:00",
+                      "is_error":  false,
+                      "exception":  null,
+                      "status":  "not_found",
+                      "freshness":  "live",
+                      "warnings":  [
+
+                                   ],
+                      "coverage":  {
+
+                                   },
+                      "sources":  [
+                                      {
+                                          "requested_url":  "https://www.tourismbank.ir/fa/general_content/45790-%D9%81%D8%B1%D9%85-%D9%87%D8%A7-%D9%82%D8%B1%D8%A7%D8%B1%D8%AF%D8%A7%D8%AF%D9%87%D8%A7.html",
+                                          "url":  "https://www.tourismbank.ir/fa/general_content/45790-%D9%81%D8%B1%D9%85-%D9%87%D8%A7-%D9%82%D8%B1%D8%A7%D8%B1%D8%AF%D8%A7%D8%AF%D9%87%D8%A7.html",
+                                          "sha256":  "04dce8a24dbf2e8adf1062a51d78f3bee33dd65190d2d277f1921e3c819397c8",
+                                          "observed_at":  "2026-12-03T10:46:08.542991+00:00",
+                                          "status_code":  200,
+                                          "content_type":  "text/html",
+                                          "response_bytes":  78663,
+                                          "latency_ms":  7547.0,
+                                          "freshness":  "live",
+                                          "tls_verification":  "verified"
+                                      }
+                                  ],
+                      "items_count":  0,
+                      "sample":  [
+
+                                 ]
+                  },
+                  {
+                      "tool":  "tb_read_document",
+                      "arguments":  {
+                                        "document_id":  "unresolved"
+                                    },
+                      "started_at_utc":  "2026-12-03T10:46:08.716753+00:00",
+                      "finished_at_utc":  "2026-12-03T10:46:08.731753+00:00",
+                      "is_error":  false,
+                      "exception":  null,
+                      "status":  "not_found",
+                      "freshness":  "offline",
+                      "warnings":  [
+                                       "document_id_not_observed"
+                                   ],
+                      "coverage":  {
+
+                                   },
+                      "sources":  [
+
+                                  ],
+                      "items_count":  0,
+                      "sample":  [
+
+                                 ]
+                  },
+                  {
+                      "tool":  "tb_digital_systems",
+                      "arguments":  {
+
+                                    },
+                      "started_at_utc":  "2026-12-03T10:46:08.735759+00:00",
+                      "finished_at_utc":  "2026-12-03T10:46:10.138972+00:00",
+                      "is_error":  false,
+                      "exception":  null,
+                      "status":  "partial",
+                      "freshness":  "live",
+                      "warnings":  [
+                                       "public links are evidence of links only; destination identity and operation were not verified"
+                                   ],
+                      "coverage":  {
+                                       "identified_systems":  0,
+                                       "unverified_references":  83,
+                                       "destination_fetched":  false,
+                                       "complete_inventory":  false
+                                   },
+                      "sources":  [
+                                      {
+                                          "requested_url":  "https://www.tourismbank.ir/fa/general_content/45609.html",
+                                          "url":  "https://www.tourismbank.ir/fa/general_content/45609.html",
+                                          "sha256":  "1afb7b9454eec479463235cf84bcb00082bda78d14caa12967d0c16f31080171",
+                                          "observed_at":  "2026-12-03T10:46:09.118045+00:00",
+                                          "status_code":  200,
+                                          "content_type":  "text/html",
+                                          "response_bytes":  64894,
+                                          "latency_ms":  375.0,
+                                          "freshness":  "live",
+                                          "tls_verification":  "verified"
+                                      },
+                                      {
+                                          "requested_url":  "https://www.tourismbank.ir/fa/page/50904.html",
+                                          "url":  "https://www.tourismbank.ir/fa/page/50904.html",
+                                          "sha256":  "3ac1b5533f25979023970fbddae8e9a9f06e3fa3482bfe72b4a4443fdd118995",
+                                          "observed_at":  "2026-12-03T10:46:09.887205+00:00",
+                                          "status_code":  200,
+                                          "content_type":  "text/html",
+                                          "response_bytes":  67753,
+                                          "latency_ms":  375.0,
+                                          "freshness":  "live",
+                                          "tls_verification":  "verified"
+                                      }
+                                  ],
+                      "items_count":  83,
+                      "sample":  [
+                                     {
+                                         "title":  null,
+                                         "label":  "https://www.tourismbank.ir/s/mfal1N",
+                                         "url":  "https://www.tourismbank.ir/s/mfal1N"
+                                     },
+                                     {
+                                         "title":  null,
+                                         "label":  "En",
+                                         "url":  "https://www.tourismbank.ir/en"
+                                     },
+                                     {
+                                         "title":  null,
+                                         "label":  null,
+                                         "url":  "https://www.tourismbank.ir/fa/index.php"
+                                     },
+                                     {
+                                         "title":  null,
+                                         "label":  "درباره ما",
+                                         "url":  "https://www.tourismbank.ir/fa/page/50904.html"
+                                     }
+                                 ]
+                  },
+                  {
+                      "tool":  "tb_contact",
+                      "arguments":  {
+
+                                    },
+                      "started_at_utc":  "2026-12-03T10:46:10.150966+00:00",
+                      "finished_at_utc":  "2026-12-03T10:46:11.661018+00:00",
+                      "is_error":  false,
+                      "exception":  null,
+                      "status":  "ok",
+                      "freshness":  "live",
+                      "warnings":  [
+
+                                   ],
+                      "coverage":  {
+
+                                   },
+                      "sources":  [
+                                      {
+                                          "requested_url":  "https://www.tourismbank.ir/fa/general_content/45609.html",
+                                          "url":  "https://www.tourismbank.ir/fa/general_content/45609.html",
+                                          "sha256":  "1afb7b9454eec479463235cf84bcb00082bda78d14caa12967d0c16f31080171",
+                                          "observed_at":  "2026-12-03T10:46:09.118045+00:00",
+                                          "status_code":  200,
+                                          "content_type":  "text/html",
+                                          "response_bytes":  64894,
+                                          "latency_ms":  0.0,
+                                          "freshness":  "cached",
+                                          "tls_verification":  "verified"
+                                      },
+                                      {
+                                          "requested_url":  "https://www.tourismbank.ir/fa/sis_contact_us/45800-a-2-s-2-quot-fa-quot-s-32-quot-%D8%B4%D8%B1%DA%A9%D8%AA-%D8%A8%D8%A7%D9%86%DA%A9.html",
+                                          "url":  "https://www.tourismbank.ir/fa/sis_contact_us/45800-a-2-s-2-quot-fa-quot-s-32-quot-%D8%B4%D8%B1%DA%A9%D8%AA-%D8%A8%D8%A7%D9%86%DA%A9.html",
+                                          "sha256":  "53955a361e0b8fbb40752224b19b5c049a1c597b13220c39f557d60256e8a2b9",
+                                          "observed_at":  "2026-12-03T10:46:11.406825+00:00",
+                                          "status_code":  200,
+                                          "content_type":  "text/html",
+                                          "response_bytes":  57672,
+                                          "latency_ms":  1172.0,
+                                          "freshness":  "live",
+                                          "tls_verification":  "verified"
+                                      }
+                                  ],
+                      "items_count":  4,
+                      "sample":  [
+                                     {
+                                         "title":  null,
+                                         "label":  "آدرس",
+                                         "url":  null
+                                     },
+                                     {
+                                         "title":  null,
+                                         "label":  "تلفن",
+                                         "url":  null
+                                     },
+                                     {
+                                         "title":  null,
+                                         "label":  "تلفن گویا",
+                                         "url":  null
+                                     },
+                                     {
+                                         "title":  null,
+                                         "label":  "فکس",
+                                         "url":  null
+                                     }
+                                 ]
+                  },
+                  {
+                      "tool":  "tb_branches",
+                      "arguments":  {
+
+                                    },
+                      "started_at_utc":  "2026-12-03T10:46:11.671019+00:00",
+                      "finished_at_utc":  "2026-12-03T10:46:11.684016+00:00",
+                      "is_error":  false,
+                      "exception":  null,
+                      "status":  "not_supported",
+                      "freshness":  "offline",
+                      "warnings":  [
+                                       "public_route_not_configured"
+                                   ],
+                      "coverage":  {
+                                       "route":  "branches",
+                                       "configured":  false
+                                   },
+                      "sources":  [
+
+                                  ],
+                      "items_count":  0,
+                      "sample":  [
+
+                                 ]
+                  },
+                  {
+                      "tool":  "tb_news",
+                      "arguments":  {
+
+                                    },
+                      "started_at_utc":  "2026-12-03T10:46:11.697970+00:00",
+                      "finished_at_utc":  "2026-12-03T10:46:12.414917+00:00",
+                      "is_error":  false,
+                      "exception":  null,
+                      "status":  "ok",
+                      "freshness":  "live",
+                      "warnings":  [
+
+                                   ],
+                      "coverage":  {
+                                       "news_candidates":  10,
+                                       "dated_candidates":  10,
+                                       "undated_candidates_excluded":  0,
+                                       "date_filters_applied":  false,
+                                       "whole_site_search":  false
+                                   },
+                      "sources":  [
+                                      {
+                                          "requested_url":  "https://www.tourismbank.ir/fa/page/50421.html",
+                                          "url":  "https://www.tourismbank.ir/fa/page/50421.html",
+                                          "sha256":  "671b8f82cf8de0c6bace6d9f20d301eae1f9f23fa719baebdf207ad9ca96af2c",
+                                          "observed_at":  "2026-12-03T10:46:12.142275+00:00",
+                                          "status_code":  200,
+                                          "content_type":  "text/html",
+                                          "response_bytes":  91517,
+                                          "latency_ms":  437.0,
+                                          "freshness":  "live",
+                                          "tls_verification":  "verified"
+                                      }
+                                  ],
+                      "items_count":  10,
+                      "sample":  [
+                                     {
+                                         "title":  "انعقاد تفاهم نامه همکاری میان بانک گردشگری و بیمه دی با هدف توسعه خدمات بانکی و بیمه ای",
+                                         "label":  null,
+                                         "url":  "https://www.tourismbank.ir/fa/news/429525-انعقاد-تفاهم.html"
+                                     },
+                                     {
+                                         "title":  "حضور بانک گردشگری در هجدهمین نمایشگاه بین المللی بورس، بانک و بیمه",
+                                         "label":  null,
+                                         "url":  "https://www.tourismbank.ir/fa/news/429505-حضور-بانک-گردشگری-در-هجدهمین-نمایشگاه-بین.html"
+                                     },
+                                     {
+                                         "title":  "استقبال از گروه مالی گردشگری و بانک گردشگری در دومین روز نمایشگاه تراکنش ایران؛ تأکید بر همگرایی بانک ها و فین تک ها",
+                                         "label":  null,
+                                         "url":  "https://www.tourismbank.ir/fa/news/429417-استقبال-از-گروه-مالی-گردشگری-بانک-گردشگری-در-دومین-روز-نمایشگاه-تراکنش-ایران؛-تأکید-بر-همگرایی-بانک.html"
+                                     },
+                                     {
+                                         "title":  "حضور گروه مالی گردشگری و بانک گردشگری در دوازدهمین نمایشگاه تراکنش ایران با سبدی از محصولات نوآورانه بانکی و مالی",
+                                         "label":  null,
+                                         "url":  "https://www.tourismbank.ir/fa/news/429395-حضور-گروه-مالی-گردشگری-بانک-گردشگری-در-دوازدهمین-نمایشگاه-تراکنش-ایران-با-سبدی-از-محصولات-نوآورانه.html"
+                                     }
+                                 ]
+                  },
+                  {
+                      "tool":  "tb_rss",
+                      "arguments":  {
+
+                                    },
+                      "started_at_utc":  "2026-12-03T10:46:12.430925+00:00",
+                      "finished_at_utc":  "2026-12-03T10:46:12.442920+00:00",
+                      "is_error":  false,
+                      "exception":  null,
+                      "status":  "not_supported",
+                      "freshness":  "offline",
+                      "warnings":  [
+                                       "public_route_not_configured"
+                                   ],
+                      "coverage":  {
+                                       "route":  "rss",
+                                       "configured":  false
+                                   },
+                      "sources":  [
+
+                                  ],
+                      "items_count":  0,
+                      "sample":  [
+
+                                 ]
+                  },
+                  {
+                      "tool":  "tb_faq",
+                      "arguments":  {
+
+                                    },
+                      "started_at_utc":  "2026-12-03T10:46:12.450922+00:00",
+                      "finished_at_utc":  "2026-12-03T10:46:13.365468+00:00",
+                      "is_error":  false,
+                      "exception":  null,
+                      "status":  "not_found",
+                      "freshness":  "live",
+                      "warnings":  [
+
+                                   ],
+                      "coverage":  {
+
+                                   },
+                      "sources":  [
+                                      {
+                                          "requested_url":  "https://www.tourismbank.ir/fa/page/50904-%D9%BE%D8%B1%D8%B3%D8%B4-%D9%87%D8%A7%DB%8C-%D9%85%D8%AA%D8%AF%D8%A7%D9%88%D9%84.html",
+                                          "url":  "https://www.tourismbank.ir/fa/page/50904-%D9%BE%D8%B1%D8%B3%D8%B4-%D9%87%D8%A7%DB%8C-%D9%85%D8%AA%D8%AF%D8%A7%D9%88%D9%84.html",
+                                          "sha256":  "a2ca7cfa72dd6daea3b7e9e024f212b4696102d3523fc87b77a6f48a1be4cf8e",
+                                          "observed_at":  "2026-12-03T10:46:13.209334+00:00",
+                                          "status_code":  200,
+                                          "content_type":  "text/html",
+                                          "response_bytes":  69025,
+                                          "latency_ms":  750.0,
+                                          "freshness":  "live",
+                                          "tls_verification":  "verified"
+                                      }
+                                  ],
+                      "items_count":  0,
+                      "sample":  [
+
+                                 ]
+                  }
+              ],
+    "raw_sha256":  "2945bfc505a9415ed47c1b77899833808e4edddda8fcc9ea5dd8fccf3f9a51c7",
+    "limitations":  [
+                        "Raw tool result is filtered to bounded samples and source metadata to avoid republishing extensive third-party page text.",
+                        "All tool calls executed; unresolved placeholders do not prove capability success.",
+                        "Full semantic 20-question acceptance not performed."
+                    ]
+}
+

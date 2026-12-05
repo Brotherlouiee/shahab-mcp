@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "scope": "Tourism-specific facts deferred until an authorized REA/site-evidence mission; no REA used here",
+  "items": [
+    {"id":"REA-01","need":"Verify service catalog card patterns, product title/link extraction and observed category labels","why":"The project adapter is empty and Core uses a Profile selector; guessing is prohibited","required_evidence":"bounded, dated source capture; selector rationale; sanitized fixture; SHA-256; source URL provenance","unblocks":"tourism service discovery and semantic category mapping"},
+    {"id":"REA-02","need":"Determine whether separate category routes/pages exist for loans, accounts, deposits","why":"Current three category keys point at one common service index","required_evidence":"explicit public route and content evidence, no recursive crawl","unblocks":"accurate category membership and category IDs"},
+    {"id":"REA-03","need":"Identify supported public branch table route and layout, if present","why":"No branch route is configured","required_evidence":"official page evidence and representative sanitized table fixture","unblocks":"branch GET parsing"},
+    {"id":"REA-04","need":"Identify explicit RSS/Atom feed endpoint, if present","why":"No feed route is configured; Core intentionally does not auto-discover feeds","required_evidence":"officially linked endpoint evidence; bounded feed sample","unblocks":"RSS listing and item reading"},
+    {"id":"REA-05","need":"Assess page structures for FAQ, contact, news, documents and digital links","why":"Current routes exist but structural/semantic extraction is not validated by current acceptance artifacts","required_evidence":"one bounded fixture per structure with content-type, source hash, timestamp and expected extraction","unblocks":"source-grounded parser/profile improvements"},
+    {"id":"REA-06","need":"Verify document types and link-to-service relationships","why":"Core's type/association support is limited; bank-specific links are not proven by a listing alone","required_evidence":"official document response, MIME/signature, extracted sample and explicit contextual relation","unblocks":"safe document acceptance assertions"},
+    {"id":"REA-07","need":"Recover original exact approved 20 question text and scoring notes","why":"The repository contains headings only; 146/200 cannot serve as comparable baseline","required_evidence":"owner-approved original source/archive with provenance","unblocks":"historical comparison and scored acceptance"}
+  ]
+}

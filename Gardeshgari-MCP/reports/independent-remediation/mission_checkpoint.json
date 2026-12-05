@@ -1,0 +1,62 @@
+{
+  "mission": "GARDESHGARI-INDEPENDENT-REMEDIATION-20261203",
+  "status": "COMPLETE",
+  "scope": "Independent architecture/audit/test/reproducibility/packaging preparation; no live bank tests, no REA, no Core/other-bank edits, no merge.",
+  "start_utc": "2026-12-03T11:35:39.046995+00:00",
+  "time_budget": {
+    "wall_minutes": 60,
+    "deadline_utc": "2026-12-03T12:35:39.046995+00:00",
+    "note": "Engineering preparation only; not a new 70-minute live bank acceptance."
+  },
+  "timer": {
+    "store": "/tmp/gardeshgari-remediation-20261203.timer.json",
+    "token": "18edbb46c6bc0296"
+  },
+  "source": {
+    "repository": "Brotherlouiee/shahab-mcp",
+    "main_sha": "7a0cefbf64c8efc424abf4c8c5c08c1c7fb84628",
+    "pr1": 1,
+    "pr1_state": "open draft, unmerged",
+    "mission_commit": "7414c1d433268ada9a570360ac0f1058fa3259ad",
+    "skill_path": "mcp core/.agents/skills/bank-mcp-builder/SKILL.md",
+    "skill_revision": 8,
+    "skill_blob": "be3557d8e6bc8b28bf9e015f8cb91530b178a34c",
+    "core_version": "0.2.4",
+    "core_wheel_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db"
+  },
+  "branch": "mission/gardeshgari-independent-remediation",
+  "deliverables": {
+    "audit": "COMPLETE",
+    "architecture": "COMPLETE",
+    "tool_matrix": "COMPLETE",
+    "core_proposals": "COMPLETE_NOT_IMPLEMENTED",
+    "acceptance_baseline": "COMPLETE_DRAFT_REQUIRES_OWNER_APPROVAL",
+    "reproducibility": "COMPLETE_LINUX_PYTHON_3_12",
+    "test_report": "COMPLETE_8_TOURISM_AND_43_CORE_PASS",
+    "rea_register": "COMPLETE",
+    "ledger": "COMPLETE",
+    "completion_report": "COMPLETE",
+    "source_changes": "COMPLETE_TOURISM_ONLY",
+    "tests": "PASS_8_TOURISM_AND_43_CORE",
+    "wheel": "BUILT_SHA256_be0429b5917a10f303b80036114368e7deb0662f238bdf49f8dd6e043095608f",
+    "pr": "OPEN_3_NOT_MERGED_VERIFIED"
+  },
+  "next": "Await owner review/decisions; no merge or live acceptance was performed.",
+  "tests": {
+    "tourism_offline": "8 passed, 0 failed",
+    "core_regression": "43 passed, 0 failed",
+    "live_tourism": "NOT_RUN_BY_SCOPE",
+    "pip_check": "PASS"
+  },
+  "github": {
+    "pull_request": 3,
+    "pull_request_url": "https://github.com/Brotherlouiee/shahab-mcp/pull/3",
+    "base": "main",
+    "merged": false,
+    "retrieval_manifest_entries": 39,
+    "retrieval_manifest_mismatches": 0,
+    "retrieval_wheel_sha256": "be0429b5917a10f303b80036114368e7deb0662f238bdf49f8dd6e043095608f"
+  },
+  "completed_utc": "2026-12-03T12:15:06.221723+00:00",
+  "elapsed_seconds": 2367.174728
+}

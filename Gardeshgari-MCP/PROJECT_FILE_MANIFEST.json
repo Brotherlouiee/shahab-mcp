@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "project": "bank-tourism-mcp",
+  "version": "0.1.0",
+  "hash_algorithm": "sha256",
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 1321,
+      "sha256": "69c746b65237a8ff0e2129f7375e3febfa6e309c4b741838629a3278511a5ee9"
+    },
+    {
+      "path": "acceptance/historical_20q_plan.json",
+      "size_bytes": 8208,
+      "sha256": "154b07d5fd0afbfef0e0efad041030f39553216e1e0a19e7cb939199329f1e5d"
+    },
+    {
+      "path": "acceptance/proposed_20q_v1.json",
+      "size_bytes": 17718,
+      "sha256": "ea878b036efe650c9c84bda616f46ac6209da3d289fc1ef9c578353dfd9c0be5"
+    },
+    {
+      "path": "artifacts/bank_tourism_mcp-0.1.0-py3-none-any.whl",
+      "size_bytes": 2307,
+      "sha256": "be0429b5917a10f303b80036114368e7deb0662f238bdf49f8dd6e043095608f"
+    },
+    {
+      "path": "config/bank_profile.json",
+      "size_bytes": 2540,
+      "sha256": "7e38a7e438154de10e264ce401fe45368cb52e6c52a5e3ea810ad42813439464"
+    },
+    {
+      "path": "evidence/home-observation.json",
+      "size_bytes": 403,
+      "sha256": "3834f9230629e7ed1f8c7f9516ebb78f1cb5be4cdb5f6559dad50c7809d61211"
+    },
+    {
+      "path": "pyproject.toml",
+      "size_bytes": 254,
+      "sha256": "c3988b9446a39857b3457919379be4f70d3642b20634cfdc0a91fbb6345976ab"
+    },
+    {
+      "path": "reports/ACCEPTANCE_REPORT.md",
+      "size_bytes": 7354,
+      "sha256": "fcfb0e44942cdea34a82ede1617d8c7c378ff9e14242f08f93ef4309cdedf770"
+    },
+    {
+      "path": "reports/DELIVERY_MANIFEST.md",
+      "size_bytes": 969,
+      "sha256": "af16b42a1ee93dc2378c849b6c77bcebe6ce8bf4e1254447c5f9d4fda3082afb"
+    },
+    {
+      "path": "reports/all_tools_live_sanitized.json",
+      "size_bytes": 34746,
+      "sha256": "7873b671b6c5f44f9774a169eedf4582d6aea3393d2793611b7a322f969274d8"
+    },
+    {
+      "path": "reports/core_regression_summary.txt",
+      "size_bytes": 431,
+      "sha256": "64f17a871dc938c8b6ee1b23f03c77b3633f161a160982790664b395939c4dbe"
+    },
+    {
+      "path": "reports/development_live_smoke.json",
+      "size_bytes": 1164,
+      "sha256": "72664f74b7b85836a004259516ba37482dd5b11ca0765259de3dd7209f129449"
+    },
+    {
+      "path": "reports/independent-remediation/ACCEPTANCE_BASELINE_REPORT.md",
+      "size_bytes": 2583,
+      "sha256": "0776b29badca773280a1a21ea0e5555d59891a5439d0052b2a8ec525aa5a72ab"
+    },
+    {
+      "path": "reports/independent-remediation/ARCHITECTURE_AUDIT.md",
+      "size_bytes": 4505,
+      "sha256": "98a37cb3cf3a335694e3f93ebc1118a367b882f1f9f2495ee9d03f9546f3b04b"
+    },
+    {
+      "path": "reports/independent-remediation/CORE_AND_PRODUCT_AUDIT.md",
+      "size_bytes": 3443,
+      "sha256": "c9f64f9532eed9b306556cdb09f9309058db5b8eed94356a681613789c9717ef"
+    },
+    {
+      "path": "reports/independent-remediation/CORE_CHANGE_PROPOSALS.md",
+      "size_bytes": 7823,
+      "sha256": "aba6eef06922b6ca0677a11562577e1dccff0da32c8cebefefc9834cdf148ad8"
+    },
+    {
+      "path": "reports/independent-remediation/PHASE_1_COMPLETION_REPORT.md",
+      "size_bytes": 3861,
+      "sha256": "2aaba5e296318882d3709624bcdb87bff39f54ea7349c6e94e5a9dbab0343e16"
+    },
+    {
+      "path": "reports/independent-remediation/REA_DEPENDENCY_REGISTER.json",
+      "size_bytes": 2516,
+      "sha256": "641721d88349f7079404aeb0ecfd024a5cf1bf78804313faebe468b512ee3efe"
+    },
+    {
+      "path": "reports/independent-remediation/REPRODUCIBILITY_REPORT.md",
+      "size_bytes": 2452,
+      "sha256": "266e535ebc8d15f631ebbe4b32b087e165d608ba37b3d3fea0d70a93c900a0fc"
+    },
+    {
+      "path": "reports/independent-remediation/TEST_EXECUTION_REPORT.md",
+      "size_bytes": 1873,
+      "sha256": "c6206b4950fad3c8d94d694df5e4fe8879fc70002b4213be4704a6fa21ff7d3b"
+    },
+    {
+      "path": "reports/independent-remediation/TOOL_DEFECT_MATRIX.json",
+      "size_bytes": 11538,
+      "sha256": "0d56b7f93e43ef86e3a6d18254dd77fbfda009fb7836a3485fc71e74df023ed6"
+    },
+    {
+      "path": "reports/independent-remediation/execution_ledger.jsonl",
+      "size_bytes": 8994,
+      "sha256": "ad03e7479ceab582524f05190df6fef8e21f39e18f2c2b76916866793f503b9b"
+    },
+    {
+      "path": "reports/independent-remediation/mission_checkpoint.json",
+      "size_bytes": 2526,
+      "sha256": "19e733c8f321f23d21441553a6c5fbf666bcf51f910a164a62301386af8bddbb"
+    },
+    {
+      "path": "reports/mission_checkpoint.json",
+      "size_bytes": 1424,
+      "sha256": "e4fa9ea35d72c17880437736f6a11daa378d8defecc2d8f3b7c9be07bb737a29"
+    },
+    {
+      "path": "reports/rea_targeted_analysis.json",
+      "size_bytes": 1540,
+      "sha256": "48e9e7b394bfc561b27436ed2995782a16010fff30700efee17ddc5860614f3b"
+    },
+    {
+      "path": "requirements.lock",
+      "size_bytes": 785,
+      "sha256": "3b3896dd6ad03625a5b4d7eb393fee86ce54a897df3ceb5ab7166626ca6e39fa"
+    },
+    {
+      "path": "scripts/build_wheel.ps1",
+      "size_bytes": 585,
+      "sha256": "d26b6f75e87b1f4a1220dc327f02a0ad902100e0731444d3a544f60e901d9361"
+    },
+    {
+      "path": "scripts/build_wheel.sh",
+      "size_bytes": 385,
+      "sha256": "74cd2028744af2aaa5cd285c1419b92f023f48791865958deb40e24f4f75aa4e"
+    },
+    {
+      "path": "scripts/create_manifest.py",
+      "size_bytes": 1025,
+      "sha256": "b23d2fe5f8e240fe3b6073d973dc6cc1d9677d58c5c3ae3a34ee0d57719b1748"
+    },
+    {
+      "path": "scripts/setup.ps1",
+      "size_bytes": 628,
+      "sha256": "f2f2d5ad546bdca3569ca4cf690eb866634e41d2bdec7d5656c069ef2bfb64e4"
+    },
+    {
+      "path": "scripts/setup.sh",
+      "size_bytes": 585,
+      "sha256": "122e180b2fdc246541072d4c806fa8eaab05547e036ae8f0235a171166c3aab5"
+    },
+    {
+      "path": "src/bank_project/__init__.py",
+      "size_bytes": 4,
+      "sha256": "dba5166ad9db9ba648c1032ebbd34dcd0d085b50023b839ef5c68ca1db93a563"
+    },
+    {
+      "path": "src/bank_project/__main__.py",
+      "size_bytes": 1183,
+      "sha256": "d16c0dc1f1d00bb8a9efe2a81585228bd31b5cff2d2d494d88ab283ef1471daa"
+    },
+    {
+      "path": "src/bank_project/adapter.py",
+      "size_bytes": 201,
+      "sha256": "10876a8de769c1e966e7ac914c7c1abd01f6b9cafe123154b992a269838e9797"
+    },
+    {
+      "path": "tests/live_all_tools.py",
+      "size_bytes": 7232,
+      "sha256": "a3bf725dc7db1529971e72520bd0fbe3daedeeb51396939fb5cd384d022f567d"
+    },
+    {
+      "path": "tests/live_stdio_smoke.py",
+      "size_bytes": 1344,
+      "sha256": "09114dad960cf18d81148f6830858d99d480fb8e608e25a7bb70c9f683fe7dbc"
+    },
+    {
+      "path": "tests/test_acceptance_plan_draft.py",
+      "size_bytes": 1710,
+      "sha256": "71e4850bb82cba78f2eb6f184c9269df20f99f548d63ea8cca5f1a9c3be36733"
+    },
+    {
+      "path": "tests/test_live_runner_safety.py",
+      "size_bytes": 2041,
+      "sha256": "ca5acb7985e023e78c19e360cf9635fdd351df385f67b88cd97a93595227bba8"
+    },
+    {
+      "path": "tests/test_stdio_offline.py",
+      "size_bytes": 2610,
+      "sha256": "6809d7c0f8c177fbced2d0f7a94de434eb3f055260923809cc01bda461b37bd4"
+    },
+    {
+      "path": "reports/c05-closure/C05_ROOT_CAUSE_REPORT.md",
+      "size_bytes": 10224,
+      "sha256": "a8e84f412e7893a8e26eaa35530462809716c9482246c6a17de86d8c5b0460ed"
+    },
+    {
+      "path": "reports/c05-closure/C05_TEST_MATRIX.json",
+      "size_bytes": 2978,
+      "sha256": "b0a60ed7709dfdf1890ead0263ec11c2a35ff5f924a876b9adb6ba51417bce88"
+    },
+    {
+      "path": "reports/c05-closure/C05_OFFLINE_REGRESSION.md",
+      "size_bytes": 1178,
+      "sha256": "ed81868c4be187789641e025dfaf5e16a82bfaa59da8defbc266397f03a4211a"
+    },
+    {
+      "path": "reports/c05-closure/C05_LOCAL_RETEST.md",
+      "size_bytes": 2738,
+      "sha256": "a323d9b677fb12e2beeb6fb2b5dc383a2b8c9a560e74f89b3564dee35a1d0cf1"
+    },
+    {
+      "path": "reports/c05-closure/DELIVERY_MANIFEST.json",
+      "size_bytes": 1653,
+      "sha256": "cc4cb7bfed7cb929a483711ea9f6db1b54600f94863be3dfa2467ad6050b9bc9"
+    },
+    {
+      "path": "reports/c05-closure/execution_ledger.jsonl",
+      "size_bytes": 633,
+      "sha256": "8a921e13ba6934685dbe975e9f26736b0365569a71d8d8f496296d567fbe93b7"
+    }
+  ]
+}
