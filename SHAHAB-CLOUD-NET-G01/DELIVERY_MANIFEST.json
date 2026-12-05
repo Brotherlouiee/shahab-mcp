@@ -1,0 +1,68 @@
+{
+  "mission": "SHAHAB-CLOUD-NET-G01",
+  "created_at_utc": "2026-12-05T06:30:00Z",
+  "file_count": 12,
+  "total_bytes": 89123,
+  "files": [
+    {
+      "path": "NETWORK_GATE_REPORT.md",
+      "size_bytes": 8177,
+      "sha256": "cbde2c8c770689e4d36330337273487a885097472facacaa0234386f08592def"
+    },
+    {
+      "path": "README_REPRODUCE.md",
+      "size_bytes": 1764,
+      "sha256": "c08d7cbb84d48ffbcddfb2035a5de4ec91cd3eebf3f2538a7760da896bf91dd0"
+    },
+    {
+      "path": "environment_summary.json",
+      "size_bytes": 2197,
+      "sha256": "946bdea732a83d786b84f149e2396f34c74d86ae9300ce80dccd241ee8f89c5b"
+    },
+    {
+      "path": "execution_ledger.jsonl",
+      "size_bytes": 2245,
+      "sha256": "74704f04f8832e84122ebd6bed26285a01b0209db03cb1b756f98f86fbe6ed4e"
+    },
+    {
+      "path": "fresh_process_results.json",
+      "size_bytes": 4411,
+      "sha256": "02176ce85d8a70e622f00d62ff023289482be7fc75c5b948d6496c939791ff7e"
+    },
+    {
+      "path": "http_evidence.jsonl",
+      "size_bytes": 17136,
+      "sha256": "a9206194ee2e996ec167d1e8666f9c4340591efa4d4865b032979ca83d2393db"
+    },
+    {
+      "path": "knowledge_retrieval.jsonl",
+      "size_bytes": 6807,
+      "sha256": "6e8ab9a913d1e416f42e4a746e748b611765055d58f86e4cb46d2d30f4e8a218"
+    },
+    {
+      "path": "live_results.json",
+      "size_bytes": 13562,
+      "sha256": "1a3bb09867a27b90347b34215c98b35ad12694c557931bf53efc0910865620a0"
+    },
+    {
+      "path": "negative_controls.json",
+      "size_bytes": 1722,
+      "sha256": "636609c8e96957c3d6473754d2a947c6b050e1be6800a82fd38a8589150171bc"
+    },
+    {
+      "path": "network_probe.py",
+      "size_bytes": 23313,
+      "sha256": "d47de1a8a9c09ac9866c1cceb055c8c01f9f42243e0763b862f6ca499ae1230a"
+    },
+    {
+      "path": "network_test_matrix.json",
+      "size_bytes": 5837,
+      "sha256": "6c605d0a56e71beef3f960638c286eae1d54d614857b02ed6c84a8b1fa717a4f"
+    },
+    {
+      "path": "retry_p01_results.json",
+      "size_bytes": 1952,
+      "sha256": "ad6435d07aca978026bc51695dc97522144b468ff4868f7a397f849103d89c00"
+    }
+  ]
+}

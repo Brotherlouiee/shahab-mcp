@@ -1,0 +1,143 @@
+{
+  "mission": "SHAHAB-CLOUD-NET-G01",
+  "generated_at_utc": "2026-12-05T06:30:00Z",
+  "tests": [
+    {
+      "id": "G01",
+      "criterion": "ثبت محیط و سیاست قابل مشاهده؛ تفکیک GitHub connector از shell",
+      "type": "required",
+      "status": "PASS",
+      "evidence_ids": [],
+      "observed_at_utc": "2026-12-05T06:30:00Z",
+      "detail": "Linux cloud shell مشخص شد؛ allowlist اعلام‌شده محدود است و tourismbank.ir/example.com خارج از فهرست است؛ تنظیم UI نامشخص؛ GitHub connector فقط برای GitHub بوده و shell با cURL آزموده شد."
+    },
+    {
+      "id": "G02",
+      "criterion": "GET واقعی کنترلی با نتیجه قابل تفسیر",
+      "type": "diagnostic",
+      "status": "PASS",
+      "evidence_ids": [
+        "G02-control-R01"
+      ],
+      "observed_at_utc": "2026-12-05T06:30:00Z",
+      "detail": "example.com از cURL با proxy env پاسخ 200 و HTML مرتبط داد؛ Python direct DNS شکست خورد ولی مسیر cURL موفق بود؛ HTTPX پیش از ارسال به علت socksio نصب‌نشده شکست خورد."
+    },
+    {
+      "id": "G03",
+      "criterion": "دریافت home رسمی با TLS معتبر و محتوای مرتبط",
+      "type": "required",
+      "status": "FAIL",
+      "evidence_ids": [
+        "P01-R02",
+        "P01-A2-R01"
+      ],
+      "observed_at_utc": "2026-12-05T06:30:00Z",
+      "detail": "هر دو GET پاسخ 503 text/plain با body hash یکسان دادند؛ retry هم همان پاسخ بود؛ TLS معتبر. منبع پاسخ 503 نامعلوم است."
+    },
+    {
+      "id": "G04",
+      "criterion": "دریافت کاتالوگ رسمی با TLS معتبر و محتوای مرتبط",
+      "type": "required",
+      "status": "FAIL",
+      "evidence_ids": [
+        "P02-R03",
+        "G10-P02-A1-R01"
+      ],
+      "observed_at_utc": "2026-12-05T06:30:00Z",
+      "detail": "هر دو اجرا 503 text/plain، 91 bytes و hash یکسان؛ هیچ محتوای کاتالوگ دریافت نشد."
+    },
+    {
+      "id": "G05",
+      "criterion": "دریافت جزئیات محصول با TLS معتبر و محتوای مرتبط",
+      "type": "required",
+      "status": "FAIL",
+      "evidence_ids": [
+        "P03-R04",
+        "G10-P03-A1-R02"
+      ],
+      "observed_at_utc": "2026-12-05T06:30:00Z",
+      "detail": "هر دو اجرا 503 text/plain، 91 bytes و hash یکسان؛ محتوای محصول دریافت نشد."
+    },
+    {
+      "id": "G06",
+      "criterion": "دریافت صفحه اسناد با TLS معتبر و محتوای مرتبط",
+      "type": "required",
+      "status": "FAIL",
+      "evidence_ids": [
+        "P04-R05"
+      ],
+      "observed_at_utc": "2026-12-05T06:30:00Z",
+      "detail": "503 text/plain؛ نه HTML مرتبط و نه سند قابل استخراج."
+    },
+    {
+      "id": "G07",
+      "criterion": "دریافت FAQ/خبر مرتبط",
+      "type": "required",
+      "status": "FAIL",
+      "evidence_ids": [
+        "P05-R06"
+      ],
+      "observed_at_utc": "2026-12-05T06:30:00Z",
+      "detail": "503 text/plain؛ محتوای FAQ دریافت نشد."
+    },
+    {
+      "id": "G08",
+      "criterion": "دریافت PDF عمومی و احراز MIME/magic",
+      "type": "required",
+      "status": "FAIL",
+      "evidence_ids": [
+        "P06-R07"
+      ],
+      "observed_at_utc": "2026-12-05T06:30:00Z",
+      "detail": "URL ثبت‌شده درخواست شد اما پاسخ 503 text/plain بود؛ MIME و %PDF- احراز نشد."
+    },
+    {
+      "id": "G09",
+      "criterion": "بررسی مسیر کوتاه و کنترل redirect",
+      "type": "required",
+      "status": "PARTIAL",
+      "evidence_ids": [
+        "P07"
+      ],
+      "observed_at_utc": "2026-12-05T06:30:00Z",
+      "detail": "پاسخ P02 خطای text/plain داشت و هیچ /s/ مشاهده نشد؛ URL حدسی ساخته نشد و هیچ redirectی دنبال نشد؛ ایمنی حفظ شد، اما رفتار زنده redirect قابل سنجش نبود."
+    },
+    {
+      "id": "G10",
+      "criterion": "بازآزمایی کاتالوگ و محصول در فرایند تازه و بدون cache",
+      "type": "required",
+      "status": "FAIL",
+      "evidence_ids": [
+        "G10-P02-A1-R01",
+        "G10-P03-A1-R02"
+      ],
+      "observed_at_utc": "2026-12-05T06:30:00Z",
+      "detail": "فرایند تازه دو درخواست واقعی فرستاد؛ هر دو 503 همان hash و زمان متفاوت داشتند."
+    },
+    {
+      "id": "G11",
+      "criterion": "کنترل منفی، بودجه و دامنه درخواست",
+      "type": "required",
+      "status": "PASS",
+      "evidence_ids": [
+        "negative_controls.json"
+      ],
+      "observed_at_utc": "2026-12-05T06:30:00Z",
+      "detail": "13/13 ورودی مصنوعی بدون تماس خارجی رد/قبول مورد انتظار؛ 10 درخواست واقعی از سقف 24؛ فقط GET، تنها دو host مجاز، بدون follow یا hop؛ egress سیستم‌عامل پایش نشد."
+    },
+    {
+      "id": "G12",
+      "criterion": "شواهد، دانش، runner و بازتولیدپذیری",
+      "type": "required",
+      "status": "PASS",
+      "evidence_ids": [
+        "knowledge_retrieval.jsonl",
+        "execution_ledger.jsonl",
+        "network_probe.py",
+        "http_evidence.jsonl"
+      ],
+      "observed_at_utc": "2026-12-05T06:30:00Z",
+      "detail": "مرجع و blob SHA ثبت؛ runner دارای حالت پیش‌فرض بی‌ترافیک و حالت صریح؛ فایل‌ها از GitHub در شاخه مستقل با PR پیش‌نویس بازبینی می‌شوند."
+    }
+  ]
+}

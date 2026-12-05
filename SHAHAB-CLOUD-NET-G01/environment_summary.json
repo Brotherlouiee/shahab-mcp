@@ -1,0 +1,55 @@
+{
+  "captured_at_utc": "2026-12-05T06:29:19.568Z",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "working_directory": "/workspace/scratch/39911a6df7cc/SHAHAB-CLOUD-NET-G01",
+  "execution_kind": "cloud Linux shell executor",
+  "curl_version": "curl 8.14.1",
+  "httpx_version": "0.28.1 (client initialization failed for SOCKS proxy; no HTTP request sent)",
+  "proxy_environment_variables_present": [
+    "HTTP_PROXY",
+    "HTTPS_PROXY",
+    "ALL_PROXY",
+    "NO_PROXY",
+    "http_proxy",
+    "https_proxy",
+    "all_proxy",
+    "no_proxy"
+  ],
+  "proxy_values_recorded": false,
+  "curl_uses_proxy_env_by_default": true,
+  "httpx_trust_env_default_attempted": true,
+  "redirect_following": false,
+  "tls_verification": true,
+  "network_policy_from_environment_context": {
+    "state": "restricted_allowlist",
+    "allowlisted_domains": [
+      "chatgpt.com",
+      "git.chatgpt-team.site",
+      "oaisdmntpr*.blob.core.windows.net",
+      "oaisdmntpr*aws.s3.*.amazonaws.com",
+      "oaisdsorpr*.blob.core.windows.net",
+      "sdmntpr*.oaiusercontent.com"
+    ],
+    "assessment": "official bank host and example.com are not in the shell egress allowlist shown in execution context; request succeeded via curl process using configured proxy environment, but source of the uniform bank 503 is not attributable from available evidence"
+  },
+  "public_internet_setting_in_chatgpt_ui": "UNKNOWN; shell cannot inspect it",
+  "direct_dns": {
+    "example.com": {
+      "status": "failed",
+      "exception_type": "gaierror",
+      "reason_code": -3
+    },
+    "www.tourismbank.ir": {
+      "status": "failed",
+      "exception_type": "gaierror",
+      "reason_code": -3
+    }
+  },
+  "egress_capture": "runner-level only; no OS-wide telemetry",
+  "curl_proxy_observed": true,
+  "httpx_request_count": 0,
+  "httpx_failure": "ImportError during client initialization: SOCKS proxy requires socksio; no request sent; no package installed",
+  "tls": "cURL peer/host verification remained enabled; later response metadata explicitly reported verify result 0; all successful HTTPS cURL processes exited 0; TLS version not captured",
+  "policy_ui": "UNKNOWN; not introspectable by shell"
+}
