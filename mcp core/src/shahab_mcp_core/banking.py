@@ -17,6 +17,75 @@ SERVICE_TYPES = frozenset({
 })
 DOCUMENT_TYPES = frozenset({"pdf", "xlsx", "csv", "txt"})
 
+# Generic evidence vocabulary. These rules create only an unverified candidate
+# annotation; they must never create a system entity or relation.
+_DIGITAL_SYSTEM_CANDIDATE_ALIASES = {
+    "mobile_banking": ("همراه بانک", "موبایل بانک", "mobile banking", "mobile bank"),
+    "internet_banking": ("اینترنت بانک", "بانکداری اینترنتی", "internet banking", "online banking"),
+}
+_DIGITAL_SYSTEM_NONCHANNEL_LABELS = (
+    "سوالات متداول", "پرسش و پاسخ", "راهنمای", "راهنما", "خبر", "اخبار",
+    "اطلاعیه", "مقاله", "تبلیغ", "دانلود", "faq", "question and answer",
+    "guide", "news", "article", "advertisement", "download",
+)
+_DIGITAL_SYSTEM_CONTEXT_TERMS = (
+    "خدمات بانکی", "خدمات بانکداری", "خدمات غیرحضوری", "بانکداری الکترونیک",
+    "bank services", "banking services", "electronic banking",
+)
+_DIGITAL_SYSTEM_CANDIDATE_RULE_VERSION = "banking-digital-candidate-v1"
+
+
+def classify_digital_system_candidate(
+    anchor_text: str,
+    source_context: str,
+    *,
+    target_host_is_official: bool,
+) -> dict | None:
+    """Return a conservative, unverified candidate annotation from public evidence.
+
+    The anchor must name a known generic channel, the configured bank page must
+    link to an exact allowlisted host, the source context must independently
+    support a banking-service reading, and the anchor must not be an editorial
+    or help/document link. This function does not establish identity, ownership,
+    destination availability, capability, or a service relationship.
+    """
+    if not target_host_is_official or not isinstance(anchor_text, str) or not isinstance(source_context, str):
+        return None
+    from .parsers import normalize_search
+
+    label = normalize_search(anchor_text).casefold()
+    context = normalize_search(source_context).casefold()
+    if not label or any(normalize_search(term).casefold() in label for term in _DIGITAL_SYSTEM_NONCHANNEL_LABELS):
+        return None
+
+    matches = []
+    for system_type, aliases in _DIGITAL_SYSTEM_CANDIDATE_ALIASES.items():
+        for alias in aliases:
+            normalized_alias = normalize_search(alias).casefold()
+            if normalized_alias in label:
+                matches.append((system_type, normalized_alias))
+    system_types = {system_type for system_type, _ in matches}
+    if len(system_types) != 1:
+        return None
+
+    system_type = next(iter(system_types))
+    alias = next(alias for candidate_type, alias in matches if candidate_type == system_type)
+    remaining_context = context.replace(label, " ").replace(alias, " ")
+    context_term = next((normalize_search(term).casefold() for term in _DIGITAL_SYSTEM_CONTEXT_TERMS
+                         if normalize_search(term).casefold() in remaining_context), None)
+    if not context_term:
+        return None
+    return {
+        "candidate_status": "unverified_candidate",
+        "system_type": system_type,
+        "rule_version": _DIGITAL_SYSTEM_CANDIDATE_RULE_VERSION,
+        "matched_anchor": alias,
+        "matched_context_term": context_term,
+        "identity_verified": False,
+        "destination_verified": False,
+        "capability_verified": False,
+    }
+
 
 class ServiceClassificationRule(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)

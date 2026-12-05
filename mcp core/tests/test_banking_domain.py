@@ -13,7 +13,7 @@ from mcp import Client
 from mcp.client.stdio import StdioServerParameters
 
 from shahab_mcp_core.adapter import GenericBankAdapter
-from shahab_mcp_core.banking import BankingConfig, classify_service, category_identifier
+from shahab_mcp_core.banking import BankingConfig, classify_service, classify_digital_system_candidate, category_identifier
 from shahab_mcp_core.parsers import entity_id
 from shahab_mcp_core.profile import BankProfile, load_profile
 from shahab_mcp_core.registry import PublicRegistry, StateError
@@ -46,6 +46,60 @@ def witness(url="https://bank.example.test/source", digest="a" * 64, at="2026-12
 
 
 class BankingDomainTests(unittest.TestCase):
+    def test_generic_digital_system_candidate_is_conservative_and_unicode_safe(self):
+        positives = [
+            ("همراه\u200cبانک", "ارائه خدمات بانکی برای مشتریان"),
+            ("اينترنت بانك", "خدمات بانکداری الکترونیک برای مشتریان"),
+            ("Mobile banking", "Bank services available online"),
+            ("Online banking", "Banking services for account holders"),
+        ]
+        for label, context in positives:
+            with self.subTest(label=label):
+                result = classify_digital_system_candidate(label, context, target_host_is_official=True)
+                self.assertIsNotNone(result)
+                self.assertEqual(result["candidate_status"], "unverified_candidate")
+                self.assertFalse(result["identity_verified"])
+                self.assertFalse(result["destination_verified"])
+                self.assertFalse(result["capability_verified"])
+        negatives = [
+            ("سامانه", "خدمات بانکی برای مشتریان", True),
+            ("سوالات متداول همراه بانک", "ارائه خدمات بانکی", True),
+            ("خبر اینترنت بانک", "بانکداری الکترونیک", True),
+            ("راهنمای استفاده از همراه بانک", "خدمات بانکی", True),
+            ("همراه بانک", "متن عمومی بدون زمینه مرتبط", True),
+            ("همراه بانک", "ارائه خدمات بانکی", False),
+            ("Mobile banking FAQ", "Banking services", True),
+        ]
+        for label, context, official in negatives:
+            with self.subTest(label=label, official=official):
+                self.assertIsNone(classify_digital_system_candidate(label, context,
+                                                                   target_host_is_official=official))
+
+    def test_mcp_sdk_python_fields_and_unicode_payload_roundtrip(self):
+        from mcp.types import CallToolResult, Tool
+        from scripts.c05_sdk_collector import serialize_call_result
+        tool = Tool.model_validate({"name": "sample_digital_systems", "inputSchema": {"type": "object"}})
+        self.assertEqual(tool.input_schema, {"type": "object"})
+        payload = {"status": "partial", "message": "سامانهٔ همراه بانک تأییدنشده است"}
+        result = CallToolResult.model_validate({"content": [{"type": "text", "text": "پاسخ فارسی"}],
+            "isError": False, "structuredContent": payload})
+        self.assertFalse(result.is_error)
+        self.assertEqual(result.structured_content, payload)
+        encoded = result.model_dump(mode="json", by_alias=True)
+        self.assertEqual(encoded["structuredContent"], payload)
+        self.assertEqual(encoded["content"][0]["text"], "پاسخ فارسی")
+        collected = serialize_call_result(result, provenance="offline_mocktransport")
+        self.assertEqual(collected["provenance"], "offline_mocktransport")
+        self.assertEqual(collected["is_error"], False)
+        self.assertEqual(collected["structured_content"], payload)
+        self.assertEqual(collected["content"][0]["text"], "پاسخ فارسی")
+        error = CallToolResult.model_validate({"content": [{"type": "text", "text": "خطا"}], "isError": True})
+        self.assertTrue(error.is_error)
+        collected_error = serialize_call_result(error, provenance="unknown")
+        self.assertEqual(collected_error["provenance"], "unknown")
+        self.assertTrue(collected_error["is_error"])
+        self.assertEqual(collected_error["content"][0]["text"], "خطا")
+
     def test_category_identity_is_semantic_stable_and_keeps_multiple_sources(self):
         with tempfile.TemporaryDirectory() as td:
             profile = make_profile(Path(td))

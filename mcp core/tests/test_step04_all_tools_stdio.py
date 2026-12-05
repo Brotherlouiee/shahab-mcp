@@ -34,7 +34,8 @@ class AllToolsStdioTests(unittest.IsolatedAsyncioTestCase):
                 "terms": ("https://bank.example.test/terms.csv", "text/csv",
                     'عنوان,وضعیت\nمدرک هویتی,الزامی\n'.encode()),
                 "digital": ("https://bank.example.test/digital", "text/html",
-                    '<main><a href="https://bank.example.test/mobile">همراه‌بانک</a></main>'.encode()),
+                    '<main><p>خدمات بانکی و بانکداری الکترونیک</p>'
+                    '<a href="https://bank.example.test/mobile">همراه‌بانک</a></main>'.encode()),
                 "contact": ("https://bank.example.test/contact", "text/html",
                     '<main><p>تماس: 021-12345678</p><a href="tel:+98-21-12345678">تماس</a></main>'.encode()),
                 "branches": ("https://bank.example.test/branches", "text/html",
@@ -138,6 +139,13 @@ class AllToolsStdioTests(unittest.IsolatedAsyncioTestCase):
                     self.assertTrue(read_document["sources"][0]["sha256"])
                     self.assertEqual(systems["status"], "partial")
                     self.assertFalse(systems["data"]["external_references"][0]["destination_fetched"])
+                    candidate_refs = [x for x in systems["data"]["external_references"]
+                                      if x.get("candidate_classification")]
+                    self.assertEqual(len(candidate_refs), 1)
+                    self.assertEqual(candidate_refs[0]["candidate_classification"]["candidate_status"],
+                                     "unverified_candidate")
+                    self.assertFalse(candidate_refs[0]["candidate_classification"]["identity_verified"])
+                    self.assertEqual(systems["data"]["systems"], [])
                     self.assertTrue(contact["data"]["items"])
                     self.assertIn("تهران", str(branches["data"]["items"]))
                     self.assertTrue(news["data"]["items"])
