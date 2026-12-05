@@ -47,9 +47,9 @@
     },
     {
       "id": "G03-08",
-      "status": "PENDING_FINAL_CI",
-      "impact": "25 local tests passed under MCP SDK 1.29.0, not the pinned 2.3.0. Local PowerShell is unavailable; final Windows PowerShell 5.1 and PowerShell 7 validation has not run on the final commit.",
-      "next_action": "Publish final commit to PR8 and require new Linux/Windows Actions on that exact head; capture SDK/PowerShell versions, test counts and all jobs."
+      "status": "RESOLVED_FINAL_CROSS_PLATFORM_CI_PASS",
+      "impact": "Resolved on implementation commit 0353d0e9d54a3bc9198fa1ef7f31d79351031c5f by GitHub Actions run 47534719759 (run 20): Linux and Windows passed with MCP SDK 2.3.0; 26/26 tests per OS; Windows PowerShell 5.1 and PowerShell 7.6.10 passed.",
+      "next_action": "No further CI action is needed for the implementation. The report/package metadata update receives its own CI run; semantic acceptance still depends on approved Gold and owner-local evidence."
     },
     {
       "id": "G03-09",

@@ -12,7 +12,7 @@
     {
       "id": "H2",
       "status": "PASS",
-      "evidence": "13/13 tests pass on Linux and Windows with locked MCP SDK 2.3.0. Windows PowerShell launcher completed all 15 synthetic STDIO tool calls. Gold datasets remain empty; no bank acceptance is claimed."
+      "evidence": "26/26 offline tests passed on Linux and Windows with locked Python 3.12.10/MCP SDK 2.3.0. Windows PowerShell 5.1 and PowerShell 7.6.10 identity and Unicode-path fixture cases passed; each completed 15/15 synthetic STDIO calls. No live bank or Reference request was sent."
     },
     {
       "id": "H3",
@@ -22,7 +22,7 @@
     {
       "id": "H4",
       "status": "PASS",
-      "evidence": "Pinned lock, pip check, test suite and Windows PowerShell launcher pass in GitHub Actions. Process-wide egress enforcement is explicitly outside the runner and remains a documented limitation; no live bank request was sent."
+      "evidence": "GitHub Actions run 47534719759 (run 20) passed on Ubuntu and Windows with pinned MCP SDK 2.3.0; 26/26 tests passed on each platform; Windows PowerShell 5.1 and PowerShell 7.6.10 cases passed. Process-wide egress enforcement remains outside the runner; no live bank request was sent."
     },
     {
       "id": "H5",
@@ -173,14 +173,14 @@
     }
   ],
   "live_bank_requests_in_cloud": 0,
-  "final_acceptance": "CONDITIONAL_READY_GOLD_PENDING; owner Gold approval, final-head cross-platform CI, and local bank/reference work remain gating.",
+  "final_acceptance": "CONDITIONAL_READY_GOLD_PENDING; owner Gold approval and owner-local bank/reference evidence remain gating. Cross-platform CI passed on implementation commit 0353d0e9d54a3bc9198fa1ef7f31d79351031c5f (run 47534719759); the latest revision status is tracked by the PR checks.",
   "criteria_version": "G03-1.0.0",
   "criterion_contract": "TOOL_ACCEPTANCE_PLAN.json; 45 baseline/tool rows, 633 executable criteria (211 per baseline), frozen before replay; no score weights applied.",
   "g03_gates": [
     {
       "id": "G03-A",
-      "status": "IMPLEMENTED_CI_PENDING_FINAL_HEAD",
-      "evidence": "Explicit JSON parse, name-keyed identity mapping, positive/reversed-order and negative cases are in Test-InstalledIdentity.ps1; Windows CI must run final commit on Windows PowerShell 5.1 and PowerShell 7."
+      "status": "PASS_CI_POWERSHELL",
+      "evidence": "Windows PowerShell 5.1 and PowerShell 7.6.10 both passed identity positive/reversed-order and negative cases; both passed the Unicode-path offline fixture. The 15-tool fixture preflight observed 15 tools and 0 network requests."
     },
     {
       "id": "G03-B",
@@ -204,8 +204,8 @@
     },
     {
       "id": "G03-F",
-      "status": "PENDING_FINAL_CI",
-      "evidence": "25 local regression tests pass on Python 3.12.16 with locally installed MCP SDK 1.29.0; locked MCP 2.3.0 and both Windows shells require new final-head Actions run."
+      "status": "PASS_CROSS_PLATFORM_CI",
+      "evidence": "GitHub Actions run 47534719759 (run 20), implementation commit 0353d0e9d54a3bc9198fa1ef7f31d79351031c5f: Ubuntu and Windows jobs succeeded; pinned Python 3.12.10/MCP SDK 2.3.0; 26/26 tests per OS; Windows PowerShell 5.1 and PowerShell 7.6.10 checks passed. Report/package update receives a final CI rerun."
     },
     {
       "id": "G03-G",
@@ -214,8 +214,8 @@
     },
     {
       "id": "G03-H",
-      "status": "PASS_PENDING_FINAL_GITHUB_CHECK",
-      "evidence": "Only acceptance harness paths and its package/report are in scope; PR #8 remains open and unmerged. Verify final changed paths and PR state after publishing."
+      "status": "PASS_PR_OPEN_UNMERGED",
+      "evidence": "PR #8 targets main and remains open/unmerged. The mission changes are limited to acceptance harness paths, workflow, profile fixture, reports and package; final PR state and changed paths are checked after report update."
     }
   ]
 }
