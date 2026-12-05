@@ -117,5 +117,87 @@
       "not_supported_unverified": 1,
       "reconciled": true
     }
+  },
+  "remediation_r4": {
+    "updated_at_utc": "2026-12-05T17:39:05Z",
+    "pr": 8,
+    "branch": "mission/acceptance-harness-g01",
+    "start_head": "7fbec4afc0e0ab90b095ff2db8aec9be58e5b95e",
+    "state": "PARTIAL_FRAMEWORK",
+    "scenario_matrix": {
+      "contracts": 45,
+      "scenarios": 225,
+      "ready": 108,
+      "not_applicable": 42,
+      "blocked_contract": 75,
+      "blocked_input": 0,
+      "blocked_dependency": 0,
+      "by_baseline": {
+        "saman_0_1_0": {
+          "ready": 54,
+          "not_applicable": 21,
+          "blocked_contract": 0
+        },
+        "tourism_pr3_0_1_0_core_0_2_4": {
+          "ready": 54,
+          "not_applicable": 21,
+          "blocked_contract": 0
+        },
+        "tourism_0_2_8_core_0_2_3": {
+          "ready": 0,
+          "not_applicable": 0,
+          "blocked_contract": 75
+        }
+      }
+    },
+    "offline_full": {
+      "planned": 225,
+      "applicable": 108,
+      "scenarios_attempted": 108,
+      "mcp_calls": 128,
+      "succeeded": 108,
+      "failed": 0,
+      "blocked": 75,
+      "not_applicable": 42,
+      "not_run": 0,
+      "max_calls_per_batch": 15,
+      "retry_count": 0,
+      "live_requests": 0,
+      "reference_requests": 0,
+      "gold_real_created": 0
+    },
+    "gates": {
+      "R4-A": "PASS_WITH_028_BLOCKED_CONTRACT",
+      "R4-B": "PASS_FIXTURE_E2E",
+      "R4-C": "OPEN_FULL_LIVE_OWNER_APPROVAL_RUNNER_NOT_IMPLEMENTED",
+      "R4-D": "PASS_SYNTHETIC_GOLD_ONLY",
+      "R4-E": "PENDING_CI",
+      "R4-F": "PARTIAL_OWNER_RUNBOOK_READY"
+    },
+    "open_items": [
+      {
+        "id": "R4-028-CONTRACT",
+        "status": "BLOCKED_CONTRACT",
+        "required": "Exact Tourism 0.2.8/Core 0.2.3 installed tools/list schemas or source/Wheel plus hashes from owner environment."
+      },
+      {
+        "id": "R4-LIVE-FULL",
+        "status": "OPEN",
+        "required": "Plan-driven real-bank executor with explicit owner approval, identity, network domain, budget and batch enforcement in PowerShell; do not run in cloud."
+      },
+      {
+        "id": "R4-CI",
+        "status": "PENDING_CI",
+        "required": "Green Linux and Windows jobs, including Windows PowerShell 5.1 and PowerShell 7, on final R4 commit."
+      }
+    ],
+    "notes": "No live or reference requests were sent and no real Gold was created. Generic fixture success is not a bank acceptance.",
+    "local_tests": {
+      "passed": 53,
+      "failed": 0,
+      "python": "3.12.16",
+      "mcp_sdk_local": "1.29.0",
+      "mcp_sdk_locked_ci": "2.3.0"
+    }
   }
 }

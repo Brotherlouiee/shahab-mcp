@@ -18,33 +18,35 @@ class FullSuiteTests(unittest.TestCase):
         first, second = full_suite.build_plan(), full_suite.build_plan()
         self.assertEqual(first, second)
         self.assertEqual(first["planned"], 225)
-        self.assertEqual(first["counts"], {"applicable": 24, "not_applicable": 0, "blocked": 201})
+        self.assertEqual(first["counts"], {"applicable": 108, "not_applicable": 42, "blocked": 75})
+        self.assertEqual(first["classification_counts"], {"READY": 108, "NOT_APPLICABLE": 42,
+                         "BLOCKED_CONTRACT": 75, "BLOCKED_INPUT": 0, "BLOCKED_DEPENDENCY": 0})
         self.assertEqual(len(first["batches"]), 15)
         self.assertTrue(all(b["size"] <= 15 for b in first["batches"]))
+        self.assertTrue(all(b["call_budget"] <= 15 for b in first["batches"]))
         self.assertTrue(all(set(row["criteria_ids"]) <= set(first["criteria_catalog"])
                             for row in first["scenarios"]))
         self.assertEqual(len(first["criteria_catalog"]), 633)
         self.assertEqual(first["plan_sha256"], second["plan_sha256"])
         self.assertIn("tool_acceptance_plan", first["sources"])
 
-    def test_unknown_dependency_fails_closed(self):
+    def test_missing_028_contract_is_explicit_and_known_refs_are_ready(self):
         plan = full_suite.build_plan()
         blocked = [r for r in plan["scenarios"] if r["status"] == "blocked"]
-        self.assertTrue(blocked)
-        self.assertTrue(all(r["reason"] for r in blocked))
-        self.assertTrue(any("dependency_reference" in (r["reason"] or "") for r in blocked))
-        self.assertTrue(any("unknown_fixture_arguments" in (r["reason"] or "") for r in blocked))
+        self.assertEqual(len(blocked), 75)
+        self.assertTrue(all(r["classification"] == "BLOCKED_CONTRACT" and "0.2.3" in r["reason"] for r in blocked))
+        self.assertEqual(sum(r["status"] == "applicable" and r["scenario_class"] == "dependent_call" for r in plan["scenarios"]), 8)
         self.assertTrue(all(r["gold_status"] == "GOLD_PENDING" for r in plan["scenarios"]))
 
     def test_e2e_runs_only_offline_fixture_and_marks_semantics_pending(self):
         plan = full_suite.build_plan(); full_suite.validate_plan(plan)
         with tempfile.TemporaryDirectory() as temp:
             result = asyncio.run(full_suite._run_fixture(plan, Path(temp)))
-            self.assertEqual(result["fixture_calls"], 24)
-            self.assertEqual(len(result["results"]), 24)
-            self.assertEqual((result["planned"], result["applicable"], result["attempted"],
-                              result["succeeded"], result["failed"], result["blocked"], result["not_run"]),
-                             (225, 24, 24, 24, 0, 201, 0))
+            self.assertEqual(result["fixture_calls"], 128)
+            self.assertEqual(len(result["results"]), 108)
+            self.assertEqual((result["planned"], result["applicable"], result["scenarios_attempted"], result["attempted"],
+                              result["succeeded"], result["failed"], result["blocked"], result["not_applicable"], result["not_run"]),
+                             (225, 108, 108, 128, 108, 0, 75, 42, 0))
             self.assertTrue(all(r["fixture_only"] for r in result["results"]))
             self.assertTrue(all(r["criteria_status"] == "GOLD_PENDING" for r in result["results"]))
             self.assertEqual(result["live_requests"], 0)
@@ -77,34 +79,45 @@ class FullSuiteTests(unittest.TestCase):
         plan = full_suite.build_plan()
         with tempfile.TemporaryDirectory() as temp, patch.dict("os.environ", {"FIXTURE_FAIL_TOOL": "search"}):
             result = asyncio.run(full_suite._run_fixture(plan, Path(temp)))
-        self.assertEqual(result["attempted"], 24)
-        self.assertEqual(result["failed"], 3)
-        self.assertEqual(result["succeeded"], 21)
+        self.assertEqual(result["attempted"], 128)
+        self.assertEqual(result["failed"], 2)
+        self.assertEqual(result["succeeded"], 106)
         self.assertEqual(result["not_run"], 0)
-        errors = [row for row in result["results"] if row["tool"].endswith("_search")]
-        self.assertEqual(len(errors), 3)
-        self.assertTrue(all(row["status"] == "FIXTURE_TOOL_ERROR" for row in errors))
+        search_rows = [row for row in result["results"] if row["tool"].endswith("_search")]
+        errors = [row for row in search_rows if row["status"] == "FIXTURE_ERROR"]
+        self.assertEqual(len(errors), 2)
+        self.assertEqual(len(search_rows), 6)
+        self.assertEqual(sum(row["status"] == "FIXTURE_SCENARIO_PASS" for row in search_rows), 2)
+        self.assertEqual(sum(row["status"] == "EXPECTED_REJECTION_PASS" for row in search_rows), 2)
+        self.assertTrue(all(row["status"] == "FIXTURE_ERROR" for row in errors))
         self.assertTrue(all(row["transport_status"] == "PASS" for row in errors))
         self.assertTrue(all(row["business_status"] == "ERROR" for row in errors))
 
     def test_resume_skips_completed_and_marks_in_progress_as_uncertain_without_retry(self):
         plan = full_suite.build_plan()
         applicable = [r for r in plan["scenarios"] if r["status"] == "applicable"]
-        completed, interrupted = applicable[:2]
+        completed = applicable[0]
+        interrupted = next(r for r in applicable if r["scenario_id"] == "saman:valid_smoke:search")
+        prior_outputs = {"sitemap": {"status":"ok","data":{"nodes":[{"node_id":"fixture-node"}]}},
+                         "categories": {"status":"ok","data":{"categories":[{"category_id":"fixture-category"}]}},
+                         "pages": {"status":"ok","data":{"pages":[{"page_id":"fixture-page"}]}},
+                         "services": {"status":"ok","data":{"services":[{"service_id":"fixture-service"}]}},
+                         "documents": {"status":"ok","data":{"documents":[{"document_id":"fixture-document"}]}}}
         prior = {"scenario_id": completed["scenario_id"], "batch_id": "saman:valid_smoke",
                  "baseline": completed["baseline"], "tool": completed["tool"],
-                 "arguments": completed["arguments"], "status": "FIXTURE_CALLED", "fixture_only": True,
+                 "arguments": completed["arguments"], "status": "FIXTURE_SCENARIO_PASS", "fixture_only": True, "call_count": 1,
                  "transport_status": "PASS", "business_status": "FIXTURE_ONLY",
                  "evidence_status": "SYNTHETIC_NO_SOURCE", "semantic_status": "GOLD_PENDING",
-                 "criteria_status": "GOLD_PENDING", "response_sha256": "a" * 64}
+                 "criteria_status": "GOLD_PENDING", "response_sha256": "a" * 64,
+                 "dependency_outputs": prior_outputs}
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp)
             (output / "checkpoint.json").write_text(json.dumps({"schema_version": 1,
                 "plan_sha256": plan["plan_sha256"], "results": [prior],
                 "in_progress": [interrupted["scenario_id"]]}), encoding="utf-8")
             result = asyncio.run(full_suite._run_fixture(plan, output, resume=True))
-            self.assertEqual(result["attempted"], 24)
-            self.assertEqual(result["succeeded"], 23)
+            self.assertEqual(result["attempted"], 128)
+            self.assertEqual(result["succeeded"], 107)
             self.assertEqual(result["uncertain_not_retried"], 1)
             self.assertEqual(result["not_run"], 0)
             ids = [row["scenario_id"] for row in result["results"]]

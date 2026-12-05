@@ -10,7 +10,7 @@
 - `live`: اجرای smoke پروفایل بانک؛ فقط در رایانهٔ مالک، پس از کنترل هویت artifact و اعمال محدودیت egress بیرونی.
 - `replay`: بازتحلیل فایل‌های ذخیره‌شده با `reevaluate_capture.py`؛ بدون server و بدون شبکه.
 
-نسخهٔ smoke همچنان رفتار قبلی و سقف ۱۵ فراخوانی را حفظ می‌کند. مسیر Full اکنون به‌صورت آفلاین و fixture-only قابل اجراست؛ برنامه ۲۲۵ سناریو را در ۱۵ دستهٔ حداکثر ۱۵تایی expand می‌کند. بر مبنای قراردادهای فعلی، ۲۴ سناریو قابل اجرای fixture، صفر مورد `NOT_APPLICABLE` و ۲۰۱ مورد به‌دلیل ورودی، operator یا وابستگی نامعلوم `BLOCKED` هستند. مورد مسدود با حدس یا فراخوانی ساختگی به اجرا تبدیل نمی‌شود. آزمون Full هیچ رفتار واقعی بانک را ثابت نمی‌کند و semantic برای همهٔ موارد `GOLD_PENDING` می‌ماند. اجرای live یا reference از این مسیر وجود ندارد.
+نسخهٔ smoke رفتار قبلی و سقف ۱۵ فراخوانی را حفظ می‌کند. ماتریس R4، ۴۵ قرارداد ابزار/نسخه و ۲۲۵ ردیف پنج‌کلاسه را از منبع‌های hash-pinned می‌سازد. در قراردادهای در دسترس، ۱۰۸ ردیف `READY` و ۴۲ ردیف با استناد به schema واقعاً `NOT_APPLICABLE` هستند. ۷۵ ردیف گردشگری ۰٫۲٫۸ به‌دلیل نبود دقیق قراردادهای Core ۰٫۲٫۳، `BLOCKED_CONTRACT` می‌مانند؛ قرارداد Core ۰٫۲٫۴ به آن نسخه قرض داده نمی‌شود. Full آفلاین از plan مشترک، schema validation و MCP/STDIO fixture استفاده می‌کند و پنج کلاس را اجرا می‌کند: ورودی معتبر/نامعتبر، پاسخ تهی، دو صفحه، و وابستگی مبتنی بر شناسهٔ استخراج‌شده از همان run و همان baseline. اجرای fixture دربارهٔ رفتار بانک ادعایی نمی‌سازد؛ ارزیابی معنایی همچنان `GOLD_PENDING` است. اجرای Full زنده در این نسخه پیاده‌سازی نشده و نباید با Full آفلاین اشتباه شود.
 
 ## اجرای Full آفلاین
 
@@ -20,7 +20,17 @@
 & '.\mcp core\acceptance\Run-BankMcpAcceptance.ps1' -Bank fixture -Suite full -Mode offline -HarnessPythonPath 'E:\SHAHAB-MCP\acceptance-pr8\.mcp-acceptance-venv\Scripts\python.exe' -Output 'acceptance-full'
 ```
 
-این فرمان ابتدا plan را از فایل‌های معیار، منابع و Profileهای hash-pin شده می‌سازد و بعد فقط batchهای قابل اجرا را به fixture STDIO محلی می‌فرستد. plan دستکاری‌شده یا source drift با خطا رد می‌شود. در `full-offline-fixture` فایل‌های `result.json`، `invocations.jsonl`، گزارش فارسی، checkpoint و `MANIFEST_SHA256.txt` نوشته می‌شوند. شمار planned/applicable/attempted/succeeded/failed/blocked/not_run و هر پاسخ بر اساس ردیف‌های واقعی ثبت می‌شود. برای اجرای مستقل دوباره، مسیر خروجی جدید بدهید؛ پوشهٔ خروجی غیرخالی overwrite نمی‌شود. اگر اجرا قطع شد، پس از حفظ پوشهٔ خروجی و plan اصلی همان فرمان را با `-Resume` تکرار کنید. شناسه‌های تکمیل‌شده دوباره اجرا نمی‌شوند و موردی که درست هنگام قطع اجرا شروع شده ولی نتیجه‌اش در checkpoint ثبت نشده، `INTERRUPTED_UNKNOWN` می‌شود و برای جلوگیری از اجرای تکراری retry نمی‌شود. دسته‌های مسدود تا زمان تعیین schema/argument/dependency واقعی، باز می‌مانند.
+این فرمان ابتدا plan، schema و profileهای hash-pinned را کنترل می‌کند و بعد فقط موارد `READY` را به fixture STDIO محلی می‌فرستد. plan دستکاری‌شده یا source drift پیش از اجرا رد می‌شود. شمارش اجرا برای این ماتریس: ۲۲۵ برنامه‌ریزی‌شده، ۱۰۸ آماده، ۱۲۸ فراخوانی MCP، ۱۰۸ سناریوی fixture موفق، ۰ شکست، ۷۵ مسدود و ۴۲ نامرتبط. هر batch حداکثر ۱۵ فراخوانی دارد؛ retry صفر است. خروجی شامل `result.json`، `invocations.jsonl`، گزارش فارسی، checkpoint و `MANIFEST_SHA256.txt` است. برای اجرای مستقل دوباره مسیر خروجی جدید بدهید. Resume با checkpoint معتبر از تکرار سناریوی تمام‌شده جلوگیری می‌کند؛ سناریوی شروع‌شده با نتیجهٔ نامعلوم `INTERRUPTED_UNKNOWN` می‌شود و retry نمی‌شود. fixture و این شمارها هیچ پذیرش واقعی بانک نیستند.
+
+برای تولید مستقیم ماتریس قرارداد/پوشش و plan اجرایی Full آفلاین در ریشهٔ مخزن:
+
+```powershell
+python -B '.\mcp core\acceptance\scenario_matrix.py' --output '.\mcp core\acceptance\CONTRACT_SCENARIO_MATRIX.json'
+python -B '.\mcp core\acceptance\full_suite.py' plan --output '.\acceptance-full\full-plan.json'
+python -B '.\mcp core\acceptance\full_suite.py' run --plan '.\acceptance-full\full-plan.json' --output '.\acceptance-full\run' --mode offline --fixture-only
+```
+
+این نسخه فرمان Full زنده ندارد. اجرای واقعی بانک فقط پس از تکمیل runner زندهٔ plan-driven، گیت تأیید مالک، hash و سقف بودجه، در محیط مالک قابل عرضه خواهد بود؛ تا آن زمان فقط smoke زندهٔ موجود با سقف ۱۵ و approval قبلی قابل استفاده است.
 
 ## پیش‌پرواز و اجرای fixture در Windows
 
