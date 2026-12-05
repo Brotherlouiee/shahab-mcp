@@ -21,6 +21,7 @@ class SkillDiscoveryPreflightTests(unittest.TestCase):
         root = Path(temp.name) / "repo"
         (root / ".agents" / "skills" / "bank-mcp-builder").mkdir(parents=True)
         shutil.copy2(self.repo / ".agents/skills/bank-mcp-builder/SKILL.md", root / ".agents/skills/bank-mcp-builder/SKILL.md")
+        shutil.copy2(self.repo / ".gitattributes", root / ".gitattributes")
         shutil.copy2(self.repo / "AGENTS.md", root / "AGENTS.md")
         shutil.copy2(self.repo / "README.md", root / "README.md")
         (root / "mcp core").mkdir()
@@ -70,6 +71,15 @@ class SkillDiscoveryPreflightTests(unittest.TestCase):
             result, report = self._run(root)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(report["reason"], "missing_or_multiple_bank_mcp_builder_skills")
+
+    def test_missing_lf_checkout_policy_is_rejected(self) -> None:
+        temp, root = self._fixture()
+        with temp:
+            path = root / ".gitattributes"
+            path.write_text("*.whl binary\n", encoding="utf-8")
+            result, report = self._run(root)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(report["reason"], "canonical_skill_lf_policy_missing")
 
     def test_wrong_revision_and_hash_are_rejected(self) -> None:
         temp, root = self._fixture()

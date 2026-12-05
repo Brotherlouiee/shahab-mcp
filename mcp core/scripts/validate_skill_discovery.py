@@ -31,6 +31,13 @@ def validate(repo: Path) -> dict[str, object]:
     skill = repo / SKILL_REL
     old_skill = core / SKILL_REL
 
+    attributes = repo / ".gitattributes"
+    if not attributes.is_file() or not re.search(
+        r"(?m)^/?\.agents/skills/bank-mcp-builder/SKILL\.md\s+text\s+eol=lf\s*$",
+        attributes.read_text(encoding="utf-8"),
+    ):
+        fail("canonical_skill_lf_policy_missing")
+
     all_skills = [p for p in repo.rglob("SKILL.md") if ".git" not in p.parts]
     named = [p for p in all_skills if _frontmatter_name(p)]
     if old_skill.exists():
