@@ -1,6 +1,6 @@
 param(
   [ValidateSet('saman','tourism','tourism-0.2.8','fixture')][string]$Bank = 'saman',
-  [string]$Profile,
+  [string]$ProfilePathInput,
   [string]$BankProjectRoot,
   [string]$HarnessPythonPath,
   [string]$OutputPath = 'acceptance-preflight'
@@ -11,7 +11,7 @@ $profileName = switch ($Bank) {
   'tourism-0.2.8' { 'tourism-0.2.8.json' }
   default { "$Bank.json" }
 }
-$profilePath = if ($Profile) { (Resolve-Path -LiteralPath $Profile).Path } else { Join-Path $PSScriptRoot "profiles\$profileName" }
+$profilePath = if ($ProfilePathInput) { (Resolve-Path -LiteralPath $ProfilePathInput).Path } else { Join-Path $PSScriptRoot "profiles\$profileName" }
 $checks = New-Object System.Collections.Generic.List[object]
 function Add-Check([string]$Name,[string]$Status,[object]$Expected,[object]$Observed,[string]$Detail='') {
   $checks.Add([ordered]@{name=$Name;status=$Status;expected=$Expected;observed=$Observed;detail=$Detail}) | Out-Null
@@ -20,11 +20,11 @@ function Resolve-LocalPath([string]$Value) {
   if ([IO.Path]::IsPathRooted($Value)) { return [IO.Path]::GetFullPath($Value) }
   return [IO.Path]::GetFullPath((Join-Path $repoRoot $Value))
 }
-$profile = $null
+$profileData = $null
 if (Test-Path -LiteralPath $profilePath -PathType Leaf) {
-  try { $profile = Get-Content -LiteralPath $profilePath -Raw -Encoding UTF8 | ConvertFrom-Json -ErrorAction Stop
+  try { $profileData = Get-Content -LiteralPath $profilePath -Raw -Encoding UTF8 | ConvertFrom-Json -ErrorAction Stop
         Add-Check 'profile_json' 'PASS' 'valid JSON' 'valid JSON'
-        Add-Check 'profile_tool_count' $(if ($profile.tools.Count -eq 15) {'PASS'} else {'FAIL'}) 15 $profile.tools.Count }
+        Add-Check 'profile_tool_count' $(if ($profileData.tools.Count -eq 15) {'PASS'} else {'FAIL'}) 15 $profileData.tools.Count }
   catch { Add-Check 'profile_json' 'FAIL' 'valid JSON' $_.Exception.Message }
 } else { Add-Check 'profile_file' 'FAIL' $profilePath 'missing' }
 Add-Check 'powershell_runtime' 'PASS' 'Windows PowerShell 5.1 or PowerShell 7' $PSVersionTable.PSVersion.ToString()
@@ -46,18 +46,18 @@ if ($HarnessPythonPath -and (Test-Path -LiteralPath $HarnessPythonPath -PathType
   Add-Check 'harness_lock_versions' $(if ($LASTEXITCODE -eq 0) {'PASS'} else {'FAIL'}) 'exact requirements.lock versions' $LASTEXITCODE
 } else { Add-Check 'harness_python' 'FAIL' 'existing Python 3.12 path; no install performed' $HarnessPythonPath 'Pass -HarnessPythonPath explicitly; preflight never installs dependencies.' }
 
-if ($profile -and $Bank -ne 'fixture') {
-  $bankRootText = if ($BankProjectRoot) { $BankProjectRoot } else { $profile.artifact.project_path }
-  if ($profile.artifact.kind -eq 'installed_wheel' -and -not $BankProjectRoot) {
+if ($profileData -and $Bank -ne 'fixture') {
+  $bankRootText = if ($BankProjectRoot) { $BankProjectRoot } else { $profileData.artifact.project_path }
+  if ($profileData.artifact.kind -eq 'installed_wheel' -and -not $BankProjectRoot) {
     Add-Check 'bank_project_root' 'FAIL' 'explicit owner project root' 'not supplied'
   } else {
     $bankRoot = Resolve-LocalPath $bankRootText
     Add-Check 'bank_project_root' $(if (Test-Path -LiteralPath $bankRoot -PathType Container) {'PASS'} else {'FAIL'}) $bankRoot 'resolved independently of the current working directory'
-    if ($profile.artifact.kind -eq 'installed_wheel') {
-      $wheelPath = Join-Path $bankRoot $profile.artifact.historical_wheel_path
+    if ($profileData.artifact.kind -eq 'installed_wheel') {
+      $wheelPath = Join-Path $bankRoot $profileData.artifact.historical_wheel_path
       if (Test-Path -LiteralPath $wheelPath -PathType Leaf) {
         $actualWheel = (Get-FileHash -LiteralPath $wheelPath -Algorithm SHA256).Hash.ToLowerInvariant()
-        Add-Check 'tourism_wheel_sha256' $(if ($actualWheel -eq $profile.artifact.historical_wheel_sha256) {'PASS'} else {'FAIL'}) $profile.artifact.historical_wheel_sha256 $actualWheel
+        Add-Check 'tourism_wheel_sha256' $(if ($actualWheel -eq $profileData.artifact.historical_wheel_sha256) {'PASS'} else {'FAIL'}) $profileData.artifact.historical_wheel_sha256 $actualWheel
       } else { Add-Check 'tourism_wheel' 'FAIL' $wheelPath 'missing' }
       $bankPython = Join-Path $bankRoot '.venv\Scripts\python.exe'
       if (Test-Path -LiteralPath $bankPython -PathType Leaf) {
@@ -66,12 +66,12 @@ if ($profile -and $Bank -ne 'fixture') {
         Add-Check 'bank_mcp_sdk' $(if ($LASTEXITCODE -eq 0 -and $bankSdk.Trim() -eq '2.3.0') {'PASS'} else {'FAIL'}) '2.3.0' $bankSdk
         & $bankPython -m pip check *> $null
         Add-Check 'bank_pip_check' $(if ($LASTEXITCODE -eq 0) {'PASS'} else {'FAIL'}) 'owner environment dependencies consistent' $LASTEXITCODE
-        $identityText = (& $bankPython -c $code $profile.artifact.distribution_name 'shahab-mcp-core') -join [Environment]::NewLine
+        $identityText = (& $bankPython -c $code $profileData.artifact.distribution_name 'shahab-mcp-core') -join [Environment]::NewLine
         if ($LASTEXITCODE -eq 0) {
           . (Join-Path $PSScriptRoot 'Validate-InstalledIdentity.ps1')
           $expectedIdentity = @{}
-          $expectedIdentity[$profile.artifact.distribution_name] = @{version=[string]$profile.artifact.project_version;sha256=[string]$profile.artifact.wheel_sha256}
-          $expectedIdentity['shahab-mcp-core'] = @{version=[string]$profile.artifact.core_version;sha256=[string]$profile.artifact.core_wheel_sha256}
+          $expectedIdentity[$profileData.artifact.distribution_name] = @{version=[string]$profileData.artifact.project_version;sha256=[string]$profileData.artifact.wheel_sha256}
+          $expectedIdentity['shahab-mcp-core'] = @{version=[string]$profileData.artifact.core_version;sha256=[string]$profileData.artifact.core_wheel_sha256}
           try { [void](Test-InstalledDistributionIdentity -JsonText $identityText -Expected $expectedIdentity); Add-Check 'installed_distribution_identity' 'PASS' 'name/version/wheel origin match' 'two expected distributions' }
           catch { Add-Check 'installed_distribution_identity' 'FAIL' 'name/version/wheel origin match' $_.Exception.Message }
         } else { Add-Check 'installed_distribution_identity' 'FAIL' 'installed metadata readable' 'python identity query failed' }

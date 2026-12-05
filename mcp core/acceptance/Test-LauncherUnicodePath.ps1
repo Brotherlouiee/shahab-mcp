@@ -10,17 +10,17 @@ $temp = Join-Path $env:RUNNER_TEMP 'شهاب آزمون مسیر با فاصله
 New-Item -ItemType Directory -Force -Path $temp | Out-Null
 $profilePath = Join-Path $temp 'پروفایل گردشگری تاریخی - fixture.json'
 Write-Output 'unicode_fixture_stage=load_profile'
-$profile = Get-Content -LiteralPath (Join-Path $AcceptanceRoot 'profiles\tourism-0.2.8.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-$profile.bank_id = 'tourism_0_2_8_offline_fixture'
-$profile.bank_name = 'آزمون آفلاین شکل پروفایل تاریخی گردشگری'
-foreach ($tool in $profile.tools) { $tool.arguments = @{} }
-$profile.server.command = $HarnessPythonPath
-$profile.server.args = @($fixtureServer)
-$profile.server.cwd = '${PROJECT_ROOT}'
-$profile.server.offline_guard = 'synthetic_fixture'
-$profile.server.env = @{'FIXTURE_TOOL_PREFIX'='tb'}
+$fixtureProfile = Get-Content -LiteralPath (Join-Path $AcceptanceRoot 'profiles\tourism-0.2.8.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$fixtureProfile.bank_id = 'tourism_0_2_8_offline_fixture'
+$fixtureProfile.bank_name = 'آزمون آفلاین شکل پروفایل تاریخی گردشگری'
+foreach ($tool in $fixtureProfile.tools) { $tool.arguments = @{} }
+$fixtureProfile.server.command = $HarnessPythonPath
+$fixtureProfile.server.args = @($fixtureServer)
+$fixtureProfile.server.cwd = '${PROJECT_ROOT}'
+$fixtureProfile.server.offline_guard = 'synthetic_fixture'
+$fixtureProfile.server.env = @{'FIXTURE_TOOL_PREFIX'='tb'}
 Write-Output 'unicode_fixture_stage=write_profile'
-$profile | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $profilePath -Encoding UTF8
+$fixtureProfile | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $profilePath -Encoding UTF8
 $outputPath = Join-Path $temp 'خروجی اجرای آفلاین با فاصله'
 $old = Get-Location
 try {

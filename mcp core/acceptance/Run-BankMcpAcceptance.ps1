@@ -20,7 +20,7 @@ $ProfileData = Get-Content -Raw -Encoding UTF8 $ProfilePath | ConvertFrom-Json
 if ($Mode -eq 'preflight') {
   $Preflight = Join-Path $AcceptanceRoot 'Test-BankMcpPreflight.ps1'
   $PreflightArgs = @{ Bank = $Bank; OutputPath = $Output }
-  if ($Profile) { $PreflightArgs['Profile'] = $ProfilePath }
+  if ($Profile) { $PreflightArgs['ProfilePathInput'] = $ProfilePath }
   if ($BankProjectRoot) { $PreflightArgs['BankProjectRoot'] = $BankProjectRoot }
   if ($HarnessPythonPath) { $PreflightArgs['HarnessPythonPath'] = $HarnessPythonPath }
   & $Preflight @PreflightArgs
