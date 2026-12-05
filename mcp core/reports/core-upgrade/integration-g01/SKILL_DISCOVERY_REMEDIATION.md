@@ -20,3 +20,7 @@ Skill v10 در `mcp core/.agents/skills/` قرار داشت؛ این مسیر ب
 ## اختلاف پایان‌خط در Windows CI
 
 در Actions run `47505817204` ویندوز، دو آزمون G3 به `skill_hash_mismatch` رسیدند؛ آزمون machine-specific path پیش از رسیدن به بررسی مسیر با همان guard متوقف شد. فایل `.gitattributes` قبلاً برای Skill canonical قاعده پایان‌خط نداشت. علت محتمل تبدیل خودکار LF/CRLF است، اما بایت checkout در log موجود نیست. قاعدهٔ صریح `eol=lf` برای همان Skill اضافه شد و validator اکنون وجود آن را کنترل می‌کند. آزمون محلی Linux: پیش‌پرواز PASS و ۶/۶ آزمون PASS. CI ویندوز پس از اصلاح هنوز اجرا نشده است.
+
+## بازآزمون Windows و Linux
+
+پس از افزودن قاعدهٔ LF، checkout تمیز GitHub در commit `6d7c5dacaedd34f141576521ed9961008d7a66eb` مقدار `text/eol=lf` را نشان داد؛ پیش‌پرواز و ۶/۶ آزمون هدفمند PASS شدند. Windows Actions run `47506337602` تمام مراحل و ۸۴ آزمون/۳۰ زیرآزمون را PASS کرد. مجموعهٔ کامل Linux نیز ۸۴ آزمون و ۳۰ زیرآزمون را بدون شکست گذراند. بنابراین کنترل بازگشت Windows موفق است؛ نشست تازهٔ Codex برای مشاهدهٔ activation خودکار هنوز خارج از دید این اجراست.

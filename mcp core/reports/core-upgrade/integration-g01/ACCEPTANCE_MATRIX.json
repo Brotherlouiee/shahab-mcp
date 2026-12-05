@@ -51,7 +51,7 @@
     {
       "id": "G3-CLEAN-CHECKOUT",
       "status": "PASS",
-      "evidence": "Detached clean worktree fetched from GitHub at 151e984adc433135b5569c5192c4d01e6f8eff47; preflight and 5/5 then-current targeted tests passed. Cross-platform LF policy was subsequently added and awaits a new clean checkout/Windows CI."
+      "evidence": "Detached clean worktree from GitHub at 6d7c5dacaedd34f141576521ed9961008d7a66eb; LF policy reported by git check-attr; preflight PASS with exact v10 SHA and R4 36/36; 6/6 tests PASS."
     },
     {
       "id": "G3-AUTOMATIC_AGENT_ACTIVATION",
@@ -81,7 +81,7 @@
     {
       "id": "G4-FULL-REGRESSION",
       "status": "PASS",
-      "evidence": "83 tests; 30 subtests; 0 failures/errors/skips on Python 3.12.16 Linux"
+      "evidence": "Linux Python 3.12.16: 84 tests, 30 subtests, 0 failures/errors/skips; runner 13.584s / wall 14.684s. Windows Server 2025/Python 3.12.10: 84 passed, 30 subtests passed after LF policy (run 47506337602)."
     },
     {
       "id": "G4-CODEX-STYLE-KG-BEHAVIOR",
@@ -90,8 +90,8 @@
     },
     {
       "id": "G4-WINDOWS-POST-G3",
-      "status": "FAIL",
-      "evidence": "GitHub Actions run 47505817204 on Windows: lock, pip check, candidate wheel and verifier passed; regression reported 81 passed, 2 failed, 30 subtests passed. Both new fixture failures returned skill_hash_mismatch before the second reached its path assertion. LF checkout policy and a guard test were added locally; rerun pending."
+      "status": "PASS",
+      "evidence": "First attempt run 47505817204 exposed 2 hash-guard failures; after LF policy, final Windows run 47506337602 passed all steps: 84 tests, 30 subtests, 0 failures."
     },
     {
       "id": "G4-LIVE-C05",

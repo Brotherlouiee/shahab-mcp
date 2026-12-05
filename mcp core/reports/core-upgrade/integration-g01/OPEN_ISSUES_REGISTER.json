@@ -11,11 +11,11 @@
     },
     {
       "id": "G01-OI-02",
-      "status": "FAIL",
+      "status": "PASS",
       "severity": "medium",
       "item": "Windows CI after adding five G3 preflight tests",
-      "evidence": "Windows Actions run 47505817204: two G3 tests failed at the raw Skill SHA guard; the second negative-path test was short-circuited before path matching. Repository had no explicit LF policy for the canonical Skill. Likely Git-for-Windows line-ending conversion; exact checkout bytes were not included in the job log.",
-      "owner_action": "The branch now pins the canonical Skill to LF and tests for that policy. Wait for the new Windows Actions run; mark resolved only if the full regression passes."
+      "evidence": "Initial run 47505817204 failed 2 G3 tests at raw skill hash; after explicit eol=lf policy and guard test, Windows run 47506337602 passed full regression: 84 tests and 30 subtests.",
+      "owner_action": "No further Windows CI action for G3. Keep the cross-platform LF rule and guard test in place."
     },
     {
       "id": "G01-OI-03",
