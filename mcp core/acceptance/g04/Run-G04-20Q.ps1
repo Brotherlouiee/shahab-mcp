@@ -30,14 +30,14 @@ if ($Mode -eq 'live') {
 } else {
     $python = $HarnessPythonPath
 }
-$args = @('-B',$runner,'--plan',$plan,'--questions',$questions,'--profile',$profile,
+$pythonArgs = @('-B',$runner,'--plan',$plan,'--questions',$questions,'--profile',$profile,
           '--contract',$contract,'--mode',$Mode,'--output',$Output)
 if ($Mode -eq 'live') {
     $args += @('--bank-project-root',$BankProjectRoot,'--bank-python',$BankPython,
                '--approval-file',$ApprovalFile,'--egress-attestation',$EgressAttestation,
                '--owner-egress-controlled',$OwnerEgressControlled)
 }
-& $python @args
+& $python @pythonArgs
 if ($LASTEXITCODE -ne 0) { throw "G04 runner exited with code $LASTEXITCODE." }
 $zip = Join-Path $Output 'evidence.zip'
 if (-not (Test-Path -LiteralPath $zip)) { throw 'G04 runner did not produce evidence.zip.' }
