@@ -1,0 +1,1886 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-05T16:01:16.896469+00:00",
+  "status": "GOLD_PENDING_OWNER_EVIDENCE_AND_REVIEW",
+  "approved_gold_records": 0,
+  "criteria_total": 306,
+  "coverage_by_baseline": [
+    {
+      "baseline_id": "saman",
+      "criterion_count": 102,
+      "counts": {
+        "MISSING": 102,
+        "REVIEW_REQUIRED": 0,
+        "APPROVED": 0,
+        "REJECTED": 0
+      },
+      "coverage_percent": 0.0,
+      "criteria": [
+        {
+          "criterion_id": "SAM-010-BRANCHES-D01",
+          "tool": "sb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-BRANCHES-D02",
+          "tool": "sb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-BRANCHES-D03",
+          "tool": "sb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-BRANCHES-D04",
+          "tool": "sb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-BRANCHES-G02",
+          "tool": "sb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-BRANCHES-G05",
+          "tool": "sb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-CATEGORIES-D01",
+          "tool": "sb_categories",
+          "scope": "categories",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-CATEGORIES-D02",
+          "tool": "sb_categories",
+          "scope": "categories",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-CATEGORIES-D03",
+          "tool": "sb_categories",
+          "scope": "categories",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-CATEGORIES-D04",
+          "tool": "sb_categories",
+          "scope": "categories",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-CATEGORIES-G02",
+          "tool": "sb_categories",
+          "scope": "categories",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-CONTACT-D01",
+          "tool": "sb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-CONTACT-D02",
+          "tool": "sb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-CONTACT-D03",
+          "tool": "sb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-CONTACT-D04",
+          "tool": "sb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-CONTACT-G02",
+          "tool": "sb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-CONTACT-G04",
+          "tool": "sb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-DIGITAL_SYSTEMS-D01",
+          "tool": "sb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-DIGITAL_SYSTEMS-D02",
+          "tool": "sb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-DIGITAL_SYSTEMS-D03",
+          "tool": "sb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-DIGITAL_SYSTEMS-D04",
+          "tool": "sb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-DIGITAL_SYSTEMS-G02",
+          "tool": "sb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-DIGITAL_SYSTEMS-G05",
+          "tool": "sb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-DOCUMENTS-D01",
+          "tool": "sb_documents",
+          "scope": "documents",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-DOCUMENTS-D02",
+          "tool": "sb_documents",
+          "scope": "documents",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-DOCUMENTS-D03",
+          "tool": "sb_documents",
+          "scope": "documents",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-DOCUMENTS-G02",
+          "tool": "sb_documents",
+          "scope": "documents",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-DOCUMENTS-G05",
+          "tool": "sb_documents",
+          "scope": "documents",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-FAQ-D01",
+          "tool": "sb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-FAQ-D02",
+          "tool": "sb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-FAQ-D03",
+          "tool": "sb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-FAQ-D04",
+          "tool": "sb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-FAQ-G02",
+          "tool": "sb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-FAQ-G05",
+          "tool": "sb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-LIST_PAGES-D01",
+          "tool": "sb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-LIST_PAGES-D02",
+          "tool": "sb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-LIST_PAGES-D03",
+          "tool": "sb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-LIST_PAGES-D04",
+          "tool": "sb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-LIST_PAGES-G02",
+          "tool": "sb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-LIST_PAGES-G04",
+          "tool": "sb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-LIST_PAGES-G05",
+          "tool": "sb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-NEWS-D01",
+          "tool": "sb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-NEWS-D02",
+          "tool": "sb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-NEWS-D03",
+          "tool": "sb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-NEWS-D04",
+          "tool": "sb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-NEWS-G02",
+          "tool": "sb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-NEWS-G05",
+          "tool": "sb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-READ_DOCUMENT-D01",
+          "tool": "sb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-READ_DOCUMENT-D02",
+          "tool": "sb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-READ_DOCUMENT-D03",
+          "tool": "sb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-READ_DOCUMENT-D04",
+          "tool": "sb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-READ_DOCUMENT-D05",
+          "tool": "sb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-READ_DOCUMENT-G02",
+          "tool": "sb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-READ_DOCUMENT-G04",
+          "tool": "sb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-READ_DOCUMENT-G05",
+          "tool": "sb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-READ_DOCUMENT-G06",
+          "tool": "sb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-READ_PAGE-D01",
+          "tool": "sb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-READ_PAGE-D02",
+          "tool": "sb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-READ_PAGE-D03",
+          "tool": "sb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-READ_PAGE-D04",
+          "tool": "sb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-READ_PAGE-D05",
+          "tool": "sb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-READ_PAGE-G02",
+          "tool": "sb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-READ_PAGE-G04",
+          "tool": "sb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-READ_PAGE-G05",
+          "tool": "sb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-RSS-D01",
+          "tool": "sb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-RSS-D02",
+          "tool": "sb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-RSS-D03",
+          "tool": "sb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-RSS-D04",
+          "tool": "sb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-RSS-G02",
+          "tool": "sb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-RSS-G05",
+          "tool": "sb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SEARCH-D01",
+          "tool": "sb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SEARCH-D02",
+          "tool": "sb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SEARCH-D03",
+          "tool": "sb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SEARCH-D04",
+          "tool": "sb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SEARCH-D05",
+          "tool": "sb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SEARCH-G02",
+          "tool": "sb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SEARCH-G04",
+          "tool": "sb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICES-D01",
+          "tool": "sb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICES-D02",
+          "tool": "sb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICES-D03",
+          "tool": "sb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICES-D04",
+          "tool": "sb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICES-G02",
+          "tool": "sb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICES-G05",
+          "tool": "sb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICES-G06",
+          "tool": "sb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICES-G07",
+          "tool": "sb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICE_DETAILS-D01",
+          "tool": "sb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICE_DETAILS-D02",
+          "tool": "sb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICE_DETAILS-D03",
+          "tool": "sb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICE_DETAILS-D04",
+          "tool": "sb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICE_DETAILS-D05",
+          "tool": "sb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICE_DETAILS-G02",
+          "tool": "sb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICE_DETAILS-G04",
+          "tool": "sb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICE_DETAILS-G05",
+          "tool": "sb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICE_DETAILS-G06",
+          "tool": "sb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICE_DETAILS-G07",
+          "tool": "sb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SERVICE_DETAILS-G08",
+          "tool": "sb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SITEMAP-D01",
+          "tool": "sb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SITEMAP-D02",
+          "tool": "sb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SITEMAP-D03",
+          "tool": "sb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SITEMAP-D04",
+          "tool": "sb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SITEMAP-D05",
+          "tool": "sb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "SAM-010-SITEMAP-G02",
+          "tool": "sb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        }
+      ]
+    },
+    {
+      "baseline_id": "tourism",
+      "criterion_count": 102,
+      "counts": {
+        "MISSING": 102,
+        "REVIEW_REQUIRED": 0,
+        "APPROVED": 0,
+        "REJECTED": 0
+      },
+      "coverage_percent": 0.0,
+      "criteria": [
+        {
+          "criterion_id": "TOU-010-BRANCHES-D01",
+          "tool": "tb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-BRANCHES-D02",
+          "tool": "tb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-BRANCHES-D03",
+          "tool": "tb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-BRANCHES-D04",
+          "tool": "tb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-BRANCHES-G02",
+          "tool": "tb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-BRANCHES-G05",
+          "tool": "tb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-CATEGORIES-D01",
+          "tool": "tb_categories",
+          "scope": "categories",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-CATEGORIES-D02",
+          "tool": "tb_categories",
+          "scope": "categories",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-CATEGORIES-D03",
+          "tool": "tb_categories",
+          "scope": "categories",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-CATEGORIES-D04",
+          "tool": "tb_categories",
+          "scope": "categories",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-CATEGORIES-G02",
+          "tool": "tb_categories",
+          "scope": "categories",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-CONTACT-D01",
+          "tool": "tb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-CONTACT-D02",
+          "tool": "tb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-CONTACT-D03",
+          "tool": "tb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-CONTACT-D04",
+          "tool": "tb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-CONTACT-G02",
+          "tool": "tb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-CONTACT-G04",
+          "tool": "tb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-DIGITAL_SYSTEMS-D01",
+          "tool": "tb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-DIGITAL_SYSTEMS-D02",
+          "tool": "tb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-DIGITAL_SYSTEMS-D03",
+          "tool": "tb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-DIGITAL_SYSTEMS-D04",
+          "tool": "tb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-DIGITAL_SYSTEMS-G02",
+          "tool": "tb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-DIGITAL_SYSTEMS-G05",
+          "tool": "tb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-DOCUMENTS-D01",
+          "tool": "tb_documents",
+          "scope": "documents",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-DOCUMENTS-D02",
+          "tool": "tb_documents",
+          "scope": "documents",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-DOCUMENTS-D03",
+          "tool": "tb_documents",
+          "scope": "documents",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-DOCUMENTS-G02",
+          "tool": "tb_documents",
+          "scope": "documents",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-DOCUMENTS-G05",
+          "tool": "tb_documents",
+          "scope": "documents",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-FAQ-D01",
+          "tool": "tb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-FAQ-D02",
+          "tool": "tb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-FAQ-D03",
+          "tool": "tb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-FAQ-D04",
+          "tool": "tb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-FAQ-G02",
+          "tool": "tb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-FAQ-G05",
+          "tool": "tb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-LIST_PAGES-D01",
+          "tool": "tb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-LIST_PAGES-D02",
+          "tool": "tb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-LIST_PAGES-D03",
+          "tool": "tb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-LIST_PAGES-D04",
+          "tool": "tb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-LIST_PAGES-G02",
+          "tool": "tb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-LIST_PAGES-G04",
+          "tool": "tb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-LIST_PAGES-G05",
+          "tool": "tb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-NEWS-D01",
+          "tool": "tb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-NEWS-D02",
+          "tool": "tb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-NEWS-D03",
+          "tool": "tb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-NEWS-D04",
+          "tool": "tb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-NEWS-G02",
+          "tool": "tb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-NEWS-G05",
+          "tool": "tb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-READ_DOCUMENT-D01",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-READ_DOCUMENT-D02",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-READ_DOCUMENT-D03",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-READ_DOCUMENT-D04",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-READ_DOCUMENT-D05",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-READ_DOCUMENT-G02",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-READ_DOCUMENT-G04",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-READ_DOCUMENT-G05",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-READ_DOCUMENT-G06",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-READ_PAGE-D01",
+          "tool": "tb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-READ_PAGE-D02",
+          "tool": "tb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-READ_PAGE-D03",
+          "tool": "tb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-READ_PAGE-D04",
+          "tool": "tb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-READ_PAGE-D05",
+          "tool": "tb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-READ_PAGE-G02",
+          "tool": "tb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-READ_PAGE-G04",
+          "tool": "tb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-READ_PAGE-G05",
+          "tool": "tb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-RSS-D01",
+          "tool": "tb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-RSS-D02",
+          "tool": "tb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-RSS-D03",
+          "tool": "tb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-RSS-D04",
+          "tool": "tb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-RSS-G02",
+          "tool": "tb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-RSS-G05",
+          "tool": "tb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SEARCH-D01",
+          "tool": "tb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SEARCH-D02",
+          "tool": "tb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SEARCH-D03",
+          "tool": "tb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SEARCH-D04",
+          "tool": "tb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SEARCH-D05",
+          "tool": "tb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SEARCH-G02",
+          "tool": "tb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SEARCH-G04",
+          "tool": "tb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICES-D01",
+          "tool": "tb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICES-D02",
+          "tool": "tb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICES-D03",
+          "tool": "tb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICES-D04",
+          "tool": "tb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICES-G02",
+          "tool": "tb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICES-G05",
+          "tool": "tb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICES-G06",
+          "tool": "tb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICES-G07",
+          "tool": "tb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICE_DETAILS-D01",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICE_DETAILS-D02",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICE_DETAILS-D03",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICE_DETAILS-D04",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICE_DETAILS-D05",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICE_DETAILS-G02",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICE_DETAILS-G04",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICE_DETAILS-G05",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICE_DETAILS-G06",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICE_DETAILS-G07",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SERVICE_DETAILS-G08",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SITEMAP-D01",
+          "tool": "tb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SITEMAP-D02",
+          "tool": "tb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SITEMAP-D03",
+          "tool": "tb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SITEMAP-D04",
+          "tool": "tb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SITEMAP-D05",
+          "tool": "tb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU-010-SITEMAP-G02",
+          "tool": "tb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        }
+      ]
+    },
+    {
+      "baseline_id": "tourism_0_2_8",
+      "criterion_count": 102,
+      "counts": {
+        "MISSING": 102,
+        "REVIEW_REQUIRED": 0,
+        "APPROVED": 0,
+        "REJECTED": 0
+      },
+      "coverage_percent": 0.0,
+      "criteria": [
+        {
+          "criterion_id": "TOU028-BRANCHES-D01",
+          "tool": "tb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-BRANCHES-D02",
+          "tool": "tb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-BRANCHES-D03",
+          "tool": "tb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-BRANCHES-D04",
+          "tool": "tb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-BRANCHES-G02",
+          "tool": "tb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-BRANCHES-G05",
+          "tool": "tb_branches",
+          "scope": "branches",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-CATEGORIES-D01",
+          "tool": "tb_categories",
+          "scope": "categories",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-CATEGORIES-D02",
+          "tool": "tb_categories",
+          "scope": "categories",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-CATEGORIES-D03",
+          "tool": "tb_categories",
+          "scope": "categories",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-CATEGORIES-D04",
+          "tool": "tb_categories",
+          "scope": "categories",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-CATEGORIES-G02",
+          "tool": "tb_categories",
+          "scope": "categories",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-CONTACT-D01",
+          "tool": "tb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-CONTACT-D02",
+          "tool": "tb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-CONTACT-D03",
+          "tool": "tb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-CONTACT-D04",
+          "tool": "tb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-CONTACT-G02",
+          "tool": "tb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-CONTACT-G04",
+          "tool": "tb_contact",
+          "scope": "contact",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-DIGITAL_SYSTEMS-D01",
+          "tool": "tb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-DIGITAL_SYSTEMS-D02",
+          "tool": "tb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-DIGITAL_SYSTEMS-D03",
+          "tool": "tb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-DIGITAL_SYSTEMS-D04",
+          "tool": "tb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-DIGITAL_SYSTEMS-G02",
+          "tool": "tb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-DIGITAL_SYSTEMS-G05",
+          "tool": "tb_digital_systems",
+          "scope": "digital_systems",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-DOCUMENTS-D01",
+          "tool": "tb_documents",
+          "scope": "documents",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-DOCUMENTS-D02",
+          "tool": "tb_documents",
+          "scope": "documents",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-DOCUMENTS-D03",
+          "tool": "tb_documents",
+          "scope": "documents",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-DOCUMENTS-G02",
+          "tool": "tb_documents",
+          "scope": "documents",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-DOCUMENTS-G05",
+          "tool": "tb_documents",
+          "scope": "documents",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-FAQ-D01",
+          "tool": "tb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-FAQ-D02",
+          "tool": "tb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-FAQ-D03",
+          "tool": "tb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-FAQ-D04",
+          "tool": "tb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-FAQ-G02",
+          "tool": "tb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-FAQ-G05",
+          "tool": "tb_faq",
+          "scope": "faq",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-LIST_PAGES-D01",
+          "tool": "tb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-LIST_PAGES-D02",
+          "tool": "tb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-LIST_PAGES-D03",
+          "tool": "tb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-LIST_PAGES-D04",
+          "tool": "tb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-LIST_PAGES-G02",
+          "tool": "tb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-LIST_PAGES-G04",
+          "tool": "tb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-LIST_PAGES-G05",
+          "tool": "tb_list_pages",
+          "scope": "list_pages",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-NEWS-D01",
+          "tool": "tb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-NEWS-D02",
+          "tool": "tb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-NEWS-D03",
+          "tool": "tb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-NEWS-D04",
+          "tool": "tb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-NEWS-G02",
+          "tool": "tb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-NEWS-G05",
+          "tool": "tb_news",
+          "scope": "news",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-READ_DOCUMENT-D01",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-READ_DOCUMENT-D02",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-READ_DOCUMENT-D03",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-READ_DOCUMENT-D04",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-READ_DOCUMENT-D05",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-READ_DOCUMENT-G02",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-READ_DOCUMENT-G04",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-READ_DOCUMENT-G05",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-READ_DOCUMENT-G06",
+          "tool": "tb_read_document",
+          "scope": "read_document",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-READ_PAGE-D01",
+          "tool": "tb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-READ_PAGE-D02",
+          "tool": "tb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-READ_PAGE-D03",
+          "tool": "tb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-READ_PAGE-D04",
+          "tool": "tb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-READ_PAGE-D05",
+          "tool": "tb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-READ_PAGE-G02",
+          "tool": "tb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-READ_PAGE-G04",
+          "tool": "tb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-READ_PAGE-G05",
+          "tool": "tb_read_page",
+          "scope": "read_page",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-RSS-D01",
+          "tool": "tb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-RSS-D02",
+          "tool": "tb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-RSS-D03",
+          "tool": "tb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-RSS-D04",
+          "tool": "tb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-RSS-G02",
+          "tool": "tb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-RSS-G05",
+          "tool": "tb_rss",
+          "scope": "rss",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SEARCH-D01",
+          "tool": "tb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SEARCH-D02",
+          "tool": "tb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SEARCH-D03",
+          "tool": "tb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SEARCH-D04",
+          "tool": "tb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SEARCH-D05",
+          "tool": "tb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SEARCH-G02",
+          "tool": "tb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SEARCH-G04",
+          "tool": "tb_search",
+          "scope": "search",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICES-D01",
+          "tool": "tb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICES-D02",
+          "tool": "tb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICES-D03",
+          "tool": "tb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICES-D04",
+          "tool": "tb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICES-G02",
+          "tool": "tb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICES-G05",
+          "tool": "tb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICES-G06",
+          "tool": "tb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICES-G07",
+          "tool": "tb_services",
+          "scope": "services",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICE_DETAILS-D01",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICE_DETAILS-D02",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICE_DETAILS-D03",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICE_DETAILS-D04",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICE_DETAILS-D05",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICE_DETAILS-G02",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICE_DETAILS-G04",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICE_DETAILS-G05",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICE_DETAILS-G06",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICE_DETAILS-G07",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SERVICE_DETAILS-G08",
+          "tool": "tb_service_details",
+          "scope": "service_details",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SITEMAP-D01",
+          "tool": "tb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SITEMAP-D02",
+          "tool": "tb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SITEMAP-D03",
+          "tool": "tb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SITEMAP-D04",
+          "tool": "tb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SITEMAP-D05",
+          "tool": "tb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        },
+        {
+          "criterion_id": "TOU028-SITEMAP-G02",
+          "tool": "tb_sitemap",
+          "scope": "sitemap",
+          "status": "MISSING"
+        }
+      ]
+    }
+  ],
+  "historical_candidate_note": "The historical 37-row Tourism register is not criterion-mapped and its raw snapshot bodies are absent from this checkout; those rows were not counted as coverage.",
+  "synthetic_pipeline_data_excluded": true
+}

@@ -10,7 +10,17 @@
 - `live`: اجرای smoke پروفایل بانک؛ فقط در رایانهٔ مالک، پس از کنترل هویت artifact و اعمال محدودیت egress بیرونی.
 - `replay`: بازتحلیل فایل‌های ذخیره‌شده با `reevaluate_capture.py`؛ بدون server و بدون شبکه.
 
-نسخهٔ فعلی launcher برای یک اجرای smoke حداکثر ۱۵ فراخوانی MCP دارد. اجرای Full هنوز command اجرایی آزاد ندارد: برنامهٔ پیشنهادی شامل ۲۲۵ فراخوانی منطقی (۵ کلاس سناریو × ۱۵ ابزار × ۳ baseline)، در ۱۵ batch حداکثر ۱۵تایی است و پیش از اجرا تأیید مالک می‌خواهد. این عدد تعداد درخواست‌های داخلی HTTP بانک را محدود نمی‌کند؛ مجری باید egress محیط را جداگانه کنترل کند. بودجهٔ launcher در این تغییر افزایش نیافته است.
+نسخهٔ smoke همچنان رفتار قبلی و سقف ۱۵ فراخوانی را حفظ می‌کند. مسیر Full اکنون به‌صورت آفلاین و fixture-only قابل اجراست؛ برنامه ۲۲۵ سناریو را در ۱۵ دستهٔ حداکثر ۱۵تایی expand می‌کند. بر مبنای قراردادهای فعلی، ۲۴ سناریو قابل اجرای fixture، صفر مورد `NOT_APPLICABLE` و ۲۰۱ مورد به‌دلیل ورودی، operator یا وابستگی نامعلوم `BLOCKED` هستند. مورد مسدود با حدس یا فراخوانی ساختگی به اجرا تبدیل نمی‌شود. آزمون Full هیچ رفتار واقعی بانک را ثابت نمی‌کند و semantic برای همهٔ موارد `GOLD_PENDING` می‌ماند. اجرای live یا reference از این مسیر وجود ندارد.
+
+## اجرای Full آفلاین
+
+از PowerShell در ریشهٔ checkout، با Python قفل‌شدهٔ harness:
+
+```powershell
+& '.\mcp core\acceptance\Run-BankMcpAcceptance.ps1' -Bank fixture -Suite full -Mode offline -HarnessPythonPath 'E:\SHAHAB-MCP\acceptance-pr8\.mcp-acceptance-venv\Scripts\python.exe' -Output 'acceptance-full'
+```
+
+این فرمان ابتدا plan را از فایل‌های معیار، منابع و Profileهای hash-pin شده می‌سازد و بعد فقط batchهای قابل اجرا را به fixture STDIO محلی می‌فرستد. plan دستکاری‌شده یا source drift با خطا رد می‌شود. در `full-offline-fixture` فایل‌های `result.json`، `invocations.jsonl`، گزارش فارسی، checkpoint و `MANIFEST_SHA256.txt` نوشته می‌شوند. شمار planned/applicable/attempted/succeeded/failed/blocked/not_run و هر پاسخ بر اساس ردیف‌های واقعی ثبت می‌شود. برای اجرای مستقل دوباره، مسیر خروجی جدید بدهید؛ پوشهٔ خروجی غیرخالی overwrite نمی‌شود. اگر اجرا قطع شد، پس از حفظ پوشهٔ خروجی و plan اصلی همان فرمان را با `-Resume` تکرار کنید. شناسه‌های تکمیل‌شده دوباره اجرا نمی‌شوند و موردی که درست هنگام قطع اجرا شروع شده ولی نتیجه‌اش در checkpoint ثبت نشده، `INTERRUPTED_UNKNOWN` می‌شود و برای جلوگیری از اجرای تکراری retry نمی‌شود. دسته‌های مسدود تا زمان تعیین schema/argument/dependency واقعی، باز می‌مانند.
 
 ## پیش‌پرواز و اجرای fixture در Windows
 
@@ -47,6 +57,25 @@ python -B '.\mcp core\acceptance\reevaluate_capture.py' --capture 'PATH_TO_CAPTU
 
 Gold تنها پس از ثبت منبع رسمی، hash بدنه، زمان/منطقهٔ زمانی، گزیدهٔ قابل‌پیدا کردن، scope، روش استخراج و تأیید مالک یا بازبین مستقل ساخته می‌شود. snapshot از خود MCP یا assertion گزارش قدیمی Gold محسوب نمی‌شود. پاسخ خام در محیط مالک بماند؛ به PR یا Git اضافه نشود.
 
+## زنجیرهٔ snapshot تا بازپخش Gold
+
+ماژول `gold_pipeline.py` به `collect_reference.py` متصل است. ابتدا تنها پس از تأیید جداگانهٔ URLها و بودجه، Collector مالک خروجی خود را می‌سازد. تبدیل خروجی ذخیره‌شده به bundle هیچ شبکه‌ای ندارد و hash/TLS/host/redirect/time/size را دوباره کنترل می‌کند:
+
+```powershell
+python -B '.\mcp core\acceptance\gold_pipeline.py' import-collection --baseline tourism_0_2_8 --collection 'E:\SHAHAB-MCP\acceptance-pr8\acceptance-runs\reference\BATCH_DIRECTORY' --output-bundle 'E:\SHAHAB-MCP\acceptance-pr8\owner-gold\tourism-0.2.8\snapshot'
+python -B '.\mcp core\acceptance\gold_pipeline.py' coverage --baseline tourism_0_2_8 --workspace 'E:\SHAHAB-MCP\acceptance-pr8\owner-gold\tourism-0.2.8\workspace'
+```
+
+برای هر نامزد، مالک باید یک JSON draft شامل `baseline_id`، `criterion_id`، `tool`، `scope`، `source_kind=independent_snapshot`، `snapshot_id`، گزیدهٔ دقیق `quote`، `operator` و `expected` بسازد؛ معیار باید واقعاً در plan و `gold_required` باشد. سپس دستورهای `candidate`، `review` با واردکردن دستی SHA کامل، `freeze` و `replay` به‌ترتیب اجرا می‌شوند. ثبت reviewer هویت رمزنگاری‌شده را اثبات نمی‌کند؛ تأیید باید واقعاً توسط مالک/بازبین انجام شود. خروجی fixture فقط در مسیر workspace موقت مجاز است و هرگز به `gold/saman.json` یا `gold/tourism.json` وارد نمی‌شود.
+
+اجرای نمونهٔ کامل فقط برای اثبات خود pipeline و با دادهٔ مصنوعی:
+
+```powershell
+python -B '.\mcp core\acceptance\gold_pipeline.py' demo --baseline saman --workspace 'E:\SHAHAB-MCP\acceptance-pr8\gold-pipeline-demo'
+```
+
+نمونهٔ بالا `NOT_A_BANK_RESULT` می‌دهد، Gold واقعی را تغییر نمی‌دهد و به‌هیچ‌وجه برای PASS بانک قابل استفاده نیست. Gold مورد تأیید در سه baseline همچنان صفر است؛ snapshot رسمی جاری و بازبینی انسانی بیرون از ابر لازم است.
+
 ## سه baseline مستقل
 
 | نام | artifact | وضعیت اجرای G03 |
@@ -70,4 +99,4 @@ Gold تنها پس از ثبت منبع رسمی، hash بدنه، زمان/من
 
 ## آزمون و حدود نتیجه
 
-اجرای محلی G03: ۲۶ آزمون روی Python 3.12.16 و MCP SDK محلی 1.29.0 موفق شد. CI قفل‌شده نیز در run `47535228603` روی Linux و Windows با Python 3.12.10 و MCP SDK 2.3.0 سبز شد؛ ۲۶/۲۶ آزمون در هر سیستم و آزمون‌های Windows PowerShell 5.1 و PowerShell 7.6.10 موفق بودند. وضعیت نسخهٔ جاری در بخش Checks همان PR دنبال می‌شود. اجرای زندهٔ بانک یا Reference در ابر انجام نشده و تعداد درخواست‌ها صفر است.
+برای اصلاحیه، CI باید روی HEAD نهایی دوباره اجرا شود. آزمون‌های Python شامل Full E2E در سه baseline با ۲۴ فراخوانی fixture، کنترل Gold مصنوعی، و تطبیق شمارنده‌های replay هستند. در Windows، workflow آزمون مسیر واقعی فارسی/منفی mojibake، identity نصب و مسیر installed-wheel مصنوعی را هم در Windows PowerShell 5.1 و PowerShell 7 اجرا می‌کند. هیچ درخواست زندهٔ بانک یا reference در ابر مجاز یا اجرا نشده است؛ نتیجهٔ نهایی باید از run تازهٔ PR8 خوانده شود.

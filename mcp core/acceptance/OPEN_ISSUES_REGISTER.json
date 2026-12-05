@@ -30,8 +30,8 @@
     {
       "id": "G03-05",
       "status": "PARTIAL_TOURISM_028_CAPTURE",
-      "impact": "Owner capture run 20261205T133137Z-bdac152a has 15/15 successful protocol responses and 0 protocol errors, but only 104 of 211 criteria were structurally checked: 104 pass, 1 fail, 3 unknown, 102 await Gold. `tb_read_document` returned null/suspect text and is a real extraction-quality failure; `tb_branches` is unverified unsupported.",
-      "next_action": "After independent Gold and source evidence are available, re-evaluate these exact bytes offline. Treat the current document extraction failure as a tool finding, not a harness failure."
+      "impact": "Owner capture run 20261205T133137Z-bdac152a has 15/15 protocol responses. The 211 exclusive criterion rows now reconcile: 104 PASS, 1 FAIL, 3 UNKNOWN, 102 GOLD_PENDING, 1 NOT_SUPPORTED_UNVERIFIED. Checked=106 is PASS+FAIL+NOT_SUPPORTED_EVIDENCED+NOT_SUPPORTED_UNVERIFIED; the capture still lacks independent current source bodies.",
+      "next_action": "After independent Gold/current source evidence is available, replay the exact original bytes. Keep the document-extraction failure and unsupported branches unverified; compare summary buckets against criterion_ledger."
     },
     {
       "id": "G03-06",
@@ -47,15 +47,15 @@
     },
     {
       "id": "G03-08",
-      "status": "RESOLVED_FINAL_CROSS_PLATFORM_CI_PASS",
-      "impact": "Resolved on report/package commit 9ee8d7ccb0afb1483b1bde3eb76325a85af6d1f4 by GitHub Actions run 47535228603 (run 21): Linux and Windows passed with MCP SDK 2.3.0; 26/26 tests per OS; Windows PowerShell 5.1 and PowerShell 7.6.10 passed.",
-      "next_action": "No implementation CI action remains; final metadata record validation is tracked in the PR checks. Semantic acceptance still depends on approved Gold and owner-local evidence."
+      "status": "PENDING_R3_CROSS_PLATFORM_CI",
+      "impact": "Run 22 (47535563213) validated the pre-remediation head only. R3 adds strict Windows Unicode, synthetic installed-wheel launcher and Full fixture workflow coverage; those changes are not proven until a new Linux/Windows run succeeds.",
+      "next_action": "Run the complete locked CI on the final R3 commit, including Windows PowerShell 5.1 and PowerShell 7.6.10. Preserve the PR open and unmerged."
     },
     {
       "id": "G03-09",
-      "status": "OWNER_APPROVAL_REQUIRED_FULL_BUDGET",
-      "impact": "The current runner is capped at 15 tool calls per run and does not provide an unrestricted full mode. The proposed full plan has 225 logical calls across three baselines in 15-call batches; each live tool call can make internal HTTP requests that the runner does not count.",
-      "next_action": "Owner reviews and approves the explicit batch plan, exact valid/invalid inputs and external network budgets before any full bank execution. Do not raise runner limits as part of this PR."
+      "status": "PARTIAL_FULL_OFFLINE_FIXTURE_ONLY",
+      "impact": "A deterministic Full planner/executor and PowerShell launcher now exist for offline fixture mode. It expands 225 rows into 15 batches; 24 fully specified calls execute on fixtures (8 per baseline), 201 remain BLOCKED for unknown input/schema/dependency/operator contracts. No live/reference mode is implemented or run.",
+      "next_action": "Owner/maintainer must supply and review exact contracts/arguments/dependency resolvers for blocked scenarios and separately approve external egress/budget before any live Full design or execution."
     },
     {
       "id": "G03-10",
@@ -68,6 +68,54 @@
       "status": "OPEN_NOT_MEASURED",
       "impact": "No monotonic start/end timer was started at mission activation; total task duration is not measurable from the execution ledger.",
       "next_action": "Report `NOT_MEASURED`; measure durations only for commands that were actually timed."
+    },
+    {
+      "id": "G03-12",
+      "status": "PENDING_R3_CROSS_PLATFORM_CI",
+      "impact": "U01 was corrected with ASCII-only PowerShell source, codepoint-built Persian oracles, strict path/JSON round-trips and a negative run22 mojibake assertion. A synthetic installed-wheel launcher test exercises version/hash and fail-closed paths. No Windows PowerShell runtime exists in the cloud executor.",
+      "next_action": "Confirm both scripts and the Full launcher path on Windows PowerShell 5.1 and PowerShell 7 in the new PR8 CI run."
+    },
+    {
+      "id": "G03-13",
+      "status": "OPEN_BLOCKED_FULL_SCENARIOS",
+      "impact": "Full offline fixture E2E attempted 24 of 225 planned rows; 201 are explicitly blocked rather than guessed. The implemented fixture cannot substitute for negative-input, empty/not-found, pagination and dependent-ID contracts missing from the current profiles/reference plan.",
+      "next_action": "Resolve each blocked row with pinned profile schema/arguments/output dependency and scenario-specific assertions; do not mark a row N/A without contract evidence and do not expand live budget implicitly."
+    },
+    {
+      "id": "G03-14",
+      "status": "OPEN_GOLD_OWNER_EVIDENCE",
+      "impact": "Synthetic snapshot-to-candidate/review/freeze/replay works and collector outputs can now be imported offline. Coverage audit enumerates all 306 Gold-dependent criterion IDs (102 per baseline) as missing. Real approved Gold remains 0; historical 37 Tourism candidates lack criterion mapping and raw bodies in this checkout.",
+      "next_action": "Owner supplies current allowlisted official snapshots and independent criterion-specific expected values, then personally reviews the candidate SHA and records approval. Keep fixtures outside canonical gold/ and do not claim cryptographic reviewer authentication."
     }
-  ]
+  ],
+  "remediation_r3": {
+    "updated_at_utc": "2026-12-05T16:02:41Z",
+    "branch": "mission/acceptance-harness-g01",
+    "pr": 8,
+    "network_requests": 0,
+    "new_ci_required": true,
+    "full_fixture": {
+      "planned": 225,
+      "applicable": 24,
+      "attempted": 24,
+      "succeeded": 24,
+      "failed": 0,
+      "blocked": 201,
+      "not_run": 0
+    },
+    "gold_coverage": {
+      "criteria": 306,
+      "approved": 0
+    },
+    "replay_criteria": {
+      "total": 211,
+      "checked": 106,
+      "pass": 104,
+      "fail": 1,
+      "unknown": 3,
+      "gold_pending": 102,
+      "not_supported_unverified": 1,
+      "reconciled": true
+    }
+  }
 }

@@ -40,7 +40,14 @@ jobs:
           & (Join-Path $acceptance 'Test-InstalledIdentity.ps1') -AcceptanceRoot $acceptance
           & (Join-Path $acceptance 'Test-LauncherUnicodePath.ps1') -HarnessPythonPath $python -AcceptanceRoot $acceptance
           if ($LASTEXITCODE -ne 0) { throw 'Windows PowerShell 5.1 Unicode path/offline profile invocation failed.' }
+          & (Join-Path $acceptance 'Test-LauncherInstalledWheel.ps1') -HarnessPythonPath $python -AcceptanceRoot $acceptance
+          if ($LASTEXITCODE -ne 0) { throw 'Windows PowerShell 5.1 synthetic installed-wheel launcher test failed.' }
           $launcher = Join-Path $acceptance 'Run-BankMcpAcceptance.ps1'
+          $fullOutput = Join-Path $env:RUNNER_TEMP 'shahab-acceptance-full-fixture-ps51'
+          & $launcher -Bank fixture -Suite full -Mode offline -HarnessPythonPath $python -Output $fullOutput
+          if ($LASTEXITCODE -ne 0) { throw 'Windows PowerShell 5.1 full offline fixture execution failed.' }
+          $fullResult = Get-Content -Raw -Encoding UTF8 (Join-Path $fullOutput 'full-offline-fixture\result.json') | ConvertFrom-Json
+          if ($fullResult.planned -ne 225 -or $fullResult.applicable -ne 24 -or $fullResult.attempted -ne 24 -or $fullResult.succeeded -ne 24 -or $fullResult.blocked -ne 201 -or $fullResult.live_requests -ne 0) { throw 'Full-suite fixture result counts did not reconcile.' }
           $output = Join-Path $env:RUNNER_TEMP 'shahab-acceptance-fixture'
           & $launcher -Bank fixture -Mode offline -HarnessPythonPath $python -Output $output
           if ($LASTEXITCODE -ne 0) { throw 'PowerShell fixture success path failed.' }
@@ -80,4 +87,12 @@ jobs:
           & (Join-Path $acceptance 'Test-InstalledIdentity.ps1') -AcceptanceRoot $acceptance
           & (Join-Path $acceptance 'Test-LauncherUnicodePath.ps1') -HarnessPythonPath $python -AcceptanceRoot $acceptance
           if ($LASTEXITCODE -ne 0) { throw 'PowerShell 7 Unicode path/offline profile invocation failed.' }
+          & (Join-Path $acceptance 'Test-LauncherInstalledWheel.ps1') -HarnessPythonPath $python -AcceptanceRoot $acceptance
+          if ($LASTEXITCODE -ne 0) { throw 'PowerShell 7 synthetic installed-wheel launcher test failed.' }
+          $launcher = Join-Path $acceptance 'Run-BankMcpAcceptance.ps1'
+          $fullOutput = Join-Path $env:RUNNER_TEMP 'shahab-acceptance-full-fixture-pwsh'
+          & $launcher -Bank fixture -Suite full -Mode offline -HarnessPythonPath $python -Output $fullOutput
+          if ($LASTEXITCODE -ne 0) { throw 'PowerShell 7 full offline fixture execution failed.' }
+          $fullResult = Get-Content -Raw -Encoding UTF8 (Join-Path $fullOutput 'full-offline-fixture\result.json') | ConvertFrom-Json
+          if ($fullResult.planned -ne 225 -or $fullResult.applicable -ne 24 -or $fullResult.attempted -ne 24 -or $fullResult.succeeded -ne 24 -or $fullResult.blocked -ne 201 -or $fullResult.live_requests -ne 0) { throw 'Full-suite fixture result counts did not reconcile.' }
           Write-Output "Windows PowerShell 5.1: tested in separate powershell job; PowerShell 7: $($PSVersionTable.PSVersion.ToString())"

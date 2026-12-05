@@ -249,6 +249,25 @@ def validate_packet(capture_path: Path, invocation_path: Path | None,
                                                    and zip_result.get("embedded_equals_external_manifest")))}
 
 
+CRITERION_STATUSES = (
+    "PASS", "FAIL", "UNKNOWN", "GOLD_PENDING", "NOT_SUPPORTED_EVIDENCED",
+    "NOT_SUPPORTED_UNVERIFIED", "NOT_APPLICABLE", "BLOCKED", "NOT_RUN",
+)
+CHECKED_CRITERION_STATUSES = {
+    "PASS", "FAIL", "NOT_SUPPORTED_EVIDENCED", "NOT_SUPPORTED_UNVERIFIED",
+}
+
+
+def _criteria_accounting(criteria: list[dict[str, Any]]) -> tuple[dict[str, int], int]:
+    counts = Counter(item["status"] for item in criteria)
+    buckets = {status: counts[status] for status in CRITERION_STATUSES}
+    buckets.update({status: count for status, count in counts.items() if status not in buckets})
+    if sum(buckets.values()) != len(criteria):
+        raise ValueError("criterion_status_count_mismatch")
+    checked = sum(counts[status] for status in CHECKED_CRITERION_STATUSES)
+    return buckets, checked
+
+
 def evaluate(capture_path: Path, gold_path: Path, snapshot_root: Path,
              invocation_path: Path | None = None, report_path: Path | None = None,
              manifest_path: Path | None = None, zip_path: Path | None = None,
@@ -302,6 +321,7 @@ def evaluate(capture_path: Path, gold_path: Path, snapshot_root: Path,
                     criteria.append(_criterion(result["id"], result["op"], "PASS" if result["passed"] else "FAIL",
                                                result["path"], result.get("expected"), result.get("observed"),
                                                result.get("error") or ("Gold assertion mismatch" if not result["passed"] else ""), True))
+        criterion_status_counts, criteria_checked = _criteria_accounting(criteria)
         criterion_counts = Counter(c["status"] for c in criteria)
         protocol_call = item.get("call_succeeded")
         protocol = "UNKNOWN" if protocol_call is None else ("PASS" if protocol_call and not is_error else "FAIL")
@@ -326,9 +346,13 @@ def evaluate(capture_path: Path, gold_path: Path, snapshot_root: Path,
                       "evidence_grade": evidence_grade,
                       "source_body_available_in_capture": source_body},
                   "semantic_coverage_axis": semantic_status,
-                  "required_criteria": len(criteria), "criteria_checked": sum(criterion_counts[x] for x in ("PASS","FAIL","NOT_SUPPORTED_EVIDENCED","NOT_SUPPORTED_UNVERIFIED")),
+                  "required_criteria": len(criteria),
+                  "criteria_checked": criteria_checked,
                   "criteria_passed": criterion_counts["PASS"], "criteria_failed": criterion_counts["FAIL"],
                   "criteria_unknown": criterion_counts["UNKNOWN"], "criteria_pending": criterion_counts["GOLD_PENDING"],
+                  "criteria_not_supported_evidenced": criterion_counts["NOT_SUPPORTED_EVIDENCED"],
+                  "criteria_not_supported_unverified": criterion_counts["NOT_SUPPORTED_UNVERIFIED"],
+                  "criteria_status_counts": criterion_status_counts,
                   "criteria": criteria, "capture_assertion_rows": len(old_assertions),
                   "response_sha256": None, "raw_response_available": response is not None,
                   "semantic_status": semantic_status}
@@ -338,6 +362,7 @@ def evaluate(capture_path: Path, gold_path: Path, snapshot_root: Path,
         for c in criteria:
             ledger.append({"run_id": capture.get("run_id"), "profile": capture.get("profile_name"),
                            "runner_schema": "acceptance-replay-v2", "criterion_id": c["criterion_id"],
+                           "status": c["status"],
                            "tool": name, "field_path": c["field_path"], "expected": c["expected"],
                            "observed": c["observed"], "source_ref": c["source_ref"],
                            "evidence_grade": c["evidence_grade"], "reason": c["failure_reason"],
@@ -353,18 +378,28 @@ def evaluate(capture_path: Path, gold_path: Path, snapshot_root: Path,
         inv = invocation_by_tool.get(detail["tool"])
         response_hash_matches.append(bool(inv and inv.get("response_sha256") == detail.get("response_sha256")))
     expected_count = capture.get("expected_tool_count")
+    aggregate_status_counts = Counter()
+    for detail in detail_rows:
+        aggregate_status_counts.update(detail["criteria_status_counts"])
+    required_criteria = sum(d["required_criteria"] for d in detail_rows)
+    if sum(aggregate_status_counts.values()) != required_criteria:
+        raise ValueError("aggregate_criterion_status_count_mismatch")
     summary = {"tools_in_capture": len(raw_tools), "expected_tools": expected_count,
                "calls_started_in_capture": sum(bool(t.get("call_started")) for t in raw_tools),
                "responses_succeeded_in_capture": sum(bool(t.get("call_succeeded")) for t in raw_tools),
                "protocol_errors": sum(bool(_payload(t)[1]) for t in raw_tools),
                "business_status_counts": dict(business_counts), "freshness_reported_counts": dict(freshness_counts),
                "semantic_status_counts": dict(Counter(d["semantic_coverage_axis"] for d in detail_rows)),
-               "required_criteria": sum(d["required_criteria"] for d in detail_rows),
+               "required_criteria": required_criteria,
                "criteria_checked": sum(d["criteria_checked"] for d in detail_rows),
                "criteria_passed": sum(d["criteria_passed"] for d in detail_rows),
                "criteria_failed": sum(d["criteria_failed"] for d in detail_rows),
                "criteria_unknown": sum(d["criteria_unknown"] for d in detail_rows),
                "criteria_pending": sum(d["criteria_pending"] for d in detail_rows),
+               "criteria_not_supported_evidenced": sum(d["criteria_not_supported_evidenced"] for d in detail_rows),
+               "criteria_not_supported_unverified": sum(d["criteria_not_supported_unverified"] for d in detail_rows),
+               "criteria_status_counts": dict(aggregate_status_counts),
+               "criteria_accounting_reconciled": sum(aggregate_status_counts.values()) == required_criteria,
                "invocation_rows": len(invocations), "invocation_tool_counts": dict(call_lookup),
                "invocation_result_links_valid": (len(invocations) == len(raw_tools) and all(response_hash_matches)),
                "invocation_result_links_checked": len(response_hash_matches),
@@ -379,7 +414,7 @@ def evaluate(capture_path: Path, gold_path: Path, snapshot_root: Path,
                              for assertion in scenario.get("content_assertions", [])]
     historical_counts = {"passed": sum(bool(item.get("passed")) for item in historical_assertions),
                          "total": len(historical_assertions)}
-    return {"schema_version": 2, "evaluator_version": "g03-offline-2.0.0", "run_id": capture.get("run_id"),
+    return {"schema_version": 2, "evaluator_version": "g03-offline-2.1.0", "run_id": capture.get("run_id"),
             "mode": "OFFLINE_REPLAY_NO_SERVER_NO_NETWORK", "capture_sha256": hashlib.sha256(capture_path.read_bytes()).hexdigest(),
             "network_requests": 0, "server_started": False,
             "capture_schema_version": capture.get("schema_version"), "packet_integrity": packet,

@@ -329,6 +329,22 @@ async def execute(profile: dict[str, Any], profile_path: Path, mode: str, output
         guard = server.get("offline_guard")
         if guard == "synthetic_fixture" and profile["artifact"].get("kind") == "synthetic fixture":
             pass
+        elif guard == "synthetic_installed_wheel_fixture":
+            artifact = profile["artifact"]
+            fixture_server = Path(__file__).resolve().with_name("fixture_server.py")
+            command_path = Path(command).resolve() if Path(command).is_absolute() else None
+            fixture_args = [str(Path(args[0]).resolve())] if args else []
+            fixture_env = server.get("env", {})
+            if not (
+                os.environ.get("SHAHAB_ACCEPTANCE_TEST_ONLY_SYNTHETIC_INSTALLED_WHEEL") == "YES"
+                and artifact.get("kind") == "installed_wheel"
+                and artifact.get("synthetic_test_fixture") is True
+                and profile.get("bank_id", "").endswith("_synthetic_installed_wheel_fixture")
+                and command_path == Path(sys.executable).resolve()
+                and fixture_args == [str(fixture_server)]
+                and fixture_env.get("FIXTURE_TOOL_PREFIX") == "tb"
+            ):
+                raise RuntimeError("offline_run_refused:synthetic_installed_wheel_test_guard_mismatch")
         elif guard == "saman_replay" and profile["bank_id"] == "saman":
             replay_root = Path(env.get("SAMAN_MCP_REPLAY_DIR", ""))
             if not replay_root.is_dir() or not any(replay_root.glob("*.body")) or not any(replay_root.glob("*.json")):

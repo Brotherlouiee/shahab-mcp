@@ -1,5 +1,7 @@
 param(
   [ValidateSet('saman','tourism','tourism-0.2.8','fixture')][string]$Bank = 'saman',
+  [ValidateSet('smoke','full')][string]$Suite = 'smoke',
+  [switch]$Resume,
   [ValidateSet('preflight','offline','reference','live')][string]$Mode = 'offline',
   [string]$Output = 'acceptance-runs',
   [string]$Profile,
@@ -16,6 +18,11 @@ $AcceptanceRoot = $PSScriptRoot
 $ProfilePath = if ($Profile) { (Resolve-Path $Profile).Path } else { Join-Path $AcceptanceRoot "profiles\$Bank.json" }
 if (-not (Test-Path $ProfilePath -PathType Leaf)) { throw "Profile not found: $ProfilePath" }
 $ProfileData = Get-Content -Raw -Encoding UTF8 $ProfilePath | ConvertFrom-Json
+
+if ($Suite -eq 'full' -and $Mode -ne 'offline') {
+  throw 'Full suite is fixture-only in this release; only -Mode offline is supported.'
+}
+if ($Resume -and $Suite -ne 'full') { throw '-Resume is supported only with -Suite full.' }
 
 if ($Mode -eq 'preflight') {
   $Preflight = Join-Path $AcceptanceRoot 'Test-BankMcpPreflight.ps1'
@@ -58,6 +65,22 @@ if ($LASTEXITCODE -ne 0) { throw 'Harness Python environment failed pip check.' 
 if ($LASTEXITCODE -ne 0) { throw 'Harness dependency versions do not match requirements.lock.' }
 
 $OutputPath = if ([IO.Path]::IsPathRooted($Output)) { $Output } else { Join-Path $RepoRoot $Output }
+if ($Suite -eq 'full') {
+  $FullSuite = Join-Path $AcceptanceRoot 'full_suite.py'
+  $FullPlan = Join-Path $OutputPath 'full-plan.json'
+  $FullRun = Join-Path $OutputPath 'full-offline-fixture'
+  if ($Resume) {
+    if (-not (Test-Path -LiteralPath $FullPlan -PathType Leaf)) { throw 'Full resume requires the original full-plan.json.' }
+  } else {
+    & $HarnessPythonPath $FullSuite plan --output $FullPlan
+    if ($LASTEXITCODE -ne 0) { throw 'Full fixture planner failed.' }
+  }
+  $FullRunArgs = @($FullSuite,'run','--plan',$FullPlan,'--output',$FullRun,'--mode','offline','--fixture-only')
+  if ($Resume) { $FullRunArgs += '--resume' }
+  & $HarnessPythonPath @FullRunArgs
+  if ($LASTEXITCODE -ne 0) { throw 'Full offline fixture execution failed.' }
+  exit 0
+}
 if ($Mode -eq 'reference') {
   if (-not $ReferenceUrl -or $ReferenceUrl.Count -gt 3) { throw 'Reference mode requires one to three explicit -ReferenceUrl values.' }
   $CollectorOutput = Join-Path $OutputPath ("reference\" + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ') + '-' + [Guid]::NewGuid().ToString('N').Substring(0,8))
