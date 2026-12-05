@@ -64,7 +64,7 @@
       "rea_evidence_id": "ev_22d3f24271888280aa3dc4a38b1a3bf778f89df04ba61473c7bea80b175aca09",
       "artifact_sha256": "321c1c02a71b14291d267b01249412fbd45406b9f635da629cbae3cd9b7dd25a",
       "status": "partial; three files inventoried, none parsed",
-      "error": "Win32 5: Open Windows path component C:\\Users\\SEVENC~1 access denied"
+      "error": "Win32 5: Open Windows path component [LOCAL_USER_PATH_REDACTED] access denied"
     }
   ],
   "browser_replay": {

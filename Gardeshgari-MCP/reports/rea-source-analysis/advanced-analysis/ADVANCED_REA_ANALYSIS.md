@@ -39,7 +39,7 @@ GET صفحهٔ شعب هیچ جدول یا ردیف نتیجه در HTML اول�
 
 ## REA و ارزش مهندسی
 
-REA CLI 7.0.0 واقعاً اجرا شد. `analyze-javascript-application` سه فایل را inventory کرد، اما پیش از parse به علت خطای native self-test ویندوز متوقف شد: دسترسی به مؤلفهٔ مسیر کوتاه `C:\Users\SEVENC~1` با Win32 5 رد شد. Evidence partial با شناسهٔ `ev_22d3f24271888280aa3dc4a38b1a3bf778f89df04ba61473c7bea80b175aca09` ثبت شده است؛ آمار آن ۳ فایل مرتبط، صفر فایل parse‌شده و پوشش partial است. این شاهد را تحلیل موفق کد جاوااسکریپت معرفی نمی‌کنیم.
+REA CLI 7.0.0 واقعاً اجرا شد. `analyze-javascript-application` سه فایل را inventory کرد، اما پیش از parse به علت خطای native self-test ویندوز متوقف شد: دسترسی به مؤلفهٔ مسیر کوتاه `[LOCAL_USER_PATH_REDACTED]` با Win32 5 رد شد. Evidence partial با شناسهٔ `ev_22d3f24271888280aa3dc4a38b1a3bf778f89df04ba61473c7bea80b175aca09` ثبت شده است؛ آمار آن ۳ فایل مرتبط، صفر فایل parse‌شده و پوشش partial است. این شاهد را تحلیل موفق کد جاوااسکریپت معرفی نمی‌کنیم.
 
 ارزش افزودهٔ REA در این اجرای تکمیلی نسبت به parser مستقیم HTML ثابت نشد: استخراج زوج‌های FAQ، محصول و لینک PDF با HTML/BeautifulSoup دقیق‌تر بود. REA یک inventory و Evidence قابل انتساب تولید کرد، اما parser/رفتار بانک را حل نکرد. کنترل شبکه با probe دامنه، IP، POST و WebSocket تأیید شد؛ بازپخش محلی JavaScript انجام شد، ولی کلیک FAQ تغییری در DOM قابل اندازه‌گیری ایجاد نکرد. این نتیجه رفتار زندهٔ بانک نیست.
 

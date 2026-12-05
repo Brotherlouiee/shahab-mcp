@@ -149,7 +149,7 @@
     "tool": "REA CLI 7.0.0 analyze-javascript-application",
     "evidence_id": "ev_22d3f24271888280aa3dc4a38b1a3bf778f89df04ba61473c7bea80b175aca09",
     "result": "partial; 3 files inventoried, 0 parsed, provider aborted before parse",
-    "reason": "Windows native self-test failed: Open Windows path component [C:\\Users\\SEVENC~1] (Win32 5): Access is denied",
+    "reason": "Windows native self-test failed: Open Windows path component [LOCAL_USER_PATH_REDACTED] (Win32 5): Access is denied",
     "evidence_path": "tourism_rea_analysis/captures/advanced_raw/rea-js-evidence.json"
   }
 }
