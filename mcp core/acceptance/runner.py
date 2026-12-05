@@ -592,7 +592,7 @@ def main() -> int:
     except Exception as exc:
         print(f"setup_error:{type(exc).__name__}:{exc}", file=sys.stderr)
         return 4
-    print(json.dumps({"run_id": result["run_id"], "output": str(args.output.resolve()), "summary": result["summary"]}, ensure_ascii=False))
+    print(json.dumps({"run_id": result["run_id"], "output": str(args.output.resolve()), "summary": result["summary"]}, ensure_ascii=True))
     if result["summary"]["failed"] or result["transport_error"] or not result["runtime"]["version_checks_pass"] or not result["inventory_valid"]:
         return 1
     if result["summary"]["calls_started"] != result["summary"]["expected"]:
