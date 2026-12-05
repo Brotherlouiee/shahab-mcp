@@ -358,7 +358,9 @@ async def execute(profile: dict[str, Any], profile_path: Path, mode: str, output
                 outputs: dict[str, dict[str, Any]] = {}
                 for spec in profile["tools"]:
                     entry = {"tool": spec["name"], "status": "NOT_RUN", "duration_ms": None,
-                             "assertions": [], "gold_status": "GOLD_PENDING"}
+                             "assertions": [], "gold_status": "GOLD_PENDING",
+                             "semantic_status": "GOLD_PENDING", "call_started": False,
+                             "call_succeeded": False, "criteria_checked": 0, "criteria_unchecked": 0}
                     if spec["name"] not in actual_tools:
                         entry["status"] = "FAIL"
                         entry["error"] = "tool_not_advertised"
@@ -389,6 +391,7 @@ async def execute(profile: dict[str, Any], profile_path: Path, mode: str, output
                         continue
                     then = time.monotonic()
                     call_started = utc_now()
+                    entry["call_started"] = True
                     try:
                         raw = await asyncio.wait_for(session.call_tool(spec["name"], arguments=arguments), timeout=float(server.get("tool_timeout_seconds", 30)))
                         response = sanitize(jsonable_result(raw))
@@ -407,6 +410,7 @@ async def execute(profile: dict[str, Any], profile_path: Path, mode: str, output
                         outputs[spec.get("output_key", spec["name"])] = output
                         entry["response"] = response
                         entry["is_error"] = response["isError"]
+                        entry["call_succeeded"] = not response["isError"]
                         gold = spec.get("gold_records", gold_by_tool.get(spec["name"], []))
                         gold_assertions = [{"id": row.get("criterion_id", "gold"), **row.get("expected", {}), "severity": row.get("severity", "major"), "evidence_ref": row.get("criterion_id")} for row in gold if isinstance(row.get("expected"), dict)]
                         entry["assertions"] = evaluate_assertions(response, spec.get("assertions", []) + gold_assertions)
@@ -417,8 +421,16 @@ async def execute(profile: dict[str, Any], profile_path: Path, mode: str, output
                         gold_states = [evaluate_gold_record(record) for record in gold]
                         entry["gold_status"] = "READY" if gold and all(state == "READY" for state, _ in gold_states) else "GOLD_PENDING"
                         entry["status"] = "FAIL" if response["isError"] or any(not item["passed"] for item in entry["assertions"]) else ("TRANSPORT_OK_OFFLINE" if mode == "offline" else "OBSERVED")
-                        if gold and entry["gold_status"] == "READY":
-                            entry["semantic_status"] = "PASS" if all(item["passed"] for item in entry["assertions"]) else "FAIL"
+                        valid_gold = [record for record, (state, _) in zip(gold, gold_states) if state == "READY"]
+                        required_ids = set(spec.get("required_criteria", []))
+                        valid_required = {record.get("criterion_id") for record in valid_gold}
+                        entry["criteria_checked"] = len(entry["assertions"])
+                        entry["criteria_unchecked"] = max(0, len(required_ids - valid_required))
+                        failed_assertions = any(not item["passed"] for item in entry["assertions"])
+                        if response["isError"] or failed_assertions:
+                            entry["semantic_status"] = "FAIL"
+                        elif required_ids and required_ids.issubset(valid_required):
+                            entry["semantic_status"] = "PASS"
                         else:
                             entry["semantic_status"] = "GOLD_PENDING"
                         entry["gold_validation"] = [{"status": state, "reason": why} for state, why in gold_states]
@@ -447,8 +459,17 @@ async def execute(profile: dict[str, Any], profile_path: Path, mode: str, output
         "transport": "MCP SDK / STDIO", "advertised_tool_count": len(actual_tools),
         "expected_tool_count": len(profile["tools"]), "inventory_valid": inventory_valid if not transport_error else False,
         "transport_error": transport_error, "tools": results,
-        "summary": {"attempted": len(results), "transport_ok": sum(x["status"] in {"TRANSPORT_OK_OFFLINE", "OBSERVED"} for x in results),
-                    "failed": sum(x["status"] == "FAIL" for x in results), "gold_pending": sum(x["semantic_status"] == "GOLD_PENDING" for x in results)},
+        "summary": {"expected": len(profile["tools"]), "advertised": len(actual_tools),
+                    "calls_started": sum(x["call_started"] for x in results),
+                    "responses_succeeded": sum(x["call_succeeded"] for x in results),
+                    "transport_ok": sum(x["status"] in {"TRANSPORT_OK_OFFLINE", "OBSERVED"} for x in results),
+                    "failed": sum(x["status"] == "FAIL" for x in results),
+                    "blocked": sum(x["status"] == "BLOCKED_DEPENDENCY" for x in results),
+                    "not_run": sum(x["status"].startswith("NOT_RUN") for x in results),
+                    "attempted": sum(x["call_started"] for x in results),
+                    "gold_pending": sum(x["semantic_status"] == "GOLD_PENDING" for x in results),
+                    "semantic_pass": sum(x["semantic_status"] == "PASS" for x in results),
+                    "semantic_fail": sum(x["semantic_status"] == "FAIL" for x in results)},
         "limitations": ["Offline fixture/replay does not constitute live bank acceptance.",
                         "This runner does not enforce process-wide egress policy; live mode requires an externally enforced allowlist."]
     }
@@ -458,7 +479,13 @@ async def execute(profile: dict[str, Any], profile_path: Path, mode: str, output
     report_lines = ["# گزارش اجرای هارنس پذیرش", "", f"شناسه اجرا: `{run_id}`", f"بانک: {profile['bank_name']}",
                     f"حالت: `{mode}`", f"فراخوانی موفق پروتکل: {report['summary']['transport_ok']} از {report['summary']['attempted']}",
                     f"شکست: {report['summary']['failed']}", f"موارد مرجع در انتظار: {report['summary']['gold_pending']}",
-                    "", "موفقیت STDIO به معنی پذیرش معنایی یا زنده نیست."]
+                    "", "## وضعیت ابزارها", "", "| ابزار | وضعیت اجرا | وضعیت معنا | معیارهای سنجیده/باز | جزئیات |", "|---|---|---|---:|---|"]
+    for item in results:
+        detail = item.get("error", "")
+        if item.get("assertions"):
+            detail = "; ".join(f"{a['id']}={'PASS' if a['passed'] else 'FAIL'}" for a in item["assertions"])
+        report_lines.append(f"| `{item['tool']}` | `{item['status']}` | `{item['semantic_status']}` | {item['criteria_checked']}/{item['criteria_unchecked']} باز | {detail} |")
+    report_lines += ["", "موفقیت STDIO به معنی پذیرش معنایی یا زنده نیست."]
     (out / "report.md").write_text("\n".join(report_lines) + "\n", encoding="utf-8")
     deliverable_files = []
     for path in sorted(out.rglob("*")):
@@ -497,7 +524,11 @@ def main() -> int:
         print(f"setup_error:{type(exc).__name__}:{exc}", file=sys.stderr)
         return 4
     print(json.dumps({"run_id": result["run_id"], "output": str(args.output.resolve()), "summary": result["summary"]}, ensure_ascii=False))
-    return 0 if result["summary"]["failed"] == 0 and not result["transport_error"] and result["runtime"]["version_checks_pass"] and result["inventory_valid"] else 1
+    if result["summary"]["failed"] or result["transport_error"] or not result["runtime"]["version_checks_pass"] or not result["inventory_valid"]:
+        return 1
+    if result["summary"]["calls_started"] != result["summary"]["expected"]:
+        return 3
+    return 0
 
 
 if __name__ == "__main__":
