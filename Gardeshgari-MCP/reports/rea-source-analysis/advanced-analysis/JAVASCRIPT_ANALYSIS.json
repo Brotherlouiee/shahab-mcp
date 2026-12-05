@@ -1,0 +1,155 @@
+{
+  "coverage": "six exact script URLs observed in official pages; 6 GET attempts recorded, 5 page asset bodies analyzed; no code executed by static scan",
+  "files": [
+    {
+      "id": "js_common_b060",
+      "sha256": "85bb04b242780f41e47189b464a683504cac6e8ddca87301518014c00fbb92ea",
+      "bytes": 145002,
+      "mime": "text/javascript",
+      "request_syntax_counts": {
+        "\\$\\.ajax\\s*\\(": 7,
+        "\\$\\.getJSON\\s*\\(": 0,
+        "\\bfetch\\s*\\(": 0,
+        "new\\s+XMLHttpRequest": 1,
+        "\\baxios\\.": 0,
+        "\\$\\.post\\s*\\(": 0,
+        "\\.submit\\s*\\(": 0
+      },
+      "interpretation": "bounded lexical scan only; no-match does not prove no network behavior"
+    },
+    {
+      "id": "js_common_dd267",
+      "sha256": "a7acb70faa1ed31dd1219dcf637571c2c9ad3456f5777f43d8a752bf1bef6c93",
+      "bytes": 564795,
+      "mime": "text/javascript",
+      "request_syntax_counts": {
+        "\\$\\.ajax\\s*\\(": 4,
+        "\\$\\.getJSON\\s*\\(": 1,
+        "\\bfetch\\s*\\(": 0,
+        "new\\s+XMLHttpRequest": 0,
+        "\\baxios\\.": 0,
+        "\\$\\.post\\s*\\(": 0,
+        "\\.submit\\s*\\(": 3
+      },
+      "interpretation": "bounded lexical scan only; no-match does not prove no network behavior"
+    },
+    {
+      "id": "js_branches_5cf",
+      "sha256": "3fcf966f74e52eda016547bf01b5ceb348402d21809184eb2f14c751fdd1d56c",
+      "bytes": 75696,
+      "mime": "text/javascript",
+      "request_syntax_counts": {
+        "\\$\\.ajax\\s*\\(": 0,
+        "\\$\\.getJSON\\s*\\(": 0,
+        "\\bfetch\\s*\\(": 0,
+        "new\\s+XMLHttpRequest": 0,
+        "\\baxios\\.": 0,
+        "\\$\\.post\\s*\\(": 0,
+        "\\.submit\\s*\\(": 0
+      },
+      "interpretation": "bounded lexical scan only; no-match does not prove no network behavior"
+    },
+    {
+      "id": "js_product_faq_77ee",
+      "sha256": "7d04e052d555cbfddf402028cd94d70dd0a68808d4b42e9a7209300da77ac3ee",
+      "bytes": 46534,
+      "mime": "text/javascript",
+      "request_syntax_counts": {
+        "\\$\\.ajax\\s*\\(": 0,
+        "\\$\\.getJSON\\s*\\(": 0,
+        "\\bfetch\\s*\\(": 0,
+        "new\\s+XMLHttpRequest": 0,
+        "\\baxios\\.": 0,
+        "\\$\\.post\\s*\\(": 0,
+        "\\.submit\\s*\\(": 0
+      },
+      "interpretation": "bounded lexical scan only; no-match does not prove no network behavior"
+    },
+    {
+      "id": "js_documents_d303",
+      "sha256": "126792c11f0106085faf8eeb543ecbf094b316ec0a36c47365f635de37af97cc",
+      "bytes": 58937,
+      "mime": "text/javascript",
+      "request_syntax_counts": {
+        "\\$\\.ajax\\s*\\(": 0,
+        "\\$\\.getJSON\\s*\\(": 0,
+        "\\bfetch\\s*\\(": 0,
+        "new\\s+XMLHttpRequest": 0,
+        "\\baxios\\.": 0,
+        "\\$\\.post\\s*\\(": 0,
+        "\\.submit\\s*\\(": 0
+      },
+      "interpretation": "bounded lexical scan only; no-match does not prove no network behavior"
+    },
+    {
+      "id": "js_common_496",
+      "sha256": "770e0287f7858ecaac5d73ca24092f85085595b74551beb8521c4c7caef8c442",
+      "bytes": 383,
+      "mime": "text/javascript",
+      "request_syntax_counts": {
+        "\\$\\.ajax\\s*\\(": 0,
+        "\\$\\.getJSON\\s*\\(": 0,
+        "\\bfetch\\s*\\(": 0,
+        "new\\s+XMLHttpRequest": 0,
+        "\\baxios\\.": 0,
+        "\\$\\.post\\s*\\(": 0,
+        "\\.submit\\s*\\(": 0
+      },
+      "interpretation": "bounded lexical scan only; no-match does not prove no network behavior"
+    }
+  ],
+  "branch_page_inline_scripts": [
+    {
+      "characters": 287,
+      "sha256": "93a35c1b0e59df7a059a313a22027b6b04ef9edc612d6b609bdee62581a8850c",
+      "contains_url_like": true,
+      "route_strings": [
+        "https://www.tourismbank.ir/fa/",
+        "https://www.tourismbank.ir/fa/../config/themes/tourismbank/",
+        "https://www.tourismbank.ir/fa/../config/themes/tourismbank/images/fa/"
+      ],
+      "handler_names": [],
+      "snippet": "var themePath='https://www.tourismbank.ir/fa/../config/themes/tourismbank/';\r\n\t\t\t\t\tvar imgPath='https://www.tourismbank.ir/fa/../config/themes/tourismbank/images/fa/';\r\n\t\t\t\t\tvar basePath='https://www.tourismbank.ir/fa/';\r\n\t\t\t\t\tvar sisVersion = '3.1.2.1_65';\r\n\t\t\t\t\tvar efdw = '6';"
+    },
+    {
+      "characters": 465,
+      "sha256": "223c0a17fba2e13d8fa1ecde21aa6e0d9bd1616982ba8c390afddc66adf3bf6a",
+      "contains_url_like": false,
+      "route_strings": [],
+      "handler_names": [],
+      "snippet": "$(function() {\n\t\t\tvar acClickFunc = function(a){\n\t\t\t\t\t$(this).parent().next().slideToggle();\n\t\t\t\t\tif($(this).parent().hasClass(\"acMenuActive\")) {\n\t\t\t\t\t\t$(this).parent().removeClass(\"acMenuActive\")\n\t\t\t\t\t}\n\t\t\t\t\telse {\n\t\t\t\t\t\t$(this).parent().addClass(\"acMenuActive\")\n\t\t\t\t\t}\n\t\t\t\t\ta.preventDefault();\n\t\t\t\t};\n\t\t\t$(\".acMenuBid- ul li.facMenuHasChild > a .acMenuIcon\").click(acClickFunc);\n\t\t\t$(\".acMenuBid- ul li.oacMenuHasChild > a .acMenuIcon\").click(acClickFunc);\n\t\t\t});"
+    },
+    {
+      "characters": 12640,
+      "sha256": "894e460d76d29c89febff917003e1efcaacfe561e751e2c24fd650c0e129a2f5",
+      "contains_url_like": true,
+      "route_strings": [
+        "/fa//index.php?module=cdk&func=loadobject&system=cdk&sismodule=",
+        "/fa/portlets/sisRapid/dream/libs/V2.56/module/sisLoadClientImage.php",
+        "/fa/portlets/sisRapid/dream/libs/V2.56/vcl/sisLoadLOV.php",
+        "/fa/portlets/sisRapid/dream/libs/V2.56/vcl/sisLoadWizard.php",
+        "/fa/portlets/sisRapid/dream/packs/services/cdk/objects/lookup/",
+        "/fa/toolbar/open.gif",
+        "/index.php?module=cdk&func=loadlibmodule&system=cdk&sismodule=",
+        "https://www.tourismbank.ir/../config/themes/tourismbank/images/",
+        "https://www.tourismbank.ir/../config/themes/tourismbank/sisRapid/",
+        "https://www.tourismbank.ir/fa/../config/themes/tourismbank/images/fa/toolbar/close.gif",
+        "https://www.tourismbank.ir/fa//index.php?module=cdk&func=loadlibmodule&system=cdk&sismodule="
+      ],
+      "handler_names": [
+        "ChkFormcontent_search_form_210660",
+        "ChkFormcontent_search_form_210662",
+        "ChkFormf8023",
+        "ChkFormf7532"
+      ],
+      "snippet": "function __ShowErrorStack(imgObj,trId){if($(\"#\"+trId).css(\"display\")==\"none\"){imgObj.src=\"https://www.tourismbank.ir/fa/../config/themes/tourismbank/images/fa/toolbar/close.gif\";$(\"#\"+trId).css(\"display\",\"\")}\nelse{imgObj.src=\"../config/themes/tourismbank/images/fa/toolbar/open.gif\";$(\"#\"+trId).css(\"display\",\"none\")}};var sisTHEMEPATH_HTTP=\"https://www.tourismbank.ir/../config/themes/tourismbank/sisRapid/\";var sisIMAGEPATH=\"https://www.tourismbank.ir/../config/themes/tourismbank/images/\";var sisS"
+    }
+  ],
+  "rea_static_analysis": {
+    "tool": "REA CLI 7.0.0 analyze-javascript-application",
+    "evidence_id": "ev_22d3f24271888280aa3dc4a38b1a3bf778f89df04ba61473c7bea80b175aca09",
+    "result": "partial; 3 files inventoried, 0 parsed, provider aborted before parse",
+    "reason": "Windows native self-test failed: Open Windows path component [LOCAL_USER_PATH_REDACTED] (Win32 5): Access is denied",
+    "evidence_path": "tourism_rea_analysis/captures/advanced_raw/rea-js-evidence.json"
+  }
+}
