@@ -15,13 +15,13 @@
 | G04-C | PASS | اجرای offline از SDK و STDIO واقعی؛ ۲۳ فراخوانی برنامه‌ریزی‌شده، ۱۵ نام ابزار، ۲۰ رکورد سؤال و ZIP قابل بررسی. تمام محتوا synthetic و بدون درخواست بانک/مرجع است. |
 | G04-D | PASS | تست selector مفقود/مبهم، partial/not_found/not_supported، خطای SDK و raw error، deadline، سقف گروه و fail-closed کنترل egress. وضعیت معنایی PASS تولید نمی‌شود. |
 | G04-E | PASS | `result.json`, `questions.json`, `plan.json`, `invocations.jsonl`, گزارش و manifest داخل ZIP؛ آزمون ZIP و SHA هر عضو، ارجاعات سؤال→فراخوانی و null بودن امتیازها را کنترل می‌کند. |
-| G04-F | PENDING_CI | ۸ تست G04 در محیط توسعه گذشت؛ اجرای این محیط از MCP SDK 1.29.0 استفاده کرد، درحالی‌که lock نسخه 2.3.0 را pin می‌کند. CI شاخه باید نتیجهٔ واقعی Linux/Windows و PowerShell 5.1/7 را تعیین کند. تا سبزشدن CI این گیت PASS نیست. |
+| G04-F | PASS | GitHub Actions روی commit اصلاحی، Linux و Windows را با SDK قفل‌شدهٔ 2.3.0 گذراند؛ ۶۷ آزمون Python و smokeهای PowerShell 5.1 و 7 موفق شدند. |
 | G04-G | PASS | مسیر یکپارچهٔ synthetic با همان plan/Adapter/engine و اجرای کوچک مستقل؛ اجرای زنده بدون کنترل egress بیرونی پیش از فایل‌ها/فرایند متوقف می‌شود. هیچ بانک زنده فراخوانی نشده است. |
 | G04-H | OWNER_LIVE_PENDING | باید فقط روی رایانهٔ مالک، پس از تأیید فایل approval و گواهی واقعی egress، یک بار اجرا شود. این محیط دسترسی/گواهی egress مالک را ندارد؛ هیچ اجرای زنده یا پاسخ واقعی ادعا نشده است. |
 
-تا وقتی CI قفل‌شده تمام نشده، وضعیت بسته `IMPLEMENTATION_PENDING_CI` است. پس از PASS گیت‌های A تا G، پیاده‌سازی آمادهٔ یک اجرای مالک خواهد بود؛ H بدون اجرای مالک باز می‌ماند. امتیاز معنایی هر ۲۰ پرسش `null` و `GOLD_PENDING` است.
+وضعیت پیاده‌سازی `IMPLEMENTATION_COMPLETE_OWNER_LIVE_PENDING` است؛ گیت H بدون اجرای مالک باز می‌ماند. امتیاز معنایی هر ۲۰ پرسش `null` و `GOLD_PENDING` است.
 
-در نخستین CI، Linux موفق شد و Windows همهٔ ۶۷ آزمون Python را با SDK قفل‌شده گذراند؛ smoke PowerShell 5.1 در آخرین چاپ خلاصه به‌علت encoding پیش‌فرض cp1252 شکست خورد، هرچند فایل‌های run ساخته شده بودند. طبق T17 خروجی کوتاه CLI به JSON ASCII-safe تغییر کرد و تست مسیر فارسی اکنون stdout را ASCII-only کنترل می‌کند. اجرای مجدد CI روی commit اصلاحی هنوز pending است.
+در نخستین CI، Linux موفق شد و Windows همهٔ ۶۷ آزمون Python را با SDK قفل‌شده گذراند؛ smoke PowerShell 5.1 در آخرین چاپ خلاصه به‌علت encoding پیش‌فرض cp1252 شکست خورد، هرچند فایل‌های run ساخته شده بودند. طبق T17 خروجی کوتاه CLI به JSON ASCII-safe تغییر کرد و تست مسیر فارسی اکنون stdout را ASCII-only کنترل می‌کند. اجرای دوباره روی commit اصلاحی، هر دو job و smokeهای PowerShell 5.1 و 7 را با موفقیت گذراند.
 
 ## پیاده‌سازی و خروجی آفلاین
 
