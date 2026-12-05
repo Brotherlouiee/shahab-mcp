@@ -1,11 +1,12 @@
 param(
-  [ValidateSet('saman','tourism','fixture')][string]$Bank = 'saman',
+  [ValidateSet('saman','tourism','tourism-0.2.8','fixture')][string]$Bank = 'saman',
   [ValidateSet('offline','reference','live')][string]$Mode = 'offline',
   [string]$Output = 'acceptance-runs',
   [string]$Profile,
   [string]$BankProjectRoot,
   [string]$HarnessPythonPath,
   [string[]]$ReferenceUrl,
+  [ValidateSet('YES','NO')][string]$ReferenceAcknowledgement = 'NO',
   [ValidateSet('YES','NO')][string]$LiveAcknowledgement = 'NO'
 )
 $ErrorActionPreference = 'Stop'
@@ -17,6 +18,8 @@ $ProfileData = Get-Content -Raw -Encoding UTF8 $ProfilePath | ConvertFrom-Json
 
 if ($Mode -eq 'live' -and $LiveAcknowledgement -ne 'YES') { throw 'Live mode requires the explicit -LiveAcknowledgement YES switch.' }
 if ($Mode -ne 'live' -and $LiveAcknowledgement -eq 'YES') { throw 'Live acknowledgement is valid only with -Mode live.' }
+if ($Mode -eq 'reference' -and $ReferenceAcknowledgement -ne 'YES') { throw 'Reference mode requires explicit owner approval of the exact source URLs and GET budget via -ReferenceAcknowledgement YES.' }
+if ($Mode -ne 'reference' -and $ReferenceAcknowledgement -eq 'YES') { throw 'Reference acknowledgement is valid only with -Mode reference.' }
 
 if (-not $HarnessPythonPath) {
   $HarnessPythonPath = Join-Path $AcceptanceRoot '.mcp-acceptance-venv\Scripts\python.exe'
@@ -47,15 +50,18 @@ $OutputPath = if ([IO.Path]::IsPathRooted($Output)) { $Output } else { Join-Path
 if ($Mode -eq 'reference') {
   if (-not $ReferenceUrl -or $ReferenceUrl.Count -gt 3) { throw 'Reference mode requires one to three explicit -ReferenceUrl values.' }
   $CollectorOutput = Join-Path $OutputPath ("reference\" + [DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ') + '-' + [Guid]::NewGuid().ToString('N').Substring(0,8))
-  $CollectorArgs = @((Join-Path $AcceptanceRoot 'collect_reference.py'), '--profile', $ProfilePath, '--output', $CollectorOutput)
+  $CollectorArgs = @((Join-Path $AcceptanceRoot 'collect_reference.py'), '--profile', $ProfilePath, '--output', $CollectorOutput, '--owner-approved')
   foreach ($Url in $ReferenceUrl) { $CollectorArgs += @('--url', $Url) }
   & $HarnessPythonPath @CollectorArgs
   exit $LASTEXITCODE
 }
 
 if ($Bank -ne 'fixture') {
+  if ($ProfileData.artifact.kind -eq 'installed_wheel' -and -not $BankProjectRoot) {
+    throw 'This installed-wheel profile requires the explicit owner path via -BankProjectRoot; the environment will not be guessed or bootstrapped.'
+  }
   $BankRoot = if ($BankProjectRoot) { (Resolve-Path $BankProjectRoot).Path } else { Join-Path $RepoRoot $ProfileData.artifact.project_path }
-  if (-not (Test-Path (Join-Path $BankRoot 'pyproject.toml') -PathType Leaf)) {
+  if ($ProfileData.artifact.kind -ne 'installed_wheel' -and -not (Test-Path (Join-Path $BankRoot 'pyproject.toml') -PathType Leaf)) {
     $BlockedRoot = Join-Path $RepoRoot $Output
     New-Item -ItemType Directory -Force -Path $BlockedRoot | Out-Null
     $Blocked = [ordered]@{status='BLOCKED_ARTIFACT';bank_id=$Bank;required_ref=$ProfileData.artifact.source_ref;required_commit=$ProfileData.artifact.source_commit;reason='Bank project source is not present at the pinned project_path in this checkout.';observed_at_utc=[DateTime]::UtcNow.ToString('o')}
@@ -69,7 +75,14 @@ if ($Bank -ne 'fixture') {
     if (-not (Test-Path $CoreWheel -PathType Leaf) -or (Get-FileHash -Algorithm SHA256 $CoreWheel).Hash.ToLowerInvariant() -ne $ExpectedWheelHash) { throw 'Tourism baseline Core 0.2.4 wheel is missing or does not match the pinned SHA256.' }
   }
   $BankPython = if ($IsWindows -or $env:OS -eq 'Windows_NT') { Join-Path $BankRoot '.venv\Scripts\python.exe' } else { Join-Path $BankRoot '.venv\bin\python' }
-  if (-not (Test-Path $BankPython -PathType Leaf)) {
+  if ($ProfileData.artifact.kind -eq 'installed_wheel') {
+    $WheelPath = Join-Path $BankRoot $ProfileData.artifact.historical_wheel_path
+    if (-not (Test-Path $WheelPath -PathType Leaf)) { throw 'Tourism 0.2.8 historical wheel is missing from the owner project root.' }
+    $WheelHash = (Get-FileHash -Algorithm SHA256 $WheelPath).Hash.ToLowerInvariant()
+    if ($WheelHash -ne $ProfileData.artifact.historical_wheel_sha256) { throw 'Tourism 0.2.8 wheel SHA256 does not match the reviewed baseline.' }
+    $BankPython = Join-Path $BankRoot '.venv\Scripts\python.exe'
+    if (-not (Test-Path $BankPython -PathType Leaf)) { throw 'Tourism 0.2.8 owner-provided Windows venv is missing; this profile never creates or modifies it.' }
+  } elseif (-not (Test-Path $BankPython -PathType Leaf)) {
     if ($Bank -eq 'tourism' -and (Test-Path (Join-Path $BankRoot 'scripts\setup.ps1'))) {
       & (Join-Path $BankRoot 'scripts\setup.ps1')
       if ($LASTEXITCODE -ne 0) { throw 'Tourism locked setup failed.' }
@@ -94,6 +107,18 @@ if ($Bank -ne 'fixture') {
   if ($LASTEXITCODE -ne 0) { throw 'Bank locked environment failed pip check.' }
   $BankSdkVersion = & $BankPython -c "import importlib.metadata as m; print(m.version('mcp'))"
   if ($LASTEXITCODE -ne 0 -or $BankSdkVersion.Trim() -ne '2.3.0') { throw 'Bank environment MCP SDK does not match the pinned baseline (2.3.0).' }
+  if ($ProfileData.artifact.kind -eq 'installed_wheel') {
+    $IdentityCode = "import importlib.metadata as m,json,sys; names=sys.argv[1:3]; data=[];`nfor n in names:`n d=m.distribution(n); u=json.loads(d.read_text('direct_url.json') or '{}'); a=u.get('archive_info',{}); data.append({'name':n,'version':d.version,'sha256':a.get('hashes',{}).get('sha256') or str(a.get('hash','')).removeprefix('sha256=')})`nprint(json.dumps(data))"
+    $IdentityJson = & $BankPython -c $IdentityCode $ProfileData.artifact.distribution_name 'shahab-mcp-core'
+    if ($LASTEXITCODE -ne 0) { throw 'Could not read exact installed-wheel provenance from the Tourism environment.' }
+    $Identity = @($IdentityJson | ConvertFrom-Json)
+    if ($Identity.Count -ne 2 -or $Identity[0].version -ne $ProfileData.artifact.project_version -or
+        $Identity[0].sha256 -ne $ProfileData.artifact.wheel_sha256 -or
+        $Identity[1].version -ne $ProfileData.artifact.core_version -or
+        $Identity[1].sha256 -ne $ProfileData.artifact.core_wheel_sha256) {
+      throw 'Installed Tourism/Core versions or direct_url wheel hashes do not match the separate 0.2.8 baseline.'
+    }
+  }
 }
 
 $RunnerArgs = @((Join-Path $AcceptanceRoot 'runner.py'), '--profile', $ProfilePath, '--mode', $Mode, '--output', $OutputPath)

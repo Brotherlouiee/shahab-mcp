@@ -3,9 +3,64 @@
   "status": "GOLD_PENDING",
   "records_total": 0,
   "banks": [
-    {"bank_id":"saman","dataset":"gold/saman.json","records":0,"coverage":"none verified","reason":"Historical replay captures exist but no independently curated, current, full-scope Gold set is approved."},
-    {"bank_id":"tourism","dataset":"gold/tourism.json","records":0,"coverage":"none verified","reason":"Sanitized C05 and historical evidence are incomplete and dated; not promoted to current Gold."}
+    {
+      "bank_id": "saman",
+      "dataset": "gold/saman.json",
+      "records": 0,
+      "coverage": "none verified",
+      "reason": "Historical replay captures exist but no independently curated, current, full-scope Gold set is approved."
+    },
+    {
+      "bank_id": "tourism",
+      "dataset": "gold/tourism.json",
+      "records": 0,
+      "coverage": "none verified",
+      "reason": "Sanitized C05 and historical evidence are incomplete and dated; not promoted to current Gold.",
+      "candidate_dataset": "GOLD_CANDIDATE_REGISTER.json",
+      "historical_capture_bodies": 37,
+      "historical_unique_urls": 12,
+      "verified_gold_records": 0
+    }
   ],
-  "required_record_fields": ["tool","criterion_id","expected.path","expected.op","expected.expected","source_url","source_quote","observed_at","snapshot_sha256","confirmation_level","extraction_method","coverage_scope"],
-  "promotion_rule": "Candidate observations remain unscored until independently checked against their exact source snapshot and approved. A fetched page, HTTP 200, tool status, or fixture is not itself Gold."
+  "required_record_fields": [
+    "tool",
+    "criterion_id",
+    "expected.path",
+    "expected.op",
+    "expected.expected",
+    "source_url",
+    "source_quote",
+    "observed_at",
+    "snapshot_sha256",
+    "confirmation_level",
+    "extraction_method",
+    "coverage_scope"
+  ],
+  "promotion_rule": "Candidate observations remain unscored until independently checked against their exact source snapshot and approved. A fetched page, HTTP 200, tool status, or fixture is not itself Gold.",
+  "candidate_record_count_tourism": 37,
+  "approved_record_count": 0,
+  "artifact_scopes": [
+    {
+      "bank_id": "saman",
+      "artifact": "0.1.0 / main d7ad683cb29246ac12710976fcdc8b460cef7bab",
+      "approved_gold": 0
+    },
+    {
+      "bank_id": "tourism",
+      "artifact": "0.1.0 / PR3 59768dd94d186ee09b270f7a95525f74644cd3f8 / Core 0.2.4",
+      "approved_gold": 0
+    },
+    {
+      "bank_id": "tourism_0_2_8",
+      "artifact": "Tourism wheel 0.2.8 SHA256 724136493c2a1ca96a798abf89a1691a49269da0e0c3e4179d090a3222392f89 / Core wheel SHA256 8e700fa288e7778734f01e3ee49a29abf3a690d0ad6c2e859b290759a9f97679",
+      "approved_gold": 0
+    }
+  ],
+  "independent_approved_gold_total": 0,
+  "historical_tourism_candidates": {
+    "count": 37,
+    "unique_official_urls": 12,
+    "captured_at_utc": "2026-11-29",
+    "status": "historical_only; local capture bytes hash/size verified; not current Gold"
+  }
 }

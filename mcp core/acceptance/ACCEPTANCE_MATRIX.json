@@ -1,34 +1,177 @@
 {
   "schema_version": 1,
-  "mission": "SHAHAB-MCP-ACCEPTANCE-HARNESS-G01",
+  "mission": "SHAHAB-MCP-ACCEPTANCE-HARNESS-G02",
   "base_main": "d7ad683cb29246ac12710976fcdc8b460cef7bab",
-  "status": "CONDITIONAL_READY",
+  "status": "CONDITIONAL_READY_OWNER_PILOT_PENDING",
   "criteria": [
-    {"id":"H1","status":"PASS","evidence":"Bank-neutral runner, strict schema, bounded reference collector and PowerShell launcher were executed; Windows Actions ran the launcher successfully."},
-    {"id":"H2","status":"PASS","evidence":"13/13 tests pass on Linux and Windows with locked MCP SDK 2.3.0. Windows PowerShell launcher completed all 15 synthetic STDIO tool calls. Gold datasets remain empty; no bank acceptance is claimed."},
-    {"id":"H3","status":"PARTIAL","evidence":"Saman manifest: 499/499 files verified. Tourism PR3 manifest: 45/45 files verified in detached worktree. Both Gold datasets have 0 approved records."},
-    {"id":"H4","status":"PASS","evidence":"Pinned lock, pip check, test suite and Windows PowerShell launcher pass in GitHub Actions. Process-wide egress enforcement is explicitly outside the runner and remains a documented limitation; no live bank request was sent."},
-    {"id":"H5","status":"OPEN_PR","evidence":"PR #8 is open against main at commit 80e4a52fa1c9d2a6872b070b81e21af3c7077b7c; CI passed; no merge performed."},
-    {"id":"H6","status":"NOT_RUN","evidence":"Owner-side live acceptance in Iran is deliberately not run in cloud."}
+    {
+      "id": "H1",
+      "status": "PASS",
+      "evidence": "Bank-neutral runner, strict schema, bounded reference collector and PowerShell launcher were executed; Windows Actions ran the launcher successfully."
+    },
+    {
+      "id": "H2",
+      "status": "PASS",
+      "evidence": "13/13 tests pass on Linux and Windows with locked MCP SDK 2.3.0. Windows PowerShell launcher completed all 15 synthetic STDIO tool calls. Gold datasets remain empty; no bank acceptance is claimed."
+    },
+    {
+      "id": "H3",
+      "status": "PARTIAL",
+      "evidence": "Saman manifest: 499/499 files verified. Tourism PR3 manifest: 45/45 files verified in detached worktree. Both Gold datasets have 0 approved records."
+    },
+    {
+      "id": "H4",
+      "status": "PASS",
+      "evidence": "Pinned lock, pip check, test suite and Windows PowerShell launcher pass in GitHub Actions. Process-wide egress enforcement is explicitly outside the runner and remains a documented limitation; no live bank request was sent."
+    },
+    {
+      "id": "H5",
+      "status": "OPEN_PR",
+      "evidence": "PR #8 is open against main at commit 80e4a52fa1c9d2a6872b070b81e21af3c7077b7c; CI passed; no merge performed."
+    },
+    {
+      "id": "H6",
+      "status": "NOT_RUN",
+      "evidence": "Owner-side live acceptance in Iran is deliberately not run in cloud."
+    },
+    {
+      "id": "G02-01",
+      "status": "PASS",
+      "evidence": "Per-tool semantic defaults, separate expected/advertised/call-started/success/failure/blocked/not-run counts; missing tool, invalid arguments, unresolved dependency, budget exhaustion, tool timeout, tool exception and startup failure emit result.json, invocation ledger, and evidence ZIP."
+    },
+    {
+      "id": "G02-02",
+      "status": "PASS_WITH_LIMITS",
+      "evidence": "Gold acceptance verifies actual snapshot file SHA-256, source quote, HTTPS URL, official host when profile domains exist, ISO timestamp with timezone and no future timestamp. Tampered hash, quote mismatch, incomplete provenance, unapproved candidate and missing snapshot remain GOLD_PENDING. Independent approved Gold records: 0."
+    },
+    {
+      "id": "G02-03",
+      "status": "PARTIAL_READY",
+      "evidence": "Two-bank 15-tool matrices define structural, semantic, identity/source, coverage, freshness, invalid-input and relationship checks. Every required criterion needs its own independent Gold. Financial values require explicit units/source; unknown values stay unknown. No unapproved weighted score."
+    },
+    {
+      "id": "G02-04",
+      "status": "PASS_HISTORICAL_AUDIT",
+      "evidence": "Tourism raw evidence manifest: 37/37 capture size and SHA-256 verified; 12 unique observed official URLs; dated 2026-11-29. Capture bodies remain local and historical. 37 candidates registered; 0 promoted to Gold. Offline reevaluation performed against historical R01 report; no network request."
+    },
+    {
+      "id": "G02-05",
+      "status": "PROFILE_READY_EXECUTION_NOT_RUN",
+      "evidence": "Tourism 0.1.0/Core 0.2.4 PR3 profile kept separate from owner Tourism 0.2.8/Core 0.2.3 installed-wheel profile. 0.2.8 runner/launcher validates the wheel file hash, installed distribution versions and direct_url provenance hashes; does not bootstrap or mutate owner venv. Attached lock omits Core and is explicitly incomplete."
+    },
+    {
+      "id": "G02-06",
+      "status": "READY_OWNER_APPROVAL_REQUIRED",
+      "evidence": "Reference collection plan lists 12 exact historical official URLs, only HTTPS GET, host allowlist, redirect revalidation, max 3 GET/run, 4 runs/12 total, 1 MiB per body, 12-second timeout, zero retries, no crawling/login/POST. Not executed pending owner approval."
+    },
+    {
+      "id": "G02-07",
+      "status": "PASS_LOCAL_LINUX_PENDING_CI",
+      "evidence": "Local Linux regression suite passes 20/20 with cloud MCP SDK 1.29.0. Latest commit must still pass GitHub Actions on pinned SDK 2.3.0 and Windows PowerShell error paths."
+    },
+    {
+      "id": "G02-08",
+      "status": "NOT_RUN",
+      "evidence": "No live bank request was sent from cloud. Owner-side live run remains NOT_RUN until the owner runs the exact profile under an external official-host-only network policy."
+    }
   ],
   "automated_cases": [
-    {"id":"SEM-01","case":"incorrect financial rate","expected":"FAIL"},
-    {"id":"SEM-02","case":"omitted product / incorrect coverage count","expected":"FAIL"},
-    {"id":"SEM-03","case":"missing unit","expected":"FAIL"},
-    {"id":"SEM-04","case":"wrong identifier","expected":"FAIL"},
-    {"id":"SEM-05","case":"unrelated HTTP-200-shaped payload","expected":"FAIL"},
-    {"id":"SEM-06","case":"schema mismatch / missing identity","expected":"FAIL"},
-    {"id":"SEM-07","case":"duplicate result identity","expected":"FAIL"},
-    {"id":"SEM-08","case":"stale timestamp","expected":"FAIL"},
-    {"id":"SEM-09","case":"changed source hash","expected":"FAIL"},
-    {"id":"SEM-10","case":"incomplete or candidate Gold provenance","expected":"GOLD_PENDING"},
-    {"id":"MCP-01","case":"15 synthetic tools via actual MCP SDK/STDIO, twice","expected":"15/15 transport calls per run; no semantic Gold claim"},
-    {"id":"MCP-02","case":"one tool raises an error","expected":"remaining calls continue; run failure is visible"},
-    {"id":"MCP-03","case":"unsupported without source and checked scope","expected":"FAIL"},
-    {"id":"MCP-04","case":"missing server on restart","expected":"transport failure; no acceptance claim"},
-    {"id":"SEC-01","case":"non-HTTPS/non-allowlisted/private target and redirect revalidation","expected":"reject before follow-up request"},
-    {"id":"GEN-01","case":"same runner with third synthetic bank prefix","expected":"15/15 transport calls"}
+    {
+      "id": "SEM-01",
+      "case": "incorrect financial rate",
+      "expected": "FAIL"
+    },
+    {
+      "id": "SEM-02",
+      "case": "omitted product / incorrect coverage count",
+      "expected": "FAIL"
+    },
+    {
+      "id": "SEM-03",
+      "case": "missing unit",
+      "expected": "FAIL"
+    },
+    {
+      "id": "SEM-04",
+      "case": "wrong identifier",
+      "expected": "FAIL"
+    },
+    {
+      "id": "SEM-05",
+      "case": "unrelated HTTP-200-shaped payload",
+      "expected": "FAIL"
+    },
+    {
+      "id": "SEM-06",
+      "case": "schema mismatch / missing identity",
+      "expected": "FAIL"
+    },
+    {
+      "id": "SEM-07",
+      "case": "duplicate result identity",
+      "expected": "FAIL"
+    },
+    {
+      "id": "SEM-08",
+      "case": "stale timestamp",
+      "expected": "FAIL"
+    },
+    {
+      "id": "SEM-09",
+      "case": "changed source hash",
+      "expected": "FAIL"
+    },
+    {
+      "id": "SEM-10",
+      "case": "incomplete or candidate Gold provenance",
+      "expected": "GOLD_PENDING"
+    },
+    {
+      "id": "MCP-01",
+      "case": "15 synthetic tools via actual MCP SDK/STDIO, twice",
+      "expected": "15/15 transport calls per run; no semantic Gold claim"
+    },
+    {
+      "id": "MCP-02",
+      "case": "one tool raises an error",
+      "expected": "remaining calls continue; run failure is visible"
+    },
+    {
+      "id": "MCP-03",
+      "case": "unsupported without source and checked scope",
+      "expected": "FAIL"
+    },
+    {
+      "id": "MCP-04",
+      "case": "missing server on restart",
+      "expected": "transport failure; no acceptance claim"
+    },
+    {
+      "id": "SEC-01",
+      "case": "non-HTTPS/non-allowlisted/private target and redirect revalidation",
+      "expected": "reject before follow-up request"
+    },
+    {
+      "id": "GEN-01",
+      "case": "same runner with third synthetic bank prefix",
+      "expected": "15/15 transport calls"
+    },
+    {
+      "id": "GOLD-01",
+      "case": "snapshot hash tampering, source quote mismatch, missing snapshot, unapproved provenance, nonofficial host, invalid/future observation time",
+      "expected": "GOLD_PENDING"
+    },
+    {
+      "id": "RUN-01",
+      "case": "missing advertised tool, schema-invalid profile args, unresolved dependent ID, total deadline exhausted",
+      "expected": "per-tool terminal status; incomplete exit; JSON + ledger + ZIP"
+    },
+    {
+      "id": "RUN-02",
+      "case": "real fixture tool timeout and MCP server startup failure",
+      "expected": "failure recorded; no acceptance claim; JSON + ledger + ZIP when run starts"
+    }
   ],
   "live_bank_requests_in_cloud": 0,
-  "final_acceptance": "CONDITIONAL_READY; local owner live acceptance and Gold curation remain open"
+  "final_acceptance": "CONDITIONAL_READY_OWNER_PILOT_PENDING; independent Gold curation and local bank pilots remain open"
 }

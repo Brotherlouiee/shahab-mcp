@@ -120,9 +120,12 @@ def main() -> int:
     parser.add_argument("--profile", type=Path, required=True)
     parser.add_argument("--url", action="append", required=True, help="One explicitly approved URL; max 3 per run")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--owner-approved", action="store_true", help="Explicit owner acknowledgment of the exact URL list and GET budget")
     parser.add_argument("--timeout", type=float, default=12)
     parser.add_argument("--max-bytes", type=int, default=1_000_000)
     args = parser.parse_args()
+    if not args.owner_approved:
+        parser.error("explicit owner approval is required for the exact URL list and GET budget")
     if len(args.url) > 3 or args.timeout <= 0 or not 1 <= args.max_bytes <= 1_000_000:
         parser.error("request budget exceeded")
     profile = json.loads(args.profile.read_text(encoding="utf-8"))

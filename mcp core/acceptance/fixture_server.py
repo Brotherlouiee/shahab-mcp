@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import time
 
 try:  # MCP SDK 2.x renamed FastMCP and moved its import path.
     from mcp.server.mcpserver import MCPServer as FastMCP
@@ -16,6 +17,8 @@ SUFFIXES = ("sitemap", "categories", "list_pages", "read_page", "services", "ser
 
 def make_tool(suffix: str):
     def tool(query: str = ""):
+        if os.environ.get("FIXTURE_DELAY_TOOL") == suffix:
+            time.sleep(float(os.environ.get("FIXTURE_DELAY_SECONDS", "1")))
         if os.environ.get("FIXTURE_FAIL_TOOL") == suffix:
             raise RuntimeError("synthetic failure for isolated-tool resilience")
         if os.environ.get("FIXTURE_UNSUPPORTED") == suffix:

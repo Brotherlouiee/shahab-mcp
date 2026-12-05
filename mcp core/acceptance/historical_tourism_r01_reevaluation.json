@@ -1,0 +1,374 @@
+{
+  "capture": "/tmp/tourism-g02-inputs/reports(1)/reports/g03_r01/live_acceptance.json",
+  "capture_run_id": null,
+  "gold_dataset": "mcp core/acceptance/gold/tourism.json",
+  "gold_dataset_sha256": "d2b9bd6f6b6eeabf4e4a1d1776a0da5fda8cc94ba19e209e439af5fb7701d1fb",
+  "network_requests": 0,
+  "registered_tools": 15,
+  "historical_content_scenarios": 9,
+  "historical_content_assertions": {
+    "passed": 22,
+    "total": 22
+  },
+  "historical_reported_summary": {
+    "status": "PASS",
+    "families_total": 1,
+    "families_passed": 1,
+    "families_source_limited": 0,
+    "content_scenarios_total": 9,
+    "content_scenarios_passed": 9,
+    "content_assertions_total": 31,
+    "content_assertions_passed": 31,
+    "negative_cases_passed": 1
+  },
+  "historical_assertion_reconciliation": {
+    "stored_assertion_rows": 22,
+    "reported_assertion_total": 31,
+    "reported_assertion_passed": 31,
+    "consistent": false
+  },
+  "historical_negative_cases": [
+    {
+      "case": "unknown_family",
+      "status": "not_found",
+      "passed": true,
+      "sources": []
+    }
+  ],
+  "historical_limitations": [],
+  "replayability": "REPORT_ONLY; original per-call response payloads are absent, so historical assertions are reported as claims and were not rerun",
+  "tools": [
+    {
+      "tool": "tb_sitemap",
+      "gold_records": 0,
+      "gold_statuses": [],
+      "assertions": [],
+      "historical_scenario_evidence": [
+        {
+          "scenario_id": "sitemap_live",
+          "status": "ok",
+          "coverage": {
+            "discovered_nodes": 86,
+            "returned_nodes": 86,
+            "complete_site_coverage": false,
+            "complete_graph_for_returned_nodes": true,
+            "complete_graph_for_observed_sources": true,
+            "edge_upper_bound": 171,
+            "returned_edges": 84,
+            "node_types": {
+              "category": 2,
+              "external_reference": 8,
+              "page": 76
+            }
+          }
+        }
+      ],
+      "raw_response_available": false,
+      "response_is_error": false,
+      "replay_status": "NO_RAW_RESPONSE_CAPTURE",
+      "semantic_status": "GOLD_PENDING"
+    },
+    {
+      "tool": "tb_categories",
+      "gold_records": 0,
+      "gold_statuses": [],
+      "assertions": [],
+      "historical_scenario_evidence": [
+        {
+          "scenario_id": "categories_live",
+          "status": "ok",
+          "coverage": {
+            "matched": 4,
+            "complete_taxonomy": false,
+            "official_url_categories": 2,
+            "menu_only_categories": 0
+          }
+        }
+      ],
+      "raw_response_available": false,
+      "response_is_error": false,
+      "replay_status": "NO_RAW_RESPONSE_CAPTURE",
+      "semantic_status": "GOLD_PENDING"
+    },
+    {
+      "tool": "tb_list_pages",
+      "gold_records": 0,
+      "gold_statuses": [],
+      "assertions": [],
+      "historical_scenario_evidence": [
+        {
+          "scenario_id": "page_to_content_live",
+          "status": "ok",
+          "coverage": {
+            "known_pages": 69,
+            "returned_pages": 10,
+            "exhaustive": false,
+            "category_id": "site",
+            "include_descendants": false
+          }
+        }
+      ],
+      "raw_response_available": false,
+      "response_is_error": false,
+      "replay_status": "NO_RAW_RESPONSE_CAPTURE",
+      "semantic_status": "GOLD_PENDING"
+    },
+    {
+      "tool": "tb_read_page",
+      "gold_records": 0,
+      "gold_statuses": [],
+      "assertions": [],
+      "historical_scenario_evidence": [
+        {
+          "scenario_id": "page_to_content_live",
+          "status": "ok",
+          "coverage": {
+            "page_read": true,
+            "content_type": "text/html"
+          }
+        }
+      ],
+      "raw_response_available": false,
+      "response_is_error": false,
+      "replay_status": "NO_RAW_RESPONSE_CAPTURE",
+      "semantic_status": "GOLD_PENDING"
+    },
+    {
+      "tool": "tb_services",
+      "gold_records": 0,
+      "gold_statuses": [],
+      "assertions": [],
+      "historical_scenario_evidence": [
+        {
+          "scenario_id": "loans",
+          "status": "ok",
+          "coverage": {
+            "observed_service_pages": 8,
+            "linked_service_pages": 8,
+            "observed_family_count": 1,
+            "complete_catalog": false,
+            "site_wide_completeness": false
+          }
+        }
+      ],
+      "raw_response_available": false,
+      "response_is_error": false,
+      "replay_status": "NO_RAW_RESPONSE_CAPTURE",
+      "semantic_status": "GOLD_PENDING"
+    },
+    {
+      "tool": "tb_service_details",
+      "gold_records": 0,
+      "gold_statuses": [],
+      "assertions": [],
+      "historical_scenario_evidence": [
+        {
+          "scenario_id": "loans",
+          "status": "partial",
+          "coverage": {
+            "service_details": true,
+            "source_link_verified": true,
+            "structured_loan_fields": true,
+            "public_sections_only": true,
+            "field_status": {
+              "conditions": "observed",
+              "required_documents": "observed",
+              "rate": "not_observed",
+              "fee": "observed",
+              "maximum_amount": "not_observed",
+              "repayment_period": "observed"
+            }
+          }
+        }
+      ],
+      "raw_response_available": false,
+      "response_is_error": false,
+      "replay_status": "NO_RAW_RESPONSE_CAPTURE",
+      "semantic_status": "GOLD_PENDING"
+    },
+    {
+      "tool": "tb_search",
+      "gold_records": 0,
+      "gold_statuses": [],
+      "assertions": [],
+      "historical_scenario_evidence": [
+        {
+          "scenario_id": "search_live",
+          "status": "ok",
+          "coverage": {
+            "searched_pages": 78,
+            "searched_captured_services": 0,
+            "live_service_links": 8,
+            "whole_site_search": false
+          }
+        }
+      ],
+      "raw_response_available": false,
+      "response_is_error": false,
+      "replay_status": "NO_RAW_RESPONSE_CAPTURE",
+      "semantic_status": "GOLD_PENDING"
+    },
+    {
+      "tool": "tb_documents",
+      "gold_records": 0,
+      "gold_statuses": [],
+      "assertions": [],
+      "historical_scenario_evidence": [
+        {
+          "scenario_id": "documents_and_read_live",
+          "status": "ok",
+          "coverage": {
+            "discovered_documents": 25,
+            "exhaustive": false
+          }
+        }
+      ],
+      "raw_response_available": false,
+      "response_is_error": false,
+      "replay_status": "NO_RAW_RESPONSE_CAPTURE",
+      "semantic_status": "GOLD_PENDING"
+    },
+    {
+      "tool": "tb_read_document",
+      "gold_records": 0,
+      "gold_statuses": [],
+      "assertions": [],
+      "historical_scenario_evidence": [
+        {
+          "scenario_id": "documents_and_read_live",
+          "status": "ok",
+          "coverage": {
+            "document_read": true,
+            "format": "application/pdf",
+            "extraction_quality": "native_text_extracted"
+          }
+        }
+      ],
+      "raw_response_available": false,
+      "response_is_error": false,
+      "replay_status": "NO_RAW_RESPONSE_CAPTURE",
+      "semantic_status": "GOLD_PENDING"
+    },
+    {
+      "tool": "tb_digital_systems",
+      "gold_records": 0,
+      "gold_statuses": [],
+      "assertions": [],
+      "historical_scenario_evidence": [
+        {
+          "scenario_id": "digital_systems_live",
+          "status": "partial",
+          "coverage": {
+            "entities_observed": 0,
+            "external_references_observed": 81,
+            "external_reference_types": {
+              "official_same_host_link": 70,
+              "external_reference_unclassified": 11
+            },
+            "unclassified_external_routes": 11,
+            "independent_systems_identified": 0,
+            "officially_published_platform_claims": 0,
+            "unverified_platform_claims": 0,
+            "platforms_confirmed": false,
+            "complete_digital_system_inventory": false,
+            "systems_returned": 0,
+            "external_references_returned": 81,
+            "unclassified_routes_returned": 11,
+            "source_pages_read": 1
+          }
+        }
+      ],
+      "raw_response_available": false,
+      "response_is_error": false,
+      "replay_status": "NO_RAW_RESPONSE_CAPTURE",
+      "semantic_status": "GOLD_PENDING"
+    },
+    {
+      "tool": "tb_contact",
+      "gold_records": 0,
+      "gold_statuses": [],
+      "assertions": [],
+      "historical_scenario_evidence": [],
+      "raw_response_available": false,
+      "response_is_error": false,
+      "replay_status": "NO_RAW_RESPONSE_CAPTURE",
+      "semantic_status": "GOLD_PENDING"
+    },
+    {
+      "tool": "tb_branches",
+      "gold_records": 0,
+      "gold_statuses": [],
+      "assertions": [],
+      "historical_scenario_evidence": [],
+      "raw_response_available": false,
+      "response_is_error": false,
+      "replay_status": "NO_RAW_RESPONSE_CAPTURE",
+      "semantic_status": "GOLD_PENDING"
+    },
+    {
+      "tool": "tb_news",
+      "gold_records": 0,
+      "gold_statuses": [],
+      "assertions": [],
+      "historical_scenario_evidence": [
+        {
+          "scenario_id": "news_live",
+          "status": "ok",
+          "coverage": {
+            "matched": 11,
+            "dates_filtered": false,
+            "coverage": "official homepage-linked items only"
+          }
+        }
+      ],
+      "raw_response_available": false,
+      "response_is_error": false,
+      "replay_status": "NO_RAW_RESPONSE_CAPTURE",
+      "semantic_status": "GOLD_PENDING"
+    },
+    {
+      "tool": "tb_rss",
+      "gold_records": 0,
+      "gold_statuses": [],
+      "assertions": [],
+      "historical_scenario_evidence": [
+        {
+          "scenario_id": "rss_live",
+          "status": "partial",
+          "coverage": {
+            "feeds_discovered": 2,
+            "source_pages_scanned": 4,
+            "xml_feed_validated": false
+          }
+        }
+      ],
+      "raw_response_available": false,
+      "response_is_error": false,
+      "replay_status": "NO_RAW_RESPONSE_CAPTURE",
+      "semantic_status": "GOLD_PENDING"
+    },
+    {
+      "tool": "tb_faq",
+      "gold_records": 0,
+      "gold_statuses": [],
+      "assertions": [],
+      "historical_scenario_evidence": [
+        {
+          "scenario_id": "faq_live",
+          "status": "ok",
+          "coverage": {
+            "matched": 10,
+            "source_pairs": 10,
+            "category_count": 4,
+            "category_mapped_pairs": 10,
+            "service_relationships_mapped": false
+          }
+        }
+      ],
+      "raw_response_available": false,
+      "response_is_error": false,
+      "replay_status": "NO_RAW_RESPONSE_CAPTURE",
+      "semantic_status": "GOLD_PENDING"
+    }
+  ]
+}

@@ -176,7 +176,8 @@ def evaluate_assertions(response: dict[str, Any], records: list[dict[str, Any]])
     return results
 
 
-def evaluate_gold_record(record: dict[str, Any], snapshot_root: Path | None = None) -> tuple[str, str | None]:
+def evaluate_gold_record(record: dict[str, Any], snapshot_root: Path | None = None,
+                        official_domains: list[str] | None = None) -> tuple[str, str | None]:
     required = ("criterion_id", "expected", "source_url", "source_quote", "observed_at",
                 "snapshot_sha256", "confirmation_level", "extraction_method", "coverage_scope")
     missing = [key for key in required if not record.get(key)]
@@ -210,6 +211,16 @@ def evaluate_gold_record(record: dict[str, Any], snapshot_root: Path | None = No
     parsed = urlparse(record["source_url"])
     if parsed.scheme != "https" or not parsed.hostname:
         return "GOLD_PENDING", "source_url_not_https"
+    if official_domains and parsed.hostname.lower() not in {host.lower() for host in official_domains}:
+        return "GOLD_PENDING", "source_host_not_in_profile_official_domains"
+    try:
+        observed_at = datetime.fromisoformat(str(record["observed_at"]).replace("Z", "+00:00"))
+        if observed_at.tzinfo is None:
+            return "GOLD_PENDING", "observed_at_missing_timezone"
+        if observed_at.astimezone(timezone.utc) > datetime.now(timezone.utc):
+            return "GOLD_PENDING", "observed_at_in_future"
+    except (TypeError, ValueError):
+        return "GOLD_PENDING", "observed_at_invalid"
     return "READY", None
 
 
@@ -252,12 +263,16 @@ async def execute(profile: dict[str, Any], profile_path: Path, mode: str, output
     env = {str(k): expand_string(str(v)) for k, v in env.items()}
     if not bank_root.is_dir():
         raise FileNotFoundError("bank_artifact_directory_missing:" + profile["artifact"].get("project_path", ""))
-    is_synthetic_fixture = profile["artifact"].get("kind") == "synthetic fixture"
-    if not is_synthetic_fixture and not (bank_root / "pyproject.toml").is_file():
+    artifact_kind = profile["artifact"].get("kind")
+    is_synthetic_fixture = artifact_kind == "synthetic fixture"
+    is_installed_wheel = artifact_kind == "installed_wheel"
+    if not is_synthetic_fixture and not is_installed_wheel and not (bank_root / "pyproject.toml").is_file():
         raise FileNotFoundError("bank_artifact_source_missing:pyproject.toml")
     integrity = validate_project_manifest(bank_root, profile["artifact"])
     if integrity["status"] == "NOT_CONFIGURED" and is_synthetic_fixture:
         integrity = {"status": "PASS", "checked": 0, "basis": "synthetic fixture has no packaged bank artifact"}
+    elif integrity["status"] == "NOT_CONFIGURED" and is_installed_wheel:
+        integrity = {"status": "PASS", "checked": 0, "basis": "installed wheel identity is checked from wheel SHA256 and environment direct_url metadata"}
     if integrity["status"] != "PASS":
         raise RuntimeError("project_manifest_integrity_failed:" + integrity.get("reason", integrity["status"]))
     expected_commit = profile["artifact"].get("source_commit")
@@ -271,7 +286,8 @@ async def execute(profile: dict[str, Any], profile_path: Path, mode: str, output
     lock_ref = profile["artifact"].get("dependencies_lock")
     lock_hash = profile["artifact"].get("dependency_lock_sha256")
     verified_lock_path = None
-    if lock_ref and lock_hash:
+    lock_complete = profile["artifact"].get("dependency_lock_complete", True)
+    if lock_ref and lock_hash and lock_complete:
         candidate_lock = bank_root / lock_ref
         lock_path = candidate_lock.resolve() if candidate_lock.is_file() else (root / lock_ref).resolve()
         if not lock_path.is_file() or canonical_hash(lock_path) != lock_hash:
@@ -320,14 +336,26 @@ async def execute(profile: dict[str, Any], profile_path: Path, mode: str, output
                "bank_project": profile["artifact"].get("project_version"), "bank_sdk_expected": profile["artifact"].get("required_mcp_sdk")}
     if command != sys.executable:
         env["SHAHAB_EXPECTED_DISTRIBUTION"] = str(profile["artifact"].get("distribution_name", ""))
+        env["SHAHAB_EXPECTED_CORE_DISTRIBUTION"] = "shahab-mcp-core"
         try:
-            check = subprocess.run([command, "-c", "import importlib.metadata as m, json, os; print(json.dumps({'mcp':m.version('mcp'),'project':m.version(os.environ['SHAHAB_EXPECTED_DISTRIBUTION'])}))"],
+            check_code = ("import importlib.metadata as m, json, os; "
+                          "details=lambda n: (m.distribution(n).read_text('direct_url.json') or '{}'); "
+                          "sha=lambda n: (lambda d: (json.loads(d).get('archive_info',{}).get('hashes',{}).get('sha256') "
+                          "or str(json.loads(d).get('archive_info',{}).get('hash','')).removeprefix('sha256=')))(details(n)); "
+                          "print(json.dumps({'mcp':m.version('mcp'),'project':m.version(os.environ['SHAHAB_EXPECTED_DISTRIBUTION']),"
+                          "'project_direct_url_sha256':sha(os.environ['SHAHAB_EXPECTED_DISTRIBUTION']),"
+                          "'core':m.version(os.environ['SHAHAB_EXPECTED_CORE_DISTRIBUTION']),"
+                          "'core_direct_url_sha256':sha(os.environ['SHAHAB_EXPECTED_CORE_DISTRIBUTION'])}))")
+            check = subprocess.run([command, "-c", check_code],
                                    cwd=cwd, env=env, capture_output=True, text=True, timeout=10)
             if check.returncode == 0:
                 try:
                     installed = json.loads(check.stdout.strip())
                     runtime["server_sdk"] = installed.get("mcp")
                     runtime["installed_project"] = installed.get("project")
+                    runtime["project_direct_url_sha256"] = installed.get("project_direct_url_sha256") or "UNAVAILABLE"
+                    runtime["installed_core"] = installed.get("core")
+                    runtime["core_direct_url_sha256"] = installed.get("core_direct_url_sha256") or "UNAVAILABLE"
                 except json.JSONDecodeError:
                     runtime["server_sdk"] = "UNREADABLE"
             else:
@@ -342,17 +370,23 @@ async def execute(profile: dict[str, Any], profile_path: Path, mode: str, output
             except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError):
                 runtime["lock_validation"] = {"status":"UNVERIFIED"}
         expected_core = profile["artifact"].get("core_version")
-        if expected_core:
+        if expected_core and "installed_core" not in runtime:
             try:
                 core_check = subprocess.run([command, "-c", "import importlib.metadata as m; print(m.version('shahab-mcp-core'))"],
                                             cwd=cwd, env=env, capture_output=True, text=True, timeout=10)
                 runtime["installed_core"] = core_check.stdout.strip() if core_check.returncode == 0 else "UNVERIFIED"
             except (OSError, subprocess.TimeoutExpired):
                 runtime["installed_core"] = "UNVERIFIED"
+    runtime["lock_validation"] = runtime.get("lock_validation", {"status": "INCOMPLETE" if not lock_complete else "NOT_CONFIGURED"})
+    expected_project_hash = profile["artifact"].get("wheel_sha256")
+    expected_core_hash = profile["artifact"].get("core_wheel_sha256")
+    project_origin_ok = not expected_project_hash or runtime.get("project_direct_url_sha256") == expected_project_hash
+    core_origin_ok = not expected_core_hash or runtime.get("core_direct_url_sha256") == expected_core_hash
     runtime["version_checks_pass"] = (runtime.get("server_sdk") == runtime.get("bank_sdk_expected") and
         runtime.get("installed_project") == runtime.get("bank_project") and
         runtime.get("installed_core", profile["artifact"].get("core_version")) == profile["artifact"].get("core_version") and
-        runtime.get("lock_validation", {}).get("status", "PASS") == "PASS") if runtime.get("bank_sdk_expected") else True
+        project_origin_ok and core_origin_ok and
+        runtime.get("lock_validation", {}).get("status", "PASS") in {"PASS", "INCOMPLETE", "NOT_CONFIGURED"}) if runtime.get("bank_sdk_expected") else True
     results: list[dict[str, Any]] = []
     invocation_lines: list[str] = []
     actual_tools: set[str] = set()
@@ -370,7 +404,8 @@ async def execute(profile: dict[str, Any], profile_path: Path, mode: str, output
                 expected_names = {item["name"] for item in profile["tools"]}
                 inventory_valid = len(tool_defs) == 15 and actual_tools == expected_names
                 for tool in tool_defs.values():
-                    schema = getattr(tool, "input_schema", {}) or {"type":"object"}
+                    schema = (getattr(tool, "input_schema", None) or
+                              getattr(tool, "inputSchema", None) or {"type":"object"})
                     Draft202012Validator.check_schema(schema)
                 tool_annotations = {}
                 for name, tool in tool_defs.items():
@@ -398,7 +433,8 @@ async def execute(profile: dict[str, Any], profile_path: Path, mode: str, output
                         entry["error"] = str(exc)
                         results.append(entry)
                         continue
-                    input_schema = getattr(tool_defs[spec["name"]], "input_schema", {})
+                    input_schema = (getattr(tool_defs[spec["name"]], "input_schema", None) or
+                                    getattr(tool_defs[spec["name"]], "inputSchema", None) or {})
                     schema_errors = list(Draft202012Validator(input_schema or {"type":"object"}).iter_errors(arguments))
                     if schema_errors:
                         entry["status"] = "FAIL"
@@ -439,7 +475,7 @@ async def execute(profile: dict[str, Any], profile_path: Path, mode: str, output
                             coverage = payload.get("coverage") or {}
                             evidenced = bool(payload.get("sources")) and bool(coverage.get("checked_scope") or coverage.get("coverage_scope"))
                             entry["assertions"].append({"id":"unsupported_status_has_evidence","path":"structuredContent.status","op":"evidenced_negative","passed":evidenced,"observed":"not_supported","expected":"source and checked scope"})
-                        gold_states = [evaluate_gold_record(record, root) for record in gold]
+                        gold_states = [evaluate_gold_record(record, root, profile.get("official_domains", [])) for record in gold]
                         entry["gold_status"] = "READY" if gold and all(state == "READY" for state, _ in gold_states) else "GOLD_PENDING"
                         entry["status"] = "FAIL" if response["isError"] or any(not item["passed"] for item in entry["assertions"]) else ("TRANSPORT_OK_OFFLINE" if mode == "offline" else "OBSERVED")
                         valid_gold = [record for record, (state, _) in zip(gold, gold_states) if state == "READY"]

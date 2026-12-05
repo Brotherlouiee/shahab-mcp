@@ -51,6 +51,41 @@ Profileها باید دقیقاً ۱۵ ابزار داشته باشند. آرگ�
 
 برای گردشگری، Profile ورودی بدون تغییر بایت‌به‌بایت در پوشه همان اجرا قرار می‌گیرد تا `state/` و `evidence/` نسبی Core از checkout پروژه جدا بمانند. این دایرکتوری‌های state/evidence در ZIP اجرا وارد نمی‌شوند؛ Profile کپی‌شده و هش آن در manifest/گزارش می‌آید.
 
+## گردشگری نسخهٔ ۰٫۲٫۸؛ مسیر مستقل Wheel نصب‌شده
+
+این نسخه با گردشگری ۰٫۱٫۰ در PR3 و Core `0.2.4` یکی نیست. Profile جداگانهٔ `profiles/tourism-0.2.8.json` برای Wheel `shahab-tourism-public-mcp==0.2.8` و Core `0.2.3` ساخته شده است. این حالت فقط محیط Windows مالک را می‌خواند: Wheel داخل `dist/`، فایل اجرایی `.venv\Scripts\python.exe`، نسخه‌های نصب‌شده و هش SHA-256 موجود در `direct_url.json` بررسی می‌شوند. اگر هر مورد متفاوت یا مفقود باشد، اجرا متوقف می‌شود؛ راه‌انداز این محیط را نمی‌سازد، نصب نمی‌کند و تغییر نمی‌دهد.
+
+از ریشهٔ checkout درخواست ادغام ۸، با مسیر پروژه‌ای که مالک ارائه کرده است:
+
+```powershell
+& '.\mcp core\acceptance\Run-BankMcpAcceptance.ps1' -Bank tourism-0.2.8 -BankProjectRoot 'E:\SHAHAB-MCP\MCP گردشگری' -Mode live -LiveAcknowledgement YES
+```
+
+فرمان بالا فقط پس از اعمال سیاست شبکهٔ میزبان به HTTPS و میزبان رسمی `www.tourismbank.ir` اجرا شود. سقف هارنس ۱۵ فراخوانی MCP، ۳۰ ثانیه برای هر ابزار، ۳۰۰ ثانیه برای کل اجرا، یک مگابایت برای پاسخ هر ابزار و صفر retry است؛ تعداد GETهای داخلی ابزار را محدود نمی‌کند. اجرای آفلاین این نسخه عمداً بسته است چون replay معتبر و guard مستقل برای آن در فایل‌های تحویلی پیدا نشد.
+
+قفل پیوست‌شدهٔ `requirements.lock` توزیع Core `0.2.3` را ندارد؛ در Profile ناقص علامت‌گذاری شده است. فرمان زیر فقط محیط را وارسی می‌کند و چیزی نصب نمی‌کند:
+
+```powershell
+& 'E:\SHAHAB-MCP\MCP گردشگری\.venv\Scripts\python.exe' -m pip check
+```
+
+## جمع‌آوری مستقل منبع گردشگری
+
+برنامهٔ `REFERENCE_COLLECTION_PLAN.json` دوازده URL رسمیِ از قبل مشاهده‌شده را ثبت می‌کند. چهار نوبت حداکثر سه GET، در مجموع حداکثر دوازده درخواست، هر پاسخ حداکثر ۱ مگابایت، timeout دوازده ثانیه، بدون retry و بدون خزش پیشنهاد شده است. وضعیت طرح `OWNER_APPROVAL_REQUIRED_NOT_EXECUTED` است. اجرای جمع‌آورنده بدون تأیید صریح فهرست URL و سقف درخواست، قبل از هر شبکه‌ای رد می‌شود. نمونهٔ یک نوبت سه‌درخواستی؛ URLها و بودجه را پیش از اجرا بازبینی و تأیید کنید:
+
+```powershell
+& '.\mcp core\acceptance\Run-BankMcpAcceptance.ps1' -Bank tourism-0.2.8 -Mode reference -ReferenceAcknowledgement YES -ReferenceUrl 'https://www.tourismbank.ir/' -ReferenceUrl 'https://www.tourismbank.ir/fa/page/50904-%D9%BE%D8%B1%D8%B3%D8%B4-%D9%87%D8%A7%DB%8C-%D9%85%D8%AA%D8%AF%D8%A7%D9%88%D9%84.html' -ReferenceUrl 'https://www.tourismbank.ir/fa/sis_static_pages/86180-%D9%84%DB%8C%D8%B3%D8%AA-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%86%DA%A9-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C.html'
+```
+
+پاسخ‌های خام در پوشهٔ محلی اجرا می‌مانند و نباید به PR افزوده شوند. Snapshot تاریخی ۳۷‌تایی فقط نامزد Gold است. گزارش R01 تاریخ ۲۹ نوامبر ۲۰۲۶ هیچ پاسخ خام per-tool برای replay ندارد و summary آن ادعای ۳۱/۳۱ assertion دارد، درحالی‌که ۲۲ ردیف assertion در آرایهٔ ذخیره‌شده موجود است؛ بازبینی آفلاین این اختلاف را نشان می‌دهد و هر ۱۵ ابزار را `GOLD_PENDING` نگه می‌دارد.
+
+## گیت‌های باقی‌مانده
+
+- سامان `0.1.0` و گردشگری PR3 `0.1.0`/Core `0.2.4` همچنان Profileهای جدا هستند؛ اجرای زندهٔ هر دو `NOT_RUN` است.
+- گردشگری `0.2.8` با Wheel/Core و منشأ نصب‌شدهٔ مستقل تعریف شده است؛ اجرای زنده در رایانهٔ مالک `NOT_RUN` است.
+- ۳۷ snapshot تاریخی گردشگری از نظر اندازه و SHA-256 بازبینی شدند؛ ۳۷ نامزد و ۱۲ URL یکتا ثبت‌اند؛ Gold مستقل تأییدشده برای هر نسخه صفر است.
+- آزمون هارنس فعلی روی Linux، ۲۰/۲۰ مورد را با SDK موجود ابر (`1.29.0`) گذرانده است؛ CI نهایی روی نسخهٔ قفل‌شدهٔ MCP `2.3.0` و Windows باید روی commit نهایی PR8 سبز شود.
+
 ## مبنای نسخه و محدودیت‌ها
 
 - سامان: منبع `main` در مبنای G01 برابر `d7ad683cb29246ac12710976fcdc8b460cef7bab`، بسته `shahab-saman-public-mcp==0.1.0`، قفل وابستگی با SHA-256 `6bb5c192377f8dff703b699951322d4f2c2d15339bbfc4bb37d271a0b85ccc72`، Profile رسمی در مانیفست پروژه.

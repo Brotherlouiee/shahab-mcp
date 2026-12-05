@@ -13,6 +13,7 @@ import urllib.error
 
 from runner import evaluate_assertions, evaluate_gold_record, jsonable_result, sanitize
 from collect_reference import get_chain, validate_url
+from reevaluate_capture import evaluate as reevaluate_saved_capture
 
 ROOT = Path(__file__).resolve().parents[2]
 ACC = ROOT / "mcp core" / "acceptance"
@@ -84,6 +85,34 @@ class SemanticChecks(unittest.TestCase):
             record["snapshot_sha256"] = hashlib.sha256(snapshot.read_bytes()).hexdigest()
             record["source_quote"] = "نرخ ۹۹ درصد"
             self.assertEqual(evaluate_gold_record(record, root), ("GOLD_PENDING", "source_quote_not_in_snapshot"))
+            record["source_quote"] = "نرخ رسمی ۱۸ درصد"
+            self.assertEqual(evaluate_gold_record(record, root, ["official.example"]),
+                             ("GOLD_PENDING", "source_host_not_in_profile_official_domains"))
+            self.assertEqual(evaluate_gold_record({**record, "snapshot_path":"missing.html"}, root)[0], "GOLD_PENDING")
+            self.assertEqual(evaluate_gold_record({**record, "observed_at":"not-a-time"}, root)[0], "GOLD_PENDING")
+
+    def test_reference_collector_requires_explicit_owner_approval_before_network(self):
+        result = subprocess.run([sys.executable, str(ACC / "collect_reference.py"),
+                                 "--profile", str(ACC / "profiles" / "tourism-0.2.8.json"),
+                                 "--url", "https://www.tourismbank.ir/", "--output", "unused-reference-output"],
+                                cwd=ROOT, text=True, capture_output=True, timeout=10)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("explicit owner approval is required", result.stderr)
+
+    def test_historical_report_without_raw_responses_stays_pending(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            capture = root / "historical.json"
+            capture.write_text(json.dumps({"tools":[{"name":"tb_sitemap"}],
+                                           "content_scenarios":[{"id":"sitemap","steps":[{"tool":"tb_sitemap","status":"ok"}],
+                                                                 "content_assertions":[{"passed":True}]}]},ensure_ascii=False),encoding="utf-8")
+            gold = ACC / "gold" / "tourism.json"
+            result = reevaluate_saved_capture(capture, gold, root)
+            self.assertEqual(result["network_requests"], 0)
+            self.assertEqual(result["tools"][0]["tool"], "tb_sitemap")
+            self.assertFalse(result["tools"][0]["raw_response_available"])
+            self.assertEqual(result["tools"][0]["semantic_status"], "GOLD_PENDING")
+            self.assertEqual(result["historical_content_assertions"], {"passed":1,"total":1})
 
     def test_output_secret_and_identity_redaction(self):
         cleaned = sanitize({"access_token":"abc", "note":"C:\\Users\\alice\\x and a@example.com"})
@@ -165,6 +194,91 @@ class StdioAcceptance(unittest.TestCase):
             self.assertEqual(report["summary"]["attempted"], 15)
             self.assertEqual(report["summary"]["failed"], 1)
             self.assertEqual(report["tools"][-1]["tool"], "fx_faq")
+            self.assertEqual(report["tools"][6]["semantic_status"], "FAIL")
+
+    def _assert_report_artifacts(self, output: Path, bank_id: str, run_id: str):
+        run_dir = output / bank_id / run_id
+        self.assertTrue((run_dir / "result.json").is_file())
+        self.assertTrue((run_dir / "invocations.jsonl").is_file())
+        self.assertTrue((run_dir / "evidence.zip").is_file())
+
+    def test_missing_tool_and_invalid_arguments_still_emit_complete_reports(self):
+        for case in ("missing", "invalid"):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                profile_path = root / "profile.json"
+                profile = json.loads((ACC / "profiles" / "fixture.json").read_text(encoding="utf-8"))
+                if case == "missing":
+                    profile["tools"][0]["name"] = "fx_not_advertised"
+                else:
+                    profile["tools"][6]["arguments"] = {"query": 17}
+                profile_path.write_text(json.dumps(profile), encoding="utf-8")
+                output = root / "runs"
+                run = self._run(output, profile=profile_path)
+                self.assertEqual(run.returncode, 1, run.stderr)
+                run_id = json.loads(run.stdout)["run_id"]
+                self._assert_report_artifacts(output, "fixture", run_id)
+                report = json.loads((output / "fixture" / run_id / "result.json").read_text(encoding="utf-8"))
+                self.assertEqual(report["summary"]["expected"], 15)
+                if case == "missing":
+                    self.assertLess(report["summary"]["calls_started"], 15)
+                else:
+                    self.assertEqual(report["tools"][6]["status"], "FAIL")
+                    self.assertEqual(report["tools"][6]["error"], "profile_arguments_do_not_match_tool_schema")
+                self.assertTrue(all("semantic_status" in tool for tool in report["tools"]))
+
+    def test_unresolved_dependency_is_blocked_and_reports_are_complete(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            profile_path = root / "profile.json"
+            profile = json.loads((ACC / "profiles" / "fixture.json").read_text(encoding="utf-8"))
+            profile["tools"][2]["arguments"] = {"category_id":{"$ref":"missing_tool.result.id"}}
+            profile_path.write_text(json.dumps(profile), encoding="utf-8")
+            output = root / "runs"
+            run = self._run(output, profile=profile_path)
+            self.assertEqual(run.returncode, 3, run.stderr)
+            run_id = json.loads(run.stdout)["run_id"]
+            self._assert_report_artifacts(output, "fixture", run_id)
+            report = json.loads((output / "fixture" / run_id / "result.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["summary"]["calls_started"], 14)
+            self.assertEqual(report["summary"]["blocked"], 1)
+            self.assertEqual(report["tools"][2]["status"], "BLOCKED_DEPENDENCY")
+            self.assertTrue(all("semantic_status" in tool for tool in report["tools"]))
+
+    def test_exhausted_budget_is_incomplete_and_reports_are_complete(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            profile_path = root / "profile.json"
+            profile = json.loads((ACC / "profiles" / "fixture.json").read_text(encoding="utf-8"))
+            profile["server"]["deadline_seconds"] = 0.000001
+            profile_path.write_text(json.dumps(profile), encoding="utf-8")
+            output = root / "runs"
+            run = self._run(output, profile=profile_path)
+            self.assertEqual(run.returncode, 3, run.stderr)
+            run_id = json.loads(run.stdout)["run_id"]
+            self._assert_report_artifacts(output, "fixture", run_id)
+            report = json.loads((output / "fixture" / run_id / "result.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["summary"]["calls_started"], 0)
+            self.assertEqual(report["summary"]["not_run"], 15)
+            self.assertTrue(all("semantic_status" in tool for tool in report["tools"]))
+
+    def test_real_tool_timeout_emits_report_and_zip(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            profile_path = root / "profile.json"
+            profile = json.loads((ACC / "profiles" / "fixture.json").read_text(encoding="utf-8"))
+            profile["server"]["tool_timeout_seconds"] = 0.05
+            profile_path.write_text(json.dumps(profile), encoding="utf-8")
+            output = root / "runs"
+            run = self._run(output, {"FIXTURE_DELAY_TOOL":"search", "FIXTURE_DELAY_SECONDS":"0.2"}, profile=profile_path)
+            self.assertEqual(run.returncode, 1, run.stderr)
+            run_id = json.loads(run.stdout)["run_id"]
+            self._assert_report_artifacts(output, "fixture", run_id)
+            report = json.loads((output / "fixture" / run_id / "result.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["summary"]["calls_started"], 15)
+            search = next(tool for tool in report["tools"] if tool["tool"] == "fx_search")
+            self.assertEqual(search["error"], "TimeoutError")
+            self.assertGreaterEqual(report["summary"]["failed"], 1)
 
     def test_unsupported_without_source_and_scope_fails_closed(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -193,6 +307,7 @@ class StdioAcceptance(unittest.TestCase):
             self.assertIsNotNone(report["transport_error"])
             self.assertEqual(report["summary"]["attempted"], 0)
             self.assertEqual(report["summary"]["gold_pending"], 0)
+            self._assert_report_artifacts(output, "fixture", meta["run_id"])
 
     def test_tourism_artifact_absence_is_not_reported_as_bank_failure(self):
         tourism = ACC / "profiles" / "tourism.json"

@@ -91,7 +91,7 @@
           "wheel_sha256": "724136493c2a1ca96a798abf89a1691a49269da0e0c3e4179d090a3222392f89",
           "version": "0.2.8",
           "core_dependency": "shahab-mcp-core==0.2.3",
-          "status": "WHEEL_PRESENT; exact runtime install and lock verification pending"
+          "status": "WHEEL_SHA256_VERIFIED; separate installed-wheel profile created; execution remains owner-local"
         },
         {
           "artifact_id": "tourism-build-0.2.8-upload",
@@ -117,7 +117,7 @@
           "core_wheel_sha256": "8e700fa288e7778734f01e3ee49a29abf3a690d0ad6c2e859b290759a9f97679",
           "direct_url_provenance": "tourism and Core direct_url.json both record local wheel installs and matching SHA-256 values",
           "venv_path": "E:\\SHAHAB-MCP\\MCP گردشگری\\.venv",
-          "status": "EXACT_RUNTIME_IDENTITY_VERIFIED; Windows runtime not executable in Linux cloud; full archive contains evidence and is not to be committed"
+          "status": "EXACT_RUNTIME_IDENTITY_VERIFIED_FROM_METADATA; Windows-only; runner profile validates direct_url hashes; no installation or live request performed"
         }
       ],
       "artifact_comparison": "Source archive and 0.2.8 wheel both identify version 0.2.8, but five source modules differ byte-for-byte (digital_catalog.py, server.py, service_catalog.py, service_parser.py, tourism_adapter.py). Keep source snapshot and wheel as independent baselines until provenance/build relationship is established.",
@@ -147,7 +147,70 @@
           "sha256": "2ae9560a01852db7d4316e03cdc5766e529c675343588150540df458b75dc9d9",
           "observed": "venv metadata confirms Python 3.12.10, MCP 2.3.0, Tourism 0.2.8 wheel SHA 72413649..., Core 0.2.3 wheel SHA 8e700f...; archive includes raw evidence under .venv/Lib/evidence and Windows-only paths."
         }
-      ]
+      ],
+      "profiles": [
+        {
+          "profile": "profiles/tourism.json",
+          "target": "PR3 tourism 0.1.0 + Core 0.2.4",
+          "status": "BLOCKED_ON_MAIN; detached PR3 artifact validated; execution NOT_RUN"
+        },
+        {
+          "profile": "profiles/tourism-0.2.8.json",
+          "target": "owner Tourism wheel 0.2.8 + Core 0.2.3 installed Windows environment",
+          "status": "PROFILE_READY; exact archive/environment identity checked from supplied artifacts; live execution NOT_RUN; attached lock incomplete"
+        }
+      ],
+      "historical_capture_audit": {
+        "source": "owner-provided evidence.rar + reports(1).rar",
+        "manifest": "evidence/g03_r01/raw_manifest.csv",
+        "captures": 37,
+        "unique_final_urls": 12,
+        "hash_size_verified": 37,
+        "capture_date_range_utc": [
+          "2026-11-29T18:49:28.487784+00:00",
+          "2026-11-29T19:16:48.846881+00:00"
+        ],
+        "gold_promoted": 0,
+        "candidate_register": "GOLD_CANDIDATE_REGISTER.json",
+        "notes": "Historical R01 data, not current live Gold. Capture bytes remain only in owner-provided local archive."
+      },
+      "historical_reports": {
+        "source": "reports(1).rar",
+        "g03_r01_tool_trace": "reports/g03_r01/live_acceptance.json",
+        "generated_at_utc": "2026-11-29T19:19:14.956649+00:00",
+        "claimed_protocol": "actual MCP SDK over STDIO",
+        "registered_tools": 15,
+        "content_scenarios": 9,
+        "content_assertions": {
+          "passed": 31,
+          "total": 31
+        },
+        "negative_cases_passed": 1,
+        "regression": {
+          "passed": 16,
+          "total": 16
+        },
+        "historical_limitations": [
+          "RSS empty_response; no XML/items validated",
+          "contact and branch source limits",
+          "sitemap and catalog completeness explicitly false/partial"
+        ],
+        "independent_raw_capture_audit": {
+          "valid": 37,
+          "unique_final_urls": 12,
+          "invalid": 0,
+          "date": "2026-11-29"
+        },
+        "relationship_to_0_2_8": "The report predates and does not identify wheel 0.2.8; do not attribute its results to that wheel. Offline re-evaluation found no raw tool response bodies and a mismatch between the reported 31 assertions and 22 stored assertion rows.",
+        "content_assertion_reconciliation": {
+          "report_summary_claims_passed": 31,
+          "report_summary_claims_total": 31,
+          "assertion_rows_present_for_offline_recheck": 22,
+          "consistent": false,
+          "raw_tool_responses_available": false,
+          "recheck_result": "15 registered tools identified; all remain GOLD_PENDING; do not treat historical summary claims as replayed assertions or as 0.2.8 evidence"
+        }
+      }
     }
   ],
   "tool_contract": {
@@ -170,5 +233,22 @@
       "faq"
     ]
   },
-  "baseline_note": "Historical reports and captures are evidence for their recorded runs only; they are not current live Gold data or a substitute for this harness. User-provided Tourism 0.2.8 source and wheel archives are recorded as separate artifacts; their matching package version does not prove source-to-wheel identity."
+  "baseline_note": "Historical reports and captures are evidence for their recorded runs only; they are not current live Gold data or a substitute for this harness. User-provided Tourism 0.2.8 source and wheel archives are recorded as separate artifacts; their matching package version does not prove source-to-wheel identity.",
+  "owner_supplied_archives": {
+    "evidence.rar": {
+      "sha256": "d67fae1d9cf74ef9fd08cc4470e753a62055ebbe2360b75987d24e5d3117f083"
+    },
+    "reports(1).rar": {
+      "sha256": "d7b6eaeb7c800a8f82b99b6b244b9b38c066303d803fdab9494a9108b1bf1a90"
+    },
+    "tests.rar": {
+      "sha256": "b60ddc5f7b80c620bbf6108e89d8258fe4f9418ffab5b918c6adedfe88476c53"
+    },
+    "scripts.rar": {
+      "sha256": "4a5f372b4a661f14e7ecff38dbeeffc2c5662810916fead8a745b5cd60f8f7a9"
+    },
+    "references(1).rar": {
+      "sha256": "6fa71324960bc48d92355a144517e75f9cd008bc20efb14cb066dacc07ebcf20"
+    }
+  }
 }
