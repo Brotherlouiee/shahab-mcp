@@ -1,0 +1,615 @@
+{
+  "schema_version": 1,
+  "mission": "SHAHAB-MCP-ACCEPTANCE-HARNESS-G02",
+  "status": "PLAN_READY_EXECUTION_PENDING",
+  "banks": {
+    "saman": {
+      "profile": "profiles/saman.json",
+      "artifact": {
+        "kind": "source",
+        "project_path": "saman-mcp",
+        "source_ref": "main",
+        "source_commit": "d7ad683cb29246ac12710976fcdc8b460cef7bab",
+        "project_version": "0.1.0",
+        "distribution_name": "shahab-saman-public-mcp",
+        "required_mcp_sdk": "2.3.0",
+        "wheel_sha256": null,
+        "dependencies_lock": "saman-mcp/requirements.lock",
+        "dependency_lock_sha256": "6bb5c192377f8dff703b699951322d4f2c2d15339bbfc4bb37d271a0b85ccc72",
+        "project_manifest_path": "PROJECT_FILE_MANIFEST.csv",
+        "project_manifest_sha256": "adbb6e2398f905ceda5329a1708167ea97a887c787791fba62a5a795e6772cf9",
+        "bank_profile_path": "src/saman_mcp/data/bank_profile.json",
+        "bank_profile_sha256": "245f9ca23f822e0dcb8513eda3bdc2249cbb1fc0962c367ca755b62fb15e90e0",
+        "status": "SOURCE_ON_MAIN; local venv required"
+      },
+      "tools": [
+        {
+          "tool_name": "sb_sitemap",
+          "logical_tool": "sitemap",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "sb_categories",
+          "logical_tool": "categories",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "sb_list_pages",
+          "logical_tool": "list_pages",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "upstream_identifier_resolves",
+            "returned_identity_matches_requested_identifier"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "resolve identifiers from prior response in same run",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "sb_read_page",
+          "logical_tool": "read_page",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "upstream_identifier_resolves",
+            "returned_identity_matches_requested_identifier"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "resolve identifiers from prior response in same run",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "sb_services",
+          "logical_tool": "services",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates",
+            "content_relevance_to_request",
+            "financial_amount_has_explicit_unit",
+            "financial_rate_matches_independent_reference"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "sb_service_details",
+          "logical_tool": "service_details",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "upstream_identifier_resolves",
+            "returned_identity_matches_requested_identifier",
+            "content_relevance_to_request",
+            "financial_amount_has_explicit_unit",
+            "financial_rate_matches_independent_reference"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "resolve identifiers from prior response in same run",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "sb_search",
+          "logical_tool": "search",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "content_relevance_to_request"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "sb_documents",
+          "logical_tool": "documents",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates",
+            "content_relevance_to_request"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "sb_read_document",
+          "logical_tool": "read_document",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "upstream_identifier_resolves",
+            "returned_identity_matches_requested_identifier",
+            "content_relevance_to_request"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "resolve identifiers from prior response in same run",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "sb_digital_systems",
+          "logical_tool": "digital_systems",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates",
+            "content_relevance_to_request"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "sb_contact",
+          "logical_tool": "contact",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "content_relevance_to_request"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "sb_branches",
+          "logical_tool": "branches",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates",
+            "content_relevance_to_request"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "sb_news",
+          "logical_tool": "news",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates",
+            "content_relevance_to_request",
+            "publication_timestamp_valid",
+            "freshness_window_declared"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "sb_rss",
+          "logical_tool": "rss",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates",
+            "content_relevance_to_request",
+            "publication_timestamp_valid",
+            "freshness_window_declared"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "sb_faq",
+          "logical_tool": "faq",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates",
+            "content_relevance_to_request"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        }
+      ]
+    },
+    "tourism": {
+      "profile": "profiles/tourism.json",
+      "artifact": {
+        "kind": "source plus historical wheel",
+        "project_path": "Gardeshgari-MCP",
+        "source_ref": "refs/pull/3/head",
+        "source_commit": "59768dd94d186ee09b270f7a95525f74644cd3f8",
+        "application_source_commit_recorded_by_project": "2f1804e3b0c925bfe71bc36360f03b879bd2d9c9",
+        "project_version": "0.1.0",
+        "distribution_name": "bank-tourism-mcp",
+        "required_mcp_sdk": "2.3.0",
+        "core_wheel_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
+        "historical_wheel_sha256": "be0429b5917a10f303b80036114368e7deb0662f238bdf49f8dd6e043095608f",
+        "historical_wheel_path": "artifacts/bank_tourism_mcp-0.1.0-py3-none-any.whl",
+        "core_version": "0.2.4",
+        "core_wheel_path": "mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl",
+        "dependencies_lock": "requirements.lock",
+        "dependency_lock_sha256": "3b3896dd6ad03625a5b4d7eb393fee86ce54a897df3ceb5ab7166626ca6e39fa",
+        "project_manifest_path": "PROJECT_FILE_MANIFEST.json",
+        "project_manifest_sha256": "7917e72279623420938ac71c73407857082502c7a81cd8a4d09cdd64e3794ce9",
+        "bank_profile_path": "config/bank_profile.json",
+        "bank_profile_sha256": "7e38a7e438154de10e264ce401fe45368cb52e6c52a5e3ea810ad42813439464",
+        "status": "BLOCKED_ARTIFACT_ON_MAIN; project source is on open PR3"
+      },
+      "tools": [
+        {
+          "tool_name": "tb_sitemap",
+          "logical_tool": "sitemap",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "tb_categories",
+          "logical_tool": "categories",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "tb_list_pages",
+          "logical_tool": "list_pages",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "upstream_identifier_resolves",
+            "returned_identity_matches_requested_identifier"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "resolve identifiers from prior response in same run",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "tb_read_page",
+          "logical_tool": "read_page",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "upstream_identifier_resolves",
+            "returned_identity_matches_requested_identifier"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "resolve identifiers from prior response in same run",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "tb_services",
+          "logical_tool": "services",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates",
+            "content_relevance_to_request",
+            "financial_amount_has_explicit_unit",
+            "financial_rate_matches_independent_reference"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "tb_service_details",
+          "logical_tool": "service_details",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "upstream_identifier_resolves",
+            "returned_identity_matches_requested_identifier",
+            "content_relevance_to_request",
+            "financial_amount_has_explicit_unit",
+            "financial_rate_matches_independent_reference"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "resolve identifiers from prior response in same run",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "tb_search",
+          "logical_tool": "search",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "content_relevance_to_request"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "tb_documents",
+          "logical_tool": "documents",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates",
+            "content_relevance_to_request"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "tb_read_document",
+          "logical_tool": "read_document",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "upstream_identifier_resolves",
+            "returned_identity_matches_requested_identifier",
+            "content_relevance_to_request"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "resolve identifiers from prior response in same run",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "tb_digital_systems",
+          "logical_tool": "digital_systems",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates",
+            "content_relevance_to_request"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "tb_contact",
+          "logical_tool": "contact",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "content_relevance_to_request"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "tb_branches",
+          "logical_tool": "branches",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates",
+            "content_relevance_to_request"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "tb_news",
+          "logical_tool": "news",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates",
+            "content_relevance_to_request",
+            "publication_timestamp_valid",
+            "freshness_window_declared"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "tb_rss",
+          "logical_tool": "rss",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates",
+            "content_relevance_to_request",
+            "publication_timestamp_valid",
+            "freshness_window_declared"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        },
+        {
+          "tool_name": "tb_faq",
+          "logical_tool": "faq",
+          "smoke": {
+            "valid_arguments": "profile-defined"
+          },
+          "required_checks": [
+            "response_schema_valid",
+            "identity_or_url_present",
+            "source_provenance_present",
+            "unique_identity_and_no_duplicates",
+            "content_relevance_to_request"
+          ],
+          "invalid_input_case": "invalid identifier or schema-invalid arguments, unless tool has no input",
+          "relationship": "none",
+          "reference_status": "GOLD_PENDING",
+          "acceptance_status": "NOT_RUN"
+        }
+      ]
+    }
+  },
+  "common_acceptance_rules": {
+    "coverage": "Compare stable item identities (IDs or canonical URLs), report missing and extra identities. Counts alone do not prove completeness.",
+    "money": "Require explicit currency/unit and exact semantic agreement with approved independent source. Ambiguous values stay unknown.",
+    "freshness": "Use source-specific time windows approved before execution. Historical captures cannot establish current freshness.",
+    "live": "NOT_RUN in cloud. Reference collection plan and GET budget require owner approval before any local collection.",
+    "evaluation": "Captured responses may be reevaluated offline against a later frozen Gold revision without new network requests."
+  }
+}

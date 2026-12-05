@@ -176,7 +176,7 @@ def evaluate_assertions(response: dict[str, Any], records: list[dict[str, Any]])
     return results
 
 
-def evaluate_gold_record(record: dict[str, Any]) -> tuple[str, str | None]:
+def evaluate_gold_record(record: dict[str, Any], snapshot_root: Path | None = None) -> tuple[str, str | None]:
     required = ("criterion_id", "expected", "source_url", "source_quote", "observed_at",
                 "snapshot_sha256", "confirmation_level", "extraction_method", "coverage_scope")
     missing = [key for key in required if not record.get(key)]
@@ -189,6 +189,27 @@ def evaluate_gold_record(record: dict[str, Any]) -> tuple[str, str | None]:
         return "GOLD_PENDING", "confirmation_not_independent_or_approved"
     if not re.fullmatch(r"[0-9a-f]{64}", str(record.get("snapshot_sha256", ""))):
         return "GOLD_PENDING", "invalid_snapshot_sha256"
+    snapshot_path = record.get("snapshot_path")
+    if not snapshot_path or snapshot_root is None:
+        return "GOLD_PENDING", "snapshot_file_not_bound"
+    relative = PurePosixPath(str(snapshot_path))
+    if relative.is_absolute() or ".." in relative.parts:
+        return "GOLD_PENDING", "unsafe_snapshot_path"
+    snapshot = (snapshot_root / Path(*relative.parts)).resolve()
+    if not snapshot.is_relative_to(snapshot_root.resolve()) or not snapshot.is_file():
+        return "GOLD_PENDING", "snapshot_file_missing"
+    if canonical_hash(snapshot) != record["snapshot_sha256"]:
+        return "GOLD_PENDING", "snapshot_hash_mismatch"
+    try:
+        snapshot_text = snapshot.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        snapshot_text = snapshot.read_bytes().decode("utf-8", errors="replace")
+    if record["source_quote"] not in snapshot_text:
+        return "GOLD_PENDING", "source_quote_not_in_snapshot"
+    from urllib.parse import urlparse
+    parsed = urlparse(record["source_url"])
+    if parsed.scheme != "https" or not parsed.hostname:
+        return "GOLD_PENDING", "source_url_not_https"
     return "READY", None
 
 
@@ -418,7 +439,7 @@ async def execute(profile: dict[str, Any], profile_path: Path, mode: str, output
                             coverage = payload.get("coverage") or {}
                             evidenced = bool(payload.get("sources")) and bool(coverage.get("checked_scope") or coverage.get("coverage_scope"))
                             entry["assertions"].append({"id":"unsupported_status_has_evidence","path":"structuredContent.status","op":"evidenced_negative","passed":evidenced,"observed":"not_supported","expected":"source and checked scope"})
-                        gold_states = [evaluate_gold_record(record) for record in gold]
+                        gold_states = [evaluate_gold_record(record, root) for record in gold]
                         entry["gold_status"] = "READY" if gold and all(state == "READY" for state, _ in gold_states) else "GOLD_PENDING"
                         entry["status"] = "FAIL" if response["isError"] or any(not item["passed"] for item in entry["assertions"]) else ("TRANSPORT_OK_OFFLINE" if mode == "offline" else "OBSERVED")
                         valid_gold = [record for record, (state, _) in zip(gold, gold_states) if state == "READY"]

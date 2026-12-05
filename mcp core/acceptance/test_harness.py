@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 import subprocess
 import sys
@@ -65,6 +66,24 @@ class SemanticChecks(unittest.TestCase):
             "source_url":"https://bank.example/rate", "source_quote":"Rate 18%", "observed_at":"2026-01-01T00:00:00Z",
             "snapshot_sha256":"0"*64, "confirmation_level":"candidate", "extraction_method":"manual", "coverage_scope":"one rate"
         })[0], "GOLD_PENDING")
+
+    def test_gold_snapshot_hash_and_quote_must_match_file(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            snapshot = root / "official.html"
+            snapshot.write_text("<p>نرخ رسمی ۱۸ درصد</p>", encoding="utf-8")
+            record = {
+                "criterion_id":"rate-18", "tool":"rates", "expected":{"path":"data.rate","op":"equals","expected":"18%"},
+                "source_url":"https://bank.example/rate", "source_quote":"نرخ رسمی ۱۸ درصد", "observed_at":"2026-12-05T00:00:00Z",
+                "snapshot_path":"official.html", "snapshot_sha256":hashlib.sha256(snapshot.read_bytes()).hexdigest(),
+                "confirmation_level":"owner_approved", "extraction_method":"manual review", "coverage_scope":"published rate"
+            }
+            self.assertEqual(evaluate_gold_record(record, root)[0], "READY")
+            record["snapshot_sha256"] = "0" * 64
+            self.assertEqual(evaluate_gold_record(record, root), ("GOLD_PENDING", "snapshot_hash_mismatch"))
+            record["snapshot_sha256"] = hashlib.sha256(snapshot.read_bytes()).hexdigest()
+            record["source_quote"] = "نرخ ۹۹ درصد"
+            self.assertEqual(evaluate_gold_record(record, root), ("GOLD_PENDING", "source_quote_not_in_snapshot"))
 
     def test_output_secret_and_identity_redaction(self):
         cleaned = sanitize({"access_token":"abc", "note":"C:\\Users\\alice\\x and a@example.com"})
