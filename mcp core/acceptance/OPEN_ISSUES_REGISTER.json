@@ -245,6 +245,8 @@
       "full_suite_duration_seconds": 25.569
     },
     "ci": "PENDING_FINAL_COMMIT",
-    "root_cause_r4_ci25": "PowerShell fixture assertion expected stale R3 counts 24/201 after R4 expanded to 108 ready scenarios and 128 MCP calls; assertions updated to exact R4 results."
+    "root_cause_r4_ci25": "PowerShell fixture assertion expected stale R3 counts 24/201 after R4 expanded to 108 ready scenarios and 128 MCP calls; assertions updated to exact R4 results.",
+    "root_cause_r5_ci26": "MCP SDK 2.3.0 ClientSession.list_tools accepts params=PaginatedRequestParams; local 1.29.0 accepts cursor=. Contract capture now supports both APIs; targeted tests pass under locked 2.3.0.",
+    "contract_capture_sdk_2_3_targeted_tests": "3/3 PASS"
   }
 }

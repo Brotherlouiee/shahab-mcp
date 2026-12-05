@@ -238,3 +238,8 @@ Full اکنون از همان plan و کلاینت MCP/STDIO استفاده می
 - وضعیت فعلی تا پایان CI نهایی: `PARTIAL_FRAMEWORK_PENDING_CI_AND_OWNER_CONTRACT`. PR8 باز و ادغام‌نشده نگه داشته می‌شود.
 
 دستور PowerShell برای Full زنده باید هم‌زمان نام Profile یعنی `-Bank tourism-0.2.8` و شناسهٔ طرح یعنی `-Baseline tourism_0_2_8` را بگیرد؛ علاوه بر آن `-LiveAcknowledgement YES`، `-OwnerEgressControlled YES`، فایل approval و قرارداد تأییدشده لازم است.
+
+
+### اصلاح پس از CI نسخهٔ قفل‌شده
+
+CI اولیه R5 روی MCP SDK 2.3.0 شکست داد: امضای `ClientSession.list_tools` در 2.3.0 پارامتر `params=PaginatedRequestParams` می‌گیرد، درحالی‌که محیط محلی اولیه 1.29.0 پارامتر `cursor` داشت. capture در ابر با 1.29.0 موفق بود و این تفاوت قراردادی را آشکار نکرد. فراخوانی اکنون امضای SDK را تشخیص می‌دهد و هر دو قرارداد را پشتیبانی می‌کند. آزمون هدفمند سه‌گانه روی SDK 2.3.0 محلی موفق شده؛ CI کامل روی commit اصلاحی همچنان باید اجرا و بررسی شود.

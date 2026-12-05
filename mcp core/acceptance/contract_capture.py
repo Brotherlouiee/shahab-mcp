@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import hashlib
+import inspect
 import json
 import os
 import subprocess
@@ -169,7 +170,13 @@ async def capture(profile_path: Path, output: Path, *, bank_root_arg: Path | Non
                 page_count += 1
                 if page_count > MAX_PAGES:
                     raise ValueError("tools_list_page_cap_exceeded")
-                result = await asyncio.wait_for(session.list_tools(cursor=cursor), timeout=30)
+                list_tools_parameters = inspect.signature(session.list_tools).parameters
+                if "cursor" in list_tools_parameters:
+                    list_request = session.list_tools(cursor=cursor)
+                else:
+                    from mcp.types import PaginatedRequestParams
+                    list_request = session.list_tools(params=PaginatedRequestParams(cursor=cursor))
+                result = await asyncio.wait_for(list_request, timeout=30)
                 for tool in result.tools:
                     input_schema = getattr(tool, "inputSchema", None) or getattr(tool, "input_schema", None)
                     if not isinstance(input_schema, dict):
