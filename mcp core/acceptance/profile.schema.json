@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shahab MCP acceptance profile",
+  "type": "object",
+  "required": ["schema_version", "bank_id", "bank_name", "artifact", "server", "tools"],
+  "properties": {
+    "schema_version": {"const": 1}, "bank_id": {"type":"string","pattern":"^[a-z0-9][a-z0-9_-]*$"},
+    "bank_name": {"type":"string","minLength":1},
+    "artifact": {"type":"object","required":["kind","project_path","source_commit"],"properties":{"kind":{"type":"string"},"project_path":{"type":"string"},"source_commit":{"type":"string"},"project_version":{"type":"string"},"wheel_sha256":{"type":["string","null"],"pattern":"^[0-9a-f]{64}$"}},"additionalProperties":true},
+    "server": {"type":"object","required":["command","args","cwd","env"],"properties":{"command":{"type":"string"},"args":{"type":"array","items":{"type":"string"}},"cwd":{"type":"string"},"env":{"type":"object","additionalProperties":{"type":"string"}},"offline_guard":{"type":["string","null"]}},"additionalProperties":true},
+    "tools": {"type":"array","minItems":15,"maxItems":15,"items":{"type":"object","required":["name","arguments"],"properties":{"name":{"type":"string"},"arguments":{"type":"object"},"output_key":{"type":"string"},"assertions":{"type":"array"}},"additionalProperties":true}}
+  },
+  "additionalProperties": true
+}

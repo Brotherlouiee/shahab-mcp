@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "bank_id": "fixture",
+  "bank_name": "بانک مصنوعی آزمایش هارنس",
+  "artifact": {"kind":"synthetic fixture","project_path":".","source_commit":"test-checkout","project_version":"0.0.0"},
+  "server": {"command":"${PYTHON}","args":["${PROJECT_ROOT}/mcp core/acceptance/fixture_server.py"],"cwd":"${PROJECT_ROOT}","env":{},"offline_guard":"synthetic_fixture"},
+  "tools": [
+    {"name":"fx_sitemap","arguments":{}},{"name":"fx_categories","arguments":{}},{"name":"fx_list_pages","arguments":{}},
+    {"name":"fx_read_page","arguments":{}},{"name":"fx_services","arguments":{}},{"name":"fx_service_details","arguments":{}},
+    {"name":"fx_search","arguments":{"query":"آزمایش فارسی"}},{"name":"fx_documents","arguments":{}},{"name":"fx_read_document","arguments":{}},
+    {"name":"fx_digital_systems","arguments":{}},{"name":"fx_contact","arguments":{}},{"name":"fx_branches","arguments":{}},
+    {"name":"fx_news","arguments":{}},{"name":"fx_rss","arguments":{}},{"name":"fx_faq","arguments":{}}
+  ]
+}

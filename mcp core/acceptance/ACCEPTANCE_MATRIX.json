@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "mission": "SHAHAB-MCP-ACCEPTANCE-HARNESS-G01",
+  "base_main": "d7ad683cb29246ac12710976fcdc8b460cef7bab",
+  "status": "CONDITIONAL_READY",
+  "criteria": [
+    {"id":"H1","status":"PARTIAL","evidence":"Bank-neutral MCP SDK/STDIO runner, strict profile schema, PowerShell launcher and bounded reference collector added. PowerShell is absent locally; Windows PowerShell execution awaits Actions."},
+    {"id":"H2","status":"PARTIAL","evidence":"13/13 local unittest cases pass. 75 synthetic SDK/STDIO calls returned 75 MCP result envelopes: 74 without isError and one intentional isError. Locked SDK 2.3.0 run awaits CI."},
+    {"id":"H3","status":"PARTIAL","evidence":"Saman manifest: 499/499 files verified. Tourism PR3 manifest: 45/45 files verified in detached worktree. Both Gold datasets have 0 approved records."},
+    {"id":"H4","status":"PARTIAL","evidence":"Linux offline harness tests run locally. Local package lock verification fails because cloud has MCP 1.29.0, not locked 2.3.0; Windows CI is pending. No live bank request was sent."},
+    {"id":"H5","status":"IN_PROGRESS","evidence":"Branch mission/acceptance-harness-g01 is prepared for publication; no merge is authorized."},
+    {"id":"H6","status":"NOT_RUN","evidence":"Owner-side live acceptance in Iran is deliberately not run in cloud."}
+  ],
+  "automated_cases": [
+    {"id":"SEM-01","case":"incorrect financial rate","expected":"FAIL"},
+    {"id":"SEM-02","case":"omitted product / incorrect coverage count","expected":"FAIL"},
+    {"id":"SEM-03","case":"missing unit","expected":"FAIL"},
+    {"id":"SEM-04","case":"wrong identifier","expected":"FAIL"},
+    {"id":"SEM-05","case":"unrelated HTTP-200-shaped payload","expected":"FAIL"},
+    {"id":"SEM-06","case":"schema mismatch / missing identity","expected":"FAIL"},
+    {"id":"SEM-07","case":"duplicate result identity","expected":"FAIL"},
+    {"id":"SEM-08","case":"stale timestamp","expected":"FAIL"},
+    {"id":"SEM-09","case":"changed source hash","expected":"FAIL"},
+    {"id":"SEM-10","case":"incomplete or candidate Gold provenance","expected":"GOLD_PENDING"},
+    {"id":"MCP-01","case":"15 synthetic tools via actual MCP SDK/STDIO, twice","expected":"15/15 transport calls per run; no semantic Gold claim"},
+    {"id":"MCP-02","case":"one tool raises an error","expected":"remaining calls continue; run failure is visible"},
+    {"id":"MCP-03","case":"unsupported without source and checked scope","expected":"FAIL"},
+    {"id":"MCP-04","case":"missing server on restart","expected":"transport failure; no acceptance claim"},
+    {"id":"SEC-01","case":"non-HTTPS/non-allowlisted/private target and redirect revalidation","expected":"reject before follow-up request"},
+    {"id":"GEN-01","case":"same runner with third synthetic bank prefix","expected":"15/15 transport calls"}
+  ],
+  "live_bank_requests_in_cloud": 0,
+  "final_acceptance": "CONDITIONAL_READY; local owner live acceptance and Gold curation remain open"
+}

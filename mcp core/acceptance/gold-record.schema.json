@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Independently sourced gold assertion",
+  "type": "object",
+  "required": ["tool","criterion_id","expected","source_url","source_quote","observed_at","snapshot_sha256","confirmation_level","extraction_method","coverage_scope"],
+  "properties": {
+    "tool": {"type":"string"}, "criterion_id": {"type":"string"},
+    "expected": {"type":"object","required":["path","op"],"properties":{"path":{"type":"string"},"op":{"enum":["equals","contains","non_empty","count_equals"]},"expected":{}},"additionalProperties":false},
+    "source_url": {"type":"string","format":"uri"}, "source_quote": {"type":"string","minLength":1},
+    "observed_at": {"type":"string","format":"date-time"}, "snapshot_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "confirmation_level":{"enum":["independent_verified","owner_approved","candidate","historical"]},
+    "extraction_method":{"type":"string"}, "coverage_scope":{"type":"string"}, "severity":{"enum":["critical","major","minor"]}
+  },
+  "additionalProperties": false
+}

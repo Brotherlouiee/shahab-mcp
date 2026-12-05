@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "issues": [
+    {"id":"G01-01","status":"OPEN","impact":"Gold data are empty for both banks; semantic accuracy, recall/coverage and weighted score cannot yet be certified.","next_action":"Owner/operator locally collect bounded official references, independently review exact assertions, then approve and register them."},
+    {"id":"G01-02","status":"OPEN","impact":"Tourism source and historical wheel are available on PR3, not main; current main cannot install/run that artifact.","next_action":"After PR3 is resolved, use the exact recorded source/wheel/profile hashes or update the baseline register through a separate reviewed change."},
+    {"id":"G01-03","status":"OPEN","impact":"Cloud Python has mcp 1.29.0 and older transitive packages; the harness lock requires mcp 2.3.0.","next_action":"Use the new Linux/Windows Actions job as the pinned-lock verification; local acceptance environments must pass verify_lock.py and pip check."},
+    {"id":"G01-04","status":"OPEN","impact":"No process-wide OS egress isolation is implemented by the runner, and calls inside an MCP tool are not counted as HTTP GETs.","next_action":"Before live acceptance, run under owner-managed network policy limited to approved HTTPS bank hosts and inspect the sanitized network/request evidence."},
+    {"id":"G01-05","status":"OPEN","impact":"Exact approved historical 20-question tests/rubrics were not established; Tourism documentation explicitly says the historical question text is unavailable.","next_action":"Use only an owner-approved frozen plan; do not infer parity from draft or historical headings."},
+    {"id":"G01-06","status":"NOT_RUN","impact":"Owner-side live MCP acceptance from Iran is outside this cloud mission and must remain unclaimed.","next_action":"Run the local PowerShell live command per bank after matching the pinned artifact and egress controls; preserve per-run ZIP locally and publish only reviewed sanitized evidence."},
+    {"id":"G01-07","status":"OPEN","impact":"PR7 is an independent open draft and is outside this change.","next_action":"No action in G01; leave PR7 untouched."}
+  ]
+}
