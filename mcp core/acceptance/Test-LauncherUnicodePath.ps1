@@ -13,18 +13,12 @@ Write-Output 'unicode_fixture_stage=load_profile'
 $profile = Get-Content -LiteralPath (Join-Path $AcceptanceRoot 'profiles\tourism-0.2.8.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $profile.bank_id = 'tourism_0_2_8_offline_fixture'
 $profile.bank_name = 'آزمون آفلاین شکل پروفایل تاریخی گردشگری'
-$profile.artifact.kind = 'synthetic fixture'
-$profile.artifact.project_path = '.'
-$profile.artifact.source_commit = 'offline-fixture-only'
-$profile.artifact.project_version = '0.2.8-fixture-shape'
-[void]$profile.artifact.PSObject.Properties.Remove('distribution_name')
+foreach ($tool in $profile.tools) { $tool.arguments = @{} }
 $profile.server.command = $HarnessPythonPath
 $profile.server.args = @($fixtureServer)
 $profile.server.cwd = '${PROJECT_ROOT}'
 $profile.server.offline_guard = 'synthetic_fixture'
-$profile.server.env = @{'FIXTURE_TOOL_PREFIX'='fx'}
-$suffixes = @('sitemap','categories','list_pages','read_page','services','service_details','search','documents','read_document','digital_systems','contact','branches','news','rss','faq')
-$profile.tools = @($suffixes | ForEach-Object { @{name="fx_$_";output_key="fx_$_";arguments=@{}} })
+$profile.server.env = @{'FIXTURE_TOOL_PREFIX'='tb'}
 Write-Output 'unicode_fixture_stage=write_profile'
 $profile | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $profilePath -Encoding UTF8
 $outputPath = Join-Path $temp 'خروجی اجرای آفلاین با فاصله'
