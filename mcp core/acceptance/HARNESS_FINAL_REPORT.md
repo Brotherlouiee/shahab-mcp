@@ -234,5 +234,7 @@ Full اکنون از همان plan و کلاینت MCP/STDIO استفاده می
 - مجموعهٔ کامل محلی: ۵۸ از ۵۸ موفق؛ زیرمجموعهٔ قرارداد و Full: ۱۲ از ۱۲ موفق؛ کامپایل سه ماژول پایتون موفق. این آزمون‌ها روی Python 3.12 و MCP SDK محلی 1.29.0 هستند؛ CI از lock با SDK نسخهٔ 2.3.0 استفاده می‌کند.
 - capture fixture فقط مسیر فنی را می‌آزماید و contract مالک محسوب نمی‌شود. قرارداد تاریخی دقیق Tourism 0.2.8/Core 0.2.3 در checkout ابر وجود ندارد؛ بنابراین ۷۵ سناریوی آن `BLOCKED_CONTRACT` می‌مانند تا مالک capture واقعی را بسازد.
 - اجرای Full زنده، دریافت منبع و تماس با بانک در ابر انجام نشده؛ Gold واقعی همچنان صفر و پذیرش معنایی `GOLD_PENDING` است.
-- فرمان capture مالک پس از اعمال egress block بیرونی: `Run-BankMcpAcceptance.ps1 -Bank tourism_0_2_8 -Mode contract -BankProjectRoot <مسیر پروژه> -OwnerEgressBlocked YES -Output <مسیر خروجی>`؛ سپس فایل با `-Mode contract-validate -OwnerContractPath <فایل>` بررسی و در plan با `-Suite full -Mode offline -OwnerContractPath <فایل>` مصرف می‌شود.
+- فرمان capture مالک پس از اعمال egress block بیرونی: `Run-BankMcpAcceptance.ps1 -Bank tourism-0.2.8 -Mode contract -BankProjectRoot <مسیر پروژه> -OwnerEgressBlocked YES -Output <مسیر خروجی>`؛ سپس فایل با `-Mode contract-validate -OwnerContractPath <فایل>` بررسی و در plan با `-Suite full -Mode offline -OwnerContractPath <فایل>` مصرف می‌شود.
 - وضعیت فعلی تا پایان CI نهایی: `PARTIAL_FRAMEWORK_PENDING_CI_AND_OWNER_CONTRACT`. PR8 باز و ادغام‌نشده نگه داشته می‌شود.
+
+دستور PowerShell برای Full زنده باید هم‌زمان نام Profile یعنی `-Bank tourism-0.2.8` و شناسهٔ طرح یعنی `-Baseline tourism_0_2_8` را بگیرد؛ علاوه بر آن `-LiveAcknowledgement YES`، `-OwnerEgressControlled YES`، فایل approval و قرارداد تأییدشده لازم است.
