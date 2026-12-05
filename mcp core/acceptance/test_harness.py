@@ -13,13 +13,92 @@ import urllib.error
 
 from runner import evaluate_assertions, evaluate_gold_record, jsonable_result, sanitize
 from collect_reference import get_chain, validate_url
-from reevaluate_capture import evaluate as reevaluate_saved_capture
+from reevaluate_capture import evaluate as reevaluate_saved_capture, evaluate_structural, validate_packet
 
 ROOT = Path(__file__).resolve().parents[2]
 ACC = ROOT / "mcp core" / "acceptance"
 
 
 class SemanticChecks(unittest.TestCase):
+    def test_g03_acceptance_plan_has_executable_45_row_contract(self):
+        plan = json.loads((ACC / "TOOL_ACCEPTANCE_PLAN.json").read_text(encoding="utf-8"))
+        self.assertEqual(plan["schema_version"], 2)
+        self.assertEqual(plan["criteria_version"], "G03-1.0.0")
+        self.assertEqual(set(plan["banks"]), {"saman", "tourism", "tourism_0_2_8"})
+        allowed_operators = {
+            "response_envelope", "business_status", "transport_exchange",
+            "freshness_label", "source_provenance_shape", "unique_identity_shape",
+            "business_coverage_consistency", "document_extraction_content",
+            "unsupported_evidence", "reference_comparison",
+        }
+        required_fields = {
+            "id", "target", "logical_tool", "scenario", "input", "preconditions",
+            "domain", "assertion_type", "operator", "expected", "severity",
+            "gold_required", "reference", "not_observed", "limitations",
+        }
+        all_ids = []
+        for baseline_id, baseline in plan["banks"].items():
+            self.assertEqual(len(baseline["tools"]), 15, baseline_id)
+            for tool in baseline["tools"]:
+                self.assertGreater(len(tool["g03_criteria"]), 0)
+                self.assertEqual(tool["tool_name"], tool["g03_criteria"][0]["target"])
+                for criterion in tool["g03_criteria"]:
+                    self.assertTrue(required_fields.issubset(criterion), criterion.get("id"))
+                    self.assertIn(criterion["operator"], allowed_operators)
+                    self.assertEqual(criterion["target"], tool["tool_name"])
+                    all_ids.append(criterion["id"])
+        self.assertEqual(len(all_ids), 633)
+        self.assertEqual(len(all_ids), len(set(all_ids)))
+
+    def test_sanitizer_preserves_pagination_and_diagnostic_counts(self):
+        value = sanitize({"next_page_token":"cursor-secret-looking-but-not-auth",
+                          "encoded_glyph_token_count":123,
+                          "access_token":"actual-secret"})
+        self.assertEqual(value["next_page_token"], "cursor-secret-looking-but-not-auth")
+        self.assertEqual(value["encoded_glyph_token_count"], 123)
+        self.assertEqual(value["access_token"], "[REDACTED]")
+
+    def test_unsupported_without_optional_scope_is_unverified_not_failed(self):
+        tool = {"tool":"tb_branches", "call_started":True, "call_succeeded":True,
+                "response":{"isError":False,"structuredContent":{"status":"not_supported",
+                    "data":{"branches":[]},"sources":[{"url":"https://www.tourismbank.ir/fa/page/100550.html",
+                        "sha256":"9"*64,"observed_at":"2026-12-05T13:32:04Z","method":"GET"}],
+                    "observed_at":"2026-12-05T13:32:04Z","freshness":"live",
+                    "coverage":{"source_pages":1,"source_rows_parsed":0,"matched":0},
+                    "warnings":["official branch form is POST only"]}}}
+        criteria = [{"id":"branch-envelope","operator":"response_envelope"},
+                    {"id":"branch-unsupported","operator":"unsupported_evidence"}]
+        outcomes = evaluate_structural(tool, criteria)
+        self.assertEqual([x["status"] for x in outcomes], ["PASS", "NOT_SUPPORTED_UNVERIFIED"])
+
+    def test_null_document_text_is_an_observed_extraction_failure(self):
+        tool = {"tool":"tb_read_document", "call_started":True,"call_succeeded":True,
+                "response":{"isError":False,"structuredContent":{"status":"partial","freshness":"live",
+                    "sources":[],"coverage":{},"data":{"content":None,"extraction_quality":"encoding_suspect",
+                    "encoded_glyph_token_count":517}}}}
+        results = evaluate_structural(tool,[{"id":"pdf-content","operator":"document_extraction_content"}])
+        self.assertEqual(results[0]["status"],"FAIL")
+        self.assertEqual(results[0]["observed"]["encoded_glyph_token_count"],517)
+
+    def test_v2_evaluator_counts_required_criteria_and_keeps_axes_separate(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            capture = root / "result.json"
+            capture.write_text(json.dumps({"schema_version":1,"run_id":"offline-fixture","bank_id":"fixture",
+                "expected_tool_count":1,"tools":[{"tool":"fx_search","call_started":True,"call_succeeded":True,
+                  "response":{"isError":False,"structuredContent":{"status":"ok","freshness":"cached",
+                    "data":{"items":[{"item_id":"x"}],"search_scope":"indexed only"},
+                    "sources":[],"coverage":{},"warnings":[]}}}]}),encoding="utf-8")
+            result = reevaluate_saved_capture(capture, root / "missing-gold.json", root)
+            self.assertEqual(result["schema_version"],2)
+            self.assertEqual(result["summary"]["tools_in_capture"],1)
+            self.assertGreater(result["summary"]["required_criteria"],0)
+            tool = result["tools"][0]
+            self.assertEqual(tool["transport_axis"],"PASS")
+            self.assertEqual(tool["business_axis"],"OK")
+            self.assertEqual(tool["evidence_axis"]["freshness_reported"],"cached")
+            self.assertEqual(tool["semantic_coverage_axis"],"GOLD_PENDING")
+
     def test_future_timestamp_fails_freshness(self):
         from datetime import datetime, timedelta, timezone
         future = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
@@ -136,6 +215,23 @@ class SemanticChecks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 get_chain("https://www.sb24.com/", {"www.sb24.com"}, max_bytes=1024, timeout=1, max_redirects=3)
             self.assertEqual(check.call_count, 2)
+
+    def test_reference_http_request_budget_counts_redirect_hops(self):
+        from collect_reference import RequestBudgetExhausted
+        calls = []
+        class FakeOpener:
+            def open(self, request, timeout):
+                calls.append(request.full_url)
+                raise urllib.error.HTTPError(request.full_url, 302, "redirect",
+                                             {"Location":"https://www.sb24.com/next"}, None)
+        counter = {"count":0}
+        with patch("collect_reference.validate_url", return_value="www.sb24.com"), \
+             patch("collect_reference.urllib.request.build_opener", return_value=FakeOpener()):
+            with self.assertRaises(RequestBudgetExhausted):
+                get_chain("https://www.sb24.com/", {"www.sb24.com"}, max_bytes=1024, timeout=1,
+                          max_redirects=3, request_counter=counter, request_limit=1)
+        self.assertEqual(counter["count"],1)
+        self.assertEqual(calls,["https://www.sb24.com/"])
 
 
 class StdioAcceptance(unittest.TestCase):

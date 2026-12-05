@@ -1,102 +1,73 @@
-# هارنس مستقل پذیرش MCP بانک‌ها
+# هارنس پذیرش MCP بانکی شهاب — راهنمای G03
 
-این هارنس در `mcp core/acceptance/` قرار دارد و به سورس زمان اجرای هسته، Wheelهای موجود، Profileهای سامان/گردشگری یا اسکیل دست نمی‌زند. قرارداد ارتباط، MCP SDK و STDIO واقعی است؛ داده‌های آزمون مصنوعی فقط برای آزمودن خود هارنس‌اند.
+این ابزار برای سنجش مستقل سه baseline طراحی شده است: سامان ۰٫۱٫۰، گردشگری PR3 با نسخهٔ ۰٫۱٫۰/Core ۰٫۲٫۴، و گردشگری Wheel ۰٫۲٫۸/Core ۰٫۲٫۳. Profileهای بانک مستقل می‌مانند. هیچ fixture به‌عنوان آزمون بانک واقعی معرفی نمی‌شود؛ خروجی موفق MCP نیز به‌تنهایی PASS معنایی نیست.
 
-## اجرا
+## وضعیت و مفهوم modeها
 
-از ریشه مخزن در PowerShell:
+- `preflight`: بررسی Profile، runtime و artifact بدون شروع سرور یا شبکه؛ گزارش expected/observed در JSON می‌سازد.
+- `offline`: اجرای fixture آفلاین یا replay محافظت‌شده‌ای که Profile صریحاً اجازه داده باشد. fixture فقط قرارداد/transport هارنس را می‌آزماید.
+- `reference`: GET صریح به URLهای تأییدشده؛ فقط با تأیید روشن مالک، allowlist، کنترل redirect و بودجهٔ محدود.
+- `live`: اجرای smoke پروفایل بانک؛ فقط در رایانهٔ مالک، پس از کنترل هویت artifact و اعمال محدودیت egress بیرونی.
+- `replay`: بازتحلیل فایل‌های ذخیره‌شده با `reevaluate_capture.py`؛ بدون server و بدون شبکه.
 
-```powershell
-& '.\mcp core\acceptance\Run-BankMcpAcceptance.ps1' -Bank saman -Mode offline
-```
+نسخهٔ فعلی launcher برای یک اجرای smoke حداکثر ۱۵ فراخوانی MCP دارد. اجرای Full هنوز command اجرایی آزاد ندارد: برنامهٔ پیشنهادی شامل ۲۲۵ فراخوانی منطقی (۵ کلاس سناریو × ۱۵ ابزار × ۳ baseline)، در ۱۵ batch حداکثر ۱۵تایی است و پیش از اجرا تأیید مالک می‌خواهد. این عدد تعداد درخواست‌های داخلی HTTP بانک را محدود نمی‌کند؛ مجری باید egress محیط را جداگانه کنترل کند. بودجهٔ launcher در این تغییر افزایش نیافته است.
 
-این فرمان در اجرای نخست محیط مستقل هارنس را از `requirements.lock` آماده می‌کند و در صورت نبود محیط بانک، محیط جداگانه بانک سامان را با قفل خود بانک نصب می‌کند. حالت آفلاین سامان فقط از captureهای هش‌سنجی‌شده `saman-mcp/evidence/raw` استفاده می‌کند و در نبود آن‌ها fail-closed است.
+## پیش‌پرواز و اجرای fixture در Windows
 
-```powershell
-& '.\mcp core\acceptance\Run-BankMcpAcceptance.ps1' -Bank saman -Mode live -LiveAcknowledgement YES
-```
-
-حالت زنده به تأیید صریح بالا نیاز دارد و فقط Profile/منابع بانک را به کار می‌گیرد. هارنس حداکثر ۱۵ فراخوانی MCP، timeout هر ابزار و سقف اندازه خروجی دارد، اما **کنترل egress کل فرایند MCP در سطح سیستم‌عامل را اعمال نمی‌کند** و تعداد GET داخلی هر ابزار را نیز نمی‌شمارد. پیش از پذیرش زنده باید سیاست خروجی مجاز میزبان/شبکه مالک، فقط HTTPS/TLS و مقصدهای رسمی را محدود کند؛ نتیجه هارنس به‌تنهایی این کنترل سراسری را اثبات نمی‌کند.
-
-منبع کد گردشگری هنوز در `main` نیست. Profile آن به PR3 با commit `59768dd94d186ee09b270f7a95525f74644cd3f8` و Wheel تاریخی با SHA-256 `be0429b5917a10f303b80036114368e7deb0662f238bdf49f8dd6e043095608f` اشاره می‌کند. پس از دریافت آن commit در یک worktree جداگانه، از ریشه مخزن:
+از ریشهٔ checkout چارچوب، این فرمان‌ها را اجرا کنید. پیش‌پرواز چیزی نصب یا تغییر نمی‌دهد.
 
 ```powershell
-git fetch origin pull/3/head:refs/remotes/origin/pr-3
-git worktree add --detach '..\shahab-mcp-tourism-g01' 59768dd94d186ee09b270f7a95525f74644cd3f8
-& '.\mcp core\acceptance\Run-BankMcpAcceptance.ps1' -Bank tourism -BankProjectRoot '..\shahab-mcp-tourism-g01\Gardeshgari-MCP' -Mode live -LiveAcknowledgement YES
-```
-
-فرمان آفلاین گردشگری فعلاً اجرا را رد می‌کند؛ برای این checkout سازوکار replay آفلاین fail-closed در دسترس نیست. پس از ساخت و اعتبارسنجی چنین replayای، باید Profile صریحاً به guard آفلاین معتبر مجهز شود. این هارنس هیچ درخواست زنده بانکی را در CI یا محیط ابری اجرا نمی‌کند.
-
-برای مشاهده مستقل محتوای مرجع، حداکثر سه URL صریح در هر نوبت مجاز است:
-
-```powershell
-& '.\mcp core\acceptance\Run-BankMcpAcceptance.ps1' -Bank saman -Mode reference -ReferenceUrl 'https://www.sb24.com/'
-```
-
-جمع‌آورنده فقط GET می‌فرستد، TLS استاندارد را اعتبارسنجی می‌کند، DNS غیرعمومی، scheme/host خارج allowlist و queryهای حساس را رد می‌کند، هر redirect را دوباره بررسی می‌کند، سقف ۱ مگابایت/URL و timeout ۱۲ ثانیه دارد و retry/crawl ندارد. خروجی بدنه در پوشه محلی اجرای یکتا می‌ماند؛ آن را به GitHub منتقل نکن. مرجع مستقل به‌تنهایی صحت استخراج MCP را ثابت نمی‌کند.
-
-## ارزیابی و شواهد
-
-```powershell
+& '.\mcp core\acceptance\Run-BankMcpAcceptance.ps1' -Bank tourism-0.2.8 -Mode preflight -BankProjectRoot 'E:\SHAHAB-MCP\MCP گردشگری' -Output 'acceptance-preflight'
 & '.\mcp core\acceptance\Run-BankMcpAcceptance.ps1' -Bank fixture -Mode offline
-python -B -m unittest discover -s 'mcp core/acceptance' -p 'test_*.py' -v
 ```
 
-Profileها باید دقیقاً ۱۵ ابزار داشته باشند. آرگومان هر فراخوانی با schema دریافتی از `tools/list` سنجیده می‌شود؛ شناسه‌های وابسته فقط از خروجی همان اجرا resolve می‌شوند. هر ابزار مستقل ثبت می‌شود و خطای یک ابزار آزمون بقیه را متوقف نمی‌کند. ارزیاب از assertionهای exact/schema/coverage/uniqueness/freshness پشتیبانی می‌کند. تطبیق مالی خودکار محافظه‌کار است؛ تبدیل ریال/تومان یا ابهام به PASS تبدیل نمی‌شود.
+هویت نصب ۰٫۲٫۸ به نام توزیع، نسخه و SHA ثبت‌شده در `direct_url.json` تطبیق داده می‌شود. ترتیب JSON اهمیت ندارد. این بررسی اثبات نمی‌کند همهٔ فایل‌های نصب‌شده با Wheel یکی هستند؛ برای اثبات کامل، manifest نصب‌شده و Wheel Core لازم است. قفل فعلی مالک Core ۰٫۲٫۳ را ندارد و نباید قفل کامل معرفی شود.
 
-رکورد Gold باید معیار، مقدار مورد انتظار و مسیر آن، URL/گزیده منبع، زمان مشاهده، SHA-256 snapshot، سطح تأیید، روش استخراج و دامنه پوشش داشته باشد. داده‌های تاریخی فعلی به Gold مستقل ارتقا داده نشده‌اند؛ بنابراین هر دو بانک `GOLD_PENDING` هستند و هیچ درصد/نمره پذیرش مصنوعی تولید نمی‌شود. نتیجه موفق transport با معنای `TRANSPORT_OK_OFFLINE` ثبت می‌شود و معادل قبولی زنده یا معنایی نیست.
-
-هر اجرا در مسیر یکتا زیر `acceptance-runs/` گزارش فارسی، JSON، ledger فراخوانی‌های پالایش‌شده، SHA-256 manifest و ZIP شواهد می‌سازد. خروجی زنده ممکن است متن عمومی بانک داشته باشد و خودکار commit/push نمی‌شود. گزارش ارسالی این PR فقط fixtureهای ساختگی و وضعیت‌های محدودیت را دارد.
-
-برای گردشگری، Profile ورودی بدون تغییر بایت‌به‌بایت در پوشه همان اجرا قرار می‌گیرد تا `state/` و `evidence/` نسبی Core از checkout پروژه جدا بمانند. این دایرکتوری‌های state/evidence در ZIP اجرا وارد نمی‌شوند؛ Profile کپی‌شده و هش آن در manifest/گزارش می‌آید.
-
-## گردشگری نسخهٔ ۰٫۲٫۸؛ مسیر مستقل Wheel نصب‌شده
-
-این نسخه با گردشگری ۰٫۱٫۰ در PR3 و Core `0.2.4` یکی نیست. Profile جداگانهٔ `profiles/tourism-0.2.8.json` برای Wheel `shahab-tourism-public-mcp==0.2.8` و Core `0.2.3` ساخته شده است. این حالت فقط محیط Windows مالک را می‌خواند: Wheel داخل `dist/`، فایل اجرایی `.venv\Scripts\python.exe`، نسخه‌های نصب‌شده و هش SHA-256 موجود در `direct_url.json` بررسی می‌شوند. اگر هر مورد متفاوت یا مفقود باشد، اجرا متوقف می‌شود؛ راه‌انداز این محیط را نمی‌سازد، نصب نمی‌کند و تغییر نمی‌دهد.
-
-از ریشهٔ checkout درخواست ادغام ۸، با مسیر پروژه‌ای که مالک ارائه کرده است:
+اگر PowerShell اجرای فایل را به‌علت Policy مسدود کرد، فقط برای Process فعلی و با سیاست سازمانی سازگار می‌توان از این فرمان استفاده کرد:
 
 ```powershell
-& '.\mcp core\acceptance\Run-BankMcpAcceptance.ps1' -Bank tourism-0.2.8 -BankProjectRoot 'E:\SHAHAB-MCP\MCP گردشگری' -Mode live -LiveAcknowledgement YES
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
 ```
 
-فرمان بالا فقط پس از اعمال سیاست شبکهٔ میزبان به HTTPS و میزبان رسمی `www.tourismbank.ir` اجرا شود. سقف هارنس ۱۵ فراخوانی MCP، ۳۰ ثانیه برای هر ابزار، ۳۰۰ ثانیه برای کل اجرا، یک مگابایت برای پاسخ هر ابزار و صفر retry است؛ تعداد GETهای داخلی ابزار را محدود نمی‌کند. اجرای آفلاین این نسخه عمداً بسته است چون replay معتبر و guard مستقل برای آن در فایل‌های تحویلی پیدا نشد.
+تغییر دائمی policy، دورزدن policy سازمانی و نصب خودکار بانک انجام نمی‌شود. اگر سازمان Policy را تحمیل کرده باشد، باید مسئول محلی آن را اصلاح کند.
 
-قفل پیوست‌شدهٔ `requirements.lock` توزیع Core `0.2.3` را ندارد؛ در Profile ناقص علامت‌گذاری شده است. فرمان زیر فقط محیط را وارسی می‌کند و چیزی نصب نمی‌کند:
+## بازتحلیل capture ذخیره‌شده
+
+خروجی capture را بدون تغییر ورودی، server و شبکه بازتحلیل کنید:
 
 ```powershell
-& 'E:\SHAHAB-MCP\MCP گردشگری\.venv\Scripts\python.exe' -m pip check
+python -B '.\mcp core\acceptance\reevaluate_capture.py' --capture 'PATH_TO_CAPTURE\result.json' --invocations 'PATH_TO_CAPTURE\invocations.jsonl' --report 'PATH_TO_CAPTURE\report.md' --manifest 'PATH_TO_CAPTURE\MANIFEST_SHA256.txt' --evidence-zip 'PATH_TO_CAPTURE\evidence.zip' --plan '.\mcp core\acceptance\TOOL_ACCEPTANCE_PLAN.json' --output 'acceptance-runs\replay.json'
 ```
 
-## جمع‌آوری مستقل منبع گردشگری
+ارزیاب schema قدیمی capture را می‌خواند، محورهای transport، status، evidence و معنا/پوشش را جدا می‌کند، hashهای manifest/ZIP و پیوند invocation-response را کنترل می‌کند. نبود Gold نتیجهٔ معنایی را `GOLD_PENDING` نگه می‌دارد. فایل capture اصلی بازنویسی نمی‌شود.
 
-برنامهٔ `REFERENCE_COLLECTION_PLAN.json` دوازده URL رسمیِ از قبل مشاهده‌شده را ثبت می‌کند. چهار نوبت حداکثر سه GET، در مجموع حداکثر دوازده درخواست، هر پاسخ حداکثر ۱ مگابایت، timeout دوازده ثانیه، بدون retry و بدون خزش پیشنهاد شده است. وضعیت طرح `OWNER_APPROVAL_REQUIRED_NOT_EXECUTED` است. اجرای جمع‌آورنده بدون تأیید صریح فهرست URL و سقف درخواست، قبل از هر شبکه‌ای رد می‌شود. نمونهٔ یک نوبت سه‌درخواستی؛ URLها و بودجه را پیش از اجرا بازبینی و تأیید کنید:
+## جمع‌آوری مرجع رسمی
 
-```powershell
-& '.\mcp core\acceptance\Run-BankMcpAcceptance.ps1' -Bank tourism-0.2.8 -Mode reference -ReferenceAcknowledgement YES -ReferenceUrl 'https://www.tourismbank.ir/' -ReferenceUrl 'https://www.tourismbank.ir/fa/page/50904-%D9%BE%D8%B1%D8%B3%D8%B4-%D9%87%D8%A7%DB%8C-%D9%85%D8%AA%D8%AF%D8%A7%D9%88%D9%84.html' -ReferenceUrl 'https://www.tourismbank.ir/fa/sis_static_pages/86180-%D9%84%DB%8C%D8%B3%D8%AA-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D8%A8%D8%A7%D9%86%DA%A9-%DA%AF%D8%B1%D8%AF%D8%B4%DA%AF%D8%B1%DB%8C.html'
-```
+برنامه در `REFERENCE_COLLECTION_PLAN.json` URLهای دقیق تاریخی گردشگری، تعداد واقعی درخواست، حد سه درخواست در batch با احتساب redirect، سقف ۱ MiB، timeout دوازده ثانیه و صفر retry را ثبت می‌کند. جمع‌آوری اجرا نشده و پیش از شبکه، مالک باید فهرست دقیق URL و سقف را تأیید کند. یک PDF تاریخی با اندازهٔ ۲٫۳۶ MiB تحت سقف معمول نیست و از برنامهٔ استاندارد خارج شده است؛ افزایش سقف نیازمند تأیید جداست. هیچ URL دقیق سامان در شواهد مأموریت نبود، پس URL یا endpointی حدس زده نشده است.
 
-پاسخ‌های خام در پوشهٔ محلی اجرا می‌مانند و نباید به PR افزوده شوند. Snapshot تاریخی ۳۷‌تایی فقط نامزد Gold است. گزارش R01 تاریخ ۲۹ نوامبر ۲۰۲۶ هیچ پاسخ خام per-tool برای replay ندارد و summary آن ادعای ۳۱/۳۱ assertion دارد، درحالی‌که ۲۲ ردیف assertion در آرایهٔ ذخیره‌شده موجود است؛ بازبینی آفلاین این اختلاف را نشان می‌دهد و هر ۱۵ ابزار را `GOLD_PENDING` نگه می‌دارد.
+Gold تنها پس از ثبت منبع رسمی، hash بدنه، زمان/منطقهٔ زمانی، گزیدهٔ قابل‌پیدا کردن، scope، روش استخراج و تأیید مالک یا بازبین مستقل ساخته می‌شود. snapshot از خود MCP یا assertion گزارش قدیمی Gold محسوب نمی‌شود. پاسخ خام در محیط مالک بماند؛ به PR یا Git اضافه نشود.
 
-## گیت‌های باقی‌مانده
+## سه baseline مستقل
 
-- سامان `0.1.0` و گردشگری PR3 `0.1.0`/Core `0.2.4` همچنان Profileهای جدا هستند؛ اجرای زندهٔ هر دو `NOT_RUN` است.
-- گردشگری `0.2.8` با Wheel/Core و منشأ نصب‌شدهٔ مستقل تعریف شده است؛ اجرای زنده در رایانهٔ مالک `NOT_RUN` است.
-- ۳۷ snapshot تاریخی گردشگری از نظر اندازه و SHA-256 بازبینی شدند؛ ۳۷ نامزد و ۱۲ URL یکتا ثبت‌اند؛ Gold مستقل تأییدشده برای هر نسخه صفر است.
-- آزمون محلی Linux با SDK ابر (`1.29.0`) ۲۰/۲۰ موفق بود. GitHub Actions run شمارهٔ ۸ روی commit `9efc1bb05852a7e3040824a3dec0928d1438632f` نیز Linux و Windows را با SDK قفل‌شدهٔ `2.3.0`، ۲۰/۲۰ آزمون و مسیرهای launcher ویندوز گذراند: https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47523280074 .
+| نام | artifact | وضعیت اجرای G03 |
+|---|---|---|
+| سامان `0.1.0` | `main` | بدون capture یا بستهٔ مالک؛ اجرا `NOT_RUN` |
+| گردشگری `0.1.0` | PR3 `59768dd94d186ee09b270f7a95525f74644cd3f8` با Core `0.2.4` | اجرا `NOT_RUN`؛ از ۰٫۲٫۸ جداست |
+| گردشگری `0.2.8` | Wheel hashدار با Core `0.2.3` | capture مالک بازتحلیل شد؛ ۱۵ پاسخ پروتکلی، اما پذیرش معنایی/Gold ناقص |
 
-## مبنای نسخه و محدودیت‌ها
+آخرین بستهٔ G03 `.venv.rar`، Wheel Core و manifest همهٔ فایل‌های نصب‌شده را نداشت. archive `.venv.rar` که در رجیستر قبلی آمده مربوط به ورودی G02 است و در G03 به‌عنوان artifact موجود فرض نمی‌شود. جزئیات و SHAها در `BANK_BASELINE_REGISTER.json` و `G03_OWNER_ARTIFACT_AUDIT.json` آمده است.
 
-- سامان: منبع `main` در مبنای G01 برابر `d7ad683cb29246ac12710976fcdc8b460cef7bab`، بسته `shahab-saman-public-mcp==0.1.0`، قفل وابستگی با SHA-256 `6bb5c192377f8dff703b699951322d4f2c2d15339bbfc4bb37d271a0b85ccc72`، Profile رسمی در مانیفست پروژه.
-- گردشگری: منبع و artifact در PR3، Profile هش `7e38a7e438154de10e264ce401fe45368cb52e6c52a5e3ea810ad42813439464`، قفل وابستگی با SHA-256 `3b3896dd6ad03625a5b4d7eb393fee86ce54a897df3ceb5ab7166626ca6e39fa`، Wheel Core پایدار `0.2.4` با SHA-256 `c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db`.
-- سؤال‌نامه دقیق و مصوب ۲۰ سؤالی برای هر دو مبنا در این checkout احراز نشده است؛ طرح draft/تاریخی جایگزین آن نمی‌شود.
-- امتیازهای وزنی ۱۰/۱۵/۳۵/۲۰/۱۰/۱۰ صرفاً پیشنهاد سند مأموریت بودند و در این PR به‌عنوان معیار مصوب اجرا نشده‌اند.
-- CI Linux/Windows فقط هارنس، fixture و PowerShell launcher را می‌آزماید؛ آزمون بانک زنده/مالک نیست.
+## فایل‌های کلیدی
 
-## کدهای خروج
+- `TOOL_ACCEPTANCE_PLAN.json`: ۴۵ ردیف ابزار/نسخه و ۶۳۳ معیار قابل ردیابی، نسخه `G03-1.0.0`.
+- `G03_PILOT_REEVALUATION.json`: بازتحلیل آفلاین capture مالک و وضعیت هر ابزار.
+- `G03_OWNER_ARTIFACT_AUDIT.json`: تطبیق src/build/dist/lock/manifest و مجموعهٔ فایل‌های دریافت‌شده.
+- `G03_SOURCE_SNAPSHOT_AUDIT.json`: اعتبار بدنه‌های تاریخی و محدودیت report R01.
+- `GOLD_CANDIDATE_REGISTER.json` و `GOLD_DATASET_REGISTER.json`: نامزدهای تاریخی در برابر Gold تأییدشده؛ Gold تأییدشده فعلاً صفر است.
+- `REFERENCE_COLLECTION_PLAN.json`: بودجه و URLهای مرجع، بدون اجرای شبکه.
+- `OPEN_ISSUES_REGISTER.json`: اقدام‌های باز و مالک هر تصمیم.
+- `HARNESS_FINAL_REPORT.md`: گزارش تفصیلی G03.
 
-- `0`: فهرست ابزارها، runtime مورد انتظار و فراخوانی‌های تعریف‌شده بدون شکست چارچوب.
-- `1`: خطای transport، assertion، artifact/runtime یا ابزار.
-- `3`: حالت اجرا نیازمند تأیید صریح یا انتخاب collector جداگانه است.
-- `4`: Profile، dependency یا artifact برای اجرا آماده نیست.
+## آزمون و حدود نتیجه
+
+اجرای محلی G03: ۲۶ آزمون هدف روی Python 3.12.16 و MCP SDK محلی 1.29.0؛ این SDK با قفل `2.3.0` متفاوت است. نتیجهٔ نهایی فقط پس از CI روی commit نهایی، نصب دقیق قفل و Windows PowerShell 5.1/PowerShell 7 ثبت می‌شود. اجرای زندهٔ بانک یا Reference در ابر ممنوع بوده و در G03 صفر درخواست به بانک ارسال شده است.

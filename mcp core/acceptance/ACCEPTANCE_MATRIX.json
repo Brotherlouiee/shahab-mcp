@@ -1,8 +1,8 @@
 {
-  "schema_version": 1,
-  "mission": "SHAHAB-MCP-ACCEPTANCE-HARNESS-G02",
+  "schema_version": 2,
+  "mission": "SHAHAB-MCP-ACCEPTANCE-HARNESS-G03",
   "base_main": "d7ad683cb29246ac12710976fcdc8b460cef7bab",
-  "status": "CONDITIONAL_READY_OWNER_PILOT_PENDING",
+  "status": "CONDITIONAL_READY_GOLD_PENDING",
   "criteria": [
     {
       "id": "H1",
@@ -173,5 +173,49 @@
     }
   ],
   "live_bank_requests_in_cloud": 0,
-  "final_acceptance": "CONDITIONAL_READY_OWNER_PILOT_PENDING; independent Gold curation and local bank pilots remain open"
+  "final_acceptance": "CONDITIONAL_READY_GOLD_PENDING; owner Gold approval, final-head cross-platform CI, and local bank/reference work remain gating.",
+  "criteria_version": "G03-1.0.0",
+  "criterion_contract": "TOOL_ACCEPTANCE_PLAN.json; 45 baseline/tool rows, 633 executable criteria (211 per baseline), frozen before replay; no score weights applied.",
+  "g03_gates": [
+    {
+      "id": "G03-A",
+      "status": "IMPLEMENTED_CI_PENDING_FINAL_HEAD",
+      "evidence": "Explicit JSON parse, name-keyed identity mapping, positive/reversed-order and negative cases are in Test-InstalledIdentity.ps1; Windows CI must run final commit on Windows PowerShell 5.1 and PowerShell 7."
+    },
+    {
+      "id": "G03-B",
+      "status": "PASS_OFFLINE_REPLAY",
+      "evidence": "Four-axis evaluator replayed the owner capture with no network/server: 15/15 calls/responses, zero protocol errors; business status and freshness counted separately; old transport_ok=14 is identified as a legacy assertion metric."
+    },
+    {
+      "id": "G03-C",
+      "status": "PASS_PLAN_EXECUTABLE_CONTRACT",
+      "evidence": "45 baseline/tool rows and 633 criterion objects have unique IDs, required metadata and implemented evaluator operators; regression test validates this plan. Bank-side scenario execution remains owner-local."
+    },
+    {
+      "id": "G03-D",
+      "status": "GOLD_PENDING",
+      "evidence": "Historical Tourism source: 37/37 bytes/hash/metadata checks pass, 30 unique bodies, 12 URLs and 17/17 R01 source references hash-linked; snapshots are historical and zero Gold records have owner/reviewer approval."
+    },
+    {
+      "id": "G03-E",
+      "status": "PASS_CAPTURE_REEVALUATED",
+      "evidence": "G03_PILOT_REEVALUATION.json checks packet manifest/ZIP/response links and all 15 tool payloads offline; capture source bytes were not modified."
+    },
+    {
+      "id": "G03-F",
+      "status": "PENDING_FINAL_CI",
+      "evidence": "25 local regression tests pass on Python 3.12.16 with locally installed MCP SDK 1.29.0; locked MCP 2.3.0 and both Windows shells require new final-head Actions run."
+    },
+    {
+      "id": "G03-G",
+      "status": "PARTIAL_OWNER_RUNBOOK_READY",
+      "evidence": "Preflight, smoke, replay, and bounded reference commands documented. Full execution is defined as a frozen 225-call proposal (5 classes × 15 tools × 3 baselines), executed as 15-call batches only after explicit owner approval; current launcher stays capped at 15 calls/run. Tourism reference plan excludes the >1 MiB PDF; Saman exact URLs are not guessed."
+    },
+    {
+      "id": "G03-H",
+      "status": "PASS_PENDING_FINAL_GITHUB_CHECK",
+      "evidence": "Only acceptance harness paths and its package/report are in scope; PR #8 remains open and unmerged. Verify final changed paths and PR state after publishing."
+    }
+  ]
 }

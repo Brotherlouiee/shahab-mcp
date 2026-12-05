@@ -1,0 +1,52 @@
+param(
+  [Parameter(Mandatory=$true)][string]$HarnessPythonPath,
+  [Parameter(Mandatory=$true)][string]$AcceptanceRoot
+)
+$ErrorActionPreference = 'Stop'
+$launcher = Join-Path $AcceptanceRoot 'Run-BankMcpAcceptance.ps1'
+$fixtureServer = Join-Path $AcceptanceRoot 'fixture_server.py'
+$repoRoot = (Resolve-Path (Join-Path $AcceptanceRoot '..\..')).Path
+$temp = Join-Path $env:RUNNER_TEMP 'شهاب آزمون مسیر با فاصله'
+New-Item -ItemType Directory -Force -Path $temp | Out-Null
+$profilePath = Join-Path $temp 'پروفایل گردشگری تاریخی - fixture.json'
+$profile = Get-Content -LiteralPath (Join-Path $AcceptanceRoot 'profiles\tourism-0.2.8.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$profile.bank_id = 'tourism_0_2_8_offline_fixture'
+$profile.bank_name = 'آزمون آفلاین شکل پروفایل تاریخی گردشگری'
+$profile.artifact.kind = 'synthetic fixture'
+$profile.artifact.project_path = '.'
+$profile.artifact.source_commit = 'offline-fixture-only'
+$profile.artifact.project_version = '0.2.8-fixture-shape'
+$profile.artifact.PSObject.Properties.Remove('distribution_name')
+$profile.server.command = $HarnessPythonPath
+$profile.server.args = @($fixtureServer)
+$profile.server.cwd = '${PROJECT_ROOT}'
+$profile.server.offline_guard = 'synthetic_fixture'
+$profile.server.env = @{'FIXTURE_TOOL_PREFIX'='fx'}
+$suffixes = @('sitemap','categories','list_pages','read_page','services','service_details','search','documents','read_document','digital_systems','contact','branches','news','rss','faq')
+$profile.tools = @($suffixes | ForEach-Object { @{name="fx_$_";output_key="fx_$_";arguments=@{}} })
+$profile | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $profilePath -Encoding UTF8
+$outputPath = Join-Path $temp 'خروجی اجرای آفلاین با فاصله'
+$old = Get-Location
+try {
+  Set-Location -LiteralPath $temp
+  $preflightOutput = Join-Path $temp 'گزارش پیش‌پرواز محلی'
+  & $launcher -Bank fixture -Mode preflight -HarnessPythonPath $HarnessPythonPath -Output $preflightOutput
+  if ($LASTEXITCODE -ne 0) { throw "Offline preflight failed with exit code $LASTEXITCODE" }
+  $preflight = Get-ChildItem -LiteralPath $preflightOutput -Recurse -Filter 'preflight-fixture-*.json' | Select-Object -First 1
+  if (-not $preflight) { throw 'Preflight did not emit its report.' }
+  $preflightReport = Get-Content -LiteralPath $preflight.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+  if ($preflightReport.network_requests -ne 0 -or $preflightReport.server_started -ne $false -or $preflightReport.status -ne 'READY_WITH_DECLARED_LIMITS') {
+    throw 'Preflight must be offline and report readiness without starting the MCP server.'
+  }
+  & $launcher -Bank fixture -Profile $profilePath -Mode offline -HarnessPythonPath $HarnessPythonPath -Output $outputPath
+  if ($LASTEXITCODE -ne 0) { throw "Offline profile CLI failed with exit code $LASTEXITCODE" }
+} finally {
+  Set-Location -LiteralPath $old
+}
+$result = Get-ChildItem -LiteralPath $outputPath -Recurse -Filter result.json | Select-Object -First 1
+if (-not $result) { throw 'Offline profile CLI did not write result.json.' }
+$payload = Get-Content -LiteralPath $result.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($payload.bank_id -ne 'tourism_0_2_8_offline_fixture' -or $payload.summary.calls_started -ne 15 -or $payload.summary.responses_succeeded -ne 15) {
+  throw 'Tourism-shaped offline fixture invocation did not complete all 15 independent STDIO calls.'
+}
+Write-Output "PowerShell=$($PSVersionTable.PSVersion.ToString()); profile=tourism-0.2.8-derived-offline-fixture; live_requests=0; calls=15; PASS"

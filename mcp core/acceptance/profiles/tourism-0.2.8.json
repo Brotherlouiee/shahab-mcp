@@ -8,7 +8,7 @@
   "artifact": {
     "kind": "installed_wheel",
     "project_path": "",
-    "source_ref": "owner-provided dist.rar/build.rar/.venv.rar",
+    "source_ref": "dist.rar/build.rar supplied for G03; installed-environment metadata was in earlier G02 .venv.rar and is absent from the latest G03 upload",
     "source_commit": "",
     "project_version": "0.2.8",
     "distribution_name": "shahab-tourism-public-mcp",
@@ -19,7 +19,7 @@
     "core_version": "0.2.3",
     "core_wheel_sha256": "8e700fa288e7778734f01e3ee49a29abf3a690d0ad6c2e859b290759a9f97679",
     "dependency_lock_sha256": "6bb5c192377f8dff703b699951322d4f2c2d15339bbfc4bb37d271a0b85ccc72",
-    "status": "WHEEL_AND_INSTALLED_ENV_IDENTITY_VERIFIED; attached lock omits shahab-mcp-core==0.2.3; profile validates installed direct_url hashes and never installs/changes the owner venv",
+    "status": "Tourism 0.2.8 wheel hash is independently verified from current dist.rar; owner capture reports installed Tourism/Core direct_url hashes; the G02 venv archive is historical and not present in the latest G03 attachments; complete installed-file identity remains unverified",
     "dependencies_lock": "requirements.lock",
     "dependency_lock_complete": false
   },

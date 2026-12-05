@@ -492,5 +492,18 @@
       "gold_eligible": false,
       "reason": "Historical source snapshot from 2026-11-29. Requires criterion-specific quote, expected value, coverage scope, and owner/independent review before Gold promotion."
     }
-  ]
+  ],
+  "source_audit": {
+    "audit_file": "G03_SOURCE_SNAPSHOT_AUDIT.json",
+    "manifest_rows": 37,
+    "unique_body_paths": 37,
+    "unique_body_hashes": 30,
+    "unique_final_urls": 12,
+    "verified_http_200": 37,
+    "verified_tls_default": 37,
+    "historical_report_source_refs_linked": 17,
+    "raw_bodies_in_pr": false,
+    "approved_gold_records": 0
+  },
+  "candidate_semantics": "37 source-capture rows across raw/raw_corrected/raw_final_02; 30 unique content hashes. Each is a historical source candidate only. No source body or MCP response from the 2026-12-05 Tourism 0.2.8 pilot is created into Gold."
 }

@@ -31,18 +31,22 @@ jobs:
           python -B "mcp core/acceptance/verify_lock.py" "mcp core/acceptance/requirements.lock"
       - name: Run offline acceptance harness tests
         run: python -B -m unittest discover -s "mcp core/acceptance" -p "test_*.py" -v
-      - name: Exercise PowerShell launcher on Windows
+      - name: Exercise Windows PowerShell 5.1 identity and Unicode path cases
         if: runner.os == 'Windows'
-        shell: pwsh
+        shell: powershell
         run: |
+          $acceptance = Join-Path $PWD 'mcp core\acceptance'
           $python = (Get-Command python).Source
-          $launcher = '.\mcp core\acceptance\Run-BankMcpAcceptance.ps1'
+          & (Join-Path $acceptance 'Test-InstalledIdentity.ps1') -AcceptanceRoot $acceptance
+          & (Join-Path $acceptance 'Test-LauncherUnicodePath.ps1') -HarnessPythonPath $python -AcceptanceRoot $acceptance
+          if ($LASTEXITCODE -ne 0) { throw 'Windows PowerShell 5.1 Unicode path/offline profile invocation failed.' }
+          $launcher = Join-Path $acceptance 'Run-BankMcpAcceptance.ps1'
           $output = Join-Path $env:RUNNER_TEMP 'shahab-acceptance-fixture'
           & $launcher -Bank fixture -Mode offline -HarnessPythonPath $python -Output $output
           if ($LASTEXITCODE -ne 0) { throw 'PowerShell fixture success path failed.' }
           $env:FIXTURE_FAIL_TOOL = 'search'
           $failedOutput = Join-Path $env:RUNNER_TEMP 'shahab-acceptance-fixture-tool-error'
-          & pwsh -NoProfile -File $launcher -Bank fixture -Mode offline -HarnessPythonPath $python -Output $failedOutput
+          & $launcher -Bank fixture -Mode offline -HarnessPythonPath $python -Output $failedOutput
           $failureCode = $LASTEXITCODE
           Remove-Item Env:FIXTURE_FAIL_TOOL -ErrorAction SilentlyContinue
           if ($failureCode -ne 1) { throw "Expected controlled fixture tool failure exit 1; received $failureCode." }
@@ -52,8 +56,18 @@ jobs:
           if (-not (Test-Path (Join-Path $runDir 'invocations.jsonl')) -or -not (Test-Path (Join-Path $runDir 'evidence.zip'))) { throw 'Tool failure did not emit ledger and evidence ZIP.' }
           $result = Get-Content -Raw -Encoding UTF8 $resultFile.FullName | ConvertFrom-Json
           if ($result.summary.failed -ne 1 -or $result.summary.calls_started -ne 15) { throw 'Controlled tool error was not correctly summarized.' }
-          & pwsh -NoProfile -File $launcher -Bank tourism-0.2.8 -Mode offline -HarnessPythonPath $python -Output (Join-Path $env:RUNNER_TEMP 'shahab-acceptance-tourism-no-path') 2>$null
+          & $launcher -Bank tourism-0.2.8 -Mode offline -HarnessPythonPath $python -Output (Join-Path $env:RUNNER_TEMP 'shahab-acceptance-tourism-no-path') 2>$null
           if ($LASTEXITCODE -eq 0) { throw 'Tourism 0.2.8 must require an explicit owner project root.' }
-          & pwsh -NoProfile -File $launcher -Bank tourism-0.2.8 -Mode reference -HarnessPythonPath $python -ReferenceUrl 'https://www.tourismbank.ir/' -Output (Join-Path $env:RUNNER_TEMP 'shahab-acceptance-reference-no-approval') 2>$null
+          & $launcher -Bank tourism-0.2.8 -Mode reference -HarnessPythonPath $python -ReferenceUrl 'https://www.tourismbank.ir/' -Output (Join-Path $env:RUNNER_TEMP 'shahab-acceptance-reference-no-approval') 2>$null
           if ($LASTEXITCODE -eq 0) { throw 'Reference mode must refuse to issue GETs without explicit URL-list approval.' }
           exit 0
+      - name: Exercise PowerShell 7 identity and Unicode path cases
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $acceptance = Join-Path $PWD 'mcp core\acceptance'
+          $python = (Get-Command python).Source
+          & (Join-Path $acceptance 'Test-InstalledIdentity.ps1') -AcceptanceRoot $acceptance
+          & (Join-Path $acceptance 'Test-LauncherUnicodePath.ps1') -HarnessPythonPath $python -AcceptanceRoot $acceptance
+          if ($LASTEXITCODE -ne 0) { throw 'PowerShell 7 Unicode path/offline profile invocation failed.' }
+          Write-Output "Windows PowerShell 5.1: tested in separate powershell job; PowerShell 7: $($PSVersionTable.PSVersion.ToString())"

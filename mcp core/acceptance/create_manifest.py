@@ -1,4 +1,4 @@
-"""Build the G01 deliverable SHA-256 list and ZIP without including runtime state."""
+"""Build the G03 deliverable SHA-256 list and ZIP without including runtime state."""
 from __future__ import annotations
 
 import hashlib
@@ -10,11 +10,11 @@ def main() -> None:
     acceptance = Path(__file__).resolve().parent
     root = acceptance.parents[1]
     manifest_path = acceptance / "MANIFEST_SHA256.txt"
-    archive_path = acceptance / "SHAHAB-MCP-ACCEPTANCE-HARNESS-G01.zip"
+    archive_path = acceptance / "SHAHAB-MCP-ACCEPTANCE-HARNESS-G03.zip"
     paths = []
     for path in sorted(acceptance.rglob("*")):
         rel = path.relative_to(root)
-        if not path.is_file() or path in {manifest_path, archive_path}:
+        if not path.is_file() or path in {manifest_path, archive_path} or path.name.startswith("SHAHAB-MCP-ACCEPTANCE-HARNESS-") and path.suffix == ".zip":
             continue
         if "__pycache__" in rel.parts or path.suffix in {".pyc", ".pyo"}:
             continue

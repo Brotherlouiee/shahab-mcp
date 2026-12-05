@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "status": "GOLD_PENDING",
   "records_total": 0,
   "banks": [
@@ -36,7 +36,7 @@
     "extraction_method",
     "coverage_scope"
   ],
-  "promotion_rule": "Candidate observations remain unscored until independently checked against their exact source snapshot and approved. A fetched page, HTTP 200, tool status, or fixture is not itself Gold.",
+  "promotion_rule": "An exact official source snapshot and its hash/time are necessary but not sufficient. Promote only criterion-specific expected values produced independently from the MCP under test, with reproducible extraction and owner or independent reviewer approval. Never use a report assertion or MCP output to construct Gold. Historical snapshots do not establish current freshness.",
   "candidate_record_count_tourism": 37,
   "approved_record_count": 0,
   "artifact_scopes": [
@@ -62,5 +62,19 @@
     "unique_official_urls": 12,
     "captured_at_utc": "2026-11-29",
     "status": "historical_only; local capture bytes hash/size verified; not current Gold"
-  }
+  },
+  "mission": "SHAHAB-MCP-ACCEPTANCE-HARNESS-G03",
+  "candidate_counts": {
+    "saman": 0,
+    "tourism_pr3_0_1_0": 0,
+    "tourism_0_2_8": 0,
+    "tourism_historical_source_rows": 37,
+    "tourism_historical_unique_body_hashes": 30
+  },
+  "historical_source_integrity_audit": "G03_SOURCE_SNAPSHOT_AUDIT.json",
+  "open_requirements": [
+    "No criterion-specific approved Gold is present for any of the three baselines.",
+    "The 2026-12-05 owner capture has no independent source bodies; use only for offline structural replay.",
+    "The historical G03 R01 source captures are valid historical source candidates, but the per-tool response capture is absent and the historical report count 31 does not reconcile with 22 stored assertion rows."
+  ]
 }

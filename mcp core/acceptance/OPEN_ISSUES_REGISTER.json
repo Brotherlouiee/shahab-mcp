@@ -1,77 +1,73 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "mission": "SHAHAB-MCP-ACCEPTANCE-HARNESS-G03",
+  "status": "CONDITIONAL_READY_GOLD_PENDING",
   "issues": [
     {
-      "id": "G01-01",
-      "status": "OPEN",
-      "impact": "Gold data are empty for both banks; semantic accuracy, recall/coverage and weighted score cannot yet be certified.",
-      "next_action": "Owner/operator locally collect bounded official references, independently review exact assertions, then approve and register them."
+      "id": "G03-01",
+      "status": "OPEN_GOLD_PENDING",
+      "impact": "Independent approved Gold is 0 for Saman 0.1.0, Tourism PR3 0.1.0/Core 0.2.4, and Tourism 0.2.8/Core 0.2.3. Historical candidate snapshots do not establish current truth or approval.",
+      "next_action": "Owner/reviewer must independently curate criterion-level expected values with exact source quote, snapshot hash, scope, timestamp, extraction method and approval. Re-run the frozen evaluator offline."
     },
     {
-      "id": "G01-02",
-      "status": "OPEN",
-      "impact": "Tourism source and historical wheel are available on PR3, not main; current main cannot install/run that artifact.",
-      "next_action": "After PR3 is resolved, use the exact recorded source/wheel/profile hashes or update the baseline register through a separate reviewed change."
+      "id": "G03-02",
+      "status": "OPEN_ARTIFACT_IDENTITY_PARTIAL",
+      "impact": "Latest G03 attachments lack Tourism Core wheel bytes, .venv.rar, and installed-files manifest. Result direct_url hashes identify claimed wheel origins, not every installed file. Tourism 0.2.8 supplied lock omits Core 0.2.3.",
+      "next_action": "Supply complete exact lock plus Core wheel and installed-files manifest, or retain identity as partial. Do not install or mutate the owner environment from this harness."
     },
     {
-      "id": "G01-03",
-      "status": "OPEN",
-      "impact": "Cloud Python has mcp 1.29.0 and older transitive packages; the harness lock requires mcp 2.3.0.",
-      "next_action": "Use the new Linux/Windows Actions job as the pinned-lock verification; local acceptance environments must pass verify_lock.py and pip check."
+      "id": "G03-03",
+      "status": "NOT_RUN_OWNER_SAMAN",
+      "impact": "No owner Saman live capture/project archive or exact URL source list was included in G03; no Saman server/network execution occurred.",
+      "next_action": "Owner supplies exact approved Saman public URLs and runs the matching pinned profile locally under external egress restrictions; do not guess endpoints."
     },
     {
-      "id": "G01-04",
-      "status": "OPEN",
-      "impact": "No process-wide OS egress isolation is implemented by the runner, and calls inside an MCP tool are not counted as HTTP GETs.",
-      "next_action": "Before live acceptance, run under owner-managed network policy limited to approved HTTPS bank hosts and inspect the sanitized network/request evidence."
+      "id": "G03-04",
+      "status": "NOT_RUN_OWNER_TOURISM_PR3",
+      "impact": "Tourism PR3 0.1.0/Core 0.2.4 remains a separate baseline and has no current G03 live capture.",
+      "next_action": "Owner runs the PR3 profile only after confirming the exact PR3 artifact/worktree and externally enforced official-host policy; capture remains separate from 0.2.8."
     },
     {
-      "id": "G01-05",
-      "status": "OPEN",
-      "impact": "Exact approved historical 20-question tests/rubrics were not established; Tourism documentation explicitly says the historical question text is unavailable.",
-      "next_action": "Use only an owner-approved frozen plan; do not infer parity from draft or historical headings."
+      "id": "G03-05",
+      "status": "PARTIAL_TOURISM_028_CAPTURE",
+      "impact": "Owner capture run 20261205T133137Z-bdac152a has 15/15 successful protocol responses and 0 protocol errors, but only 104 of 211 criteria were structurally checked: 104 pass, 1 fail, 3 unknown, 102 await Gold. `tb_read_document` returned null/suspect text and is a real extraction-quality failure; `tb_branches` is unverified unsupported.",
+      "next_action": "After independent Gold and source evidence are available, re-evaluate these exact bytes offline. Treat the current document extraction failure as a tool finding, not a harness failure."
     },
     {
-      "id": "G01-06",
-      "status": "NOT_RUN",
-      "impact": "Owner-side live MCP acceptance from Iran is outside this cloud mission and must remain unclaimed.",
-      "next_action": "Run the local PowerShell live command per bank after matching the pinned artifact and egress controls; preserve per-run ZIP locally and publish only reviewed sanitized evidence."
+      "id": "G03-06",
+      "status": "OPEN_HISTORICAL_REPORT_DISCREPANCY",
+      "impact": "Tourism R01 historical report claims 31/31 assertions but stores 22 assertion rows and has no per-tool raw responses. Its 37 source captures validate source provenance, not semantic replay or current freshness.",
+      "next_action": "Do not use the report summary as acceptance. If needed, provide original per-tool responses and reconcile the 9-row discrepancy."
     },
     {
-      "id": "G01-07",
-      "status": "OPEN",
-      "impact": "PR7 is an independent open draft and is outside this change.",
-      "next_action": "No action in G01; leave PR7 untouched."
+      "id": "G03-07",
+      "status": "PENDING_OWNER_REFERENCE_APPROVAL",
+      "impact": "Tourism has 12 exact historical official URLs; one observed PDF is 2.36 MB and exceeds the standard 1 MiB limit. Redirect hops consume the actual request budget. No new GET was sent.",
+      "next_action": "Review REFERENCE_COLLECTION_PLAN.json; approve up to 12 actual HTTP requests in four batches of at most three including redirects, using only eligible ≤1 MiB URLs. Exclude the large PDF unless separately approved. Add Saman exact URLs before any Saman reference run."
     },
     {
-      "id": "G02-01",
-      "status": "OPEN",
-      "impact": "Independent approved Gold records are zero for Saman 0.1.0, Tourism PR3 0.1.0 and Tourism wheel 0.2.8. Semantic acceptance and completeness cannot be certified.",
-      "next_action": "Owner reviews exact current official snapshots locally, freezes the dataset and expected identities/units, then approves each criterion before scoring."
+      "id": "G03-08",
+      "status": "PENDING_FINAL_CI",
+      "impact": "25 local tests passed under MCP SDK 1.29.0, not the pinned 2.3.0. Local PowerShell is unavailable; final Windows PowerShell 5.1 and PowerShell 7 validation has not run on the final commit.",
+      "next_action": "Publish final commit to PR8 and require new Linux/Windows Actions on that exact head; capture SDK/PowerShell versions, test counts and all jobs."
     },
     {
-      "id": "G02-02",
-      "status": "OPEN",
-      "impact": "The Tourism 0.2.8 attached lock omits shahab-mcp-core==0.2.3. Current environment identity is verified from owner archive metadata, but the environment is not reproducible from the attached lock alone.",
-      "next_action": "Provide a complete exact lock including the Core 0.2.3 wheel provenance, or continue with the non-mutating identity-only profile and retain this reproducibility limitation."
+      "id": "G03-09",
+      "status": "OWNER_APPROVAL_REQUIRED_FULL_BUDGET",
+      "impact": "The current runner is capped at 15 tool calls per run and does not provide an unrestricted full mode. The proposed full plan has 225 logical calls across three baselines in 15-call batches; each live tool call can make internal HTTP requests that the runner does not count.",
+      "next_action": "Owner reviews and approves the explicit batch plan, exact valid/invalid inputs and external network budgets before any full bank execution. Do not raise runner limits as part of this PR."
     },
     {
-      "id": "G02-03",
-      "status": "NOT_RUN",
-      "impact": "Owner-local live MCP runs for Saman, Tourism PR3 0.1.0 and Tourism 0.2.8 were not run in cloud. Tourism 0.2.8 has no approved offline replay guard.",
-      "next_action": "Owner runs the appropriate profile from Windows under an externally enforced official-host-only network policy and preserves the local evidence ZIP."
+      "id": "G03-10",
+      "status": "OPEN_HISTORICAL_MANIFEST_MISMATCH",
+      "impact": "Historical 308-row Tourism project manifest has 19 mismatches and 67 unavailable/unmapped entries against the separately provided current archives; it does not validate the current src/build/dist bundle.",
+      "next_action": "Keep src.rar as separate source snapshot; owner supplies provenance/build inputs that bind it reproducibly to wheel 0.2.8 before treating them as one source release."
     },
     {
-      "id": "G02-04",
-      "status": "PENDING_OWNER_APPROVAL",
-      "impact": "The Tourism reference collection plan is bounded but has not been approved or executed; no fresh sources were fetched.",
-      "next_action": "Owner reviews the exact 12 URLs and 4x3 GET budget in REFERENCE_COLLECTION_PLAN.json, then runs only approved exact URLs with -ReferenceAcknowledgement YES."
-    },
-    {
-      "id": "G02-05",
-      "status": "OPEN",
-      "impact": "R01 historical report summary claims 31/31 assertions, while 22 assertion rows are stored; raw per-tool MCP responses are absent.",
-      "next_action": "Do not use the report for acceptance. If needed, provide original per-tool response capture and reconcile the discrepancy independently."
+      "id": "G03-11",
+      "status": "OPEN_NOT_MEASURED",
+      "impact": "No monotonic start/end timer was started at mission activation; total task duration is not measurable from the execution ledger.",
+      "next_action": "Report `NOT_MEASURED`; measure durations only for commands that were actually timed."
     }
   ]
 }

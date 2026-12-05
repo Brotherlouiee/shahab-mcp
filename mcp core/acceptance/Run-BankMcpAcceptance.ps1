@@ -1,6 +1,6 @@
 param(
   [ValidateSet('saman','tourism','tourism-0.2.8','fixture')][string]$Bank = 'saman',
-  [ValidateSet('offline','reference','live')][string]$Mode = 'offline',
+  [ValidateSet('preflight','offline','reference','live')][string]$Mode = 'offline',
   [string]$Output = 'acceptance-runs',
   [string]$Profile,
   [string]$BankProjectRoot,
@@ -12,9 +12,20 @@ param(
 $ErrorActionPreference = 'Stop'
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $AcceptanceRoot = $PSScriptRoot
+. (Join-Path $AcceptanceRoot 'Validate-InstalledIdentity.ps1')
 $ProfilePath = if ($Profile) { (Resolve-Path $Profile).Path } else { Join-Path $AcceptanceRoot "profiles\$Bank.json" }
 if (-not (Test-Path $ProfilePath -PathType Leaf)) { throw "Profile not found: $ProfilePath" }
 $ProfileData = Get-Content -Raw -Encoding UTF8 $ProfilePath | ConvertFrom-Json
+
+if ($Mode -eq 'preflight') {
+  $Preflight = Join-Path $AcceptanceRoot 'Test-BankMcpPreflight.ps1'
+  $PreflightArgs = @('-Bank', $Bank, '-OutputPath', $Output)
+  if ($Profile) { $PreflightArgs += @('-Profile', $ProfilePath) }
+  if ($BankProjectRoot) { $PreflightArgs += @('-BankProjectRoot', $BankProjectRoot) }
+  if ($HarnessPythonPath) { $PreflightArgs += @('-HarnessPythonPath', $HarnessPythonPath) }
+  & $Preflight @PreflightArgs
+  exit $LASTEXITCODE
+}
 
 if ($Mode -eq 'live' -and $LiveAcknowledgement -ne 'YES') { throw 'Live mode requires the explicit -LiveAcknowledgement YES switch.' }
 if ($Mode -ne 'live' -and $LiveAcknowledgement -eq 'YES') { throw 'Live acknowledgement is valid only with -Mode live.' }
@@ -108,16 +119,20 @@ if ($Bank -ne 'fixture') {
   $BankSdkVersion = & $BankPython -c "import importlib.metadata as m; print(m.version('mcp'))"
   if ($LASTEXITCODE -ne 0 -or $BankSdkVersion.Trim() -ne '2.3.0') { throw 'Bank environment MCP SDK does not match the pinned baseline (2.3.0).' }
   if ($ProfileData.artifact.kind -eq 'installed_wheel') {
-    $IdentityCode = "import importlib.metadata as m,json,sys; names=sys.argv[1:3]; data=[];`nfor n in names:`n d=m.distribution(n); u=json.loads(d.read_text('direct_url.json') or '{}'); a=u.get('archive_info',{}); data.append({'name':n,'version':d.version,'sha256':a.get('hashes',{}).get('sha256') or str(a.get('hash','')).removeprefix('sha256=')})`nprint(json.dumps(data))"
+    $IdentityCode = "import importlib.metadata as m,json,sys; names=sys.argv[1:3]; data=[];`nfor n in names:`n d=m.distribution(n); u=json.loads(d.read_text('direct_url.json') or '{}'); a=u.get('archive_info',{}); h=a.get('hashes',{}).get('sha256') or str(a.get('hash','')); h=h[7:] if h.startswith('sha256=') else h; data.append({'name':n,'version':d.version,'sha256':h})`nprint(json.dumps(data,ensure_ascii=False))"
     $IdentityJson = & $BankPython -c $IdentityCode $ProfileData.artifact.distribution_name 'shahab-mcp-core'
     if ($LASTEXITCODE -ne 0) { throw 'Could not read exact installed-wheel provenance from the Tourism environment.' }
-    $Identity = @($IdentityJson | ConvertFrom-Json)
-    if ($Identity.Count -ne 2 -or $Identity[0].version -ne $ProfileData.artifact.project_version -or
-        $Identity[0].sha256 -ne $ProfileData.artifact.wheel_sha256 -or
-        $Identity[1].version -ne $ProfileData.artifact.core_version -or
-        $Identity[1].sha256 -ne $ProfileData.artifact.core_wheel_sha256) {
-      throw 'Installed Tourism/Core versions or direct_url wheel hashes do not match the separate 0.2.8 baseline.'
+    $IdentityText = (@($IdentityJson) -join [Environment]::NewLine)
+    $ExpectedIdentity = @{}
+    $ExpectedIdentity[[string]$ProfileData.artifact.distribution_name] = @{
+      version=[string]$ProfileData.artifact.project_version
+      sha256=[string]$ProfileData.artifact.wheel_sha256
     }
+    $ExpectedIdentity['shahab-mcp-core'] = @{
+      version=[string]$ProfileData.artifact.core_version
+      sha256=[string]$ProfileData.artifact.core_wheel_sha256
+    }
+    [void](Test-InstalledDistributionIdentity -JsonText $IdentityText -Expected $ExpectedIdentity)
   }
 }
 

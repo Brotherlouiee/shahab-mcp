@@ -33,7 +33,9 @@
       },
       "acceptance_artifact_sha256": null,
       "offline_mode": "SAMAN_MCP_REPLAY_DIR; fail-closed hash-validated replay",
-      "profile_execution": "BLOCKED_DEPENDENCY: bank .venv absent; no dependency install attempted"
+      "profile_execution": "BLOCKED_DEPENDENCY: bank .venv absent; no dependency install attempted",
+      "g03_execution_status": "NOT_RUN; no owner Saman capture or project archive was provided for G03; the cloud did not execute a bank server.",
+      "g03_source_plan": "No exact official URLs were supplied or verified in this mission; no endpoint has been guessed. Owner must provide a reviewed exact URL list before bounded collection."
     },
     {
       "bank_id": "tourism",
@@ -210,7 +212,8 @@
           "raw_tool_responses_available": false,
           "recheck_result": "15 registered tools identified; all remain GOLD_PENDING; do not treat historical summary claims as replayed assertions or as 0.2.8 evidence"
         }
-      }
+      },
+      "historical_project_artifact_status": "Historical PR3 0.1.0/Core 0.2.4 baseline remains separate; no G03 execution or new source was retrieved."
     }
   ],
   "tool_contract": {
@@ -250,5 +253,7 @@
     "references(1).rar": {
       "sha256": "6fa71324960bc48d92355a144517e75f9cd008bc20efb14cb066dacc07ebcf20"
     }
-  }
+  },
+  "g03_artifact_audit": "G03_OWNER_ARTIFACT_AUDIT.json",
+  "g03_latest_upload_status": "Reviewed latest G03 capture and archive set by exact supplied file hashes. The prior G02 .venv.rar record is historical only; it is absent from G03 attachments."
 }

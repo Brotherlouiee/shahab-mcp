@@ -28,7 +28,19 @@ def utc_now() -> str:
 
 
 def sanitize(value: Any, key: str = "") -> Any:
-    if re.search(r"(?i)(password|passwd|secret|token|cookie|authorization|api[_-]?key)", key):
+    normalized_key = re.sub(r"[^a-z0-9]", "", str(key).lower())
+    # Keep opaque pagination cursors and diagnostic counters. Redact credential
+    # fields by meaning, not by the mere presence of the substring "token".
+    pagination_fields = {"nextpagetoken", "pagetoken", "cursor", "nextcursor"}
+    credential_fields = {
+        "password", "passwd", "secret", "cookie", "authorization",
+        "apikey", "accesstoken", "refreshtoken", "bearertoken",
+        "clientsecret", "clienttoken", "sessioncredential",
+    }
+    if normalized_key in credential_fields or (
+        normalized_key.endswith("token") and normalized_key not in pagination_fields
+        and not normalized_key.endswith("tokencount")
+    ):
         return "[REDACTED]"
     if isinstance(value, dict):
         return {str(k): sanitize(v, str(k)) for k, v in value.items()}
