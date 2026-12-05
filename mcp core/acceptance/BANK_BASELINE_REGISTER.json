@@ -103,6 +103,21 @@
         },
         {
           "artifact_comparison_detail": "The 8 nonempty source modules in build.rar match the 0.2.8 wheel byte-for-byte. The corresponding source files in src.rar differ in digital_catalog.py, server.py, service_catalog.py, service_parser.py, and tourism_adapter.py. src.rar has no pyproject.toml/setup.py and includes Python 3.12 __pycache__ files. Keep the 0.2.8 wheel+build as one executable baseline and src.rar as a distinct unbuildable source snapshot pending provenance."
+        },
+        {
+          "artifact_id": "tourism-windows-venv-upload",
+          "kind": "Windows virtual environment archive",
+          "provided_file": ".venv.rar",
+          "archive_sha256": "2ae9560a01852db7d4316e03cdc5766e529c675343588150540df458b75dc9d9",
+          "python": "3.12.10",
+          "mcp_sdk": "2.3.0",
+          "tourism_distribution": "shahab-tourism-public-mcp==0.2.8",
+          "tourism_wheel_sha256": "724136493c2a1ca96a798abf89a1691a49269da0e0c3e4179d090a3222392f89",
+          "core_distribution": "shahab-mcp-core==0.2.3",
+          "core_wheel_sha256": "8e700fa288e7778734f01e3ee49a29abf3a690d0ad6c2e859b290759a9f97679",
+          "direct_url_provenance": "tourism and Core direct_url.json both record local wheel installs and matching SHA-256 values",
+          "venv_path": "E:\\SHAHAB-MCP\\MCP گردشگری\\.venv",
+          "status": "EXACT_RUNTIME_IDENTITY_VERIFIED; Windows runtime not executable in Linux cloud; full archive contains evidence and is not to be committed"
         }
       ],
       "artifact_comparison": "Source archive and 0.2.8 wheel both identify version 0.2.8, but five source modules differ byte-for-byte (digital_catalog.py, server.py, service_catalog.py, service_parser.py, tourism_adapter.py). Keep source snapshot and wheel as independent baselines until provenance/build relationship is established.",
@@ -126,6 +141,11 @@
           "file": "CHECKPOINT.md",
           "sha256": "929a4280f90a8fe1611b24d919c108b5720f185f1f2ed35b2c222307795a1a0a",
           "observed": "Historical G03/R01 and 0.2.5/0.2.7 checkpoints; evidence claims are historical and do not establish current 0.2.8 acceptance."
+        },
+        {
+          "file": ".venv.rar",
+          "sha256": "2ae9560a01852db7d4316e03cdc5766e529c675343588150540df458b75dc9d9",
+          "observed": "venv metadata confirms Python 3.12.10, MCP 2.3.0, Tourism 0.2.8 wheel SHA 72413649..., Core 0.2.3 wheel SHA 8e700f...; archive includes raw evidence under .venv/Lib/evidence and Windows-only paths."
         }
       ]
     }
