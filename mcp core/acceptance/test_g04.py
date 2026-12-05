@@ -160,7 +160,7 @@ class G04ContractTests(unittest.TestCase):
             self.assertEqual(report["network"]["bank_http_requests"], 0)
 
     def test_actual_stdio_fixture_emits_traceable_synthetic_package(self):
-        with tempfile.TemporaryDirectory(prefix="g04 offline ") as temp:
+        with tempfile.TemporaryDirectory(prefix="G04 پذیرش ") as temp:
             out = Path(temp) / "run"
             cmd = [sys.executable, "-B", str(G04 / "g04_runner.py"),
                    "--plan", str(G04 / "tourism_20q_plan.json"),
@@ -170,6 +170,7 @@ class G04ContractTests(unittest.TestCase):
                    "--mode", "offline", "--output", str(out)]
             proc = subprocess.run(cmd, cwd=ROOT.parents[1], text=True, capture_output=True, timeout=90)
             self.assertEqual(proc.returncode, 0, proc.stdout + "\n" + proc.stderr)
+            self.assertTrue(proc.stdout.isascii(), proc.stdout)
             result = read_json(out / "result.json")
             self.assertEqual(result["result_kind"], "NOT_A_BANK_RESULT")
             self.assertEqual(result["semantic_acceptance"], "GOLD_PENDING")

@@ -276,7 +276,7 @@ def main(argv=None) -> int:
     result=asyncio.run(go())
     print(json.dumps({"run_id":result["run_id"],"mode":result["mode"],"planned":result["budget"]["actual_calls"],
                       "questions":len(result["questions"]),"tool_names":len(aliases),"semantic_acceptance":result["semantic_acceptance"],
-                      "output":str(a.output.resolve())},ensure_ascii=False))
+                      "output":str(a.output.resolve())},ensure_ascii=True))
     return 0
 
 if __name__=="__main__": raise SystemExit(main())
