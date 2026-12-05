@@ -2,7 +2,11 @@
 from __future__ import annotations
 
 import os
-from mcp.server.fastmcp import FastMCP
+
+try:  # MCP SDK 2.x renamed FastMCP and moved its import path.
+    from mcp.server.mcpserver import MCPServer as FastMCP
+except ImportError:  # Keep local compatibility with existing SDK 1.x environments.
+    from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("synthetic-bank-acceptance-fixture")
 SUFFIXES = ("sitemap", "categories", "list_pages", "read_page", "services", "service_details",

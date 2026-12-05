@@ -4,11 +4,11 @@
   "base_main": "d7ad683cb29246ac12710976fcdc8b460cef7bab",
   "status": "CONDITIONAL_READY",
   "criteria": [
-    {"id":"H1","status":"PARTIAL","evidence":"Bank-neutral MCP SDK/STDIO runner, strict profile schema, PowerShell launcher and bounded reference collector added. PowerShell is absent locally; Windows PowerShell execution awaits Actions."},
-    {"id":"H2","status":"PARTIAL","evidence":"13/13 local unittest cases pass. 75 synthetic SDK/STDIO calls returned 75 MCP result envelopes: 74 without isError and one intentional isError. Locked SDK 2.3.0 run awaits CI."},
+    {"id":"H1","status":"PARTIAL","evidence":"Bank-neutral MCP SDK/STDIO runner, strict profile schema, PowerShell launcher and bounded reference collector added. Windows PowerShell execution is in Actions; first CI run is being corrected for SDK v2 fixture import."},
+    {"id":"H2","status":"PARTIAL","evidence":"13/13 local tests pass on SDK 1.29.0. First pinned SDK 2.3.0 CI run exposed a v1 fixture import; fixture now supports v2 path and v1 fallback. Corrected CI rerun pending."},
     {"id":"H3","status":"PARTIAL","evidence":"Saman manifest: 499/499 files verified. Tourism PR3 manifest: 45/45 files verified in detached worktree. Both Gold datasets have 0 approved records."},
     {"id":"H4","status":"PARTIAL","evidence":"Linux offline harness tests run locally. Local package lock verification fails because cloud has MCP 1.29.0, not locked 2.3.0; Windows CI is pending. No live bank request was sent."},
-    {"id":"H5","status":"IN_PROGRESS","evidence":"Branch mission/acceptance-harness-g01 is prepared for publication; no merge is authorized."},
+    {"id":"H5","status":"OPEN_PR","evidence":"PR #8 is open against main at commit 6f8aa66624404f9d4126c04cb1e6ed5aa5e25a8f; no merge performed."},
     {"id":"H6","status":"NOT_RUN","evidence":"Owner-side live acceptance in Iran is deliberately not run in cloud."}
   ],
   "automated_cases": [
