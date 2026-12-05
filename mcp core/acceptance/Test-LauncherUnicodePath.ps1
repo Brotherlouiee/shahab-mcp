@@ -33,13 +33,17 @@ try {
   Set-Location -LiteralPath $temp
   $preflightOutput = Join-Path $temp 'گزارش پیش‌پرواز محلی'
   Write-Output 'unicode_fixture_stage=preflight'
-  & $launcher -Bank fixture -Mode preflight -HarnessPythonPath $HarnessPythonPath -Output $preflightOutput
+  & $launcher -Bank fixture -Profile $profilePath -Mode preflight -HarnessPythonPath $HarnessPythonPath -Output $preflightOutput
   if ($LASTEXITCODE -ne 0) { throw "Offline preflight failed with exit code $LASTEXITCODE" }
   $preflight = Get-ChildItem -LiteralPath $preflightOutput -Recurse -Filter 'preflight-fixture-*.json' | Select-Object -First 1
   if (-not $preflight) { throw 'Preflight did not emit its report.' }
   $preflightReport = Get-Content -LiteralPath $preflight.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
   if ($preflightReport.network_requests -ne 0 -or $preflightReport.server_started -ne $false -or $preflightReport.status -ne 'READY_WITH_DECLARED_LIMITS') {
     throw 'Preflight must be offline and report readiness without starting the MCP server.'
+  }
+  $toolCountCheck = @($preflightReport.checks | Where-Object { $_.name -eq 'profile_tool_count' })[0]
+  if (-not $toolCountCheck -or $toolCountCheck.status -ne 'PASS' -or $toolCountCheck.observed -ne 15) {
+    throw 'Preflight must inspect the supplied 15-tool fixture profile and report the observed count.'
   }
   Write-Output 'unicode_fixture_stage=offline_cli'
   & $launcher -Bank fixture -Profile $profilePath -Mode offline -HarnessPythonPath $HarnessPythonPath -Output $outputPath
