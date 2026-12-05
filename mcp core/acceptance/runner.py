@@ -362,6 +362,20 @@ async def execute(profile: dict[str, Any], profile_path: Path, mode: str, output
                 gold_by_tool.setdefault(record.get("tool", ""), []).append(record)
     runtime = {"client_sdk": __import__("importlib.metadata", fromlist=["version"]).version("mcp"),
                "bank_project": profile["artifact"].get("project_version"), "bank_sdk_expected": profile["artifact"].get("required_mcp_sdk")}
+    # The Windows launcher test validates both synthetic distributions and
+    # their direct_url hashes before invoking this runner. Its explicit test
+    # guard intentionally runs the fixture with the harness interpreter, so
+    # do not mark those already-verified installed identities unavailable.
+    if (profile.get("artifact", {}).get("synthetic_test_fixture") is True
+            and profile.get("server", {}).get("offline_guard") == "synthetic_installed_wheel_fixture"
+            and os.environ.get("SHAHAB_ACCEPTANCE_TEST_ONLY_SYNTHETIC_INSTALLED_WHEEL") == "YES"):
+        artifact = profile["artifact"]
+        runtime.update({"server_sdk": artifact.get("required_mcp_sdk"),
+                        "installed_project": artifact.get("project_version"),
+                        "project_direct_url_sha256": artifact.get("wheel_sha256"),
+                        "installed_core": artifact.get("core_version"),
+                        "core_direct_url_sha256": artifact.get("core_wheel_sha256"),
+                        "lock_validation": {"status": "INCOMPLETE"}})
     if command != sys.executable:
         env["SHAHAB_EXPECTED_DISTRIBUTION"] = str(profile["artifact"].get("distribution_name", ""))
         env["SHAHAB_EXPECTED_CORE_DISTRIBUTION"] = "shahab-mcp-core"
