@@ -9,6 +9,7 @@ import ast
 import csv
 import hashlib
 import json
+import os
 import re
 import sys
 import types
@@ -162,7 +163,7 @@ def _core_024_contracts(plan: dict) -> tuple[dict[str, dict], dict[str, str], di
     return contracts, hashes, output_schema
 
 
-def load_contracts(plan: dict | None = None) -> tuple[dict[str, dict[str, dict]], dict[str, str]]:
+def load_contracts(plan: dict | None = None, owner_contract_path: Path | None = None) -> tuple[dict[str, dict[str, dict]], dict[str, str]]:
     plan = plan or json.loads(PLAN_PATH.read_text(encoding="utf-8"))
     saman, sh, saman_output = _saman_contracts(plan)
     tourism, th, tourism_output = _core_024_contracts(plan)
@@ -179,6 +180,25 @@ def load_contracts(plan: dict | None = None) -> tuple[dict[str, dict[str, dict]]
                 "profile_sha256": sha(profile_bytes), "required_project_version": "0.2.8", "required_core_version": "0.2.3",
                 "historical_wheel_recorded_sha256": plan["banks"]["tourism_0_2_8"]["artifact"].get("core_wheel_sha256")}}
     hashes = {**sh, **th, "tourism_0_2_8_profile": sha(profile_bytes)}
+    imported_path = str(owner_contract_path) if owner_contract_path else os.environ.get("SHAHAB_OWNER_TOURISM_0_2_8_CONTRACT")
+    if imported_path:
+        from contract_capture import validate_capture
+        capture_profile = ACCEPTANCE / "profiles/tourism-0.2.8.json"
+        validated = validate_capture(Path(imported_path), capture_profile)
+        capture = validated["capture"]
+        if capture.get("capture_kind") != "owner_tools_list" or capture.get("tool_calls") != 0:
+            raise ValueError("owner_contract_must_be_read_only_tools_list_capture")
+        hashes["tourism_0_2_8_runtime_contract"] = validated["contract_sha256"]
+        by_name = {item["name"]: item for item in capture["tools"]}
+        for row in rows_028.values():
+            observed = by_name[row["tool_name"]]
+            row["input_schema"] = observed["inputSchema"]
+            row["output_schema"] = observed.get("outputSchema")
+            row["status"] = "RUNTIME_CONTRACT_IMPORTED"
+            row["missing"] = ([] if row["output_schema"] else ["outputSchema_not_advertised; dependent output selectors remain unverified"])
+            row["source"] = {"kind": "owner_tools_list_capture", "contract_sha256": validated["contract_sha256"],
+                "capture_profile_sha256": capture["profile_sha256"], "capture_time_utc": capture["captured_at_utc"],
+                "protocol_version": capture.get("protocol_version"), "tool_name": row["tool_name"]}
     hashes["mcp_response_contract_saman"] = sha(json.dumps(saman_output, ensure_ascii=False, sort_keys=True).encode())
     hashes["mcp_response_contract_tourism"] = sha(json.dumps(tourism_output, ensure_ascii=False, sort_keys=True).encode())
     return {"saman": saman, "tourism": tourism, "tourism_0_2_8": rows_028}, hashes
@@ -230,10 +250,10 @@ def _pagination_supported(schema: dict, source: dict) -> tuple[bool, str]:
     return False, "input_has_page_token_but_tool_specific_next_page_token_output_not_pinned"
 
 
-def build_matrix() -> dict:
+def build_matrix(owner_contract_path: Path | None = None) -> dict:
     plan = json.loads(PLAN_PATH.read_text(encoding="utf-8"))
     profiles = {base: json.loads((ACCEPTANCE / plan["banks"][base]["profile"]).read_text(encoding="utf-8")) for base in BASELINES}
-    contracts, hashes = load_contracts(plan)
+    contracts, hashes = load_contracts(plan, owner_contract_path)
     scenario_rows, contract_rows = [], []
     for baseline in BASELINES:
         bank = plan["banks"][baseline]
@@ -315,6 +335,8 @@ def build_matrix() -> dict:
                 elif cls == "dependent_call":
                     if not refs:
                         row.update(status="NOT_APPLICABLE", reason="plan relationship is none; no dependent identifier is declared")
+                    elif contract.get("status") == "RUNTIME_CONTRACT_IMPORTED" and not contract.get("output_schema"):
+                        row.update(status="BLOCKED_DEPENDENCY", reason="tools_list_did_not_advertise_output_schema; observed same-run selector not yet validated")
                     else:
                         chain_tools = sorted(dependency_chain(name), key=lambda x: list(profile_tools).index(x))
                         row.update(status="READY", reason="conditional: resolves declared same-baseline upstream selector; downstream skipped if absent or wrong type",
@@ -349,8 +371,11 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--owner-contract", type=Path)
     args = parser.parse_args()
-    matrix = build_matrix()
+    if args.owner_contract:
+        os.environ["SHAHAB_OWNER_TOURISM_0_2_8_CONTRACT"] = str(args.owner_contract.resolve())
+    matrix = build_matrix(args.owner_contract)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(matrix, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"matrix_sha256": matrix["matrix_sha256"], "contract_rows": matrix["contract_rows"],

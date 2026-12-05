@@ -2,14 +2,20 @@ param(
   [ValidateSet('saman','tourism','tourism-0.2.8','fixture')][string]$Bank = 'saman',
   [ValidateSet('smoke','full')][string]$Suite = 'smoke',
   [switch]$Resume,
-  [ValidateSet('preflight','offline','reference','live')][string]$Mode = 'offline',
+  [ValidateSet('preflight','offline','reference','live','contract','contract-validate')][string]$Mode = 'offline',
   [string]$Output = 'acceptance-runs',
   [string]$Profile,
   [string]$BankProjectRoot,
   [string]$HarnessPythonPath,
+  [string]$FullApprovalFile,
+  [ValidateSet('saman','tourism','tourism_0_2_8')][string]$Baseline,
+  [string]$OwnerContractPath,
+  [string]$PlanPath,
   [string[]]$ReferenceUrl,
   [ValidateSet('YES','NO')][string]$ReferenceAcknowledgement = 'NO',
-  [ValidateSet('YES','NO')][string]$LiveAcknowledgement = 'NO'
+  [ValidateSet('YES','NO')][string]$LiveAcknowledgement = 'NO',
+  [ValidateSet('YES','NO')][string]$OwnerEgressBlocked = 'NO',
+  [ValidateSet('YES','NO')][string]$OwnerEgressControlled = 'NO'
 )
 $ErrorActionPreference = 'Stop'
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
@@ -19,9 +25,10 @@ $ProfilePath = if ($Profile) { (Resolve-Path $Profile).Path } else { Join-Path $
 if (-not (Test-Path $ProfilePath -PathType Leaf)) { throw "Profile not found: $ProfilePath" }
 $ProfileData = Get-Content -Raw -Encoding UTF8 $ProfilePath | ConvertFrom-Json
 
-if ($Suite -eq 'full' -and $Mode -ne 'offline') {
-  throw 'Full suite is fixture-only in this release; only -Mode offline is supported.'
+if ($Suite -eq 'full' -and $Mode -notin @('offline','live')) {
+  throw 'Full suite supports only -Mode offline or the gated owner -Mode live.'
 }
+if ($Suite -eq 'full' -and $Mode -eq 'live' -and (-not $Baseline -or -not $FullApprovalFile -or $OwnerEgressControlled -ne 'YES' -or $LiveAcknowledgement -ne 'YES')) { throw 'Full live requires baseline, approval file, explicit live acknowledgement, and externally enforced official-domain GET allowlisting.' }
 if ($Resume -and $Suite -ne 'full') { throw '-Resume is supported only with -Suite full.' }
 
 if ($Mode -eq 'preflight') {
@@ -32,6 +39,10 @@ if ($Mode -eq 'preflight') {
   if ($HarnessPythonPath) { $PreflightArgs['HarnessPythonPath'] = $HarnessPythonPath }
   & $Preflight @PreflightArgs
   exit $LASTEXITCODE
+}
+
+if ($Mode -eq 'contract' -and $Bank -ne 'fixture' -and $OwnerEgressBlocked -ne 'YES') {
+  throw 'Owner contract discovery requires externally enforced host egress controls; set -OwnerEgressBlocked YES only after confirming them.'
 }
 
 if ($Mode -eq 'live' -and $LiveAcknowledgement -ne 'YES') { throw 'Live mode requires the explicit -LiveAcknowledgement YES switch.' }
@@ -65,17 +76,29 @@ if ($LASTEXITCODE -ne 0) { throw 'Harness Python environment failed pip check.' 
 if ($LASTEXITCODE -ne 0) { throw 'Harness dependency versions do not match requirements.lock.' }
 
 $OutputPath = if ([IO.Path]::IsPathRooted($Output)) { $Output } else { Join-Path $RepoRoot $Output }
-if ($Suite -eq 'full') {
+if ($Mode -eq 'contract-validate') {
+  if (-not $OwnerContractPath) { throw 'Contract validation requires -OwnerContractPath.' }
+  & $HarnessPythonPath (Join-Path $AcceptanceRoot 'contract_capture.py') validate --profile $ProfilePath --contract (Resolve-Path $OwnerContractPath).Path
+  exit $LASTEXITCODE
+}
+if ($Mode -eq 'contract' -and $Bank -eq 'fixture') {
+  & $HarnessPythonPath (Join-Path $AcceptanceRoot 'contract_capture.py') discover --profile $ProfilePath --output $OutputPath --fixture-only
+  exit $LASTEXITCODE
+}
+if ($Suite -eq 'full' -and $Mode -eq 'offline') {
   $FullSuite = Join-Path $AcceptanceRoot 'full_suite.py'
   $FullPlan = Join-Path $OutputPath 'full-plan.json'
   $FullRun = Join-Path $OutputPath 'full-offline-fixture'
   if ($Resume) {
     if (-not (Test-Path -LiteralPath $FullPlan -PathType Leaf)) { throw 'Full resume requires the original full-plan.json.' }
   } else {
-    & $HarnessPythonPath $FullSuite plan --output $FullPlan
+    $PlanArgs = @($FullSuite,'plan','--output',$FullPlan)
+    if ($OwnerContractPath) { $PlanArgs += @('--owner-contract',(Resolve-Path $OwnerContractPath).Path) }
+    & $HarnessPythonPath @PlanArgs
     if ($LASTEXITCODE -ne 0) { throw 'Full fixture planner failed.' }
   }
   $FullRunArgs = @($FullSuite,'run','--plan',$FullPlan,'--output',$FullRun,'--mode','offline','--fixture-only')
+  if ($OwnerContractPath) { $FullRunArgs += @('--owner-contract',(Resolve-Path $OwnerContractPath).Path) }
   if ($Resume) { $FullRunArgs += '--resume' }
   & $HarnessPythonPath @FullRunArgs
   if ($LASTEXITCODE -ne 0) { throw 'Full offline fixture execution failed.' }
@@ -157,6 +180,34 @@ if ($Bank -ne 'fixture') {
     }
     [void](Test-InstalledDistributionIdentity -JsonText $IdentityText -Expected $ExpectedIdentity)
   }
+}
+
+if ($Mode -eq 'contract') {
+  $CaptureOutput = if ([IO.Path]::IsPathRooted($Output)) { $Output } else { Join-Path $RepoRoot $Output }
+  $ContractArgs = @((Join-Path $AcceptanceRoot 'contract_capture.py'), 'discover', '--profile', $ProfilePath,
+      '--output', $CaptureOutput, '--bank-project-root', $BankRoot, '--bank-python', $BankPython,
+      '--owner-egress-blocked', 'YES')
+  & $HarnessPythonPath @ContractArgs
+  exit $LASTEXITCODE
+}
+
+if ($Suite -eq 'full' -and $Mode -eq 'live') {
+  if ([string]$ProfileData.bank_id -ne $Baseline) { throw 'Selected profile bank_id does not match the approved baseline.' }
+  $FullSuite = Join-Path $AcceptanceRoot 'full_suite.py'
+  $FullPlan = if ($PlanPath) { (Resolve-Path $PlanPath).Path } else { Join-Path $OutputPath 'full-plan.json' }
+  if (-not $PlanPath) {
+    $PlanArgs = @($FullSuite,'plan','--output',$FullPlan)
+    if ($OwnerContractPath) { $PlanArgs += @('--owner-contract',(Resolve-Path $OwnerContractPath).Path) }
+    & $HarnessPythonPath @PlanArgs
+    if ($LASTEXITCODE -ne 0) { throw 'Full plan generation failed; no server was started.' }
+  }
+  $FullRun = Join-Path $OutputPath 'full-live'
+  $LiveFullArgs = @($FullSuite,'run','--plan',$FullPlan,'--output',$FullRun,'--mode','live',
+      '--baseline',$Baseline,'--approval-file',(Resolve-Path $FullApprovalFile).Path,
+      '--bank-project-root',$BankRoot,'--bank-python',$BankPython,'--owner-egress-controlled','YES')
+  if ($OwnerContractPath) { $LiveFullArgs += @('--owner-contract',(Resolve-Path $OwnerContractPath).Path) }
+  & $HarnessPythonPath @LiveFullArgs
+  exit $LASTEXITCODE
 }
 
 $RunnerArgs = @((Join-Path $AcceptanceRoot 'runner.py'), '--profile', $ProfilePath, '--mode', $Mode, '--output', $OutputPath)

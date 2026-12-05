@@ -1,7 +1,8 @@
-"""Deterministic, fixture-only planner and runner for the proposed Full suite.
+"""Deterministic planner and shared fixture/live runner for the Full suite.
 
-This module deliberately has no live/reference execution path. Its results describe
-synthetic fixture transport only; semantic criteria remain GOLD_PENDING.
+Live mode is fail-closed behind owner approval, pinned artifact identity and an
+externally enforced egress allowlist. Fixture runs describe synthetic transport
+only; live runs do not establish semantic acceptance and remain GOLD_PENDING.
 """
 from __future__ import annotations
 
@@ -11,6 +12,7 @@ import hashlib
 import importlib.metadata
 import json
 import os
+import subprocess
 import sys
 import time
 import tempfile
@@ -107,10 +109,10 @@ def _call_payload(call: Any) -> dict:
     raise ValueError("fixture_response_has_no_structured_object")
 
 
-def build_plan() -> dict:
+def build_plan(owner_contract_path: Path | None = None) -> dict:
     source_plan, ref_plan, profiles, source_hashes = _read_sources()
     from scenario_matrix import build_matrix
-    matrix = build_matrix()
+    matrix = build_matrix(owner_contract_path)
     rows, batches = [], []
     counts = {"applicable": 0, "not_applicable": 0, "blocked": 0}
     matrix_contracts = {(c["baseline"], c["tool_name"]): c for c in matrix["contracts"]}
@@ -153,29 +155,94 @@ def build_plan() -> dict:
     return body
 
 
-def validate_plan(plan: dict) -> None:
+def validate_plan(plan: dict, owner_contract_path: Path | None = None) -> None:
     digest = plan.get("plan_sha256")
     unsigned = dict(plan); unsigned.pop("plan_sha256", None)
     if digest != sha(canonical(unsigned)):
         raise ValueError("plan_digest_mismatch")
     _, _, _, sources = _read_sources()
     from scenario_matrix import build_matrix
-    sources["scenario_matrix_sha256"] = build_matrix()["matrix_sha256"]
+    sources["scenario_matrix_sha256"] = build_matrix(owner_contract_path)["matrix_sha256"]
     if plan.get("sources") != sources:
         raise ValueError("source_hash_mismatch_rebuild_plan")
-    expected_plan = build_plan()
+    expected_plan = build_plan(owner_contract_path)
     if plan != expected_plan:
         raise ValueError("plan_content_not_equal_to_deterministic_source_expansion")
     if any(b.get("size", 16) > 15 for b in plan.get("batches", [])):
         raise ValueError("batch_limit_exceeded")
 
 
-async def _run_fixture(plan: dict, output: Path, resume: bool = False) -> dict:
+def validate_live_approval(plan: dict, approval_path: Path, baseline: str,
+                           bank_root: Path, bank_python: Path) -> dict:
+    """Fail closed before server startup; approval is an owner input, not a signature."""
+    approval = json.loads(approval_path.read_text(encoding="utf-8"))
+    _, _, profiles, _ = _read_sources()
+    if baseline not in BASELINES:
+        raise ValueError("live_baseline_invalid")
+    profile = profiles[baseline]
+    artifact = profile["artifact"]
+    if profile.get("bank_id") == "fixture" or artifact.get("synthetic_test_fixture"):
+        raise ValueError("live_mode_refuses_synthetic_profile")
+    selected = [r for r in plan["scenarios"] if r["baseline"] == baseline and r["status"] == "applicable"]
+    if not selected:
+        raise ValueError("live_plan_has_no_ready_scenarios_for_baseline")
+    selected_batches = [b for b in plan["batches"] if b["baseline"] == baseline and b.get("call_budget", 0) > 0]
+    call_budget = sum(b["call_budget"] for b in selected_batches)
+    domains = sorted(profile.get("official_domains", []))
+    expected = {"schema_version": 1, "owner_approved": True, "baseline": baseline,
+        "plan_sha256": plan["plan_sha256"], "max_mcp_calls": call_budget,
+        "max_batches": len(selected_batches), "deadline_seconds": min(600, int(profile["server"].get("deadline_seconds", 300))),
+        "allowed_domains": domains, "allowed_http_methods": ["GET"], "tls_required": True,
+        "max_retries": 0, "external_egress_control_confirmed": True}
+    for key, value in expected.items():
+        if approval.get(key) != value:
+            raise ValueError("live_approval_mismatch:" + key)
+    if not approval.get("approval_id") or not approval.get("approved_at_utc"):
+        raise ValueError("live_approval_missing_id_or_time")
+    if not bank_root.is_dir() or not bank_python.is_file():
+        raise ValueError("live_owner_environment_missing")
+    for path_key, hash_key, base in (("historical_wheel_path", "historical_wheel_sha256", bank_root),
+                                     ("core_wheel_path", "core_wheel_sha256", ROOT)):
+        rel, wanted = artifact.get(path_key), artifact.get(hash_key)
+        if rel and wanted:
+            path = base / rel
+            if not path.is_file() or sha(path.read_bytes()) != wanted:
+                raise ValueError("live_artifact_hash_mismatch:" + path_key)
+    identity_code = ("import importlib.metadata as m,json,sys; out=[]; "
+        "exec('for n in sys.argv[1:3]:\\n d=m.distribution(n); u=json.loads(d.read_text(\"direct_url.json\") or \"{}\"); a=u.get(\"archive_info\",{}); h=a.get(\"hashes\",{}).get(\"sha256\") or str(a.get(\"hash\",\"\")); h=h[7:] if h.startswith(\"sha256=\") else h; out.append({\"name\":n,\"version\":d.version,\"sha256\":h})'); print(json.dumps(out))")
+    dist = artifact.get("distribution_name")
+    if dist and artifact.get("wheel_sha256"):
+        check = subprocess.run([str(bank_python), "-I", "-c", identity_code, dist, "shahab-mcp-core"],
+                               cwd=bank_root, capture_output=True, text=True, timeout=15)
+        if check.returncode: raise ValueError("live_installed_identity_unavailable")
+        installed = {x["name"]: x for x in json.loads(check.stdout.strip())}
+        for name, version, wheel_hash in ((dist, artifact.get("project_version"), artifact.get("wheel_sha256")),
+                                           ("shahab-mcp-core", artifact.get("core_version"), artifact.get("core_wheel_sha256"))):
+            row = installed.get(name, {})
+            if row.get("version") != version or row.get("sha256") != wheel_hash:
+                raise ValueError("live_installed_identity_mismatch:" + name)
+    sdk = subprocess.run([str(bank_python), "-c", "import importlib.metadata as m; print(m.version('mcp'))"],
+                         cwd=bank_root, capture_output=True, text=True, timeout=10)
+    if sdk.returncode or sdk.stdout.strip() != artifact.get("required_mcp_sdk"):
+        raise ValueError("live_sdk_identity_mismatch")
+    return {"approval_id": str(approval["approval_id"]), "approval_sha256": sha(canonical(approval)),
+            "baseline": baseline, "plan_sha256": plan["plan_sha256"], "budget": call_budget,
+            "batches": len(selected_batches), "deadline_seconds": expected["deadline_seconds"],
+            "external_egress_control": "owner_asserted_externally_enforced_allowlist", "profile": profile}
+
+
+async def _run_fixture(plan: dict, output: Path, resume: bool = False, owner_contract_path: Path | None = None,
+                       live_config: dict | None = None) -> dict:
     from mcp import ClientSession
     from mcp.client.stdio import StdioServerParameters, stdio_client
     from jsonschema import Draft202012Validator
 
     fixture = ACCEPTANCE / "fixture_server.py"
+    synthetic_live_test = bool(live_config and live_config.get("synthetic_test_only"))
+    if synthetic_live_test and os.environ.get("SHAHAB_ACCEPTANCE_TEST_ONLY_FULL_LIVE_FIXTURE") != "YES":
+        raise ValueError("synthetic_full_live_test_guard_missing")
+    if live_config and resume:
+        raise ValueError("live_resume_disabled_to_prevent_ambiguous_dispatch_replay")
     checkpoint_path = output / "checkpoint.json"
     if output.exists() and any(output.iterdir()):
         if not resume or not checkpoint_path.is_file():
@@ -224,6 +291,8 @@ async def _run_fixture(plan: dict, output: Path, resume: bool = False) -> dict:
     profile_tools = {base: {t["name"]: t for t in profiles[base]["tools"]} for base in BASELINES}
     contracts = {(c["baseline"], c["tool_name"]): c for c in plan.get("contracts", [])}
     dependency_outputs: dict[str, dict[str, dict]] = {base: {} for base in BASELINES}
+    live_budget = int(live_config["budget"]) if live_config else 0
+    live_calls_used = 0
     for saved in results:
         if saved.get("dependency_outputs") and saved.get("baseline") in dependency_outputs:
             dependency_outputs[saved["baseline"]].update(saved["dependency_outputs"])
@@ -233,6 +302,11 @@ async def _run_fixture(plan: dict, output: Path, resume: bool = False) -> dict:
         return Path(tempfile.gettempdir()) / f"shahab-full-schemas-{plan['plan_sha256'][:12]}-{baseline}.json"
 
     async def call_one(session: ClientSession, name: str, args: dict, schema: dict, output_schema: dict | None = None) -> dict:
+        nonlocal live_calls_used
+        if live_config and not synthetic_live_test:
+            if live_calls_used >= live_budget:
+                raise RuntimeError("live_mcp_call_budget_exhausted")
+            live_calls_used += 1
         errors = list(Draft202012Validator(schema).iter_errors(args))
         if errors:
             raise ValueError("fixture_call_arguments_invalid:" + ";".join(e.message for e in errors[:3]))
@@ -250,6 +324,8 @@ async def _run_fixture(plan: dict, output: Path, resume: bool = False) -> dict:
                 "transport_status": "PASS" if len(raw) <= MAX_RESPONSE_BYTES else "RESPONSE_TOO_LARGE"}
 
     for batch in plan["batches"]:
+        if live_config and batch["baseline"] != live_config["baseline"]:
+            continue
         runnable = [r for r in plan["scenarios"] if r["scenario_id"] in batch["scenario_ids"]
                     and r["status"] == "applicable" and r["scenario_id"] not in completed_ids]
         if not runnable:
@@ -260,24 +336,54 @@ async def _run_fixture(plan: dict, output: Path, resume: bool = False) -> dict:
         schema_path = _schema_path_for(baseline)
         schema_path.write_text(json.dumps({c["tool_name"]: c["input_schema"] for c in plan["contracts"]
                                            if c["baseline"] == baseline and c.get("input_schema")}, ensure_ascii=False), encoding="utf-8")
-        prefix = runnable[0]["tool"].split("_", 1)[0]
-        env = dict(os.environ); env["FIXTURE_TOOL_PREFIX"] = prefix
-        env["FIXTURE_INPUT_SCHEMAS_PATH"] = str(schema_path)
-        env["FIXTURE_SCENARIO_CLASS"] = batch["scenario_class"]
-        params = StdioServerParameters(command=sys.executable, args=[str(fixture)], env=env)
+        if live_config and not synthetic_live_test:
+            profile = live_config["profile"]
+            server = profile["server"]
+            bank_root = live_config["bank_root"]
+            bank_python = live_config["bank_python"]
+            replacements = {"${PROJECT_ROOT}": str(ROOT), "${BANK_ROOT}": str(bank_root),
+                "${BANK_PYTHON}": str(bank_python), "${PYTHON}": sys.executable,
+                "${RUN_DIR}": str(output / "live" / batch["baseline"]), "${BANK_PROFILE_PATH}": ""}
+            def expand(value: str) -> str:
+                for marker, replacement in replacements.items(): value = value.replace(marker, replacement)
+                return value
+            command = expand(str(server["command"]))
+            server_args = [expand(str(x)) for x in server.get("args", [])]
+            cwd = expand(str(server.get("cwd", str(bank_root))))
+            env = os.environ.copy(); env.update({str(k): expand(str(v)) for k, v in server.get("env", {}).items()})
+            env["PYTHONUTF8"] = "1"
+            params = StdioServerParameters(command=command, args=server_args, cwd=cwd, env=env)
+        else:
+            prefix = runnable[0]["tool"].split("_", 1)[0]
+            env = dict(os.environ); env["FIXTURE_TOOL_PREFIX"] = prefix
+            env["FIXTURE_INPUT_SCHEMAS_PATH"] = str(schema_path)
+            env["FIXTURE_SCENARIO_CLASS"] = batch["scenario_class"]
+            params = StdioServerParameters(command=sys.executable, args=[str(fixture)], env=env)
         try:
             async with stdio_client(params) as (read, write):
                 async with ClientSession(read, write) as session:
                     await session.initialize()
                     inventory = {t.name for t in (await session.list_tools()).tools}
-                    expected = {r["tool"] for r in runnable}
-                    if not expected <= inventory: raise ValueError(f"fixture_inventory_mismatch:{batch['batch_id']}")
+                    expected = {r["tool"] for r in plan["scenarios"] if r["baseline"] == baseline}
+                    if inventory != expected: raise ValueError(f"server_inventory_mismatch:{batch['batch_id']}")
+                    if live_config and not synthetic_live_test:
+                        from_contracts = {(c["baseline"], c["tool_name"]): c for c in plan["contracts"]}
+                        for item in (await session.list_tools()).tools:
+                            contract = from_contracts[(baseline, item.name)]
+                            actual_schema = getattr(item, "inputSchema", None) or getattr(item, "input_schema", None)
+                            if actual_schema != contract.get("input_schema"):
+                                raise ValueError("live_tools_list_contract_mismatch:" + item.name)
+                            annotations = getattr(item, "annotations", None)
+                            annotations = annotations.model_dump(by_alias=True, exclude_none=True) if hasattr(annotations, "model_dump") else {}
+                            if annotations.get("readOnlyHint") is not True:
+                                raise ValueError("live_tool_not_verified_read_only:" + item.name)
                     for row in runnable:
                         save_checkpoint([row["scenario_id"]])
                         args = row["arguments"]
                         steps, failure, final_payload = [], None, {}
                         try:
-                            if time.monotonic() - suite_started >= SUITE_DEADLINE_SECONDS:
+                            deadline = min(SUITE_DEADLINE_SECONDS, live_config["deadline_seconds"]) if live_config else SUITE_DEADLINE_SECONDS
+                            if time.monotonic() - suite_started >= deadline:
                                 raise TimeoutError("suite_deadline_exceeded")
                             if row["scenario_class"] == "dependent_call":
                                 chain = row.get("dependency_chain", [row["tool"]])
@@ -301,6 +407,9 @@ async def _run_fixture(plan: dict, output: Path, resume: bool = False) -> dict:
                                 dependency_outputs[baseline][row.get("output_key", row["tool"])] = final_payload
                             elif row["scenario_class"] == "invalid_input":
                                 try:
+                                    if live_config:
+                                        if live_calls_used >= live_budget: raise RuntimeError("live_mcp_call_budget_exhausted")
+                                        live_calls_used += 1
                                     call = await asyncio.wait_for(session.call_tool(row["tool"], arguments=args), timeout=TOOL_TIMEOUT_SECONDS)
                                     rejected = bool(getattr(call, "isError", getattr(call, "is_error", False)))
                                     steps.append({"tool": row["tool"], "call_started": True, "expected_rejection": rejected,
@@ -332,23 +441,33 @@ async def _run_fixture(plan: dict, output: Path, resume: bool = False) -> dict:
                                 step = await call_one(session, row["tool"], args, row["input_schema"], row["output_schema"])
                                 steps.append({"tool": row["tool"], **{k:v for k,v in step.items() if k != "payload"}, "response": step["payload"]})
                                 final_payload = step["payload"]
-                                if step["is_error"] or not isinstance(final_payload.get("data"), dict) or final_payload.get("status") != "not_found":
+                                if step["is_error"] or not isinstance(final_payload.get("data"), dict) or (not live_config and final_payload.get("status") != "not_found"):
                                     raise AssertionError("empty_result_fixture_shape_assertion_failed")
-                            status = "EXPECTED_REJECTION_PASS" if row["scenario_class"] == "invalid_input" else "FIXTURE_SCENARIO_PASS"
+                            if live_config and not synthetic_live_test:
+                                status = "LIVE_EXPECTED_REJECTION" if row["scenario_class"] == "invalid_input" else "LIVE_SCENARIO_EXECUTED"
+                            else:
+                                status = "EXPECTED_REJECTION_PASS" if row["scenario_class"] == "invalid_input" else "FIXTURE_SCENARIO_PASS"
                         except Exception as exc:
                             failure = {"error_type": type(exc).__name__, "reason": str(exc)}
-                            status = "FIXTURE_ERROR"
+                            status = "LIVE_ERROR" if live_config and not synthetic_live_test else "FIXTURE_ERROR"
                         call_count = len([s for s in steps if s.get("call_started")])
                         step_transport = [s.get("transport_status", "UNKNOWN") for s in steps]
                         transport_status = "FAIL" if "FAIL" in step_transport or "RESPONSE_TOO_LARGE" in step_transport else ("PASS" if step_transport else "UNKNOWN")
-                        business_status = "ERROR" if any(s.get("is_error") for s in steps) else ("FIXTURE_ONLY" if steps else "UNKNOWN")
+                        business_status = "ERROR" if any(s.get("is_error") for s in steps) else (
+                            "LIVE_RESPONSE_UNVERIFIED" if live_config and not synthetic_live_test and steps else ("FIXTURE_ONLY" if steps else "UNKNOWN"))
                         result_row = {"scenario_id": row["scenario_id"], "batch_id": batch["batch_id"],
                             "baseline": baseline, "tool": row["tool"], "scenario_class": row["scenario_class"],
                             "arguments": sanitize(args), "criteria_ids": row["criteria_ids"], "call_started": call_count > 0,
-                            "call_count": call_count, "steps": steps, "status": status, "fixture_only": True,
+                            "call_count": call_count, "steps": steps, "status": status,
+                            "fixture_only": not bool(live_config) or synthetic_live_test,
                             "transport_status": transport_status, "business_status": business_status,
-                            "evidence_status": "SYNTHETIC_NO_SOURCE", "semantic_status": "GOLD_PENDING",
+                            "evidence_status": "SYNTHETIC_NO_SOURCE" if not live_config or synthetic_live_test else "LIVE_SOURCE_UNVERIFIED",
+                            "semantic_status": "GOLD_PENDING",
                             "criteria_status": "GOLD_PENDING", "dependency_outputs": dependency_outputs[baseline] if row["scenario_class"] == "valid_smoke" else {}}
+                        if live_config and not synthetic_live_test:
+                            result_row["approval_id"] = live_config["approval_id"]
+                        if synthetic_live_test:
+                            result_row["status"] = "NOT_A_BANK_RESULT"
                         if failure: result_row.update(failure)
                         if final_payload and row["scenario_class"] != "invalid_input":
                             result_row["response_sha256"] = sha(canonical(final_payload)); result_row["response_bytes"] = len(canonical(final_payload))
@@ -357,8 +476,8 @@ async def _run_fixture(plan: dict, output: Path, resume: bool = False) -> dict:
             schema_path.unlink(missing_ok=True)
     scenario_attempted = len(results)
     attempted = sum(row.get("call_count", 0) for row in results)
-    succeeded = sum(row["status"] in {"FIXTURE_SCENARIO_PASS", "EXPECTED_REJECTION_PASS"} for row in results)
-    failed = sum(row["status"] == "FIXTURE_ERROR" for row in results)
+    succeeded = sum(row["status"] in {"FIXTURE_SCENARIO_PASS", "EXPECTED_REJECTION_PASS", "LIVE_SCENARIO_EXECUTED", "LIVE_EXPECTED_REJECTION"} for row in results)
+    failed = sum(row["status"] in {"FIXTURE_ERROR", "LIVE_ERROR"} for row in results)
     uncertain = sum(row["status"] == "INTERRUPTED_UNKNOWN" for row in results)
     blocked = plan["counts"]["blocked"]
     not_applicable = plan["counts"]["not_applicable"]
@@ -368,8 +487,13 @@ async def _run_fixture(plan: dict, output: Path, resume: bool = False) -> dict:
                                for key in ("PASS", "FAIL", "UNKNOWN", "RESPONSE_TOO_LARGE")}
     business_status_counts = {key: sum(row.get("business_status") == key for row in results)
                               for key in ("FIXTURE_ONLY", "ERROR", "UNKNOWN")}
-    result = {"schema_version": 2, "plan_sha256": plan["plan_sha256"], "execution_mode": "offline_fixture_only",
-              "real_banks_executed": False, "live_requests": 0, "reference_requests": 0,
+    result = {"schema_version": 2, "plan_sha256": plan["plan_sha256"],
+              "execution_mode": "synthetic_live_path_test" if synthetic_live_test else ("owner_live_full" if live_config else "offline_fixture_only"),
+              "real_banks_executed": bool(live_config) and not synthetic_live_test,
+              "live_mcp_calls": attempted if live_config and not synthetic_live_test else 0,
+              "synthetic_fixture_calls": attempted if synthetic_live_test else 0,
+              "bank_http_requests": "NOT_MEASURED_BY_HARNESS", "live_requests": 0, "reference_requests": 0,
+              "approval": {k:v for k,v in live_config.items() if k not in {"profile", "bank_root", "bank_python", "synthetic_test_only"}} if live_config and not synthetic_live_test else None,
               "runtime": {"python": sys.version.split()[0], "mcp_sdk": importlib.metadata.version("mcp")},
               "started_at_utc": started_at, "finished_at_utc": datetime.now(timezone.utc).isoformat(), "scenarios_attempted": scenario_attempted,
               "planned": plan["planned"], "applicable": plan["counts"]["applicable"],
@@ -391,13 +515,19 @@ async def _run_fixture(plan: dict, output: Path, resume: bool = False) -> dict:
     invocation_path = output / "invocations.jsonl"
     invocation_path.write_text("".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in results), encoding="utf-8")
     report_path = output / "report.md"
+    report_title = ("# اجرای آزمون مسیر زنده با fixture مصنوعی؛ نتیجه بانک نیست\n\n" if synthetic_live_test else
+                    ("# گزارش اجرای Full با تأیید مالک\n\n" if live_config else "# گزارش اجرای Full آفلاین\n\n"))
+    mode_note = (f"- fixture calls: {attempted}؛ نتیجه: `NOT_A_BANK_RESULT`؛ درخواست بانک/مرجع: ۰\n\n"
+                 if synthetic_live_test else
+                 (f"- فراخوانی MCP زنده: {attempted}؛ درخواست HTTP داخلی بانک: اندازه‌گیری‌نشده؛ دریافت مرجع: ۰؛ پذیرش معنایی: `GOLD_PENDING`\n\n"
+                  "موفقیت فراخوانی فقط اجرای ابزار را نشان می‌دهد و صحت معنایی پاسخ بانک را ثابت نمی‌کند.\n" if live_config else
+                  "- تماس زنده بانک: ۰؛ دریافت مرجع: ۰؛ پذیرش معنایی: `GOLD_PENDING`\n\n"
+                  "این اجرا فقط انتقال STDIO به fixture مصنوعی را می‌سنجد و نتیجه‌ای درباره رفتار بانک‌ها یا صحت معنایی آن‌ها نمی‌دهد.\n"))
     report_path.write_text(
-        "# گزارش اجرای Full آفلاین\n\n"
-        f"- شناسه طرح: `{plan['plan_sha256']}`\n- برنامه‌ریزی‌شده: {plan['planned']}\n"
+        report_title + f"- شناسه طرح: `{plan['plan_sha256']}`\n- برنامه‌ریزی‌شده: {plan['planned']}\n"
         f"- برنامه: {result['planned']}؛ آماده: {result['applicable']}؛ سناریوهای اجراشده: {scenario_attempted}؛ فراخوانی MCP: {attempted}\n"
-        f"- موفق: {succeeded}؛ شکست واقعی: {failed}؛ مسدود: {blocked}؛ نامرتبط: {not_applicable}؛ اجرا‌نشده: {not_run}\n"
-        "- تماس زنده بانک: ۰؛ دریافت مرجع: ۰؛ پذیرش معنایی: `GOLD_PENDING`\n\n"
-        "این اجرا فقط انتقال STDIO به fixture مصنوعی را می‌سنجد و نتیجه‌ای درباره رفتار بانک‌ها یا صحت معنایی آن‌ها نمی‌دهد.\n",
+        f"- موفق انتقال/اجرای سناریو: {succeeded}؛ خطا: {failed}؛ مسدود: {blocked}؛ نامرتبط: {not_applicable}؛ اجرا‌نشده: {not_run}\n"
+        + mode_note,
         encoding="utf-8")
     manifest_path = output / "MANIFEST_SHA256.txt"
     manifest_path.write_text("\n".join(f"{sha(path.read_bytes())}  {path.name}"
@@ -409,19 +539,34 @@ async def _run_fixture(plan: dict, output: Path, resume: bool = False) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="command", required=True)
-    p = subs.add_parser("plan"); p.add_argument("--output", type=Path, required=True)
+    p = subs.add_parser("plan"); p.add_argument("--output", type=Path, required=True); p.add_argument("--owner-contract", type=Path)
     r = subs.add_parser("run"); r.add_argument("--plan", type=Path, required=True); r.add_argument("--output", type=Path, required=True)
-    r.add_argument("--mode", choices=("offline",), required=True); r.add_argument("--fixture-only", action="store_true", required=True)
-    r.add_argument("--resume", action="store_true")
+    r.add_argument("--mode", choices=("offline", "live"), required=True); r.add_argument("--fixture-only", action="store_true")
+    r.add_argument("--resume", action="store_true"); r.add_argument("--owner-contract", type=Path)
+    r.add_argument("--baseline", choices=BASELINES); r.add_argument("--approval-file", type=Path)
+    r.add_argument("--bank-project-root", type=Path); r.add_argument("--bank-python", type=Path)
+    r.add_argument("--owner-egress-controlled", choices=("YES", "NO"), default="NO")
     args = parser.parse_args(argv)
     try:
         if args.command == "plan":
-            plan = build_plan(); args.output.parent.mkdir(parents=True, exist_ok=True)
+            plan = build_plan(args.owner_contract); args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             print(json.dumps({"plan_sha256": plan["plan_sha256"], "planned": plan["planned"], "counts": plan["counts"]}))
         else:
-            plan = json.loads(args.plan.read_text(encoding="utf-8")); validate_plan(plan)
-            result = asyncio.run(_run_fixture(plan, args.output, args.resume)); print(json.dumps({"fixture_calls": result["fixture_calls"], "semantic_acceptance": result["semantic_acceptance"]}))
+            plan = json.loads(args.plan.read_text(encoding="utf-8")); validate_plan(plan, args.owner_contract)
+            live_config = None
+            if args.mode == "live":
+                if args.fixture_only or args.resume or not args.baseline or not args.approval_file or not args.bank_project_root or not args.bank_python or args.owner_egress_controlled != "YES":
+                    raise ValueError("live_requires_baseline_approval_owner_paths_and_no_fixture_or_resume_flags")
+                live_config = validate_live_approval(plan, args.approval_file, args.baseline,
+                    args.bank_project_root.resolve(), args.bank_python.resolve())
+                live_config["bank_root"] = args.bank_project_root.resolve()
+                live_config["bank_python"] = args.bank_python.resolve()
+            elif not args.fixture_only:
+                raise ValueError("offline_mode_requires_fixture_only")
+            result = asyncio.run(_run_fixture(plan, args.output, args.resume, args.owner_contract, live_config))
+            print(json.dumps({"mcp_calls": result["attempted"], "semantic_acceptance": result["semantic_acceptance"],
+                              "execution_mode": result["execution_mode"], "live_mcp_calls": result["live_mcp_calls"]}))
     except Exception as exc:
         print(f"full_suite_error:{type(exc).__name__}:{exc}", file=sys.stderr); return 2
     return 0

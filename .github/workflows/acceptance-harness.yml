@@ -43,11 +43,16 @@ jobs:
           & (Join-Path $acceptance 'Test-LauncherInstalledWheel.ps1') -HarnessPythonPath $python -AcceptanceRoot $acceptance
           if ($LASTEXITCODE -ne 0) { throw 'Windows PowerShell 5.1 synthetic installed-wheel launcher test failed.' }
           $launcher = Join-Path $acceptance 'Run-BankMcpAcceptance.ps1'
+          $contractPath = Join-Path $env:RUNNER_TEMP 'shahab-contract-fixture-ps51.json'
+          & $launcher -Bank fixture -Mode contract -HarnessPythonPath $python -Output $contractPath
+          if ($LASTEXITCODE -ne 0) { throw 'Windows PowerShell 5.1 fixture tools/list contract capture failed.' }
+          & $python (Join-Path $acceptance 'contract_capture.py') validate --profile (Join-Path $acceptance 'profiles\fixture.json') --contract $contractPath
+          if ($LASTEXITCODE -ne 0) { throw 'Windows PowerShell 5.1 fixture contract validation failed.' }
           $fullOutput = Join-Path $env:RUNNER_TEMP 'shahab-acceptance-full-fixture-ps51'
           & $launcher -Bank fixture -Suite full -Mode offline -HarnessPythonPath $python -Output $fullOutput
           if ($LASTEXITCODE -ne 0) { throw 'Windows PowerShell 5.1 full offline fixture execution failed.' }
           $fullResult = Get-Content -Raw -Encoding UTF8 (Join-Path $fullOutput 'full-offline-fixture\result.json') | ConvertFrom-Json
-          if ($fullResult.planned -ne 225 -or $fullResult.applicable -ne 24 -or $fullResult.attempted -ne 24 -or $fullResult.succeeded -ne 24 -or $fullResult.blocked -ne 201 -or $fullResult.live_requests -ne 0) { throw 'Full-suite fixture result counts did not reconcile.' }
+          if ($fullResult.planned -ne 225 -or $fullResult.applicable -ne 108 -or $fullResult.scenarios_attempted -ne 108 -or $fullResult.attempted -ne 128 -or $fullResult.succeeded -ne 108 -or $fullResult.blocked -ne 75 -or $fullResult.not_applicable -ne 42 -or $fullResult.not_run -ne 0 -or $fullResult.live_requests -ne 0 -or $fullResult.reference_requests -ne 0) { throw 'Full-suite fixture result counts did not reconcile.' }
           $output = Join-Path $env:RUNNER_TEMP 'shahab-acceptance-fixture'
           & $launcher -Bank fixture -Mode offline -HarnessPythonPath $python -Output $output
           if ($LASTEXITCODE -ne 0) { throw 'PowerShell fixture success path failed.' }
@@ -90,9 +95,14 @@ jobs:
           & (Join-Path $acceptance 'Test-LauncherInstalledWheel.ps1') -HarnessPythonPath $python -AcceptanceRoot $acceptance
           if ($LASTEXITCODE -ne 0) { throw 'PowerShell 7 synthetic installed-wheel launcher test failed.' }
           $launcher = Join-Path $acceptance 'Run-BankMcpAcceptance.ps1'
+          $contractPath = Join-Path $env:RUNNER_TEMP 'shahab-contract-fixture-pwsh.json'
+          & $launcher -Bank fixture -Mode contract -HarnessPythonPath $python -Output $contractPath
+          if ($LASTEXITCODE -ne 0) { throw 'PowerShell 7 fixture tools/list contract capture failed.' }
+          & $python (Join-Path $acceptance 'contract_capture.py') validate --profile (Join-Path $acceptance 'profiles\fixture.json') --contract $contractPath
+          if ($LASTEXITCODE -ne 0) { throw 'PowerShell 7 fixture contract validation failed.' }
           $fullOutput = Join-Path $env:RUNNER_TEMP 'shahab-acceptance-full-fixture-pwsh'
           & $launcher -Bank fixture -Suite full -Mode offline -HarnessPythonPath $python -Output $fullOutput
           if ($LASTEXITCODE -ne 0) { throw 'PowerShell 7 full offline fixture execution failed.' }
           $fullResult = Get-Content -Raw -Encoding UTF8 (Join-Path $fullOutput 'full-offline-fixture\result.json') | ConvertFrom-Json
-          if ($fullResult.planned -ne 225 -or $fullResult.applicable -ne 24 -or $fullResult.attempted -ne 24 -or $fullResult.succeeded -ne 24 -or $fullResult.blocked -ne 201 -or $fullResult.live_requests -ne 0) { throw 'Full-suite fixture result counts did not reconcile.' }
+          if ($fullResult.planned -ne 225 -or $fullResult.applicable -ne 108 -or $fullResult.scenarios_attempted -ne 108 -or $fullResult.attempted -ne 128 -or $fullResult.succeeded -ne 108 -or $fullResult.blocked -ne 75 -or $fullResult.not_applicable -ne 42 -or $fullResult.not_run -ne 0 -or $fullResult.live_requests -ne 0 -or $fullResult.reference_requests -ne 0) { throw 'Full-suite fixture result counts did not reconcile.' }
           Write-Output "Windows PowerShell 5.1: tested in separate powershell job; PowerShell 7: $($PSVersionTable.PSVersion.ToString())"

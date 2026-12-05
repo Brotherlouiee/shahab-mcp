@@ -67,13 +67,38 @@ class FullSuiteTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "plan_content_not_equal"):
             full_suite.validate_plan(plan)
 
-    def test_live_mode_is_not_in_the_full_suite_cli_contract(self):
-        result = subprocess.run([sys.executable, str(full_suite.ACCEPTANCE / "full_suite.py"),
-                                 "run", "--plan", "unused.json", "--output", "unused-output",
-                                 "--mode", "live", "--fixture-only"],
-                                capture_output=True, text=True, timeout=10)
-        self.assertEqual(result.returncode, 2)
-        self.assertIn("invalid choice: 'live'", result.stderr)
+    def test_live_mode_rejects_fixture_flag_before_any_dispatch(self):
+        plan = full_suite.build_plan()
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp); plan_path = path / "plan.json"
+            plan_path.write_text(json.dumps(plan), encoding="utf-8")
+            result = subprocess.run([sys.executable, str(full_suite.ACCEPTANCE / "full_suite.py"),
+                "run", "--plan", str(plan_path), "--output", str(path / "out"), "--mode", "live",
+                "--fixture-only", "--baseline", "saman", "--approval-file", str(path / "approval.json"),
+                "--bank-project-root", str(path), "--bank-python", sys.executable, "--owner-egress-controlled", "YES"],
+                capture_output=True, text=True, timeout=10)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("live_requires_baseline_approval_owner_paths", result.stderr)
+            self.assertFalse((path / "out").exists())
+
+    def test_live_approval_mismatch_fails_before_owner_process_start(self):
+        plan = full_suite.build_plan()
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "approval.json"; path.write_text("{}", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "live_approval_mismatch:schema_version"):
+                full_suite.validate_live_approval(plan, path, "saman", Path(temp), Path(sys.executable))
+
+    def test_shared_full_dispatch_path_has_guarded_fixture_only_live_probe(self):
+        plan = full_suite.build_plan()
+        test_config = {"synthetic_test_only": True, "baseline": "saman", "budget": 128,
+                       "deadline_seconds": 300, "approval_id": "test-only"}
+        with tempfile.TemporaryDirectory() as temp, patch.dict("os.environ", {"SHAHAB_ACCEPTANCE_TEST_ONLY_FULL_LIVE_FIXTURE": "YES"}):
+            result = asyncio.run(full_suite._run_fixture(plan, Path(temp), live_config=test_config))
+        self.assertEqual(result["execution_mode"], "synthetic_live_path_test")
+        self.assertFalse(result["real_banks_executed"])
+        self.assertEqual(result["live_mcp_calls"], 0)
+        self.assertGreater(result["synthetic_fixture_calls"], 0)
+        self.assertTrue(all(row["status"] == "NOT_A_BANK_RESULT" and row["fixture_only"] for row in result["results"]))
 
     def test_one_tool_error_does_not_skip_later_scenarios(self):
         plan = full_suite.build_plan()

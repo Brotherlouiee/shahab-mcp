@@ -86,6 +86,18 @@
       "status": "OPEN_GOLD_OWNER_EVIDENCE",
       "impact": "Synthetic snapshot-to-candidate/review/freeze/replay works and collector outputs can now be imported offline. Coverage audit enumerates all 306 Gold-dependent criterion IDs (102 per baseline) as missing. Real approved Gold remains 0; historical 37 Tourism candidates lack criterion mapping and raw bodies in this checkout.",
       "next_action": "Owner supplies current allowlisted official snapshots and independent criterion-specific expected values, then personally reviews the candidate SHA and records approval. Keep fixtures outside canonical gold/ and do not claim cryptographic reviewer authentication."
+    },
+    {
+      "id": "R5-OWNER-CONTRACT",
+      "status": "PENDING_OWNER_CONTRACT",
+      "impact": "Exact historical Tourism 0.2.8/Core 0.2.3 runtime tools/list contract is unavailable in cloud checkout; fixture cannot establish it.",
+      "next_action": "Owner runs the read-only contract capture command in the artifact-matched bank environment with external egress restrictions and imports the verified JSON."
+    },
+    {
+      "id": "R5-FULL-LIVE-CI",
+      "status": "PENDING_CI",
+      "impact": "Full live runner is implemented but has not been run against a bank. Cross-platform locked CI is required before calling the framework ready.",
+      "next_action": "Wait for Linux and Windows CI on final R5 commit; owner-only live run remains separate."
     }
   ],
   "remediation_r3": {
@@ -199,5 +211,40 @@
       "mcp_sdk_local": "1.29.0",
       "mcp_sdk_locked_ci": "2.3.0"
     }
+  },
+  "remediation_r5": {
+    "updated_at_utc": "2026-12-05T18:17:30Z",
+    "pr": 8,
+    "branch": "mission/acceptance-harness-g01",
+    "state": "PARTIAL_FRAMEWORK_PENDING_CI_AND_OWNER_CONTRACT",
+    "contract_capture": {
+      "implementation": "PowerShell contract mode; initialize + tools/list only",
+      "max_tools": 15,
+      "max_pages": 4,
+      "max_response_bytes": 1000000,
+      "tool_calls": 0,
+      "fixture_tests": "PASS",
+      "owner_contract": "PENDING_OWNER_CONTRACT",
+      "tourism_0_2_8_scenarios_blocked": 75
+    },
+    "full_live": {
+      "implementation": "shared plan/executor; fail-closed owner approval, identity, budget, deadline, GET/TLS/allowlist gates",
+      "executed_in_cloud": false,
+      "live_or_reference_requests": 0,
+      "real_gold_created": 0
+    },
+    "local_tests": {
+      "contract_and_full_targeted_passed": 12,
+      "failed": 0,
+      "python_compile": "PASS",
+      "python": "3.12",
+      "mcp_sdk_local": "1.29.0",
+      "mcp_sdk_locked_ci": "2.3.0",
+      "full_suite_passed": 58,
+      "full_suite_failed": 0,
+      "full_suite_duration_seconds": 25.569
+    },
+    "ci": "PENDING_FINAL_COMMIT",
+    "root_cause_r4_ci25": "PowerShell fixture assertion expected stale R3 counts 24/201 after R4 expanded to 108 ready scenarios and 128 MCP calls; assertions updated to exact R4 results."
   }
 }

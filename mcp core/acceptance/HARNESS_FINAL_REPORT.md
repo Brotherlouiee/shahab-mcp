@@ -221,3 +221,18 @@ Full اکنون از همان plan و کلاینت MCP/STDIO استفاده می
 | R4-F | `PARTIAL` | فرمان‌های Full آفلاین و ماتریس ثبت شده‌اند. اجرای واقعی و تکمیل قرارداد ۰٫۲٫۸ به مالک واگذار شده. زمان‌سنج monotonic در لحظهٔ شروع ثبت نشد؛ زمان UTC آغاز در ledger آمده و مدت نهایی جداگانه محاسبه می‌شود. |
 
 وضعیت این الحاقیه `PARTIAL_FRAMEWORK` است تا R4-C و CI نهایی تعیین تکلیف شوند. این نتیجه پذیرش بانک، ادعای صحت معنایی، یا اجازهٔ آغاز G04 نیست.
+
+
+## الحاقیهٔ مأموریت R5 — ثبت قرارداد مالک و Full زنده
+
+در R5 دو مسیر مکمل به همان PR8 اضافه شد. فرمان `contract` در PowerShell و `contract_capture.py discover` سرور انتخاب‌شده را مقداردهی اولیه می‌کند و فقط `tools/list` را می‌خواند؛ سقف صفحه، تعداد ابزار، اندازهٔ پاسخ، timeout و چرخهٔ cursor کنترل می‌شوند. خروجی شامل protocol version، زمان UTC، هویت Profile و artifact، schema ورودی، schema خروجی در صورت اعلام، annotations و هش canonical است. اعتبارسنجی/import آفلاین هش را دوباره محاسبه و Profile، نسخه/هش wheelها، فهرست دقیق ۱۵ ابزار و اعتبار schema را کنترل می‌کند.
+
+برای Full زنده، فایل PowerShell از همان طرح و executor سناریو استفاده می‌کند. پیش از آغاز process سرور، طرح، baseline، approval مالک، hash طرح، artifact نصب‌شده و SDK قفل‌شده بررسی می‌شوند. approval باید سقف فراخوانی و batch، مهلت، دامنه‌های رسمی، GET/TLS، retry صفر و تأیید کنترل خروجی بیرونی را دقیقاً تطبیق دهد. حداکثر هر batch پانزده فراخوانی است؛ اجرای زنده resume نمی‌شود. ابزارها باید در `tools/list` با schema واردشده منطبق و `readOnlyHint` داشته باشند. تعداد درخواست‌های HTTP داخلی بانک از تعداد فراخوانی MCP استنباط نمی‌شود. مسیر زنده در ابر اجرا نشده است.
+
+### وضعیت شواهد R5
+
+- مجموعهٔ کامل محلی: ۵۸ از ۵۸ موفق؛ زیرمجموعهٔ قرارداد و Full: ۱۲ از ۱۲ موفق؛ کامپایل سه ماژول پایتون موفق. این آزمون‌ها روی Python 3.12 و MCP SDK محلی 1.29.0 هستند؛ CI از lock با SDK نسخهٔ 2.3.0 استفاده می‌کند.
+- capture fixture فقط مسیر فنی را می‌آزماید و contract مالک محسوب نمی‌شود. قرارداد تاریخی دقیق Tourism 0.2.8/Core 0.2.3 در checkout ابر وجود ندارد؛ بنابراین ۷۵ سناریوی آن `BLOCKED_CONTRACT` می‌مانند تا مالک capture واقعی را بسازد.
+- اجرای Full زنده، دریافت منبع و تماس با بانک در ابر انجام نشده؛ Gold واقعی همچنان صفر و پذیرش معنایی `GOLD_PENDING` است.
+- فرمان capture مالک پس از اعمال egress block بیرونی: `Run-BankMcpAcceptance.ps1 -Bank tourism_0_2_8 -Mode contract -BankProjectRoot <مسیر پروژه> -OwnerEgressBlocked YES -Output <مسیر خروجی>`؛ سپس فایل با `-Mode contract-validate -OwnerContractPath <فایل>` بررسی و در plan با `-Suite full -Mode offline -OwnerContractPath <فایل>` مصرف می‌شود.
+- وضعیت فعلی تا پایان CI نهایی: `PARTIAL_FRAMEWORK_PENDING_CI_AND_OWNER_CONTRACT`. PR8 باز و ادغام‌نشده نگه داشته می‌شود.
