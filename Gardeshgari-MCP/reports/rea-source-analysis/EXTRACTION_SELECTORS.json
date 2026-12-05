@@ -1,0 +1,86 @@
+{
+  "source_revision": "live capture at 2026-12-03T11:12Z-11:16Z",
+  "selectors": [
+    {
+      "id": "S01",
+      "page": "catalog",
+      "selector": "ul#topUl > li > span.cnt-cnt > strong",
+      "purpose": "عنوان گروه کاتالوگ",
+      "confidence": "high for observed template",
+      "evidence": "E01: category headings nested in group list; duplicate ids occur on spans",
+      "caveat": "Other topUl roots and whitespace variants exist; do not rely on id attribute uniqueness."
+    },
+    {
+      "id": "S02",
+      "page": "catalog",
+      "selector": "ul.topUl ol.topOl > li a[href]",
+      "purpose": "نامزد لینک‌های محصول داخل گروه",
+      "confidence": "medium",
+      "evidence": "E01: nested lists and sample account/loan links",
+      "caveat": "Some sections put ol in a sibling li, and /s/ shortlinks appear; walk category node + immediate sibling list rather than one flat selector."
+    },
+    {
+      "id": "S03",
+      "page": "product detail",
+      "selector": "span.cnt-cnt",
+      "purpose": "نامزد متن محتوای صفحه",
+      "confidence": "low as final selector",
+      "evidence": "E02-E04: 16/16/23 matches",
+      "caveat": "Includes multiple unrelated fragments/site chrome; requires nearest content container scoping and heading exclusion, not directly production-ready."
+    },
+    {
+      "id": "S04",
+      "page": "documents",
+      "selector": "article a[href*='/cdk/func/getFile/']",
+      "purpose": "پیوند فایل در صفحه فرم‌ها",
+      "confidence": "high for observed route shape",
+      "evidence": "E05: observed CMS route includes encoded filename with .pdf and trailing slash",
+      "caveat": "MIME, downloadable bytes, relation to a product not verified."
+    },
+    {
+      "id": "S05",
+      "page": "digital product",
+      "selector": "ol.topOl a[href*='/sis_products_services/']",
+      "purpose": "پیوند رسمی محصول دیجیتال از فهرست گروه",
+      "confidence": "medium",
+      "evidence": "E01,E04: internet banking appears under internet services",
+      "caveat": "Does not establish authentication-free access to the destination system."
+    },
+    {
+      "id": "S06",
+      "page": "news",
+      "selector": "article a[href*='/fa/general_content/']",
+      "purpose": "نامزد پیوند خبر",
+      "confidence": "low",
+      "evidence": "E10: one observed title link",
+      "caveat": "Date/category selectors not proven."
+    },
+    {
+      "id": "S07",
+      "page": "contact",
+      "selector": "article",
+      "purpose": "container candidates for contact channels",
+      "confidence": "low",
+      "evidence": "E08: 15 article elements; contact wording observed",
+      "caveat": "Validate label/value association; don't extract arbitrary numbers."
+    },
+    {
+      "id": "S08",
+      "page": "FAQ",
+      "selector": null,
+      "purpose": "زوج سؤال/پاسخ",
+      "confidence": "unresolved",
+      "evidence": "E06",
+      "caveat": "No stable Q/A selector demonstrated; page has POST forms that were not submitted."
+    },
+    {
+      "id": "S09",
+      "page": "branches",
+      "selector": null,
+      "purpose": "نتایج شعب",
+      "confidence": "unresolved",
+      "evidence": "E09",
+      "caveat": "GET page reached; search forms are POST and were not submitted."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "method": "direct official HTTPS GET; TLS verified; redirects disabled",
+  "evidence": [
+    {
+      "id": "E01",
+      "route": "catalog",
+      "path": "evidence/SELECTED_EVIDENCE.json#/catalog",
+      "sha256": "a42432e44f3f5945c1f3fa981c0eca668dbc2b66e379af8f2cfad06844942b65"
+    },
+    {
+      "id": "E02",
+      "route": "deposit_savings",
+      "path": "evidence/SELECTED_EVIDENCE.json#/products/0",
+      "sha256": "ed2943702a08cdb0abb72679cbfd72193a2ad5adddc1bd8e6aa426193353cd99"
+    },
+    {
+      "id": "E03",
+      "route": "deposit_short_term",
+      "path": "evidence/SELECTED_EVIDENCE.json#/products/1",
+      "sha256": "14727298e489d7ef2328c919f73324fcd6b7678c750566dd44de9b4daf1cc011"
+    },
+    {
+      "id": "E04",
+      "route": "loan_working_capital",
+      "path": "evidence/SELECTED_EVIDENCE.json#/products/2",
+      "sha256": "6e16f3f2589d2704de38eaf6f628bbfed2ddd6dca66cb3c9209cfde611330a77"
+    },
+    {
+      "id": "E05",
+      "route": "documents",
+      "path": "SOURCE_ROUTES.json#/4",
+      "sha256": "1ae809a8627c9b8d7fb8530438dc78755c26a2bcde1088bf1dd3da0703d9c102"
+    },
+    {
+      "id": "E06",
+      "route": "faq",
+      "path": "SOURCE_ROUTES.json#/5",
+      "sha256": "f41e07242a0d8b03ad67b06c41867553464bfe1011f9508ae7bc3d9450644176"
+    },
+    {
+      "id": "E07",
+      "route": "digital_alias",
+      "path": "SOURCE_ROUTES.json#/6",
+      "sha256": "3c2ecadb2207952cd9415e0ac1e5c632c3f8c8efccda13ef122efede152634d7"
+    },
+    {
+      "id": "E08",
+      "route": "contact",
+      "path": "SOURCE_ROUTES.json#/7",
+      "sha256": "04fad686a21b62682210d7c147c1671b184617df10aaece056ee190a9a6c0eff"
+    },
+    {
+      "id": "E09",
+      "route": "branches",
+      "path": "SOURCE_ROUTES.json#/8",
+      "sha256": "1753ca5f9a94272dc55d643914b1862c77d0d5d9fc5faf5ad542e76789e9fd2c"
+    },
+    {
+      "id": "E10",
+      "route": "news",
+      "path": "SOURCE_ROUTES.json#/9",
+      "sha256": "dfb58af2974fcf26e6774b5e77edb414e994fb6a9d2596f1034e630a9fef07bf"
+    },
+    {
+      "id": "E11",
+      "route": "rss",
+      "path": "evidence/SELECTED_EVIDENCE.json#/rss",
+      "sha256": "62db5f1418113380799da2a882c0eafdefacf32bce3fc1a6f4f8de651b1ffbd7"
+    },
+    {
+      "id": "E12",
+      "route": "REA CLI",
+      "path": "evidence/REA_CLI_ATTEMPTS.json",
+      "sha256": "stored in repository blob"
+    }
+  ]
+}

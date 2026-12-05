@@ -1,0 +1,38 @@
+{
+  "checked_at_utc": "2026-12-03T11:34:40Z",
+  "test_scope": "Local inert HTML replay only; no bank-site traffic in this validation.",
+  "codex_mcp": {
+    "configured_entry": "[mcp_servers.rea]",
+    "launcher": "<REA Node runtime> <REA package entry> mcp",
+    "active_session_rea_tools": 0,
+    "current_session_mcp_call": "unavailable",
+    "fresh_session_validation": "not performed; session restart is outside this execution environment",
+    "conclusion": "The active Codex session had no advertised REA MCP tools. The cause for this session not loading the configured entry is not proven."
+  },
+  "browser_cdp": {
+    "browser": "Chrome/158.0.8127.107",
+    "isolated_profile": true,
+    "bind": "127.0.0.1:9225",
+    "listening": true,
+    "endpoint": "http://127.0.0.1:9225/json/version",
+    "endpoint_result": "Chrome/158.0.8127.107",
+    "same_node_runtime_fetch": "success"
+  },
+  "rea_cli": {
+    "version": "7.0.0",
+    "list_browser_targets": {
+      "status": "success",
+      "evidence_id": "ev_eb32ddc0e1e71a4bbd159203e1224796f70539575d58f6f6d27c67b9b7defb0d"
+    },
+    "inspect_web_page": {
+      "status": "success",
+      "evidence_id": "ev_c69848abb759827ab44f7eb5fc875becf483d730d3ac4708dbe0bf441a7bf2c9",
+      "page": "http://127.0.0.1:8765/catalog.html",
+      "title": "بانک گردشگری:: خدمات و محصولات جدید 14001009",
+      "completeness": "policy_filtered",
+      "raw_output_sha256": "83a9d7526259fad32642869f9bf6dd8f8cdba5bccc6ff78e5ab817e34f177190"
+    }
+  },
+  "safety": "Chrome used a fresh isolated profile, CDP and page server bound to loopback, browser JavaScript disabled, remote host resolution blocked, and processes stopped after the test. No login, POST, crawler, personal browser profile or security setting changes.",
+  "interpretation": "CLI page analysis is proven. MCP connectivity to Codex is not proven; do not treat CLI success as MCP success."
+}

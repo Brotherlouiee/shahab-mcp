@@ -1,0 +1,79 @@
+{
+  "catalog": {
+    "source_sha256": "a42432e44f3f5945c1f3fa981c0eca668dbc2b66e379af8f2cfad06844942b65",
+    "observed_template": {
+      "category_roots": [
+        "ul#topUl",
+        "ul#topUl2"
+      ],
+      "category_heading": "li > span.cnt-cnt > strong",
+      "product_list": "ol.topOl",
+      "sample_groups": [
+        "خدمات اینترنتی",
+        "حساب‌های بانکی",
+        "تسهیلات",
+        "ضمانت‌نامه‌ها",
+        "حساب و خدمات ارزی",
+        "بانکداری اختصاصی",
+        "سایر خدمات"
+      ],
+      "notes": [
+        "same li and next sibling li list variants",
+        "duplicate cnt-cnt ids",
+        "short /s/ links exist"
+      ]
+    }
+  },
+  "products": [
+    {
+      "title": "سپرده قرض‌الحسنه پس‌انداز",
+      "url": "https://www.tourismbank.ir/fa/sis_products_services/45625-%D8%B3%D9%BE%D8%B1%D8%AF%D9%87-%D9%82%D8%B1%D8%B6-%D8%A7%D9%84%D8%AD%D8%B3%D9%86%D9%87-%D9%BE%D8%B3-%D8%A7%D9%86%D8%AF%D8%A7%D8%B2.html",
+      "source_sha256": "ed2943702a08cdb0abb72679cbfd72193a2ad5adddc1bd8e6aa426193353cd99",
+      "cnt_cnt_spans": 16,
+      "observed_intro_shape": "question-form heading then prose"
+    },
+    {
+      "title": "سپرده کوتاه‌مدت عادی",
+      "url": "https://www.tourismbank.ir/fa/sis_products_services/45627-%D8%B3%D9%BE%D8%B1%D8%AF%D9%87-%DA%A9%D9%88%D8%AA%D8%A7%D9%87-%D9%85%D8%AF%D8%AA-%D8%B9%D8%A7%D8%AF%DB%8C.html",
+      "source_sha256": "14727298e489d7ef2328c919f73324fcd6b7678c750566dd44de9b4daf1cc011",
+      "cnt_cnt_spans": 16
+    },
+    {
+      "title": "تسهیلات سرمایه در گردش",
+      "url": "https://www.tourismbank.ir/fa/sis_products_services/45635-%D8%AA%D8%B3%D9%87%DB%8C%D9%84%D8%A7%D8%AA-%D8%B3%D8%B1%D9%85%D8%A7%DB%8C%D9%87-%D8%AF%D8%B1-%DA%AF%D8%B1%D8%AF%D8%B4.html",
+      "source_sha256": "6e16f3f2589d2704de38eaf6f628bbfed2ddd6dca66cb3c9209cfde611330a77",
+      "cnt_cnt_spans": 23
+    }
+  ],
+  "documents": {
+    "observed_article_count": 11,
+    "observed_path_pattern": "/fa/cdk/func/getFile/.../file/<encoded name>.pdf/",
+    "mime_verified": false,
+    "full_documents_republished": false
+  },
+  "faq": {
+    "source_sha256": "f41e07242a0d8b03ad67b06c41867553464bfe1011f9508ae7bc3d9450644176",
+    "q_and_a_selector": "unresolved",
+    "post_forms_observed_but_not_submitted": true
+  },
+  "rss": {
+    "source_sha256": "62db5f1418113380799da2a882c0eafdefacf32bce3fc1a6f4f8de651b1ffbd7",
+    "content_type": "text/xml; charset=utf-8",
+    "bytes": 518,
+    "item_count": 0,
+    "interpretation": "single empty snapshot only"
+  },
+  "browser_replay": {
+    "sanitization": "scripts, frames, styles, external resources, event handlers removed; links inerted",
+    "rea_calls": [
+      {
+        "tool": "list-browser-targets",
+        "result": "provider_unavailable/endpoint_unreachable"
+      },
+      {
+        "tool": "inspect-web-page",
+        "result": "provider_unavailable/endpoint_unreachable"
+      }
+    ]
+  }
+}

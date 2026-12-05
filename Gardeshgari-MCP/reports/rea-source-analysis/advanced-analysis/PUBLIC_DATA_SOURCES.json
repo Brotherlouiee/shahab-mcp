@@ -1,0 +1,206 @@
+{
+  "sources": [
+    {
+      "id": "faq_rial",
+      "url": "https://www.tourismbank.ir/fa/page/100998-پرسش-و-پاسخ-های-ریالی.html",
+      "navigation_label": "پرسش و پاسخ های ریالی ۴۰",
+      "page_title": "بانک گردشگری:: پرسش و پاسخ های ریالی ::",
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "source_bytes": 73043,
+      "source_sha256": "47f70b4a5fabb086e93f073f7851012694093f0af8abd00681b3337eec323f83",
+      "extraction_selector": "li.sis-content > section.sis-list-template1 .sis-title.collapse-title; li.sis-content .sis-abstract",
+      "question_answer_pairs": 10,
+      "in_initial_html": true,
+      "sample_pairs": [
+        {
+          "question": "مدارک لازم برای افتتاح حساب های قرض‌الحسنه پس‌انداز و سپرده های کوتاه‌مدت و بلندمدت چیست؟",
+          "answer": "• اصل شناسنامه و کارت ملی معتبر • تکمیل فرم درخواست افتتاح حساب (اخذ یک قطعه عکس، مهر و اثر انگشت افراد بی‌سواد) • در صورت مشترک بودن حساب، ارائه مدارک فوق و تکمیل فرم مربوطه برای کلیه افراد الزامی است. اخذ کد رهگیری برای استعلام مدارک مذکور از سامانه ثبت احوال توسط بانکدار شعبه الزامی بوده و صورت می پذیرد."
+        },
+        {
+          "question": "حداقل سن برای افتتاح انواع حساب‌های بانکی چند سال است؟",
+          "answer": "در خصوص حساب‌های قرض‌الحسنه پس‌انداز : حداقل سن مجاز برای افتتاح این نوع حساب 12 سال تمام و سن مجاز برای برداشت از حساب مذکور 15 سال تمام است. در خصوص سپرده‌های کوتاه مدت و بلندمدت : 18 سال تمام"
+        }
+      ],
+      "coverage_note": "one explicitly linked category page only; no completeness claim from menu counter"
+    },
+    {
+      "id": "faq_credit",
+      "url": "https://www.tourismbank.ir/fa/page/100999-پرسش-و-پاسخ-های-اعتباری.html",
+      "navigation_label": "پرسش و پاسخ های اعتباری ۲۱",
+      "page_title": "بانک گردشگری:: پرسش و پاسخ های اعتباری ::",
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "source_bytes": 74647,
+      "source_sha256": "db8fa24169440c112731ba286576a6fd38d0c5829a73a1396bb7ce4fe2c48634",
+      "extraction_selector": "li.sis-content > section.sis-list-template1 .sis-title.collapse-title; li.sis-content .sis-abstract",
+      "question_answer_pairs": 10,
+      "in_initial_html": true,
+      "sample_pairs": [
+        {
+          "question": "آیا می توانم ضمانت نامه صادره توسط دیگر بانک ها را استعلام نمایم؟",
+          "answer": "بله، با ورود به وب سابت بانک گردشگری، منوی \"بانکداری الکترونیک\"، گزینه \"استعلام ضمانت­­ نامه­ ها\" و بخش \"استعلام ضمانت نامه­ های صادره دیگر بانک­ ها\" امکان استعلام ضمانت نامه های صادره بانک­های دیگر فراهم است. در ورود شماره سپام ضمانت نامه (شماره سپام یک عدد 16 رقمی است) و شماره یا شناسه ملی ذینفع (شخص حقیقی یا حقوقی که ضمانت نامه برای ایشان صادر شده است) دقت فرمایید."
+        },
+        {
+          "question": "چطور می توانم ضمانت نامه صادره توسط بانک گردشگری را استعلام نمایم؟",
+          "answer": "با ورود به وب سابت بانک گردشگری، منوی \"بانکداری الکترونیک\"، گزینه \"استعلام ضمانت­­نامه ­ها\" امکان استعلام ضمانت­نامه ­های صادره بانک گردشگری فراهم است. در ورود شماره ضمانت­نامه (شماره سپام را وارد نکنید) و شماره یا شناسه ملی ذینفع (شخص حقیقی یا حقوقی که ضمانت نامه برای ایشان صادر شده است) دقت فرمایید."
+        }
+      ],
+      "coverage_note": "one explicitly linked category page only; no completeness claim from menu counter"
+    },
+    {
+      "id": "faq_internet_banking",
+      "url": "https://www.tourismbank.ir/fa/page/100992-پرسش-و-پاسخ-های-اینترنت‌بانک.html",
+      "navigation_label": "پرسش و پاسخ های اینترنت‌بانک ۱۱",
+      "page_title": "بانک گردشگری:: پرسش و پاسخ های اینترنت‌بانک ::",
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "source_bytes": 72554,
+      "source_sha256": "45e1286a7ccdac951498fe1e9d771e651ee04c50a094568fa0a5987419d27600",
+      "extraction_selector": "li.sis-content > section.sis-list-template1 .sis-title.collapse-title; li.sis-content .sis-abstract",
+      "question_answer_pairs": 10,
+      "in_initial_html": true,
+      "sample_pairs": [
+        {
+          "question": "برای انتقال وجه کارت به کارت در سامانه اینترنت‌ بانک گردشگری به چه اطلاعاتی نیاز دارم؟",
+          "answer": "برای انتقال وجه کارت به کارت، لازم است اطلاعات شماره کارت مبدا، کد اعتبار سنجی دوم کارت مبدا (CVV2)، تاریخ انقضای کارت مبدا، رمز دوم (رمز اینترنتی) کارت مبدا و شماره کارت مقصد را در اختیار داشته باشید."
+        },
+        {
+          "question": "از چه کارت‌هایی می‌توان انتقال وجه کارت به کارت را در سامانه اینترنت‌بانک گردشگری انجام داد؟",
+          "answer": "انتقال کارت به کارت تنها از کارت نقدی خود مشتری در بانک گردشگری امکان‌پذیر است."
+        }
+      ],
+      "coverage_note": "one explicitly linked category page only; no completeness claim from menu counter"
+    }
+  ],
+  "products": [
+    {
+      "id": "loan_working_capital",
+      "url": "https://www.tourismbank.ir/fa/sis_products_services/45635-%D8%AA%D8%B3%D9%87%DB%8C%D9%84%D8%A7%D8%AA-%D8%B3%D8%B1%D9%85%D8%A7%DB%8C%D9%87-%D8%AF%D8%B1-%DA%AF%D8%B1%D8%AF%D8%B4.html",
+      "source_sha256": "6e16f3f2589d2704de38eaf6f628bbfed2ddd6dca66cb3c9209cfde611330a77",
+      "main_selector": ".sis-view-template2",
+      "fields_in_main_text": {
+        "شرایط": true,
+        "مدارک": true,
+        "نرخ سود": true,
+        "ضمانت": false,
+        "مبلغ": false,
+        "مدت": true,
+        "بازپرداخت": true,
+        "افتتاح حساب": false
+      }
+    },
+    {
+      "id": "deposit_savings",
+      "url": "https://www.tourismbank.ir/fa/sis_products_services/45625-%D8%B3%D9%BE%D8%B1%D8%AF%D9%87-%D9%82%D8%B1%D8%B6-%D8%A7%D9%84%D8%AD%D8%B3%D9%86%D9%87-%D9%BE%D8%B3-%D8%A7%D9%86%D8%AF%D8%A7%D8%B2.html",
+      "source_sha256": "ed2943702a08cdb0abb72679cbfd72193a2ad5adddc1bd8e6aa426193353cd99",
+      "main_selector": ".sis-view-template2",
+      "fields_in_main_text": {
+        "شرایط": false,
+        "مدارک": true,
+        "نرخ سود": false,
+        "ضمانت": false,
+        "مبلغ": false,
+        "مدت": true,
+        "بازپرداخت": false,
+        "افتتاح حساب": true
+      }
+    },
+    {
+      "id": "deposit_short_term",
+      "url": "https://www.tourismbank.ir/fa/sis_products_services/45627-%D8%B3%D9%BE%D8%B1%D8%AF%D9%87-%DA%A9%D9%88%D8%AA%D8%A7%D9%87-%D9%85%D8%AF%D8%AA-%D8%B9%D8%A7%D8%AF%DB%8C.html",
+      "source_sha256": "14727298e489d7ef2328c919f73324fcd6b7678c750566dd44de9b4daf1cc011",
+      "main_selector": ".sis-view-template2",
+      "fields_in_main_text": {
+        "شرایط": false,
+        "مدارک": true,
+        "نرخ سود": false,
+        "ضمانت": false,
+        "مبلغ": true,
+        "مدت": true,
+        "بازپرداخت": false,
+        "افتتاح حساب": true
+      }
+    }
+  ],
+  "pdf": {
+    "url": "https://www.tourismbank.ir/fa/cdk/func/getFile/file_ctp_id/602/file_id/31/file_field/cnt_file/file/%D9%81%D8%B1%D9%85+%D9%82%D8%B1%D8%A7%D8%B1%D8%AF%D8%A7%D8%AF+%D9%82%D8%B1%D8%B6+%D8%A7%D9%84%D8%AD%D8%B3%D9%86%D9%87.pdf/",
+    "label": "فرم قرارداد قرض الحسنه.pdf",
+    "page_selector": ".sis-view-template2 a[href*=\"/fa/cdk/func/getFile/\"]",
+    "source_page_sha256": "1ae809a8627c9b8d7fb8530438dc78755c26a2bcde1088bf1dd3da0703d9c102",
+    "http_status": 200,
+    "content_type": "application/pdf",
+    "content_length": "5898513",
+    "bytes_saved": 5898513,
+    "sha256_saved": "3aa7ac35dad8e59f50d9ccac24e52ee688cc09a474bfa64d9e8fafec0a1d8433",
+    "pdf_magic": true,
+    "pdf_readable": true,
+    "page_count": 4,
+    "text_sample": "www.tourismbank.ir 1 ﻗﺮارداد ﺗﺴﻬﯿﻼت ﻗﺮض اﻟﺤﺴﻨﻪ /uni06CC.f/uni063A.i/uni06440627.f/uni0628.i/ی اuni0627.f/uni0647.i /uni0647.f/uni0645.i/uni0627.f/uni0646.m/uni0634.m/uni062E.m/uni0628.i / وuni0627.f/uni0647.i /uni0644.f/uni0645.m/uni0639.m/uni0644.i/راuni0648.f/uni062A.m/uni0633.i/، دuni0627.f/uni0647.i /uni0647.f/uni0645.i/uni0627.f/uni0646.i /uni064A0646.f/uni064A.i/ و آuni06CC.f/uni0645.i/uni06440627.f/uni0633.i/رای اuni0648.f/uni0634.i /uni0633.f/uni0644.m/uni062C.m/uni0645.i ۱۳۶۲/۶/۸ /بuni0",
+    "capture_limited": null
+  },
+  "branches": {
+    "source_url": "https://www.tourismbank.ir/fa/page/100550.html",
+    "source_sha256": "1753ca5f9a94272dc55d643914b1862c77d0d5d9fc5faf5ad542e76789e9fd2c",
+    "table_count": 0,
+    "article_count": 0,
+    "branch_result_rows": 0,
+    "visible_branch_text_candidates": 0,
+    "forms_by_method": {
+      "POST": 5
+    },
+    "script_srcs": [
+      "/../config/themes/tourismbank/compiledfiles/b06061a284b6e2977e2461a73bddec3b.js?v=3.1.2.1_65",
+      "/../config/themes/tourismbank/compiledfiles/dd267b018622491784a3d39c422faa17.js?v=3.1.2.1_65",
+      "/../config/themes/tourismbank/compiledfiles/5cf6f5b36ae5730bf3507ad6a6c713fa.js?v=3.1.2.1_65",
+      "/../config/themes/tourismbank/compiledfiles/496281f824261c2df111daaf8401871b.js?v=3.1.2.1_65"
+    ],
+    "inline_scripts": [
+      {
+        "characters": 287,
+        "sha256": "93a35c1b0e59df7a059a313a22027b6b04ef9edc612d6b609bdee62581a8850c",
+        "contains_url_like": true,
+        "route_strings": [
+          "https://www.tourismbank.ir/fa/",
+          "https://www.tourismbank.ir/fa/../config/themes/tourismbank/",
+          "https://www.tourismbank.ir/fa/../config/themes/tourismbank/images/fa/"
+        ],
+        "handler_names": [],
+        "snippet": "var themePath='https://www.tourismbank.ir/fa/../config/themes/tourismbank/';\r\n\t\t\t\t\tvar imgPath='https://www.tourismbank.ir/fa/../config/themes/tourismbank/images/fa/';\r\n\t\t\t\t\tvar basePath='https://www.tourismbank.ir/fa/';\r\n\t\t\t\t\tvar sisVersion = '3.1.2.1_65';\r\n\t\t\t\t\tvar efdw = '6';"
+      },
+      {
+        "characters": 465,
+        "sha256": "223c0a17fba2e13d8fa1ecde21aa6e0d9bd1616982ba8c390afddc66adf3bf6a",
+        "contains_url_like": false,
+        "route_strings": [],
+        "handler_names": [],
+        "snippet": "$(function() {\n\t\t\tvar acClickFunc = function(a){\n\t\t\t\t\t$(this).parent().next().slideToggle();\n\t\t\t\t\tif($(this).parent().hasClass(\"acMenuActive\")) {\n\t\t\t\t\t\t$(this).parent().removeClass(\"acMenuActive\")\n\t\t\t\t\t}\n\t\t\t\t\telse {\n\t\t\t\t\t\t$(this).parent().addClass(\"acMenuActive\")\n\t\t\t\t\t}\n\t\t\t\t\ta.preventDefault();\n\t\t\t\t};\n\t\t\t$(\".acMenuBid- ul li.facMenuHasChild > a .acMenuIcon\").click(acClickFunc);\n\t\t\t$(\".acMenuBid- ul li.oacMenuHasChild > a .acMenuIcon\").click(acClickFunc);\n\t\t\t});"
+      },
+      {
+        "characters": 12640,
+        "sha256": "894e460d76d29c89febff917003e1efcaacfe561e751e2c24fd650c0e129a2f5",
+        "contains_url_like": true,
+        "route_strings": [
+          "/fa//index.php?module=cdk&func=loadobject&system=cdk&sismodule=",
+          "/fa/portlets/sisRapid/dream/libs/V2.56/module/sisLoadClientImage.php",
+          "/fa/portlets/sisRapid/dream/libs/V2.56/vcl/sisLoadLOV.php",
+          "/fa/portlets/sisRapid/dream/libs/V2.56/vcl/sisLoadWizard.php",
+          "/fa/portlets/sisRapid/dream/packs/services/cdk/objects/lookup/",
+          "/fa/toolbar/open.gif",
+          "/index.php?module=cdk&func=loadlibmodule&system=cdk&sismodule=",
+          "https://www.tourismbank.ir/../config/themes/tourismbank/images/",
+          "https://www.tourismbank.ir/../config/themes/tourismbank/sisRapid/",
+          "https://www.tourismbank.ir/fa/../config/themes/tourismbank/images/fa/toolbar/close.gif",
+          "https://www.tourismbank.ir/fa//index.php?module=cdk&func=loadlibmodule&system=cdk&sismodule="
+        ],
+        "handler_names": [
+          "ChkFormcontent_search_form_210660",
+          "ChkFormcontent_search_form_210662",
+          "ChkFormf8023",
+          "ChkFormf7532"
+        ],
+        "snippet": "function __ShowErrorStack(imgObj,trId){if($(\"#\"+trId).css(\"display\")==\"none\"){imgObj.src=\"https://www.tourismbank.ir/fa/../config/themes/tourismbank/images/fa/toolbar/close.gif\";$(\"#\"+trId).css(\"display\",\"\")}\nelse{imgObj.src=\"../config/themes/tourismbank/images/fa/toolbar/open.gif\";$(\"#\"+trId).css(\"display\",\"none\")}};var sisTHEMEPATH_HTTP=\"https://www.tourismbank.ir/../config/themes/tourismbank/sisRapid/\";var sisIMAGEPATH=\"https://www.tourismbank.ir/../config/themes/tourismbank/images/\";var sisS"
+      }
+    ]
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "status": "completed_local_controlled_replay",
+  "network_control": {
+    "proxy": "127.0.0.1:8899",
+    "only_loopback_server_allowed": true,
+    "proxy_rejects_all_external_requests": true,
+    "proxy_has_no_upstream_socket_implementation": true,
+    "host_resolver_blocks_external_names": true,
+    "websocket_block_patterns": [
+      "ws://*",
+      "wss://*"
+    ],
+    "pre_send_probe_verified": true,
+    "probe_results": [
+      {
+        "name": "https_domain_post",
+        "result": "rejected",
+        "error": "TypeError: Failed to fetch"
+      },
+      {
+        "name": "wss_external",
+        "result": "rejected",
+        "error": "Error: socket rejected"
+      },
+      {
+        "name": "https_domain_get",
+        "result": "rejected",
+        "error": "TypeError: Failed to fetch"
+      },
+      {
+        "name": "http_ip_get",
+        "result": "rejected",
+        "error": "TypeError: Failed to fetch"
+      }
+    ],
+    "proxy_block_log": [
+      {
+        "method": "CONNECT",
+        "target": "www.google.com:443",
+        "host": "www.google.com:443",
+        "action": "403 before TLS/WebSocket tunnel; no upstream socket exists"
+      },
+      {
+        "method": "CONNECT",
+        "target": "www.gstatic.com:443",
+        "host": "www.gstatic.com:443",
+        "action": "403 before TLS/WebSocket tunnel; no upstream socket exists"
+      },
+      {
+        "method": "GET",
+        "target": "http://clients2.google.com/time/1/current?cup2key=ML-DSA-44-10:WTe9AGCNzgsrnJSpIvsH1GCSUc0zGx5co81U8919iRY&cup2hreq=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "host": "clients2.google.com",
+        "action": "rejected at loopback proxy; no upstream socket exists"
+      },
+      {
+        "method": "CONNECT",
+        "target": "accounts.google.com:443",
+        "host": "accounts.google.com:443",
+        "action": "403 before TLS/WebSocket tunnel; no upstream socket exists"
+      },
+      {
+        "method": "CONNECT",
+        "target": "www.google.com:443",
+        "host": "www.google.com:443",
+        "action": "403 before TLS/WebSocket tunnel; no upstream socket exists"
+      },
+      {
+        "method": "CONNECT",
+        "target": "example.org:443",
+        "host": "example.org:443",
+        "action": "403 before TLS/WebSocket tunnel; no upstream socket exists"
+      },
+      {
+        "method": "CONNECT",
+        "target": "www.google.com:443",
+        "host": "www.google.com:443",
+        "action": "403 before TLS/WebSocket tunnel; no upstream socket exists"
+      },
+      {
+        "method": "CONNECT",
+        "target": "echo.websocket.events:443",
+        "host": "echo.websocket.events:443",
+        "action": "403 before TLS/WebSocket tunnel; no upstream socket exists"
+      },
+      {
+        "method": "CONNECT",
+        "target": "example.com:443",
+        "host": "example.com:443",
+        "action": "403 before TLS/WebSocket tunnel; no upstream socket exists"
+      },
+      {
+        "method": "GET",
+        "target": "http://1.1.1.1/",
+        "host": "1.1.1.1",
+        "action": "rejected at loopback proxy; no upstream socket exists"
+      },
+      {
+        "method": "CONNECT",
+        "target": "www.google.com:443",
+        "host": "www.google.com:443",
+        "action": "403 before TLS/WebSocket tunnel; no upstream socket exists"
+      },
+      {
+        "method": "CONNECT",
+        "target": "accounts.google.com:443",
+        "host": "accounts.google.com:443",
+        "action": "403 before TLS/WebSocket tunnel; no upstream socket exists"
+      },
+      {
+        "method": "CONNECT",
+        "target": "accounts.google.com:443",
+        "host": "accounts.google.com:443",
+        "action": "403 before TLS/WebSocket tunnel; no upstream socket exists"
+      },
+      {
+        "method": "CONNECT",
+        "target": "www.google.com:443",
+        "host": "www.google.com:443",
+        "action": "403 before TLS/WebSocket tunnel; no upstream socket exists"
+      },
+      {
+        "method": "CONNECT",
+        "target": "content-autofill.googleapis.com:443",
+        "host": "content-autofill.googleapis.com:443",
+        "action": "403 before TLS/WebSocket tunnel; no upstream socket exists"
+      },
+      {
+        "method": "CONNECT",
+        "target": "content-autofill.googleapis.com:443",
+        "host": "content-autofill.googleapis.com:443",
+        "action": "403 before TLS/WebSocket tunnel; no upstream socket exists"
+      },
+      {
+        "method": "CONNECT",
+        "target": "content-autofill.googleapis.com:443",
+        "host": "content-autofill.googleapis.com:443",
+        "action": "403 before TLS/WebSocket tunnel; no upstream socket exists"
+      },
+      {
+        "method": "CONNECT",
+        "target": "content-autofill.googleapis.com:443",
+        "host": "content-autofill.googleapis.com:443",
+        "action": "403 before TLS/WebSocket tunnel; no upstream socket exists"
+      }
+    ],
+    "pre_send_test_matrix": [
+      {
+        "case": "HTTPS GET domain",
+        "result": "blocked at loopback proxy before TLS tunnel"
+      },
+      {
+        "case": "HTTP GET to IP literal",
+        "result": "blocked by loopback proxy; no upstream socket"
+      },
+      {
+        "case": "HTTPS POST domain",
+        "result": "blocked before TLS tunnel; request body not sent to destination"
+      },
+      {
+        "case": "WSS",
+        "result": "blocked before TLS tunnel"
+      }
+    ]
+  },
+  "replay": {
+    "url": "http://127.0.0.1:8787/faq_credit.html",
+    "official_source_url": "https://www.tourismbank.ir/fa/page/100999-پرسش-و-پاسخ-های-اعتباری.html",
+    "response_source": "previously captured official HTML; scripts are previously captured official scripts served from loopback only",
+    "local_requests": [
+      {
+        "method": "GET",
+        "path": "/probe.html"
+      },
+      {
+        "method": "GET",
+        "path": "/favicon.ico"
+      },
+      {
+        "method": "GET",
+        "path": "/faq_credit.html"
+      },
+      {
+        "method": "GET",
+        "path": "/js/b060.js"
+      },
+      {
+        "method": "GET",
+        "path": "/js/dd267.js"
+      },
+      {
+        "method": "GET",
+        "path": "/js/products.js"
+      },
+      {
+        "method": "GET",
+        "path": "/js/common.js"
+      },
+      {
+        "method": "GET",
+        "path": "/config/themes/organizations/images//favicon.ico"
+      },
+      {
+        "method": "GET",
+        "path": "/config/themes/tourismbank/images/fa/icon.png"
+      }
+    ],
+    "external_block_count": 18,
+    "before_dom": {
+      "title": "بانک گردشگری:: پرسش و پاسخ های اعتباری ::",
+      "faq_titles": 10,
+      "initial_answer": {
+        "classes": "panel-collapse collapse sis-abstract",
+        "hidden": false,
+        "display": "",
+        "textLength": 231
+      },
+      "ready": "complete"
+    },
+    "after_click_dom": {
+      "classes": "panel-collapse collapse sis-abstract",
+      "hidden": false,
+      "display": "",
+      "textLength": 231
+    },
+    "click_effect_observed": false,
+    "click_observation": "No measurable change in class, hidden state, display value, or answer text length."
+  },
+  "limitations": [
+    "This is a local replay, not live-site dynamic behavior.",
+    "Forms were removed and no form was submitted.",
+    "External resources and endpoints were denied at loopback proxy; resulting page may omit styles/images/data.",
+    "Only the FAQ category page was replayed."
+  ]
+}
