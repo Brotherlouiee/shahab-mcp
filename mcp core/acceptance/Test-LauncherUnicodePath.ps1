@@ -9,6 +9,7 @@ $repoRoot = (Resolve-Path (Join-Path $AcceptanceRoot '..\..')).Path
 $temp = Join-Path $env:RUNNER_TEMP 'شهاب آزمون مسیر با فاصله'
 New-Item -ItemType Directory -Force -Path $temp | Out-Null
 $profilePath = Join-Path $temp 'پروفایل گردشگری تاریخی - fixture.json'
+Write-Output 'unicode_fixture_stage=load_profile'
 $profile = Get-Content -LiteralPath (Join-Path $AcceptanceRoot 'profiles\tourism-0.2.8.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $profile.bank_id = 'tourism_0_2_8_offline_fixture'
 $profile.bank_name = 'آزمون آفلاین شکل پروفایل تاریخی گردشگری'
@@ -16,7 +17,7 @@ $profile.artifact.kind = 'synthetic fixture'
 $profile.artifact.project_path = '.'
 $profile.artifact.source_commit = 'offline-fixture-only'
 $profile.artifact.project_version = '0.2.8-fixture-shape'
-$profile.artifact.PSObject.Properties.Remove('distribution_name')
+[void]$profile.artifact.PSObject.Properties.Remove('distribution_name')
 $profile.server.command = $HarnessPythonPath
 $profile.server.args = @($fixtureServer)
 $profile.server.cwd = '${PROJECT_ROOT}'
@@ -24,12 +25,14 @@ $profile.server.offline_guard = 'synthetic_fixture'
 $profile.server.env = @{'FIXTURE_TOOL_PREFIX'='fx'}
 $suffixes = @('sitemap','categories','list_pages','read_page','services','service_details','search','documents','read_document','digital_systems','contact','branches','news','rss','faq')
 $profile.tools = @($suffixes | ForEach-Object { @{name="fx_$_";output_key="fx_$_";arguments=@{}} })
+Write-Output 'unicode_fixture_stage=write_profile'
 $profile | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $profilePath -Encoding UTF8
 $outputPath = Join-Path $temp 'خروجی اجرای آفلاین با فاصله'
 $old = Get-Location
 try {
   Set-Location -LiteralPath $temp
   $preflightOutput = Join-Path $temp 'گزارش پیش‌پرواز محلی'
+  Write-Output 'unicode_fixture_stage=preflight'
   & $launcher -Bank fixture -Mode preflight -HarnessPythonPath $HarnessPythonPath -Output $preflightOutput
   if ($LASTEXITCODE -ne 0) { throw "Offline preflight failed with exit code $LASTEXITCODE" }
   $preflight = Get-ChildItem -LiteralPath $preflightOutput -Recurse -Filter 'preflight-fixture-*.json' | Select-Object -First 1
@@ -38,8 +41,12 @@ try {
   if ($preflightReport.network_requests -ne 0 -or $preflightReport.server_started -ne $false -or $preflightReport.status -ne 'READY_WITH_DECLARED_LIMITS') {
     throw 'Preflight must be offline and report readiness without starting the MCP server.'
   }
+  Write-Output 'unicode_fixture_stage=offline_cli'
   & $launcher -Bank fixture -Profile $profilePath -Mode offline -HarnessPythonPath $HarnessPythonPath -Output $outputPath
   if ($LASTEXITCODE -ne 0) { throw "Offline profile CLI failed with exit code $LASTEXITCODE" }
+} catch {
+  Write-Error ("unicode_fixture_stage=$($_.InvocationInfo.ScriptLineNumber); $($_.Exception.ToString()); stack=$($_.ScriptStackTrace)")
+  throw
 } finally {
   Set-Location -LiteralPath $old
 }
