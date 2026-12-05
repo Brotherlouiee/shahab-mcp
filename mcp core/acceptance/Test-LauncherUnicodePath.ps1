@@ -13,6 +13,7 @@ Write-Output 'unicode_fixture_stage=load_profile'
 $fixtureProfile = Get-Content -LiteralPath (Join-Path $AcceptanceRoot 'profiles\tourism-0.2.8.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $fixtureProfile.bank_id = 'tourism_0_2_8_offline_fixture'
 $fixtureProfile.bank_name = 'آزمون آفلاین شکل پروفایل تاریخی گردشگری'
+$fixtureProfile.artifact = [ordered]@{kind='synthetic fixture';project_path='.';source_commit='offline-fixture';project_version='0.0.0'}
 foreach ($tool in $fixtureProfile.tools) { $tool.arguments = @{} }
 $fixtureProfile.server.command = $HarnessPythonPath
 $fixtureProfile.server.args = @($fixtureServer)
