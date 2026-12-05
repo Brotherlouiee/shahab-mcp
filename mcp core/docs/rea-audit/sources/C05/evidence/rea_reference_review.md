@@ -1,0 +1,3 @@
+آرشیو R3 با مسیر E:\SHAHAB-MCP\REA-AUDIT-updated-2026-12-04-r3.zip پس از خطای وابستگی فقط read-only بررسی شد. سند REA_INSTALLATION_FAILURE_AND_EFFICIENCY_AUDIT.md خوانده شد. R3 شواهد REA 7.0.0 و 274 ابزار در اجرای قبلی دارد، اما راهکار موفقی برای dependency mcp==2.3.0 ارائه نمی‌کند. این مورد با optional engineهای REA یکی نیست.
+
+دو index برای mcp==2.3.0 عبارت from versions: none دادند. این خروجی به‌تنهایی نبود نسخه را از محدودیت/فیلتر index تفکیک نمی‌کند؛ علت دقیق نامعلوم است. پس از این بررسی هیچ تلاش نصب دیگری انجام نشد.

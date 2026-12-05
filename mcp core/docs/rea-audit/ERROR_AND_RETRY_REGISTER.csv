@@ -1,0 +1,42 @@
+id,error_or_rework,root_cause,evidence,diagnosis_and_attempts,time,necessity,responsibility,preventable,status
+E01,C-drive AVD insufficient disk,7.63GB free vs 12GB needed,emulator-stdout.log,correct diagnosis then moved to D; one failure,unknown,needed emulator,agent preflight failure,yes,mitigated
+E02,GMS/System UI ANR and accessibility timeout,emulator UI not idle/resource pressure likely but exact cause unproven,Appium screenshots/result,early failures then idle0 progressed; exact retries unknown,unknown,needed UI automation,environment plus agent retry policy,partly,partial
+E03,CDP 9222 unreachable,debug endpoint not live or wrong port at audit; reason unknown,REA provider_unavailable endpoint_unreachable,one audit probe; earlier suite used endpoint not proven same,about 5.5s,live browser optional,agent endpoint assumption,yes,unresolved
+E04,Windows socket 10013,sandbox disallowed socket,Android CLI output,one clear denial then elevated path returned 404,unknown,SDK CLI initially in goal,platform plus repeated attempts,partly,blocked by environment
+E05,android-cli.exe HTTP 404,Google nested asset endpoint returned 404,elevated tool output and install.cmd content,sdkmanager launcher installer all retried same payload multiple times,unknown,later excluded by owner,external endpoint plus agent retry loop,yes,unresolved/out of scope
+E06,ZIP hash mismatch,compared alias latest to version-specific 15859902 hash,official alias ZIP and source.properties 24.0,initial rejection wrong then corrected,unknown,installation,agent validation error,yes,corrected
+E07,duplicate android.exe,installer re-downloads same launcher,matching SHA and Authenticode of two EXEs,two files same size/hash signer Google LLC,unknown,nonessential,agent failed to inspect chain,yes,duplicate
+E08,environment variables reported persistent in wrong user,run context is [LOCAL_IDENTITY_REDACTED] not [LOCAL_IDENTITY_REDACTED],whoami and HKCU query,initial success claim contradicted by readback,unknown,configuration relevant,agent identity error,yes,not proven for owner
+E09,Appium boot/session timeouts,first boot and UI thread delay,appium-server.log and emulator logs,several recovery tries; exact count unlogged,unknown,UI test required,environment plus agent plan,partly,partially mitigated
+E10,compare_web_captures FAIL,summary records FAIL but details missing,browser-mcp-test-results.json,one suite failure; root cause unavailable,unknown,validation useful,unknown,unknown,open
+E11,three audit-time MCP probes,violated explicit no-test audit rule,conversation tool calls,binary_session inspect_android_package list_browser_targets,not separately measured,not needed,agent compliance failure,yes,occurred
+F01-E01,Win32 5 native self-test before parse,exact denied access unknown,F01 report; source tag,TEMP/TMP alone insufficient; limited lab access then success,unknown,JS,environment,partly,mitigated
+F01-E02,PATH Node 22.23.3 incompatible,engines mismatch,F01 report,use bundled 22.23.5,unknown,runtime,configuration,yes,resolved
+F01-E03,MCP absent in old session,prior session reload succeeded; current startup cause unknown,F01B report,restart client; actual MCP success,316s F01B total,MCP,configuration,yes,historically resolved; recurred F03
+F01-E04,ADB probe timeout,unknown,F01B report,defer Android,10s,not needed for JS,unknown,yes,open
+F02-E01,GPU child access denied/cache sharing,exact cause unknown,F02 report/raw logs,disable-gpu failed; move TEMP/TMP and profile to lab in F02B,unknown,CDP,environment,partly,mitigated
+F02-E02,CLI Launch timeout,unknown,F02 report,MCP Launch passed; CLI raw absent,20s timeout,CLI,unknown,unknown,open
+F02-E03,capture comparison changed/incomplete,unknown,F02/F02B reports,compare ran; 13 Connect events incomplete,unknown,comparison,unknown,unknown,open
+F02-E04,time cap exceeded,stop rule ineffective,F01B/F02/F02B final reports,reserve report time; hard deadline,1068s excess,execution,agent,yes,open
+F02C-E01,observe empty timeline,unknown,conversation F02C,use contract-appropriate fixture; F02D failed target admission,unknown,passive,unknown,unknown,open
+F02D-E01,target_not_allowed,unknown,conversation F02D,inspect target admission; no general DOM/console criterion,unknown,observe,unknown,unknown,open
+F02D-E02,CLI Launch provider_timeout,unknown,conversation F02D,20s timeout; use validated MCP Launch when suitable,20s,CLI,unknown,unknown,open
+F02D-E03,WebMCP API absent,environment prerequisite,conversation F02C/D,positive fixture only when needed,unknown,optional,environment,yes,blocked
+B01-E01,FAQ strict selector / branch timeout,selector ambiguity / branch cause unknown,conversation B01,scope selector; no POST replay,8s/15s branch,bank analysis,agent/environment,partly,open
+F03-E01,Codex REA absent despite aligned registration,startup cause unknown; later 30s timeout reported,sources/F03; conversation followup,recover F01B successful config; inspect fresh host logs,unknown,MCP,unknown,partly,current call PASS reported; persistence pending; historical cause unknown
+F03-E02,WinError 10013,socket denied; policy layer unknown,sources/F03/ROOT_CAUSE_ANALYSIS.md,authorized network context; no TLS bypass,1.03s,live web,environment,unknown,blocked
+F03-E03,semantic timeout,provider deadline; underlying cause unknown,sources/F03/ACCEPTANCE_RESULTS.json,structure-only limited; semantic separate,20s,optional semantic,unknown,partly,open
+F03-E04,launcher does not launch Codex,setlocal child-only; no persistent change,sources/F03/Start-REAEnvironment.cmd,real launcher or scoped persistent config; cold boot acceptance,unknown,persistence,agent,yes,diagnostic only; launcher not required if existing config passes acceptance
+F03-E05,PS1 blocked,execution policy,sources/F03/REA_F03_FINAL_REPORT.md,CMD diagnostic helper; no bypass,unknown,diagnostic,environment,yes,mitigated
+F03-E06,scope drift / repeated diagnosis,knowledge gate and acceptance missing,sources/F03; conversation,mandatory reuse and delta-only diagnosis,30min reported mission,not all needed,agent,yes,open
+F03-E07,knowledge not reused before new prompts,process gate omitted,V-CONV-05 and conversation,reuse successful config; no change needed; ChatGPT must study sources,unknown,avoidable repeated work,agent,yes,gate documented; latest checkpoint applied
+F03-E08,binary_session Apktool probe timeout,unknown,V-CONV-06,search_guidance succeeded; defer Android; no retry,unknown,not required for web,unknown,yes,open optional provider
+C05-E01,pip No matching distribution,index cause unknown; existing venv overlooked,sources/C05/C05_NETWORK_AND_RUNTIME_LESSONS.md,T11.1 offline overlay,unknown,required,environment/harness,yes,mitigated
+C05-E02,No module named mcp,global Python child,sources/C05/C05_NETWORK_AND_RUNTIME_LESSONS.md,absolute interpreter both processes,unknown,required,environment/harness,yes,mitigated
+C05-E03,No module named bank_project,src layout,sources/C05/C05_NETWORK_AND_RUNTIME_LESSONS.md,T11.1 PYTHONPATH and cwd,unknown,required,environment/harness,yes,mitigated
+C05-E04,WinError 10013,socket denial; proxy context differs,sources/C05/C05_NETWORK_AND_RUNTIME_LESSONS.md,T08.1 approved process proxy,unknown,required,environment/harness,yes,mitigated in approved context
+C05-E05,AttributeError inputSchema/isError,Python field vs JSON alias,sources/C05/C05_NETWORK_AND_RUNTIME_LESSONS.md,T16 inspect model_fields,unknown,required,environment/harness,yes,mitigated
+C05-E06,Persian query becomes ?,pipe encoding,sources/C05/C05_NETWORK_AND_RUNTIME_LESSONS.md,T17 code point check,unknown,required,environment/harness,yes,partial
+C05-E07,cp1256 / FileNotFoundError,Unicode path/output,sources/C05/C05_NETWORK_AND_RUNTIME_LESSONS.md,T17 literal path and UTF8,unknown,required,environment/harness,yes,mitigated
+C05-E08,regex nothing to repeat,invalid pattern exact cause unknown,sources/C05/C05_NETWORK_AND_RUNTIME_LESSONS.md,T18 literal search,unknown,required,environment/harness,yes,mitigated
+C05-E09,ZipFile load error,PowerShell assembly cause unknown,sources/C05/C05_NETWORK_AND_RUNTIME_LESSONS.md,Python stdlib zipfile,unknown,required,environment/harness,yes,reported mitigated

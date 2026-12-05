@@ -1,0 +1,42 @@
+criterion,status,evidence,limitation
+REA installed and callable via Codex MCP,PASS_REPORTED current session,V-CONV-06 search_guidance rea-agents@7.0.0,raw response absent; provider and persistence separate
+Android Studio SDK JDK availability,partially successful,D Android-SDK and JBR paths,owner profile env not confirmed
+Android SDK Command-line Tools,successful and validated,cmdline-tools/latest source.properties 24.0; avdmanager run,installation succeeded after initial goal; sdkmanager separate payload fails
+sdkmanager operational,excluded from scope per owner decision,owner message,not current acceptance criterion
+ADB server and device connection,successful and validated,adb devices emulator-5554; prior boot_completed=1,current state not retested in audit
+Emulator boot,successful and validated,attempt2 logs and Appium session,C drive AVD failed for disk
+Appium and UiAutomator2 session,successful and validated,Appium 4.0.2 UiAutomator2 10.4.2 result json,not target app
+Controlled Android UI scenario,partially successful,appium-smoke-result.json and Network page image,earlier ANR; UI tree detail empty; system Settings only
+REA browser technical analysis,partially successful,12-test suite with 11 pass and evidence bundle,final 9222 endpoint unavailable; prior endpoint identity unknown
+JADX and Apktool APK static analysis,successful and validated,jadx-mcp-tools.json apktool-decode.log and output,Appium helper APK only
+Static APK through REA MCP,partially successful,inspect_android_package MCP evidence,response was summary; no target APK
+Frida and optional providers,untested or not ascertainable,doctor file records optional unavailable,not needed for core criteria; no install in audit
+iOS tooling,out of scope by owner/platform,Windows host and macOS Xcode requirement,no iOS execution expected
+F01 JS CLI/STDIO,pass,3 runs each; 3 parsed 0 failures,reported; raw not supplied
+F01B actual Codex JS,pass,ev_d09b182df4b2796b417fc95689c51c095d04bd469e7475240ae9400f80532180,reported; raw not supplied
+F02 Launch MCP,pass,3 consecutive captures; DOM/API/cleanup,fixture only; full evidence not exported
+F02B CDP and Connect,pass limited,127.0.0.1:9337; target; DOM/API; external browser retained,one reported run; raw not supplied
+F02 CLI capture,fail,provider_timeout 20000ms,raw absent
+F02 passive tools,NOT_TESTED in F02; later partial PASS F02C,F02 report; V-CONV-04,inspect/bundle/screenshot passed later; observe/WebMCP open
+capture comparison equivalence,partial,changed; Connect 13 events incomplete,cause unknown
+F02B exact GPU cause,unresolved,temp/profile changed together,workaround only
+F02C browser final acceptance,PARTIAL historical,F02C/D conversation,inspect/bundle/screenshot and Connect passed; observe/WebMCP/CLI limitations
+CURRENT: actual Codex REA exposure,PASS_REPORTED current session,V-CONV-06 search_guidance rea-agents@7.0.0,raw response absent; provider and persistence separate
+Persistent launch after two fresh sessions and cold boot,NOT_RUN,F03 runbook and conversation,no manual env or registration; owner restart required
+F02C passive inspect/bundle/screenshot,PASS historical,conversation F02C,raw not received
+Observe lifecycle timeline,FAIL/OPEN,conversation F02D target_not_allowed,cause unknown
+WebMCP positive fixture,BLOCKED,conversation F02C/D,API absent
+CLI browser Launch,FAIL,conversation F02D,20s timeout
+Connect complete event history,LIMITED_BY_DESIGN reported,conversation F02C,pre-attach events unavailable
+Public HTTPS from current environment,BLOCKED_ENV,F03 P01,no HTTP response
+Pre-send network containment,NOT_PROVEN,F03 P10,required before live bank
+Semantic full JS,TIMEOUT_PARTIAL,F03 P09,structure-only not equivalent
+Python Core existing suite,PASS historical F03,F03 P03 19/19,not general readiness
+Mandatory prior knowledge and delta diagnosis,APPLIED at latest checkpoint; ongoing gate,V-CONV-05; runbook 3.4,future compliance not guaranteed
+Config matches F01B,MATCH_REPORTED,V-CONV-05 hash and timestamps,raw config not independently inspected
+Current real Codex MCP call,PASS_REPORTED current session,V-CONV-06 search_guidance rea-agents@7.0.0,raw response absent; provider and persistence separate
+Post-reboot scoped operational readiness,NOT_RUN,runbook 3.4,browser/Python/network separate; bank pre-send gate
+Latest binary_session Apktool probe,TIMEOUT_REPORTED,V-CONV-06,not required for web; root cause unknown
+C05 Python MCP runtime,PASS_REPORTED,V-C05-02/03; 15 tools,not REA acceptance
+C05 approved proxy network,PASS_REPORTED,V-C05-01; HTTP 200,context specific; no full egress capture
+C05 live acceptance,PARTIAL,3/10 gates pass,classification/linkage/search/security gaps

@@ -1,0 +1,290 @@
+{
+  "mission_id": "SHAHAB-C05-LIVE-ACCEPTANCE",
+  "files": [
+    {
+      "path": "C05_LIVE_REPORT.md",
+      "bytes": 8309,
+      "sha256": "1696547781d280bd3d25eedc5d2687f7dc5fb74ba725140b66f47b240fef886e"
+    },
+    {
+      "path": "C05_NETWORK_AND_RUNTIME_LESSONS.md",
+      "bytes": 21931,
+      "sha256": "2ea06c410e38aad94efaf169fae9a3035689b5257b8ebb2636427380d1d35c1a"
+    },
+    {
+      "path": "C05_TEST_RESULTS.json",
+      "bytes": 2295,
+      "sha256": "3f3c1c35b6ff4ab84c79d2a0526f9624879ff200df5d601e396bd12054f8226e"
+    },
+    {
+      "path": "ENVIRONMENT.json",
+      "bytes": 1859,
+      "sha256": "2a227e777bca40e0bb771928d53df70ff62afd75af596e14770680eef51f26ff"
+    },
+    {
+      "path": "evidence/c05_contract_and_safety_review.md",
+      "bytes": 1118,
+      "sha256": "5b0ea7378c784a8fd9634a5fb5e02cc068a57183847e035de69a5d41e71179f6"
+    },
+    {
+      "path": "evidence/dependency_install_attempts.txt",
+      "bytes": 930,
+      "sha256": "4e770c648dd22710a702815fea20d8bf93aa53488a5f9c46650c9326e149da84"
+    },
+    {
+      "path": "evidence/first_mcp_call.json",
+      "bytes": 2141,
+      "sha256": "a511da32926316c42c3835d0e9b17450ca1b3c189a62343f568375c8d0edada0"
+    },
+    {
+      "path": "evidence/network_recovery_and_live_matrix.json",
+      "bytes": 5127,
+      "sha256": "276a9341a56309aaa6ed402fc0200fbac30f53790ffcf373e85e70d846b96fa3"
+    },
+    {
+      "path": "evidence/pr_refs.json",
+      "bytes": 818,
+      "sha256": "2df7dcfeda5905ceeba74bff28b2ef82edf10e6507c95b3e10d8b31ce91415c7"
+    },
+    {
+      "path": "evidence/rea_reference_review.md",
+      "bytes": 774,
+      "sha256": "24f94761f557ef63e10f25b975e7f3a2145649686202f81eade23539a3d90e1f"
+    },
+    {
+      "path": "execution_ledger.jsonl",
+      "bytes": 3369,
+      "sha256": "9c4905010aa260f3a726e748285a1dabf8c2c8b27ed702a39859e24495dd0df0"
+    },
+    {
+      "path": "runtime/core/shahab_mcp_core-0.2.5.dev6-py3-none-any.whl",
+      "bytes": 43070,
+      "sha256": "22ae932ed6e66b67c53639056472db09afeae59319a6182d92d0c8dc4efb46c3"
+    },
+    {
+      "path": "runtime/project/config/bank_profile.json",
+      "bytes": 2540,
+      "sha256": "7e38a7e438154de10e264ce401fe45368cb52e6c52a5e3ea810ad42813439464"
+    },
+    {
+      "path": "runtime/project/evidence/raw/3fe58a91ecc5d0bf628b30bcf1ec02db8402726e01f2a66d0b507e44ab1bfd36.body",
+      "bytes": 83624,
+      "sha256": "3fe58a91ecc5d0bf628b30bcf1ec02db8402726e01f2a66d0b507e44ab1bfd36"
+    },
+    {
+      "path": "runtime/project/evidence/raw/3fe58a91ecc5d0bf628b30bcf1ec02db8402726e01f2a66d0b507e44ab1bfd36.json",
+      "bytes": 1615,
+      "sha256": "7c6a5be1d5da7e145ff2f07c3570daf907d205f10b23744b9ff199ffd70ef4d1"
+    },
+    {
+      "path": "runtime/project/evidence/raw/6cf7dbc83f4668f6da037e1958c2f119ddf24b914a51a3d4f6dfb61086f17a31.body",
+      "bytes": 64906,
+      "sha256": "6cf7dbc83f4668f6da037e1958c2f119ddf24b914a51a3d4f6dfb61086f17a31"
+    },
+    {
+      "path": "runtime/project/evidence/raw/6cf7dbc83f4668f6da037e1958c2f119ddf24b914a51a3d4f6dfb61086f17a31.json",
+      "bytes": 1255,
+      "sha256": "3b7ee2e8ccd4eb899a8336fdf44b0a8bf8a2225c4491c87aad1d8289f290f2e2"
+    },
+    {
+      "path": "runtime/project/evidence/raw/ad00d9e8d2f5179c5e69da4c1f6907ad0fad81dc88c4c241f8fb012c42da5b0b.body",
+      "bytes": 67753,
+      "sha256": "ad00d9e8d2f5179c5e69da4c1f6907ad0fad81dc88c4c241f8fb012c42da5b0b"
+    },
+    {
+      "path": "runtime/project/evidence/raw/ad00d9e8d2f5179c5e69da4c1f6907ad0fad81dc88c4c241f8fb012c42da5b0b.json",
+      "bytes": 1209,
+      "sha256": "9130950c7e11eb2f940cbd377a1be32ac664a49a4be1041276d04c3f429066c2"
+    },
+    {
+      "path": "runtime/project/evidence/raw/af846252555d85a445e90d45a58fb8e3ae7f0eb6cef1353986d7d4b59828005a.body",
+      "bytes": 69262,
+      "sha256": "af846252555d85a445e90d45a58fb8e3ae7f0eb6cef1353986d7d4b59828005a"
+    },
+    {
+      "path": "runtime/project/evidence/raw/af846252555d85a445e90d45a58fb8e3ae7f0eb6cef1353986d7d4b59828005a.json",
+      "bytes": 1255,
+      "sha256": "6f578dbe189ffdd50540dd6bc182cef3205780fddc67a73ff52c736c6ac61198"
+    },
+    {
+      "path": "runtime/project/evidence/raw/beaa97bb33f519e383b1f2a111bba39aef3d58384eae4f9e7229ae620bf45a1b.body",
+      "bytes": 60628,
+      "sha256": "beaa97bb33f519e383b1f2a111bba39aef3d58384eae4f9e7229ae620bf45a1b"
+    },
+    {
+      "path": "runtime/project/evidence/raw/beaa97bb33f519e383b1f2a111bba39aef3d58384eae4f9e7229ae620bf45a1b.json",
+      "bytes": 1927,
+      "sha256": "41c8099e1116b5b7c682a12c8c6d29ce9371a2a589a60bc31974fff5c4dbaf3f"
+    },
+    {
+      "path": "runtime/project/evidence/raw/f94909ba70b4ebc2020ee89de0f865e1213970cdc7c1bc4a0bd1fbd4c2cf9af9.body",
+      "bytes": 72727,
+      "sha256": "f94909ba70b4ebc2020ee89de0f865e1213970cdc7c1bc4a0bd1fbd4c2cf9af9"
+    },
+    {
+      "path": "runtime/project/evidence/raw/f94909ba70b4ebc2020ee89de0f865e1213970cdc7c1bc4a0bd1fbd4c2cf9af9.json",
+      "bytes": 1211,
+      "sha256": "724dfb172dc1192a175af0dda8d188406e5e964fda32c03b98b8bea58a1893f2"
+    },
+    {
+      "path": "runtime/project/pyproject.original.toml",
+      "bytes": 254,
+      "sha256": "c3988b9446a39857b3457919379be4f70d3642b20634cfdc0a91fbb6345976ab"
+    },
+    {
+      "path": "runtime/project/pyproject.toml",
+      "bytes": 259,
+      "sha256": "3072556bd0782da2f1875b6b7f42b981bf4802aecb5bca8373a7f515e178db31"
+    },
+    {
+      "path": "runtime/project/requirements.lock",
+      "bytes": 785,
+      "sha256": "3b3896dd6ad03625a5b4d7eb393fee86ce54a897df3ceb5ab7166626ca6e39fa"
+    },
+    {
+      "path": "runtime/project/src/bank_project/__init__.py",
+      "bytes": 4,
+      "sha256": "dba5166ad9db9ba648c1032ebbd34dcd0d085b50023b839ef5c68ca1db93a563"
+    },
+    {
+      "path": "runtime/project/src/bank_project/__main__.py",
+      "bytes": 1183,
+      "sha256": "d16c0dc1f1d00bb8a9efe2a81585228bd31b5cff2d2d494d88ab283ef1471daa"
+    },
+    {
+      "path": "runtime/project/src/bank_project/adapter.py",
+      "bytes": 201,
+      "sha256": "10876a8de769c1e966e7ac914c7c1abd01f6b9cafe123154b992a269838e9797"
+    },
+    {
+      "path": "runtime/project/state/public-catalog.json",
+      "bytes": 123255,
+      "sha256": "3ebfffc1439e1d833b75c39a1295386bc717c2ac6311da739b7335aecda04b77"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/bin/shahab-mcp-core.exe",
+      "bytes": 108442,
+      "sha256": "ba71693c6f5b83b1b899482a337e289f2ad76697ef9fc1665efe501648b85698"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core-0.2.5.dev6.dist-info/INSTALLER",
+      "bytes": 4,
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core-0.2.5.dev6.dist-info/METADATA",
+      "bytes": 400,
+      "sha256": "6eb3a113b43ba4d627864356c3ad94636bf1dc2a60d4ee0a60f830bb59c711b3"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core-0.2.5.dev6.dist-info/RECORD",
+      "bytes": 3065,
+      "sha256": "f664b849c4eab57f39efe7eed6d38f9d5cf20cb9313a46dfae2faea515a63d59"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core-0.2.5.dev6.dist-info/REQUESTED",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core-0.2.5.dev6.dist-info/WHEEL",
+      "bytes": 91,
+      "sha256": "98e75747d0b7c0c568bfb71263c3d8f970b3a374a6996087bc642be5cb09a1aa"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core-0.2.5.dev6.dist-info/direct_url.json",
+      "bytes": 363,
+      "sha256": "f6ec7e18ceeab4780690bf65e40f566fd4a7f6c62992822cb898d2a3da2cd28c"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core-0.2.5.dev6.dist-info/entry_points.txt",
+      "bytes": 61,
+      "sha256": "e8f2a4641232cbe9a4b7c03ab4cef3b7e7a536e9b4ea7bed70a6b52bd1bc56a3"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core-0.2.5.dev6.dist-info/licenses/LICENSE",
+      "bytes": 771,
+      "sha256": "3dd8c37df1102a9d117f19d595e9a77350b88a0fbe11017351d4c6e43b5975b4"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core-0.2.5.dev6.dist-info/top_level.txt",
+      "bytes": 16,
+      "sha256": "4934ad82254cc2055c5b833479ae690d024951914e2aad3fcbd664bcb9428edf"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core/__init__.py",
+      "bytes": 481,
+      "sha256": "90b3258175f549b68187945c52abe4205dcdc89b50eb2ae3bfee6485fb428e42"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core/__main__.py",
+      "bytes": 33,
+      "sha256": "bf79ba63e8550f78e1978076c7f872cc21961a7ffd3a34275fb45d5a0fb4e071"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core/adapter.py",
+      "bytes": 283,
+      "sha256": "054d6ca78ad038332695131481cbeafc204c5ff343ce70e3a101884161fb61d1"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core/adapter_base.py",
+      "bytes": 10487,
+      "sha256": "b360558dae93fc07c58cbb197c3d9ddcb43a5b04d9ea988f9c9e65c7e99002c0"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core/banking.py",
+      "bytes": 7734,
+      "sha256": "4e898c1077ad85898db553cf7f17ad65b09aaab587163927f766f3f57514014c"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core/catalog.py",
+      "bytes": 17388,
+      "sha256": "61b0a78e8adf0ef1e55b862f087fcdd93f7b3001d00d0ead444f5f5df60c5a67"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core/cli.py",
+      "bytes": 495,
+      "sha256": "7610fc06b4eb71fb8d30ff3ec782cc90e2d09154e938ff2c0469a15eac0541f8"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core/content.py",
+      "bytes": 18311,
+      "sha256": "4f56f1d3e110547ba8c59426016a9c8cd1b3a60ef0aa95e426e9cfa5ebc794d1"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core/contracts.py",
+      "bytes": 6088,
+      "sha256": "3c879837c0fe0c88ed9d6a650a094a4f70c569034eead47ee60e67c2bb3b1204"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core/models.py",
+      "bytes": 1450,
+      "sha256": "f48b557368808e3d43a04c7c76b5c0ad3d70ae1118ec2d7bae5805c21dba2df3"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core/parsers.py",
+      "bytes": 34183,
+      "sha256": "60b3a4b6151cea6ca89c297ff2828858c76eda84a05f6cac9df6527be30737c9"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core/profile.py",
+      "bytes": 11887,
+      "sha256": "953f51129c33fcdfab6a1a6fec00280c9c651d840635888bb967c2b1dd89c5a4"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core/registry.py",
+      "bytes": 17699,
+      "sha256": "05f87c70ba93a3742ab9fcc58e3d230f2afe0b443b70f6060919de7ca65401c0"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core/server.py",
+      "bytes": 2729,
+      "sha256": "71c29813eae200b900dbff587ebbae47ac55bb94df50f0ccd27a6ca48061a1eb"
+    },
+    {
+      "path": "runtime/vendor-core-0.2.5.dev6/shahab_mcp_core/source.py",
+      "bytes": 14494,
+      "sha256": "f7efbcf4daeca4bed74fbcf9ff1f428e4e9b7c708ad2409b127c340f6c494667"
+    }
+  ]
+}

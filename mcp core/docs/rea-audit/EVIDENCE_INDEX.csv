@@ -1,0 +1,40 @@
+id,path_or_source,type,claim,limitation
+V01,E:\SHAHAB-MCP\REA\evidence\mcp-doctor.json,file,REA doctor readiness,not full history
+V02,E:\SHAHAB-MCP\REA\evidence\client-doctor.json,file,Codex client/config doctor,profile context needs same-user confirmation
+V03,E:\SHAHAB-MCP\REA\evidence\mcp-sdk-smoke.json,file,7.0.0 274 tools no error; 10.642-second STDIO smoke,not whole mission command log
+V04,E:\SHAHAB-MCP\REA\evidence\browser-mcp-test-results.json,file,12 tests 11 pass 1 compare_web_captures failure,summary lacks failure detail
+V05,E:\SHAHAB-MCP\REA\evidence\browser-evidence-bundle.json,file,prior browser captures,not live endpoint state
+V06,E:\SHAHAB-MCP\REA\evidence\mcp-browser-acceptance.mjs,file,browser test code,code alone not result
+V07,[LOCAL_IDENTITY_REDACTED]\Downloads\SHAHAB_READ_WRITE_RESEARCH\evidence\android-appium\emulator-stdout.log,file,C-drive low disk error,stderr counterpart empty
+V08,[LOCAL_IDENTITY_REDACTED]\Downloads\SHAHAB_READ_WRITE_RESEARCH\evidence\android-appium\emulator-attempt2-stdout.log,file,D AVD boot log,no complete runtime duration
+V09,[LOCAL_IDENTITY_REDACTED]\Downloads\SHAHAB_READ_WRITE_RESEARCH\evidence\android-appium\emulator-attempt2-stderr.log,file,Vulkan warnings,not boot failure root cause
+V10,[LOCAL_IDENTITY_REDACTED]\Downloads\SHAHAB_READ_WRITE_RESEARCH\evidence\android-appium-idle0\appium-smoke-result.json,file,session [LOCAL_IDENTITY_REDACTED] reached Network page,system app not target APK; destination labels empty
+V11,[LOCAL_IDENTITY_REDACTED]\Downloads\SHAHAB_READ_WRITE_RESEARCH\evidence\android-appium-idle0\network-detail.png and network-detail.xml,files,UI screenshot and XML evidence,no target behavior proven
+V12,[LOCAL_IDENTITY_REDACTED]\Downloads\SHAHAB_READ_WRITE_RESEARCH\evidence\android-static\jadx-mcp-tools.json,file,JADX 26 tools and APK analysis,helper APK only
+V13,[LOCAL_IDENTITY_REDACTED]\Downloads\SHAHAB_READ_WRITE_RESEARCH\evidence\android-static\apktool-version.log and apktool-decode.log,file,Apktool 3.0.3 decode,helper APK only
+V14,D:\Android-SDK\commandlinetools-win_latest.zip,file,148405829 B SHA 38b020bc7228564ced7ca5657410569f2528e1a64d4987d9a3eb5ca19c2fdf4a revision 24.0,official alias; old pinned hash was unrelated
+V15,D:\Android-SDK\cmdline-tools\latest\bin\avdmanager.bat and sdkmanager.bat,installed files,CLI wrappers installed and avdmanager ran,sdkmanager delegates to missing payload
+V16,[LOCAL_IDENTITY_REDACTED]\Downloads\android.exe; android (1).exe; install.cmd,files,Google Authenticode valid and duplicate SHA a236aa879f63ee7f2e4267047b2fcdc2fa09cd56024803e3844df67ff1789636,installer fetches nested unavailable payload
+V17,conversation update_goal checkpoint,tool result,15981 active seconds and 5h55m34 wall interval,checkpoint not final mission total
+V18,conversation MCP outputs in audit,MCP results,REA binary_session and APK summary; CDP 9222 endpoint_unreachable,these were audit deviations
+V19,[LOCAL_IDENTITY_REDACTED]\.codex\attachments\[LOCAL_IDENTITY_REDACTED]\goal-objective.md,file,original REA mission requirements,earlier default-encoding read was mojibake
+V20,[LOCAL_IDENTITY_REDACTED]\.codex\attachments\[LOCAL_IDENTITY_REDACTED]\Pasted text.txt,file,audit directive and deliverables,primary audit request
+F01-V01,.rea-f01/REA_F01_REPORT.md,reported local file,native access mitigation; CLI/STDIO pass,not supplied
+F01B-V01,ev_d09b182df4b2796b417fc95689c51c095d04bd469e7475240ae9400f80532180,reported Evidence ID,actual Codex JS pass,full raw not supplied
+F02-V01,REA_F02_REPORT.md,uploaded report,Launch 3 pass; CLI timeout; CDP failure,checkpoint time superseded
+F02-V02,.rea-f02.rar,uploaded archive,browser logs and evidence index,full MCP evidence absent
+F02-V03,ev_4195ee4416f1f7e76443755739f0199b10ffb1f1cc3ad0efd4db8a11295ddbe3,Evidence ID in report,compare changed,not equivalence
+F02B-V01,.rea-f02b/REA_F02B_REPORT.md; raw/mcp-evidence-index.json; REA_F02B_MANIFEST.csv,reported local files,CDP Connect success,not supplied; exact ID unknown
+V-F03-01,sources/F03/ROOT_CAUSE_ANALYSIS.md,archived file,local server healthy; client blocked,34 source manifest hashes verified; selected files copied
+V-F03-02,sources/F03/ACCEPTANCE_RESULTS.json,archived file,actual results and limits,34 source manifest hashes verified; selected files copied
+V-F03-03,sources/F03/ENVIRONMENT_BASELINE.json,archived file,pinned runtime and config,34 source manifest hashes verified; selected files copied
+V-F03-04,sources/F03/Start-REAEnvironment.cmd,archived file,diagnostic only,34 source manifest hashes verified; selected files copied
+V-F03-05,sources/F03/Test-REAEnvironment.cmd,archived file,independent probe,34 source manifest hashes verified; selected files copied
+V-F03-06,sources/F03/REA_F03_FINAL_REPORT.md,archived file,partial mission,34 source manifest hashes verified; selected files copied
+V-CONV-04,sources/CONVERSATION_EVIDENCE_2026-12-04.md,conversation reconstruction,F02C/D B01 and post-F03,raw not independently available
+V-CONV-05,sources/CONVERSATION_EVIDENCE_2026-12-04.md,owner report,config unchanged and 274 tools discovered,raw config/log/call not supplied
+V-CONV-06,sources/CONVERSATION_EVIDENCE_2026-12-04.md,owner report,actual search_guidance success; Apktool probe timeout; boot Dec 2; config unchanged,raw response/log not supplied; persistence pending
+V-C05-01,sources/C05/evidence/network_recovery_and_live_matrix.json,summary,approved proxy GET 200 and live STDIO,no complete egress capture
+V-C05-02,sources/C05/evidence/first_mcp_call.json,structured,initial real call blocked,no live HTTP
+V-C05-03,sources/C05/C05_NETWORK_AND_RUNTIME_LESSONS.md,report,runtime and harness remedies,not full transcript
+V-C05-04,sources/C05/DELIVERY_MANIFEST.json,manifest,57/57 nested ZIP hashes verified,runtime binaries not copied
