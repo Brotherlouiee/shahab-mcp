@@ -1,0 +1,28 @@
+{
+    "observed_at_utc":  "2026-12-04T11:06:00Z",
+    "rea_root":  "E:\\SHAHAB-MCP\\REA",
+    "package_version":  "7.0.0",
+    "pinned_node_path":  "E:\\SHAHAB-MCP\\REA\\runtime\\node-v22.23.5-win-x64\\node.exe",
+    "pinned_node_version":  "v22.23.5",
+    "config_present":  true,
+    "codex_registration_present":  true,
+    "path_checks":  {
+                        "node":  true,
+                        "entry":  true,
+                        "package":  true,
+                        "temp":  true,
+                        "codex_config":  true,
+                        "registration":  true
+                    },
+    "active_codex_tool_inventory":  "REA absent in current ALL_TOOLS",
+    "local_mcp_sdk_tools_list_count":  274,
+    "setup_dry_run":  "configured; zero planned actions",
+    "doctor_codex_registration":  "aligned",
+    "doctor_live_server":  "unknown",
+    "global_shell_node_version":  "22.23.3 (not used by pinned MCP command)",
+    "dynamic_browser":  "paused pending network pre-send controls",
+    "script_parse_errors":  {
+                                "start":  0,
+                                "test":  0
+                            }
+}

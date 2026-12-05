@@ -1,0 +1,76 @@
+{
+  "observed_at_utc": "2026-12-04T14:43:44.013210+00:00",
+  "transport": "MCP SDK 2.3.0 over stdio",
+  "python": "3.12.10",
+  "isolated_environment": true,
+  "core_version": "0.2.5.dev6",
+  "core_wheel_sha256": "22ae932ed6e66b67c53639056472db09afeae59319a6182d92d0c8dc4efb46c3",
+  "tools_list_count": 15,
+  "tools_list": [
+    "tb_sitemap",
+    "tb_categories",
+    "tb_list_pages",
+    "tb_read_page",
+    "tb_services",
+    "tb_service_details",
+    "tb_search",
+    "tb_documents",
+    "tb_read_document",
+    "tb_digital_systems",
+    "tb_contact",
+    "tb_branches",
+    "tb_news",
+    "tb_rss",
+    "tb_faq"
+  ],
+  "tool_call": {
+    "name": "tb_digital_systems",
+    "arguments": {},
+    "mcp_transport_call_succeeded": true,
+    "tool_isError": null
+  },
+  "tool_response": {
+    "status": "blocked",
+    "freshness": "offline",
+    "data": {
+      "systems": [],
+      "external_references": [],
+      "items": []
+    },
+    "sources": [
+      {
+        "requested_url": "https://www.tourismbank.ir/fa/general_content/45609.html",
+        "status": "error",
+        "error_code": "network_unavailable",
+        "status_code": null,
+        "freshness": "offline",
+        "observed_at": null,
+        "sha256": null
+      },
+      {
+        "requested_url": "https://www.tourismbank.ir/fa/page/50904.html",
+        "status": "error",
+        "error_code": "network_unavailable",
+        "status_code": null,
+        "freshness": "offline",
+        "observed_at": null,
+        "sha256": null
+      }
+    ],
+    "coverage": {
+      "identified_systems": 0,
+      "unverified_references": 0,
+      "destination_fetched": false,
+      "complete_inventory": false
+    }
+  },
+  "interpretation": {
+    "actual_mcp_tool_calls": 1,
+    "verified_live_bank_contacts": 0,
+    "fresh_live_bank_data": false,
+    "note": "The MCP call returned a tool-level blocked result; network_unavailable is not proof of a bank response."
+  },
+  "monotonic_start": null,
+  "monotonic_end": null,
+  "monotonic_reason": "not captured by the shell wrapper; no timing fabricated"
+}

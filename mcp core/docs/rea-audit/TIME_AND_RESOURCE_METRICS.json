@@ -1,0 +1,141 @@
+{
+  "mission": "REA installation and validation",
+  "checkpoint": {
+    "goal_created_at_utc": "2026-12-02T15:34:48Z",
+    "goal_updated_at_utc": "2026-12-02T21:30:22Z",
+    "wall_seconds_creation_to_checkpoint": 21334,
+    "agent_active_seconds_at_checkpoint": 15981,
+    "classification": "checkpoint values, not final mission totals"
+  },
+  "final_mission_elapsed_seconds": null,
+  "final_active_execution_seconds": null,
+  "time_by_category_seconds": {
+    "research": null,
+    "download_install": null,
+    "configuration": null,
+    "testing": null,
+    "debugging": null,
+    "repeated_work": null,
+    "approval_wait": null,
+    "network_wait": null,
+    "idle": null,
+    "owner_interaction": null
+  },
+  "time_metric_reason": "No complete command/session start-end ledger. Do not infer from conversation length or mtimes.",
+  "measured_execution_intervals": {
+    "rea_stdio_smoke_seconds": 10.642
+  },
+  "commands": {
+    "total": null,
+    "successful": null,
+    "failed": null,
+    "repeated": null,
+    "corrective": null
+  },
+  "tool_calls_total": null,
+  "audit_time_mcp_probes": 3,
+  "downloads": {
+    "total_count": null,
+    "duplicate_count_total": null,
+    "cumulative_bytes": null,
+    "known_present_bytes": 154763120,
+    "known_present_files": {
+      "commandlinetools_latest_zip": 148405829,
+      "android_exe_files_count": 2,
+      "android_exe_each": 3177624,
+      "install_cmd": 2043
+    },
+    "note": "Known extant file sum is not cumulative transfer; earlier SDK/image/cache downloads are not inventory-complete."
+  },
+  "tests": {
+    "browser_suite_total": 12,
+    "browser_pass": 11,
+    "browser_fail": 1,
+    "appium_mission_total": null,
+    "repeated_test_count": null
+  },
+  "tokens": {
+    "checkpoint_aggregate": 792750,
+    "input": null,
+    "output": null,
+    "reasoning": null,
+    "final_aggregate": null
+  },
+  "cost": {
+    "amount": null,
+    "currency": null
+  },
+  "not_ascertainable_reason": "No billing record, token breakdown or complete execution telemetry. Overlapping waits are not summed.",
+  "followup_missions": {
+    "F01": {
+      "elapsed_seconds": null
+    },
+    "F01B": {
+      "elapsed_seconds": 316,
+      "budget_seconds": 300,
+      "overrun_seconds": 16
+    },
+    "F02": {
+      "elapsed_seconds": 2167,
+      "checkpoint_seconds": 1730,
+      "budget_seconds": 1800,
+      "overrun_seconds": 367
+    },
+    "F02B": {
+      "elapsed_seconds": 1585,
+      "budget_seconds": 900,
+      "overrun_seconds": 685
+    },
+    "known_budget_seconds": 4800,
+    "scope": "F01B/F02/F02B/F02C/F02D only; F02C lower bound; excludes F01 B01 F03 and later diagnosis; no active time or financial estimate",
+    "F02C": {
+      "elapsed_seconds_min": 1412,
+      "budget_seconds": 1200,
+      "overrun_seconds_min": 212
+    },
+    "F02D": {
+      "elapsed_seconds": 814,
+      "budget_seconds": 600,
+      "overrun_seconds": 214
+    },
+    "B01": {
+      "initial_budget_seconds": 1800,
+      "overrun_after_extension_seconds": 217,
+      "elapsed_seconds": null
+    },
+    "F03": {
+      "reported_mission_minutes": 30,
+      "elapsed_seconds": null,
+      "core_suite_seconds": 6.031,
+      "local_mcp_analysis_seconds": 7.84,
+      "static_cli_seconds_approx": 20.2,
+      "direct_get_seconds_approx": 1.03
+    },
+    "known_total_seconds_min": 6294,
+    "known_overrun_seconds_min": 1494,
+    "F03_knowledge_checkpoint": {
+      "elapsed_seconds": null,
+      "cost": null,
+      "tool_count_discovered": 274,
+      "actual_mcp_calls": 0,
+      "configuration_changes": 0,
+      "source": "owner report; no timing telemetry"
+    },
+    "F03_client_call": {
+      "elapsed_seconds": null,
+      "cost": null,
+      "successful_reported_calls": 1,
+      "timeout_reported_calls": 1,
+      "configuration_changes": 0,
+      "source": "V-CONV-06"
+    }
+  },
+  "C05": {
+    "initial_budget_seconds": 1200,
+    "initial_prepackage_elapsed_seconds": 1736.3203031,
+    "initial_overrun_seconds": 536.3203031,
+    "final_elapsed_seconds": null,
+    "recovery_under_180_seconds_reported": true,
+    "recovery_monotonic_verified": false
+  }
+}

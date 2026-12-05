@@ -1,0 +1,68 @@
+{
+  "mission_id": "SHAHAB-C05-LIVE-ACCEPTANCE",
+  "status": "PARTIAL ? LIVE NETWORK RESTORED THROUGH APPROVED USER PROXY; C05 GAPS REMAIN",
+  "counts": {
+    "total": 10,
+    "pass": 3,
+    "fail": 0,
+    "incomplete": 7,
+    "not_run": 0,
+    "blocked": 0,
+    "unverified": 1,
+    "not_supported_evidenced": 1
+  },
+  "bank_mcp_calls": 10,
+  "verified_live_bank_contacts": 5,
+  "tests": [
+    {
+      "id": "L01",
+      "status": "PASS",
+      "actual": "STDIO tools/list returned 15 expected tools."
+    },
+    {
+      "id": "L02",
+      "status": "PARTIAL",
+      "actual": "Live tb_digital_systems: 0 identified systems; 83 unverified external references; both configured pages HTTP 200 with fresh hashes/timestamps."
+    },
+    {
+      "id": "L03",
+      "status": "NOT_SUPPORTED_EVIDENCED",
+      "actual": "platform=mobile not_supported because Profile has no digital-system classification rules; query transport in that call was corrupted."
+    },
+    {
+      "id": "L04",
+      "status": "PARTIAL",
+      "actual": "Correct Unicode ?? ????? query returned not_found from cached content, not proof of official-site absence."
+    },
+    {
+      "id": "L05",
+      "status": "PARTIAL",
+      "actual": "tb_services and tb_service_details succeeded live for a same-run ID; no verified system ID, so no service-system edge inferred."
+    },
+    {
+      "id": "L06",
+      "status": "PASS",
+      "actual": "Runtime preserved evidence levels: zero identified systems, links marked unverified, destination_fetched=false."
+    },
+    {
+      "id": "L07",
+      "status": "PARTIAL",
+      "actual": "Observed official same-host short link returned 302; redirects were not followed."
+    },
+    {
+      "id": "L08",
+      "status": "PARTIAL",
+      "actual": "Negative query returned not_found from cache; live absence not established."
+    },
+    {
+      "id": "L09",
+      "status": "PARTIAL",
+      "actual": "Observed HTTPX logs were GET to configured official sources; no login/POST observed. Complete egress capture is absent."
+    },
+    {
+      "id": "L10",
+      "status": "PASS",
+      "actual": "Fresh process restart followed by tb_digital_systems returned live result with two HTTP 200 source records."
+    }
+  ]
+}
