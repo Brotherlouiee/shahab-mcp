@@ -131,12 +131,12 @@ async def capture(profile_path: Path, output: Path, *, bank_root_arg: Path | Non
                     raise ValueError(path_key + "_identity_mismatch")
         if not validate_project_manifest(bank_root, artifact).get("status") in {"PASS", "NOT_CONFIGURED"}:
             raise ValueError("project_manifest_identity_failed")
-        names = [artifact.get("distribution_name"), "shahab-mcp-core"]
+        distribution_names = [artifact.get("distribution_name"), "shahab-mcp-core"]
         code = ("import importlib.metadata as m,json,sys; out=[]; "
                 "forbidden=False; "
                 "exec('for n in sys.argv[1:3]:\\n d=m.distribution(n); u=json.loads(d.read_text(\"direct_url.json\") or \"{}\"); a=u.get(\"archive_info\",{}); h=a.get(\"hashes\",{}).get(\"sha256\") or str(a.get(\"hash\",\"\")); h=h[7:] if h.startswith(\"sha256=\") else h; out.append({\"name\":n,\"version\":d.version,\"sha256\":h})'); "
                 "print(json.dumps(out))")
-        identity = subprocess.run([str(bank_python), "-I", "-c", code, *names], cwd=bank_root,
+        identity = subprocess.run([str(bank_python), "-I", "-c", code, *distribution_names], cwd=bank_root,
                                   capture_output=True, text=True, timeout=15)
         if identity.returncode:
             raise ValueError("installed_wheel_identity_unavailable")
