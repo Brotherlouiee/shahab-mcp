@@ -2,7 +2,7 @@
 
 **وضعیت توسعه:** `CONDITIONAL_READY_GOLD_PENDING`  
 **درخواست ادغام:** [PR شمارهٔ ۸](https://github.com/Brotherlouiee/shahab-mcp/pull/8)؛ شاخهٔ `mission/acceptance-harness-g01`؛ باید باز و ادغام‌نشده بماند.  
-**مبنای مخزن:** `main` روی `d7ad683cb29246ac12710976fcdc8b460cef7bab`. اجرای متقاطع CI روی commit پیاده‌سازی `0353d0e9d54a3bc9198fa1ef7f31d79351031c5f` با شناسهٔ run `47534719759` موفق شد؛ وضعیت نسخهٔ جاری در بخش Checks همان PR قابل مشاهده است.  
+**مبنای مخزن:** `main` روی `d7ad683cb29246ac12710976fcdc8b460cef7bab`. اجرای متقاطع CI روی commit گزارش/بسته `9ee8d7ccb0afb1483b1bde3eb76325a85af6d1f4` با شناسهٔ run `47535228603` موفق شد؛ نسخهٔ نهایی رجیسترها در PR نیز CI را اجرا می‌کند.  
 **شناسهٔ capture مالک:** `20261205T133137Z-bdac152a`؛ Profile گردشگری `0.2.8` و Core `0.2.3`.  
 **زمان کل مأموریت:** `NOT_MEASURED`؛ زمان‌سنج در لحظهٔ شروع فعال نشده است.
 
@@ -146,8 +146,8 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
 | G03-C، ماتریس قابل اجرا | `PASS_PLAN_EXECUTABLE_CONTRACT` | ۴۵ ردیف و ۶۳۳ معیار نسخه‌دار؛ اعتبارسنجی ساختاری در تست رگرسیون |
 | G03-D، Gold مستقل | `GOLD_PENDING` | snapshot تاریخی سالم ولی تأیید معیارمحور صفر؛ مالک/بازبین باید approve کند |
 | G03-E، بازتحلیل capture | `PASS_CAPTURE_REEVALUATED` | ۱۵ پاسخ، hash/ZIP/ledger بررسی؛ capture اصلی بی‌تغییر |
-| G03-F، CI نهایی | `PASS_CROSS_PLATFORM_CI` | run `47534719759` روی Ubuntu و Windows سبز؛ Python 3.12.10، MCP SDK 2.3.0، ۲۶/۲۶ آزمون در هر سیستم، PowerShell 5.1 و 7.6.10 موفق |
+| G03-F، CI نهایی | `PASS_CROSS_PLATFORM_CI` | run `47535228603` روی Ubuntu و Windows سبز؛ Python 3.12.10، MCP SDK 2.3.0، ۲۶/۲۶ آزمون در هر سیستم، PowerShell 5.1 و 7.6.10 موفق |
 | G03-G، راهنمای اجرا/بودجه | `PARTIAL_OWNER_RUNBOOK_READY` | preflight/smoke/reference/replay و طرح full ثبت؛ اجرای بانک/Reference با مالک |
 | G03-H، حدود PR | `PASS_PR_OPEN_UNMERGED` | وضعیت، مسیرهای تغییر و باز/ادغام‌نشده‌ماندن PR8 پس از ثبت گزارش نهایی کنترل می‌شود |
 
-در نتیجهٔ نهایی، هارنس و CI متقاطع برای بازبینی آماده‌اند، اما پذیرش معنایی بانک **کامل نیست**. Gold مستقل تأییدشده هنوز صفر است و اجرای زنده/مرجع به شواهد و اقدام مالک نیاز دارد؛ بنابراین وضعیت `CONDITIONAL_READY_GOLD_PENDING` باقی می‌ماند. اجرای run `47534719759` روی Linux و Windows سبز شد؛ وضعیت نسخهٔ جاری در بخش Checks همان PR قابل مشاهده است.
+در نتیجهٔ نهایی، هارنس و CI متقاطع برای بازبینی آماده‌اند، اما پذیرش معنایی بانک **کامل نیست**. Gold مستقل تأییدشده هنوز صفر است و اجرای زنده/مرجع به شواهد و اقدام مالک نیاز دارد؛ بنابراین وضعیت `CONDITIONAL_READY_GOLD_PENDING` باقی می‌ماند. اجرای run `47535228603` روی Linux و Windows سبز شد؛ نتیجهٔ نسخهٔ نهایی رجیسترها در بخش Checks همان PR ثبت می‌شود.

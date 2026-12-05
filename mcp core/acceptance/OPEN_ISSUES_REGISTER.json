@@ -48,8 +48,8 @@
     {
       "id": "G03-08",
       "status": "RESOLVED_FINAL_CROSS_PLATFORM_CI_PASS",
-      "impact": "Resolved on implementation commit 0353d0e9d54a3bc9198fa1ef7f31d79351031c5f by GitHub Actions run 47534719759 (run 20): Linux and Windows passed with MCP SDK 2.3.0; 26/26 tests per OS; Windows PowerShell 5.1 and PowerShell 7.6.10 passed.",
-      "next_action": "No further CI action is needed for the implementation. The report/package metadata update receives its own CI run; semantic acceptance still depends on approved Gold and owner-local evidence."
+      "impact": "Resolved on report/package commit 9ee8d7ccb0afb1483b1bde3eb76325a85af6d1f4 by GitHub Actions run 47535228603 (run 21): Linux and Windows passed with MCP SDK 2.3.0; 26/26 tests per OS; Windows PowerShell 5.1 and PowerShell 7.6.10 passed.",
+      "next_action": "No implementation CI action remains; final metadata record validation is tracked in the PR checks. Semantic acceptance still depends on approved Gold and owner-local evidence."
     },
     {
       "id": "G03-09",

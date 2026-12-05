@@ -173,7 +173,7 @@
     }
   ],
   "live_bank_requests_in_cloud": 0,
-  "final_acceptance": "CONDITIONAL_READY_GOLD_PENDING; owner Gold approval and owner-local bank/reference evidence remain gating. Cross-platform CI passed on implementation commit 0353d0e9d54a3bc9198fa1ef7f31d79351031c5f (run 47534719759); the latest revision status is tracked by the PR checks.",
+  "final_acceptance": "CONDITIONAL_READY_GOLD_PENDING; owner Gold approval and owner-local bank/reference evidence remain gating. Report/package commit 9ee8d7ccb0afb1483b1bde3eb76325a85af6d1f4 passed Linux and Windows CI in run 47535228603; the final metadata record is checked by the current PR Actions run.",
   "criteria_version": "G03-1.0.0",
   "criterion_contract": "TOOL_ACCEPTANCE_PLAN.json; 45 baseline/tool rows, 633 executable criteria (211 per baseline), frozen before replay; no score weights applied.",
   "g03_gates": [
@@ -204,8 +204,8 @@
     },
     {
       "id": "G03-F",
-      "status": "PASS_CROSS_PLATFORM_CI",
-      "evidence": "GitHub Actions run 47534719759 (run 20), implementation commit 0353d0e9d54a3bc9198fa1ef7f31d79351031c5f: Ubuntu and Windows jobs succeeded; pinned Python 3.12.10/MCP SDK 2.3.0; 26/26 tests per OS; Windows PowerShell 5.1 and PowerShell 7.6.10 checks passed. Report/package update receives a final CI rerun."
+      "status": "PASS_FINAL_REPORT_CI",
+      "evidence": "GitHub Actions run 47535228603 (run 21), report/package commit 9ee8d7ccb0afb1483b1bde3eb76325a85af6d1f4: Ubuntu and Windows jobs succeeded; pinned Python 3.12.10/MCP SDK 2.3.0; 26/26 tests per OS; Windows PowerShell 5.1 and PowerShell 7.6.10 checks passed. The final metadata record is included in the current PR revision and Actions validation."
     },
     {
       "id": "G03-G",
@@ -215,7 +215,7 @@
     {
       "id": "G03-H",
       "status": "PASS_PR_OPEN_UNMERGED",
-      "evidence": "PR #8 targets main and remains open/unmerged. The mission changes are limited to acceptance harness paths, workflow, profile fixture, reports and package; final PR state and changed paths are checked after report update."
+      "evidence": "PR #8 targets main, is open and unmerged, and is at report/package commit 9ee8d7ccb0afb1483b1bde3eb76325a85af6d1f4. The final revision is validated by its PR Actions checks."
     }
   ]
 }
