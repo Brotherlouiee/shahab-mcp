@@ -56,10 +56,20 @@ jobs:
           if (-not (Test-Path (Join-Path $runDir 'invocations.jsonl')) -or -not (Test-Path (Join-Path $runDir 'evidence.zip'))) { throw 'Tool failure did not emit ledger and evidence ZIP.' }
           $result = Get-Content -Raw -Encoding UTF8 $resultFile.FullName | ConvertFrom-Json
           if ($result.summary.failed -ne 1 -or $result.summary.calls_started -ne 15) { throw 'Controlled tool error was not correctly summarized.' }
-          & $launcher -Bank tourism-0.2.8 -Mode offline -HarnessPythonPath $python -Output (Join-Path $env:RUNNER_TEMP 'shahab-acceptance-tourism-no-path') 2>$null
-          if ($LASTEXITCODE -eq 0) { throw 'Tourism 0.2.8 must require an explicit owner project root.' }
-          & $launcher -Bank tourism-0.2.8 -Mode reference -HarnessPythonPath $python -ReferenceUrl 'https://www.tourismbank.ir/' -Output (Join-Path $env:RUNNER_TEMP 'shahab-acceptance-reference-no-approval') 2>$null
-          if ($LASTEXITCODE -eq 0) { throw 'Reference mode must refuse to issue GETs without explicit URL-list approval.' }
+          $ownerPathBlocked = $false
+          try {
+            & $launcher -Bank tourism-0.2.8 -Mode offline -HarnessPythonPath $python -Output (Join-Path $env:RUNNER_TEMP 'shahab-acceptance-tourism-no-path')
+          } catch {
+            $ownerPathBlocked = $_.Exception.Message -like '*requires the explicit owner path via -BankProjectRoot*'
+          }
+          if (-not $ownerPathBlocked) { throw 'Tourism 0.2.8 must reject a missing owner project path with its explicit guard.' }
+          $referenceApprovalBlocked = $false
+          try {
+            & $launcher -Bank tourism-0.2.8 -Mode reference -HarnessPythonPath $python -ReferenceUrl 'https://www.tourismbank.ir/' -Output (Join-Path $env:RUNNER_TEMP 'shahab-acceptance-reference-no-approval')
+          } catch {
+            $referenceApprovalBlocked = $_.Exception.Message -like '*requires explicit owner approval*'
+          }
+          if (-not $referenceApprovalBlocked) { throw 'Reference mode must reject missing explicit approval before issuing GET requests.' }
           exit 0
       - name: Exercise PowerShell 7 identity and Unicode path cases
         if: runner.os == 'Windows'
