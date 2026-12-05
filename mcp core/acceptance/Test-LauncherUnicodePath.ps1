@@ -20,7 +20,11 @@ $fixtureProfile.server.cwd = '${PROJECT_ROOT}'
 $fixtureProfile.server.offline_guard = 'synthetic_fixture'
 $fixtureProfile.server.env = @{'FIXTURE_TOOL_PREFIX'='tb'}
 Write-Output 'unicode_fixture_stage=write_profile'
-$fixtureProfile | ConvertTo-Json -Depth 30 | Set-Content -LiteralPath $profilePath -Encoding UTF8
+$profileJson = $fixtureProfile | ConvertTo-Json -Depth 30
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+[IO.File]::WriteAllText($profilePath, $profileJson, $utf8NoBom)
+$profileBytes = [IO.File]::ReadAllBytes($profilePath)
+if ($profileBytes.Length -ge 3 -and $profileBytes[0] -eq 239 -and $profileBytes[1] -eq 187 -and $profileBytes[2] -eq 191) { throw 'Synthetic profile JSON must be UTF-8 without a BOM.' }
 $outputPath = Join-Path $temp 'خروجی اجرای آفلاین با فاصله'
 $old = Get-Location
 try {
