@@ -232,19 +232,24 @@ class G04R3MutationTests(unittest.TestCase):
 
     def test_M31_offline_preflight_failure_is_explicit_and_does_not_launch(self):
         from g04_runner import _installed_identity, WorkflowError
+        from subprocess import CompletedProcess
+        from unittest.mock import patch
         artifact={"distribution_name":"shahab-saman-public-mcp","project_version":"0.1.0","wheel_sha256":"a"*64,
                   "core_version":"0.3.1","core_wheel_sha256":"b"*64,"required_mcp_sdk":"2.3.0"}
         profile={"artifact":artifact}
         with tempfile.TemporaryDirectory() as td:
-            root=Path(td); bad=root/"python-missing-build"
-            bad.write_text("#!/usr/bin/env python3\nimport sys\nsys.stderr.write(\"ModuleNotFoundError: No module named 'build'\\n\")\nraise SystemExit(1)\n",encoding="utf-8")
-            bad.chmod(0o755)
-            with self.assertRaisesRegex(WorkflowError,"installed_wheel_identity_unavailable.*ModuleNotFoundError"):
-                _installed_identity(bad,root,profile)
-            good=root/"python-prepared"
-            good.write_text("#!/usr/bin/env python3\nimport sys,json\ncode=' '.join(sys.argv)\nif 'distribution' in code: print(json.dumps([{'name':'shahab-saman-public-mcp','version':'0.1.0','sha256':'"+"a"*64+"'},{'name':'shahab-mcp-core','version':'0.3.1','sha256':'"+"b"*64+"'}]))\nelse: print('2.3.0')\n",encoding="utf-8")
-            good.chmod(0o755)
-            identity=_installed_identity(good,root,profile)
+            root=Path(td); fake_python=root/"python.exe"
+            missing=CompletedProcess([str(fake_python)],1,"","ModuleNotFoundError: No module named 'build'\n")
+            with patch("g04_runner.subprocess.run",return_value=missing):
+                with self.assertRaisesRegex(WorkflowError,"installed_wheel_identity_unavailable.*ModuleNotFoundError"):
+                    _installed_identity(fake_python,root,profile)
+            rows=[{"name":"shahab-saman-public-mcp","version":"0.1.0","sha256":"a"*64},
+                  {"name":"shahab-mcp-core","version":"0.3.1","sha256":"b"*64}]
+            calls=[CompletedProcess([str(fake_python)],0,json.dumps(rows),""),CompletedProcess([str(fake_python)],0,"2.3.0\n","")]
+            with patch("g04_runner.subprocess.run",side_effect=calls) as mocked:
+                identity=_installed_identity(fake_python,root,profile)
+            self.assertEqual(mocked.call_count,2)
+            self.assertTrue(all("-I" in c.args[0] and "-c" in c.args[0] for c in mocked.call_args_list))
             self.assertEqual(identity["sdk"],"2.3.0")
             self.assertEqual(identity["distributions"][artifact["distribution_name"]]["version"],"0.1.0")
 
