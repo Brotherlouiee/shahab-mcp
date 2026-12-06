@@ -9,8 +9,12 @@ COMPONENTS={"G04","CORE","BANK_MCP","SOURCE","POLICY","ENVIRONMENT","UNKNOWN"}
 def _canonical(x): return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":"),default=str)
 def _walk(value,path=()):
     if isinstance(value,dict):
+        if not value and path:
+            yield path, value
         for k,v in value.items(): yield from _walk(v,path+(k,))
     elif isinstance(value,list):
+        if not value and path:
+            yield path, value
         for i,v in enumerate(value): yield from _walk(v,path+(i,))
     else: yield path,value
 def _pointer(path): return "/"+"/".join(str(x).replace("~","~0").replace("/","~1") for x in path)

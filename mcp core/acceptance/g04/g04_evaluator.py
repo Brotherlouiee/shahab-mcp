@@ -77,16 +77,21 @@ URL_RE = re.compile(r"https?://[^\s<>\"']+", re.I)
 
 def normalize_fa(value: Any) -> str:
     s=unicodedata.normalize("NFKC", str(value)).translate(str.maketrans({"ي":"ی","ك":"ک","٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9","۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9","٪":"%"}))
+    s=s.replace("٬", ",").replace("٫", ".")
     s=s.replace("\u200c"," ")
     return re.sub(r"\s+"," ",s).strip().casefold()
 
 def _ptr(path): return "/" + "/".join(str(x).replace("~","~0").replace("/","~1") for x in path)
 def _walk(value,path=()):
     if isinstance(value,dict):
+        if not value:
+            yield path, value
         for k,v in value.items():
             if str(k).casefold() in META: continue
             yield from _walk(v,path+(k,))
     elif isinstance(value,list):
+        if not value:
+            yield path, value
         for i,v in enumerate(value): yield from _walk(v,path+(i,))
     elif value is not None and value != "": yield path,value
 
@@ -96,6 +101,27 @@ def _quality(call, text):
     return "encoding_suspect" in q or bool(re.search(r"(?:/g\d+|uni\d{3,})",text,re.I))
 
 def _public_witness(w): return {k:v for k,v in w.items() if k!="_text"}
+
+def _amount_candidates(value):
+    """Return comparable monetary candidates only when the unit is explicit."""
+    if isinstance(value, bool) or value is None:
+        return []
+    if isinstance(value, (int, float)):
+        return [float(value)]
+    if isinstance(value, (dict, list, tuple)):
+        return [n for item in (value.values() if isinstance(value, dict) else value) for n in _amount_candidates(item)]
+    text=normalize_fa(value)
+    out=[]
+    for m in re.finditer(r"(?<!\w)(\d[\d,٬٫.]*)\s*(میلیارد|میلیون|هزار)?\s*(ریال|تومان)",text):
+        raw=m.group(1).replace(",", "").replace("٬", "").replace("٫", ".")
+        try:
+            n=float(raw)
+        except ValueError:
+            continue
+        scale={"میلیارد":1_000_000_000,"میلیون":1_000_000,"هزار":1_000}.get(m.group(2),1)
+        currency=2 if m.group(3)=="تومان" else 1
+        out.append(n*scale*currency)
+    return out
 
 def _witnesses(call):
     st=call.get("structured") or {}; data=st.get("data") if isinstance(st,dict) else None
@@ -286,12 +312,22 @@ def evaluate_questions(plan:dict, questions:dict, calls:list[dict], mode:str, ca
                 needs.append({"id":key,"status":status,"evidence":[_public_witness(w) for w in hits[:8]],"reason":reason})
                 continue
             if key=="structured_amount_field":
-                c=byid.get("detail_home_repair"); data=((c or {}).get("structured") or {}).get("data",{})
+                c=next((x for x in linked if isinstance(((x.get("structured") or {}).get("data")),dict) and
+                        any(k in ((x.get("structured") or {}).get("data") or {}) for k in ("maximum_amount","amount_statements"))),None)
+                data=((c or {}).get("structured") or {}).get("data",{})
                 value=data.get("maximum_amount") if isinstance(data,dict) else None
                 text_hits=[w for w in (_witnesses(c) if c else []) if re.search(r"\d",w["_text"]) and any(u in normalize_fa(w["_text"]) for u in ("ریال","تومان","میلیارد","میلیون"))]
-                ev=[{"json_pointer":"/structured/data/maximum_amount","raw_value":value,"value_type":"NULL" if value is None else type(value).__name__.upper(),"call_id":(c or {}).get("call_id"),"plan_call_id":"detail_home_repair","response_sha256":(c or {}).get("response_sha256"),"source_url":None,"destination_url":None,"source_sha256":None,"source_binding":"RESPONSE_LEVEL_ONLY","source_bytes_available":False}]
+                field_pointer="/structured/data/maximum_amount"
+                ev=[{"json_pointer":field_pointer,"raw_value":value,"value_type":"NULL" if value is None else type(value).__name__.upper(),"call_id":(c or {}).get("call_id"),"plan_call_id":(c or {}).get("plan_call_id"),"response_sha256":(c or {}).get("response_sha256"),"source_url":None,"destination_url":None,"source_sha256":None,"source_binding":"RESPONSE_LEVEL_ONLY","source_bytes_available":False}]
                 ev += [_public_witness(w) for w in text_hits[:3]]
-                needs.append({"id":key,"status":"PARTIAL" if value in (None,"") and text_hits else ("NOT_OBSERVED" if value in (None,"") else "OBSERVED_STRUCTURED"),"evidence":ev,"reason":"مبلغ در متن دیده می‌شود اما maximum_amount ساخت‌یافته تهی است؛ مقدار متن به فیلد نسبت داده نشده است." if value in (None,"") and text_hits else "وضعیت فیلد ساخت‌یافته و متن جدا ثبت شد."})
+                structured_amounts=_amount_candidates(value)
+                text_amounts=[n for w in text_hits for n in _amount_candidates(w["_text"])]
+                conflict=bool(structured_amounts and text_amounts and set(structured_amounts).isdisjoint(text_amounts))
+                status="CONFLICTING" if conflict else ("PARTIAL" if value in (None,"") and text_hits else ("NOT_OBSERVED" if value in (None,"") else "OBSERVED_STRUCTURED"))
+                reason=("مقدار ساخت‌یافته و متن با واحد پول صریح ناسازگارند؛ هر دو حفظ شده و هیچ مقدار قطعی انتخاب نشده است." if conflict else
+                        "مبلغ در متن دیده می‌شود اما maximum_amount ساخت‌یافته تهی است؛ مقدار متن به فیلد نسبت داده نشده است." if value in (None,"") and text_hits else
+                        "وضعیت فیلد ساخت‌یافته و متن جدا ثبت شد.")
+                needs.append({"id":key,"status":status,"evidence":ev,"reason":reason})
                 continue
             if key=="structured_opening_amount":
                 relevant=[byid.get(cid) for cid in ("detail_savings","detail_current_deposit","detail_short_deposit_normal","detail_short_deposit_special","detail_long_deposit") if byid.get(cid)]

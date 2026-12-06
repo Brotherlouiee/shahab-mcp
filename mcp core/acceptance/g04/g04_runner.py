@@ -78,9 +78,15 @@ def _installed_identity(bank_python: Path, bank_root: Path, profile: dict) -> di
             "exec('for n in sys.argv[1:3]:\\n d=m.distribution(n); u=json.loads(d.read_text(\"direct_url.json\") or \"{}\"); a=u.get(\"archive_info\",{}); h=a.get(\"hashes\",{}).get(\"sha256\") or str(a.get(\"hash\",\"\")); h=h[7:] if h.startswith(\"sha256=\") else h; out.append({\"name\":n,\"version\":d.version,\"sha256\":h})'); "
             "print(json.dumps(out))")
     dist = art["distribution_name"]
-    probe = subprocess.run([str(bank_python),"-I","-c",code,dist,"shahab-mcp-core"],cwd=bank_root,
-                           text=True,capture_output=True,timeout=15)
-    if probe.returncode: raise WorkflowError("installed_wheel_identity_unavailable")
+    try:
+        probe = subprocess.run([str(bank_python),"-I","-c",code,dist,"shahab-mcp-core"],cwd=bank_root,
+                               text=True,capture_output=True,timeout=15)
+    except OSError as exc:
+        raise WorkflowError("bank_python_unavailable:"+str(exc)) from exc
+    if probe.returncode:
+        stderr=probe.stderr.strip()
+        detail=(";"+stderr[:1000]) if stderr else ""
+        raise WorkflowError("installed_wheel_identity_unavailable"+detail)
     rows = {x["name"]:x for x in json.loads(probe.stdout)}
     expected = ((dist,art["project_version"],art["wheel_sha256"]),
                 ("shahab-mcp-core",art["core_version"],art["core_wheel_sha256"]))
@@ -88,10 +94,15 @@ def _installed_identity(bank_python: Path, bank_root: Path, profile: dict) -> di
         row=rows.get(name,{})
         if row.get("version") != version or row.get("sha256") != digest:
             raise WorkflowError("installed_wheel_identity_mismatch:"+name)
-    sdk = subprocess.run([str(bank_python),"-I","-c","import importlib.metadata as m; print(m.version('mcp'))"],
-                         cwd=bank_root,text=True,capture_output=True,timeout=10)
+    try:
+        sdk = subprocess.run([str(bank_python),"-I","-c","import importlib.metadata as m; print(m.version('mcp'))"],
+                             cwd=bank_root,text=True,capture_output=True,timeout=10)
+    except OSError as exc:
+        raise WorkflowError("bank_python_unavailable:"+str(exc)) from exc
     if sdk.returncode or sdk.stdout.strip()!=art["required_mcp_sdk"]:
-        raise WorkflowError("installed_sdk_identity_mismatch")
+        stderr=sdk.stderr.strip()
+        detail=(";"+stderr[:1000]) if stderr else ""
+        raise WorkflowError("installed_sdk_identity_mismatch"+detail)
     return {"distributions":rows,"sdk":sdk.stdout.strip()}
 
 

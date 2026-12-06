@@ -342,7 +342,26 @@ def project(dataset: str, captured: dict) -> dict:
     for q in captured["questions"].get("questions", []):
         questions_out.append({"dataset": dataset, "question_id": q["id"], "answer": None,
                               "score": None, "semantic_acceptance": "GOLD_PENDING"})
-    return {"records": records, "question_facts": [], "questions": questions_out}
+    # Import locally to keep the reader usable for integrity-only tooling and
+    # avoid coupling archive normalization to an answer/Gold implementation.
+    from g04_r3_facts import extract_question_facts
+    question_facts = extract_question_facts(dataset, captured)
+    # Replay and live captures now pass through the same field-level evaluator.
+    # The replay mode deliberately keeps all answers/scores unset; this is an
+    # assessment of captured evidence, not a bank answer or semantic Gold.
+    from g04_evaluator import evaluate_questions
+    assessments = evaluate_questions(captured["plan"], captured["questions"], captured["calls"],
+                                     mode="replay", capture_started_at_utc=captured.get("result", {}).get("started_at_utc"))
+    for row in assessments:
+        row["dataset"] = dataset
+    from g04_diagnostics import diagnose, validate_diagnosis
+    diagnosis = diagnose(captured["plan"], captured["questions"], captured["calls"], assessments,
+                         run_id=str(captured.get("result", {}).get("run_id") or captured.get("archive_sha256", "replay")),
+                         run_kind="OWNER_CAPTURE_REPLAY", archive_sha256=captured.get("archive_sha256"),
+                         plan_sha256=None, questions_sha256=None)
+    validate_diagnosis(diagnosis)
+    return {"records": records, "question_facts": question_facts, "questions": questions_out,
+            "assessments": assessments, "diagnosis": diagnosis}
 
 
 def main() -> int:
@@ -351,16 +370,18 @@ def main() -> int:
     p.add_argument("--saman", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
-    out = {"records": [], "question_facts": [], "questions": []}
+    out = {"records": [], "question_facts": [], "questions": [], "assessments": [], "diagnoses": []}
     for ds, path in (("tourism", a.tourism), ("saman", a.saman)):
         captured = load_capture(path)
         projected = project(ds, captured)
-        for key in out:
+        for key in ("records", "question_facts", "questions", "assessments"):
             out[key].extend(projected[key])
+        out["diagnoses"].append(projected["diagnosis"])
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"records": len(out["records"]), "questions": len(out["questions"]),
-                      "facts": len(out["question_facts"]), "semantic_acceptance": "GOLD_PENDING"}))
+                      "assessments": len(out["assessments"]), "facts": len(out["question_facts"]),
+                      "diagnoses": len(out["diagnoses"]), "semantic_acceptance": "GOLD_PENDING"}))
     return 0
 
 

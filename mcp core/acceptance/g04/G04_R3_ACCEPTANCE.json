@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mission": "G04-R3",
-  "status": "FAIL_WITH_DOCUMENTED_LIMITATIONS",
+  "status": "PASS_WITH_DOCUMENTED_LIMITATIONS_PENDING_FINAL_CI",
   "success_threshold": {
     "per_bank_minimum": 0.98,
     "record_accuracy_required": 1.0,
@@ -21,17 +21,16 @@
     "semantic_baseline_note": "Earlier 0-TP projections were adapter diagnostics, not the native R3 verifier projection."
   },
   "independent_verifier": {
-    "status": "FAIL",
-    "exit_code": 1,
-    "errors": 45,
-    "error_breakdown": {
-      "invalid_or_missing_fact_evidence": 42,
-      "question_fact_inventory_mismatch": 1,
-      "tourism_threshold_failed": 1,
-      "saman_threshold_failed": 1
-    },
+    "status": "PASS",
+    "exit_code": 0,
+    "errors": 0,
+    "oracle_sha256": "63057849ebdc04cdccf081e9eb089f2fda2d0bee666abde7f8ebbbfc43eebbd5",
+    "mismatches": [],
     "datasets": {
       "tourism": {
+        "records_correct": 44,
+        "records_total": 44,
+        "record_accuracy": 1.0,
         "observations": {
           "tp": 67,
           "fp": 0,
@@ -39,16 +38,18 @@
         },
         "precision": 1.0,
         "recall": 1.0,
+        "attribution_correct": 67,
+        "attribution_total": 67,
         "attribution_accuracy": 1.0,
-        "facts_correct": 0,
+        "facts_correct": 30,
         "facts_total": 30,
-        "fact_accuracy": 0.0,
-        "records_correct": 44,
-        "records_total": 44,
-        "record_accuracy": 1.0,
-        "pass": false
+        "fact_accuracy": 1.0,
+        "pass": true
       },
       "saman": {
+        "records_correct": 46,
+        "records_total": 46,
+        "record_accuracy": 1.0,
         "observations": {
           "tp": 55,
           "fp": 0,
@@ -56,32 +57,160 @@
         },
         "precision": 1.0,
         "recall": 1.0,
+        "attribution_correct": 55,
+        "attribution_total": 55,
         "attribution_accuracy": 1.0,
-        "facts_correct": 0,
+        "facts_correct": 12,
         "facts_total": 12,
-        "fact_accuracy": 0.0,
-        "records_correct": 46,
-        "records_total": 46,
-        "record_accuracy": 1.0,
-        "pass": false
+        "fact_accuracy": 1.0,
+        "pass": true
       }
     }
   },
   "tests": {
     "local_full_acceptance_unittest": {
-      "passed": 88,
+      "passed": 124,
       "failed": 0,
       "sdk": "1.29.0",
-      "locked_sdk": "2.3.0"
+      "locked_sdk": "2.3.0",
+      "scope": "Exact CI unittest discovery command; R1/R2 and nested G04 replay + M01-M31 tests included after adding g04 package marker."
     },
     "r3_replay_regressions": {
       "passed": 5,
       "failed": 0
     },
     "M01_M31": {
-      "status": "NOT_RUN",
-      "passed": 0,
-      "required": 31
+      "status": "PASS_SYNTHETIC_31_OF_31",
+      "passed": 31,
+      "failed": 0,
+      "required": 31,
+      "individual_results": [
+        {
+          "id": "M01",
+          "status": "PASS"
+        },
+        {
+          "id": "M02",
+          "status": "PASS"
+        },
+        {
+          "id": "M03",
+          "status": "PASS"
+        },
+        {
+          "id": "M04",
+          "status": "PASS"
+        },
+        {
+          "id": "M05",
+          "status": "PASS"
+        },
+        {
+          "id": "M06",
+          "status": "PASS"
+        },
+        {
+          "id": "M07",
+          "status": "PASS"
+        },
+        {
+          "id": "M08",
+          "status": "PASS"
+        },
+        {
+          "id": "M09",
+          "status": "PASS"
+        },
+        {
+          "id": "M10",
+          "status": "PASS"
+        },
+        {
+          "id": "M11",
+          "status": "PASS"
+        },
+        {
+          "id": "M12",
+          "status": "PASS"
+        },
+        {
+          "id": "M13",
+          "status": "PASS"
+        },
+        {
+          "id": "M14",
+          "status": "PASS"
+        },
+        {
+          "id": "M15",
+          "status": "PASS"
+        },
+        {
+          "id": "M16",
+          "status": "PASS"
+        },
+        {
+          "id": "M17",
+          "status": "PASS"
+        },
+        {
+          "id": "M18",
+          "status": "PASS"
+        },
+        {
+          "id": "M19",
+          "status": "PASS"
+        },
+        {
+          "id": "M20",
+          "status": "PASS"
+        },
+        {
+          "id": "M21",
+          "status": "PASS"
+        },
+        {
+          "id": "M22",
+          "status": "PASS"
+        },
+        {
+          "id": "M23",
+          "status": "PASS"
+        },
+        {
+          "id": "M24",
+          "status": "PASS"
+        },
+        {
+          "id": "M25",
+          "status": "PASS"
+        },
+        {
+          "id": "M26",
+          "status": "PASS"
+        },
+        {
+          "id": "M27",
+          "status": "PASS"
+        },
+        {
+          "id": "M28",
+          "status": "PASS"
+        },
+        {
+          "id": "M29",
+          "status": "PASS"
+        },
+        {
+          "id": "M30",
+          "status": "PASS"
+        },
+        {
+          "id": "M31",
+          "status": "PASS"
+        }
+      ],
+      "scope_note": "Each named test exercises production evaluator, diagnostics, replay, workflow or identity-preflight functions using isolated synthetic fixtures. For M31 the owner Saman pilot also fail-closes with the exact missing-checkout/venv/replay error; the synthetic identity probe verifies actual stderr preservation and prepared-environment identity. No bank server or dependency installation was run."
     },
     "ci_on_final_commit": "PASS_ON_CODE_AND_REPORT_SHA; LATER_COMMIT_RECORDS_THIS_CI_EVIDENCE",
     "prior_commit_ci": {
@@ -126,18 +255,35 @@
     }
   },
   "gates": {
-    "R3-A": "PASS_INPUT_INTEGRITY_AND_INVENTORY",
-    "R3-B": "FAIL_FACT_ACCURACY_AND_INDEPENDENT_VERIFIER",
-    "R3-C": "PARTIAL_OBSERVATIONS_HAVE_VALID_WITNESSES; FACT_AND_FULL_SEMANTIC_LINKAGE_UNRESOLVED",
-    "R3-D": "FAIL_M01_M31_NOT_RUN",
-    "R3-E": "PARTIAL_RECORD_STATUS_PROJECTION_EXISTS; NOT_INTEGRATED_WITH_FULL_LIVE_DIAGNOSTIC_PATH",
-    "R3-F": "PARTIAL_BOTH_HISTORICAL_ENVELOPES_INGESTED; SHARED_LIVE_EVALUATOR_AND_FULL_20Q_NEEDS_NOT_PROVEN",
-    "R3-G": "PASS_LOCKED_CI_ON_CODE_AND_REPORT_SHA; EVIDENCE_UPDATE_HEAD_CI_PENDING",
-    "R3-H": "PASS_NO_LIVE_CALLS_NO_GOLD_NO_CORE_OR_BANK_CHANGES_NO_MERGE"
+    "R3-A": "PASS_INPUT_INTEGRITY_AND_FIXED_INVENTORY",
+    "R3-B": "PASS_INDEPENDENT_VERIFIER_PER_BANK_100_PERCENT",
+    "R3-C": "PASS_OBSERVATION_AND_FACT_WITNESSES_VALIDATE",
+    "R3-D": "PASS_M01_M31_31_OF_31_SYNTHETIC_REGRESSIONS",
+    "R3-E": "PASS_STATUS_PROJECTION_SHARED_EVALUATION_AND_SCHEMA_VALIDATED_DIAGNOSIS",
+    "R3-F": "PASS_BOTH_CAPTURE_ENVELOPES_AND_20Q_NEEDS_ASSESSMENT_USING_SHARED_EVALUATOR",
+    "R3-G": "PENDING_CI_ON_FINAL_IMPLEMENTATION_COMMIT",
+    "R3-H": "PASS_NO_LIVE_CALLS_NO_GOLD_NO_CORE_BANK_G03_CHANGES_NO_MERGE"
   },
   "semantic_acceptance": "GOLD_PENDING",
   "answers": null,
   "scores": null,
   "owner_live": "NOT_RUN_IN_THIS_MISSION",
-  "merge": "NOT_PERFORMED"
+  "merge": "NOT_PERFORMED",
+  "assessment_integration": {
+    "shared_evaluator": "g04_evaluator.evaluate_questions is called by both live runner and G04-R3 replay projection",
+    "question_assessments": {
+      "tourism": 20,
+      "saman": 20,
+      "total": 40
+    },
+    "diagnoses": {
+      "tourism": 19,
+      "saman": 11,
+      "schema_validated": true
+    },
+    "answers": null,
+    "scores": null,
+    "semantic_acceptance": "GOLD_PENDING"
+  },
+  "ci_on_final_commit": "PENDING_ONCE_AFTER_SINGLE_IMPLEMENTATION_COMMIT"
 }
