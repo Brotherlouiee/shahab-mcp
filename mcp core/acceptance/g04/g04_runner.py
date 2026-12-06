@@ -185,7 +185,7 @@ def _flatten_evidence(value: Any, prefix: str = "data") -> list[tuple[str, Any]]
     return found
 
 
-def _question_statuses(questions: dict, plan: dict, calls: list[dict], mode: str, run_started_at_utc: str) -> list[dict]:
+def _legacy_question_statuses(questions: dict, plan: dict, calls: list[dict], mode: str, run_started_at_utc: str) -> list[dict]:
     by_id={x["plan_call_id"]:x for x in calls}; results=[]
     for q in questions["questions"]:
         qid=q["id"]; ids=plan["question_to_call_ids"][qid]; linked=[by_id[x] for x in ids if x in by_id]
@@ -254,6 +254,20 @@ def _question_statuses(questions: dict, plan: dict, calls: list[dict], mode: str
     return results
 
 
+def _question_statuses(questions: dict, plan: dict, calls: list[dict], mode: str, run_started_at_utc: str) -> list[dict]:
+    """Use field/value-aware assessment; retain R1 trace fields for compatibility."""
+    from g04_evaluator import evaluate_questions
+    assessed=evaluate_questions(plan,questions,calls,mode,run_started_at_utc)
+    legacy=_legacy_question_statuses(questions,plan,calls,mode,run_started_at_utc)
+    old={x["id"]:x for x in legacy}
+    for q in assessed:
+        prior=old.get(q["id"],{})
+        q["evidence_fields"]=prior.get("evidence_fields",[])
+        q["evidence_refs"]=prior.get("evidence_refs",[])
+        q["news_filter"]=q.get("news_filter") or prior.get("news_filter")
+    return assessed
+
+
 async def execute(*, plan: dict, questions: dict, adapter: MCPStdioAdapter, mode: str,
                   output: Path, profile_meta: dict, contract_meta: dict,
                   approval_meta: dict | None = None, synthetic_live_test: bool = False,
@@ -281,6 +295,13 @@ async def execute(*, plan: dict, questions: dict, adapter: MCPStdioAdapter, mode
         row["plan_call_id"] = row["call_id"]
         row["call_id"] = run_id + ":" + row["plan_call_id"]
     qrecords=_question_statuses(questions,plan,calls,mode,workflow["started_at_utc"])
+    from g04_diagnostics import diagnose
+    diagnosis=diagnose(plan,questions,calls,qrecords,run_id=run_id,
+        run_kind="SYNTHETIC_LIVE" if synthetic_live_test else ("OFFLINE_FIXTURE" if mode=="offline" else "OWNER_LIVE"),
+        plan_sha256=report["plan_sha256"],questions_sha256=report["question_set_sha256"],
+        versions={"python":sys.version.split()[0],"mcp_sdk":importlib.metadata.version("mcp"),"tourism":contract_meta.get("project_version"),"core":contract_meta.get("core_version")})
+    from g04_diagnostics import validate_diagnosis
+    validate_diagnosis(diagnosis)
     report_obj={"schema_version":1,"run_id":run_id,"baseline":plan["baseline"],
         "mode":mode,"result_kind":"NOT_A_BANK_RESULT" if mode=="offline" or synthetic_live_test else "OWNER_LIVE_CAPTURE",
         "semantic_acceptance":"GOLD_PENDING","semantic_scores":None,
@@ -300,6 +321,7 @@ async def execute(*, plan: dict, questions: dict, adapter: MCPStdioAdapter, mode
         "network":{"bank_http_requests":0 if mode=="offline" or synthetic_live_test else "NOT_MEASURED_BY_HARNESS",
                     "reference_requests":0,"mode_note":"fixture; no bank/reference request" if mode=="offline" or synthetic_live_test else "MCP count is not HTTP request count"},
         "status_counts":workflow["status_counts"],"questions":qrecords,"calls":calls,
+        "diagnostics":{"version":diagnosis["diagnostics_version"],"findings_unique":diagnosis["counts"]["findings_unique"],"occurrences":diagnosis["counts"]["occurrences"],"path":"diagnosis.json"},
         "owner_approval":approval_meta,
         "egress_control_id":profile_meta.get("egress_control_id"),
         "external_egress_control_confirmed":profile_meta.get("external_egress_control_confirmed", mode!="live"),
@@ -311,6 +333,7 @@ async def execute(*, plan: dict, questions: dict, adapter: MCPStdioAdapter, mode
     (output/"questions.json").write_text(json.dumps(questions,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (output/"plan.json").write_text(json.dumps(plan,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (output/"result.json").write_text(json.dumps(report_obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    (output/"diagnosis.json").write_text(json.dumps(diagnosis,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (output/"invocations.jsonl").write_text("".join(json.dumps(x,ensure_ascii=False,sort_keys=True)+"\n" for x in calls),encoding="utf-8")
     if contract_meta.get("contract_path") and Path(contract_meta["contract_path"]).is_file():
         (output/"contract.json").write_bytes(Path(contract_meta["contract_path"]).read_bytes())
@@ -319,7 +342,9 @@ async def execute(*, plan: dict, questions: dict, adapter: MCPStdioAdapter, mode
         f"- plan SHA-256: `{report_obj['plan_sha256']}`",f"- question-set SHA-256: `{report_obj['question_set_sha256']}`",
         f"- سؤال ثبت‌شده: {len(qrecords)} از ۲۰",f"- فراخوانی MCP: {workflow['attempted']} از {len(plan['calls'])} برنامه‌ریزی‌شده",
         f"- پوشش نام ابزار: {len(adapter.tools)} از ۱۵",f"- مدت: {workflow['duration_seconds']} ثانیه", "",
-        "هر پاسخ خام، فراخوانی و خطا در `invocations.jsonl` و `result.json` قابل ردیابی است. این runner امتیاز معنایی تولید نمی‌کند.",""]
+        "هر پاسخ خام، فراخوانی و خطا در `invocations.jsonl` و `result.json` قابل ردیابی است. این runner امتیاز معنایی تولید نمی‌کند.",
+        f"- نیازهای شاهد: {sum(len(q.get('needs',[])) for q in qrecords)}؛ یافته‌های تشخیصی یکتا: {diagnosis['counts']['findings_unique']}؛ occurrence: {diagnosis['counts']['occurrences']}",
+        "خلاصهٔ تشخیص در `diagnosis.json` است؛ `NO_ISSUE_DETECTED` به‌معنی اثبات صحت بانک نیست.",""]
     (output/"report.md").write_text("\n".join(md),encoding="utf-8")
     files=sorted(p for p in output.iterdir() if p.is_file() and p.name not in {"MANIFEST_SHA256.txt","evidence.zip"})
     manifest="".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in files)

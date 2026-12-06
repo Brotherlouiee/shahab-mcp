@@ -136,7 +136,7 @@ class G04ContractTests(unittest.TestCase):
         from g04_runner import _question_statuses
         anchor="2026-12-06T12:00:00+00:00"
         def item(day,title,*,url=None,source_sha="sha-news",observed=None,summary="خدمات حساب و تسهیلات"):
-            return {"published_at":day,"title":title,"summary":summary,"url":url or "https://example.invalid/news/"+str(day),"source_sha256":source_sha,"observed_at":observed}
+            return {"published_at":day,"date_verified":True,"title":title,"summary":summary,"url":url or "https://example.invalid/news/"+str(day),"source_sha256":source_sha,"observed_at":observed}
         q18_rows=[item(d,"خبر خدمات "+d,observed=anchor) for d in ("2026-12-06","2026-12-05","2026-12-04","2026-12-03","2026-12-02","2026-12-01")]
         q18_rows += [item("not-a-date","خبر تاریخ نامعتبر"),item("2026-12-07","خبر آینده")]
         q19_rows=[item("2026-12-06","تسهیلات امروز"),item("2026-11-07","حساب مرز آغاز"),item("2026-11-06","سپرده خارج پنجره"),item("2026-11-20","خبر عمومی بدون موضوع",summary="اطلاعیهٔ عمومی"),item("2026-12-07","تسهیلات آینده"),item("bad-date","سپرده نامعتبر")]
@@ -256,7 +256,7 @@ class G04ContractTests(unittest.TestCase):
             result=read_json(out/"result.json")
             self.assertEqual(result["result_kind"],"NOT_A_BANK_RESULT")
             self.assertEqual(result["mode"],"live")
-            self.assertEqual(result["budget"]["actual_calls"],40)
+            self.assertEqual(result["budget"]["actual_calls"],42)
             self.assertEqual(sum(x.get("call_kind")=="conditional" and x.get("status")=="NOT_RUN" for x in result["calls"]),2)
             self.assertEqual(result["network"]["bank_http_requests"],0)
             self.assertEqual(result["semantic_acceptance"],"GOLD_PENDING")
@@ -320,10 +320,10 @@ class G04ContractTests(unittest.TestCase):
             self.assertEqual(result["semantic_acceptance"], "GOLD_PENDING")
             self.assertIsNone(result["semantic_scores"])
             self.assertEqual(len(result["questions"]), 20)
-            self.assertEqual(result["budget"]["actual_calls"], 40)
+            self.assertEqual(result["budget"]["actual_calls"], 42)
             self.assertEqual(len({x["tool"] for x in result["calls"]}), 15)
             self.assertEqual(len(result["calls"]), len(self.plan["calls"]))
-            self.assertEqual(sum(x.get("attempted",False) for x in result["calls"]), 40)
+            self.assertEqual(sum(x.get("attempted",False) for x in result["calls"]), 42)
             self.assertEqual(sum(x.get("call_kind")=="conditional" and x.get("status")=="NOT_RUN" for x in result["calls"]), 2)
             call_ids = {x["call_id"] for x in result["calls"]}
             self.assertTrue(all(set(q["call_ids"]) <= call_ids for q in result["questions"]))

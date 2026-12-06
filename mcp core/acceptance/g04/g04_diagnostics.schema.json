@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "G04 R2 diagnosis report",
+  "type": "object",
+  "required": ["schema_version", "diagnostics_version", "evaluator_version", "run_id", "run_kind", "input_provenance", "counts", "record_assessments", "findings", "unresolved", "backlog"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "diagnostics_version": {"type": "string"},
+    "evaluator_version": {"type": "string"},
+    "run_id": {"type": "string"},
+    "run_kind": {"enum": ["OWNER_CAPTURE_REPLAY", "OWNER_LIVE", "OFFLINE_FIXTURE", "SYNTHETIC_LIVE"]},
+    "input_provenance": {"type": "object", "required": ["archive_sha256", "source_bytes_available"]},
+    "counts": {"type": "object", "required": ["records_assessed", "findings_unique", "occurrences", "by_primary_component", "by_certainty", "by_issue_type"]},
+    "record_assessments": {"type": "array", "items": {"type": "object", "required": ["plan_call_id", "status", "reasons"]}},
+    "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}},
+    "unresolved": {"type": "array", "items": {"type": "string"}},
+    "backlog": {"type": "array", "items": {"type": "object", "required": ["component", "finding_ids", "next_verification"]}}
+  },
+  "$defs": {
+    "component": {"enum": ["G04", "CORE", "BANK_MCP", "SOURCE", "POLICY", "ENVIRONMENT", "UNKNOWN"]},
+    "finding": {
+      "type": "object",
+      "required": ["finding_id", "rule_id", "rule_version", "summary_fa", "issue_type", "severity", "observation_status", "observation_reason", "primary_component", "attributions", "call_ids", "question_ids", "evidence", "observed_effect", "expected_behavior", "next_action", "verification_needed", "review_status", "scope_note"],
+      "properties": {
+        "finding_id": {"type": "string"},
+        "rule_id": {"type": "string"},
+        "rule_version": {"type": "string"},
+        "summary_fa": {"type": "string"},
+        "issue_type": {"type": "string"},
+        "severity": {"enum": ["HIGH", "MEDIUM", "LOW", "INFO"]},
+        "observation_status": {"enum": ["CONFIRMED_OBSERVATION", "SUSPECTED", "NOT_DETERMINED"]},
+        "observation_reason": {"type": "string"},
+        "primary_component": {"$ref": "#/$defs/component"},
+        "attributions": {"type": "array", "items": {"type": "object", "required": ["component", "certainty", "reason"], "properties": {"component": {"$ref": "#/$defs/component"}, "certainty": {"enum": ["CONFIRMED", "SUSPECTED", "UNKNOWN"]}, "reason": {"type": "string"}}}},
+        "call_ids": {"type": "array", "items": {"type": "string"}},
+        "question_ids": {"type": "array", "items": {"type": "string"}},
+        "entity_refs": {"type": "array"},
+        "evidence": {"type": "array", "items": {"type": "object"}},
+        "observed_effect": {"type": "string"},
+        "expected_behavior": {"type": "string"},
+        "next_action": {"type": "string"},
+        "verification_needed": {"type": "string"},
+        "review_status": {"type": "string"},
+        "scope_note": {"type": "string"}
+      }
+    }
+  }
+}

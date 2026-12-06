@@ -39,3 +39,37 @@
 ## دستور اجرای مالک
 
 فقط پس از بررسی و تأیید صریح plan جدید و ایجاد دو فایل واقعی `owner-approval.json` و `egress-attestation.json` برای run تازه از همین هش‌ها استفاده شود. مجوز run قبلی قابل استفاده مجدد نیست. گواهی application-only کنترل مستقل egress را ثابت نمی‌کند و گزارش این محدودیت را حفظ می‌کند. مسیرها و فرمان دقیق در گزارش فارسی ثبت شده است. خروجی اجرا در `E:\SHAHAB-MCPcceptance-runs\g04-owner-live-002\evidence.zip` خواهد بود و نباید روی ZIP synthetic نوشته شود.
+
+## وضعیت اصلاحیهٔ G04-R2
+
+R2 ارزیاب میدانیِ محدود و قطعی را در `g04_evaluator.py` از orchestration جدا می‌کند؛ ruleها و نیازهای ۲۰ پرسش در `g04_requirements.json` نسخه‌دار هستند. هر شاهد با JSON Pointer، شناسهٔ فراخوانی، هش پاسخ، متن خام، دامنهٔ منبع و وضعیت اتصال منبع نگهداری می‌شود. نگاشت نیاز به فراخوانی مجاز اعمال شده تا متن یک محصول یا ابزار برای نیاز محصول دیگر شاهد نشود. نرخ/مبلغ/مدت فاقد مقدار صریح، مرحلهٔ فاقد دستور اجرایی، لینک مقصد تأییدنشده و title فایل PDF به‌عنوان متن خوانده‌شده قبول نمی‌شوند. score و answer در همه مسیرها `null` و پذیرش معنایی `GOLD_PENDING` می‌ماند.
+
+فایل `g04_diagnostics.py` هر رکورد را جداگانه طبقه‌بندی می‌کند، findingهای همسان را با occurrenceهایشان ادغام می‌کند، سطح قطعیت انتساب را مستقل از قطعیت مشاهده نگه می‌دارد و backlog مؤلفه‌ای می‌سازد. نبود بایت HTML/PDF/XML مانع انتساب قطعی به Core، تطبیق بانک یا منبع رسمی است. خروجی تازه شامل assessment، diagnosis، گزارش، manifest و ZIP است؛ replay با `g04_replay.py` روی capture محفوظ اجرا می‌شود و archive ورودی را تغییر نمی‌دهد.
+
+طرح `tourism_20q_plan.json` در نسخهٔ v3 دارای ۴۴ فراخوانی ممکن، ۴۲ فراخوانی غیرشرطی و دو فراخوانی صفحهٔ دومِ شرطی است؛ ۱۵ ابزار، ۲۰ پرسش، گروه retrieval با ۱۴ فراخوانی، سقف سخت ۴۹ و حداکثر گروه ۱۵ حفظ شده است. این افزایش، مجوز اجرای بانکی تازه نیست. در اجرای مصنوعی کامل ۴۲ فراخوانی dispatch شدند و دو صفحهٔ دوم به علت نبود token همان اجرا `NOT_RUN` ماندند؛ هیچ درخواست بانکی یا وبی ارسال نشد.
+
+بازپخش capture واقعی مالک با SHA-256 `95a2f49aa1069def3fd93026db6024a1ab540e80c05db31a92822d9f5f848754`، ۴۲ رکورد و ۲۰ سؤال را ارزیابی می‌کند. خروجی R2 در `artifacts/r2-owner-replay/` و اجرای مصنوعی در `artifacts/r2-synthetic-live/` قرار دارد. هیچ‌یک Gold یا پذیرش معنایی بانک نیست. خلاصهٔ یافته و وضعیت کنترل‌های ثابت در `G04_R2_REPORT_FA.md` و `G04_R2_ACCEPTANCE.json` ثبت شده‌اند.
+
+### بازپخش و توسعهٔ قاعده
+
+برای بازپخش آفلاین capture، فایل ZIP مالک را به مسیر ورودی محلی بدهید و مسیر خروجی جدیدی انتخاب کنید؛ مسیر خروجی باید هنوز وجود نداشته باشد:
+
+```bash
+python "mcp core/acceptance/g04/g04_replay.py" "/path/to/evidence.zip" --output "mcp core/acceptance/g04/artifacts/my-new-replay"
+```
+
+موتور ZIP را استخراج نمی‌کند؛ نام اعضا و مانیفست را دقیق می‌سنجد، CRC، هش پاسخ خام/ساخت‌یافته و تطابق JSONL با result را کنترل می‌کند و در ورودی خراب fail-closed می‌شود. برای افزودن rule، نیاز تازه را در `NEEDS` و نگاشت `NEED_CALLS` تعریف کنید، شرط قطعی و توضیح‌پذیر را در `_explicit_need_status` یا `_need_status` پیاده کنید، سپس یک آزمون مثبت و یک ضدنمونهٔ منفی با شاهد ثابت اضافه کنید. انتظار آزمون باید مستقل و صریح باشد؛ اجرای تابع و بررسی صرف وجود کلید، oracle مستقل محسوب نمی‌شود. آزمون‌های R2: `python -B -m unittest "mcp core/acceptance.test_g04_r2" -v`؛ اجرای کل مجموعه: `python -B -m unittest discover -s "mcp core/acceptance" -p "test_*.py" -v`.
+
+### فرمان‌های مالک برای اجرای تازه
+
+اجرای زیر فقط بعد از تأیید صریح plan v3، تهیهٔ مجوز تازهٔ همان run و بازبینی هش commit انجام شود. placeholderهای commit، run، approval و egress باید پیش از اجرا با مقادیر واقعی پر شوند؛ فایل approval در این PR ساخته نشده است. خروجی در پوشهٔ تازه ذخیره می‌شود و مسیر run قبلی دست‌نخورده می‌ماند.
+
+```powershell
+git fetch origin mission/acceptance-20q-g04; git checkout --detach <final-commit-sha>
+```
+
+```powershell
+$run='g04-owner-live-r2-'+[guid]::NewGuid().ToString('N'); & 'e:\shahab-mcp\gardeshgari-mcp\.venv\scripts\python.exe' 'e:\shahab-mcp\acceptance-pr9\mcp core\acceptance\g04\g04_runner.py' --plan 'e:\shahab-mcp\acceptance-pr9\mcp core\acceptance\g04\tourism_20q_plan.json' --questions 'e:\shahab-mcp\acceptance-pr9\mcp core\acceptance\g04\questions.json' --profile 'e:\shahab-mcp\acceptance-pr9\mcp core\acceptance\profiles\tourism-0.2.8.json' --contract 'e:\shahab-mcp\acceptance-pr9\mcp core\acceptance\g04\tourism-0.2.8-owner-contract.json' --mode live --output "e:\shahab-mcp\acceptance-runs\$run" --run-id $run --bank-project-root 'e:\shahab-mcp\gardeshgari-mcp' --bank-python 'e:\shahab-mcp\gardeshgari-mcp\.venv\scripts\python.exe' --approval-file 'e:\shahab-mcp\acceptance-runs\owner-approval-r2.json' --egress-attestation 'e:\shahab-mcp\acceptance-runs\egress-attestation-r2.json' --owner-egress-controlled NO
+```
+
+`external_egress_control_confirmed=false` باید در مجوز واقعی بماند مگر کنترل مستقل شبکه واقعاً برقرار و اثبات شده باشد. Core ممکن است برای برخی خطاهای HTTP retry داخلی کند؛ `max_retries=0` فقط retry هارنس را محدود می‌کند و تعداد درخواست HTTP از شمار MCP قابل استنتاج نیست. اگر پیش‌بررسی/مجوز رد شد، همان run را خودکار تکرار نکنید؛ ابتدا مالک باید مشکل را بررسی و مجوز تازه صادر کند.

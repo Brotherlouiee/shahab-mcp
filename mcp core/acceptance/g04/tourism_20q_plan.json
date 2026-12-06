@@ -1,6 +1,6 @@
 {
-  "schema_version": 2,
-  "plan_id": "tourism-g04-20q-v2",
+  "schema_version": 3,
+  "plan_id": "tourism-g04-20q-v3",
   "baseline": "tourism_0_2_8",
   "question_set_path": "questions.json",
   "question_set_sha256": "dbc6910d07ff29ff82168e755d424080ff9c5002ea030ea4afaaec468e9f7378",
@@ -60,6 +60,124 @@
         },
         "offline": {
           "limit": 100
+        }
+      }
+    },
+    {
+      "call_id": "read_home_seed",
+      "tool": "read_page",
+      "group": "catalog",
+      "question_ids": [
+        "Q01",
+        "Q02",
+        "Q11",
+        "Q14",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "page_id": {
+            "$select": {
+              "from_call_id": "sitemap",
+              "path": "data.nodes",
+              "value_field": "page_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "contains": "صفحه اصلی بانک گردشگری"
+              }
+            }
+          },
+          "max_chars": 12000
+        },
+        "offline": {
+          "page_id": {
+            "$select": {
+              "from_call_id": "sitemap",
+              "path": "data.nodes",
+              "value_field": "page_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "contains": "صفحه اصلی بانک گردشگری"
+              }
+            }
+          },
+          "max_chars": 12000
+        }
+      }
+    },
+    {
+      "call_id": "read_services_seed",
+      "tool": "read_page",
+      "group": "catalog",
+      "question_ids": [
+        "Q01",
+        "Q05",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "page_id": {
+            "$select": {
+              "from_call_id": "sitemap",
+              "path": "data.nodes",
+              "value_field": "page_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "contains": "فهرست خدمات بانک گردشگری"
+              }
+            }
+          },
+          "max_chars": 20000
+        },
+        "offline": {
+          "page_id": {
+            "$select": {
+              "from_call_id": "sitemap",
+              "path": "data.nodes",
+              "value_field": "page_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "contains": "فهرست خدمات بانک گردشگری"
+              }
+            }
+          },
+          "max_chars": 20000
+        }
+      }
+    },
+    {
+      "call_id": "services_catalog",
+      "tool": "services",
+      "group": "products",
+      "question_ids": [
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "limit": 200
+        },
+        "offline": {
+          "limit": 200
         }
       }
     },
@@ -209,129 +327,12 @@
       }
     },
     {
-      "call_id": "read_home_seed",
-      "tool": "read_page",
-      "group": "catalog",
-      "question_ids": [
-        "Q01",
-        "Q02",
-        "Q11",
-        "Q14",
-        "Q20"
-      ],
-      "call_kind": "required",
-      "arguments": {
-        "live": {
-          "page_id": {
-            "$select": {
-              "from_call_id": "sitemap",
-              "path": "data.nodes",
-              "value_field": "page_id",
-              "match": {
-                "fields": [
-                  "title"
-                ],
-                "contains": "صفحه اصلی بانک گردشگری"
-              }
-            }
-          },
-          "max_chars": 12000
-        },
-        "offline": {
-          "page_id": {
-            "$select": {
-              "from_call_id": "sitemap",
-              "path": "data.nodes",
-              "value_field": "page_id",
-              "match": {
-                "fields": [
-                  "title"
-                ],
-                "contains": "صفحه اصلی بانک گردشگری"
-              }
-            }
-          },
-          "max_chars": 12000
-        }
-      }
-    },
-    {
-      "call_id": "read_services_seed",
-      "tool": "read_page",
-      "group": "catalog",
-      "question_ids": [
-        "Q01",
-        "Q05",
-        "Q20"
-      ],
-      "call_kind": "required",
-      "arguments": {
-        "live": {
-          "page_id": {
-            "$select": {
-              "from_call_id": "sitemap",
-              "path": "data.nodes",
-              "value_field": "page_id",
-              "match": {
-                "fields": [
-                  "title"
-                ],
-                "contains": "فهرست خدمات بانک گردشگری"
-              }
-            }
-          },
-          "max_chars": 20000
-        },
-        "offline": {
-          "page_id": {
-            "$select": {
-              "from_call_id": "sitemap",
-              "path": "data.nodes",
-              "value_field": "page_id",
-              "match": {
-                "fields": [
-                  "title"
-                ],
-                "contains": "فهرست خدمات بانک گردشگری"
-              }
-            }
-          },
-          "max_chars": 20000
-        }
-      }
-    },
-    {
-      "call_id": "services_catalog",
-      "tool": "services",
-      "group": "products",
-      "question_ids": [
-        "Q01",
-        "Q03",
-        "Q04",
-        "Q05",
-        "Q06",
-        "Q07",
-        "Q08",
-        "Q09",
-        "Q10",
-        "Q20"
-      ],
-      "call_kind": "required",
-      "arguments": {
-        "live": {
-          "limit": 200
-        },
-        "offline": {
-          "limit": 200
-        }
-      }
-    },
-    {
       "call_id": "detail_savings",
       "tool": "service_details",
       "group": "products",
       "question_ids": [
         "Q01",
+        "Q02",
         "Q04",
         "Q20"
       ],
@@ -385,6 +386,7 @@
       "group": "products",
       "question_ids": [
         "Q01",
+        "Q02",
         "Q04",
         "Q20"
       ],
@@ -438,8 +440,8 @@
       "group": "products",
       "question_ids": [
         "Q01",
-        "Q04",
-        "Q10"
+        "Q02",
+        "Q04"
       ],
       "call_kind": "required",
       "arguments": {
@@ -491,8 +493,8 @@
       "group": "products",
       "question_ids": [
         "Q01",
-        "Q04",
-        "Q10"
+        "Q02",
+        "Q04"
       ],
       "call_kind": "required",
       "arguments": {
@@ -544,8 +546,8 @@
       "group": "products",
       "question_ids": [
         "Q01",
-        "Q04",
-        "Q10"
+        "Q02",
+        "Q04"
       ],
       "call_kind": "required",
       "arguments": {
@@ -596,6 +598,7 @@
       "tool": "service_details",
       "group": "products",
       "question_ids": [
+        "Q05",
         "Q06",
         "Q10"
       ],
@@ -648,6 +651,7 @@
       "tool": "service_details",
       "group": "products",
       "question_ids": [
+        "Q05",
         "Q07",
         "Q10"
       ],
@@ -700,6 +704,7 @@
       "tool": "service_details",
       "group": "products",
       "question_ids": [
+        "Q05",
         "Q08",
         "Q10",
         "Q20"
@@ -753,8 +758,8 @@
       "tool": "service_details",
       "group": "products",
       "question_ids": [
-        "Q03",
-        "Q09"
+        "Q01",
+        "Q03"
       ],
       "call_kind": "required",
       "arguments": {
@@ -805,8 +810,8 @@
       "tool": "service_details",
       "group": "products",
       "question_ids": [
-        "Q03",
-        "Q09"
+        "Q01",
+        "Q03"
       ],
       "call_kind": "required",
       "arguments": {
@@ -857,6 +862,7 @@
       "tool": "service_details",
       "group": "products",
       "question_ids": [
+        "Q05",
         "Q09"
       ],
       "call_kind": "required",
@@ -1192,7 +1198,7 @@
       }
     },
     {
-      "call_id": "search_recent_products",
+      "call_id": "search_recent_installments",
       "tool": "search",
       "group": "retrieval",
       "question_ids": [
@@ -1201,11 +1207,49 @@
       "call_kind": "required",
       "arguments": {
         "live": {
-          "query": "تسهیلات حساب خدمات دیجیتال",
+          "query": "تسهیلات",
           "limit": 50
         },
         "offline": {
-          "query": "تسهیلات حساب خدمات دیجیتال",
+          "query": "تسهیلات",
+          "limit": 50
+        }
+      }
+    },
+    {
+      "call_id": "search_recent_accounts",
+      "tool": "search",
+      "group": "retrieval",
+      "question_ids": [
+        "Q19"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "query": "حساب",
+          "limit": 50
+        },
+        "offline": {
+          "query": "حساب",
+          "limit": 50
+        }
+      }
+    },
+    {
+      "call_id": "search_recent_digital_services",
+      "tool": "search",
+      "group": "retrieval",
+      "question_ids": [
+        "Q19"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "query": "خدمات دیجیتال",
+          "limit": 50
+        },
+        "offline": {
+          "query": "خدمات دیجیتال",
           "limit": 50
         }
       }
@@ -1217,6 +1261,7 @@
       "question_ids": [
         "Q11",
         "Q12",
+        "Q13",
         "Q20"
       ],
       "call_kind": "required",
@@ -1234,7 +1279,8 @@
       "tool": "faq",
       "group": "digital",
       "question_ids": [
-        "Q12"
+        "Q12",
+        "Q20"
       ],
       "call_kind": "required",
       "arguments": {
@@ -1429,7 +1475,7 @@
         "Q18",
         "Q19"
       ],
-      "call_kind": "conditional",
+      "call_kind": "required",
       "arguments": {
         "live": {
           "feed_id": {
@@ -1480,13 +1526,20 @@
       "detail_current_deposit",
       "detail_short_deposit_normal",
       "detail_short_deposit_special",
-      "detail_long_deposit"
+      "detail_long_deposit",
+      "detail_fx_accounts",
+      "detail_fx_deposit_services"
     ],
     "Q02": [
       "list_site_pages",
       "read_home_seed",
       "documents_catalog",
-      "read_account_form"
+      "read_account_form",
+      "detail_savings",
+      "detail_current_deposit",
+      "detail_short_deposit_normal",
+      "detail_short_deposit_special",
+      "detail_long_deposit"
     ],
     "Q03": [
       "services_catalog",
@@ -1511,7 +1564,11 @@
       "list_services_category_pages",
       "list_official_service_pages",
       "read_services_seed",
-      "services_catalog"
+      "services_catalog",
+      "detail_marriage_loan",
+      "detail_working_capital",
+      "detail_home_repair",
+      "detail_fx_loan"
     ],
     "Q06": [
       "services_catalog",
@@ -1527,16 +1584,11 @@
     ],
     "Q09": [
       "services_catalog",
-      "detail_fx_accounts",
-      "detail_fx_deposit_services",
       "detail_fx_loan",
       "search_fx_loan"
     ],
     "Q10": [
       "services_catalog",
-      "detail_short_deposit_normal",
-      "detail_short_deposit_special",
-      "detail_long_deposit",
       "detail_marriage_loan",
       "detail_working_capital",
       "detail_home_repair"
@@ -1555,7 +1607,8 @@
       "documents_catalog",
       "read_cheque_form",
       "search_cheque",
-      "faq_cheque_sayad"
+      "faq_cheque_sayad",
+      "digital_catalog"
     ],
     "Q14": [
       "read_home_seed",
@@ -1585,11 +1638,13 @@
       "rss_items"
     ],
     "Q19": [
-      "search_recent_products",
       "news_last_30_days",
       "news_last_30_days_page_2",
       "rss_catalog",
-      "rss_items"
+      "rss_items",
+      "search_recent_installments",
+      "search_recent_accounts",
+      "search_recent_digital_services"
     ],
     "Q20": [
       "sitemap",
@@ -1605,7 +1660,8 @@
       "detail_home_repair",
       "documents_catalog",
       "read_account_form",
-      "digital_catalog"
+      "digital_catalog",
+      "faq_mobile_banking"
     ]
   },
   "budgets": {
