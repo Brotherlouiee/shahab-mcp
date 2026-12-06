@@ -83,7 +83,7 @@
       "passed": 0,
       "required": 31
     },
-    "ci_on_final_commit": "PASS_ON_CODE_SHA; report-only documentation successor will be verified separately",
+    "ci_on_final_commit": "PENDING_REPORT_REFRESH_HEAD",
     "prior_commit_ci": {
       "commit": "6270d455700b99579545d11c892cd3e4ac82d478",
       "run_id": 47639887524,
@@ -101,6 +101,17 @@
       },
       "locked_sdk": "2.3.0",
       "note": "This run includes the JSONL/result consistency guard."
+    },
+    "ci_on_report_commit": {
+      "commit": "0e3e2b0dbb1bf1015d76977d302ea9ce86b126e3",
+      "workflow_run_id": 47641096188,
+      "workflow_run_number": 44,
+      "result": "PASS",
+      "jobs": {
+        "ubuntu-latest": "success",
+        "windows-latest": "success"
+      },
+      "note": "Run 44 validates the report/registry update and the unchanged code from implementation commit 4a032da6f31ea4eeedeaa669365164c6ecd82e21."
     }
   },
   "gates": {
@@ -110,7 +121,7 @@
     "R3-D": "FAIL_M01_M31_NOT_RUN",
     "R3-E": "PARTIAL_RECORD_STATUS_PROJECTION_EXISTS; NOT_INTEGRATED_WITH_FULL_LIVE_DIAGNOSTIC_PATH",
     "R3-F": "PARTIAL_BOTH_HISTORICAL_ENVELOPES_INGESTED; SHARED_LIVE_EVALUATOR_AND_FULL_20Q_NEEDS_NOT_PROVEN",
-    "R3-G": "PASS_LOCKED_CI_ON_IMPLEMENTATION_SHA; DOCS_ONLY_HEAD_CI_CHECK_PENDING",
+    "R3-G": "PASS_LOCKED_CI_ON_CODE_AND_PRIOR_REPORT_SHA; CURRENT_REPORT_REFRESH_HEAD_CI_PENDING",
     "R3-H": "PASS_NO_LIVE_CALLS_NO_GOLD_NO_CORE_OR_BANK_CHANGES_NO_MERGE"
   },
   "semantic_acceptance": "GOLD_PENDING",
