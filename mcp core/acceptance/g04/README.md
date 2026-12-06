@@ -17,11 +17,11 @@
 | C | PASS محلی | CLI/STDIO مصنوعی: ۴۰ پاسخ، ۲ شاخهٔ شرطی `NOT_RUN`، ۱۵ ابزار، ۲۰ سؤال. |
 | D | PASS محلی | selectorها، خطا، timeout، oversize و وضعیت‌های business بررسی شدند. |
 | E | PASS محلی | evidence ZIP و manifest و CRC بررسی شدند. |
-| F | PENDING_CI | SDK محلی ۱٫۲۹ است؛ lock برابر ۲٫۳٫۰ است. CI جدید هنوز باید اجرا شود. |
+| F | PASS | CI شمارهٔ ۳۶ با SDK قفل‌شدهٔ ۲٫۳٫۰؛ Linux/Windows و PowerShell 5.1/7 سبز. |
 | G | PASS محلی | مسیر CLI کامل با fixture؛ صفر درخواست بانک و مرجع. |
 | H | OWNER_LIVE_PENDING | فقط مالک پس از تأیید تازه؛ تکرار اجرای بانک در این محیط انجام نمی‌شود. |
 
-وضعیت R1 `IMPLEMENTATION_PENDING_CI` است. تعداد PASS/50 و شاهد هر کنترل در `G04_R1_ACCEPTANCE.json` آمده؛ گزارش تفصیلی و جدول ۲۰ سؤال در `G04_R1_REPORT_FA.md` است. اجرای مالک و پذیرش معنایی انجام نشده‌اند.
+وضعیت R1 `IMPLEMENTATION_COMPLETE_OWNER_LIVE_PENDING` است. CI شمارهٔ ۳۶ و گیت‌های A تا G PASS هستند؛ ۵۰/۵۰ کنترل (۱۰۰٪) ثبت شده‌اند. تعداد PASS/50 و شاهد هر کنترل در `G04_R1_ACCEPTANCE.json` آمده؛ گزارش تفصیلی و جدول ۲۰ سؤال در `G04_R1_REPORT_FA.md` است. اجرای مالک و پذیرش معنایی انجام نشده‌اند.
 
 ## فایل‌های کلیدی
 

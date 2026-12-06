@@ -55,7 +55,7 @@ Capture archive اصلی با SHA-256 برابر `be872e2a5df96f8379e68b55955768
 
 ## آزمون‌ها و CI
 
-آزمون هدفمند G04 پس از اصلاح انتظار فراخوانی شرطی: **۱۶/۱۶ PASS**؛ regression کامل مجموعهٔ پذیرش در checkout تمیز PR9 نیز **۷۵/۷۵ PASS** بود. محیط محلی MCP SDK 1.29.0 است. اجرای CLI کامل synthetic: **۴۰ پاسخ، ۲ `NOT_RUN` شرطی، ۱۵/۱۵ ابزار، ۲۰ سؤال**؛ صفر درخواست بانک و صفر درخواست مرجع. ZIP با `unzip -t` سالم است و manifest آن قابل تطبیق است. محیط محلی MCP SDK `1.29.0` داشت؛ CI شمارهٔ ۳۵ روی commit قبلی سبز بود، اما تغییر تازه در مسیر preflight و آزمون‌های تکمیلی به CI تازه نیاز دارد؛ نتیجهٔ این commit هنوز pending است.
+آزمون هدفمند G04 پس از اصلاح انتظار فراخوانی شرطی: **۱۶/۱۶ PASS**؛ regression کامل مجموعهٔ پذیرش در checkout تمیز PR9 نیز **۷۵/۷۵ PASS** بود. محیط محلی MCP SDK 1.29.0 است. اجرای CLI کامل synthetic: **۴۰ پاسخ، ۲ `NOT_RUN` شرطی، ۱۵/۱۵ ابزار، ۲۰ سؤال**؛ صفر درخواست بانک و صفر درخواست مرجع. ZIP با `unzip -t` سالم است و manifest آن قابل تطبیق است. محیط محلی MCP SDK `1.29.0` داشت؛ GitHub Actions شمارهٔ ۳۶ روی commit `f52b2e693f400d0b511177d1aa9c4ebeac42319e` با SDK قفل‌شدهٔ `2.3.0` روی Linux و Windows سبز شد. همهٔ آزمون‌های Python موفق شدند؛ Windows آزمون‌های PowerShell 5.1 و 7، مسیر فارسی و اجرای کامل synthetic-live را نیز گذراند.
 
 ## گیت‌های ثابت G04
 
@@ -66,7 +66,7 @@ Capture archive اصلی با SHA-256 برابر `be872e2a5df96f8379e68b55955768
 | C | PASS محلی | ۴۰ فراخوانی synthetic از CLI؛ دو صفحهٔ اختیاری بدون token، `NOT_RUN` |
 | D | PASS محلی | تست‌های خطا، selector، deadline، oversize و وضعیت‌های کسب‌وکار |
 | E | PASS محلی | ZIP، manifest، CRC، trace و null بودن نمره |
-| F | PENDING_CI | تغییر تازهٔ کد/آزمون نیازمند CI جدید با SDK قفل‌شدهٔ ۲٫۳٫۰ و Windows PowerShell 5.1/7 است |
+| F | PASS | CI شمارهٔ ۳۶؛ Linux/Windows با SDK ۲٫۳٫۰ و PowerShell 5.1/7 موفق |
 | G | PASS محلی | مسیر کامل CLI و STDIO مصنوعی، بدون تماس بانک |
 | H | OWNER_LIVE_PENDING | تنها پس از تأیید تازهٔ مالک؛ این محیط مجوز یا egress مالک را ندارد |
 
@@ -74,18 +74,18 @@ Capture archive اصلی با SHA-256 برابر `be872e2a5df96f8379e68b55955768
 
 ۱. اجرای قبلی مالک با طرح قدیمی انجام شده و مجوزش به هش plan جدید منتقل نمی‌شود. گیت H قبلی، با توجه به نقص طرح و استثنای شبکه، PASS نامشروط نیست.
 
-۲. هر تماس زنده ممنوع بود و انجام نشده است. پس از تأیید صریح plan جدید توسط مالک، حداکثر یک اجرا در پوشهٔ تازهٔ `E:\SHAHAB-MCPcceptance-runs\g04-owner-live-002` انجام شود؛ retry خودکار ندارد. استثنای application-only باید برای همین run/plan تازه ایجاد شود؛ `external_egress_control_confirmed=false` ثبت خواهد شد و کنترل مستقل egress ادعا نمی‌شود.
+۲. هر تماس زنده ممنوع بود و انجام نشده است. پس از تأیید صریح plan جدید توسط مالک، حداکثر یک اجرا در پوشهٔ تازهٔ `E:\SHAHAB-MCP\acceptance-runs\g04-owner-live-002` انجام شود؛ retry خودکار ندارد. استثنای application-only باید برای همین run/plan تازه ایجاد شود؛ `external_egress_control_confirmed=false` ثبت خواهد شد و کنترل مستقل egress ادعا نمی‌شود.
 
 ۳. محدودیت‌های واقعی/محتوایی، از جمله نبود Gold، قابل‌خواندن‌نبودن احتمالی سند، unsupported بودن ابزار شعب، نبود token صفحهٔ بعد، و هر پاسخ not_found/partial، نباید شکست هارنس یا پذیرش معنایی تلقی یا پنهان شوند. تکرار آزمون live فقط یک‌بار به‌دست مالک مجاز است.
 
-۴. CI تازه سبز است، اما امتیاز سخت‌گیرانهٔ ۵۰ کنترل **۴۸/۵۰ (۹۶٪)** است و حداقل ۴۹/۵۰ را پاس نمی‌کند؛ وضعیت مأموریت `PARTIAL` ثبت می‌شود. R20، R21، R27، R35 و R44 با آزمون‌های هدفمند PASS شدند؛ R39 و R48 تا CI تازه pending هستند. `GOLD_PENDING` باقی می‌ماند و گیت H بدون run مالک تکمیل نمی‌شود.
+۴. CI شمارهٔ ۳۶ سبز است و ۵۰ کنترل از ۵۰ (۱۰۰٪) PASS هستند؛ معیار ۹۸٪ و گیت‌های A تا G پاس شدند. وضعیت پیاده‌سازی `IMPLEMENTATION_COMPLETE_OWNER_LIVE_PENDING` است. فقط اجرای واحد مالک در H و پذیرش معنایی `GOLD_PENDING` باقی است. `GOLD_PENDING` باقی می‌ماند و گیت H بدون run مالک تکمیل نمی‌شود.
 
 ## دستور مالک (پس از تأیید plan و ساخت فایل‌های مجوز واقعی)
 
-مبنای checkout مالک: `E:\SHAHAB-MCPcceptance-pr9`؛ پروژهٔ بانک: `E:\SHAHAB-MCP\gardeshgari-mcp`؛ Python بانک: `E:\SHAHAB-MCP\gardeshgari-mcp\.venv\Scripts\python.exe`. ابتدا checkout را به commit این PR به‌روزرسانی و هش plan را با مقدار این گزارش تطبیق دهید. فایل‌های مجوز و استثنای egress را فقط مالک و برای همین `run_id` ایجاد/تأیید کند؛ فایل نمونه‌ای در مخزن موجود نیست.
+مبنای checkout مالک: `E:\SHAHAB-MCP\acceptance-pr9`؛ پروژهٔ بانک: `E:\SHAHAB-MCP\gardeshgari-mcp`؛ Python بانک: `E:\SHAHAB-MCP\gardeshgari-mcp\.venv\Scripts\python.exe`. ابتدا checkout را به commit این PR به‌روزرسانی و هش plan را با مقدار این گزارش تطبیق دهید. فایل‌های مجوز و استثنای egress را فقط مالک و برای همین `run_id` ایجاد/تأیید کند؛ فایل نمونه‌ای در مخزن موجود نیست.
 
 ```powershell
-& 'E:\SHAHAB-MCPcceptance-pr9\mcp corecceptance\g04\Run-G04-20Q.ps1' -Mode live -RunId 'g04-owner-live-002-OWNER-APPROVED' -BankProjectRoot 'E:\SHAHAB-MCP\gardeshgari-mcp' -BankPython 'E:\SHAHAB-MCP\gardeshgari-mcp\.venv\Scripts\python.exe' -ApprovalFile 'E:\SHAHAB-MCPcceptance-pr9\owner-approval.json' -EgressAttestation 'E:\SHAHAB-MCPcceptance-pr9\egress-attestation.json' -OwnerEgressControlled NO -Output 'E:\SHAHAB-MCPcceptance-runs\g04-owner-live-002' -HarnessPythonPath 'E:\SHAHAB-MCPcceptance-pr9\.venv\Scripts\python.exe' -OpenOutput
+& 'E:\SHAHAB-MCP\acceptance-pr9\mcp core\acceptance\g04\Run-G04-20Q.ps1' -Mode live -RunId 'g04-owner-live-002-OWNER-APPROVED' -BankProjectRoot 'E:\SHAHAB-MCP\gardeshgari-mcp' -BankPython 'E:\SHAHAB-MCP\gardeshgari-mcp\.venv\Scripts\python.exe' -ApprovalFile 'E:\SHAHAB-MCP\acceptance-pr9\owner-approval.json' -EgressAttestation 'E:\SHAHAB-MCP\acceptance-pr9\egress-attestation.json' -OwnerEgressControlled NO -Output 'E:\SHAHAB-MCP\acceptance-runs\g04-owner-live-002' -HarnessPythonPath 'E:\SHAHAB-MCP\acceptance-pr9\.venv\Scripts\python.exe' -OpenOutput
 ```
 
 فایل ZIP اجرای مصنوعی: `mcp core/acceptance/g04/artifacts/offline-fixture-evidence.zip`. آن را با خروجی owner-live جایگزین نکنید؛ evidence مالک باید جدا و بدون overwrite حفظ شود.

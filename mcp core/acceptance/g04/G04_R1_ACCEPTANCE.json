@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "mission": "G04-R1",
-  "status": "IMPLEMENTATION_PENDING_CI",
-  "measured_at_utc": "2026-12-06T07:08:32.169021+00:00",
+  "status": "IMPLEMENTATION_COMPLETE_OWNER_LIVE_PENDING",
+  "measured_at_utc": "2026-12-06T07:13:06.394830+00:00",
   "score": {
-    "pass": 48,
+    "pass": 50,
     "total": 50,
-    "percent": 96.0,
+    "percent": 100.0,
     "formula": "100 × PASS / 50",
     "target_percent": 98,
-    "target_met": false
+    "target_met": true
   },
   "controls": [
     {
@@ -282,8 +282,8 @@
       "id": "R39",
       "title": "PowerShell 5.1/7، Unicode، Python/SDK قفل‌شده در CI",
       "required": true,
-      "status": "PENDING",
-      "evidence": "New code/test commit requires a fresh locked SDK 2.3.0 CI run on Linux/Windows and Windows PowerShell 5.1/7; previous run 35 applies to prior commit only."
+      "status": "PASS",
+      "evidence": "GitHub Actions run 36, commit f52b2e693f400d0b511177d1aa9c4ebeac42319e: Linux and Windows success; locked MCP SDK 2.3.0; Windows PowerShell 5.1 and 7 full synthetic-live/Unicode-path smoke success; full suite passed."
     },
     {
       "id": "R40",
@@ -345,8 +345,8 @@
       "id": "R48",
       "title": "رگرسیون G03/G04 و CI قفل‌شده روی دو سیستم‌عامل",
       "required": true,
-      "status": "PENDING",
-      "evidence": "New code/test commit requires a fresh locked SDK 2.3.0 CI run on Linux/Windows and Windows PowerShell 5.1/7; previous run 35 applies to prior commit only."
+      "status": "PASS",
+      "evidence": "GitHub Actions run 36, commit f52b2e693f400d0b511177d1aa9c4ebeac42319e: Linux and Windows success; locked MCP SDK 2.3.0; Windows PowerShell 5.1 and 7 full synthetic-live/Unicode-path smoke success; full suite passed."
     },
     {
       "id": "R49",
@@ -385,8 +385,8 @@
       "evidence": "ZIP، manifest، CRC و trace بررسی شده؛ semantic score تهی."
     },
     "F": {
-      "status": "PENDING_CI",
-      "evidence": "Previous run 35 was green on commit adb6e61, but this latest code fix/test requires a fresh pinned SDK 2.3.0 CI and Windows PS5.1/7 run."
+      "status": "PASS",
+      "evidence": "GitHub Actions run 36, commit f52b2e693f400d0b511177d1aa9c4ebeac42319e: Linux and Windows success; locked MCP SDK 2.3.0; Windows PowerShell 5.1 and 7 full synthetic-live/Unicode-path smoke success; full suite passed."
     },
     "G": {
       "status": "PASS",
@@ -394,7 +394,7 @@
     },
     "H": {
       "status": "OWNER_LIVE_PENDING",
-      "evidence": "یک اجرای تازه فقط پس از تأیید مالک؛ مجوز قبلی به plan جدید منتقل نمی‌شود."
+      "evidence": "Owner must approve the fresh v2 plan and perform at most one new bank run; no live request here; GOLD_PENDING."
     }
   },
   "evidence": {
@@ -425,12 +425,13 @@
       "tools_in_owner_contract": 15,
       "network_requests_by_replay": 0
     },
-    "local_regression": "16/16 G04 tests and 75/75 full acceptance-harness tests passed on local MCP SDK 1.29.0; fresh CI with pinned 2.3.0 is pending."
+    "local_regression": "16/16 targeted G04 tests; 75/75 full local suite on available MCP SDK 1.29.0. GitHub Actions run 36 passed the full suite with pinned MCP SDK 2.3.0 on Linux/Windows and PS5.1/PS7."
   },
   "limitations": [
     "fixture synthetic است و پذیرش معنایی یا Gold نیست.",
     "capture/replay فقط run تاریخی را بازبینی می‌کند؛ هیچ تماس تازه‌ای با بانک/مرجع انجام نشد.",
     "دو page-2 به‌علت نبود token در fixture، با وضعیت NOT_RUN ثبت شدند.",
-    "اجرای مالک، CI قفل‌شده پس از commit R1، و گواهی egress تازه هنوز pending است."
+    "گیت H و پذیرش معنایی GOLD_PENDING تا اجرای واحد مالک پس از تأیید تازهٔ plan باز می‌ماند.",
+    "پنج فراخوانی مربوط به موارد Q18/Q19/RSS یا دو صفحهٔ اختیاری فقط با دادهٔ موجود همان run قابل استفاده‌اند؛ نبود token شرطی، دو NOT_RUN مورد انتظار است."
   ]
 }
