@@ -110,7 +110,7 @@ def _live_preflight(*, profile_path: Path, plan: dict, plan_sha: str, contract_p
     approval = read_json(approval_path)
     egress = read_json(egress_path)
     schemas = {row["name"]: row["inputSchema"] for row in capture["tools"]}
-    validate_plan(plan, read_json(G04 / "questions.json"), tool_map(profile), schemas, "live")
+    validate_plan(plan, read_json(HERE / "questions.json"), tool_map(profile), schemas, "live")
     profile_sha = hashlib.sha256(profile_path.read_bytes()).hexdigest()
     identity = _installed_identity(bank_python, bank_root, profile)
     domains = sorted(profile.get("official_domains", []))
@@ -170,7 +170,7 @@ FIELD_ALIASES = {
     "confirm": ("confirm", "تأیید", "تایید"), "manage": ("manage", "مدیریت"), "phone": ("phone", "تلفن", "تماس"),
     "contact": ("contact", "تماس"), "channel": ("channel", "راه ارتباط"), "branch": ("branch", "شعبه"),
     "address": ("address", "نشانی", "آدرس"), "city": ("city", "شهر", "تهران"), "guarantor": ("guarantor", "ضامن"), "collateral": ("collateral", "وثیقه"),
-    "title": ("title", "عنوان"), "date": ("date", "تاریخ"), "topic": ("topic", "موضوع"), "repair": ("repair", "تعمیر")}
+    "title": ("title", "عنوان"), "date": ("date", "published", "تاریخ"), "topic": ("topic", "موضوع"), "repair": ("repair", "تعمیر")}
 
 
 def _flatten_evidence(value: Any, prefix: str = "data") -> list[tuple[str, Any]]:
@@ -228,9 +228,11 @@ def _question_statuses(questions: dict, plan: dict, calls: list[dict], mode: str
             chosen=[row for row in valid[:5]] if qid=="Q18" else valid
             for i,(published,item,item_source_call) in enumerate(chosen):
                 for field in ("title","published_at","url"):
-                    if item.get(field) is not None: fields.append({"path":f"derived.news.{i}.{field}","value":item[field],"call_id":(item_source_call or {}).get("call_id"),"source_url":item.get("url"),"source_sha256":item.get("source_sha256"),"observed_at":item.get("observed_at"),"verification":"reported_unverified"})
+                    if item.get(field) is not None: fields.append({"path":f"derived.news.{i}.{field}","value":item[field],"call_id":(item_source_call or {}).get("call_id"),"source_url":item.get("url"),"source_sha256":item.get("source_sha256"),"observed_at":item.get("observed_at") or ((item_source_call or {}).get("structured") or {}).get("observed_at"),"verification":"reported_unverified"})
             pagination_status=("STOPPED_NO_TOKEN" if not page_token else "FOLLOWED_ONE_PAGE" if page_call and page_call.get("status")=="RESPONSE_RECEIVED" else "STOPPED_WITH_TOKEN_PAGE_NOT_READ")
             news_filter={"source_call_id":(source_call or {}).get("call_id"),"next_page_token_observed":bool(page_token),"second_page_call_id":(page_call or {}).get("call_id"),"second_page_status":(page_call or {}).get("status"),"pagination_status":pagination_status,"page_cap_after_first":1,"window_start_utc":start_date if qid=="Q19" else None,"window_end_utc":end_date if qid=="Q19" else None,"selected_count":len(chosen),"invalid_date_excluded":len(invalid),"future_date_excluded":len(future),"topics":list(topic_words) if qid=="Q19" else [],"coverage":"returned_source_items_only; not a completeness claim"}
+            if qid=="Q19":
+                fields.append({"path":"derived.news_filter.topic_selection_rule","value":{"any_title_or_summary_contains":list(topic_words)},"call_id":(source_call or {}).get("call_id"),"source_url":None,"source_sha256":None,"observed_at":payload.get("observed_at"),"verification":"reported_unverified"})
             if page_token and pagination_status=="STOPPED_WITH_TOKEN_PAGE_NOT_READ": missing.append({"field":"news_next_page","reason":"SOURCE_PARTIAL","detail":"token observed but bounded continuation did not return"})
             if qid=="Q18" and len(chosen)<5: missing.append({"field":"five_dated_news","reason":"SOURCE_PARTIAL","observed":len(chosen)})
             if qid=="Q19" and not chosen: missing.append({"field":"recent_topic_news","reason":"NOT_OBSERVED"})

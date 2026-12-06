@@ -25,7 +25,7 @@ Capture archive اصلی با SHA-256 برابر `be872e2a5df96f8379e68b55955768
 | هش فایل contract | `717ea30d29b39b5e004890e2cc43a7e3c465670f3216cd88ce9341f829a76d3e` |
 | هش canonical contract | `1dabd3304f46fa49a84a41fdd27cb1efcae13a23602f0450e8600f06a3f029fd` |
 | هش replay extract | `2d55730ef787d36c9b49640457d73e57a737741443c24e9ea9a1571021b83d0e` |
-| run مصنوعی | `20261206T065800Z-g04-r1-final` |
+| run مصنوعی | `20261206T070800Z-g04-r1-final2` |
 
 ## وضعیت ۲۰ سؤال در اجرای مصنوعی
 
@@ -49,14 +49,13 @@ Capture archive اصلی با SHA-256 برابر `be872e2a5df96f8379e68b55955768
 | Q16 | فرم‌ها و مدارک رسمی افتتاح حساب و تسهیلات همراه با لینک معتبر کدام‌اند؟ | PARTIAL_EVIDENCE | 42 | one or more requested fields were not observed in linked source data |
 | Q17 | جست‌وجوی اطلاعات مربوط به ضمانت، ضامن و وثیقه چه شواهدی ارائه می‌دهد؟ | PARTIAL_EVIDENCE | 45 | one or more requested fields were not observed in linked source data |
 | Q18 | پنج خبر آخر بانک همراه با تاریخ، عنوان و لینک رسمی چیست؟ | EVIDENCE_COLLECTED | 94 | required field checklist has source-backed observations; semantic review remains pending |
-| Q19 | اخبار ۳۰ روز گذشته مربوط به تسهیلات، حساب‌ها و خدمات دیجیتال کدام‌اند؟ | PARTIAL_EVIDENCE | 72 | one or more requested fields were not observed in linked source data |
+| Q19 | اخبار ۳۰ روز گذشته مربوط به تسهیلات، حساب‌ها و خدمات دیجیتال کدام‌اند؟ | PARTIAL_EVIDENCE | 73 | one or more requested fields were not observed in linked source data |
 | Q20 | یک مشتری جدید برای افتتاح حساب، فعال‌سازی خدمات دیجیتال و دریافت تسهیلات تعمیر مسکن چه مراحلی باید طی کند؟ | PARTIAL_EVIDENCE | 222 | one or more requested fields were not observed in linked source data |
-
 وضعیت `EVIDENCE_COLLECTED` صرفاً دربارهٔ شواهد منبع‌دارِ fixture است و محتوای synthetic را واقعی نمی‌کند. پاسخ نهایی و نمرهٔ هر سؤال همچنان تهی است. `G04_R1_ACCEPTANCE.json` وضعیت هر یک از ۵۰ کنترل را با شاهد و فرمول امتیازدهی ثبت می‌کند؛ کنترل‌های لازم که شواهد CI یا اجرای مالک ندارند PASS نشده‌اند.
 
 ## آزمون‌ها و CI
 
-آزمون هدفمند G04 پس از اصلاح انتظار فراخوانی شرطی: **۱۴/۱۴ PASS**؛ regression کامل مجموعهٔ پذیرش در checkout تمیز PR9 نیز **۷۳/۷۳ PASS** بود. محیط محلی MCP SDK 1.29.0 است. اجرای CLI کامل synthetic: **۴۰ پاسخ، ۲ `NOT_RUN` شرطی، ۱۵/۱۵ ابزار، ۲۰ سؤال**؛ صفر درخواست بانک و صفر درخواست مرجع. ZIP با `unzip -t` سالم است و manifest آن قابل تطبیق است. محیط فعلی MCP SDK `1.29.0` دارد، درحالی‌که lock مخزن `2.3.0` است؛ بنابراین آزمون محلی جای CI قفل‌شده را نمی‌گیرد. CI commit تازه پس از push باید Linux/Windows و PowerShell 5.1/7 را تعیین کند؛ تا آن زمان G04-F و کنترل R48 در انتظار نتیجهٔ واقعی می‌مانند.
+آزمون هدفمند G04 پس از اصلاح انتظار فراخوانی شرطی: **۱۶/۱۶ PASS**؛ regression کامل مجموعهٔ پذیرش در checkout تمیز PR9 نیز **۷۵/۷۵ PASS** بود. محیط محلی MCP SDK 1.29.0 است. اجرای CLI کامل synthetic: **۴۰ پاسخ، ۲ `NOT_RUN` شرطی، ۱۵/۱۵ ابزار، ۲۰ سؤال**؛ صفر درخواست بانک و صفر درخواست مرجع. ZIP با `unzip -t` سالم است و manifest آن قابل تطبیق است. محیط محلی MCP SDK `1.29.0` داشت؛ CI شمارهٔ ۳۵ روی commit قبلی سبز بود، اما تغییر تازه در مسیر preflight و آزمون‌های تکمیلی به CI تازه نیاز دارد؛ نتیجهٔ این commit هنوز pending است.
 
 ## گیت‌های ثابت G04
 
@@ -67,7 +66,7 @@ Capture archive اصلی با SHA-256 برابر `be872e2a5df96f8379e68b55955768
 | C | PASS محلی | ۴۰ فراخوانی synthetic از CLI؛ دو صفحهٔ اختیاری بدون token، `NOT_RUN` |
 | D | PASS محلی | تست‌های خطا، selector، deadline، oversize و وضعیت‌های کسب‌وکار |
 | E | PASS محلی | ZIP، manifest، CRC، trace و null بودن نمره |
-| F | PENDING_CI | SDK محلی ۱٫۲۹؛ نسخهٔ قفل‌شده ۲٫۳ و Windows هنوز باید در CI جدید اجرا شود |
+| F | PENDING_CI | تغییر تازهٔ کد/آزمون نیازمند CI جدید با SDK قفل‌شدهٔ ۲٫۳٫۰ و Windows PowerShell 5.1/7 است |
 | G | PASS محلی | مسیر کامل CLI و STDIO مصنوعی، بدون تماس بانک |
 | H | OWNER_LIVE_PENDING | تنها پس از تأیید تازهٔ مالک؛ این محیط مجوز یا egress مالک را ندارد |
 
@@ -79,7 +78,7 @@ Capture archive اصلی با SHA-256 برابر `be872e2a5df96f8379e68b55955768
 
 ۳. محدودیت‌های واقعی/محتوایی، از جمله نبود Gold، قابل‌خواندن‌نبودن احتمالی سند، unsupported بودن ابزار شعب، نبود token صفحهٔ بعد، و هر پاسخ not_found/partial، نباید شکست هارنس یا پذیرش معنایی تلقی یا پنهان شوند. تکرار آزمون live فقط یک‌بار به‌دست مالک مجاز است.
 
-۴. تا PASS شدن CI تازه، وضعیت مأموریت `IMPLEMENTATION_PENDING_CI` است. حتی پس از CI، `GOLD_PENDING` باقی می‌ماند و گیت H بدون run مالک تکمیل نمی‌شود.
+۴. CI تازه سبز است، اما امتیاز سخت‌گیرانهٔ ۵۰ کنترل **۴۸/۵۰ (۹۶٪)** است و حداقل ۴۹/۵۰ را پاس نمی‌کند؛ وضعیت مأموریت `PARTIAL` ثبت می‌شود. R20، R21، R27، R35 و R44 با آزمون‌های هدفمند PASS شدند؛ R39 و R48 تا CI تازه pending هستند. `GOLD_PENDING` باقی می‌ماند و گیت H بدون run مالک تکمیل نمی‌شود.
 
 ## دستور مالک (پس از تأیید plan و ساخت فایل‌های مجوز واقعی)
 

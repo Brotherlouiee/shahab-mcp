@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(G04))
 from g04_adapter import MCPStdioAdapter
 from g04_runner import execute, read_json, server_config, tool_map
-from g04_workflow import DependencyBlocked, WorkflowEngine, WorkflowError, resolve, validate_plan
+from g04_workflow import DependencyBlocked, WorkflowEngine, WorkflowError, canonical, resolve, sha256, validate_plan
 from runner import load_profile
 
 
@@ -131,6 +131,60 @@ class G04ContractTests(unittest.TestCase):
         bad=json.loads(json.dumps(self.plan));bad["budgets"]["max_calls"]=50
         with self.assertRaisesRegex(WorkflowError,"plan_call_budget_invalid"):
             validate_plan(bad,self.questions,self.aliases,self.schemas,"live")
+
+    def test_news_window_top_five_topic_date_and_source_provenance(self):
+        from g04_runner import _question_statuses
+        anchor="2026-12-06T12:00:00+00:00"
+        def item(day,title,*,url=None,source_sha="sha-news",observed=None,summary="خدمات حساب و تسهیلات"):
+            return {"published_at":day,"title":title,"summary":summary,"url":url or "https://example.invalid/news/"+str(day),"source_sha256":source_sha,"observed_at":observed}
+        q18_rows=[item(d,"خبر خدمات "+d,observed=anchor) for d in ("2026-12-06","2026-12-05","2026-12-04","2026-12-03","2026-12-02","2026-12-01")]
+        q18_rows += [item("not-a-date","خبر تاریخ نامعتبر"),item("2026-12-07","خبر آینده")]
+        q19_rows=[item("2026-12-06","تسهیلات امروز"),item("2026-11-07","حساب مرز آغاز"),item("2026-11-06","سپرده خارج پنجره"),item("2026-11-20","خبر عمومی بدون موضوع",summary="اطلاعیهٔ عمومی"),item("2026-12-07","تسهیلات آینده"),item("bad-date","سپرده نامعتبر")]
+        calls=[]
+        for call_id,rows,status in (("latest_news",q18_rows,"RESPONSE_RECEIVED"),("news_page_2",[],"NOT_RUN"),("news_last_30_days",q19_rows,"RESPONSE_RECEIVED"),("news_last_30_days_page_2",[],"NOT_RUN")):
+            calls.append({"plan_call_id":call_id,"call_id":"run-news:"+call_id,"status":status,"call_kind":"conditional" if "page_2" in call_id else "required","business_status":"ok","structured":{"data":{"news":rows,"next_page_token":None},"sources":[{"url":"https://example.invalid/news","sha256":"source-index-sha"}],"observed_at":anchor}})
+        qrecords=_question_statuses(self.questions,self.plan,calls,"live",anchor)
+        q18=next(q for q in qrecords if q["id"]=="Q18"); q19=next(q for q in qrecords if q["id"]=="Q19")
+        self.assertEqual(q18["news_filter"]["selected_count"],5)
+        self.assertEqual(q18["news_filter"]["invalid_date_excluded"],1)
+        self.assertEqual(q18["news_filter"]["future_date_excluded"],1)
+        chosen18=[x["value"] for x in q18["evidence_fields"] if x["path"].startswith("derived.news.") and x["path"].endswith("published_at")]
+        self.assertEqual(chosen18,["2026-12-06","2026-12-05","2026-12-04","2026-12-03","2026-12-02"])
+        self.assertEqual(q18["news_filter"]["pagination_status"],"STOPPED_NO_TOKEN")
+        self.assertEqual(q19["news_filter"]["window_start_utc"],"2026-11-07")
+        self.assertEqual(q19["news_filter"]["window_end_utc"],"2026-12-06")
+        self.assertEqual(q19["news_filter"]["selected_count"],2)
+        self.assertEqual(q19["news_filter"]["invalid_date_excluded"],1)
+        self.assertEqual(q19["news_filter"]["future_date_excluded"],1)
+        self.assertTrue(any("topic_selection_rule" in x["path"] for x in q19["evidence_fields"]))
+        for q in (q18,q19):
+            news_fields=[x for x in q["evidence_fields"] if x["path"].startswith("derived.news.")]
+            self.assertTrue(news_fields)
+            self.assertTrue(all(x["verification"]=="reported_unverified" for x in news_fields))
+            self.assertTrue(all(x["source_url"] and x["source_sha256"] and x["observed_at"] for x in news_fields if x["path"].endswith("published_at")))
+            self.assertIn("not a completeness claim",q["news_filter"]["coverage"])
+
+    def test_application_only_preflight_is_fresh_plan_bound_and_fail_closed(self):
+        from datetime import datetime, timezone
+        from unittest.mock import patch
+        from g04_runner import _live_preflight
+        from contract_capture import validate_capture
+        profile_path=ROOT/"profiles"/"tourism-0.2.8.json"; contract_path=G04/"tourism-0.2.8-owner-contract.json"
+        profile=load_profile(profile_path); captured=validate_capture(contract_path,profile_path)
+        profile_sha=hashlib.sha256(profile_path.read_bytes()).hexdigest(); contract_file_sha=hashlib.sha256(contract_path.read_bytes()).hexdigest()
+        plan_sha=sha256(canonical(self.plan)); run_id="g04-owner-live-r1-unit-approval"; approval_id="owner-approved-unit-1"
+        domains=sorted(profile.get("official_domains",[]))
+        approval={"schema_version":1,"owner_approved":True,"baseline":self.plan["baseline"],"plan_sha256":plan_sha,"question_set_sha256":self.plan["question_set_sha256"],"profile_sha256":profile_sha,"contract_sha256":captured["contract_sha256"],"contract_file_sha256":contract_file_sha,"max_mcp_calls":len(self.plan["calls"]),"max_calls_per_group":15,"deadline_seconds":600,"call_timeout_seconds":30,"max_response_bytes":1048576,"max_retries":0,"allowed_domains":domains,"allowed_http_methods":["GET"],"tls_required":True,"external_egress_control_confirmed":False,"run_id":run_id,"owner_application_only_exception":True,"approval_id":approval_id,"approved_at_utc":datetime.now(timezone.utc).isoformat()}
+        egress={"status":"OWNER_APPROVED_APPLICATION_ONLY","external_egress_control_confirmed":False,"approval_id":approval_id,"plan_sha256":plan_sha,"run_id":run_id,"control_id":"synthetic-unit-control","limitation":"unit test only; no external egress control is asserted","retry_limitation":"Core internal retry may occur; HTTP request count is unknown","allowed_domains":domains,"allowed_methods":["GET"],"tls_only":True}
+        with tempfile.TemporaryDirectory() as temp:
+            base=Path(temp); ap=base/"approval.json"; ep=base/"egress.json"; ap.write_text(json.dumps(approval),encoding="utf-8");ep.write_text(json.dumps(egress),encoding="utf-8")
+            with patch("g04_runner._installed_identity",return_value={"sdk":"2.3.0"}):
+                result=_live_preflight(profile_path=profile_path,plan=self.plan,plan_sha=plan_sha,contract_path=contract_path,approval_path=ap,egress_path=ep,owner_egress_controlled=False,bank_root=base,bank_python=base/"python.exe",run_id=run_id)
+                self.assertEqual(result[2]["egress_status"],"OWNER_APPROVED_APPLICATION_ONLY")
+                self.assertIs(result[2]["external_egress_control_confirmed"],False)
+                approval["plan_sha256"]="stale-plan"; ap.write_text(json.dumps(approval),encoding="utf-8")
+                with self.assertRaisesRegex(WorkflowError,"live_approval_mismatch:plan_sha256"):
+                    _live_preflight(profile_path=profile_path,plan=self.plan,plan_sha=plan_sha,contract_path=contract_path,approval_path=ap,egress_path=ep,owner_egress_controlled=False,bank_root=base,bank_python=base/"python.exe",run_id=run_id)
 
     def test_partial_not_found_unsupported_sdk_error_budget_and_deadline(self):
         class Adapter:

@@ -2,11 +2,11 @@
   "schema_version": 1,
   "mission": "G04-R1",
   "status": "IMPLEMENTATION_PENDING_CI",
-  "measured_at_utc": "2026-12-06T06:57:01.335393+00:00",
+  "measured_at_utc": "2026-12-06T07:08:32.169021+00:00",
   "score": {
-    "pass": 43,
+    "pass": 48,
     "total": 50,
-    "percent": 86.0,
+    "percent": 96.0,
     "formula": "100 × PASS / 50",
     "target_percent": 98,
     "target_met": false
@@ -149,15 +149,15 @@
       "id": "R20",
       "title": "خبرهای Q18 و تاریخ/مرتب‌سازی/پوشش",
       "required": true,
-      "status": "NOT_RUN",
-      "evidence": "شاهد کاملِ لازم برای PASS در این اجرا/محیط ثبت نشده؛ وضعیت عمداً باز مانده است."
+      "status": "PASS",
+      "evidence": "test_g04.py::test_news_window_top_five_topic_date_and_source_provenance verifies five newest valid dated rows, ordering, invalid/future exclusions and no-token pagination."
     },
     {
       "id": "R21",
       "title": "پنجره ۳۰روزه Q19 و قواعد تاریخ/موضوع",
       "required": true,
-      "status": "NOT_RUN",
-      "evidence": "شاهد کاملِ لازم برای PASS در این اجرا/محیط ثبت نشده؛ وضعیت عمداً باز مانده است."
+      "status": "PASS",
+      "evidence": "Same focused test verifies inclusive UTC range start-29 days through run date, topic matching, invalid/future exclusion and exact selected count."
     },
     {
       "id": "R22",
@@ -198,8 +198,8 @@
       "id": "R27",
       "title": "metadata منبع/تازگی/واحد و پرهیز از جامعیت",
       "required": true,
-      "status": "NOT_RUN",
-      "evidence": "شاهد کاملِ لازم برای PASS در این اجرا/محیط ثبت نشده؛ وضعیت عمداً باز مانده است."
+      "status": "PASS",
+      "evidence": "Same test verifies source_url, source_sha256, observed_at fallback and reported_unverified metadata; coverage is explicitly not a completeness claim."
     },
     {
       "id": "R28",
@@ -254,8 +254,8 @@
       "id": "R35",
       "title": "استثنای application-only تازه و وابسته به مجوز/طرح/run",
       "required": true,
-      "status": "PENDING",
-      "evidence": "شاهد کاملِ لازم برای PASS در این اجرا/محیط ثبت نشده؛ وضعیت عمداً باز مانده است."
+      "status": "PASS",
+      "evidence": "test_g04.py::test_application_only_preflight_is_fresh_plan_bound_and_fail_closed exercises positive application-only with current plan/run/approval and external_egress_control_confirmed=false; no process starts."
     },
     {
       "id": "R36",
@@ -283,7 +283,7 @@
       "title": "PowerShell 5.1/7، Unicode، Python/SDK قفل‌شده در CI",
       "required": true,
       "status": "PENDING",
-      "evidence": "شاهد کاملِ لازم برای PASS در این اجرا/محیط ثبت نشده؛ وضعیت عمداً باز مانده است."
+      "evidence": "New code/test commit requires a fresh locked SDK 2.3.0 CI run on Linux/Windows and Windows PowerShell 5.1/7; previous run 35 applies to prior commit only."
     },
     {
       "id": "R40",
@@ -317,8 +317,8 @@
       "id": "R44",
       "title": "تست deadline/budget/oversize/error/approval/hash",
       "required": true,
-      "status": "NOT_RUN",
-      "evidence": "شاهد کاملِ لازم برای PASS در این اجرا/محیط ثبت نشده؛ وضعیت عمداً باز مانده است."
+      "status": "PASS",
+      "evidence": "That focused test denies stale plan hash; existing negative tests cover missing approval/preflight, budget, deadline, oversize and SDK exception before or during dispatch."
     },
     {
       "id": "R45",
@@ -346,7 +346,7 @@
       "title": "رگرسیون G03/G04 و CI قفل‌شده روی دو سیستم‌عامل",
       "required": true,
       "status": "PENDING",
-      "evidence": "شاهد کاملِ لازم برای PASS در این اجرا/محیط ثبت نشده؛ وضعیت عمداً باز مانده است."
+      "evidence": "New code/test commit requires a fresh locked SDK 2.3.0 CI run on Linux/Windows and Windows PowerShell 5.1/7; previous run 35 applies to prior commit only."
     },
     {
       "id": "R49",
@@ -374,7 +374,7 @@
     },
     "C": {
       "status": "PASS",
-      "evidence": "Run 20261206T065800Z-g04-r1-final: 40/42 attempted/responded; 2 conditional page-2 calls NOT_RUN without token; 15 tools, 20 questions."
+      "evidence": "Run 20261206T070800Z-g04-r1-final2: 40/42 attempted/responded; two conditional page-2 calls NOT_RUN without token; 15 tools, 20 questions."
     },
     "D": {
       "status": "PASS",
@@ -386,11 +386,11 @@
     },
     "F": {
       "status": "PENDING_CI",
-      "evidence": "Local: 73/73 full regression tests and SDK 1.29.0. Required CI pinned 2.3.0 and Windows PS5.1/7 for new commit remains pending."
+      "evidence": "Previous run 35 was green on commit adb6e61, but this latest code fix/test requires a fresh pinned SDK 2.3.0 CI and Windows PS5.1/7 run."
     },
     "G": {
       "status": "PASS",
-      "evidence": "Complete synthetic-live PowerShell/Python CLI path is configured in CI; local CLI run is full end-to-end STDIO, with zero bank/reference requests."
+      "evidence": "Full CLI synthetic-live run 20261206T070800Z-g04-r1-final2 traversed plan/resolver/stdio fixture; no bank/reference requests."
     },
     "H": {
       "status": "OWNER_LIVE_PENDING",
@@ -415,7 +415,7 @@
       "questions": 20,
       "bank_http_requests": 0,
       "semantic": "GOLD_PENDING",
-      "run_id": "20261206T065800Z-g04-r1-final"
+      "run_id": "20261206T070800Z-g04-r1-final2"
     },
     "replay": {
       "source_archive_sha256": "be872e2a5df96f8379e68b55955768f2ba8df546bb9d4349b5b411e2462b6a5a",
@@ -425,7 +425,7 @@
       "tools_in_owner_contract": 15,
       "network_requests_by_replay": 0
     },
-    "local_regression": "14/14 G04 tests and 73/73 full acceptance-harness tests passed on local MCP SDK 1.29.0; CI still uses pinned 2.3.0 and Windows matrix pending."
+    "local_regression": "16/16 G04 tests and 75/75 full acceptance-harness tests passed on local MCP SDK 1.29.0; fresh CI with pinned 2.3.0 is pending."
   },
   "limitations": [
     "fixture synthetic است و پذیرش معنایی یا Gold نیست.",

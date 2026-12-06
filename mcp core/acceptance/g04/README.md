@@ -30,7 +30,7 @@
 - `g04_adapter.py`, `g04_workflow.py`, `g04_runner.py`: transport، resolver/engine، پیش‌بررسی و بسته‌بندی شواهد.
 - `fixture_input_schemas.json`: schemaهای ۱۵ ابزار fixture بر اساس قرارداد واقعی.
 - `replay-owner-capture.json`: استخراج کوچک و redacted از capture تاریخی به‌همراه هش منشأ.
-- `test_g04.py`: ۱۴ آزمون مرتبط G04؛ پس از اصلاح انتظار شاخهٔ شرطی ۱۴/۱۴ گذشت.
+- `test_g04.py`: ۱۶ آزمون مرتبط G04؛ پس از اصلاح انتظار شاخهٔ شرطی ۱۶/۱۶ گذشت.
 - `artifacts/offline-fixture-evidence.zip`: خروجی مسیر کامل CLI/STDIO مصنوعی، manifest و trace؛ هیچ دادهٔ اجرای زنده نیست.
 - `G04_R1_ACCEPTANCE.json`: وضعیت ۵۰ کنترل و گیت A تا H، بدون PASS برای شواهد ارائه‌نشده.
 - `G04_R1_REPORT_FA.md`: مقایسهٔ baseline/replay/fixture، جدول ۲۰ پرسش و دستور مالک.
