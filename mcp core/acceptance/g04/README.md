@@ -73,3 +73,14 @@ $run='g04-owner-live-r2-'+[guid]::NewGuid().ToString('N'); & 'e:\shahab-mcp\gard
 ```
 
 `external_egress_control_confirmed=false` باید در مجوز واقعی بماند مگر کنترل مستقل شبکه واقعاً برقرار و اثبات شده باشد. Core ممکن است برای برخی خطاهای HTTP retry داخلی کند؛ `max_retries=0` فقط retry هارنس را محدود می‌کند و تعداد درخواست HTTP از شمار MCP قابل استنتاج نیست. اگر پیش‌بررسی/مجوز رد شد، همان run را خودکار تکرار نکنید؛ ابتدا مالک باید مشکل را بررسی و مجوز تازه صادر کند.
+
+# بازپخش تشخیصی G04-R3
+
+اسکریپت `g04_r3_replay.py` دو قالب تاریخی archive گردشگری و سامان را آفلاین می‌خواند، CRC و manifest را کنترل می‌کند، رکوردها را به شناسهٔ طرح نرمال می‌کند و صرفاً وضعیت‌های مستقیم اجرا و مشاهده‌های عمومیِ شاهددار را projection می‌کند. اجرا:
+
+```text
+python "mcp core/acceptance/g04/g04_r3_replay.py" --tourism "evidence(7).zip" --saman "evidence(6).zip" --out actual.json
+python verify_r3.py --captures <owner-capture-directory> --actual actual.json --output score.json
+```
+
+خروجی این اسکریپت Gold یا ارزیابی کامل معنایی نیست. در وضعیت فعلی facts معنایی ۳۰گانهٔ گردشگری و ۱۲گانهٔ سامان تولید نمی‌شوند و ارزیابی مستقل شکست می‌خورد؛ مسیر live، ارزیاب کامل ۲۰ پرسش و M01–M31 نیز هنوز به این ورودی مشترک وصل/احراز نشده‌اند. وضعیت این محدودیت‌ها در `G04_R3_ACCEPTANCE.json` و `G04_R3_REPORT_FA.md` ثبت شده است.

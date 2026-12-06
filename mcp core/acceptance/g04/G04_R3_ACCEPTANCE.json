@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "mission": "G04-R3",
+  "status": "FAIL_WITH_DOCUMENTED_LIMITATIONS",
+  "success_threshold": {
+    "per_bank_minimum": 0.98,
+    "record_accuracy_required": 1.0,
+    "independent_verifier_exit_code_required": 0
+  },
+  "inputs": {
+    "tourism_run_id": "g04-owner-live-004-OWNER-APPROVED",
+    "tourism_archive_sha256": "199c8f110971e32e5152aa8ca271748451a5edf478ccc1bd34bbcf2275c10b33",
+    "saman_run_id": "saman-g04-offline-003",
+    "saman_archive_sha256": "05f476ab520c22479f1fa0ecc1cbb0b0f353bc2eb8780137c5d3446f601f506a",
+    "oracle_sha256": "63057849ebdc04cdccf081e9eb089f2fda2d0bee666abde7f8ebbbfc43eebbd5",
+    "raw_archives_or_oracle_committed": false
+  },
+  "baseline": {
+    "tourism_replay": "BLOCKED_BEFORE_ASSESSMENT: old importer rejected the 44-call R3 archive layout and additional diagnosis.json member",
+    "saman_replay": "BLOCKED_BEFORE_ASSESSMENT: old importer assumed the tourism envelope and root-level plan hash; R1 workflow results use a different envelope",
+    "semantic_baseline_note": "Earlier 0-TP projections were adapter diagnostics, not the native R3 verifier projection."
+  },
+  "independent_verifier": {
+    "status": "FAIL",
+    "exit_code": 1,
+    "errors": 45,
+    "error_breakdown": {
+      "invalid_or_missing_fact_evidence": 42,
+      "question_fact_inventory_mismatch": 1,
+      "tourism_threshold_failed": 1,
+      "saman_threshold_failed": 1
+    },
+    "datasets": {
+      "tourism": {
+        "observations": {"tp": 67, "fp": 0, "fn": 0},
+        "precision": 1.0,
+        "recall": 1.0,
+        "attribution_accuracy": 1.0,
+        "facts_correct": 0,
+        "facts_total": 30,
+        "fact_accuracy": 0.0,
+        "records_correct": 44,
+        "records_total": 44,
+        "record_accuracy": 1.0,
+        "pass": false
+      },
+      "saman": {
+        "observations": {"tp": 55, "fp": 0, "fn": 0},
+        "precision": 1.0,
+        "recall": 1.0,
+        "attribution_accuracy": 1.0,
+        "facts_correct": 0,
+        "facts_total": 12,
+        "fact_accuracy": 0.0,
+        "records_correct": 46,
+        "records_total": 46,
+        "record_accuracy": 1.0,
+        "pass": false
+      }
+    }
+  },
+  "tests": {
+    "local_full_acceptance_unittest": {"passed": 88, "failed": 0, "sdk": "1.29.0", "locked_sdk": "2.3.0"},
+    "r3_replay_regressions": {"passed": 4, "failed": 0},
+    "M01_M31": {"status": "NOT_RUN", "passed": 0, "required": 31},
+    "ci_on_final_commit": "PENDING"
+  },
+  "gates": {
+    "R3-A": "PASS_INPUT_INTEGRITY_AND_INVENTORY",
+    "R3-B": "FAIL_FACT_ACCURACY_AND_INDEPENDENT_VERIFIER",
+    "R3-C": "PARTIAL_OBSERVATIONS_HAVE_VALID_WITNESSES; FACT_AND_FULL_SEMANTIC_LINKAGE_UNRESOLVED",
+    "R3-D": "FAIL_M01_M31_NOT_RUN",
+    "R3-E": "PARTIAL_RECORD_STATUS_PROJECTION_EXISTS; NOT_INTEGRATED_WITH_FULL_LIVE_DIAGNOSTIC_PATH",
+    "R3-F": "PARTIAL_BOTH_HISTORICAL_ENVELOPES_INGESTED; SHARED_LIVE_EVALUATOR_AND_FULL_20Q_NEEDS_NOT_PROVEN",
+    "R3-G": "PENDING_LOCKED_CI_ON_FINAL_COMMIT",
+    "R3-H": "PASS_NO_LIVE_CALLS_NO_GOLD_NO_CORE_OR_BANK_CHANGES_NO_MERGE"
+  },
+  "semantic_acceptance": "GOLD_PENDING",
+  "answers": null,
+  "scores": null,
+  "owner_live": "NOT_RUN_IN_THIS_MISSION",
+  "merge": "NOT_PERFORMED"
+}
