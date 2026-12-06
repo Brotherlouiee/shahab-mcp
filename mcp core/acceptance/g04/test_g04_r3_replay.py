@@ -86,6 +86,26 @@ def test_manifest_tamper_fails_closed(tmp_path):
         raise AssertionError("tampered archive must be rejected")
 
 
+def test_jsonl_result_divergence_fails_closed(tmp_path):
+    path = _archive(tmp_path)
+    with zipfile.ZipFile(path) as archive:
+        members = {name: archive.read(name) for name in archive.namelist() if name != "MANIFEST_SHA256.txt"}
+    rows = [json.loads(row) for row in members["invocations.jsonl"].decode().splitlines()]
+    rows[0]["business_status"] = "ok"
+    members["invocations.jsonl"] = ("\n".join(json.dumps(row, ensure_ascii=False) for row in rows) + "\n").encode()
+    manifest = "".join(f"{sha(value)}  {name}\n" for name, value in members.items()).encode()
+    with zipfile.ZipFile(path, "w") as archive:
+        for name, value in members.items():
+            archive.writestr(name, value)
+        archive.writestr("MANIFEST_SHA256.txt", manifest)
+    try:
+        load_capture(path)
+    except ValueError as exc:
+        assert "jsonl_result_mismatch" in str(exc)
+    else:
+        raise AssertionError("JSONL/result divergence must be rejected")
+
+
 class R3ReplayTests(unittest.TestCase):
     def run_with_tmp(self, function):
         with tempfile.TemporaryDirectory() as directory:
@@ -102,3 +122,6 @@ class R3ReplayTests(unittest.TestCase):
 
     def test_tamper_fails_closed(self):
         self.run_with_tmp(test_manifest_tamper_fails_closed)
+
+    def test_jsonl_result_mismatch_fails_closed(self):
+        self.run_with_tmp(test_jsonl_result_divergence_fails_closed)

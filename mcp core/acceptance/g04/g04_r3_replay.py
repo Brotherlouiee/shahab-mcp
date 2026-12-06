@@ -78,6 +78,11 @@ def load_capture(path: Path) -> dict:
         if not isinstance(native_calls, list):
             raise ValueError("capture_native_calls_missing")
         inv_by_id = {x.get("plan_call_id") or x.get("call_id"): x for x in invocations}
+        native_by_id = {x.get("plan_call_id") or x.get("call_id"): x for x in native_calls}
+        if len(inv_by_id) != len(invocations) or len(native_by_id) != len(native_calls):
+            raise ValueError("capture_duplicate_invocation_id")
+        if len(invocations) != len(native_calls) or set(inv_by_id) != set(native_by_id):
+            raise ValueError("capture_jsonl_result_inventory_mismatch")
         plan_by_id = {x.get("call_id"): x for x in plan.get("calls", [])}
         if len(plan_by_id) != len(plan.get("calls", [])):
             raise ValueError("capture_duplicate_plan_id")
@@ -89,6 +94,13 @@ def load_capture(path: Path) -> dict:
                 raise ValueError("capture_call_plan_inventory_mismatch:" + str(cid))
             seen.add(cid)
             invocation = inv_by_id.get(cid)
+            for key in ("call_id", "status", "business_status", "response_sha256", "structured_sha256"):
+                if invocation.get(key) is not None and native.get(key) is not None and invocation[key] != native[key]:
+                    raise ValueError("capture_jsonl_result_mismatch:" + cid + ":" + key)
+            planned_questions = plan_by_id[cid].get("question_ids", [])
+            reported_questions = native.get("question_ids", invocation.get("question_ids", []))
+            if list(reported_questions or []) != list(planned_questions or []):
+                raise ValueError("capture_question_mapping_mismatch:" + cid)
             call = dict(native)
             if invocation:
                 for key in ("raw_response", "structured", "response_sha256", "structured_sha256", "transport_status", "response_status", "business_status", "status", "attempted", "sources"):
@@ -107,6 +119,10 @@ def load_capture(path: Path) -> dict:
                     raise ValueError("capture_response_hash_mismatch:" + cid)
                 if structured is not None and call.get("structured_sha256") and sha(canonical(structured)) != call["structured_sha256"]:
                     raise ValueError("capture_structured_hash_mismatch:" + cid)
+                if invocation.get("raw_response") is not None and invocation.get("response_sha256") and sha(canonical(invocation["raw_response"])) != invocation["response_sha256"]:
+                    raise ValueError("capture_invocation_response_hash_mismatch:" + cid)
+                if invocation.get("structured") is not None and invocation.get("structured_sha256") and sha(canonical(invocation["structured"])) != invocation["structured_sha256"]:
+                    raise ValueError("capture_invocation_structured_hash_mismatch:" + cid)
             normalized.append(call)
         if seen != set(plan_by_id):
             raise ValueError("capture_missing_call_records")

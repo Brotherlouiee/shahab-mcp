@@ -32,7 +32,11 @@
     },
     "datasets": {
       "tourism": {
-        "observations": {"tp": 67, "fp": 0, "fn": 0},
+        "observations": {
+          "tp": 67,
+          "fp": 0,
+          "fn": 0
+        },
         "precision": 1.0,
         "recall": 1.0,
         "attribution_accuracy": 1.0,
@@ -45,7 +49,11 @@
         "pass": false
       },
       "saman": {
-        "observations": {"tp": 55, "fp": 0, "fn": 0},
+        "observations": {
+          "tp": 55,
+          "fp": 0,
+          "fn": 0
+        },
         "precision": 1.0,
         "recall": 1.0,
         "attribution_accuracy": 1.0,
@@ -60,10 +68,28 @@
     }
   },
   "tests": {
-    "local_full_acceptance_unittest": {"passed": 88, "failed": 0, "sdk": "1.29.0", "locked_sdk": "2.3.0"},
-    "r3_replay_regressions": {"passed": 4, "failed": 0},
-    "M01_M31": {"status": "NOT_RUN", "passed": 0, "required": 31},
-    "ci_on_final_commit": "PENDING"
+    "local_full_acceptance_unittest": {
+      "passed": 88,
+      "failed": 0,
+      "sdk": "1.29.0",
+      "locked_sdk": "2.3.0"
+    },
+    "r3_replay_regressions": {
+      "passed": 5,
+      "failed": 0
+    },
+    "M01_M31": {
+      "status": "NOT_RUN",
+      "passed": 0,
+      "required": 31
+    },
+    "ci_on_final_commit": "PENDING",
+    "prior_commit_ci": {
+      "commit": "6270d455700b99579545d11c892cd3e4ac82d478",
+      "run_id": 47639887524,
+      "result": "PASS_LINUX_AND_WINDOWS",
+      "scope_note": "This run predates the JSONL/result consistency guard; it does not validate the current final commit."
+    }
   },
   "gates": {
     "R3-A": "PASS_INPUT_INTEGRITY_AND_INVENTORY",
