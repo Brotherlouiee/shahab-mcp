@@ -52,6 +52,46 @@ class G04ContractTests(unittest.TestCase):
         with self.assertRaisesRegex(WorkflowError, "prior_call"):
             validate_plan(bad, self.questions, self.aliases, self.schemas, "live")
 
+    def test_owner_capture_replay_proves_old_selector_repairs_without_new_network(self):
+        replay=read_json(G04/"replay-owner-capture.json")
+        self.assertEqual(replay["fixture_kind"],"OWNER_CAPTURE_REPLAY_EXTRACT")
+        self.assertEqual(replay["source_archive_sha256"],"be872e2a5df96f8379e68b55955768f2ba8df546bb9d4349b5b411e2462b6a5a")
+        services=replay["calls"]["services_catalog"]["data"]["services"]
+        docs=replay["calls"]["documents_catalog"]["data"]["documents"]
+        specs={
+            "normal":{"aliases":["سپرده کوتاه مدت عادی"],"family_id":"deposits","service_type":"deposit_product"},
+            "special":{"aliases":["سپرده کوتاه مدت ویژه"],"family_id":"deposits","service_type":"deposit_product"},
+            "long":{"aliases":["سپرده بلندمدت"],"family_id":"deposits","service_type":"deposit_product"},
+            "repair":{"aliases":["تعمیر و بازسازی مسکن"],"family_id":"loans","service_type":"loan_product"}}
+        selected={}
+        for name,match in specs.items():
+            selected[name]=resolve({"$select":{"from_call_id":"capture","path":"data.services","value_field":"service_id","match":{"fields":["title","link_text"],**match}}},{"capture":{"data":{"services":services}}})
+        self.assertEqual(len(set(selected.values())),4)
+        account=resolve({"$select":{"from_call_id":"capture","path":"data.documents","value_field":"document_id","match":{"fields":["title"],"exact":"برگ درخواست افتتاح حساب.pdf"}}},{"capture":{"data":{"documents":docs}}})
+        fx=resolve({"$select":{"from_call_id":"capture","path":"data.documents","value_field":"document_id","match":{"fields":["title"],"exact":"برگ درخواست افتتاح حساب سپرده ارزی.pdf"}}},{"capture":{"data":{"documents":docs}}})
+        self.assertNotEqual(account,fx)
+        self.assertEqual(len(replay["historical_call_statuses"]),23)
+        self.assertEqual(sum(r["status"]=="DEPENDENCY_BLOCKED" for r in replay["historical_call_statuses"]),7)
+        self.assertEqual(replay["calls"]["sitemap"]["data"]["nodes"][0]["node_type"],"category")
+        self.assertEqual(len(replay["calls"]["categories"]["data"]["categories"]),3)
+
+    def test_live_launcher_splats_arguments_to_python_argv(self):
+        launcher=(G04/"Run-G04-20Q.ps1").read_text(encoding="utf-8-sig")
+        self.assertIn("$pythonArgs += @('--run-id',$RunId,'--bank-project-root'", launcher)
+        self.assertNotIn("$args += @('--bank-project-root'", launcher)
+
+    def test_selector_uses_exact_alias_family_and_trace(self):
+        spec={"$select":{"from_call_id":"catalog","path":"data.services","value_field":"service_id",
+            "match":{"fields":["title"],"aliases":["سپرده کوتاه‌مدت عادی"],"family_id":"deposits","service_type":"deposit_product"}}}
+        rows={"catalog":{"data":{"services":[
+            {"title":"سپرده کوتاه مدت عادی","service_id":"normal","family_id":"deposits","service_type":"deposit_product"},
+            {"title":"سپرده کوتاه مدت ویژه","service_id":"special","family_id":"deposits","service_type":"deposit_product"}]}}}
+        trace=[]
+        self.assertEqual(resolve(spec,rows,trace),"normal")
+        self.assertEqual(trace[0]["selected_id"],"normal")
+        with self.assertRaisesRegex(DependencyBlocked,"negative_index"):
+            resolve({"$select":{"from_call_id":"catalog","path":"data.services.-1","value_field":"service_id","match":{"contains":"عادی"}}},rows)
+
     def test_selector_missing_ambiguous_and_normalized(self):
         spec = {"$select": {"from_call_id": "catalog", "path": "items", "value_field": "id",
                             "match": {"contains": "حساب جاری", "fields": ["title"]}}}
@@ -61,6 +101,36 @@ class G04ContractTests(unittest.TestCase):
             resolve(spec, {"catalog": {"items": [{"title": "حساب جاري", "id": "1"},
                                                   {"title": "حساب جاری ویژه", "id": "2"}]}})
         self.assertEqual(resolve(spec, {"catalog": {"items": [{"title": "حساب جاري", "id": "1"}]}}), "1")
+
+    def test_engine_timeout_exception_oversize_and_blocked_dependency_are_isolated(self):
+        import asyncio
+        class Adapter:
+            tools={}
+            async def call_tool(self,name,args):
+                if name=="timeout": await asyncio.sleep(.05)
+                if name=="raise": raise RuntimeError("fixture exception")
+                if name=="oversize": return {"structured":{"data":{"payload":"x"*200}},"raw":{"payload":"x"*200},"transport_status":"RESPONSE_RECEIVED"}
+                return {"structured":{"status":"not_found","data":{"items":[]}},"raw":{"status":"not_found"},"transport_status":"RESPONSE_RECEIVED"}
+        async def run():
+            plan={"calls":[{"call_id":n,"tool":n,"group":"g","question_ids":[],"arguments":{"live":{}}} for n in ("timeout","raise","oversize","missing")]}
+            plan["calls"].append({"call_id":"dependent","tool":"ok","group":"g","question_ids":[],"arguments":{"live":{"id":{"$select":{"from_call_id":"missing","path":"data.items","value_field":"id","match":{"exact":"x","fields":["id"]}}}}}})
+            result=await WorkflowEngine(max_calls=5,max_per_group=5,deadline_seconds=2,call_timeout_seconds=.01,max_response_bytes=100).run(plan,Adapter(),"live")
+            return result
+        r=asyncio.run(run()); rows={x["call_id"]:x for x in r["results"]}
+        self.assertEqual(rows["timeout"]["status"],"TIMEOUT")
+        self.assertEqual(rows["raise"]["status"],"SDK_ERROR")
+        self.assertEqual(rows["oversize"]["status"],"RESPONSE_OVERSIZE")
+        self.assertNotIn("structured",rows["oversize"])
+        self.assertIsNotNone(rows["oversize"]["structured_sha256"])
+        self.assertEqual(rows["dependent"]["status"],"DEPENDENCY_BLOCKED")
+
+    def test_plan_rejects_missing_schema_and_over_49_r1_cap(self):
+        missing=dict(self.schemas); missing.pop(next(iter(missing)))
+        with self.assertRaisesRegex(WorkflowError,"input_schema_missing"):
+            validate_plan(self.plan,self.questions,self.aliases,missing,"live")
+        bad=json.loads(json.dumps(self.plan));bad["budgets"]["max_calls"]=50
+        with self.assertRaisesRegex(WorkflowError,"plan_call_budget_invalid"):
+            validate_plan(bad,self.questions,self.aliases,self.schemas,"live")
 
     def test_partial_not_found_unsupported_sdk_error_budget_and_deadline(self):
         class Adapter:
@@ -111,11 +181,31 @@ class G04ContractTests(unittest.TestCase):
         from g04_runner import _live_preflight
         with tempfile.TemporaryDirectory() as temp:
             base = Path(temp)
-            with self.assertRaisesRegex(WorkflowError, "external_egress_control_not_confirmed"):
+            with self.assertRaises(FileNotFoundError):
                 _live_preflight(profile_path=base/"profile.json", plan={}, plan_sha="x",
                     contract_path=base/"contract.json", approval_path=base/"approval.json",
                     egress_path=base/"egress.json", owner_egress_controlled=False,
-                    bank_root=base/"bank", bank_python=base/"python.exe")
+                    bank_root=base/"bank", bank_python=base/"python.exe",run_id="fresh-test-run")
+
+    def test_full_cli_synthetic_live_uses_approved_plan_args_without_bank(self):
+        import contextlib,io
+        with tempfile.TemporaryDirectory(prefix="G04 synthetic-live ") as temp:
+            out=Path(temp)/"اجرای آزمون"
+            stdout=io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                code=__import__("g04_runner").main(["--plan",str(G04/"tourism_20q_plan.json"),
+                    "--questions",str(G04/"questions.json"),"--profile",str(ROOT/"profiles"/"tourism-0.2.8.json"),
+                    "--contract",str(G04/"tourism-0.2.8-owner-contract.json"),"--mode","live",
+                    "--synthetic-live-test","--output",str(out)])
+            self.assertEqual(code,0)
+            self.assertTrue(stdout.getvalue().isascii())
+            result=read_json(out/"result.json")
+            self.assertEqual(result["result_kind"],"NOT_A_BANK_RESULT")
+            self.assertEqual(result["mode"],"live")
+            self.assertEqual(result["budget"]["actual_calls"],40)
+            self.assertEqual(sum(x.get("call_kind")=="conditional" and x.get("status")=="NOT_RUN" for x in result["calls"]),2)
+            self.assertEqual(result["network"]["bank_http_requests"],0)
+            self.assertEqual(result["semantic_acceptance"],"GOLD_PENDING")
 
     def test_reusable_engine_with_real_adapter_on_small_synthetic_live_plan(self):
         async def run():
@@ -176,8 +266,11 @@ class G04ContractTests(unittest.TestCase):
             self.assertEqual(result["semantic_acceptance"], "GOLD_PENDING")
             self.assertIsNone(result["semantic_scores"])
             self.assertEqual(len(result["questions"]), 20)
-            self.assertEqual(result["budget"]["actual_calls"], 23)
+            self.assertEqual(result["budget"]["actual_calls"], 40)
             self.assertEqual(len({x["tool"] for x in result["calls"]}), 15)
+            self.assertEqual(len(result["calls"]), len(self.plan["calls"]))
+            self.assertEqual(sum(x.get("attempted",False) for x in result["calls"]), 40)
+            self.assertEqual(sum(x.get("call_kind")=="conditional" and x.get("status")=="NOT_RUN" for x in result["calls"]), 2)
             call_ids = {x["call_id"] for x in result["calls"]}
             self.assertTrue(all(set(q["call_ids"]) <= call_ids for q in result["questions"]))
             self.assertTrue(all(q["score"] is None for q in result["questions"]))

@@ -1,48 +1,41 @@
-# تحویل G04 ـ runner استاندارد ۲۰ سؤال گردشگری
+# بستهٔ اجرای G04 و اصلاحیهٔ R1
 
-## محدوده و مبنا
+## هدف و مرز
 
-این بسته runner ثابت G04 را برای گردشگری 0.2.8 فراهم می‌کند: فایل پرسش‌های Q01 تا Q20، برنامهٔ نسخه‌دار فراخوانی‌ها، Adapter عمومی MCP/STDIO، موتور گردش کار مستقل از سؤال و بانک، اجرای آفلاین با fixture واقعی MCP SDK، بستهٔ شواهد، تست‌ها و راه‌انداز PowerShell. هیچ تغییری در کد Core، Profile بانک، Wheel بانکی یا قرارداد واقعی انجام نمی‌شود. آزمون زنده از ابر اجرا نمی‌شود و پاسخ fixture هرگز پاسخ بانک معرفی نمی‌شود.
+این پوشه اجرای تکرارپذیر ۲۰ پرسش ثابت برای Tourism 0.2.8 را فراهم می‌کند: طرح نسخه‌دار، adapter و engine مستقل MCP/STDIO، runner، replay محدود از capture واقعی مالک، fixture مصنوعی، تست‌ها و راه‌انداز PowerShell. هسته، Profile و wheel بانک تغییر نکرده‌اند. هیچ درخواست زنده به بانک یا وب‌سایت در این اصلاحیه انجام نشده است.
 
-مبنای شاخه، `main` پس از ادغام PR8 است: `39101e29ca6768fc97b6f13c3d6f3cb27e4d0e26`. هش سند تسک: `48c84daa3ad7dc93bbfa49b0b9a52abc4618a16bec656356eed1579d74a01875`. قرارداد پیوست مالک عیناً استفاده شد، بدون capture یا بازسازی: SHA-256 فایل `717ea30d29b39b5e004890e2cc43a7e3c465670f3216cd88ce9341f829a76d3e`؛ SHA-256 قراردادی canonical `1dabd3304f46fa49a84a41fdd27cb1efcae13a23602f0450e8600f06a3f029fd`؛ ۱۵ ابزار، `owner_tools_list`، صفر فراخوانی capture و اعتبارسنجی `VALID` مقابل Profile گردشگری 0.2.8.
+قرارداد همان ورودی واقعی مالک است و دوباره استخراج یا بازسازی نشده: هش فایل `717ea30d29b39b5e004890e2cc43a7e3c465670f3216cd88ce9341f829a76d3e`، هش canonical `1dabd3304f46fa49a84a41fdd27cb1efcae13a23602f0450e8600f06a3f029fd`، Profile SHA `297d91fd02e937443f0c548dafcf4fb8a769d9399e699c674082b820e58767b9`. سؤال‌ها تغییری نکرده‌اند و SHA آنها `dbc6910d07ff29ff82168e755d424080ff9c5002ea030ea4afaaec468e9f7378` است.
 
-## نتیجهٔ گیت‌های ثابت
+## نتیجهٔ R1
 
-| گیت | وضعیت | شاهد/محدودیت |
+طرح `tourism-g04-20q-v2` دارای ۴۲ فراخوانی ممکن، ۱۵ ابزار و ۲۰ سؤال است؛ سقف سخت ۴۹ است. هفت call قبلی با replay capture و انتخاب‌های دقیق‌تر بررسی شدند. آزمون کامل CLI در حالت synthetic-live dispatch کرد و از ۴۲ حالت ممکن، ۴۰ فراخوانی پاسخ گرفت؛ دو صفحهٔ دوم به‌علت نبود token همان اجرا به‌درستی `NOT_RUN` شدند. هیچ وابستگی مسدودی، درخواست بانکی یا درخواست مرجع در fixture رخ نداد. پاسخ‌ها synthetic هستند و نتیجه `NOT_A_BANK_RESULT`، نمره‌ها null و `GOLD_PENDING` است.
+
+| گیت | وضعیت | توضیح |
 |---|---|---|
-| G04-A | PASS | ۲۰ متن و شناسهٔ ثابت؛ validator طرح، schema، DAG، ابزارها، نگاشت پرسش و سقف‌ها را کنترل می‌کند؛ آزمون طرح خراب رد می‌شود. |
-| G04-B | PASS | `g04_adapter.py` و `g04_workflow.py` مستقل از runner/سؤال‌اند؛ تست یک plan تک‌فراخوانی با همان موتور و Adapter واقعی STDIO fixture را اجرا می‌کند. |
-| G04-C | PASS | اجرای offline از SDK و STDIO واقعی؛ ۲۳ فراخوانی برنامه‌ریزی‌شده، ۱۵ نام ابزار، ۲۰ رکورد سؤال و ZIP قابل بررسی. تمام محتوا synthetic و بدون درخواست بانک/مرجع است. |
-| G04-D | PASS | تست selector مفقود/مبهم، partial/not_found/not_supported، خطای SDK و raw error، deadline، سقف گروه و fail-closed کنترل egress. وضعیت معنایی PASS تولید نمی‌شود. |
-| G04-E | PASS | `result.json`, `questions.json`, `plan.json`, `invocations.jsonl`, گزارش و manifest داخل ZIP؛ آزمون ZIP و SHA هر عضو، ارجاعات سؤال→فراخوانی و null بودن امتیازها را کنترل می‌کند. |
-| G04-F | PASS | GitHub Actions روی commit اصلاحی، Linux و Windows را با SDK قفل‌شدهٔ 2.3.0 گذراند؛ ۶۷ آزمون Python و smokeهای PowerShell 5.1 و 7 موفق شدند. |
-| G04-G | PASS | مسیر یکپارچهٔ synthetic با همان plan/Adapter/engine و اجرای کوچک مستقل؛ اجرای زنده بدون کنترل egress بیرونی پیش از فایل‌ها/فرایند متوقف می‌شود. هیچ بانک زنده فراخوانی نشده است. |
-| G04-H | OWNER_LIVE_PENDING | باید فقط روی رایانهٔ مالک، پس از تأیید فایل approval و گواهی واقعی egress، یک بار اجرا شود. این محیط دسترسی/گواهی egress مالک را ندارد؛ هیچ اجرای زنده یا پاسخ واقعی ادعا نشده است. |
+| A | PASS محلی | schema و plan ثابت، نگاشت، ابزارها و بودجه آزموده شد. |
+| B | PASS محلی | adapter و engine قابل استفادهٔ مستقل؛ آزمون plan کوچک دارد. |
+| C | PASS محلی | CLI/STDIO مصنوعی: ۴۰ پاسخ، ۲ شاخهٔ شرطی `NOT_RUN`، ۱۵ ابزار، ۲۰ سؤال. |
+| D | PASS محلی | selectorها، خطا، timeout، oversize و وضعیت‌های business بررسی شدند. |
+| E | PASS محلی | evidence ZIP و manifest و CRC بررسی شدند. |
+| F | PENDING_CI | SDK محلی ۱٫۲۹ است؛ lock برابر ۲٫۳٫۰ است. CI جدید هنوز باید اجرا شود. |
+| G | PASS محلی | مسیر CLI کامل با fixture؛ صفر درخواست بانک و مرجع. |
+| H | OWNER_LIVE_PENDING | فقط مالک پس از تأیید تازه؛ تکرار اجرای بانک در این محیط انجام نمی‌شود. |
 
-وضعیت پیاده‌سازی `IMPLEMENTATION_COMPLETE_OWNER_LIVE_PENDING` است؛ گیت H بدون اجرای مالک باز می‌ماند. امتیاز معنایی هر ۲۰ پرسش `null` و `GOLD_PENDING` است.
+وضعیت R1 `IMPLEMENTATION_PENDING_CI` است. تعداد PASS/50 و شاهد هر کنترل در `G04_R1_ACCEPTANCE.json` آمده؛ گزارش تفصیلی و جدول ۲۰ سؤال در `G04_R1_REPORT_FA.md` است. اجرای مالک و پذیرش معنایی انجام نشده‌اند.
 
-در نخستین CI، Linux موفق شد و Windows همهٔ ۶۷ آزمون Python را با SDK قفل‌شده گذراند؛ smoke PowerShell 5.1 در آخرین چاپ خلاصه به‌علت encoding پیش‌فرض cp1252 شکست خورد، هرچند فایل‌های run ساخته شده بودند. طبق T17 خروجی کوتاه CLI به JSON ASCII-safe تغییر کرد و تست مسیر فارسی اکنون stdout را ASCII-only کنترل می‌کند. اجرای دوباره روی commit اصلاحی، هر دو job و smokeهای PowerShell 5.1 و 7 را با موفقیت گذراند.
+## فایل‌های کلیدی
 
-## پیاده‌سازی و خروجی آفلاین
+- `tourism_20q_plan.json`: plan نسخهٔ دوم؛ هش canonical در JSON پذیرش و گزارش ثبت شده است.
+- `tourism-0.2.8-owner-contract.json` و `questions.json`: ورودی‌های پین‌شده و بدون تغییر.
+- `g04_adapter.py`, `g04_workflow.py`, `g04_runner.py`: transport، resolver/engine، پیش‌بررسی و بسته‌بندی شواهد.
+- `fixture_input_schemas.json`: schemaهای ۱۵ ابزار fixture بر اساس قرارداد واقعی.
+- `replay-owner-capture.json`: استخراج کوچک و redacted از capture تاریخی به‌همراه هش منشأ.
+- `test_g04.py`: ۱۴ آزمون مرتبط G04؛ پس از اصلاح انتظار شاخهٔ شرطی ۱۴/۱۴ گذشت.
+- `artifacts/offline-fixture-evidence.zip`: خروجی مسیر کامل CLI/STDIO مصنوعی، manifest و trace؛ هیچ دادهٔ اجرای زنده نیست.
+- `G04_R1_ACCEPTANCE.json`: وضعیت ۵۰ کنترل و گیت A تا H، بدون PASS برای شواهد ارائه‌نشده.
+- `G04_R1_REPORT_FA.md`: مقایسهٔ baseline/replay/fixture، جدول ۲۰ پرسش و دستور مالک.
+- `mission_ledger.jsonl`: خطاها، جست‌وجوی دانش فنی، علت، تغییر و نتیجهٔ آزمون.
 
-- `questions.json`: متن دقیق و ثابت بیست پرسش؛ نمره‌ها null و بررسی انسانی در انتظار است.
-- `tourism_20q_plan.json`: ۲۳ call برای پوشش ۱۵ ابزار، پنج گروه، وابستگی‌های selector و سقف ثابت G04؛ هش قرارداد به فایل واقعی مالک متصل است.
-- `g04_adapter.py`: مدیریت نشست MCP SDK/STDIO، initialize، tools/list، اعتبارسنجی inventory/schema، زمان، خطا و پاسخ خام.
-- `g04_workflow.py`: اجرای plan تزریق‌پذیر و مستقل از بانک، resolver قطعی selector فارسی، کنترل schema، زمان و بودجه.
-- `g04_runner.py`: preflight، اتصال Adapter/engine، گزارش بی‌طرف، JSON/JSONL/manifest و ZIP؛ semantic score تولید نمی‌کند.
-- `test_g04.py`: هشت آزمون regression/integration برای گیت‌های A تا G.
-- `Run-G04-20Q.ps1`: اجرای واحد PowerShell؛ live فقط با ورودی‌های صریح مالک و egress تأییدشده.
-- `mission_ledger.jsonl`: خطاهای مرحلهٔ توسعه، جست‌وجوی دانش فنی، علت، اقدام و شاهد اعتبارسنجی.
-- `artifacts/offline-fixture-evidence.zip`: بستهٔ synthetic حاصل اجرای واقعی مسیر SDK/STDIO، شامل JSON/JSONL/گزارش/manifest؛ شواهد بانک نیست.
+## دستور اجرای مالک
 
-محدودیت آزمون توسعه: interpreter این محیط `mcp==1.29.0` داشت؛ نسخهٔ `mcp==2.3.0` در فایل lock است. بنابراین اجرای محلی ۸ تست نشانگر سلامت کد در SDK موجود است، نه جایگزین CI قفل‌شده. آزمون زندهٔ گردشگری، آزمون مالک، آزمون شبکه و Gold در این محیط اجرا نشده‌اند.
-
-## اجرای مالک پس از آماده‌شدن شاخه
-
-یک‌بار فایل approval و egress attestation واقعی و منطبق با هش plan، پرسش‌ها، Profile، contract، دامنه‌های مجاز و بودجه را در مسیرهای محلی مالک آماده کنید. فایل‌های نمونه یا ساختگی معتبر نیستند. مسیر Python باید همان محیط دارای Wheel گردشگری 0.2.8، Core 0.2.3 و MCP SDK 2.3.0 باشد. سپس از PowerShell 5.1 در checkout این شاخه:
-
-```powershell
-& 'E:\SHAHAB-MCP\mcp core\acceptance\g04\Run-G04-20Q.ps1' -Mode live -BankProjectRoot 'E:\SHAHAB-MCP\MCP گردشگری' -BankPython 'E:\SHAHAB-MCP\MCP گردشگری\.venv\Scripts\python.exe' -ApprovalFile 'E:\SHAHAB-MCP\acceptance-20q-g04\owner-approval.json' -EgressAttestation 'E:\SHAHAB-MCP\acceptance-20q-g04\egress-attestation.json' -OwnerEgressControlled YES -Output 'E:\SHAHAB-MCP\acceptance-runs\g04-owner-live-001' -OpenOutput
-```
-
-فایل‌های تأیید در این بسته ساخته نشده‌اند و باید گواهی واقعی مالک را بازتاب دهند؛ در نبود آن‌ها اجرا باید متوقف شود. ZIP در `E:\SHAHAB-MCP\acceptance-runs\g04-owner-live-001\evidence.zip` ساخته و باز می‌شود. اجرای مالک یک‌باره است؛ در صورت شکست شبکه/محیط، خروجی و خطا حفظ شود و خودکار تکرار نشود.
+فقط پس از بررسی و تأیید صریح plan جدید و ایجاد دو فایل واقعی `owner-approval.json` و `egress-attestation.json` برای run تازه از همین هش‌ها استفاده شود. مجوز run قبلی قابل استفاده مجدد نیست. گواهی application-only کنترل مستقل egress را ثابت نمی‌کند و گزارش این محدودیت را حفظ می‌کند. مسیرها و فرمان دقیق در گزارش فارسی ثبت شده است. خروجی اجرا در `E:\SHAHAB-MCPcceptance-runs\g04-owner-live-002\evidence.zip` خواهد بود و نباید روی ZIP synthetic نوشته شود.

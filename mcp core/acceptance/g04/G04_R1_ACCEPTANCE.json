@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "mission": "G04-R1",
+  "status": "IMPLEMENTATION_PENDING_CI",
+  "measured_at_utc": "2026-12-06T06:57:01.335393+00:00",
+  "score": {
+    "pass": 43,
+    "total": 50,
+    "percent": 86.0,
+    "formula": "100 × PASS / 50",
+    "target_percent": 98,
+    "target_met": false
+  },
+  "controls": [
+    {
+      "id": "R01",
+      "title": "پرسش‌ها و هش مصوب، ۲۰ شناسه و متن ثابت",
+      "required": true,
+      "status": "PASS",
+      "evidence": "test_g04.py::test_fixed_plan_questions_tools_and_budgets؛ questions.json SHA-256 ثابت است."
+    },
+    {
+      "id": "R02",
+      "title": "قرارداد/Profile واقعی و هش‌ها بدون تغییر و اعتبارسنجی",
+      "required": true,
+      "status": "PASS",
+      "evidence": "tourism-0.2.8-owner-contract.json SHA-256 و canonical contract در preflight؛ قرارداد از ورودی مالک نگهداری شده است."
+    },
+    {
+      "id": "R03",
+      "title": "طرح نسخه‌دار ۲۰ سؤال، ۱۵ ابزار و سقف فراخوانی",
+      "required": true,
+      "status": "PASS",
+      "evidence": "tourism_20q_plan.json: schema v2، 42 call سقف مجوز، 15 ابزار؛ validator سقف 49 و سقف گروه را بررسی می‌کند."
+    },
+    {
+      "id": "R04",
+      "title": "نگاشت دوسویه، نوع فراخوانی و رد پیوند نامعتبر",
+      "required": true,
+      "status": "PASS",
+      "evidence": "test_g04.py::test_bad_budget_and_non_prior_dependency_are_rejected و validator نگاشت پرسش/فراخوانی."
+    },
+    {
+      "id": "R05",
+      "title": "اعتبارسنجی پیش از راه‌اندازی و رد schema ناقص",
+      "required": true,
+      "status": "PASS",
+      "evidence": "test_g04.py::test_live_preflight_fails_closed_before_files_or_transport؛ schema ناقص در تست رد می‌شود."
+    },
+    {
+      "id": "R06",
+      "title": "DAG و selector محدود، بدون وابستگی آینده",
+      "required": true,
+      "status": "PASS",
+      "evidence": "test_g04.py::test_bad_budget_and_non_prior_dependency_are_rejected و آزمون negative-index/path."
+    },
+    {
+      "id": "R07",
+      "title": "نرمال‌سازی فارسی/عربی و بلندمدت/بلند مدت",
+      "required": true,
+      "status": "PASS",
+      "evidence": "test_g04.py::test_selector_missing_ambiguous_and_normalized."
+    },
+    {
+      "id": "R08",
+      "title": "تطبیق دقیق alias و خانواده و رد ابهام",
+      "required": true,
+      "status": "PASS",
+      "evidence": "test_g04.py::test_selector_uses_exact_alias_family_and_trace و test_selector_missing_ambiguous_and_normalized."
+    },
+    {
+      "id": "R09",
+      "title": "شناسه معتبر و trace منبع همان اجرا",
+      "required": true,
+      "status": "PASS",
+      "evidence": "trace انتخاب در test_g04.py::test_selector_uses_exact_alias_family_and_trace."
+    },
+    {
+      "id": "R10",
+      "title": "بازپخش کاتالوگ واقعی و انتخاب محصول‌های هدف",
+      "required": true,
+      "status": "PASS",
+      "evidence": "test_g04.py::test_owner_capture_replay_proves_old_selector_repairs_without_new_network؛ replay-owner-capture.json."
+    },
+    {
+      "id": "R11",
+      "title": "بازپخش سند واقعی و تفکیک فرم عادی/ارزی",
+      "required": true,
+      "status": "PASS",
+      "evidence": "آزمون replay فرم‌های عادی/ارزی و شناسه‌های منبع در test_g04.py."
+    },
+    {
+      "id": "R12",
+      "title": "bootstrap دسته‌ها/seedها بدون اختراع دسته حساب",
+      "required": true,
+      "status": "PASS",
+      "evidence": "tourism_20q_plan.json وابستگی categories و seedها را دارد؛ replay به داده ثبت‌شده محدود است."
+    },
+    {
+      "id": "R13",
+      "title": "مسیر مستقل صفحه و دیجیتال و پرهیز از fetch جعلی",
+      "required": true,
+      "status": "PASS",
+      "evidence": "tourism_20q_plan.json مسیرهای مستقل دیجیتال را دارد؛ selector فقط شناسه مشاهده‌شده را می‌پذیرد."
+    },
+    {
+      "id": "R14",
+      "title": "طرح جزئیات حساب و سپرده‌های هدف",
+      "required": true,
+      "status": "PASS",
+      "evidence": "۱۲ فراخوانی گروه products در طرح v2؛ fixture dispatch و شناسه پویا."
+    },
+    {
+      "id": "R15",
+      "title": "طرح چهار تسهیلات و استفاده مجدد Q10/Q20",
+      "required": true,
+      "status": "PASS",
+      "evidence": "فراخوانی‌های هدفمند service_details در طرح و آزمون dispatch synthetic."
+    },
+    {
+      "id": "R16",
+      "title": "تفکیک Q03/Q09 و اسناد/لینک از محتوا",
+      "required": true,
+      "status": "PASS",
+      "evidence": "فراخوانی مستقل ارز/فرم در plan و selectorهای replay."
+    },
+    {
+      "id": "R17",
+      "title": "جست‌وجوی مستقل ضمانت/ضامن/وثیقه",
+      "required": true,
+      "status": "PASS",
+      "evidence": "search_guarantee، search_guarantor و search_collateral مستقل در plan."
+    },
+    {
+      "id": "R18",
+      "title": "فهرست دیجیتال بدون query و FAQهای مجزا",
+      "required": true,
+      "status": "PASS",
+      "evidence": "digital_catalog بدون query و دو FAQ جدا در plan."
+    },
+    {
+      "id": "R19",
+      "title": "تماس/شعب مستقل و وضعیت unsupported",
+      "required": true,
+      "status": "PASS",
+      "evidence": "contact و branches مستقل؛ branches فقط read-only/unsupported را به‌عنوان پاسخ کسب‌وکار ثبت می‌کند."
+    },
+    {
+      "id": "R20",
+      "title": "خبرهای Q18 و تاریخ/مرتب‌سازی/پوشش",
+      "required": true,
+      "status": "NOT_RUN",
+      "evidence": "شاهد کاملِ لازم برای PASS در این اجرا/محیط ثبت نشده؛ وضعیت عمداً باز مانده است."
+    },
+    {
+      "id": "R21",
+      "title": "پنجره ۳۰روزه Q19 و قواعد تاریخ/موضوع",
+      "required": true,
+      "status": "NOT_RUN",
+      "evidence": "شاهد کاملِ لازم برای PASS در این اجرا/محیط ثبت نشده؛ وضعیت عمداً باز مانده است."
+    },
+    {
+      "id": "R22",
+      "title": "RSS فهرست سپس feed_id و دریافت آیتم",
+      "required": true,
+      "status": "PASS",
+      "evidence": "rss_catalog سپس فراخوانی conditional rss_items؛ نتیجه fixture 40 پاسخ دارد."
+    },
+    {
+      "id": "R23",
+      "title": "صفحه‌بندی محدود با token همان اجرا یا NOT_RUN",
+      "required": true,
+      "status": "PASS",
+      "evidence": "دو page-2 بدون token وضعیت NOT_RUN؛ test_g04.py assertion دو شاخهٔ شرطی."
+    },
+    {
+      "id": "R24",
+      "title": "شواهد field-level و دلیل فقدان خاص",
+      "required": true,
+      "status": "PASS",
+      "evidence": "گزارش نتیجه دارای evidence_fields و missing_evidence فیلدبه‌فیلد."
+    },
+    {
+      "id": "R25",
+      "title": "عدم کامل‌نمایی partial/not_found/unsupported",
+      "required": true,
+      "status": "PASS",
+      "evidence": "test_g04.py::test_partial_not_found_unsupported_sdk_error_budget_and_deadline."
+    },
+    {
+      "id": "R26",
+      "title": "اولویت وضعیت‌ها و حفظ شواهد در ۲۰ رکورد",
+      "required": true,
+      "status": "PASS",
+      "evidence": "۲۰ رکورد نتیجه و اولویت status در g04_runner.py."
+    },
+    {
+      "id": "R27",
+      "title": "metadata منبع/تازگی/واحد و پرهیز از جامعیت",
+      "required": true,
+      "status": "NOT_RUN",
+      "evidence": "شاهد کاملِ لازم برای PASS در این اجرا/محیط ثبت نشده؛ وضعیت عمداً باز مانده است."
+    },
+    {
+      "id": "R28",
+      "title": "answer/score تهی و GOLD_PENDING",
+      "required": true,
+      "status": "PASS",
+      "evidence": "test_g04.py بررسی answer/score=null و semantic_acceptance=GOLD_PENDING."
+    },
+    {
+      "id": "R29",
+      "title": "پاسخ خام/ساختاریافته/خطا و هش قابل بازبینی",
+      "required": true,
+      "status": "PASS",
+      "evidence": "invocations.jsonl و manifest داخل ZIP؛ آزمون package integrity."
+    },
+    {
+      "id": "R30",
+      "title": "محدودسازی payload بزرگ و جلوگیری از dependency",
+      "required": true,
+      "status": "PASS",
+      "evidence": "test_g04.py::test_engine_timeout_exception_oversize_and_blocked_dependency_are_isolated."
+    },
+    {
+      "id": "R31",
+      "title": "مهلت شامل start/call/close و ثبت فراخوانی‌های اجرا‌نشده",
+      "required": true,
+      "status": "PASS",
+      "evidence": "WorkflowEngine timeout و start/close deadline؛ آزمون timeout/deadline."
+    },
+    {
+      "id": "R32",
+      "title": "بودجه مصوب/گروهی و شمارنده‌های سازگار، بدون retry",
+      "required": true,
+      "status": "PASS",
+      "evidence": "budget actual/planned/attempted/responded/blocked و group_counts در result.json؛ retries=0."
+    },
+    {
+      "id": "R33",
+      "title": "جداسازی exception و ثبت شکست قابل‌تحلیل",
+      "required": true,
+      "status": "PASS",
+      "evidence": "آزمون جداسازی exception/SDK error و خروجی کامل."
+    },
+    {
+      "id": "R34",
+      "title": "strict preflight و fail-closed هویت/هش/قرارداد",
+      "required": true,
+      "status": "PASS",
+      "evidence": "تست preflight رد مجوز/ورودی پیش از شروع transport."
+    },
+    {
+      "id": "R35",
+      "title": "استثنای application-only تازه و وابسته به مجوز/طرح/run",
+      "required": true,
+      "status": "PENDING",
+      "evidence": "شاهد کاملِ لازم برای PASS در این اجرا/محیط ثبت نشده؛ وضعیت عمداً باز مانده است."
+    },
+    {
+      "id": "R36",
+      "title": "عدم ادعای کنترل egress بیرونی یا شمار HTTP داخلی",
+      "required": true,
+      "status": "PASS",
+      "evidence": "result.json تصریح می‌کند external control false/SYNTHETIC_NO_NETWORK؛ HTTP داخلی NOT_MEASURED در حالت live واقعی."
+    },
+    {
+      "id": "R37",
+      "title": "state/cache جدا و جلوگیری از overwrite/retry خودکار",
+      "required": true,
+      "status": "PASS",
+      "evidence": "runner مسیر runtime sibling را جدا و overwrite را رد می‌کند؛ تست preflight/launcher."
+    },
+    {
+      "id": "R38",
+      "title": "launcher و argv صحیح؛ مسیر مثبت و fail-closed",
+      "required": true,
+      "status": "PASS",
+      "evidence": "test_g04.py::test_live_launcher_splats_arguments_to_python_argv و launcher فعلی."
+    },
+    {
+      "id": "R39",
+      "title": "PowerShell 5.1/7، Unicode، Python/SDK قفل‌شده در CI",
+      "required": true,
+      "status": "PENDING",
+      "evidence": "شاهد کاملِ لازم برای PASS در این اجرا/محیط ثبت نشده؛ وضعیت عمداً باز مانده است."
+    },
+    {
+      "id": "R40",
+      "title": "fixture با آرگومان‌های واقعی، شناسه پویا و resolver مشترک",
+      "required": true,
+      "status": "PASS",
+      "evidence": "اجرای کامل CLI با --synthetic-live-test؛ 40 dispatch از 42 امکان، 15 ابزار، dynamic run_id و بدون بانک."
+    },
+    {
+      "id": "R41",
+      "title": "dispatch همه ضروری‌ها، ۱۵ ابزار و ۲۰ پرسش",
+      "required": true,
+      "status": "PASS",
+      "evidence": "synthetic CLI: 20 سؤال، 15 ابزار؛ 40 dispatch؛ دو صفحهٔ اختیاری بدون token به‌درستی NOT_RUN."
+    },
+    {
+      "id": "R42",
+      "title": "capture اصلی با provenance/هش و تفکیک synthetic",
+      "required": true,
+      "status": "PASS",
+      "evidence": "replay-owner-capture.json با source archive SHA و provenance؛ test replay موارد selector."
+    },
+    {
+      "id": "R43",
+      "title": "تست منفی selector/status بدون ادعای معنایی",
+      "required": true,
+      "status": "PASS",
+      "evidence": "آزمون‌های missing/ambiguous/invalid selector و business statuses."
+    },
+    {
+      "id": "R44",
+      "title": "تست deadline/budget/oversize/error/approval/hash",
+      "required": true,
+      "status": "NOT_RUN",
+      "evidence": "شاهد کاملِ لازم برای PASS در این اجرا/محیط ثبت نشده؛ وضعیت عمداً باز مانده است."
+    },
+    {
+      "id": "R45",
+      "title": "بازاستفاده engine/adapter مستقل روی plan کوچک",
+      "required": true,
+      "status": "PASS",
+      "evidence": "test_g04.py::test_reusable_engine_with_real_adapter_on_small_synthetic_live_plan."
+    },
+    {
+      "id": "R46",
+      "title": "ZIP/CRC/manifest/JSON و trace قابل ردیابی",
+      "required": true,
+      "status": "PASS",
+      "evidence": "artifacts/offline-fixture-evidence.zip: unzip CRC success، manifest/member hash، result/plan/question/contract/trace."
+    },
+    {
+      "id": "R47",
+      "title": "شمارنده‌های planned/attempted/responded و ابزارها",
+      "required": true,
+      "status": "PASS",
+      "evidence": "result.json شمارنده‌های approval/actual/responded، ابزارهای advertised/attempted و گروه‌ها را جدا می‌کند."
+    },
+    {
+      "id": "R48",
+      "title": "رگرسیون G03/G04 و CI قفل‌شده روی دو سیستم‌عامل",
+      "required": true,
+      "status": "PENDING",
+      "evidence": "شاهد کاملِ لازم برای PASS در این اجرا/محیط ثبت نشده؛ وضعیت عمداً باز مانده است."
+    },
+    {
+      "id": "R49",
+      "title": "دستور مالک، یک run تازه، بودجه و مسیر خروجی",
+      "required": true,
+      "status": "PASS",
+      "evidence": "G04_R1_REPORT_FA.md specifies actual owner checkout/bank/Python paths, current plan hash, fresh approval/attestation requirement, one run only, run-id and output ZIP path; launch parameters were checked against Run-G04-20Q.ps1. Owner files remain to be created and approved by the owner."
+    },
+    {
+      "id": "R50",
+      "title": "گزارش فارسی و جدول ۲۰ پرسش و مقایسه قبل/بعد",
+      "required": false,
+      "status": "PASS",
+      "evidence": "گزارش تفصیلی فارسی در G04_R1_REPORT_FA.md شامل ماتریس ۲۰ پرسش و تفکیک capture/replay/fixture."
+    }
+  ],
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidence": "۲۰ سؤال ثابت؛ plan v2 schema/DAG/بودجه و ۱۵ ابزار در تست."
+    },
+    "B": {
+      "status": "PASS",
+      "evidence": "Adapter/engine مستقل؛ plan کوچک با stdio fixture."
+    },
+    "C": {
+      "status": "PASS",
+      "evidence": "Run 20261206T065800Z-g04-r1-final: 40/42 attempted/responded; 2 conditional page-2 calls NOT_RUN without token; 15 tools, 20 questions."
+    },
+    "D": {
+      "status": "PASS",
+      "evidence": "آزمون‌های منفی selector، خطا، deadline، oversize و وضعیت‌های business."
+    },
+    "E": {
+      "status": "PASS",
+      "evidence": "ZIP، manifest، CRC و trace بررسی شده؛ semantic score تهی."
+    },
+    "F": {
+      "status": "PENDING_CI",
+      "evidence": "Local: 73/73 full regression tests and SDK 1.29.0. Required CI pinned 2.3.0 and Windows PS5.1/7 for new commit remains pending."
+    },
+    "G": {
+      "status": "PASS",
+      "evidence": "Complete synthetic-live PowerShell/Python CLI path is configured in CI; local CLI run is full end-to-end STDIO, with zero bank/reference requests."
+    },
+    "H": {
+      "status": "OWNER_LIVE_PENDING",
+      "evidence": "یک اجرای تازه فقط پس از تأیید مالک؛ مجوز قبلی به plan جدید منتقل نمی‌شود."
+    }
+  },
+  "evidence": {
+    "plan_sha256_canonical": "1bcbacf48074a542514d007880eee15a0315c9a6e978f2d34c2e188231a76ed0",
+    "plan_file_sha256": "cd246ced3662d5cfc031114512cf3b066343be9f2bd03beacc5fdd151f4eb6e6",
+    "question_sha256": "dbc6910d07ff29ff82168e755d424080ff9c5002ea030ea4afaaec468e9f7378",
+    "contract_file_sha256": "717ea30d29b39b5e004890e2cc43a7e3c465670f3216cd88ce9341f829a76d3e",
+    "contract_canonical_sha256": "1dabd3304f46fa49a84a41fdd27cb1efcae13a23602f0450e8600f06a3f029fd",
+    "capture_replay_sha256": "2d55730ef787d36c9b49640457d73e57a737741443c24e9ea9a1571021b83d0e",
+    "fixture_run_id": "20261206T064900Z-synthetic-r1",
+    "fixture": {
+      "planned": 42,
+      "attempted": 40,
+      "responded": 40,
+      "conditional_not_run": 2,
+      "tools_advertised": 15,
+      "tools_attempted": 15,
+      "questions": 20,
+      "bank_http_requests": 0,
+      "semantic": "GOLD_PENDING",
+      "run_id": "20261206T065800Z-g04-r1-final"
+    },
+    "replay": {
+      "source_archive_sha256": "be872e2a5df96f8379e68b55955768f2ba8df546bb9d4349b5b411e2462b6a5a",
+      "source_calls_captured": 16,
+      "historically_blocked": 7,
+      "questions": 20,
+      "tools_in_owner_contract": 15,
+      "network_requests_by_replay": 0
+    },
+    "local_regression": "14/14 G04 tests and 73/73 full acceptance-harness tests passed on local MCP SDK 1.29.0; CI still uses pinned 2.3.0 and Windows matrix pending."
+  },
+  "limitations": [
+    "fixture synthetic است و پذیرش معنایی یا Gold نیست.",
+    "capture/replay فقط run تاریخی را بازبینی می‌کند؛ هیچ تماس تازه‌ای با بانک/مرجع انجام نشد.",
+    "دو page-2 به‌علت نبود token در fixture، با وضعیت NOT_RUN ثبت شدند.",
+    "اجرای مالک، CI قفل‌شده پس از commit R1، و گواهی egress تازه هنوز pending است."
+  ]
+}

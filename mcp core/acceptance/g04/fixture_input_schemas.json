@@ -1,0 +1,446 @@
+{
+  "fx_sitemap": {
+    "properties": {
+      "refresh": {
+        "default": false,
+        "description": "Force a fresh GET.",
+        "title": "Refresh",
+        "type": "boolean"
+      },
+      "limit": {
+        "default": 100,
+        "description": "Maximum returned nodes.",
+        "maximum": 200,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      },
+      "page_token": {
+        "default": null,
+        "description": "Opaque offset token.",
+        "title": "Page Token",
+        "type": "string"
+      }
+    },
+    "type": "object",
+    "title": "sitemapArguments"
+  },
+  "fx_categories": {
+    "properties": {
+      "parent_id": {
+        "default": null,
+        "description": "Optional parent category.",
+        "title": "Parent Id",
+        "type": "string"
+      },
+      "query": {
+        "default": null,
+        "description": "Filter category title.",
+        "title": "Query",
+        "type": "string"
+      },
+      "limit": {
+        "default": 50,
+        "description": "Maximum results.",
+        "maximum": 200,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      }
+    },
+    "type": "object",
+    "title": "categoriesArguments"
+  },
+  "fx_list_pages": {
+    "properties": {
+      "category_id": {
+        "description": "Category identifier.",
+        "title": "Category Id",
+        "type": "string"
+      },
+      "include_descendants": {
+        "default": false,
+        "description": "Include descendants when known.",
+        "title": "Include Descendants",
+        "type": "boolean"
+      },
+      "limit": {
+        "default": 50,
+        "description": "Maximum results.",
+        "maximum": 200,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      },
+      "page_token": {
+        "default": null,
+        "description": "Opaque offset token.",
+        "title": "Page Token",
+        "type": "string"
+      }
+    },
+    "required": [
+      "category_id"
+    ],
+    "type": "object",
+    "title": "list_pagesArguments"
+  },
+  "fx_read_page": {
+    "properties": {
+      "page_id": {
+        "description": "Page identifier.",
+        "title": "Page Id",
+        "type": "string"
+      },
+      "max_chars": {
+        "default": 12000,
+        "description": "Maximum extracted characters.",
+        "maximum": 40000,
+        "minimum": 1,
+        "title": "Max Chars",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "page_id"
+    ],
+    "type": "object",
+    "title": "read_pageArguments"
+  },
+  "fx_services": {
+    "properties": {
+      "category_id": {
+        "default": null,
+        "description": "Optional category identifier.",
+        "title": "Category Id",
+        "type": "string"
+      },
+      "limit": {
+        "default": 50,
+        "description": "Maximum results.",
+        "maximum": 200,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      },
+      "page_token": {
+        "default": null,
+        "description": "Opaque offset token.",
+        "title": "Page Token",
+        "type": "string"
+      }
+    },
+    "type": "object",
+    "title": "servicesArguments"
+  },
+  "fx_service_details": {
+    "properties": {
+      "service_id": {
+        "description": "Service identifier from services.",
+        "title": "Service Id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "service_id"
+    ],
+    "type": "object",
+    "title": "service_detailsArguments"
+  },
+  "fx_search": {
+    "properties": {
+      "query": {
+        "description": "Search terms.",
+        "title": "Query",
+        "type": "string"
+      },
+      "category_id": {
+        "default": null,
+        "description": "Optional category filter.",
+        "title": "Category Id",
+        "type": "string"
+      },
+      "content_type": {
+        "default": null,
+        "description": "Optional page content type.",
+        "title": "Content Type",
+        "type": "string"
+      },
+      "limit": {
+        "default": 20,
+        "description": "Maximum results.",
+        "maximum": 200,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "type": "object",
+    "title": "searchArguments"
+  },
+  "fx_documents": {
+    "properties": {
+      "category_id": {
+        "default": null,
+        "description": "Optional category identifier.",
+        "title": "Category Id",
+        "type": "string"
+      },
+      "service_id": {
+        "default": null,
+        "description": "Optional service identifier.",
+        "title": "Service Id",
+        "type": "string"
+      },
+      "page_id": {
+        "default": null,
+        "description": "Optional parent page identifier.",
+        "title": "Page Id",
+        "type": "string"
+      },
+      "document_type": {
+        "default": null,
+        "description": "Optional document type.",
+        "title": "Document Type",
+        "type": "string"
+      },
+      "limit": {
+        "default": 50,
+        "description": "Maximum results.",
+        "maximum": 200,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      }
+    },
+    "type": "object",
+    "title": "documentsArguments"
+  },
+  "fx_read_document": {
+    "properties": {
+      "document_id": {
+        "description": "Document identifier from documents.",
+        "title": "Document Id",
+        "type": "string"
+      },
+      "page_range": {
+        "default": null,
+        "description": "PDF page range such as 1-2.",
+        "title": "Page Range",
+        "type": "string"
+      },
+      "sheet": {
+        "default": null,
+        "description": "XLSX sheet name.",
+        "title": "Sheet",
+        "type": "string"
+      },
+      "max_rows": {
+        "default": 100,
+        "description": "Maximum table rows.",
+        "maximum": 1000,
+        "minimum": 1,
+        "title": "Max Rows",
+        "type": "integer"
+      },
+      "max_chars": {
+        "default": 12000,
+        "description": "Maximum text characters.",
+        "maximum": 40000,
+        "minimum": 1,
+        "title": "Max Chars",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "document_id"
+    ],
+    "type": "object",
+    "title": "read_documentArguments"
+  },
+  "fx_digital_systems": {
+    "properties": {
+      "platform": {
+        "default": null,
+        "description": "Optional platform filter.",
+        "title": "Platform",
+        "type": "string"
+      },
+      "query": {
+        "default": null,
+        "description": "Optional label filter.",
+        "title": "Query",
+        "type": "string"
+      },
+      "service_id": {
+        "default": null,
+        "description": "Optional service identifier.",
+        "title": "Service Id",
+        "type": "string"
+      }
+    },
+    "type": "object",
+    "title": "digital_systemsArguments"
+  },
+  "fx_contact": {
+    "properties": {
+      "channel_type": {
+        "default": null,
+        "description": "Optional channel type.",
+        "title": "Channel Type",
+        "type": "string"
+      },
+      "department": {
+        "default": null,
+        "description": "Optional department label.",
+        "title": "Department",
+        "type": "string"
+      }
+    },
+    "type": "object",
+    "title": "contactArguments"
+  },
+  "fx_branches": {
+    "properties": {
+      "province": {
+        "default": null,
+        "description": "Optional province filter.",
+        "title": "Province",
+        "type": "string"
+      },
+      "city": {
+        "default": null,
+        "description": "Optional city filter.",
+        "title": "City",
+        "type": "string"
+      },
+      "branch_code": {
+        "default": null,
+        "description": "Branch code as text.",
+        "title": "Branch Code",
+        "type": "string"
+      },
+      "query": {
+        "default": null,
+        "description": "Optional text filter.",
+        "title": "Query",
+        "type": "string"
+      },
+      "limit": {
+        "default": 50,
+        "description": "Maximum results.",
+        "maximum": 200,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      },
+      "page_token": {
+        "default": null,
+        "description": "Opaque offset token.",
+        "title": "Page Token",
+        "type": "string"
+      }
+    },
+    "type": "object",
+    "title": "branchesArguments"
+  },
+  "fx_news": {
+    "properties": {
+      "query": {
+        "default": null,
+        "description": "Optional title filter.",
+        "title": "Query",
+        "type": "string"
+      },
+      "category_id": {
+        "default": null,
+        "description": "Optional category filter.",
+        "title": "Category Id",
+        "type": "string"
+      },
+      "from_date": {
+        "default": null,
+        "description": "Inclusive date filter when dates are parseable.",
+        "title": "From Date",
+        "type": "string"
+      },
+      "to_date": {
+        "default": null,
+        "description": "Inclusive date filter when dates are parseable.",
+        "title": "To Date",
+        "type": "string"
+      },
+      "limit": {
+        "default": 20,
+        "description": "Maximum results.",
+        "maximum": 200,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      },
+      "page_token": {
+        "default": null,
+        "description": "Opaque offset token.",
+        "title": "Page Token",
+        "type": "string"
+      }
+    },
+    "type": "object",
+    "title": "newsArguments"
+  },
+  "fx_rss": {
+    "properties": {
+      "feed_id": {
+        "default": null,
+        "description": "Feed identifier returned by discovery.",
+        "title": "Feed Id",
+        "type": "string"
+      },
+      "limit": {
+        "default": 20,
+        "description": "Maximum feed items.",
+        "maximum": 200,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      }
+    },
+    "type": "object",
+    "title": "rssArguments"
+  },
+  "fx_faq": {
+    "properties": {
+      "category_id": {
+        "default": null,
+        "description": "Optional category identifier.",
+        "title": "Category Id",
+        "type": "string"
+      },
+      "service_id": {
+        "default": null,
+        "description": "Optional service identifier.",
+        "title": "Service Id",
+        "type": "string"
+      },
+      "query": {
+        "default": null,
+        "description": "Optional text filter.",
+        "title": "Query",
+        "type": "string"
+      },
+      "limit": {
+        "default": 20,
+        "description": "Maximum results.",
+        "maximum": 200,
+        "minimum": 1,
+        "title": "Limit",
+        "type": "integer"
+      }
+    },
+    "type": "object",
+    "title": "faqArguments"
+  }
+}

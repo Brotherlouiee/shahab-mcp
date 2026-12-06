@@ -37,6 +37,9 @@ jobs:
         run: |
           $acceptance = Join-Path $PWD 'mcp core\acceptance'
           $python = (Get-Command python).Source
+          $g04Synthetic = Join-Path $env:RUNNER_TEMP 'G04 synthetic-live بی‌خطر'
+          & (Join-Path $acceptance 'g04\Run-G04-20Q.ps1') -Mode synthetic-live -Output $g04Synthetic -HarnessPythonPath $python
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $g04Synthetic 'evidence.zip'))) { throw 'G04 synthetic-live full CLI path failed or did not emit evidence.zip.' }
           $g04Output = Join-Path $env:RUNNER_TEMP 'G04 پذیرش آفلاین'
           & (Join-Path $acceptance 'g04\Run-G04-20Q.ps1') -Mode offline -Output $g04Output -HarnessPythonPath $python
           if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $g04Output 'evidence.zip'))) { throw 'G04 PowerShell offline runner failed on the Unicode/space path.' }
@@ -92,6 +95,9 @@ jobs:
         run: |
           $acceptance = Join-Path $PWD 'mcp core\acceptance'
           $python = (Get-Command python).Source
+          $g04Synthetic = Join-Path $env:RUNNER_TEMP 'G04 synthetic-live بی‌خطر'
+          & (Join-Path $acceptance 'g04\Run-G04-20Q.ps1') -Mode synthetic-live -Output $g04Synthetic -HarnessPythonPath $python
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $g04Synthetic 'evidence.zip'))) { throw 'G04 synthetic-live full CLI path failed or did not emit evidence.zip.' }
           $g04Output = Join-Path $env:RUNNER_TEMP 'G04 پذیرش آفلاین'
           & (Join-Path $acceptance 'g04\Run-G04-20Q.ps1') -Mode offline -Output $g04Output -HarnessPythonPath $python
           if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $g04Output 'evidence.zip'))) { throw 'G04 PowerShell offline runner failed on the Unicode/space path.' }

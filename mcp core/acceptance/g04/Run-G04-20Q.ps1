@@ -1,11 +1,12 @@
 ﻿[CmdletBinding()]
 param(
-    [Parameter(Mandatory=$true)][ValidateSet('offline','live')][string]$Mode,
+    [Parameter(Mandatory=$true)][ValidateSet('offline','live','synthetic-live')][string]$Mode,
     [Parameter(Mandatory=$true)][string]$Output,
     [string]$BankProjectRoot,
     [string]$BankPython,
     [string]$ApprovalFile,
     [string]$EgressAttestation,
+    [string]$RunId,
     [ValidateSet('YES','NO')][string]$OwnerEgressControlled = 'NO',
     [string]$HarnessPythonPath = 'python',
     [switch]$OpenOutput
@@ -20,20 +21,22 @@ $profile = Join-Path $acceptance 'profiles\tourism-0.2.8.json'
 $contract = Join-Path $PSScriptRoot 'tourism-0.2.8-owner-contract.json'
 if ($Mode -eq 'live') {
     foreach ($required in @($BankProjectRoot,$BankPython,$ApprovalFile,$EgressAttestation)) {
-        if ([string]::IsNullOrWhiteSpace($required)) { throw 'Live mode requires bank paths, owner approval, and enforced egress attestation.' }
+        if ([string]::IsNullOrWhiteSpace($required)) { throw 'Live mode requires bank paths, owner approval, and an egress attestation or explicit application-only exception.' }
     }
     foreach ($file in @($BankProjectRoot,$BankPython,$ApprovalFile,$EgressAttestation)) {
         if (-not (Test-Path -LiteralPath $file)) { throw "Required live input is missing: $file" }
     }
-    if ($OwnerEgressControlled -ne 'YES') { throw 'Live mode requires externally enforced owner egress control.' }
     $python = $BankPython
 } else {
     $python = $HarnessPythonPath
 }
+$engineMode = if ($Mode -eq 'synthetic-live') { 'live' } else { $Mode }
 $pythonArgs = @('-B',$runner,'--plan',$plan,'--questions',$questions,'--profile',$profile,
-          '--contract',$contract,'--mode',$Mode,'--output',$Output)
+          '--contract',$contract,'--mode',$engineMode,'--output',$Output)
+if ($Mode -eq 'synthetic-live') { $pythonArgs += '--synthetic-live-test' }
 if ($Mode -eq 'live') {
-    $args += @('--bank-project-root',$BankProjectRoot,'--bank-python',$BankPython,
+    if ([string]::IsNullOrWhiteSpace($RunId)) { throw 'Live mode requires a fresh owner-approved RunId.' }
+    $pythonArgs += @('--run-id',$RunId,'--bank-project-root',$BankProjectRoot,'--bank-python',$BankPython,
                '--approval-file',$ApprovalFile,'--egress-attestation',$EgressAttestation,
                '--owner-egress-controlled',$OwnerEgressControlled)
 }
