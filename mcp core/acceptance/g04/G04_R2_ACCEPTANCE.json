@@ -1,5 +1,5 @@
-Warning: truncated output (original token count: 6527)
-Total output lines: 478
+Warning: truncated output (original token count: 6523)
+Total output lines: 477
 
 {
   "schema_version": 1,
@@ -15,8 +15,7 @@ Total output lines: 478
     "target_percent": 98,
     "target_met_numerically": true,
     "all_critical_passed": true,
-    "completion_gate_met": true,
-    "pass_": 50
+    "completion_gate_met": true
   },
   "source": {
     "archive": "evidence(4).zip",
@@ -224,7 +223,7 @@ Total output lines: 478
       "criterion": "PDF اول content=null/encoding_suspect و دو PDF ok با /gNN و uniXXXX به‌درستی flag شوند؛ ضدنمونه متن/PDF سالم و URL عادی",
       "critical": true,
       "status": "PASS",
-      "evidence": "diagnosis CONTENT.QUALITY_MARKER و assessment Q13/Q16…527 tokens truncated…hed_date، رد unverified/future/invalid/conflict و ثبت شمار",
+      "evidence": "diagnosis CONTENT.QUALITY_MARKER و assessment Q13/Q16؛ متن /g/uni …523 tokens truncated…hed_date، رد unverified/future/invalid/conflict و ثبت شمار",
       "critical": true,
       "status": "PASS",
       "evidence": "test_g04.py::test_news_window_top_five_topic_date_and_source_provenance و قواعد Q18.",
