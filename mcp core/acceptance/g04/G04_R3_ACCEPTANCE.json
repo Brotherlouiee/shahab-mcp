@@ -83,12 +83,24 @@
       "passed": 0,
       "required": 31
     },
-    "ci_on_final_commit": "PENDING",
+    "ci_on_final_commit": "PASS_ON_CODE_SHA; report-only documentation successor will be verified separately",
     "prior_commit_ci": {
       "commit": "6270d455700b99579545d11c892cd3e4ac82d478",
       "run_id": 47639887524,
       "result": "PASS_LINUX_AND_WINDOWS",
       "scope_note": "This run predates the JSONL/result consistency guard; it does not validate the current final commit."
+    },
+    "ci_on_implementation_commit": {
+      "commit": "4a032da6f31ea4eeedeaa669365164c6ecd82e21",
+      "workflow_run_id": 47640690640,
+      "workflow_run_number": 43,
+      "result": "PASS",
+      "jobs": {
+        "ubuntu-latest": "success",
+        "windows-latest": "success"
+      },
+      "locked_sdk": "2.3.0",
+      "note": "This run includes the JSONL/result consistency guard."
     }
   },
   "gates": {
@@ -98,7 +110,7 @@
     "R3-D": "FAIL_M01_M31_NOT_RUN",
     "R3-E": "PARTIAL_RECORD_STATUS_PROJECTION_EXISTS; NOT_INTEGRATED_WITH_FULL_LIVE_DIAGNOSTIC_PATH",
     "R3-F": "PARTIAL_BOTH_HISTORICAL_ENVELOPES_INGESTED; SHARED_LIVE_EVALUATOR_AND_FULL_20Q_NEEDS_NOT_PROVEN",
-    "R3-G": "PENDING_LOCKED_CI_ON_FINAL_COMMIT",
+    "R3-G": "PASS_LOCKED_CI_ON_IMPLEMENTATION_SHA; DOCS_ONLY_HEAD_CI_CHECK_PENDING",
     "R3-H": "PASS_NO_LIVE_CALLS_NO_GOLD_NO_CORE_OR_BANK_CHANGES_NO_MERGE"
   },
   "semantic_acceptance": "GOLD_PENDING",
