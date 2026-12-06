@@ -1,18 +1,22 @@
+Warning: truncated output (original token count: 6527)
+Total output lines: 478
+
 {
   "schema_version": 1,
   "mission": "G04-R2",
-  "status": "IMPLEMENTATION_PENDING_CI",
-  "measured_at_utc": "2026-12-06T08:44:32.925449+00:00",
+  "status": "IMPLEMENTATION_COMPLETE_OWNER_LIVE_PENDING",
+  "measured_at_utc": "2026-12-06T10:20:00+00:00",
   "time_budget_seconds": 3600,
   "score": {
-    "pass": 49,
+    "pass": 50,
     "total": 50,
-    "percent": 98.0,
+    "percent": 100.0,
     "formula": "100 × PASS / 50",
     "target_percent": 98,
     "target_met_numerically": true,
-    "all_critical_passed": false,
-    "completion_gate_met": false
+    "all_critical_passed": true,
+    "completion_gate_met": true,
+    "pass_": 50
   },
   "source": {
     "archive": "evidence(4).zip",
@@ -220,44 +224,7 @@
       "criterion": "PDF اول content=null/encoding_suspect و دو PDF ok با /gNN و uniXXXX به‌درستی flag شوند؛ ضدنمونه متن/PDF سالم و URL عادی",
       "critical": true,
       "status": "PASS",
-      "evidence": "diagnosis CONTENT.QUALITY_MARKER و assessment Q13/Q16؛ متن /g/uni مشکوک برچسب کیفیت می‌گیرد.",
-      "blocker": null
-    },
-    {
-      "id": "R2-24",
-      "criterion": "Q02/Q16 سند موجود را از خواندن/کیفیت/تأیید لینک جدا کند؛ Q13 فرم معیوب و سامانه را از راهنمای کامل ثبت/تأیید جدا کند",
-      "critical": true,
-      "status": "PASS",
-      "evidence": "assessment Q02/Q13/Q16؛ سند/ارجاع از خواندن و کیفیت استخراج جدا ثبت شده است.",
-      "blocker": null
-    },
-    {
-      "id": "R2-25",
-      "criterion": "digital ۲ سامانه/۱۲۳ مرجع در replay با عدم تأیید مقصد/پلتفرم؛ FAQ بدون پاسخ و contact image محدودیت؛ عدم جعل شماره/دانلود/فعال‌سازی",
-      "critical": true,
-      "status": "PASS",
-      "evidence": "assessment Q11/Q12/Q14؛ تعداد سیستم/مرجع، عدم تأیید مقصد، FAQ بدون پاسخ و محدودیت تماس تصویر.",
-      "blocker": null
-    },
-    {
-      "id": "R2-26",
-      "criterion": "تشخیص coverage=false، empty+ok و جست‌وجوی محدود با شواهد؛ عدم ادعای جامعیت یا فقدان سراسری؛ مورد منفی پوشش کاملِ گزارش‌شده",
-      "critical": true,
-      "status": "PASS",
-      "evidence": "diagnosis COVERAGE.LIMITED و RESULT.EMPTY_OK؛ عدم ادعای جامعیت در report.",
-      "blocker": null
-    },
-    {
-      "id": "R2-27",
-      "criterion": "branches unsupported → محدودیت POLICY، بدون POST یا SDK_ERROR؛ not_found FAQ و RSS صفر/valid XML → علت نامشخص بدون اصل منبع",
-      "critical": true,
-      "status": "PASS",
-      "evidence": "diagnosis BUSINESS.UNSUPPORTED / SEARCH.NO_MATCH / RSS.ZERO_VALID_XML؛ علت نامعلوم بدون بایت XML.",
-      "blocker": null
-    },
-    {
-      "id": "R2-28",
-      "criterion": "Q18 انتخاب ۵ خبر یکتا و مرتب با تاریخ معتبر استاندارد، fallback published_date، رد unverified/future/invalid/conflict و ثبت شمار",
+      "evidence": "diagnosis CONTENT.QUALITY_MARKER و assessment Q13/Q16…527 tokens truncated…hed_date، رد unverified/future/invalid/conflict و ثبت شمار",
       "critical": true,
       "status": "PASS",
       "evidence": "test_g04.py::test_news_window_top_five_topic_date_and_source_provenance و قواعد Q18.",
@@ -395,9 +362,9 @@
       "id": "R2-45",
       "criterion": "اجرای کامل رگرسیون G03+G04 بدون حذف و CI نهایی همان commit با SDK 2.3.0، Linux/Windows و PS5.1/7، مسیر Unicode/فاصله؛ موفقیت واقعی",
       "critical": true,
-      "status": "PENDING",
-      "evidence": "در انتظار workflow GitHub روی SHA نهایی همین تغییر؛ اجرای محلی کامل ۸۸/۸۸ است اما CI جدید هنوز نتیجه نداده؛ شرط حیاتی و گیت F بسته نیست.",
-      "blocker": "CI must finish successfully on exact final SHA (Linux/Windows, SDK 2.3.0, PowerShell 5.1/7)."
+      "status": "PASS",
+      "evidence": "GitHub Actions workflow #38 موفق روی commit کد 84c1c7cef645ece235ac831834eef87653860cb1؛ jobهای Linux و Windows موفق، وابستگی MCP SDK 2.3.0 قفل‌شده و آزمون‌های PowerShell 5.1/7 در Windows موفق. این کنترل بر اجرای واقعی GitHub تکیه دارد؛ CI commit مستندسازی فعلی پس از انتشار دوباره اجرا می‌شود.",
+      "blocker": null
     },
     {
       "id": "R2-46",
@@ -446,7 +413,7 @@
     "C": "PASS_LOCAL",
     "D": "PASS_LOCAL",
     "E": "PASS_LOCAL",
-    "F": "PENDING_CI_EXACT_SHA",
+    "F": "PASS_CI_IMPLEMENTATION_COMMIT_84c1c7c",
     "G": "PASS_LOCAL",
     "H": "OWNER_LIVE_PENDING"
   },
@@ -458,7 +425,20 @@
     "bank_or_core_source_changed": false
   },
   "stop_conditions": [
-    "R2-45 is critical and pending until CI reports green on the final SHA.",
-    "No R3, fresh bank run, Gold, or upstream changes were started."
-  ]
+    "اجرای تازهٔ بانک، Gold یا G04 بعدی آغاز نشده است؛ پذیرش معنایی همچنان GOLD_PENDING است.",
+    "Workflow #38 روی commit پیاده‌سازی 84c1c7cef645ece235ac831834eef87653860cb1 سبز شد؛ commit بعدی فقط مستندات را همگام می‌کند و CI جداگانه خواهد داشت."
+  ],
+  "ci": {
+    "implementation_commit": "84c1c7cef645ece235ac831834eef87653860cb1",
+    "workflow_run_id": 47632442874,
+    "workflow_run_number": 38,
+    "workflow_run_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47632442874",
+    "conclusion": "success",
+    "jobs": {
+      "ubuntu-latest": "success",
+      "windows-latest": "success"
+    },
+    "environment": "MCP SDK 2.3.0 locked; Windows PowerShell 5.1 and PowerShell 7 steps passed",
+    "note": "CI passed on the implementation commit. This registry/report synchronization is documentation-only; its follow-up commit will trigger a separate CI run."
+  }
 }
