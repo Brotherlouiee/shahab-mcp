@@ -125,13 +125,13 @@ Capture تاریخی و طرح جدید مفهوماً یکی نیستند: فا
 - اصل بایت HTML/PDF/XML در capture نیست؛ انتساب قطعی Source/Core/Bank MCP برای موارد نیازمند آن مسدود است.
 - ارزیابی دقیق برخی قواعد و پاسخ‌های تجاری به بازبینی مستقل مالک و تطبیق با اصل منبع نیاز دارد؛ finding محتمل، علت قطعی تلقی نشده است.
 - اجرای واقعی plan v3 نیازمند تأیید تازهٔ مالک و مجوز run-bound برای ۴۴ فراخوانی است؛ plan v2 مجوز یا دادهٔ plan v3 نمی‌شود.
-- CI واقعی GitHub روی commit پیاده‌سازی `84c1c7cef645ece235ac831834eef87653860cb1` در workflow شمارهٔ ۳۸ موفق شد: jobهای Linux و Windows، وابستگی قفل‌شدهٔ MCP SDK ۲٫۳٫۰ و گام‌های PowerShell 5.1 و 7 در Windows همگی موفق‌اند. کنترل R2-45 و گیت F بر همین شاهد به `PASS` به‌روزرسانی شدند. همگام‌سازی حاضر فقط مستندات و متن PR را تغییر می‌دهد؛ commit مستندسازی نیز CI مستقل خود را خواهد داشت. این نتیجه، پذیرش معنایی بانک یا Gold نیست.
+- CI واقعی GitHub روی commit پیاده‌سازی `84c1c7cef645ece235ac831834eef87653860cb1` در workflow شمارهٔ ۳۸ موفق شد: jobهای Linux و Windows، وابستگی قفل‌شدهٔ MCP SDK ۲٫۳٫۰ و گام‌های PowerShell 5.1 و 7 در Windows همگی موفق‌اند. کنترل R2-45 و گیت F بر همین شاهد به `PASS` به‌روزرسانی شدند. workflow شمارهٔ ۴۰ روی commit مستندسازی قبلی `11bdc5a7c134a02b3445e1e532ba4fc7ea2dd304` نیز در Linux و Windows موفق شد. اصلاح timestamp و ثبت این شاهد فقط مستندات را تغییر می‌دهد و CI مستقل خود را دارد. این نتیجه، پذیرش معنایی بانک یا Gold نیست.
 
 ## خروجی مصنوعی و آزمون‌ها
 
 fixture کامل v3 با ۴۴ حالت برنامه‌ریزی‌شده، ۴۲ dispatch مصنوعی، دو توقف شرطی، ۱۵ ابزار و ۲۰ پرسش انجام شد. خروجی `NOT_A_BANK_RESULT`، پذیرش `GOLD_PENDING`، scoreهای تهی، درخواست HTTP بانک/مرجع صفر و ZIP/manifest قابل اعتبارسنجی دارد. فایل‌ها در `artifacts/r2-synthetic-live/` هستند. بستهٔ بازپخش واقعیِ جدا در `artifacts/r2-owner-replay/` است؛ archive ورودی مالک در خروجی بازنویسی نشده است.
 
-رگرسیون کامل پوشهٔ acceptance پس از تغییرات R2: **۸۸/۸۸ موفق** (`python -B -m unittest discover -s "mcp core/acceptance" -p "test_*.py" -v`). R2 هدفمند: **۱۲/۱۲ موفق**. CI قفل‌شدهٔ GitHub روی commit پیاده‌سازی `84c1c7cef645ece235ac831834eef87653860cb1` نیز موفق است (workflow #38؛ Linux و Windows). commit مستندسازی حاضر آزمون کد را تغییر نمی‌دهد و CI خودش را اجرا خواهد کرد.
+رگرسیون کامل پوشهٔ acceptance پس از تغییرات R2: **۸۸/۸۸ موفق** (`python -B -m unittest discover -s "mcp core/acceptance" -p "test_*.py" -v`). R2 هدفمند: **۱۲/۱۲ موفق**. CI قفل‌شدهٔ GitHub روی commit پیاده‌سازی `84c1c7cef645ece235ac831834eef87653860cb1` (workflow #38) و commit مستندسازی قبلی `11bdc5a7c134a02b3445e1e532ba4fc7ea2dd304` (workflow #40) موفق است؛ Linux و Windows سبز شدند. اصلاح timestamp حاضر فقط مستندات را تغییر می‌دهد و CI خودش را اجرا خواهد کرد.
 
 ## فرمان مالک پس از تأیید تازه
 

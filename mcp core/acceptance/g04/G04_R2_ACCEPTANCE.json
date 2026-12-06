@@ -1,11 +1,8 @@
-Warning: truncated output (original token count: 6523)
-Total output lines: 477
-
 {
   "schema_version": 1,
   "mission": "G04-R2",
   "status": "IMPLEMENTATION_COMPLETE_OWNER_LIVE_PENDING",
-  "measured_at_utc": "2026-12-06T10:20:00+00:00",
+  "measured_at_utc": "2026-12-06T09:45:45.426Z",
   "time_budget_seconds": 3600,
   "score": {
     "pass": 50,
@@ -223,7 +220,44 @@ Total output lines: 477
       "criterion": "PDF اول content=null/encoding_suspect و دو PDF ok با /gNN و uniXXXX به‌درستی flag شوند؛ ضدنمونه متن/PDF سالم و URL عادی",
       "critical": true,
       "status": "PASS",
-      "evidence": "diagnosis CONTENT.QUALITY_MARKER و assessment Q13/Q16؛ متن /g/uni …523 tokens truncated…hed_date، رد unverified/future/invalid/conflict و ثبت شمار",
+      "evidence": "diagnosis CONTENT.QUALITY_MARKER و assessment Q13/Q16؛ متن /g/uni مشکوک برچسب کیفیت می‌گیرد.",
+      "blocker": null
+    },
+    {
+      "id": "R2-24",
+      "criterion": "Q02/Q16 سند موجود را از خواندن/کیفیت/تأیید لینک جدا کند؛ Q13 فرم معیوب و سامانه را از راهنمای کامل ثبت/تأیید جدا کند",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "assessment Q02/Q13/Q16؛ سند/ارجاع از خواندن و کیفیت استخراج جدا ثبت شده است.",
+      "blocker": null
+    },
+    {
+      "id": "R2-25",
+      "criterion": "digital ۲ سامانه/۱۲۳ مرجع در replay با عدم تأیید مقصد/پلتفرم؛ FAQ بدون پاسخ و contact image محدودیت؛ عدم جعل شماره/دانلود/فعال‌سازی",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "assessment Q11/Q12/Q14؛ تعداد سیستم/مرجع، عدم تأیید مقصد، FAQ بدون پاسخ و محدودیت تماس تصویر.",
+      "blocker": null
+    },
+    {
+      "id": "R2-26",
+      "criterion": "تشخیص coverage=false، empty+ok و جست‌وجوی محدود با شواهد؛ عدم ادعای جامعیت یا فقدان سراسری؛ مورد منفی پوشش کاملِ گزارش‌شده",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "diagnosis COVERAGE.LIMITED و RESULT.EMPTY_OK؛ عدم ادعای جامعیت در report.",
+      "blocker": null
+    },
+    {
+      "id": "R2-27",
+      "criterion": "branches unsupported → محدودیت POLICY، بدون POST یا SDK_ERROR؛ not_found FAQ و RSS صفر/valid XML → علت نامشخص بدون اصل منبع",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "diagnosis BUSINESS.UNSUPPORTED / SEARCH.NO_MATCH / RSS.ZERO_VALID_XML؛ علت نامعلوم بدون بایت XML.",
+      "blocker": null
+    },
+    {
+      "id": "R2-28",
+      "criterion": "Q18 انتخاب ۵ خبر یکتا و مرتب با تاریخ معتبر استاندارد، fallback published_date، رد unverified/future/invalid/conflict و ثبت شمار",
       "critical": true,
       "status": "PASS",
       "evidence": "test_g04.py::test_news_window_top_five_topic_date_and_source_provenance و قواعد Q18.",
@@ -362,7 +396,7 @@ Total output lines: 477
       "criterion": "اجرای کامل رگرسیون G03+G04 بدون حذف و CI نهایی همان commit با SDK 2.3.0، Linux/Windows و PS5.1/7، مسیر Unicode/فاصله؛ موفقیت واقعی",
       "critical": true,
       "status": "PASS",
-      "evidence": "GitHub Actions workflow #38 موفق روی commit کد 84c1c7cef645ece235ac831834eef87653860cb1؛ jobهای Linux و Windows موفق، وابستگی MCP SDK 2.3.0 قفل‌شده و آزمون‌های PowerShell 5.1/7 در Windows موفق. این کنترل بر اجرای واقعی GitHub تکیه دارد؛ CI commit مستندسازی فعلی پس از انتشار دوباره اجرا می‌شود.",
+      "evidence": "GitHub Actions workflow #38 موفق روی commit کد 84c1c7cef645ece235ac831834eef87653860cb1 و workflow #40 موفق روی commit مستندسازی 11bdc5a7c134a02b3445e1e532ba4fc7ea2dd304؛ هر دو job Linux و Windows موفق، وابستگی MCP SDK 2.3.0 قفل‌شده و آزمون‌های PowerShell 5.1/7 در Windows موفق. این اصلاح timestamp/شاهد فقط مستندات است و CI مستقل دارد.",
       "blocker": null
     },
     {
@@ -438,6 +472,11 @@ Total output lines: 477
       "windows-latest": "success"
     },
     "environment": "MCP SDK 2.3.0 locked; Windows PowerShell 5.1 and PowerShell 7 steps passed",
-    "note": "CI passed on the implementation commit. This registry/report synchronization is documentation-only; its follow-up commit will trigger a separate CI run."
+    "note": "Workflow #38 passed on the implementation commit. Workflow #40 passed on the prior documentation-sync commit. This timestamp/evidence refresh is documentation-only and triggers its own CI run.",
+    "documentation_sync_commit": "11bdc5a7c134a02b3445e1e532ba4fc7ea2dd304",
+    "documentation_sync_workflow_run_id": 47634439822,
+    "documentation_sync_workflow_run_number": 40,
+    "documentation_sync_workflow_run_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47634439822",
+    "documentation_sync_conclusion": "success"
   }
 }
