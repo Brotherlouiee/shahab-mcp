@@ -1,0 +1,1781 @@
+{
+  "schema_version": 1,
+  "capture_kind": "owner_tools_list",
+  "bank_id": "tourism_0_2_8",
+  "profile_sha256": "297d91fd02e937443f0c548dafcf4fb8a769d9399e699c674082b820e58767b9",
+  "artifact_identity": {
+    "project_version": "0.2.8",
+    "distribution_name": "shahab-tourism-public-mcp",
+    "wheel_sha256": "724136493c2a1ca96a798abf89a1691a49269da0e0c3e4179d090a3222392f89",
+    "core_version": "0.2.3",
+    "core_wheel_sha256": "8e700fa288e7778734f01e3ee49a29abf3a690d0ad6c2e859b290759a9f97679",
+    "required_mcp_sdk": "2.3.0"
+  },
+  "protocol_version": "2025-11-25",
+  "client_sdk": "2.3.0",
+  "server_sdk_expected": "2.3.0",
+  "artifact_identity_status": "DIRECT_URL_AND_WHEEL_HASH_MATCH",
+  "lock_status": "INCOMPLETE",
+  "captured_at_utc": "2026-12-05T18:44:45.263521+00:00",
+  "tool_count": 15,
+  "tools_list_pages": 1,
+  "tools": [
+    {
+      "name": "tb_sitemap",
+      "description": "Return configured or previously registered public nodes; automatic link traversal is disabled.",
+      "inputSchema": {
+        "properties": {
+          "refresh": {
+            "default": false,
+            "description": "Force a fresh GET.",
+            "title": "Refresh",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 100,
+            "description": "Maximum returned nodes.",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "page_token": {
+            "default": null,
+            "description": "Opaque offset token.",
+            "title": "Page Token",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "title": "sitemapArguments"
+      },
+      "outputSchema_status": "ADVERTISED",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "not_found",
+              "not_supported",
+              "blocked",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "data": {
+            "default": null,
+            "title": "Data"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "freshness": {
+            "enum": [
+              "live",
+              "cached",
+              "offline"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "coverage": {
+            "additionalProperties": true,
+            "title": "Coverage",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Error"
+          }
+        },
+        "required": [
+          "status",
+          "observed_at",
+          "freshness"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "MCPResponse"
+      }
+    },
+    {
+      "name": "tb_categories",
+      "description": "List configured or observed public categories.",
+      "inputSchema": {
+        "properties": {
+          "parent_id": {
+            "default": null,
+            "description": "Optional parent category.",
+            "title": "Parent Id",
+            "type": "string"
+          },
+          "query": {
+            "default": null,
+            "description": "Filter category title.",
+            "title": "Query",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum results.",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "title": "categoriesArguments"
+      },
+      "outputSchema_status": "ADVERTISED",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "not_found",
+              "not_supported",
+              "blocked",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "data": {
+            "default": null,
+            "title": "Data"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "freshness": {
+            "enum": [
+              "live",
+              "cached",
+              "offline"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "coverage": {
+            "additionalProperties": true,
+            "title": "Coverage",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Error"
+          }
+        },
+        "required": [
+          "status",
+          "observed_at",
+          "freshness"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "MCPResponse"
+      }
+    },
+    {
+      "name": "tb_list_pages",
+      "description": "List pages in an observed category.",
+      "inputSchema": {
+        "properties": {
+          "category_id": {
+            "description": "Category identifier.",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "include_descendants": {
+            "default": false,
+            "description": "Include descendants when known.",
+            "title": "Include Descendants",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum results.",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "page_token": {
+            "default": null,
+            "description": "Opaque offset token.",
+            "title": "Page Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "category_id"
+        ],
+        "type": "object",
+        "title": "list_pagesArguments"
+      },
+      "outputSchema_status": "ADVERTISED",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "not_found",
+              "not_supported",
+              "blocked",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "data": {
+            "default": null,
+            "title": "Data"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "freshness": {
+            "enum": [
+              "live",
+              "cached",
+              "offline"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "coverage": {
+            "additionalProperties": true,
+            "title": "Coverage",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Error"
+          }
+        },
+        "required": [
+          "status",
+          "observed_at",
+          "freshness"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "MCPResponse"
+      }
+    },
+    {
+      "name": "tb_read_page",
+      "description": "Fetch and extract a previously observed public page.",
+      "inputSchema": {
+        "properties": {
+          "page_id": {
+            "description": "Page identifier.",
+            "title": "Page Id",
+            "type": "string"
+          },
+          "max_chars": {
+            "default": 12000,
+            "description": "Maximum extracted characters.",
+            "maximum": 40000,
+            "minimum": 1,
+            "title": "Max Chars",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "page_id"
+        ],
+        "type": "object",
+        "title": "read_pageArguments"
+      },
+      "outputSchema_status": "ADVERTISED",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "not_found",
+              "not_supported",
+              "blocked",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "data": {
+            "default": null,
+            "title": "Data"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "freshness": {
+            "enum": [
+              "live",
+              "cached",
+              "offline"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "coverage": {
+            "additionalProperties": true,
+            "title": "Coverage",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Error"
+          }
+        },
+        "required": [
+          "status",
+          "observed_at",
+          "freshness"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "MCPResponse"
+      }
+    },
+    {
+      "name": "tb_services",
+      "description": "List services from configured public service indexes.",
+      "inputSchema": {
+        "properties": {
+          "category_id": {
+            "default": null,
+            "description": "Optional category identifier.",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum results.",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "page_token": {
+            "default": null,
+            "description": "Opaque offset token.",
+            "title": "Page Token",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "title": "servicesArguments"
+      },
+      "outputSchema_status": "ADVERTISED",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "not_found",
+              "not_supported",
+              "blocked",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "data": {
+            "default": null,
+            "title": "Data"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "freshness": {
+            "enum": [
+              "live",
+              "cached",
+              "offline"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "coverage": {
+            "additionalProperties": true,
+            "title": "Coverage",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Error"
+          }
+        },
+        "required": [
+          "status",
+          "observed_at",
+          "freshness"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "MCPResponse"
+      }
+    },
+    {
+      "name": "tb_service_details",
+      "description": "Read one observed public service page.",
+      "inputSchema": {
+        "properties": {
+          "service_id": {
+            "description": "Service identifier from services.",
+            "title": "Service Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "service_id"
+        ],
+        "type": "object",
+        "title": "service_detailsArguments"
+      },
+      "outputSchema_status": "ADVERTISED",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "not_found",
+              "not_supported",
+              "blocked",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "data": {
+            "default": null,
+            "title": "Data"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "freshness": {
+            "enum": [
+              "live",
+              "cached",
+              "offline"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "coverage": {
+            "additionalProperties": true,
+            "title": "Coverage",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Error"
+          }
+        },
+        "required": [
+          "status",
+          "observed_at",
+          "freshness"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "MCPResponse"
+      }
+    },
+    {
+      "name": "tb_search",
+      "description": "Search observed public page titles and summaries.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "description": "Search terms.",
+            "title": "Query",
+            "type": "string"
+          },
+          "category_id": {
+            "default": null,
+            "description": "Optional category filter.",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "content_type": {
+            "default": null,
+            "description": "Optional page content type.",
+            "title": "Content Type",
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "description": "Maximum results.",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object",
+        "title": "searchArguments"
+      },
+      "outputSchema_status": "ADVERTISED",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "not_found",
+              "not_supported",
+              "blocked",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "data": {
+            "default": null,
+            "title": "Data"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "freshness": {
+            "enum": [
+              "live",
+              "cached",
+              "offline"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "coverage": {
+            "additionalProperties": true,
+            "title": "Coverage",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Error"
+          }
+        },
+        "required": [
+          "status",
+          "observed_at",
+          "freshness"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "MCPResponse"
+      }
+    },
+    {
+      "name": "tb_documents",
+      "description": "List observed public document links.",
+      "inputSchema": {
+        "properties": {
+          "category_id": {
+            "default": null,
+            "description": "Optional category identifier.",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "service_id": {
+            "default": null,
+            "description": "Optional service identifier.",
+            "title": "Service Id",
+            "type": "string"
+          },
+          "page_id": {
+            "default": null,
+            "description": "Optional parent page identifier.",
+            "title": "Page Id",
+            "type": "string"
+          },
+          "document_type": {
+            "default": null,
+            "description": "Optional document type.",
+            "title": "Document Type",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum results.",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "title": "documentsArguments"
+      },
+      "outputSchema_status": "ADVERTISED",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "not_found",
+              "not_supported",
+              "blocked",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "data": {
+            "default": null,
+            "title": "Data"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "freshness": {
+            "enum": [
+              "live",
+              "cached",
+              "offline"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "coverage": {
+            "additionalProperties": true,
+            "title": "Coverage",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Error"
+          }
+        },
+        "required": [
+          "status",
+          "observed_at",
+          "freshness"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "MCPResponse"
+      }
+    },
+    {
+      "name": "tb_read_document",
+      "description": "Fetch and extract a supported public document.",
+      "inputSchema": {
+        "properties": {
+          "document_id": {
+            "description": "Document identifier from documents.",
+            "title": "Document Id",
+            "type": "string"
+          },
+          "page_range": {
+            "default": null,
+            "description": "PDF page range such as 1-2.",
+            "title": "Page Range",
+            "type": "string"
+          },
+          "sheet": {
+            "default": null,
+            "description": "XLSX sheet name.",
+            "title": "Sheet",
+            "type": "string"
+          },
+          "max_rows": {
+            "default": 100,
+            "description": "Maximum table rows.",
+            "maximum": 1000,
+            "minimum": 1,
+            "title": "Max Rows",
+            "type": "integer"
+          },
+          "max_chars": {
+            "default": 12000,
+            "description": "Maximum text characters.",
+            "maximum": 40000,
+            "minimum": 1,
+            "title": "Max Chars",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "document_id"
+        ],
+        "type": "object",
+        "title": "read_documentArguments"
+      },
+      "outputSchema_status": "ADVERTISED",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "not_found",
+              "not_supported",
+              "blocked",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "data": {
+            "default": null,
+            "title": "Data"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "freshness": {
+            "enum": [
+              "live",
+              "cached",
+              "offline"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "coverage": {
+            "additionalProperties": true,
+            "title": "Coverage",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Error"
+          }
+        },
+        "required": [
+          "status",
+          "observed_at",
+          "freshness"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "MCPResponse"
+      }
+    },
+    {
+      "name": "tb_digital_systems",
+      "description": "List published links to digital channels without asserting destination identity.",
+      "inputSchema": {
+        "properties": {
+          "platform": {
+            "default": null,
+            "description": "Optional platform filter.",
+            "title": "Platform",
+            "type": "string"
+          },
+          "query": {
+            "default": null,
+            "description": "Optional label filter.",
+            "title": "Query",
+            "type": "string"
+          },
+          "service_id": {
+            "default": null,
+            "description": "Optional service identifier.",
+            "title": "Service Id",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "title": "digital_systemsArguments"
+      },
+      "outputSchema_status": "ADVERTISED",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "not_found",
+              "not_supported",
+              "blocked",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "data": {
+            "default": null,
+            "title": "Data"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "freshness": {
+            "enum": [
+              "live",
+              "cached",
+              "offline"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "coverage": {
+            "additionalProperties": true,
+            "title": "Coverage",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Error"
+          }
+        },
+        "required": [
+          "status",
+          "observed_at",
+          "freshness"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "MCPResponse"
+      }
+    },
+    {
+      "name": "tb_contact",
+      "description": "Read public contact channels from configured pages.",
+      "inputSchema": {
+        "properties": {
+          "channel_type": {
+            "default": null,
+            "description": "Optional channel type.",
+            "title": "Channel Type",
+            "type": "string"
+          },
+          "department": {
+            "default": null,
+            "description": "Optional department label.",
+            "title": "Department",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "title": "contactArguments"
+      },
+      "outputSchema_status": "ADVERTISED",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "not_found",
+              "not_supported",
+              "blocked",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "data": {
+            "default": null,
+            "title": "Data"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "freshness": {
+            "enum": [
+              "live",
+              "cached",
+              "offline"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "coverage": {
+            "additionalProperties": true,
+            "title": "Coverage",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Error"
+          }
+        },
+        "required": [
+          "status",
+          "observed_at",
+          "freshness"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "MCPResponse"
+      }
+    },
+    {
+      "name": "tb_branches",
+      "description": "Read public branch tables from configured GET pages only.",
+      "inputSchema": {
+        "properties": {
+          "province": {
+            "default": null,
+            "description": "Optional province filter.",
+            "title": "Province",
+            "type": "string"
+          },
+          "city": {
+            "default": null,
+            "description": "Optional city filter.",
+            "title": "City",
+            "type": "string"
+          },
+          "branch_code": {
+            "default": null,
+            "description": "Branch code as text.",
+            "title": "Branch Code",
+            "type": "string"
+          },
+          "query": {
+            "default": null,
+            "description": "Optional text filter.",
+            "title": "Query",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum results.",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "page_token": {
+            "default": null,
+            "description": "Opaque offset token.",
+            "title": "Page Token",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "title": "branchesArguments"
+      },
+      "outputSchema_status": "ADVERTISED",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "not_found",
+              "not_supported",
+              "blocked",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "data": {
+            "default": null,
+            "title": "Data"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "freshness": {
+            "enum": [
+              "live",
+              "cached",
+              "offline"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "coverage": {
+            "additionalProperties": true,
+            "title": "Coverage",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Error"
+          }
+        },
+        "required": [
+          "status",
+          "observed_at",
+          "freshness"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "MCPResponse"
+      }
+    },
+    {
+      "name": "tb_news",
+      "description": "Read public news links and metadata.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "default": null,
+            "description": "Optional title filter.",
+            "title": "Query",
+            "type": "string"
+          },
+          "category_id": {
+            "default": null,
+            "description": "Optional category filter.",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "from_date": {
+            "default": null,
+            "description": "Inclusive date filter when dates are parseable.",
+            "title": "From Date",
+            "type": "string"
+          },
+          "to_date": {
+            "default": null,
+            "description": "Inclusive date filter when dates are parseable.",
+            "title": "To Date",
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "description": "Maximum results.",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "page_token": {
+            "default": null,
+            "description": "Opaque offset token.",
+            "title": "Page Token",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "title": "newsArguments"
+      },
+      "outputSchema_status": "ADVERTISED",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "not_found",
+              "not_supported",
+              "blocked",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "data": {
+            "default": null,
+            "title": "Data"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "freshness": {
+            "enum": [
+              "live",
+              "cached",
+              "offline"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "coverage": {
+            "additionalProperties": true,
+            "title": "Coverage",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Error"
+          }
+        },
+        "required": [
+          "status",
+          "observed_at",
+          "freshness"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "MCPResponse"
+      }
+    },
+    {
+      "name": "tb_rss",
+      "description": "Discover public feeds or read one feed by feed_id.",
+      "inputSchema": {
+        "properties": {
+          "feed_id": {
+            "default": null,
+            "description": "Feed identifier returned by discovery.",
+            "title": "Feed Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "description": "Maximum feed items.",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "title": "rssArguments"
+      },
+      "outputSchema_status": "ADVERTISED",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "not_found",
+              "not_supported",
+              "blocked",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "data": {
+            "default": null,
+            "title": "Data"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "freshness": {
+            "enum": [
+              "live",
+              "cached",
+              "offline"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "coverage": {
+            "additionalProperties": true,
+            "title": "Coverage",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Error"
+          }
+        },
+        "required": [
+          "status",
+          "observed_at",
+          "freshness"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "MCPResponse"
+      }
+    },
+    {
+      "name": "tb_faq",
+      "description": "Read question-answer pairs from configured public FAQ pages.",
+      "inputSchema": {
+        "properties": {
+          "category_id": {
+            "default": null,
+            "description": "Optional category identifier.",
+            "title": "Category Id",
+            "type": "string"
+          },
+          "service_id": {
+            "default": null,
+            "description": "Optional service identifier.",
+            "title": "Service Id",
+            "type": "string"
+          },
+          "query": {
+            "default": null,
+            "description": "Optional text filter.",
+            "title": "Query",
+            "type": "string"
+          },
+          "limit": {
+            "default": 20,
+            "description": "Maximum results.",
+            "maximum": 200,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "title": "faqArguments"
+      },
+      "outputSchema_status": "ADVERTISED",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "outputSchema": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ok",
+              "partial",
+              "not_found",
+              "not_supported",
+              "blocked",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "data": {
+            "default": null,
+            "title": "Data"
+          },
+          "sources": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "observed_at": {
+            "title": "Observed At",
+            "type": "string"
+          },
+          "freshness": {
+            "enum": [
+              "live",
+              "cached",
+              "offline"
+            ],
+            "title": "Freshness",
+            "type": "string"
+          },
+          "coverage": {
+            "additionalProperties": true,
+            "title": "Coverage",
+            "type": "object"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Error"
+          }
+        },
+        "required": [
+          "status",
+          "observed_at",
+          "freshness"
+        ],
+        "type": "object",
+        "additionalProperties": false,
+        "title": "MCPResponse"
+      }
+    }
+  ],
+  "tool_calls": 0,
+  "network_requests_by_harness": 0,
+  "external_egress_control": "owner_asserted_externally_enforced",
+  "limitations": [
+    "tools/list is an observed runtime contract; output schema absence is not inferred from examples",
+    "this file does not establish semantic bank acceptance"
+  ],
+  "contract_sha256": "1dabd3304f46fa49a84a41fdd27cb1efcae13a23602f0450e8600f06a3f029fd"
+}

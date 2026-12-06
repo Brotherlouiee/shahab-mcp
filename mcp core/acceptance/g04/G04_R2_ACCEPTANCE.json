@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "mission": "G04-R2",
+  "status": "IMPLEMENTATION_COMPLETE_OWNER_LIVE_PENDING",
+  "measured_at_utc": "2026-12-06T09:45:45.426Z",
+  "time_budget_seconds": 3600,
+  "score": {
+    "pass": 50,
+    "total": 50,
+    "percent": 100.0,
+    "formula": "100 × PASS / 50",
+    "target_percent": 98,
+    "target_met_numerically": true,
+    "all_critical_passed": true,
+    "completion_gate_met": true
+  },
+  "source": {
+    "archive": "evidence(4).zip",
+    "archive_sha256": "95a2f49aa1069def3fd93026db6024a1ab540e80c05db31a92822d9f5f848754",
+    "run_id": "g04-owner-live-003-OWNER-APPROVED",
+    "plan_sha256_v2": "1bcbacf48074a542514d007880eee15a0315c9a6e978f2d34c2e188231a76ed0",
+    "plan_sha256_v3": "6d8e744363931109b2dc766c42727cf51d1e5acd493a5b6d34084debee69ec58",
+    "profile_sha256": "297d91fd02e937443f0c548dafcf4fb8a769d9399e699c674082b820e58767b9",
+    "contract_sha256": "1dabd3304f46fa49a84a41fdd27cb1efcae13a23602f0450e8600f06a3f029fd",
+    "questions_sha256": "dbc6910d07ff29ff82168e755d424080ff9c5002ea030ea4afaaec468e9f7378"
+  },
+  "execution": {
+    "replay_records": 42,
+    "replay_questions": 20,
+    "replay_findings_unique": 29,
+    "replay_occurrences": 32,
+    "replay_monotonic_seconds": 0.6567,
+    "synthetic_possible_calls": 44,
+    "synthetic_dispatches": 42,
+    "synthetic_conditional_skips": 2,
+    "synthetic_tools": 15,
+    "synthetic_questions": 20,
+    "synthetic_result_kind": "NOT_A_BANK_RESULT",
+    "semantic_acceptance": "GOLD_PENDING"
+  },
+  "controls": [
+    {
+      "id": "R2-01",
+      "criterion": "SHA فایل سؤال‌ها، قرارداد، Profile و هویت نسخه‌های پین‌شده برابر مبنا؛ diff محدود به محدوده؛ assertion و diff ثبت‌شده",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "هش‌های pin شده از profile/contract/questions و diff محدود به G04.",
+      "blocker": null
+    },
+    {
+      "id": "R2-02",
+      "criterion": "CRC و هر ۶ هش capture و ۴۰ هش raw و تطابق result/JSONL با بررسی واقعی؛ رد بسته دستکاری‌شده؛ provenance آرشیو دقیق",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "g04_replay.load_archive؛ ZipFile.testzip، manifest، raw/structured SHA و تطابق JSONL؛ آزمون‌های بستهٔ مخدوش/عضو اضافی/path traversal.",
+      "blocker": null
+    },
+    {
+      "id": "R2-03",
+      "criterion": "replay بدون شبکه تمام ۴۲ رکورد تاریخی و ۲۰ سؤال را ارزیابی کند؛ ۴۰ پاسخ و ۲ skip سالم، raw و وضعیت‌های تاریخی دست‌نخورده",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "artifacts/r2-owner-replay/assessment.json؛ ۴۲ رکورد، ۲۰ سؤال، capture ورودی دست‌نخورده.",
+      "blocker": null
+    },
+    {
+      "id": "R2-04",
+      "criterion": "plan v3 با ۴۴ call، ۲۰ سؤال، ۱۵ ابزار، ۱۴ call گروه retrieval، سقف سخت ۴۹، حداکثر گروه ۱۵؛ schema و DAG قبل startup PASS",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_g04_r2.py::test_v3_plan_exact_counts_order_and_bidirectional_mapping و validator plan در g04_workflow.py.",
+      "blocker": null
+    },
+    {
+      "id": "R2-05",
+      "criterion": "هر دو جهت نگاشت سؤال/فراخوانی سازگار؛ اصلاح Q01/Q02/Q05/Q10/Q13/Q20، تفکیک Q03/Q09؛ تست رد dangling/duplicate و cross-entity",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_g04_r2.py نگاشت دوطرفه، scope نیازها و ضدنمونهٔ cross-entity.",
+      "blocker": null
+    },
+    {
+      "id": "R2-06",
+      "criterion": "ترتیب seed/catalog قبل list_pages و سه جست‌وجوی مستقل جایگزین query مرکب؛ fixture آرگومان‌ها را assert کند؛ replay v2 هیچ پاسخ جدید جعل نکند",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_v3_plan_exact_counts_order_and_bidirectional_mapping؛ seed/catalog order و سه query مستقل؛ replay مبتنی بر plan تاریخی.",
+      "blocker": null
+    },
+    {
+      "id": "R2-07",
+      "criterion": "ارزیاب مستقل؛ قواعد/نیازها نسخه‌دار؛ نام کلید/metadata/null/empty یا سوال بی‌جواب شاهد مثبت نباشد؛ آزمون منفی صریح",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_null_metadata_and_empty_response_do_not_become_positive_evidence و test_need_scope_and_specific_values_prevent_false_positive_evidence.",
+      "blocker": null
+    },
+    {
+      "id": "R2-08",
+      "criterion": "نرمال‌سازی فارسی/عربی، ارقام، نیم‌فاصله و ligature؛ حفظ متن خام، نفی، واحد، درصد؛ تست چند گونه ورودی و ضدنمونه",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_persian_normalization_preserves_semantics؛ NFKC، حروف عربی، ارقام، فاصله/نیم‌فاصله و درصد.",
+      "blocker": null
+    },
+    {
+      "id": "R2-09",
+      "criterion": "اعتبارسنجی معنایی نوع شاهد با entity و context؛ رد عدد بدون واحد، لینک به جای دستور، عنوان ناوبری و مدرک محصول دیگر",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_need_scope... و test_r1_capture_failure_modes_use_context_not_bare_keywords؛ عدد/واحد، عنوان PDF و دورهٔ نامرتبط.",
+      "blocker": null
+    },
+    {
+      "id": "R2-10",
+      "criterion": "مدل وضعیت نیازها شامل مشاهده ساخت‌یافته/متنی/ارجاعی، partial، conflict، quality، missing، N/A، unsupported، blocked، review؛ تست تمایز",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "g04_requirements.json status_model و test_diagnostics_schema_and_unknown_attribution.",
+      "blocker": null
+    },
+    {
+      "id": "R2-11",
+      "criterion": "اولویت وضعیت سؤال درست؛ partial مفید و ok ناقص؛ خطای کمکی شاهد مستقل را حذف نکند؛ skip شرطی خطا نباشد؛ ناقص بدون دلیل ممنوع",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "assessment خروجی برای partial، پاسخ خالی و skip شرطی؛ test_diagnostics_schema_and_unknown_attribution.",
+      "blocker": null
+    },
+    {
+      "id": "R2-12",
+      "criterion": "همه ۲۰ سؤال و نیازهای جدول §۳.۵ رکورد و دلیل دارند؛ answer/score=null و GOLD_PENDING در replay/fixture/live path؛ هیچ Gold ساختگی",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "assessment replay و result synthetic؛ ۲۰ سؤال، answer/score=null، GOLD_PENDING.",
+      "blocker": null
+    },
+    {
+      "id": "R2-13",
+      "criterion": "Q10 سه محصول × شش محور، هر خانه شاهد/وضعیت مستقل؛ Q20 سه مرحله و اتصال فقط مستند؛ تست عدم نشت میان محصول‌ها",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "g04_evaluator.py ماتریس ۳×۶ و قواعد Q20؛ test_v3_plan... و test_need_scope....",
+      "blocker": null
+    },
+    {
+      "id": "R2-14",
+      "criterion": "شاهد هر نیاز با pointer دقیق و call_id/response hash و raw value قابل resolve؛ dedup بدون حذف تضاد یا provenance؛ بررسی خودکار trace",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "assessment.json؛ JSON Pointer، call_id و response_sha256؛ test_witness_pointer_and_multi_source_binding.",
+      "blocker": null
+    },
+    {
+      "id": "R2-15",
+      "criterion": "منبع سطح آیتم در multi-source search/digital صحیح؛ رد انتساب اولین source به همه؛ تست منبع متفاوت هر آیتم و scope یکتا",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_witness_pointer_and_multi_source_binding با provenance دو منبع و منبع صریح آیتم.",
+      "blocker": null
+    },
+    {
+      "id": "R2-16",
+      "criterion": "منبع مبهم UNRESOLVED/RESPONSE_LEVEL_ONLY؛ URL مقصد جدا از URL منبع، هش منبع جدا از پاسخ، cache/time/source bytes limitation حفظ",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "assessment و g04_evaluator._witnesses؛ UNRESOLVED/RESPONSE_LEVEL_ONLY، destination_url و source_bytes_available=false.",
+      "blocker": null
+    },
+    {
+      "id": "R2-17",
+      "criterion": "replay Q08 شهر و سقف‌های ۴۰/۲۰ میلیارد ریال و ۱۴۰ میلیون در مترمربع و دوره را با قیود درست بیابد؛ null maximum_amount نقص ساخت‌یافته",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "بازپخش Q08 در assessment.json؛ متن ۱۴۰میلیون/مترمربع و سقف‌های تهران/شهرستان؛ maximum_amount تهی=PARTIAL.",
+      "blocker": null
+    },
+    {
+      "id": "R2-18",
+      "criterion": "replay Q17 هر سه مفهوم و ۱۸/۱/۱ نتیجه را با شاهد و source scope ثبت کند؛ metadata-only از content match جدا؛ رد نتیجه بی‌ربط",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "raw capture replay و assessment Q17؛ ۱۸/۱/۱ نتایج، ضمانت reference-only، ضامن/وثیقه متن و scope محدود.",
+      "blocker": null
+    },
+    {
+      "id": "R2-19",
+      "criterion": "replay Q03 ارز/اسکناس/حواله و حداقل ۱۰۰ با قید را ثبت؛ Q09 شرط وام ارزی جدا؛ نرخ/مدت غایب ساخته نشود",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "بازپخش Q03/Q09؛ ارز، اسکناس/حواله و حداقل ۱۰۰؛ Q09 مقدارهای غایب NOT_OBSERVED.",
+      "blocker": null
+    },
+    {
+      "id": "R2-20",
+      "criterion": "replay Q04 برداشت و زمان سود را تشخیص دهد؛ بدون جعل نرخ/مدت؛ قرض‌الحسنه بدون سود و مبلغ قرعه‌کشی درست تفکیک شود",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_qard_rate_negation_is_not_a_numeric_rate_or_opening_amount و test_r1_capture_failure_modes_use_context_not_bare_keywords.",
+      "blocker": null
+    },
+    {
+      "id": "R2-21",
+      "criterion": "تعارض مبلغ افتتاح جاری و مقادیر مشروط حفظ، مبلغ افتتاح با حداقل مانده خلط نشود؛ fixture ضدنمونه مقادیر معتبر با مخاطب‌های متفاوت",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_conflicting_account_amounts_are_preserved_and_not_cross_assigned؛ دو مقدار و مخاطب حفظ می‌شوند.",
+      "blocker": null
+    },
+    {
+      "id": "R2-22",
+      "criterion": "مبلغ/سال ۱۴۰۴ ازدواج و کارمزد/دوره/تضمین حفظ؛ نرخ ارجاعی Q07 به نرخ عددی تبدیل نشود؛ هشدار اعتبار جاری با شاهد",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "assessment Q06/Q07؛ مقدار/سال، کارمزد و نرخ ارجاعی جدا از نرخ عددی.",
+      "blocker": null
+    },
+    {
+      "id": "R2-23",
+      "criterion": "PDF اول content=null/encoding_suspect و دو PDF ok با /gNN و uniXXXX به‌درستی flag شوند؛ ضدنمونه متن/PDF سالم و URL عادی",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "diagnosis CONTENT.QUALITY_MARKER و assessment Q13/Q16؛ متن /g/uni مشکوک برچسب کیفیت می‌گیرد.",
+      "blocker": null
+    },
+    {
+      "id": "R2-24",
+      "criterion": "Q02/Q16 سند موجود را از خواندن/کیفیت/تأیید لینک جدا کند؛ Q13 فرم معیوب و سامانه را از راهنمای کامل ثبت/تأیید جدا کند",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "assessment Q02/Q13/Q16؛ سند/ارجاع از خواندن و کیفیت استخراج جدا ثبت شده است.",
+      "blocker": null
+    },
+    {
+      "id": "R2-25",
+      "criterion": "digital ۲ سامانه/۱۲۳ مرجع در replay با عدم تأیید مقصد/پلتفرم؛ FAQ بدون پاسخ و contact image محدودیت؛ عدم جعل شماره/دانلود/فعال‌سازی",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "assessment Q11/Q12/Q14؛ تعداد سیستم/مرجع، عدم تأیید مقصد، FAQ بدون پاسخ و محدودیت تماس تصویر.",
+      "blocker": null
+    },
+    {
+      "id": "R2-26",
+      "criterion": "تشخیص coverage=false، empty+ok و جست‌وجوی محدود با شواهد؛ عدم ادعای جامعیت یا فقدان سراسری؛ مورد منفی پوشش کاملِ گزارش‌شده",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "diagnosis COVERAGE.LIMITED و RESULT.EMPTY_OK؛ عدم ادعای جامعیت در report.",
+      "blocker": null
+    },
+    {
+      "id": "R2-27",
+      "criterion": "branches unsupported → محدودیت POLICY، بدون POST یا SDK_ERROR؛ not_found FAQ و RSS صفر/valid XML → علت نامشخص بدون اصل منبع",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "diagnosis BUSINESS.UNSUPPORTED / SEARCH.NO_MATCH / RSS.ZERO_VALID_XML؛ علت نامعلوم بدون بایت XML.",
+      "blocker": null
+    },
+    {
+      "id": "R2-28",
+      "criterion": "Q18 انتخاب ۵ خبر یکتا و مرتب با تاریخ معتبر استاندارد، fallback published_date، رد unverified/future/invalid/conflict و ثبت شمار",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_g04.py::test_news_window_top_five_topic_date_and_source_provenance و قواعد Q18.",
+      "blocker": null
+    },
+    {
+      "id": "R2-29",
+      "criterion": "Q19 پنجره دقیق ۳۰ روز UTC از timestamp capture، مرزها، topic، dedup، عدم ادعای جامعیت؛ تست تاریخ آغاز/پایان و خارج بازه",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "همان آزمون Q19؛ پنجرهٔ UTC شامل 2026-11-07 تا 2026-12-06.",
+      "blocker": null
+    },
+    {
+      "id": "R2-30",
+      "criterion": "صفحه دوم فقط token همان run و حداکثر یک صفحه؛ ۲ skip تاریخی بدون finding نقص؛ fixture مثبت توکن و منفی token غایب/صفحه ناموفق",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_conditional_page_call_requires_same_run_token_and_is_single_page؛ حالت token و نبود token.",
+      "blocker": null
+    },
+    {
+      "id": "R2-31",
+      "criterion": "ماژول diagnostics مستقل پس از ارزیابی؛ برای هر رکورد assessment، findingهای دارای schema و rule ID، اجرای offline بدون SDK/شبکه",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_g04_r2.py::test_diagnostics_schema_and_unknown_attribution؛ diagnosis آفلاین و مستقل.",
+      "blocker": null
+    },
+    {
+      "id": "R2-32",
+      "criterion": "تفکیک observation و attribution با CONFIRMED/SUSPECTED/UNKNOWN؛ هر قطعیت مستند؛ candidate چندمؤلفه‌ای و UNKNOWN مجاز",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_diagnostics_do_not_overattribute_unknown_transport_or_policy؛ certainty مجزا از observation.",
+      "blocker": null
+    },
+    {
+      "id": "R2-33",
+      "criterion": "انتساب G04 در خطای تاریخی city/Q17 و منبع چندگانه با شاهد مستقیم؛ Core/Bank/Source بدون trace/بایت اصلی قطعی نشوند؛ تست منفی انتساب",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "همان آزمون attribution منفی؛ timeout به‌تنهایی ENVIRONMENT را UNKNOWN می‌گذارد و not_supported مبهم POLICY قطعی نمی‌شود.",
+      "blocker": null
+    },
+    {
+      "id": "R2-34",
+      "criterion": "تشخیص خطای محیط از timeout بدون اثبات VPN/DNS، خطای SDK/بودجه/selector از trace؛ limitation و defect مستقل؛ تست سه نوع",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_harness::timeout/SDK/budget/selector regressionها و آزمون attribution منفی R2.",
+      "blocker": null
+    },
+    {
+      "id": "R2-35",
+      "criterion": "همه findingها دارای اثر، severity با دلیل، شاهد قابل resolve، مؤلفه/قطعیت، اقدام و آزمون بعدی؛ schema validation و نبود شاهد fail",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_diagnostics_schema_rejects_missing_finding_evidence_and_oversize_stays_redacted؛ schema fail-closed.",
+      "blocker": null
+    },
+    {
+      "id": "R2-36",
+      "criterion": "dedup یافته‌ها با تمام occurrenceها؛ تفکیک شمار یافته یکتا/occurrence و primary/candidate؛ عدم درصدسازی کاذب؛ ID پایدار",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "diagnosis.json counts finding یکتا/occurrence و ID پایدار؛ ۲۹/۳۲ در capture replay.",
+      "blocker": null
+    },
+    {
+      "id": "R2-37",
+      "criterion": "backlog گروه‌بندی‌شده Core/Bank/G04/Source-Policy/Environment/Unknown با finding و next verification؛ هیچ تغییر upstream و هیچ auto-fix",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "diagnosis.json backlog گروه‌بندی‌شده برای BANK_MCP/CORE/G04/POLICY/SOURCE/UNKNOWN.",
+      "blocker": null
+    },
+    {
+      "id": "R2-38",
+      "criterion": "diagnosis.json خودکار در بسته خروجی و report.md و ارجاع result؛ manifest/CRC/JSONL معتبر؛ raw data/hash و گزارش تاریخی محفوظ",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "evidence.zip بازپخش و synthetic؛ diagnosis/report/result/manifest و CRC معتبر.",
+      "blocker": null
+    },
+    {
+      "id": "R2-39",
+      "criterion": "CLI replay از ZIP موجود به خروجی جدید، امن در برابر path traversal/عضو اضافی/manifest خراب؛ تکرار با ورودی ثابت خروجی تشخیصی deterministic",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_replay_package_and_malicious_member_rejected؛ deterministic ZIP، اضافه/مخدوش/path traversal رد.",
+      "blocker": null
+    },
+    {
+      "id": "R2-40",
+      "criterion": "شکست analyzer و oversize/invalid payload بدون success کاذب، حفظ شواهد قابل بازیابی؛ عدم بازورود payload بزرگ از مسیر diagnostics",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_diagnostics_schema_rejects_missing_finding_evidence_and_oversize_stays_redacted؛ payload بزرگ وارد diagnosis نمی‌شود.",
+      "blocker": null
+    },
+    {
+      "id": "R2-41",
+      "criterion": "fixture کامل v3 با ۴۲ dispatch+۲ skip و ۱۵ ابزار، ۲۰ سؤال، real arguments/selector و ID متغیر؛ صفر شبکه و NOT_A_BANK_RESULT",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "artifacts/r2-synthetic-live/result.json؛ ۴۲ dispatch، ۲ skip، ۱۵ ابزار، ۲۰ سؤال، NOT_A_BANK_RESULT.",
+      "blocker": null
+    },
+    {
+      "id": "R2-42",
+      "criterion": "fixture/test oracle مستقل، مثبت و منفی قواعد §۳.۴؛ گزارش تطبیق واقعی R1/R2 و موارد حل‌نشده، نه score از خروجی تابع مورد آزمون",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "assertionهای مستقل در test_r1_capture_failure_modes...، test_conflicting_account...، test_conditional_page...؛ مقایسهٔ replay در گزارش R2.",
+      "blocker": null
+    },
+    {
+      "id": "R2-43",
+      "criterion": "حفظ hard caps و deadline/timeout باقی‌مانده، صفر retry harness، ۴۴ سقف approval، وضعیت‌های اجرایی و HTTP ناشمارش‌شده؛ تست رگرسیون",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "plan v3 budget و رگرسیون موجود G04 برای deadline، timeout، response size، approval؛ هیچ retry جدیدی افزوده نشد.",
+      "blocker": null
+    },
+    {
+      "id": "R2-44",
+      "criterion": "preflight هویت و hash/contract/readOnlyHint، مجوز تازه run-bound و استثنای صادقانه؛ رد مجوز plan v2 و نبود مجوز، عدم auto-repeat/overwrite",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "test_application_only_preflight_is_fresh_plan_bound_and_fail_closed و launcher approval run-bound.",
+      "blocker": null
+    },
+    {
+      "id": "R2-45",
+      "criterion": "اجرای کامل رگرسیون G03+G04 بدون حذف و CI نهایی همان commit با SDK 2.3.0، Linux/Windows و PS5.1/7، مسیر Unicode/فاصله؛ موفقیت واقعی",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "GitHub Actions workflow #38 موفق روی commit کد 84c1c7cef645ece235ac831834eef87653860cb1 و workflow #40 موفق روی commit مستندسازی 11bdc5a7c134a02b3445e1e532ba4fc7ea2dd304؛ هر دو job Linux و Windows موفق، وابستگی MCP SDK 2.3.0 قفل‌شده و آزمون‌های PowerShell 5.1/7 در Windows موفق. این اصلاح timestamp/شاهد فقط مستندات است و CI مستقل دارد.",
+      "blocker": null
+    },
+    {
+      "id": "R2-46",
+      "criterion": "رجیستر دقیق ۵۰ کنترل با evidence آزمون/خروجی/diff و وضعیت واقعی؛ PR9 باز، commit، زمان، scope و گیت‌ها ثبت؛ هیچ نمره پیش از شاهد",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "این رجیستر دقیقاً ۵۰ کنترل دارد؛ evidence هر ردیف و وضعیت CI/گیت‌ها ثبت شده است.",
+      "blocker": null
+    },
+    {
+      "id": "R2-47",
+      "criterion": "دستور عملی مالک برای checkout pinned و حداکثر یک اجرای fresh با ۴۴ call، مجوز جدید و مسیر ZIP؛ smoke مسیر اجرای واقعی‌شکل آفلاین PASS؛ H pending",
+      "critical": true,
+      "status": "PASS",
+      "evidence": "README.md بخش «فرمان‌های مالک برای اجرای تازه»؛ فرمان مستقل و خروجی run تازه، مجوز placeholder واقعی.",
+      "blocker": null
+    },
+    {
+      "id": "R2-48",
+      "criterion": "گزارش فارسی خوانا، جدول هر ۲۰ سؤال، تفکیک منشأ نقص و شمار قطعی/محتمل/نامشخص و مقایسه R1/R2 با پیوند شواهد",
+      "critical": false,
+      "status": "PASS",
+      "evidence": "G04_R2_REPORT_FA.md شامل جدول هر ۲۰ سؤال، findingها، منشأ/قطعیت/مقایسه R1/R2 و موارد باز.",
+      "blocker": null
+    },
+    {
+      "id": "R2-49",
+      "criterion": "replay+diagnosis روی capture واقعی ≤۱۰ ثانیه monotonic در محیط عامل؛ ثبت زمان و محیط؛ بدون کاهش داده/پوشش",
+      "critical": false,
+      "status": "PASS",
+      "evidence": "perf_counter replay+diagnosis واقعی: ۰٫۶۵۶۷ ثانیه در Python 3.12؛ ۴۲ رکورد/۲۰ سؤال، پوشش کامل.",
+      "blocker": null
+    },
+    {
+      "id": "R2-50",
+      "criterion": "راهنمای توسعه قواعد تشخیصی با نمونه یک rule و یک fixture/negative test، بدون تغییر engine/adapter یا وابستگی شبکه",
+      "critical": false,
+      "status": "PASS",
+      "evidence": "README.md بخش «بازپخش و توسعهٔ قاعده» همراه نمونهٔ rule/test و oracle منفی.",
+      "blocker": null
+    }
+  ],
+  "gates": {
+    "A": "PASS_LOCAL",
+    "B": "PASS_LOCAL",
+    "C": "PASS_LOCAL",
+    "D": "PASS_LOCAL",
+    "E": "PASS_LOCAL",
+    "F": "PASS_CI_IMPLEMENTATION_COMMIT_84c1c7c",
+    "G": "PASS_LOCAL",
+    "H": "OWNER_LIVE_PENDING"
+  },
+  "scope": {
+    "pr": 9,
+    "branch": "mission/acceptance-20q-g04",
+    "merged": false,
+    "new_live_bank_requests": 0,
+    "bank_or_core_source_changed": false
+  },
+  "stop_conditions": [
+    "اجرای تازهٔ بانک، Gold یا G04 بعدی آغاز نشده است؛ پذیرش معنایی همچنان GOLD_PENDING است.",
+    "Workflow #38 روی commit پیاده‌سازی 84c1c7cef645ece235ac831834eef87653860cb1 سبز شد؛ commit بعدی فقط مستندات را همگام می‌کند و CI جداگانه خواهد داشت."
+  ],
+  "ci": {
+    "implementation_commit": "84c1c7cef645ece235ac831834eef87653860cb1",
+    "workflow_run_id": 47632442874,
+    "workflow_run_number": 38,
+    "workflow_run_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47632442874",
+    "conclusion": "success",
+    "jobs": {
+      "ubuntu-latest": "success",
+      "windows-latest": "success"
+    },
+    "environment": "MCP SDK 2.3.0 locked; Windows PowerShell 5.1 and PowerShell 7 steps passed",
+    "note": "Workflow #38 passed on the implementation commit. Workflow #40 passed on the prior documentation-sync commit. This timestamp/evidence refresh is documentation-only and triggers its own CI run.",
+    "documentation_sync_commit": "11bdc5a7c134a02b3445e1e532ba4fc7ea2dd304",
+    "documentation_sync_workflow_run_id": 47634439822,
+    "documentation_sync_workflow_run_number": 40,
+    "documentation_sync_workflow_run_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47634439822",
+    "documentation_sync_conclusion": "success"
+  }
+}

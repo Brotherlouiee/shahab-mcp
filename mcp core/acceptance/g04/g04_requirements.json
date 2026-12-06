@@ -1,0 +1,876 @@
+{
+  "schema_version": 1,
+  "ruleset_version": "g04-evidence-rules-v1",
+  "status_model": [
+    "OBSERVED_STRUCTURED",
+    "OBSERVED_TEXT",
+    "OBSERVED_REFERENCE_ONLY",
+    "PARTIAL",
+    "CONFLICTING",
+    "QUALITY_SUSPECT",
+    "NOT_OBSERVED",
+    "NOT_APPLICABLE",
+    "UNSUPPORTED",
+    "BLOCKED",
+    "REVIEW_REQUIRED"
+  ],
+  "normalization": {
+    "unicode": "NFKC",
+    "arabic_y_k": true,
+    "persian_arabic_latin_digits": true,
+    "preserve_raw": true,
+    "half_space_for_comparison": "space",
+    "units_percent_negation_conditions_preserved": true
+  },
+  "questions": {
+    "Q01": [
+      {
+        "id": "account_type",
+        "terms": [
+          "حساب",
+          "سپرده"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "product_family",
+        "terms": [
+          "خانواده",
+          "قرض الحسنه",
+          "جاری",
+          "کوتاه مدت",
+          "بلندمدت",
+          "ارزی"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "catalog_coverage",
+        "terms": [
+          "complete_catalog",
+          "site_wide_completeness",
+          "جامع",
+          "پوشش"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "fx_account",
+        "terms": [
+          "ارزی",
+          "دلار",
+          "یورو"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q02": [
+      {
+        "id": "opening_conditions",
+        "terms": [
+          "افتتاح",
+          "شرایط",
+          "مدارک"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "required_documents",
+        "terms": [
+          "مدرک",
+          "مدارک",
+          "اسناد"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "ordinary_form",
+        "terms": [
+          "فرم",
+          "افتتاح حساب"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "form_read_quality",
+        "terms": [
+          "encoding_suspect",
+          "native_text_extracted",
+          "uni",
+          "/g"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "audience",
+        "terms": [
+          "حقیقی",
+          "حقوقی",
+          "اشخاص"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q03": [
+      {
+        "id": "currency_type",
+        "terms": [
+          "ارز",
+          "دلار",
+          "یورو"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "fx_conditions",
+        "terms": [
+          "اسکناس",
+          "حواله",
+          "ضوابط",
+          "شرایط"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "fx_documents",
+        "terms": [
+          "مدرک",
+          "مدارک"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "fx_form",
+        "terms": [
+          "فرم",
+          "ارزی"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "cash_or_remittance",
+        "terms": [
+          "اسکناس",
+          "حواله"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q04": [
+      {
+        "id": "rate_or_reference",
+        "terms": [
+          "نرخ",
+          "درصد",
+          "مصوبه",
+          "بدون سود",
+          "سود ندارد"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "deposit_period",
+        "terms": [
+          "ماه",
+          "سال",
+          "مدت"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "withdrawal",
+        "terms": [
+          "برداشت",
+          "ابطال"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "cancellation",
+        "terms": [
+          "ابطال",
+          "جریمه",
+          "برداشت زودهنگام"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "deposit_type",
+        "terms": [
+          "سپرده",
+          "قرض الحسنه"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q05": [
+      {
+        "id": "loan_type",
+        "terms": [
+          "وام",
+          "تسهیلات"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "loan_family",
+        "terms": [
+          "ازدواج",
+          "سرمایه در گردش",
+          "تعمیر",
+          "ارزی"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "natural_or_legal_audience",
+        "terms": [
+          "حقیقی",
+          "حقوقی",
+          "اشخاص"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q06": [
+      {
+        "id": "marriage_amount_year",
+        "terms": [
+          "ازدواج",
+          "ریال",
+          "۱۴۰۴",
+          "1404"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "marriage_fee",
+        "terms": [
+          "کارمزد",
+          "۴٪",
+          "4%"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "marriage_repayment",
+        "terms": [
+          "ده سال",
+          "۱۰ سال",
+          "بازپرداخت"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "marriage_guarantee",
+        "terms": [
+          "ضامن",
+          "ضمانت",
+          "رتبه"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "marriage_conditions",
+        "terms": [
+          "شرط",
+          "شرایط",
+          "مدرک"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q07": [
+      {
+        "id": "working_capital_conditions",
+        "terms": [
+          "شرایط",
+          "مصرف",
+          "سرمایه در گردش"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "working_capital_documents",
+        "terms": [
+          "مدارک",
+          "مدرک"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "working_capital_rate",
+        "terms": [
+          "نرخ",
+          "مصوبه"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "working_capital_period",
+        "terms": [
+          "یک سال",
+          "۱۲ ماه",
+          "مدت"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q08": [
+      {
+        "id": "repair_amount_unit",
+        "terms": [
+          "مترمربع",
+          "متر مربع",
+          "ریال"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "tehran_cap",
+        "terms": [
+          "تهران",
+          "۴۰ میلیارد",
+          "40 میلیارد"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "county_cap",
+        "terms": [
+          "شهرستان",
+          "۲۰ میلیارد",
+          "20 میلیارد"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "repair_documents",
+        "terms": [
+          "مدارک",
+          "مدرک"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "repair_repayment",
+        "terms": [
+          "سه سال",
+          "۳۶ ماه",
+          "مدت"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q09": [
+      {
+        "id": "fx_loan_type",
+        "terms": [
+          "تسهیلات ارزی",
+          "وام ارزی"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "fx_loan_audience",
+        "terms": [
+          "مجوز",
+          "اشخاص",
+          "مخاطب"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "fx_loan_conditions",
+        "terms": [
+          "مصارف",
+          "شرایط",
+          "مجوز"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "fx_loan_details",
+        "terms": [
+          "نرخ",
+          "مدت",
+          "مدرک"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q10": [
+      {
+        "id": "matrix_3x6",
+        "terms": [],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q11": [
+      {
+        "id": "digital_systems",
+        "terms": [
+          "سامانه",
+          "همراه بانک",
+          "دیجیتال"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "system_links",
+        "terms": [
+          "http://",
+          "https://"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "official_attribution",
+        "terms": [
+          "رسمی",
+          "بانک"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "destination_review",
+        "terms": [
+          "unverified",
+          "تأیید نشده"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q12": [
+      {
+        "id": "download_method",
+        "terms": [
+          "دانلود",
+          "نصب"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "activation_method",
+        "terms": [
+          "فعال سازی",
+          "فعال‌سازی",
+          "ورود"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "platform_version",
+        "terms": [
+          "android",
+          "ios",
+          "نسخه",
+          "اندروید",
+          "آیفون"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "operational_capabilities",
+        "terms": [
+          "قابلیت",
+          "انتقال",
+          "پرداخت"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q13": [
+      {
+        "id": "cheque_registration",
+        "terms": [
+          "ثبت",
+          "صدور"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "cheque_confirmation",
+        "terms": [
+          "تأیید",
+          "تایید"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "cheque_management",
+        "terms": [
+          "مدیریت",
+          "انتقال"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "cheque_form_quality",
+        "terms": [
+          "uni",
+          "/g",
+          "کیفیت"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "usable_guide",
+        "terms": [
+          "راهنما",
+          "مراحل"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q14": [
+      {
+        "id": "phone_number",
+        "terms": [
+          "تلفن",
+          "تماس",
+          "09",
+          "021"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "contact_channel",
+        "terms": [
+          "تلفن",
+          "فکس",
+          "نشانی"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "address_or_fax",
+        "terms": [
+          "نشانی",
+          "آدرس",
+          "فکس"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "image_contact_limit",
+        "terms": [
+          "image",
+          "تصویر"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q15": [
+      {
+        "id": "tehran_branch_names",
+        "terms": [
+          "شعبه",
+          "تهران"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "tehran_branch_addresses",
+        "terms": [
+          "آدرس",
+          "نشانی"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "tehran_branch_phones",
+        "terms": [
+          "تلفن",
+          "تماس"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "branch_support_status",
+        "terms": [
+          "not_supported",
+          "POST"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q16": [
+      {
+        "id": "documents_by_product",
+        "terms": [
+          "مدرک",
+          "فرم",
+          "سند"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "document_links",
+        "terms": [
+          "http://",
+          "https://"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "document_read_status",
+        "terms": [
+          "native_text_extracted",
+          "encoding_suspect",
+          "content"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "document_quality",
+        "terms": [
+          "uni",
+          "/g",
+          "encoding_suspect"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q17": [
+      {
+        "id": "guarantee",
+        "terms": [
+          "ضمانت",
+          "تضمین"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "guarantor",
+        "terms": [
+          "ضامن"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "collateral",
+        "terms": [
+          "وثیقه"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "search_scope",
+        "terms": [
+          "whole_site_search",
+          "ثبت شده",
+          "خوانده شده"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q18": [
+      {
+        "id": "five_unique_news",
+        "terms": [
+          "news",
+          "خبر"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "valid_news_dates",
+        "terms": [
+          "published_at",
+          "published_date",
+          "تاریخ"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "news_urls",
+        "terms": [
+          "http://",
+          "https://"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "site_coverage_limit",
+        "terms": [
+          "complete_site_coverage",
+          "not a completeness claim"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q19": [
+      {
+        "id": "news_in_30_day_window",
+        "terms": [
+          "published_at",
+          "published_date",
+          "تاریخ"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "news_topic",
+        "terms": [
+          "تسهیلات",
+          "حساب",
+          "سپرده",
+          "دیجیتال"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "news_date",
+        "terms": [
+          "published_at",
+          "published_date",
+          "تاریخ"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "news_url",
+        "terms": [
+          "http://",
+          "https://"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "news_coverage",
+        "terms": [
+          "coverage",
+          "پوشش"
+        ],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ],
+    "Q20": [
+      {
+        "id": "account_opening_stage",
+        "terms": [],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "digital_activation_stage",
+        "terms": [],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "repair_loan_stage",
+        "terms": [],
+        "rule": "bounded-rules-v1",
+        "required": true
+      },
+      {
+        "id": "stage_dependencies",
+        "terms": [],
+        "rule": "bounded-rules-v1",
+        "required": true
+      }
+    ]
+  },
+  "q10_matrix": {
+    "entities": [
+      "detail_marriage_loan",
+      "detail_working_capital",
+      "detail_home_repair"
+    ],
+    "axes": [
+      "audience",
+      "purpose",
+      "amount",
+      "cost",
+      "documents",
+      "repayment"
+    ]
+  },
+  "provenance": {
+    "pointer": "JSON Pointer to original response path",
+    "response_sha256": "separate from source_sha256",
+    "ambiguous_binding": "UNRESOLVED",
+    "no_external_source_bytes": true
+  }
+}

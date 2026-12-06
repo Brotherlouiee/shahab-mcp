@@ -1,0 +1,1683 @@
+{
+  "schema_version": 3,
+  "plan_id": "tourism-g04-20q-v3",
+  "baseline": "tourism_0_2_8",
+  "question_set_path": "questions.json",
+  "question_set_sha256": "dbc6910d07ff29ff82168e755d424080ff9c5002ea030ea4afaaec468e9f7378",
+  "contract_profile": "../profiles/tourism-0.2.8.json",
+  "contract_sha256": "1dabd3304f46fa49a84a41fdd27cb1efcae13a23602f0450e8600f06a3f029fd",
+  "contract_file_sha256": "717ea30d29b39b5e004890e2cc43a7e3c465670f3216cd88ce9341f829a76d3e",
+  "tools_required": [
+    "sitemap",
+    "categories",
+    "list_pages",
+    "read_page",
+    "services",
+    "service_details",
+    "search",
+    "documents",
+    "read_document",
+    "digital_systems",
+    "contact",
+    "branches",
+    "news",
+    "rss",
+    "faq"
+  ],
+  "calls": [
+    {
+      "call_id": "sitemap",
+      "tool": "sitemap",
+      "group": "catalog",
+      "question_ids": [
+        "Q01",
+        "Q11",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "limit": 100
+        },
+        "offline": {
+          "limit": 100
+        }
+      }
+    },
+    {
+      "call_id": "categories",
+      "tool": "categories",
+      "group": "catalog",
+      "question_ids": [
+        "Q01",
+        "Q05",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "limit": 100
+        },
+        "offline": {
+          "limit": 100
+        }
+      }
+    },
+    {
+      "call_id": "read_home_seed",
+      "tool": "read_page",
+      "group": "catalog",
+      "question_ids": [
+        "Q01",
+        "Q02",
+        "Q11",
+        "Q14",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "page_id": {
+            "$select": {
+              "from_call_id": "sitemap",
+              "path": "data.nodes",
+              "value_field": "page_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "contains": "صفحه اصلی بانک گردشگری"
+              }
+            }
+          },
+          "max_chars": 12000
+        },
+        "offline": {
+          "page_id": {
+            "$select": {
+              "from_call_id": "sitemap",
+              "path": "data.nodes",
+              "value_field": "page_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "contains": "صفحه اصلی بانک گردشگری"
+              }
+            }
+          },
+          "max_chars": 12000
+        }
+      }
+    },
+    {
+      "call_id": "read_services_seed",
+      "tool": "read_page",
+      "group": "catalog",
+      "question_ids": [
+        "Q01",
+        "Q05",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "page_id": {
+            "$select": {
+              "from_call_id": "sitemap",
+              "path": "data.nodes",
+              "value_field": "page_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "contains": "فهرست خدمات بانک گردشگری"
+              }
+            }
+          },
+          "max_chars": 20000
+        },
+        "offline": {
+          "page_id": {
+            "$select": {
+              "from_call_id": "sitemap",
+              "path": "data.nodes",
+              "value_field": "page_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "contains": "فهرست خدمات بانک گردشگری"
+              }
+            }
+          },
+          "max_chars": 20000
+        }
+      }
+    },
+    {
+      "call_id": "services_catalog",
+      "tool": "services",
+      "group": "products",
+      "question_ids": [
+        "Q01",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "limit": 200
+        },
+        "offline": {
+          "limit": 200
+        }
+      }
+    },
+    {
+      "call_id": "list_site_pages",
+      "tool": "list_pages",
+      "group": "catalog",
+      "question_ids": [
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q05",
+        "Q15",
+        "Q18",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "category_id": {
+            "$select": {
+              "from_call_id": "categories",
+              "path": "data.categories",
+              "value_field": "category_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "exact": "بانک گردشگری"
+              }
+            }
+          },
+          "include_descendants": true,
+          "limit": 200
+        },
+        "offline": {
+          "category_id": {
+            "$select": {
+              "from_call_id": "categories",
+              "path": "data.categories",
+              "value_field": "category_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "exact": "بانک گردشگری"
+              }
+            }
+          },
+          "include_descendants": true,
+          "limit": 200
+        }
+      }
+    },
+    {
+      "call_id": "list_services_category_pages",
+      "tool": "list_pages",
+      "group": "catalog",
+      "question_ids": [
+        "Q01",
+        "Q05",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "category_id": {
+            "$select": {
+              "from_call_id": "categories",
+              "path": "data.categories",
+              "value_field": "category_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "exact": "دسته‌بندی خدمات"
+              }
+            }
+          },
+          "include_descendants": true,
+          "limit": 200
+        },
+        "offline": {
+          "category_id": {
+            "$select": {
+              "from_call_id": "categories",
+              "path": "data.categories",
+              "value_field": "category_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "exact": "دسته‌بندی خدمات"
+              }
+            }
+          },
+          "include_descendants": true,
+          "limit": 200
+        }
+      }
+    },
+    {
+      "call_id": "list_official_service_pages",
+      "tool": "list_pages",
+      "group": "catalog",
+      "question_ids": [
+        "Q01",
+        "Q05",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "category_id": {
+            "$select": {
+              "from_call_id": "categories",
+              "path": "data.categories",
+              "value_field": "category_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "contains": "فهرست خدمات بانک گردشگری"
+              }
+            }
+          },
+          "include_descendants": true,
+          "limit": 200
+        },
+        "offline": {
+          "category_id": {
+            "$select": {
+              "from_call_id": "categories",
+              "path": "data.categories",
+              "value_field": "category_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "contains": "فهرست خدمات بانک گردشگری"
+              }
+            }
+          },
+          "include_descendants": true,
+          "limit": 200
+        }
+      }
+    },
+    {
+      "call_id": "detail_savings",
+      "tool": "service_details",
+      "group": "products",
+      "question_ids": [
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "قرض الحسنه پس انداز"
+                ],
+                "family_id": "deposits",
+                "service_type": "deposit_product"
+              }
+            }
+          }
+        },
+        "offline": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "قرض الحسنه پس انداز"
+                ],
+                "family_id": "deposits",
+                "service_type": "deposit_product"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "call_id": "detail_current_deposit",
+      "tool": "service_details",
+      "group": "products",
+      "question_ids": [
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "سپرده جاری"
+                ],
+                "family_id": "deposits",
+                "service_type": "deposit_product"
+              }
+            }
+          }
+        },
+        "offline": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "سپرده جاری"
+                ],
+                "family_id": "deposits",
+                "service_type": "deposit_product"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "call_id": "detail_short_deposit_normal",
+      "tool": "service_details",
+      "group": "products",
+      "question_ids": [
+        "Q01",
+        "Q02",
+        "Q04"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "سپرده کوتاه مدت عادی"
+                ],
+                "family_id": "deposits",
+                "service_type": "deposit_product"
+              }
+            }
+          }
+        },
+        "offline": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "سپرده کوتاه مدت عادی"
+                ],
+                "family_id": "deposits",
+                "service_type": "deposit_product"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "call_id": "detail_short_deposit_special",
+      "tool": "service_details",
+      "group": "products",
+      "question_ids": [
+        "Q01",
+        "Q02",
+        "Q04"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "سپرده کوتاه مدت ویژه"
+                ],
+                "family_id": "deposits",
+                "service_type": "deposit_product"
+              }
+            }
+          }
+        },
+        "offline": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "سپرده کوتاه مدت ویژه"
+                ],
+                "family_id": "deposits",
+                "service_type": "deposit_product"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "call_id": "detail_long_deposit",
+      "tool": "service_details",
+      "group": "products",
+      "question_ids": [
+        "Q01",
+        "Q02",
+        "Q04"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "سپرده بلندمدت"
+                ],
+                "family_id": "deposits",
+                "service_type": "deposit_product"
+              }
+            }
+          }
+        },
+        "offline": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "سپرده بلندمدت"
+                ],
+                "family_id": "deposits",
+                "service_type": "deposit_product"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "call_id": "detail_marriage_loan",
+      "tool": "service_details",
+      "group": "products",
+      "question_ids": [
+        "Q05",
+        "Q06",
+        "Q10"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "تسهیلات قرض الحسنه ازدواج"
+                ],
+                "family_id": "loans",
+                "service_type": "loan_product"
+              }
+            }
+          }
+        },
+        "offline": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "تسهیلات قرض الحسنه ازدواج"
+                ],
+                "family_id": "loans",
+                "service_type": "loan_product"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "call_id": "detail_working_capital",
+      "tool": "service_details",
+      "group": "products",
+      "question_ids": [
+        "Q05",
+        "Q07",
+        "Q10"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "تسهیلات سرمایه در گردش"
+                ],
+                "family_id": "loans",
+                "service_type": "loan_product"
+              }
+            }
+          }
+        },
+        "offline": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "تسهیلات سرمایه در گردش"
+                ],
+                "family_id": "loans",
+                "service_type": "loan_product"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "call_id": "detail_home_repair",
+      "tool": "service_details",
+      "group": "products",
+      "question_ids": [
+        "Q05",
+        "Q08",
+        "Q10",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "تعمیر و بازسازی مسکن"
+                ],
+                "family_id": "loans",
+                "service_type": "loan_product"
+              }
+            }
+          }
+        },
+        "offline": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "تعمیر و بازسازی مسکن"
+                ],
+                "family_id": "loans",
+                "service_type": "loan_product"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "call_id": "detail_fx_accounts",
+      "tool": "service_details",
+      "group": "products",
+      "question_ids": [
+        "Q01",
+        "Q03"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "انواع حساب ارزی"
+                ],
+                "family_id": "deposits",
+                "service_type": "deposit_product"
+              }
+            }
+          }
+        },
+        "offline": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "انواع حساب ارزی"
+                ],
+                "family_id": "deposits",
+                "service_type": "deposit_product"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "call_id": "detail_fx_deposit_services",
+      "tool": "service_details",
+      "group": "products",
+      "question_ids": [
+        "Q01",
+        "Q03"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "خدمات ارزی بانک در زمینه سپرده ها"
+                ],
+                "family_id": "deposits",
+                "service_type": "deposit_product"
+              }
+            }
+          }
+        },
+        "offline": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "خدمات ارزی بانک در زمینه سپرده ها"
+                ],
+                "family_id": "deposits",
+                "service_type": "deposit_product"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "call_id": "detail_fx_loan",
+      "tool": "service_details",
+      "group": "products",
+      "question_ids": [
+        "Q05",
+        "Q09"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "تسهیلات ارزی"
+                ],
+                "family_id": "loans",
+                "service_type": "loan_product"
+              }
+            }
+          }
+        },
+        "offline": {
+          "service_id": {
+            "$select": {
+              "from_call_id": "services_catalog",
+              "path": "data.services",
+              "value_field": "service_id",
+              "match": {
+                "fields": [
+                  "title",
+                  "link_text"
+                ],
+                "aliases": [
+                  "تسهیلات ارزی"
+                ],
+                "family_id": "loans",
+                "service_type": "loan_product"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "call_id": "documents_catalog",
+      "tool": "documents",
+      "group": "retrieval",
+      "question_ids": [
+        "Q02",
+        "Q03",
+        "Q13",
+        "Q16",
+        "Q17",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "limit": 200
+        },
+        "offline": {
+          "limit": 200
+        }
+      }
+    },
+    {
+      "call_id": "read_account_form",
+      "tool": "read_document",
+      "group": "retrieval",
+      "question_ids": [
+        "Q02",
+        "Q16",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "document_id": {
+            "$select": {
+              "from_call_id": "documents_catalog",
+              "path": "data.documents",
+              "value_field": "document_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "exact": "برگ درخواست افتتاح حساب.pdf"
+              }
+            }
+          },
+          "max_chars": 12000
+        },
+        "offline": {
+          "document_id": {
+            "$select": {
+              "from_call_id": "documents_catalog",
+              "path": "data.documents",
+              "value_field": "document_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "exact": "برگ درخواست افتتاح حساب.pdf"
+              }
+            }
+          },
+          "max_chars": 12000
+        }
+      }
+    },
+    {
+      "call_id": "read_fx_account_form",
+      "tool": "read_document",
+      "group": "retrieval",
+      "question_ids": [
+        "Q03",
+        "Q16"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "document_id": {
+            "$select": {
+              "from_call_id": "documents_catalog",
+              "path": "data.documents",
+              "value_field": "document_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "exact": "برگ درخواست افتتاح حساب سپرده ارزی.pdf"
+              }
+            }
+          },
+          "max_chars": 12000
+        },
+        "offline": {
+          "document_id": {
+            "$select": {
+              "from_call_id": "documents_catalog",
+              "path": "data.documents",
+              "value_field": "document_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "exact": "برگ درخواست افتتاح حساب سپرده ارزی.pdf"
+              }
+            }
+          },
+          "max_chars": 12000
+        }
+      }
+    },
+    {
+      "call_id": "read_cheque_form",
+      "tool": "read_document",
+      "group": "retrieval",
+      "question_ids": [
+        "Q13",
+        "Q16"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "document_id": {
+            "$select": {
+              "from_call_id": "documents_catalog",
+              "path": "data.documents",
+              "value_field": "document_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "exact": "برگ درخواست ثبت عملیات چک در سامانه صیاد.pdf"
+              }
+            }
+          },
+          "max_chars": 12000
+        },
+        "offline": {
+          "document_id": {
+            "$select": {
+              "from_call_id": "documents_catalog",
+              "path": "data.documents",
+              "value_field": "document_id",
+              "match": {
+                "fields": [
+                  "title"
+                ],
+                "exact": "برگ درخواست ثبت عملیات چک در سامانه صیاد.pdf"
+              }
+            }
+          },
+          "max_chars": 12000
+        }
+      }
+    },
+    {
+      "call_id": "search_guarantee",
+      "tool": "search",
+      "group": "retrieval",
+      "question_ids": [
+        "Q17"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "query": "ضمانت",
+          "limit": 50
+        },
+        "offline": {
+          "query": "ضمانت",
+          "limit": 50
+        }
+      }
+    },
+    {
+      "call_id": "search_guarantor",
+      "tool": "search",
+      "group": "retrieval",
+      "question_ids": [
+        "Q17"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "query": "ضامن",
+          "limit": 50
+        },
+        "offline": {
+          "query": "ضامن",
+          "limit": 50
+        }
+      }
+    },
+    {
+      "call_id": "search_collateral",
+      "tool": "search",
+      "group": "retrieval",
+      "question_ids": [
+        "Q17"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "query": "وثیقه",
+          "limit": 50
+        },
+        "offline": {
+          "query": "وثیقه",
+          "limit": 50
+        }
+      }
+    },
+    {
+      "call_id": "search_mobile_banking",
+      "tool": "search",
+      "group": "retrieval",
+      "question_ids": [
+        "Q12"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "query": "همراه بانک",
+          "limit": 50
+        },
+        "offline": {
+          "query": "همراه بانک",
+          "limit": 50
+        }
+      }
+    },
+    {
+      "call_id": "search_cheque",
+      "tool": "search",
+      "group": "retrieval",
+      "question_ids": [
+        "Q13"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "query": "چک صیادی",
+          "limit": 50
+        },
+        "offline": {
+          "query": "چک صیادی",
+          "limit": 50
+        }
+      }
+    },
+    {
+      "call_id": "search_fx_deposit",
+      "tool": "search",
+      "group": "retrieval",
+      "question_ids": [
+        "Q03"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "query": "سپرده ارزی",
+          "limit": 50
+        },
+        "offline": {
+          "query": "سپرده ارزی",
+          "limit": 50
+        }
+      }
+    },
+    {
+      "call_id": "search_fx_loan",
+      "tool": "search",
+      "group": "retrieval",
+      "question_ids": [
+        "Q09"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "query": "تسهیلات ارزی",
+          "limit": 50
+        },
+        "offline": {
+          "query": "تسهیلات ارزی",
+          "limit": 50
+        }
+      }
+    },
+    {
+      "call_id": "search_recent_installments",
+      "tool": "search",
+      "group": "retrieval",
+      "question_ids": [
+        "Q19"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "query": "تسهیلات",
+          "limit": 50
+        },
+        "offline": {
+          "query": "تسهیلات",
+          "limit": 50
+        }
+      }
+    },
+    {
+      "call_id": "search_recent_accounts",
+      "tool": "search",
+      "group": "retrieval",
+      "question_ids": [
+        "Q19"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "query": "حساب",
+          "limit": 50
+        },
+        "offline": {
+          "query": "حساب",
+          "limit": 50
+        }
+      }
+    },
+    {
+      "call_id": "search_recent_digital_services",
+      "tool": "search",
+      "group": "retrieval",
+      "question_ids": [
+        "Q19"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "query": "خدمات دیجیتال",
+          "limit": 50
+        },
+        "offline": {
+          "query": "خدمات دیجیتال",
+          "limit": 50
+        }
+      }
+    },
+    {
+      "call_id": "digital_catalog",
+      "tool": "digital_systems",
+      "group": "digital",
+      "question_ids": [
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "limit": 100
+        },
+        "offline": {
+          "limit": 100
+        }
+      }
+    },
+    {
+      "call_id": "faq_mobile_banking",
+      "tool": "faq",
+      "group": "digital",
+      "question_ids": [
+        "Q12",
+        "Q20"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "query": "همراه بانک",
+          "limit": 50
+        },
+        "offline": {
+          "query": "همراه بانک",
+          "limit": 50
+        }
+      }
+    },
+    {
+      "call_id": "faq_cheque_sayad",
+      "tool": "faq",
+      "group": "digital",
+      "question_ids": [
+        "Q13"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "query": "چک صیادی",
+          "limit": 50
+        },
+        "offline": {
+          "query": "چک صیادی",
+          "limit": 50
+        }
+      }
+    },
+    {
+      "call_id": "contact_channels",
+      "tool": "contact",
+      "group": "public-info",
+      "question_ids": [
+        "Q14"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {},
+        "offline": {}
+      }
+    },
+    {
+      "call_id": "tehran_branches",
+      "tool": "branches",
+      "group": "public-info",
+      "question_ids": [
+        "Q15"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "city": "تهران",
+          "limit": 100
+        },
+        "offline": {
+          "city": "تهران",
+          "limit": 100
+        }
+      }
+    },
+    {
+      "call_id": "latest_news",
+      "tool": "news",
+      "group": "public-info",
+      "question_ids": [
+        "Q18"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "limit": 100
+        },
+        "offline": {
+          "limit": 100
+        }
+      }
+    },
+    {
+      "call_id": "news_page_2",
+      "tool": "news",
+      "group": "public-info",
+      "question_ids": [
+        "Q18"
+      ],
+      "call_kind": "conditional",
+      "arguments": {
+        "live": {
+          "page_token": {
+            "$value": {
+              "from_call_id": "latest_news",
+              "path": "data.next_page_token"
+            }
+          },
+          "limit": 100
+        },
+        "offline": {
+          "page_token": {
+            "$value": {
+              "from_call_id": "latest_news",
+              "path": "data.next_page_token"
+            }
+          },
+          "limit": 100
+        }
+      }
+    },
+    {
+      "call_id": "news_last_30_days",
+      "tool": "news",
+      "group": "public-info",
+      "question_ids": [
+        "Q19"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "from_date": {
+            "$runtime_date": "run_date_minus_29d_utc"
+          },
+          "to_date": {
+            "$runtime_date": "run_date_utc"
+          },
+          "limit": 200
+        },
+        "offline": {
+          "from_date": {
+            "$runtime_date": "run_date_minus_29d_utc"
+          },
+          "to_date": {
+            "$runtime_date": "run_date_utc"
+          },
+          "limit": 200
+        }
+      }
+    },
+    {
+      "call_id": "news_last_30_days_page_2",
+      "tool": "news",
+      "group": "public-info",
+      "question_ids": [
+        "Q19"
+      ],
+      "call_kind": "conditional",
+      "arguments": {
+        "live": {
+          "page_token": {
+            "$value": {
+              "from_call_id": "news_last_30_days",
+              "path": "data.next_page_token"
+            }
+          },
+          "limit": 100
+        },
+        "offline": {
+          "page_token": {
+            "$value": {
+              "from_call_id": "news_last_30_days",
+              "path": "data.next_page_token"
+            }
+          },
+          "limit": 100
+        }
+      }
+    },
+    {
+      "call_id": "rss_catalog",
+      "tool": "rss",
+      "group": "public-info",
+      "question_ids": [
+        "Q18",
+        "Q19"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "limit": 100
+        },
+        "offline": {
+          "limit": 100
+        }
+      }
+    },
+    {
+      "call_id": "rss_items",
+      "tool": "rss",
+      "group": "public-info",
+      "question_ids": [
+        "Q18",
+        "Q19"
+      ],
+      "call_kind": "required",
+      "arguments": {
+        "live": {
+          "feed_id": {
+            "$select": {
+              "from_call_id": "rss_catalog",
+              "path": "data.feeds",
+              "value_field": "feed_id",
+              "match": {
+                "fields": [
+                  "feed_id"
+                ],
+                "any_nonempty": true
+              }
+            }
+          },
+          "limit": 100
+        },
+        "offline": {
+          "feed_id": {
+            "$select": {
+              "from_call_id": "rss_catalog",
+              "path": "data.feeds",
+              "value_field": "feed_id",
+              "match": {
+                "fields": [
+                  "feed_id"
+                ],
+                "any_nonempty": true
+              }
+            }
+          },
+          "limit": 100
+        }
+      }
+    }
+  ],
+  "question_to_call_ids": {
+    "Q01": [
+      "sitemap",
+      "categories",
+      "list_site_pages",
+      "list_services_category_pages",
+      "list_official_service_pages",
+      "read_home_seed",
+      "read_services_seed",
+      "services_catalog",
+      "detail_savings",
+      "detail_current_deposit",
+      "detail_short_deposit_normal",
+      "detail_short_deposit_special",
+      "detail_long_deposit",
+      "detail_fx_accounts",
+      "detail_fx_deposit_services"
+    ],
+    "Q02": [
+      "list_site_pages",
+      "read_home_seed",
+      "documents_catalog",
+      "read_account_form",
+      "detail_savings",
+      "detail_current_deposit",
+      "detail_short_deposit_normal",
+      "detail_short_deposit_special",
+      "detail_long_deposit"
+    ],
+    "Q03": [
+      "services_catalog",
+      "detail_fx_accounts",
+      "detail_fx_deposit_services",
+      "documents_catalog",
+      "read_fx_account_form",
+      "search_fx_deposit"
+    ],
+    "Q04": [
+      "list_site_pages",
+      "services_catalog",
+      "detail_savings",
+      "detail_current_deposit",
+      "detail_short_deposit_normal",
+      "detail_short_deposit_special",
+      "detail_long_deposit"
+    ],
+    "Q05": [
+      "categories",
+      "list_site_pages",
+      "list_services_category_pages",
+      "list_official_service_pages",
+      "read_services_seed",
+      "services_catalog",
+      "detail_marriage_loan",
+      "detail_working_capital",
+      "detail_home_repair",
+      "detail_fx_loan"
+    ],
+    "Q06": [
+      "services_catalog",
+      "detail_marriage_loan"
+    ],
+    "Q07": [
+      "services_catalog",
+      "detail_working_capital"
+    ],
+    "Q08": [
+      "services_catalog",
+      "detail_home_repair"
+    ],
+    "Q09": [
+      "services_catalog",
+      "detail_fx_loan",
+      "search_fx_loan"
+    ],
+    "Q10": [
+      "services_catalog",
+      "detail_marriage_loan",
+      "detail_working_capital",
+      "detail_home_repair"
+    ],
+    "Q11": [
+      "sitemap",
+      "read_home_seed",
+      "digital_catalog"
+    ],
+    "Q12": [
+      "search_mobile_banking",
+      "digital_catalog",
+      "faq_mobile_banking"
+    ],
+    "Q13": [
+      "documents_catalog",
+      "read_cheque_form",
+      "search_cheque",
+      "faq_cheque_sayad",
+      "digital_catalog"
+    ],
+    "Q14": [
+      "read_home_seed",
+      "contact_channels"
+    ],
+    "Q15": [
+      "list_site_pages",
+      "tehran_branches"
+    ],
+    "Q16": [
+      "documents_catalog",
+      "read_account_form",
+      "read_fx_account_form",
+      "read_cheque_form"
+    ],
+    "Q17": [
+      "documents_catalog",
+      "search_guarantee",
+      "search_guarantor",
+      "search_collateral"
+    ],
+    "Q18": [
+      "list_site_pages",
+      "latest_news",
+      "news_page_2",
+      "rss_catalog",
+      "rss_items"
+    ],
+    "Q19": [
+      "news_last_30_days",
+      "news_last_30_days_page_2",
+      "rss_catalog",
+      "rss_items",
+      "search_recent_installments",
+      "search_recent_accounts",
+      "search_recent_digital_services"
+    ],
+    "Q20": [
+      "sitemap",
+      "categories",
+      "list_site_pages",
+      "list_services_category_pages",
+      "list_official_service_pages",
+      "read_home_seed",
+      "read_services_seed",
+      "services_catalog",
+      "detail_savings",
+      "detail_current_deposit",
+      "detail_home_repair",
+      "documents_catalog",
+      "read_account_form",
+      "digital_catalog",
+      "faq_mobile_banking"
+    ]
+  },
+  "budgets": {
+    "max_calls": 49,
+    "max_calls_per_group": 15,
+    "deadline_seconds": 600,
+    "call_timeout_seconds": 30,
+    "max_response_bytes": 1048576,
+    "retries": 0
+  },
+  "limits": {
+    "conditional_calls_included_in_budget": true,
+    "max_news_pages_after_first": 1,
+    "max_rss_pages_after_first": 0,
+    "max_runtime_date_window_days": 30
+  },
+  "semantic_acceptance": "GOLD_PENDING",
+  "answer_generation": "DISABLED"
+}
