@@ -364,15 +364,31 @@ def project(dataset: str, captured: dict) -> dict:
             "assessments": assessments, "diagnosis": diagnosis}
 
 
+def export_capture_handoff(path: Path, bank: str, output: Path) -> dict:
+    """Write the shared technical-only replay artifact before semantic replay."""
+    from g04_technical_export import build_capture_payload, write_json_atomic
+    payload = build_capture_payload(path, bank)
+    write_json_atomic(output, payload)
+    return payload
+
+
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--tourism", type=Path, required=True)
     p.add_argument("--saman", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--handoff-dir", type=Path,
+                   help="Directory for the per-bank technical-only JSON handoffs; defaults beside --out.")
     a = p.parse_args()
+    # Emit the same technical-only contract used by the live runner before the
+    # legacy fact/evaluator path. A later semantic or diagnostic failure must
+    # not prevent the owner from receiving the untouched technical evidence.
+    handoff_dir = a.handoff_dir or a.out.with_name(a.out.stem + "-llm-handoffs")
+    handoff_dir.mkdir(parents=True, exist_ok=False)
     out = {"records": [], "question_facts": [], "questions": [], "assessments": [], "diagnoses": []}
     for ds, path in (("tourism", a.tourism), ("saman", a.saman)):
         captured = load_capture(path)
+        export_capture_handoff(path, ds, handoff_dir / f"{ds}.json")
         projected = project(ds, captured)
         for key in ("records", "question_facts", "questions", "assessments"):
             out[key].extend(projected[key])
@@ -381,7 +397,9 @@ def main() -> int:
     a.out.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"records": len(out["records"]), "questions": len(out["questions"]),
                       "assessments": len(out["assessments"]), "facts": len(out["question_facts"]),
-                      "diagnoses": len(out["diagnoses"]), "semantic_acceptance": "GOLD_PENDING"}))
+                      "diagnoses": len(out["diagnoses"]), "semantic_acceptance": "GOLD_PENDING",
+                      "technical_handoffs": {"directory": str(handoff_dir.resolve()),
+                                              "banks": ["tourism", "saman"]}}))
     return 0
 
 

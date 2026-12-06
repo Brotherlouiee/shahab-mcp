@@ -25,6 +25,7 @@ if str(ACCEPTANCE) not in sys.path:
 from contract_capture import validate_capture
 from g04_adapter import MCPStdioAdapter
 from g04_workflow import WorkflowEngine, WorkflowError, QUESTION_IDS, canonical, sha256, validate_plan
+from g04_technical_export import build_workflow_payload, write_bytes_atomic, write_json_atomic
 from runner import load_profile
 
 MAX_BYTES = 1_048_576
@@ -279,8 +280,38 @@ def _question_statuses(questions: dict, plan: dict, calls: list[dict], mode: str
     return assessed
 
 
+def _write_startup_failure_handoff(*, output: Path, bank: str, run_id: str, mode: str,
+                                   plan: dict, questions: dict, contract: dict,
+                                   plan_sha256: str, questions_sha256: str,
+                                   error: BaseException) -> None:
+    """Record the known full plan when STDIO startup fails before dispatch."""
+    calls = [{"call_id": run_id + ":" + row["call_id"], "plan_call_id": row["call_id"],
+              "tool": row["tool"], "group": row["group"], "question_ids": row["question_ids"],
+              "call_kind": row.get("call_kind", "required"), "attempted": False,
+              "status": "NOT_RUN", "reason": "adapter_start_failed:" + type(error).__name__ + ":" + str(error)[:1000]}
+             for row in plan["calls"]]
+    now = datetime.now(timezone.utc).isoformat()
+    metadata = {"schema_version": 1, "run_id": run_id, "mode": mode,
+                "result_kind": "INCOMPLETE_TECHNICAL_CAPTURE", "execution_status": "STARTUP_FAILED",
+                "execution_error_type": type(error).__name__, "execution_error": str(error)[:1000],
+                "plan_sha256": plan_sha256, "question_set_sha256": questions_sha256,
+                "finished_at_utc": now, "status_counts": {"NOT_RUN": len(calls)},
+                "semantic_acceptance": "GOLD_PENDING", "semantic_scores": None}
+    invocation_bytes = "".join(json.dumps(row, ensure_ascii=False, sort_keys=True, allow_nan=False) + "\n" for row in calls).encode("utf-8")
+    output.mkdir(parents=True, exist_ok=False)
+    write_json_atomic(output / "questions.json", questions)
+    write_json_atomic(output / "plan.json", plan)
+    write_json_atomic(output / "contract.json", contract)
+    write_bytes_atomic(output / "invocations.jsonl", invocation_bytes)
+    handoff = build_workflow_payload(bank=bank, run_id=run_id, mode=mode, plan=plan,
+        questions=questions, contract=contract, run_metadata=metadata, calls=calls,
+        invocations_jsonl=invocation_bytes)
+    write_json_atomic(output / "llm_handoff.json", handoff)
+
+
 async def execute(*, plan: dict, questions: dict, adapter: MCPStdioAdapter, mode: str,
                   output: Path, profile_meta: dict, contract_meta: dict,
+                  contract_document: dict | None = None,
                   approval_meta: dict | None = None, synthetic_live_test: bool = False,
                   run_id: str | None = None, run_started_monotonic: float | None = None,
                   run_started_at_utc: datetime | None = None) -> dict:
@@ -305,6 +336,55 @@ async def execute(*, plan: dict, questions: dict, adapter: MCPStdioAdapter, mode
     for row in calls:
         row["plan_call_id"] = row["call_id"]
         row["call_id"] = run_id + ":" + row["plan_call_id"]
+
+    # Emit the technical handoff before the legacy evaluator or diagnostics.
+    # This boundary deliberately keeps semantic analysis out of the LLM input.
+    output.mkdir(parents=True, exist_ok=False)
+    invocation_bytes = "".join(
+        json.dumps(row, ensure_ascii=False, sort_keys=True, allow_nan=False) + "\n"
+        for row in calls
+    ).encode("utf-8")
+    write_json_atomic(output / "questions.json", questions)
+    write_json_atomic(output / "plan.json", plan)
+    write_bytes_atomic(output / "invocations.jsonl", invocation_bytes)
+    if contract_document is not None:
+        write_json_atomic(output / "contract.json", contract_document)
+    result_metadata={"schema_version":1,"run_id":run_id,"baseline":plan["baseline"],
+        "mode":mode,"result_kind":"NOT_A_BANK_RESULT" if mode=="offline" or synthetic_live_test else "OWNER_LIVE_CAPTURE",
+        "plan_sha256":report["plan_sha256"],"question_set_sha256":report["question_set_sha256"],
+        "profile_sha256":profile_meta.get("profile_sha256"),"contract_sha256":contract_meta.get("contract_sha256"),
+        "versions":{"python":sys.version.split()[0],"mcp_sdk":importlib.metadata.version("mcp"),
+                     "tourism":contract_meta.get("project_version"),"core":contract_meta.get("core_version")},
+        "started_at_utc":workflow["started_at_utc"],"finished_at_utc":workflow["finished_at_utc"],
+        "duration_seconds":workflow["duration_seconds"],
+        "budget":{"plan_max_calls":budgets["max_calls"],"approval_max_calls":len(plan["calls"]),
+                  "actual_calls":workflow["attempted"],"responded_calls":sum(r.get("status") in {"RESPONSE_RECEIVED","SDK_ERROR","TIMEOUT","RESPONSE_OVERSIZE"} for r in calls),
+                  "blocked_calls":sum(r.get("status")=="DEPENDENCY_BLOCKED" for r in calls),
+                  "advertised_tools":len(adapter.tools),"attempted_tools":len({r.get("tool") for r in calls if r.get("attempted")}),
+                  "max_calls_per_group":budgets["max_calls_per_group"],"group_counts":workflow["group_counts"],
+                  "deadline_seconds":budgets["deadline_seconds"],"call_timeout_seconds":budgets["call_timeout_seconds"],
+                  "max_response_bytes":budgets["max_response_bytes"],"retries":0},
+        "network":{"bank_http_requests":0 if mode=="offline" or synthetic_live_test else "NOT_MEASURED_BY_HARNESS",
+                    "reference_requests":0,"mode_note":"fixture; no bank/reference request" if mode=="offline" or synthetic_live_test else "MCP count is not HTTP request count"},
+        "status_counts":workflow["status_counts"],"owner_approval":approval_meta,
+        "egress_control_id":profile_meta.get("egress_control_id"),
+        "external_egress_control_confirmed":profile_meta.get("external_egress_control_confirmed", mode!="live"),
+        "egress_status":profile_meta.get("egress_status","NOT_APPLICABLE" if mode=="offline" else "UNKNOWN"),
+        "limitations":["transport evidence is not semantic acceptance","all scores remain null pending human review",
+                        "news 30-day filtering is anchored to run start UTC and requires review of returned dates",
+                        "selector requires exactly one same-run title match; missing or ambiguous matches are blocked"]}
+    try:
+        handoff=build_workflow_payload(bank=str(profile_meta.get("bank_id", "unknown")), run_id=run_id,
+            mode=mode, plan=plan, questions=questions, contract=contract_document or {},
+            run_metadata=result_metadata, calls=calls, invocations_jsonl=invocation_bytes)
+        write_json_atomic(output / "llm_handoff.json", handoff)
+    except Exception as exc:
+        try:
+            write_json_atomic(output / "llm_handoff.failure.json", {"status":"FAIL","error_type":type(exc).__name__,"error":str(exc)})
+        except Exception:
+            pass
+        raise
+
     qrecords=_question_statuses(questions,plan,calls,mode,workflow["started_at_utc"])
     from g04_diagnostics import diagnose
     diagnosis=diagnose(plan,questions,calls,qrecords,run_id=run_id,
@@ -340,14 +420,10 @@ async def execute(*, plan: dict, questions: dict, adapter: MCPStdioAdapter, mode
         "limitations":["transport evidence is not semantic acceptance","all scores remain null pending human review",
                         "news 30-day filtering is anchored to run start UTC and requires review of returned dates",
                         "selector requires exactly one same-run title match; missing or ambiguous matches are blocked"]}
-    output.mkdir(parents=True,exist_ok=False)
-    (output/"questions.json").write_text(json.dumps(questions,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (output/"plan.json").write_text(json.dumps(plan,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (output/"result.json").write_text(json.dumps(report_obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (output/"diagnosis.json").write_text(json.dumps(diagnosis,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    (output/"invocations.jsonl").write_text("".join(json.dumps(x,ensure_ascii=False,sort_keys=True)+"\n" for x in calls),encoding="utf-8")
-    if contract_meta.get("contract_path") and Path(contract_meta["contract_path"]).is_file():
-        (output/"contract.json").write_bytes(Path(contract_meta["contract_path"]).read_bytes())
+    write_json_atomic(output/"result.json",report_obj)
+    write_json_atomic(output/"diagnosis.json",diagnosis)
+    if contract_document is None and contract_meta.get("contract_path") and Path(contract_meta["contract_path"]).is_file():
+        write_bytes_atomic(output/"contract.json",Path(contract_meta["contract_path"]).read_bytes())
     md=["# گزارش اجرایی G04 — آزمون ثابت ۲۰ سؤال", "",
         f"- Run ID: `{run_id}`",f"- Mode: `{mode}`",f"- نتیجهٔ معنایی: `{report_obj['semantic_acceptance']}`",
         f"- plan SHA-256: `{report_obj['plan_sha256']}`",f"- question-set SHA-256: `{report_obj['question_set_sha256']}`",
@@ -356,13 +432,19 @@ async def execute(*, plan: dict, questions: dict, adapter: MCPStdioAdapter, mode
         "هر پاسخ خام، فراخوانی و خطا در `invocations.jsonl` و `result.json` قابل ردیابی است. این runner امتیاز معنایی تولید نمی‌کند.",
         f"- نیازهای شاهد: {sum(len(q.get('needs',[])) for q in qrecords)}؛ یافته‌های تشخیصی یکتا: {diagnosis['counts']['findings_unique']}؛ occurrence: {diagnosis['counts']['occurrences']}",
         "خلاصهٔ تشخیص در `diagnosis.json` است؛ `NO_ISSUE_DETECTED` به‌معنی اثبات صحت بانک نیست.",""]
-    (output/"report.md").write_text("\n".join(md),encoding="utf-8")
+    write_bytes_atomic(output/"report.md",("\n".join(md)).encode("utf-8"))
     files=sorted(p for p in output.iterdir() if p.is_file() and p.name not in {"MANIFEST_SHA256.txt","evidence.zip"})
     manifest="".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in files)
-    (output/"MANIFEST_SHA256.txt").write_text(manifest,encoding="utf-8")
-    with zipfile.ZipFile(output/"evidence.zip","w",compression=zipfile.ZIP_DEFLATED) as z:
-        for p in sorted(output.iterdir()):
-            if p.is_file() and p.name!="evidence.zip": z.write(p,p.name)
+    write_bytes_atomic(output/"MANIFEST_SHA256.txt",manifest.encode("utf-8"))
+    archive_path=output/"evidence.zip"
+    archive_temp=output/".evidence.zip.tmp"
+    try:
+        with zipfile.ZipFile(archive_temp,"w",compression=zipfile.ZIP_DEFLATED) as z:
+            for p in sorted(output.iterdir()):
+                if p.is_file() and p not in {archive_path,archive_temp}: z.write(p,p.name)
+        os.link(archive_temp,archive_path)
+    finally:
+        archive_temp.unlink(missing_ok=True)
     return report_obj
 
 
@@ -430,12 +512,29 @@ def main(argv=None) -> int:
     run_started_at_utc=datetime.now(timezone.utc)
     async def go():
         startup_budget=min(30.0,max(0.001,600.0-(time.monotonic()-run_started_monotonic)))
-        await asyncio.wait_for(adapter.start(),timeout=startup_budget)
+        try:
+            await asyncio.wait_for(adapter.start(),timeout=startup_budget)
+        except Exception as exc:
+            _write_startup_failure_handoff(output=a.output, bank=str(profile.get("bank_id", "unknown")),
+                run_id=run_id, mode=a.mode, plan=plan, questions=questions, contract=c["capture"],
+                plan_sha256=validation["plan_sha256"], questions_sha256=validation["question_set_sha256"], error=exc)
+            raise
         try:
             return await execute(plan=plan,questions=questions,adapter=adapter,mode=a.mode,output=a.output,
-              profile_meta={"profile_sha256":profile_sha,"egress_control_id":identity_meta.get("egress_control_id"),"egress_status":identity_meta.get("egress_status","SYNTHETIC_NO_NETWORK" if synthetic_live else None),"external_egress_control_confirmed":identity_meta.get("external_egress_control_confirmed",not (a.mode=="live"))},contract_meta=contract_meta,approval_meta=approval_meta,synthetic_live_test=synthetic_live,run_id=run_id,run_started_monotonic=run_started_monotonic,run_started_at_utc=run_started_at_utc)
+              profile_meta={"profile_sha256":profile_sha,"bank_id":profile.get("bank_id", "unknown"),"egress_control_id":identity_meta.get("egress_control_id"),"egress_status":identity_meta.get("egress_status","SYNTHETIC_NO_NETWORK" if synthetic_live else None),"external_egress_control_confirmed":identity_meta.get("external_egress_control_confirmed",not (a.mode=="live"))},contract_meta=contract_meta,contract_document=c["capture"],approval_meta=approval_meta,synthetic_live_test=synthetic_live,run_id=run_id,run_started_monotonic=run_started_monotonic,run_started_at_utc=run_started_at_utc)
         finally: await adapter.close()
-    result=asyncio.run(go())
+    try:
+        result=asyncio.run(go())
+    except Exception as exc:
+        if a.output.is_dir():
+            name = "post_handoff.failure.json" if (a.output / "llm_handoff.json").is_file() else "llm_handoff.failure.json"
+            try:
+                write_json_atomic(a.output / name, {"status":"FAIL","error_type":type(exc).__name__,"error":str(exc)[:1000]})
+            except Exception:
+                pass
+        print(json.dumps({"status":"FAIL","error_type":type(exc).__name__,"error":str(exc),
+                          "handoff":str((a.output/"llm_handoff.json").resolve()) if (a.output/"llm_handoff.json").is_file() else None},ensure_ascii=True),file=sys.stderr)
+        return 2
     print(json.dumps({"run_id":result["run_id"],"mode":result["mode"],"planned":result["budget"]["approval_max_calls"],"attempted":result["budget"]["actual_calls"],
                       "questions":len(result["questions"]),"tool_names":len(aliases),"semantic_acceptance":result["semantic_acceptance"],
                       "output":str(a.output.resolve())},ensure_ascii=True))
