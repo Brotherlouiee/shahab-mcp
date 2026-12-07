@@ -1,6 +1,7 @@
 """Regression tests for the production package-2 evaluator, not toy predicates."""
 from __future__ import annotations
 import hashlib
+import io
 import json
 import re
 import tempfile
@@ -66,6 +67,27 @@ class Package2RunnerIntegrityTests(unittest.TestCase):
         self.assertEqual(runner._status_for(runner.EV_REQUIRED["EV01"],reports)[0],"FAIL")
 
     def test_fail_error_subtest_and_unexpected_success_fail(self):
+        class CallbackProbe(unittest.TestCase):
+            def test_success(self): pass
+            def test_subtest_failure(self):
+                with self.subTest(case="negative"):
+                    self.fail("subtest must propagate to parent")
+            @unittest.expectedFailure
+            def test_expected_failure(self): self.fail("expected failure is not a pass")
+            @unittest.expectedFailure
+            def test_unexpected_success(self): pass
+            @unittest.skip("skip is not a pass")
+            def test_skip(self): pass
+        suite=unittest.TestSuite(CallbackProbe(name) for name in (
+            "test_success","test_subtest_failure","test_expected_failure","test_unexpected_success","test_skip"))
+        actual,raw=runner._run_structured(suite,"acceptance",io.StringIO())
+        observed={r["id"].rsplit(".",1)[-1]:r["status"] for r in actual["test_rows"]}
+        self.assertEqual(observed["test_success"],"PASS")
+        self.assertEqual(observed["test_subtest_failure"],"FAIL")
+        self.assertEqual(observed["test_expected_failure"],"EXPECTED_FAILURE")
+        self.assertEqual(observed["test_unexpected_success"],"UNEXPECTED_SUCCESS")
+        self.assertEqual(observed["test_skip"],"SKIP")
+        self.assertTrue(raw)
         for status in ("FAIL","ERROR","UNEXPECTED_SUCCESS"):
             with self.subTest(status=status):
                 _,reports=all_evidence(); suite,tid=next(iter(runner.EV_REQUIRED["EV01"]))

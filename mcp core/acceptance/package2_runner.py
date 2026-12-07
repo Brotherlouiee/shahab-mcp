@@ -160,7 +160,9 @@ class RecordingResult(unittest.TextTestResult):
     def _mark(self,test,status):
         tid=self._active.get(id(test),test.id()); row=self.rows.setdefault(tid,{"suite":self.suite_name,"id":tid,"status":"UNKNOWN","started":False,"subtests":[]})
         old=row["status"]
-        rank={"PASS":0,"OK":0,"RUNNING":1,"NOT_RUN":1,"UNRECORDED":2,"SKIP":3,"FAIL":4,"ERROR":5,"EXPECTED_FAILURE":6,"UNEXPECTED_SUCCESS":7}
+        # A terminal callback must replace RUNNING/NOT_RUN; later success must
+        # never erase an already observed failure, error, or rejected outcome.
+        rank={"NOT_RUN":0,"RUNNING":0,"UNRECORDED":0,"UNKNOWN":0,"PASS":1,"OK":1,"SKIP":2,"FAIL":3,"EXPECTED_FAILURE":3,"ERROR":4,"UNEXPECTED_SUCCESS":5}
         if rank.get(status,8)>=rank.get(old,0): row["status"]=status
     def addSuccess(self,test): self._mark(test,"PASS"); super().addSuccess(test)
     def addFailure(self,test,err): self._mark(test,"FAIL"); super().addFailure(test,err)
