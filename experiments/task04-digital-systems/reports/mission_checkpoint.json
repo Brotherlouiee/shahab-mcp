@@ -115,7 +115,8 @@
     "state": "OPEN_UNMERGED",
     "merged": false,
     "pre_remediation_remote_head": "c96c70624927689905dcaae5672a768bc4373cb1",
-    "latest_commit": "Pending closeout commit; PR11 remains open and unmerged."
+    "closeout_content_commit": "8a2b2ebb231f3c08a1adc0bd865fecf4be20452e",
+    "current_head": "Verified from PR11 metadata after publication; final SHA is reported in the closeout response."
   },
   "next_checkpoint": "Task 4.1 receives five documented tool limitations. Preserve the owner-run evidence limitations; do not infer full bank acceptance, Gold or 98% quality.",
   "closeout": {
