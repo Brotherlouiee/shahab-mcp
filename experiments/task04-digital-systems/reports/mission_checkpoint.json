@@ -1,7 +1,7 @@
 {
   "mission_id": "SHAHAB-MCP-TASK04-DIGITAL-SYSTEMS",
   "status": "PARTIAL_OFFLINE_ONLY",
-  "phase": "T04-06-independent-pr-publication",
+  "phase": "T04-06-pr-open-unmerged",
   "started_at_utc": "2026-12-07T07:57:54.476439+00:00",
   "prompt_sha256": "3adeae32ed35ed3ac1481a66659da9678d1e34dd7f0ff1c8a476e7a64c86d03e",
   "base_branch": "main",
@@ -53,8 +53,16 @@
     "Core client cannot enforce exact authorization for each redirect hop; redirects fail closed",
     "Workflow path filters do not run this experiment suite"
   ],
-  "next_checkpoint": "Create one remote commit from the reviewed experiment-only tree, open an independent PR against main, record final PR/commit and leave unmerged.",
+  "next_checkpoint": "Await review and a compatible locked-runtime validation; do not merge or claim full acceptance.",
   "contract_sha256": "4d18a73f24f630ed836c1d0be9696ecd9b1d3b89b249e2df52e34c8c4c390420",
   "remote_branch": "mission/task04-digital-systems",
-  "remote_branch_base": "ebc8f2c951a65475e55b83767a8e96865dfdbc07"
+  "remote_branch_base": "ebc8f2c951a65475e55b83767a8e96865dfdbc07",
+  "publication": {
+    "pr_number": 11,
+    "pr_url": "https://github.com/Brotherlouiee/shahab-mcp/pull/11",
+    "remote_commit": "d30a5d496c1bae7e3f7e77b3ee89e6cae27d3767",
+    "state": "OPEN_UNMERGED",
+    "combined_status": "NO_STATUS_CHECKS_REPORTED",
+    "merged": false
+  }
 }
