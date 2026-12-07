@@ -78,6 +78,14 @@ class StdioEvidenceTests(unittest.IsolatedAsyncioTestCase):
                 tools = await client.list_tools()
                 self.assertEqual({x.name for x in tools.tools},
                                  {"tb_digital_systems_discover", "tb_digital_systems_read_selected"})
+                unobserved_result = await client.call_tool(
+                    "tb_digital_systems_read_selected", {"destination_url": destination}
+                )
+                unobserved = getattr(unobserved_result, "structuredContent", None) or getattr(
+                    unobserved_result, "structured_content", None
+                )
+                self.assertEqual(unobserved["status"], "blocked")
+                self.assertEqual(unobserved["warnings"], ["destination_not_previously_observed"])
                 first_result = await client.call_tool("tb_digital_systems_discover", {"source_url": url})
                 accepted = getattr(first_result, "structuredContent", None) or getattr(first_result, "structured_content", None)
                 self.assertEqual(accepted["status"], "ok")
@@ -95,7 +103,7 @@ class StdioEvidenceTests(unittest.IsolatedAsyncioTestCase):
                                                        {"destination_url": "https://bank.example.test/next"})
                 denied = getattr(denied_result, "structuredContent", None) or getattr(denied_result, "structured_content", None)
                 self.assertEqual(denied["status"], "blocked")
-                self.assertEqual(denied["warnings"], ["destination_not_previously_observed"])
+                self.assertEqual(denied["warnings"], ["mission_authorization_missing"])
 
 
 if __name__ == "__main__":

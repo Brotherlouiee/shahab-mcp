@@ -1,0 +1,72 @@
+{
+  "record_type": "owner_reported_task04_closeout_evidence",
+  "status": "PARTIAL_OR_BLOCKED",
+  "source_attribution": {
+    "runner_file": "task04_live.py",
+    "runner_sha256": "5674b590a3067ef0c7cadcce5017f47e452c452fcd607d0f446774900efd1a6e",
+    "archive_file": "acceptance-runs.rar",
+    "archive_bytes": 3071258,
+    "archive_sha256": "19929a7d108ed1197361b1c77a48dfefa4bf42f9c5700598431b09fdc5a3a062",
+    "archive_sha256_verified_against_task_reference": true,
+    "raw_archive_extracted_in_this_workspace": false,
+    "archive_extraction_limitation": "No RAR extractor is available in this environment. No software was installed or environment changed; raw archive manifest and member hashes therefore remain unverified here.",
+    "supporting_text": "Owner-supplied Pasted text(20261207-100210).txt; contains the first full-suite failure and local environment output, not the post-fix targeted-test log.",
+    "post_fix_test_attribution": "The closeout task reports a Windows owner run of the corrected STDIO regression: 1 test, 3.084 seconds, OK, with the two independent authorization controls."
+  },
+  "owner_reported_live_run": {
+    "elapsed_seconds": 23.234,
+    "budget_seconds": 180,
+    "http_attempts": 4,
+    "http_attempt_budget": 8,
+    "attempt_accounting": "Counted with HTTPX request hooks; not independent packet capture and not a native Core request counter.",
+    "requests_by_bank": {
+      "saman": 2,
+      "tourism": 2
+    },
+    "requests_per_url": 1,
+    "method": "GET",
+    "maximum_bytes_per_response": 4000000,
+    "redirects_followed": false,
+    "manifest_hashes_reported": "17/17",
+    "successful_raw_bodies_reported": 3,
+    "saman": {
+      "status": "PASS_LIVE_PATH",
+      "source_url": "https://www.sb24.com/e-services/e-banking",
+      "source_http_status": 200,
+      "destination_url": "https://www.sb24.com/e-services/e-banking/telephone-bank",
+      "destination_http_status": 200,
+      "mcp_discover_and_read": "reported successful"
+    },
+    "tourism": {
+      "status": "PARTIAL_OR_BLOCKED",
+      "source_url": "https://www.tourismbank.ir/",
+      "source_http_status": 200,
+      "destination_url": "https://www.tourismbank.ir/fa/weblink/42898-همراه-بانک.html",
+      "destination_http_status": 302,
+      "redirect_location": "/fa/sis_products_services/45616-موبايل-بانك-همراه-بانك.html",
+      "redirect_followed": false,
+      "final_destination_content_and_provenance": "not verified"
+    },
+    "negative_controls": {
+      "count": 4,
+      "additional_http_attempts": 0,
+      "reported_result": "unauthorized or unobserved destination blocked"
+    },
+    "authorization": {
+      "scope": "four exact URLs listed above",
+      "method": "GET only",
+      "max_total_http_attempts": 8,
+      "max_bytes_per_response": 4000000,
+      "max_duration_seconds": 180,
+      "follow_redirects": false,
+      "reused_or_repeated": false
+    }
+  },
+  "independent_revalidation": {
+    "archive_manifest_17_of_17": "NOT_VERIFIED_HERE",
+    "three_raw_body_metadata_pairs": "NOT_VERIFIED_HERE",
+    "live_test": "NOT_REPEATED_BY_THIS_AGENT",
+    "reason": "The RAR input digest matches the owner reference, but this workspace has no RAR extraction utility. The supplied text file contains the initial full-suite failure and does not include the post-fix live artifact logs."
+  },
+  "acceptance_boundary": "This is an owner-approved experimental closeout with documented limitations, not full acceptance of either bank and not a semantic/Gold result."
+}
