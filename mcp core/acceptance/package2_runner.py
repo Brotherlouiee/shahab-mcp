@@ -72,6 +72,8 @@ REMEDIATION_TEST_IDS = {f"test_package2_runner_integrity.Package2RunnerIntegrity
  "historical_freeze_preserved_and_v2_is_semantically_equal", "tampered_freeze_variants_fail_closed")}
 TERMINAL_PASS = {"PASS", "OK"}
 TERMINAL_FAILURES = {"FAIL", "ERROR", "SKIP", "EXPECTED_FAILURE", "UNEXPECTED_SUCCESS"}
+COUNT_KEYS = ("PASS","FAIL","ERROR","SKIP","EXPECTED_FAILURE","UNEXPECTED_SUCCESS","NOT_RUN","RUNNING","UNRECORDED","UNKNOWN","OTHER")
+def empty_counts() -> dict[str,int]: return {key:0 for key in COUNT_KEYS}
 
 
 def utc_now() -> str: return datetime.now(timezone.utc).isoformat()
@@ -239,7 +241,7 @@ def _discover_core() -> unittest.TestSuite:
 def _run_structured(suite: unittest.TestSuite, name: str, stream) -> tuple[dict,str]:
     tests=flatten(suite); ids=[t.id() for t in tests]
     if len(ids)!=len(set(ids)):
-        return ({"suite":name,"status":"FAIL","planned":len(ids),"started":0,"completed":0,"counts":{},"test_rows":[{"suite":name,"id":i,"status":"NOT_RUN","started":False,"subtests":[]} for i in ids],"return_code":2,"validation_errors":["duplicate_inventory_id"]},"")
+        return ({"suite":name,"status":"FAIL","planned":len(ids),"started":0,"completed":0,"counts":empty_counts(),"test_rows":[{"suite":name,"id":i,"status":"NOT_RUN","started":False,"subtests":[]} for i in ids],"return_code":2,"validation_errors":["duplicate_inventory_id"]},"")
     runner=unittest.TextTestRunner(stream=stream,verbosity=2,resultclass=lambda *a,**kw:RecordingResult(*a,suite_name=name,inventory=ids,**kw))
     result=runner.run(suite); return _suite_report(name,tests,result,0 if result.wasSuccessful() else 1),stream.getvalue()
 
@@ -253,7 +255,7 @@ def run_acceptance_suite(output: Path) -> tuple[dict,str]:
     log=proc.stdout+proc.stderr
     try: report=json.loads(result_path.read_text(encoding="utf-8"))
     except (OSError,json.JSONDecodeError):
-        return ({"suite":"acceptance","status":"FAIL","planned":0,"started":0,"completed":0,"counts":{},"test_rows":[],"return_code":proc.returncode or 1,"validation_errors":["structured_worker_report_missing_or_invalid"]},log)
+        return ({"suite":"acceptance","status":"FAIL","planned":0,"started":0,"completed":0,"counts":empty_counts(),"test_rows":[],"return_code":proc.returncode or 1,"validation_errors":["structured_worker_report_missing_or_invalid"]},log)
     report["worker_return_code"]=proc.returncode
     if proc.returncode!=0: report["status"]="FAIL"
     report["raw_log_bytes"]=len(log.encode("utf-8")); report["raw_log_sha256"]=hashlib.sha256(log.encode("utf-8")).hexdigest()
@@ -323,8 +325,8 @@ def main(argv:list[str]|None=None)->int:
     out=args.output.resolve(); logs=out/"logs"; logs.mkdir(parents=True,exist_ok=True)
     for p in (logs/"acceptance-suite.log",logs/"core-runtime-suite.log"): p.touch(exist_ok=True)
     started=utc_now(); baseline={}; identity=None; postrun_errors=[]
-    acceptance={"suite":"acceptance","status":"NOT_RUN","planned":0,"started":0,"completed":0,"counts":{},"test_rows":[],"return_code":1,"validation_errors":["not_run"]}
-    core={"suite":"installed_core_runtime","status":"NOT_RUN","planned":0,"started":0,"completed":0,"counts":{},"test_rows":[],"return_code":1,"validation_errors":["not_run"]}; blocked=None
+    acceptance={"suite":"acceptance","status":"NOT_RUN","planned":0,"started":0,"completed":0,"counts":empty_counts(),"test_rows":[],"return_code":1,"validation_errors":["not_run"]}
+    core={"suite":"installed_core_runtime","status":"NOT_RUN","planned":0,"started":0,"completed":0,"counts":empty_counts(),"test_rows":[],"return_code":1,"validation_errors":["not_run"]}; blocked=None
     # Freeze and all artifacts are checked before starting dependent suites.
     try:
         baseline=verify_baseline(); identity=installed_identity()

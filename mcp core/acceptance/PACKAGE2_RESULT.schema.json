@@ -31,7 +31,7 @@
       "suite": {"enum": ["acceptance", "installed_core_runtime"]}, "status": {"enum": ["PASS", "FAIL", "NOT_RUN"]},
       "planned": {"type": "integer", "minimum": 0}, "started": {"type": "integer", "minimum": 0}, "completed": {"type": "integer", "minimum": 0},
       "return_code": {"type": "integer"}, "validation_errors": {"type": "array", "items": {"type": "string"}},
-      "raw_log_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "raw_log_bytes": {"type": "integer", "minimum": 1},
+      "raw_log_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "raw_log_bytes": {"type": "integer", "minimum": 0},
       "counts": {"type": "object", "required": ["PASS", "FAIL", "ERROR", "SKIP", "EXPECTED_FAILURE", "UNEXPECTED_SUCCESS", "NOT_RUN", "RUNNING", "UNRECORDED", "UNKNOWN", "OTHER"], "additionalProperties": {"type": "integer", "minimum": 0}},
       "test_ids": {"type": "array", "items": {"type": "string"}}
     }, "additionalProperties": true},
