@@ -36,7 +36,7 @@ class TestHostAuthorization(ReadAuthorizationProvider):
             exact_url=exact_url, method="GET", authorization_ref="TEST_AUTHORIZATION",
             expires_at_utc=(datetime.now(timezone.utc)+timedelta(minutes=5)).isoformat(), max_bytes=2000000)
 
-if version("shahab-mcp-core") != "0.2.5.dev8":
+if version("shahab-mcp-core") != "0.2.5.dev9":
     raise RuntimeError("candidate_wheel_version_mismatch")
 root=Path(sys.argv[1])
 profile=load_profile(root/"config"/"bank_profile.json")
@@ -57,7 +57,7 @@ def write_replay(replay: Path, slug: str, url: str, body: bytes, *, observed_at:
 
 class Task041SelectedDestinationStdioTests(unittest.IsolatedAsyncioTestCase):
     async def test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio(self):
-        self.assertEqual(importlib.metadata.version("shahab-mcp-core"), "0.2.5.dev8")
+        self.assertEqual(importlib.metadata.version("shahab-mcp-core"), "0.2.5.dev9")
         banks = [
             {
                 "id": "saman", "prefix": "sb", "domain": "www.sb24.com",

@@ -39,12 +39,40 @@ class IndependentTransportObserverTests(unittest.TestCase):
                 calls+=1
                 return httpx.Response(503,headers={"content-type":"text/plain"},content=b"retry") if calls==1 else httpx.Response(200,headers={"content-type":"text/plain"},content=b"ok")
             observer=IndependentTransportObserver(respond);client=SourceClient(make_profile(Path(td)),transport=observer)
-            self.assertEqual(client.fetch("https://bank.example.test/retry",accept="text/plain").body,b"ok")
+            result=client.fetch("https://bank.example.test/retry",accept="text/plain")
+            self.assertEqual(result.body,b"ok")
+            self.assertEqual(result.network_attempts,2)
+            self.assertEqual(result.total_response_body_bytes,7)
             self.assertEqual([x["status_code"] for x in observer.events],[503,200])
             self.assertEqual(client.fetch("https://bank.example.test/retry",accept="text/plain").freshness,"cached")
             self.assertEqual(len(observer.events),2)
             with self.assertRaises(SourceError):client.fetch("https://attacker.example.test/",accept="text/plain")
             self.assertEqual(len(observer.events),2);client.close()
+
+    def test_retry_bytes_share_one_response_budget_and_deadline_stops_next_attempt(self):
+        with tempfile.TemporaryDirectory() as td:
+            observer=IndependentTransportObserver(lambda request:
+                httpx.Response(503,headers={"content-type":"text/plain"},content=b"1234")
+                if len(observer.events)==0 else httpx.Response(200,headers={"content-type":"text/plain"},content=b"5678"))
+            client=SourceClient(make_profile(Path(td)),transport=observer)
+            with self.assertRaises(SourceError) as caught:
+                client.fetch("https://bank.example.test/retry",accept="text/plain",max_bytes=7)
+            self.assertEqual(caught.exception.code,"response_too_large")
+            self.assertEqual(caught.exception.network_attempts,2)
+            self.assertEqual(caught.exception.response_body_bytes,8)
+            self.assertEqual(len(observer.events),2);client.close()
+
+        with tempfile.TemporaryDirectory() as td:
+            now=[0.0]
+            observer=IndependentTransportObserver(lambda request:(now.__setitem__(0,100.0) or
+                httpx.Response(503,headers={"content-type":"text/plain"},content=b"")))
+            client=SourceClient(make_profile(Path(td),runtime={"timeout_seconds":10}),transport=observer,
+                monotonic_clock=lambda:now[0])
+            with self.assertRaises(SourceError) as caught:
+                client.fetch("https://bank.example.test/retry",accept="text/plain")
+            self.assertEqual(caught.exception.code,"deadline_exceeded")
+            self.assertEqual(caught.exception.network_attempts,1)
+            self.assertEqual(len(observer.events),1);client.close()
 
     def test_redirect_hops_and_denied_destination_are_observed(self):
         with tempfile.TemporaryDirectory() as td:

@@ -29,8 +29,9 @@ class AdapterBase:
         if method is None:return response("not_supported",warnings=["adapter_method_not_configured"])
         try:return method(**arguments)
         except SourceError as exc:
-            blocked=exc.code in {"blocked","timeout","network_unavailable","transport_error","dns_error","tls_error","redirect_limit","redirect_loop","redirect_invalid","redirect_unauthorized","redirect_authorization_error"} or exc.status_code in {401,403,429}
-            details={"code":exc.code,"message":"Public source could not be read or validated"}
+            blocked=exc.code in {"blocked","blocked_destination","deadline_exceeded","timeout","network_unavailable","transport_error","dns_error","tls_error","redirect_limit","redirect_loop","redirect_invalid","redirect_unauthorized","redirect_authorization_error"} or exc.status_code in {401,403,429}
+            details={"code":exc.code,"message":"Public source could not be read or validated",
+                "network_attempts":exc.network_attempts,"response_body_bytes":exc.response_body_bytes}
             if exc.redirect_chain:details["redirect_chain_json"]=json.dumps(exc.redirect_chain,ensure_ascii=False,separators=(",",":"))
             return response("blocked" if blocked else "error",freshness="offline",warnings=[exc.code],error=details)
         except (ValueError,KeyError,TypeError) as exc:
@@ -73,7 +74,7 @@ class AdapterBase:
         failures=getattr(results,'failures',[])
         if not failures:return success_status
         if results:return 'partial'
-        blocked={'blocked','timeout','network_unavailable','transport_error','dns_error','tls_error','redirect_limit','redirect_loop','redirect_invalid','redirect_unauthorized','redirect_authorization_error'}
+        blocked={'blocked','blocked_destination','deadline_exceeded','timeout','network_unavailable','transport_error','dns_error','tls_error','redirect_limit','redirect_loop','redirect_invalid','redirect_unauthorized','redirect_authorization_error'}
         return 'blocked' if any(x.get('error_code') in blocked or x.get('status_code') in {401,403,429} for x in failures) else 'error'
     @staticmethod
     def _route_warnings(results):

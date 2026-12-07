@@ -101,7 +101,7 @@ class CatalogMixin:
                 max_bytes=min(grant.max_bytes,self.bank.runtime.max_response_bytes),
                 ttl_seconds=0,force_refresh=True)
         except SourceError as exc:
-            blocked=exc.code in {'blocked','timeout','network_unavailable','dns_error','tls_error','transport_error',
+            blocked=exc.code in {'blocked','blocked_destination','deadline_exceeded','timeout','network_unavailable','dns_error','tls_error','transport_error',
                 'redirect_limit','redirect_loop','redirect_invalid','redirect_unauthorized','redirect_authorization_error',
                 'response_too_large','unsupported_content_type'}
             return response('blocked' if blocked else 'error',freshness='offline',warnings=[exc.code],
