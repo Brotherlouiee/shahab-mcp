@@ -12,6 +12,7 @@ from pathlib import Path
 
 from mcp import Client
 from mcp.client.stdio import StdioServerParameters
+from shahab_mcp_core.source import SourceClient
 
 
 CORE_ROOT = Path(__file__).resolve().parents[1]
@@ -35,8 +36,17 @@ class TestHostAuthorization(ReadAuthorizationProvider):
         return ReadAuthorization(bank_id=bank_id, session_id=session_id, operation=operation,
             exact_url=exact_url, method="GET", authorization_ref="TEST_AUTHORIZATION",
             expires_at_utc=(datetime.now(timezone.utc)+timedelta(minutes=5)).isoformat(), max_bytes=2000000)
+    def reserve_dispatch(self, **kwargs):
+        return {"reserved": True}
+    def record_response_bytes(self, reservation, count):
+        return reservation.get("reserved") is True
+    def settle_dispatch(self, reservation, *, response_bytes, outcome):
+        return None
+    def authorize_replay(self, *, bank_id, session_id, operation, method, request_sha256, artifact):
+        return (bank_id == self.allow["bank_id"] and operation in {"read_source", "read_selected_destination"}
+                and method == "GET" and len(request_sha256) == 64 and len(artifact.get("sha256", "")) == 64)
 
-if version("shahab-mcp-core") != "0.2.5.dev9":
+if version("shahab-mcp-core") != "0.2.5.dev10":
     raise RuntimeError("candidate_wheel_version_mismatch")
 root=Path(sys.argv[1])
 profile=load_profile(root/"config"/"bank_profile.json")
@@ -57,7 +67,7 @@ def write_replay(replay: Path, slug: str, url: str, body: bytes, *, observed_at:
 
 class Task041SelectedDestinationStdioTests(unittest.IsolatedAsyncioTestCase):
     async def test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio(self):
-        self.assertEqual(importlib.metadata.version("shahab-mcp-core"), "0.2.5.dev9")
+        self.assertEqual(importlib.metadata.version("shahab-mcp-core"), "0.2.5.dev10")
         banks = [
             {
                 "id": "saman", "prefix": "sb", "domain": "www.sb24.com",
@@ -106,7 +116,7 @@ class Task041SelectedDestinationStdioTests(unittest.IsolatedAsyncioTestCase):
                 }
                 (config / "bank_profile.json").write_text(json.dumps(profile, ensure_ascii=False), encoding="utf-8")
                 (config / "test_authorization.json").write_text(json.dumps({
-                    "bank_id": bank["id"], "exact_url": bank["target_url"], "parent_sha256": seed_hash,
+                    "bank_id": bank["id"], "exact_url": SourceClient.canonical_url(bank["target_url"]), "parent_sha256": seed_hash,
                 }, ensure_ascii=False), encoding="utf-8")
                 env = {key: value for key, value in os.environ.items()
                        if key not in {"PYTHONPATH", "PYTHONHOME", "SHAHAB_BANK_PROFILE"}}

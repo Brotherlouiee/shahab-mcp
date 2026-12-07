@@ -44,7 +44,8 @@ class IndependentTransportObserverTests(unittest.TestCase):
             self.assertEqual(result.network_attempts,2)
             self.assertEqual(result.total_response_body_bytes,7)
             self.assertEqual([x["status_code"] for x in observer.events],[503,200])
-            self.assertEqual(client.fetch("https://bank.example.test/retry",accept="text/plain").freshness,"cached")
+            self.assertEqual(client.fetch("https://bank.example.test/retry",accept="text/plain",
+                cache_authorizer=lambda result:result.sha256==hashlib.sha256(b"ok").hexdigest()).freshness,"cached")
             self.assertEqual(len(observer.events),2)
             with self.assertRaises(SourceError):client.fetch("https://attacker.example.test/",accept="text/plain")
             self.assertEqual(len(observer.events),2);client.close()
@@ -117,6 +118,21 @@ class IndependentTransportObserverTests(unittest.TestCase):
             (replay/"page.json").write_text(json.dumps({"requested_url":"https://bank.example.test/page","url":"https://bank.example.test/page","status_code":200,"content_type":"text/html","response_bytes":len(body),"sha256":digest,"observed_at":"2026-12-03T10:00:00+00:00"}),encoding="utf-8")
             observer=IndependentTransportObserver(lambda request:httpx.Response(500,content=b"must not be called"))
             client=SourceClient(make_profile(root,runtime={"replay_directory":"replay"}),transport=observer)
-            result=client.fetch("https://bank.example.test/page");self.assertEqual(result.freshness,"offline");self.assertEqual(result.sha256,digest);self.assertEqual(observer.events,[]);client.close()
+            result=client.fetch("https://bank.example.test/page",replay_authorizer=lambda value:value.sha256==digest)
+            self.assertEqual(result.freshness,"offline");self.assertEqual(result.sha256,digest);self.assertEqual(observer.events,[]);client.close()
+
+    def test_replay_denial_does_not_fall_back_to_network(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);replay=root/"replay";replay.mkdir();body=b"captured";digest=hashlib.sha256(body).hexdigest()
+            (replay/"page.body").write_bytes(body)
+            (replay/"page.json").write_text(json.dumps({"requested_url":"https://bank.example.test/page","url":"https://bank.example.test/page",
+                "status_code":200,"content_type":"text/plain","response_bytes":len(body),"sha256":digest,
+                "observed_at":"2026-12-03T10:00:00+00:00"}),encoding="utf-8")
+            observer=IndependentTransportObserver(lambda request:httpx.Response(200,headers={"content-type":"text/plain"},content=b"network fallback"))
+            client=SourceClient(make_profile(root,runtime={"replay_directory":"replay"}),transport=observer)
+            with self.assertRaises(SourceError) as caught:
+                client.fetch("https://bank.example.test/page",accept="text/plain",replay_authorizer=lambda result:False)
+            self.assertEqual(caught.exception.code,"replay_authorization_denied")
+            self.assertEqual(observer.events,[]);client.close()
 
 if __name__=="__main__":unittest.main(verbosity=2)

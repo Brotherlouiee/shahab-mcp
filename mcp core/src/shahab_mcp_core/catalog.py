@@ -83,6 +83,7 @@ class CatalogMixin:
         if not isinstance(url,str) or safe_link(url,url,self.bank.official_domains) is None:
             return response('blocked',warnings=['destination_outside_bank_allowlist'],
                 error={'code':'destination_outside_bank_allowlist','origin':'mission_policy'})
+        url=self.client.canonical_url(url)
         provider=self.authorization_provider
         if provider is None:
             return response('blocked',warnings=['host_authorization_provider_unavailable'],
@@ -93,13 +94,20 @@ class CatalogMixin:
         except Exception:
             grant=None
         if not isinstance(grant,ReadAuthorization) or not grant.valid_for(bank_id=self.bank.bank_id,session_id=self.session_id,
-                operation='read_selected_destination',exact_url=url):
+                operation='read_selected_destination',exact_url=url,method=getattr(grant,'method','')):
             return response('blocked',warnings=['destination_authorization_missing_or_invalid'],
                 error={'code':'destination_authorization_missing_or_invalid','origin':'mission_policy'})
         try:
-            result=self._fetch(url,operation='read_selected_destination',
-                max_bytes=min(grant.max_bytes,self.bank.runtime.max_response_bytes),
-                ttl_seconds=0,force_refresh=True)
+            if grant.method=='POST':
+                result=self.client.post_read(url,grant,bank_id=self.bank.bank_id,session_id=self.session_id,
+                    operation='read_selected_destination',max_bytes=self.bank.runtime.max_response_bytes)
+            elif grant.method=='GET':
+                result=self._fetch(url,operation='read_selected_destination',
+                    max_bytes=min(grant.max_bytes,self.bank.runtime.max_response_bytes),
+                    ttl_seconds=0,force_refresh=True)
+            else:
+                return response('blocked',warnings=['destination_authorization_method_unsupported'],
+                    error={'code':'destination_authorization_method_unsupported','origin':'mission_policy'})
         except SourceError as exc:
             blocked=exc.code in {'blocked','blocked_destination','deadline_exceeded','timeout','network_unavailable','dns_error','tls_error','transport_error',
                 'redirect_limit','redirect_loop','redirect_invalid','redirect_unauthorized','redirect_authorization_error',
@@ -107,10 +115,22 @@ class CatalogMixin:
             return response('blocked' if blocked else 'error',freshness='offline',warnings=[exc.code],
                 error={'code':exc.code,'origin':'source_client'})
         if not grant.valid_for(bank_id=self.bank.bank_id,session_id=self.session_id,
-                operation='read_selected_destination',exact_url=url):
+                operation='read_selected_destination',exact_url=url,method=grant.method):
             return response('blocked',freshness='offline',warnings=['destination_authorization_expired_during_read'],
                 error={'code':'destination_authorization_expired_during_read','origin':'mission_policy'})
         if not result.content_type.startswith(('text/','application/xhtml+xml','application/xml')):
+            if result.content_type in {'application/json','application/ld+json'} or result.content_type.endswith('+json'):
+                from .parsers import parse_structured_json
+                structured=parse_structured_json(result.body,max_bytes=min(self.bank.runtime.max_response_bytes,grant.max_bytes),max_nodes=2000)
+                data={'reference_id':reference_id,'title':reference.get('label') or url,'text':searchable_content(structured),
+                    'headings':[],'links':[],'external_references':[],'link_occurrences':[],'tables':[],
+                    'lists':[],'key_values':[],'structured_data':structured,
+                    'extraction':{'status':'complete','rule_id':None,'removal_report':None},
+                    'authorization':{'ref':grant.authorization_ref,'method':grant.method,'exact_url':grant.exact_url,
+                        'expires_at_utc':grant.expires_at_utc,'read_only_evidence_ref':grant.read_only_evidence_ref},
+                    'observed_reference':{'parent_source_url':reference['parent_source_url'],
+                        'parent_source_sha256':reference['parent_source_sha256'],'observed_at':reference['observed_at']}}
+                return response('ok',data,sources=[result.source_ref()],freshness=result.freshness)
             return response('not_supported',sources=[result.source_ref()],freshness=result.freshness,
                 warnings=['selected_destination_not_html'])
         parsed=self._parse_html(result.body,url=result.final_url,route='digital_systems',
@@ -123,7 +143,8 @@ class CatalogMixin:
             'extraction':{'status':parsed['extraction_status'],'rule_id':parsed.get('extraction_rule_id'),
                 'removal_report':parsed.get('removal_report')},
             'authorization':{'ref':grant.authorization_ref,'method':grant.method,
-                'exact_url':grant.exact_url,'expires_at_utc':grant.expires_at_utc},
+                'exact_url':grant.exact_url,'expires_at_utc':grant.expires_at_utc,
+                'read_only_evidence_ref':grant.read_only_evidence_ref},
             'observed_reference':{'parent_source_url':reference['parent_source_url'],
                 'parent_source_sha256':reference['parent_source_sha256'],'observed_at':reference['observed_at']}}
         return response('partial' if parsed['extraction_status']=='partial' else 'ok',data,

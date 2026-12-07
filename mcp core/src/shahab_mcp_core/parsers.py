@@ -171,6 +171,80 @@ def parse_structured_json(raw: bytes, *, max_bytes: int=4_000_000, max_nodes: in
         return str(value)[:8000]
     return clean(parsed)
 
+
+def _link_local_context(anchor: Tag, label: str) -> tuple[str | None, str | None, dict | None]:
+    """Return bounded DOM-local context; never fall back to page-wide text."""
+    pieces: list[str] = []
+    kinds: list[str] = []
+    location: dict[str, Any] = {}
+
+    def add(value: str | None, kind: str, cap: int = 300) -> None:
+        value = normalize(value or "")
+        if not value or value.casefold() == normalize(label).casefold():
+            return
+        if value not in pieces:
+            pieces.append(value[:cap])
+            kinds.append(kind)
+
+    # Rows and list items are the closest meaningful relationship unit.
+    block = anchor.find_parent(["li", "tr", "dt", "dd", "p", "h1", "h2", "h3", "h4", "h5", "h6"])
+    if block is not None:
+        local = BeautifulSoup(str(block), "html.parser").find(block.name)
+        if local is not None and block.name in {"li", "dt", "dd"}:
+            for nested in local.select("ul,ol"):
+                nested.decompose()
+        add(local.get_text(" ", strip=True) if local else block.get_text(" ", strip=True), block.name, 600)
+        parent = block.parent if isinstance(block.parent, Tag) else None
+        siblings = parent.find_all(block.name, recursive=False) if parent else []
+        location.update({"block_tag": block.name, "block_index": siblings.index(block) if block in siblings else None})
+
+    # Add a heading or accessible label from the nearest semantic component.
+    scope = anchor.find_parent(["nav", "section", "article", "aside"])
+    if scope is not None:
+        accessible = scope.get("aria-label") or scope.get("aria-labelledby")
+        if accessible:
+            if scope.get("aria-labelledby") and not scope.get("aria-label"):
+                label_node = scope.find(id=scope.get("aria-labelledby"))
+                accessible = label_node.get_text(" ", strip=True) if label_node else ""
+            add(str(accessible), "semantic_scope_label")
+        for heading in scope.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]):
+            if heading is anchor or heading in anchor.parents:
+                break
+            if heading.find_parent(scope.name) is scope:
+                add(heading.get_text(" ", strip=True), "section_heading")
+
+    # A small sibling-link group supplies structural context for icon-only or
+    # label-only navigation links without importing unrelated page content.
+    group = anchor.find_parent(["ul", "ol", "dl", "nav"])
+    if group is not None and len(pieces) < 3:
+        parent_item = anchor.find_parent("li")
+        ancestor_item = parent_item.find_parent("li") if parent_item else None
+        if ancestor_item is not None:
+            local_ancestor = BeautifulSoup(str(ancestor_item), "html.parser").find("li")
+            if local_ancestor is not None:
+                for nested in local_ancestor.select("ul,ol"):
+                    nested.decompose()
+            add(local_ancestor.get_text(" ", strip=True) if local_ancestor else "", "parent_list_label", 200)
+        candidates = group.find_all("li", recursive=False) if group.name in {"ul", "ol"} else []
+        labels = []
+        for item in candidates:
+            if item is parent_item:
+                continue
+            text = normalize(item.get_text(" ", strip=True))
+            if text and text.casefold() != normalize(label).casefold():
+                labels.append(text[:160])
+            if len(labels) == 3:
+                break
+        if labels:
+            add(" | ".join(labels), "sibling_link_group", 480)
+            location["group_tag"] = group.name
+            location["group_item_count"] = len(candidates)
+
+    if not pieces:
+        return None, None, location or None
+    primary = kinds[0] if kinds[0] in {"li", "tr", "dt", "dd", "p", "h1", "h2", "h3", "h4", "h5", "h6"} else "+".join(dict.fromkeys(kinds))
+    return " | ".join(pieces)[:1000], primary, location or None
+
 def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
                content_root_selector: str | None = None,
                remove_selectors: tuple[str, ...] = ("script", "style", "noscript", "template"),
@@ -238,40 +312,7 @@ def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
         raw_href=a.get("href")
         label_raw=a.get_text(" ",strip=True)
         label=normalize(label_raw)[:300]
-        raw_context=None;context_type=None;context_location=None
-        block=a.find_parent(["li","tr","p","dt","dd","h1","h2","h3","h4","h5","h6"])
-        if block is not None:
-            local_block=BeautifulSoup(str(block),"html.parser").find(block.name)
-            if local_block and block.name in {"li","dt","dd"}:
-                for nested in local_block.select("ul,ol"):
-                    nested.decompose()
-            candidate=normalize(local_block.get_text(" ",strip=True) if local_block else block.get_text(" ",strip=True))
-            if candidate and candidate!=label:
-                raw_context=candidate[:1000];context_type=block.name
-                parent=block.parent if isinstance(block.parent,Tag) else None
-                siblings=parent.find_all(block.name,recursive=False) if parent else []
-                context_location={"tag":block.name,"index":siblings.index(block) if block in siblings else None}
-        # If the anchor block contains only its own label, use adjacent
-        # paragraph/heading text from the same immediate content component.
-        # Never substitute the entire page as local evidence.
-        if raw_context is None:
-            anchor_block=block or a
-            container=anchor_block.parent if isinstance(anchor_block.parent,Tag) else None
-            local=[]
-            if block is None and isinstance(container,Tag):
-                siblings=container.find_all(recursive=False)
-                if anchor_block in siblings:
-                    anchor_index=siblings.index(anchor_block)
-                    for sibling_index in (anchor_index-1,anchor_index+1):
-                        if not 0<=sibling_index<len(siblings):continue
-                        sibling=siblings[sibling_index]
-                        if not isinstance(sibling,Tag) or sibling.name not in {"p","h1","h2","h3","h4","h5","h6","dt","dd","caption"}:continue
-                        value=normalize(sibling.get_text(" ",strip=True))
-                        if value:local.append(value[:300])
-                if local:
-                    raw_context=" ".join(local)[:1000];context_type="adjacent_component"
-            if local:
-                context_location={"container_tag":container.name,"adjacent_component_labels":local[:2]}
+        raw_context,context_type,context_location=_link_local_context(a,label)
         in_selected_root=(not selected_root_missing) and (a is root_node or root_node in a.parents)
         removal_selector=None
         if not invalid_removal:

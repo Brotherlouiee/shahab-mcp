@@ -40,6 +40,18 @@ class VariantProvider(ReadAuthorizationProvider):
         elif self.variant == "empty_reference": values["authorization_ref"] = " "
         return ReadAuthorization(**values)
 
+    def reserve_dispatch(self, **kwargs):
+        return {"reserved": True}
+
+    def record_response_bytes(self, reservation, count):
+        return reservation.get("reserved") is True
+
+    def settle_dispatch(self, reservation, *, response_bytes, outcome):
+        return None
+
+    def authorize_replay(self, *, bank_id, session_id, operation, method, request_sha256, artifact):
+        return bank_id == "tourism_0_2_8" and operation == "read_source" and method == "GET" and len(request_sha256) == 64
+
 
 class Task041AuthorizationAndErrorsTests(unittest.TestCase):
     def test_bad_reference_grants_are_blocked_before_transport(self):
