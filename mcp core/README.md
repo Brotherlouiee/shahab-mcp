@@ -1,123 +1,64 @@
-# هارنس پذیرش MCP بانکی شهاب — راهنمای G03
+# هسته مشترک MCP شهاب — راهنمای نصب و توسعه
 
-این ابزار برای سنجش مستقل سه baseline طراحی شده است: سامان ۰٫۱٫۰، گردشگری PR3 با نسخهٔ ۰٫۱٫۰/Core ۰٫۲٫۴، و گردشگری Wheel ۰٫۲٫۸/Core ۰٫۲٫۳. Profileهای بانک مستقل می‌مانند. هیچ fixture به‌عنوان آزمون بانک واقعی معرفی نمی‌شود؛ خروجی موفق MCP نیز به‌تنهایی PASS معنایی نیست.
+مرجع مستقل و فقط‌خواندنی برای MCP اطلاعات عمومی بانک‌ها. انتشار جاری **۰٫۲٫۴**؛ مسیر ثبت ۱۵ ابزار، Profile/Adapter، HTTP امن، parserها، شواهد، رجیستری و قرارداد مشترک. وضعیت شواهد و محدودیت‌ها در `STATE.md` ثبت شده است.
 
-## وضعیت و مفهوم modeها
+## مرجع توسعه
 
-- `preflight`: بررسی Profile، runtime و artifact بدون شروع سرور یا شبکه؛ گزارش expected/observed در JSON می‌سازد.
-- `offline`: اجرای fixture آفلاین یا replay محافظت‌شده‌ای که Profile صریحاً اجازه داده باشد. fixture فقط قرارداد/transport هارنس را می‌آزماید.
-- `reference`: GET صریح به URLهای تأییدشده؛ فقط با تأیید روشن مالک، allowlist، کنترل redirect و بودجهٔ محدود.
-- `live`: اجرای smoke پروفایل بانک؛ فقط در رایانهٔ مالک، پس از کنترل هویت artifact و اعمال محدودیت egress بیرونی.
-- `replay`: بازتحلیل فایل‌های ذخیره‌شده با `reevaluate_capture.py`؛ بدون server و بدون شبکه.
+- `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md`: قواعد مهندسی مشترک.
+- `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md`: فرایند و معیارهای پذیرش.
+- `../.agents/skills/bank-mcp-builder/SKILL.md`: تنها نسخه اسکیل در ریشه مخزن برای کشف استاندارد Codex؛ داخل پوشه هسته کپی نمی‌شود.
+- گراف نهایی JSON/MD و `Graphify_MCP_Documents_Graph.manifest.json` در `docs/` قرار دارند. هش هر دو سند و هر دو خروجی تطبیق داده شده است؛ منشأ استخراج طبق گزارش همراه گراف است و اجرای CLI مستقلاً تکرار نشده است. هنگام عدم تطابق هش، از متن مرجع استفاده شود.
 
-نسخهٔ smoke رفتار قبلی و سقف ۱۵ فراخوانی را حفظ می‌کند. ماتریس R4، ۴۵ قرارداد ابزار/نسخه و ۲۲۵ ردیف پنج‌کلاسه را از منبع‌های hash-pinned می‌سازد. در قراردادهای در دسترس، ۱۰۸ ردیف `READY` و ۴۲ ردیف با استناد به schema واقعاً `NOT_APPLICABLE` هستند. ۷۵ ردیف گردشگری ۰٫۲٫۸ به‌دلیل نبود دقیق قراردادهای Core ۰٫۲٫۳، `BLOCKED_CONTRACT` می‌مانند؛ قرارداد Core ۰٫۲٫۴ به آن نسخه قرض داده نمی‌شود. Full آفلاین از plan مشترک، schema validation و MCP/STDIO fixture استفاده می‌کند و پنج کلاس را اجرا می‌کند: ورودی معتبر/نامعتبر، پاسخ تهی، دو صفحه، و وابستگی مبتنی بر شناسهٔ استخراج‌شده از همان run و همان baseline. اجرای fixture دربارهٔ رفتار بانک ادعایی نمی‌سازد؛ ارزیابی معنایی همچنان `GOLD_PENDING` است. مسیر Full زنده اکنون در هارنس و PowerShell پیاده‌سازی شده و پیش از راه‌اندازی سرور، طرح، قرارداد واردشده، artifact، مجوز مالک، سقف فراخوانی، مهلت و تأیید کنترل خروجی را fail-closed بررسی می‌کند. این مسیر در ابر اجرا نشده و برای استفادهٔ مالک به قرارداد دقیق `tools/list` و فایل مجوز متصل به هش طرح نیاز دارد؛ نتیجهٔ زنده نیز تا تأیید Gold مستقل `GOLD_PENDING` می‌ماند.
+برای کشف پروژه‌ای اسکیل، ریشه مخزن را به‌عنوان workspace باز کنید؛ Codex مسیر استاندارد `.agents/skills/` را از ریشه می‌خواند. پیش‌پرواز `scripts/validate_skill_discovery.py` مسیر، نسخه ۱۰، هش، یکتایی و دانش R4 را کنترل می‌کند. این کنترل ساختاری با مشاهده فعال‌سازی واقعی اسکیل توسط عامل یکسان نیست؛ آن شاهد در این مأموریت `NOT_VERIFIED` است. جدول §۴ راهنما نقطه شروع یادگیری هدفمند، قالب `template/mission_checkpoint.json` برای ادامه مأموریت، و `template/acceptance_20q_plan.json` و `template/acceptance_20q_scores_example.json` برای برنامه و ارزیابی آزمون‌اند. طرح نمونه نیازمند تطبیق و تصویب است؛ دستور اجرای ابزارها در §§۳،۸،۹ راهنما. همه خروجی‌های مأموریت در مقصد بانک ذخیره می‌شوند.
 
-## اجرای Full آفلاین
+## نصب مرجع در Windows PowerShell
 
-از PowerShell در ریشهٔ checkout، با Python قفل‌شدهٔ harness:
-
-```powershell
-& '.\mcp core\acceptance\Run-BankMcpAcceptance.ps1' -Bank fixture -Suite full -Mode offline -HarnessPythonPath 'E:\SHAHAB-MCP\acceptance-pr8\.mcp-acceptance-venv\Scripts\python.exe' -Output 'acceptance-full'
-```
-
-این فرمان ابتدا plan، schema و profileهای hash-pinned را کنترل می‌کند و بعد فقط موارد `READY` را به fixture STDIO محلی می‌فرستد. plan دستکاری‌شده یا source drift پیش از اجرا رد می‌شود. شمارش اجرا برای این ماتریس: ۲۲۵ برنامه‌ریزی‌شده، ۱۰۸ آماده، ۱۲۸ فراخوانی MCP، ۱۰۸ سناریوی fixture موفق، ۰ شکست، ۷۵ مسدود و ۴۲ نامرتبط. هر batch حداکثر ۱۵ فراخوانی دارد؛ retry صفر است. خروجی شامل `result.json`، `invocations.jsonl`، گزارش فارسی، checkpoint و `MANIFEST_SHA256.txt` است. برای اجرای مستقل دوباره مسیر خروجی جدید بدهید. Resume با checkpoint معتبر از تکرار سناریوی تمام‌شده جلوگیری می‌کند؛ سناریوی شروع‌شده با نتیجهٔ نامعلوم `INTERRUPTED_UNKNOWN` می‌شود و retry نمی‌شود. fixture و این شمارها هیچ پذیرش واقعی بانک نیستند.
-
-برای تولید مستقیم ماتریس قرارداد/پوشش و plan اجرایی Full آفلاین در ریشهٔ مخزن:
+در ریشه هسته با Python سازگار با metadata، محیط مستقل بسازید؛ وابستگی‌های lock مربوط Windows هستند:
 
 ```powershell
-python -B '.\mcp core\acceptance\scenario_matrix.py' --output '.\mcp core\acceptance\CONTRACT_SCENARIO_MATRIX.json'
-python -B '.\mcp core\acceptance\full_suite.py' plan --output '.\acceptance-full\full-plan.json'
-python -B '.\mcp core\acceptance\full_suite.py' run --plan '.\acceptance-full\full-plan.json' --output '.\acceptance-full\run' --mode offline --fixture-only
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.lock
+.\.venv\Scripts\python.exe -m pip install --no-deps .\dist\shahab_mcp_core-0.2.4-py3-none-any.whl
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -c "from importlib.metadata import version; import shahab_mcp_core; print(version('shahab-mcp-core')); print(shahab_mcp_core.__file__)"
+Get-FileHash -Algorithm SHA256 .\dist\shahab_mcp_core-0.2.4-py3-none-any.whl
 ```
 
-این نسخه فرمان Full زنده ندارد. اجرای واقعی بانک فقط پس از تکمیل runner زندهٔ plan-driven، گیت تأیید مالک، hash و سقف بودجه، در محیط مالک قابل عرضه خواهد بود؛ تا آن زمان فقط smoke زندهٔ موجود با سقف ۱۵ و approval قبلی قابل استفاده است.
+هش مرجع: `c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db`. شماره نسخه در `pyproject.toml` مرجع ساخت است؛ `__version__` در نصب واقعی از metadata همان بسته خوانده می‌شود و باید با نسخه مرجع برابر باشد. برای توسعه خود هسته، `pip install -e .` فقط در محیط توسعه مستقل مجاز است؛ پذیرش از Wheel نصب‌شده باشد. `scripts/setup.ps1` برای محیط توسعه editable است، نه پذیرش انتشار.
 
-## پیش‌پرواز و اجرای fixture در Windows
-
-از ریشهٔ checkout چارچوب، این فرمان‌ها را اجرا کنید. پیش‌پرواز چیزی نصب یا تغییر نمی‌دهد.
+## ایجاد بانک جدید
 
 ```powershell
-& '.\mcp core\acceptance\Run-BankMcpAcceptance.ps1' -Bank tourism-0.2.8 -Mode preflight -BankProjectRoot 'E:\SHAHAB-MCP\MCP گردشگری' -Output 'acceptance-preflight'
-& '.\mcp core\acceptance\Run-BankMcpAcceptance.ps1' -Bank fixture -Mode offline
+.\.venv\Scripts\python.exe .\scripts\new_bank.py --name "نام بانک" --id bank_id --domain bank.example.ir --output E:\SHAHAB-MCP\bank_id-mcp
 ```
 
-هویت نصب ۰٫۲٫۸ به نام توزیع، نسخه و SHA ثبت‌شده در `direct_url.json` تطبیق داده می‌شود. ترتیب JSON اهمیت ندارد. این بررسی اثبات نمی‌کند همهٔ فایل‌های نصب‌شده با Wheel یکی هستند؛ برای اثبات کامل، manifest نصب‌شده و Wheel Core لازم است. قفل فعلی مالک Core ۰٫۲٫۳ را ندارد و نباید قفل کامل معرفی شود.
+قالب در زمان تولید، dependency دقیق نسخه جاری هسته را از `pyproject.toml` می‌گیرد و route خالی دارد؛ در نتیجه هنوز MCP پذیرفته‌شده بانک نیست. در مقصد محیط مستقل بسازید، همان Wheel مرجع را نصب کنید و فقط Profile/Adapter مقصد را تکمیل کنید. از کپی هسته یا سرور بانک قبلی خودداری کنید. فایل Profile متعلق به پروژه بانک و خارج از site-packages است؛ آن را با `--profile` و مسیر مطلق به ماژول نصب‌شده بدهید. متغیر `SHAHAB_BANK_PROFILE` یا مسیر `config/bank_profile.json` در پوشه جاری نیز پشتیبانی می‌شود. نصب مستقل قالب و مسیر صریح Profile با اجرای واقعی SDK/STDIO در محیط تشخیصی آزموده شده است؛ پذیرش محیط قفل‌شده و اتصال زنده هنوز باز است. از ابزارهای عمومی موجود و آزمون ثابت ۲۰ سؤال طبق راهنما استفاده کنید. قالب نسخه هسته را خودکار از مرجع ساخت می‌گیرد؛ ارتقا فقط با انتشار نسخه جدید و آزمون مجاز است.
 
-اگر PowerShell اجرای فایل را به‌علت Policy مسدود کرد، فقط برای Process فعلی و با سیاست سازمانی سازگار می‌توان از این فرمان استفاده کرد:
+برای اجرای Wheel اختصاصی نصب‌شده بانک از هر پوشه‌ای، مسیر مطلق Profile را به مفسر محیط مستقل بانک بدهید؛ نمونه:
 
 ```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
+& "$bank\.venv\Scripts\python.exe" -I -m bank_project --profile "$bank\config\bank_profile.json"
 ```
 
-تغییر دائمی policy، دورزدن policy سازمانی و نصب خودکار بانک انجام نمی‌شود. اگر سازمان Policy را تحمیل کرده باشد، باید مسئول محلی آن را اصلاح کند.
+ساخت Wheel فقط در محیط دارای ابزار ساخت استاندارد (`setuptools>=68` و در صورت نیاز `wheel`) انجام می‌شود؛ این‌ها وابستگی زمان ساخت‌اند، نه وابستگی runtime جدید. اسکریپت `scripts/build_core_wheel.py` ساخت استاندارد را انجام می‌دهد و جایگزینی بایتی Wheel نسخه منتشرشده را رد می‌کند. نسخه قبلی پس از تأیید جایگزین، خارج از `dist/` فعال آرشیو شود.
 
-## بازتحلیل capture ذخیره‌شده
-
-خروجی capture را بدون تغییر ورودی، server و شبکه بازتحلیل کنید:
+## آزمون‌های قابل اجرا
 
 ```powershell
-python -B '.\mcp core\acceptance\reevaluate_capture.py' --capture 'PATH_TO_CAPTURE\result.json' --invocations 'PATH_TO_CAPTURE\invocations.jsonl' --report 'PATH_TO_CAPTURE\report.md' --manifest 'PATH_TO_CAPTURE\MANIFEST_SHA256.txt' --evidence-zip 'PATH_TO_CAPTURE\evidence.zip' --plan '.\mcp core\acceptance\TOOL_ACCEPTANCE_PLAN.json' --output 'acceptance-runs\replay.json'
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe .\scripts\run_synthetic_acceptance.py
+.\.venv\Scripts\python.exe .\scripts\verify_generated_project.py --output .\reports\generated_project_acceptance.json
+.\.venv\Scripts\python.exe .\scripts\validate_isolation.py
 ```
 
-ارزیاب schema قدیمی capture را می‌خواند، محورهای transport، status، evidence و معنا/پوشش را جدا می‌کند، hashهای manifest/ZIP و پیوند invocation-response را کنترل می‌کند. نبود Gold نتیجهٔ معنایی را `GOLD_PENDING` نگه می‌دارد. فایل capture اصلی بازنویسی نمی‌شود.
+اعتبارسنجی ساخت و نسخه با `scripts/verify_wheel.py` انجام می‌شود. اعتبارسنجی نصب قالب، به‌طور پیش‌فرض محیط مستقل تازه با lock می‌سازد. برای محیط مستقل آماده و قابل‌حذف از `--bank-python` استفاده کنید؛ برای آزمون زنده یک یا چند `--live-profile` رسمیِ مجاز اضافه کنید. نبود آزمون زنده حکم `PASS_OFFLINE_ONLY` دارد؛ اختلاف lock، شکست `pip check` یا انسداد شبکه، پذیرش کامل نیست. گزینه `--diagnostic-mixed-dependencies` فقط تشخیصی است و هرگز PASS کامل نمی‌دهد.
 
-## جمع‌آوری مرجع رسمی
+پذیرش زنده فقط با Profile بانک مقصد، URL رسمی مشخص و runner عمومی `scripts/run_profile_acceptance.py`؛ در پایان هر مرحله آزمون ۲۰ سؤال مصوب و trace واقعی ۱۵ ابزار. replay آفلاین جای آزمون زنده نیست. گزارش‌های قدیمی را بازنویسی نکنید. برای تولید manifest پروژه پس از تغییر مجاز، `scripts/create_project_manifest.py` را اجرا کنید. برای evidence جدید از `scripts/create_evidence_manifest.py` استفاده کنید.
 
-برنامه در `REFERENCE_COLLECTION_PLAN.json` URLهای دقیق تاریخی گردشگری، تعداد واقعی درخواست، حد سه درخواست در batch با احتساب redirect، سقف ۱ MiB، timeout دوازده ثانیه و صفر retry را ثبت می‌کند. جمع‌آوری اجرا نشده و پیش از شبکه، مالک باید فهرست دقیق URL و سقف را تأیید کند. یک PDF تاریخی با اندازهٔ ۲٫۳۶ MiB تحت سقف معمول نیست و از برنامهٔ استاندارد خارج شده است؛ افزایش سقف نیازمند تأیید جداست. هیچ URL دقیق سامان در شواهد مأموریت نبود، پس URL یا endpointی حدس زده نشده است.
+## امنیت و قرارداد
 
-Gold تنها پس از ثبت منبع رسمی، hash بدنه، زمان/منطقهٔ زمانی، گزیدهٔ قابل‌پیدا کردن، scope، روش استخراج و تأیید مالک یا بازبین مستقل ساخته می‌شود. snapshot از خود MCP یا assertion گزارش قدیمی Gold محسوب نمی‌شود. پاسخ خام در محیط مالک بماند؛ به PR یا Git اضافه نشود.
+فقط HTTPS GET ناشناس، TLS معتبر، allowlist دقیق و کنترل هر redirect؛ crawler، پیمایش پیوندها، POST، فرم، login، عملیات بانکی و Write ممنوع. لینک خارجی ارجاع است و خودکار باز نمی‌شود. stdout برای STDIO است، لاگ روی stderr. وضعیت‌ها: `ok`, `partial`, `not_found`, `not_supported`, `blocked`, `error`؛ تازگی `live`, `cached`, `offline`. Cache پیش‌شرط صحت نیست؛ provenance و hash شاهد حفظ شود.
 
-## زنجیرهٔ snapshot تا بازپخش Gold
+## ساختار و تاریخچه
 
-ماژول `gold_pipeline.py` به `collect_reference.py` متصل است. ابتدا تنها پس از تأیید جداگانهٔ URLها و بودجه، Collector مالک خروجی خود را می‌سازد. تبدیل خروجی ذخیره‌شده به bundle هیچ شبکه‌ای ندارد و hash/TLS/host/redirect/time/size را دوباره کنترل می‌کند:
-
-```powershell
-python -B '.\mcp core\acceptance\gold_pipeline.py' import-collection --baseline tourism_0_2_8 --collection 'E:\SHAHAB-MCP\acceptance-pr8\acceptance-runs\reference\BATCH_DIRECTORY' --output-bundle 'E:\SHAHAB-MCP\acceptance-pr8\owner-gold\tourism-0.2.8\snapshot'
-python -B '.\mcp core\acceptance\gold_pipeline.py' coverage --baseline tourism_0_2_8 --workspace 'E:\SHAHAB-MCP\acceptance-pr8\owner-gold\tourism-0.2.8\workspace'
-```
-
-برای هر نامزد، مالک باید یک JSON draft شامل `baseline_id`، `criterion_id`، `tool`، `scope`، `source_kind=independent_snapshot`، `snapshot_id`، گزیدهٔ دقیق `quote`، `operator` و `expected` بسازد؛ معیار باید واقعاً در plan و `gold_required` باشد. سپس دستورهای `candidate`، `review` با واردکردن دستی SHA کامل، `freeze` و `replay` به‌ترتیب اجرا می‌شوند. ثبت reviewer هویت رمزنگاری‌شده را اثبات نمی‌کند؛ تأیید باید واقعاً توسط مالک/بازبین انجام شود. خروجی fixture فقط در مسیر workspace موقت مجاز است و هرگز به `gold/saman.json` یا `gold/tourism.json` وارد نمی‌شود.
-
-اجرای نمونهٔ کامل فقط برای اثبات خود pipeline و با دادهٔ مصنوعی:
-
-```powershell
-python -B '.\mcp core\acceptance\gold_pipeline.py' demo --baseline saman --workspace 'E:\SHAHAB-MCP\acceptance-pr8\gold-pipeline-demo'
-```
-
-نمونهٔ بالا `NOT_A_BANK_RESULT` می‌دهد، Gold واقعی را تغییر نمی‌دهد و به‌هیچ‌وجه برای PASS بانک قابل استفاده نیست. Gold مورد تأیید در سه baseline همچنان صفر است؛ snapshot رسمی جاری و بازبینی انسانی بیرون از ابر لازم است.
-
-## سه baseline مستقل
-
-| نام | artifact | وضعیت اجرای G03 |
-|---|---|---|
-| سامان `0.1.0` | `main` | بدون capture یا بستهٔ مالک؛ اجرا `NOT_RUN` |
-| گردشگری `0.1.0` | PR3 `59768dd94d186ee09b270f7a95525f74644cd3f8` با Core `0.2.4` | اجرا `NOT_RUN`؛ از ۰٫۲٫۸ جداست |
-| گردشگری `0.2.8` | Wheel hashدار با Core `0.2.3` | capture مالک بازتحلیل شد؛ ۱۵ پاسخ پروتکلی، اما پذیرش معنایی/Gold ناقص |
-
-آخرین بستهٔ G03 `.venv.rar`، Wheel Core و manifest همهٔ فایل‌های نصب‌شده را نداشت. archive `.venv.rar` که در رجیستر قبلی آمده مربوط به ورودی G02 است و در G03 به‌عنوان artifact موجود فرض نمی‌شود. جزئیات و SHAها در `BANK_BASELINE_REGISTER.json` و `G03_OWNER_ARTIFACT_AUDIT.json` آمده است.
-
-## فایل‌های کلیدی
-
-- `TOOL_ACCEPTANCE_PLAN.json`: ۴۵ ردیف ابزار/نسخه و ۶۳۳ معیار قابل ردیابی، نسخه `G03-1.0.0`.
-- `G03_PILOT_REEVALUATION.json`: بازتحلیل آفلاین capture مالک و وضعیت هر ابزار.
-- `G03_OWNER_ARTIFACT_AUDIT.json`: تطبیق src/build/dist/lock/manifest و مجموعهٔ فایل‌های دریافت‌شده.
-- `G03_SOURCE_SNAPSHOT_AUDIT.json`: اعتبار بدنه‌های تاریخی و محدودیت report R01.
-- `GOLD_CANDIDATE_REGISTER.json` و `GOLD_DATASET_REGISTER.json`: نامزدهای تاریخی در برابر Gold تأییدشده؛ Gold تأییدشده فعلاً صفر است.
-- `REFERENCE_COLLECTION_PLAN.json`: بودجه و URLهای مرجع، بدون اجرای شبکه.
-- `OPEN_ISSUES_REGISTER.json`: اقدام‌های باز و مالک هر تصمیم.
-- `HARNESS_FINAL_REPORT.md`: گزارش تفصیلی G03.
-
-## آزمون و حدود نتیجه
-
-برای اصلاحیه، CI باید روی HEAD نهایی دوباره اجرا شود. آزمون‌های Python شامل Full E2E در سه baseline با ۲۴ فراخوانی fixture، کنترل Gold مصنوعی، و تطبیق شمارنده‌های replay هستند. در Windows، workflow آزمون مسیر واقعی فارسی/منفی mojibake، identity نصب و مسیر installed-wheel مصنوعی را هم در Windows PowerShell 5.1 و PowerShell 7 اجرا می‌کند. هیچ درخواست زندهٔ بانک یا reference در ابر مجاز یا اجرا نشده است؛ نتیجهٔ نهایی باید از run تازهٔ PR8 خوانده شود.
-
-
-### وضعیت R5
-
-- ثبت قرارداد دقیق فقط با `initialize` و `tools/list` انجام می‌شود؛ هیچ `tools/call` در capture قرارداد انجام نمی‌شود. واردسازی آفلاین هش قرارداد، هویت Profile/artifact، فهرست دقیق ۱۵ ابزار و JSON Schema را دوباره اعتبارسنجی می‌کند.
-- در ابر، قرارداد واقعی مالک برای Tourism 0.2.8/Core 0.2.3 موجود نیست؛ fixture جای آن را نمی‌گیرد و ۷۵ سناریو همچنان `BLOCKED_CONTRACT` هستند.
-- Full زنده از همان plan و executor سناریو استفاده می‌کند و پیش از شروع سرور، فایل تأیید مالک و بودجهٔ دقیق را می‌سنجد. اجرای واقعی و درخواست شبکه در این محیط انجام نشده است.
-- فرمان مالک برای ثبت قرارداد: `Run-BankMcpAcceptance.ps1 -Bank tourism-0.2.8 -Mode contract -BankProjectRoot <مسیر پروژه> -OwnerEgressBlocked YES -Output <مسیر خروجی>` پس از اعمال کنترل خروجی شبکه در میزبان. سپس `-Mode contract-validate -OwnerContractPath <فایل JSON>` و اجرای Full با `-Suite full -Mode offline -OwnerContractPath <فایل JSON>` انجام می‌شود.
-- فرمان Full زنده فقط در محیط مالک، با فایل approval متصل به SHA طرح، Profile دقیق، artifactهای hash-pinned و egress allowlist بیرونی مجاز است؛ دستورات و قالب approval در `HARNESS_FINAL_REPORT.md` ثبت شده‌اند.
-
-فرمان Full زنده در محیط مالک: `Run-BankMcpAcceptance.ps1 -Bank tourism-0.2.8 -Suite full -Mode live -Baseline tourism_0_2_8 -LiveAcknowledgement YES -OwnerEgressControlled YES -BankProjectRoot <مسیر پروژه> -FullApprovalFile <فایل approval> -OwnerContractPath <فایل JSON قرارداد> -Output <مسیر اجرا>`. مقدار `-Bank` نام فایل Profile را انتخاب می‌کند؛ `-Baseline` شناسهٔ نسخه در طرح را تعیین می‌کند.
+`src/` سورس هسته، `dist/` یک Wheel مرجع، `template/` قالب خالی، `scripts/` ابزار عمومی، `tests/` رگرسیون، `docs/` دانش اجرایی، `reports/` گزارش و دفاتر تاریخی و `evidence/` شواهد جدید. نسخه‌های قدیمی Wheel، گراف‌های قبلی، منابع تاریخی، گزارش‌های خام، اسکریپت‌های مخصوص مأموریت‌های گذشته و فایل‌های جایگزین‌شده در بسته پشتیبان خارجی `CORE_ORIGINAL_HISTORY_20261201.zip` محفوظ‌اند. محیط مجازی و cache در بسته فعال نیستند. از آرشیو به‌عنوان دستور اجرایی استفاده نکنید.
