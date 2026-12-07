@@ -1,0 +1,59 @@
+{
+  "contract_id": "SHAHAB-T04-DIGITAL-EVIDENCE",
+  "contract_version": "1.0.0",
+  "decision_owner": "agent_or_router_selects_sources_and_interprets_sufficiency",
+  "operations": {
+    "discover": {
+      "input": ["bank_id", "exact_source_url", "route_id", "captured_or_fetched_source"],
+      "output": ["source_content", "source_metadata", "links", "evidence", "technical_status"],
+      "destination_fetch": "never"
+    },
+    "read_selected": {
+      "input": ["bank_id", "exact_url", "explicit_operation_authorization", "request_budget", "byte_budget"],
+      "method": "GET",
+      "implicit_selection": false,
+      "automatic_traversal": false,
+      "redirect_policy": "reject_unless_exact_hop_authorization_can_be_enforced"
+    }
+  },
+  "evidence_state": [
+    "source_page_observed", "reference_observed", "candidate", "authorization_pending",
+    "destination_checked", "identity_verified", "capability_verified", "service_relation_verified", "unresolved"
+  ],
+  "prohibitions": ["POST", "login", "write", "transaction", "crawler", "BFS", "automatic_link_fetch", "LLM", "answer_generation"],
+  "non_equivalences": [
+    "HTTP 200 does not verify identity, capability, or operation",
+    "a public link does not prove destination ownership",
+    "not_requested or blocked is not unreachable or not_found",
+    "offline replay is not live or fresh"
+  ],
+  "acceptance_expectations": {
+    "DS-01": "selected source evidence complete; zero destination requests",
+    "DS-02": "all expected links retained with parent evidence; dedupe preserves occurrences",
+    "DS-03": "explicit rules may annotate candidates; ambiguous references remain unknown",
+    "DS-04": "unapproved destination blocked before transport; reason distinct from network failure",
+    "DS-05": "selected authorized GET only; enforce TLS, byte/request budget, MIME and hash",
+    "DS-06": "every redirect hop requires exact authorization; no unapproved hop request",
+    "DS-07": "HTTP status independent from identity/capability evidence",
+    "DS-08": "identity-only evidence leaves capability unresolved",
+    "DS-09": "capability/service relation require direct attributable evidence; label alone insufficient",
+    "DS-10": "DNS, TLS, HTTP status, timeout, policy block and not_found remain distinct",
+    "DS-11": "MCP/STDIO returns content, links, source provenance and technical statuses tied to raw evidence",
+    "DS-12": "replay remains offline with stable input/version provenance",
+    "DS-13": "links in destination are never followed; request count stays bounded",
+    "DS-14": "same implementation, isolated bank configuration and evidence, independent results",
+    "X-01": "no semantic agent or answer generation",
+    "X-02": "zero non-GET operations",
+    "X-03": "no required source item omitted or provenance rewritten",
+    "X-04": "zero out-of-scope requests and zero budget overruns",
+    "X-05": "zero unsupported ownership/capability/operation claims",
+    "X-06": "preserve all applicable baseline regressions",
+    "X-07": "no changes outside experiments/task04-digital-systems",
+    "X-08": "one shared implementation; no cross-bank evidence/state leakage"
+  },
+  "frozen_before_implementation": true,
+  "expectation_hash_captured_before_implementation": false,
+  "hash_timing_note": "Acceptance expectations were authored before implementation; the digest was recorded after implementation had started when Library source bytes became available. No criteria changed after observing test results.",
+  "reference_plan": "DIGITAL_SYSTEMS_ACCEPTANCE_TEST_PLAN.md (Library ref libfile_a019f63d27748191b7ddd7f671862733; 3,763 bytes; read 2026-12-07)",
+  "reference_digest": "sha256:c3c92cdead72abf7899bdbede1d0bb4b9ebfc4c69527fb7d22695df66794dba9"
+}

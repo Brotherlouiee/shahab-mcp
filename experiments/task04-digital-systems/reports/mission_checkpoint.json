@@ -1,0 +1,60 @@
+{
+  "mission_id": "SHAHAB-MCP-TASK04-DIGITAL-SYSTEMS",
+  "status": "PARTIAL_OFFLINE_ONLY",
+  "phase": "T04-06-independent-pr-publication",
+  "started_at_utc": "2026-12-07T07:57:54.476439+00:00",
+  "prompt_sha256": "3adeae32ed35ed3ac1481a66659da9678d1e34dd7f0ff1c8a476e7a64c86d03e",
+  "base_branch": "main",
+  "base_commit": "ebc8f2c951a65475e55b83767a8e96865dfdbc07",
+  "pr10": {
+    "number": 10,
+    "merged": true,
+    "head_sha": "1590197dafed6125dcbdd994c3503823b454cb49",
+    "merged_at": "2026-12-06T19:18:13Z"
+  },
+  "mission_branch": "mission/task04-digital-systems",
+  "mission_directory": "experiments/task04-digital-systems",
+  "timer": {
+    "store": "/tmp/shahab-task04-20261207-wall.json",
+    "token": "18eee9b736e21bb2",
+    "category": "wall"
+  },
+  "changes": [
+    "versioned contract and baseline evidence register",
+    "shared evidence pipeline using Core parser, candidate classifier and SourceClient",
+    "Saman and Tourism pilot configurations",
+    "MCP adapter using existing Core server builder",
+    "offline/unit/stdio tests authored",
+    "Persian README and mission report"
+  ],
+  "validation": [
+    {
+      "check": "Saman six capture body hashes vs metadata",
+      "result": "PASS 6/6; offline historical captures"
+    },
+    {
+      "check": "Python AST and JSON syntax",
+      "result": "PASS"
+    },
+    {
+      "check": "focused unittest suite",
+      "result": "BLOCKED before assertions: soupsieve missing; MCP SDK/httpx lock mismatch"
+    },
+    {
+      "check": "live bank requests",
+      "result": "NOT_RUN; no exact mission authorization"
+    }
+  ],
+  "blockers": [
+    "Tourism HTML/source project absent from main; historical MCP output is offline and raw body hash cannot be independently reverified",
+    "No exact live URL/method/budget authorization for this mission",
+    "Current interpreter lacks soupsieve and locked mcp==2.3.0/httpx==0.29.0",
+    "No independent holdout/reference set for both banks",
+    "Core client cannot enforce exact authorization for each redirect hop; redirects fail closed",
+    "Workflow path filters do not run this experiment suite"
+  ],
+  "next_checkpoint": "Create one remote commit from the reviewed experiment-only tree, open an independent PR against main, record final PR/commit and leave unmerged.",
+  "contract_sha256": "4d18a73f24f630ed836c1d0be9696ecd9b1d3b89b249e2df52e34c8c4c390420",
+  "remote_branch": "mission/task04-digital-systems",
+  "remote_branch_base": "ebc8f2c951a65475e55b83767a8e96865dfdbc07"
+}
