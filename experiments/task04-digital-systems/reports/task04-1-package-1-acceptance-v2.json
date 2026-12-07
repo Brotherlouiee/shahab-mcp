@@ -1,0 +1,316 @@
+{
+  "mission": "SHAHAB-MCP-TASK04-1-PR12-FINAL-ACCEPTANCE",
+  "criteria_version": "task04.1-package1-v2-owner-resolved",
+  "version_status": "FROZEN_BEFORE_NEW_TESTS_OR_SOURCE_CHANGES",
+  "frozen_at_utc": "2026-12-07T16:40:57Z",
+  "repository": "Brotherlouiee/shahab-mcp",
+  "pr": 12,
+  "branch": "mission/task04-1-toolkit-package-1",
+  "prior_head_sha": "80a49c4c4fc1687ddb2519fbe8465698883be566",
+  "code_commit": "09815ab6641b4890f1eb9def04ac6f2dbed0e84d",
+  "candidate": {
+    "version": "0.2.5.dev12",
+    "wheel_sha256": "3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f",
+    "lock_sha256": "37294d602fe5b50dde5fea39a2cce2009a01e29b77776934d9a99b17d083570e",
+    "mcp_sdk": "2.3.0"
+  },
+  "immutable_inputs": {
+    "original_manifest_sha256": "15438d249e5aa1a551783e45ad95fa1b37d5dda5497ee5f72879c614bfdf469e",
+    "prior_test_manifest_sha256": "15438d249e5aa1a551783e45ad95fa1b37d5dda5497ee5f72879c614bfdf469e",
+    "prompt_v4_sha256": "f78994e63b6123ddc994946c1e5b4a5b403ab8ac80e0de604387460067b398e8",
+    "owner_instruction_sha256": "03949393656cbc3484ba78202ff6753e1857962eb828b3fa93a0885e12bbc7fb",
+    "saman_seed_sha256": "2c6804bf092f15404fe6bfe6cdb2284f82a1343859b0ef4b49ce254df2ad9dae",
+    "tourism_seed_sha256": "696b03d09143dd358ec78461f90a76b4988025f07d30e37471ecb0fd4a5504b7",
+    "budget_oracle_path": "experiments/task04-digital-systems/reports/task04-1-budget-oracle-v1.json",
+    "budget_oracle_sha256": "c37cfd98d6a9ed3e70ccd6aee94ddc91a87793ad407a6244479e467ada6da3f5",
+    "architectural_reference": {
+      "repository": "Brotherlouiee/shahab-demo",
+      "commit": "40f6871c68bf146fa6d41093121dd8a3a92e20bd",
+      "blueprint": "docs/SHAHAB_PHASE_2_DEVELOPMENT_BLUEPRINT.md: ADR-RAG-04 (284-287), B04 (908-912), chapter 3 §9 (1557-1582), ADR-RAG-09/10, C02 (309-317)",
+      "implementation_plan": "docs/SHAHAB_PHASE_2_IMPLEMENTATION_PLAN.md: R01 (6154-6175), TASK:RAG:R01:004.S02 (6207-6209), R02 (6281-6300)"
+    }
+  },
+  "change_policy": {
+    "only_revised_criteria": [
+      "TK05 ownership/deployment boundary",
+      "TK08 semantic classification expectation"
+    ],
+    "unchanged_criteria": "TK01-TK04, TK06-TK07, security, exact authorization, POST, cache/replay, independent observer, tool inventory and all other frozen criteria remain unchanged and mandatory.",
+    "historical_manifest_and_results": "immutable; retain historical TK08 0/4 Saman and 0/2 Tourism semantic result as a failure under the old criterion; do not retune from or overwrite the old holdout/Gold.",
+    "no_semantic_claim": "No claim of semantic Gold accuracy, system identity, ownership or capability is made by the revised TK08 criterion."
+  },
+  "criteria_matrix": [
+    {
+      "id": "TK01",
+      "prior": "Frozen manifest criterion unchanged",
+      "current": "No change",
+      "architecture": "No scope change approved",
+      "test": "Reuse prior applicable tests and evidence",
+      "status": "CARRIED_FORWARD_NOT_YET_REEVALUATED"
+    },
+    {
+      "id": "TK02",
+      "prior": "Frozen manifest criterion unchanged",
+      "current": "No change; all security, destination and redirect rules remain mandatory",
+      "architecture": "No relaxation of trust boundary",
+      "test": "Existing negative authorization, URL, DNS/TLS and redirect tests plus full suite",
+      "status": "CARRIED_FORWARD_NOT_YET_REEVALUATED"
+    },
+    {
+      "id": "TK03",
+      "prior": "Frozen manifest criterion unchanged",
+      "current": "GET-only default; host-authorized synthetic read-only POST and all negative controls remain mandatory",
+      "architecture": "SD-D02 and exact owner policy boundary",
+      "test": "Real SDK/STDIO positive POST and independent dispatch observer; malformed/expired/extra-field/wrong-endpoint denials have zero dispatch",
+      "status": "CARRIED_FORWARD_NOT_YET_REEVALUATED"
+    },
+    {
+      "id": "TK04",
+      "prior": "Frozen manifest criterion unchanged",
+      "current": "No change; selected destination, exact provenance, bounded read, redirect and error semantics remain mandatory",
+      "architecture": "SD-D01/SD-D03",
+      "test": "Existing selected-destination, provenance, size, redirect, timeout and error tests",
+      "status": "CARRIED_FORWARD_NOT_YET_REEVALUATED"
+    },
+    {
+      "id": "TK05",
+      "prior": "Production/cross-process central budget authority was treated as a package blocker",
+      "current": "Toolkit must consume valid host-issued authority, account actual dispatches/bytes, atomically check before dispatch and report stop reason. Production host/router/database ownership and deployment are outside this package and are not a G2 requirement.",
+      "architecture": "R01/Budget Policy and upper layer own policy and cumulative mission state; Source Access Toolkit enforces and reports the allowance it receives",
+      "test": "Independent test-host process over a separate IPC authority; cross-process demand 3+4+4 under fixture caps 10 requests/60s/5MiB; exact observer counts; race, restart, expiry, retry/hop, bytes, timeout/cancel, missing/invalid scope and cache/replay",
+      "status": "FROZEN_NOT_RUN"
+    },
+    {
+      "id": "TK06",
+      "prior": "Frozen manifest criterion unchanged",
+      "current": "No change; bounded extraction and evidence preservation remain mandatory",
+      "architecture": "No scope change approved",
+      "test": "Existing parser/content/provenance cases and new raw-capture oracle",
+      "status": "CARRIED_FORWARD_NOT_YET_REEVALUATED"
+    },
+    {
+      "id": "TK07",
+      "prior": "Frozen manifest criterion unchanged",
+      "current": "No change; all in-scope links/candidates must remain available with source, context and filter/truncation accounting",
+      "architecture": "SD-D01/SD-D03; link observation is distinct from authorization and semantic assertion",
+      "test": "All-occurrence output comparison for fixed captures, including negative/ambiguous links",
+      "status": "FROZEN_NOT_RUN"
+    },
+    {
+      "id": "TK08",
+      "prior": "Frozen holdout expected six positive labels to become a candidate or named system; historical result was 0/6",
+      "current": "Extraction contract only: each of the six fixed positive labels must be emitted as a distinct source-backed occurrence with exact original label/href, resolved URL, capture URL/hash, actual DOM location/structure and available local context. Missing context is null with a specific reason. Preserve observed negative and ambiguous links without promotion. No candidate/system classification, alias calibration, destination fetch or semantic accuracy claim is required.",
+      "architecture": "Evidence/source extraction is owned by this package; semantic identity, capability interpretation and link selection are owned downstream by the discovery agent",
+      "test": "Compare against the independent raw-HTML oracle below and add structure/order/label metamorphic controls. Oracle derived from hash-pinned response bodies using Python standard-library HTMLParser and raw snippets, not the production parser output.",
+      "status": "FROZEN_NOT_RUN"
+    },
+    {
+      "id": "G1",
+      "prior": "Frozen manifest, prompt, lock and sources",
+      "current": "Unchanged; hashes must still match",
+      "architecture": "Baseline integrity",
+      "test": "Hash verification",
+      "status": "PASS_REUSE_PENDING_RECHECK"
+    },
+    {
+      "id": "G2",
+      "prior": "All TK02-TK08 criteria",
+      "current": "All current criteria, including TK05 enforcement and TK08 evidence extraction, must pass; no unsupported claims or unauthorized dispatch",
+      "architecture": "Revised only as explicitly approved above",
+      "test": "Full applicable offline suite, independent host/transport observer, fixed-capture oracle",
+      "status": "FROZEN_NOT_RUN"
+    },
+    {
+      "id": "G3",
+      "prior": "Installed candidate, actual MCP SDK/STDIO, 15 tools x two mappings and selected path",
+      "current": "Unchanged; no live bank calls",
+      "architecture": "Package integration acceptance",
+      "test": "Reuse only after code, Wheel SHA and environment match; repeat if code changes",
+      "status": "PASS_REUSE_PENDING_RECHECK"
+    },
+    {
+      "id": "G4",
+      "prior": "Reproducible wheel, exact lock, verifier, CI and same-scenario benchmark",
+      "current": "Unchanged; preserve recorded slowdown; rerun on code changes",
+      "architecture": "Build and regression provenance",
+      "test": "Reuse only after artifact/commit correspondence; repeat if code changes",
+      "status": "PASS_REUSE_PENDING_RECHECK"
+    }
+  ],
+  "tk08_raw_html_oracle": {
+    "method": "Independent standard-library HTMLParser inspection of hash-pinned raw body bytes plus direct raw-snippet review; no candidate output was used to set expectations.",
+    "positive_occurrences": [
+      {
+        "bank": "saman",
+        "label_raw": "نت‌بانک",
+        "href_raw": "/e-services/e-banking/netbank",
+        "resolved_url": "https://www.sb24.com/e-services/e-banking/netbank",
+        "source_url": "https://www.sb24.com/e-services/e-banking",
+        "source_body_sha256": "2c6804bf092f15404fe6bfe6cdb2284f82a1343859b0ef4b49ce254df2ad9dae",
+        "location": "navigation ul.cdd0_sub_menu > li > a; item is in the menu group headed 'خدمات غیر حضوری'",
+        "required_fields": [
+          "occurrence_id",
+          "label_raw",
+          "href_raw",
+          "resolved_url",
+          "source_url",
+          "source_body_sha256",
+          "context",
+          "context_type",
+          "context_location"
+        ]
+      },
+      {
+        "bank": "saman",
+        "label_raw": "موبایلت",
+        "href_raw": "/mobillet",
+        "resolved_url": "https://www.sb24.com/mobillet",
+        "source_url": "https://www.sb24.com/e-services/e-banking",
+        "source_body_sha256": "2c6804bf092f15404fe6bfe6cdb2284f82a1343859b0ef4b49ce254df2ad9dae",
+        "location": "navigation ul.cdd0_sub_menu > li > a; same captured 'خدمات غیر حضوری' menu group",
+        "required_fields": [
+          "occurrence_id",
+          "label_raw",
+          "href_raw",
+          "resolved_url",
+          "source_url",
+          "source_body_sha256",
+          "context",
+          "context_type",
+          "context_location"
+        ]
+      },
+      {
+        "bank": "saman",
+        "label_raw": "بلوبانک سامان",
+        "href_raw": "/e-services/e-banking/blubank",
+        "resolved_url": "https://www.sb24.com/e-services/e-banking/blubank",
+        "source_url": "https://www.sb24.com/e-services/e-banking",
+        "source_body_sha256": "2c6804bf092f15404fe6bfe6cdb2284f82a1343859b0ef4b49ce254df2ad9dae",
+        "location": "navigation ul.cdd0_sub_menu > li > a; same captured services menu structure",
+        "required_fields": [
+          "occurrence_id",
+          "label_raw",
+          "href_raw",
+          "resolved_url",
+          "source_url",
+          "source_body_sha256",
+          "context",
+          "context_type",
+          "context_location"
+        ]
+      },
+      {
+        "bank": "saman",
+        "label_raw": "تلفن‌بانک",
+        "href_raw": "/e-services/e-banking/telephone-bank",
+        "resolved_url": "https://www.sb24.com/e-services/e-banking/telephone-bank",
+        "source_url": "https://www.sb24.com/e-services/e-banking",
+        "source_body_sha256": "2c6804bf092f15404fe6bfe6cdb2284f82a1343859b0ef4b49ce254df2ad9dae",
+        "location": "navigation ul.cdd0_sub_menu > li > a; same captured services menu structure",
+        "required_fields": [
+          "occurrence_id",
+          "label_raw",
+          "href_raw",
+          "resolved_url",
+          "source_url",
+          "source_body_sha256",
+          "context",
+          "context_type",
+          "context_location"
+        ]
+      },
+      {
+        "bank": "tourism",
+        "label_raw": "اینترنت بانک",
+        "href_raw": "https://www.tourismbank.ir/fa/weblink/45681-اینترنت-بانک.html",
+        "resolved_url": "https://www.tourismbank.ir/fa/weblink/45681-اینترنت-بانک.html",
+        "source_url": "https://www.tourismbank.ir/",
+        "source_body_sha256": "696b03d09143dd358ec78461f90a76b4988025f07d30e37471ecb0fd4a5504b7",
+        "location": "li > section.sis-bullet-list > div.sis-content-text > h4.sis-title > a; no separate local paragraph in the item, so non-label context is null with reason",
+        "required_fields": [
+          "occurrence_id",
+          "label_raw",
+          "href_raw",
+          "resolved_url",
+          "source_url",
+          "source_body_sha256",
+          "context",
+          "context_type",
+          "context_location",
+          "context_missing_reason"
+        ]
+      },
+      {
+        "bank": "tourism",
+        "label_raw": "همراه بانک",
+        "href_raw": "https://www.tourismbank.ir/fa/weblink/42898-همراه-بانک.html",
+        "resolved_url": "https://www.tourismbank.ir/fa/weblink/42898-همراه-بانک.html",
+        "source_url": "https://www.tourismbank.ir/",
+        "source_body_sha256": "696b03d09143dd358ec78461f90a76b4988025f07d30e37471ecb0fd4a5504b7",
+        "location": "li > section.sis-list-template5 > div.sis-content-text > h4.sis-title > a; sibling p.sis-abstract must be retained as local context: 'به همین سادگی، کاهش مصرف کاغذ با همراه بانک'",
+        "required_fields": [
+          "occurrence_id",
+          "label_raw",
+          "href_raw",
+          "resolved_url",
+          "source_url",
+          "source_body_sha256",
+          "context",
+          "context_type",
+          "context_location"
+        ]
+      }
+    ],
+    "controls": [
+      {
+        "bank": "saman",
+        "label_raw": "راهنمای کارت",
+        "href_raw": "/guide",
+        "resolved_url": "https://www.sb24.com/guide",
+        "source_body_sha256": "2c6804bf092f15404fe6bfe6cdb2284f82a1343859b0ef4b49ce254df2ad9dae",
+        "expected": "preserve the observed occurrence and local menu structure as an unverified reference; do not promote to a digital-system identity"
+      },
+      {
+        "bank": "saman",
+        "label_raw": "سوالات متداول",
+        "expected": "not present as an anchor in the hash-pinned Saman seed according to independent raw scan; do not fabricate an occurrence. Recheck raw bytes during oracle test and report absent if confirmed."
+      },
+      {
+        "bank": "tourism",
+        "label_raw": "سوالات متداول",
+        "href_raw": "/fa/page/50904-پرسش-های-متداول.html",
+        "source_body_sha256": "696b03d09143dd358ec78461f90a76b4988025f07d30e37471ecb0fd4a5504b7",
+        "expected": "preserve both distinct observed anchor occurrences with occurrence identity, context and unverified status"
+      },
+      {
+        "bank": "tourism",
+        "label_raw": "سامانه ملی انتشار و دسترسی آزاد به اطلاعات",
+        "href_raw": "https://iranfoia.ir",
+        "source_body_sha256": "696b03d09143dd358ec78461f90a76b4988025f07d30e37471ecb0fd4a5504b7",
+        "expected": "preserve as external/unverified reference; do not fetch or assert bank-system identity"
+      },
+      {
+        "bank": "tourism",
+        "label_raw": "ورود به بانکداری الکترونیک",
+        "href_raw": "https://www.tourismbank.ir/fa/sis_advService/42894-ورود-به-بانکداری-الکترونیک.html",
+        "source_body_sha256": "696b03d09143dd358ec78461f90a76b4988025f07d30e37471ecb0fd4a5504b7",
+        "expected": "preserve as an ambiguous generic entry point; keep identity/capability unverified and do not promote"
+      }
+    ],
+    "forbidden_inference": [
+      "URL/hash-based system classification",
+      "automatic destination fetch",
+      "capability or ownership claim",
+      "dropping links due to absent semantic candidate",
+      "using historical 0/6 semantic holdout to tune aliases"
+    ]
+  },
+  "acceptance_status_before_execution": {
+    "new_tests_run": false,
+    "source_changed_for_this_mission": false,
+    "prior_semantic_result": "historical failure under old criterion: 0/4 Saman and 0/2 Tourism positive rows became candidate/system; preserved unchanged",
+    "new_criteria": "FROZEN_NOT_RUN",
+    "final_result": "PENDING"
+  }
+}
