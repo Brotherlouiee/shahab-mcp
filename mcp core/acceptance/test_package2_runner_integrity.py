@@ -42,9 +42,12 @@ class Package2RunnerIntegrityTests(unittest.TestCase):
         self.assertEqual(runner._status_for(runner.EV_REQUIRED["EV01"],reports)[0],"PASS_OFFLINE")
         _,reports=all_evidence()
         baseline={"ok":True}; identity={"version":runner.EXPECTED_VERSION}
-        report=runner.make_report(Path("."),baseline,identity,reports["acceptance"],reports["installed_core_runtime"],"now")
-        self.assertEqual(runner.official_status(report),"PASS_OFFLINE_REMEDIATION")
-        self.assertEqual(runner.official_exit_code(report),0)
+        # A synthetic all-pass report must also provide the Windows PowerShell
+        # gate evidence when this regression itself runs on Windows CI.
+        with patch.dict("os.environ", {"SHAHAB_PACKAGE2_PS51":"PASS", "SHAHAB_PACKAGE2_PS7":"PASS"}):
+            report=runner.make_report(Path("."),baseline,identity,reports["acceptance"],reports["installed_core_runtime"],"now")
+            self.assertEqual(runner.official_status(report),"PASS_OFFLINE_REMEDIATION")
+            self.assertEqual(runner.official_exit_code(report),0)
 
     def test_skip_fails_in_each_suite(self):
         for suite,ev in (("acceptance","EV01"),("installed_core_runtime","EV01")):
