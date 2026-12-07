@@ -1,0 +1,11 @@
+{
+  "requested_url": "https://www.tourismbank.ir/",
+  "url": "https://www.tourismbank.ir/",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 86242,
+  "sha256": "696b03d09143dd358ec78461f90a76b4988025f07d30e37471ecb0fd4a5504b7",
+  "observed_at": "2026-12-07T10:15:38.241475+00:00",
+  "freshness": "live",
+  "tls_verification": "verified"
+}

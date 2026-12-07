@@ -1,0 +1,11 @@
+{
+  "requested_url": "https://www.sb24.com/e-services/e-banking/telephone-bank",
+  "url": "https://www.sb24.com/e-services/e-banking/telephone-bank",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 187877,
+  "sha256": "679eb59b31e616c4de79c904d4f6f6f81488bca5d0b7ae1e4e9c80f1a942b638",
+  "observed_at": "2026-12-07T10:15:31.216861+00:00",
+  "freshness": "live",
+  "tls_verification": "verified"
+}

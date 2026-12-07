@@ -51,7 +51,10 @@
       "reason": "owner will perform live tests; previous live authorization expired"
     },
     "windows_ci": {
-      "result": "NOT_RUN"
+      "result": "INITIAL_RUN_FAILED_PUBLICATION_DEFECT",
+      "run_id": 47824536585,
+      "failure": "GitHub published empty pyproject.toml blob; Windows verify_wheel raised KeyError project; not a code test result",
+      "correction": "proper-path SHA verification and dev8 candidate CI step are being published; rerun pending"
     },
     "semantic_holdout": {
       "result": "NOT_EVALUATED"
@@ -86,5 +89,13 @@
     "TK08: holdout fixtures were not evaluated independently; no semantic Gold/accuracy claim is made.",
     "G3/Tourism: destination content in STDIO test is synthetic, and test Profiles are temporary minimal fixtures, not the bank production Profiles.",
     "G4: hosted Windows validation is not reported; CI status for this candidate is not reported."
-  ]
+  ],
+  "publish_correction": {
+    "root_cause": "blob reader used repository-root prefix while cwd was mcp core, resulting in zero-byte blobs",
+    "initial_failed_commit": "b8333b0f3c7728ff755dca210df93e4e4b491093",
+    "ci_log": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47824536585",
+    "next_verification": "compare every Git blob SHA with local git hash-object before ref update",
+    "secondary_issue": "Base64 payload was encoded in independent 16000-byte chunks; padding at non-multiple-of-three boundaries caused blob SHA mismatch. This was detected before branch ref update.",
+    "validated_transfer_rule": "15000-byte chunks (multiple of 3), with each GitHub blob SHA required to equal local git hash-object before tree creation."
+  }
 }
