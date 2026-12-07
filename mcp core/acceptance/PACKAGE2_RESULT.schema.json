@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shahab.invalid/schemas/task04-1-package2-result-v1.json",
+  "title": "Task 4.1 package 2 offline evaluation result",
+  "type": "object",
+  "required": ["schema_version", "mission", "run", "baseline", "suites", "ev_results", "gates", "limitations", "blockers"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "mission": {"const": "SHAHAB-MCP-TASK04-1-PACKAGE-2"},
+    "run": {"type": "object", "required": ["started_at_utc", "completed_at_utc", "commit", "platform", "live_bank_dispatches"], "properties": {
+      "started_at_utc": {"type": "string"}, "completed_at_utc": {"type": "string"}, "commit": {"type": "string"},
+      "platform": {"type": "string"}, "python": {"type": "string"}, "mcp_sdk": {"type": "string"},
+      "live_bank_dispatches": {"const": 0}, "reference_dispatches": {"const": 0}
+    }, "additionalProperties": true},
+    "baseline": {"type": "object", "required": ["pr12", "candidate_version", "wheel_sha256", "lock_sha256", "freeze_blob_sha1"], "properties": {
+      "pr12": {"type": "integer"}, "candidate_version": {"type": "string"}, "wheel_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+      "lock_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "freeze_blob_sha1": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+    }, "additionalProperties": true},
+    "suites": {"type": "object", "minProperties": 2, "additionalProperties": {"$ref": "#/$defs/suite"}},
+    "ev_results": {"type": "array", "minItems": 8, "maxItems": 8, "items": {"$ref": "#/$defs/ev"}},
+    "gates": {"type": "object", "minProperties": 6, "additionalProperties": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "blockers": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "suite": {"type": "object", "required": ["status", "planned", "executed", "failed", "skipped", "test_ids", "log_sha256"], "properties": {
+      "status": {"enum": ["PASS", "FAIL", "NOT_RUN"]}, "planned": {"type": "integer", "minimum": 0}, "executed": {"type": "integer", "minimum": 0},
+      "failed": {"type": "integer", "minimum": 0}, "skipped": {"type": "integer", "minimum": 0}, "test_ids": {"type": "array", "items": {"type": "string"}},
+      "log_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+    }, "additionalProperties": true},
+    "ev": {"type": "object", "required": ["id", "status", "test_ids", "expected", "observed", "evidence"], "properties": {
+      "id": {"pattern": "^EV0[1-8]$"}, "status": {"enum": ["PASS_OFFLINE", "FAIL", "NOT_RUN", "GOLD_PENDING"]},
+      "test_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "expected": {"type": "string"},
+      "observed": {"type": "string"}, "evidence": {"type": "array", "items": {"type": "object", "required": ["path", "sha256"], "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}, "additionalProperties": false}}
+    }, "additionalProperties": false}
+  },
+  "additionalProperties": false
+}

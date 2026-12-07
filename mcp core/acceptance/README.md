@@ -109,7 +109,7 @@ python -B '.\mcp core\acceptance\gold_pipeline.py' demo --baseline saman --works
 
 ## آزمون و حدود نتیجه
 
-برای اصلاحیه، CI باید روی HEAD نهایی دوباره اجرا شود. آزمون‌های Python شامل Full E2E در سه baseline با ۲۴ فراخوانی fixture، کنترل Gold مصنوعی، و تطبیق شمارنده‌های replay هستند. در Windows، workflow آزمون مسیر واقعی فارسی/منفی mojibake، identity نصب و مسیر installed-wheel مصنوعی را هم در Windows PowerShell 5.1 و PowerShell 7 اجرا می‌کند. هیچ درخواست زندهٔ بانک یا reference در ابر مجاز یا اجرا نشده است؛ نتیجهٔ نهایی باید از run تازهٔ PR8 خوانده شود.
+برای اصلاحیه، CI باید روی HEAD نهایی دوباره اجرا شود. آزمون‌های Python شامل Full E2E در سه baseline با ۲۴ فراخوانی fixture، کنترل Gold مصنوعی، و تطبیق شمارنده‌های replay هستند. در Windows، workflow آزمون مسیر واقعی فارسی/منفی mojibake، identity نصب و مسیر installed-wheel مصنوعی را هم در Windows PowerShell 5.1 و PowerShell 7 اجرا می‌کند. هیچ درخواست زندهٔ بانک یا reference در ابر مجاز یا اجرا نشده است؛ نتیجهٔ نهایی باید از run تازهٔ PR همین بسته خوانده شود.
 
 
 ### وضعیت R5
@@ -121,3 +121,14 @@ python -B '.\mcp core\acceptance\gold_pipeline.py' demo --baseline saman --works
 - فرمان Full زنده فقط در محیط مالک، با فایل approval متصل به SHA طرح، Profile دقیق، artifactهای hash-pinned و egress allowlist بیرونی مجاز است؛ دستورات و قالب approval در `HARNESS_FINAL_REPORT.md` ثبت شده‌اند.
 
 فرمان Full زنده در محیط مالک: `Run-BankMcpAcceptance.ps1 -Bank tourism-0.2.8 -Suite full -Mode live -Baseline tourism_0_2_8 -LiveAcknowledgement YES -OwnerEgressControlled YES -BankProjectRoot <مسیر پروژه> -FullApprovalFile <فایل approval> -OwnerContractPath <فایل JSON قرارداد> -Output <مسیر اجرا>`. مقدار `-Bank` نام فایل Profile را انتخاب می‌کند؛ `-Baseline` شناسهٔ نسخه در طرح را تعیین می‌کند.
+
+
+## ارزیابی بستهٔ دوم مأموریت ۴٫۱
+
+ارزیابی بستهٔ دوم روی commit مبنای پذیرفته‌شدهٔ PR12 و بدون تغییر در Core، بانک‌ها، قفل وابستگی یا مجموعهٔ مرجع انجام می‌شود. انتظارهای EV01 تا EV08 پیش از اجرای این بسته در `PACKAGE2_EVALUATION_FREEZE.json` ثابت شده‌اند؛ runner در آغاز، hash آن فایل، گزارش نهایی بستهٔ اول، Wheel پایدار `0.2.5.dev13`، قفل Core و مانیفست پروژه را تطبیق می‌دهد. تغییر این مرجع برای «سبز کردن» ارزیابی مجاز نیست.
+
+در CI، ابتدا وابستگی‌های دقیق `requirements.lock` نصب و بررسی می‌شوند؛ سپس Wheel پذیرفته‌شدهٔ `shahab-mcp-core 0.2.5.dev13` با `--no-deps` نصب می‌شود و هویت import، metadata نصب و SHA-256 مبدأ Wheel کنترل می‌گردد. آزمون قرارداد جدید از همین نصب واقعی MCP/STDIO بالا می‌آید، ۱۵ ابزار ثبت‌شده و schema ورودی هر ابزار را می‌خواند، برای هر ابزار یک ورودی نامعتبر می‌فرستد و با observer مستقل HTTP ثابت می‌کند که رد ورودی نامعتبر هیچ درخواست شبکه‌ای ایجاد نکرده است. سرور و مقصد فقط مصنوعی‌اند.
+
+`package2_runner.py` آزمون‌های پذیرش و ماژول‌های منتخب Core را اجرا و نتیجهٔ مجزای هشت محور EV، گیت‌ها، شناسهٔ آزمون‌ها، hash لاگ‌ها، هویت محیط و شمارنده‌های درخواست را تولید می‌کند. artifact CI شامل `package2-result.json`، خلاصهٔ Markdown و لاگ خام هر دو suite است؛ ساختار گزارش با `PACKAGE2_RESULT.schema.json` اعتبارسنجی می‌شود. CI روی Linux و Windows اجرا می‌شود و job ویندوز علاوه بر این، PowerShell 5.1 و 7 را در گام‌های جداگانه می‌سنجد. وضعیت هر سیستم‌عامل باید جداگانه موفق باشد.
+
+این بسته فقط اعتبارسنجی فنی آفلاین و بازپخش را پوشش می‌دهد. تعداد درخواست واقعی بانک و مرجع صفر است؛ هیچ آزمون زنده‌ای اجرا نمی‌شود. fixture یا موفقیت پروتکل به‌تنهایی شاهد صحت محتوای بانک نیست و پذیرش معنایی هر دو بانک همچنان `GOLD_PENDING` می‌ماند. نتیجهٔ نهایی فقط از artifact همان اجرای CI روی commit نهایی خوانده می‌شود؛ آزمون محلی با نسخهٔ SDK متفاوت جایگزین آن نیست.
