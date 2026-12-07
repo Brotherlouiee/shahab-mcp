@@ -210,6 +210,7 @@ class _RecordingResult(unittest.TextTestResult):
 
 
 def run_core_runtime_suite() -> tuple[dict, str]:
+    sys.path.insert(0, str(CORE))
     sys.path.insert(0, str(CORE_TESTS))
     loader = unittest.TestLoader()
     suite = unittest.TestSuite()
