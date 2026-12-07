@@ -149,14 +149,15 @@ def verify_baseline() -> dict:
         raise ValueError("package1_report_lock_mismatch")
     if report.get("candidate", {}).get("version") != EXPECTED_VERSION:
         raise ValueError("package1_report_version_mismatch")
-    if not all(str(report.get("gate_status", {}).get(g, "")).startswith("PASS") for g in ("G1", "G2", "G3", "G4")):
+    package1_gates = report.get("gate_status") or report.get("gates", {})
+    if not all(str(package1_gates.get(g, "")).startswith("PASS") for g in ("G1", "G2", "G3", "G4")):
         raise ValueError("package1_acceptance_gate_not_passed")
     if report.get("tests", {}).get("live_bank_requests") != 0:
         raise ValueError("package1_contains_live_dispatch")
     return {"freeze_blob_sha1": EXPECTED_FREEZE_BLOB_SHA1, "package1_report_blob_sha1": EXPECTED_PACKAGE1_REPORT_BLOB_SHA1,
             "wheel_sha256": EXPECTED_WHEEL_SHA256, "wheel_bytes": EXPECTED_WHEEL_BYTES,
             "lock_sha256": EXPECTED_LOCK_SHA256, "package1_criteria_sha256": report.get("criteria_sha256"),
-            "package1_gates": report["gate_status"]}
+            "package1_gates": package1_gates}
 
 
 def installed_identity() -> dict:
