@@ -198,6 +198,28 @@ def _link_local_context(anchor: Tag, label: str) -> tuple[str | None, str | None
         siblings = parent.find_all(block.name, recursive=False) if parent else []
         location.update({"block_tag": block.name, "block_index": siblings.index(block) if block in siblings else None})
 
+        # Some card/list templates put the title link in a heading and its
+        # description in a sibling paragraph within the same list item. The
+        # heading is the closest block, but is not the full local relationship
+        # unit. Include only that containing item (excluding nested menus) when
+        # it contributes text beyond the title; never widen to the page or
+        # neighboring cards.
+        if block.name in {"h1", "h2", "h3", "h4", "h5", "h6"}:
+            item = block.find_parent(["li", "tr"])
+            if item is not None:
+                item_parent = item.parent if isinstance(item.parent, Tag) else None
+                item_siblings = item_parent.find_all(item.name, recursive=False) if item_parent else []
+                location.update({"list_item_tag": item.name,
+                                 "list_item_index": item_siblings.index(item) if item in item_siblings else None})
+                local_item = BeautifulSoup(str(item), "html.parser").find(item.name)
+                if local_item is not None and item.name == "li":
+                    for nested in local_item.select("ul,ol"):
+                        nested.decompose()
+                item_text = local_item.get_text(" ", strip=True) if local_item else item.get_text(" ", strip=True)
+                normalized_item = normalize(item_text)
+                if normalized_item and normalized_item.casefold() != normalize(label).casefold():
+                    add(normalized_item, "list_item_context", 600)
+
     # Some public pages place a short explanatory paragraph immediately before
     # a link rather than wrapping both in one component. Preserve only the
     # immediately preceding structural block (never a page-wide text fallback).
@@ -227,10 +249,27 @@ def _link_local_context(anchor: Tag, label: str) -> tuple[str | None, str | None
                 add(heading_text, "section_heading")
                 location.setdefault("section_heading", normalize(heading_text)[:160])
 
+    # Keep a bounded, concrete DOM path so duplicate labels/URLs in header,
+    # navigation and body remain distinguishable in source evidence.
+    path_nodes = [anchor]
+    for ancestor in anchor.parents:
+        if not isinstance(ancestor, Tag):
+            continue
+        path_nodes.append(ancestor)
+        if ancestor is scope or len(path_nodes) >= 10:
+            break
+    location["dom_path"] = [
+        {"tag": node.name,
+         **({"id": str(node.get("id"))[:120]} if node.get("id") else {}),
+         **({"classes": [str(value)[:80] for value in node.get("class", [])[:8]]}
+            if node.get("class") else {})}
+        for node in path_nodes
+    ]
+
     # A small sibling-link group supplies structural context for icon-only or
     # label-only navigation links without importing unrelated page content.
     group = anchor.find_parent(["ul", "ol", "dl", "nav"])
-    if group is not None and len(pieces) < 3:
+    if group is not None and len(pieces) < 3 and "list_item_context" not in kinds:
         parent_item = anchor.find_parent("li")
         ancestor_item = parent_item.find_parent("li") if parent_item else None
         if ancestor_item is not None:

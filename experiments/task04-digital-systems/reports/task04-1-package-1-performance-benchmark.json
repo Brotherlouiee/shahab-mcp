@@ -290,5 +290,98 @@
       "median_latency_change_percent": 55.87,
       "p95_latency_change_percent": 60.22
     }
+  },
+  "post_dev13_same_fixture_comparison": {
+    "status": "MEASURED; no SLO threshold exists",
+    "environment": "same Linux x86_64 Python 3.12.16 locked venv and HTTPX MockTransport for both wheels",
+    "fixture": {
+      "method": "GET",
+      "url": "https://bank.example.test/same",
+      "body_bytes": 65549,
+      "body_sha256": "152fc155c9c34f1794fcc8e3a0a36e57e2e4ad5581aed0707ad147d0c6847cb9",
+      "cache": "disabled with force_refresh=True and ttl_seconds=0; same temporary evidence directory per wheel run",
+      "warmups_per_wheel": 10,
+      "measured_calls_per_wheel": 30,
+      "dispatches_including_warmups_per_wheel": 40
+    },
+    "dev12": {
+      "wheel_sha256": "3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f",
+      "median_ms": 1.359833,
+      "p95_ms": 1.910209,
+      "samples_ms": [
+        1.052315,
+        1.538495,
+        1.181244,
+        1.005846,
+        1.084196,
+        1.188511,
+        1.291943,
+        1.347718,
+        1.362564,
+        1.416969,
+        1.237265,
+        1.396258,
+        1.308766,
+        1.214764,
+        1.57601,
+        1.211671,
+        1.202918,
+        1.357102,
+        1.329654,
+        1.348002,
+        1.701398,
+        1.609322,
+        1.910209,
+        1.86936,
+        1.624443,
+        1.625287,
+        1.812676,
+        1.450868,
+        1.693348,
+        2.04609
+      ]
+    },
+    "dev13": {
+      "wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
+      "median_ms": 1.5879125,
+      "p95_ms": 2.471361,
+      "samples_ms": [
+        1.293827,
+        2.172493,
+        1.385742,
+        1.245493,
+        2.076579,
+        1.305533,
+        1.631719,
+        1.235147,
+        1.136443,
+        1.280294,
+        1.316473,
+        1.341625,
+        1.125815,
+        1.299728,
+        1.307571,
+        1.442437,
+        2.525235,
+        1.99654,
+        1.395652,
+        1.822757,
+        1.983054,
+        1.856867,
+        2.266544,
+        1.877678,
+        2.194274,
+        1.738057,
+        1.794694,
+        2.009965,
+        2.471361,
+        1.544106
+      ]
+    },
+    "change": {
+      "median_percent": 16.77,
+      "p95_percent": 29.38,
+      "interpretation": "Dev13 measured slower in this short sequential fixture run. Timing variability is visible; this result is recorded as a regression observation and is not converted to a quality failure without an approved SLO."
+    }
   }
 }
