@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "historical_file": "PACKAGE2_EVALUATION_FREEZE.json",
+  "historical_bytes": 11532,
+  "historical_sha256": "dbfd22943de1568dcfe6cab6a2b94cef0229fc2a1a69a2359712306f8481ec9c",
+  "historical_git_blob_sha1": "7376e8410fd5a317452a692dc4bff534e61e44a5",
+  "valid_file": "PACKAGE2_EVALUATION_FREEZE_V2.json",
+  "valid_bytes": 11539,
+  "valid_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+  "valid_git_blob_sha1": "5dc901157b7d81c6bbb6d769fc80fd0f488cd9df",
+  "migration": {
+    "kind": "syntax_only_json_delimiter_insertion",
+    "inserted_commas": 7,
+    "semantic_edits": 0,
+    "runtime_repair": false,
+    "transformation": "Insert a comma after each of EV01–EV07 object closing braces in frozen_ev_expectations; preserve all other historical bytes and JSON values."
+  },
+  "verification": {
+    "standard_json_parse": "required",
+    "semantic_equality": "tested by test_package2_runner_integrity.py::test_historical_freeze_preserved_and_v2_is_semantically_equal",
+    "runtime_sha_pin": "package2_runner.py::load_frozen_expectations",
+    "negative_cases": "altered criterion, altered byte, missing delimiter, invalid JSON, and version mismatch fail closed on temporary copies"
+  }
+}
