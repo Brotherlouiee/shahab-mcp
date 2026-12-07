@@ -1,7 +1,7 @@
 {
   "mission": "SHAHAB-MCP-TASK04-1-PACKAGE-1",
   "status": "PARTIAL_BLOCKED",
-  "updated_at_utc": "2026-12-07T17:04:16.087813Z",
+  "updated_at_utc": "2026-12-07T17:07:57.580362Z",
   "source_base_commit": "903b354b94b6a15bf9d38b005263da8a7e573f8f",
   "frozen_manifest_commit": "12b18a3279d571335b1e07269dea17b2594f6fa2",
   "frozen_manifest_sha256": "15438d249e5aa1a551783e45ad95fa1b37d5dda5497ee5f72879c614bfdf469e",
@@ -254,6 +254,17 @@
       "dev12_p95_ms": 1.105265,
       "p95_latency_change_percent": 60.22,
       "interpretation": "Dev12 is 0.303 ms slower at median in this small offline SourceClient scenario. No approved SLO/threshold exists, so no pass/fail claim is based on this delta; it is recorded as a performance regression observation."
+    },
+    "dev13_hosted_ci": {
+      "run_id": 47874619952,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47874619952",
+      "head_sha": "1c0b656b913645d1a943be8ed9f931918efa923e",
+      "conclusion": "success",
+      "jobs": {
+        "windows-python312": "success",
+        "linux-python312": "success"
+      },
+      "steps": "exact lock installation, pip check, installed dev13 Wheel, wheel verifier, complete Core regression"
     }
   },
   "evidence_boundaries": {
@@ -314,7 +325,7 @@
       "same_scenario_performance_report": "experiments/task04-digital-systems/reports/task04-1-package-1-performance-benchmark.json"
     }
   },
-  "overall_status": "PENDING_HOSTED_CI",
+  "overall_status": "PASS_OFFLINE_WITH_DOCUMENTED_LIMITATIONS",
   "final_acceptance": {
     "mission": "SHAHAB-MCP-TASK04-1-PR12-FINAL-ACCEPTANCE",
     "criteria_version": "task04.1-package1-v2-owner-resolved",
@@ -479,9 +490,9 @@
       "G1": "PASS: immutable hashes, exact lock and stable 0.2.4 Wheel hash rechecked",
       "G2": "PASS_OFFLINE_PACKAGE_CRITERIA: TK05 host-process budget fixture and TK08 raw-capture extraction plus carried-forward suite pass; no semantic Gold or live bank acceptance claim",
       "G3": "PASS_OFFLINE_TECHNICAL: installed candidate, real MCP SDK/STDIO, 15 tools on both temporary bank mappings and selected-destination flow pass",
-      "G4": "PENDING_HOSTED_CI: reproducible Wheel, verifier, pip check, 111-test Linux suite and same-fixture measurement pass; final hosted Linux/Windows result awaited"
+      "G4": "PASS: reproducible Wheel, verifier, exact lock, pip check, Linux/Windows hosted CI and same-fixture performance measurement completed; slowdown observation retained."
     },
-    "overall_status": "PENDING_HOSTED_CI",
+    "overall_status": "PASS_OFFLINE_WITH_DOCUMENTED_LIMITATIONS",
     "restrictions_respected": {
       "requirements_lock_changed": false,
       "stable_core_or_wheel_changed": false,
@@ -489,6 +500,17 @@
       "live_bank_requests": 0,
       "semantic_gold_generated": false,
       "merge_tag_release_or_package_2": false
+    },
+    "hosted_ci": {
+      "run_id": 47874619952,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47874619952",
+      "head_sha": "1c0b656b913645d1a943be8ed9f931918efa923e",
+      "conclusion": "success",
+      "jobs": {
+        "windows-python312": "success",
+        "linux-python312": "success"
+      },
+      "steps": "exact lock installation, pip check, installed dev13 Wheel, wheel verifier, complete Core regression"
     }
   }
 }
