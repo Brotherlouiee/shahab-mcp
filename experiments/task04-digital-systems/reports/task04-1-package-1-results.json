@@ -1,7 +1,7 @@
 {
   "mission": "SHAHAB-MCP-TASK04-1-PACKAGE-1",
   "status": "PARTIAL_BLOCKED",
-  "updated_at_utc": "2026-12-07T15:02:10Z",
+  "updated_at_utc": "2026-12-07T15:11:14Z",
   "source_base_commit": "903b354b94b6a15bf9d38b005263da8a7e573f8f",
   "frozen_manifest_commit": "12b18a3279d571335b1e07269dea17b2594f6fa2",
   "frozen_manifest_sha256": "15438d249e5aa1a551783e45ad95fa1b37d5dda5497ee5f72879c614bfdf469e",
@@ -228,8 +228,32 @@
     },
     "dev12_pip_check": "PASS",
     "dev12_hosted_ci": {
-      "result": "PENDING",
-      "expected_head": "dev12 candidate; not yet published"
+      "result": "PASS",
+      "run_id": 47849457057,
+      "commit": "09815ab6641b4890f1eb9def04ac6f2dbed0e84d",
+      "linux": "PASS; 107 tests, 0 failures; exact lock, pip check, installed dev12 Wheel and verifier PASS",
+      "windows": "PASS; 107 passed, 42 subtests passed; exact lock, pip check, installed dev12 Wheel and verifier PASS",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47849457057"
+    },
+    "same_scenario_performance_benchmark": {
+      "result": "PASS_MEASURED; slower latency observed",
+      "report": "experiments/task04-digital-systems/reports/task04-1-package-1-performance-benchmark.json",
+      "baseline": "0.2.5.dev7; wheel SHA-256 33cebbdac0cd61c0b55cadf9975a11529a6284c46ce50bf2f378bc686f27afad",
+      "candidate": "0.2.5.dev12; wheel SHA-256 3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f",
+      "same_linux_host_python_lock_fixture_and_observer": true,
+      "measured_calls_per_wheel": 30,
+      "warmups_per_wheel": 10,
+      "measured_dispatches_per_wheel": 30,
+      "measured_response_bytes_per_wheel": 1966590,
+      "fixture_bytes_per_call": 65553,
+      "fixture_sha256": "4b20f3955afc9bc1c741bef568e22fd991f8b1a81619dd0e3c867e8a49723031",
+      "dev7_median_ms": 0.5415825,
+      "dev12_median_ms": 0.844154,
+      "median_latency_change_percent": 55.87,
+      "dev7_p95_ms": 0.689828,
+      "dev12_p95_ms": 1.105265,
+      "p95_latency_change_percent": 60.22,
+      "interpretation": "Dev12 is 0.303 ms slower at median in this small offline SourceClient scenario. No approved SLO/threshold exists, so no pass/fail claim is based on this delta; it is recorded as a performance regression observation."
     }
   },
   "evidence_boundaries": {
@@ -244,7 +268,7 @@
     "G1": "PASS: frozen manifest/prompt hashes and exact unchanged lock verified",
     "G2": "BLOCKED: TK08 frozen semantic positives remain 0/6 from the prior evaluation and were not used for tuning; independent calibration source is unavailable; production cross-process host-issued cumulative authority is unverified",
     "G3": "PARTIAL_BLOCKED: 15-tool real MCP SDK/STDIO tests run on temporary offline Profiles; Tourism target content is synthetic; live bank requests NOT_RUN",
-    "G4": "PARTIAL_BLOCKED: dev12 reproducible Linux builds, Wheel verifier, exact-lock Linux suite 107/107 and focused deadline regression 4/4 pass; dev12 hosted Windows/Linux CI pending and same-scenario performance measurement unmeasured"
+    "G4": "PASS: dev12 reproducible build, wheel verifier, exact-lock pip check, Linux and Windows CI, installed-wheel 107-test suite/15-tool STDIO, and 30-sample same-scenario dev7 comparison completed. Measured dev12 median latency is 55.87% higher (0.844 ms vs 0.542 ms) in the synthetic offline fixture; no SLO was defined, so this is recorded, not treated as a threshold failure."
   },
   "forbidden_changes": {
     "requirements_lock_modified": false,
@@ -257,8 +281,7 @@
   "blocking_gaps": [
     "TK08: frozen semantic positives 0/6; no independent authorized calibration source; do not retune holdout",
     "TK05: synthetic shared provider proves cross-client/session concurrency in one process but no production/cross-process host authority is present or verified",
-    "G3: production Profiles and live bank acceptance not run; Tourism destination is synthetic",
-    "G4: hosted Linux/Windows CI for dev12 pending and apples-to-apples performance measurement unmeasured"
+    "G3: live bank acceptance was not run at owner instruction; Tourism destination response body in the offline test is synthetic and production Profiles were not used"
   ],
   "publish_correction": {
     "root_cause": "first API publication used repository-root path prefix from inside mcp core, producing zero-byte blobs; initial 16,000-byte Base64 chunks also had invalid independent padding boundaries",
@@ -283,6 +306,13 @@
       "full_suite": "107 passed locally",
       "hosted_ci_run": 47846915879,
       "hosted_ci_result": "Linux PASS; Windows FAIL on blocked-response deadline test"
+    },
+    "dev12_final_code_reference": {
+      "candidate_version": "0.2.5.dev12",
+      "wheel_sha256": "3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f",
+      "full_suite": "107 passed locally and on Linux/Windows hosted CI",
+      "hosted_ci_run": 47849457057,
+      "same_scenario_performance_report": "experiments/task04-digital-systems/reports/task04-1-package-1-performance-benchmark.json"
     }
   },
   "overall_status": "PARTIAL_BLOCKED"
