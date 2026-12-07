@@ -1,0 +1,57 @@
+{
+    "bank_id":  "tourism",
+    "bank_name":  "بانک گردشگری",
+    "tool_prefix":  "tb",
+    "official_domains":  [
+                             "www.tourismbank.ir"
+                         ],
+    "base_url":  "https://www.tourismbank.ir",
+    "source_routes":  {
+                          "home":  "https://www.tourismbank.ir/",
+                          "loans":  "https://www.tourismbank.ir/fa/sis_static_pages/86180-لیست-خدمات-محصولات-بانک-گردشگری.html",
+                          "service_families":  {
+                                                   "loans":  [
+                                                                 "https://www.tourismbank.ir/fa/sis_static_pages/86180-لیست-خدمات-محصولات-بانک-گردشگری.html"
+                                                             ]
+                                               },
+                          "digital_systems":  [
+                                                  "https://www.tourismbank.ir/"
+                                              ],
+                          "contact":  [
+                                          "https://www.tourismbank.ir/fa/general_content/45609.html",
+                                          "https://www.tourismbank.ir/fa/index.php?wd_id=51243"
+                                      ],
+                          "branches":  [
+                                           {
+                                               "url":  "https://www.tourismbank.ir/fa/page/100550.html",
+                                               "province":  null
+                                           }
+                                       ],
+                          "documents":  [
+                                            "https://www.tourismbank.ir/fa/general_content/45790-فرم-ها-قراردادها.html"
+                                        ],
+                          "news":  [
+                                       "https://www.tourismbank.ir/fa/page/50421.html"
+                                   ],
+                          "rss":  [
+                                      "https://www.tourismbank.ir/"
+                                  ],
+                          "faq":  "https://www.tourismbank.ir/fa/page/50904-پرسش-های-متداول.html"
+                      },
+    "parser_profile":  {
+                           "service_index":  "tourism_sis_products_links_v1",
+                           "loan_detail":  "tourism_sis_data_qa_v1",
+                           "digital_systems":  "published_homepage_links_only_v1",
+                           "branches":  "tourism_branches_page_pending_v1",
+                           "faq":  "tourism_faq_page_pending_v1",
+                           "pdf_low_text_chars_per_page":  20
+                       },
+    "runtime":  {
+                    "server_name":  "tourism-public-read-mcp",
+                    "state_namespace":  "TourismPublicMCP",
+                    "fixture_html":  null,
+                    "fixture_metadata":  null,
+                    "capture_directory":  "evidence/g03_r01/raw_final_02",
+                    "id_scheme":  "bank_scoped_v1"
+                }
+}

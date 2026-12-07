@@ -1,0 +1,171 @@
+{
+  "mission": "SHAHAB-MCP-TASK04-DIGITAL-SYSTEMS",
+  "baseline_commit": "ebc8f2c951a65475e55b83767a8e96865dfdbc07",
+  "pr10": {
+    "merged": true,
+    "head_sha": "1590197dafed6125dcbdd994c3503823b454cb49"
+  },
+  "required_references": [
+    {
+      "name": "DIGITAL_SYSTEMS_COMPARATIVE_AUDIT.md",
+      "library_file_id": "libfile_e187553cd694819197d8f8c34dd4c1b6",
+      "bytes": 12130,
+      "sha256": "de232eaaf2e9327b4a5af84e7ca40661fa1c28c190a7eb38681631f017f61a82"
+    },
+    {
+      "name": "DIGITAL_SYSTEMS_ROOT_CAUSE_REPORT.md",
+      "library_file_id": "libfile_ad20e99358508191b007ba072ad70aa2",
+      "bytes": 6258,
+      "sha256": "90b5f0b9efa2a87e58018395cfc3784370028f3cf7064ab40800b8ab78e36b01"
+    },
+    {
+      "name": "DIGITAL_SYSTEMS_PROPOSED_DESIGN.md",
+      "library_file_id": "libfile_de5e5bd554b08191b81a978758ec7293",
+      "bytes": 4417,
+      "sha256": "72e95103e43bb62b23cf3c5c7808c368cb1858b0b82c9af6f6bb9e0367bf19c8"
+    },
+    {
+      "name": "DIGITAL_SYSTEMS_ARCHITECTURE_OPTIONS.md",
+      "library_file_id": "libfile_e7feda268d648191ad8b76e8c7a6f190",
+      "bytes": 3863,
+      "sha256": "80875efef386d0de97720f49b1bf503c19abdfd1145732a5c0eeb5ccc5a4001b"
+    },
+    {
+      "name": "DIGITAL_SYSTEMS_ACCEPTANCE_TEST_PLAN.md",
+      "library_file_id": "libfile_a019f63d27748191b7ddd7f671862733",
+      "bytes": 3763,
+      "sha256": "c3c92cdead72abf7899bdbede1d0bb4b9ebfc4c69527fb7d22695df66794dba9"
+    }
+  ],
+  "observed_versions": {
+    "core_source": "0.2.5.dev7",
+    "core_wheel": {
+      "path": "mcp core/dist/shahab_mcp_core-0.2.5.dev7-py3-none-any.whl",
+      "sha256": "7e19ee7164940666f575f1d405938e47a0912e953bb06d234a545fb515e3758e"
+    },
+    "core_stable_wheel_0_2_4_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
+    "tourism_profile": {
+      "path": "mcp core/acceptance/profiles/tourism-0.2.8.json",
+      "sha256": "297d91fd02e937443f0c548dafcf4fb8a769d9399e699c674082b820e58767b9"
+    },
+    "tourism_project_source_on_main": false,
+    "tourism_wheel_0_2_8_in_repo": false,
+    "core_installed_in_current_python": false,
+    "mcp_sdk_in_current_python": "1.29.0",
+    "locked_mcp_sdk": "2.3.0",
+    "locked_httpx": "0.29.0",
+    "current_httpx": "0.28.1"
+  },
+  "core_capability_review": {
+    "parse_html": {
+      "path": "mcp core/src/shahab_mcp_core/parsers.py",
+      "sha256": "60b3a4b6151cea6ca89c297ff2828858c76eda84a05f6cac9df6527be30737c9",
+      "status": "reusable; extracts text, headings and links; no fetch"
+    },
+    "candidate_classifier": {
+      "path": "mcp core/src/shahab_mcp_core/banking.py",
+      "sha256": "53c66d1c0ea3b2d1d793479196ac225d218bbf2aefa35151d2d39e6f868ec552",
+      "status": "reusable; conservative generic channel candidate only"
+    },
+    "digital_systems_operation": {
+      "path": "mcp core/src/shahab_mcp_core/content.py",
+      "sha256": "232cb3d31763e6d75c0f0e07614145108b72bea0af81d2e37a9cd1ae341c35cc",
+      "status": "reusable baseline; no destination fetch; no integrated exact-authorization stage"
+    },
+    "source_client": {
+      "path": "mcp core/src/shahab_mcp_core/source.py",
+      "sha256": "f7efbcf4daeca4bed74fbcf9ff1f428e4e9b7c708ad2409b127c340f6c494667",
+      "status": "HTTPS GET/TLS/host allowlist/manual redirects/hash/size bound; exact redirect URL authorization is not modeled"
+    },
+    "saman_adapter": {
+      "path": "saman-mcp/src/saman_mcp/digital_catalog.py",
+      "sha256": "46cd199291e8d934d11b862b1aff65d83624046a1c9afa518a397f444517481d",
+      "status": "bank-specific extraction rules; destination not fetched"
+    }
+  },
+  "bank_evidence": {
+    "saman": {
+      "basis": "W03 report in mcp core/reports/history/SHAHAB_MCP_EXPERIMENTS.md §26.4; six source captures are present with body files and matching SHA-256 metadata in saman-mcp/evidence/raw/.",
+      "capture_verification": [
+        {
+          "url": "https://www.sb24.com/mobillet",
+          "body": "saman-mcp/evidence/raw/71917b3c7bd3334f1e372f1309aac7bf9bb8fa6392673c5cddb8fd54cdd4059c.body",
+          "sha256": "71917b3c7bd3334f1e372f1309aac7bf9bb8fa6392673c5cddb8fd54cdd4059c",
+          "bytes": 281369,
+          "observed_at": "2026-11-29T08:51:10.828137+00:00",
+          "tls": "default-verified"
+        },
+        {
+          "url": "https://www.sb24.com/e-services",
+          "body": "saman-mcp/evidence/raw/4a8ead40b41f463addf82375e9f23e92ba19847495bed8b650e9de5086362f2f.body",
+          "sha256": "4a8ead40b41f463addf82375e9f23e92ba19847495bed8b650e9de5086362f2f",
+          "bytes": 174715,
+          "observed_at": "2026-11-29T08:51:12.723480+00:00",
+          "tls": "default-verified"
+        },
+        {
+          "url": "https://www.sb24.com/e-services/e-banking",
+          "body": "saman-mcp/evidence/raw/93c2ae2471015e0f6610ad798092a01319c275ce311a2256a0bc607aedc8df98.body",
+          "sha256": "93c2ae2471015e0f6610ad798092a01319c275ce311a2256a0bc607aedc8df98",
+          "bytes": 178475,
+          "observed_at": "2026-11-29T08:51:14.656795+00:00",
+          "tls": "default-verified"
+        },
+        {
+          "url": "https://www.sb24.com/e-services/e-banking/netbank",
+          "body": "saman-mcp/evidence/raw/df2140325e1204c4d019a1b22f9ca836690a2bf614181ad51ffb651fad979c68.body",
+          "sha256": "df2140325e1204c4d019a1b22f9ca836690a2bf614181ad51ffb651fad979c68",
+          "bytes": 193329,
+          "observed_at": "2026-11-29T08:51:16.808293+00:00",
+          "tls": "default-verified"
+        },
+        {
+          "url": "https://www.sb24.com/e-services/e-banking/mobillet/open-account",
+          "body": "saman-mcp/evidence/raw/b37e90fb53f0f8f6dde56057d9b450f0d1be5e6e7587211c7f4b74de78b82f39.body",
+          "sha256": "b37e90fb53f0f8f6dde56057d9b450f0d1be5e6e7587211c7f4b74de78b82f39",
+          "bytes": 208556,
+          "observed_at": "2026-11-29T08:51:18.968142+00:00",
+          "tls": "default-verified"
+        },
+        {
+          "url": "https://www.sb24.com/e-services/e-banking/blubank",
+          "body": "saman-mcp/evidence/raw/9c67024fb20390db6e092de377874829e7d35fc22d4d123d625c9d51995be142.body",
+          "sha256": "9c67024fb20390db6e092de377874829e7d35fc22d4d123d625c9d51995be142",
+          "bytes": 192094,
+          "observed_at": "2026-11-29T08:51:21.008770+00:00",
+          "tls": "default-verified"
+        }
+      ],
+      "capture_urls": [
+        "https://www.sb24.com/mobillet",
+        "https://www.sb24.com/e-services",
+        "https://www.sb24.com/e-services/e-banking",
+        "https://www.sb24.com/e-services/e-banking/netbank",
+        "https://www.sb24.com/e-services/e-banking/mobillet/open-account",
+        "https://www.sb24.com/e-services/e-banking/blubank"
+      ],
+      "holdout": "not available as an independently designated holdout; no holdout score will be claimed"
+    },
+    "tourism": {
+      "basis": "C05 historical live report and G04 owner capture; Library file tourism-raw-responses.json (libfile_62a7db2cd62881918559fee38212e198; 2,828,362 bytes). Tool output contains two system records and source hashes but the Tourism source HTML/body artifacts and current project source are absent from this main checkout.",
+      "source_body_hashes_from_capture_not_reverified": [
+        "afbe755fe3d9d86c87b1a31055e838c77704759bb6c1badc598566896de7e776",
+        "1c544cddcb34d010a408b9cecd82dcc8076b95a5537ca621f5b6a8fc14d9be44"
+      ],
+      "capture_freshness": "offline",
+      "status": "BLOCKED_ARTIFACT",
+      "holdout": "not available"
+    }
+  },
+  "live_authorization": {
+    "exact_urls": [],
+    "operations": [],
+    "request_budget": 0,
+    "status": "not_granted_for_this_mission"
+  },
+  "acceptance_contract_sha256": "4d18a73f24f630ed836c1d0be9696ecd9b1d3b89b249e2df52e34c8c4c390420",
+  "acceptance_expectations_authored_before_code": true,
+  "acceptance_contract_digest_recorded_before_code": false,
+  "scope": "Only experiments/task04-digital-systems may change. Core, Saman and Tourism production sources, public test tooling and bank systems remain unchanged.",
+  "frozen_before_implementation": true
+}
