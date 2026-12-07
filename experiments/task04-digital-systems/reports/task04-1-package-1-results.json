@@ -1,7 +1,7 @@
 {
   "mission": "SHAHAB-MCP-TASK04-1-PACKAGE-1",
   "status": "PARTIAL_BLOCKED",
-  "updated_at_utc": "2026-12-07T13:45:30Z",
+  "updated_at_utc": "2026-12-07T14:47:45Z",
   "source_base_commit": "903b354b94b6a15bf9d38b005263da8a7e573f8f",
   "frozen_manifest_commit": "12b18a3279d571335b1e07269dea17b2594f6fa2",
   "frozen_manifest_sha256": "15438d249e5aa1a551783e45ad95fa1b37d5dda5497ee5f72879c614bfdf469e",
@@ -19,28 +19,31 @@
     "soupsieve": "4.1.3"
   },
   "artifacts": {
-    "candidate_wheel": "experiments/task04-digital-systems/artifacts/shahab_mcp_core-0.2.5.dev9-py3-none-any.whl",
-    "candidate_version": "0.2.5.dev9",
-    "candidate_sha256": "15758d8eee3099a121e7d9b7dd18a89c73fba04c313bc7f6f240b12c39474f61",
+    "candidate_wheel": "experiments/task04-digital-systems/artifacts/shahab_mcp_core-0.2.5.dev11-py3-none-any.whl",
+    "candidate_version": "0.2.5.dev11",
+    "candidate_sha256": "9c6fb9b227c806eec3e437fb2a39c74398918646d07bf7e4b7ff2c34797713d6",
     "stable_wheel": "mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl",
     "stable_wheel_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
-    "repeat_builds": "2 independent isolated builds with SOURCE_DATE_EPOCH=0; byte-identical",
-    "reproducible_build_sha256": "15758d8eee3099a121e7d9b7dd18a89c73fba04c313bc7f6f240b12c39474f61",
+    "repeat_builds": "2 clean temporary source copies, setuptools.build_meta 84.2.1, SOURCE_DATE_EPOCH=0; byte-identical",
+    "reproducible_build_sha256": "9c6fb9b227c806eec3e437fb2a39c74398918646d07bf7e4b7ff2c34797713d6",
     "wheel_size_comparison": {
       "baseline_dev7_bytes": 44314,
       "candidate_dev8_bytes": 49960,
       "delta_bytes": 5646,
       "delta_percent": 12.74
     },
-    "candidate_bytes": 51316
+    "candidate_bytes": 55612
   },
   "tests": {
     "locked_candidate_full_suite": {
       "result": "PASS",
-      "passed": 93,
+      "passed": 107,
       "failed": 0,
       "skipped": 0,
-      "evidence": "checkpointed run after final fixes; locked candidate venv"
+      "duration_seconds": 22.587,
+      "environment": "Python 3.12.16; exact unchanged requirements.lock; installed candidate 0.2.5.dev11; MCP SDK 2.3.0",
+      "command": "python -B -m unittest discover -s tests -v",
+      "evidence": "local dev11 full suite; see execution_ledger.jsonl latest dev11 record"
     },
     "stdio_targeted_current_run": {
       "result": "PASS",
@@ -55,7 +58,7 @@
     "live_bank_tests": {
       "result": "NOT_RUN",
       "requests": 0,
-      "reason": "owner will perform live tests; previous live authorization expired"
+      "reason": "owner will perform live tests; current live authorization not requested"
     },
     "windows_ci": {
       "result": "PASS",
@@ -148,6 +151,42 @@
       "saman_positive_candidates": "0/4",
       "tourism_positive_candidates": "0/2",
       "negative_and_ambiguous_false_systems": 0
+    },
+    "dev11_wheel_verification": {
+      "result": "PASS",
+      "sha256": "9c6fb9b227c806eec3e437fb2a39c74398918646d07bf7e4b7ff2c34797713d6",
+      "bytes": 55612,
+      "source_files": 16,
+      "isolated_import": true,
+      "record_verified": true
+    },
+    "dev11_reproducible_builds": {
+      "result": "PASS",
+      "build_count": 2,
+      "byte_identical": true,
+      "backend": "setuptools.build_meta 84.2.1",
+      "source_date_epoch": 0,
+      "sha256": "9c6fb9b227c806eec3e437fb2a39c74398918646d07bf7e4b7ff2c34797713d6"
+    },
+    "dev11_full_stdio": {
+      "result": "PASS",
+      "included_in_suite": true,
+      "stdio_related_tests": "MCP SDK 2.3.0 subprocess; 15 tool inventory; two isolated offline Profiles; synthetic Tourism destination; host-authorized synthetic POST and exact request observer",
+      "live_bank_requests": 0
+    },
+    "dev10_failed_ci": {
+      "result": "FAIL",
+      "run_id": 47843590248,
+      "commit": "02025eccdc7b5a6131d22dfc7a7bf666d0115311",
+      "jobs": {
+        "linux": "8 failures, 4 errors",
+        "windows": "8 failures, 4 errors"
+      },
+      "root_causes": "POST Client.send Response context-manager misuse; parser context regression; Unicode requested-URL assertion representation; negative authorization fixture reused client across different trusted hosts"
+    },
+    "dev11_hosted_ci": {
+      "result": "PENDING",
+      "expected_head": "not yet published"
     }
   },
   "evidence_boundaries": {
@@ -160,9 +199,9 @@
   },
   "gates": {
     "G1": "PASS: frozen manifest/prompt hashes and exact unchanged lock verified",
-    "G2": "BLOCKED: no trusted host-level cumulative mission/bank/host/operation quota or strict streaming cancellation; no controlled POST method/policy implemented; TK08 positive holdout misses 6/6 and no separate calibration source is authorized. DNS/IP pinning and per-fetch budget regressions now pass their synthetic tests.",
-    "G3": "PARTIAL_BLOCKED: candidate dev9 exercised over real MCP SDK/STDIO for 15 tools on two temporary offline Profiles; bank live tests NOT_RUN by owner instruction; Tourism destination remains synthetic; this is not production Profile or bank acceptance.",
-    "G4": "PARTIAL_BLOCKED: dev9 reproducible Linux builds, Wheel verifier, exact-lock Linux suite 99/99, installed dev9 STDIO and hosted Windows CI run 47833397717 all pass; same-scenario performance timing remains unmeasured."
+    "G2": "BLOCKED: TK08 frozen semantic positives remain 0/6 from the prior evaluation and were not used for tuning; independent calibration source is unavailable; production cross-process host-issued cumulative authority is unverified",
+    "G3": "PARTIAL_BLOCKED: 15-tool real MCP SDK/STDIO tests run on temporary offline Profiles; Tourism target content is synthetic; live bank requests NOT_RUN",
+    "G4": "PARTIAL_BLOCKED: dev11 reproducible Linux builds, Wheel verifier, exact-lock Linux suite 107/107 and installed STDIO pass; hosted dev11 CI and same-scenario performance measurement are pending/unmeasured"
   },
   "forbidden_changes": {
     "requirements_lock_modified": false,
@@ -173,11 +212,10 @@
     "merge_tag_release": false
   },
   "blocking_gaps": [
-    "TK05: the new counters, cumulative decoded response-body ceiling and deadline are per fetch only; no trusted shared host-issued cumulative budget, exact cross-call quota or strict in-flight cancellation/stream close under deadline.",
-    "TK03: controlled POST execution is absent. Current policy is GET-only; no exact host-approved real read-only operation/endpoint/schema/effect evidence is present. Synthetic POST was not enabled.",
-    "TK08: fixed captures match 4/4 Saman and 2/2 Tourism positive labels but yield 0/6 candidate/profile-named systems; negative/ambiguous false-system count is 0. Do not tune against frozen holdout; independent calibration data and separately authorized bank Profiles are absent.",
-    "G3/Tourism: destination content is synthetic and live bank tests remain NOT_RUN; production Profiles are not used.",
-    "G4: apples-to-apples same-scenario runtime timing has not been measured; no performance-improvement claim is made."
+    "TK08: frozen semantic positives 0/6; no independent authorized calibration source; do not retune holdout",
+    "TK05: synthetic shared provider proves cross-client/session concurrency in one process but no production/cross-process host authority is present or verified",
+    "G3: production Profiles and live bank acceptance not run; Tourism destination is synthetic",
+    "G4: hosted Linux/Windows CI for dev11 pending and apples-to-apples performance measurement unmeasured"
   ],
   "publish_correction": {
     "root_cause": "first API publication used repository-root path prefix from inside mcp core, producing zero-byte blobs; initial 16,000-byte Base64 chunks also had invalid independent padding boundaries",
@@ -188,5 +226,14 @@
     "corrected_bytes": 682467,
     "blob_sha_validation": "all returned GitHub blob SHA-1 values matched local git hash-object",
     "status": "RESOLVED; corrected Windows CI PASS"
-  }
+  },
+  "history": {
+    "dev9_result_reference": {
+      "candidate_version": "0.2.5.dev9",
+      "wheel_sha256": "15758d8eee3099a121e7d9b7dd18a89c73fba04c313bc7f6f240b12c39474f61",
+      "full_suite": "99 passed",
+      "windows_ci_run": 47833397717
+    }
+  },
+  "overall_status": "PARTIAL_BLOCKED"
 }

@@ -18,7 +18,8 @@ class Task041StructuralContextTests(unittest.TestCase):
         nav = rows["/personal"]
         self.assertIn("Online services", nav["context"])
         self.assertIn("Business access", nav["context"])
-        self.assertEqual(nav["context_type"], "li")
+        self.assertIn("semantic_scope_label", nav["context_type"])
+        self.assertIn("sibling_link_group", nav["context_type"])
         self.assertEqual(nav["source_body_sha256"], sha256(body).hexdigest())
         mobile = rows["/mobile"]
         self.assertIn("Digital banking", mobile["context"])

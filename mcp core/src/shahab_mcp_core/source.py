@@ -12,7 +12,7 @@ from threading import RLock
 from uuid import uuid4
 from time import monotonic
 from threading import Timer
-from contextlib import contextmanager
+from contextlib import contextmanager, closing
 from urllib.parse import urljoin, urlsplit
 from collections import OrderedDict
 from typing import Callable
@@ -538,7 +538,7 @@ class SourceClient:
                 headers={"Accept":accept,"Content-Type":"application/json"},timeout=timeout)
             if str(request.url)!=authorization.exact_url:
                 raise SourceError("post_read_authorization_url_mismatch")
-            with client.send(request,stream=True,follow_redirects=False) as response, _close_at_deadline(response,remaining):
+            with closing(client.send(request,stream=True,follow_redirects=False)) as response, _close_at_deadline(response,remaining):
                 if response.status_code in (301,302,303,307,308):
                     location=response.headers.get("location")
                     chain.append({"from_url":_redact_url(url),"to_url":_redact_url(urljoin(url,location)) if location else None,

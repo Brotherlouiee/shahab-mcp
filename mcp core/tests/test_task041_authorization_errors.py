@@ -79,10 +79,10 @@ class Task041AuthorizationAndErrorsTests(unittest.TestCase):
             }), encoding="utf-8")
             loaded = load_profile(profile_path)
             observer = IndependentTransportObserver(lambda request: httpx.Response(500, content=b"unexpected network"))
-            client = SourceClient(loaded, transport=observer)
             for variant in ("wrong_bank", "wrong_session", "wrong_operation", "wrong_url", "post",
                             "expired", "invalid_limit", "empty_reference"):
                 provider = VariantProvider(variant)
+                client = SourceClient(loaded, transport=observer)
                 adapter = GenericBankAdapter(loaded, client=client, registry=PublicRegistry(loaded),
                                              authorization_provider=provider)
                 discovery = adapter.call("digital_systems", {})
@@ -92,8 +92,10 @@ class Task041AuthorizationAndErrorsTests(unittest.TestCase):
                 self.assertFalse(result.data)
                 self.assertEqual(provider.calls, 1, variant)
                 self.assertEqual(observer.events, [], variant)
+                client.close()
             # A caller-supplied or cross-session reference is rejected before the trusted host is consulted.
             provider = VariantProvider("valid")
+            client = SourceClient(loaded, transport=observer)
             adapter = GenericBankAdapter(loaded, client=client, registry=PublicRegistry(loaded),
                                          authorization_provider=provider)
             forged = adapter.call("read_page", {"reference_id": "forged-reference"})

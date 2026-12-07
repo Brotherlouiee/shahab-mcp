@@ -46,7 +46,7 @@ class TestHostAuthorization(ReadAuthorizationProvider):
         return (bank_id == self.allow["bank_id"] and operation in {"read_source", "read_selected_destination"}
                 and method == "GET" and len(request_sha256) == 64 and len(artifact.get("sha256", "")) == 64)
 
-if version("shahab-mcp-core") != "0.2.5.dev10":
+if version("shahab-mcp-core") != "0.2.5.dev11":
     raise RuntimeError("candidate_wheel_version_mismatch")
 root=Path(sys.argv[1])
 profile=load_profile(root/"config"/"bank_profile.json")
@@ -67,7 +67,7 @@ def write_replay(replay: Path, slug: str, url: str, body: bytes, *, observed_at:
 
 class Task041SelectedDestinationStdioTests(unittest.IsolatedAsyncioTestCase):
     async def test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio(self):
-        self.assertEqual(importlib.metadata.version("shahab-mcp-core"), "0.2.5.dev10")
+        self.assertEqual(importlib.metadata.version("shahab-mcp-core"), "0.2.5.dev11")
         banks = [
             {
                 "id": "saman", "prefix": "sb", "domain": "www.sb24.com",
@@ -150,7 +150,7 @@ class Task041SelectedDestinationStdioTests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(read["status"], "ok")
                     self.assertIn(bank["expected_text"], read["data"]["text"])
                     self.assertEqual(read["sources"][0]["sha256"], destination_hash)
-                    self.assertEqual(read["sources"][0]["requested_url"], bank["target_url"])
+                    self.assertEqual(read["sources"][0]["requested_url"], SourceClient.canonical_url(bank["target_url"]))
                     self.assertEqual(read["data"]["observed_reference"]["parent_source_sha256"], seed_hash)
                     self.assertTrue(read["data"]["authorization"]["ref"])
                     if bank["destination_synthetic"]:

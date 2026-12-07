@@ -84,7 +84,7 @@ class Task041HostBudgetPostStdioTests(unittest.IsolatedAsyncioTestCase):
                 discovery=(await client.call_tool('fx_digital_systems',{})).structured_content
                 ref=next(x for x in discovery['data']['external_references'] if x['url']==endpoint)
                 result=(await client.call_tool('fx_read_page',{'reference_id':ref['reference_id']})).structured_content
-                self.assertEqual(result['status'],'ok')
+                self.assertEqual(result['status'],'ok',result)
                 self.assertEqual(result['data']['authorization']['method'],'POST')
                 self.assertEqual(result['data']['authorization']['read_only_evidence_ref'],'fixture-contract:read-only-v1')
                 self.assertEqual(result['data']['structured_data']['items'][0]['id'],'synthetic-1')

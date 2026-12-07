@@ -1,7 +1,7 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup, NavigableString, Tag
 import soupsieve
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
@@ -198,9 +198,21 @@ def _link_local_context(anchor: Tag, label: str) -> tuple[str | None, str | None
         siblings = parent.find_all(block.name, recursive=False) if parent else []
         location.update({"block_tag": block.name, "block_index": siblings.index(block) if block in siblings else None})
 
+    # Some public pages place a short explanatory paragraph immediately before
+    # a link rather than wrapping both in one component. Preserve only the
+    # immediately preceding structural block (never a page-wide text fallback).
+    if block is None and not pieces:
+        previous = anchor.previous_sibling
+        while isinstance(previous, NavigableString) and not normalize(str(previous)):
+            previous = previous.previous_sibling
+        if isinstance(previous, Tag) and previous.name in {"p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote"}:
+            add(previous.get_text(" ", strip=True), f"preceding_sibling_{previous.name}", 300)
+            location.update({"preceding_sibling_tag": previous.name})
+
     # Add a heading or accessible label from the nearest semantic component.
     scope = anchor.find_parent(["nav", "section", "article", "aside"])
     if scope is not None:
+        location.update({"scope_tag": scope.name})
         accessible = scope.get("aria-label") or scope.get("aria-labelledby")
         if accessible:
             if scope.get("aria-labelledby") and not scope.get("aria-label"):
@@ -211,7 +223,9 @@ def _link_local_context(anchor: Tag, label: str) -> tuple[str | None, str | None
             if heading is anchor or heading in anchor.parents:
                 break
             if heading.find_parent(scope.name) is scope:
-                add(heading.get_text(" ", strip=True), "section_heading")
+                heading_text=heading.get_text(" ", strip=True)
+                add(heading_text, "section_heading")
+                location.setdefault("section_heading", normalize(heading_text)[:160])
 
     # A small sibling-link group supplies structural context for icon-only or
     # label-only navigation links without importing unrelated page content.
