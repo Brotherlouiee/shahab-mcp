@@ -1,0 +1,26 @@
+{
+  "source_archive": "user-upload reports(1).rar",
+  "profile_archive_path": "reports/g03_r01/bank_profile_r01_final_02.json",
+  "profile_sha256": "327eb80edea9cfc9d0e5e7e82e9fb011e942b1f6d992a4bf66b67c4c6d915eec",
+  "profile_manifest": "reports/g03_r01/PROJECT_FILE_MANIFEST_G03_R01.csv",
+  "profile_manifest_sha256": "c68c241860d2a8cd56df7c352ab07007f1494ef06209bf295bc4cf60aae3ed2d",
+  "profile_manifest_row": {
+    "relative_path": "reports/g03_r01/bank_profile_r01_final_02.json",
+    "bytes": "3281",
+    "sha256": "327eb80edea9cfc9d0e5e7e82e9fb011e942b1f6d992a4bf66b67c4c6d915eec",
+    "role": "evidence_or_document"
+  },
+  "evidence_archive": "user-upload evidence.rar",
+  "capture_archive_body_path": "evidence/g03_r01/raw_final_02/f254ded711189792ee415edaa47c02c942883cf6a3592854006b96491e4921bd.body",
+  "capture_archive_metadata_path": "evidence/g03_r01/raw_final_02/f254ded711189792ee415edaa47c02c942883cf6a3592854006b96491e4921bd.json",
+  "capture_body_sha256": "f254ded711189792ee415edaa47c02c942883cf6a3592854006b96491e4921bd",
+  "capture_body_bytes": 86262,
+  "capture_metadata_sha256": "aac879882de4f8d09c64028db7bc20a70b1ca57473fb504643421672cf1a7772",
+  "bank_identity_mapping": {
+    "source_profile_bank_id": "tourism",
+    "experiment_bank_id": "tourism",
+    "mapping": "identity; no alias inference"
+  },
+  "capture_type": "historical owner-provided raw HTTP body; offline replay only",
+  "live_request_made": false
+}

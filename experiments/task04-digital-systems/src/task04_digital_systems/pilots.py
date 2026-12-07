@@ -19,13 +19,20 @@ def saman_sources() -> BankSources:
     return BankSources("saman", frozenset({"www.sb24.com"}), urls)
 
 
-def tourism_sources(profile_path: Path) -> BankSources:
-    """Load only the versioned Tourism source allowlist; no project code is copied."""
+def tourism_sources(profile_path: Path | None = None) -> BankSources:
+    """Load the real, manifest-verified G03 R01 source profile, not the Wheel profile."""
+    if profile_path is None:
+        profile_path = Path(__file__).resolve().parents[2] / "profiles" / "tourism-g03-r01.json"
     profile = json.loads(profile_path.read_text(encoding="utf-8"))
     bank_id = profile.get("bank_id")
     domains = profile.get("official_domains")
-    urls = tuple(profile.get("source_routes", {}).get("digital_systems", ()))
-    return BankSources(bank_id, frozenset(domains or ()), urls)
+    routes = profile.get("source_routes", {})
+    urls = routes.get("digital_systems", ())
+    if bank_id != "tourism":
+        raise ValueError("tourism_profile_identity_mismatch")
+    if not isinstance(urls, list) or not urls:
+        raise ValueError("tourism_digital_systems_route_missing")
+    return BankSources(bank_id, frozenset(domains or ()), tuple(urls))
 
 
 def run_capture(config: BankSources, capture: SourceCapture) -> dict:
@@ -52,3 +59,27 @@ def load_saman_capture(raw_dir: Path, url: str) -> SourceCapture:
                          metadata["status_code"], metadata.get("content_type", "text/html"),
                          "offline", metadata.get("tls_verification", "unverified"), "historical_capture",
                          metadata.get("url", url))
+
+
+def load_tourism_capture(root: Path | None = None) -> SourceCapture:
+    """Load the owner-provided raw historical Tourism body and verify bytes."""
+    if root is None:
+        root = Path(__file__).resolve().parents[2] / "evidence" / "tourism"
+    metadata = json.loads((root / "home.json").read_text(encoding="utf-8"))
+    body = (root / "home.body").read_bytes()
+    provenance = json.loads((root / "provenance.json").read_text(encoding="utf-8"))
+    import hashlib
+    digest = hashlib.sha256(body).hexdigest()
+    if digest != metadata.get("sha256") or digest != provenance.get("capture_body_sha256"):
+        raise ValueError("tourism_capture_hash_mismatch")
+    if len(body) != metadata.get("response_bytes") or len(body) != provenance.get("capture_body_bytes"):
+        raise ValueError("tourism_capture_length_mismatch")
+    if provenance.get("bank_identity_mapping", {}).get("experiment_bank_id") != "tourism":
+        raise ValueError("tourism_capture_identity_mapping_missing")
+    url = metadata.get("requested_url")
+    if not isinstance(url, str):
+        raise ValueError("tourism_capture_requested_url_missing")
+    return SourceCapture("tourism", url, body, digest, metadata["observed_at"],
+                         metadata["status_code"], metadata.get("content_type", "text/html"),
+                         "offline", metadata.get("tls_verification", "unverified"),
+                         "owner_historical_raw_capture", metadata.get("url") or url)

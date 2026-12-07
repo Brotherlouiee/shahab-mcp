@@ -1,0 +1,11 @@
+{
+  "requested_url": "https://www.tourismbank.ir/",
+  "final_url": "https://www.tourismbank.ir/",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 86262,
+  "sha256": "f254ded711189792ee415edaa47c02c942883cf6a3592854006b96491e4921bd",
+  "observed_at": "2026-11-29T19:16:22.487047+00:00",
+  "tls_verification": "default-verified",
+  "redirect_policy": "manual; HTTPS allowlisted host validated at each hop"
+}

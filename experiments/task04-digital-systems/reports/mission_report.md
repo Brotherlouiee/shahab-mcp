@@ -1,78 +1,112 @@
 <div dir="rtl">
 
-# گزارش اجرای T04 ـ کشف شواهد سامانه‌های دیجیتال
+# گزارش اصلاحی تسک ۴ ـ همان PR11
 
-## حکم
+## حکم نهایی
 
-**وضعیت: `PARTIAL / OFFLINE_ONLY`.** ماژول مستقل و قرارداد نسخه‌دار آماده شده و شش capture واقعی سامان از نظر hash بدنه با metadata تطبیق شده‌اند. اجرای آزمون‌های پایتون، replay parser سامان، آزمون واقعی STDIO با SDK قفل‌شده، اجرای ماژول روی بدنهٔ واقعی گردشگری، holdout مستقل و پذیرش زنده در این محیط احراز نشدند. بنابراین این PR ادعای قبولی کامل، پوشش محتوایی دو بانک یا دسترسی جاری هیچ سامانه‌ای ندارد.
+**گیت‌های رسمی: `BLOCKED`؛ پذیرش کامل احراز نشده است.** نقص‌های R01 تا R07 در محدودهٔ آزمایش اصلاح و آزمون‌های کمکی آفلاین اجرا شدند؛ اما اجرای Python/SDK با نسخه‌های دقیق قفل‌شده، آزمون MCP/STDIO واقعی، آزمون زنده با مجوز URLمحور و پذیرش معنایی مبتنی بر مرجع مستقل ممکن نشد. نتیجهٔ `PARTIAL / OFFLINE_ONLY` قبلی فقط سابقهٔ همان PR است و به معنای قبولی این remediation نیست.
 
-## مبنا و علت تغییر
+هیچ درخواست زنده به سامان یا گردشگری ارسال نشد. هیچ Gold، holdout، درصد پوشش یا پذیرش معنایی ساخته یا ادعا نشده است. PR11 باز و ادغام‌نشده باقی می‌ماند.
 
-- شاخهٔ کار از `main` واقعی `ebc8f2c951a65475e55b83767a8e96865dfdbc07` ساخته شد؛ PR10 با SHA `1590197dafed6125dcbdd994c3503823b454cb49` در این مبنا ادغام شده است.
-- Core سورس `0.2.5.dev7` و Wheel با SHA-256 `7e19ee7164940666f575f1d405938e47a0912e953bb06d234a545fb515e3758e` دارد. Core در پایتون فعلی نصب نیست؛ حضور سورس یا Wheel را نصب واقعی تلقی نکردم.
-- `parse_html`، `classify_digital_system_candidate`، `_digital_systems` و `SourceClient` پیش از توسعه بررسی شدند. Core متن/پیوند، annotation نامزد، provenance، GET-only، TLS و کنترل host/redirect را دارد؛ orchestration خواندن مقصد دقیقاً مجاز را به این جریان وصل نمی‌کند. هیچ‌یک از قابلیت‌های موجود دوباره در Core پیاده‌سازی نشد.
-- سورس پروژهٔ گردشگری در checkout `main` موجود نیست. Wheel تاریخی گردشگری `0.2.8` نیز در مخزن موجود نیست؛ Profile پذیرش `tourism-0.2.8` و capture خروجی MCP در دسترس‌اند، اما بدنه‌های HTML همان capture در checkout حاضر نیستند.
-- شش بدنهٔ W03 سامان در `saman-mcp/evidence/raw/` با metadata و SHA-256 تطبیق داده شدند. مقدار TLS خام `default-verified` حفظ می‌شود. captureها تاریخی‌اند و `freshness=offline` دارند.
-- پنج سند پژوهش قبلی و شواهد C05/W03/G04 خوانده شدند. ممیزی C05 می‌گوید ۸۳ ارجاع دو صفحهٔ مبدأ گردشگری، دو نامزد replay و صفر مقصد واکشی‌شده؛ `not_checked` به دسترسی‌ناپذیری تعبیر نشد. W03 سامان شش صفحهٔ مبدأ، ۱۶ موجودیت/۲۶ ارجاع در همان گزارش تاریخی و `platforms_confirmed=false` ثبت کرده است؛ شمارها به عنوان هدف آزمون یا اثبات سامانه به کار نرفتند.
-- انتظارهای DS و X از طرح ثابت پیش از نوشتن کد وارد قرارداد شدند و پس از دیدن نتیجهٔ تست تغییر نکردند؛ با این حال، digest قرارداد به دلیل دسترسی دیرتر به بایت‌های فایل Library، پس از شروع پیاده‌سازی ثبت شد. این انحراف زمانی را پنهان نمی‌کنم؛ معیارها پس از مشاهدهٔ نتیجه تغییر نکردند.
+## محدوده و مراجع ثابت
 
-## دامنهٔ پیاده‌سازی
+- مخزن: `Brotherlouiee/shahab-mcp`؛ شاخه: `mission/task04-digital-systems`؛ PR: [شمارهٔ ۱۱](https://github.com/Brotherlouiee/shahab-mcp/pull/11).
+- مبنای ادغام: `main` روی `ebc8f2c951a65475e55b83767a8e96865dfdbc07`؛ PR10 با SHA `1590197dafed6125dcbdd994c3503823b454cb49` در این مبنا ادغام شده است.
+- HEAD بررسی‌شده پیش از remediation: `c96c70624927689905dcaae5672a768bc4373cb1`. HEAD محلی پیش از اصلاح شناسهٔ دیگری داشت ولی tree آن با tree همین SHA یکسان بود؛ شاخه reset یا force-push نشد.
+- قرارداد و معیارهای ثابت تغییر نکردند: SHA-256 قرارداد `4d18a73f24f630ed836c1d0be9696ecd9b1d3b89b249e2df52e34c8c4c390420`. طرح پذیرش مرجع از Library خوانده شد؛ hash ثبت‌شدهٔ آن `c3c92cdead72abf7899bdbede1d0bb4b9ebfc4c69527fb7d22695df66794dba9` است.
+- تغییرهای همین remediation فقط زیر `experiments/task04-digital-systems/` هستند. Core، Wheel، Profile/کد تولیدی بانک‌ها، harness عمومی، Gold، اسناد دانشی، skill، گراف و workflow مشترک تغییر نکردند.
+- منطق جدید فقط ارکستریشن مسیر کشف و خواندنِ صریح است؛ عامل معنایی، انتخاب خودکار، پاسخ‌سازی، crawler، login، POST یا ارزیاب تجاری اضافه نشده است.
 
-- `src/task04_digital_systems/pipeline.py` یک مسیر مشترک برای اعتبارسنجی hash و فرادادهٔ منبع، استخراج با parser موجود، حفظ هر رخداد ارجاع با منشأ، dedupe بدون حذف رخدادها و برچسب candidate محافظه‌کارانه فراهم می‌کند.
-- عملیات `discover` هیچ فراخوانی شبکه‌ای ندارد و هیچ مقصدی را دنبال نمی‌کند. سطح `identity_status` و `capability_status` را به‌صورت تأییدنشده/حل‌نشده نگه می‌دارد.
-- `read_selected` فقط GET برای URL دقیق دارای authorization میزبان، host رسمی، بودجهٔ سازگار با retry محدود Core و حداکثر حجم ثبت‌شده را می‌پذیرد. اگر Profile redirect را صفر نکرده باشد، پیش از درخواست مسدود می‌شود. نتیجهٔ redirect با دلیل `redirect_limit` ثبت می‌شود.
-- `mcp_adapter.py` از `ToolSpec` و `build_server` Core استفاده می‌کند. مجوز در `authorization-file` میزبان تزریق می‌شود و ابزار امکان ساخت مجوز از روی ورودی خودش را ندارد.
-- `pilots.py` دو پیکربندی مستقل سامان/گردشگری را روی همان `discover` متصل می‌کند. سامان loader شش capture واقعی موجود را بررسی می‌کند؛ گردشگری Profile نسخه‌دار را می‌خواند و تا زمان دریافت بدنهٔ اصلی، نتیجهٔ fixture را فقط آزمون فنی می‌شمارد.
-- کد فقط زیر `experiments/task04-digital-systems/` قرار گرفته است؛ Core، Wheel، Profile بانکی، سرور تولیدی، ابزار آزمون عمومی، اسناد دانشی و workflow مشترک تغییر نکرده‌اند.
+## اصلاح‌های R01 تا R07
 
-## وضعیت معیارهای پذیرش
-
-| معیار | نتیجهٔ این اجرا | دلیل/محدودیت |
+| شناسه | تغییر/شاهد | نتیجهٔ پذیرش |
 |---|---|---|
-| DS-01 تا DS-03 | `NOT_EVALUATED` برای parser؛ کنترل ایستا موجود | آزمون parser اجرا نشد؛ معیار محتوایی ثابت از منبع واقعی در دسترس نیست. |
-| DS-04 | `NOT_EVALUATED` | آزمون authorization spy در suite اجرا نشده است؛ در کد، authorization نامنطبق قبل از transport رد می‌شود. |
-| DS-05 | `NOT_EVALUATED` | هیچ GET مقصدی اجرا نشد؛ TLS/حجم/محتوا در transport واقعی سنجیده نشد. |
-| DS-06 | `PARTIAL` | Core در Profile با `max_redirects=0` یک redirect را fail-closed متوقف می‌کند؛ دنبال‌کردن hop مجاز با مجوز دقیق در قرارداد فعلی قابل اثبات نیست. |
-| DS-07 تا DS-10 | `NOT_EVALUATED` | آزمون‌های خروجی/خطای مربوط اجرا نشدند؛ هویت، قابلیت و خدمت عمدتاً unresolved می‌مانند. |
-| DS-11 | `BLOCKED_ENV` | مسیر STDIO در تست نوشته شده، اما اجرای واقعی SDK قفل‌شده ممکن نبود؛ محیط `mcp=1.29.0` دارد، قفل `2.3.0` می‌خواهد و Core `MCPServer` آن نسخه را مصرف می‌کند. |
-| DS-12 | `PARTIAL` | شش capture سامان با SHA بدنه/metadata همسان‌اند و freshness به offline محدود است؛ خود parser اجرا نشد. خروجی گردشگری فقط capture MCP آفلاین است. |
-| DS-13 | `PARTIAL` | parser موجود پیوند را دنبال نمی‌کند و transport با redirects صفر تنظیم می‌شود؛ تست درخواست و شمار واقعی اجرا نشد. |
-| DS-14 | `BLOCKED_TOURISM_ARTIFACT` | کد مشترک و دو Profile وجود دارند؛ اجرای تابع روی دادهٔ واقعی گردشگری ممکن نشد، holdout مستقل هم موجود نیست. |
-| X-01، X-02، X-05، X-07، X-08 | `PASS_STATIC` | بدون LLM/پاسخ‌سازی/POST؛ تغییرها محدود به مسیر آزمایشی؛ جداسازی داده با `bank_id` و تنظیمات مستقل انجام شده است. این نتیجه جای runtime را نمی‌گیرد. |
-| X-03، X-04، X-06 | `NOT_EVALUATED` | مرجع مستقل کامل/مجوز زنده/رگرسیون همسان در محیط قفل‌شده در دسترس نیست. |
+| R01 | Profile واقعی G03 R01 و بدنهٔ خام گردشگری از آرشیو مالک بازیابی شدند. Profile با ردیف manifest، اندازه و SHA تطبیق دارد؛ `bank_id=tourism` به همان هویت آزمایش نگاشت شده؛ seed از `source_routes.digital_systems` دقیقاً `https://www.tourismbank.ir/` است. تست کمکی واقعیِ parser روی بدنه موفق شد. | `PARTIAL`: منشأ و parser replay تأیید کمکی شده؛ اجرای قفل‌شدهٔ Core مسدود است. |
+| R02 | seedهای پیکربندی از مقصدِ صریح انتخاب‌شده جدا شدند. مقصد باید پیوند مشاهده‌شده با URL، URL والد و hash والد باشد؛ مقصد معتبرِ خارج از seed با همان parser خوانده می‌شود و به seed اضافه نمی‌شود. | تست کمکی مثبت و منفی موفق؛ اجرای قفل‌شده هنوز `BLOCKED`. |
+| R03 | بودجهٔ قفل‌شده و thread-safe برای کل مأموریت، میزبان و URL اضافه شد. پیش از هر fetch شبکه تا سقف دو تلاش Core رزرو می‌شود؛ retry در همین سقف است؛ وقتی بودجه تمام شود I/O جدیدی رخ نمی‌دهد. رزرو و شمار واقعی جدا هستند؛ شمار واقعی live چون Core آن را عرضه نمی‌کند `null` می‌ماند. | تست کمکی تکرار، هم‌زمانی، retry و توقف پیش از I/O موفق؛ قفل رسمی `BLOCKED`. |
+| R04 | خطای policy از `network_unavailable`، `timeout`، `http_error` با HTTP status، `redirect_limit`، `response_too_large`، `unsupported_content_type` و خطای replay تفکیک و کد اصلی حفظ می‌شود. هیچ خطای شبکه به عدم وجود سامانه تعبیر نمی‌شود. Core علت جزئی DNS/TLS را در `network_unavailable` تفکیک نمی‌کند؛ جزئیات حدس زده نشده‌اند. | تست کمکی خطاها موفق؛ آزمون روی Core/وابستگی‌های قفل‌شده `BLOCKED`. |
+| R05 | هر ارجاع URL، میزبان، label، منشأ والد، hash والد، زمان، وضعیت میزبان/مجوز و علت واکشی‌نشدن را نگه می‌دارد. Core context متنی پیرامون anchor برنمی‌گرداند؛ مقدار `context` عمداً `null` است، نه ساخته‌شده. لینک خارجی حذف یا واکشی نمی‌شود. | تست کمکی حفظ لینک خارجی، label و provenance موفق؛ اجرای قفل‌شده `BLOCKED`. |
+| R06 | چون Core فعلی مجوز دقیق هر hop را نمی‌تواند اعمال/ثبت کند، `max_redirects=0` fail-closed حفظ شد. مقصد redirect درخواست نمی‌شود. | redirect منفی در MockTransport موفق؛ شاخهٔ redirect مجاز `BLOCKED` و خارج از اثبات این PR است. |
+| R07 | قرارداد MCP دو ابزار `digital_systems_discover` و `digital_systems_read_selected` دارد. authorization و منشأ به پاسخ MCP منتقل می‌شود؛ شناسهٔ درخواست واقعی در نبود شمارنده حدس زده نمی‌شود. پاسخ ابزار به `ToolSpec` و `MCPResponse` موجود Core متصل است. | آزمون کمکی adapter/replay دو مرحله‌ای موفق؛ SDK قفل‌شده و اجرای واقعی STDIO `BLOCKED`. |
 
-هیچ درصد precision/recall، پوشش ۱۰۰٪، holdout یا کیفیت ۹۸٪ گزارش نمی‌شود؛ مجموعهٔ مرجع مستقل لازم برای این محاسبات در اختیار این مأموریت نیست.
+## مبنای واقعی گردشگری و سامان
 
-## آزمون و اعتبارسنجی انجام‌شده
+### گردشگری
 
-- تطبیق استاندارد-library شش فایل بدنهٔ سامان با SHA-256 ثبت‌شده: **۶ از ۶ منطبق**؛ HTTP زنده جدیدی ارسال نشد.
-- parse ایستای همهٔ فایل‌های Python (`ast.parse`): **موفق**.
-- parse نحوی JSONهای قرارداد و baseline: **موفق**.
-- آزمون واحد T04 با فرمان `python -B -m unittest discover -s experiments/task04-digital-systems/tests -v`: **مسدود پیش از اجرای هر assertion** با `ModuleNotFoundError: No module named 'soupsieve'` هنگام import موجود Core. محیط همچنین MCP `1.29.0`/HTTPX `0.28.1` دارد، نه نسخه‌های قفل‌شدهٔ `2.3.0`/`0.29.0`؛ هیچ dependency نصب یا قفل تغییر داده نشد.
-- workflowهای موجود مسیر `experiments/task04-digital-systems/**` را پوشش نمی‌دهند. workflow یا harness عمومی تغییر نکرد؛ بنابراین سبزی CI موجود به عنوان آزمون این ماژول گزارش نمی‌شود.
-- آزمون زنده بانک، درخواست HTTP مقصد، POST، login، تراکنش، crawler و تغییر خارج از محدوده: **صفر**. مجوز دقیق زنده برای این مأموریت وجود نداشت.
+- فایل Profile منبع: `profiles/tourism-g03-r01.json`؛ SHA-256 برابر `327eb80edea9cfc9d0e5e7e82e9fb011e942b1f6d992a4bf66b67c4c6d915eec`.
+- ردیف Profile در `PROJECT_FILE_MANIFEST_G03_R01.csv`: ۳٬۲۸۱ بایت؛ هش همان مقدار بالا. هش کل CSV manifest برابر `c68c241860d2a8cd56df7c352ab07007f1494ef06209bf295bc4cf60aae3ed2d`.
+- بدنهٔ خام: `evidence/tourism/home.body`، ۸۶٬۲۶۲ بایت، SHA-256 `f254ded711189792ee415edaa47c02c942883cf6a3592854006b96491e4921bd`.
+- metadata: `evidence/tourism/home.json`، SHA-256 `aac879882de4f8d09c64028db7bc20a70b1ca57473fb504643421672cf1a7772`; URL درخواست‌شده با seed تطبیق دارد؛ HTTP 200، `text/html`، TLS مقدار تاریخی `default-verified` و زمان `2026-11-29T19:16:22.487047+00:00` است.
+- Profile عادی‌شدهٔ Core برای replay در `config/tourism-core-replay-profile.json` است؛ Profile خام آرشیو تغییر نکرده است. parser واقعی Core روی همین بدنه در اجرای کمکی فراخوانی شد و متن و پیوندها استخراج شدند. این تنها replay تاریخی/offline است.
 
-## محدودیت‌های باقی‌مانده و اقدام لازم برای بستن
+### سامان
 
-۱. اجرای suite در Python 3.12 با `mcp==2.3.0`، `httpx==0.29.0` و قفل کامل Core؛ سپس اجرای واقعی تست STDIO و suite T04.
+شش فایل خام تاریخی سامان در `saman-mcp/evidence/raw/` همزمان با hash-check قبلی، در اجرای کمکی هر شش از parser مشترک عبور کردند. هر شش در وضعیت `offline` هستند. نه دادهٔ زنده‌اند و نه انتظار مستقل Gold.
 
-۲. ارائهٔ سورس/Profile و capture HTML گردشگری با بدنه و metadata قابل تطبیق، یا اجرای replay مجاز از همان artifact؛ خروجی JSON ابزار به تنهایی جای بدنهٔ منبع را نمی‌گیرد.
+## مجموعهٔ تست‌ها و وضعیت DS/X
 
-۳. تعیین holdout مستقل و انتظارهای ثابت واقعی برای هر دو بانک پیش از اعلام سنجهٔ پوشش.
+### اجرای کمکی انجام‌شده
 
-۴. برای اجرای زنده، ثبت مجوز ازپیش‌داده‌شدهٔ بانک، URL دقیق، GET، بودجهٔ درخواست/حجم، مدت و محدودیت هر تغییرمسیر. تا آن زمان `read_selected` صرفاً در replay/fixture آزمایش شود.
+از آرشیو مالک `.venv.rar` فقط سورس‌های pure-Python `beautifulsoup4==4.15.0` و `soupsieve==4.1.3` با SHA فایل‌های `RECORD` تأیید و در مسیر موقت `/tmp/shahab-task04-soupsieve-overlay` قرار گرفتند. هیچ بسته‌ای نصب نشد و هیچ فایل آرشیو Windows اجرا نشد. آزمون با Python `3.12.16`، `mcp==1.29.0`، `httpx==0.28.1` و `pydantic==2.13.4` اجرا شد؛ این نسخه‌ها با قفل متفاوت‌اند.
 
-۵. اگر نیاز به دنبال‌کردن redirect مجاز باشد، ابتدا قرارداد موجود باید راه امن اعمال مجوز دقیق برای هر hop را فراهم کند؛ در این مأموریت Core تغییر نکرد و redirect fail-closed است.
+نتیجهٔ اجرای نهایی `unittest discover`: **۲۲ موفق، صفر شکست، یک skip**. ۲۱ آزمون شامل replay parser شش capture سامان، parser بدنهٔ واقعی گردشگری، provenance/هش، جداسازی seed و مقصد، destination مجاز و نامجاز، منع I/O پیش از مجوز، بودجهٔ URL/میزبان/مأموریت و هم‌زمانی، retry، سقف بایت، خطاهای شبکه/timeout/HTTP، عدم دنبال‌کردن redirect و انتقال مجوز/منشأ در adapter است. تست `test_real_stdio_returns_evidence_and_blocks_unapproved_url` به‌علت نبود `mcp.server.mcpserver` در SDK موجود **skip** شد.
 
-## بازتولید و تصمیم خاتمه
+این نتیجهٔ کمکی گواه رفتار این نسخه در همین interpreter ترکیبی است؛ اجرای قفل‌شده، CI یا پذیرش رسمی تلقی نمی‌شود.
 
-محیط قفل‌شده:
+### ماتریس همهٔ معیارهای ثابت
+
+| معیار | آزمون/کنترل متصل | وضعیت واقعی |
+|---|---|---|
+| DS-01 | parser seed و بدنهٔ واقعی دو بانک؛ صفر مقصد در discovery | `PARTIAL_OFFLINE`; replay کمکی گذشت؛ قفل رسمی مسدود |
+| DS-02 | تکرار URL، label و parent evidence | `PARTIAL`; آزمون کمکی گذشت |
+| DS-03 | candidate annotation در برابر ارجاع مبهم | `PARTIAL`; نامزد از هویت/قابلیت جداست؛ آزمون کمکی گذشت |
+| DS-04 | مقصد مشاهده‌نشده/مجوز نامنطبق/host نامجاز پیش از I/O | `PARTIAL`; MockTransport کمکی گذشت |
+| DS-05 | GET، MIME HTML، TLS موجود Core، سقف بایت و رزرو بودجه | `PARTIAL`; فقط Mock/replay؛ آزمون live مسدود |
+| DS-06 | redirect fail-closed و صفر درخواست به مقصد hop | `PARTIAL`; منفی کمکی گذشت؛ hop مجاز `BLOCKED` |
+| DS-07 | HTTP 200 مستقل از هویت و قابلیت | `PARTIAL`; منفی کمکی گذشت |
+| DS-08 | هویت تأییدنشده، قابلیت حل‌نشده | `PARTIAL`; assertion کمکی گذشت |
+| DS-09 | label مبهم/نامزد دلیل قابلیت یا رابطهٔ خدمت نیست | `PARTIAL`; آزمون مبهم کمکی گذشت؛ Gold مستقل موجود نیست |
+| DS-10 | network، timeout، HTTP، policy، MIME، size، replay | `PARTIAL`; آزمون‌های کمکی اجراشده؛ DNS/TLS به علت محدودیت کد Core تفکیک‌پذیر نیست |
+| DS-11 | `ToolSpec`، adapter دو مرحله‌ای، STDIO و provenance | `BLOCKED`; adapter کمکی گذشت؛ SDK/STDIO قفل‌شده skip شد |
+| DS-12 | replay آفلاین و hash/زمان/profile ثابت | `PARTIAL_OFFLINE`; بدنه‌های تاریخی و هش‌دار بررسی شدند |
+| DS-13 | عدم خزش، عدم follow link، سقف retry/redirect | `PARTIAL`; آزمون‌های کمکی گذشتند؛ live counter در Core موجود نیست |
+| DS-14 | یک کد، تنظیمات و شواهد مستقل بانک‌ها | `PARTIAL`; هر دو بدنه با همان parser کمکی خوانده شدند؛ holdout مستقل نداریم |
+| X-01 | عدم agent معنایی/پاسخ‌سازی | `STATIC_REVIEW`; در مسیر آزمایش کد این قابلیت افزوده نشده؛ CI قفل‌شده ندارد |
+| X-02 | GET-only | `PARTIAL`; آزمون MockTransport موفق؛ live انجام نشد |
+| X-03 | حفظ شواهد و provenance بدون تطبیق با خروجی Gold | `PARTIAL`; هش منابع موجود؛ completeness مرجع مستقل قابل سنجش نیست |
+| X-04 | صفر درخواست خارج بودجه و درخواست غیرمجاز | `PARTIAL`; mockهای منفی گذشتند؛ درخواست live صفر، نه شاهد صفر بودن درخواست در شبکهٔ live |
+| X-05 | منع ادعای بی‌شاهد دربارهٔ مالکیت/قابلیت/عملیات | `STATIC_REVIEW`; statusها unresolved می‌مانند؛ holdout محتوایی نداریم |
+| X-06 | حفظ رگرسیون baseline | `BLOCKED`; آزمون رسمی با قفل دقیق اجرا نشد |
+| X-07 | تغییر فقط در پوشهٔ آزمایش | `PASS_STATIC`; فهرست تغییرها فقط زیر `experiments/task04-digital-systems/` |
+| X-08 | یک پیاده‌سازی مشترک و جداسازی پیکربندی | `PARTIAL`; دو بدنهٔ واقعی replay شدند؛ جداسازی در اجرای کمکی پوشش دارد |
+
+ماتریس بالا وضعیت طراحی/آزمون کمکی را ثبت می‌کند؛ `PARTIAL` یا `STATIC_REVIEW` برابر `PASS` معیار اصلی نیست.
+
+## آزمون قفل‌شده، CI و شبکهٔ زنده
+
+- قفل `mcp core/requirements.lock` با SHA-256 `37294d602fe5b50dde5fea39a2cce2009a01e29b77776934d9a99b17d083570e` است. مفسر حاضر `mcp 1.29.0` و `httpx 0.28.1` دارد، نه `2.3.0` و `0.29.0`؛ `soupsieve` و Core نصب نیستند؛ `mcp.server.mcpserver` موجود نیست. `pip check` محیط حاضر موفق بود، اما این جایگزین تطبیق lock نیست.
+- آزمون کامل قفل‌شده/README در این محیط احراز نشد. آزمون STDIO واقعی نیز اجرا نشد و skip شد؛ skip را قبولی حساب نکردیم.
+- workflow مشترک موجود این پوشه را در path filter ندارد؛ workflow جدید خارج از محدوده است. برای commit این remediation status check سبز گزارش نمی‌شود.
+- مجوز زندهٔ پیشینی شامل بانک، URL دقیق، GET، سقف درخواست/بایت/زمان و redirect در اختیار نبود. تعداد درخواست زنده در هر بانک صفر است؛ دادهٔ خام گردشگری و replayها historical/offline هستند.
+- holdout و Gold مستقل محتوایی برای سامان و گردشگری در شواهد موجود پیدا نشد. خروجی این ماژول جای Gold یا انتظار مرجع قرار نگرفته است.
+
+## بازتولید
+
+محیط باید پیشاپیش با قفل دقیق Core ساخته شده باشد؛ این گزارش نصب dependency را انجام نداده است.
 
 ```bash
-python -m pip install -r "mcp core/requirements.lock"
+python -m pip check
 PYTHONPATH="mcp core/src:experiments/task04-digital-systems/src" python -B -m unittest discover -s experiments/task04-digital-systems/tests -v
 ```
 
-این دستورات در محیط حاضر اجرا نشدند؛ فقط برای بازتولید در محیط دارای قفل ثبت شده‌اند. تصمیم خاتمهٔ قابل دفاع، `PARTIAL / OFFLINE_ONLY` است؛ پذیرش زنده و اتصال کامل گردشگری باز می‌مانند و PR برای بازبینی مستقل ارائه می‌شود.
+برای اجرای زنده ابتدا باید مجوز دقیق URL و سقف‌های آن از مالک گرفته شود؛ این PR مجوز شبکه نیست. redirect مجاز تا وقتی Core مجوز دقیق هر hop را enforce نکند همچنان fail-closed است.
+
+## فهرست فایل‌های این remediation
+
+- تغییر کد/آزمون: `src/task04_digital_systems/pipeline.py`، `pilots.py`، `mcp_adapter.py`، `stdio_server.py`، `tests/test_pipeline.py` و `tests/test_stdio.py`.
+- شواهد خامِ بازیابی‌شده: `profiles/tourism-g03-r01.json`، `evidence/tourism/home.body`، `home.json` و `provenance.json`.
+- Profile محدود replay: `config/tourism-core-replay-profile.json`.
+- مستندات به‌روزشده: `README.md`، همین گزارش، `mission_checkpoint.json` و `execution_ledger.jsonl`.
+- فایل قرارداد ثابت و ورودی‌های خارج از مسیر آزمایش تغییر نکردند.
 
 </div>

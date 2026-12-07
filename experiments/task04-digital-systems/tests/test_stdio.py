@@ -4,6 +4,7 @@ import asyncio
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -34,6 +35,15 @@ class StdioEvidenceTests(unittest.IsolatedAsyncioTestCase):
                 "content_type": "text/html", "response_bytes": len(body),
                 "sha256": digest, "observed_at": "2026-12-07T08:00:00+00:00",
             }), encoding="utf-8")
+            destination_body = b"<main><h1>Mobile page</h1></main>"
+            (replay / "mobile.body").write_bytes(destination_body)
+            (replay / "mobile.json").write_text(json.dumps({
+                "requested_url": "https://bank.example.test/mobile",
+                "url": "https://bank.example.test/mobile", "status_code": 200,
+                "content_type": "text/html", "response_bytes": len(destination_body),
+                "sha256": hashlib.sha256(destination_body).hexdigest(),
+                "observed_at": "2026-12-07T08:00:00+00:00",
+            }), encoding="utf-8")
             config = {
                 "schema_version": 1, "bank_id": "tourism", "bank_name": "Tourism",
                 "tool_prefix": "tb", "official_domains": ["bank.example.test"],
@@ -45,34 +55,47 @@ class StdioEvidenceTests(unittest.IsolatedAsyncioTestCase):
             profile_path = root / "config" / "bank_profile.json"
             profile_path.parent.mkdir()
             profile_path.write_text(json.dumps(config), encoding="utf-8")
-            authorization = [{"bank_id": "tourism", "exact_url": url, "method": "GET",
-                              "max_http_requests": 2, "max_bytes": 4096,
+            destination = "https://bank.example.test/mobile"
+            authorization = [{"bank_id": "tourism", "exact_url": exact_url, "method": "GET",
+                              "max_http_requests": 4, "max_bytes": 4096,
                               "authorized_at_utc": "2026-12-07T08:00:00+00:00",
-                              "authorization_ref": "test-fixture-approval"}]
+                              "authorization_ref": f"test-fixture-approval-{index}",
+                              "max_host_http_requests": 8, "max_mission_http_requests": 8}
+                             for index, exact_url in enumerate((url, destination), 1)]
             auth_path = root / "authorization.json"
             auth_path.write_text(json.dumps(authorization), encoding="utf-8")
             module_paths = [str(ROOT / "mcp core" / "src"),
                             str(Path(__file__).resolve().parents[1] / "src")]
+            child_env = os.environ.copy()
+            child_env["PYTHONPATH"] = os.pathsep.join([*module_paths, child_env.get("PYTHONPATH", "")]).rstrip(os.pathsep)
             params = StdioServerParameters(
                 command=sys.executable,
                 args=["-m", "task04_digital_systems.stdio_server", "--profile", str(profile_path),
                       "--authorization-file", str(auth_path)],
-                cwd=ROOT, env={"PYTHONPATH": ":".join(module_paths)},
+                cwd=ROOT, env=child_env,
             )
             async with Client(params, read_timeout_seconds=20) as client:
                 tools = await client.list_tools()
-                self.assertEqual([x.name for x in tools.tools], ["tb_digital_systems_discover"])
-                accepted = (await client.call_tool("tb_digital_systems_discover", {"source_url": url})).structured_content
+                self.assertEqual({x.name for x in tools.tools},
+                                 {"tb_digital_systems_discover", "tb_digital_systems_read_selected"})
+                first_result = await client.call_tool("tb_digital_systems_discover", {"source_url": url})
+                accepted = getattr(first_result, "structuredContent", None) or getattr(first_result, "structured_content", None)
                 self.assertEqual(accepted["status"], "ok")
                 self.assertEqual(accepted["freshness"], "offline")
                 self.assertEqual(accepted["coverage"]["destination_fetches"], 0)
                 self.assertTrue(accepted["sources"][0]["sha256"])
                 self.assertIn("Digital services", accepted["data"]["content"]["text"])
                 self.assertEqual(len(accepted["data"]["references"]), 2)
-                denied = (await client.call_tool("tb_digital_systems_discover",
-                                                 {"source_url": "https://bank.example.test/next"})).structured_content
+                selected = await client.call_tool("tb_digital_systems_read_selected", {"destination_url": destination})
+                selected_data = getattr(selected, "structuredContent", None) or getattr(selected, "structured_content", None)
+                self.assertEqual(selected_data["status"], "ok")
+                self.assertEqual(selected_data["data"]["authorization"]["exact_url"], destination)
+                self.assertEqual(selected_data["coverage"]["destination_parent_evidence"]["url"], url)
+                denied_result = await client.call_tool("tb_digital_systems_read_selected",
+                                                       {"destination_url": "https://bank.example.test/next"})
+                denied = getattr(denied_result, "structuredContent", None) or getattr(denied_result, "structured_content", None)
                 self.assertEqual(denied["status"], "blocked")
-                self.assertEqual(denied["warnings"], ["mission_authorization_missing"])
+                self.assertEqual(denied["warnings"], ["destination_not_previously_observed"])
 
 
 if __name__ == "__main__":

@@ -1,8 +1,9 @@
 {
   "mission_id": "SHAHAB-MCP-TASK04-DIGITAL-SYSTEMS",
-  "status": "PARTIAL_OFFLINE_ONLY",
-  "phase": "T04-06-pr-open-unmerged",
-  "started_at_utc": "2026-12-07T07:57:54.476439+00:00",
+  "status": "BLOCKED",
+  "prior_status": "PARTIAL_OFFLINE_ONLY (historical publication; not acceptance)",
+  "phase": "T04-remediation-gates-blocked",
+  "updated_at_utc": "NOT_MEASURED",
   "prompt_sha256": "3adeae32ed35ed3ac1481a66659da9678d1e34dd7f0ff1c8a476e7a64c86d03e",
   "base_branch": "main",
   "base_commit": "ebc8f2c951a65475e55b83767a8e96865dfdbc07",
@@ -14,55 +15,55 @@
   },
   "mission_branch": "mission/task04-digital-systems",
   "mission_directory": "experiments/task04-digital-systems",
-  "timer": {
-    "store": "/tmp/shahab-task04-20261207-wall.json",
-    "token": "18eee9b736e21bb2",
-    "category": "wall"
-  },
+  "pre_remediation_remote_head": "c96c70624927689905dcaae5672a768bc4373cb1",
   "changes": [
-    "versioned contract and baseline evidence register",
-    "shared evidence pipeline using Core parser, candidate classifier and SourceClient",
-    "Saman and Tourism pilot configurations",
-    "MCP adapter using existing Core server builder",
-    "offline/unit/stdio tests authored",
-    "Persian README and mission report"
+    "Replaced Tourism Wheel acceptance profile as source config with G03 R01 real source profile and explicit identity mapping tourism -> tourism.",
+    "Added owner-provided raw Tourism HTML capture, metadata, provenance and manifest/hash checks for reproducible offline parsing.",
+    "Separated configured seed discovery from explicit previously observed destination reads; added a second MCP operation.",
+    "Added cumulative URL/host/mission request reservation under lock; reserves two Core attempts before network I/O and never reports reservation as actual count.",
+    "Preserved SourceError code/status distinctions, authorization, source provenance and unapproved external references.",
+    "Kept redirects fail-closed at zero because exact per-hop authorization cannot be enforced by current Core.",
+    "Added positive/negative offline regression cases across Saman, real Tourism capture, budgets, retry, errors, external links, redirects and adapter replay."
   ],
   "validation": [
-    {
-      "check": "Saman six capture body hashes vs metadata",
-      "result": "PASS 6/6; offline historical captures"
-    },
-    {
-      "check": "Python AST and JSON syntax",
-      "result": "PASS"
-    },
-    {
-      "check": "focused unittest suite",
-      "result": "BLOCKED before assertions: soupsieve missing; MCP SDK/httpx lock mismatch"
-    },
-    {
-      "check": "live bank requests",
-      "result": "NOT_RUN; no exact mission authorization"
-    }
+    {"check": "Python syntax and JSON syntax", "result": "PASS; 7 Python files and 7 JSON files parsed"},
+    {"check": "git diff --check", "result": "PASS with cr-at-eol whitespace config; raw CRLF Tourism profile preserved byte-exact"},
+    {"check": "Tourism G03 R01 source profile manifest", "result": "PASS; profile 3281 bytes; sha256 327eb80edea9cfc9d0e5e7e82e9fb011e942b1f6d992a4bf66b67c4c6d915eec; manifest row matched"},
+    {"check": "Tourism raw HTML capture", "result": "PASS; 86262 bytes; sha256 f254ded711189792ee415edaa47c02c942883cf6a3592854006b96491e4921bd; metadata URL/status/length/hash matched"},
+    {"check": "supplemental offline unittest suite", "result": "22 PASS, 0 FAIL, 1 SKIP; Python 3.12.16 with temporary RECORD-verified bs4/soupsieve sources; MCP/httpx/Pydantic versions differ from lock; not official acceptance"},
+    {"check": "Saman six raw captures through shared parser", "result": "PASS in supplemental environment; all historical/offline"},
+    {"check": "Tourism real raw capture through shared parser", "result": "PASS in supplemental environment; historical/offline"},
+    {"check": "locked runtime and MCP STDIO", "result": "BLOCKED; mcp 1.29.0 vs 2.3.0; httpx 0.28.1 vs 0.29.0; pydantic 2.13.4 vs 2.14.4; soupsieve/Core absent in base interpreter; SDK MCPServer unavailable; STDIO test skipped"},
+    {"check": "live bank requests", "result": "NOT_RUN; no exact owner authorization; 0 live requests"},
+    {"check": "independent semantic Gold/holdout", "result": "NOT_AVAILABLE; no coverage/accuracy percentage asserted"},
+    {"check": "CI", "result": "NOT_RUN/NO_STATUS_CHECK_REPORTED for this experiment path; no workflow change"}
   ],
+  "R_status": {
+    "R01": "PARTIAL_OFFLINE; real profile/body connected and parser run supplementally; locked execution blocked",
+    "R02": "SUPPLEMENTAL_TESTS_PASS; locked execution blocked",
+    "R03": "SUPPLEMENTAL_TESTS_PASS; actual live count unavailable; exact locked execution blocked",
+    "R04": "SUPPLEMENTAL_TESTS_PASS; Core cannot distinguish DNS/TLS details beyond network_unavailable",
+    "R05": "SUPPLEMENTAL_TESTS_PASS; parser does not expose surrounding anchor context, retained as null",
+    "R06": "BLOCKED for allowed redirect hops; fail-closed negative covered supplementally",
+    "R07": "adapter/replay supplemental pass; real SDK/STDIO blocked"
+  },
+  "frozen_contract_sha256": "4d18a73f24f630ed836c1d0be9696ecd9b1d3b89b249e2df52e34c8c4c390420",
+  "reference_plan_sha256": "c3c92cdead72abf7899bdbede1d0bb4b9ebfc4c69527fb7d22695df66794dba9",
   "blockers": [
-    "Tourism HTML/source project absent from main; historical MCP output is offline and raw body hash cannot be independently reverified",
-    "No exact live URL/method/budget authorization for this mission",
-    "Current interpreter lacks soupsieve and locked mcp==2.3.0/httpx==0.29.0",
-    "No independent holdout/reference set for both banks",
-    "Core client cannot enforce exact authorization for each redirect hop; redirects fail closed",
-    "Workflow path filters do not run this experiment suite"
+    "Exact locked Python environment is unavailable; supplemental test runtime uses different mcp/httpx/pydantic versions.",
+    "Locked MCPServer SDK module is absent; the actual MCP/STDIO regression is skipped, not passed.",
+    "No exact live bank URL/GET/budget/timeout authorization was provided; live requests are prohibited and remain zero.",
+    "Current Core cannot enforce exact authorization for each redirect hop; allowed-hop behavior remains BLOCKED.",
+    "No independent holdout/Gold for either bank; semantic acceptance and coverage remain NOT_EVALUATED.",
+    "Workflow path filters do not run this experiment suite; no CI result is asserted."
   ],
-  "next_checkpoint": "Await review and a compatible locked-runtime validation; do not merge or claim full acceptance.",
-  "contract_sha256": "4d18a73f24f630ed836c1d0be9696ecd9b1d3b89b249e2df52e34c8c4c390420",
-  "remote_branch": "mission/task04-digital-systems",
-  "remote_branch_base": "ebc8f2c951a65475e55b83767a8e96865dfdbc07",
   "publication": {
     "pr_number": 11,
     "pr_url": "https://github.com/Brotherlouiee/shahab-mcp/pull/11",
-    "remote_commit": "d30a5d496c1bae7e3f7e77b3ee89e6cae27d3767",
     "state": "OPEN_UNMERGED",
-    "combined_status": "NO_STATUS_CHECKS_REPORTED",
-    "merged": false
-  }
+    "merged": false,
+    "pre_remediation_remote_head": "c96c70624927689905dcaae5672a768bc4373cb1",
+    "latest_commit": "Read current head from PR11; final SHA will be recorded in the PR description."
+  },
+  "next_checkpoint": "Provide the exact locked Python runtime and (if live is desired) explicit per-bank URL/GET/budget authorization; rerun the official suite and STDIO. Do not merge until all required gates pass."
 }
