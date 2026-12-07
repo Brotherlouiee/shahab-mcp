@@ -1,0 +1,90 @@
+{
+  "mission": "SHAHAB-MCP-TASK04-1-PACKAGE-1",
+  "status": "PARTIAL_BLOCKED",
+  "updated_at_utc": "2026-12-07T12:46:20Z",
+  "source_base_commit": "903b354b94b6a15bf9d38b005263da8a7e573f8f",
+  "frozen_manifest_commit": "12b18a3279d571335b1e07269dea17b2594f6fa2",
+  "frozen_manifest_sha256": "15438d249e5aa1a551783e45ad95fa1b37d5dda5497ee5f72879c614bfdf469e",
+  "immutable_prompt_sha256": "f78994e63b6123ddc994946c1e5b4a5b403ab8ac80e0de604387460067b398e8",
+  "dependencies": {
+    "lock_path": "mcp core/requirements.lock",
+    "lock_sha256": "37294d602fe5b50dde5fea39a2cce2009a01e29b77776934d9a99b17d083570e",
+    "versions_changed": false,
+    "pip_check": "PASS",
+    "python": "3.12.16",
+    "mcp": "2.3.0",
+    "httpx": "0.29.0",
+    "pydantic": "2.14.4",
+    "beautifulsoup4": "4.15.0",
+    "soupsieve": "4.1.3"
+  },
+  "artifacts": {
+    "candidate_wheel": "experiments/task04-digital-systems/artifacts/shahab_mcp_core-0.2.5.dev8-py3-none-any.whl",
+    "candidate_version": "0.2.5.dev8",
+    "candidate_sha256": "5e48ce6b64de3f499380b4f15153897879479b39694075318d52a9d4d3c4953b",
+    "stable_wheel": "mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl",
+    "stable_wheel_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
+    "repeat_builds": "2 independent clean build directories; byte-identical",
+    "reproducible_build_sha256": "5e48ce6b64de3f499380b4f15153897879479b39694075318d52a9d4d3c4953b"
+  },
+  "tests": {
+    "locked_candidate_full_suite": {
+      "result": "PASS",
+      "passed": 93,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "checkpointed run after final fixes; locked candidate venv"
+    },
+    "stdio_targeted_current_run": {
+      "result": "PASS",
+      "tests": 1,
+      "duration_seconds": 3.552,
+      "details": "installed candidate wheel + MCP SDK 2.3.0 over subprocess STDIO; each of two temporary Profiles registered/invoked all 15 tools and separately exercised discovery plus selected read_page"
+    },
+    "observer_authorization_parser_regressions": {
+      "result": "PASS",
+      "details": "covered by the recorded 93-test candidate suite; includes pre-send denials, retry/redirect/replay transport dispatch counts, authorization errors, and link provenance"
+    },
+    "live_bank_tests": {
+      "result": "NOT_RUN",
+      "requests": 0,
+      "reason": "owner will perform live tests; previous live authorization expired"
+    },
+    "windows_ci": {
+      "result": "NOT_RUN"
+    },
+    "semantic_holdout": {
+      "result": "NOT_EVALUATED"
+    }
+  },
+  "evidence_boundaries": {
+    "saman_seed_sha256": "2c6804bf092f15404fe6bfe6cdb2284f82a1343859b0ef4b49ce254df2ad9dae",
+    "saman_destination_sha256": "679eb59b31e616c4de79c904d4f6f6f81488bca5d0b7ae1e4e9c80f1a942b638",
+    "tourism_seed_sha256": "696b03d09143dd358ec78461f90a76b4988025f07d30e37471ecb0fd4a5504b7",
+    "tourism_destination": "synthetic offline body; explicitly not a Tourism bank capture",
+    "profiles": "temporary minimal test Profiles, not copies of production bank Profiles",
+    "observer": "test-side HTTPX transport observer records actual dispatches for controlled tests; no live packet capture"
+  },
+  "gates": {
+    "G1": "PASS: exact lock/runtime/stable wheel/fixture observer and frozen manifest committed before source changes",
+    "G2": "BLOCKED: cumulative shared budget/deadline/byte authority is absent; exact DNS/private-address/path enforcement and independent TK08 holdout evaluation remain unproven; required acceptance is not 100%",
+    "G3": "PARTIAL_BLOCKED: real SDK/STDIO candidate and all 15 tools exercised per temporary bank Profile; Tourism selected destination is synthetic and production Profiles were not used, so full per-production-Profile acceptance is unproven",
+    "G4": "PARTIAL_BLOCKED: two byte-identical Linux builds and local locked tests; Windows CI and candidate-specific hosted CI were not run"
+  },
+  "forbidden_changes": {
+    "requirements_lock_modified": false,
+    "stable_wheel_modified": false,
+    "production_bank_profiles_modified": false,
+    "stable_core_wheel_modified": false,
+    "live_tests_repeated": false,
+    "merge_tag_release": false
+  },
+  "blocking_gaps": [
+    "TK05: no cumulative authority controlling mission/bank/host/URL or operation budget, deadline, and streaming byte ceiling across calls/processes; no new infrastructure was added.",
+    "TK04: authorized redirect callback and fail-closed behavior exist, but private-address/DNS rebinding protection and exact path/DNS checks are not proven end-to-end.",
+    "TK03: the shared Core remains GET-only; exact safe POST execution is not implemented or accepted.",
+    "TK08: holdout fixtures were not evaluated independently; no semantic Gold/accuracy claim is made.",
+    "G3/Tourism: destination content in STDIO test is synthetic, and test Profiles are temporary minimal fixtures, not the bank production Profiles.",
+    "G4: hosted Windows validation is not reported; CI status for this candidate is not reported."
+  ]
+}
