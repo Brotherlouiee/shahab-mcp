@@ -1,7 +1,7 @@
 {
   "mission": "SHAHAB-MCP-TASK04-1-PACKAGE-1",
   "status": "PARTIAL_BLOCKED",
-  "updated_at_utc": "2026-12-07T13:39:00Z",
+  "updated_at_utc": "2026-12-07T13:45:30Z",
   "source_base_commit": "903b354b94b6a15bf9d38b005263da8a7e573f8f",
   "frozen_manifest_commit": "12b18a3279d571335b1e07269dea17b2594f6fa2",
   "frozen_manifest_sha256": "15438d249e5aa1a551783e45ad95fa1b37d5dda5497ee5f72879c614bfdf469e",
@@ -130,8 +130,17 @@
       "record_verified": true
     },
     "windows_ci_dev9": {
-      "result": "PENDING",
-      "reason": "workflow now targets dev9; hosted run must complete on published code SHA"
+      "result": "PASS",
+      "run_id": 47833397717,
+      "commit": "6f416e60a23d73f64f1280edf8d7c18d2a3f4aec",
+      "pytest": "99 passed, 0 failed, 0 skipped",
+      "steps": [
+        "exact lock installation and pip check",
+        "install candidate 0.2.5.dev9",
+        "verify stable and candidate wheels",
+        "complete Core regression"
+      ],
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47833397717"
     },
     "tk08_holdout": {
       "result": "BLOCKED_POSITIVE_HOLDOUT_MISS",
@@ -153,7 +162,7 @@
     "G1": "PASS: frozen manifest/prompt hashes and exact unchanged lock verified",
     "G2": "BLOCKED: no trusted host-level cumulative mission/bank/host/operation quota or strict streaming cancellation; no controlled POST method/policy implemented; TK08 positive holdout misses 6/6 and no separate calibration source is authorized. DNS/IP pinning and per-fetch budget regressions now pass their synthetic tests.",
     "G3": "PARTIAL_BLOCKED: candidate dev9 exercised over real MCP SDK/STDIO for 15 tools on two temporary offline Profiles; bank live tests NOT_RUN by owner instruction; Tourism destination remains synthetic; this is not production Profile or bank acceptance.",
-    "G4": "PARTIAL_BLOCKED: dev9 wheel verifier and two deterministic Linux builds pass; Linux suite 99/99 and dev9 STDIO pass; Windows CI for dev9 is pending; comparable end-to-end timing remains unmeasured."
+    "G4": "PARTIAL_BLOCKED: dev9 reproducible Linux builds, Wheel verifier, exact-lock Linux suite 99/99, installed dev9 STDIO and hosted Windows CI run 47833397717 all pass; same-scenario performance timing remains unmeasured."
   },
   "forbidden_changes": {
     "requirements_lock_modified": false,
@@ -168,7 +177,7 @@
     "TK03: controlled POST execution is absent. Current policy is GET-only; no exact host-approved real read-only operation/endpoint/schema/effect evidence is present. Synthetic POST was not enabled.",
     "TK08: fixed captures match 4/4 Saman and 2/2 Tourism positive labels but yield 0/6 candidate/profile-named systems; negative/ambiguous false-system count is 0. Do not tune against frozen holdout; independent calibration data and separately authorized bank Profiles are absent.",
     "G3/Tourism: destination content is synthetic and live bank tests remain NOT_RUN; production Profiles are not used.",
-    "G4: hosted Windows CI must run on final dev9 code SHA; apples-to-apples runtime timing is unmeasured."
+    "G4: apples-to-apples same-scenario runtime timing has not been measured; no performance-improvement claim is made."
   ],
   "publish_correction": {
     "root_cause": "first API publication used repository-root path prefix from inside mcp core, producing zero-byte blobs; initial 16,000-byte Base64 chunks also had invalid independent padding boundaries",
