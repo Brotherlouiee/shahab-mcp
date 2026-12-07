@@ -11,7 +11,7 @@ from pathlib import Path
 from threading import RLock
 from uuid import uuid4
 from time import monotonic
-from threading import Timer
+from threading import Event, Timer
 from contextlib import contextmanager, closing
 from urllib.parse import urljoin, urlsplit
 from collections import OrderedDict
@@ -53,11 +53,15 @@ class _UnsafeDestinationError(RuntimeError):
 @contextmanager
 def _close_at_deadline(response, seconds: float):
     """Close a live response at the operation deadline, including a stalled read."""
-    timer=Timer(max(0.0,seconds),response.close)
+    expired=Event()
+    def expire():
+        expired.set()
+        response.close()
+    timer=Timer(max(0.0,seconds),expire)
     timer.daemon=True
     timer.start()
     try:
-        yield
+        yield expired
     finally:
         timer.cancel()
 
@@ -400,7 +404,7 @@ class SourceClient:
                 attempts+=1
                 attempt_started_bytes=total_response_bytes;attempt_outcome="transport_error"
                 try:
-                  with client.stream("GET", current, headers={"Accept": accept},timeout=request_timeout) as response, _close_at_deadline(response,remaining):
+                  with client.stream("GET", current, headers={"Accept": accept},timeout=request_timeout) as response, _close_at_deadline(response,remaining) as deadline_expired:
                     if response.status_code in (301,302,303,307,308):
                         location=response.headers.get("location")
                         if not location:
@@ -441,7 +445,8 @@ class SourceClient:
                             total_response_bytes+=len(chunk)
                             self._account_dispatch_bytes(reservation,len(chunk))
                             if total_response_bytes>limit:raise SourceError("response_too_large",redirect_chain=redirect_chain)
-                            if self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
+                            if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
+                        if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                         attempt_outcome="redirect"
                         current=target;visited.add(target);redirects+=1;continue
                     if response.status_code in (502,503,504) and not retried:
@@ -449,7 +454,8 @@ class SourceClient:
                             total_response_bytes+=len(chunk)
                             self._account_dispatch_bytes(reservation,len(chunk))
                             if total_response_bytes>limit:raise SourceError("response_too_large",redirect_chain=redirect_chain)
-                            if self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
+                            if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
+                        if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                         attempt_outcome="retry"
                         retried=True; continue
                     if response.status_code != 200:
@@ -460,8 +466,9 @@ class SourceClient:
                         total_response_bytes+=len(chunk)
                         self._account_dispatch_bytes(reservation,len(chunk))
                         if total_response_bytes>limit: raise SourceError("response_too_large",redirect_chain=redirect_chain)
-                        if self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
+                        if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                         chunks.append(chunk)
+                    if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                     body=b"".join(chunks)
                     if not body: raise SourceError("empty_response")
                     ctype=response.headers.get("content-type", "").split(";",1)[0].strip().lower()
@@ -538,7 +545,7 @@ class SourceClient:
                 headers={"Accept":accept,"Content-Type":"application/json"},timeout=timeout)
             if str(request.url)!=authorization.exact_url:
                 raise SourceError("post_read_authorization_url_mismatch")
-            with closing(client.send(request,stream=True,follow_redirects=False)) as response, _close_at_deadline(response,remaining):
+            with closing(client.send(request,stream=True,follow_redirects=False)) as response, _close_at_deadline(response,remaining) as deadline_expired:
                 if response.status_code in (301,302,303,307,308):
                     location=response.headers.get("location")
                     chain.append({"from_url":_redact_url(url),"to_url":_redact_url(urljoin(url,location)) if location else None,
@@ -549,11 +556,12 @@ class SourceClient:
                     raise SourceError("http_error",f"HTTP {response.status_code}",status_code=response.status_code)
                 chunks=[]
                 for chunk in response.iter_bytes(64*1024):
-                    if self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
+                    if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
                     consumed+=len(chunk)
                     if consumed>limit:raise SourceError("response_too_large")
                     self._account_dispatch_bytes(reservation,len(chunk))
                     chunks.append(chunk)
+                if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
                 body=b"".join(chunks)
                 if not body:raise SourceError("empty_response")
                 ctype=response.headers.get("content-type","").split(";",1)[0].strip().lower()

@@ -1,7 +1,7 @@
 {
   "mission": "SHAHAB-MCP-TASK04-1-PACKAGE-1",
   "status": "PARTIAL_BLOCKED",
-  "updated_at_utc": "2026-12-07T14:47:45Z",
+  "updated_at_utc": "2026-12-07T15:02:10Z",
   "source_base_commit": "903b354b94b6a15bf9d38b005263da8a7e573f8f",
   "frozen_manifest_commit": "12b18a3279d571335b1e07269dea17b2594f6fa2",
   "frozen_manifest_sha256": "15438d249e5aa1a551783e45ad95fa1b37d5dda5497ee5f72879c614bfdf469e",
@@ -19,20 +19,20 @@
     "soupsieve": "4.1.3"
   },
   "artifacts": {
-    "candidate_wheel": "experiments/task04-digital-systems/artifacts/shahab_mcp_core-0.2.5.dev11-py3-none-any.whl",
-    "candidate_version": "0.2.5.dev11",
-    "candidate_sha256": "9c6fb9b227c806eec3e437fb2a39c74398918646d07bf7e4b7ff2c34797713d6",
+    "candidate_wheel": "experiments/task04-digital-systems/artifacts/shahab_mcp_core-0.2.5.dev12-py3-none-any.whl",
+    "candidate_version": "0.2.5.dev12",
+    "candidate_sha256": "3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f",
     "stable_wheel": "mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl",
     "stable_wheel_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
-    "repeat_builds": "2 clean temporary source copies, setuptools.build_meta 84.2.1, SOURCE_DATE_EPOCH=0; byte-identical",
-    "reproducible_build_sha256": "9c6fb9b227c806eec3e437fb2a39c74398918646d07bf7e4b7ff2c34797713d6",
+    "repeat_builds": "2 clean temporary source copies; setuptools.build_meta 84.2.1; SOURCE_DATE_EPOCH=0; byte-identical",
+    "reproducible_build_sha256": "3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f",
     "wheel_size_comparison": {
       "baseline_dev7_bytes": 44314,
       "candidate_dev8_bytes": 49960,
       "delta_bytes": 5646,
       "delta_percent": 12.74
     },
-    "candidate_bytes": 55612
+    "candidate_bytes": 55675
   },
   "tests": {
     "locked_candidate_full_suite": {
@@ -185,8 +185,51 @@
       "root_causes": "POST Client.send Response context-manager misuse; parser context regression; Unicode requested-URL assertion representation; negative authorization fixture reused client across different trusted hosts"
     },
     "dev11_hosted_ci": {
+      "result": "FAIL_WINDOWS_ONLY",
+      "run_id": 47846915879,
+      "commit": "caa487fa7cb5ead3cd588f0b7e8317eb8472588b",
+      "linux": "PASS",
+      "windows": "1 failed, 106 passed, 42 subtests passed",
+      "failure": "test_deadline_closes_a_blocked_response_without_delivering_partial_body: SourceError not raised",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47846915879"
+    },
+    "dev12_wheel_verification": {
+      "result": "PASS",
+      "sha256": "3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f",
+      "bytes": 55675,
+      "source_files": 16,
+      "isolated_import": true,
+      "record_verified": true
+    },
+    "dev12_reproducible_builds": {
+      "result": "PASS",
+      "build_count": 2,
+      "byte_identical": true,
+      "backend": "setuptools.build_meta 84.2.1",
+      "source_date_epoch": 0,
+      "sha256": "3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f"
+    },
+    "dev12_focused_deadline_regression": {
+      "result": "PASS",
+      "passed": 4,
+      "failed": 0,
+      "duration_seconds": 0.088,
+      "environment": "Python 3.12.16; exact unchanged requirements.lock; installed Wheel 0.2.5.dev12; HTTPX 0.29.0",
+      "command": "python -B -m unittest discover -s tests -p 'test_task041_budget_contract.py' -v"
+    },
+    "dev12_full_suite": {
+      "result": "PASS",
+      "passed": 107,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 19.094,
+      "environment": "Python 3.12.16; exact unchanged requirements.lock; installed Wheel 0.2.5.dev12; MCP SDK 2.3.0; HTTPX 0.29.0",
+      "command": "python -B -m unittest discover -s tests -v"
+    },
+    "dev12_pip_check": "PASS",
+    "dev12_hosted_ci": {
       "result": "PENDING",
-      "expected_head": "not yet published"
+      "expected_head": "dev12 candidate; not yet published"
     }
   },
   "evidence_boundaries": {
@@ -201,7 +244,7 @@
     "G1": "PASS: frozen manifest/prompt hashes and exact unchanged lock verified",
     "G2": "BLOCKED: TK08 frozen semantic positives remain 0/6 from the prior evaluation and were not used for tuning; independent calibration source is unavailable; production cross-process host-issued cumulative authority is unverified",
     "G3": "PARTIAL_BLOCKED: 15-tool real MCP SDK/STDIO tests run on temporary offline Profiles; Tourism target content is synthetic; live bank requests NOT_RUN",
-    "G4": "PARTIAL_BLOCKED: dev11 reproducible Linux builds, Wheel verifier, exact-lock Linux suite 107/107 and installed STDIO pass; hosted dev11 CI and same-scenario performance measurement are pending/unmeasured"
+    "G4": "PARTIAL_BLOCKED: dev12 reproducible Linux builds, Wheel verifier, exact-lock Linux suite 107/107 and focused deadline regression 4/4 pass; dev12 hosted Windows/Linux CI pending and same-scenario performance measurement unmeasured"
   },
   "forbidden_changes": {
     "requirements_lock_modified": false,
@@ -215,7 +258,7 @@
     "TK08: frozen semantic positives 0/6; no independent authorized calibration source; do not retune holdout",
     "TK05: synthetic shared provider proves cross-client/session concurrency in one process but no production/cross-process host authority is present or verified",
     "G3: production Profiles and live bank acceptance not run; Tourism destination is synthetic",
-    "G4: hosted Linux/Windows CI for dev11 pending and apples-to-apples performance measurement unmeasured"
+    "G4: hosted Linux/Windows CI for dev12 pending and apples-to-apples performance measurement unmeasured"
   ],
   "publish_correction": {
     "root_cause": "first API publication used repository-root path prefix from inside mcp core, producing zero-byte blobs; initial 16,000-byte Base64 chunks also had invalid independent padding boundaries",
@@ -233,6 +276,13 @@
       "wheel_sha256": "15758d8eee3099a121e7d9b7dd18a89c73fba04c313bc7f6f240b12c39474f61",
       "full_suite": "99 passed",
       "windows_ci_run": 47833397717
+    },
+    "dev11_result_reference": {
+      "candidate_version": "0.2.5.dev11",
+      "wheel_sha256": "9c6fb9b227c806eec3e437fb2a39c74398918646d07bf7e4b7ff2c34797713d6",
+      "full_suite": "107 passed locally",
+      "hosted_ci_run": 47846915879,
+      "hosted_ci_result": "Linux PASS; Windows FAIL on blocked-response deadline test"
     }
   },
   "overall_status": "PARTIAL_BLOCKED"
