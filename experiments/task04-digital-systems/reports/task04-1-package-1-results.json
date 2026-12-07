@@ -1,7 +1,7 @@
 {
   "mission": "SHAHAB-MCP-TASK04-1-PACKAGE-1",
   "status": "PARTIAL_BLOCKED",
-  "updated_at_utc": "2026-12-07T15:11:14Z",
+  "updated_at_utc": "2026-12-07T15:17:23Z",
   "source_base_commit": "903b354b94b6a15bf9d38b005263da8a7e573f8f",
   "frozen_manifest_commit": "12b18a3279d571335b1e07269dea17b2594f6fa2",
   "frozen_manifest_sha256": "15438d249e5aa1a551783e45ad95fa1b37d5dda5497ee5f72879c614bfdf469e",
@@ -267,7 +267,7 @@
   "gates": {
     "G1": "PASS: frozen manifest/prompt hashes and exact unchanged lock verified",
     "G2": "BLOCKED: TK08 frozen semantic positives remain 0/6 from the prior evaluation and were not used for tuning; independent calibration source is unavailable; production cross-process host-issued cumulative authority is unverified",
-    "G3": "PARTIAL_BLOCKED: 15-tool real MCP SDK/STDIO tests run on temporary offline Profiles; Tourism target content is synthetic; live bank requests NOT_RUN",
+    "G3": "PASS (offline technical integration): installed dev12 Wheel + MCP SDK 2.3.0; two bank-mapped temporary Profiles with real captured seeds; all 15 tools and selected destination path invoked for each bank over STDIO. Tourism destination body is explicitly synthetic. Live bank/content acceptance remains NOT_RUN at owner instruction and is not claimed.",
     "G4": "PASS: dev12 reproducible build, wheel verifier, exact-lock pip check, Linux and Windows CI, installed-wheel 107-test suite/15-tool STDIO, and 30-sample same-scenario dev7 comparison completed. Measured dev12 median latency is 55.87% higher (0.844 ms vs 0.542 ms) in the synthetic offline fixture; no SLO was defined, so this is recorded, not treated as a threshold failure."
   },
   "forbidden_changes": {
@@ -280,8 +280,7 @@
   },
   "blocking_gaps": [
     "TK08: frozen semantic positives 0/6; no independent authorized calibration source; do not retune holdout",
-    "TK05: synthetic shared provider proves cross-client/session concurrency in one process but no production/cross-process host authority is present or verified",
-    "G3: live bank acceptance was not run at owner instruction; Tourism destination response body in the offline test is synthetic and production Profiles were not used"
+    "TK05: synthetic host provider proves same-process concurrent client/session accounting, but a production cross-process host authority was not available or verified"
   ],
   "publish_correction": {
     "root_cause": "first API publication used repository-root path prefix from inside mcp core, producing zero-byte blobs; initial 16,000-byte Base64 chunks also had invalid independent padding boundaries",
