@@ -233,13 +233,36 @@ def run_acceptance_suite(output: Path) -> tuple[dict, str]:
     proc = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=360)
     log = proc.stdout + proc.stderr
     ran = re.search(r"Ran (\d+) tests? in ([0-9.]+)s", log)
-    failed_match = re.search(r"FAILED \(failures=(\d+)(?:, errors=(\d+))?", log)
-    failed = sum(int(x or 0) for x in failed_match.groups()) if failed_match else (0 if proc.returncode == 0 else 1)
-    skipped_match = re.search(r"OK \(skipped=(\d+)\)", log)
-    ids = re.findall(r"^(test_[A-Za-z0-9_]+) \(([^)]+)\) \.\.\. (ok|FAIL|ERROR|skipped.*)$", log, re.M)
-    rows = [{"name": name, "id": test_id, "status": status.split()[0].upper()} for name, test_id, status in ids]
-    report = {"status": "PASS" if proc.returncode == 0 and ran else "FAIL", "planned": int(ran.group(1)) if ran else len(rows),
-              "executed": len(rows), "failed": failed, "skipped": int(skipped_match.group(1)) if skipped_match else 0,
+    lines = log.splitlines()
+    start_pattern = re.compile(r"^(test_[A-Za-z0-9_]+) \(([^)]+)\) \.\.\.(?: ?(.*))$")
+    rows = []
+    i = 0
+    while i < len(lines):
+        match = start_pattern.match(lines[i])
+        if not match:
+            i += 1
+            continue
+        suffix = (match.group(3) or "").strip()
+        status = None
+        if suffix == "ok" or suffix == "FAIL" or suffix == "ERROR" or suffix.startswith("skipped"):
+            status = suffix.split()[0].upper()
+            next_i = i + 1
+        else:
+            next_i = i + 1
+            terminal = None
+            while next_i < len(lines) and not start_pattern.match(lines[next_i]):
+                candidate = lines[next_i].strip()
+                if candidate in {"ok", "FAIL", "ERROR"} or candidate.startswith("skipped"):
+                    terminal = candidate.split()[0].upper()
+                next_i += 1
+            status = terminal or "UNRECORDED"
+        rows.append({"name": match.group(1), "id": match.group(2), "status": status})
+        i = next_i
+    planned = int(ran.group(1)) if ran else len(rows)
+    failed = sum(row["status"] in {"FAIL", "ERROR", "UNRECORDED"} for row in rows)
+    skipped = sum(row["status"] == "SKIPPED" for row in rows)
+    report = {"status": "PASS" if proc.returncode == 0 and ran and len(rows) == planned and failed == 0 else "FAIL",
+              "planned": planned, "executed": len(rows), "failed": failed, "skipped": skipped,
               "duration_seconds": float(ran.group(2)) if ran else None, "test_rows": rows,
               "return_code": proc.returncode}
     return report, log
