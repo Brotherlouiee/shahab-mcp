@@ -1,6 +1,7 @@
 name: Bank MCP acceptance harness
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - 'mcp core/acceptance/**'
