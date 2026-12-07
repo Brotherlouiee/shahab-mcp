@@ -2,22 +2,129 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from hashlib import sha256
+import ipaddress
 import json
 import os
+import socket
+import ssl
 from pathlib import Path
 from threading import RLock
 from uuid import uuid4
 from time import monotonic
+from threading import Event, Timer
+from contextlib import contextmanager, closing
 from urllib.parse import urljoin, urlsplit
 from collections import OrderedDict
+from typing import Callable
 import httpx
 from .profile import LoadedProfile, LoadedSiteProfile
 
+DEFAULT_ACCEPT = "text/html,application/xhtml+xml,application/xml,text/xml,application/json,application/ld+json,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain"
+
+
+def _redact_url(url: str) -> str:
+    try:
+        parsed=urlsplit(url)
+        if parsed.username is None and parsed.password is None:return url
+        host=f"[{parsed.hostname}]" if parsed.hostname and ":" in parsed.hostname else (parsed.hostname or "")
+        try:
+            if parsed.port is not None:host+=f":{parsed.port}"
+        except ValueError:pass
+        return parsed._replace(netloc=f"[REDACTED]@{host}").geturl()
+    except (TypeError,ValueError):
+        return "[invalid-url]"
+
 class SourceError(RuntimeError):
-    def __init__(self, code: str, message: str = "", *, status_code: int | None = None):
+    def __init__(self, code: str, message: str = "", *, status_code: int | None = None,
+                 redirect_chain: list[dict] | None = None, network_attempts: int = 0,
+                 response_body_bytes: int = 0):
         super().__init__(message or code)
         self.code = code
         self.status_code = status_code
+        self.redirect_chain = list(redirect_chain or [])
+        self.network_attempts = network_attempts
+        self.response_body_bytes = response_body_bytes
+
+
+class _UnsafeDestinationError(RuntimeError):
+    """Raised before dialing when DNS yields a non-public address."""
+
+
+@contextmanager
+def _close_at_deadline(response, seconds: float):
+    """Close a live response at the operation deadline, including a stalled read."""
+    expired=Event()
+    def expire():
+        expired.set()
+        response.close()
+    timer=Timer(max(0.0,seconds),expire)
+    timer.daemon=True
+    timer.start()
+    try:
+        yield expired
+    finally:
+        timer.cancel()
+
+
+_UNSAFE_DESTINATION_MARKER = "shahab_unsafe_destination:"
+
+
+class _PublicAddressBackend:
+    """Resolve once, reject non-public answers, then dial the chosen IP literal.
+
+    HTTPX/httpcore retain the original request authority for Host and TLS SNI;
+    the TCP socket is opened to the validated literal so a second DNS lookup
+    cannot rebind the destination between validation and connect.
+    """
+
+    def __init__(self, delegate, *, resolver=None):
+        self._delegate = delegate
+        self._resolver = resolver or socket.getaddrinfo
+
+    @staticmethod
+    def _is_public(value: str) -> bool:
+        try:
+            address = ipaddress.ip_address(value.split("%", 1)[0])
+        except ValueError:
+            return False
+        if address.version == 6 and address.ipv4_mapped is not None:
+            address = address.ipv4_mapped
+        return (address.is_global and not (address.is_private or address.is_loopback
+                or address.is_link_local or address.is_multicast or address.is_reserved
+                or address.is_unspecified))
+
+    def connect_tcp(self, host, port, timeout=None, local_address=None, socket_options=None):
+        try:
+            answers = self._resolver(host, port, type=socket.SOCK_STREAM)
+        except OSError:
+            raise
+        addresses = list(dict.fromkeys(row[4][0] for row in answers))
+        if not addresses or any(not self._is_public(value) for value in addresses):
+            import httpcore
+            raise httpcore.ConnectError(_UNSAFE_DESTINATION_MARKER + "destination_resolves_to_non_public_address") from _UnsafeDestinationError(host)
+        literal = addresses[0]
+        stream = self._delegate.connect_tcp(literal, port, timeout=timeout,
+            local_address=local_address, socket_options=socket_options)
+        peer = stream.get_extra_info("server_addr")
+        if not peer or not self._is_public(peer[0]) or ipaddress.ip_address(peer[0].split("%", 1)[0]) != ipaddress.ip_address(literal.split("%", 1)[0]):
+            stream.close()
+            import httpcore
+            raise httpcore.ConnectError(_UNSAFE_DESTINATION_MARKER + "connected_peer_did_not_match_pinned_address") from _UnsafeDestinationError(host)
+        return stream
+
+
+class _PublicHTTPSHTTPTransport(httpx.HTTPTransport):
+    """Default direct transport with DNS-rebinding-resistant address pinning."""
+
+    def __init__(self):
+        super().__init__(verify=True, trust_env=False, retries=0)
+        pool = getattr(self, "_pool", None)
+        backend = getattr(pool, "_network_backend", None)
+        if pool is None or backend is None:
+            raise RuntimeError("secure_network_backend_unavailable")
+        # httpcore 1.0.x is pinned by requirements.lock. TLS, pooling and
+        # certificate validation remain owned by the locked HTTPX transport.
+        pool._network_backend = _PublicAddressBackend(backend)
 
 @dataclass(frozen=True)
 class FetchResult:
@@ -37,6 +144,13 @@ class FetchResult:
     cache_origin: str = "network"
     ttl_seconds: int | None = None
     ttl_remaining_seconds: float | None = None
+    redirect_chain: tuple[dict, ...] = ()
+    network_attempts: int = 0
+    total_response_body_bytes: int = 0
+    method: str = "GET"
+    operation: str = "read_source"
+    request_sha256: str = ""
+    replay_metadata: dict | None = None
 
     def source_ref(self) -> dict:
         served=self.served_at or datetime.now(timezone.utc).isoformat()
@@ -55,6 +169,10 @@ class FetchResult:
                 "tls_verification": self.tls_verification,"served_at":served,"age_seconds":age,
                 "timestamp_valid":valid,"cache_origin":self.cache_origin,"ttl_seconds":self.ttl_seconds,
                 "ttl_remaining_seconds":self.ttl_remaining_seconds,
+                "redirect_chain":list(self.redirect_chain),
+                "network_attempts":self.network_attempts,
+                "total_response_body_bytes":self.total_response_body_bytes,
+                "method":self.method,"operation":self.operation,"request_sha256":self.request_sha256,
                 "ttl_valid": self.ttl_remaining_seconds > 0 if self.freshness == "cached" and self.ttl_remaining_seconds is not None else None}
 
 _EVIDENCE_LOCK_GUARD = RLock()
@@ -77,7 +195,10 @@ class EvidenceRecorder:
         self.root.mkdir(parents=True, exist_ok=True)
         target = self.root / result.sha256
         body_path, meta_path = target.with_suffix(".body"), target.with_suffix(".json")
-        observation = {**result.source_ref(), "content_encoding": result.content_encoding}
+        request_sha256=result.request_sha256 or SourceClient.request_digest(result.method,SourceClient.canonical_url(result.requested_url),DEFAULT_ACCEPT)
+        observation = {**result.source_ref(), "request_sha256":request_sha256,
+            "bank_id":getattr(self.profile.profile,'bank_id',getattr(self.profile.profile,'site_id','legacy')),
+            "content_encoding": result.content_encoding}
         with self._lock:
             if body_path.exists():
                 if body_path.read_bytes() != result.body: raise SourceError("evidence_hash_collision")
@@ -104,7 +225,8 @@ class EvidenceRecorder:
                 "observations":observations,
                 "body_representation":"httpx.Response.iter_bytes decoded entity bytes before charset decoding and parsing",
                 "tls_verification":"verified",
-                "redirect_policy":"manual; every hop validated against exact HTTPS host allowlist"}
+                "redirect_policy":"manual; every hop requires exact trusted authorization",
+                "redirect_chain":list(result.redirect_chain)}
             temporary = self.root / (result.sha256 + "." + uuid4().hex + ".json.tmp")
             temporary.write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
             os.replace(temporary,meta_path)
@@ -113,7 +235,7 @@ class EvidenceRecorder:
 class SourceClient:
     """GET-only HTTPS client with exact host allowlists, bounded retries/cache and response evidence."""
     def __init__(self, profile: LoadedProfile | LoadedSiteProfile, *, transport: httpx.BaseTransport | None = None,
-                 clock=None, monotonic_clock=None):
+                 clock=None, monotonic_clock=None, budget_authority=None):
         self.profile = profile
         self.allowed_hosts = frozenset(profile.profile.official_domains)
         self._transport = transport
@@ -124,6 +246,36 @@ class SourceClient:
         self._cache_lock = RLock()
         self._capacity = 128
         self.evidence = EvidenceRecorder(profile)
+        self.budget_authority = budget_authority
+
+    def set_budget_authority(self, authority) -> None:
+        """Attach the trusted host's shared accounting authority before dispatch."""
+        if authority is not None and self.budget_authority not in (None, authority):
+            raise ValueError("source_budget_authority_mismatch")
+        self.budget_authority=authority
+
+    def _reserve_dispatch(self, *, operation: str, url: str, method: str,
+                          request_bytes: int, max_response_bytes: int, deadline_seconds: float):
+        authority=self.budget_authority
+        if authority is None:return None
+        try:
+            reservation=authority.reserve_dispatch(bank_id=getattr(self.profile.profile,"bank_id",getattr(self.profile.profile,"site_id","legacy")),
+                operation=operation,exact_url=url,method=method,request_bytes=request_bytes,
+                max_response_bytes=max_response_bytes,deadline_seconds=deadline_seconds)
+        except Exception as exc:raise SourceError("request_budget_authority_error") from exc
+        if reservation is None:raise SourceError("request_budget_exhausted")
+        return reservation
+
+    def _account_dispatch_bytes(self, reservation, count: int) -> None:
+        if reservation is None or self.budget_authority is None:return
+        try:allowed=self.budget_authority.record_response_bytes(reservation,count) is True
+        except Exception as exc:raise SourceError("request_budget_authority_error") from exc
+        if not allowed:raise SourceError("request_budget_exhausted")
+
+    def _settle_dispatch(self, reservation, *, response_bytes: int, outcome: str) -> None:
+        if reservation is None or self.budget_authority is None:return
+        try:self.budget_authority.settle_dispatch(reservation,response_bytes=response_bytes,outcome=outcome)
+        except Exception:pass
 
     def validate_url(self, url: str) -> None:
         try: parsed = urlsplit(url)
@@ -132,14 +284,21 @@ class SourceClient:
                 or parsed.port not in (None, 443) or parsed.fragment):
             raise SourceError("blocked", "URL is outside the public HTTPS allowlist")
 
+    @staticmethod
+    def canonical_url(url: str) -> str:
+        """Return HTTPX's exact encoded request URL used for authorization and evidence."""
+        try:return str(httpx.URL(url))
+        except (TypeError,ValueError) as exc:raise SourceError("blocked","invalid URL") from exc
+
     def _http(self) -> httpx.Client:
         if self._client is None:
             cfg = self.profile.profile.runtime
+            transport = self._transport if self._transport is not None else _PublicHTTPSHTTPTransport()
             self._client = httpx.Client(verify=True, follow_redirects=False,
                 timeout=httpx.Timeout(cfg.timeout_seconds, connect=cfg.connect_timeout_seconds),
                 headers={"User-Agent": "Shahab-MCP-Core/0.2.0 (public-read-only)",
                          "Accept": "text/html,application/xhtml+xml,application/xml,text/xml,application/json,application/ld+json,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain"},
-                limits=httpx.Limits(max_connections=6, max_keepalive_connections=3), transport=self._transport)
+                limits=httpx.Limits(max_connections=6, max_keepalive_connections=3), transport=transport)
         return self._client
 
     def close(self) -> None:
@@ -147,10 +306,17 @@ class SourceClient:
             self._client.close()
             self._client = None
 
-    def _cache_key(self, url: str, accept: str) -> tuple[str, str, str]:
-        return getattr(self.profile.profile, 'site_id', getattr(self.profile.profile, 'bank_id', 'legacy')), url, accept.strip().lower()
+    def _cache_key(self, url: str, accept: str, operation: str, request_sha256: str) -> tuple[str, str, str, str, str]:
+        return (getattr(self.profile.profile, 'site_id', getattr(self.profile.profile, 'bank_id', 'legacy')),
+                operation, "GET", url, request_sha256)
 
-    def _replay(self, url: str, *, accept: str, max_bytes: int) -> FetchResult:
+    @staticmethod
+    def request_digest(method: str, url: str, accept: str, body: bytes | None = None) -> str:
+        body_hash=sha256(body).hexdigest() if body is not None else None
+        canonical=json.dumps([method.upper(),url,accept.strip().lower(),body_hash],ensure_ascii=False,separators=(",",":"))
+        return sha256(canonical.encode("utf-8")).hexdigest()
+
+    def _replay(self, url: str, *, accept: str, max_bytes: int, operation: str, request_sha256: str) -> FetchResult:
         configured = self.profile.profile.runtime.replay_directory
         if not configured: raise SourceError("replay_not_configured")
         root = self.profile.resolve_project_path(configured)
@@ -160,7 +326,13 @@ class SourceClient:
                 meta=json.loads(meta_path.read_text(encoding="utf-8"))
                 observations=meta.get("observations") or [meta]
                 for observation in observations:
-                    if observation.get("requested_url")==url or observation.get("url")==url or observation.get("final_url")==url:
+                    try:observed_request=self.canonical_url(observation.get("requested_url"))
+                    except SourceError:continue
+                    if (observed_request==url
+                            and observation.get("method","GET")=="GET"
+                            and observation.get("operation",operation)==operation
+                            and observation.get("request_sha256",request_sha256)==request_sha256
+                            and observation.get("bank_id",getattr(self.profile.profile,'bank_id',getattr(self.profile.profile,'site_id','legacy')))==getattr(self.profile.profile,'bank_id',getattr(self.profile.profile,'site_id','legacy'))):
                         replay_meta={**meta,**observation}
                         matches.append((observation.get("observed_at", ""), meta_path, replay_meta))
             except (OSError, ValueError): continue
@@ -174,23 +346,34 @@ class SourceClient:
         digest=sha256(body).hexdigest()
         if digest != meta.get("sha256") or len(body) != meta.get("response_bytes"):
             raise SourceError("replay_metadata_mismatch")
-        final=meta.get("url", meta.get("final_url", url)); self.validate_url(final)
+        final=self.canonical_url(meta.get("url", meta.get("final_url", url))); self.validate_url(final)
         ctype=meta.get("content_type", "").split(";",1)[0].strip().lower()
         accepted={x.split(";",1)[0].strip().lower() for x in accept.split(",")}
         if ctype and "*/*" not in accepted and ctype not in accepted: raise SourceError("unsupported_content_type")
         if meta.get("status_code") != 200 or not body: raise SourceError("replay_not_successful")
         return FetchResult(url, final, 200, ctype, meta.get("content_encoding"), body, digest,
                            observed or meta.get("observed_at", ""), "offline", len(body), 0.0,
-                           served_at=self._clock().isoformat(),cache_origin="replay")
+                           served_at=self._clock().isoformat(),cache_origin="replay",
+                           redirect_chain=tuple(meta.get("redirect_chain") or []),method="GET",operation=operation,
+                           request_sha256=request_sha256,replay_metadata=meta)
 
-    def fetch(self, url: str, *, accept: str = "text/html,application/xhtml+xml,application/xml,text/xml,application/json,application/ld+json,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain",
-              ttl_seconds: int | None = None, max_bytes: int | None = None, force_refresh: bool = False) -> FetchResult:
+    def fetch(self, url: str, *, accept: str = DEFAULT_ACCEPT,
+              ttl_seconds: int | None = None, max_bytes: int | None = None, force_refresh: bool = False,
+              redirect_authorizer: Callable[[str, str, int, str], bool] | None = None,
+              operation: str = "read_source", cache_authorizer=None, replay_authorizer=None) -> FetchResult:
+        self.validate_url(url)
+        url=self.canonical_url(url)
         self.validate_url(url)
         cfg=self.profile.profile.runtime
+        request_sha256=self.request_digest("GET",url,accept)
         ttl=cfg.cache_ttl_seconds if ttl_seconds is None else max(0, ttl_seconds)
         limit=cfg.max_response_bytes if max_bytes is None else min(max_bytes, cfg.max_response_bytes)
-        if cfg.replay_directory: return self._replay(url, accept=accept, max_bytes=limit)
-        key=self._cache_key(url, accept); now=self._monotonic()
+        if cfg.replay_directory:
+            result=self._replay(url,accept=accept,max_bytes=limit,operation=operation,request_sha256=request_sha256)
+            if replay_authorizer is not None and replay_authorizer(result) is not True:
+                raise SourceError("replay_authorization_denied")
+            return result
+        key=self._cache_key(url, accept, operation, request_sha256); now=self._monotonic()
         with self._cache_lock:
             if force_refresh: self._cache.pop(key, None)
             cached=self._cache.get(key)
@@ -198,31 +381,94 @@ class SourceClient:
                 self._cache.move_to_end(key)
                 old=cached[1]
                 if len(old.body)>limit: raise SourceError("response_too_large")
+                if cache_authorizer is not None and cache_authorizer(old) is not True:
+                    raise SourceError("cache_authorization_denied")
                 return FetchResult(old.requested_url, old.final_url, old.status_code, old.content_type,
                                    old.content_encoding, old.body, old.sha256, old.observed_at, "cached",
                                    old.response_bytes, 0.0, served_at=self._clock().isoformat(),
-                                   cache_origin="memory",ttl_seconds=ttl,ttl_remaining_seconds=max(0.0,cached[0]-now))
+                                   cache_origin="memory",ttl_seconds=ttl,ttl_remaining_seconds=max(0.0,cached[0]-now),
+                                   method=old.method,operation=old.operation,request_sha256=old.request_sha256)
             if cached: self._cache.pop(key, None)
         started=self._monotonic(); current=url; redirects=0; retried=False
+        deadline=started+cfg.timeout_seconds
+        redirect_chain=[];visited={url};attempts=0;total_response_bytes=0
         try:
             client=self._http()
             while True:
+                remaining=deadline-self._monotonic()
+                if remaining<=0:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                 self.validate_url(current)
-                with client.stream("GET", current, headers={"Accept": accept}) as response:
+                request_timeout=httpx.Timeout(remaining,connect=min(cfg.connect_timeout_seconds,remaining))
+                reservation=self._reserve_dispatch(operation=operation,url=current,method="GET",request_bytes=0,
+                    max_response_bytes=limit,deadline_seconds=remaining)
+                attempts+=1
+                attempt_started_bytes=total_response_bytes;attempt_outcome="transport_error"
+                try:
+                  with client.stream("GET", current, headers={"Accept": accept},timeout=request_timeout) as response, _close_at_deadline(response,remaining) as deadline_expired:
                     if response.status_code in (301,302,303,307,308):
-                        if redirects >= cfg.max_redirects: raise SourceError("redirect_limit")
                         location=response.headers.get("location")
-                        if not location: raise SourceError("redirect_invalid")
-                        current=urljoin(current, location); self.validate_url(current); redirects+=1; continue
+                        if not location:
+                            redirect_chain.append({"from_url":current,"status_code":response.status_code,
+                                "location":None,"decision":"denied","reason":"redirect_invalid"})
+                            raise SourceError("redirect_invalid",redirect_chain=redirect_chain)
+                        try:target=self.canonical_url(urljoin(current, location))
+                        except ValueError as exc:
+                            redirect_chain.append({"from_url":current,"status_code":response.status_code,
+                                "location":location,"decision":"denied","reason":"redirect_invalid"})
+                            raise SourceError("redirect_invalid",redirect_chain=redirect_chain) from exc
+                        try:self.validate_url(target)
+                        except SourceError as exc:
+                            redirect_chain.append({"from_url":_redact_url(current),"to_url":_redact_url(target),"status_code":response.status_code,
+                                "location":_redact_url(location),"method":"GET","decision":"denied","reason":exc.code})
+                            raise SourceError(exc.code,redirect_chain=redirect_chain) from exc
+                        if target in visited:
+                            redirect_chain.append({"from_url":_redact_url(current),"to_url":_redact_url(target),"status_code":response.status_code,
+                                "location":_redact_url(location),"method":"GET","decision":"denied","reason":"redirect_loop"})
+                            raise SourceError("redirect_loop",redirect_chain=redirect_chain)
+                        if redirects >= cfg.max_redirects:
+                            redirect_chain.append({"from_url":_redact_url(current),"to_url":_redact_url(target),"status_code":response.status_code,
+                                "location":_redact_url(location),"method":"GET","decision":"denied","reason":"redirect_limit"})
+                            raise SourceError("redirect_limit",redirect_chain=redirect_chain)
+                        if redirect_authorizer is None:
+                            authorized=False
+                        else:
+                            try:authorized=redirect_authorizer(current,target,response.status_code,"GET") is True
+                            except Exception as exc:
+                                redirect_chain.append({"from_url":_redact_url(current),"to_url":_redact_url(target),"status_code":response.status_code,
+                                    "location":_redact_url(location),"method":"GET","decision":"denied","reason":"redirect_authorization_error"})
+                                raise SourceError("redirect_authorization_error",redirect_chain=redirect_chain) from exc
+                        redirect_chain.append({"from_url":_redact_url(current),"to_url":_redact_url(target),"status_code":response.status_code,
+                            "location":_redact_url(location),"method":"GET","decision":"authorized" if authorized else "denied",
+                            "reason":None if authorized else "redirect_unauthorized"})
+                        if not authorized:raise SourceError("redirect_unauthorized",redirect_chain=redirect_chain)
+                        for chunk in response.iter_bytes(64*1024):
+                            total_response_bytes+=len(chunk)
+                            self._account_dispatch_bytes(reservation,len(chunk))
+                            if total_response_bytes>limit:raise SourceError("response_too_large",redirect_chain=redirect_chain)
+                            if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
+                        if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
+                        attempt_outcome="redirect"
+                        current=target;visited.add(target);redirects+=1;continue
                     if response.status_code in (502,503,504) and not retried:
+                        for chunk in response.iter_bytes(64*1024):
+                            total_response_bytes+=len(chunk)
+                            self._account_dispatch_bytes(reservation,len(chunk))
+                            if total_response_bytes>limit:raise SourceError("response_too_large",redirect_chain=redirect_chain)
+                            if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
+                        if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
+                        attempt_outcome="retry"
                         retried=True; continue
                     if response.status_code != 200:
                         raise SourceError("http_error", f"HTTP {response.status_code}", status_code=response.status_code)
                     chunks=[]; size=0
                     for chunk in response.iter_bytes(64*1024):
                         size+=len(chunk)
-                        if size>limit: raise SourceError("response_too_large")
+                        total_response_bytes+=len(chunk)
+                        self._account_dispatch_bytes(reservation,len(chunk))
+                        if total_response_bytes>limit: raise SourceError("response_too_large",redirect_chain=redirect_chain)
+                        if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                         chunks.append(chunk)
+                    if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                     body=b"".join(chunks)
                     if not body: raise SourceError("empty_response")
                     ctype=response.headers.get("content-type", "").split(";",1)[0].strip().lower()
@@ -232,15 +478,107 @@ class SourceClient:
                     result=FetchResult(url, str(response.url), response.status_code, ctype,
                         response.headers.get("content-encoding"), body, sha256(body).hexdigest(),
                         self._clock().isoformat(), "live", len(body), round((self._monotonic()-started)*1000,3),
-                        served_at=self._clock().isoformat(),cache_origin="network",ttl_seconds=ttl)
+                        served_at=self._clock().isoformat(),cache_origin="network",ttl_seconds=ttl,
+                        redirect_chain=tuple(redirect_chain),network_attempts=attempts,
+                        total_response_body_bytes=total_response_bytes,method="GET",operation=operation,
+                        request_sha256=request_sha256)
                     self.evidence.save(result)
                     if ttl:
                         with self._cache_lock:
                             self._cache[key]=(self._monotonic()+ttl,result); self._cache.move_to_end(key)
                             while len(self._cache)>self._capacity: self._cache.popitem(last=False)
+                    attempt_outcome="response"
                     return result
-        except SourceError: raise
-        except httpx.TimeoutException as exc: raise SourceError("timeout") from exc
-        except httpx.ConnectError as exc: raise SourceError("network_unavailable") from exc
-        except httpx.TransportError as exc: raise SourceError("transport_error", type(exc).__name__) from exc
+                finally:
+                    self._settle_dispatch(reservation,response_bytes=total_response_bytes-attempt_started_bytes,outcome=attempt_outcome)
+        except SourceError as exc:
+            exc.network_attempts=attempts;exc.response_body_bytes=total_response_bytes
+            raise
+        except httpx.TimeoutException as exc:
+            code="deadline_exceeded" if self._monotonic()>=deadline else "timeout"
+            raise SourceError(code,network_attempts=attempts,response_body_bytes=total_response_bytes,redirect_chain=redirect_chain) from exc
+        except httpx.ConnectError as exc:
+            chain=[];seen=set();cause=exc
+            while cause is not None and id(cause) not in seen:
+                seen.add(id(cause));chain.append(cause);cause=cause.__cause__ or cause.__context__
+            if any(isinstance(item,_UnsafeDestinationError) or str(item).startswith(_UNSAFE_DESTINATION_MARKER) for item in chain):
+                raise SourceError("blocked_destination") from exc
+            if any(isinstance(item,(ssl.SSLError,ssl.CertificateError)) for item in chain):
+                raise SourceError("tls_error") from exc
+            if any(isinstance(item,socket.gaierror) for item in chain):
+                raise SourceError("dns_error") from exc
+            raise SourceError("network_unavailable") from exc
+        except httpx.TransportError as exc:
+            code="deadline_exceeded" if self._monotonic()>=deadline else "transport_error"
+            raise SourceError(code,type(exc).__name__,network_attempts=attempts,response_body_bytes=total_response_bytes,redirect_chain=redirect_chain) from exc
         except OSError as exc: raise SourceError("evidence_write_failed", type(exc).__name__) from exc
+
+    def post_read(self, url: str, authorization, *, bank_id: str, session_id: str,
+                  operation: str, accept: str = "application/json,application/xml,text/xml,text/plain",
+                  max_bytes: int | None = None) -> FetchResult:
+        """Execute exactly one host-approved, schema-validated read-only POST.
+
+        The caller supplies no method, payload, endpoint, retry or cache controls;
+        all request semantics are carried by the trusted host authorization.
+        """
+        from .authorization import ReadAuthorization
+        if not isinstance(authorization,ReadAuthorization) or not authorization.valid_for(
+                bank_id=bank_id,session_id=session_id,operation=operation,exact_url=url,method="POST"):
+            raise SourceError("post_read_authorization_invalid")
+        if self.budget_authority is None:
+            raise SourceError("request_budget_authority_unavailable")
+        self.validate_url(url)
+        url=self.canonical_url(url)
+        if authorization.exact_url!=url:
+            raise SourceError("post_read_authorization_invalid")
+        cfg=self.profile.profile.runtime
+        limit=min(authorization.max_bytes,cfg.max_response_bytes,max_bytes or cfg.max_response_bytes)
+        started=self._monotonic();deadline=started+cfg.timeout_seconds
+        remaining=deadline-self._monotonic()
+        reservation=self._reserve_dispatch(operation=operation,url=url,method="POST",
+            request_bytes=len(authorization.request_body or b""),max_response_bytes=limit,deadline_seconds=remaining)
+        consumed=0;outcome="transport_error";chain=[]
+        try:
+            client=self._http()
+            timeout=httpx.Timeout(remaining,connect=min(cfg.connect_timeout_seconds,remaining))
+            request=client.build_request("POST",url,content=authorization.request_body,
+                headers={"Accept":accept,"Content-Type":"application/json"},timeout=timeout)
+            if str(request.url)!=authorization.exact_url:
+                raise SourceError("post_read_authorization_url_mismatch")
+            with closing(client.send(request,stream=True,follow_redirects=False)) as response, _close_at_deadline(response,remaining) as deadline_expired:
+                if response.status_code in (301,302,303,307,308):
+                    location=response.headers.get("location")
+                    chain.append({"from_url":_redact_url(url),"to_url":_redact_url(urljoin(url,location)) if location else None,
+                        "status_code":response.status_code,"method":"POST","decision":"denied",
+                        "reason":"post_redirect_requires_separate_authorization"})
+                    raise SourceError("redirect_unauthorized",redirect_chain=chain)
+                if response.status_code!=200:
+                    raise SourceError("http_error",f"HTTP {response.status_code}",status_code=response.status_code)
+                chunks=[]
+                for chunk in response.iter_bytes(64*1024):
+                    if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
+                    consumed+=len(chunk)
+                    if consumed>limit:raise SourceError("response_too_large")
+                    self._account_dispatch_bytes(reservation,len(chunk))
+                    chunks.append(chunk)
+                if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
+                body=b"".join(chunks)
+                if not body:raise SourceError("empty_response")
+                ctype=response.headers.get("content-type","").split(";",1)[0].strip().lower()
+                accepted={x.split(";",1)[0].strip().lower() for x in accept.split(",")}
+                if not ctype or ("*/*" not in accepted and ctype not in accepted):raise SourceError("unsupported_content_type")
+                now=self._clock().isoformat()
+                result=FetchResult(url,str(response.url),200,ctype,response.headers.get("content-encoding"),
+                    body,sha256(body).hexdigest(),now,"live",len(body),round((self._monotonic()-started)*1000,3),
+                    served_at=now,cache_origin="network",ttl_seconds=0,redirect_chain=tuple(chain),
+                    network_attempts=1,total_response_body_bytes=consumed,method="POST",operation=operation,
+                    request_sha256=self.request_digest("POST",url,"application/json",authorization.request_body))
+                self.evidence.save(result);outcome="response";return result
+        except SourceError as exc:
+            exc.network_attempts=1;exc.response_body_bytes=consumed
+            raise
+        except httpx.TimeoutException as exc:raise SourceError("timeout",network_attempts=1,response_body_bytes=consumed) from exc
+        except httpx.TransportError as exc:raise SourceError("transport_error",type(exc).__name__,network_attempts=1,response_body_bytes=consumed) from exc
+        except OSError as exc:raise SourceError("evidence_write_failed",type(exc).__name__,network_attempts=1,response_body_bytes=consumed) from exc
+        finally:
+            self._settle_dispatch(reservation,response_bytes=consumed,outcome=outcome)

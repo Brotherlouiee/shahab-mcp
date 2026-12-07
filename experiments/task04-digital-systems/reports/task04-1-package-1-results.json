@@ -1,0 +1,516 @@
+{
+  "mission": "SHAHAB-MCP-TASK04-1-PACKAGE-1",
+  "status": "PARTIAL_BLOCKED",
+  "updated_at_utc": "2026-12-07T17:07:57.580362Z",
+  "source_base_commit": "903b354b94b6a15bf9d38b005263da8a7e573f8f",
+  "frozen_manifest_commit": "12b18a3279d571335b1e07269dea17b2594f6fa2",
+  "frozen_manifest_sha256": "15438d249e5aa1a551783e45ad95fa1b37d5dda5497ee5f72879c614bfdf469e",
+  "immutable_prompt_sha256": "f78994e63b6123ddc994946c1e5b4a5b403ab8ac80e0de604387460067b398e8",
+  "dependencies": {
+    "lock_path": "mcp core/requirements.lock",
+    "lock_sha256": "37294d602fe5b50dde5fea39a2cce2009a01e29b77776934d9a99b17d083570e",
+    "versions_changed": false,
+    "pip_check": "PASS",
+    "python": "3.12.16",
+    "mcp": "2.3.0",
+    "httpx": "0.29.0",
+    "pydantic": "2.14.4",
+    "beautifulsoup4": "4.15.0",
+    "soupsieve": "4.1.3"
+  },
+  "artifacts": {
+    "candidate_wheel": "experiments/task04-digital-systems/artifacts/shahab_mcp_core-0.2.5.dev12-py3-none-any.whl",
+    "candidate_version": "0.2.5.dev12",
+    "candidate_sha256": "3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f",
+    "stable_wheel": "mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl",
+    "stable_wheel_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
+    "repeat_builds": "2 clean temporary source copies; setuptools.build_meta 84.2.1; SOURCE_DATE_EPOCH=0; byte-identical",
+    "reproducible_build_sha256": "3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f",
+    "wheel_size_comparison": {
+      "baseline_dev7_bytes": 44314,
+      "candidate_dev8_bytes": 49960,
+      "delta_bytes": 5646,
+      "delta_percent": 12.74
+    },
+    "candidate_bytes": 55675
+  },
+  "tests": {
+    "locked_candidate_full_suite": {
+      "result": "PASS",
+      "passed": 107,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 22.587,
+      "environment": "Python 3.12.16; exact unchanged requirements.lock; installed candidate 0.2.5.dev11; MCP SDK 2.3.0",
+      "command": "python -B -m unittest discover -s tests -v",
+      "evidence": "local dev11 full suite; see execution_ledger.jsonl latest dev11 record"
+    },
+    "stdio_targeted_current_run": {
+      "result": "PASS",
+      "tests": 1,
+      "duration_seconds": 3.552,
+      "details": "installed candidate wheel + MCP SDK 2.3.0 over subprocess STDIO; each of two temporary Profiles registered/invoked all 15 tools and separately exercised discovery plus selected read_page"
+    },
+    "observer_authorization_parser_regressions": {
+      "result": "PASS",
+      "details": "covered by the recorded 93-test candidate suite; includes pre-send denials, retry/redirect/replay transport dispatch counts, authorization errors, and link provenance"
+    },
+    "live_bank_tests": {
+      "result": "NOT_RUN",
+      "requests": 0,
+      "reason": "owner will perform live tests; current live authorization not requested"
+    },
+    "windows_ci": {
+      "result": "PASS",
+      "run_id": 47826039813,
+      "commit": "2005386fa8404fb3da4c289910922c477e7d9779",
+      "steps": [
+        "exact lock installation and pip check",
+        "install candidate 0.2.5.dev8",
+        "verify stable and candidate wheels",
+        "complete Core regression"
+      ],
+      "pytest": "93 passed, 37 subtests passed in 19.48s",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47826039813"
+    },
+    "semantic_holdout": {
+      "result": "NOT_EVALUATED"
+    },
+    "windows_initial_run": {
+      "result": "FAILED_PUBLICATION_DEFECT",
+      "run_id": 47824536585,
+      "error": "KeyError project after empty pyproject blob; no product tests executed",
+      "resolved_by_commit": "2005386fa8404fb3da4c289910922c477e7d9779"
+    },
+    "linux_wheel_verification": {
+      "result": "PASS",
+      "script": "mcp core/scripts/verify_wheel.py",
+      "candidate": "0.2.5.dev8",
+      "source_files": 16,
+      "isolated_import": true,
+      "record_verified": true
+    },
+    "runtime_comparison": {
+      "baseline_dev7_suite": {
+        "passed": 84,
+        "duration_seconds": 12.787
+      },
+      "candidate_dev8_suite": {
+        "passed": 93,
+        "duration_seconds": 15.554
+      },
+      "interpretation": "not an apples-to-apples performance comparison because candidate adds 9 tests; same-test timing baseline not measured"
+    },
+    "locked_candidate_full_suite_final": {
+      "result": "PASS",
+      "passed": 99,
+      "failed": 0,
+      "skipped": 0,
+      "environment": "Linux Python 3.12.16; exact unchanged requirements.lock; local source + candidate dev9 installed for actual STDIO subprocess",
+      "command": "PYTHONPATH=src python -B -m unittest discover -s tests -v"
+    },
+    "candidate_dev9_stdio": {
+      "result": "PASS",
+      "tests": 1,
+      "duration_seconds": 3.583,
+      "details": "dev9 installed in isolated locked venv; actual MCP SDK 2.3.0 and subprocess STDIO, both Profiles exercised; 15-tool inventory preserved"
+    },
+    "public_dns_pinning": {
+      "result": "PASS",
+      "tests": 5,
+      "details": "private, mixed private/public, DNS answer change, peer mismatch and SourceClient default transport pre-socket denial; synthetic resolver/dialer only"
+    },
+    "attempt_budget_regressions": {
+      "result": "PASS",
+      "tests": 2,
+      "details": "independent observer counted retry attempts; cumulative consumed decoded body cap and same-fetch deadline prevented subsequent send"
+    },
+    "dev9_wheel_verification": {
+      "result": "PASS",
+      "sha256": "15758d8eee3099a121e7d9b7dd18a89c73fba04c313bc7f6f240b12c39474f61",
+      "source_files": 16,
+      "isolated_import": true,
+      "record_verified": true
+    },
+    "windows_ci_dev9": {
+      "result": "PASS",
+      "run_id": 47833397717,
+      "commit": "6f416e60a23d73f64f1280edf8d7c18d2a3f4aec",
+      "pytest": "99 passed, 0 failed, 0 skipped",
+      "steps": [
+        "exact lock installation and pip check",
+        "install candidate 0.2.5.dev9",
+        "verify stable and candidate wheels",
+        "complete Core regression"
+      ],
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47833397717"
+    },
+    "tk08_holdout": {
+      "result": "BLOCKED_POSITIVE_HOLDOUT_MISS",
+      "report": "experiments/task04-digital-systems/reports/task04-1-tk08-holdout-evaluation.json",
+      "saman_positive_candidates": "0/4",
+      "tourism_positive_candidates": "0/2",
+      "negative_and_ambiguous_false_systems": 0
+    },
+    "dev11_wheel_verification": {
+      "result": "PASS",
+      "sha256": "9c6fb9b227c806eec3e437fb2a39c74398918646d07bf7e4b7ff2c34797713d6",
+      "bytes": 55612,
+      "source_files": 16,
+      "isolated_import": true,
+      "record_verified": true
+    },
+    "dev11_reproducible_builds": {
+      "result": "PASS",
+      "build_count": 2,
+      "byte_identical": true,
+      "backend": "setuptools.build_meta 84.2.1",
+      "source_date_epoch": 0,
+      "sha256": "9c6fb9b227c806eec3e437fb2a39c74398918646d07bf7e4b7ff2c34797713d6"
+    },
+    "dev11_full_stdio": {
+      "result": "PASS",
+      "included_in_suite": true,
+      "stdio_related_tests": "MCP SDK 2.3.0 subprocess; 15 tool inventory; two isolated offline Profiles; synthetic Tourism destination; host-authorized synthetic POST and exact request observer",
+      "live_bank_requests": 0
+    },
+    "dev10_failed_ci": {
+      "result": "FAIL",
+      "run_id": 47843590248,
+      "commit": "02025eccdc7b5a6131d22dfc7a7bf666d0115311",
+      "jobs": {
+        "linux": "8 failures, 4 errors",
+        "windows": "8 failures, 4 errors"
+      },
+      "root_causes": "POST Client.send Response context-manager misuse; parser context regression; Unicode requested-URL assertion representation; negative authorization fixture reused client across different trusted hosts"
+    },
+    "dev11_hosted_ci": {
+      "result": "FAIL_WINDOWS_ONLY",
+      "run_id": 47846915879,
+      "commit": "caa487fa7cb5ead3cd588f0b7e8317eb8472588b",
+      "linux": "PASS",
+      "windows": "1 failed, 106 passed, 42 subtests passed",
+      "failure": "test_deadline_closes_a_blocked_response_without_delivering_partial_body: SourceError not raised",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47846915879"
+    },
+    "dev12_wheel_verification": {
+      "result": "PASS",
+      "sha256": "3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f",
+      "bytes": 55675,
+      "source_files": 16,
+      "isolated_import": true,
+      "record_verified": true
+    },
+    "dev12_reproducible_builds": {
+      "result": "PASS",
+      "build_count": 2,
+      "byte_identical": true,
+      "backend": "setuptools.build_meta 84.2.1",
+      "source_date_epoch": 0,
+      "sha256": "3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f"
+    },
+    "dev12_focused_deadline_regression": {
+      "result": "PASS",
+      "passed": 4,
+      "failed": 0,
+      "duration_seconds": 0.088,
+      "environment": "Python 3.12.16; exact unchanged requirements.lock; installed Wheel 0.2.5.dev12; HTTPX 0.29.0",
+      "command": "python -B -m unittest discover -s tests -p 'test_task041_budget_contract.py' -v"
+    },
+    "dev12_full_suite": {
+      "result": "PASS",
+      "passed": 107,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 19.094,
+      "environment": "Python 3.12.16; exact unchanged requirements.lock; installed Wheel 0.2.5.dev12; MCP SDK 2.3.0; HTTPX 0.29.0",
+      "command": "python -B -m unittest discover -s tests -v"
+    },
+    "dev12_pip_check": "PASS",
+    "dev12_hosted_ci": {
+      "result": "PASS",
+      "run_id": 47849457057,
+      "commit": "09815ab6641b4890f1eb9def04ac6f2dbed0e84d",
+      "linux": "PASS; 107 tests, 0 failures; exact lock, pip check, installed dev12 Wheel and verifier PASS",
+      "windows": "PASS; 107 passed, 42 subtests passed; exact lock, pip check, installed dev12 Wheel and verifier PASS",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47849457057"
+    },
+    "same_scenario_performance_benchmark": {
+      "result": "PASS_MEASURED; slower latency observed",
+      "report": "experiments/task04-digital-systems/reports/task04-1-package-1-performance-benchmark.json",
+      "baseline": "0.2.5.dev7; wheel SHA-256 33cebbdac0cd61c0b55cadf9975a11529a6284c46ce50bf2f378bc686f27afad",
+      "candidate": "0.2.5.dev12; wheel SHA-256 3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f",
+      "same_linux_host_python_lock_fixture_and_observer": true,
+      "measured_calls_per_wheel": 30,
+      "warmups_per_wheel": 10,
+      "measured_dispatches_per_wheel": 30,
+      "measured_response_bytes_per_wheel": 1966590,
+      "fixture_bytes_per_call": 65553,
+      "fixture_sha256": "4b20f3955afc9bc1c741bef568e22fd991f8b1a81619dd0e3c867e8a49723031",
+      "dev7_median_ms": 0.5415825,
+      "dev12_median_ms": 0.844154,
+      "median_latency_change_percent": 55.87,
+      "dev7_p95_ms": 0.689828,
+      "dev12_p95_ms": 1.105265,
+      "p95_latency_change_percent": 60.22,
+      "interpretation": "Dev12 is 0.303 ms slower at median in this small offline SourceClient scenario. No approved SLO/threshold exists, so no pass/fail claim is based on this delta; it is recorded as a performance regression observation."
+    },
+    "dev13_hosted_ci": {
+      "run_id": 47874619952,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47874619952",
+      "head_sha": "1c0b656b913645d1a943be8ed9f931918efa923e",
+      "conclusion": "success",
+      "jobs": {
+        "windows-python312": "success",
+        "linux-python312": "success"
+      },
+      "steps": "exact lock installation, pip check, installed dev13 Wheel, wheel verifier, complete Core regression"
+    }
+  },
+  "evidence_boundaries": {
+    "saman_seed_sha256": "2c6804bf092f15404fe6bfe6cdb2284f82a1343859b0ef4b49ce254df2ad9dae",
+    "saman_destination_sha256": "679eb59b31e616c4de79c904d4f6f6f81488bca5d0b7ae1e4e9c80f1a942b638",
+    "tourism_seed_sha256": "696b03d09143dd358ec78461f90a76b4988025f07d30e37471ecb0fd4a5504b7",
+    "tourism_destination": "synthetic offline body; explicitly not a Tourism bank capture",
+    "profiles": "temporary minimal test Profiles, not copies of production bank Profiles",
+    "observer": "test-side HTTPX transport observer records actual dispatches for controlled tests; no live packet capture"
+  },
+  "gates": {
+    "G1": "PASS: frozen manifest/prompt hashes and exact unchanged lock verified",
+    "G2": "BLOCKED: TK08 frozen semantic positives remain 0/6 from the prior evaluation and were not used for tuning; independent calibration source is unavailable; production cross-process host-issued cumulative authority is unverified",
+    "G3": "PASS (offline technical integration): installed dev12 Wheel + MCP SDK 2.3.0; two bank-mapped temporary Profiles with real captured seeds; all 15 tools and selected destination path invoked for each bank over STDIO. Tourism destination body is explicitly synthetic. Live bank/content acceptance remains NOT_RUN at owner instruction and is not claimed.",
+    "G4": "PASS: dev12 reproducible build, wheel verifier, exact-lock pip check, Linux and Windows CI, installed-wheel 107-test suite/15-tool STDIO, and 30-sample same-scenario dev7 comparison completed. Measured dev12 median latency is 55.87% higher (0.844 ms vs 0.542 ms) in the synthetic offline fixture; no SLO was defined, so this is recorded, not treated as a threshold failure."
+  },
+  "forbidden_changes": {
+    "requirements_lock_modified": false,
+    "stable_wheel_modified": false,
+    "production_bank_profiles_modified": false,
+    "stable_core_wheel_modified": false,
+    "live_tests_repeated": false,
+    "merge_tag_release": false
+  },
+  "blocking_gaps": [
+    "TK08: frozen semantic positives 0/6; no independent authorized calibration source; do not retune holdout",
+    "TK05: synthetic host provider proves same-process concurrent client/session accounting, but a production cross-process host authority was not available or verified"
+  ],
+  "publish_correction": {
+    "root_cause": "first API publication used repository-root path prefix from inside mcp core, producing zero-byte blobs; initial 16,000-byte Base64 chunks also had invalid independent padding boundaries",
+    "initial_failed_commit": "b8333b0f3c7728ff755dca210df93e4e4b491093",
+    "first_ci_run": 47824536585,
+    "correction_commit": "2005386fa8404fb3da4c289910922c477e7d9779",
+    "corrected_files": 23,
+    "corrected_bytes": 682467,
+    "blob_sha_validation": "all returned GitHub blob SHA-1 values matched local git hash-object",
+    "status": "RESOLVED; corrected Windows CI PASS"
+  },
+  "history": {
+    "dev9_result_reference": {
+      "candidate_version": "0.2.5.dev9",
+      "wheel_sha256": "15758d8eee3099a121e7d9b7dd18a89c73fba04c313bc7f6f240b12c39474f61",
+      "full_suite": "99 passed",
+      "windows_ci_run": 47833397717
+    },
+    "dev11_result_reference": {
+      "candidate_version": "0.2.5.dev11",
+      "wheel_sha256": "9c6fb9b227c806eec3e437fb2a39c74398918646d07bf7e4b7ff2c34797713d6",
+      "full_suite": "107 passed locally",
+      "hosted_ci_run": 47846915879,
+      "hosted_ci_result": "Linux PASS; Windows FAIL on blocked-response deadline test"
+    },
+    "dev12_final_code_reference": {
+      "candidate_version": "0.2.5.dev12",
+      "wheel_sha256": "3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f",
+      "full_suite": "107 passed locally and on Linux/Windows hosted CI",
+      "hosted_ci_run": 47849457057,
+      "same_scenario_performance_report": "experiments/task04-digital-systems/reports/task04-1-package-1-performance-benchmark.json"
+    }
+  },
+  "overall_status": "PASS_OFFLINE_WITH_DOCUMENTED_LIMITATIONS",
+  "final_acceptance": {
+    "mission": "SHAHAB-MCP-TASK04-1-PR12-FINAL-ACCEPTANCE",
+    "criteria_version": "task04.1-package1-v2-owner-resolved",
+    "criteria_sha256": "9826171b90f4e688a24bf8b045aeb1e46469d67163fef243e047a47a821c8f7c",
+    "budget_oracle_sha256": "c37cfd98d6a9ed3e70ccd6aee94ddc91a87793ad407a6244479e467ada6da3f5",
+    "immutable_manifest_sha256": "15438d249e5aa1a551783e45ad95fa1b37d5dda5497ee5f72879c614bfdf469e",
+    "prompt_v4_sha256": "f78994e63b6123ddc994946c1e5b4a5b403ab8ac80e0de604387460067b398e8",
+    "owner_task_sha256": "03949393656cbc3484ba78202ff6753e1857962eb828b3fa93a0885e12bbc7fb",
+    "candidate": {
+      "version": "0.2.5.dev13",
+      "wheel": "experiments/task04-digital-systems/artifacts/shahab_mcp_core-0.2.5.dev13-py3-none-any.whl",
+      "wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
+      "bytes": 56263,
+      "requirements_lock_sha256": "37294d602fe5b50dde5fea39a2cce2009a01e29b77776934d9a99b17d083570e",
+      "locked_versions_changed": false,
+      "mcp_sdk": "2.3.0",
+      "python": "3.12.16"
+    },
+    "root_cause_and_fix": {
+      "finding": "Tourism captures place the link title in h4.sis-title and its explanatory sentence in a sibling p inside the same li. The former parser stopped at h4 and then mixed text from adjacent cards through the list sibling group.",
+      "fix": "For heading links only, capture bounded text from their containing li/tr when it adds non-label text; record list item index and a bounded concrete DOM path; do not add sibling-card labels when same-item context exists. No page-wide fallback, label alias, classification, or URL-based inference was added.",
+      "files": [
+        "mcp core/src/shahab_mcp_core/parsers.py",
+        "mcp core/tests/test_task041_raw_capture_oracle.py"
+      ]
+    },
+    "tests": {
+      "complete_locked_candidate_suite": {
+        "status": "PASS",
+        "passed": 111,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 30.333,
+        "command": "python -m unittest discover -s tests -v",
+        "environment": "isolated locked venv; installed 0.2.5.dev13 Wheel; MCP SDK 2.3.0"
+      },
+      "tk08_frozen_raw_capture_oracle": {
+        "status": "PASS",
+        "positive_occurrences": "6/6; exact raw labels/hrefs and resolved URLs; source-body hashes matched",
+        "negative_and_ambiguous_controls": "preserved; two distinct Tourism FAQ occurrences; Saman FAQ absent in raw bytes; external FOIA and ambiguous entry not promoted",
+        "metamorphic_controls": "DOM reorder and label rename retained same-item context without importing adjacent-card text",
+        "semantic_gold": "NOT_ASSERTED; revised criterion is evidence extraction only; historical semantic 0/6 remains unchanged under the old criterion"
+      },
+      "tk05_separate_host_process_ipc_budget": {
+        "status": "PASS",
+        "host": "independent spawned process owning the quota; file-based request/response IPC",
+        "aggregate_demand": "3+4+4",
+        "transport_dispatches": 10,
+        "pre_dispatch_denials": 1,
+        "response_bytes": 5242880,
+        "race": "two separate callers raced for the final request/byte allowance; one was denied before transport",
+        "restart": "caller process restarted after partial demand; host counters persisted",
+        "limitations": "synthetic host fixture only; no production host/router/database deployment claim"
+      },
+      "stdio_and_tool_inventory": {
+        "status": "PASS_OFFLINE",
+        "mcp_sdk": "2.3.0",
+        "tools": "15 registered and invoked for each of two temporary bank mappings",
+        "selected_destination": "offline captured seed and synthetic Tourism destination; no implicit fetch",
+        "synthetic_read_only_post": "covered by real SDK/STDIO fixture and independent transport observer"
+      },
+      "dependency_health": "pip check PASS",
+      "wheel_verifier": "PASS; source/wheel parity, metadata, installed import and RECORD verified",
+      "reproducible_build": "PASS; two clean builds byte-identical",
+      "live_bank_requests": 0,
+      "live_tests": "NOT_RUN per owner instruction"
+    },
+    "post_change_same_fixture_performance_comparison": {
+      "status": "MEASURED; no SLO threshold exists",
+      "environment": "same Linux x86_64 Python 3.12.16 locked venv and HTTPX MockTransport for both wheels",
+      "fixture": {
+        "method": "GET",
+        "url": "https://bank.example.test/same",
+        "body_bytes": 65549,
+        "body_sha256": "152fc155c9c34f1794fcc8e3a0a36e57e2e4ad5581aed0707ad147d0c6847cb9",
+        "cache": "disabled with force_refresh=True and ttl_seconds=0; same temporary evidence directory per wheel run",
+        "warmups_per_wheel": 10,
+        "measured_calls_per_wheel": 30,
+        "dispatches_including_warmups_per_wheel": 40
+      },
+      "dev12": {
+        "wheel_sha256": "3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f",
+        "median_ms": 1.359833,
+        "p95_ms": 1.910209,
+        "samples_ms": [
+          1.052315,
+          1.538495,
+          1.181244,
+          1.005846,
+          1.084196,
+          1.188511,
+          1.291943,
+          1.347718,
+          1.362564,
+          1.416969,
+          1.237265,
+          1.396258,
+          1.308766,
+          1.214764,
+          1.57601,
+          1.211671,
+          1.202918,
+          1.357102,
+          1.329654,
+          1.348002,
+          1.701398,
+          1.609322,
+          1.910209,
+          1.86936,
+          1.624443,
+          1.625287,
+          1.812676,
+          1.450868,
+          1.693348,
+          2.04609
+        ]
+      },
+      "dev13": {
+        "wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
+        "median_ms": 1.5879125,
+        "p95_ms": 2.471361,
+        "samples_ms": [
+          1.293827,
+          2.172493,
+          1.385742,
+          1.245493,
+          2.076579,
+          1.305533,
+          1.631719,
+          1.235147,
+          1.136443,
+          1.280294,
+          1.316473,
+          1.341625,
+          1.125815,
+          1.299728,
+          1.307571,
+          1.442437,
+          2.525235,
+          1.99654,
+          1.395652,
+          1.822757,
+          1.983054,
+          1.856867,
+          2.266544,
+          1.877678,
+          2.194274,
+          1.738057,
+          1.794694,
+          2.009965,
+          2.471361,
+          1.544106
+        ]
+      },
+      "change": {
+        "median_percent": 16.77,
+        "p95_percent": 29.38,
+        "interpretation": "Dev13 measured slower in this short sequential fixture run. Timing variability is visible; this result is recorded as a regression observation and is not converted to a quality failure without an approved SLO."
+      }
+    },
+    "gates": {
+      "G1": "PASS: immutable hashes, exact lock and stable 0.2.4 Wheel hash rechecked",
+      "G2": "PASS_OFFLINE_PACKAGE_CRITERIA: TK05 host-process budget fixture and TK08 raw-capture extraction plus carried-forward suite pass; no semantic Gold or live bank acceptance claim",
+      "G3": "PASS_OFFLINE_TECHNICAL: installed candidate, real MCP SDK/STDIO, 15 tools on both temporary bank mappings and selected-destination flow pass",
+      "G4": "PASS: reproducible Wheel, verifier, exact lock, pip check, Linux/Windows hosted CI and same-fixture performance measurement completed; slowdown observation retained."
+    },
+    "overall_status": "PASS_OFFLINE_WITH_DOCUMENTED_LIMITATIONS",
+    "restrictions_respected": {
+      "requirements_lock_changed": false,
+      "stable_core_or_wheel_changed": false,
+      "production_bank_profiles_or_software_changed": false,
+      "live_bank_requests": 0,
+      "semantic_gold_generated": false,
+      "merge_tag_release_or_package_2": false
+    },
+    "hosted_ci": {
+      "run_id": 47874619952,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47874619952",
+      "head_sha": "1c0b656b913645d1a943be8ed9f931918efa923e",
+      "conclusion": "success",
+      "jobs": {
+        "windows-python312": "success",
+        "linux-python312": "success"
+      },
+      "steps": "exact lock installation, pip check, installed dev13 Wheel, wheel verifier, complete Core regression"
+    }
+  }
+}

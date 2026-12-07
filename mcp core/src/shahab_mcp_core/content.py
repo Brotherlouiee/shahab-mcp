@@ -50,7 +50,7 @@ class ContentMixin:
     def _read_document(self,document_id,page_range=None,sheet=None,max_rows=100,max_chars=12000):
         row=self.registry.get('documents',document_id)
         if not row:return response('not_found',warnings=['document_id_not_observed'])
-        result=self.client.fetch(row['url'],accept='application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain,application/octet-stream')
+        result=self._fetch(row['url'],accept='application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain,application/octet-stream')
         data=parse_document(result.body,url=result.final_url,content_type=result.content_type,page_range=page_range,sheet=sheet,max_rows=self._limit(max_rows,1000),max_chars=self._limit(max_chars,40000),claimed_type=row.get('claimed_document_type'))
         stored=self.registry.put("documents","document",row["url"],{**row,"search_content":searchable_content(data),
             "content_source_url":result.final_url,"content_source_sha256":result.sha256,
@@ -67,28 +67,40 @@ class ContentMixin:
             return response('not_supported',{'systems':[],'external_references':[]},warnings=['digital_system_classification_not_configured'])
         urls=self._urls("digital_systems")
         if not urls:return self._unconfigured("digital_systems",{"systems":[],"external_references":[]})
-        results,records=self._fetch_html_route("digital_systems");refs=[];systems=[];seen=set()
+        results,records=self._fetch_html_route("digital_systems");refs=[];systems=[]
         for rec in records:
             parsed=rec.get("parsed")
             if not parsed:continue
-            candidates=[(link,"official_page_link_not_system") for link in parsed.get("links",[])]
-            candidates.extend((link,"unverified_external_reference") for link in parsed.get("external_references",[]))
-            for link,identity in candidates:
+            candidates=parsed.get("link_occurrences")
+            if candidates is None:
+                candidates=[{**link,"classification":"internal_allowed"} for link in parsed.get("links",[])]
+                candidates.extend({**link,"classification":"external_or_unapproved"} for link in parsed.get("external_references",[]))
+            for occurrence_index,link in enumerate(candidates):
                 label=link.get("text") or ""
                 url=link.get("url") or ""
-                if query and query.casefold() not in (label+" "+url).casefold():continue
-                key=(url,rec["result"].sha256)
-                if not url or key in seen:continue
-                seen.add(key)
+                invalid=link.get("classification")=="invalid"
+                if not url and not invalid:continue
+                identity=("invalid_link" if invalid else "official_page_link_not_system" if link.get("classification")=="internal_allowed" else "unverified_external_reference")
                 ref={"label":label or None,"url":url,"reference_type":identity,
                     "identity_status":"unverified_as_digital_system","destination_fetched":False,
                     "source_url":rec["result"].final_url,"source_sha256":rec["result"].sha256,
-                    "observed_at":rec["result"].observed_at}
+                    "observed_at":rec["result"].observed_at,
+                    "occurrence_id":link.get("occurrence_id"),"href_raw":link.get("href_raw"),
+                    "context":link.get("context"),"context_type":link.get("context_type"),
+                    "context_location":link.get("context_location"),"scope":link.get("scope"),
+                    "excluded_by_selector":link.get("excluded_by_selector"),
+                    "not_fetched_reason":"destination_requires_explicit_selection_and_separate_host_authorization"}
+                registered=self._record_observed_reference(link,rec["result"],occurrence_index=occurrence_index) if url else {}
+                if registered:ref["reference_id"]=registered["reference_id"]
+                if invalid:
+                    ref["invalid_href_reason"]=link.get("reason")
+                    refs.append(ref)
+                    continue
                 matched=[]
+                context=(link.get("context") or "").casefold()
                 for rule in self.bank.banking.digital_system_rules:
                     if 'digital_systems' not in rule.source_routes:continue
                     if not any(term.casefold() in label.casefold() for term in rule.anchor_terms):continue
-                    context=(parsed.get('text') or '').casefold()
                     if not any(term.casefold() in context for term in rule.context_terms):continue
                     matched.append(rule)
                 if matched:
@@ -102,16 +114,17 @@ class ContentMixin:
                             'capability_independently_verified':False,'destination_fetched':False,
                             'matched_rule_ids':[x.rule_id for x in matched],'source_url':ref['source_url'],
                             'source_sha256':ref['source_sha256'],'observed_at':ref['observed_at']},'system_id')
-                        systems.append(entity);ref['identity_status']='official_source_names_system'
+                        if all(row.get('system_id')!=entity.get('system_id') for row in systems):systems.append(entity)
+                        ref['identity_status']='official_source_names_system'
                         if service_id:
                             for rule in matched:
                                 if rule.service_url and self.registry.get('services',self.registry.get('services',service_id).get('service_id')) and self.registry.get('services',service_id).get('url')==rule.service_url and all(t.casefold() in context for t in rule.service_relation_terms):
                                     self.registry.put_relation('service_uses_system',service_id,entity['system_id'],{'source_url':ref['source_url'],'source_sha256':ref['source_sha256'],'observed_at':ref['observed_at'],'evidence_type':'profile_digital_system_rule','details':{'rule_id':rule.rule_id,'matched_terms':rule.service_relation_terms}})
                     elif len(types)>1 or len(names)>1 or len(platforms)>1:
                         ref['identity_status']='conflicting_profile_rules'
-                if ref['identity_status']=='unverified_as_digital_system':
+                if ref['identity_status']=='unverified_as_digital_system' and not link.get("excluded_by_selector") and link.get("visibility_status")=="source_markup_observed":
                     candidate=classify_digital_system_candidate(
-                        label, parsed.get('text') or '',
+                        label, link.get('context') or '',
                         target_host_is_official=urlsplit(url).hostname in self.bank.official_domains,
                     )
                     if candidate:
@@ -120,8 +133,14 @@ class ContentMixin:
                             'source_sha256':ref['source_sha256'],'observed_at':ref['observed_at'],
                         }}
                 refs.append(ref)
+        observed_reference_count=len(refs)
+        if query:
+            query_text=query.casefold()
+            refs=[x for x in refs if query_text in str(x.get('label') or '').casefold()
+                  or query_text in str(x.get('context') or '').casefold()
+                  or query_text in str(x.get('url') or '').casefold()]
+            systems=[x for x in systems if query_text in (x.get('system_name','')+' '+x.get('url','')).casefold()]
         if platform:systems=[x for x in systems if x.get('platform')==platform]
-        if query:systems=[x for x in systems if query.casefold() in (x.get('system_name','')+' '+x.get('url','')).casefold()]
         if service_id:
             related={e['target_id'] for e in self.registry.relations(source_id=service_id,relation_type='service_uses_system')}
             systems=[x for x in systems if x['system_id'] in related]
@@ -130,6 +149,7 @@ class ContentMixin:
         return response(self._route_status(results,status),{"systems":systems,"external_references":refs,"items":systems},
             sources=self._source_rows(results),freshness=self._freshness(results),
             coverage={"identified_systems":len(systems),"unverified_references":len(refs),
+                      "observed_link_occurrences":observed_reference_count,
                       "destination_fetched":False,"complete_inventory":False},
             warnings=["public links are evidence of links only; destination identity and operation were not verified",*self._route_warnings(results)])
 
@@ -215,7 +235,7 @@ class ContentMixin:
             return response('ok',{'items':items},freshness='cached',coverage={'configured_feed_count':len(items)})
         feed=self.registry.get('feeds',feed_id)
         if not feed:return response('not_found',warnings=['feed_id_not_configured'])
-        result=self.client.fetch(feed['url'],accept='application/rss+xml,application/atom+xml,application/xml,text/xml')
+        result=self._fetch(feed['url'],accept='application/rss+xml,application/atom+xml,application/xml,text/xml')
         items=parse_rss(result.body,feed_url=result.final_url,profile=self.bank,source_sha256=result.sha256,observed_at=result.observed_at,limit=self._limit(limit,100))
         return response('ok',{'items':items},sources=[result.source_ref()],freshness=result.freshness,
             coverage={'configured_feed':True,'feed_empty':not bool(items)})

@@ -1,0 +1,55 @@
+{
+  "fixture_id": "SHAHAB-MCP-TASK04-1-TK05-BUDGET-ORACLE-V1",
+  "purpose": "Contract-only test of Toolkit quota enforcement against a host-owned authority; this is not a production budget service or policy.",
+  "authority": {
+    "owner": "independent test-host process",
+    "shared_state": "host process memory only; Toolkit workers cannot reset or write the ledger",
+    "scope": ["mission_id", "bank_id", "operation", "host", "exact_url", "method"],
+    "reservation_semantics": "atomic before each transport dispatch; reservations, observed dispatches, consumed response bytes, and settlements are separately recorded"
+  },
+  "limits": {
+    "max_dispatches": 10,
+    "max_elapsed_seconds": 60,
+    "max_response_bytes": 5242880,
+    "fixture_only": true
+  },
+  "primary_scenario": {
+    "worker_demand_groups": [3, 4, 4],
+    "worker_layout": "three independent Toolkit processes; stop and restart the third worker between its third and fourth requested dispatches using the same host authority and scope",
+    "expected_transport_dispatches": 10,
+    "expected_denied_dispatches": 1,
+    "expected_denial": "request_budget_exhausted before transport; no partial body returned",
+    "observer_source": "parent-side independent test observer receives actual request events from each worker",
+    "pass_conditions": [
+      "the test-host ledger remains at 10 dispatch grants after worker restart",
+      "the independent observer sees exactly 10 transport events",
+      "the eleventh attempt is denied before transport",
+      "the test host reports request, byte, elapsed-time consumption and stop reason separately",
+      "no toolkit-side reset or caller-supplied quota can increase the host allowance"
+    ]
+  },
+  "additional_contract_cases": {
+    "concurrent_last_slot": "At nine grants, two independent workers race; exactly one receives the tenth grant and one is denied before transport.",
+    "byte_ceiling": "Five 1 MiB responses exhaust 5 MiB; the next dispatch is denied before network. Observer confirms five dispatches and 5 MiB consumed.",
+    "deadline": "An expired/zero-remaining-time grant is refused before dispatch; a blocked or slow stream is cancelled, closed, and never returns a partial response.",
+    "retry_and_redirect": "Each authorized retry or redirect hop consumes one distinct dispatch; a hop/retry without fresh valid authority is rejected before that transport attempt.",
+    "scope_and_authority": "Missing, malformed, expired, wrong-bank, wrong-operation, wrong-URL or wrong-method authority fails closed in the budgeted path.",
+    "cache_and_replay": "Authorized cache/replay consumes no network dispatch; revoke, expiry, scope/hash mismatch, or replay miss does not return unauthorized content and does not fall back to network.",
+    "partial_evidence": "Bytes and evidence from completed prior responses remain accounted for after a later cancellation/error; no incomplete body is represented as a completed source."
+  },
+  "observer_oracles": {
+    "single_get": 1,
+    "one_retry": 2,
+    "one_permitted_redirect_hop": 2,
+    "blocked_after_one_hop": 1,
+    "pre_dispatch_denial": 0,
+    "authorized_cache": 0,
+    "authorized_replay": 0
+  },
+  "provenance": {
+    "owner_instruction": "SHAHAB-MCP-TASK04-1-PR12-FINAL-ACCEPTANCE(1).md §3 TK05",
+    "architectural_boundary": "SHAHAB_PHASE_2_DEVELOPMENT_BLUEPRINT.md ADR-RAG-04/B04/§3.9 and SHAHAB_PHASE_2_IMPLEMENTATION_PLAN.md R01 and TASK:RAG:R01:004.S02 at pinned commit 40f6871c68bf146fa6d41093121dd8a3a92e20bd",
+    "criteria_note": "10 requests / 60 seconds / 5 MiB are fixed synthetic test values selected from the task's explicitly illustrative example; they are not approved production limits."
+  },
+  "status": "FROZEN_NOT_RUN"
+}

@@ -6,6 +6,7 @@ from .adapter import GenericBankAdapter
 from .contracts import TOOLS
 from .models import MCPResponse
 from .profile import LoadedProfile
+from .authorization import ReadAuthorizationProvider
 
 READ_ONLY_ANNOTATIONS={"readOnlyHint":True,"destructiveHint":False,"idempotentHint":True,"openWorldHint":True}
 INTEGER_LIMITS={"limit":(1,200),"max_chars":(1,40000),"max_rows":(1,1000)}
@@ -32,14 +33,17 @@ def _handler_for(adapter, spec):
     handler.__annotations__={**annotations,"return":MCPResponse}
     return handler
 
-def build_server(profile: LoadedProfile, adapter: GenericBankAdapter | None=None, *, tool_specs=None):
+def build_server(profile: LoadedProfile, adapter: GenericBankAdapter | None=None, *, tool_specs=None,
+                 authorization_provider: ReadAuthorizationProvider | None=None):
     try:
         from mcp.server.mcpserver import MCPServer
         from mcp.types import ToolAnnotations
     except ImportError as exc: raise RuntimeError("Install project dependencies to run MCP Core") from exc
     server=MCPServer(profile.profile.bank_name,instructions="Public read-only bank information. No authentication or writes.")
     specs=tuple(tool_specs if tool_specs is not None else (adapter.tool_specs if adapter is not None else TOOLS))
-    adapter=adapter or GenericBankAdapter(profile,tool_specs=specs)
+    adapter=adapter or GenericBankAdapter(profile,tool_specs=specs,authorization_provider=authorization_provider)
+    if adapter is not None and authorization_provider is not None and adapter.authorization_provider is not authorization_provider:
+        raise ValueError("server_authorization_provider_mismatch")
     if {spec.name for spec in specs} != adapter.tool_names:
         raise ValueError("server_adapter_tool_contract_mismatch")
     annotations=ToolAnnotations(**READ_ONLY_ANNOTATIONS)
@@ -47,5 +51,6 @@ def build_server(profile: LoadedProfile, adapter: GenericBankAdapter | None=None
         server.add_tool(_handler_for(adapter,spec),name=f"{profile.profile.tool_prefix}_{spec.name}",annotations=annotations,structured_output=True)
     return server
 
-def run_stdio(profile: LoadedProfile, adapter: GenericBankAdapter | None=None, *, tool_specs=None):
-    build_server(profile,adapter,tool_specs=tool_specs).run(transport="stdio")
+def run_stdio(profile: LoadedProfile, adapter: GenericBankAdapter | None=None, *, tool_specs=None,
+              authorization_provider: ReadAuthorizationProvider | None=None):
+    build_server(profile,adapter,tool_specs=tool_specs,authorization_provider=authorization_provider).run(transport="stdio")

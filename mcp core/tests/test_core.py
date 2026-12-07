@@ -35,8 +35,10 @@ class CoreTests(unittest.TestCase):
     with self.assertRaises(SourceError) as cm:c.fetch('https://bank.example.test/')
     self.assertEqual(cm.exception.code,'blocked',location);c.close()
    p=profile(Path(d),runtime={'state_dir':'state','evidence_dir':'evidence','max_redirects':1})
-   c=SourceClient(p,transport=httpx.MockTransport(lambda req:httpx.Response(302,headers={'location':'/next'})))
-   with self.assertRaises(SourceError) as cm:c.fetch('https://bank.example.test/')
+   def over_limit(req):
+    return httpx.Response(302,headers={'location':'/next' if req.url.path=='/' else '/final'})
+   c=SourceClient(p,transport=httpx.MockTransport(over_limit))
+   with self.assertRaises(SourceError) as cm:c.fetch('https://bank.example.test/',redirect_authorizer=lambda *args:True)
    self.assertEqual(cm.exception.code,'redirect_limit');c.close()
    c=SourceClient(profile(Path(d)),transport=httpx.MockTransport(lambda req:httpx.Response(301)))
    with self.assertRaises(SourceError) as cm:c.fetch('https://bank.example.test/')
@@ -46,11 +48,11 @@ class CoreTests(unittest.TestCase):
     calls.append(req.url.path)
     if req.url.path=='/start':return httpx.Response(302,headers={'location':'/final'})
     return httpx.Response(200,headers={'content-type':'text/plain'},content=b'ok')
-   c=SourceClient(profile(Path(d)),transport=httpx.MockTransport(relative));result=c.fetch('https://bank.example.test/start',accept='text/plain')
-   self.assertEqual(result.final_url,'https://bank.example.test/final');self.assertEqual(calls,['/start','/final']);c.close()
+   c=SourceClient(profile(Path(d)),transport=httpx.MockTransport(relative));result=c.fetch('https://bank.example.test/start',accept='text/plain',redirect_authorizer=lambda *args:True)
+   self.assertEqual(result.final_url,'https://bank.example.test/final');self.assertEqual(calls,['/start','/final']);self.assertEqual(len(result.redirect_chain),1);c.close()
    p=profile(Path(d),official_domains=['bank.example.test','www.bank.example.test'])
    c=SourceClient(p,transport=httpx.MockTransport(lambda req:httpx.Response(302,headers={'location':'https://www.bank.example.test/final'}) if req.url.host=='bank.example.test' else httpx.Response(200,headers={'content-type':'text/plain'},content=b'ok')))
-   self.assertEqual(c.fetch('https://bank.example.test/',accept='text/plain').final_url,'https://www.bank.example.test/final');c.close()
+   self.assertEqual(c.fetch('https://bank.example.test/',accept='text/plain',redirect_authorizer=lambda *args:True).final_url,'https://www.bank.example.test/final');c.close()
  def test_05_evidence_hash_matches_saved_body_and_cache(self):
   with tempfile.TemporaryDirectory() as d:
    p=profile(Path(d));calls=[]

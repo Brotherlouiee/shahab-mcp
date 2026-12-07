@@ -1,0 +1,11 @@
+{
+  "requested_url": "https://www.sb24.com/e-services/e-banking",
+  "url": "https://www.sb24.com/e-services/e-banking",
+  "status_code": 200,
+  "content_type": "text/html",
+  "response_bytes": 178665,
+  "sha256": "2c6804bf092f15404fe6bfe6cdb2284f82a1343859b0ef4b49ce254df2ad9dae",
+  "observed_at": "2026-12-07T10:15:25.608349+00:00",
+  "freshness": "live",
+  "tls_verification": "verified"
+}

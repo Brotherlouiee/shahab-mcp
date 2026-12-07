@@ -1,0 +1,187 @@
+{
+  "mission": "SHAHAB-MCP-TASK04-1-PACKAGE-1",
+  "status": "FROZEN_PRE_SOURCE_CHANGE",
+  "base_commit": "903b354b94b6a15bf9d38b005263da8a7e573f8f",
+  "prompt_sha256": "f78994e63b6123ddc994946c1e5b4a5b403ab8ac80e0de604387460067b398e8",
+  "immutable_acceptance_source": "upload/SHAHAB-MCP-TASK04-1-TOOLKIT-UPDATE-PROMPT-v4(1).md",
+  "dependencies": {
+    "lock_path": "mcp core/requirements.lock",
+    "lock_sha256": "37294d602fe5b50dde5fea39a2cce2009a01e29b77776934d9a99b17d083570e",
+    "versions_unchanged": true
+  },
+  "reference_artifacts": {
+    "stable_wheel": "mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl",
+    "stable_wheel_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
+    "tourism_capture_body": "experiments/task04-digital-systems/evidence/tourism/home.body",
+    "tourism_capture_sha256": "f254ded711189792ee415edaa47c02c942883cf6a3592854006b96491e4921bd",
+    "tourism_capture_metadata": "experiments/task04-digital-systems/evidence/tourism/home.json",
+    "tourism_capture_metadata_sha256": "aac879882de4f8d09c64028db7bc20a70b1ca57473fb504643421672cf1a7772",
+    "existing_stdio_all_tools_test": "mcp core/tests/test_step04_all_tools_stdio.py",
+    "existing_stdio_all_tools_test_sha256": "ed3d233795df091e3a13a0005f6fccb9e2b2a12c39b055d50efb511962cb6700",
+    "owner_capture_archive_sha256": "19929a7d108ed1197361b1c77a48dfefa4bf42f9c5700598431b09fdc5a3a062",
+    "independent_observer_test": "mcp core/tests/test_independent_transport_observer.py",
+    "independent_observer_test_sha256": "ca4b776ea442b9f5d5b6f9d275bea2afdd770919941573fa2a2db3e34b7ad594",
+    "real_capture_fixtures": {
+      "saman_seed": {
+        "body": "mcp core/tests/fixtures/task041/real/saman/seed.body",
+        "sha256": "2c6804bf092f15404fe6bfe6cdb2284f82a1343859b0ef4b49ce254df2ad9dae",
+        "source_capture_sha256": "2c6804bf092f15404fe6bfe6cdb2284f82a1343859b0ef4b49ce254df2ad9dae"
+      },
+      "saman_destination": {
+        "body": "mcp core/tests/fixtures/task041/real/saman/destination.body",
+        "sha256": "679eb59b31e616c4de79c904d4f6f6f81488bca5d0b7ae1e4e9c80f1a942b638",
+        "source_capture_sha256": "679eb59b31e616c4de79c904d4f6f6f81488bca5d0b7ae1e4e9c80f1a942b638"
+      },
+      "tourism_seed": {
+        "body": "mcp core/tests/fixtures/task041/real/tourism/seed.body",
+        "sha256": "696b03d09143dd358ec78461f90a76b4988025f07d30e37471ecb0fd4a5504b7",
+        "source_capture_sha256": "696b03d09143dd358ec78461f90a76b4988025f07d30e37471ecb0fd4a5504b7"
+      }
+    }
+  },
+  "baseline_runtime": {
+    "os": "Linux",
+    "python": "3.12.16",
+    "mcp": "2.3.0",
+    "httpx": "0.29.0",
+    "pydantic": "2.14.4",
+    "beautifulsoup4": "4.15.0",
+    "soupsieve": "4.1.3",
+    "core_stable": "0.2.4",
+    "core_candidate_baseline": "0.2.5.dev7",
+    "pip_check": "PASS"
+  },
+  "baseline_evidence": {
+    "stable_wheel_stdio_restart_test": {
+      "command": "python -B -m unittest -v test_restart_stdio.RestartStdioTests.test_configured_categories_keep_stable_ids_without_discovery",
+      "result": "PASS",
+      "runtime": "stable 0.2.4 installed in isolated lock-matched venv"
+    },
+    "stable_wheel_actual_sdk_stdio_roundtrip": {
+      "command": "python -B -m unittest -v test_stdio.StdioTests.test_actual_sdk_registration_and_stdio_roundtrip",
+      "result": "PASS"
+    },
+    "candidate_baseline_build": {
+      "command": "python -m pip wheel --no-deps --no-build-isolation --wheel-dir <temp> .",
+      "build_backend": "setuptools==84.2.1",
+      "result": "PASS",
+      "wheel": "shahab_mcp_core-0.2.5.dev7-py3-none-any.whl",
+      "sha256": "33cebbdac0cd61c0b55cadf9975a11529a6284c46ce50bf2f378bc686f27afad"
+    },
+    "candidate_baseline_install": {
+      "install": "exact requirements.lock then baseline wheel with --no-deps",
+      "pip_check": "PASS",
+      "stdio_all_15_tools_two_restarts": "PASS; 15 unique tools, 30 invocations"
+    },
+    "locked_candidate_full_suite": {
+      "command": "python -B -m unittest discover -s tests -v",
+      "result": "PASS; 84 tests, 0 failures, 0 skips",
+      "duration_seconds": 12.787
+    }
+  },
+  "observer_contract": {
+    "independent_of_production_core": true,
+    "observation_boundary": "test-side transport/server receives each actual outbound HTTP request; records method, URL, sequence, and response/exception independently",
+    "must_not_use": "Core evidence counters or claimed reservations as network-I/O count",
+    "required_assertions": {
+      "simple_get": 1,
+      "retry_503_then_200": 2,
+      "authorized_redirect_two_hops": 2,
+      "redirect_denied_after_first_response": 1,
+      "denied_before_send": 0,
+      "cache_hit": 0,
+      "authorized_replay": 0,
+      "unauthorized_replay": 0
+    }
+  },
+  "test_plan": [
+    {
+      "id": "TK02-A",
+      "input": "independent offline profiles for Saman and Tourism; fixed seed capture/replay",
+      "expected": "discovery reads only configured seed; one actual GET; output has requested/final URL, status, MIME, observed time, body SHA-256, freshness, extraction status"
+    },
+    {
+      "id": "TK02-B",
+      "input": "trusted observation and separate authorization record for selected external reference",
+      "expected": "only explicit selected destination is fetched in a second operation; no automatic traversal; each bank/scope/session/expiry checked by trusted source"
+    },
+    {
+      "id": "TK02-N",
+      "input": "unobserved, forged, expired, wrong-bank, wrong-session, wrong-scope, unauthorized destination",
+      "expected": "blocked before network; 0 observer records; no content returned"
+    },
+    {
+      "id": "TK03-D01-D03",
+      "input": "fixed HTML with main, header/footer, internal/external/unrelated links, duplicate occurrences",
+      "expected": "all occurrences in required scope retained regardless of classification; external/out-of-scope references reported with local context and reason; no implicit fetch"
+    },
+    {
+      "id": "TK03-POST",
+      "input": "GET default, exact trusted read-only POST policy and invalid/extra/mutated payloads",
+      "expected": "GET-only default; POST only exact policy/operation/payload/scope; all forbidden variants produce 0 network I/O; no bank live POST"
+    },
+    {
+      "id": "TK03-CACHE-REPLAY",
+      "input": "warm cache, valid replay and revoke/expiry/scope/hash/bank mismatch/replay miss",
+      "expected": "cache/replay never cause network I/O; only independently authorized matching content is delivered; invalid state has no fallback"
+    },
+    {
+      "id": "TK04-REDIRECT",
+      "input": "302 relative Tourism path and synthetic destination body; direct Saman path; external/loop/malformed/hop denial",
+      "expected": "each hop checked before request; allowed chain 2 observer requests; denied second hop exactly 1; final body only after authorized fetch; no automatic redirect"
+    },
+    {
+      "id": "TK05-BUDGET",
+      "input": "observer-controlled retry, redirect, cache/replay, concurrency, deadline, stream-size and cancellation fixtures",
+      "expected": "counts 1/2/2/1/0/0/0 as observer contract; no request after budget/deadline; close stream; preserve valid partial evidence and actual count"
+    },
+    {
+      "id": "TK06-ERRORS",
+      "input": "injected DNS, TLS, timeout, HTTP 403/404/503, ambiguous connect, policy, MIME/size/parser errors",
+      "expected": "typed errors match actual exception/status; unknown connection maps network_unavailable; 404 scoped to exact URL, never whole service"
+    },
+    {
+      "id": "TK07-PROVENANCE",
+      "input": "hash-fixed two-bank source captures plus HTML boundary fixture with repeated links, table/list, invalid href, empty label, remove selector, truncation",
+      "expected": "each occurrence has raw/resolved href, label, actual local context/location/type, parent provenance; explicit removal/truncation counts and reasons; body hash matches"
+    },
+    {
+      "id": "TK08-HOLDOUT",
+      "input": "hash-fixed owner captures: Saman seed 2c6804bf092f15404fe6bfe6cdb2284f82a1343859b0ef4b49ce254df2ad9dae and Tourism seed 696b03d09143dd358ec78461f90a76b4988025f07d30e37471ecb0fd4a5504b7; separate destination capture and synthetic perturbations",
+      "expected": "holdout remains excluded from shared alias/profile tuning; positives are only unverified candidates or profile-named systems, negatives are never promoted, ambiguous generic link remains unresolved; URL/hash/reordering/markup location changes do not change classification.",
+      "frozen_labels": {
+        "positive": [
+          "Saman: نت‌بانک, موبایلت, بلوبانک سامان, تلفن‌بانک",
+          "Tourism: اینترنت بانک, همراه بانک"
+        ],
+        "negative": [
+          "Saman: راهنمای کارت, سوالات متداول",
+          "Tourism: سوالات متداول, news/archive links, سامانه ملی انتشار و دسترسی آزاد به اطلاعات"
+        ],
+        "ambiguous": [
+          "Tourism: ورود به بانکداری الکترونیک (generic entry label; no verified identity/capability)"
+        ]
+      }
+    },
+    {
+      "id": "TK01-15-TOOLS",
+      "input": "stable wheel 0.2.4 and candidate wheel, schema capture; two independent test profiles",
+      "expected": "15 tool names and input schemas remain backward-compatible; every tool invoked per profile from candidate Wheel/real SDK/STDIO; two TK02 operations separately verified without tool-inventory increase"
+    },
+    {
+      "id": "G4-REPEATABLE-BUILD",
+      "input": "two clean builds from exact candidate source SHA and pinned build backend",
+      "expected": "wheel metadata and package contents byte-reproducible, manifest hashes match; Linux/Windows CI real, no skip counted as pass"
+    }
+  ],
+  "failure_policy": "Any expected result without a raw observer/evidence artifact is NOT_EVALUATED/BLOCKED, never PASS. Acceptance prompt, fixed references, verifier and gold are not edited. Live bank tests are NOT_RUN by owner instruction.",
+  "approved_source_change_after_freeze": true,
+  "independent_data": {
+    "source": "owner-provided acceptance-runs.rar, read-only extraction through system libarchive; archive SHA-256 verified against recorded reference",
+    "archive_sha256": "19929a7d108ed1197361b1c77a48dfefa4bf42f9c5700598431b09fdc5a3a062",
+    "extracted_raw_bodies": "2 Saman captures and 1 Tourism capture; each body SHA equals filename stem and metadata sha256/byte count",
+    "observer": "test-side IndependentTransportObserver records actual HTTPX transport dispatches; not Core reservation/evidence counters",
+    "holdout_separation": "Capture snapshots are reserved as TK08 holdout and must not be used to adjust shared aliases/rules before holdout evaluation."
+  },
+  "g1_status": "PASS_AFTER_THIS_MANIFEST_IS_COMMITTED; all runtime, stable/candidate wheel, actual SDK/STDIO, exact lock, observer and hash-pinned bank capture prerequisites demonstrated. No source file changed."
+}

@@ -1,7 +1,7 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup, NavigableString, Tag
 import soupsieve
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
@@ -9,6 +9,7 @@ from io import BytesIO
 import csv
 import json
 import re
+from hashlib import sha256
 from .profile import BankProfile
 
 _DIGIT_TRANSLATION = str.maketrans("\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669", "01234567890123456789")
@@ -170,6 +171,133 @@ def parse_structured_json(raw: bytes, *, max_bytes: int=4_000_000, max_nodes: in
         return str(value)[:8000]
     return clean(parsed)
 
+
+def _link_local_context(anchor: Tag, label: str) -> tuple[str | None, str | None, dict | None]:
+    """Return bounded DOM-local context; never fall back to page-wide text."""
+    pieces: list[str] = []
+    kinds: list[str] = []
+    location: dict[str, Any] = {}
+
+    def add(value: str | None, kind: str, cap: int = 300) -> None:
+        value = normalize(value or "")
+        if not value or value.casefold() == normalize(label).casefold():
+            return
+        if value not in pieces:
+            pieces.append(value[:cap])
+            kinds.append(kind)
+
+    # Rows and list items are the closest meaningful relationship unit.
+    block = anchor.find_parent(["li", "tr", "dt", "dd", "p", "h1", "h2", "h3", "h4", "h5", "h6"])
+    if block is not None:
+        local = BeautifulSoup(str(block), "html.parser").find(block.name)
+        if local is not None and block.name in {"li", "dt", "dd"}:
+            for nested in local.select("ul,ol"):
+                nested.decompose()
+        add(local.get_text(" ", strip=True) if local else block.get_text(" ", strip=True), block.name, 600)
+        parent = block.parent if isinstance(block.parent, Tag) else None
+        siblings = parent.find_all(block.name, recursive=False) if parent else []
+        location.update({"block_tag": block.name, "block_index": siblings.index(block) if block in siblings else None})
+
+        # Some card/list templates put the title link in a heading and its
+        # description in a sibling paragraph within the same list item. The
+        # heading is the closest block, but is not the full local relationship
+        # unit. Include only that containing item (excluding nested menus) when
+        # it contributes text beyond the title; never widen to the page or
+        # neighboring cards.
+        if block.name in {"h1", "h2", "h3", "h4", "h5", "h6"}:
+            item = block.find_parent(["li", "tr"])
+            if item is not None:
+                item_parent = item.parent if isinstance(item.parent, Tag) else None
+                item_siblings = item_parent.find_all(item.name, recursive=False) if item_parent else []
+                location.update({"list_item_tag": item.name,
+                                 "list_item_index": item_siblings.index(item) if item in item_siblings else None})
+                local_item = BeautifulSoup(str(item), "html.parser").find(item.name)
+                if local_item is not None and item.name == "li":
+                    for nested in local_item.select("ul,ol"):
+                        nested.decompose()
+                item_text = local_item.get_text(" ", strip=True) if local_item else item.get_text(" ", strip=True)
+                normalized_item = normalize(item_text)
+                if normalized_item and normalized_item.casefold() != normalize(label).casefold():
+                    add(normalized_item, "list_item_context", 600)
+
+    # Some public pages place a short explanatory paragraph immediately before
+    # a link rather than wrapping both in one component. Preserve only the
+    # immediately preceding structural block (never a page-wide text fallback).
+    if block is None and not pieces:
+        previous = anchor.previous_sibling
+        while isinstance(previous, NavigableString) and not normalize(str(previous)):
+            previous = previous.previous_sibling
+        if isinstance(previous, Tag) and previous.name in {"p", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote"}:
+            add(previous.get_text(" ", strip=True), f"preceding_sibling_{previous.name}", 300)
+            location.update({"preceding_sibling_tag": previous.name})
+
+    # Add a heading or accessible label from the nearest semantic component.
+    scope = anchor.find_parent(["nav", "section", "article", "aside"])
+    if scope is not None:
+        location.update({"scope_tag": scope.name})
+        accessible = scope.get("aria-label") or scope.get("aria-labelledby")
+        if accessible:
+            if scope.get("aria-labelledby") and not scope.get("aria-label"):
+                label_node = scope.find(id=scope.get("aria-labelledby"))
+                accessible = label_node.get_text(" ", strip=True) if label_node else ""
+            add(str(accessible), "semantic_scope_label")
+        for heading in scope.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]):
+            if heading is anchor or heading in anchor.parents:
+                break
+            if heading.find_parent(scope.name) is scope:
+                heading_text=heading.get_text(" ", strip=True)
+                add(heading_text, "section_heading")
+                location.setdefault("section_heading", normalize(heading_text)[:160])
+
+    # Keep a bounded, concrete DOM path so duplicate labels/URLs in header,
+    # navigation and body remain distinguishable in source evidence.
+    path_nodes = [anchor]
+    for ancestor in anchor.parents:
+        if not isinstance(ancestor, Tag):
+            continue
+        path_nodes.append(ancestor)
+        if ancestor is scope or len(path_nodes) >= 10:
+            break
+    location["dom_path"] = [
+        {"tag": node.name,
+         **({"id": str(node.get("id"))[:120]} if node.get("id") else {}),
+         **({"classes": [str(value)[:80] for value in node.get("class", [])[:8]]}
+            if node.get("class") else {})}
+        for node in path_nodes
+    ]
+
+    # A small sibling-link group supplies structural context for icon-only or
+    # label-only navigation links without importing unrelated page content.
+    group = anchor.find_parent(["ul", "ol", "dl", "nav"])
+    if group is not None and len(pieces) < 3 and "list_item_context" not in kinds:
+        parent_item = anchor.find_parent("li")
+        ancestor_item = parent_item.find_parent("li") if parent_item else None
+        if ancestor_item is not None:
+            local_ancestor = BeautifulSoup(str(ancestor_item), "html.parser").find("li")
+            if local_ancestor is not None:
+                for nested in local_ancestor.select("ul,ol"):
+                    nested.decompose()
+            add(local_ancestor.get_text(" ", strip=True) if local_ancestor else "", "parent_list_label", 200)
+        candidates = group.find_all("li", recursive=False) if group.name in {"ul", "ol"} else []
+        labels = []
+        for item in candidates:
+            if item is parent_item:
+                continue
+            text = normalize(item.get_text(" ", strip=True))
+            if text and text.casefold() != normalize(label).casefold():
+                labels.append(text[:160])
+            if len(labels) == 3:
+                break
+        if labels:
+            add(" | ".join(labels), "sibling_link_group", 480)
+            location["group_tag"] = group.name
+            location["group_item_count"] = len(candidates)
+
+    if not pieces:
+        return None, None, location or None
+    primary = kinds[0] if kinds[0] in {"li", "tr", "dt", "dd", "p", "h1", "h2", "h3", "h4", "h5", "h6"} else "+".join(dict.fromkeys(kinds))
+    return " | ".join(pieces)[:1000], primary, location or None
+
 def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
                content_root_selector: str | None = None,
                remove_selectors: tuple[str, ...] = ("script", "style", "noscript", "template"),
@@ -191,12 +319,8 @@ def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
         except soupsieve.SelectorSyntaxError:
             root=None; warnings.append("content_root_selector_invalid")
         if root is None:
-            return {"title":title or None,"text":"","headings":[],"heading_rows":[],"links":[],
-                "external_references":[],"tables":[],"lists":[],"key_values":[],
-                "structured_data":structured,"contact_channels":[],"truncated":False,
-                "extraction_status":"partial","extraction_warnings":warnings or ["content_root_selector_not_matched"],
-                "extraction_rule_id":extraction_rule_id,"content_root_selector":content_root_selector,
-                "remove_selectors":list(remove_selectors)}
+            if not warnings: warnings.append("content_root_selector_not_matched")
+            root=soup.new_tag("_empty_content")
     else:
         root=soup.find("main") or soup.find(id="main") or soup.find("article") or soup.body or soup
     selected_removals=[];invalid_removal=False
@@ -206,24 +330,88 @@ def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
             selected_removals.append((selector,root.select(selector)))
         except (soupsieve.SelectorSyntaxError,TypeError):
             invalid_removal=True
+    # Keep an untouched DOM for link evidence. Content-root and removal rules
+    # may shape extracted prose, but must never erase the link inventory.
+    link_soup=BeautifulSoup(raw,"html.parser")
+    selected_root_missing=False
+    if content_root_selector:
+        try:link_root=link_soup.select_one(content_root_selector)
+        except soupsieve.SelectorSyntaxError:link_root=None
+        selected_root_missing=link_root is None
+    else:
+        link_root=link_soup.find("main") or link_soup.find(id="main") or link_soup.find("article") or link_soup.body or link_soup
+    if link_root is None:link_root=link_soup
+    link_selected_removals=[]
+    if not invalid_removal:
+        for selector in remove_selectors:
+            try:link_selected_removals.append((selector,link_root.select(selector)))
+            except (soupsieve.SelectorSyntaxError,TypeError):pass
+    raw_anchors=link_soup.select("a[href]")
+    removal_counts=[]
     if invalid_removal:
         warnings.append("content_removal_selector_invalid; removals_skipped")
     else:
-        for _,nodes in selected_removals:
+        for selector,nodes in selected_removals:
+            removal_counts.append({"selector":selector,"matched_nodes":len(nodes)})
             for node in nodes: node.decompose()
     text=normalize(root.get_text(" ",strip=True))[:max_text]
     heading_nodes=[x for x in root.select("h1,h2,h3,h4") if normalize(x.get_text(" ",strip=True))]
     headings=[normalize(x.get_text(" ",strip=True)) for x in heading_nodes]
     heading_rows=[{"level":int(x.name[1]),"text":normalize(x.get_text(" ",strip=True))} for x in heading_nodes]
-    links=[]; external=[]
-    for a in root.select("a[href]"):
-        label=normalize(a.get_text(" ",strip=True))[:300]
-        resolved=urljoin(url,a.get("href","")); parsed=urlsplit(resolved)
-        if parsed.scheme not in {"http","https"} or not parsed.hostname or parsed.username or parsed.password: continue
-        resolved=parsed._replace(fragment="").geturl(); parsed=urlsplit(resolved)
-        row={"text":label or None,"url":resolved}
-        if parsed.scheme=="https" and parsed.hostname in allowed_domains and not parsed.username and not parsed.password and parsed.port in (None,443) and not parsed.fragment: links.append(row)
-        else: external.append({**row,"destination_fetched":False,"identity_status":"unverified_external_reference"})
+    links=[]; external=[]; invalid_links=[]; link_occurrences=[]
+    body_hash=sha256(raw).hexdigest()
+    root_node=link_root
+    for index,a in enumerate(raw_anchors):
+        raw_href=a.get("href")
+        label_raw=a.get_text(" ",strip=True)
+        label=normalize(label_raw)[:300]
+        raw_context,context_type,context_location=_link_local_context(a,label)
+        in_selected_root=(not selected_root_missing) and (a is root_node or root_node in a.parents)
+        removal_selector=None
+        if not invalid_removal:
+            for selector,nodes in link_selected_removals:
+                if any(node is a or node in a.parents for node in nodes):
+                    removal_selector=selector;break
+        hidden=any(isinstance(parent,Tag) and (parent.has_attr("hidden") or parent.get("aria-hidden")=="true" or parent.name in {"script","style","noscript","template"}) for parent in [a,*a.parents])
+        raw_url=raw_href if isinstance(raw_href,str) else ""
+        reported_href=raw_url
+        try:
+            resolved=urljoin(url,raw_url);parsed=urlsplit(resolved)
+            if not raw_url.strip():reason="empty_href"
+            elif raw_url.strip().startswith("#"):reason="fragment_only"
+            elif parsed.scheme not in {"http","https"}:reason="unsupported_scheme"
+            elif not parsed.hostname:reason="missing_host"
+            elif parsed.username or parsed.password:
+                host=f"[{parsed.hostname}]" if ":" in parsed.hostname else parsed.hostname
+                try:
+                    if parsed.port is not None:host+=f":{parsed.port}"
+                except ValueError:pass
+                reported_href=parsed._replace(netloc=f"[REDACTED]@{host}").geturl()
+                reason="credentials_in_url"
+            else:reason=None
+        except ValueError:
+            resolved=None;parsed=None;reason="malformed_url"
+        occurrence={"occurrence_id":sha256(f"{body_hash}\0{index}\0{raw_url}".encode()).hexdigest()[:24],
+            "href_raw":reported_href,"label_raw":label_raw,"text":label or None,
+            "context":raw_context,"context_type":context_type,"context_location":context_location,
+            "context_missing_reason":"no_local_nonlabel_context" if raw_context is None else None,
+            "scope":"selected_root" if in_selected_root else "outside_selected_root",
+            "visibility_status":"hidden_or_nonvisible_markup" if hidden else "source_markup_observed",
+            "excluded_by_selector":removal_selector,"source_body_sha256":body_hash}
+        if reason:
+            invalid_links.append({**occurrence,"reason":reason})
+            link_occurrences.append({**occurrence,"url":None,"classification":"invalid","reason":reason})
+            continue
+        resolved_no_fragment=parsed._replace(fragment="").geturl();parsed=urlsplit(resolved_no_fragment)
+        row={**occurrence,"url":resolved_no_fragment,"fragment_removed":bool(urlsplit(resolved).fragment)}
+        allowed=(parsed.scheme=="https" and parsed.hostname in allowed_domains and not parsed.username
+                 and not parsed.password and parsed.port in (None,443))
+        if allowed:
+            links.append(row);link_occurrences.append({**row,"classification":"internal_allowed"})
+        else:
+            external_row={**row,"destination_fetched":False,"identity_status":"unverified_external_reference",
+                          "not_fetched_reason":"destination_not_implicitly_authorized"}
+            external.append(external_row);link_occurrences.append({**external_row,"classification":"external_or_unapproved"})
     tables=[];key_values=[];lists=[]
     for table in root.select("table"):
         rows=[]
@@ -247,12 +435,16 @@ def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
         if items:lists.append({"ordered":node.name=="ol","items":items})
     contact_html=str(root).encode("utf-8") if content_root_selector or remove_selectors != ("script", "style", "noscript", "template") else raw
     return {"title":title or None,"text":text,"headings":headings,"heading_rows":heading_rows,
-            "links":links,"external_references":external,"tables":tables,"lists":lists,
+            "links":links,"external_references":external,"link_occurrences":link_occurrences,
+            "invalid_links":invalid_links,"tables":tables,"lists":lists,
             "key_values":key_values,"structured_data":structured,"contact_channels":parse_contact_channels(contact_html),
             "truncated":len(normalize(root.get_text(" ",strip=True)))>max_text,
             "extraction_status":"partial" if warnings else "complete","extraction_warnings":warnings,
             "extraction_rule_id":extraction_rule_id,"content_root_selector":content_root_selector,
-            "remove_selectors":list(remove_selectors)}
+            "remove_selectors":list(remove_selectors),
+            "removal_report":{"selectors":removal_counts,"invalid_selector_present":invalid_removal,
+                "link_occurrence_count":len(link_occurrences),"invalid_link_count":len(invalid_links),
+                "truncated_text_characters":max(0,len(normalize(root.get_text(" ",strip=True)))-max_text)}}
 
 def _persian_month_names():
     words=("0641 0631 0648 0631 062f 06cc 0646","0627 0631 062f 06cc 0628 0647 0634 062a",

@@ -1,0 +1,40 @@
+{
+  "manifest_unchanged": true,
+  "manifest_sha256": "15438d249e5aa1a551783e45ad95fa1b37d5dda5497ee5f72879c614bfdf469e",
+  "method": "offline MCP adapter execution against hash-pinned seed captures; no source/profile aliases were tuned from these holdout rows",
+  "bank_results": {
+    "saman": {
+      "capture_sha256": "2c6804bf092f15404fe6bfe6cdb2284f82a1343859b0ef4b49ce254df2ad9dae",
+      "link_occurrences": 459,
+      "occurrences_with_local_context": 4,
+      "positive_expected_labels": 4,
+      "positive_labels_matched_after_unicode_normalization": 4,
+      "positive_labels_emitted_as_candidate_or_profile_named_system": 0,
+      "negative_expected_labels": 2,
+      "negative_labels_promoted_to_system": 0,
+      "identified_systems": 0,
+      "result": "BLOCKED_POSITIVE_HOLDOUT_MISS"
+    },
+    "tourism": {
+      "capture_sha256": "696b03d09143dd358ec78461f90a76b4988025f07d30e37471ecb0fd4a5504b7",
+      "link_occurrences": 106,
+      "occurrences_with_local_context": 17,
+      "positive_expected_labels": 2,
+      "positive_labels_matched_after_unicode_normalization": 2,
+      "positive_labels_emitted_as_candidate_or_profile_named_system": 0,
+      "negative_expected_labels": 3,
+      "negative_labels_promoted_to_system": 0,
+      "ambiguous_expected_labels": 1,
+      "ambiguous_labels_promoted_to_system": 0,
+      "identified_systems": 0,
+      "result": "BLOCKED_POSITIVE_HOLDOUT_MISS"
+    }
+  },
+  "interpretation": {
+    "false_positive_controls": "PASS for listed negative and ambiguous rows: no system entity was asserted",
+    "positive_coverage": "FAIL: 0/4 Saman and 0/2 Tourism positives became unverified candidates or Profile-named systems",
+    "context_quality": "PARTIAL: most expected rows have no local context in the parsed occurrence; the holdout is not used for tuning because it is frozen",
+    "accuracy_claim": "NONE; this is a fixed-case result, not a population accuracy estimate",
+    "next_action": "BLOCKED pending an independently sourced non-holdout calibration set and owner-approved bank Profile rules; do not add bank labels to shared Core"
+  }
+}

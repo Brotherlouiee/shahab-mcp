@@ -1,6 +1,9 @@
 from __future__ import annotations
 from datetime import datetime, timezone
+from hashlib import sha256
+import json
 from urllib.parse import urlsplit
+from uuid import uuid4
 from bs4 import BeautifulSoup
 from .contracts import TOOLS
 from .models import MCPResponse, response
@@ -8,13 +11,19 @@ from .parsers import entity_id, parse_html, parse_structured_json, searchable_te
 from .profile import LoadedProfile
 from .registry import PublicRegistry
 from .source import FetchResult, SourceClient, SourceError
+from .authorization import ReadAuthorizationProvider
 
 class RouteResults(list):
     def __init__(self):super().__init__();self.failures=[]
 
 class AdapterBase:
-    def __init__(self, profile: LoadedProfile, client: SourceClient | None = None, registry: PublicRegistry | None = None, tool_specs=TOOLS):
+    def __init__(self, profile: LoadedProfile, client: SourceClient | None = None, registry: PublicRegistry | None = None, tool_specs=TOOLS, *, authorization_provider: ReadAuthorizationProvider | None = None):
         self.profile=profile; self.client=client or SourceClient(profile); self.registry=registry or PublicRegistry(profile); self.bank=profile.profile
+        self.authorization_provider=authorization_provider
+        if authorization_provider is not None and hasattr(self.client,"set_budget_authority"):
+            self.client.set_budget_authority(authorization_provider)
+        self.session_id=uuid4().hex
+        self._observed_references={}
         self.tool_specs=tuple(tool_specs); self.tool_names={spec.name for spec in self.tool_specs}
     def call(self, tool_name: str, arguments: dict) -> MCPResponse:
         if tool_name not in self.tool_names:return response("not_supported",warnings=["unknown_tool"])
@@ -22,13 +31,38 @@ class AdapterBase:
         if method is None:return response("not_supported",warnings=["adapter_method_not_configured"])
         try:return method(**arguments)
         except SourceError as exc:
-            blocked=exc.code in {"blocked","timeout","network_unavailable","transport_error","redirect_limit","redirect_invalid"} or exc.status_code in {401,403,429}
-            return response("blocked" if blocked else "error",freshness="offline",warnings=[exc.code],error={"code":exc.code,"message":"Public source could not be read or validated"})
+            blocked=exc.code in {"blocked","blocked_destination","deadline_exceeded","timeout","network_unavailable","transport_error","dns_error","tls_error","redirect_limit","redirect_loop","redirect_invalid","redirect_unauthorized","redirect_authorization_error","request_budget_exhausted","request_budget_authority_unavailable","request_budget_authority_error"} or exc.status_code in {401,403,429}
+            details={"code":exc.code,"message":"Public source could not be read or validated",
+                "network_attempts":exc.network_attempts,"response_body_bytes":exc.response_body_bytes}
+            if exc.redirect_chain:details["redirect_chain_json"]=json.dumps(exc.redirect_chain,ensure_ascii=False,separators=(",",":"))
+            return response("blocked" if blocked else "error",freshness="offline",warnings=[exc.code],error=details)
         except (ValueError,KeyError,TypeError) as exc:
             return response("error",warnings=["invalid_source_or_argument",type(exc).__name__],error={"code":"invalid_source_or_argument","message":"Source data or arguments could not be validated"})
         except Exception as exc:
             return response("error",warnings=["adapter_unexpected_error",type(exc).__name__],error={"code":"adapter_unexpected_error","message":"Adapter could not safely process the public source"})
     def _urls(self, route: str) -> list[str]:return list(self.bank.source_routes.get(route,[]))
+    def _fetch(self,url: str,*,operation="read_source",redirect_authorizer=None,**kwargs):
+        # Core routes fail closed on redirects unless a trusted caller supplies
+        # exact per-hop authorization. Host membership alone is not sufficient.
+        provider=self.authorization_provider
+        if redirect_authorizer is not None:
+            authorizer=redirect_authorizer
+        elif provider is not None:
+            authorizer=lambda current,target,status,method:provider.authorize_redirect(
+                bank_id=self.bank.bank_id,session_id=self.session_id,operation=operation,
+                current_url=current,target_url=target,status_code=status,method=method) is True
+        else:
+            authorizer=lambda current,target,status,method:False
+        cache_authorizer=None;replay_authorizer=None
+        if provider is not None:
+            cache_authorizer=lambda result:provider.authorize_cache(bank_id=self.bank.bank_id,session_id=self.session_id,
+                operation=operation,method=result.method,exact_url=result.requested_url,
+                request_sha256=result.request_sha256,source=result.source_ref()) is True
+            replay_authorizer=lambda result:provider.authorize_replay(bank_id=self.bank.bank_id,session_id=self.session_id,
+                operation=operation,method=result.method,request_sha256=result.request_sha256,
+                artifact={**result.source_ref(),"replay_metadata":result.replay_metadata}) is True
+        return self.client.fetch(url,operation=operation,redirect_authorizer=authorizer,
+            cache_authorizer=cache_authorizer,replay_authorizer=replay_authorizer,**kwargs)
     @staticmethod
     def _source_rows(results: list[FetchResult]) -> list[dict]:
         found={}
@@ -51,7 +85,7 @@ class AdapterBase:
         failures=getattr(results,'failures',[])
         if not failures:return success_status
         if results:return 'partial'
-        blocked={'blocked','timeout','network_unavailable','transport_error','redirect_limit','redirect_invalid'}
+        blocked={'blocked','blocked_destination','deadline_exceeded','timeout','network_unavailable','transport_error','dns_error','tls_error','redirect_limit','redirect_loop','redirect_invalid','redirect_unauthorized','redirect_authorization_error'}
         return 'blocked' if any(x.get('error_code') in blocked or x.get('status_code') in {401,403,429} for x in failures) else 'error'
     @staticmethod
     def _route_warnings(results):
@@ -123,7 +157,7 @@ class AdapterBase:
     def _fetch_html_route(self,route,*,refresh=False):
         urls=self._urls(route);results=RouteResults();records=[]
         for url in urls[:50]:
-            try:result=self.client.fetch(url,force_refresh=refresh)
+            try:result=self._fetch(url,force_refresh=refresh)
             except SourceError as exc:
                 results.failures.append({'requested_url':url,'url':url,'status':'error','error_code':exc.code,
                     'status_code':exc.status_code,'freshness':'offline','observed_at':None,'sha256':None})
@@ -140,6 +174,22 @@ class AdapterBase:
                 records.append({"page":page,"parsed":parsed,"result":result})
             else:records.append({"page":None,"parsed":None,"result":result})
         return results,records
+
+    def _record_observed_reference(self, link: dict, source: FetchResult, *, occurrence_index: int) -> dict:
+        url=link.get("url")
+        if not isinstance(url,str) or not url:return {}
+        parent_hash=source.sha256
+        occurrence_id=link.get("occurrence_id") or str(occurrence_index)
+        identity=f"{self.bank.bank_id}\0{self.session_id}\0{parent_hash}\0{occurrence_id}\0{url}"
+        reference_id=sha256(identity.encode("utf-8")).hexdigest()[:24]
+        record={"reference_id":reference_id,"url":url,"bank_id":self.bank.bank_id,
+            "session_id":self.session_id,"parent_source_url":source.final_url,
+            "parent_source_sha256":parent_hash,"observed_at":source.observed_at,
+            "href_raw":link.get("href_raw"),"label":link.get("text"),
+            "context":link.get("context"),"context_type":link.get("context_type"),
+            "occurrence_id":occurrence_id}
+        self._observed_references[reference_id]=record
+        return record
 
 def safe_link_for_bank(url: str, profile) -> str|None:
     parsed=urlsplit(url)

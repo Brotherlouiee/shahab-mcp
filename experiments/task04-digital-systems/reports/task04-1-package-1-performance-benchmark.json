@@ -1,0 +1,387 @@
+{
+  "mission": "SHAHAB-MCP-TASK04-1-PACKAGE-1",
+  "type": "offline reproducible performance comparison; no bank request",
+  "timestamp_utc": "2026-12-07T15:11:14Z",
+  "host": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "machine": "x86_64",
+    "same_host_for_both": true
+  },
+  "artifacts": {
+    "dev7_sha256": "33cebbdac0cd61c0b55cadf9975a11529a6284c46ce50bf2f378bc686f27afad",
+    "dev12_sha256": "3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f",
+    "requirements_lock_sha256": "37294d602fe5b50dde5fea39a2cce2009a01e29b77776934d9a99b17d083570e",
+    "exact_locked_packages_match": true,
+    "dev7_import_path": "/workspace/scratch/53869cce306a/task04-1-runtime/baseline-candidate-venv/lib/python3.12/site-packages/shahab_mcp_core/__init__.py",
+    "dev12_import_path": "/workspace/scratch/53869cce306a/task04-1-runtime/.venv/lib/python3.12/site-packages/shahab_mcp_core/__init__.py"
+  },
+  "fixture": {
+    "method": "GET",
+    "url": "https://bank.example.test/task041-fixed-bench",
+    "accept": "text/plain",
+    "body_bytes": 65553,
+    "body_sha256": "4b20f3955afc9bc1c741bef568e22fd991f8b1a81619dd0e3c867e8a49723031",
+    "cache": "disabled; fresh SourceClient per call",
+    "transport": "same synthetic HTTPX MockTransport observer; one dispatch per call",
+    "evidence": "same local temp-directory evidence write per call"
+  },
+  "procedure": {
+    "blocks": 10,
+    "order": [
+      "dev7",
+      "dev12",
+      "dev12",
+      "dev7",
+      "dev7",
+      "dev12",
+      "dev12",
+      "dev7",
+      "dev7",
+      "dev12"
+    ],
+    "warmup_calls_per_block": 2,
+    "measured_calls_per_block": 6,
+    "calls_per_wheel": 30,
+    "measure": "perf_counter_ns around complete SourceClient.fetch including body consumption and evidence write",
+    "each_call_assertions": "exact response body/size; one GET dispatch; no cache; response bytes recorded",
+    "locked_dependency_versions_verified_in_each_venv": 36
+  },
+  "blocks": [
+    {
+      "order": 1,
+      "wheel": "dev7",
+      "warmup_calls": 2,
+      "measured_latency_ms": [
+        0.631979,
+        0.661217,
+        0.544906,
+        0.456463,
+        0.666256,
+        0.623216
+      ],
+      "dispatches_including_warmup": 8,
+      "response_bytes_including_warmup": 524424
+    },
+    {
+      "order": 2,
+      "wheel": "dev12",
+      "warmup_calls": 2,
+      "measured_latency_ms": [
+        0.808864,
+        0.943185,
+        0.835253,
+        0.831179,
+        0.901532,
+        1.419559
+      ],
+      "dispatches_including_warmup": 8,
+      "response_bytes_including_warmup": 524424
+    },
+    {
+      "order": 3,
+      "wheel": "dev12",
+      "warmup_calls": 2,
+      "measured_latency_ms": [
+        0.780255,
+        1.204041,
+        0.937853,
+        0.875867,
+        0.799185,
+        0.788943
+      ],
+      "dispatches_including_warmup": 8,
+      "response_bytes_including_warmup": 524424
+    },
+    {
+      "order": 4,
+      "wheel": "dev7",
+      "warmup_calls": 2,
+      "measured_latency_ms": [
+        0.585341,
+        0.735976,
+        0.69557,
+        0.495985,
+        0.580368,
+        0.538259
+      ],
+      "dispatches_including_warmup": 8,
+      "response_bytes_including_warmup": 524424
+    },
+    {
+      "order": 5,
+      "wheel": "dev7",
+      "warmup_calls": 2,
+      "measured_latency_ms": [
+        0.519571,
+        0.438319,
+        0.454524,
+        0.662869,
+        0.442034,
+        0.484254
+      ],
+      "dispatches_including_warmup": 8,
+      "response_bytes_including_warmup": 524424
+    },
+    {
+      "order": 6,
+      "wheel": "dev12",
+      "warmup_calls": 2,
+      "measured_latency_ms": [
+        0.834897,
+        0.709778,
+        0.782943,
+        0.899945,
+        0.883073,
+        1.040127
+      ],
+      "dispatches_including_warmup": 8,
+      "response_bytes_including_warmup": 524424
+    },
+    {
+      "order": 7,
+      "wheel": "dev12",
+      "warmup_calls": 2,
+      "measured_latency_ms": [
+        0.764327,
+        0.842171,
+        0.743783,
+        0.734707,
+        0.846137,
+        0.872282
+      ],
+      "dispatches_including_warmup": 8,
+      "response_bytes_including_warmup": 524424
+    },
+    {
+      "order": 8,
+      "wheel": "dev7",
+      "warmup_calls": 2,
+      "measured_latency_ms": [
+        0.475696,
+        0.489365,
+        0.677585,
+        0.689828,
+        0.552584,
+        0.5347
+      ],
+      "dispatches_including_warmup": 8,
+      "response_bytes_including_warmup": 524424
+    },
+    {
+      "order": 9,
+      "wheel": "dev7",
+      "warmup_calls": 2,
+      "measured_latency_ms": [
+        0.616141,
+        0.496291,
+        0.561741,
+        0.433211,
+        0.438085,
+        0.442896
+      ],
+      "dispatches_including_warmup": 8,
+      "response_bytes_including_warmup": 524424
+    },
+    {
+      "order": 10,
+      "wheel": "dev12",
+      "warmup_calls": 2,
+      "measured_latency_ms": [
+        1.105265,
+        0.774413,
+        1.006302,
+        0.924432,
+        0.819041,
+        0.873853
+      ],
+      "dispatches_including_warmup": 8,
+      "response_bytes_including_warmup": 524424
+    }
+  ],
+  "summary": {
+    "dev7": {
+      "measured_dispatches": 30,
+      "measured_response_bytes": 1966590,
+      "warmup_dispatches": 10,
+      "warmup_response_bytes": 655530,
+      "measured_samples": 30,
+      "median_ms": 0.5415825000000001,
+      "p95_ms": 0.689828,
+      "min_ms": 0.433211,
+      "max_ms": 0.735976,
+      "latencies_ms": [
+        0.631979,
+        0.661217,
+        0.544906,
+        0.456463,
+        0.666256,
+        0.623216,
+        0.585341,
+        0.735976,
+        0.69557,
+        0.495985,
+        0.580368,
+        0.538259,
+        0.519571,
+        0.438319,
+        0.454524,
+        0.662869,
+        0.442034,
+        0.484254,
+        0.475696,
+        0.489365,
+        0.677585,
+        0.689828,
+        0.552584,
+        0.5347,
+        0.616141,
+        0.496291,
+        0.561741,
+        0.433211,
+        0.438085,
+        0.442896
+      ]
+    },
+    "dev12": {
+      "measured_dispatches": 30,
+      "measured_response_bytes": 1966590,
+      "warmup_dispatches": 10,
+      "warmup_response_bytes": 655530,
+      "measured_samples": 30,
+      "median_ms": 0.8441540000000001,
+      "p95_ms": 1.105265,
+      "min_ms": 0.709778,
+      "max_ms": 1.419559,
+      "latencies_ms": [
+        0.808864,
+        0.943185,
+        0.835253,
+        0.831179,
+        0.901532,
+        1.419559,
+        0.780255,
+        1.204041,
+        0.937853,
+        0.875867,
+        0.799185,
+        0.788943,
+        0.834897,
+        0.709778,
+        0.782943,
+        0.899945,
+        0.883073,
+        1.040127,
+        0.764327,
+        0.842171,
+        0.743783,
+        0.734707,
+        0.846137,
+        0.872282,
+        1.105265,
+        0.774413,
+        1.006302,
+        0.924432,
+        0.819041,
+        0.873853
+      ]
+    },
+    "dev12_vs_dev7": {
+      "median_latency_change_percent": 55.87,
+      "p95_latency_change_percent": 60.22
+    }
+  },
+  "post_dev13_same_fixture_comparison": {
+    "status": "MEASURED; no SLO threshold exists",
+    "environment": "same Linux x86_64 Python 3.12.16 locked venv and HTTPX MockTransport for both wheels",
+    "fixture": {
+      "method": "GET",
+      "url": "https://bank.example.test/same",
+      "body_bytes": 65549,
+      "body_sha256": "152fc155c9c34f1794fcc8e3a0a36e57e2e4ad5581aed0707ad147d0c6847cb9",
+      "cache": "disabled with force_refresh=True and ttl_seconds=0; same temporary evidence directory per wheel run",
+      "warmups_per_wheel": 10,
+      "measured_calls_per_wheel": 30,
+      "dispatches_including_warmups_per_wheel": 40
+    },
+    "dev12": {
+      "wheel_sha256": "3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f",
+      "median_ms": 1.359833,
+      "p95_ms": 1.910209,
+      "samples_ms": [
+        1.052315,
+        1.538495,
+        1.181244,
+        1.005846,
+        1.084196,
+        1.188511,
+        1.291943,
+        1.347718,
+        1.362564,
+        1.416969,
+        1.237265,
+        1.396258,
+        1.308766,
+        1.214764,
+        1.57601,
+        1.211671,
+        1.202918,
+        1.357102,
+        1.329654,
+        1.348002,
+        1.701398,
+        1.609322,
+        1.910209,
+        1.86936,
+        1.624443,
+        1.625287,
+        1.812676,
+        1.450868,
+        1.693348,
+        2.04609
+      ]
+    },
+    "dev13": {
+      "wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
+      "median_ms": 1.5879125,
+      "p95_ms": 2.471361,
+      "samples_ms": [
+        1.293827,
+        2.172493,
+        1.385742,
+        1.245493,
+        2.076579,
+        1.305533,
+        1.631719,
+        1.235147,
+        1.136443,
+        1.280294,
+        1.316473,
+        1.341625,
+        1.125815,
+        1.299728,
+        1.307571,
+        1.442437,
+        2.525235,
+        1.99654,
+        1.395652,
+        1.822757,
+        1.983054,
+        1.856867,
+        2.266544,
+        1.877678,
+        2.194274,
+        1.738057,
+        1.794694,
+        2.009965,
+        2.471361,
+        1.544106
+      ]
+    },
+    "change": {
+      "median_percent": 16.77,
+      "p95_percent": 29.38,
+      "interpretation": "Dev13 measured slower in this short sequential fixture run. Timing variability is visible; this result is recorded as a regression observation and is not converted to a quality failure without an approved SLO."
+    }
+  }
+}

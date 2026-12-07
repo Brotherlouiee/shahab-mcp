@@ -1,8 +1,10 @@
 from __future__ import annotations
+from datetime import datetime, timezone
 from .models import response
-from .parsers import parse_html, parse_service_cards, searchable_text, searchable_content, normalize_search
+from .parsers import parse_html, parse_service_cards, searchable_text, searchable_content, normalize_search, safe_link
 from .source import SourceError
 from .banking import classify_service
+from .authorization import ReadAuthorization
 
 class CatalogMixin:
     def _sitemap(self, refresh=False, limit=100, page_token=None):
@@ -37,12 +39,16 @@ class CatalogMixin:
         page,next_token=self._page_slice(rows,page_token,self._limit(limit,200))
         return response('ok' if page else 'not_found',{'items':page,'next_page_token':next_token},freshness='cached',coverage={'registered_pages':len(rows)})
 
-    def _read_page(self,page_id,max_chars=12000):
+    def _read_page(self,page_id=None,reference_id=None,max_chars=12000):
+        if reference_id is not None:
+            if page_id is not None:return response('blocked',warnings=['page_id_and_reference_id_are_mutually_exclusive'])
+            return self._read_selected_reference(reference_id,max_chars=max_chars)
+        if not page_id:return response('blocked',warnings=['page_id_or_reference_id_required'])
         row=self.registry.get('pages',page_id)
         if not row:return response('not_found',warnings=['page_id_not_observed'])
         url=row.get('url')
         if not url:return response('error',warnings=['registry_url_missing'])
-        result=self.client.fetch(url)
+        result=self._fetch(url)
         if result.content_type in {'application/json','application/ld+json'} or result.content_type.endswith('+json'):
             from .parsers import parse_structured_json
             structured=parse_structured_json(result.body,max_bytes=self.bank.runtime.max_response_bytes,max_nodes=2000)
@@ -61,6 +67,88 @@ class CatalogMixin:
                 'root_selector':parsed.get('content_root_selector'),'remove_selectors':parsed.get('remove_selectors')}}
         return response('partial' if parsed['extraction_status']=='partial' else 'ok',data,
             sources=[result.source_ref()],freshness=result.freshness,warnings=parsed['extraction_warnings'])
+
+    def _read_selected_reference(self,reference_id,max_chars=12000):
+        reference=self._observed_references.get(reference_id)
+        if not reference or reference.get('session_id')!=self.session_id or reference.get('bank_id')!=self.bank.bank_id:
+            return response('blocked',warnings=['destination_not_observed_in_this_bank_session'],
+                error={'code':'destination_not_observed_in_this_bank_session','origin':'mission_policy'})
+        seed_urls=set(self.bank.source_routes.get('digital_systems',[]))
+        if reference.get('parent_source_url') not in seed_urls or len(reference.get('parent_source_sha256',''))!=64:
+            return response('blocked',warnings=['destination_parent_evidence_invalid'],
+                error={'code':'destination_parent_evidence_invalid','origin':'mission_policy'})
+        url=reference.get('url')
+        # A selected destination is still bounded to this bank's existing exact
+        # HTTPS allowlist. Authorization does not broaden the Profile allowlist.
+        if not isinstance(url,str) or safe_link(url,url,self.bank.official_domains) is None:
+            return response('blocked',warnings=['destination_outside_bank_allowlist'],
+                error={'code':'destination_outside_bank_allowlist','origin':'mission_policy'})
+        url=self.client.canonical_url(url)
+        provider=self.authorization_provider
+        if provider is None:
+            return response('blocked',warnings=['host_authorization_provider_unavailable'],
+                error={'code':'host_authorization_provider_unavailable','origin':'mission_policy'})
+        try:
+            grant=provider.authorize_read(bank_id=self.bank.bank_id,session_id=self.session_id,
+                operation='read_selected_destination',exact_url=url,reference=dict(reference))
+        except Exception:
+            grant=None
+        if not isinstance(grant,ReadAuthorization) or not grant.valid_for(bank_id=self.bank.bank_id,session_id=self.session_id,
+                operation='read_selected_destination',exact_url=url,method=getattr(grant,'method','')):
+            return response('blocked',warnings=['destination_authorization_missing_or_invalid'],
+                error={'code':'destination_authorization_missing_or_invalid','origin':'mission_policy'})
+        try:
+            if grant.method=='POST':
+                result=self.client.post_read(url,grant,bank_id=self.bank.bank_id,session_id=self.session_id,
+                    operation='read_selected_destination',max_bytes=self.bank.runtime.max_response_bytes)
+            elif grant.method=='GET':
+                result=self._fetch(url,operation='read_selected_destination',
+                    max_bytes=min(grant.max_bytes,self.bank.runtime.max_response_bytes),
+                    ttl_seconds=0,force_refresh=True)
+            else:
+                return response('blocked',warnings=['destination_authorization_method_unsupported'],
+                    error={'code':'destination_authorization_method_unsupported','origin':'mission_policy'})
+        except SourceError as exc:
+            blocked=exc.code in {'blocked','blocked_destination','deadline_exceeded','timeout','network_unavailable','dns_error','tls_error','transport_error',
+                'redirect_limit','redirect_loop','redirect_invalid','redirect_unauthorized','redirect_authorization_error',
+                'response_too_large','unsupported_content_type'}
+            return response('blocked' if blocked else 'error',freshness='offline',warnings=[exc.code],
+                error={'code':exc.code,'origin':'source_client'})
+        if not grant.valid_for(bank_id=self.bank.bank_id,session_id=self.session_id,
+                operation='read_selected_destination',exact_url=url,method=grant.method):
+            return response('blocked',freshness='offline',warnings=['destination_authorization_expired_during_read'],
+                error={'code':'destination_authorization_expired_during_read','origin':'mission_policy'})
+        if not result.content_type.startswith(('text/','application/xhtml+xml','application/xml')):
+            if result.content_type in {'application/json','application/ld+json'} or result.content_type.endswith('+json'):
+                from .parsers import parse_structured_json
+                structured=parse_structured_json(result.body,max_bytes=min(self.bank.runtime.max_response_bytes,grant.max_bytes),max_nodes=2000)
+                data={'reference_id':reference_id,'title':reference.get('label') or url,'text':searchable_content(structured),
+                    'headings':[],'links':[],'external_references':[],'link_occurrences':[],'tables':[],
+                    'lists':[],'key_values':[],'structured_data':structured,
+                    'extraction':{'status':'complete','rule_id':None,'removal_report':None},
+                    'authorization':{'ref':grant.authorization_ref,'method':grant.method,'exact_url':grant.exact_url,
+                        'expires_at_utc':grant.expires_at_utc,'read_only_evidence_ref':grant.read_only_evidence_ref},
+                    'observed_reference':{'parent_source_url':reference['parent_source_url'],
+                        'parent_source_sha256':reference['parent_source_sha256'],'observed_at':reference['observed_at']}}
+                return response('ok',data,sources=[result.source_ref()],freshness=result.freshness)
+            return response('not_supported',sources=[result.source_ref()],freshness=result.freshness,
+                warnings=['selected_destination_not_html'])
+        parsed=self._parse_html(result.body,url=result.final_url,route='digital_systems',
+            operation='read_page',max_text=self._limit(max_chars,40000))
+        data={'reference_id':reference_id,'title':parsed.get('title'),'text':parsed.get('text',''),
+            'headings':parsed.get('headings',[]),'links':parsed.get('links',[]),
+            'external_references':parsed.get('external_references',[]),
+            'link_occurrences':parsed.get('link_occurrences',[]),'tables':parsed.get('tables',[]),
+            'lists':parsed.get('lists',[]),'key_values':parsed.get('key_values',[]),
+            'extraction':{'status':parsed['extraction_status'],'rule_id':parsed.get('extraction_rule_id'),
+                'removal_report':parsed.get('removal_report')},
+            'authorization':{'ref':grant.authorization_ref,'method':grant.method,
+                'exact_url':grant.exact_url,'expires_at_utc':grant.expires_at_utc,
+                'read_only_evidence_ref':grant.read_only_evidence_ref},
+            'observed_reference':{'parent_source_url':reference['parent_source_url'],
+                'parent_source_sha256':reference['parent_source_sha256'],'observed_at':reference['observed_at']}}
+        return response('partial' if parsed['extraction_status']=='partial' else 'ok',data,
+            sources=[result.source_ref()],freshness=result.freshness,warnings=parsed.get('extraction_warnings'))
 
     def _services(self,category_id=None,limit=50,page_token=None):
         urls=self._urls('services')
@@ -141,7 +229,7 @@ class CatalogMixin:
     def _service_details(self,service_id):
         row=self.registry.get('services',service_id)
         if not row:return response('not_found',warnings=['service_id_not_observed'])
-        result=self.client.fetch(row['url'])
+        result=self._fetch(row['url'])
         parsed=self._parse_html(result.body,url=result.final_url,route=row.get('source_route','services'),
                                 operation='service_details')
         stored=self.registry.put("services","service",row["url"],{**row,

@@ -1,0 +1,187 @@
+{
+  "mission": "SHAHAB-MCP-TASK04-1-PR12-FINAL-ACCEPTANCE",
+  "criteria_version": "task04.1-package1-v2-owner-resolved",
+  "criteria_sha256": "9826171b90f4e688a24bf8b045aeb1e46469d67163fef243e047a47a821c8f7c",
+  "budget_oracle_sha256": "c37cfd98d6a9ed3e70ccd6aee94ddc91a87793ad407a6244479e467ada6da3f5",
+  "immutable_manifest_sha256": "15438d249e5aa1a551783e45ad95fa1b37d5dda5497ee5f72879c614bfdf469e",
+  "prompt_v4_sha256": "f78994e63b6123ddc994946c1e5b4a5b403ab8ac80e0de604387460067b398e8",
+  "owner_task_sha256": "03949393656cbc3484ba78202ff6753e1857962eb828b3fa93a0885e12bbc7fb",
+  "candidate": {
+    "version": "0.2.5.dev13",
+    "wheel": "experiments/task04-digital-systems/artifacts/shahab_mcp_core-0.2.5.dev13-py3-none-any.whl",
+    "wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
+    "bytes": 56263,
+    "requirements_lock_sha256": "37294d602fe5b50dde5fea39a2cce2009a01e29b77776934d9a99b17d083570e",
+    "locked_versions_changed": false,
+    "mcp_sdk": "2.3.0",
+    "python": "3.12.16"
+  },
+  "root_cause_and_fix": {
+    "finding": "Tourism captures place the link title in h4.sis-title and its explanatory sentence in a sibling p inside the same li. The former parser stopped at h4 and then mixed text from adjacent cards through the list sibling group.",
+    "fix": "For heading links only, capture bounded text from their containing li/tr when it adds non-label text; record list item index and a bounded concrete DOM path; do not add sibling-card labels when same-item context exists. No page-wide fallback, label alias, classification, or URL-based inference was added.",
+    "files": [
+      "mcp core/src/shahab_mcp_core/parsers.py",
+      "mcp core/tests/test_task041_raw_capture_oracle.py"
+    ]
+  },
+  "tests": {
+    "complete_locked_candidate_suite": {
+      "status": "PASS",
+      "passed": 111,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 30.333,
+      "command": "python -m unittest discover -s tests -v",
+      "environment": "isolated locked venv; installed 0.2.5.dev13 Wheel; MCP SDK 2.3.0"
+    },
+    "tk08_frozen_raw_capture_oracle": {
+      "status": "PASS",
+      "positive_occurrences": "6/6; exact raw labels/hrefs and resolved URLs; source-body hashes matched",
+      "negative_and_ambiguous_controls": "preserved; two distinct Tourism FAQ occurrences; Saman FAQ absent in raw bytes; external FOIA and ambiguous entry not promoted",
+      "metamorphic_controls": "DOM reorder and label rename retained same-item context without importing adjacent-card text",
+      "semantic_gold": "NOT_ASSERTED; revised criterion is evidence extraction only; historical semantic 0/6 remains unchanged under the old criterion"
+    },
+    "tk05_separate_host_process_ipc_budget": {
+      "status": "PASS",
+      "host": "independent spawned process owning the quota; file-based request/response IPC",
+      "aggregate_demand": "3+4+4",
+      "transport_dispatches": 10,
+      "pre_dispatch_denials": 1,
+      "response_bytes": 5242880,
+      "race": "two separate callers raced for the final request/byte allowance; one was denied before transport",
+      "restart": "caller process restarted after partial demand; host counters persisted",
+      "limitations": "synthetic host fixture only; no production host/router/database deployment claim"
+    },
+    "stdio_and_tool_inventory": {
+      "status": "PASS_OFFLINE",
+      "mcp_sdk": "2.3.0",
+      "tools": "15 registered and invoked for each of two temporary bank mappings",
+      "selected_destination": "offline captured seed and synthetic Tourism destination; no implicit fetch",
+      "synthetic_read_only_post": "covered by real SDK/STDIO fixture and independent transport observer"
+    },
+    "dependency_health": "pip check PASS",
+    "wheel_verifier": "PASS; source/wheel parity, metadata, installed import and RECORD verified",
+    "reproducible_build": "PASS; two clean builds byte-identical",
+    "live_bank_requests": 0,
+    "live_tests": "NOT_RUN per owner instruction"
+  },
+  "post_change_same_fixture_performance_comparison": {
+    "status": "MEASURED; no SLO threshold exists",
+    "environment": "same Linux x86_64 Python 3.12.16 locked venv and HTTPX MockTransport for both wheels",
+    "fixture": {
+      "method": "GET",
+      "url": "https://bank.example.test/same",
+      "body_bytes": 65549,
+      "body_sha256": "152fc155c9c34f1794fcc8e3a0a36e57e2e4ad5581aed0707ad147d0c6847cb9",
+      "cache": "disabled with force_refresh=True and ttl_seconds=0; same temporary evidence directory per wheel run",
+      "warmups_per_wheel": 10,
+      "measured_calls_per_wheel": 30,
+      "dispatches_including_warmups_per_wheel": 40
+    },
+    "dev12": {
+      "wheel_sha256": "3c1e41a7caf61f7c929196f83549e93343e3f267be31ccd03165f120c1509d5f",
+      "median_ms": 1.359833,
+      "p95_ms": 1.910209,
+      "samples_ms": [
+        1.052315,
+        1.538495,
+        1.181244,
+        1.005846,
+        1.084196,
+        1.188511,
+        1.291943,
+        1.347718,
+        1.362564,
+        1.416969,
+        1.237265,
+        1.396258,
+        1.308766,
+        1.214764,
+        1.57601,
+        1.211671,
+        1.202918,
+        1.357102,
+        1.329654,
+        1.348002,
+        1.701398,
+        1.609322,
+        1.910209,
+        1.86936,
+        1.624443,
+        1.625287,
+        1.812676,
+        1.450868,
+        1.693348,
+        2.04609
+      ]
+    },
+    "dev13": {
+      "wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
+      "median_ms": 1.5879125,
+      "p95_ms": 2.471361,
+      "samples_ms": [
+        1.293827,
+        2.172493,
+        1.385742,
+        1.245493,
+        2.076579,
+        1.305533,
+        1.631719,
+        1.235147,
+        1.136443,
+        1.280294,
+        1.316473,
+        1.341625,
+        1.125815,
+        1.299728,
+        1.307571,
+        1.442437,
+        2.525235,
+        1.99654,
+        1.395652,
+        1.822757,
+        1.983054,
+        1.856867,
+        2.266544,
+        1.877678,
+        2.194274,
+        1.738057,
+        1.794694,
+        2.009965,
+        2.471361,
+        1.544106
+      ]
+    },
+    "change": {
+      "median_percent": 16.77,
+      "p95_percent": 29.38,
+      "interpretation": "Dev13 measured slower in this short sequential fixture run. Timing variability is visible; this result is recorded as a regression observation and is not converted to a quality failure without an approved SLO."
+    }
+  },
+  "gates": {
+    "G1": "PASS: immutable hashes, exact lock and stable 0.2.4 Wheel hash rechecked",
+    "G2": "PASS_OFFLINE_PACKAGE_CRITERIA: TK05 host-process budget fixture and TK08 raw-capture extraction plus carried-forward suite pass; no semantic Gold or live bank acceptance claim",
+    "G3": "PASS_OFFLINE_TECHNICAL: installed candidate, real MCP SDK/STDIO, 15 tools on both temporary bank mappings and selected-destination flow pass",
+    "G4": "PASS: reproducible Wheel, verifier, exact lock, pip check, Linux/Windows hosted CI and same-fixture performance measurement completed; slowdown observation retained."
+  },
+  "overall_status": "PASS_OFFLINE_WITH_DOCUMENTED_LIMITATIONS",
+  "restrictions_respected": {
+    "requirements_lock_changed": false,
+    "stable_core_or_wheel_changed": false,
+    "production_bank_profiles_or_software_changed": false,
+    "live_bank_requests": 0,
+    "semantic_gold_generated": false,
+    "merge_tag_release_or_package_2": false
+  },
+  "hosted_ci": {
+    "run_id": 47874619952,
+    "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/47874619952",
+    "head_sha": "1c0b656b913645d1a943be8ed9f931918efa923e",
+    "conclusion": "success",
+    "jobs": {
+      "windows-python312": "success",
+      "linux-python312": "success"
+    },
+    "steps": "exact lock installation, pip check, installed dev13 Wheel, wheel verifier, complete Core regression"
+  }
+}
