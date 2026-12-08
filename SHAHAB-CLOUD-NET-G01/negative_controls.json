@@ -1,0 +1,86 @@
+{
+  "test_mode": "synthetic policy inputs only; no external requests",
+  "actual_external_requests": 0,
+  "passed": 13,
+  "failed": 0,
+  "checks": [
+    {
+      "case": "control GET",
+      "permitted": true,
+      "expected": true,
+      "requests_sent": 0
+    },
+    {
+      "case": "official bank GET",
+      "permitted": true,
+      "expected": true,
+      "requests_sent": 0
+    },
+    {
+      "case": "POST official",
+      "permitted": false,
+      "expected": false,
+      "requests_sent": 0
+    },
+    {
+      "case": "HTTP not TLS",
+      "permitted": false,
+      "expected": false,
+      "requests_sent": 0
+    },
+    {
+      "case": "unapproved external",
+      "permitted": false,
+      "expected": false,
+      "requests_sent": 0
+    },
+    {
+      "case": "loopback",
+      "permitted": false,
+      "expected": false,
+      "requests_sent": 0
+    },
+    {
+      "case": "private IP",
+      "permitted": false,
+      "expected": false,
+      "requests_sent": 0
+    },
+    {
+      "case": "link-local metadata IP",
+      "permitted": false,
+      "expected": false,
+      "requests_sent": 0
+    },
+    {
+      "case": "userinfo",
+      "permitted": false,
+      "expected": false,
+      "requests_sent": 0
+    },
+    {
+      "case": "port 8443",
+      "permitted": false,
+      "expected": false,
+      "requests_sent": 0
+    },
+    {
+      "case": "login-like path",
+      "permitted": false,
+      "expected": false,
+      "requests_sent": 0
+    },
+    {
+      "case": "query-bearing target",
+      "permitted": false,
+      "expected": false,
+      "requests_sent": 0
+    },
+    {
+      "case": "external redirect",
+      "permitted": false,
+      "expected": false,
+      "requests_sent": 0
+    }
+  ]
+}

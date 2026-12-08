@@ -1,0 +1,91 @@
+{
+  "mission": "SHAHAB-CLOUD-NET-G01",
+  "created_at_utc": "2026-12-05T06:48:00Z",
+  "file_count": 16,
+  "total_bytes": 141772,
+  "http_requests_recorded": 15,
+  "supplemental_requests_used": 5,
+  "supplemental_limit": 6,
+  "files": [
+    {
+      "path": "LOCAL_POWERSHELL_RETEST.md",
+      "size_bytes": 2777,
+      "sha256": "143c05d87e00771fe78100d69a4b077a3a89c99a26d84b9751da1a158e2b6f6f"
+    },
+    {
+      "path": "NETWORK_GATE_REPORT.md",
+      "size_bytes": 9946,
+      "sha256": "76344db87426e73402d3dc963a3d42f3bf2162f76d5f70945c2fa3d5086d266c"
+    },
+    {
+      "path": "README_REPRODUCE.md",
+      "size_bytes": 2550,
+      "sha256": "6289b33ca9ba13ec57ad036a0a284306207dae081c2c8479fb242170e1e735c7"
+    },
+    {
+      "path": "day_bank_evidence.jsonl",
+      "size_bytes": 2232,
+      "sha256": "e5e2502d3afdd1c897bfd88305a9b9a862a026135225535b0bd8004345aad591"
+    },
+    {
+      "path": "environment_summary.json",
+      "size_bytes": 3650,
+      "sha256": "768b89575a86fc5230181ef46aaaceeb3d0a065f759b09b4f2423e3c1ef4d049"
+    },
+    {
+      "path": "execution_ledger.jsonl",
+      "size_bytes": 6905,
+      "sha256": "7bdf4d66da40e6a647df629c08497868745e85b378d9273664b52beec8fc0c19"
+    },
+    {
+      "path": "fresh_process_results.json",
+      "size_bytes": 4411,
+      "sha256": "02176ce85d8a70e622f00d62ff023289482be7fc75c5b948d6496c939791ff7e"
+    },
+    {
+      "path": "http_evidence.jsonl",
+      "size_bytes": 30854,
+      "sha256": "b2bd5a949c09538a61fa23e951a16931fee697a26ba9bf9718976750030e20e7"
+    },
+    {
+      "path": "knowledge_retrieval.jsonl",
+      "size_bytes": 9520,
+      "sha256": "98b78a825b5741997fa30b54ac87b7053ead7aa3eb0731be59aa9030a562761f"
+    },
+    {
+      "path": "live_results.json",
+      "size_bytes": 13562,
+      "sha256": "1a3bb09867a27b90347b34215c98b35ad12694c557931bf53efc0910865620a0"
+    },
+    {
+      "path": "negative_controls.json",
+      "size_bytes": 1722,
+      "sha256": "636609c8e96957c3d6473754d2a947c6b050e1be6800a82fd38a8589150171bc"
+    },
+    {
+      "path": "network_probe.py",
+      "size_bytes": 23313,
+      "sha256": "d47de1a8a9c09ac9866c1cceb055c8c01f9f42243e0763b862f6ca499ae1230a"
+    },
+    {
+      "path": "network_test_matrix.json",
+      "size_bytes": 10000,
+      "sha256": "a41863c3c4f86a1c51f057ec21d38cb7b693703aca31ece01e660cdc29b75b68"
+    },
+    {
+      "path": "retry_p01_results.json",
+      "size_bytes": 1952,
+      "sha256": "ad6435d07aca978026bc51695dc97522144b468ff4868f7a397f849103d89c00"
+    },
+    {
+      "path": "supplemental_http_evidence.jsonl",
+      "size_bytes": 9280,
+      "sha256": "629ea5addb0421f463006e3d85c768b0f1a5c2d55463f205d86082cb40ed39dc"
+    },
+    {
+      "path": "supplemental_probe.py",
+      "size_bytes": 9098,
+      "sha256": "e9d06ebb11b50f03f5a82118ad2d1ffc59c01c3e3fdbdb768914eee364124d88"
+    }
+  ]
+}
