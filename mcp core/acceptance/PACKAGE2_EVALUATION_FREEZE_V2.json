@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "mission": "SHAHAB-MCP-TASK04-1-PACKAGE-2",
+  "document_kind": "PRE_IMPLEMENTATION_GAP_AND_EXPECTATION_FREEZE",
+  "frozen_at_utc": "2026-12-07T17:36:00Z",
+  "repository": "Brotherlouiee/shahab-mcp",
+  "base": {
+    "branch": "main",
+    "commit": "9c77953e0cbbe9c7aec5b2b2252b556927ba8493",
+    "tree": "550f559d326248219e66dc7c7fe6869748c940ae",
+    "package1_pr": 12,
+    "package1_pr_state": "CLOSED_MERGED",
+    "package1_head": "7c136a4fe47e4684042dfc0f525f80d9ef81335f",
+    "package1_head_tree": "550f559d326248219e66dc7c7fe6869748c940ae"
+  },
+  "prompt": {
+    "path": "SHAHAB-MCP-TASK04-1-PACKAGE-2-EVALUATION-PROMPT(1).md",
+    "sha256": "a161d6873a24da6dbd8047c6081ec537dbb98bd70bdc05c7648b1e91658c82a0",
+    "acceptance_criteria_mutable": false,
+    "gold_or_historical_evidence_mutable": false
+  },
+  "accepted_package1_candidate": {
+    "version": "0.2.5.dev13",
+    "wheel_path": "experiments/task04-digital-systems/artifacts/shahab_mcp_core-0.2.5.dev13-py3-none-any.whl",
+    "wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
+    "wheel_bytes": 56263,
+    "requirements_lock_path": "mcp core/requirements.lock",
+    "requirements_lock_sha256": "37294d602fe5b50dde5fea39a2cce2009a01e29b77776934d9a99b17d083570e",
+    "mcp_sdk": "2.3.0",
+    "final_acceptance_report_path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+    "final_report_git_blob": "990e1c625df7b5c705ffacea18a92bc53332e154",
+    "package1_result": "PASS_OFFLINE_WITH_DOCUMENTED_LIMITATIONS",
+    "live_bank_dispatches": 0,
+    "semantic_gold": "GOLD_PENDING"
+  },
+  "architecture_explain": {
+    "repository": "Brotherlouiee/shahab-demo",
+    "main_commit": "40f6871c68bf146fa6d41093121dd8a3a92e20bd",
+    "classification": [
+      {
+        "claim": "The Toolkit provides bounded, versioned source-access and evidence capture; an agent/retrieval router owns need interpretation, semantic relevance, and choosing whether to follow an observed link.",
+        "status": "APPROVED_ARCHITECTURE",
+        "sources": ["Blueprint ADR-RAG-04:284-287", "Blueprint ADR-RAG-09/10:309-322", "SD-D01:64-70"]
+      },
+      {
+        "claim": "Read-only POST is allowed only for an explicitly authorized, exact destination/operation with validated schema and budget; synthetic fixture only in this mission.",
+        "status": "APPROVED_POLICY_WITH_EXPLICIT_TEST_SCOPE",
+        "sources": ["SD-D02:72-80", "EV02 in frozen task prompt"]
+      },
+      {
+        "claim": "The harness should report protocol, source/extraction quality, provenance/freshness, security/resource use, and semantics as separate dimensions; absence of independent Gold remains GOLD_PENDING.",
+        "status": "APPROVED_ARCHITECTURE_AND_TASK_CONSTRAINT",
+        "sources": ["Blueprint ADR-RAG-11/13/14/15:329-342", "SourceAccessResult:479", "package1 acceptance-v2 TK08"]
+      },
+      {
+        "claim": "This package changes acceptance/CI/reporting only; it does not implement product retrieval, choose additional sources, change bank/Core behavior, or infer numeric policy thresholds.",
+        "status": "BOUNDED_SCOPE_INTERPRETATION",
+        "sources": ["Implementation Plan R01:6154-6175", "TASK:RAG:R01:004.S02:6207-6209", "R02:6281-6300", "SD-D01:64-70"]
+      }
+    ],
+    "planner_mode": "EXPLAIN",
+    "weekly_plan_created": false
+  },
+  "audit": {
+    "scope": "mcp core/acceptance plus its acceptance workflow and package2 report",
+    "outside_scope": [
+      "mcp core/src",
+      "mcp core/tests",
+      "mcp core/pyproject.toml",
+      "mcp core/requirements.lock",
+      "mcp core/acceptance/requirements.lock",
+      "production bank projects and profiles",
+      "historical Gold, frozen criteria, and capture oracles"
+    ],
+    "observed_reusable_components": [
+      "runner.py and Run-BankMcpAcceptance.ps1: profile/preflight, MCP SDK/STDIO execution, evidence/report/checkpoint/manifest",
+      "contract_capture.py and scenario_matrix.py: initialize/tools/list capture, schema contract, frozen tool inventory and scenario accounting",
+      "full_suite.py and fixture_server.py: planned offline/live executor split, deterministic fixture batches, resume and no-retry-on-unknown",
+      "reevaluate_capture.py, gold_pipeline.py and criteria accounting tests: replay, independent-source Gold gates, evidence status accounting",
+      "G04 replay/evaluator and test_g04_r3_mutations.py: historical replay, Persian facts, and M01-M31 negative/metamorphic checks",
+      "profiles for Saman, Tourism 0.2.8, fixture and third synthetic bank"
+    ],
+    "confirmed_gaps_before_package2_changes": [
+      {
+        "id": "GAP-01",
+        "finding": "acceptance-harness.yml runs acceptance tests, but does not install and exercise the exact accepted dev13 Wheel through the Core STDIO regression suite; Test-LauncherInstalledWheel.ps1 creates synthetic metadata/Wheel bytes and is not evidence for dev13.",
+        "evidence": ["acceptance-harness.yml", "Test-LauncherInstalledWheel.ps1", "test_step04_all_tools_stdio.py", "final-acceptance-results.json"]
+      },
+      {
+        "id": "GAP-02",
+        "finding": "Core regression tests for selected destinations, authorization, DNS pinning, independent transport observation, host quota, cross-process budget, and TK08 are separate from the package acceptance workflow.",
+        "evidence": ["mcp core/tests/test_task041_*.py", "acceptance-harness.yml"]
+      },
+      {
+        "id": "GAP-03",
+        "finding": "The acceptance README contains conflicting statements about whether a plan-driven live runner exists; package2 needs one authoritative offline/synthetic-only description consistent with the executable command and safety boundary.",
+        "evidence": ["mcp core/acceptance/README.md"]
+      },
+      {
+        "id": "GAP-04",
+        "finding": "The package1 report is carried forward as evidence but is not bound into a package2 per-EV execution report that reconciles tests, status buckets, and zero bank-network dispatches.",
+        "evidence": ["task04-1-final-acceptance-results.json", "test_criteria_accounting.py", "full_suite.py"]
+      }
+    ]
+  },
+  "frozen_ev_expectations": [
+    {"id":"EV01","must_assert":["PR12 is merged and current main descends from its exact accepted tree","dev13 Wheel SHA256/bytes and Core lock hash match immutable package1 record","actual installed Wheel identity and MCP SDK 2.3.0 are checked before server startup","initialize/tools/list schema inventory is exactly 15; valid and schema-invalid calls are exercised; identity/artifact mismatch fails before dependent calls"],"reusable":["test_contract_capture.py","test_harness.py","test_step04_all_tools_stdio.py"],"gaps":["execute real dev13 Wheel integration from locked CI; close the invalid-input runtime path"],"gate":"EV-G1"},
+    {"id":"EV02","must_assert":["observed links are not implicitly fetched","only the selected, observed, authorized destination dispatches","synthetic read-only POST is authorized at exact host/method/body/schema","redirect/retry/cache/replay and negative authorization controls report actual observer dispatches"],"reusable":["test_task041_selected_destination_stdio.py","test_task041_host_budget_post.py","test_task041_authorization_errors.py","test_task041_public_dns_pinning.py","test_task041_provenance.py"],"gaps":["run these tests against the accepted installed Wheel as part of harness CI"],"gate":"EV-G2"},
+    {"id":"EV03","must_assert":["fixed TK08 six-occurrence raw HTML oracle and hash-pinned capture are reused unchanged","empty/missing/extraction loss/conflict and structured-field issues remain separately classified","GOLD_PENDING remains explicit; MCP output never becomes Gold"],"reusable":["test_task041_raw_capture_oracle.py","g04/test_g04_r3_mutations.py","gold_pipeline.py"],"gaps":["bind reused oracle result to EV03 report and preserve historical 0/6 unchanged"],"gate":"EV-G4"},
+    {"id":"EV04","must_assert":["independent observer counts actual fixture dispatches, including failures and bytes with correct unit","host quota, race, restart, timeout, cancellation, URL/DNS/TLS/redirect and authorization denials are fail-closed","zero unauthorized and zero real bank dispatches"],"reusable":["test_independent_transport_observer.py","test_task041_budget_contract.py","test_task041_cross_process_budget.py","test_task041_host_budget_post.py","test_task041_authorization_errors.py","test_task041_public_dns_pinning.py"],"gaps":["execute integrated Core transport suite in package2 locked CI and emit summary evidence"],"gate":"EV-G3"},
+    {"id":"EV05","must_assert":["Persian numerals, units, calendar dates, table headers, clauses, PDF extraction suspicion and damaged extraction are tested without adding OCR/legal inference"],"reusable":["g04/test_g04_r2.py","g04/test_g04_r3_mutations.py","test_task041_context_structure.py","test_task041_raw_capture_oracle.py"],"gaps":["report exactly which existing Persian extraction controls were run; no new extraction behavior"],"gate":"EV-G2"},
+    {"id":"EV06","must_assert":["per-EV test ids, expected/observed/status/reason/evidence hash are present","exclusive status buckets and denominators reconcile; PASS/PARTIAL/BLOCKED/NOT_RUN/NOT_EVALUATED/NOT_APPLICABLE/GOLD_PENDING remain distinct","sensitive data absent from published reports"],"reusable":["test_criteria_accounting.py","test_full_suite.py","test_harness.py","g04/g04_technical_export.py"],"gaps":["add package2 result schema and deterministic evaluator for EV coverage, status totals, and zero live dispatch"],"gate":"EV-G4"},
+    {"id":"EV07","must_assert":["Saman, Tourism mapping, and third synthetic bank are routed through the shared harness without bank-name or sample-URL branching","the installed candidate is the same in each fixture run; profiles remain configuration only"],"reusable":["test_harness.py::test_same_runner_supports_third_synthetic_bank_profile","test_step04_all_tools_stdio.py"],"gaps":["bind both bank mappings and the third synthetic profile to the installed-candidate integration suite"],"gate":"EV-G5"},
+    {"id":"EV08","must_assert":["G03/G04 replay and all M01-M31 controls remain unchanged and execute under package2 CI","mutants for wrong amount, false provenance, missing occurrence, unauthorized dispatch, wrong counter, and false success are rejected","Linux, Windows PowerShell 5.1 and PowerShell 7 CI are green on the package2 head"],"reusable":["g04/test_g04_r3_mutations.py","test_g04_r3_replay.py","test_g04_technical_export.py","acceptance-harness.yml"],"gaps":["make exact candidate runtime tests part of acceptance CI; report every M01-M31 test id and result"],"gate":"EV-G6"}
+  ],
+  "immutable_rules": [
+    "Do not edit acceptance-v2 criteria, Gold/oracle data, bank Profiles, Core source/Wheel, or either dependency lock.",
+    "Do not execute real-bank or reference network requests; all HTTP tests use isolated synthetic fixtures and independent observer.",
+    "Do not convert fixture or transport PASS into bank semantic/operational acceptance; keep GOLD_PENDING.",
+    "No product feature, crawler, planner logic, Core changes, bank changes, package3, merge, or automatic release."
+  ],
+  "preimplementation_validation": {
+    "expected": "The frozen criteria and test linkage above remain byte-identical throughout implementation; any correction requires a separate owner-approved change, not an implementation-driven edit.",
+    "baseline_test_results": "NOT_RUN_AT_FREEZE"
+  }
+}
