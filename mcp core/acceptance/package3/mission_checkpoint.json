@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mission_id": "SHAHAB-MCP-TASK04-1-PACKAGE-3",
-  "status": "LOCAL_VALIDATION_PASS_CI_PENDING",
+  "status": "COMPLETE_WITH_DOCUMENTED_LIMITATIONS",
   "owner_time_cap_minutes": 90,
   "timer_store": "/tmp/shahab-package3-20261208.timer",
   "timer_token": "18ef3185cadb6969",
@@ -40,8 +40,8 @@
     "ST-G2": "PASS_OFFLINE_LOCAL",
     "ST-G3": "PASS_OFFLINE_LOCAL",
     "ST-G4": "NOT_EVALUATED_BLOCKED_RUNTIME_UNAVAILABLE",
-    "ST-G5": "PASS_OFFLINE_PACKAGE2_FREEZE",
-    "ST-G6": "PENDING_HOSTED_CI_LINUX_WINDOWS"
+    "ST-G5": "PASS_OFFLINE_PACKAGE2_FREEZE_LINUX_WINDOWS_CI",
+    "ST-G6": "PASS_LINUX_WINDOWS_CI"
   },
   "error_events": [
     {
@@ -113,9 +113,16 @@
       "cause": "This shell has no interactive GitHub credential provider.",
       "action": "Publish the validated tree through the authorized GitHub connector using a new branch from the verified main commit; use a normal fast-forward ref update.",
       "status": "RESOLVED_VIA_GITHUB_CONNECTOR"
+    },
+    {
+      "signature": "exit 127: temporary pip validation environment disappeared after executor reconnect",
+      "knowledge_gate": "Checked executor state and exact path; the environment reconnect had removed the temporary /tmp venv. Reused the workspace interpreter for the standard-library-only validator; no dependency install or source retry was needed.",
+      "cause": "Transient validation environment was not persistent across executor reconnect.",
+      "action": "Run the skill validator with the available workspace Python; preserve previously completed exact-lock/wheel test evidence and do not reinstall or rerun successful suites.",
+      "status": "RESOLVED_WITH_AVAILABLE_INTERPRETER"
     }
   ],
-  "next_action": "Publish validated tree on a fresh branch via GitHub API, open a detailed Persian PR, then wait for Linux/Windows CI. Do not merge; ST-G4 remains not evaluated.",
+  "next_action": "PR14 is open as draft and unmerged. Await owner review; do not merge or claim live/semantic acceptance.",
   "local_validation": {
     "timestamp_utc": "2026-12-08T06:29:31Z",
     "python": "3.12.16",
@@ -131,5 +138,44 @@
     "wheel_verifier": "PASS; source files 16; installed candidate 0.2.5.dev13; isolated import and RECORD verified",
     "synthetic_reuse_trace": "2 independent project wheels and environments; 15 tools per project; 30 tool calls plus 2 restart search calls; shared dispatch owners recorded; synthetic replay only",
     "git_diff_check": "PASS"
-  }
+  },
+  "hosted_ci": {
+    "head_sha_at_full_validation": "5dcf6d29148236ee86977e2f11b8e3f272c5f2a6",
+    "package3_template_reuse": {
+      "run_id": 48003295504,
+      "status": "success",
+      "linux": "success",
+      "windows": "success",
+      "powershell_51": "success",
+      "powershell_7": "success",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48003295504"
+    },
+    "core_regression": {
+      "run_id": 48003295450,
+      "status": "success",
+      "linux": "success",
+      "windows": "success",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48003295450"
+    },
+    "package2_frozen_acceptance": {
+      "run_id": 48003295489,
+      "status": "success",
+      "linux": "success",
+      "windows": "success",
+      "powershell_51": "success",
+      "powershell_7": "success",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48003295489"
+    },
+    "artifacts": {
+      "shahab-package2-Linux": "sha256:f5843092742f0bf7feac118dc06fa359e334cf9c838d72dffd3eaed95b42ea6b",
+      "shahab-package2-Windows": "sha256:9e1e83ec2af8ba256ce4a7d607480eefffd37d089e5834406cf4d77b5ea6541a",
+      "package3-core-Linux": "sha256:cb65e44056724097068e6a785e3ef698c88c4569a00764ad991ce0e9e473937b",
+      "package3-core-Windows": "sha256:ac29f222c02fde6a3d999a68f30a5ec2a5594d5a1a75987fe129f9342e58aeb0"
+    }
+  },
+  "final_result": "PASS_OFFLINE_WITH_DOCUMENTED_LIMITATIONS",
+  "limitations": [
+    "ST-G4 fresh Codex skill activation runtime was unavailable and remains NOT_EVALUATED; no PASS is claimed.",
+    "Real-bank and reference dispatches are zero; semantic Gold and live bank acceptance remain GOLD_PENDING."
+  ]
 }
