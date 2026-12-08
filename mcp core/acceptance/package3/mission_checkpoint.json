@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mission_id": "SHAHAB-MCP-TASK04-1-PACKAGE-3",
-  "status": "COMPLETE_WITH_DOCUMENTED_LIMITATIONS",
+  "status": "PARTIAL_STG4_BLOCKED_PREMERGE",
   "owner_time_cap_minutes": 90,
   "timer_store": "/tmp/shahab-package3-20261208.timer",
   "timer_token": "18ef3185cadb6969",
@@ -39,7 +39,7 @@
     "ST-G1": "PASS_LOCAL",
     "ST-G2": "PASS_OFFLINE_LOCAL",
     "ST-G3": "PASS_OFFLINE_LOCAL",
-    "ST-G4": "NOT_EVALUATED_BLOCKED_RUNTIME_UNAVAILABLE",
+    "ST-G4": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY",
     "ST-G5": "PASS_OFFLINE_PACKAGE2_FREEZE_LINUX_WINDOWS_CI",
     "ST-G6": "PASS_LINUX_WINDOWS_CI"
   },
@@ -120,9 +120,23 @@
       "cause": "Transient validation environment was not persistent across executor reconnect.",
       "action": "Run the skill validator with the available workspace Python; preserve previously completed exact-lock/wheel test evidence and do not reinstall or rerun successful suites.",
       "status": "RESOLVED_WITH_AVAILABLE_INTERPRETER"
+    },
+    {
+      "signature": "Codex fresh-session activation blocked: read-only state_5.sqlite",
+      "knowledge_gate": "Read REA-AUDIT README and searched ERROR_AND_RETRY_REGISTER.csv plus REA technical lessons for state DB/read-only/runtime activation; no matching recorded case.",
+      "cause": "The executor mounts /home/agent/.codex read-only; Codex needs a writable runtime state DB before it can load project skills.",
+      "action": "Retried once with workspace-write and the Codex home added, then checked danger-full-access availability; the first two remained blocked and runtime policy rejected the third. Keep ST-G4 blocked; do not bypass the runtime policy.",
+      "status": "UNRESOLVED_ENVIRONMENT_BLOCKER"
+    },
+    {
+      "signature": "Codex CLI rejected danger-full-access because approval_policy is fixed to never",
+      "knowledge_gate": "Read Codex CLI help and exact error; confirmed the restriction is enforced by runtime requirements.",
+      "cause": "The environment policy does not permit danger-full-access with approval disabled.",
+      "action": "No bypass attempted; preserve read-only test boundary and report ST-G4 as blocked.",
+      "status": "UNRESOLVED_ENVIRONMENT_POLICY"
     }
   ],
-  "next_action": "PR14 is open as draft and unmerged. Await owner review; do not merge or claim live/semantic acceptance.",
+  "next_action": "Keep PR14 draft and unmerged. ST-G4 may change from BLOCKED only after a genuinely fresh Codex runtime with writable managed state loads this exact revision-11 skill and produces activation evidence.",
   "local_validation": {
     "timestamp_utc": "2026-12-08T06:29:31Z",
     "python": "3.12.16",
@@ -173,9 +187,38 @@
       "package3-core-Windows": "sha256:ac29f222c02fde6a3d999a68f30a5ec2a5594d5a1a75987fe129f9342e58aeb0"
     }
   },
-  "final_result": "PASS_OFFLINE_WITH_DOCUMENTED_LIMITATIONS",
+  "final_result": "PASS_OFFLINE_WITH_DOCUMENTED_LIMITATIONS; NOT_FULLY_ACCEPTED",
   "limitations": [
     "ST-G4 fresh Codex skill activation runtime was unavailable and remains NOT_EVALUATED; no PASS is claimed.",
     "Real-bank and reference dispatches are zero; semantic Gold and live bank acceptance remain GOLD_PENDING."
+  ],
+  "activation_attempts": [
+    {
+      "runtime": "Codex CLI 0.172.0-alpha.2",
+      "session": "fresh ephemeral",
+      "sandbox": "read-only",
+      "result": "BLOCKED",
+      "reason": "Codex could not initialize /home/agent/.codex/state_5.sqlite: read-only filesystem; activation was not reached.",
+      "repo_mutation": false,
+      "bank_or_reference_requests": 0
+    },
+    {
+      "runtime": "Codex CLI 0.172.0-alpha.2",
+      "session": "fresh ephemeral",
+      "sandbox": "workspace-write with Codex home added",
+      "result": "BLOCKED",
+      "reason": "Codex state database remained on a read-only mount; activation was not reached.",
+      "repo_mutation": false,
+      "bank_or_reference_requests": 0
+    },
+    {
+      "runtime": "Codex CLI 0.172.0-alpha.2",
+      "session": "fresh ephemeral",
+      "sandbox": "danger-full-access request",
+      "result": "REJECTED_BY_RUNTIME_POLICY",
+      "reason": "Runtime policy fixes approval_policy=never and disallows danger-full-access; no sandbox or approval bypass was used.",
+      "repo_mutation": false,
+      "bank_or_reference_requests": 0
+    }
   ]
 }

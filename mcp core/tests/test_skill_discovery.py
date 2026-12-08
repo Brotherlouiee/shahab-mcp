@@ -44,6 +44,13 @@ class SkillDiscoveryPreflightTests(unittest.TestCase):
         except json.JSONDecodeError:
             return result, None
 
+    def test_v11_read_only_post_exception_has_no_blanket_bank_post_ban(self) -> None:
+        skill = (self.repo / ".agents/skills/bank-mcp-builder/SKILL.md").read_text(encoding="utf-8")
+        operative = next(line for line in skill.splitlines() if "خطاهای جدول §۴ را پیش از کد کنترل کن" in line)
+        self.assertIn("POST برای login، تراکنش یا تغییر وضعیت", operative)
+        self.assertIn("POST خواندنی فقط به‌صورت استثنای محدود SD-D02", operative)
+        self.assertNotIn("POST بانکی، login بانکی", operative)
+
     def test_clean_checkout_detects_one_v11_skill_and_valid_r4(self) -> None:
         temp, root = self._fixture()
         with temp:
