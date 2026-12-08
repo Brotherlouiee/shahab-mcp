@@ -5,9 +5,16 @@
   "budget_minutes": null,
   "wall_timer_token": null,
   "bank": null,
+  "execution_authorization": {
+    "live_bank_requests": false,
+    "read_only_post_grants": []
+  },
   "inputs": {
     "core_version": null,
     "wheel_sha256": null,
+    "wheel_reference": null,
+    "mcp_sdk_version": "2.3.0",
+    "package2_freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
     "playbook_sha256": null,
     "lessons_sha256": null,
     "plan_sha256": null,

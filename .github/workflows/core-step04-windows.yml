@@ -51,7 +51,17 @@ jobs:
         run: ..\.step04-venv\Scripts\python.exe -B scripts/verify_wheel.py
       - name: Run complete Core regression
         working-directory: mcp core
+        env:
+          SHAHAB_PACKAGE3_REPORT_DIR: ${{ runner.temp }}/shahab-package3-evidence
         run: ..\.step04-venv\Scripts\python.exe -B -m pytest -q tests
+      - name: Upload Package 3 synthetic reuse evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: package3-core-${{ runner.os }}
+          path: ${{ runner.temp }}/shahab-package3-evidence
+          if-no-files-found: warn
+          retention-days: 30
 
   linux-python312:
     runs-on: ubuntu-latest
@@ -76,4 +86,14 @@ jobs:
         run: ../.step04-venv/bin/python -B scripts/verify_wheel.py
       - name: Run complete Core regression
         working-directory: mcp core
+        env:
+          SHAHAB_PACKAGE3_REPORT_DIR: ${{ runner.temp }}/shahab-package3-evidence
         run: ../.step04-venv/bin/python -B -m unittest discover -s tests -v
+      - name: Upload Package 3 synthetic reuse evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: package3-core-${{ runner.os }}
+          path: ${{ runner.temp }}/shahab-package3-evidence
+          if-no-files-found: warn
+          retention-days: 30

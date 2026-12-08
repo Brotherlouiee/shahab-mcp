@@ -5,7 +5,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from mcp import Client
 from mcp.client.stdio import StdioServerParameters
 from shahab_mcp_core.contracts import TOOLS
-from scripts.new_bank import generate, CORE_VERSION, ROOT
+from scripts.new_bank import generate, CORE_VERSION, ROOT, _approved_candidate, _verify_wheel
+from scripts.run_20q_acceptance import validate_plan
 
 class GeneratorTests(unittest.IsolatedAsyncioTestCase):
  async def test_generated_project_is_independent_and_runs_stdio(self):
@@ -27,6 +28,34 @@ class GeneratorTests(unittest.IsolatedAsyncioTestCase):
    self.assertEqual(json.loads((out/'config'/'bank_profile.json').read_text(encoding='utf-8'))['bank_name'],name)
    project=tomllib.loads((out/'pyproject.toml').read_text(encoding='utf-8'))['project']
    self.assertEqual(project['dependencies'],[f'shahab-mcp-core=={CORE_VERSION}'])
+   artifact=json.loads((out/'core_artifact.json').read_text(encoding='utf-8'))
+   self.assertEqual(artifact['version'],CORE_VERSION)
+   self.assertEqual(artifact['wheel_sha256'],_approved_candidate()['wheel_sha256'])
+   self.assertEqual(artifact['mcp_sdk'],'2.3.0')
+   self.assertEqual(artifact['repository_reference'],_approved_candidate()['wheel_path'])
+   self.assertFalse((out/'src'/'shahab_mcp_core').exists())
+   readme=(out/'README.md').read_text(encoding='utf-8')
+   self.assertIn('0.2.5.dev13',readme);self.assertIn(name.strip(),readme)
+   for token in ('{{CORE_VERSION}}','{{CORE_SHA256}}','{{CORE_SDK_VERSION}}','{{BANK_NAME_TEXT}}'):
+    self.assertNotIn(token,readme)
+ def test_generator_rejects_wrong_artifact_instead_of_downgrading(self):
+  candidate=_approved_candidate()
+  wrong=ROOT/'dist'/'shahab_mcp_core-0.2.4-py3-none-any.whl'
+  with self.assertRaisesRegex(ValueError,'sha256_mismatch'):
+   _verify_wheel(wrong,candidate)
+ def test_generated_profile_and_plan_are_unconfigured_and_draft(self):
+  with tempfile.TemporaryDirectory() as td:
+   out=Path(td)/'generated';generate('Example Bank','example_bank','bank.example.test',out)
+   candidate=_approved_candidate()
+   profile=json.loads((out/'config'/'bank_profile.json').read_text(encoding='utf-8'))
+   self.assertFalse(profile['source_routes']);self.assertFalse(profile['category_routes']);self.assertFalse(profile['selectors'])
+   self.assertNotIn('authorization',profile)
+   plan=json.loads((ROOT/'template'/'acceptance_20q_plan.json').read_text(encoding='utf-8'))
+   self.assertEqual(plan['status'],'DRAFT');self.assertEqual(plan['approval_ref'],'')
+   self.assertEqual(plan['mode'],'offline');self.assertEqual(plan['core_version'],CORE_VERSION)
+   self.assertEqual(plan['core_wheel']['sha256'],candidate['wheel_sha256'])
+   with self.assertRaises(ValueError):
+    validate_plan(plan)
  def test_generator_refuses_core_directory(self):
   with self.assertRaises(ValueError):generate('Example','example_bank','bank.example.test',ROOT/'new-bank-must-not-exist')
  def test_generator_refuses_existing_nonempty_destination(self):

@@ -1,0 +1,7 @@
+{
+  "distribution": "shahab-mcp-core",
+  "version": "{{CORE_VERSION}}",
+  "wheel_sha256": "{{CORE_SHA256}}",
+  "repository_reference": "{{CORE_WHEEL_REFERENCE}}",
+  "mcp_sdk": "{{CORE_SDK_VERSION}}"
+}
