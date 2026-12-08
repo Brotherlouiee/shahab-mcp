@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "mission_id": "SHAHAB-MCP-TASK04-1-PACKAGE-3",
+  "status": "PARTIAL_STG4_BLOCKED_PREMERGE",
+  "owner_time_cap_minutes": 90,
+  "timer_store": "/tmp/shahab-package3-20261208.timer",
+  "timer_token": "18ef3185cadb6969",
+  "timer_started_utc": "2026-12-08T05:53:47.047874+00:00",
+  "repository": "Brotherlouiee/shahab-mcp",
+  "base_commit": "5ce4b13f8b5ffd70823cf1e8aa2c32c4149ac9e5",
+  "pr13_merged": true,
+  "branch": "mission/task04-1-toolkit-package-3",
+  "frozen_inputs": {
+    "package1_v2_sha256": "9826171b90f4e688a24bf8b045aeb1e46469d67163fef243e047a47a821c8f7c",
+    "package2_freeze_v2_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+    "requirements_lock_sha256": "37294d602fe5b50dde5fea39a2cce2009a01e29b77776934d9a99b17d083570e",
+    "candidate_wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
+    "active_skill_sha256_before": "96490663041e9f57a345c4d3014f8e59459819b4f1a88494d7b52d1491af2cc6",
+    "source_policy_sha256_before": "77d4eb2165ffdd70fd4f408feb31945e9c41099c3a894b67ce41551960b3d835",
+    "playbook_sha256_before": "9c1ef86943c151e4135a3438acdbc96b2b5aad312fda06c589152b2407ef3968",
+    "engineering_lessons_sha256_before": "0e4ce7652623684e28687f06eb44fa8ee96cba5fecad53e85fadf96fae442581",
+    "r4_readme_sha256_before": "0c3c01001ede213bd1db7d5155e54dff8c19081372f8aff366054edd8d446fb7",
+    "r4_manifest_sha256_before": "1ac0ea4c768b326d861d531b52ab30441b6b7c9d0f30a269d25d214314b062bc"
+  },
+  "accepted_core": {
+    "version": "0.2.5.dev13",
+    "wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
+    "sdk": "2.3.0"
+  },
+  "unchanged_invariants": [
+    "stable Core wheel 0.2.4",
+    "mcp core/requirements.lock",
+    "package2 freeze, runner, inventory and Gold",
+    "historical bank projects and captures",
+    "shahab-demo repository and planner skill",
+    "REA-AUDIT manifest and 36 payloads"
+  ],
+  "gate_status": {
+    "ST-G1": "PASS_LOCAL",
+    "ST-G2": "PASS_OFFLINE_LOCAL",
+    "ST-G3": "PASS_OFFLINE_LOCAL",
+    "ST-G4": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY",
+    "ST-G5": "PASS_OFFLINE_PACKAGE2_FREEZE_LINUX_WINDOWS_CI",
+    "ST-G6": "PASS_LINUX_WINDOWS_CI"
+  },
+  "error_events": [
+    {
+      "signature": "KeyError: '{{PACKAGE_NAME}}' during template rendering",
+      "knowledge_gate": "searched ERROR_AND_RETRY_REGISTER.csv, REA runbook and engineering lessons; no matching recorded case; inspected current template and placeholder substitution function",
+      "cause": "the new callback indexed the replacement map with the full brace-delimited placeholder instead of its capture group",
+      "action": "use the captured token name and rerun only generator regression",
+      "status": "FIX_APPLIED_VALIDATION_PENDING"
+    },
+    {
+      "signature": "RuntimeError: generated_core_artifact_record_mismatch",
+      "knowledge_gate": "searched error register, then inspected the exact renderer, placeholder tokens and artifact template; no matching recorded case",
+      "cause": "the placeholder regex accepted letters and underscores but the new SHA256 and SDK token names contain digits",
+      "action": "allow decimal digits in template token names; rerun the same generator regression once",
+      "status": "FIX_APPLIED_VALIDATION_PENDING"
+    },
+    {
+      "signature": "ModuleNotFoundError: No module named pip while building generated Wheel",
+      "knowledge_gate": "checked R4 T11.1 and existing venv/build conventions; found the local uv-created runner environment is intentionally pip-free",
+      "cause": "the integration test used its caller's Python as a Wheel builder, assuming pip existed in that environment",
+      "action": "create a dedicated temporary build venv with ensurepip and use it only for pip wheel; keep locked runtime venvs separate",
+      "status": "FIX_APPLIED_VALIDATION_PENDING"
+    },
+    {
+      "signature": "AssertionError: MCP tool prefixes differed from integration fixture expectation",
+      "knowledge_gate": "checked generator bank_id normalization and existing generator tests; prefix is first 8 characters after removing underscores",
+      "cause": "the new test hardcoded unrelated prefixes instead of deriving the documented generator output",
+      "action": "use two bank identifiers with distinct valid generated prefixes and rerun the integration test",
+      "status": "FIX_APPLIED_VALIDATION_PENDING"
+    },
+    {
+      "signature": "AssertionError: expected state directory for unconfigured synthetic bank",
+      "knowledge_gate": "checked PublicRegistry initialization and existing state/restart tests; persistence is lazy and a bank with no observations has no file",
+      "cause": "the integration asserted that an empty registry must create persistent state even though shared Core writes only on observed data",
+      "action": "assert the configured bank's persisted registry identity and the unconfigured bank's lack of state, while keeping roots and IDs distinct",
+      "status": "FIX_APPLIED_VALIDATION_PENDING"
+    },
+    {
+      "signature": "AssertionError: configured route page not found by read_page; generated README escaped a user name placeholder",
+      "knowledge_gate": "inspected CatalogMixin route registration: services route creates a category node; service_details creates a page node. Existing test name intentionally contains {{DOMAIN}} and must be preserved.",
+      "cause": "the integration called read_page before creating its page node, and the README template used the JSON-escaped bank-name token for prose",
+      "action": "call service_details before sitemap/read_page, add matching offline replay, and use the distinct unescaped prose name token",
+      "status": "FIX_APPLIED_VALIDATION_PENDING"
+    },
+    {
+      "signature": "Package3 full Core regression: read_page expectation was not_found and README token assertion failed",
+      "knowledge_gate": "checked CatalogMixin registration order, the shared registry test contract and exact README/name template values; no Core behavior change was indicated",
+      "cause": "the fixture read_page call preceded the service detail registration that creates a page node; the test rejected the owner's literal {{DOMAIN}} bank-name text even though generator intentionally preserves it",
+      "action": "reorder the synthetic calls to create/read the detail page after its observation; assert exact name preservation and absence of generator tokens only",
+      "status": "FIX_APPLIED_VALIDATION_PENDING"
+    },
+    {
+      "signature": "ValueError:candidate_import_or_wheel_origin_mismatch in offline Package2 runner",
+      "knowledge_gate": "Read mcp core/docs/rea-audit/README.md and searched REA/error register plus package2 runner; no matching recorded case. Inspected installed direct_url.json and found uv installation omitted archive_info hash.",
+      "cause": "Local Package2 runner requires PEP 610 wheel archive SHA provenance; the uv-installed candidate reported correct version/module origin but direct_url.json had empty archive_info, so fail-closed EV-G1 prevented dependent suites from running.",
+      "correction": "Create a clean pip-enabled environment, install exact lock and exact accepted Wheel with pip, verify pip check, exact lock and direct_url SHA; do not edit runner, lock, Wheel or frozen expectations.",
+      "retry_authorized": "offline only; no bank/reference requests"
+    },
+    {
+      "signature": "shell command exit 127: requested temporary environment path did not exist",
+      "knowledge_gate": "Checked exact command and available environment paths; no application or source-level failure was involved.",
+      "cause": "A validation command referenced a mistyped temporary environment path instead of the prepared pip-enabled environment.",
+      "action": "Reran the same focused suite using /tmp/shahab-p3-pip-env; 9/9 passed.",
+      "status": "RESOLVED_NO_SOURCE_CHANGE"
+    },
+    {
+      "signature": "git push rejected by local HTTPS client: could not read Username for github.com",
+      "knowledge_gate": "Confirmed the failure is authentication transport only; the working tree and commit remain local and unpushed. Prior GitHub-API delivery procedure is available; no source retry or force push is indicated.",
+      "cause": "This shell has no interactive GitHub credential provider.",
+      "action": "Publish the validated tree through the authorized GitHub connector using a new branch from the verified main commit; use a normal fast-forward ref update.",
+      "status": "RESOLVED_VIA_GITHUB_CONNECTOR"
+    },
+    {
+      "signature": "exit 127: temporary pip validation environment disappeared after executor reconnect",
+      "knowledge_gate": "Checked executor state and exact path; the environment reconnect had removed the temporary /tmp venv. Reused the workspace interpreter for the standard-library-only validator; no dependency install or source retry was needed.",
+      "cause": "Transient validation environment was not persistent across executor reconnect.",
+      "action": "Run the skill validator with the available workspace Python; preserve previously completed exact-lock/wheel test evidence and do not reinstall or rerun successful suites.",
+      "status": "RESOLVED_WITH_AVAILABLE_INTERPRETER"
+    },
+    {
+      "signature": "Codex fresh-session activation blocked: read-only state_5.sqlite",
+      "knowledge_gate": "Read REA-AUDIT README and searched ERROR_AND_RETRY_REGISTER.csv plus REA technical lessons for state DB/read-only/runtime activation; no matching recorded case.",
+      "cause": "The executor mounts /home/agent/.codex read-only; Codex needs a writable runtime state DB before it can load project skills.",
+      "action": "Retried once with workspace-write and the Codex home added, then checked danger-full-access availability; the first two remained blocked and runtime policy rejected the third. Keep ST-G4 blocked; do not bypass the runtime policy.",
+      "status": "UNRESOLVED_ENVIRONMENT_BLOCKER"
+    },
+    {
+      "signature": "Codex CLI rejected danger-full-access because approval_policy is fixed to never",
+      "knowledge_gate": "Read Codex CLI help and exact error; confirmed the restriction is enforced by runtime requirements.",
+      "cause": "The environment policy does not permit danger-full-access with approval disabled.",
+      "action": "No bypass attempted; preserve read-only test boundary and report ST-G4 as blocked.",
+      "status": "UNRESOLVED_ENVIRONMENT_POLICY"
+    }
+  ],
+  "next_action": "Keep PR14 draft and unmerged. ST-G4 may change from BLOCKED only after a genuinely fresh Codex runtime with writable managed state loads this exact revision-11 skill and produces activation evidence.",
+  "local_validation": {
+    "timestamp_utc": "2026-12-08T06:29:31Z",
+    "python": "3.12.16",
+    "mcp_sdk": "2.3.0",
+    "core_wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
+    "lock_sha256": "37294d602fe5b50dde5fea39a2cce2009a01e29b77776934d9a99b17d083570e",
+    "generator_regression": "6/6 PASS",
+    "package3_invariants_and_two_project_stdio": "3/3 PASS",
+    "core_regression": "116 tests PASS, 0 failures, 0 skips",
+    "package2_frozen_acceptance": "144/144 PASS; core runtime 28/28 PASS; EV01-EV08 PASS_OFFLINE; EV-G1..EV-G6 PASS on Linux leg; live/reference dispatches 0; GOLD_PENDING",
+    "skill_validator": "PASS; canonical copies 1; R4 payloads 36/36",
+    "lock_verifier": "PASS; 36 exact pins; 0 mismatches",
+    "wheel_verifier": "PASS; source files 16; installed candidate 0.2.5.dev13; isolated import and RECORD verified",
+    "synthetic_reuse_trace": "2 independent project wheels and environments; 15 tools per project; 30 tool calls plus 2 restart search calls; shared dispatch owners recorded; synthetic replay only",
+    "git_diff_check": "PASS"
+  },
+  "hosted_ci": {
+    "head_sha_at_full_validation": "5dcf6d29148236ee86977e2f11b8e3f272c5f2a6",
+    "package3_template_reuse": {
+      "run_id": 48003295504,
+      "status": "success",
+      "linux": "success",
+      "windows": "success",
+      "powershell_51": "success",
+      "powershell_7": "success",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48003295504"
+    },
+    "core_regression": {
+      "run_id": 48003295450,
+      "status": "success",
+      "linux": "success",
+      "windows": "success",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48003295450"
+    },
+    "package2_frozen_acceptance": {
+      "run_id": 48003295489,
+      "status": "success",
+      "linux": "success",
+      "windows": "success",
+      "powershell_51": "success",
+      "powershell_7": "success",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48003295489"
+    },
+    "artifacts": {
+      "shahab-package2-Linux": "sha256:f5843092742f0bf7feac118dc06fa359e334cf9c838d72dffd3eaed95b42ea6b",
+      "shahab-package2-Windows": "sha256:9e1e83ec2af8ba256ce4a7d607480eefffd37d089e5834406cf4d77b5ea6541a",
+      "package3-core-Linux": "sha256:cb65e44056724097068e6a785e3ef698c88c4569a00764ad991ce0e9e473937b",
+      "package3-core-Windows": "sha256:ac29f222c02fde6a3d999a68f30a5ec2a5594d5a1a75987fe129f9342e58aeb0"
+    }
+  },
+  "final_result": "PASS_OFFLINE_WITH_DOCUMENTED_LIMITATIONS; NOT_FULLY_ACCEPTED",
+  "limitations": [
+    "ST-G4 fresh Codex skill activation runtime was unavailable and remains NOT_EVALUATED; no PASS is claimed.",
+    "Real-bank and reference dispatches are zero; semantic Gold and live bank acceptance remain GOLD_PENDING."
+  ],
+  "activation_attempts": [
+    {
+      "runtime": "Codex CLI 0.172.0-alpha.2",
+      "session": "fresh ephemeral",
+      "sandbox": "read-only",
+      "result": "BLOCKED",
+      "reason": "Codex could not initialize /home/agent/.codex/state_5.sqlite: read-only filesystem; activation was not reached.",
+      "repo_mutation": false,
+      "bank_or_reference_requests": 0
+    },
+    {
+      "runtime": "Codex CLI 0.172.0-alpha.2",
+      "session": "fresh ephemeral",
+      "sandbox": "workspace-write with Codex home added",
+      "result": "BLOCKED",
+      "reason": "Codex state database remained on a read-only mount; activation was not reached.",
+      "repo_mutation": false,
+      "bank_or_reference_requests": 0
+    },
+    {
+      "runtime": "Codex CLI 0.172.0-alpha.2",
+      "session": "fresh ephemeral",
+      "sandbox": "danger-full-access request",
+      "result": "REJECTED_BY_RUNTIME_POLICY",
+      "reason": "Runtime policy fixes approval_policy=never and disallows danger-full-access; no sandbox or approval bypass was used.",
+      "repo_mutation": false,
+      "bank_or_reference_requests": 0
+    }
+  ]
+}

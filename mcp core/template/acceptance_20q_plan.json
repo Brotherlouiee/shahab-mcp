@@ -2,8 +2,12 @@
   "status": "DRAFT",
   "approval_ref": "",
   "note": "طرح نمونه؛ پرسش‌ها نمونه عمومی‌اند نه متن دقیق آزمون تاریخی. پیش از تصویب، دسته‌ها، همه جزئیات سپرده‌ها، شناسه‌ها و گردش فراخوانی‌ها را مطابق بانک و نیاز هر سؤال تکمیل کنید. از شناسه واقعی مشاهده‌شده یا $ref استفاده کنید.",
-  "mode": "live",
-  "core_version": "0.2.4",
+  "mode": "offline",
+  "core_version": "0.2.5.dev13",
+  "core_wheel": {
+    "path": "TODO_ABSOLUTE_APPROVED_CORE_WHEEL",
+    "sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9"
+  },
   "python": "TODO_ABSOLUTE_BANK_VENV_PYTHON",
   "module": "bank_project",
   "project_root": "TODO_ABSOLUTE_BANK_ROOT",

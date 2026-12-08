@@ -1,0 +1,73 @@
+name: Package 3 bank template and reuse
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.agents/skills/bank-mcp-builder/SKILL.md'
+      - 'mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md'
+      - 'mcp core/scripts/new_bank.py'
+      - 'mcp core/scripts/validate_skill_discovery.py'
+      - 'mcp core/template/**'
+      - 'mcp core/acceptance/package3/**'
+      - 'mcp core/tests/test_generator.py'
+      - 'mcp core/tests/test_skill_discovery.py'
+      - 'mcp core/tests/test_package3_*.py'
+      - 'mcp core/PROJECT_FILE_MANIFEST.csv'
+      - '.github/workflows/package3-template-reuse.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.agents/skills/bank-mcp-builder/SKILL.md'
+      - 'mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md'
+      - 'mcp core/scripts/new_bank.py'
+      - 'mcp core/scripts/validate_skill_discovery.py'
+      - 'mcp core/template/**'
+      - 'mcp core/acceptance/package3/**'
+      - 'mcp core/tests/test_generator.py'
+      - 'mcp core/tests/test_skill_discovery.py'
+      - 'mcp core/tests/test_package3_*.py'
+      - 'mcp core/PROJECT_FILE_MANIFEST.csv'
+      - '.github/workflows/package3-template-reuse.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package3:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate single skill, pinned revision and R4 payloads
+        run: python -B "mcp core/scripts/validate_skill_discovery.py"
+      - name: Exercise generated template from Windows PowerShell 5.1
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) { throw 'Expected Windows PowerShell 5.1.' }
+          $python = (Get-Command python).Source
+          $project = Join-Path $env:RUNNER_TEMP 'package3-generator-ps51'
+          & $python 'mcp core/scripts/new_bank.py' --name 'Synthetic PS51 Bank' --id 'ps51_bank' --domain 'ps51.synthetic.test' --output $project
+          if ($LASTEXITCODE -ne 0) { throw 'Package 3 generator failed in Windows PowerShell 5.1.' }
+          $artifact = Get-Content -Raw -Encoding UTF8 (Join-Path $project 'core_artifact.json') | ConvertFrom-Json
+          if ($artifact.version -ne '0.2.5.dev13' -or $artifact.wheel_sha256 -ne 'c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9') { throw 'Generated artifact metadata mismatch in PowerShell 5.1.' }
+      - name: Exercise generated template from PowerShell 7
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if ($PSVersionTable.PSVersion.Major -ne 7) { throw 'Expected PowerShell 7.' }
+          $python = (Get-Command python).Source
+          $project = Join-Path $env:RUNNER_TEMP 'package3-generator-pwsh7'
+          & $python 'mcp core/scripts/new_bank.py' --name 'Synthetic PS7 Bank' --id 'ps7_bank' --domain 'ps7.synthetic.test' --output $project
+          if ($LASTEXITCODE -ne 0) { throw 'Package 3 generator failed in PowerShell 7.' }
+          $artifact = Get-Content -Raw -Encoding UTF8 (Join-Path $project 'core_artifact.json') | ConvertFrom-Json
+          if ($artifact.version -ne '0.2.5.dev13' -or $artifact.wheel_sha256 -ne 'c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9') { throw 'Generated artifact metadata mismatch in PowerShell 7.' }

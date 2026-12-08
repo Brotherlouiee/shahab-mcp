@@ -44,14 +44,25 @@ class SkillDiscoveryPreflightTests(unittest.TestCase):
         except json.JSONDecodeError:
             return result, None
 
-    def test_clean_checkout_detects_one_v10_skill_and_valid_r4(self) -> None:
+    def test_v11_read_only_post_exception_has_no_blanket_bank_post_ban(self) -> None:
+        skill = (self.repo / ".agents/skills/bank-mcp-builder/SKILL.md").read_text(encoding="utf-8")
+        operative = next(line for line in skill.splitlines() if "خطاهای جدول §۴ را پیش از کد کنترل کن" in line)
+        self.assertIn("POST برای login، تراکنش یا تغییر وضعیت", operative)
+        self.assertIn("POST خواندنی فقط به‌صورت استثنای محدود SD-D02", operative)
+        self.assertNotIn("POST بانکی، login بانکی", operative)
+        network_observation = next(line for line in skill.splitlines() if "روش پیش‌فرض مشاهدهٔ شبکه" in line)
+        self.assertIn("POST خواندنی فقط در استثنای محدود SD-D02", network_observation)
+        self.assertIn("POST برای ورود، عملیات بانکی یا تغییر وضعیت ممنوع است", network_observation)
+        self.assertNotIn("HTTPS GET، allowlist و TLS معتبر، بدون login، POST", network_observation)
+
+    def test_clean_checkout_detects_one_v11_skill_and_valid_r4(self) -> None:
         temp, root = self._fixture()
         with temp:
             result, report = self._run(root)
             self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
             self.assertEqual(report["status"], "PASS")
             self.assertEqual(report["skill_copy_count"], 1)
-            self.assertEqual(report["revision"], 10)
+            self.assertEqual(report["revision"], 11)
             self.assertEqual(report["r4_manifest_payloads_verified"], 36)
 
     def test_missing_skill_is_rejected(self) -> None:
@@ -85,10 +96,10 @@ class SkillDiscoveryPreflightTests(unittest.TestCase):
         temp, root = self._fixture()
         with temp:
             path = root / ".agents/skills/bank-mcp-builder/SKILL.md"
-            path.write_text(path.read_text(encoding="utf-8").replace("بازنگری ۱۰", "بازنگری ۹", 1), encoding="utf-8")
+            path.write_text(path.read_text(encoding="utf-8").replace("بازنگری ۱۱", "بازنگری ۱۰", 1), encoding="utf-8")
             result, report = self._run(root)
             self.assertNotEqual(result.returncode, 0)
-            self.assertEqual(report["reason"], "skill_revision_10_not_detected")
+            self.assertEqual(report["reason"], "skill_revision_11_not_detected")
         temp, root = self._fixture()
         with temp:
             path = root / ".agents/skills/bank-mcp-builder/SKILL.md"
