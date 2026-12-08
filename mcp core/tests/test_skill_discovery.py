@@ -50,6 +50,10 @@ class SkillDiscoveryPreflightTests(unittest.TestCase):
         self.assertIn("POST برای login، تراکنش یا تغییر وضعیت", operative)
         self.assertIn("POST خواندنی فقط به‌صورت استثنای محدود SD-D02", operative)
         self.assertNotIn("POST بانکی، login بانکی", operative)
+        network_observation = next(line for line in skill.splitlines() if "روش پیش‌فرض مشاهدهٔ شبکه" in line)
+        self.assertIn("POST خواندنی فقط در استثنای محدود SD-D02", network_observation)
+        self.assertIn("POST برای ورود، عملیات بانکی یا تغییر وضعیت ممنوع است", network_observation)
+        self.assertNotIn("HTTPS GET، allowlist و TLS معتبر، بدون login، POST", network_observation)
 
     def test_clean_checkout_detects_one_v11_skill_and_valid_r4(self) -> None:
         temp, root = self._fixture()
