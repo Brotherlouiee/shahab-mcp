@@ -1,0 +1,70 @@
+{
+  "mission_id": "TASK-4.1-P4-STAGE1-R4-STATUS-SCOPE",
+  "schema_version": 1,
+  "status": "PARTIAL",
+  "base_package": {
+    "name": "TASK-4.1-P4-STAGE1-R4-COUNT-CORRECTION-PUBLIC.zip",
+    "size_bytes": 647322,
+    "sha256": "be1f97e885eb2ae704edc3c6fee7a7108a2e08133cebc7cbac756e99a4486dee",
+    "asset_id": 852018029,
+    "release_id": 474246875
+  },
+  "count_correction_baseline": {
+    "prior_package_sha256": "5f1ca4a54b9c39c742ed8105ae7895d66a77962fc4dcae1decfcbd7a566da2c8",
+    "asset_id": 851933644,
+    "release_id": 474222451,
+    "prior_addendum_sha256": "acc74e549b22bd792b936e1740ee21a593d9744b684b036488fa686f94c62e7f"
+  },
+  "scope_decision": {
+    "root_status_interpretation": "OVERALL_R4_COUNT_EVIDENCE",
+    "payload_validation_status": "PASS",
+    "count_contract_status": "PARTIAL",
+    "overall_status": "PARTIAL",
+    "status_scope": "The root status summarizes the R4 count-evidence record, not only the payload_checks array.",
+    "evidence": "Both source JSON records report published_file_count_field=37, 36 published_files records, 36 unique payload paths and 36 successful payload hash/size checks; the canonical field contract remains undocumented in available materials.",
+    "in_package_schema_or_consumer_found_for_root_status": false,
+    "historical_status_handling": "The prior package members under previous-package/ retain their original root status PASS byte-for-byte. The corrected/review JSON files at the current package root are the superseding records; their root status is PARTIAL."
+  },
+  "files_changed": {
+    "corrected/review/R4-count-correction.json": {
+      "original_sha256": "84bdfeafeafd6ddc2dec060739ca73c55c2885727b2ec8d3e509f1f3e04bda9d",
+      "corrected_sha256": "f32b24704d01deb81d8fc89afc71f227d82c9b3a2544f01118a7537272dcbcb5",
+      "before_status": "PASS",
+      "after_status": "PARTIAL",
+      "payload_validation_status": "PASS",
+      "reason": "Root status was unscoped and contradicted the count-contract PARTIAL status in the count-correction addendum."
+    },
+    "corrected/review/r4-count-validation.json": {
+      "original_sha256": "84bdfeafeafd6ddc2dec060739ca73c55c2885727b2ec8d3e509f1f3e04bda9d",
+      "corrected_sha256": "f32b24704d01deb81d8fc89afc71f227d82c9b3a2544f01118a7537272dcbcb5",
+      "before_status": "PASS",
+      "after_status": "PARTIAL",
+      "payload_validation_status": "PASS",
+      "reason": "Root status was unscoped and contradicted the count-contract PARTIAL status in the count-correction addendum."
+    }
+  },
+  "matrix_review": {
+    "path": "corrected/review/acceptance-evidence-matrix.reviewed.json",
+    "changed": false,
+    "r4_payload_count_status": "PARTIAL",
+    "reason": "The matrix already distinguishes R4 payload evidence and the unresolved count contract; its unrelated PASS assessments remain unchanged."
+  },
+  "preservation": {
+    "previous_package_member_bytes_preserved_under": "previous-package/",
+    "previous_archive_embedded_as_nested_zip": false,
+    "canonical_manifest_changed": false,
+    "raw_evidence_changed": false,
+    "original_assets_changed": false,
+    "removed_files": []
+  },
+  "open_limitations": [
+    "R4 count-field semantics remain undocumented",
+    "overall stage remains PARTIAL",
+    "ST-G4 remains open",
+    "GOLD_PENDING remains",
+    "Graphify mismatch remains",
+    "EV01-EV08 artifacts returned 403 and are not independently verified",
+    "dev13 per-tool evidence is absent"
+  ],
+  "no_project_tests_or_validator_run": true
+}

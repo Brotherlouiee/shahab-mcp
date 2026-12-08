@@ -1,0 +1,311 @@
+{
+  "status": "PARTIAL",
+  "source_path": "mcp core/docs/rea-audit/MANIFEST.json",
+  "commit": "30161663d420aeb547db62fe3c92002369ef3caf",
+  "manifest_sha256": "1ac0ea4c768b326d861d531b52ab30441b6b7c9d0f30a269d25d214314b062bc",
+  "published_file_count_field": 37,
+  "published_files_records": 36,
+  "unique_payload_paths": 36,
+  "verified_payloads": 36,
+  "errors": [],
+  "git_tree_file_count": 37,
+  "count_resolution": "36 payloads from 36 records; 37 files total including root MANIFEST.json. sources/C05/DELIVERY_MANIFEST.json is one of the 36 payloads.",
+  "original_manifest_unchanged": true,
+  "payload_checks": [
+    {
+      "path": "ACCEPTANCE_CRITERIA_MATRIX.csv",
+      "expected_size_bytes": 4673,
+      "actual_size_bytes": 4673,
+      "expected_sha256": "73d3e34f0661f1b978d25c8b2bc4c2bc034247a95fc51090c7285226200061d3",
+      "actual_sha256": "73d3e34f0661f1b978d25c8b2bc4c2bc034247a95fc51090c7285226200061d3",
+      "status": "PASS"
+    },
+    {
+      "path": "ERROR_AND_RETRY_REGISTER.csv",
+      "expected_size_bytes": 8155,
+      "actual_size_bytes": 8155,
+      "expected_sha256": "d63b50dbf3bcc26961aa1434fd6597a77647328f10ede546aa4b317c80e7726d",
+      "actual_sha256": "d63b50dbf3bcc26961aa1434fd6597a77647328f10ede546aa4b317c80e7726d",
+      "status": "PASS"
+    },
+    {
+      "path": "EVIDENCE_INDEX.csv",
+      "expected_size_bytes": 5786,
+      "actual_size_bytes": 5786,
+      "expected_sha256": "302b9d6ef8dfdbea6d3733e4d8a59ae4dbe766ccfe00aa9f63f8b2bff9c15372",
+      "actual_sha256": "302b9d6ef8dfdbea6d3733e4d8a59ae4dbe766ccfe00aa9f63f8b2bff9c15372",
+      "status": "PASS"
+    },
+    {
+      "path": "EXECUTION_TIMELINE.csv",
+      "expected_size_bytes": 4377,
+      "actual_size_bytes": 4377,
+      "expected_sha256": "ce04fd6ff84e6013f2f04e76e6e4982cc6d573a6f122dc7c39f66ad2968f5135",
+      "actual_sha256": "ce04fd6ff84e6013f2f04e76e6e4982cc6d573a6f122dc7c39f66ad2968f5135",
+      "status": "PASS"
+    },
+    {
+      "path": "KG_ACCEPTANCE_TEST_MATRIX.json",
+      "expected_size_bytes": 5682,
+      "actual_size_bytes": 5682,
+      "expected_sha256": "961e98019e325a9d5ca62d5e9ece6bc657b876619b6cf876e8931ecf09178e7c",
+      "actual_sha256": "961e98019e325a9d5ca62d5e9ece6bc657b876619b6cf876e8931ecf09178e7c",
+      "status": "PASS"
+    },
+    {
+      "path": "README.md",
+      "expected_size_bytes": 3640,
+      "actual_size_bytes": 3640,
+      "expected_sha256": "0c3c01001ede213bd1db7d5155e54dff8c19081372f8aff366054edd8d446fb7",
+      "actual_sha256": "0c3c01001ede213bd1db7d5155e54dff8c19081372f8aff366054edd8d446fb7",
+      "status": "PASS"
+    },
+    {
+      "path": "REA_ANDROID_INSTALLATION_LESSONS_AND_RUNBOOK.md",
+      "expected_size_bytes": 89467,
+      "actual_size_bytes": 89467,
+      "expected_sha256": "eb310f360321cae7fee7fc8e4133483d37921c9f20be6be02140cd2daa444053",
+      "actual_sha256": "eb310f360321cae7fee7fc8e4133483d37921c9f20be6be02140cd2daa444053",
+      "status": "PASS"
+    },
+    {
+      "path": "REA_INSTALLATION_FAILURE_AND_EFFICIENCY_AUDIT.md",
+      "expected_size_bytes": 27980,
+      "actual_size_bytes": 27980,
+      "expected_sha256": "3936a423f8ec8ce01b97f4a12213f94088018699b6c3c03f423cf16805c119d0",
+      "actual_sha256": "3936a423f8ec8ce01b97f4a12213f94088018699b6c3c03f423cf16805c119d0",
+      "status": "PASS"
+    },
+    {
+      "path": "REVISION_R3_VALIDATION.md",
+      "expected_size_bytes": 1584,
+      "actual_size_bytes": 1584,
+      "expected_sha256": "9f614b8999f950cab8353267f34956b7b3320e6e3e1ed340bc16312c25aec6d6",
+      "actual_sha256": "9f614b8999f950cab8353267f34956b7b3320e6e3e1ed340bc16312c25aec6d6",
+      "status": "PASS"
+    },
+    {
+      "path": "REVISION_R4_VALIDATION.md",
+      "expected_size_bytes": 1751,
+      "actual_size_bytes": 1751,
+      "expected_sha256": "af775577883f94bdca4395a599a33948fe9b23d443d87cc40c0ecf0cd8250852",
+      "actual_sha256": "af775577883f94bdca4395a599a33948fe9b23d443d87cc40c0ecf0cd8250852",
+      "status": "PASS"
+    },
+    {
+      "path": "SKILL_REVISION_10_REPORT.md",
+      "expected_size_bytes": 11077,
+      "actual_size_bytes": 11077,
+      "expected_sha256": "e76b604246143269ef81d76419b1683f227f944c25cb574a437f12ab0240d1b4",
+      "actual_sha256": "e76b604246143269ef81d76419b1683f227f944c25cb574a437f12ab0240d1b4",
+      "status": "PASS"
+    },
+    {
+      "path": "SOURCE_PACKAGE_SHA256.csv",
+      "expected_size_bytes": 4921,
+      "actual_size_bytes": 4921,
+      "expected_sha256": "677fd212b31d0051a46ecdb3d28c686025d301d3fdcbafa706a1f0747897dd50",
+      "actual_sha256": "677fd212b31d0051a46ecdb3d28c686025d301d3fdcbafa706a1f0747897dd50",
+      "status": "PASS"
+    },
+    {
+      "path": "TIME_AND_RESOURCE_METRICS.json",
+      "expected_size_bytes": 4099,
+      "actual_size_bytes": 4099,
+      "expected_sha256": "cbfaaa46ff83368abac21f7c66d39af82847f63481e1f0451fd8c68f11e5854e",
+      "actual_sha256": "cbfaaa46ff83368abac21f7c66d39af82847f63481e1f0451fd8c68f11e5854e",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/C05/C05_LIVE_REPORT.md",
+      "expected_size_bytes": 8252,
+      "actual_size_bytes": 8252,
+      "expected_sha256": "606b3b05a7935904d385514848c8cc70990bfe8896abbfd699ffa84d293af2ae",
+      "actual_sha256": "606b3b05a7935904d385514848c8cc70990bfe8896abbfd699ffa84d293af2ae",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/C05/C05_NETWORK_AND_RUNTIME_LESSONS.md",
+      "expected_size_bytes": 21943,
+      "actual_size_bytes": 21943,
+      "expected_sha256": "0ceeae276ce54ff1b2bf55fbd76131bc7e29b59d8a975904fad5109281236116",
+      "actual_sha256": "0ceeae276ce54ff1b2bf55fbd76131bc7e29b59d8a975904fad5109281236116",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/C05/C05_TEST_RESULTS.json",
+      "expected_size_bytes": 2227,
+      "actual_size_bytes": 2227,
+      "expected_sha256": "7be76d7f9d3811727969d359e2d952027cf51b63283bfda578501ee6d0530fce",
+      "actual_sha256": "7be76d7f9d3811727969d359e2d952027cf51b63283bfda578501ee6d0530fce",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/C05/DELIVERY_MANIFEST.json",
+      "expected_size_bytes": 11237,
+      "actual_size_bytes": 11237,
+      "expected_sha256": "380aa35e32116a25f8a2d2c258baea21fa16eaa35683d3710034d7050c4195e0",
+      "actual_sha256": "380aa35e32116a25f8a2d2c258baea21fa16eaa35683d3710034d7050c4195e0",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/C05/evidence/c05_contract_and_safety_review.md",
+      "expected_size_bytes": 1118,
+      "actual_size_bytes": 1118,
+      "expected_sha256": "5b0ea7378c784a8fd9634a5fb5e02cc068a57183847e035de69a5d41e71179f6",
+      "actual_sha256": "5b0ea7378c784a8fd9634a5fb5e02cc068a57183847e035de69a5d41e71179f6",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/C05/evidence/dependency_install_attempts.txt",
+      "expected_size_bytes": 930,
+      "actual_size_bytes": 930,
+      "expected_sha256": "4e770c648dd22710a702815fea20d8bf93aa53488a5f9c46650c9326e149da84",
+      "actual_sha256": "4e770c648dd22710a702815fea20d8bf93aa53488a5f9c46650c9326e149da84",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/C05/evidence/first_mcp_call.json",
+      "expected_size_bytes": 2065,
+      "actual_size_bytes": 2065,
+      "expected_sha256": "29fcc86d22d8227cf30ce9af3c984a26004d5c66daabbc8a0c24004602c5252e",
+      "actual_sha256": "29fcc86d22d8227cf30ce9af3c984a26004d5c66daabbc8a0c24004602c5252e",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/C05/evidence/network_recovery_and_live_matrix.json",
+      "expected_size_bytes": 5041,
+      "actual_size_bytes": 5041,
+      "expected_sha256": "65c6188a0028f5b3600cfd7ae58fb36e36a66a93dadac6bd20a8d6b9e1937cf0",
+      "actual_sha256": "65c6188a0028f5b3600cfd7ae58fb36e36a66a93dadac6bd20a8d6b9e1937cf0",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/C05/evidence/pr_refs.json",
+      "expected_size_bytes": 818,
+      "actual_size_bytes": 818,
+      "expected_sha256": "2df7dcfeda5905ceeba74bff28b2ef82edf10e6507c95b3e10d8b31ce91415c7",
+      "actual_sha256": "2df7dcfeda5905ceeba74bff28b2ef82edf10e6507c95b3e10d8b31ce91415c7",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/C05/evidence/rea_reference_review.md",
+      "expected_size_bytes": 774,
+      "actual_size_bytes": 774,
+      "expected_sha256": "24f94761f557ef63e10f25b975e7f3a2145649686202f81eade23539a3d90e1f",
+      "actual_sha256": "24f94761f557ef63e10f25b975e7f3a2145649686202f81eade23539a3d90e1f",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/C05/execution_ledger.jsonl",
+      "expected_size_bytes": 3369,
+      "actual_size_bytes": 3369,
+      "expected_sha256": "9c4905010aa260f3a726e748285a1dabf8c2c8b27ed702a39859e24495dd0df0",
+      "actual_sha256": "9c4905010aa260f3a726e748285a1dabf8c2c8b27ed702a39859e24495dd0df0",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/F03/ACCEPTANCE_RESULTS.json",
+      "expected_size_bytes": 3627,
+      "actual_size_bytes": 3627,
+      "expected_sha256": "f96c3aa56a939df310489a4facfcbec769172d1d85ca8b262d133b17664e60ea",
+      "actual_sha256": "f96c3aa56a939df310489a4facfcbec769172d1d85ca8b262d133b17664e60ea",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/F03/ARTIFACT_MANIFEST.csv",
+      "expected_size_bytes": 3316,
+      "actual_size_bytes": 3316,
+      "expected_sha256": "bc6d48fe72272724fa9449751c8b16776631a26a86938b4271fe92dc32c5f980",
+      "actual_sha256": "bc6d48fe72272724fa9449751c8b16776631a26a86938b4271fe92dc32c5f980",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/F03/CHANGE_REGISTER.csv",
+      "expected_size_bytes": 674,
+      "actual_size_bytes": 674,
+      "expected_sha256": "566a80deead93277292b5e212e6b9f370314902171226d973b8165774ec2c988",
+      "actual_sha256": "566a80deead93277292b5e212e6b9f370314902171226d973b8165774ec2c988",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/F03/DOCUMENTATION_UPDATE_REGISTER.md",
+      "expected_size_bytes": 859,
+      "actual_size_bytes": 859,
+      "expected_sha256": "9ca13946dd32ed1377f18592f4b9fedc61313c78929addf515029add101139e2",
+      "actual_sha256": "9ca13946dd32ed1377f18592f4b9fedc61313c78929addf515029add101139e2",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/F03/ENGINEERING_LESSONS.md",
+      "expected_size_bytes": 3906,
+      "actual_size_bytes": 3906,
+      "expected_sha256": "87cf53998e67755ef6825e58646c7f4359301b3b4f301560bff041f8110da69c",
+      "actual_sha256": "87cf53998e67755ef6825e58646c7f4359301b3b4f301560bff041f8110da69c",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/F03/ENVIRONMENT_BASELINE.json",
+      "expected_size_bytes": 1173,
+      "actual_size_bytes": 1173,
+      "expected_sha256": "d60bfd77bb6ec391c40a6e487cea644b4293e9197b44816ce124c0ca3d6dc7a7",
+      "actual_sha256": "d60bfd77bb6ec391c40a6e487cea644b4293e9197b44816ce124c0ca3d6dc7a7",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/F03/REA_F03_FINAL_REPORT.md",
+      "expected_size_bytes": 8077,
+      "actual_size_bytes": 8077,
+      "expected_sha256": "4cde29ef8fe7242e949980a5d3eb48225276cec34c252a39f07788a20bdbbdaf",
+      "actual_sha256": "4cde29ef8fe7242e949980a5d3eb48225276cec34c252a39f07788a20bdbbdaf",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/F03/REA_OPERATIONAL_RUNBOOK.md",
+      "expected_size_bytes": 2915,
+      "actual_size_bytes": 2915,
+      "expected_sha256": "029129468876422a238575a42790fb11a4e4f6051703931dee3ab6b421ea9112",
+      "actual_sha256": "029129468876422a238575a42790fb11a4e4f6051703931dee3ab6b421ea9112",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/F03/ROOT_CAUSE_ANALYSIS.md",
+      "expected_size_bytes": 4286,
+      "actual_size_bytes": 4286,
+      "expected_sha256": "810bdcfe48f7c08e69d9d07f5dc10f82ece798a45a4d17cdf6024f6cd55f8f9e",
+      "actual_sha256": "810bdcfe48f7c08e69d9d07f5dc10f82ece798a45a4d17cdf6024f6cd55f8f9e",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/F03/SESSION_COMPARISON.csv",
+      "expected_size_bytes": 672,
+      "actual_size_bytes": 672,
+      "expected_sha256": "64f34fed8d477acca373b8880cbe864b699b2fb6b37a1b3656ee6fafe2044dac",
+      "actual_sha256": "64f34fed8d477acca373b8880cbe864b699b2fb6b37a1b3656ee6fafe2044dac",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/REA_F02_MANIFEST.csv",
+      "expected_size_bytes": 1562,
+      "actual_size_bytes": 1562,
+      "expected_sha256": "e5130d5a2f61464638ca99c5ab32a45f819bb5ad6a5d0ca29a20c561204041a0",
+      "actual_sha256": "e5130d5a2f61464638ca99c5ab32a45f819bb5ad6a5d0ca29a20c561204041a0",
+      "status": "PASS"
+    },
+    {
+      "path": "sources/REA_F02_REPORT.md",
+      "expected_size_bytes": 9442,
+      "actual_size_bytes": 9442,
+      "expected_sha256": "df9e393f57399163a4ab75f3e49f45a0144651ba75fba17745e9de27a131f0d8",
+      "actual_sha256": "df9e393f57399163a4ab75f3e49f45a0144651ba75fba17745e9de27a131f0d8",
+      "status": "PASS"
+    }
+  ],
+  "prior_preflight_resolution_corrected": "The raw preflight compared 37 in the published_file_count field with 36 payload records. The field value is 37, not 36. The available README and validator do not document whether published_file_count includes the manifest; interpretation remains undocumented. The 36 payload records contain 36 unique verified paths. The Git tree contains 37 files including the root MANIFEST.json.",
+  "prior_preflight_resolution_original_sha256": "56ce14975c92e6b2764c07502774bb9ad568f9fee009044aa57dbf529c31b69c",
+  "count_interpretation": "PARTIAL_UNDOCUMENTED",
+  "payload_validation_status": "PASS",
+  "count_contract_status": "PARTIAL",
+  "overall_status": "PARTIAL",
+  "status_scope": "The root status is the overall R4 count-evidence status. Payload hash/size validation is reported separately; its PASS does not resolve the undocumented published_file_count contract."
+}
