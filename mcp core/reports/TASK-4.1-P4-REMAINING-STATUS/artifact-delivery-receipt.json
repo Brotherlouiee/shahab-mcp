@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "mission_id": "TASK-4.1-P4-GRAPH-AUDIT-2026-12-09",
+  "repository": "Brotherlouiee/shahab-artifact-exchange",
+  "visibility": "public; public-reviewed scan completed",
+  "asset_id": 856707970,
+  "release_id": 475649856,
+  "delivery_id": "74067722-2692-55c9-bf30-331fbdfb06da",
+  "filename": "TASK-4.1-P4-GRAPH-AUDIT-2026-12-09.zip",
+  "download_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-GRAPH-AUDIT-2026-12-09/74067722-2692-55c9-bf30-331fbdfb06da/TASK-4.1-P4-GRAPH-AUDIT-2026-12-09.zip",
+  "release_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/tag/shahab-artifact/TASK-4.1-P4-GRAPH-AUDIT-2026-12-09/74067722-2692-55c9-bf30-331fbdfb06da",
+  "size_bytes": 137952,
+  "sha256": "2e8d1a7a5d5e549e97cce342a860e1df9fa71292918aa9d85ed3abb08b099ab8",
+  "created_at_utc": "2026-12-09T18:37:11.909011Z",
+  "expires_at_utc": "2026-12-16T18:37:11.909011Z",
+  "hold": true,
+  "state": "uploaded",
+  "download_verification": "PASS",
+  "verified_asset_sha256": "2e8d1a7a5d5e549e97cce342a860e1df9fa71292918aa9d85ed3abb08b099ab8",
+  "owner_acknowledgement": "pending; delivery remains on hold",
+  "source_pr": "https://github.com/Brotherlouiee/shahab-mcp/pull/15",
+  "source_head_at_packaging": "87bd56c43130a59dfbd08880c75c2c46bf5999c7"
+}

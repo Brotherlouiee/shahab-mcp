@@ -89,3 +89,7 @@ G3 needs a richer extraction that preserves and traces the baseline knowledge be
 آزمون ثابت ۲۸ پرس‌وجوی قبلی با Graphify CLI 0.9.125، بودجهٔ ۱۸۰۰ و depth=1 روی baseline و candidate تکرار شد: هر دو ۲۸/۲۸ منبع مورد انتظار را داشتند؛ موارد بیش‌ازبودجه از ۱۳ به ۱۶ و میانگین گره‌ها از ۱۹٫۶۴ به ۲۷٫۷۵ افزایش یافت. ۸ سناریوی focused جدید با seed/context در همان بودجه ۸/۸ پاس شدند. stress query پیش‌فرض ۲۲ گره (۲ مورد از ۲۲ هدف) و عبور از بودجه داشت؛ همان هدف با seed/context چهار گره و ۴/۴ هدف داشت. علت مشاهده‌شده، چند seed حاصل از query عمومی و پیمایش BFS روی اجتماع همسایگی آن‌هاست؛ renderer پاسخ کامل را در حالت عبور از بودجه نگه می‌دارد. افزایش بودجه درمان نیست.
 
 بنابراین `P4-G3=PARTIAL/OPEN`: دقت retrieval برای query پیش‌فرض هنوز کافی نیست و بررسی/ممیزی مستقل مالک انجام‌نشده است. تا آن زمان مأموریت گراف کامل نیست. PR15 draft باقی می‌ماند؛ ادغام، Tag و انتشار انجام نشده‌اند.
+
+## تحویل دانلودی Shahab Artifact
+
+بستهٔ گراف و شواهد ممیزی در مخزن Artifact ثبت و با فرمان `shahab-artifact verify` تأیید شد. [دانلود مستقیم بسته](https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-GRAPH-AUDIT-2026-12-09/74067722-2692-55c9-bf30-331fbdfb06da/TASK-4.1-P4-GRAPH-AUDIT-2026-12-09.zip)؛ ۱۳۷٬۹۵۲ بایت؛ SHA-256 `2e8d1a7a5d5e549e97cce342a860e1df9fa71292918aa9d85ed3abb08b099ab8`. Asset در hold است و تا تأیید دریافت مالک acknowledge نشده است. رسید و زمان انقضا در `artifact-delivery-receipt.json` ثبت شده‌اند.
