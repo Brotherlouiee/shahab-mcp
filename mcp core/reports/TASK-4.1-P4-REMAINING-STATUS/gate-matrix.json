@@ -84,14 +84,17 @@
       "id": "P4-G3",
       "status": "PARTIAL",
       "open": [
-        "Temporary Graphify extraction has no baseline node-ID matches; richer extraction and preservation audit required."
+        "Complete semantic extraction of both approved parent documents",
+        "Trace all valid baseline knowledge (87 nodes, 82 directed relations, one hyperedge) into the updated graph",
+        "Semantic old/new/source comparison and retrieval quality acceptance",
+        "Do not promote or overwrite the tracked graph until preservation is proven"
       ]
     },
     {
       "id": "P4-G4",
       "status": "BLOCKED",
       "open": [
-        "Accepted current graph",
+        "Accepted final graph and valid manifest after complete extraction/semantic preservation audit",
         "ST-G4 real activation evidence"
       ]
     },
@@ -99,21 +102,14 @@
       "id": "P4-G5",
       "status": "PARTIAL",
       "open": [
-        "Fresh frozen-gate execution",
-        "Linux/Windows acceptance",
-        "PowerShell 5.1/7 acceptance",
-        "ST-G4",
-        "GOLD_PENDING"
+        "ST-G4 real activation evidence",
+        "GOLD_PENDING semantic acceptance"
       ]
     },
     {
       "id": "P4-G6",
-      "status": "PARTIAL",
-      "open": [
-        "Windows clean-install/acceptance workflow not yet observed",
-        "PowerShell 5.1 and 7 jobs pending",
-        "full frozen acceptance depends on blocked graph/ST-G4 gates"
-      ]
+      "status": "PASS",
+      "evidence": "Stable 0.2.5 exact-wheel acceptance on Linux/Windows, reproducible dual build, locked install, 15/15 schema-invalid STDIO calls rejected with zero HTTP dispatches, generated-project reuse, Windows PowerShell 5.1/7 checks; CI run 48361303733."
     },
     {
       "id": "P4-G7",
@@ -168,6 +164,26 @@
       "command": "python -B -m unittest discover -s 'mcp core/tests' -v (initial run)",
       "status": "RESOLVED",
       "detail": "Initial 114/117 run exposed stale revision 11 expectation; corrected validator, tests, README and manifest; final full run 117/117 PASS."
+    },
+    {
+      "command": "GitHub Actions: core-step04-windows.yml on PR head d31cb00",
+      "status": "PASS",
+      "detail": "Linux and Windows Python 3.12; verify stable/candidate Wheel and full Core regression."
+    },
+    {
+      "command": "GitHub Actions: package3-template-reuse.yml on PR head d31cb00",
+      "status": "PASS",
+      "detail": "Ubuntu and Windows; canonical skill/R4 preflight; generated projects on Windows PowerShell 5.1 and 7."
+    },
+    {
+      "command": "GitHub Actions: acceptance-harness.yml run 48361303733",
+      "status": "PASS",
+      "detail": "Stable candidate installed-wheel STDIO, offline acceptance, frozen Package 2 from dev13 snapshot; Linux and Windows. Package 2: 144/144 acceptance and 28/28 core on both."
+    },
+    {
+      "command": "Frozen Package 2 local replay from b3f8748 snapshot",
+      "status": "PASS_OFFLINE_REMEDIATION",
+      "detail": "144/144 acceptance and 28/28 core; no live bank/reference requests."
     }
   ],
   "live_bank_requests": 0,
@@ -190,14 +206,23 @@
     "pip_check": "PASS",
     "installed_STDIO_invalid_tool_calls": "15/15 rejected; zero observed HTTP dispatches",
     "consumer_manifest_migration": "PASS",
-    "cross_platform_status": "PENDING",
-    "platforms_not_evaluated": [
-      "Windows",
-      "PowerShell 5.1",
-      "PowerShell 7"
-    ],
-    "windows_powershell_tooling_available": false,
-    "linux_python": "3.12.14"
+    "cross_platform_status": "PASS",
+    "platforms_not_evaluated": [],
+    "windows_powershell_tooling_available": true,
+    "linux_python": "3.12.14",
+    "core_ci_run": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48361303747",
+    "acceptance_ci_run": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48361303733",
+    "package3_ci_run": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48361303725",
+    "frozen_package2_snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d1e6b",
+    "frozen_package2_result": "PASS on Linux and Windows"
   },
-  "preparation_report": "SEMANTIC-AUDIT-AND-PREP-2026-12-09.md"
+  "preparation_report": "SEMANTIC-AUDIT-AND-PREP-2026-12-09.md",
+  "baseline_knowledge_preservation_requirement": {
+    "baseline_nodes": 87,
+    "baseline_directed_relations": 82,
+    "baseline_hyperedges": 1,
+    "user_constraint": "All valid baseline knowledge and relations must survive; approved parent documents must remain untouched.",
+    "tracked_graph_promoted_or_overwritten": false,
+    "completion_status": "NOT_COMPLETE; semantic proof and final graph/manifest remain open"
+  }
 }

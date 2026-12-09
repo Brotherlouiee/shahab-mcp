@@ -68,3 +68,16 @@ G3 needs a richer extraction that preserves and traces the baseline knowledge be
 آزمون آفلاین acceptance با ۱۴۵ مورد اجراشده، ۱۴۳ PASS و دو تست شرطی (dev13 و stable wheel) SKIP شد؛ آزمون stable wheel جداگانه با env فعال PASS شده است. این آزمون fixture-only بود؛ ادعای پذیرش زندهٔ بانک یا نتیجهٔ GOLD ایجاد نمی‌کند. هیچ درخواست بانک زنده‌ای ارسال نشد.
 
 پس از این اجرا، `P4-G6` از BLOCKED به `PARTIAL` تغییر می‌کند: candidate، repeatability، نصب، runtime و مهاجرت Linux شواهد PASS دارند؛ مشاهدهٔ Windows/PowerShell و پذیرش کامل وابسته به گیت‌های بالادستی همچنان بازند. `P4-G3`, `ST-G4` و `GOLD_PENDING` نیز باز می‌مانند. کل PR پیش‌نویس باقی می‌ماند؛ merge، Tag و انتشار انجام نشده‌اند.
+
+
+## الحاقیهٔ CI و تکمیل گیت Wheel — ۹ دسامبر
+
+روی head `d31cb00280562b5cd1b5b4cbc678d809b42ec3f0`، همهٔ workflowهای PR سبز شدند: هستهٔ Linux/Windows (`48361303747`)، قالب و آزمون‌های PowerShell 5.1/7 (`48361303725`) و harness پذیرش Linux/Windows (`48361303733`). Wheel پایدار 0.2.5 روی هر دو سیستم نصب و از STDIO واقعی آزموده شد؛ تست offline harness و Package 2 frozen نیز روی هر دو سیستم PASS شدند. Package 2 از snapshot ثابت `b3f8748ec6092dcc8e8bbf3ac64055263e1d1e6b` اجرا شد تا runner/Freeze تاریخی و Wheel dev13 خود را بدون تغییر حفظ کند؛ نتیجهٔ هر پلتفرم ۱۴۴/۱۴۴ تست acceptance و ۲۸/۲۸ تست Core است. هیچ درخواست بانک/مرجع ارسال نشد. اجرای نخست روی checkout 0.2.5 پیش از تست‌ها به‌علت الزام تاریخی `candidate_project_version_mismatch` متوقف شد؛ پس از ردیابی نسخهٔ runner و Freeze، مسیر CI به snapshot تاریخی مجزا منتقل شد و اجرای دوم سبز شد؛ Freeze، runner و Wheel تاریخی تغییر نکردند.
+
+بنابراین `P4-G6=PASS`. سه شکست اولیهٔ skill-discovery نیز با همسوسازی validator و manifest پروژه با hash/revision سیزدهٔ canonical مصوب رفع شدند؛ خود فایل canonical تغییری نکرد. کل Core در Linux و Windows اکنون PASS است.
+
+## تمرکز ادامهٔ مأموریت: گراف دانش — هنوز باز
+
+الزام مالک: پیش از هر نتیجه‌گیری، حفظ تمام دانش معتبر baseline یعنی ۸۷ گره، ۸۲ رابطهٔ جهت‌دار و یک رابطهٔ چندگرهی باید ثابت شود؛ همهٔ دانش جدید از هر دو سند مادر مصوب استخراج و با دانش پیشین و خود منابع مقابله شود؛ retrieval quality آزموده و سپس گراف نهایی و manifest معتبر تولید شوند. هیچ سند مادر مصوب تغییر نکرده است. گراف tracked، baseline و manifest فعلی دست‌نخورده‌اند؛ Graphify موقت/اکتشافی ترویج نشده است. تطبیق صفر ID گره معیار حفظ معنایی نیست. گزارش ممیزی محدود فقط شاهد تشخیصی است و انجام شروط نهایی را ادعا نمی‌کند.
+
+`P4-G3=PARTIAL`, `P4-G4=BLOCKED`; گراف تا تکمیل استخراج، تطبیق مفهومی/رابطه‌ای، retrieval و manifest نهایی پذیرفته نمی‌شود. `ST-G4` نیز مستقل و باز است. پس از بسته‌شدن آزمون‌های Wheel، تمرکز ادامه روی همین شروط گراف است. PR15 پیش‌نویس می‌ماند؛ ادغام، Tag و انتشار انجام نشده‌اند.

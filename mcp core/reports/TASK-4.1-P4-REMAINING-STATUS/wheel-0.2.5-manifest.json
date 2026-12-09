@@ -51,12 +51,28 @@
     "pip_check": "PASS (requirements.lock + stable Wheel; no broken requirements)",
     "stdio": "PASS (actual installed Wheel; all 15 tools invalid calls rejected; independent HTTP observer empty)",
     "consumer_migration": "PASS (generator, two independent projects / all 15 tools, selected-destination STDIO)",
-    "cross_platform": "PENDING (Windows job is configured; PowerShell 5.1/7 not available locally)"
+    "cross_platform": "PASS (GitHub Actions run 48361303747 core Linux/Windows; run 48361303733 stable-wheel STDIO and package2 acceptance Linux/Windows; run 48361303725 Windows PowerShell 5.1/7 template checks)"
   },
   "accepted_candidate": {
     "version": "0.2.5",
     "wheel_path": "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl",
     "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
     "mcp_sdk": "2.3.0"
+  },
+  "frozen_package2_validation": {
+    "status": "PASS_OFFLINE_REMEDIATION",
+    "evaluator_snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d1e6b",
+    "freeze_unchanged": true,
+    "acceptance_suite": "144/144 PASS",
+    "installed_core_runtime_suite": "28/28 PASS",
+    "github_actions_run": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48361303733",
+    "platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "windows_powershell": [
+      "5.1",
+      "7"
+    ]
   }
 }
