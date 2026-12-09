@@ -1,0 +1,56 @@
+# اجرای تکمیلی PR15 — 2026-12-09
+
+## مبنا و دامنه
+
+- مخزن: `Brotherlouiee/shahab-mcp`
+- PR: #15، باز و پیش‌نویس؛ شاخهٔ `evidence/task4-1-r4-status-scope-20261208`
+- head زنده هنگام شروع: `b5a8ee27b0c84551d27d6d0d7d63055f94d5269f`
+- `main` / ادغام PR14: `30161663d420aeb547db62fe3c92002369ef3caf`
+- کار در worktree جدا از head PR انجام شد تا checkout محلی پیشین و تغییراتش دست‌نخورده بماند.
+
+## P4-G1 — مبنا و وضعیت بستهٔ سوم: PARTIAL
+
+PR14 در `main` ادغام شده و PR15 روی `main` باز است. ماتریس معیارهای ثابت ۲۶ ردیفی در crosswalk موجود است. وضعیت `ST-G4` همچنان باز است: این اجرا در نشست واجدشرایط تازه با state قابل‌نوشتن و فعال‌سازی واقعی اسکیل انجام نشد. `GOLD_PENDING` نیز حفظ می‌شود.
+
+## P4-G2 — اسناد مصوب و crosswalk: PASS
+
+چهار فایل مصوب در head واقعی PR15 با manifest تطبیق داده شدند:
+
+| فایل | SHA-256 | نتیجه |
+|---|---|---|
+| `mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md` | `50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089` | منطبق |
+| `mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md` | `ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86` | منطبق |
+| `mcp core/docs/CONTROLLED_SOURCE_DISCOVERY_POLICY.md` | `38b68ce552e31beba4a1117ecef1a05e83be5e735432ec133b6c14f8ddb0041d` | منطبق |
+| `.agents/skills/bank-mcp-builder/SKILL.md` | `15063668e0dbfeefef62f952f7bac24c18064ccd5a60cf3770eb715b4285b30d` | منطبق |
+
+`acceptance-evidence-crosswalk.json` parses and contains 26 rows, matching `criteria_count: 26`; its manifest SHA-256 is `983bb73347d8c67261f37308dc7ef9dc2c244b608b499b3e6d857280b8659587`. Historical statuses are declared unchanged. No approved source file or historical matrix was edited.
+
+## P4-G3 — Graphify: PARTIAL
+
+Graphify `0.9.125` was read from `/workspace/.tools/graphify/bin/graphify`. Its installed Codex guide and extraction specification were read. Both approved parent documents were read completely (273 and 231 lines); the host-agent semantic extraction returned 20 nodes and 18 edges. The actual Graphify CLI was used for directed multigraph diagnostics and a retrieval query.
+
+- Input SHA-256: engineering lessons `50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089`; Playbook `ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86`.
+- Build method: Graphify `build_from_json` / `cluster` / `to_json`, directed graph; diagnostic command `/workspace/.tools/graphify/bin/graphify diagnose multigraph --graph /tmp/pr15-graphify-run/graphify-out/.graphify_extract.json --json --directed`.
+- Temporary graph: 20 nodes, 18 directed edges, 6 communities; SHA-256 `58c929f027ca8eeffdd6515baf285452b78c712cb98b5d9fa570ec71686a8109`.
+- Diagnostic: 0 missing endpoints, 0 dangling endpoints, 0 self-loops, 0 duplicate directed edges. A read-only POST retrieval query traversed 14 nodes and returned SD-D02 and related knowledge with source sections.
+- Comparison against the tracked graph: temporary extraction has no matching node IDs against the 87-node baseline. This indicates baseline preservation is not established; the temporary graph is not promoted, and the tracked graph/manifest remain untouched.
+
+The extraction is a concrete Graphify run and retrieval check, but its low coverage and failed preservation comparison leave G3 open. It does not claim semantic completeness or acceptance of the graph.
+
+## وضعیت باقی‌مانده
+
+| گیت | وضعیت | شاهد/مانع |
+|---|---|---|
+| P4-G1 | PARTIAL | PR14 merged and PR15 open; ST-G4 lacks fresh writable-session invocation |
+| P4-G2 | PASS | Four hashes and 26-row crosswalk match the owner-approved manifest |
+| P4-G3 | PARTIAL | Graphify ran and retrieval worked, but baseline node preservation failed; output retained only in `/tmp` |
+| P4-G4 | BLOCKED | No accepted current graph and no behavioral activation evidence for ST-G4 |
+| P4-G5 | PARTIAL | Frozen historical evidence preserved; required fresh Linux/Windows and PowerShell 5.1/7 acceptance not executed |
+| P4-G6 | BLOCKED | Stable `0.2.5` source freeze, repeatable builds, manifest, and installed-wheel acceptance not performed |
+| P4-G7 | NOT_EVALUATED | Owner decision required for merge, Tag, and publication |
+
+No tests or bank requests were run. No stable Wheel, PR merge, Tag, Release, or public artifact was created. Overall status is `PARTIAL`; the package is not complete.
+
+## چه کنیم؟
+
+G3 needs a richer extraction that preserves and traces the baseline knowledge before it can replace the tracked graph. G4–G6 remain open for the listed acceptance evidence. `ST-G4` needs a fresh writable Codex session. Keep PR15 draft until technical gates are accepted; merge, Tag, and publication remain with the owner.

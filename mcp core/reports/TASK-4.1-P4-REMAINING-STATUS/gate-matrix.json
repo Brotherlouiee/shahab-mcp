@@ -2,7 +2,7 @@
   "schema_version": 1,
   "mission": "TASK-4.1-PACKAGE-4-REMAINING",
   "status": "PARTIAL",
-  "classification": "BLOCKED_INPUT",
+  "classification": "PARTIAL_TECHNICAL_GATES_OPEN",
   "repository": "Brotherlouiee/shahab-mcp",
   "pr": {
     "number": 15,
@@ -10,7 +10,7 @@
     "draft": true,
     "base": "main",
     "branch": "evidence/task4-1-r4-status-scope-20261208",
-    "head": "b1bccd27b32fb0ac9da13f3b81e7d1979b7e9005"
+    "head": "b5a8ee27b0c84551d27d6d0d7d63055f94d5269f"
   },
   "baseline": {
     "main_sha": "30161663d420aeb547db62fe3c92002369ef3caf",
@@ -34,21 +34,26 @@
   },
   "graph_inputs": {
     "parent_documents_available": true,
-    "engineering_lessons_sha256": "0e4ce7652623684e28687f06eb44fa8ee96cba5fecad53e85fadf96fae442581",
-    "playbook_sha256": "1af7cf87e4121b08aa6c457b24b616d0709eac3443b0cd8fac31ba486d0dd712",
-    "manifest_playbook_sha256": "9c1ef86943c151e4135a3438acdbc96b2b5aad312fda06c589152b2407ef3968",
-    "approval_designation": "UNCONFIRMED_IN_CHECKPOINT",
+    "engineering_lessons_sha256": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
+    "playbook_sha256": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86",
+    "manifest_playbook_sha256": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86",
+    "approval_designation": "OWNER_APPROVED_MANIFEST_MATCH",
     "manifest_graphify_command": null,
-    "final_approved_inputs_designated": false,
+    "final_approved_inputs_designated": true,
     "semantic_backend_detected": "host-agent inline extraction per installed Graphify Codex guide",
     "semantic_backend_callable": true,
     "semantic_backend_blockers": [],
-    "graph_regenerated": false,
+    "graph_regenerated": true,
     "graphify_guide_read": true,
     "graphify_version": "0.9.125",
     "graphify_cli_path": "/workspace/.tools/graphify/bin/graphify",
     "exploratory_temp_extraction_run": true,
-    "exploratory_result_promoted": false
+    "exploratory_result_promoted": false,
+    "promoted_graph": false,
+    "temporary_graph_nodes": 20,
+    "temporary_graph_edges": 18,
+    "temporary_graph_sha256": "58c929f027ca8eeffdd6515baf285452b78c712cb98b5d9fa570ec71686a8109",
+    "baseline_node_id_matches": 0
   },
   "gates": [
     {
@@ -60,37 +65,29 @@
     },
     {
       "id": "P4-G2",
-      "status": "BLOCKED",
-      "reason": "BLOCKED_INPUT",
-      "open": [
-        "approved final SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "approved final BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
-      ]
+      "status": "PASS",
+      "evidence": "Owner-approved four-document hashes and 26-row crosswalk match manifest."
     },
     {
       "id": "P4-G3",
-      "status": "BLOCKED",
-      "reason": "BLOCKED_INPUT",
+      "status": "PARTIAL",
       "open": [
-        "owner-designated final approved parent document revisions",
-        "graph/manifest consistency"
+        "Temporary Graphify extraction has no baseline node-ID matches; richer extraction and preservation audit required."
       ]
     },
     {
       "id": "P4-G4",
       "status": "BLOCKED",
-      "reason": "BLOCKED_INPUT",
       "open": [
-        "final approved skill",
-        "final parent documents",
-        "validated current graph"
+        "Accepted current graph",
+        "ST-G4 real activation evidence"
       ]
     },
     {
       "id": "P4-G5",
       "status": "PARTIAL",
       "open": [
-        "fresh frozen-gate execution",
+        "Fresh frozen-gate execution",
         "Linux/Windows acceptance",
         "PowerShell 5.1/7 acceptance",
         "ST-G4",
@@ -100,10 +97,8 @@
     {
       "id": "P4-G6",
       "status": "BLOCKED",
-      "reason": "BLOCKED_INPUT",
       "open": [
-        "final knowledge and graph",
-        "source freeze at 0.2.5",
+        "Source freeze at 0.2.5",
         "two reproducible builds",
         "consumer manifest migration",
         "cross-platform clean installation"
@@ -113,12 +108,13 @@
       "id": "P4-G7",
       "status": "NOT_EVALUATED",
       "open": [
-        "owner approval for merge/release"
+        "Owner approval for merge, Tag, and publication"
       ]
     }
   ],
   "tests_run": [],
   "live_bank_requests": 0,
   "changes_to_canonical_knowledge_or_graph": 0,
-  "release_or_merge": false
+  "release_or_merge": false,
+  "execution_update": "EXECUTION-UPDATE-2026-12-09.md"
 }
