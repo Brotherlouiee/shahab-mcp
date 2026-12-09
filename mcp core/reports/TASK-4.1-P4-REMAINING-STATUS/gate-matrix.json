@@ -33,12 +33,16 @@
     }
   },
   "graph_inputs": {
+    "parent_documents_available": true,
     "engineering_lessons_sha256": "0e4ce7652623684e28687f06eb44fa8ee96cba5fecad53e85fadf96fae442581",
     "playbook_sha256": "1af7cf87e4121b08aa6c457b24b616d0709eac3443b0cd8fac31ba486d0dd712",
     "manifest_playbook_sha256": "9c1ef86943c151e4135a3438acdbc96b2b5aad312fda06c589152b2407ef3968",
+    "approval_designation": "UNCONFIRMED_IN_CHECKPOINT",
     "manifest_graphify_command": null,
-    "final_approved_inputs_supplied": false,
-    "semantic_backend_available": false,
+    "final_approved_inputs_designated": false,
+    "semantic_backend_detected": "bedrock (AWS_PROFILE)",
+    "semantic_backend_callable": false,
+    "semantic_backend_blockers": ["no AWS config or credentials", "no AWS region", "boto3 unavailable", "Bedrock endpoint not allowed by enforced network policy"],
     "graph_regenerated": false
   },
   "gates": [
