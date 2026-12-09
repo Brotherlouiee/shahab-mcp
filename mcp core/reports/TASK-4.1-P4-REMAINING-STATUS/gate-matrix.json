@@ -10,7 +10,7 @@
     "draft": true,
     "base": "main",
     "branch": "evidence/task4-1-r4-status-scope-20261208",
-    "head": "dd0847560604f91d6cbf1d0787c103e3a3fdeeab"
+    "head": "b1bccd27b32fb0ac9da13f3b81e7d1979b7e9005"
   },
   "baseline": {
     "main_sha": "30161663d420aeb547db62fe3c92002369ef3caf",
@@ -40,19 +40,82 @@
     "approval_designation": "UNCONFIRMED_IN_CHECKPOINT",
     "manifest_graphify_command": null,
     "final_approved_inputs_designated": false,
-    "semantic_backend_detected": "bedrock (AWS_PROFILE)",
-    "semantic_backend_callable": false,
-    "semantic_backend_blockers": ["no AWS config or credentials", "no AWS region", "boto3 unavailable", "Bedrock endpoint not allowed by enforced network policy"],
-    "graph_regenerated": false
+    "semantic_backend_detected": "host-agent inline extraction per installed Graphify Codex guide",
+    "semantic_backend_callable": true,
+    "semantic_backend_blockers": [],
+    "graph_regenerated": false,
+    "graphify_guide_read": true,
+    "graphify_version": "0.9.125",
+    "graphify_cli_path": "/workspace/.tools/graphify/bin/graphify",
+    "exploratory_temp_extraction_run": true,
+    "exploratory_result_promoted": false
   },
   "gates": [
-    {"id": "P4-G1", "status": "PARTIAL", "open": ["ST-G4 fresh final-skill invocation in writable state"]},
-    {"id": "P4-G2", "status": "BLOCKED", "reason": "BLOCKED_INPUT", "open": ["approved final SHAHAB_MCP_ENGINEERING_LESSONS.md", "approved final BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"]},
-    {"id": "P4-G3", "status": "BLOCKED", "reason": "BLOCKED_INPUT", "open": ["approved final parent documents", "authorized Graphify semantic backend", "graph/manifest consistency"]},
-    {"id": "P4-G4", "status": "BLOCKED", "reason": "BLOCKED_INPUT", "open": ["final approved skill", "final parent documents", "validated current graph"]},
-    {"id": "P4-G5", "status": "PARTIAL", "open": ["fresh frozen-gate execution", "Linux/Windows acceptance", "PowerShell 5.1/7 acceptance", "ST-G4", "GOLD_PENDING"]},
-    {"id": "P4-G6", "status": "BLOCKED", "reason": "BLOCKED_INPUT", "open": ["final knowledge and graph", "source freeze at 0.2.5", "two reproducible builds", "consumer manifest migration", "cross-platform clean installation"]},
-    {"id": "P4-G7", "status": "NOT_EVALUATED", "open": ["owner approval for merge/release"]}
+    {
+      "id": "P4-G1",
+      "status": "PARTIAL",
+      "open": [
+        "ST-G4 fresh final-skill invocation in writable state"
+      ]
+    },
+    {
+      "id": "P4-G2",
+      "status": "BLOCKED",
+      "reason": "BLOCKED_INPUT",
+      "open": [
+        "approved final SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "approved final BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+      ]
+    },
+    {
+      "id": "P4-G3",
+      "status": "BLOCKED",
+      "reason": "BLOCKED_INPUT",
+      "open": [
+        "owner-designated final approved parent document revisions",
+        "graph/manifest consistency"
+      ]
+    },
+    {
+      "id": "P4-G4",
+      "status": "BLOCKED",
+      "reason": "BLOCKED_INPUT",
+      "open": [
+        "final approved skill",
+        "final parent documents",
+        "validated current graph"
+      ]
+    },
+    {
+      "id": "P4-G5",
+      "status": "PARTIAL",
+      "open": [
+        "fresh frozen-gate execution",
+        "Linux/Windows acceptance",
+        "PowerShell 5.1/7 acceptance",
+        "ST-G4",
+        "GOLD_PENDING"
+      ]
+    },
+    {
+      "id": "P4-G6",
+      "status": "BLOCKED",
+      "reason": "BLOCKED_INPUT",
+      "open": [
+        "final knowledge and graph",
+        "source freeze at 0.2.5",
+        "two reproducible builds",
+        "consumer manifest migration",
+        "cross-platform clean installation"
+      ]
+    },
+    {
+      "id": "P4-G7",
+      "status": "NOT_EVALUATED",
+      "open": [
+        "owner approval for merge/release"
+      ]
+    }
   ],
   "tests_run": [],
   "live_bank_requests": 0,

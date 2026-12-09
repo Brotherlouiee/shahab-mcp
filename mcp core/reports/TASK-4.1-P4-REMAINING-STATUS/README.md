@@ -6,7 +6,7 @@
 
 - Repository: `Brotherlouiee/shahab-mcp`.
 - PR #14 is merged at `30161663d420aeb547db62fe3c92002369ef3caf`; both that SHA and PR #15's reported head are ancestors of the current checkout.
-- PR #15 remains OPEN and draft, base `main`, branch `evidence/task4-1-r4-status-scope-20261208`, head `dd0847560604f91d6cbf1d0787c103e3a3fdeeab`. No merge, force push, or parallel PR was made.
+- PR #15 remains OPEN and draft, base `main`, branch `evidence/task4-1-r4-status-scope-20261208`, head `b1bccd27b32fb0ac9da13f3b81e7d1979b7e9005` (verified from GitHub before this correction commit). No merge, force push, or parallel PR was made.
 - Execution environment: Linux, Python 3.12.14.
 - Existing Wheel candidates: `0.2.5.dev13`, SHA-256 `c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9`; stable rollback Wheel `0.2.4`, SHA-256 `c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db`. No `0.2.5` stable candidate is present in the checked source metadata.
 
@@ -18,7 +18,7 @@ The tracked graph manifest records `graphify_command: null`; it records Playbook
 
 Correction: the parent documents are available in the workspace. The latest `main` copies are in `mcp core/docs/`, and byte-identical copies are in the Stage 1 evidence handoff. Their current hashes were checked above. The Stage 1 checkpoint nevertheless records that owner-approved final master versions were still pending. Thus the issue is not file access; the workspace evidence does not designate which available copy is the final approved handoff. I previously described this as the files not being supplied, which was inaccurate.
 
-The Graphify CLI package is installed. Its help describes `extract` as AST plus semantic LLM extraction. `provider list` succeeds with a task-local writable HOME and reports no custom providers; `/home/agent` is read-only, so its default provider-settings directory cannot be initialized. Graphify detects the set `AWS_PROFILE` and selects `bedrock`, but there is no AWS config/credentials file, AWS credential variable, region, or `boto3` package in this runtime; the enforced network allowlist also has no Bedrock endpoint. There is no API provider key or `claude` executable, and Graphify's extraction source exposes no Codex CLI backend. This is an actual execution prerequisite, separate from installing the CLI. No extraction retry was made because no usable provider state is available.
+Correction: the installed Graphify Codex guide and its extraction specification were read. They explicitly allow the host agent to perform semantic extraction when no API key is configured; Bedrock is not required. The CLI is installed and callable, and the host-agent extraction path is available. An isolated temporary extraction/build was used to confirm the workflow, but it is not a deliverable: the mission requires the owner-designated final approved revisions of both source documents, and the checkpoint does not designate those revisions. The tracked graph and manifest remain unchanged. No AWS/Bedrock setup is needed for Graphify.
 
 ## Gate matrix
 
@@ -26,7 +26,7 @@ The Graphify CLI package is installed. Its help describes `extract` as AST plus 
 |---|---|---|
 | P4-G1 baseline and stage 3 | PARTIAL | PR14/main/PR15 ancestry confirmed. Historical matrix remains frozen; ST-G4 requires a fresh final-skill invocation in writable state and is not newly evidenced here. |
 | P4-G2 knowledge integrity | BLOCKED | Both current canonical files are accessible and their hashes match the Stage 1 repository snapshot. The checkpoint says approved final master versions remain pending; no approval designation or replacement version is recorded. Existing files were preserved; no rewrite was made. |
-| P4-G3 MCP graph | BLOCKED | Graphify CLI is installed, but the approved final input revision is not designated and no semantic provider is configured. Existing graph/manifest mismatch stays open; no hand-built or substitute graph was created. |
+| P4-G3 MCP graph | BLOCKED | Graphify CLI and host-agent semantic extraction are available. The approved final input revision is not designated in the checkpoint, so the temporary exploratory result was not promoted. Existing graph/manifest mismatch stays open; no hand-built or substitute graph was created. |
 | P4-G4 skill and retrieval | PARTIAL | Canonical skill revision 11 is available at `.agents/skills/bank-mcp-builder/SKILL.md`. Fresh-session activation criterion ST-G4 and current graph retrieval remain unevidenced. |
 | P4-G5 integrated acceptance | PARTIAL | The frozen `TK01–TK08`, `EV01–EV08`, `ST-G1–ST-G6` history is available in the PR15 evidence bundle, but it was not reclassified as fresh execution. Current Linux/Windows and PowerShell 5.1/7 acceptance remains unevaluated; ST-G4 and GOLD remain open. No live bank requests were made. |
 | P4-G6 stable Wheel 0.2.5 | BLOCKED | Current source remains `0.2.5.dev13`; stable `0.2.5` requires the final docs/graph and pinned source before reproducibility, manifest, consumer migration, and cross-platform install checks can be validly run. `0.2.4` remains intact. |
@@ -46,8 +46,8 @@ References to stable `0.2.4` remain separate and must not be downgraded or rewri
 
 ## What was and was not done
 
-Read-only verification covered PR15/PR14/main state, the frozen evidence bundle and matrices, the repository-wide dev13 search, knowledge-source hashes, the graph manifest/hash mismatch, Wheel hashes, Graphify's installed version and CLI help, and environment backend presence. No tests, extraction, wheel build, application or canonical-source edit, bank request, artifact download retry, release, or merge were run. Existing work remains preserved.
+Verification covered PR15/PR14/main state, the frozen evidence bundle and matrices, the repository-wide dev13 search, knowledge-source hashes, the graph manifest/hash mismatch, Wheel hashes, and Graphify's installed guide, extraction specification, version, and CLI. A temporary exploratory semantic extraction/build was run outside the repository; it was not promoted or treated as accepted graph evidence because the final approved source designation is unresolved. No tests, wheel build, application or canonical-source edit, bank request, artifact download retry, release, or merge were run. Existing tracked work remains preserved.
 
 ## چه کنیم؟
 
-P4-G2 through P4-G4 and P4-G6 need the final approved source revision identified; the files themselves are present. Graph extraction also needs one of Graphify's supported semantic provider configurations. Continue this PR branch, use only Graphify CLI for graph generation, then run the frozen acceptance and candidate-wheel sequence. Keep P4-G1/ST-G4 and P4-G5/GOLD explicitly open until direct evidence exists. PR15 must remain draft until technical acceptance; P4-G7 remains owner-controlled.
+P4-G2 through P4-G4 and P4-G6 need the owner-designated final source revisions identified; the files themselves are present. Graphify requires no API key here: its installed guide permits host-agent semantic extraction. Once the approved source revisions are designated, regenerate the graph with Graphify CLI and update its manifest, then proceed with the frozen acceptance and candidate-wheel sequence. Keep P4-G1/ST-G4 and P4-G5/GOLD explicitly open until direct evidence exists. PR15 must remain draft until technical acceptance; P4-G7 remains owner-controlled.
