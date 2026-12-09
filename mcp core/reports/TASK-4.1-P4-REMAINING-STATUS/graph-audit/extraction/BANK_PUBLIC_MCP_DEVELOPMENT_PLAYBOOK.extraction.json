@@ -403,6 +403,213 @@
       "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L231",
       "rationale": "دادهٔ ناموجود نباید به‌صورت صفر یا هزینهٔ تخمینی گزارش شود."
+    },
+    {
+      "id": "playbook_core_change_requires_authorization",
+      "label": "تغییر Core فقط با مجوز و مأموریت مستقل",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L38",
+      "rationale": "اگر کمبود قابلیت نیازمند توسعهٔ Core باشد، مأموریت مستقل با مجوز مالک لازم است؛ کپی پنهانی جایگزین نیست.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_wheel_fixture_scope_limits",
+      "label": "Wheel نسخه‌دار و حد اعتبار fixture",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L43",
+      "rationale": "پروژهٔ مقصد به Wheel نسخه‌دار وابسته است؛ fixture نصب و جداسازی را نشان می‌دهد، نه نتیجهٔ بانک واقعی یا صحت معنایی.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_source_knowledge_gate_before_retry",
+      "label": "دروازهٔ دانش پیش از retry یا تغییر محیط",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L72",
+      "rationale": "پیش از retry، تغییر کد/محیط، نصب یا اعلام نبود منبع، پرسش را با متن مرجع و شواهد در ledger بسنج.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_source_index_not_api_contract",
+      "label": "نمایهٔ جست‌وجو جای API یا منبع اجرایی را نمی‌گیرد",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L80",
+      "rationale": "جدول تنها نمایه است؛ قرارداد واقعی، سورس یا بستهٔ نصب‌شده و آزمون باید بررسی شود.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_quick_reference_connection_security_row",
+      "label": "کنترل اتصال، امنیت و evidence در نمایه",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L84",
+      "rationale": "HTTP 200 اعتبار محتوا را ثابت نمی‌کند؛ hash بایت خام، TLS، redirect و عدم نشت State بررسی می‌شوند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_quick_reference_catalog_pages_row",
+      "label": "کنترل نقشه، دسته، فهرست و صفحه",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L85",
+      "rationale": "پیمایش پیوندها ممنوع است؛ هویت و روابط جدا هستند و صفحهٔ index باید محتوای خود را حفظ کند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_quick_reference_services_row",
+      "label": "کنترل خدمات و جزئیات محصول",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L86",
+      "rationale": "selector اختصاصی در Profile می‌ماند؛ کارت خدمت با محصول اشتباه نمی‌شود و فیلد مالی باید شاهد داشته باشد.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_quick_reference_documents_row",
+      "label": "کنترل سند و ارتباط سند",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L87",
+      "rationale": "MIME/امضا و کیفیت glyph بررسی می‌شود؛ خانوادهٔ سند با محصول یکی نیست و شناسه از فهرست می‌آید.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_quick_reference_search_row",
+      "label": "کنترل دامنه و فارسی در جست‌وجو",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L88",
+      "rationale": "جست‌وجو فقط در محدودهٔ رجیستر است و متن خوانده‌شده باید سالم و قابل جست‌وجو باشد.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_quick_reference_digital_contact_branches_row",
+      "label": "کنترل سامانهٔ دیجیتال، تماس و شعب",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L89",
+      "rationale": "شمارهٔ متن و tel، لینک و سامانهٔ تأییدشده، GET پیش‌فرض و مرز مجوز دقیق SD-D02 باید تفکیک شوند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_quick_reference_news_rss_faq_row",
+      "label": "کنترل خبر، RSS و FAQ",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L90",
+      "rationale": "خبر پیش از limit مرتب می‌شود؛ تاریخ و XML معتبر و متن FAQ سالم بررسی می‌شوند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_quick_reference_contract_install_restart_row",
+      "label": "کنترل قرارداد، نصب و Restart",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L91",
+      "rationale": "۱۵ ابزار، version/hash، Profile بیرونی، no-copy و trace مسیر واقعی بررسی می‌شوند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_existing_project_repair_stages",
+      "label": "مراحل مستقل اصلاح پروژهٔ موجود",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L97",
+      "rationale": "یکپارچه‌سازی، رفع نقص، بازیابی هدفمند، محدودیت منبع و پذیرش نهایی مراحل جدا هستند؛ آزمون ثابت در هر مرحله اجرا می‌شود.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_tool_package_inventory_separation",
+      "label": "تفکیک inventory ابزارها از بسته‌های توزیع",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L103",
+      "rationale": "فهرست نام ابزارها و نام بسته‌های توزیع داده‌های مستقل‌اند و capture باید هر ۱۵ نام/schema را با قرارداد تطبیق دهد.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_acceptance_run_identity_deadline",
+      "label": "هویت و deadline اجرای آزمون تاریخی",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L150",
+      "rationale": "متن و IDهای تاریخی حفظ شوند؛ deadline هر run هنگام شروع معتبر باشد و روابط خروجی فقط به همان run ارجاع دهند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_security_positive_negative_post_scope",
+      "label": "آزمون مثبت و منفی مرز دسترسی POST",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L156",
+      "rationale": "POST خواندنی فقط برای endpoint و عملیات دارای مجوز دقیق SD-D02 آزموده شود؛ endpoint غیرمجاز، ورودی نامعتبر و redirect خارج scope آزمون منفی‌اند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_mission_branch_commit_controls",
+      "label": "کنترل شاخه و مبنای commit مأموریت",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L160",
+      "rationale": "رگرسیون نهایی باید خروجی خام و exit code را ثبت کند؛ commit فقط در شاخهٔ مأموریت با کنترل clean state و مبنا مجاز است.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_safety_and_merge_approval_boundary",
+      "label": "مرز ایمنی و approval پیش از merge",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L172",
+      "rationale": "ورود، Write بانکی، bypass و اپ خصوصی ممنوع‌اند؛ تغییرات مخزن نیازمند شاخهٔ مأموریت و بازبینی/تأیید پیش از merge هستند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_acceptance_uses_raw_tool_answers",
+      "label": "پاسخ پذیرش باید به دادهٔ ابزار متصل باشد",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L195",
+      "rationale": "پاسخ‌ها از دادهٔ ابزار و raw trace می‌آیند؛ اجرای توضیحی عملیات بانکی نیست و مجوز قاعده‌ای مجوز endpoint خاص محسوب نمی‌شود.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_20q_plan_requires_owner_alignment",
+      "label": "طرح آزمون ۲۰سؤالی نیازمند تثبیت متن و پارامترهاست",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L199",
+      "rationale": "قالب نمونه DRAFT است؛ متن، ترتیب، نگاشت فراخوانی‌ها و پارامترها باید با مالک تثبیت شوند و ID بانک دیگر منتقل نشود.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_score_validator_checks_structure_not_truth",
+      "label": "اعتبارسنج امتیاز، ساختار را می‌سنجد نه حقیقت معنایی",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L201",
+      "rationale": "validator ساختار، hash، معیارها و انتساب کسر امتیاز را می‌سنجد؛ ارزیاب باید شاهد واقعی هر ادعا را کنترل کند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_delivery_estimate_needs_comparable_measurement",
+      "label": "زمان و نرخ تحویل نیازمند اندازه‌گیری هم‌شرایط است",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L225",
+      "rationale": "تخمین و هدف روزانه اثبات‌شده نیستند؛ شبکه، retry و خطا در زمان دیواری‌اند و gateway مستقیم بودن مبدأ را ثابت نمی‌کند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_g1_g2_g3_are_independent_gates",
+      "label": "دروازه‌های G1، G2 و G3 مستقل‌اند",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L229",
+      "rationale": "پذیرش عملیاتی، آمادگی انتقال بسته و آزمون توسعهٔ بانک جدید مستقل‌اند؛ موفقیت یک آزمون یا بانک جایگزین دیگری نیست.",
+      "claim_status": "EXTRACTED"
     }
   ],
   "edges": [

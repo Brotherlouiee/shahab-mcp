@@ -1,6 +1,6 @@
 {
   "crosswalk_version": 1,
-  "map_count": 31,
+  "map_count": 96,
   "entries": [
     {
       "extracted_id": "shahab_mcp_engineering_lessons_public_read_policy",
@@ -279,8 +279,9 @@
       "canonical_id": "docs_shahab_mcp_engineering_lessons_gate_distinctions",
       "classification": "NEW_SOURCE_KNOWLEDGE",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "بخش 9، خطوط 251–253",
-      "label": "تفکیک گیت‌های G1 تا G3"
+      "source_location": "254",
+      "label": "تفکیک گیت‌های G1 تا G3",
+      "historical_source_location": "بخش 9، خطوط 251–253"
     },
     {
       "extracted_id": "shahab_mcp_engineering_lessons_performance_measurement",
@@ -519,8 +520,9 @@
       "canonical_id": "docs_bank_public_mcp_development_playbook_tool_sitemap",
       "classification": "MERGED_EXACT_SYNONYM",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L106",
-      "label": "ابزار sitemap"
+      "source_location": "111",
+      "label": "ابزار sitemap",
+      "historical_source_location": "L106"
     },
     {
       "extracted_id": "bank_public_mcp_development_playbook_categories_tool",
@@ -745,6 +747,30 @@
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L231",
       "label": "ثبت NOT_MEASURED برای دادهٔ ناموجود"
+    },
+    {
+      "extracted_id": "playbook_core_change_requires_authorization",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_core_change_authorization",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L39",
+      "label": "تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک"
+    },
+    {
+      "extracted_id": "playbook_source_knowledge_gate_before_retry",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_knowledge_gate",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L70-L74",
+      "label": "دروازهٔ دانش پیش از retry، تغییر یا اعلام مانع"
+    },
+    {
+      "extracted_id": "playbook_g1_g2_g3_are_independent_gates",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_gate_distinctions",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "بخش 9، خطوط 251–253",
+      "label": "تفکیک گیت‌های G1 تا G3"
     }
   ]
 }

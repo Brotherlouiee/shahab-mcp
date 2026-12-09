@@ -1,0 +1,30 @@
+{
+  "mission_id": "TASK-4.1-P4-G3-FINAL-GRAPH",
+  "repository": "Brotherlouiee/shahab-artifact-exchange",
+  "filename": "TASK-4.1-P4-G3-FINAL-GRAPH-REVIEW.zip",
+  "asset_id": 857068134,
+  "release_id": 475763018,
+  "delivery_id": "13ccfbf1-2843-5d25-9821-18a49ad8786b",
+  "direct_download_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-G3-FINAL-GRAPH/13ccfbf1-2843-5d25-9821-18a49ad8786b/TASK-4.1-P4-G3-FINAL-GRAPH-REVIEW.zip",
+  "release_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/tag/shahab-artifact/TASK-4.1-P4-G3-FINAL-GRAPH/13ccfbf1-2843-5d25-9821-18a49ad8786b",
+  "size_bytes": 496209,
+  "sha256": "e7065cd35d63f4b19d37350c75587937cd911dc3ca33b2b13bf4313be57a8763",
+  "created_at_utc": "2026-12-09T20:14:23.475066Z",
+  "expires_at_utc": "2026-12-16T20:14:23.475066Z",
+  "upload_cli_version": "0.2.2",
+  "upload_cli_commit": "46f4001c521e7cb84d4bf10945c81f817f35824e",
+  "screening": "PASS; upload used --public-reviewed after content and archive-member review",
+  "api_download_verification": {
+    "method": "shahab-artifact verify 857068134",
+    "status": "PASS",
+    "size_bytes": 496209,
+    "sha256": "e7065cd35d63f4b19d37350c75587937cd911dc3ca33b2b13bf4313be57a8763"
+  },
+  "public_direct_download_verification": {
+    "status": "PASS",
+    "size_bytes": 496209,
+    "sha256": "e7065cd35d63f4b19d37350c75587937cd911dc3ca33b2b13bf4313be57a8763"
+  },
+  "hold": true,
+  "owner_acknowledgement": "pending; do not release hold until owner confirms receipt"
+}

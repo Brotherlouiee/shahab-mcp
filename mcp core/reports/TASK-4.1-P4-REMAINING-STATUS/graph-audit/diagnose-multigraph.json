@@ -1,33 +1,134 @@
 {
   "schema_version": 1,
   "summary": {
-    "node_count": 150,
+    "node_count": 170,
     "unverified_node_count": 0,
-    "raw_edge_count": 159,
+    "raw_edge_count": 200,
     "non_object_edges": 0,
     "missing_endpoint_edges": 0,
     "dangling_endpoint_edges": 0,
     "external_reference_edges": 0,
     "self_loop_edges": 0,
-    "valid_candidate_edges": 159,
+    "valid_candidate_edges": 200,
     "exact_duplicate_edges": 0,
-    "directed_unique_endpoint_pairs": 159,
-    "directed_same_endpoint_collapsed_edges": 0,
-    "undirected_unique_endpoint_pairs": 159,
-    "undirected_same_endpoint_collapsed_edges": 0,
-    "same_endpoint_group_count": 0,
-    "relation_variant_groups": 0,
+    "directed_unique_endpoint_pairs": 195,
+    "directed_same_endpoint_collapsed_edges": 5,
+    "undirected_unique_endpoint_pairs": 192,
+    "undirected_same_endpoint_collapsed_edges": 8,
+    "same_endpoint_group_count": 5,
+    "relation_variant_groups": 5,
     "source_file_variant_groups": 0,
     "source_location_variant_groups": 0,
     "context_variant_groups": 0,
     "post_build_graph_type": "DiGraph",
-    "post_build_node_count": 150,
-    "post_build_edge_count": 159,
+    "post_build_node_count": 170,
+    "post_build_edge_count": 195,
     "post_build_error": "",
     "input_path": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
     "effective_directed": true
   },
-  "examples": [],
+  "examples": [
+    {
+      "source": "docs_shahab_mcp_engineering_lessons_host_owned_budget",
+      "target": "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+      "edge_count": 2,
+      "relations": [
+        "implements",
+        "records_dispatch_provenance"
+      ],
+      "source_files": [
+        "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+      ],
+      "source_locations": [
+        "110-113,235-238",
+        "\u062f\u0631\u0633 TK05 \u0648 PR11\u060c \u062e\u0637\u0648\u0637 110\u2013113\u060c 235\u2013238"
+      ],
+      "contexts": [
+        "budget",
+        "source-explicit-retrieval-control"
+      ]
+    },
+    {
+      "source": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+      "target": "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+      "edge_count": 2,
+      "relations": [
+        "references",
+        "validates_with"
+      ],
+      "source_files": [
+        "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+      ],
+      "source_locations": [
+        "11,93",
+        "93"
+      ],
+      "contexts": [
+        "graph-retrieval",
+        "source-explicit-retrieval-control"
+      ]
+    },
+    {
+      "source": "docs_shahab_mcp_engineering_lessons_gate_distinctions",
+      "target": "docs_shahab_mcp_engineering_lessons_package_and_skill_gates",
+      "edge_count": 2,
+      "relations": [
+        "conceptually_related_to",
+        "distinguishes"
+      ],
+      "source_files": [
+        "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+      ],
+      "source_locations": [
+        "249,254",
+        "\u0628\u062e\u0634 9 \u0648 PR12\u2013PR14\u060c \u062e\u0637\u0648\u0637 247\u2013253"
+      ],
+      "contexts": [
+        "source-explicit-retrieval-control",
+        "testing"
+      ]
+    },
+    {
+      "source": "docs_bank_public_mcp_development_playbook_dom_link_context",
+      "target": "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links",
+      "edge_count": 2,
+      "relations": [
+        "conceptually_related_to",
+        "qualifies"
+      ],
+      "source_files": [
+        "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+      ],
+      "source_locations": [
+        "74-77",
+        "TK08/PR12, lines 74-77"
+      ],
+      "contexts": [
+        "content",
+        "source-explicit-retrieval-control"
+      ]
+    },
+    {
+      "source": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+      "target": "docs_shahab_mcp_engineering_lessons_rea_vs_html_parser",
+      "edge_count": 2,
+      "relations": [
+        "conceptually_related_to",
+        "distinguishes"
+      ],
+      "source_files": [
+        "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+      ],
+      "source_locations": [
+        "62-69",
+        "\u062f\u0631\u0633 PR7/PR11 \u0648 PR2\u060c \u062e\u0637\u0648\u0637 62\u201369"
+      ],
+      "contexts": [
+        "network",
+        "source-explicit-semantics"
+      ]
+    }
+  ],
   "producer_suppression": {
     "path": "/workspace/.tools/graphify/tool-dir/graphifyy/lib/python3.12/site-packages/graphify/extract.py",
     "total_sites": 12,

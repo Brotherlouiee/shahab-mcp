@@ -1,0 +1,2768 @@
+{
+  "version": 2,
+  "extracted_node_count": 116,
+  "extracted_directed_relation_count": 77,
+  "extracted_hyperedge_count": 2,
+  "total_source_artifacts": 195,
+  "records": [
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_public_read_policy",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_current_read_only_scope"
+      ],
+      "classification": "REFINES_EXISTING_ID",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "مقدمه، خطوط 3–5",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_authoritative_sources",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_authoritative_sources"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "مقدمه و اصول اجرایی، خطوط 5–7، 21–22",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_incremental_delivery",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_incremental_capability_workflow"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "اصول اجرایی، خطوط 9–18",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_four_layer_architecture",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_four_layer_architecture"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "اصول اجرایی، خطوط 19–22",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_service_discovery_and_registry",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_service_discovery_and_registry"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 1، خطوط 28–43",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_no_crawler",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_absolute_crawler_ban"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "مقدمه و بخش 1، خطوط 3–4، 28–43",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_versioned_contract",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_versioned_contract"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 1، خطوط 30–42",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_read_only_post_sd_d02",
+      "canonical_ids": [
+        "docs_shared_readonly_post_sd_d02"
+      ],
+      "classification": "CROSS_SOURCE_EXACT_MERGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR10، خطوط 44–47",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_transport_error_taxonomy",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_raw_source_provenance",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 2، خطوط 50–60",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_response_integrity",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_response_framing_size_schema"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 2، خطوط 51–59",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_rea_vs_html_parser",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_rea_vs_html_parser"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR2، خطوط 66–69",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_graph_identity_and_lifecycle",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_graph_identity_and_lifecycle"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "هویت، گراف داده و چرخه عمر، خطوط 70–73",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_link_local_context",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_link_local_context"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس TK08/PR12، خطوط 74–77",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_general_and_specialized_extraction",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_general_and_specialized_extraction"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 3، خطوط 78–109",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_product_details_and_financial_fields",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_product_details_and_financial_fields"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 3، خطوط 82–99",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_file_and_pdf_extraction",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_file_and_pdf_extraction"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 3، خطوط 100–109",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_host_owned_budget",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_host_owned_budget"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس TK05/PR12، خطوط 110–113",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_adapter_mcp_architecture",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 4، خطوط 114–138",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_wheel_runtime_independence",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_wheel_runtime_independence"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 4، خطوط 115، 134–142",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_historical_auth_and_write",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "مقدمه و بخش‌های 5–6، خطوط 3–4، 143–160",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 6، خطوط 152–160",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_grouped_reads_cache_freshness",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_grouped_reads_cache_freshness"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 7، خطوط 161–173",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_retrieval_quality",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_retrieval_quality"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش‌های 7–8، خطوط 170–192",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 8، خطوط 174–220",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_fixed_questions_and_scoring",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 8، خطوط 222–230",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_historical_run_identity",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_historical_run_identity"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR3، خطوط 193–196",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_fixture_isolation_and_clean_checkout",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_fixture_isolation_and_clean_checkout"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR9، خطوط 197–200",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_tool_result_vs_content_result",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_tool_result_vs_content_result"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR8/PR9، خطوط 201–205",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_contract_capture",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_contract_capture"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR1/PR4/PR5/PR8، خطوط 231–234",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR11، خطوط 235–238",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_freeze_integrity",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_freeze_integrity"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR13، خطوط 239–242",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR14، خطوط 243–246",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_package_and_skill_gates",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_package_and_skill_gates"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR12–PR14، خطوط 247–250",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_gate_distinctions",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_gate_distinctions"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "254",
+      "semantic_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+      "historical_source_location": "بخش 9، خطوط 251–253"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_performance_measurement",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_performance_measurement"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 9، خطوط 251–270",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "shahab_mcp_engineering_lessons_knowledge_maintenance",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_knowledge_maintenance"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "قاعده نگهداری سند، خطوط 271–273",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:1",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_public_read_policy",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_read_only_post_sd_d02",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
+      "target_canonical_id": "docs_shared_readonly_post_sd_d02",
+      "extracted_relation": "rationale_for",
+      "candidate_relation": "rationale_for",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
+        "rationale_for",
+        "docs_shared_readonly_post_sd_d02"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "مقدمه و درس PR10، خطوط 3–4، 44–47"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:2",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_authoritative_sources",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_incremental_delivery",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_authoritative_sources",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_incremental_capability_workflow",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_authoritative_sources",
+        "conceptually_related_to",
+        "docs_shahab_mcp_engineering_lessons_incremental_capability_workflow"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "مقدمه و اصول اجرایی، خطوط 5–7، 9–18"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:3",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_service_discovery_and_registry",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_no_crawler",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_service_discovery_and_registry",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_absolute_crawler_ban",
+      "extracted_relation": "rationale_for",
+      "candidate_relation": "rationale_for",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_service_discovery_and_registry",
+        "rationale_for",
+        "docs_shahab_mcp_engineering_lessons_absolute_crawler_ban"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "مقدمه و بخش 1، خطوط 3–4، 28–43"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:4",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_service_discovery_and_registry",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_versioned_contract",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_service_discovery_and_registry",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_versioned_contract",
+      "extracted_relation": "implements",
+      "candidate_relation": "implements",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_service_discovery_and_registry",
+        "implements",
+        "docs_shahab_mcp_engineering_lessons_versioned_contract"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 1، خطوط 31–42"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:5",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_transport_error_taxonomy",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_raw_source_provenance",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+      "extracted_relation": "implements",
+      "candidate_relation": "implements",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+        "implements",
+        "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:6",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_raw_source_provenance",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_response_integrity",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_response_framing_size_schema",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+        "conceptually_related_to",
+        "docs_shahab_mcp_engineering_lessons_response_framing_size_schema"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 2، خطوط 50–60"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:7",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_transport_error_taxonomy",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_rea_vs_html_parser",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_rea_vs_html_parser",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+        "conceptually_related_to",
+        "docs_shahab_mcp_engineering_lessons_rea_vs_html_parser"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR7/PR11 و PR2، خطوط 62–69"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:8",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_graph_identity_and_lifecycle",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_link_local_context",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_graph_identity_and_lifecycle",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_link_local_context",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_graph_identity_and_lifecycle",
+        "conceptually_related_to",
+        "docs_shahab_mcp_engineering_lessons_link_local_context"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "خطوط 70–77"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:9",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_general_and_specialized_extraction",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_product_details_and_financial_fields",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_general_and_specialized_extraction",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_product_details_and_financial_fields",
+      "extracted_relation": "implements",
+      "candidate_relation": "implements",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_general_and_specialized_extraction",
+        "implements",
+        "docs_shahab_mcp_engineering_lessons_product_details_and_financial_fields"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 3، خطوط 78–99"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:10",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_general_and_specialized_extraction",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_file_and_pdf_extraction",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_general_and_specialized_extraction",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_file_and_pdf_extraction",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_general_and_specialized_extraction",
+        "conceptually_related_to",
+        "docs_shahab_mcp_engineering_lessons_file_and_pdf_extraction"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 3، خطوط 78–109"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:11",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_host_owned_budget",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_host_owned_budget",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+      "extracted_relation": "implements",
+      "candidate_relation": "implements",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_host_owned_budget",
+        "implements",
+        "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس TK05 و PR11، خطوط 110–113، 235–238"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:12",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_four_layer_architecture",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_adapter_mcp_architecture",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation",
+      "extracted_relation": "implements",
+      "candidate_relation": "implements",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
+        "implements",
+        "docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "اصول اجرایی و بخش 4، خطوط 19–21، 114–138"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:13",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_adapter_mcp_architecture",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_wheel_runtime_independence",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_wheel_runtime_independence",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation",
+        "conceptually_related_to",
+        "docs_shahab_mcp_engineering_lessons_wheel_runtime_independence"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 4، خطوط 114–142"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:14",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_historical_auth_and_write",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes",
+      "extracted_relation": "implements",
+      "candidate_relation": "implements",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary",
+        "implements",
+        "docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 5–6، خطوط 143–160"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:15",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_grouped_reads_cache_freshness",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_retrieval_quality",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_grouped_reads_cache_freshness",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_retrieval_quality",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_grouped_reads_cache_freshness",
+        "conceptually_related_to",
+        "docs_shahab_mcp_engineering_lessons_retrieval_quality"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 7–8، خطوط 161–192"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:16",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_retrieval_quality",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_retrieval_quality",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels",
+      "extracted_relation": "implements",
+      "candidate_relation": "implements",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_retrieval_quality",
+        "implements",
+        "docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 8، خطوط 174–220"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:17",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_fixed_questions_and_scoring",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels",
+        "conceptually_related_to",
+        "docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 8، خطوط 174–230"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:18",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_fixed_questions_and_scoring",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_historical_run_identity",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_historical_run_identity",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring",
+        "conceptually_related_to",
+        "docs_shahab_mcp_engineering_lessons_historical_run_identity"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR3 و بخش 8، خطوط 193–196، 222–230"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:19",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_fixture_isolation_and_clean_checkout",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_tool_result_vs_content_result",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_fixture_isolation_and_clean_checkout",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_tool_result_vs_content_result",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_fixture_isolation_and_clean_checkout",
+        "conceptually_related_to",
+        "docs_shahab_mcp_engineering_lessons_tool_result_vs_content_result"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR8/PR9، خطوط 197–205"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:20",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_raw_source_provenance",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+      "extracted_relation": "implements",
+      "candidate_relation": "implements",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+        "implements",
+        "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 2 و درس PR11، خطوط 50–60، 235–238"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:21",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_freeze_integrity",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_fixed_questions_and_scoring",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_freeze_integrity",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_freeze_integrity",
+        "conceptually_related_to",
+        "docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR13 و بخش 8، خطوط 239–242"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:22",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_wheel_runtime_independence",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_wheel_runtime_independence",
+      "extracted_relation": "implements",
+      "candidate_relation": "implements",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+        "implements",
+        "docs_shahab_mcp_engineering_lessons_wheel_runtime_independence"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR14، خطوط 243–246"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:23",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_package_and_skill_gates",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_package_and_skill_gates",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_package_and_skill_gates",
+        "conceptually_related_to",
+        "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR12–PR14، خطوط 247–250"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:24",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_gate_distinctions",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_package_and_skill_gates",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_gate_distinctions",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_package_and_skill_gates",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_gate_distinctions",
+        "conceptually_related_to",
+        "docs_shahab_mcp_engineering_lessons_package_and_skill_gates"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 9 و PR12–PR14، خطوط 247–253"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:25",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_performance_measurement",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_incremental_delivery",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_performance_measurement",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_incremental_capability_workflow",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_performance_measurement",
+        "conceptually_related_to",
+        "docs_shahab_mcp_engineering_lessons_incremental_capability_workflow"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "اصول اجرایی و بخش 9، خطوط 9–18، 251–270"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "SHAHAB_MCP_ENGINEERING_LESSONS:edge:26",
+      "source_extracted_id": "shahab_mcp_engineering_lessons_knowledge_maintenance",
+      "target_extracted_id": "shahab_mcp_engineering_lessons_authoritative_sources",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_knowledge_maintenance",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_authoritative_sources",
+      "extracted_relation": "implements",
+      "candidate_relation": "implements",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_knowledge_maintenance",
+        "implements",
+        "docs_shahab_mcp_engineering_lessons_authoritative_sources"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "مقدمه و قاعده نگهداری، خطوط 5–7، 271–273"
+    },
+    {
+      "kind": "hyperedge",
+      "extracted_id": "shahab_mcp_engineering_lessons_evidence_chain",
+      "canonical_id": "shahab_mcp_engineering_lessons_evidence_chain",
+      "classification": "EXACT_MEMBER_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": null
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_owner_crawler_prohibition",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_mandatory_owner_no_crawler"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L5",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_targeted_source_discovery",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_direct_source_discovery"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L5",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_readonly_post_sd_d02",
+      "canonical_ids": [
+        "docs_shared_readonly_post_sd_d02"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7, L79, L141, L158",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_no_write_login_transactions",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_no_write_login_transactions"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7, L158",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7, L32, L99-L130",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_sixty_minute_target_unproven",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7, L45-L68, L223-L231",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_mission_owner_scope",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_mission_owner_scope"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7, L11-L15, L60-L68",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_authoritative_inputs",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_authoritative_inputs"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L11-L19",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_approved_source_identity",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_approved_source_identity"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L17-L19",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_no_damaging_history",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_no_damaging_history"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L19",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_wheel_provenance",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_wheel_provenance"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L23-L31",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_four_layer_architecture",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_four_layer_architecture"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_public_core",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_public_core"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_banking_shared_layer",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_banking_shared_layer"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_bank_profile",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_bank_profile"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_bank_adapter",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_bank_adapter"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_versioned_dependency",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_versioned_dependency"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L34-L44",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_separate_bank_state",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_separate_bank_state"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L35-L44",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_core_change_authorization",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_core_change_authorization"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L39",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_real_core_path_trace",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_real_core_path_trace"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L40-L44",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_mission_time_budget",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_mission_time_budget"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L45-L68",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_monotonic_utc_timing",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_monotonic_utc_timing"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L56-L61, L67-L68",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_no_false_pass_partial",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_no_false_pass_partial"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L64-L68",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_knowledge_gate",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_knowledge_gate"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L70-L74",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_graph_is_index",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L70-L74, L93-L94, L205-L217",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L76",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_no_http_200_assumption",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_no_http_200_assumption"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L76, L81",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_sitemap_tool",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_tool_sitemap"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "111",
+      "semantic_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+      "historical_source_location": "L106"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_categories_tool",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_tool_categories"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L107",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_list_pages_tool",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_tool_list_pages"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L108",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_read_page_tool",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_tool_read_page"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L109",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_services_tool",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_tool_services"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L110",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_service_details_tool",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_tool_service_details"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L111",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_search_tool",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_tool_search"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L112",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_documents_tool",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_tool_documents"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L113",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_read_document_tool",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_tool_read_document"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L114",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_digital_systems_tool",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_tool_digital_systems"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L115",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_contact_tool",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_tool_contact"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L121",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_branches_tool",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_tool_branches"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L122",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_news_tool",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_tool_news"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L123",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_rss_tool",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_tool_rss"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L124",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_faq_tool",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_tool_faq"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L125",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_response_freshness_states",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L127-L130",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_gate_evidence_levels",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_gate_evidence_levels"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L134-L142",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_budget_atomicity",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_budget_atomicity"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L144-L146",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_dom_link_context",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_dom_link_context"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L146",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_twenty_question_acceptance",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_twenty_question_acceptance"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L184-L202",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_question_scoring",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_question_scoring"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L188-L202",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_graph_retrieval_audit",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_graph_retrieval_audit"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L205-L207",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_graphify_full_source_extraction",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_graphify_full_source_extraction"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L207, L209, L217",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_installed_graphify_guide",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_installed_graphify_guide"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L207-L209",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_graph_manifest",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L93-L94, L209-L217",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_parent_documents_immutable",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_parent_documents_immutable"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L215-L217",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_final_delivery_manifest",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_final_delivery_manifest"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L213-L219",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_productivity_validation",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_productivity_validation"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L223-L231",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "bank_public_mcp_development_playbook_not_measured_is_not_zero",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_not_measured_is_not_zero"
+      ],
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L231",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_core_change_requires_authorization",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_core_change_authorization"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L38",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_wheel_fixture_scope_limits",
+      "canonical_ids": [
+        "playbook_wheel_fixture_scope_limits"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L43",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_source_knowledge_gate_before_retry",
+      "canonical_ids": [
+        "docs_bank_public_mcp_development_playbook_knowledge_gate"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L72",
+      "semantic_status": "REVIEWED_MAPPING_RECORD"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_source_index_not_api_contract",
+      "canonical_ids": [
+        "playbook_source_index_not_api_contract"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L80",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_quick_reference_connection_security_row",
+      "canonical_ids": [
+        "playbook_quick_reference_connection_security_row"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L84",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_quick_reference_catalog_pages_row",
+      "canonical_ids": [
+        "playbook_quick_reference_catalog_pages_row"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L85",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_quick_reference_services_row",
+      "canonical_ids": [
+        "playbook_quick_reference_services_row"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L86",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_quick_reference_documents_row",
+      "canonical_ids": [
+        "playbook_quick_reference_documents_row"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L87",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_quick_reference_search_row",
+      "canonical_ids": [
+        "playbook_quick_reference_search_row"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L88",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_quick_reference_digital_contact_branches_row",
+      "canonical_ids": [
+        "playbook_quick_reference_digital_contact_branches_row"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L89",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_quick_reference_news_rss_faq_row",
+      "canonical_ids": [
+        "playbook_quick_reference_news_rss_faq_row"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L90",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_quick_reference_contract_install_restart_row",
+      "canonical_ids": [
+        "playbook_quick_reference_contract_install_restart_row"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L91",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_existing_project_repair_stages",
+      "canonical_ids": [
+        "playbook_existing_project_repair_stages"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L97",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_tool_package_inventory_separation",
+      "canonical_ids": [
+        "playbook_tool_package_inventory_separation"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L103",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_acceptance_run_identity_deadline",
+      "canonical_ids": [
+        "playbook_acceptance_run_identity_deadline"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L150",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_security_positive_negative_post_scope",
+      "canonical_ids": [
+        "playbook_security_positive_negative_post_scope"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L156",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_mission_branch_commit_controls",
+      "canonical_ids": [
+        "playbook_mission_branch_commit_controls"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L160",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_safety_and_merge_approval_boundary",
+      "canonical_ids": [
+        "playbook_safety_and_merge_approval_boundary"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L172",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_acceptance_uses_raw_tool_answers",
+      "canonical_ids": [
+        "playbook_acceptance_uses_raw_tool_answers"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L195",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_20q_plan_requires_owner_alignment",
+      "canonical_ids": [
+        "playbook_20q_plan_requires_owner_alignment"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L199",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_score_validator_checks_structure_not_truth",
+      "canonical_ids": [
+        "playbook_score_validator_checks_structure_not_truth"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L201",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_delivery_estimate_needs_comparable_measurement",
+      "canonical_ids": [
+        "playbook_delivery_estimate_needs_comparable_measurement"
+      ],
+      "classification": "IDENTITY_PRESERVED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L225",
+      "semantic_status": "IDENTITY_MAPPING"
+    },
+    {
+      "kind": "node",
+      "extracted_id": "playbook_g1_g2_g3_are_independent_gates",
+      "canonical_ids": [
+        "docs_shahab_mcp_engineering_lessons_gate_distinctions"
+      ],
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "254",
+      "semantic_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+      "historical_source_location": "L229"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:1",
+      "source_extracted_id": "bank_public_mcp_development_playbook_owner_crawler_prohibition",
+      "target_extracted_id": "bank_public_mcp_development_playbook_targeted_source_discovery",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_mandatory_owner_no_crawler",
+      "target_canonical_id": "docs_shahab_mcp_engineering_lessons_direct_source_discovery",
+      "extracted_relation": "rationale_for",
+      "candidate_relation": "rationale_for",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_mandatory_owner_no_crawler",
+        "rationale_for",
+        "docs_shahab_mcp_engineering_lessons_direct_source_discovery"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L5"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:2",
+      "source_extracted_id": "bank_public_mcp_development_playbook_targeted_source_discovery",
+      "target_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_direct_source_discovery",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_direct_source_discovery",
+        "conceptually_related_to",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L5-L7"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:3",
+      "source_extracted_id": "bank_public_mcp_development_playbook_readonly_post_sd_d02",
+      "target_extracted_id": "bank_public_mcp_development_playbook_no_write_login_transactions",
+      "source_canonical_id": "docs_shared_readonly_post_sd_d02",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_no_write_login_transactions",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_shared_readonly_post_sd_d02",
+        "conceptually_related_to",
+        "docs_bank_public_mcp_development_playbook_no_write_login_transactions"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:4",
+      "source_extracted_id": "bank_public_mcp_development_playbook_sixty_minute_target_unproven",
+      "target_extracted_id": "bank_public_mcp_development_playbook_mission_owner_scope",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_mission_owner_scope",
+      "extracted_relation": "rationale_for",
+      "candidate_relation": "rationale_for",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven",
+        "rationale_for",
+        "docs_bank_public_mcp_development_playbook_mission_owner_scope"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:5",
+      "source_extracted_id": "bank_public_mcp_development_playbook_authoritative_inputs",
+      "target_extracted_id": "bank_public_mcp_development_playbook_approved_source_identity",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_authoritative_inputs",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_approved_source_identity",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_authoritative_inputs",
+        "references",
+        "docs_bank_public_mcp_development_playbook_approved_source_identity"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L11-L19"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:6",
+      "source_extracted_id": "bank_public_mcp_development_playbook_approved_source_identity",
+      "target_extracted_id": "bank_public_mcp_development_playbook_graph_manifest",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_approved_source_identity",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_approved_source_identity",
+        "references",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L17-L19"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:7",
+      "source_extracted_id": "bank_public_mcp_development_playbook_no_damaging_history",
+      "target_extracted_id": "bank_public_mcp_development_playbook_authoritative_inputs",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_no_damaging_history",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_authoritative_inputs",
+      "extracted_relation": "rationale_for",
+      "candidate_relation": "rationale_for",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_no_damaging_history",
+        "rationale_for",
+        "docs_bank_public_mcp_development_playbook_authoritative_inputs"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L19"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:8",
+      "source_extracted_id": "bank_public_mcp_development_playbook_wheel_provenance",
+      "target_extracted_id": "bank_public_mcp_development_playbook_versioned_dependency",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_wheel_provenance",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_versioned_dependency",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_wheel_provenance",
+        "conceptually_related_to",
+        "docs_bank_public_mcp_development_playbook_versioned_dependency"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L23-L44"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:9",
+      "source_extracted_id": "bank_public_mcp_development_playbook_public_core",
+      "target_extracted_id": "bank_public_mcp_development_playbook_banking_shared_layer",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_public_core",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_banking_shared_layer",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_public_core",
+        "conceptually_related_to",
+        "docs_bank_public_mcp_development_playbook_banking_shared_layer"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:10",
+      "source_extracted_id": "bank_public_mcp_development_playbook_banking_shared_layer",
+      "target_extracted_id": "bank_public_mcp_development_playbook_bank_profile",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_banking_shared_layer",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_bank_profile",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_banking_shared_layer",
+        "conceptually_related_to",
+        "docs_bank_public_mcp_development_playbook_bank_profile"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:11",
+      "source_extracted_id": "bank_public_mcp_development_playbook_bank_profile",
+      "target_extracted_id": "bank_public_mcp_development_playbook_bank_adapter",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_bank_profile",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_bank_adapter",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_bank_profile",
+        "conceptually_related_to",
+        "docs_bank_public_mcp_development_playbook_bank_adapter"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:12",
+      "source_extracted_id": "bank_public_mcp_development_playbook_four_layer_architecture",
+      "target_extracted_id": "bank_public_mcp_development_playbook_public_core",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_public_core",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
+        "references",
+        "docs_bank_public_mcp_development_playbook_public_core"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:13",
+      "source_extracted_id": "bank_public_mcp_development_playbook_four_layer_architecture",
+      "target_extracted_id": "bank_public_mcp_development_playbook_banking_shared_layer",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_banking_shared_layer",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
+        "references",
+        "docs_bank_public_mcp_development_playbook_banking_shared_layer"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:14",
+      "source_extracted_id": "bank_public_mcp_development_playbook_four_layer_architecture",
+      "target_extracted_id": "bank_public_mcp_development_playbook_bank_profile",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_bank_profile",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
+        "references",
+        "docs_bank_public_mcp_development_playbook_bank_profile"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:15",
+      "source_extracted_id": "bank_public_mcp_development_playbook_four_layer_architecture",
+      "target_extracted_id": "bank_public_mcp_development_playbook_bank_adapter",
+      "source_canonical_id": "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_bank_adapter",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
+        "references",
+        "docs_bank_public_mcp_development_playbook_bank_adapter"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:16",
+      "source_extracted_id": "bank_public_mcp_development_playbook_versioned_dependency",
+      "target_extracted_id": "bank_public_mcp_development_playbook_separate_bank_state",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_versioned_dependency",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_separate_bank_state",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_versioned_dependency",
+        "conceptually_related_to",
+        "docs_bank_public_mcp_development_playbook_separate_bank_state"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L34-L44"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:17",
+      "source_extracted_id": "bank_public_mcp_development_playbook_core_change_authorization",
+      "target_extracted_id": "bank_public_mcp_development_playbook_public_core",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_core_change_authorization",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_public_core",
+      "extracted_relation": "rationale_for",
+      "candidate_relation": "rationale_for",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_core_change_authorization",
+        "rationale_for",
+        "docs_bank_public_mcp_development_playbook_public_core"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L39"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:18",
+      "source_extracted_id": "bank_public_mcp_development_playbook_real_core_path_trace",
+      "target_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_real_core_path_trace",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_real_core_path_trace",
+        "references",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L40"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:19",
+      "source_extracted_id": "bank_public_mcp_development_playbook_mission_time_budget",
+      "target_extracted_id": "bank_public_mcp_development_playbook_monotonic_utc_timing",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_mission_time_budget",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_monotonic_utc_timing",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_mission_time_budget",
+        "references",
+        "docs_bank_public_mcp_development_playbook_monotonic_utc_timing"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L56-L68"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:20",
+      "source_extracted_id": "bank_public_mcp_development_playbook_mission_time_budget",
+      "target_extracted_id": "bank_public_mcp_development_playbook_sixty_minute_target_unproven",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_mission_time_budget",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_mission_time_budget",
+        "conceptually_related_to",
+        "docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L45-L68"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:21",
+      "source_extracted_id": "bank_public_mcp_development_playbook_no_false_pass_partial",
+      "target_extracted_id": "bank_public_mcp_development_playbook_mission_time_budget",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_no_false_pass_partial",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_mission_time_budget",
+      "extracted_relation": "rationale_for",
+      "candidate_relation": "rationale_for",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_no_false_pass_partial",
+        "rationale_for",
+        "docs_bank_public_mcp_development_playbook_mission_time_budget"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L64-L68"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:22",
+      "source_extracted_id": "bank_public_mcp_development_playbook_knowledge_gate",
+      "target_extracted_id": "bank_public_mcp_development_playbook_graph_is_index",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_knowledge_gate",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_knowledge_gate",
+        "conceptually_related_to",
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L70-L74"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:23",
+      "source_extracted_id": "bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+      "target_extracted_id": "bank_public_mcp_development_playbook_no_http_200_assumption",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_no_http_200_assumption",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+        "conceptually_related_to",
+        "docs_bank_public_mcp_development_playbook_no_http_200_assumption"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L76"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:24",
+      "source_extracted_id": "bank_public_mcp_development_playbook_sitemap_tool",
+      "target_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_tool_sitemap",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_tool_sitemap",
+        "references",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L106"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:25",
+      "source_extracted_id": "bank_public_mcp_development_playbook_categories_tool",
+      "target_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_tool_categories",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_tool_categories",
+        "references",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L107"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:26",
+      "source_extracted_id": "bank_public_mcp_development_playbook_list_pages_tool",
+      "target_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_tool_list_pages",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_tool_list_pages",
+        "references",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L108"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:27",
+      "source_extracted_id": "bank_public_mcp_development_playbook_read_page_tool",
+      "target_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_tool_read_page",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_tool_read_page",
+        "references",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L109"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:28",
+      "source_extracted_id": "bank_public_mcp_development_playbook_services_tool",
+      "target_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_tool_services",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_tool_services",
+        "references",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L110"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:29",
+      "source_extracted_id": "bank_public_mcp_development_playbook_service_details_tool",
+      "target_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_tool_service_details",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_tool_service_details",
+        "references",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L111"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:30",
+      "source_extracted_id": "bank_public_mcp_development_playbook_search_tool",
+      "target_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_tool_search",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_tool_search",
+        "references",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L112"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:31",
+      "source_extracted_id": "bank_public_mcp_development_playbook_documents_tool",
+      "target_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_tool_documents",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_tool_documents",
+        "references",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L113"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:32",
+      "source_extracted_id": "bank_public_mcp_development_playbook_read_document_tool",
+      "target_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_tool_read_document",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_tool_read_document",
+        "references",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L114"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:33",
+      "source_extracted_id": "bank_public_mcp_development_playbook_digital_systems_tool",
+      "target_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_tool_digital_systems",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_tool_digital_systems",
+        "references",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L115"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:34",
+      "source_extracted_id": "bank_public_mcp_development_playbook_contact_tool",
+      "target_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_tool_contact",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_tool_contact",
+        "references",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L121"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:35",
+      "source_extracted_id": "bank_public_mcp_development_playbook_branches_tool",
+      "target_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_tool_branches",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_tool_branches",
+        "references",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L122"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:36",
+      "source_extracted_id": "bank_public_mcp_development_playbook_news_tool",
+      "target_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_tool_news",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_tool_news",
+        "references",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L123"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:37",
+      "source_extracted_id": "bank_public_mcp_development_playbook_rss_tool",
+      "target_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_tool_rss",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_tool_rss",
+        "references",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L124"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:38",
+      "source_extracted_id": "bank_public_mcp_development_playbook_faq_tool",
+      "target_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_tool_faq",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_tool_faq",
+        "references",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L125"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:39",
+      "source_extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "target_extracted_id": "bank_public_mcp_development_playbook_response_freshness_states",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+        "conceptually_related_to",
+        "docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L127-L130"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:40",
+      "source_extracted_id": "bank_public_mcp_development_playbook_gate_evidence_levels",
+      "target_extracted_id": "bank_public_mcp_development_playbook_twenty_question_acceptance",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_gate_evidence_levels",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_twenty_question_acceptance",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_gate_evidence_levels",
+        "conceptually_related_to",
+        "docs_bank_public_mcp_development_playbook_twenty_question_acceptance"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L134-L142"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:41",
+      "source_extracted_id": "bank_public_mcp_development_playbook_budget_atomicity",
+      "target_extracted_id": "bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_budget_atomicity",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_budget_atomicity",
+        "conceptually_related_to",
+        "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L144-L146"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:42",
+      "source_extracted_id": "bank_public_mcp_development_playbook_dom_link_context",
+      "target_extracted_id": "bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_dom_link_context",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_dom_link_context",
+        "conceptually_related_to",
+        "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L146"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:43",
+      "source_extracted_id": "bank_public_mcp_development_playbook_question_scoring",
+      "target_extracted_id": "bank_public_mcp_development_playbook_twenty_question_acceptance",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_question_scoring",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_twenty_question_acceptance",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_question_scoring",
+        "references",
+        "docs_bank_public_mcp_development_playbook_twenty_question_acceptance"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L188-L202"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:44",
+      "source_extracted_id": "bank_public_mcp_development_playbook_graph_retrieval_audit",
+      "target_extracted_id": "bank_public_mcp_development_playbook_graph_is_index",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+        "conceptually_related_to",
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L205-L207"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:45",
+      "source_extracted_id": "bank_public_mcp_development_playbook_graph_retrieval_audit",
+      "target_extracted_id": "bank_public_mcp_development_playbook_graphify_full_source_extraction",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_graphify_full_source_extraction",
+      "extracted_relation": "conceptually_related_to",
+      "candidate_relation": "conceptually_related_to",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+        "conceptually_related_to",
+        "docs_bank_public_mcp_development_playbook_graphify_full_source_extraction"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L205-L209"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:46",
+      "source_extracted_id": "bank_public_mcp_development_playbook_graphify_full_source_extraction",
+      "target_extracted_id": "bank_public_mcp_development_playbook_installed_graphify_guide",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_graphify_full_source_extraction",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_installed_graphify_guide",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_graphify_full_source_extraction",
+        "references",
+        "docs_bank_public_mcp_development_playbook_installed_graphify_guide"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L207-L209"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:47",
+      "source_extracted_id": "bank_public_mcp_development_playbook_graphify_full_source_extraction",
+      "target_extracted_id": "bank_public_mcp_development_playbook_graph_manifest",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_graphify_full_source_extraction",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+      "extracted_relation": "rationale_for",
+      "candidate_relation": "rationale_for",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_graphify_full_source_extraction",
+        "rationale_for",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L209-L217"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:48",
+      "source_extracted_id": "bank_public_mcp_development_playbook_parent_documents_immutable",
+      "target_extracted_id": "bank_public_mcp_development_playbook_no_damaging_history",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_parent_documents_immutable",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_no_damaging_history",
+      "extracted_relation": "rationale_for",
+      "candidate_relation": "rationale_for",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_parent_documents_immutable",
+        "rationale_for",
+        "docs_bank_public_mcp_development_playbook_no_damaging_history"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L215-L217"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:49",
+      "source_extracted_id": "bank_public_mcp_development_playbook_final_delivery_manifest",
+      "target_extracted_id": "bank_public_mcp_development_playbook_approved_source_identity",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_final_delivery_manifest",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_approved_source_identity",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_final_delivery_manifest",
+        "references",
+        "docs_bank_public_mcp_development_playbook_approved_source_identity"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L213-L219"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:50",
+      "source_extracted_id": "bank_public_mcp_development_playbook_productivity_validation",
+      "target_extracted_id": "bank_public_mcp_development_playbook_sixty_minute_target_unproven",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_productivity_validation",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven",
+      "extracted_relation": "references",
+      "candidate_relation": "references",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_productivity_validation",
+        "references",
+        "docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L223-L231"
+    },
+    {
+      "kind": "directed_relation",
+      "extracted_id": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK:edge:51",
+      "source_extracted_id": "bank_public_mcp_development_playbook_not_measured_is_not_zero",
+      "target_extracted_id": "bank_public_mcp_development_playbook_productivity_validation",
+      "source_canonical_id": "docs_bank_public_mcp_development_playbook_not_measured_is_not_zero",
+      "target_canonical_id": "docs_bank_public_mcp_development_playbook_productivity_validation",
+      "extracted_relation": "rationale_for",
+      "candidate_relation": "rationale_for",
+      "candidate_signature": [
+        "docs_bank_public_mcp_development_playbook_not_measured_is_not_zero",
+        "rationale_for",
+        "docs_bank_public_mcp_development_playbook_productivity_validation"
+      ],
+      "direction_preserved": true,
+      "classification": "EXACT_DIRECTED_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L231"
+    },
+    {
+      "kind": "hyperedge",
+      "extracted_id": "playbook_evidence_based_mission_delivery",
+      "canonical_id": "playbook_evidence_based_mission_delivery",
+      "classification": "EXACT_MEMBER_MATCH",
+      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": null
+    }
+  ],
+  "limitation": "Automatic mapping audit. Identity and directional signature checks do not substitute for proposition-level semantic adjudication; every unresolved/variance row must be reviewed."
+}

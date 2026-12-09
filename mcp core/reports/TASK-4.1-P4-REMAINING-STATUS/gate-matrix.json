@@ -10,8 +10,10 @@
     "draft": true,
     "base": "main",
     "branch": "evidence/task4-1-r4-status-scope-20261208",
-    "head": "8a151c474e9436df35533138206df0c7e36c63ac",
-    "source_head_before_graph_work": "8a151c474e9436df35533138206df0c7e36c63ac"
+    "head": "9922d1fb30f6cd58066342088582ff371b13c996",
+    "source_head_before_graph_work": "9922d1fb30f6cd58066342088582ff371b13c996",
+    "execution_head_before_report_commit": "9922d1fb30f6cd58066342088582ff371b13c996",
+    "head_context": "PR15 head immediately before final reporting changes; the final report commit is the PR head after push. Graph tests used this exact head."
   },
   "baseline": {
     "main_sha": "30161663d420aeb547db62fe3c92002369ef3caf",
@@ -57,7 +59,7 @@
     "baseline_semantic_preservation": "ALL_HISTORICAL_IDS_RELATIONS_AND_HYPEREDGE_PRESERVED; OWNER_AUDIT_PENDING",
     "baseline_comparison_note": "All 87 historical node IDs, 82 directional relations/core fields, and the historical hyperedge are structurally preserved; every historical relation source anchor has a current approved-source location. Independent semantic owner review and broad-query retrieval quality remain open.",
     "semantic_audit_report": "GRAPH-SEMANTIC-AUDIT-AND-RETRIEVAL-2026-12-09.md",
-    "retrieval_queries_run": 66,
+    "retrieval_queries_run": 275,
     "retrieval_truncated": [
       "broad default graph query GQ09 remains over the fixed 1800-token budget"
     ],
@@ -67,41 +69,68 @@
     "extraction_coverage": {
       "approved_source_lines": 504,
       "extracted_source_lines": 504,
-      "nodes_before_merge": 93,
-      "edges_before_merge": 77,
-      "hyperedges_before_merge": 2,
-      "semantic_crosswalk_entries": 31,
-      "exact_synonym_merges": 29,
+      "extracted_concepts": 116,
+      "extracted_directed_relations": 77,
+      "extracted_hyperedges": 2,
+      "complete_crosswalk_records": 195,
+      "exact_synonym_merges": 32,
       "current_scope_refinements": 1,
       "cross_source_exact_merges": 1,
-      "new_unique_concepts": 62
+      "new_unique_concepts": 82,
+      "source_line_audit_counts": {
+        "candidate_claim_citations": 264,
+        "structural_or_no_standalone_proposition": 239,
+        "source_revision_metadata": 1
+      },
+      "semantic_proposition_adjudication": "PENDING"
     },
-    "final_graph_sha256": "321a9261f80583f1942421833b383940b51c24ca6a21276b8fd8425d6edb14a7",
-    "final_manifest_sha256": "cb4710d43b3486354a65ab1003febdacd00dfd445000f0c7e5605e42bff66e30",
+    "final_graph_sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9",
+    "final_manifest_sha256": "62c5e3742345f04d860d291723433a6023a63e11f66756d765dff6a098d32b89",
     "preservation_matrix": "knowledge-preservation-matrix.json",
     "retrieval_comparison": "graph-audit/historical-retrieval-comparison.json",
     "retrieval_results": "graph-audit/retrieval-results.json",
     "baseline_relations_source_reconciled": 82,
     "baseline_relation_source_audit": "graph-audit/baseline-relation-source-audit.json",
     "retrieval_historical_cases": 28,
-    "retrieval_focused_and_stress_cases": 10,
+    "retrieval_focused_and_stress_cases": 18,
     "retrieval_source_hit_passes": {
       "baseline": "28/28",
+      "prior_candidate": "28/28",
       "candidate": "28/28"
     },
     "retrieval_over_budget": {
       "baseline": 13,
-      "candidate": 16
+      "prior_candidate": 16,
+      "candidate": 17
     },
     "retrieval_mean_nodes": {
       "baseline": 19.64,
-      "candidate": 27.75
+      "prior_candidate": 27.75,
+      "candidate": 30.54
     },
-    "retrieval_root_cause": "Multiple lexical seeds union BFS neighborhoods; full answers remain over-budget when all nodes fit; seed/context narrows at unchanged budget.",
-    "candidate_graph_nodes": 150,
-    "candidate_graph_edges": 159,
+    "retrieval_root_cause": "Native Graphify selects multiple lexical seeds and unions broad BFS neighborhoods; final over-budget cases increased to 17/28. Five same-endpoint relation variants are collapsed in its DiGraph projection. The helper has full GQ/new-suite coverage but one stale frozen historical oracle case, and total model-token telemetry is NOT_MEASURED.",
+    "candidate_graph_nodes": 170,
+    "candidate_graph_edges": 200,
     "candidate_graph_hyperedges": 3,
-    "candidate_graph_sha256": "321a9261f80583f1942421833b383940b51c24ca6a21276b8fd8425d6edb14a7"
+    "candidate_graph_sha256": "321a9261f80583f1942421833b383940b51c24ca6a21276b8fd8425d6edb14a7",
+    "temporary_graph_sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9",
+    "retrieval_helper_coverage": {
+      "historical_complete": 27,
+      "historical_total": 28,
+      "gq_complete": 10,
+      "gq_total": 10,
+      "new_scenarios_complete": 8,
+      "new_scenarios_total": 8,
+      "graphify_over_budget": 0
+    },
+    "retrieval_helper_compact_output_chars": {
+      "total": 487371,
+      "max": 12883,
+      "unit": "UTF-8 characters; model token count NOT_MEASURED"
+    },
+    "semantic_proposition_review": "PENDING; 504 source lines classified, but referenced proposition-by-proposition review is incomplete.",
+    "sitemap_locator_corrected": "Current Playbook line 111; historic L106 retained.",
+    "g1_g2_g3_locator_corrected": "Current Lessons line 254; historic 251-253 retained."
   },
   "gates": [
     {
@@ -120,9 +149,11 @@
       "id": "P4-G3",
       "status": "PARTIAL",
       "open": [
-        "Independent owner audit of final JSON, MD, manifest, preservation matrix, semantic crosswalk/source reconciliation, and retrieval results",
-        "Broad default query remains low precision and exceeds fixed 1800-token budget; diagnose and improve retrieval without raising budget",
-        "P4-G3 stays open until owner review accepts full knowledge validity and retrieval quality"
+        "Independent proposition-level audit for all historical and new nodes, directional relations, hyperedges, constraints, and semantic merges remains incomplete.",
+        "Native 28-query run preserves 28/28 source hits but has 17/28 over-budget cases (one more than prior candidate) and mean 30.54 nodes (prior 27.75).",
+        "Graphify DiGraph projection collapses five same-endpoint relation variants; JSON retains them.",
+        "Helper results: 27/28 historical cases cover all frozen source anchors (S09 has a stale line), 10/10 GQ, 8/8 new scenarios. Total model-token telemetry is NOT_MEASURED.",
+        "Owner review of final graph, manifest, matrix, semantic crosswalk/source audit, and retrieval results is pending."
       ]
     },
     {
@@ -223,7 +254,7 @@
   ],
   "live_bank_requests": 0,
   "release_or_merge": false,
-  "execution_update": "EXECUTION-UPDATE-2026-12-09.md",
+  "execution_update": "GRAPH-SEMANTIC-AUDIT-AND-RETRIEVAL-2026-12-09-fa.md",
   "st_g4_preflight": {
     "status": "BLOCKED",
     "blocker": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY; no fresh writable Codex session can be initiated/observed from this shell context",
@@ -257,11 +288,42 @@
     "baseline_hyperedges": 1,
     "user_constraint": "All valid baseline knowledge and relations must survive; approved parent documents must remain untouched.",
     "tracked_graph_promoted_or_overwritten": true,
-    "completion_status": "PARTIAL: structural preservation verified; broad retrieval and independent owner audit are open."
+    "completion_status": "PARTIAL: all 87 baseline nodes, 82 directed relations and the historical hyperedge are structurally present; current source locators were corrected. Semantic proposition audit and retrieval-quality gate remain open.",
+    "candidate_graph_sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9",
+    "candidate_counts": {
+      "nodes": 170,
+      "directed_relations": 200,
+      "hyperedges": 3
+    }
   },
   "parent_documents_changed": 0,
   "graph_candidate_updated": true,
   "artifact_delivery": {
+    "schema_version": 1,
+    "mission_id": "TASK-4.1-P4-G3-FINAL-GRAPH",
+    "repository": "Brotherlouiee/shahab-artifact-exchange",
+    "visibility": "public-reviewed",
+    "asset_id": 857068134,
+    "release_id": 475763018,
+    "delivery_id": "13ccfbf1-2843-5d25-9821-18a49ad8786b",
+    "filename": "TASK-4.1-P4-G3-FINAL-GRAPH-REVIEW.zip",
+    "download_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-G3-FINAL-GRAPH/13ccfbf1-2843-5d25-9821-18a49ad8786b/TASK-4.1-P4-G3-FINAL-GRAPH-REVIEW.zip",
+    "release_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/tag/shahab-artifact/TASK-4.1-P4-G3-FINAL-GRAPH/13ccfbf1-2843-5d25-9821-18a49ad8786b",
+    "size_bytes": 496209,
+    "sha256": "e7065cd35d63f4b19d37350c75587937cd911dc3ca33b2b13bf4313be57a8763",
+    "created_at_utc": "2026-12-09T20:14:23.475066Z",
+    "expires_at_utc": "2026-12-16T20:14:23.475066Z",
+    "hold": true,
+    "state": "uploaded",
+    "download_verification": "PASS: API and direct public URL",
+    "verified_asset_sha256": "e7065cd35d63f4b19d37350c75587937cd911dc3ca33b2b13bf4313be57a8763",
+    "owner_acknowledgement": "pending; delivery remains on hold",
+    "source_pr": "https://github.com/Brotherlouiee/shahab-mcp/pull/15",
+    "source_head_at_graph_tests": "9922d1fb30f6cd58066342088582ff371b13c996",
+    "receipt_path": "graph-audit/artifact-delivery-receipt.json",
+    "verification_path": "graph-audit/artifact-download-verification.json"
+  },
+  "previous_artifact_delivery": {
     "schema_version": 1,
     "mission_id": "TASK-4.1-P4-GRAPH-AUDIT-2026-12-09",
     "repository": "Brotherlouiee/shahab-artifact-exchange",

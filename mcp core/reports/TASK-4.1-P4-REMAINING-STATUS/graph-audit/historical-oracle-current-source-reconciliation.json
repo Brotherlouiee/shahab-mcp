@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "frozen_historical_suite": "C01-C09/S01-S10; unchanged",
+  "case_id": "HIST-S09-failure-vs-absence",
+  "frozen_query": "چطور شکست parser یا منبع را از not_found واقعی و پاسخ خالی RSS تفکیک کنم؟",
+  "frozen_expected_anchors": [
+    {
+      "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "line": 87
+    },
+    {
+      "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "line": 107
+    },
+    {
+      "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "line": 129
+    }
+  ],
+  "adjudication": "The historic line 87 is stale in the current approved Lessons document; it concerns a different topic. The source semantics remain required and were not deleted or rewritten in the frozen suite. Current relevant locators are Lessons lines 89, 107, and Playbook line 129. The frozen line 87 remains an unmapped historical anchor requiring owner review.",
+  "current_source_locators": [
+    {
+      "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "line": 89,
+      "proposition": "Differentiate source absence, response status and error/partial outcomes."
+    },
+    {
+      "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "line": 107,
+      "proposition": "Distinguish RSS empty-feed behavior from parser failure and preserve publication vs observation time."
+    },
+    {
+      "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "line": 129,
+      "proposition": "Response status and freshness contract, including not_found and partial."
+    }
+  ],
+  "suite_changed": false,
+  "owner_adjudication": "PENDING"
+}

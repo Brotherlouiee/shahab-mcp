@@ -9,11 +9,13 @@
     "hyperedges": 1
   },
   "candidate": {
-    "sha256": "321a9261f80583f1942421833b383940b51c24ca6a21276b8fd8425d6edb14a7",
-    "nodes": 150,
-    "directed_relations": 159,
+    "sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9",
+    "nodes": 170,
+    "directed_relations": 200,
     "hyperedges": 3,
-    "communities": 25
+    "unique_directed_endpoint_pairs": 195,
+    "graphify_post_build_edges": 195,
+    "unassigned_community_nodes": 20
   },
   "preservation": {
     "all_87_historical_node_ids_present": true,
@@ -29,43 +31,47 @@
       "SHAHAB_MCP_ENGINEERING_LESSONS.md": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
       "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86"
     },
-    "parent_docs_unchanged": true
+    "parent_docs_unchanged": true,
+    "historical_hyperedge_preserved": true,
+    "distinct_relation_variants_collapsed_by_graphify": 5,
+    "source_locator_coverage_status": "All 504 lines classified; citations mechanically present where recorded, claim support not yet fully adjudicated."
   },
   "semantic_merge": {
-    "exact_synonym_mappings": 29,
+    "exact_synonym_mappings": 32,
     "current_scope_refinements": 1,
     "cross_source_exact_merges": 1,
-    "new_unique_concepts": 62,
+    "new_unique_concepts": 82,
     "similar_but_non_synonymous_concepts_merged": false,
     "historical_claims_preserved": true,
     "crosswalk": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/semantic-crosswalk.json",
-    "source_reconciliation": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/source-reconciliation.json"
+    "source_reconciliation": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/source-reconciliation.json",
+    "source_node_count": 116,
+    "extracted_relations": 77,
+    "extracted_hyperedges": 2,
+    "semantic_claim_review": "PENDING"
   },
   "retrieval": {
-    "historical_suite": "C01-C09/S01-S10, 28 fixed cases",
+    "historical_suite": "C01-C09/S01-S10, 28 frozen cases",
     "budget": 1800,
     "depth": 1,
     "baseline_source_hits": 28,
-    "candidate_source_hits": 28,
+    "prior_candidate_source_hits": 28,
+    "final_candidate_source_hits": 28,
     "baseline_over_budget": 13,
-    "candidate_over_budget": 16,
+    "prior_candidate_over_budget": 16,
+    "final_candidate_over_budget": 17,
     "baseline_mean_nodes": 19.64,
-    "candidate_mean_nodes": 27.75,
-    "focused_cases": 8,
-    "focused_passes": 8,
-    "broad_default_case": {
-      "retrieved_nodes": 22,
-      "precision_on_expected": 0.09090909090909091,
-      "over_budget": true,
-      "budget": 1800
-    },
-    "same_target_seed_context": {
-      "retrieved_nodes": 4,
-      "precision_on_expected": 1.0,
-      "over_budget": false,
-      "budget": 1800
-    },
-    "status": "PARTIAL: broad unseeded retrieval remains low-precision and over budget; same-budget seed/context narrows it."
+    "prior_candidate_mean_nodes": 27.75,
+    "final_candidate_mean_nodes": 30.54,
+    "helper_historical_source_hits": 27,
+    "helper_historical_total": 28,
+    "helper_gq_essential_complete": 10,
+    "helper_gq_total": 10,
+    "helper_new_scenarios_complete": 8,
+    "helper_new_scenario_total": 8,
+    "helper_over_budget_cases": 0,
+    "model_token_telemetry": "NOT_MEASURED",
+    "status": "PARTIAL: final native retrieval preserves 28/28 source hits but has one more over-budget case and higher mean nodes than the prior candidate. Helper coverage and direct-source fallbacks are separate; total model-token telemetry is NOT_MEASURED."
   },
   "owner_independent_review": {
     "required": true,
