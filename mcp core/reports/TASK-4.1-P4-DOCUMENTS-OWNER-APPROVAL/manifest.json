@@ -47,5 +47,12 @@
       "draft_sha256": "15063668e0dbfeefef62f952f7bac24c18064ccd5a60cf3770eb715b4285b30d"
     }
   ],
-  "report_sha256": "8da6f185b7ce5987515ae2db7a35118a2f996e0604d1705c3c5cb92d0ea3ad4b"
+  "report_sha256": "89d72844b0aa66e3f763b085bd66e4c0a5ee1f79aed75b75fdec3d94fa3f2c69",
+  "evidence_crosswalk": {
+    "file": "acceptance-evidence-crosswalk.json",
+    "sha256": "983bb73347d8c67261f37308dc7ef9dc2c244b608b499b3e6d857280b8659587",
+    "source_matrix_sha256": "0887237bb484319fcc8a4e5378b5bee0f9b40da1764e06d8cbcff96cae50d5b6",
+    "criteria_count": 26,
+    "historical_statuses_changed": false
+  }
 }

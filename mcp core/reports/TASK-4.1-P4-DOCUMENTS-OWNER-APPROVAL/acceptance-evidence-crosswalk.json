@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "purpose": "Crosswalk of the frozen Stage 1 acceptance matrix to the owner-approved V3 knowledge documents; source criterion records are copied unchanged.",
+  "source_main_sha": "30161663d420aeb547db62fe3c92002369ef3caf",
+  "source_matrix_archive": "TASK-4.1-P4-STAGE1-EVIDENCE-CORRECTION-PUBLIC.zip :: review/acceptance-evidence-matrix.reviewed.json",
+  "source_matrix_sha256": "0887237bb484319fcc8a4e5378b5bee0f9b40da1764e06d8cbcff96cae50d5b6",
+  "criteria_count": 26,
+  "criteria": [
+    {
+      "id": "TK01",
+      "historical_record": {
+        "id": "TK01",
+        "frozen_contract": "No change",
+        "assessment": "PASS",
+        "evidence": "PR12 final acceptance report: TK05 budget fixture PASS; TK08 raw HTML extraction 6/6; carried-forward package1 acceptance suite; G1-G4 offline acceptance PASS.",
+        "limitations": "Offline only; no semantic Gold; historical semantic holdout result 0/6 preserved.",
+        "source_path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — بخش «آزمون و جلوگیری از موفقیت صوری» و درس قرارداد ابزار",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — بخش «آزمون خودکار و Gate پذیرش»"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "TK02",
+      "historical_record": {
+        "id": "TK02",
+        "frozen_contract": "No change; all security, destination and redirect rules remain mandatory",
+        "assessment": "PASS",
+        "evidence": "PR12 final acceptance report: TK05 budget fixture PASS; TK08 raw HTML extraction 6/6; carried-forward package1 acceptance suite; G1-G4 offline acceptance PASS.",
+        "limitations": "Offline only; no semantic Gold; historical semantic holdout result 0/6 preserved.",
+        "source_path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR11 و بخش «کنترل‌های پذیرش سرد و زنده»",
+        "CONTROLLED_SOURCE_DISCOVERY_POLICY.md — مصوبه SD-D01 و SD-D02",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — بخش «معیار پذیرش»"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "TK03",
+      "historical_record": {
+        "id": "TK03",
+        "frozen_contract": "GET-only default; host-authorized synthetic read-only POST and all negative controls remain mandatory",
+        "assessment": "PASS",
+        "evidence": "PR12 final acceptance report: TK05 budget fixture PASS; TK08 raw HTML extraction 6/6; carried-forward package1 acceptance suite; G1-G4 offline acceptance PASS.",
+        "limitations": "Offline only; no semantic Gold; historical semantic holdout result 0/6 preserved.",
+        "source_path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR10 و روشن‌سازی مالک درباره POST خواندنی",
+        "CONTROLLED_SOURCE_DISCOVERY_POLICY.md — مصوبه SD-D02",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — بخش‌های قرارداد و معیار پذیرش"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "TK04",
+      "historical_record": {
+        "id": "TK04",
+        "frozen_contract": "No change; selected destination, exact provenance, bounded read, redirect and error semantics remain mandatory",
+        "assessment": "PASS",
+        "evidence": "PR12 final acceptance report: TK05 budget fixture PASS; TK08 raw HTML extraction 6/6; carried-forward package1 acceptance suite; G1-G4 offline acceptance PASS.",
+        "limitations": "Offline only; no semantic Gold; historical semantic holdout result 0/6 preserved.",
+        "source_path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — بخش اتصال و نگهداری شواهد منبع و درس PR11",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — بخش مرجع و ورودی مأموریت"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "TK05",
+      "historical_record": {
+        "id": "TK05",
+        "frozen_contract": "Toolkit must consume valid host-issued authority, account actual dispatches/bytes, atomically check before dispatch and report stop reason. Production host/router/database ownership and deployment are outside this package and are not a G2 requirement.",
+        "assessment": "PASS",
+        "evidence": "PR12 final acceptance report: TK05 budget fixture PASS; TK08 raw HTML extraction 6/6; carried-forward package1 acceptance suite; G1-G4 offline acceptance PASS.",
+        "limitations": "Independent synthetic host-process/IPC quota passed (10 dispatches, one pre-dispatch denial); no production host/router/database deployment is proved.",
+        "source_path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس TK05 / PR12، بودجهٔ تجمعی با مرجعیت میزبان",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — بخش کنترل بودجه و پیوند منبع‌دار"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "TK06",
+      "historical_record": {
+        "id": "TK06",
+        "frozen_contract": "No change; bounded extraction and evidence preservation remain mandatory",
+        "assessment": "PASS",
+        "evidence": "PR12 final acceptance report: TK05 budget fixture PASS; TK08 raw HTML extraction 6/6; carried-forward package1 acceptance suite; G1-G4 offline acceptance PASS.",
+        "limitations": "Offline only; no semantic Gold; historical semantic holdout result 0/6 preserved.",
+        "source_path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — بخش استخراج اطلاعات و قرارداد داده",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — بخش قرارداد خروجی و خطا"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "TK07",
+      "historical_record": {
+        "id": "TK07",
+        "frozen_contract": "No change; all in-scope links/candidates must remain available with source, context and filter/truncation accounting",
+        "assessment": "PASS",
+        "evidence": "PR12 final acceptance report: TK05 budget fixture PASS; TK08 raw HTML extraction 6/6; carried-forward package1 acceptance suite; G1-G4 offline acceptance PASS.",
+        "limitations": "Offline only; no semantic Gold; historical semantic holdout result 0/6 preserved.",
+        "source_path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — بخش کشف خدمت و انتخاب مسیر اجرا",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — نقشه دسترسی سریع و پوشش Profile"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "TK08",
+      "historical_record": {
+        "id": "TK08",
+        "frozen_contract": "Extraction contract only: each of the six fixed positive labels must be emitted as a distinct source-backed occurrence with exact original label/href, resolved URL, capture URL/hash, actual DOM location/structure and available local context. Missing context is null with a specific reason. Preserve observed negative and ambiguous links without promotion. No candidate/system classification, alias calibration, destination fetch or semantic accuracy claim is required.",
+        "assessment": "PASS",
+        "evidence": "Independent raw HTMLParser oracle from hash-pinned bodies; exact 6/6 source-backed occurrence extraction and metamorphic controls passed.",
+        "limitations": "Offline only; no semantic Gold; historical semantic holdout result 0/6 preserved.",
+        "source_path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس TK08 / PR12، استخراج بافت محلی پیوند",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — بخش کنترل بودجه و پیوند منبع‌دار"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "EV01",
+      "historical_record": {
+        "id": "EV01",
+        "gate": "EV-G1",
+        "frozen_contract": [
+          "PR12 is merged and current main descends from its exact accepted tree",
+          "dev13 Wheel SHA256/bytes and Core lock hash match immutable package1 record",
+          "actual installed Wheel identity and MCP SDK 2.3.0 are checked before server startup",
+          "initialize/tools/list schema inventory is exactly 15; valid and schema-invalid calls are exercised; identity/artifact mismatch fails before dependent calls"
+        ],
+        "assessment": "PASS",
+        "evidence": "PR13 final locked CI: Linux 144/144 acceptance + 28/28 runtime; Windows 144/144 + 28/28; PowerShell 5.1 and 7 successful. PR14 repeats frozen package2 acceptance on installed dev13 Wheel.",
+        "limitations": "Offline fixture/CI acceptance; zero real bank/reference dispatches; GOLD_PENDING.",
+        "gaps_from_freeze": [
+          "execute real dev13 Wheel integration from locked CI; close the invalid-input runtime path"
+        ],
+        "source_path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR8، PR13 و PR14",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — آزمون خودکار و Gate پذیرش"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "EV02",
+      "historical_record": {
+        "id": "EV02",
+        "gate": "EV-G2",
+        "frozen_contract": [
+          "observed links are not implicitly fetched",
+          "only the selected, observed, authorized destination dispatches",
+          "synthetic read-only POST is authorized at exact host/method/body/schema",
+          "redirect/retry/cache/replay and negative authorization controls report actual observer dispatches"
+        ],
+        "assessment": "PASS",
+        "evidence": "PR13 final locked CI: Linux 144/144 acceptance + 28/28 runtime; Windows 144/144 + 28/28; PowerShell 5.1 and 7 successful. PR14 repeats frozen package2 acceptance on installed dev13 Wheel.",
+        "limitations": "Offline fixture/CI acceptance; zero real bank/reference dispatches; GOLD_PENDING.",
+        "gaps_from_freeze": [
+          "run these tests against the accepted installed Wheel as part of harness CI"
+        ],
+        "source_path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR10، PR11 و TK05",
+        "CONTROLLED_SOURCE_DISCOVERY_POLICY.md — مصوبه SD-D02",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — قرارداد ۱۵ ابزار و معیار پذیرش"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "EV03",
+      "historical_record": {
+        "id": "EV03",
+        "gate": "EV-G4",
+        "frozen_contract": [
+          "fixed TK08 six-occurrence raw HTML oracle and hash-pinned capture are reused unchanged",
+          "empty/missing/extraction loss/conflict and structured-field issues remain separately classified",
+          "GOLD_PENDING remains explicit; MCP output never becomes Gold"
+        ],
+        "assessment": "PASS",
+        "evidence": "PR13 final locked CI: Linux 144/144 acceptance + 28/28 runtime; Windows 144/144 + 28/28; PowerShell 5.1 and 7 successful. PR14 repeats frozen package2 acceptance on installed dev13 Wheel.",
+        "limitations": "Offline fixture/CI acceptance; zero real bank/reference dispatches; GOLD_PENDING.",
+        "gaps_from_freeze": [
+          "bind reused oracle result to EV03 report and preserve historical 0/6 unchanged"
+        ],
+        "source_path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس TK08 و تفکیک نتیجهٔ فنی از Gold",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — آزمون ثابت و گزارش شکاف"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "EV04",
+      "historical_record": {
+        "id": "EV04",
+        "gate": "EV-G3",
+        "frozen_contract": [
+          "independent observer counts actual fixture dispatches, including failures and bytes with correct unit",
+          "host quota, race, restart, timeout, cancellation, URL/DNS/TLS/redirect and authorization denials are fail-closed",
+          "zero unauthorized and zero real bank dispatches"
+        ],
+        "assessment": "PASS",
+        "evidence": "PR13 final locked CI: Linux 144/144 acceptance + 28/28 runtime; Windows 144/144 + 28/28; PowerShell 5.1 and 7 successful. PR14 repeats frozen package2 acceptance on installed dev13 Wheel.",
+        "limitations": "Offline fixture/CI acceptance; zero real bank/reference dispatches; GOLD_PENDING.",
+        "gaps_from_freeze": [
+          "execute integrated Core transport suite in package2 locked CI and emit summary evidence"
+        ],
+        "source_path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR11 و TK05 / PR12",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — کنترل بودجه و پیوند منبع‌دار"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "EV05",
+      "historical_record": {
+        "id": "EV05",
+        "gate": "EV-G2",
+        "frozen_contract": [
+          "Persian numerals, units, calendar dates, table headers, clauses, PDF extraction suspicion and damaged extraction are tested without adding OCR/legal inference"
+        ],
+        "assessment": "PASS",
+        "evidence": "PR13 final locked CI: Linux 144/144 acceptance + 28/28 runtime; Windows 144/144 + 28/28; PowerShell 5.1 and 7 successful. PR14 repeats frozen package2 acceptance on installed dev13 Wheel.",
+        "limitations": "Offline fixture/CI acceptance; zero real bank/reference dispatches; GOLD_PENDING.",
+        "gaps_from_freeze": [
+          "report exactly which existing Persian extraction controls were run; no new extraction behavior"
+        ],
+        "source_path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR13، حفظ freeze و رد قبولی صوری",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — تفکیک شاهدهای پذیرش"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "EV06",
+      "historical_record": {
+        "id": "EV06",
+        "gate": "EV-G4",
+        "frozen_contract": [
+          "per-EV test ids, expected/observed/status/reason/evidence hash are present",
+          "exclusive status buckets and denominators reconcile; PASS/PARTIAL/BLOCKED/NOT_RUN/NOT_EVALUATED/NOT_APPLICABLE/GOLD_PENDING remain distinct",
+          "sensitive data absent from published reports"
+        ],
+        "assessment": "PASS",
+        "evidence": "PR13 final locked CI: Linux 144/144 acceptance + 28/28 runtime; Windows 144/144 + 28/28; PowerShell 5.1 and 7 successful. PR14 repeats frozen package2 acceptance on installed dev13 Wheel.",
+        "limitations": "Offline fixture/CI acceptance; zero real bank/reference dispatches; GOLD_PENDING.",
+        "gaps_from_freeze": [
+          "add package2 result schema and deterministic evaluator for EV coverage, status totals, and zero live dispatch"
+        ],
+        "source_path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR14، مرجع Wheel و RECORD",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — انتخاب و اثبات Wheel مرجع"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "EV07",
+      "historical_record": {
+        "id": "EV07",
+        "gate": "EV-G5",
+        "frozen_contract": [
+          "Saman, Tourism mapping, and third synthetic bank are routed through the shared harness without bank-name or sample-URL branching",
+          "the installed candidate is the same in each fixture run; profiles remain configuration only"
+        ],
+        "assessment": "PASS",
+        "evidence": "PR13 final locked CI: Linux 144/144 acceptance + 28/28 runtime; Windows 144/144 + 28/28; PowerShell 5.1 and 7 successful. PR14 repeats frozen package2 acceptance on installed dev13 Wheel.",
+        "limitations": "Offline fixture/CI acceptance; zero real bank/reference dispatches; GOLD_PENDING.",
+        "gaps_from_freeze": [
+          "bind both bank mappings and the third synthetic profile to the installed-candidate integration suite"
+        ],
+        "source_path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR6 و PR14، استقلال پروژه تولیدشده",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — معماری و نصب؛ درس استقلال ابزار، بسته و داده"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "EV08",
+      "historical_record": {
+        "id": "EV08",
+        "gate": "EV-G6",
+        "frozen_contract": [
+          "G03/G04 replay and all M01-M31 controls remain unchanged and execute under package2 CI",
+          "mutants for wrong amount, false provenance, missing occurrence, unauthorized dispatch, wrong counter, and false success are rejected",
+          "Linux, Windows PowerShell 5.1 and PowerShell 7 CI are green on the package2 head"
+        ],
+        "assessment": "PASS",
+        "evidence": "PR13 final locked CI: Linux 144/144 acceptance + 28/28 runtime; Windows 144/144 + 28/28; PowerShell 5.1 and 7 successful. PR14 repeats frozen package2 acceptance on installed dev13 Wheel.",
+        "limitations": "Offline fixture/CI acceptance; zero real bank/reference dispatches; GOLD_PENDING.",
+        "gaps_from_freeze": [
+          "make exact candidate runtime tests part of acceptance CI; report every M01-M31 test id and result"
+        ],
+        "source_path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR13 و گیت‌های PR12 تا PR14",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — آزمون خودکار و Gate پذیرش"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "ST-G1",
+      "historical_record": {
+        "id": "ST-G1",
+        "frozen_contract": "Architecture, package1 reference, SD-D01/02/03 and exact artifact identity",
+        "assessment": "PASS",
+        "historical_status": "PASS_LOCAL",
+        "evidence": "PR14 mission checkpoint + PR14 final body; actual merge status separately verified from GitHub API.",
+        "limitations": [
+          "ST-G4 fresh Codex skill activation runtime was unavailable and remains NOT_EVALUATED; no PASS is claimed.",
+          "Real-bank and reference dispatches are zero; semantic Gold and live bank acceptance remain GOLD_PENDING."
+        ],
+        "source_path": "mcp core/acceptance/package3/mission_checkpoint.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — اصول اجرایی و مرزهای فنی",
+        "CONTROLLED_SOURCE_DISCOVERY_POLICY.md — اسناد معماری و مصوبات SD-D01 تا SD-D03"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "ST-G2",
+      "historical_record": {
+        "id": "ST-G2",
+        "frozen_contract": "Two independent synthetic projects, dev13 Wheel, 15 STDIO calls each, Unicode, separate cwd/state and restart",
+        "assessment": "PASS",
+        "historical_status": "PASS_OFFLINE_LOCAL",
+        "evidence": "PR14 mission checkpoint + PR14 final body; actual merge status separately verified from GitHub API.",
+        "limitations": [
+          "ST-G4 fresh Codex skill activation runtime was unavailable and remains NOT_EVALUATED; no PASS is claimed.",
+          "Real-bank and reference dispatches are zero; semantic Gold and live bank acceptance remain GOLD_PENDING."
+        ],
+        "source_path": "mcp core/acceptance/package3/mission_checkpoint.json"
+      },
+      "document_references": [
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — معماری و نصب و معیار پذیرش"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "ST-G3",
+      "historical_record": {
+        "id": "ST-G3",
+        "frozen_contract": "Trace shared Core reuse across 15 tools plus negative controls",
+        "assessment": "PASS",
+        "historical_status": "PASS_OFFLINE_LOCAL",
+        "evidence": "PR14 mission checkpoint + PR14 final body; actual merge status separately verified from GitHub API.",
+        "limitations": [
+          "ST-G4 fresh Codex skill activation runtime was unavailable and remains NOT_EVALUATED; no PASS is claimed.",
+          "Real-bank and reference dispatches are zero; semantic Gold and live bank acceptance remain GOLD_PENDING."
+        ],
+        "source_path": "mcp core/acceptance/package3/mission_checkpoint.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — معماری Adapter و قرارداد MCP",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — قرارداد ۱۵ ابزار"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "ST-G4",
+      "historical_record": {
+        "id": "ST-G4",
+        "frozen_contract": "Fresh Codex runtime loads and activates exact final skill",
+        "assessment": "BLOCKED",
+        "historical_status": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY",
+        "evidence": "PR14 mission checkpoint + PR14 final body; actual merge status separately verified from GitHub API.",
+        "limitations": [
+          "ST-G4 fresh Codex skill activation runtime was unavailable and remains NOT_EVALUATED; no PASS is claimed.",
+          "Real-bank and reference dispatches are zero; semantic Gold and live bank acceptance remain GOLD_PENDING."
+        ],
+        "source_path": "mcp core/acceptance/package3/mission_checkpoint.json"
+      },
+      "document_references": [
+        "bank-mcp-builder-SKILL.md — بازیابی دانش و دروازهٔ اجباری در لحظه خطا؛ این ارجاع محتوای قاعده را نشان می‌دهد، نه فعال‌سازی runtime."
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "ST-G5",
+      "historical_record": {
+        "id": "ST-G5",
+        "frozen_contract": "Unchanged package2 freeze acceptance",
+        "assessment": "PASS",
+        "historical_status": "PASS_OFFLINE_PACKAGE2_FREEZE_LINUX_WINDOWS_CI",
+        "evidence": "PR14 mission checkpoint + PR14 final body; actual merge status separately verified from GitHub API.",
+        "limitations": [
+          "ST-G4 fresh Codex skill activation runtime was unavailable and remains NOT_EVALUATED; no PASS is claimed.",
+          "Real-bank and reference dispatches are zero; semantic Gold and live bank acceptance remain GOLD_PENDING."
+        ],
+        "source_path": "mcp core/acceptance/package3/mission_checkpoint.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR13، حفظ freeze",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — آزمون خودکار و Gate پذیرش"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "ST-G6",
+      "historical_record": {
+        "id": "ST-G6",
+        "frozen_contract": "Linux/Windows CI and Windows PowerShell 5.1/7",
+        "assessment": "PASS",
+        "historical_status": "PASS_LINUX_WINDOWS_CI",
+        "evidence": "PR14 mission checkpoint + PR14 final body; actual merge status separately verified from GitHub API.",
+        "limitations": [
+          "ST-G4 fresh Codex skill activation runtime was unavailable and remains NOT_EVALUATED; no PASS is claimed.",
+          "Real-bank and reference dispatches are zero; semantic Gold and live bank acceptance remain GOLD_PENDING."
+        ],
+        "source_path": "mcp core/acceptance/package3/mission_checkpoint.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR14 و کنترل‌های پذیرش سرد و زنده",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — معیار پذیرش"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "G1",
+      "historical_record": {
+        "id": "G1",
+        "package": "1",
+        "assessment": "PASS",
+        "historical_status": "PASS: immutable hashes, exact lock and stable 0.2.4 Wheel hash rechecked",
+        "evidence": "PR12 final acceptance result report; dev13 exact wheel and lock, 111-test suite, TK05/TK08 evidence, SDK/STDIO and Linux/Windows CI.",
+        "limitations": "Offline; no live-bank or semantic-Gold claim.",
+        "source_path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — اصول اجرایی و درس‌های آزمون/نسخه",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — انتخاب و اثبات Wheel مرجع"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "G2",
+      "historical_record": {
+        "id": "G2",
+        "package": "1",
+        "assessment": "PASS",
+        "historical_status": "PASS_OFFLINE_PACKAGE_CRITERIA: TK05 host-process budget fixture and TK08 raw-capture extraction plus carried-forward suite pass; no semantic Gold or live bank acceptance claim",
+        "evidence": "PR12 final acceptance result report; dev13 exact wheel and lock, 111-test suite, TK05/TK08 evidence, SDK/STDIO and Linux/Windows CI.",
+        "limitations": "Offline; no live-bank or semantic-Gold claim.",
+        "source_path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس‌های TK05 و TK08 و تفکیک فنی/معنایی",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — آزمون ثابت و معیار پذیرش"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "G3",
+      "historical_record": {
+        "id": "G3",
+        "package": "1",
+        "assessment": "PASS",
+        "historical_status": "PASS_OFFLINE_TECHNICAL: installed candidate, real MCP SDK/STDIO, 15 tools on both temporary bank mappings and selected-destination flow pass",
+        "evidence": "PR12 final acceptance result report; dev13 exact wheel and lock, 111-test suite, TK05/TK08 evidence, SDK/STDIO and Linux/Windows CI.",
+        "limitations": "Offline; no live-bank or semantic-Gold claim.",
+        "source_path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — معماری Adapter و قرارداد MCP",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — قرارداد ۱۵ ابزار"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    },
+    {
+      "id": "G4",
+      "historical_record": {
+        "id": "G4",
+        "package": "1",
+        "assessment": "PASS",
+        "historical_status": "PASS: reproducible Wheel, verifier, exact lock, pip check, Linux/Windows hosted CI and same-fixture performance measurement completed; slowdown observation retained.",
+        "evidence": "PR12 final acceptance result report; dev13 exact wheel and lock, 111-test suite, TK05/TK08 evidence, SDK/STDIO and Linux/Windows CI.",
+        "limitations": "Offline; no live-bank or semantic-Gold claim.",
+        "source_path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json"
+      },
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR12 تا PR14 و نسخه‌گذاری",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — انتخاب و اثبات Wheel مرجع"
+      ],
+      "interpretation": "ارجاع دانشی به محل قاعده/درس در سند؛ این crosswalk هیچ PASS تاریخی را دوباره اجرا یا تأیید مستقل نمی‌کند."
+    }
+  ],
+  "preservation_note": "Historical assessment, evidence text, limitations and source paths are unchanged. Stage 1 report constraints remain: EV CI payloads were not independently verified (403); ST-G4 remains blocked; GOLD_PENDING remains."
+}
