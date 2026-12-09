@@ -1,14 +1,26 @@
 {
-  "asset_id": 857068134,
-  "created_at": "2026-12-09T20:14:23.475066Z",
-  "delivery_id": "13ccfbf1-2843-5d25-9821-18a49ad8786b",
-  "download_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-G3-FINAL-GRAPH/13ccfbf1-2843-5d25-9821-18a49ad8786b/TASK-4.1-P4-G3-FINAL-GRAPH-REVIEW.zip",
-  "expires_at": "2026-12-16T20:14:23.475066Z",
+  "asset_id": 857104813,
+  "created_at": "2026-12-09T20:23:33.077346Z",
+  "delivery_id": "9a5e53f3-8fe8-55c2-a6ac-42c83a5d5f29",
+  "download_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-G3-FINAL-GRAPH/9a5e53f3-8fe8-55c2-a6ac-42c83a5d5f29/TASK-4.1-P4-G3-FINAL-GRAPH-REVIEW.zip",
+  "expires_at": "2026-12-16T20:23:33.077346Z",
   "filename": "TASK-4.1-P4-G3-FINAL-GRAPH-REVIEW.zip",
   "mission_id": "TASK-4.1-P4-G3-FINAL-GRAPH",
-  "release_id": 475763018,
-  "release_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/tag/shahab-artifact/TASK-4.1-P4-G3-FINAL-GRAPH/13ccfbf1-2843-5d25-9821-18a49ad8786b",
+  "release_id": 475773905,
+  "release_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/tag/shahab-artifact/TASK-4.1-P4-G3-FINAL-GRAPH/9a5e53f3-8fe8-55c2-a6ac-42c83a5d5f29",
   "repository": "Brotherlouiee/shahab-artifact-exchange",
-  "sha256": "e7065cd35d63f4b19d37350c75587937cd911dc3ca33b2b13bf4313be57a8763",
-  "size": 496209
+  "sha256": "ef12b2044951ef61778be1175ac6d32bcb5dc89ecc8ebc132dba1e207e32f70e",
+  "size": 496644,
+  "upload_cli_version": "0.2.2",
+  "upload_cli_commit": "46f4001c521e7cb84d4bf10945c81f817f35824e",
+  "verification": "PASS: shahab-artifact verify and direct public download; exact size/hash match",
+  "hold": true,
+  "acknowledged_at": null,
+  "owner_acknowledgement": "pending; do not release hold until owner confirms receipt",
+  "supersedes": {
+    "asset_id": 857068134,
+    "delivery_id": "13ccfbf1-2843-5d25-9821-18a49ad8786b",
+    "sha256": "e7065cd35d63f4b19d37350c75587937cd911dc3ca33b2b13bf4313be57a8763",
+    "reason": "Corrected native complete-anchor metrics in the package reports and matrix; previous delivery remains intact and held."
+  }
 }

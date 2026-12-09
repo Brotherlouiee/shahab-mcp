@@ -150,19 +150,25 @@
       "source_hits": 28,
       "over_budget": 13,
       "mean_nodes": 19.64,
-      "graph_sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee"
+      "graph_sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
+      "queries_with_all_expected_anchors": 26,
+      "expected_anchors_matched": "38/40"
     },
     "prior_candidate": {
       "source_hits": 28,
       "over_budget": 16,
       "mean_nodes": 27.75,
-      "graph_sha256": "321a9261f80583f1942421833b383940b51c24ca6a21276b8fd8425d6edb14a7"
+      "graph_sha256": "321a9261f80583f1942421833b383940b51c24ca6a21276b8fd8425d6edb14a7",
+      "queries_with_all_expected_anchors": 25,
+      "expected_anchors_matched": "37/40"
     },
     "final_candidate": {
       "source_hits": 28,
       "over_budget": 17,
       "mean_nodes": 30.54,
-      "graph_sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9"
+      "graph_sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9",
+      "queries_with_all_expected_anchors": 25,
+      "expected_anchors_matched": "37/40"
     },
     "helper": {
       "historical_full_anchor_cases": 27,
@@ -179,7 +185,7 @@
       "unit": "UTF-8 characters; not model tokens"
     },
     "model_token_telemetry": "NOT_MEASURED",
-    "acceptance": "PARTIAL/OPEN: native output has one more over-budget case and higher mean nodes than prior; semantic support and owner review pending; Graphify DiGraph collapses 5 relation variants."
+    "acceptance": "PARTIAL/OPEN: full expected-anchor coverage is 25/28 (37/40) on final, equal to prior and below baseline (26/28; 38/40); final has 17/28 over budget and mean 30.54 nodes; semantic support and owner review pending; Graphify DiGraph collapses 5 relation variants."
   },
   "outputs": {
     "Graphify_MCP_Documents_Graph.json": {
@@ -191,16 +197,16 @@
       "size_bytes": 130046
     },
     "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/knowledge-preservation-matrix.json": {
-      "sha256": "a4ba9488aa5e5e0c011af84fdca9604e6386cb420364d0947fc51f296e88a7a6",
-      "size_bytes": 3714
+      "sha256": "9099a8383655e0738a21f41e256abc758ae24b2da7664d33a26d4caa646705ce",
+      "size_bytes": 4104
     },
     "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/GRAPH-SEMANTIC-AUDIT-AND-RETRIEVAL-2026-12-09.md": {
-      "sha256": "d5662951c529778cf8a664e54ff961e0e1f4ff6c6fbfa76340523c265c468f2d",
-      "size_bytes": 8646
+      "sha256": "c18907f3ffddbb7fefe0398f1c87a09731cb4e100b911fe3498145363baf939d",
+      "size_bytes": 8950
     },
     "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/GRAPH-SEMANTIC-AUDIT-AND-RETRIEVAL-2026-12-09-fa.md": {
-      "sha256": "87587566d4470132f563387a917fb775fc46184cd57b9a15b33a2b1bbd436049",
-      "size_bytes": 8343
+      "sha256": "e813b52a5814807222b5f25dab145896899d7e6facad7975a75565583dadcdad",
+      "size_bytes": 8804
     },
     "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/preservation-audit.json": {
       "sha256": "867a66bed479defc3ff0b7f48fd8bd00d0a78c3006b5cd39db8ecaf491af10f9",

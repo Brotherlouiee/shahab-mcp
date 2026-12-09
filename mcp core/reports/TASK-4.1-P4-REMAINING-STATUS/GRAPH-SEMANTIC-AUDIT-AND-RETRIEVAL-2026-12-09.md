@@ -38,13 +38,13 @@ The same 28 frozen natural queries were run at depth 1 and budget 1800 through t
 
 The raw CLI output, query, expected and matched source anchors, return code, output hash, and budget decision for all 84 graph runs are retained in `graph-audit/historical-retrieval-comparison.json`. The exact prior candidate JSON and its original manifest are included so the run can be independently repeated.
 
-| Graph | Source-anchor hits | Over-budget queries | Mean nodes |
-|---|---:|---:|---:|
-| Baseline (87 nodes) | 28/28 | 13/28 | 19.64 |
-| Prior candidate (150 nodes) | 28/28 | 16/28 | 27.75 |
-| Final candidate (170 nodes) | 28/28 | 17/28 | 30.54 |
+| Graph | Queries with ≥1 expected source hit | Queries covering all expected anchors | Anchors matched | Over-budget queries | Mean nodes |
+|---|---:|---:|---:|---:|---:|
+| Baseline (87 nodes) | 28/28 | 26/28 | 38/40 | 13/28 | 19.64 |
+| Prior candidate (150 nodes) | 28/28 | 25/28 | 37/40 | 16/28 | 27.75 |
+| Final candidate (170 nodes) | 28/28 | 25/28 | 37/40 | 17/28 | 30.54 |
 
-The final native retrieval restores all source-anchor hits, but remains broader and exceeds the budget one more time than the prior candidate (17 versus 16), with a higher mean node count (30.54 versus 27.75). This native retrieval regression blocks P4-G3.
+Every final native query returns at least one expected source anchor, but only 25/28 queries cover all of their expected anchors (37/40 anchors), equal to the prior candidate and below the baseline's 26/28 (38/40). The final graph is broader and exceeds the budget one more time than the prior candidate (17 versus 16), with a higher mean node count (30.54 versus 27.75). This source-completeness and budget gap blocks P4-G3.
 
 A separate operational helper was tested with only natural query text. It first uses native Graphify ranking, then reduces seeds/depth if the native output exceeds the CLI budget. It normalizes Persian/English terms, uses graph-derived vocabulary plus generic bilingual synonyms, deduplicates by stable node ID while keeping provenance, and falls back to direct reads of the two approved documents when graph evidence is ambiguous or too small. It contains no hard-coded test questions or expected IDs, and does not alter Graphify.
 

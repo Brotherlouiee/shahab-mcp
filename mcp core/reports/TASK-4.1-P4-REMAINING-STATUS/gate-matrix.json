@@ -85,7 +85,7 @@
       "semantic_proposition_adjudication": "PENDING"
     },
     "final_graph_sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9",
-    "final_manifest_sha256": "62c5e3742345f04d860d291723433a6023a63e11f66756d765dff6a098d32b89",
+    "final_manifest_sha256": "018b2585cb424ab55e6afa34d4213b038bbdce43ba76948e9d1e7f72b42ab5fc",
     "preservation_matrix": "knowledge-preservation-matrix.json",
     "retrieval_comparison": "graph-audit/historical-retrieval-comparison.json",
     "retrieval_results": "graph-audit/retrieval-results.json",
@@ -130,7 +130,18 @@
     },
     "semantic_proposition_review": "PENDING; 504 source lines classified, but referenced proposition-by-proposition review is incomplete.",
     "sitemap_locator_corrected": "Current Playbook line 111; historic L106 retained.",
-    "g1_g2_g3_locator_corrected": "Current Lessons line 254; historic 251-253 retained."
+    "g1_g2_g3_locator_corrected": "Current Lessons line 254; historic 251-253 retained.",
+    "retrieval_complete_anchor_cases": {
+      "baseline": "26/28",
+      "prior_candidate": "25/28",
+      "candidate": "25/28"
+    },
+    "retrieval_matched_anchors": {
+      "baseline": "38/40",
+      "prior_candidate": "37/40",
+      "candidate": "37/40"
+    },
+    "retrieval_source_hit_passes_note": "At least one expected anchor per query: 28/28 for all three graphs; this does not mean complete expected-anchor coverage."
   },
   "gates": [
     {
@@ -150,7 +161,7 @@
       "status": "PARTIAL",
       "open": [
         "Independent proposition-level audit for all historical and new nodes, directional relations, hyperedges, constraints, and semantic merges remains incomplete.",
-        "Native 28-query run preserves 28/28 source hits but has 17/28 over-budget cases (one more than prior candidate) and mean 30.54 nodes (prior 27.75).",
+        "Native 28-query run has 25/28 full-anchor cases (37/40 anchors), equal to prior and below baseline (26/28; 38/40), with 17/28 over-budget cases and mean 30.54 nodes (prior: 16/28 and 27.75).",
         "Graphify DiGraph projection collapses five same-endpoint relation variants; JSON retains them.",
         "Helper results: 27/28 historical cases cover all frozen source anchors (S09 has a stale line), 10/10 GQ, 8/8 new scenarios. Total model-token telemetry is NOT_MEASURED.",
         "Owner review of final graph, manifest, matrix, semantic crosswalk/source audit, and retrieval results is pending."
@@ -303,25 +314,26 @@
     "mission_id": "TASK-4.1-P4-G3-FINAL-GRAPH",
     "repository": "Brotherlouiee/shahab-artifact-exchange",
     "visibility": "public-reviewed",
-    "asset_id": 857068134,
-    "release_id": 475763018,
-    "delivery_id": "13ccfbf1-2843-5d25-9821-18a49ad8786b",
+    "asset_id": 857104813,
+    "release_id": 475773905,
+    "delivery_id": "9a5e53f3-8fe8-55c2-a6ac-42c83a5d5f29",
     "filename": "TASK-4.1-P4-G3-FINAL-GRAPH-REVIEW.zip",
-    "download_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-G3-FINAL-GRAPH/13ccfbf1-2843-5d25-9821-18a49ad8786b/TASK-4.1-P4-G3-FINAL-GRAPH-REVIEW.zip",
-    "release_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/tag/shahab-artifact/TASK-4.1-P4-G3-FINAL-GRAPH/13ccfbf1-2843-5d25-9821-18a49ad8786b",
-    "size_bytes": 496209,
-    "sha256": "e7065cd35d63f4b19d37350c75587937cd911dc3ca33b2b13bf4313be57a8763",
-    "created_at_utc": "2026-12-09T20:14:23.475066Z",
-    "expires_at_utc": "2026-12-16T20:14:23.475066Z",
+    "download_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-G3-FINAL-GRAPH/9a5e53f3-8fe8-55c2-a6ac-42c83a5d5f29/TASK-4.1-P4-G3-FINAL-GRAPH-REVIEW.zip",
+    "release_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/tag/shahab-artifact/TASK-4.1-P4-G3-FINAL-GRAPH/9a5e53f3-8fe8-55c2-a6ac-42c83a5d5f29",
+    "size_bytes": 496644,
+    "sha256": "ef12b2044951ef61778be1175ac6d32bcb5dc89ecc8ebc132dba1e207e32f70e",
+    "created_at_utc": "2026-12-09T20:23:33.077346Z",
+    "expires_at_utc": "2026-12-16T20:23:33.077346Z",
     "hold": true,
     "state": "uploaded",
-    "download_verification": "PASS: API and direct public URL",
+    "download_verification": "PASS: API and direct public URL; corrected package exact bytes/hash verified",
     "verified_asset_sha256": "e7065cd35d63f4b19d37350c75587937cd911dc3ca33b2b13bf4313be57a8763",
     "owner_acknowledgement": "pending; delivery remains on hold",
     "source_pr": "https://github.com/Brotherlouiee/shahab-mcp/pull/15",
     "source_head_at_graph_tests": "9922d1fb30f6cd58066342088582ff371b13c996",
     "receipt_path": "graph-audit/artifact-delivery-receipt.json",
-    "verification_path": "graph-audit/artifact-download-verification.json"
+    "verification_path": "graph-audit/artifact-download-verification.json",
+    "superseded_asset_id": 857068134
   },
   "previous_artifact_delivery": {
     "schema_version": 1,
