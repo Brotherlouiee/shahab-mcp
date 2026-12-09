@@ -33,9 +33,9 @@ Graphify `0.9.125` was read from `/workspace/.tools/graphify/bin/graphify`. Its 
 - Build method: Graphify `build_from_json` / `cluster` / `to_json`, directed graph; diagnostic command `/workspace/.tools/graphify/bin/graphify diagnose multigraph --graph /tmp/pr15-graphify-run/graphify-out/.graphify_extract.json --json --directed`.
 - Temporary graph: 20 nodes, 18 directed edges, 6 communities; SHA-256 `58c929f027ca8eeffdd6515baf285452b78c712cb98b5d9fa570ec71686a8109`.
 - Diagnostic: 0 missing endpoints, 0 dangling endpoints, 0 self-loops, 0 duplicate directed edges. A read-only POST retrieval query traversed 14 nodes and returned SD-D02 and related knowledge with source sections.
-- Comparison against the tracked graph: temporary extraction has no matching node IDs against the 87-node baseline. This indicates baseline preservation is not established; the temporary graph is not promoted, and the tracked graph/manifest remain untouched.
+- Comparison against the tracked graph: temporary extraction has no exact node-ID matches against the 87-node baseline. This identity-only count is not a semantic comparison and cannot establish either preservation or loss of concepts; baseline preservation remains unverified pending the limited semantic audit. The temporary graph is not promoted, and the tracked graph/manifest remain untouched.
 
-The extraction is a concrete Graphify run and retrieval check, but its low coverage and failed preservation comparison leave G3 open. It does not claim semantic completeness or acceptance of the graph.
+The extraction is a concrete Graphify run and retrieval check, but its limited coverage and unverified baseline preservation leave G3 open. It does not claim semantic completeness or acceptance of the graph.
 
 ## وضعیت باقی‌مانده
 

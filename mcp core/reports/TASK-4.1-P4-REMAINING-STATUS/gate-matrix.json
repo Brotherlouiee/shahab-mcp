@@ -43,7 +43,7 @@
     "semantic_backend_detected": "host-agent inline extraction per installed Graphify Codex guide",
     "semantic_backend_callable": true,
     "semantic_backend_blockers": [],
-    "graph_regenerated": true,
+    "graph_regenerated": false,
     "graphify_guide_read": true,
     "graphify_version": "0.9.125",
     "graphify_cli_path": "/workspace/.tools/graphify/bin/graphify",
@@ -53,7 +53,11 @@
     "temporary_graph_nodes": 20,
     "temporary_graph_edges": 18,
     "temporary_graph_sha256": "58c929f027ca8eeffdd6515baf285452b78c712cb98b5d9fa570ec71686a8109",
-    "baseline_node_id_matches": 0
+    "baseline_node_id_matches": 0,
+    "temporary_graph_generated": true,
+    "tracked_graph_updated": false,
+    "baseline_semantic_preservation": "NOT_EVALUATED_LIMITED_IDENTITY_CHECK_INCONCLUSIVE",
+    "baseline_comparison_note": "Exact node-ID count is not a semantic comparison; preserve/loss conclusion awaits semantic audit."
   },
   "gates": [
     {
