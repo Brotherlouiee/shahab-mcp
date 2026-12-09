@@ -30,6 +30,15 @@ jobs:
         run: |
           python -m pip check
           python -B "mcp core/acceptance/verify_lock.py" "mcp core/acceptance/requirements.lock"
+      - name: Install stable candidate Wheel
+        run: |
+          python -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl"
+          python -m pip check
+      - name: Verify installed stable Wheel over real MCP STDIO
+        env:
+          SHAHAB_PACKAGE2_INSTALLED_WHEEL: YES
+          SHAHAB_PACKAGE2_WHEEL_PATH: mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl
+        run: python -B "mcp core/acceptance/test_stable_candidate_wheel.py"
       - name: Run offline acceptance harness tests
         run: python -B -m unittest discover -s "mcp core/acceptance" -p "test_*.py" -v
       - name: Exercise Windows PowerShell 5.1 identity and Unicode path cases

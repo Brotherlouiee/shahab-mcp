@@ -18,13 +18,13 @@
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock
-.\.venv\Scripts\python.exe -m pip install --no-deps .\dist\shahab_mcp_core-0.2.4-py3-none-any.whl
+.\.venv\Scripts\python.exe -m pip install --no-deps .\dist\shahab_mcp_core-0.2.5-py3-none-any.whl
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -c "from importlib.metadata import version; import shahab_mcp_core; print(version('shahab-mcp-core')); print(shahab_mcp_core.__file__)"
-Get-FileHash -Algorithm SHA256 .\dist\shahab_mcp_core-0.2.4-py3-none-any.whl
+Get-FileHash -Algorithm SHA256 .\dist\shahab_mcp_core-0.2.5-py3-none-any.whl
 ```
 
-هش مرجع: `c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db`. شماره نسخه در `pyproject.toml` مرجع ساخت است؛ `__version__` در نصب واقعی از metadata همان بسته خوانده می‌شود و باید با نسخه مرجع برابر باشد. برای توسعه خود هسته، `pip install -e .` فقط در محیط توسعه مستقل مجاز است؛ پذیرش از Wheel نصب‌شده باشد. `scripts/setup.ps1` برای محیط توسعه editable است، نه پذیرش انتشار.
+هش Wheel نامزد پایدار: `4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391`. Wheel قبلی `0.2.4` با هش `c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db` برای rollback مستند نگه داشته شده است. شماره نسخه در `pyproject.toml` مرجع ساخت است؛ `__version__` در نصب واقعی از metadata همان بسته خوانده می‌شود و باید با نسخه مرجع برابر باشد. برای توسعه خود هسته، `pip install -e .` فقط در محیط توسعه مستقل مجاز است؛ پذیرش از Wheel نصب‌شده باشد. `scripts/setup.ps1` برای محیط توسعه editable است، نه پذیرش انتشار.
 
 ## ایجاد بانک جدید
 

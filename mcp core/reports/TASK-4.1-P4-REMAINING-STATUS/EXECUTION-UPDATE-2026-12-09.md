@@ -54,3 +54,17 @@ No tests or bank requests were run. No stable Wheel, PR merge, Tag, Release, or 
 ## چه کنیم؟
 
 G3 needs a richer extraction that preserves and traces the baseline knowledge before it can replace the tracked graph. G4–G6 remain open for the listed acceptance evidence. `ST-G4` needs a fresh writable Codex session. Keep PR15 draft until technical gates are accepted; merge, Tag, and publication remain with the owner.
+
+## الحاقیهٔ ادامهٔ ۹ دسامبر — Wheel پایدار و مصرف‌کننده‌ها
+
+این الحاقیه وضعیت بخش آماده‌سازی Wheel در متن بالا را به‌روز می‌کند؛ متن قبلی snapshot پیش‌پرواز است. نسخهٔ `0.2.5` از سورس تثبیت‌شده در commit `c930c8d300b480203c3aa798ba95912b59d69bae` ساخته شد. دو ساخت مستقل با `SOURCE_DATE_EPOCH=0` بایت‌به‌بایت برابرند: `shahab_mcp_core-0.2.5-py3-none-any.whl`، 56,180 بایت، SHA-256 `4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391`. جزئیات محیط و فرمان‌ها در `wheel-0.2.5-manifest.json` ثبت شده است.
+
+`verify_wheel.py` بررسی metadata، ۱۶ فایل source، RECORD و import نصب‌شده را PASS کرد. نصب در venv تازه از lock و Wheel دقیق انجام شد؛ `pip check` و hash مبدأ نصب PASS شدند. آزمون پایدار مستقل، هر ۱۵ ابزار را روی MCP STDIO واقعی فهرست و به هرکدام ورودی schema-invalid داد: هر ۱۵ مورد رد شدند و ناظر مستقل HTTP هیچ dispatch ثبت نکرد. آزمون‌های تولیدکننده (۶)، STDIO مقصد (۱) و ساخت/اجرای دو پروژهٔ مستقل از قالب با ۱۵ ابزار هرکدام PASS شدند.
+
+مهاجرت مصرف‌کننده‌ها و تفکیک freeze تاریخی در `wheel-consumer-inventory.json` فهرست شده است. مصرف‌کننده‌های فعال به candidate پایدار وصل‌اند؛ runner و تست frozen Package 2 و Freezeهای اصلی dev13 دست‌نخورده‌اند، و Wheel بازگشت `0.2.4` نیز hash قبلی خود را حفظ کرده است. Workflowهای ویندوز/PowerShell اکنون به Wheel پایدار اشاره می‌کنند؛ اجرای آن‌ها در محیط Linux حاضر انجام‌پذیر نیست و باید از CI مشاهده شود.
+
+مجموعهٔ کامل core: `unittest discover -s 'mcp core/tests'` تعداد ۱۱۷ تست را اجرا کرد؛ ۱۱۴ PASS و ۳ شکست در `test_skill_discovery.py`. علت مشترک این است که validator و انتظارهای آزمون هنوز `بازنگری ۱۱`/هش همان revision را الزام می‌کنند، درحالی‌که فایل canonical موجود روی همین شاخه «پیش‌نویس بازنگری ۱۳» است. هیچ‌یک از فایل‌های این mismatch در تغییرات Wheel دست نخورده و برای محدود ماندن scope، canonical skill/validator اینجا تغییر نکردند. این ناسازگاری و اثرش در گیت‌های بالادست باید تعیین تکلیف شود.
+
+آزمون آفلاین acceptance با ۱۴۵ مورد اجراشده، ۱۴۳ PASS و دو تست شرطی (dev13 و stable wheel) SKIP شد؛ آزمون stable wheel جداگانه با env فعال PASS شده است. این آزمون fixture-only بود؛ ادعای پذیرش زندهٔ بانک یا نتیجهٔ GOLD ایجاد نمی‌کند. هیچ درخواست بانک زنده‌ای ارسال نشد.
+
+پس از این اجرا، `P4-G6` از BLOCKED به `PARTIAL` تغییر می‌کند: candidate، repeatability، نصب، runtime و مهاجرت Linux شواهد PASS دارند؛ مشاهدهٔ Windows/PowerShell و پذیرش کامل وابسته به گیت‌های بالادستی همچنان بازند. `P4-G3`, `ST-G4` و `GOLD_PENDING` نیز باز می‌مانند. کل PR پیش‌نویس باقی می‌ماند؛ merge، Tag و انتشار انجام نشده‌اند.

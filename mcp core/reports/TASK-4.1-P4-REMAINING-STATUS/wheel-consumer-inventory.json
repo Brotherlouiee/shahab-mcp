@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "mission": "TASK-4.1-P4-REMAINING",
+  "candidate": {
+    "version": "0.2.5",
+    "wheel": "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl",
+    "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
+  },
+  "active_stable_consumers": [
+    {
+      "path": "mcp core/scripts/new_bank.py",
+      "action": "reads and verifies current stable wheel manifest"
+    },
+    {
+      "path": "mcp core/template/acceptance_20q_plan.json",
+      "action": "candidate version and SHA updated"
+    },
+    {
+      "path": "mcp core/tests/test_generator.py",
+      "action": "expects stable 0.2.5 candidate"
+    },
+    {
+      "path": "mcp core/tests/test_package3_template_reuse.py",
+      "action": "builds and installs exact stable wheel into independent generated projects"
+    },
+    {
+      "path": "mcp core/tests/test_task041_selected_destination_stdio.py",
+      "action": "expects installed stable 0.2.5"
+    },
+    {
+      "path": ".github/workflows/package3-template-reuse.yml",
+      "action": "Windows PowerShell 5.1 and 7 checks use stable version/SHA"
+    },
+    {
+      "path": ".github/workflows/core-step04-windows.yml",
+      "action": "installs stable candidate wheel"
+    },
+    {
+      "path": ".github/workflows/acceptance-harness.yml",
+      "action": "installs and verifies stable wheel before frozen package 2 test"
+    },
+    {
+      "path": "mcp core/acceptance/test_stable_candidate_wheel.py",
+      "action": "real MCP STDIO contract for exact stable candidate"
+    },
+    {
+      "path": "mcp core/README.md",
+      "action": "documents stable candidate and SHA; 0.2.4 rollback remains"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-0.2.5-manifest.json",
+      "action": "canonical candidate metadata and validation evidence"
+    }
+  ],
+  "historical_package2_dev13_preserved": [
+    "mcp core/acceptance/package2_runner.py",
+    "mcp core/acceptance/test_package2_real_wheel.py",
+    "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE.json",
+    "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+    "mcp core/dist/shahab_mcp_core-0.2.5.dev13-py3-none-any.whl"
+  ],
+  "rollback_024_preserved": {
+    "wheel": "mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl",
+    "sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db"
+  },
+  "decision": "historical package 2 freeze remains bound to dev13; stable 0.2.5 is the active generator/template candidate. Merge, tag, publication remain owner-gated."
+}

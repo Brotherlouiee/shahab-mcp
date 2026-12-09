@@ -108,12 +108,11 @@
     },
     {
       "id": "P4-G6",
-      "status": "BLOCKED",
+      "status": "PARTIAL",
       "open": [
-        "Source freeze at 0.2.5",
-        "two reproducible builds",
-        "consumer manifest migration",
-        "cross-platform clean installation"
+        "Windows clean-install/acceptance workflow not yet observed",
+        "PowerShell 5.1 and 7 jobs pending",
+        "full frozen acceptance depends on blocked graph/ST-G4 gates"
       ]
     },
     {
@@ -124,7 +123,48 @@
       ]
     }
   ],
-  "tests_run": [],
+  "tests_run": [
+    {
+      "command": "python -B mcp core/scripts/verify_wheel.py",
+      "status": "PASS",
+      "detail": "0.2.5 metadata, 16 source files, RECORD and isolated import"
+    },
+    {
+      "command": "pip check in /tmp/pr15-wheel-locked",
+      "status": "PASS",
+      "detail": "requirements.lock plus candidate Wheel"
+    },
+    {
+      "command": "acceptance/test_stable_candidate_wheel.py",
+      "status": "PASS",
+      "detail": "15 tools over real STDIO; invalid calls rejected; no HTTP dispatch"
+    },
+    {
+      "command": "tests/test_package3_template_reuse.py",
+      "status": "PASS",
+      "detail": "two independent generated projects, all 15 tools"
+    },
+    {
+      "command": "tests/test_generator.py",
+      "status": "PASS",
+      "detail": "6 tests"
+    },
+    {
+      "command": "tests/test_task041_selected_destination_stdio.py",
+      "status": "PASS",
+      "detail": "selected destination capture/discovery/read via STDIO"
+    },
+    {
+      "command": "python -B -m unittest discover -s 'mcp core/tests' -v",
+      "status": "PARTIAL",
+      "detail": "117 run; 114 pass; 3 failed in skill-discovery checks because validator pins revision 11 while canonical skill is revision 13; Wheel changes did not touch those files."
+    },
+    {
+      "command": "python -B -m unittest discover -s 'mcp core/acceptance' -p 'test_*.py' -v",
+      "status": "PASS",
+      "detail": "145 run; 143 pass; 2 conditional skips (the dev13 and stable installed-wheel integration tests); stable candidate test separately passed with its gate enabled."
+    }
+  ],
   "live_bank_requests": 0,
   "changes_to_canonical_knowledge_or_graph": 0,
   "release_or_merge": false,
@@ -135,11 +175,17 @@
     "invocation_performed": false
   },
   "wheel_preflight": {
-    "source_version": "0.2.5.dev13",
-    "stable_candidate_present": false,
-    "dev13_wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
-    "rollback_024_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
-    "build_install_tests_run": false,
+    "source_version": "0.2.5",
+    "source_commit": "c930c8d300b480203c3aa798ba95912b59d69bae",
+    "stable_candidate_present": true,
+    "stable_candidate_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+    "two_builds_identical": true,
+    "metadata_RECORD_source": "PASS",
+    "clean_locked_install": "PASS",
+    "pip_check": "PASS",
+    "installed_STDIO_invalid_tool_calls": "15/15 rejected; zero observed HTTP dispatches",
+    "consumer_manifest_migration": "PASS",
+    "cross_platform_status": "PENDING",
     "platforms_not_evaluated": [
       "Windows",
       "PowerShell 5.1",

@@ -59,7 +59,7 @@ jobs:
           & $python 'mcp core/scripts/new_bank.py' --name 'Synthetic PS51 Bank' --id 'ps51_bank' --domain 'ps51.synthetic.test' --output $project
           if ($LASTEXITCODE -ne 0) { throw 'Package 3 generator failed in Windows PowerShell 5.1.' }
           $artifact = Get-Content -Raw -Encoding UTF8 (Join-Path $project 'core_artifact.json') | ConvertFrom-Json
-          if ($artifact.version -ne '0.2.5.dev13' -or $artifact.wheel_sha256 -ne 'c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9') { throw 'Generated artifact metadata mismatch in PowerShell 5.1.' }
+          if ($artifact.version -ne '0.2.5' -or $artifact.wheel_sha256 -ne '4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391') { throw 'Generated artifact metadata mismatch in PowerShell 5.1.' }
       - name: Exercise generated template from PowerShell 7
         if: runner.os == 'Windows'
         shell: pwsh
@@ -70,4 +70,4 @@ jobs:
           & $python 'mcp core/scripts/new_bank.py' --name 'Synthetic PS7 Bank' --id 'ps7_bank' --domain 'ps7.synthetic.test' --output $project
           if ($LASTEXITCODE -ne 0) { throw 'Package 3 generator failed in PowerShell 7.' }
           $artifact = Get-Content -Raw -Encoding UTF8 (Join-Path $project 'core_artifact.json') | ConvertFrom-Json
-          if ($artifact.version -ne '0.2.5.dev13' -or $artifact.wheel_sha256 -ne 'c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9') { throw 'Generated artifact metadata mismatch in PowerShell 7.' }
+          if ($artifact.version -ne '0.2.5' -or $artifact.wheel_sha256 -ne '4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391') { throw 'Generated artifact metadata mismatch in PowerShell 7.' }

@@ -44,7 +44,7 @@ jobs:
           .step04-venv\Scripts\python.exe -m pip check
       - name: Install the package 1 candidate wheel and verify metadata
         run: |
-          .step04-venv\Scripts\python.exe -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.5.dev13-py3-none-any.whl"
+          .step04-venv\Scripts\python.exe -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl"
           .step04-venv\Scripts\python.exe -I -c "import importlib.metadata as m; import shahab_mcp_core; print(m.version('shahab-mcp-core')); print(shahab_mcp_core.__file__)"
       - name: Verify stable and candidate wheels
         working-directory: mcp core
@@ -79,7 +79,7 @@ jobs:
           .step04-venv/bin/python -m pip check
       - name: Install the package 1 candidate wheel and verify metadata
         run: |
-          .step04-venv/bin/python -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.5.dev13-py3-none-any.whl"
+          .step04-venv/bin/python -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl"
           .step04-venv/bin/python -I -c "import importlib.metadata as m; import shahab_mcp_core; print(m.version('shahab-mcp-core')); print(shahab_mcp_core.__file__)"
       - name: Verify stable and candidate wheels
         working-directory: mcp core

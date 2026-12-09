@@ -17,8 +17,8 @@ CORE = Path(__file__).resolve().parents[1]
 REPO = CORE.parent
 sys.path.insert(0, str(CORE))
 LOCK = CORE / "requirements.lock"
-CANDIDATE = REPO / "experiments/task04-digital-systems/artifacts/shahab_mcp_core-0.2.5.dev13-py3-none-any.whl"
-CANDIDATE_SHA256 = "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9"
+CANDIDATE = REPO / "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl"
+CANDIDATE_SHA256 = "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
 EXPECTED_TOOLS = {
     "sitemap", "categories", "list_pages", "read_page", "services", "service_details",
     "search", "documents", "read_document", "digital_systems", "contact", "branches",
@@ -104,7 +104,7 @@ class Package3TemplateReuseTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(len(metadata), 1)
             fields = Parser().parsestr(archive.read(metadata[0]).decode("utf-8"))
             self.assertEqual(fields["Name"], "shahab-mcp-core")
-            self.assertEqual(fields["Version"], "0.2.5.dev13")
+            self.assertEqual(fields["Version"], "0.2.5")
 
         projects = [
             {"id": "alpha_bank", "prefix": "alphaban", "domain": "alpha.synthetic.test", "configured": True},
@@ -150,7 +150,7 @@ class Package3TemplateReuseTests(unittest.IsolatedAsyncioTestCase):
                         self.assertFalse(any(p.startswith("shahab_mcp_core/") for p in paths))
                         bank_metadata = next(n for n in paths if n.endswith(".dist-info/METADATA"))
                         requires = Parser().parsestr(archive.read(bank_metadata).decode("utf-8")).get_all("Requires-Dist")
-                        self.assertEqual(requires, ["shahab-mcp-core==0.2.5.dev13"])
+                        self.assertEqual(requires, ["shahab-mcp-core==0.2.5"])
 
                     env_dir = temp_root / (entry["id"] + "-venv")
                     venv.EnvBuilder(with_pip=True, clear=True).create(env_dir)
@@ -162,7 +162,7 @@ class Package3TemplateReuseTests(unittest.IsolatedAsyncioTestCase):
                     bank_distribution = "bank-" + entry["id"].replace("_", "-") + "-mcp"
                     probe = run([str(interpreter), "-I", "-c", probe_code, bank_distribution], cwd=temp_root)
                     installed = json.loads(probe.strip())
-                    self.assertEqual(installed["core"], "0.2.5.dev13")
+                    self.assertEqual(installed["core"], "0.2.5")
                     self.assertIn(str(env_dir.resolve()), str(Path(installed["core_origin"]).resolve()))
                     self.assertIn(str(env_dir.resolve()), str(Path(installed["bank_origin"]).resolve()))
 
@@ -237,7 +237,7 @@ class Package3TemplateReuseTests(unittest.IsolatedAsyncioTestCase):
                     reports.append({
                         "bank_id": entry["id"],
                         "project_wheel_sha256": bank_wheel_sha256,
-                        "core_version": "0.2.5.dev13",
+                        "core_version": "0.2.5",
                         "core_wheel_sha256": CANDIDATE_SHA256,
                         "mcp_sdk": "2.3.0",
                         "synthetic_replay_only": True,
