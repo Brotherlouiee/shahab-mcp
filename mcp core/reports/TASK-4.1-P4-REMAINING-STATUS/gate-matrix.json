@@ -156,13 +156,18 @@
     },
     {
       "command": "python -B -m unittest discover -s 'mcp core/tests' -v",
-      "status": "PARTIAL",
-      "detail": "117 run; 114 pass; 3 failed in skill-discovery checks because validator pins revision 11 while canonical skill is revision 13; Wheel changes did not touch those files."
+      "status": "PASS",
+      "detail": "117 run; 117 pass after aligning the preflight with the approved canonical revision 13 and refreshing the core file manifest."
     },
     {
       "command": "python -B -m unittest discover -s 'mcp core/acceptance' -p 'test_*.py' -v",
       "status": "PASS",
       "detail": "145 run; 143 pass; 2 conditional skips (the dev13 and stable installed-wheel integration tests); stable candidate test separately passed with its gate enabled."
+    },
+    {
+      "command": "python -B -m unittest discover -s 'mcp core/tests' -v (initial run)",
+      "status": "RESOLVED",
+      "detail": "Initial 114/117 run exposed stale revision 11 expectation; corrected validator, tests, README and manifest; final full run 117/117 PASS."
     }
   ],
   "live_bank_requests": 0,
