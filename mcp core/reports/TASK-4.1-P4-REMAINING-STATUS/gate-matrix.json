@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "mission": "TASK-4.1-PACKAGE-4-REMAINING",
+  "status": "PARTIAL",
+  "classification": "BLOCKED_INPUT",
+  "repository": "Brotherlouiee/shahab-mcp",
+  "pr": {
+    "number": 15,
+    "state": "OPEN",
+    "draft": true,
+    "base": "main",
+    "branch": "evidence/task4-1-r4-status-scope-20261208",
+    "head": "dd0847560604f91d6cbf1d0787c103e3a3fdeeab"
+  },
+  "baseline": {
+    "main_sha": "30161663d420aeb547db62fe3c92002369ef3caf",
+    "pr14_state": "MERGED",
+    "pr14_merge_sha": "30161663d420aeb547db62fe3c92002369ef3caf",
+    "current_platform": "Linux",
+    "python": "3.12.14",
+    "graphify": {
+      "version": "0.9.125",
+      "path": "/workspace/.tools/graphify/bin/graphify",
+      "status": "INSTALLED"
+    },
+    "wheel_dev13": {
+      "version": "0.2.5.dev13",
+      "sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9"
+    },
+    "wheel_stable_024": {
+      "version": "0.2.4",
+      "sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db"
+    }
+  },
+  "graph_inputs": {
+    "engineering_lessons_sha256": "0e4ce7652623684e28687f06eb44fa8ee96cba5fecad53e85fadf96fae442581",
+    "playbook_sha256": "1af7cf87e4121b08aa6c457b24b616d0709eac3443b0cd8fac31ba486d0dd712",
+    "manifest_playbook_sha256": "9c1ef86943c151e4135a3438acdbc96b2b5aad312fda06c589152b2407ef3968",
+    "manifest_graphify_command": null,
+    "final_approved_inputs_supplied": false,
+    "semantic_backend_available": false,
+    "graph_regenerated": false
+  },
+  "gates": [
+    {"id": "P4-G1", "status": "PARTIAL", "open": ["ST-G4 fresh final-skill invocation in writable state"]},
+    {"id": "P4-G2", "status": "BLOCKED", "reason": "BLOCKED_INPUT", "open": ["approved final SHAHAB_MCP_ENGINEERING_LESSONS.md", "approved final BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"]},
+    {"id": "P4-G3", "status": "BLOCKED", "reason": "BLOCKED_INPUT", "open": ["approved final parent documents", "authorized Graphify semantic backend", "graph/manifest consistency"]},
+    {"id": "P4-G4", "status": "BLOCKED", "reason": "BLOCKED_INPUT", "open": ["final approved skill", "final parent documents", "validated current graph"]},
+    {"id": "P4-G5", "status": "PARTIAL", "open": ["fresh frozen-gate execution", "Linux/Windows acceptance", "PowerShell 5.1/7 acceptance", "ST-G4", "GOLD_PENDING"]},
+    {"id": "P4-G6", "status": "BLOCKED", "reason": "BLOCKED_INPUT", "open": ["final knowledge and graph", "source freeze at 0.2.5", "two reproducible builds", "consumer manifest migration", "cross-platform clean installation"]},
+    {"id": "P4-G7", "status": "NOT_EVALUATED", "open": ["owner approval for merge/release"]}
+  ],
+  "tests_run": [],
+  "live_bank_requests": 0,
+  "changes_to_canonical_knowledge_or_graph": 0,
+  "release_or_merge": false
+}
