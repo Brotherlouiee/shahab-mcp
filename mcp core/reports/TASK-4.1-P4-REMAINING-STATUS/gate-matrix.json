@@ -51,9 +51,6 @@
     "exploratory_temp_extraction_run": true,
     "exploratory_result_promoted": false,
     "promoted_graph": true,
-    "temporary_graph_nodes": 150,
-    "temporary_graph_edges": 159,
-    "temporary_graph_sha256": "321a9261f80583f1942421833b383940b51c24ca6a21276b8fd8425d6edb14a7",
     "baseline_node_id_matches": 87,
     "temporary_graph_generated": true,
     "tracked_graph_updated": true,
@@ -80,7 +77,7 @@
       "new_unique_concepts": 62
     },
     "final_graph_sha256": "321a9261f80583f1942421833b383940b51c24ca6a21276b8fd8425d6edb14a7",
-    "final_manifest_sha256": "04b44823c9e0074d0c024d56cf648d417b9b41ecc4fd3588e36580a1a0df85e3",
+    "final_manifest_sha256": "4a644868db24a427c1db08e05697727e291bfbd4083bb7eade429ed5ef4eb50a",
     "preservation_matrix": "knowledge-preservation-matrix.json",
     "retrieval_comparison": "graph-audit/historical-retrieval-comparison.json",
     "retrieval_results": "graph-audit/retrieval-results.json",
@@ -100,7 +97,11 @@
       "baseline": 19.64,
       "candidate": 27.75
     },
-    "retrieval_root_cause": "Multiple lexical seeds union BFS neighborhoods; full answers remain over-budget when all nodes fit; seed/context narrows at unchanged budget."
+    "retrieval_root_cause": "Multiple lexical seeds union BFS neighborhoods; full answers remain over-budget when all nodes fit; seed/context narrows at unchanged budget.",
+    "candidate_graph_nodes": 150,
+    "candidate_graph_edges": 159,
+    "candidate_graph_hyperedges": 3,
+    "candidate_graph_sha256": "321a9261f80583f1942421833b383940b51c24ca6a21276b8fd8425d6edb14a7"
   },
   "gates": [
     {

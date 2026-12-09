@@ -201,6 +201,22 @@
     "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/extraction/combined-source-extraction.json": {
       "sha256": "72296940377d438dbbf847f5cda091a6be96ab1ee5f8c14f3b3953ee7b847b8a",
       "size_bytes": 81671
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json": {
+      "sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
+      "size_bytes": 95795
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.manifest.json": {
+      "sha256": "075a3a6d59a3d5b3892a204487d064aec0b06babbfd3a402ac09d18528469742",
+      "size_bytes": 3135
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/extraction/SHAHAB_MCP_ENGINEERING_LESSONS.extraction.json": {
+      "sha256": "57e10e25bef6b0648235e9eb5e4b6c9a2678c3a2d8d5902c92a9ddf105fd0c6a",
+      "size_bytes": 33156
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/extraction/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.extraction.json": {
+      "sha256": "565234e2a3f2d6688bb18c76e72fdf30b8a42ae0efe88dbec22128c96222356d",
+      "size_bytes": 43310
     }
   },
   "owner_review": {
