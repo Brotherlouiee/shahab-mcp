@@ -1,0 +1,51 @@
+{
+  "status": "OWNER_APPROVED_CONTENT_STAGED_FOR_PACKAGE4",
+  "approved_in_conversation_date": "2026-12-09",
+  "repository": "Brotherlouiee/shahab-mcp",
+  "base_commit": "30161663d420aeb547db62fe3c92002369ef3caf",
+  "target_pull_request": 15,
+  "historical_matrix_criteria": [
+    "TK01-TK08",
+    "G1-G4",
+    "EV01-EV08",
+    "ST-G1-ST-G6"
+  ],
+  "historical_matrix_rows": 26,
+  "preserved_open_gates": [
+    "ST-G4",
+    "GOLD_PENDING",
+    "Graphify input hash mismatch",
+    "EV01-EV08 raw CI artifacts not independently verified (403)"
+  ],
+  "files": [
+    {
+      "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "title": "درس‌آموخته‌های مهندسی MCP",
+      "source_blob_sha1": "3d4b7cc856c3c9f265758725c3ac7b7f7b6368d6",
+      "draft_size_bytes": 74757,
+      "draft_sha256": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089"
+    },
+    {
+      "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "title": "راهنمای اجرایی توسعه MCP بانک‌ها",
+      "source_blob_sha1": "0dfb18acbc6695017b6af7bff924450d986a6d05",
+      "draft_size_bytes": 56487,
+      "draft_sha256": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86"
+    },
+    {
+      "file": "CONTROLLED_SOURCE_DISCOVERY_POLICY.md",
+      "title": "سیاست کشف کنترل‌شده منابع",
+      "source_blob_sha1": "f1ae65b66b7d217357a1d346a7c277a7d11f9eaf",
+      "draft_size_bytes": 28045,
+      "draft_sha256": "38b68ce552e31beba4a1117ecef1a05e83be5e735432ec133b6c14f8ddb0041d"
+    },
+    {
+      "file": "bank-mcp-builder-SKILL.md",
+      "title": "اسکیل توسعه bank-mcp-builder",
+      "source_blob_sha1": "1cc8c536eb08c25a9d922e23ff6349567d952e39",
+      "draft_size_bytes": 66897,
+      "draft_sha256": "15063668e0dbfeefef62f952f7bac24c18064ccd5a60cf3770eb715b4285b30d"
+    }
+  ],
+  "report_sha256": "8da6f185b7ce5987515ae2db7a35118a2f996e0604d1705c3c5cb92d0ea3ad4b"
+}
