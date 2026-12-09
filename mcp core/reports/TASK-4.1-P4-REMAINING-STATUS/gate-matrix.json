@@ -56,8 +56,16 @@
     "baseline_node_id_matches": 0,
     "temporary_graph_generated": true,
     "tracked_graph_updated": false,
-    "baseline_semantic_preservation": "NOT_EVALUATED_LIMITED_IDENTITY_CHECK_INCONCLUSIVE",
-    "baseline_comparison_note": "Exact node-ID count is not a semantic comparison; preserve/loss conclusion awaits semantic audit."
+    "baseline_semantic_preservation": "PARTIAL_NOT_FULLY_EVALUATED",
+    "baseline_comparison_note": "Exact node-ID count is not a semantic comparison; preserve/loss conclusion awaits semantic audit.",
+    "semantic_audit_report": "SEMANTIC-AUDIT-AND-PREP-2026-12-09.md",
+    "retrieval_queries_run": 12,
+    "retrieval_truncated": [
+      "technical-extraction-vs-Gold at 500- and 1000-token budgets"
+    ],
+    "retrieval_initial_english_no_match": 3,
+    "retrieval_persian_adapted_relevant": 5,
+    "retrieval_persian_precision": "LOW_BROAD_TRAVERSALS"
   },
   "gates": [
     {
@@ -120,5 +128,25 @@
   "live_bank_requests": 0,
   "changes_to_canonical_knowledge_or_graph": 0,
   "release_or_merge": false,
-  "execution_update": "EXECUTION-UPDATE-2026-12-09.md"
+  "execution_update": "EXECUTION-UPDATE-2026-12-09.md",
+  "st_g4_preflight": {
+    "status": "BLOCKED",
+    "blocker": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY; no fresh writable Codex session can be initiated/observed from this shell context",
+    "invocation_performed": false
+  },
+  "wheel_preflight": {
+    "source_version": "0.2.5.dev13",
+    "stable_candidate_present": false,
+    "dev13_wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
+    "rollback_024_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
+    "build_install_tests_run": false,
+    "platforms_not_evaluated": [
+      "Windows",
+      "PowerShell 5.1",
+      "PowerShell 7"
+    ],
+    "windows_powershell_tooling_available": false,
+    "linux_python": "3.12.14"
+  },
+  "preparation_report": "SEMANTIC-AUDIT-AND-PREP-2026-12-09.md"
 }
