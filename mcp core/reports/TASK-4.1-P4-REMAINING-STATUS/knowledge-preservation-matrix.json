@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "status": "PARTIAL_OWNER_AUDIT_PENDING",
+  "p4_g3": "OPEN",
+  "baseline": {
+    "sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
+    "nodes": 87,
+    "directed_relations": 82,
+    "hyperedges": 1
+  },
+  "candidate": {
+    "sha256": "321a9261f80583f1942421833b383940b51c24ca6a21276b8fd8425d6edb14a7",
+    "nodes": 150,
+    "directed_relations": 159,
+    "hyperedges": 3,
+    "communities": 25
+  },
+  "preservation": {
+    "all_87_historical_node_ids_present": true,
+    "all_82_directional_relation_signatures_and_core_fields_preserved": true,
+    "historical_hyperedge_preserved_exactly": true,
+    "missing_or_dangling_endpoints": 0,
+    "self_loops": 0,
+    "duplicate_directed_endpoint_pairs": 0,
+    "source_anchors_unchanged": 51,
+    "source_anchors_rebased": 237,
+    "unverified_source_anchors": 0,
+    "parent_docs_sha256": {
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86"
+    },
+    "parent_docs_unchanged": true
+  },
+  "semantic_merge": {
+    "exact_synonym_mappings": 29,
+    "current_scope_refinements": 1,
+    "cross_source_exact_merges": 1,
+    "new_unique_concepts": 62,
+    "similar_but_non_synonymous_concepts_merged": false,
+    "historical_claims_preserved": true,
+    "crosswalk": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/semantic-crosswalk.json",
+    "source_reconciliation": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/source-reconciliation.json"
+  },
+  "retrieval": {
+    "historical_suite": "C01-C09/S01-S10, 28 fixed cases",
+    "budget": 1800,
+    "depth": 1,
+    "baseline_source_hits": 28,
+    "candidate_source_hits": 28,
+    "baseline_over_budget": 13,
+    "candidate_over_budget": 16,
+    "baseline_mean_nodes": 19.64,
+    "candidate_mean_nodes": 27.75,
+    "focused_cases": 8,
+    "focused_passes": 8,
+    "broad_default_case": {
+      "retrieved_nodes": 22,
+      "precision_on_expected": 0.09090909090909091,
+      "over_budget": true,
+      "budget": 1800
+    },
+    "same_target_seed_context": {
+      "retrieved_nodes": 4,
+      "precision_on_expected": 1.0,
+      "over_budget": false,
+      "budget": 1800
+    },
+    "status": "PARTIAL: broad unseeded retrieval remains low-precision and over budget; same-budget seed/context narrows it."
+  },
+  "owner_independent_review": {
+    "required": true,
+    "status": "PENDING",
+    "files": [
+      "Graphify_MCP_Documents_Graph.json",
+      "Graphify_MCP_Documents_Graph.md",
+      "Graphify_MCP_Documents_Graph.manifest.json",
+      "knowledge-preservation-matrix.json",
+      "graph-audit/semantic-crosswalk.json",
+      "graph-audit/source-reconciliation.json",
+      "graph-audit/historical-retrieval-comparison.json",
+      "graph-audit/retrieval-results.json"
+    ],
+    "merge_tag_release_publication": "Separate owner approval required; none performed."
+  }
+}

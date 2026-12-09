@@ -1,0 +1,44 @@
+{
+  "baseline_graph_sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
+  "candidate_graph_sha256": "321a9261f80583f1942421833b383940b51c24ca6a21276b8fd8425d6edb14a7",
+  "baseline_counts": {
+    "nodes": 87,
+    "directed_links": 82,
+    "hyperedges": 1
+  },
+  "candidate_counts": {
+    "nodes": 150,
+    "directed_links": 159,
+    "hyperedges": 3,
+    "communities": 25
+  },
+  "all_87_baseline_node_ids_preserved": true,
+  "missing_baseline_node_ids": [],
+  "all_82_baseline_directed_relations_preserved": true,
+  "missing_baseline_relations": [],
+  "baseline_relation_direction_and_relation_type_preserved": true,
+  "baseline_relation_core_fields_preserved": true,
+  "baseline_relation_core_field_differences": [],
+  "baseline_hyperedge_preserved": true,
+  "missing_baseline_hyperedges": [],
+  "baseline_hyperedge_field_differences": [],
+  "self_loop_count": 0,
+  "missing_or_dangling_edge_endpoints": [],
+  "dangling_hyperedge_nodes": [],
+  "directed_endpoint_pair_unique": true,
+  "directed_unique_endpoint_pairs": 159,
+  "source_anchors_unchanged": 51,
+  "source_anchors_rebased": 237,
+  "unverified_source_anchors": [],
+  "baseline_node_identity_count": 87,
+  "current_read_scope_corrected": "سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02",
+  "historical_get_only_claim_preserved_as_history": true,
+  "source_files": [
+    "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+  ],
+  "parent_sources_sha256": {
+    "SHAHAB_MCP_ENGINEERING_LESSONS.md": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
+    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86"
+  }
+}

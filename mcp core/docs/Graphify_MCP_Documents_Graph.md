@@ -1,2281 +1,343 @@
-# Graphify MCP Documents Graph
+# گراف اسناد MCP — نسخهٔ ممیزی‌پذیر
 
-این فایل نمایش کامل همان گراف JSON است؛ هیچ خلاصه یا گزارش جایگزین دادهٔ گراف نشده است.
+- وضعیت: نامزد برای ممیزی مالک؛ `P4-G3` باز است.
+- Graphify CLI: `0.9.125`; گراف جهت‌دار.
+- اندازه: 150 گره، 159 رابطهٔ جهت‌دار، 3 رابطهٔ چندگرهی.
+- استخراج از دو سند مادر مصوب با پوشش ۵۰۴/۵۰۴ خط؛ baseline فقط برای تطبیق حفظ دانش به کار رفت.
+- ادغام فقط برای هم‌معناهای دقیق انجام شد؛ مفاهیم مشابه جدا ماندند. شناسه‌های تاریخی، منشأ رابطه، جهت و محدودیت فنی حفظ شده‌اند.
+- والدها: `SHAHAB_MCP_ENGINEERING_LESSONS.md` و `BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md`; hashها در manifest هستند.
+- ممیزی retrieval و محدودیت broad query: [گزارش معنایی و بازیابی](../reports/TASK-4.1-P4-REMAINING-STATUS/GRAPH-SEMANTIC-AUDIT-AND-RETRIEVAL-2026-12-09.md).
+- ماتریس حفظ baseline: [knowledge-preservation-matrix.json](../reports/TASK-4.1-P4-REMAINING-STATUS/knowledge-preservation-matrix.json).
 
-```json
-{
-  "directed": true,
-  "multigraph": false,
-  "graph": {
-    "hyperedges": [
-      {
-        "id": "public_mcp_tool_surface",
-        "label": "The 15 public read-only MCP tools",
-        "nodes": [
-          "docs_bank_public_mcp_development_playbook_tool_sitemap",
-          "docs_bank_public_mcp_development_playbook_tool_categories",
-          "docs_bank_public_mcp_development_playbook_tool_list_pages",
-          "docs_bank_public_mcp_development_playbook_tool_read_page",
-          "docs_bank_public_mcp_development_playbook_tool_services",
-          "docs_bank_public_mcp_development_playbook_tool_service_details",
-          "docs_bank_public_mcp_development_playbook_tool_search",
-          "docs_bank_public_mcp_development_playbook_tool_documents",
-          "docs_bank_public_mcp_development_playbook_tool_read_document",
-          "docs_bank_public_mcp_development_playbook_tool_digital_systems",
-          "docs_bank_public_mcp_development_playbook_tool_contact",
-          "docs_bank_public_mcp_development_playbook_tool_branches",
-          "docs_bank_public_mcp_development_playbook_tool_news",
-          "docs_bank_public_mcp_development_playbook_tool_rss",
-          "docs_bank_public_mcp_development_playbook_tool_faq"
-        ],
-        "relation": "form",
-        "confidence": "EXTRACTED",
-        "confidence_score": 1,
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "7,84,86,90-104"
-      }
-    ],
-    "schema_version": 1,
-    "graphify_version": "0.9.125"
-  },
-  "nodes": [
-    {
-      "id": "docs_bank_public_mcp_development_playbook_four_layer_runtime_architecture",
-      "label": "معماری runtime چهارلایه و جایگاه قرارداد ۱۵ ابزار — four-layer runtime architecture",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "معماری runtime چهارلایه و جایگاه قرارداد ۱۵ ابزار — four-layer runtime architecture",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "23",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_tool_branches",
-      "label": "ابزار شعب (branches) — branches tool",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ابزار شعب (branches) — branches tool",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "101",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_tool_categories",
-      "label": "ابزار دسته‌ها (categories) — categories tool",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ابزار دسته‌ها (categories) — categories tool",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "91",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_tool_contact",
-      "label": "ابزار تماس (contact) — contact tool",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ابزار تماس (contact) — contact tool",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "100",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "label": "قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار mcp — 15-tool contract table",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "84,86,90-104",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_tool_digital_systems",
-      "label": "ابزار سامانه‌های دیجیتال (digital_systems) — digital_systems tool",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ابزار سامانه‌های دیجیتال (digital_systems) — digital_systems tool",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "99",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_tool_faq",
-      "label": "ابزار پرسش‌های متداول (faq) — FAQ tool",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ابزار پرسش‌های متداول (faq) — faq tool",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "104",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_tool_list_pages",
-      "label": "ابزار فهرست صفحات (list_pages) — list_pages tool",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ابزار فهرست صفحات (list_pages) — list_pages tool",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "92",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_tool_news",
-      "label": "ابزار اخبار (news) — news tool",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ابزار اخبار (news) — news tool",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "102",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_tool_read_page",
-      "label": "ابزار خواندن صفحه (read_page) — read_page tool",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ابزار خواندن صفحه (read_page) — read_page tool",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "93",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_tool_service_details",
-      "label": "ابزار جزئیات خدمت (service_details) — service_details tool",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ابزار جزيیات خدمت (service_details) — service_details tool",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "95",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_tool_services",
-      "label": "ابزار خدمات (services) — services tool",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ابزار خدمات (services) — services tool",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "94",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_tool_sitemap",
-      "label": "ابزار نقشهٔ سایت (sitemap) — sitemap tool",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ابزار نقشه سایت (sitemap) — sitemap tool",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "90",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence",
-      "label": "هویت، قابلیت، نسخه، پلتفرم و شاهد سامانهٔ دیجیتال (C05) — digital-system identity and evidence",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "هویت، قابلیت، نسخه، پلتفرم و شاهد سامانه دیجیتال (c05) — digital-system identity and evidence",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "80,84,148",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_contact_evidence",
-      "label": "استخراج تماس از متن برچسب‌دار یا tel با حفظ provenance — contact evidence",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "استخراج تماس از متن برچسب‌دار یا tel با حفظ provenance — contact evidence",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "89",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_digital_system_vs_link",
-      "label": "تفاوت کشف لینک با احراز سامانه و مقصد دیجیتال — digital system vs link",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "تفاوت کشف لینک با احراز سامانه و مقصد دیجیتال — digital system vs link",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "84,113",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_news_sort_before_limit",
-      "label": "مرتب‌سازی و فیلتر خبر بر پایهٔ تاریخ پیش از limit — sort news before limit",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "مرتب‌سازی و فیلتر خبر بر پایه تاریخ پیش از limit — sort news before limit",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "91",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_table_workbook_structure",
-      "label": "حفظ ساختار جدول و Workbook، واحد، تاریخ و provenance — table and workbook structure",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 0,
-      "community_name": "Community 0",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "حفظ ساختار جدول و workbook، واحد، تاریخ و provenance — table and workbook structure",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "81",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_absolute_crawler_ban",
-      "label": "ممنوعیت مطلق توسعه، نصب، استفاده و اجرای خزشگر — absolute crawler ban",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 1,
-      "community_name": "Community 1",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ممنوعیت مطلق توسعه، نصب، استفاده و اجرای خزشگر — absolute crawler ban",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "3",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_controlled_redirect",
-      "label": "تغییرمسیر کنترل‌شده با اعتبارسنجی میزبان، مقصد و TLS — controlled redirect",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 1,
-      "community_name": "Community 1",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "تغییرمسیر کنترل‌شده با اعتبارسنجی میزبان، مقصد و tls — controlled redirect",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "35",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
-      "label": "دامنهٔ جاری: خواندن عمومی فقط با HTTPS GET ناشناس و TLS معتبر — current anonymous GET-only scope",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 1,
-      "community_name": "Community 1",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "دامنه جاری: خواندن عمومی فقط با https get ناشناس و tls معتبر — current anonymous get-only scope",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "3",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_direct_source_discovery",
-      "label": "کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 1,
-      "community_name": "Community 1",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "38,41",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary",
-      "label": "مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 1,
-      "community_name": "Community 1",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "مرز دانش تاریخی احراز هویت و write؛ بدون مجوز اجرایی جاری — historical auth/write boundary",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "3",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_history_is_not_current_evidence",
-      "label": "دانش تاریخی، شاهد جاری نرخ یا وضعیت نیست — history is not current evidence",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 1,
-      "community_name": "Community 1",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "دانش تاریخی، شاهد جاری نرخ یا وضعیت نیست — history is not current evidence",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "25",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_incremental_capability_workflow",
-      "label": "چرخهٔ نیاز تا منبع، استخراج، ثبت ابزار و تطبیق پاسخ — incremental capability workflow",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 1,
-      "community_name": "Community 1",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "چرخه نیاز تا منبع، استخراج، ثبت ابزار و تطبیق پاسخ — incremental capability workflow",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "12",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_no_recursive_link_traversal",
-      "label": "ممنوعیت پیمایش خودکار یا بازگشتی پیوندها و گردآوری انبوه — no recursive link traversal",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 1,
-      "community_name": "Community 1",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ممنوعیت پیمایش خودکار یا بازگشتی پیوندها و گرداوری انبوه — no recursive link traversal",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "3",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
-      "label": "گراف فقط نمایهٔ بازیابی است؛ اسناد مرجع حقیقت‌اند — graph as retrieval index",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 10,
-      "community_name": "Community 10",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "گراف فقط نمایه بازیابی است؛ اسناد مرجع حقیقت‌اند — graph as retrieval index",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "11,78",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_knowledge_transfer_and_report",
-      "label": "تحویل شواهد، آزمون، نسخه، پوشش، محدودیت و Manifest — knowledge transfer and report",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 10,
-      "community_name": "Community 10",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "تحویل شواهد، ازمون، نسخه، پوشش، محدودیت و manifest — knowledge transfer and report",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "172,174,176",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_manifest_for_graph",
-      "label": "Manifest گراف با نسخه، فرمان و hash ورودی/خروجی — graph manifest",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 10,
-      "community_name": "Community 10",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "manifest گراف با نسخه، فرمان و hash ورودی/خروجی — graph manifest",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "78",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_mission_inputs_and_ambiguity_gate",
-      "label": "ورودی‌های مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 11,
-      "community_name": "Community 11",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ورودی‌های ماموریت و رفع ابهام موثر پیش از نوشتن — mission inputs and ambiguity gate",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "13",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_scope_not_expand_to_other_bank",
-      "label": "عدم انتقال داده و fixture بانک دیگر به مقصد — do not expand scope to another bank",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 11,
-      "community_name": "Community 11",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "عدم انتقال داده و fixture بانک دیگر به مقصد — do not expand scope to another bank",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "15",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_time_budget_sequence",
-      "label": "ترتیب اجرا و بودجهٔ زمانی نمونه؛ هدف زمان تضمین‌شده نیست — time budget sequence",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 11,
-      "community_name": "Community 11",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ترتیب اجرا و بودجه زمانی نمونه؛ هدف زمان تضمین‌شده نیست — time budget sequence",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "34-42,44,46-48,51,53,55",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_bounded_mission_and_checkpoint",
-      "label": "محدودکردن مأموریت و ثبت checkpoint — bounded mission and checkpoint",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 13,
-      "community_name": "Community 13",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "محدودکردن ماموریت و ثبت checkpoint — bounded mission and checkpoint",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "15,18",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_source_version_and_hash_preflight",
-      "label": "کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 13,
-      "community_name": "Community 13",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "18",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_time_budget_and_checkpoint",
-      "label": "بودجهٔ کل زمان، توقف در سقف و checkpoint — time budget and checkpoint",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 13,
-      "community_name": "Community 13",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "بودجه کل زمان، توقف در سقف و checkpoint — time budget and checkpoint",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "196,203,205,208",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_20q_plan_and_rubric",
-      "label": "طرح و rubric آزمون ۲۰ سؤال، پنج معیار و امتیاز /200 — 20-question plan and rubric",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 14,
-      "community_name": "Community 14",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "طرح و rubric ازمون ۲۰ سوال، پنج معیار و امتیاز /200 — 20-question plan and rubric",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "154,156,158",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_acceptance_criteria_axes",
-      "label": "محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 14,
-      "community_name": "Community 14",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "132-141",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_test_result_classes",
-      "label": "طبقه‌بندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 14,
-      "community_name": "Community 14",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "طبقه‌بندی pass_live تا not_run و تفکیک نقص منبع/parser — test result classes",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "143",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_live_test_and_security_gate",
-      "label": "آزمون محتوایی زنده و gate امنیتی transport — live test and security gate",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 15,
-      "community_name": "Community 15",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ازمون محتوایی زنده و gate امنیتی transport — live test and security gate",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "123-126",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_six_stdio_user_journeys",
-      "label": "شش گردش پذیرش واقعی MCP/STDIO — six STDIO user journeys",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 15,
-      "community_name": "Community 15",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "شش گردش پذیرش واقعی mcp/stdio — six stdio user journeys",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "127",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_document_registry_independence",
-      "label": "استقلال رجیستر اسناد از جست‌وجوی صفحات و دستهٔ services — independent document registry",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 16,
-      "community_name": "Community 16",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "استقلال رجیستر اسناد از جست‌وجوی صفحات و دسته services — independent document registry",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "31",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_document_service_family_relationships",
-      "label": "رابطهٔ سند، محصول، صفحهٔ معرفی و خانوادهٔ خدمت — document/product/service-family relations",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 16,
-      "community_name": "Community 16",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "رابطه سند، محصول، صفحه معرفی و خانواده خدمت — document/product/service-family relations",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "88",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_error_vs_absence_vs_partial",
-      "label": "تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 17,
-      "community_name": "Community 17",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "تفکیک خطا، نبود داده، عدم دسترسی و نتیجه ناقص — error vs absence vs partial",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "51,52,73,74",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_failure_classification",
-      "label": "طبقه‌بندی نقص دریافت، کشف، استخراج، استدلال، منبع و امنیت — failure classification",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 17,
-      "community_name": "Community 17",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "طبقه‌بندی نقص دریافت، کشف، استخراج، استدلال، منبع و امنیت — failure classification",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "153",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_no_speculative_factory_or_overgeneralization",
-      "label": "پرهیز از Factory فرضی و تعمیم بی‌شاهد — no speculative factory or overgeneralization",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 18,
-      "community_name": "Community 18",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "پرهیز از factory فرضی و تعمیم بی‌شاهد — no speculative factory or overgeneralization",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "13,14",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_reuse_installed_core",
-      "label": "بازاستفاده از Core نصب‌شده؛ پرهیز از کپی و پیاده‌سازی موازی — reuse installed Core",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 18,
-      "community_name": "Community 18",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "بازاستفاده از core نصب‌شده؛ پرهیز از کپی و پیاده‌سازی موازی — reuse installed core",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "23,26",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
-      "label": "شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 19,
-      "community_name": "Community 19",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "شاهد بایت خام، url نهایی، زمان، http/tls و sha-256 — raw-response evidence hash",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "48,54",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_response_framing_size_schema",
-      "label": "اعتبارسنجی framing، اندازه و schema پاسخ — response framing, size and schema",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 19,
-      "community_name": "Community 19",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "اعتبارسنجی framing، اندازه و schema پاسخ — response framing, size and schema",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "49-52",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership",
-      "label": "هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 2,
-      "community_name": "Community 2",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "هویت مستقل و پایدار دسته و عضویت چندگانه (c01) — category identity and multimembership",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "60",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_c02_classification_provenance_unknown_conflict",
-      "label": "طبقه‌بندی با provenance و وضعیت unknown/conflict (C02) — classification provenance and conflicts",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 2,
-      "community_name": "Community 2",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "طبقه‌بندی با provenance و وضعیت unknown/conflict (c02) — classification provenance and conflicts",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "60",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle",
-      "label": "رابطهٔ نوع‌دار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 2,
-      "community_name": "Community 2",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "رابطه نوع‌دار، منشا شاهد و چرخه عمر رجیستری (c03) — typed relations and registry lifecycle",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "60",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart",
-      "label": "رجیستری پایدار و اعتبار شناسه پس از Restart — persistent registry and restart",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 2,
-      "community_name": "Community 2",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "رجیستری پایدار و اعتبار شناسه پس از restart — persistent registry and restart",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "34,109",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_public_tool_registry_and_semantics",
-      "label": "تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 2,
-      "community_name": "Community 2",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "تفکیک ابزار فهرست از جزيیات و بازیابی مستقل مسیر — public tool registry and semantics",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "69,77,109",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_service_category_identity_and_relations",
-      "label": "تفکیک صفحهٔ دسته از محصول مستقل و حفظ رابطهٔ والد/فرزند — category identity and product relation",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 2,
-      "community_name": "Community 2",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "تفکیک صفحه دسته از محصول مستقل و حفظ رابطه والد/فرزند — category identity and product relation",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "30",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation",
-      "label": "تفکیک Transport، ثبت ابزار، قابلیت، parser و HTTP client — tool contract and transport separation",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 2,
-      "community_name": "Community 2",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "تفکیک transport، ثبت ابزار، قابلیت، parser و http client — tool contract and transport separation",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "101,105-108",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_tool_search",
-      "label": "ابزار جست‌وجو (search) — search tool",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 3,
-      "community_name": "Community 3",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ابزار جست‌وجو (search) — search tool",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "96",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_c06_persian_search_scope_ranking",
-      "label": "جست‌وجوی فارسی، رتبه‌بندی، snippet و محدودهٔ بانک (C06) — Persian search scope and ranking",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 3,
-      "community_name": "Community 3",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "جست‌وجوی فارسی، رتبه‌بندی، snippet و محدوده بانک (c06) — persian search scope and ranking",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "92,148",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_c07_content_root_selector_fallback",
-      "label": "ریشهٔ محتوا، selector، fallback و warning (C07) — content root and selector fallback",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 3,
-      "community_name": "Community 3",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ریشه محتوا، selector، fallback و warning (c07) — content root and selector fallback",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "87,148",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_financial_conflicts_and_missing_values",
-      "label": "تفکیک تعارض، مقدار مفقود، شکست استخراج، صفر و null — financial conflicts and missing values",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 3,
-      "community_name": "Community 3",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "تفکیک تعارض، مقدار مفقود، شکست استخراج، صفر و null — financial conflicts and missing values",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "71,73,74",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_financial_field_semantics",
-      "label": "معنای فیلدهای مالی: مبلغ، واحد، نرخ، مدت و قید — financial field semantics",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 3,
-      "community_name": "Community 3",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "معنای فیلدهای مالی: مبلغ، واحد، نرخ، مدت و قید — financial field semantics",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "67,72",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction",
-      "label": "استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 3,
-      "community_name": "Community 3",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "64",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links",
-      "label": "حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 3,
-      "community_name": "Community 3",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "حفظ محتوای صفحه index و پیوندهای فرزند — index content and child links",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "65",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_tool_documents",
-      "label": "ابزار فهرست اسناد (documents) — documents tool",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 4,
-      "community_name": "Community 4",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ابزار فهرست اسناد (documents) — documents tool",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "97",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_tool_read_document",
-      "label": "ابزار خواندن سند (read_document) — read_document tool",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 4,
-      "community_name": "Community 4",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ابزار خواندن سند (read_document) — read_document tool",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "98",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_c04_document_candidate_and_verified_chain",
-      "label": "زنجیرهٔ سند نامزد تا سند تأییدشده و list→read (C04) — verified document chain",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 4,
-      "community_name": "Community 4",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "زنجیره سند نامزد تا سند تاییدشده و list→read (c04) — verified document chain",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "148",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_document_mime_signature_and_size",
-      "label": "اعتبارسنجی MIME، امضای واقعی، حجم و خواندن سند — document MIME/signature/size",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 4,
-      "community_name": "Community 4",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "اعتبارسنجی mime، امضای واقعی، حجم و خواندن سند — document mime/signature/size",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "83,148",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_pdf_text_quality_and_ocr",
-      "label": "کیفیت متن PDF، صفحات کم‌متن و OCR فارسی — PDF text quality and Persian OCR",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 4,
-      "community_name": "Community 4",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "کیفیت متن pdf، صفحات کم‌متن و ocr فارسی — pdf text quality and persian ocr",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "82,90",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_adapter_responsibilities",
-      "label": "نگه‌داشتن استثناها و نگاشت اختصاصی بانک در Adapter — bank Adapter responsibilities",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 5,
-      "community_name": "Community 5",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "نگه‌داشتن استثناها و نگاشت اختصاصی بانک در adapter — bank adapter responsibilities",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "24,102",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_bank_profile_responsibilities",
-      "label": "متمرکزکردن هویت، origin، prefix، State و route در Profile — bank Profile responsibilities",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 5,
-      "community_name": "Community 5",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "متمرکزکردن هویت، origin، prefix، state و route در profile — bank profile responsibilities",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "98",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_bank_shared_layer_responsibilities",
-      "label": "لایهٔ مشترک بانکداری به‌عنوان مرز معماری مستقل — shared banking layer boundary",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 5,
-      "community_name": "Community 5",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "لایه مشترک بانکداری به‌عنوان مرز معماری مستقل — shared banking layer boundary",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "24",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_core_public_responsibilities",
-      "label": "مسئولیت‌های Core عمومی و مستقل از حوزه — public Core responsibilities",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 5,
-      "community_name": "Community 5",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "مسيولیت‌های core عمومی و مستقل از حوزه — public core responsibilities",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "24",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
-      "label": "معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 5,
-      "community_name": "Community 5",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "معماری چهارلایه core، بانکداری مشترک، profile و adapter — four-layer architecture",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "24",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract",
-      "label": "قرارداد MCPResponse و وضعیت‌ها/تازگی پاسخ — response status and freshness contract",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 6,
-      "community_name": "Community 6",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "قرارداد mcpresponse و وضعیت‌ها/تازگی پاسخ — response status and freshness contract",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "108",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_tool_rss",
-      "label": "ابزار خوراک RSS (rss) — RSS tool",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 6,
-      "community_name": "Community 6",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ابزار خوراک rss (rss) — rss tool",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "103",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_c08_freshness_status_rss",
-      "label": "تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 6,
-      "community_name": "Community 6",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "تازگی، وضعیت live/cache/offline/partial و rss خالی (c08) — freshness and rss status",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "91,148",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_cache_freshness_per_item",
-      "label": "Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 6,
-      "community_name": "Community 6",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "141-143",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_rss_xml_and_date_validation",
-      "label": "اعتبارسنجی XML، تاریخ و شرح RSS/Atom — RSS XML and date validation",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 6,
-      "community_name": "Community 6",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "اعتبارسنجی xml، تاریخ و شرح rss/atom — rss xml and date validation",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "85,91",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_20_question_acceptance",
-      "label": "آزمون ثابت ۲۰ سؤال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 7,
-      "community_name": "Community 7",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ازمون ثابت ۲۰ سوال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "187,188",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_acceptance_live_vs_offline",
-      "label": "تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 7,
-      "community_name": "Community 7",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "تفکیک پذیرش زنده از ازمون افلاین و fixture — live vs offline acceptance",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "173,177",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_runtime_evidence_and_trace",
-      "label": "شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 7,
-      "community_name": "Community 7",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "شاهد مسیر اجرای واقعی با trace و ازمون مثبت — runtime evidence and trace",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "116,181",
-      "source_url": null
-    },
-    {
-      "id": "docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke",
-      "label": "تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 7,
-      "community_name": "Community 7",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "تفکیک ازمون معنایی از smoke و tools/list — semantic tests vs smoke",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "152,154,157,160-164",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_historical_crawler_precedence",
-      "label": "تقدم منع جاری خزشگر بر توصیهٔ تاریخی — current crawler ban precedence",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 8,
-      "community_name": "Community 8",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "تقدم منع جاری خزشگر بر توصیه تاریخی — current crawler ban precedence",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "5",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_mandatory_owner_no_crawler",
-      "label": "قید الزام‌آور مالک: crawler ممنوع؛ کشف مستقیم منابع مشخص — mandatory owner no-crawler rule",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 8,
-      "community_name": "Community 8",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "قید الزام‌اور مالک: crawler ممنوع؛ کشف مستقیم منابع مشخص — mandatory owner no-crawler rule",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "5",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_public_get_tls_scope",
-      "label": "۱۵ ابزار عمومی با HTTPS GET ناشناس و TLS معتبر — public GET/TLS scope",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 8,
-      "community_name": "Community 8",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "۱۵ ابزار عمومی با https get ناشناس و tls معتبر — public get/tls scope",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "7",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_independent_installation_and_lock",
-      "label": "محیط مستقل، نصب Wheel و حفظ lock — independent installation and lock",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 9,
-      "community_name": "Community 9",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "محیط مستقل، نصب wheel و حفظ lock — independent installation and lock",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "19,26,27",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_repeatable_build_and_smoke",
-      "label": "ساخت تکرارپذیر و پذیرش Wheel نصب‌شده در پلتفرم واقعی — repeatable build and installed-Wheel tests",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 9,
-      "community_name": "Community 9",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "ساخت تکرارپذیر و پذیرش wheel نصب‌شده در پلتفرم واقعی — repeatable build and installed-wheel tests",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "19,25-28",
-      "source_url": null
-    },
-    {
-      "id": "docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring",
-      "label": "نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring",
-      "_origin": "semantic",
-      "author": null,
-      "captured_at": null,
-      "community": 9,
-      "community_name": "Community 9",
-      "contributor": null,
-      "file_type": "concept",
-      "norm_label": "نسخه و sha-256 wheel و منع vendoring هسته — wheel version/hash and no vendoring",
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "28",
-      "source_url": null
-    }
-  ],
-  "links": [
-    {
-      "source": "docs_bank_public_mcp_development_playbook_20q_plan_and_rubric",
-      "target": "docs_bank_public_mcp_development_playbook_acceptance_criteria_axes",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "132-156",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_branches",
-      "target": "docs_shahab_mcp_engineering_lessons_table_workbook_structure",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "101",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_categories",
-      "target": "docs_bank_public_mcp_development_playbook_tool_list_pages",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "127",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_digital_systems",
-      "target": "docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "99",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_documents",
-      "target": "docs_bank_public_mcp_development_playbook_tool_read_document",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "127",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_list_pages",
-      "target": "docs_bank_public_mcp_development_playbook_tool_read_page",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "127",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_news",
-      "target": "docs_shahab_mcp_engineering_lessons_news_sort_before_limit",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "102",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_read_document",
-      "target": "docs_shahab_mcp_engineering_lessons_document_mime_signature_and_size",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "98",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_read_page",
-      "target": "docs_shahab_mcp_engineering_lessons_c07_content_root_selector_fallback",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "93",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_rss",
-      "target": "docs_shahab_mcp_engineering_lessons_rss_xml_and_date_validation",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "103",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_search",
-      "target": "docs_bank_public_mcp_development_playbook_tool_service_details",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "127",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_search",
-      "target": "docs_shahab_mcp_engineering_lessons_c06_persian_search_scope_ranking",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "96",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_services",
-      "target": "docs_bank_public_mcp_development_playbook_tool_service_details",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "127",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_sitemap",
-      "target": "docs_bank_public_mcp_development_playbook_tool_categories",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "127",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_c02_classification_provenance_unknown_conflict",
-      "target": "docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "60",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_c02_classification_provenance_unknown_conflict",
-      "target": "docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "60",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
-      "target": "docs_shahab_mcp_engineering_lessons_response_framing_size_schema",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "48-52",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_acceptance_criteria_axes",
-      "target": "docs_bank_public_mcp_development_playbook_test_result_classes",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "132-143",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_four_layer_runtime_architecture",
-      "target": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "23,84-86",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_historical_crawler_precedence",
-      "target": "docs_bank_public_mcp_development_playbook_public_get_tls_scope",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "5,7",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_independent_installation_and_lock",
-      "target": "docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "19,26,28",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
-      "target": "docs_bank_public_mcp_development_playbook_manifest_for_graph",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "11,78",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_knowledge_transfer_and_report",
-      "target": "docs_bank_public_mcp_development_playbook_manifest_for_graph",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "172-174",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_live_test_and_security_gate",
-      "target": "docs_bank_public_mcp_development_playbook_six_stdio_user_journeys",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "123-127",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_mandatory_owner_no_crawler",
-      "target": "docs_bank_public_mcp_development_playbook_historical_crawler_precedence",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "5",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_mission_inputs_and_ambiguity_gate",
-      "target": "docs_bank_public_mcp_development_playbook_time_budget_sequence",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "13,34-42,44,46-48,51,53,55",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_repeatable_build_and_smoke",
-      "target": "docs_bank_public_mcp_development_playbook_independent_installation_and_lock",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "19,25-28",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_scope_not_expand_to_other_bank",
-      "target": "docs_bank_public_mcp_development_playbook_mission_inputs_and_ambiguity_gate",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "13,15",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "target": "docs_bank_public_mcp_development_playbook_tool_contact",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "100",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "target": "docs_bank_public_mcp_development_playbook_tool_branches",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "101",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "target": "docs_bank_public_mcp_development_playbook_tool_news",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "102",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "target": "docs_bank_public_mcp_development_playbook_tool_rss",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "103",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "target": "docs_bank_public_mcp_development_playbook_tool_faq",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "104",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "target": "docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "86,108",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "target": "docs_bank_public_mcp_development_playbook_tool_sitemap",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "90",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "target": "docs_bank_public_mcp_development_playbook_tool_categories",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "91",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "target": "docs_bank_public_mcp_development_playbook_tool_list_pages",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "92",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "target": "docs_bank_public_mcp_development_playbook_tool_read_page",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "93",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "target": "docs_bank_public_mcp_development_playbook_tool_services",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "94",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "target": "docs_bank_public_mcp_development_playbook_tool_service_details",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "95",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "target": "docs_bank_public_mcp_development_playbook_tool_search",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "96",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "target": "docs_bank_public_mcp_development_playbook_tool_documents",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "97",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "target": "docs_bank_public_mcp_development_playbook_tool_read_document",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "98",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_contract_table",
-      "target": "docs_bank_public_mcp_development_playbook_tool_digital_systems",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "99",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_read_document",
-      "target": "docs_shahab_mcp_engineering_lessons_pdf_text_quality_and_ocr",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "98",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_20_question_acceptance",
-      "target": "docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "152",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_acceptance_live_vs_offline",
-      "target": "docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "152,173,177",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership",
-      "target": "docs_shahab_mcp_engineering_lessons_service_category_identity_and_relations",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "30,60",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle",
-      "target": "docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "60,109",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_c04_document_candidate_and_verified_chain",
-      "target": "docs_shahab_mcp_engineering_lessons_document_mime_signature_and_size",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "83,148",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence",
-      "target": "docs_shahab_mcp_engineering_lessons_digital_system_vs_link",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "80,84,113,148",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_c06_persian_search_scope_ranking",
-      "target": "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "92,148",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_c07_content_root_selector_fallback",
-      "target": "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "87,148",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_c08_freshness_status_rss",
-      "target": "docs_shahab_mcp_engineering_lessons_cache_freshness_per_item",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "141-143,148",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_c08_freshness_status_rss",
-      "target": "docs_shahab_mcp_engineering_lessons_rss_xml_and_date_validation",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "85,91,148",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
-      "target": "docs_shahab_mcp_engineering_lessons_absolute_crawler_ban",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "3",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
-      "target": "docs_shahab_mcp_engineering_lessons_no_recursive_link_traversal",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "3",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
-      "target": "docs_shahab_mcp_engineering_lessons_controlled_redirect",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "3,35",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_direct_source_discovery",
-      "target": "docs_shahab_mcp_engineering_lessons_absolute_crawler_ban",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "38,41",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_document_service_family_relationships",
-      "target": "docs_shahab_mcp_engineering_lessons_document_registry_independence",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "31,88",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_failure_classification",
-      "target": "docs_shahab_mcp_engineering_lessons_error_vs_absence_vs_partial",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "51,52,73,74,153",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_financial_field_semantics",
-      "target": "docs_shahab_mcp_engineering_lessons_financial_conflicts_and_missing_values",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "71-74",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
-      "target": "docs_shahab_mcp_engineering_lessons_adapter_responsibilities",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "24",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
-      "target": "docs_shahab_mcp_engineering_lessons_bank_profile_responsibilities",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "24",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
-      "target": "docs_shahab_mcp_engineering_lessons_bank_shared_layer_responsibilities",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "24",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
-      "target": "docs_shahab_mcp_engineering_lessons_core_public_responsibilities",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "24",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction",
-      "target": "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "64,65",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction",
-      "target": "docs_shahab_mcp_engineering_lessons_financial_field_semantics",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "64,72",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary",
-      "target": "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "3",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_history_is_not_current_evidence",
-      "target": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "3,25",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_incremental_capability_workflow",
-      "target": "docs_shahab_mcp_engineering_lessons_direct_source_discovery",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "12,41",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_no_speculative_factory_or_overgeneralization",
-      "target": "docs_shahab_mcp_engineering_lessons_reuse_installed_core",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "13-14,23,26",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_public_tool_registry_and_semantics",
-      "target": "docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "109",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_runtime_evidence_and_trace",
-      "target": "docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "116,154,181",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_source_version_and_hash_preflight",
-      "target": "docs_shahab_mcp_engineering_lessons_bounded_mission_and_checkpoint",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "15,18",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_time_budget_and_checkpoint",
-      "target": "docs_shahab_mcp_engineering_lessons_bounded_mission_and_checkpoint",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "15,208",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation",
-      "target": "docs_shahab_mcp_engineering_lessons_public_tool_registry_and_semantics",
-      "relation": "references",
-      "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "101,107-109",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_categories",
-      "target": "docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "91",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_contact",
-      "target": "docs_shahab_mcp_engineering_lessons_contact_evidence",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "100",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_bank_public_mcp_development_playbook_tool_read_document",
-      "target": "docs_shahab_mcp_engineering_lessons_c04_document_candidate_and_verified_chain",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "98",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle",
-      "target": "docs_shahab_mcp_engineering_lessons_public_tool_registry_and_semantics",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "60,109",
-      "weight": 1.0
-    },
-    {
-      "source": "docs_shahab_mcp_engineering_lessons_cache_freshness_per_item",
-      "target": "docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract",
-      "relation": "conceptually_related_to",
-      "_origin": "semantic",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "141-143",
-      "weight": 1.0
-    }
-  ],
-  "hyperedges": [
-    {
-      "id": "public_mcp_tool_surface",
-      "label": "The 15 public read-only MCP tools",
-      "nodes": [
-        "docs_bank_public_mcp_development_playbook_tool_sitemap",
-        "docs_bank_public_mcp_development_playbook_tool_categories",
-        "docs_bank_public_mcp_development_playbook_tool_list_pages",
-        "docs_bank_public_mcp_development_playbook_tool_read_page",
-        "docs_bank_public_mcp_development_playbook_tool_services",
-        "docs_bank_public_mcp_development_playbook_tool_service_details",
-        "docs_bank_public_mcp_development_playbook_tool_search",
-        "docs_bank_public_mcp_development_playbook_tool_documents",
-        "docs_bank_public_mcp_development_playbook_tool_read_document",
-        "docs_bank_public_mcp_development_playbook_tool_digital_systems",
-        "docs_bank_public_mcp_development_playbook_tool_contact",
-        "docs_bank_public_mcp_development_playbook_tool_branches",
-        "docs_bank_public_mcp_development_playbook_tool_news",
-        "docs_bank_public_mcp_development_playbook_tool_rss",
-        "docs_bank_public_mcp_development_playbook_tool_faq"
-      ],
-      "relation": "form",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1,
-      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "7,84,86,90-104"
-    }
-  ]
-}
-```
+## نمایهٔ کامل گره‌ها
+
+| # | ID | برچسب | منشأ | نوع | Community |
+|---:|---|---|---|---|---|
+| 1 | `docs_bank_public_mcp_development_playbook_four_layer_runtime_architecture` | معماری runtime چهارلایه و جایگاه قرارداد ۱۵ ابزار — four-layer runtime architecture | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:32` | concept | Community 0 |
+| 2 | `docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract` | قرارداد MCPResponse و وضعیت‌ها/تازگی پاسخ — response status and freshness contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:129` | concept | Community 0 |
+| 3 | `docs_bank_public_mcp_development_playbook_tool_branches` | ابزار شعب (branches) — branches tool | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:122` | concept | Community 0 |
+| 4 | `docs_bank_public_mcp_development_playbook_tool_categories` | ابزار دسته‌ها (categories) — categories tool | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:112` | concept | Community 0 |
+| 5 | `docs_bank_public_mcp_development_playbook_tool_contact` | ابزار تماس (contact) — contact tool | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:121` | concept | Community 0 |
+| 6 | `docs_bank_public_mcp_development_playbook_tool_contract_table` | قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:99,107,111-125` | concept | Community 0 |
+| 7 | `docs_bank_public_mcp_development_playbook_tool_digital_systems` | ابزار سامانه‌های دیجیتال (digital_systems) — digital_systems tool | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:120` | concept | Community 0 |
+| 8 | `docs_bank_public_mcp_development_playbook_tool_documents` | ابزار فهرست اسناد (documents) — documents tool | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:118` | concept | Community 0 |
+| 9 | `docs_bank_public_mcp_development_playbook_tool_faq` | ابزار پرسش‌های متداول (faq) — FAQ tool | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:125` | concept | Community 0 |
+| 10 | `docs_bank_public_mcp_development_playbook_tool_list_pages` | ابزار فهرست صفحات (list_pages) — list_pages tool | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:113` | concept | Community 0 |
+| 11 | `docs_bank_public_mcp_development_playbook_tool_news` | ابزار اخبار (news) — news tool | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:123` | concept | Community 0 |
+| 12 | `docs_bank_public_mcp_development_playbook_tool_read_document` | ابزار خواندن سند (read_document) — read_document tool | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:119` | concept | Community 0 |
+| 13 | `docs_bank_public_mcp_development_playbook_tool_read_page` | ابزار خواندن صفحه (read_page) — read_page tool | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:114` | concept | Community 0 |
+| 14 | `docs_bank_public_mcp_development_playbook_tool_rss` | ابزار خوراک RSS (rss) — RSS tool | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:124` | concept | Community 0 |
+| 15 | `docs_bank_public_mcp_development_playbook_tool_search` | ابزار جست‌وجو (search) — search tool | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:117` | concept | Community 0 |
+| 16 | `docs_bank_public_mcp_development_playbook_tool_service_details` | ابزار جزئیات خدمت (service_details) — service_details tool | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:116` | concept | Community 0 |
+| 17 | `docs_bank_public_mcp_development_playbook_tool_services` | ابزار خدمات (services) — services tool | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:115` | concept | Community 0 |
+| 18 | `docs_bank_public_mcp_development_playbook_tool_sitemap` | ابزار نقشهٔ سایت (sitemap) — sitemap tool | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:111` | concept | Community 0 |
+| 19 | `docs_shahab_mcp_engineering_lessons_c04_document_candidate_and_verified_chain` | زنجیرهٔ سند نامزد تا سند تأییدشده و list→read (C04) — verified document chain | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:172` | concept | Community 0 |
+| 20 | `docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence` | هویت، قابلیت، نسخه، پلتفرم و شاهد سامانهٔ دیجیتال (C05) — digital-system identity and evidence | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:96,100,172` | concept | Community 0 |
+| 21 | `docs_shahab_mcp_engineering_lessons_c08_freshness_status_rss` | تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:107,172` | concept | Community 0 |
+| 22 | `docs_shahab_mcp_engineering_lessons_cache_freshness_per_item` | Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:165-167` | concept | Community 0 |
+| 23 | `docs_shahab_mcp_engineering_lessons_contact_evidence` | استخراج تماس از متن برچسب‌دار یا tel با حفظ provenance — contact evidence | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:105` | concept | Community 0 |
+| 24 | `docs_shahab_mcp_engineering_lessons_digital_system_vs_link` | تفاوت کشف لینک با احراز سامانه و مقصد دیجیتال — digital system vs link | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:100` | concept | Community 0 |
+| 25 | `docs_shahab_mcp_engineering_lessons_document_mime_signature_and_size` | اعتبارسنجی MIME، امضای واقعی، حجم و خواندن سند — document MIME/signature/size | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:99,172` | concept | Community 0 |
+| 26 | `docs_shahab_mcp_engineering_lessons_news_sort_before_limit` | مرتب‌سازی و فیلتر خبر بر پایهٔ تاریخ پیش از limit — sort news before limit | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:107` | concept | Community 0 |
+| 27 | `docs_shahab_mcp_engineering_lessons_pdf_text_quality_and_ocr` | کیفیت متن PDF، صفحات کم‌متن و OCR فارسی — PDF text quality and Persian OCR | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:98,106` | concept | Community 0 |
+| 28 | `docs_shahab_mcp_engineering_lessons_rss_xml_and_date_validation` | اعتبارسنجی XML، تاریخ و شرح RSS/Atom — RSS XML and date validation | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:101,107` | concept | Community 0 |
+| 29 | `docs_shahab_mcp_engineering_lessons_table_workbook_structure` | حفظ ساختار جدول و Workbook، واحد، تاریخ و provenance — table and workbook structure | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:97` | concept | Community 0 |
+| 30 | `docs_shahab_mcp_engineering_lessons_current_read_only_scope` | سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5,44-47` | concept | Community 1 |
+| 31 | `docs_shahab_mcp_engineering_lessons_absolute_crawler_ban` | ممنوعیت مطلق توسعه، نصب، استفاده و اجرای خزشگر — absolute crawler ban | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5` | concept | Community 1 |
+| 32 | `docs_shahab_mcp_engineering_lessons_controlled_redirect` | تغییرمسیر کنترل‌شده با اعتبارسنجی میزبان، مقصد و TLS — controlled redirect | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:35` | concept | Community 1 |
+| 33 | `docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary` | مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5` | concept | Community 1 |
+| 34 | `docs_shahab_mcp_engineering_lessons_history_is_not_current_evidence` | دانش تاریخی، شاهد جاری نرخ یا وضعیت نیست — history is not current evidence | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:25` | concept | Community 1 |
+| 35 | `docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes` | جلوگیری از تکرار و نتیجه نامعلوم | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 6، خطوط 152–160` | concept | Community 1 |
+| 36 | `docs_shahab_mcp_engineering_lessons_no_recursive_link_traversal` | ممنوعیت پیمایش خودکار یا بازگشتی پیوندها و گردآوری انبوه — no recursive link traversal | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5` | concept | Community 1 |
+| 37 | `docs_shahab_mcp_engineering_lessons_service_discovery_and_registry` | کشف خدمت و رجیستر مسیر پایدار | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 1، خطوط 28–43` | concept | Community 1 |
+| 38 | `docs_shahab_mcp_engineering_lessons_versioned_contract` | قرارداد نسخه‌دار مقصد | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 1، خطوط 30–42` | concept | Community 1 |
+| 39 | `docs_shared_readonly_post_sd_d02` | POST خواندنی با مجوز دقیق SD-D02 | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR10، خطوط 44–47` | rationale | Community 1 |
+| 40 | `docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index` | گراف فقط نمایهٔ بازیابی است؛ اسناد مرجع حقیقت‌اند — graph as retrieval index | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:11,93` | concept | Community 10 |
+| 41 | `docs_bank_public_mcp_development_playbook_knowledge_transfer_and_report` | تحویل شواهد، آزمون، نسخه، پوشش، محدودیت و Manifest — knowledge transfer and report | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:211,215,219` | concept | Community 10 |
+| 42 | `docs_bank_public_mcp_development_playbook_manifest_for_graph` | Manifest گراف با نسخه، فرمان و hash ورودی/خروجی — graph manifest | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:93` | concept | Community 10 |
+| 43 | `docs_bank_public_mcp_development_playbook_mission_inputs_and_ambiguity_gate` | ورودی‌های مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:13` | concept | Community 11 |
+| 44 | `docs_bank_public_mcp_development_playbook_scope_not_expand_to_other_bank` | عدم انتقال داده و fixture بانک دیگر به مقصد — do not expand scope to another bank | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:15` | concept | Community 11 |
+| 45 | `docs_bank_public_mcp_development_playbook_time_budget_sequence` | ترتیب اجرا و بودجهٔ زمانی نمونه؛ هدف زمان تضمین‌شده نیست — time budget sequence | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:47-55,57,59-61,64,66,68` | concept | Community 11 |
+| 46 | `docs_shahab_mcp_engineering_lessons_bounded_mission_and_checkpoint` | محدودکردن مأموریت و ثبت checkpoint — bounded mission and checkpoint | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:15,18` | concept | Community 13 |
+| 47 | `docs_shahab_mcp_engineering_lessons_source_version_and_hash_preflight` | کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:18` | concept | Community 13 |
+| 48 | `docs_shahab_mcp_engineering_lessons_time_budget_and_checkpoint` | بودجهٔ کل زمان، توقف در سقف و checkpoint — time budget and checkpoint | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:253,260,262,265` | concept | Community 13 |
+| 49 | `docs_bank_public_mcp_development_playbook_20q_plan_and_rubric` | طرح و rubric آزمون ۲۰ سؤال، پنج معیار و امتیاز /200 — 20-question plan and rubric | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:191,193` | concept | Community 14 |
+| 50 | `docs_bank_public_mcp_development_playbook_acceptance_criteria_axes` | محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:164-171,173` | concept | Community 14 |
+| 51 | `docs_bank_public_mcp_development_playbook_test_result_classes` | طبقه‌بندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:175` | concept | Community 14 |
+| 52 | `docs_bank_public_mcp_development_playbook_live_test_and_security_gate` | آزمون محتوایی زنده و gate امنیتی transport — live test and security gate | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:155,157-158` | concept | Community 15 |
+| 53 | `docs_bank_public_mcp_development_playbook_six_stdio_user_journeys` | شش گردش پذیرش واقعی MCP/STDIO — six STDIO user journeys | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:159` | concept | Community 15 |
+| 54 | `docs_shahab_mcp_engineering_lessons_document_registry_independence` | استقلال رجیستر اسناد از جست‌وجوی صفحات و دستهٔ services — independent document registry | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:31` | concept | Community 16 |
+| 55 | `docs_shahab_mcp_engineering_lessons_document_service_family_relationships` | رابطهٔ سند، محصول، صفحهٔ معرفی و خانوادهٔ خدمت — document/product/service-family relations | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:104` | concept | Community 16 |
+| 56 | `docs_shahab_mcp_engineering_lessons_error_vs_absence_vs_partial` | تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:55-56,89-90` | concept | Community 17 |
+| 57 | `docs_shahab_mcp_engineering_lessons_failure_classification` | طبقه‌بندی نقص دریافت، کشف، استخراج، استدلال، منبع و امنیت — failure classification | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:177` | concept | Community 17 |
+| 58 | `docs_shahab_mcp_engineering_lessons_no_speculative_factory_or_overgeneralization` | پرهیز از Factory فرضی و تعمیم بی‌شاهد — no speculative factory or overgeneralization | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:13-14` | concept | Community 18 |
+| 59 | `docs_shahab_mcp_engineering_lessons_reuse_installed_core` | بازاستفاده از Core نصب‌شده؛ پرهیز از کپی و پیاده‌سازی موازی — reuse installed Core | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:23,26` | concept | Community 18 |
+| 60 | `docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance` | تفکیک رزرو، dispatch و provenance | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR11، خطوط 235–238` | concept | Community 19 |
+| 61 | `docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash` | شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:52,58` | concept | Community 19 |
+| 62 | `docs_shahab_mcp_engineering_lessons_rea_vs_html_parser` | تفکیک تحلیل REA از parser مستقیم HTML | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR2، خطوط 66–69` | concept | Community 19 |
+| 63 | `docs_shahab_mcp_engineering_lessons_response_framing_size_schema` | اعتبارسنجی framing، اندازه و schema پاسخ — response framing, size and schema | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:53-56` | concept | Community 19 |
+| 64 | `docs_shahab_mcp_engineering_lessons_transport_error_taxonomy` | تفکیک لایه‌های خطای شبکه و منبع | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 2 و درس PR7/PR11، خطوط 48–65` | concept | Community 19 |
+| 65 | `docs_shahab_mcp_engineering_lessons_host_owned_budget` | بودجه تجمعی با مرجعیت میزبان | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس TK05/PR12، خطوط 110–113` | rationale | Community 19 |
+| 66 | `docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership` | هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:72` | concept | Community 2 |
+| 67 | `docs_shahab_mcp_engineering_lessons_c02_classification_provenance_unknown_conflict` | طبقه‌بندی با provenance و وضعیت unknown/conflict (C02) — classification provenance and conflicts | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:72` | concept | Community 2 |
+| 68 | `docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle` | رابطهٔ نوع‌دار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:72` | concept | Community 2 |
+| 69 | `docs_shahab_mcp_engineering_lessons_gate_distinctions` | تفکیک گیت‌های G1 تا G3 | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 9، خطوط 251–253` | concept | Community 2 |
+| 70 | `docs_shahab_mcp_engineering_lessons_package_and_skill_gates` | گیت‌های بسته، Wheel و اسکیل | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR12–PR14، خطوط 247–250` | concept | Community 2 |
+| 71 | `docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart` | رجیستری پایدار و اعتبار شناسه پس از Restart — persistent registry and restart | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:34,129` | concept | Community 2 |
+| 72 | `docs_shahab_mcp_engineering_lessons_public_tool_registry_and_semantics` | تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:85,93,129` | concept | Community 2 |
+| 73 | `docs_shahab_mcp_engineering_lessons_service_category_identity_and_relations` | تفکیک صفحهٔ دسته از محصول مستقل و حفظ رابطهٔ والد/فرزند — category identity and product relation | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:30` | concept | Community 2 |
+| 74 | `docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation` | تفکیک Transport، ثبت ابزار، قابلیت، parser و HTTP client — tool contract and transport separation | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:121,125-128` | concept | Community 2 |
+| 75 | `docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance` | Wheel، RECORD و provenance نصب | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR14، خطوط 243–246` | concept | Community 2 |
+| 76 | `docs_shahab_mcp_engineering_lessons_wheel_runtime_independence` | هویت Wheel و استقلال Runtime | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 4، خطوط 115، 134–142` | concept | Community 2 |
+| 77 | `docs_shahab_mcp_engineering_lessons_file_and_pdf_extraction` | استخراج PDF و فایل | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 3، خطوط 100–109` | concept | Community 21 |
+| 78 | `docs_shahab_mcp_engineering_lessons_general_and_specialized_extraction` | استخراج عمومی و تخصصی محتوا | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 3، خطوط 78–109` | concept | Community 21 |
+| 79 | `docs_shahab_mcp_engineering_lessons_product_details_and_financial_fields` | جزئیات محصول و معنای فیلدهای مالی | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 3، خطوط 82–99` | concept | Community 21 |
+| 80 | `docs_shahab_mcp_engineering_lessons_fixture_isolation_and_clean_checkout` | جداسازی Fixture و checkout تمیز | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR9، خطوط 197–200` | concept | Community 22 |
+| 81 | `docs_shahab_mcp_engineering_lessons_tool_result_vs_content_result` | تمایز نتیجه ابزار از نتیجه محتوا | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR8/PR9، خطوط 201–205` | concept | Community 22 |
+| 82 | `docs_shahab_mcp_engineering_lessons_graph_identity_and_lifecycle` | هویت گراف داده و چرخه عمر | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:هویت، گراف داده و چرخه عمر، خطوط 70–73` | concept | Community 23 |
+| 83 | `docs_shahab_mcp_engineering_lessons_link_local_context` | بافت محلی پیوند | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس TK08/PR12، خطوط 74–77` | concept | Community 23 |
+| 84 | `docs_shahab_mcp_engineering_lessons_contract_capture` | ثبت قرارداد ابزار و Capture | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR1/PR4/PR5/PR8، خطوط 231–234` | concept | Community 24 |
+| 85 | `docs_shahab_mcp_engineering_lessons_c06_persian_search_scope_ranking` | جست‌وجوی فارسی، رتبه‌بندی، snippet و محدودهٔ بانک (C06) — Persian search scope and ranking | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:108,172` | concept | Community 3 |
+| 86 | `docs_shahab_mcp_engineering_lessons_c07_content_root_selector_fallback` | ریشهٔ محتوا، selector، fallback و warning (C07) — content root and selector fallback | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:103,172` | concept | Community 3 |
+| 87 | `docs_shahab_mcp_engineering_lessons_financial_conflicts_and_missing_values` | تفکیک تعارض، مقدار مفقود، شکست استخراج، صفر و null — financial conflicts and missing values | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:87,89-90` | concept | Community 3 |
+| 88 | `docs_shahab_mcp_engineering_lessons_financial_field_semantics` | معنای فیلدهای مالی: مبلغ، واحد، نرخ، مدت و قید — financial field semantics | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:83,88` | concept | Community 3 |
+| 89 | `docs_shahab_mcp_engineering_lessons_generic_public_content_extraction` | استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:80` | concept | Community 3 |
+| 90 | `docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links` | حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:81` | concept | Community 3 |
+| 91 | `docs_shahab_mcp_engineering_lessons_adapter_responsibilities` | نگه‌داشتن استثناها و نگاشت اختصاصی بانک در Adapter — bank Adapter responsibilities | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:24,122` | concept | Community 5 |
+| 92 | `docs_shahab_mcp_engineering_lessons_bank_profile_responsibilities` | متمرکزکردن هویت، origin، prefix، State و route در Profile — bank Profile responsibilities | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:118` | concept | Community 5 |
+| 93 | `docs_shahab_mcp_engineering_lessons_bank_shared_layer_responsibilities` | لایهٔ مشترک بانکداری به‌عنوان مرز معماری مستقل — shared banking layer boundary | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:24` | concept | Community 5 |
+| 94 | `docs_shahab_mcp_engineering_lessons_core_public_responsibilities` | مسئولیت‌های Core عمومی و مستقل از حوزه — public Core responsibilities | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:24` | concept | Community 5 |
+| 95 | `docs_shahab_mcp_engineering_lessons_four_layer_architecture` | معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:24` | concept | Community 5 |
+| 96 | `docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring` | آزمون ثابت و طبقه‌بندی شکاف | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 8، خطوط 222–230` | concept | Community 6 |
+| 97 | `docs_shahab_mcp_engineering_lessons_freeze_integrity` | حفظ Freeze و رد قبولی صوری | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR13، خطوط 239–242` | concept | Community 6 |
+| 98 | `docs_shahab_mcp_engineering_lessons_grouped_reads_cache_freshness` | Read گروهی، Cache و تازگی | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 7، خطوط 161–173` | concept | Community 6 |
+| 99 | `docs_shahab_mcp_engineering_lessons_historical_run_identity` | شناسه اجرا، deadline و مقایسه تاریخی | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR3، خطوط 193–196` | concept | Community 6 |
+| 100 | `docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels` | سطوح شاهد پذیرش MCP | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 8، خطوط 174–220` | concept | Community 6 |
+| 101 | `docs_shahab_mcp_engineering_lessons_retrieval_quality` | کیفیت بازیابی و پاسخ منبع‌دار | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش‌های 7–8، خطوط 170–192` | concept | Community 6 |
+| 102 | `docs_shahab_mcp_engineering_lessons_20_question_acceptance` | آزمون ثابت ۲۰ سؤال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:224-225` | concept | Community 7 |
+| 103 | `docs_shahab_mcp_engineering_lessons_acceptance_live_vs_offline` | تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:210,214` | concept | Community 7 |
+| 104 | `docs_shahab_mcp_engineering_lessons_runtime_evidence_and_trace` | شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:136,218` | concept | Community 7 |
+| 105 | `docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke` | تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:176,178,181,184-188` | concept | Community 7 |
+| 106 | `docs_bank_public_mcp_development_playbook_historical_crawler_precedence` | تقدم منع جاری خزشگر بر توصیهٔ تاریخی — current crawler ban precedence | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:5` | concept | Community 8 |
+| 107 | `docs_bank_public_mcp_development_playbook_mandatory_owner_no_crawler` | قید الزام‌آور مالک: crawler ممنوع؛ کشف مستقیم منابع مشخص — mandatory owner no-crawler rule | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:5` | concept | Community 8 |
+| 108 | `docs_bank_public_mcp_development_playbook_public_get_tls_scope` | ۱۵ ابزار عمومی با HTTPS GET ناشناس و TLS معتبر — public GET/TLS scope | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:7` | concept | Community 8 |
+| 109 | `docs_shahab_mcp_engineering_lessons_authoritative_sources` | مرجعیت اسناد، کد و گراف | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:مقدمه و اصول اجرایی، خطوط 5–7، 21–22` | concept | Community 8 |
+| 110 | `docs_shahab_mcp_engineering_lessons_direct_source_discovery` | کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:38,41` | concept | Community 8 |
+| 111 | `docs_shahab_mcp_engineering_lessons_incremental_capability_workflow` | چرخهٔ نیاز تا منبع، استخراج، ثبت ابزار و تطبیق پاسخ — incremental capability workflow | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:12` | concept | Community 8 |
+| 112 | `docs_shahab_mcp_engineering_lessons_performance_measurement` | اندازه‌گیری زمان و عملکرد | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 9، خطوط 251–270` | concept | Community 8 |
+| 113 | `docs_shahab_mcp_engineering_lessons_knowledge_maintenance` | قاعده نگهداری سند دانش | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:قاعده نگهداری سند، خطوط 271–273` | rationale | Community 8 |
+| 114 | `docs_bank_public_mcp_development_playbook_independent_installation_and_lock` | محیط مستقل، نصب Wheel و حفظ lock — independent installation and lock | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:28,35-36` | concept | Community 9 |
+| 115 | `docs_bank_public_mcp_development_playbook_repeatable_build_and_smoke` | ساخت تکرارپذیر و پذیرش Wheel نصب‌شده در پلتفرم واقعی — repeatable build and installed-Wheel tests | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:28,34-37` | concept | Community 9 |
+| 116 | `docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring` | نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:37` | concept | Community 9 |
+| 117 | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` | قرارداد ۱۵ ابزار اطلاعات عمومی | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L7, L32, L99-L130` | concept | Community 0 |
+| 118 | `docs_bank_public_mcp_development_playbook_real_core_path_trace` | اثبات استفادهٔ واقعی از Core در مسیر ابزارها | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L40-L44` | concept | Community 0 |
+| 119 | `docs_bank_public_mcp_development_playbook_no_write_login_transactions` | ممنوعیت POST نوشتنی، login و تراکنش | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L7, L158` | rationale | Community 1 |
+| 120 | `docs_bank_public_mcp_development_playbook_approved_source_identity` | ثبت نسخه و SHA-256 اسناد، skill، گراف و Wheel | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L17-L19` | concept | Community 10 |
+| 121 | `docs_bank_public_mcp_development_playbook_authoritative_inputs` | منابع مرجع و ورودی مأموریت | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L11-L19` | concept | Community 10 |
+| 122 | `docs_bank_public_mcp_development_playbook_final_delivery_manifest` | تحویل، checkpoint و شواهد قابل بازتولید | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L213-L219` | concept | Community 10 |
+| 123 | `docs_bank_public_mcp_development_playbook_graph_retrieval_audit` | ممیزی رفتاری بازیابی گراف با query، نتیجه و تصمیم | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L205-L207` | concept | Community 10 |
+| 124 | `docs_bank_public_mcp_development_playbook_installed_graphify_guide` | راهنما و قرارداد استخراج Graphify نصب‌شده | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L207-L209` | concept | Community 10 |
+| 125 | `docs_bank_public_mcp_development_playbook_knowledge_gate` | دروازهٔ دانش پیش از retry، تغییر یا اعلام مانع | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L70-L74` | concept | Community 10 |
+| 126 | `docs_bank_public_mcp_development_playbook_graphify_full_source_extraction` | استخراج Graphify از متن کامل دو سند مادر | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L207, L209, L217` | rationale | Community 10 |
+| 127 | `docs_bank_public_mcp_development_playbook_no_damaging_history` | حفظ اسناد معتبر و شواهد تاریخی | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L19` | rationale | Community 10 |
+| 128 | `docs_bank_public_mcp_development_playbook_parent_documents_immutable` | ثبت تغییر اسناد مادر از مسیر commit و PR با تأیید مالک | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L215-L217` | rationale | Community 10 |
+| 129 | `docs_bank_public_mcp_development_playbook_gate_evidence_levels` | تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L134-L142` | concept | Community 12 |
+| 130 | `docs_bank_public_mcp_development_playbook_question_scoring` | امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L188-L202` | concept | Community 12 |
+| 131 | `docs_bank_public_mcp_development_playbook_twenty_question_acceptance` | آزمون ثابت ۲۰ سؤال با plan و run معتبر | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L184-L202` | concept | Community 12 |
+| 132 | `docs_bank_public_mcp_development_playbook_separate_bank_state` | جداسازی محیط مجازی، State و Evidence هر بانک | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L35-L44` | concept | Community 20 |
+| 133 | `docs_bank_public_mcp_development_playbook_wheel_provenance` | اثبات نسخه و منشأ Wheel مرجع | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L23-L31` | concept | Community 20 |
+| 134 | `docs_bank_public_mcp_development_playbook_versioned_dependency` | وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L34-L44` | rationale | Community 20 |
+| 135 | `docs_bank_public_mcp_development_playbook_budget_atomicity` | رزرو و تسویهٔ اتمیک بودجهٔ مشترک | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L144-L146` | concept | Community 3 |
+| 136 | `docs_bank_public_mcp_development_playbook_dom_link_context` | بافت محدود و منبع‌دار پیوند از DOM | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L146` | concept | Community 3 |
+| 137 | `docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow` | چرخهٔ منبع رسمی تا assertion محتوایی MCP | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L76` | concept | Community 3 |
+| 138 | `docs_bank_public_mcp_development_playbook_no_http_200_assumption` | HTTP 200 به‌تنهایی اعتبار محتوا را ثابت نمی‌کند | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L76, L81` | rationale | Community 3 |
+| 139 | `docs_bank_public_mcp_development_playbook_mission_owner_scope` | دامنه و سقف مأموریت تعیین‌شده توسط مالک | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L7, L11-L15, L60-L68` | concept | Community 4 |
+| 140 | `docs_bank_public_mcp_development_playbook_mission_time_budget` | بودجه، ترتیب اجرا و توقف مأموریت | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L45-L68` | concept | Community 4 |
+| 141 | `docs_bank_public_mcp_development_playbook_monotonic_utc_timing` | اندازه‌گیری زمان monotonic و UTC | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L56-L61, L67-L68` | concept | Community 4 |
+| 142 | `docs_bank_public_mcp_development_playbook_productivity_validation` | اعتبارسنجی بهره‌وری در شرایط همسان | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L223-L231` | concept | Community 4 |
+| 143 | `docs_bank_public_mcp_development_playbook_no_false_pass_partial` | نتیجهٔ PARTIAL یا NOT_RUN به‌جای PASS صوری | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L64-L68` | rationale | Community 4 |
+| 144 | `docs_bank_public_mcp_development_playbook_not_measured_is_not_zero` | ثبت NOT_MEASURED برای دادهٔ ناموجود | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L231` | rationale | Community 4 |
+| 145 | `docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven` | هدف ۶۰ دقیقه‌ای و ظرفیت روزانه هنوز اثبات‌نشده | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L7, L45-L68, L223-L231` | rationale | Community 4 |
+| 146 | `docs_bank_public_mcp_development_playbook_bank_adapter` | Adapter برای استثناها و تفسیر اختصاصی بانک | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L32` | concept | Community 5 |
+| 147 | `docs_bank_public_mcp_development_playbook_bank_profile` | Profile بانک: هویت، منابع مجاز، routes، تنظیمات و selectors | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L32` | concept | Community 5 |
+| 148 | `docs_bank_public_mcp_development_playbook_banking_shared_layer` | لایهٔ مشترک بانکداری: قرارداد ابزارها و مدل/منطق مشترک | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L32` | concept | Community 5 |
+| 149 | `docs_bank_public_mcp_development_playbook_public_core` | هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L32` | concept | Community 5 |
+| 150 | `docs_bank_public_mcp_development_playbook_core_change_authorization` | تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L39` | rationale | Community 5 |
+
+## روابط چندگرهی
+
+| ID | برچسب | رابطه | گره‌های عضو | منشأ |
+|---|---|---|---|---|
+| `public_mcp_tool_surface` | The 15 public read-only MCP tools | `form` | `docs_bank_public_mcp_development_playbook_tool_sitemap`, `docs_bank_public_mcp_development_playbook_tool_categories`, `docs_bank_public_mcp_development_playbook_tool_list_pages`, `docs_bank_public_mcp_development_playbook_tool_read_page`, `docs_bank_public_mcp_development_playbook_tool_services`, `docs_bank_public_mcp_development_playbook_tool_service_details`, `docs_bank_public_mcp_development_playbook_tool_search`, `docs_bank_public_mcp_development_playbook_tool_documents`, `docs_bank_public_mcp_development_playbook_tool_read_document`, `docs_bank_public_mcp_development_playbook_tool_digital_systems`, `docs_bank_public_mcp_development_playbook_tool_contact`, `docs_bank_public_mcp_development_playbook_tool_branches`, `docs_bank_public_mcp_development_playbook_tool_news`, `docs_bank_public_mcp_development_playbook_tool_rss`, `docs_bank_public_mcp_development_playbook_tool_faq` | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:7,84,86,90-104` |
+| `playbook_evidence_based_mission_delivery` | چرخهٔ مستند از ورودی مرجع تا تحویل قابل بازتولید | `form` | `docs_bank_public_mcp_development_playbook_authoritative_inputs`, `docs_bank_public_mcp_development_playbook_approved_source_identity`, `docs_bank_public_mcp_development_playbook_wheel_provenance`, `docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow`, `docs_bank_public_mcp_development_playbook_gate_evidence_levels`, `docs_bank_public_mcp_development_playbook_final_delivery_manifest` | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:` |
+| `shahab_mcp_engineering_lessons_evidence_chain` | زنجیره شواهد دریافت تا پذیرش | `form` | `docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash`, `docs_shahab_mcp_engineering_lessons_response_framing_size_schema`, `docs_shahab_mcp_engineering_lessons_retrieval_quality`, `docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels` | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:` |
+
+## فهرست کامل روابط جهت‌دار
+
+پیکان‌ها جهت منبع به مقصد را نشان می‌دهند. `confidence`, `context` و مکان منبع از JSON حفظ شده‌اند.
+
+| # | از | رابطه | به | اعتماد | زمینه | منشأ |
+|---:|---|---|---|---|---|---|
+| 1 | `docs_bank_public_mcp_development_playbook_tool_categories` · ابزار دسته‌ها (categories) — categories tool | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_tool_list_pages` · ابزار فهرست صفحات (list_pages) — list_pages tool | EXTRACTED (1.0) | acceptance | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:159` |
+| 2 | `docs_bank_public_mcp_development_playbook_tool_list_pages` · ابزار فهرست صفحات (list_pages) — list_pages tool | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_tool_read_page` · ابزار خواندن صفحه (read_page) — read_page tool | EXTRACTED (1.0) | acceptance | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:159` |
+| 3 | `docs_bank_public_mcp_development_playbook_tool_search` · ابزار جست‌وجو (search) — search tool | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_tool_service_details` · ابزار جزئیات خدمت (service_details) — service_details tool | EXTRACTED (1.0) | acceptance | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:159` |
+| 4 | `docs_bank_public_mcp_development_playbook_tool_services` · ابزار خدمات (services) — services tool | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_tool_service_details` · ابزار جزئیات خدمت (service_details) — service_details tool | EXTRACTED (1.0) | acceptance | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:159` |
+| 5 | `docs_bank_public_mcp_development_playbook_tool_sitemap` · ابزار نقشهٔ سایت (sitemap) — sitemap tool | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_tool_categories` · ابزار دسته‌ها (categories) — categories tool | EXTRACTED (1.0) | acceptance | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:159` |
+| 6 | `docs_shahab_mcp_engineering_lessons_public_tool_registry_and_semantics` · تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics | `references` | `docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart` · رجیستری پایدار و اعتبار شناسه پس از Restart — persistent registry and restart | EXTRACTED (1.0) | architecture | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:129` |
+| 7 | `docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation` · تفکیک Transport، ثبت ابزار، قابلیت، parser و HTTP client — tool contract and transport separation | `references` | `docs_shahab_mcp_engineering_lessons_public_tool_registry_and_semantics` · تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics | EXTRACTED (1.0) | architecture | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:121,127-129` |
+| 8 | `docs_bank_public_mcp_development_playbook_bank_profile` · Profile بانک: هویت، منابع مجاز، routes، تنظیمات و selectors | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_bank_adapter` · Adapter برای استثناها و تفسیر اختصاصی بانک | EXTRACTED (1.0) | architecture-wheel | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L32` |
+| 9 | `docs_bank_public_mcp_development_playbook_banking_shared_layer` · لایهٔ مشترک بانکداری: قرارداد ابزارها و مدل/منطق مشترک | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_bank_profile` · Profile بانک: هویت، منابع مجاز، routes، تنظیمات و selectors | EXTRACTED (1.0) | architecture-wheel | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L32` |
+| 10 | `docs_bank_public_mcp_development_playbook_public_core` · هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_banking_shared_layer` · لایهٔ مشترک بانکداری: قرارداد ابزارها و مدل/منطق مشترک | EXTRACTED (1.0) | architecture-wheel | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L32` |
+| 11 | `docs_bank_public_mcp_development_playbook_versioned_dependency` · وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_separate_bank_state` · جداسازی محیط مجازی، State و Evidence هر بانک | EXTRACTED (1.0) | architecture-wheel | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L34-L44` |
+| 12 | `docs_bank_public_mcp_development_playbook_wheel_provenance` · اثبات نسخه و منشأ Wheel مرجع | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_versioned_dependency` · وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core | EXTRACTED (1.0) | architecture-wheel | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L23-L44` |
+| 13 | `docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation` · تفکیک Transport، ثبت ابزار، قابلیت، parser و HTTP client — tool contract and transport separation | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_wheel_runtime_independence` · هویت Wheel و استقلال Runtime | EXTRACTED (1.0) | architecture-wheel | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 4، خطوط 114–142` |
+| 14 | `docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance` · Wheel، RECORD و provenance نصب | `implements` | `docs_shahab_mcp_engineering_lessons_wheel_runtime_independence` · هویت Wheel و استقلال Runtime | EXTRACTED (1.0) | architecture-wheel | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR14، خطوط 243–246` |
+| 15 | `docs_bank_public_mcp_development_playbook_four_layer_runtime_architecture` · معماری runtime چهارلایه و جایگاه قرارداد ۱۵ ابزار — four-layer runtime architecture | `references` | `docs_bank_public_mcp_development_playbook_tool_contract_table` · قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | EXTRACTED (1.0) | architecture-wheel | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:32,99,106-107` |
+| 16 | `docs_bank_public_mcp_development_playbook_independent_installation_and_lock` · محیط مستقل، نصب Wheel و حفظ lock — independent installation and lock | `references` | `docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring` · نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring | EXTRACTED (1.0) | architecture-wheel | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:28,35,37` |
+| 17 | `docs_bank_public_mcp_development_playbook_real_core_path_trace` · اثبات استفادهٔ واقعی از Core در مسیر ابزارها | `references` | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | EXTRACTED (1.0) | architecture-wheel | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L40` |
+| 18 | `docs_bank_public_mcp_development_playbook_repeatable_build_and_smoke` · ساخت تکرارپذیر و پذیرش Wheel نصب‌شده در پلتفرم واقعی — repeatable build and installed-Wheel tests | `references` | `docs_bank_public_mcp_development_playbook_independent_installation_and_lock` · محیط مستقل، نصب Wheel و حفظ lock — independent installation and lock | EXTRACTED (1.0) | architecture-wheel | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:28,34-37` |
+| 19 | `docs_shahab_mcp_engineering_lessons_four_layer_architecture` · معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture | `references` | `docs_bank_public_mcp_development_playbook_bank_adapter` · Adapter برای استثناها و تفسیر اختصاصی بانک | EXTRACTED (1.0) | architecture-wheel | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L32` |
+| 20 | `docs_shahab_mcp_engineering_lessons_four_layer_architecture` · معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture | `references` | `docs_bank_public_mcp_development_playbook_bank_profile` · Profile بانک: هویت، منابع مجاز، routes، تنظیمات و selectors | EXTRACTED (1.0) | architecture-wheel | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L32` |
+| 21 | `docs_shahab_mcp_engineering_lessons_four_layer_architecture` · معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture | `references` | `docs_bank_public_mcp_development_playbook_banking_shared_layer` · لایهٔ مشترک بانکداری: قرارداد ابزارها و مدل/منطق مشترک | EXTRACTED (1.0) | architecture-wheel | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L32` |
+| 22 | `docs_shahab_mcp_engineering_lessons_four_layer_architecture` · معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture | `references` | `docs_bank_public_mcp_development_playbook_public_core` · هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP | EXTRACTED (1.0) | architecture-wheel | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L32` |
+| 23 | `docs_shahab_mcp_engineering_lessons_no_speculative_factory_or_overgeneralization` · پرهیز از Factory فرضی و تعمیم بی‌شاهد — no speculative factory or overgeneralization | `references` | `docs_shahab_mcp_engineering_lessons_reuse_installed_core` · بازاستفاده از Core نصب‌شده؛ پرهیز از کپی و پیاده‌سازی موازی — reuse installed Core | EXTRACTED (1.0) | architecture-wheel | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:13-14,23,26` |
+| 24 | `docs_bank_public_mcp_development_playbook_budget_atomicity` · رزرو و تسویهٔ اتمیک بودجهٔ مشترک | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow` · چرخهٔ منبع رسمی تا assertion محتوایی MCP | EXTRACTED (1.0) | budget | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L144-L146` |
+| 25 | `docs_bank_public_mcp_development_playbook_mission_time_budget` · بودجه، ترتیب اجرا و توقف مأموریت | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven` · هدف ۶۰ دقیقه‌ای و ظرفیت روزانه هنوز اثبات‌نشده | EXTRACTED (1.0) | budget | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L45-L68` |
+| 26 | `docs_shahab_mcp_engineering_lessons_host_owned_budget` · بودجه تجمعی با مرجعیت میزبان | `implements` | `docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance` · تفکیک رزرو، dispatch و provenance | EXTRACTED (1.0) | budget | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس TK05 و PR11، خطوط 110–113، 235–238` |
+| 27 | `docs_bank_public_mcp_development_playbook_no_false_pass_partial` · نتیجهٔ PARTIAL یا NOT_RUN به‌جای PASS صوری | `rationale_for` | `docs_bank_public_mcp_development_playbook_mission_time_budget` · بودجه، ترتیب اجرا و توقف مأموریت | EXTRACTED (1.0) | budget | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L64-L68` |
+| 28 | `docs_bank_public_mcp_development_playbook_mission_time_budget` · بودجه، ترتیب اجرا و توقف مأموریت | `references` | `docs_bank_public_mcp_development_playbook_monotonic_utc_timing` · اندازه‌گیری زمان monotonic و UTC | EXTRACTED (1.0) | budget | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L56-L68` |
+| 29 | `docs_shahab_mcp_engineering_lessons_time_budget_and_checkpoint` · بودجهٔ کل زمان، توقف در سقف و checkpoint — time budget and checkpoint | `references` | `docs_shahab_mcp_engineering_lessons_bounded_mission_and_checkpoint` · محدودکردن مأموریت و ثبت checkpoint — bounded mission and checkpoint | EXTRACTED (1.0) | budget | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:15,265` |
+| 30 | `docs_bank_public_mcp_development_playbook_dom_link_context` · بافت محدود و منبع‌دار پیوند از DOM | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow` · چرخهٔ منبع رسمی تا assertion محتوایی MCP | EXTRACTED (1.0) | content | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L146` |
+| 31 | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract` · قرارداد MCPResponse و وضعیت‌ها/تازگی پاسخ — response status and freshness contract | EXTRACTED (1.0) | content | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L127-L130` |
+| 32 | `docs_bank_public_mcp_development_playbook_tool_documents` · ابزار فهرست اسناد (documents) — documents tool | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_tool_read_document` · ابزار خواندن سند (read_document) — read_document tool | EXTRACTED (1.0) | content | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:159` |
+| 33 | `docs_bank_public_mcp_development_playbook_tool_read_document` · ابزار خواندن سند (read_document) — read_document tool | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_document_mime_signature_and_size` · اعتبارسنجی MIME، امضای واقعی، حجم و خواندن سند — document MIME/signature/size | EXTRACTED (1.0) | content | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:119` |
+| 34 | `docs_bank_public_mcp_development_playbook_tool_read_page` · ابزار خواندن صفحه (read_page) — read_page tool | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_c07_content_root_selector_fallback` · ریشهٔ محتوا، selector، fallback و warning (C07) — content root and selector fallback | EXTRACTED (1.0) | content | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:114` |
+| 35 | `docs_shahab_mcp_engineering_lessons_c02_classification_provenance_unknown_conflict` · طبقه‌بندی با provenance و وضعیت unknown/conflict (C02) — classification provenance and conflicts | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership` · هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership | EXTRACTED (1.0) | content | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:72` |
+| 36 | `docs_shahab_mcp_engineering_lessons_c02_classification_provenance_unknown_conflict` · طبقه‌بندی با provenance و وضعیت unknown/conflict (C02) — classification provenance and conflicts | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle` · رابطهٔ نوع‌دار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle | EXTRACTED (1.0) | content | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:72` |
+| 37 | `docs_shahab_mcp_engineering_lessons_general_and_specialized_extraction` · استخراج عمومی و تخصصی محتوا | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_file_and_pdf_extraction` · استخراج PDF و فایل | EXTRACTED (1.0) | content | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 3، خطوط 78–109` |
+| 38 | `docs_shahab_mcp_engineering_lessons_general_and_specialized_extraction` · استخراج عمومی و تخصصی محتوا | `implements` | `docs_shahab_mcp_engineering_lessons_product_details_and_financial_fields` · جزئیات محصول و معنای فیلدهای مالی | EXTRACTED (1.0) | content | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 3، خطوط 78–99` |
+| 39 | `docs_bank_public_mcp_development_playbook_parent_documents_immutable` · ثبت تغییر اسناد مادر از مسیر commit و PR با تأیید مالک | `rationale_for` | `docs_bank_public_mcp_development_playbook_no_damaging_history` · حفظ اسناد معتبر و شواهد تاریخی | EXTRACTED (1.0) | content | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L215-L217` |
+| 40 | `docs_bank_public_mcp_development_playbook_tool_contract_table` · قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | `references` | `docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract` · قرارداد MCPResponse و وضعیت‌ها/تازگی پاسخ — response status and freshness contract | EXTRACTED (1.0) | content | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:107,129` |
+| 41 | `docs_bank_public_mcp_development_playbook_tool_contract_table` · قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | `references` | `docs_bank_public_mcp_development_playbook_tool_documents` · ابزار فهرست اسناد (documents) — documents tool | EXTRACTED (1.0) | content | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:118` |
+| 42 | `docs_bank_public_mcp_development_playbook_tool_contract_table` · قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | `references` | `docs_bank_public_mcp_development_playbook_tool_read_document` · ابزار خواندن سند (read_document) — read_document tool | EXTRACTED (1.0) | content | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:119` |
+| 43 | `docs_bank_public_mcp_development_playbook_tool_documents` · ابزار فهرست اسناد (documents) — documents tool | `references` | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | EXTRACTED (1.0) | content | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L113` |
+| 44 | `docs_bank_public_mcp_development_playbook_tool_read_document` · ابزار خواندن سند (read_document) — read_document tool | `references` | `docs_shahab_mcp_engineering_lessons_pdf_text_quality_and_ocr` · کیفیت متن PDF، صفحات کم‌متن و OCR فارسی — PDF text quality and Persian OCR | EXTRACTED (1.0) | content | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:119` |
+| 45 | `docs_bank_public_mcp_development_playbook_tool_read_document` · ابزار خواندن سند (read_document) — read_document tool | `references` | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | EXTRACTED (1.0) | content | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L114` |
+| 46 | `docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle` · رابطهٔ نوع‌دار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle | `references` | `docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart` · رجیستری پایدار و اعتبار شناسه پس از Restart — persistent registry and restart | EXTRACTED (1.0) | content | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:72,129` |
+| 47 | `docs_shahab_mcp_engineering_lessons_c04_document_candidate_and_verified_chain` · زنجیرهٔ سند نامزد تا سند تأییدشده و list→read (C04) — verified document chain | `references` | `docs_shahab_mcp_engineering_lessons_document_mime_signature_and_size` · اعتبارسنجی MIME، امضای واقعی، حجم و خواندن سند — document MIME/signature/size | EXTRACTED (1.0) | content | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:99,172` |
+| 48 | `docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence` · هویت، قابلیت، نسخه، پلتفرم و شاهد سامانهٔ دیجیتال (C05) — digital-system identity and evidence | `references` | `docs_shahab_mcp_engineering_lessons_digital_system_vs_link` · تفاوت کشف لینک با احراز سامانه و مقصد دیجیتال — digital system vs link | EXTRACTED (1.0) | content | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:96,100,172` |
+| 49 | `docs_shahab_mcp_engineering_lessons_c07_content_root_selector_fallback` · ریشهٔ محتوا، selector، fallback و warning (C07) — content root and selector fallback | `references` | `docs_shahab_mcp_engineering_lessons_generic_public_content_extraction` · استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction | EXTRACTED (1.0) | content | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:103,172` |
+| 50 | `docs_shahab_mcp_engineering_lessons_c08_freshness_status_rss` · تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status | `references` | `docs_shahab_mcp_engineering_lessons_rss_xml_and_date_validation` · اعتبارسنجی XML، تاریخ و شرح RSS/Atom — RSS XML and date validation | EXTRACTED (1.0) | content | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:101,107,172` |
+| 51 | `docs_shahab_mcp_engineering_lessons_document_service_family_relationships` · رابطهٔ سند، محصول، صفحهٔ معرفی و خانوادهٔ خدمت — document/product/service-family relations | `references` | `docs_shahab_mcp_engineering_lessons_document_registry_independence` · استقلال رجیستر اسناد از جست‌وجوی صفحات و دستهٔ services — independent document registry | EXTRACTED (1.0) | content | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:31,104` |
+| 52 | `docs_shahab_mcp_engineering_lessons_financial_field_semantics` · معنای فیلدهای مالی: مبلغ، واحد، نرخ، مدت و قید — financial field semantics | `references` | `docs_shahab_mcp_engineering_lessons_financial_conflicts_and_missing_values` · تفکیک تعارض، مقدار مفقود، شکست استخراج، صفر و null — financial conflicts and missing values | EXTRACTED (1.0) | content | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:87-90` |
+| 53 | `docs_shahab_mcp_engineering_lessons_generic_public_content_extraction` · استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction | `references` | `docs_shahab_mcp_engineering_lessons_financial_field_semantics` · معنای فیلدهای مالی: مبلغ، واحد، نرخ، مدت و قید — financial field semantics | EXTRACTED (1.0) | content | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:80,88` |
+| 54 | `docs_shahab_mcp_engineering_lessons_generic_public_content_extraction` · استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction | `references` | `docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links` · حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links | EXTRACTED (1.0) | content | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:80-81` |
+| 55 | `docs_shahab_mcp_engineering_lessons_c08_freshness_status_rss` · تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status | `references` | `docs_shahab_mcp_engineering_lessons_cache_freshness_per_item` · Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness | EXTRACTED (1.0) | freshness | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:165-167,172` |
+| 56 | `docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow` · چرخهٔ منبع رسمی تا assertion محتوایی MCP | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_no_http_200_assumption` · HTTP 200 به‌تنهایی اعتبار محتوا را ثابت نمی‌کند | EXTRACTED (1.0) | graph-retrieval | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L76` |
+| 57 | `docs_bank_public_mcp_development_playbook_graph_retrieval_audit` · ممیزی رفتاری بازیابی گراف با query، نتیجه و تصمیم | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index` · گراف فقط نمایهٔ بازیابی است؛ اسناد مرجع حقیقت‌اند — graph as retrieval index | EXTRACTED (1.0) | graph-retrieval | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L205-L207` |
+| 58 | `docs_bank_public_mcp_development_playbook_graph_retrieval_audit` · ممیزی رفتاری بازیابی گراف با query، نتیجه و تصمیم | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_graphify_full_source_extraction` · استخراج Graphify از متن کامل دو سند مادر | EXTRACTED (1.0) | graph-retrieval | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L205-L209` |
+| 59 | `docs_bank_public_mcp_development_playbook_knowledge_gate` · دروازهٔ دانش پیش از retry، تغییر یا اعلام مانع | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index` · گراف فقط نمایهٔ بازیابی است؛ اسناد مرجع حقیقت‌اند — graph as retrieval index | EXTRACTED (1.0) | graph-retrieval | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L70-L74` |
+| 60 | `docs_shahab_mcp_engineering_lessons_grouped_reads_cache_freshness` · Read گروهی، Cache و تازگی | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_retrieval_quality` · کیفیت بازیابی و پاسخ منبع‌دار | EXTRACTED (1.0) | graph-retrieval | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 7–8، خطوط 161–192` |
+| 61 | `docs_shahab_mcp_engineering_lessons_retrieval_quality` · کیفیت بازیابی و پاسخ منبع‌دار | `implements` | `docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels` · سطوح شاهد پذیرش MCP | EXTRACTED (1.0) | graph-retrieval | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 8، خطوط 174–220` |
+| 62 | `docs_bank_public_mcp_development_playbook_graphify_full_source_extraction` · استخراج Graphify از متن کامل دو سند مادر | `rationale_for` | `docs_bank_public_mcp_development_playbook_manifest_for_graph` · Manifest گراف با نسخه، فرمان و hash ورودی/خروجی — graph manifest | EXTRACTED (1.0) | graph-retrieval | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L209-L217` |
+| 63 | `docs_bank_public_mcp_development_playbook_approved_source_identity` · ثبت نسخه و SHA-256 اسناد، skill، گراف و Wheel | `references` | `docs_bank_public_mcp_development_playbook_manifest_for_graph` · Manifest گراف با نسخه، فرمان و hash ورودی/خروجی — graph manifest | EXTRACTED (1.0) | graph-retrieval | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L17-L19` |
+| 64 | `docs_bank_public_mcp_development_playbook_final_delivery_manifest` · تحویل، checkpoint و شواهد قابل بازتولید | `references` | `docs_bank_public_mcp_development_playbook_approved_source_identity` · ثبت نسخه و SHA-256 اسناد، skill، گراف و Wheel | EXTRACTED (1.0) | graph-retrieval | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L213-L219` |
+| 65 | `docs_bank_public_mcp_development_playbook_graphify_full_source_extraction` · استخراج Graphify از متن کامل دو سند مادر | `references` | `docs_bank_public_mcp_development_playbook_installed_graphify_guide` · راهنما و قرارداد استخراج Graphify نصب‌شده | EXTRACTED (1.0) | graph-retrieval | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L207-L209` |
+| 66 | `docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index` · گراف فقط نمایهٔ بازیابی است؛ اسناد مرجع حقیقت‌اند — graph as retrieval index | `references` | `docs_bank_public_mcp_development_playbook_manifest_for_graph` · Manifest گراف با نسخه، فرمان و hash ورودی/خروجی — graph manifest | EXTRACTED (1.0) | graph-retrieval | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:11,93` |
+| 67 | `docs_bank_public_mcp_development_playbook_knowledge_transfer_and_report` · تحویل شواهد، آزمون، نسخه، پوشش، محدودیت و Manifest — knowledge transfer and report | `references` | `docs_bank_public_mcp_development_playbook_manifest_for_graph` · Manifest گراف با نسخه، فرمان و hash ورودی/خروجی — graph manifest | EXTRACTED (1.0) | graph-retrieval | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:211,215-216` |
+| 68 | `docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash` · شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_response_framing_size_schema` · اعتبارسنجی framing، اندازه و schema پاسخ — response framing, size and schema | EXTRACTED (1.0) | network | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:52-56` |
+| 69 | `docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance` · تفکیک رزرو، dispatch و provenance | `implements` | `docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash` · شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash | EXTRACTED (1.0) | network | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 2 و درس PR11، خطوط 50–60، 235–238` |
+| 70 | `docs_shahab_mcp_engineering_lessons_transport_error_taxonomy` · تفکیک لایه‌های خطای شبکه و منبع | `implements` | `docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash` · شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash | EXTRACTED (1.0) | network | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 2 و درس PR7/PR11، خطوط 48–65` |
+| 71 | `docs_shahab_mcp_engineering_lessons_current_read_only_scope` · سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 | `references` | `docs_shahab_mcp_engineering_lessons_controlled_redirect` · تغییرمسیر کنترل‌شده با اعتبارسنجی میزبان، مقصد و TLS — controlled redirect | EXTRACTED (1.0) | network | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5,35` |
+| 72 | `docs_shahab_mcp_engineering_lessons_failure_classification` · طبقه‌بندی نقص دریافت، کشف، استخراج، استدلال، منبع و امنیت — failure classification | `references` | `docs_shahab_mcp_engineering_lessons_error_vs_absence_vs_partial` · تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial | EXTRACTED (1.0) | network | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:55-56,89-90,177` |
+| 73 | `docs_bank_public_mcp_development_playbook_not_measured_is_not_zero` · ثبت NOT_MEASURED برای دادهٔ ناموجود | `rationale_for` | `docs_bank_public_mcp_development_playbook_productivity_validation` · اعتبارسنجی بهره‌وری در شرایط همسان | EXTRACTED (1.0) | performance | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L231` |
+| 74 | `docs_bank_public_mcp_development_playbook_productivity_validation` · اعتبارسنجی بهره‌وری در شرایط همسان | `references` | `docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven` · هدف ۶۰ دقیقه‌ای و ظرفیت روزانه هنوز اثبات‌نشده | EXTRACTED (1.0) | performance | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L223-L231` |
+| 75 | `docs_bank_public_mcp_development_playbook_tool_search` · ابزار جست‌وجو (search) — search tool | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_c06_persian_search_scope_ranking` · جست‌وجوی فارسی، رتبه‌بندی، snippet و محدودهٔ بانک (C06) — Persian search scope and ranking | EXTRACTED (1.0) | policy | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:117` |
+| 76 | `docs_shahab_mcp_engineering_lessons_direct_source_discovery` · کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | EXTRACTED (1.0) | policy | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L5-L7` |
+| 77 | `docs_shared_readonly_post_sd_d02` · POST خواندنی با مجوز دقیق SD-D02 | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_no_write_login_transactions` · ممنوعیت POST نوشتنی، login و تراکنش | EXTRACTED (1.0) | policy | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L7` |
+| 78 | `docs_shahab_mcp_engineering_lessons_four_layer_architecture` · معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture | `implements` | `docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation` · تفکیک Transport، ثبت ابزار، قابلیت، parser و HTTP client — tool contract and transport separation | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:اصول اجرایی و بخش 4، خطوط 19–21، 114–138` |
+| 79 | `docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary` · مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary | `implements` | `docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes` · جلوگیری از تکرار و نتیجه نامعلوم | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 5–6، خطوط 143–160` |
+| 80 | `docs_shahab_mcp_engineering_lessons_knowledge_maintenance` · قاعده نگهداری سند دانش | `implements` | `docs_shahab_mcp_engineering_lessons_authoritative_sources` · مرجعیت اسناد، کد و گراف | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:مقدمه و قاعده نگهداری، خطوط 5–7، 271–273` |
+| 81 | `docs_shahab_mcp_engineering_lessons_service_discovery_and_registry` · کشف خدمت و رجیستر مسیر پایدار | `implements` | `docs_shahab_mcp_engineering_lessons_versioned_contract` · قرارداد نسخه‌دار مقصد | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 1، خطوط 31–42` |
+| 82 | `docs_bank_public_mcp_development_playbook_core_change_authorization` · تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک | `rationale_for` | `docs_bank_public_mcp_development_playbook_public_core` · هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP | EXTRACTED (1.0) | policy | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L39` |
+| 83 | `docs_bank_public_mcp_development_playbook_mandatory_owner_no_crawler` · قید الزام‌آور مالک: crawler ممنوع؛ کشف مستقیم منابع مشخص — mandatory owner no-crawler rule | `rationale_for` | `docs_shahab_mcp_engineering_lessons_direct_source_discovery` · کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery | EXTRACTED (1.0) | policy | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L5` |
+| 84 | `docs_bank_public_mcp_development_playbook_no_damaging_history` · حفظ اسناد معتبر و شواهد تاریخی | `rationale_for` | `docs_bank_public_mcp_development_playbook_authoritative_inputs` · منابع مرجع و ورودی مأموریت | EXTRACTED (1.0) | policy | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L19` |
+| 85 | `docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven` · هدف ۶۰ دقیقه‌ای و ظرفیت روزانه هنوز اثبات‌نشده | `rationale_for` | `docs_bank_public_mcp_development_playbook_mission_owner_scope` · دامنه و سقف مأموریت تعیین‌شده توسط مالک | EXTRACTED (1.0) | policy | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L7` |
+| 86 | `docs_shahab_mcp_engineering_lessons_current_read_only_scope` · سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 | `rationale_for` | `docs_shared_readonly_post_sd_d02` · POST خواندنی با مجوز دقیق SD-D02 | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:مقدمه و درس PR10، خطوط 3–4، 44–47` |
+| 87 | `docs_shahab_mcp_engineering_lessons_service_discovery_and_registry` · کشف خدمت و رجیستر مسیر پایدار | `rationale_for` | `docs_shahab_mcp_engineering_lessons_absolute_crawler_ban` · ممنوعیت مطلق توسعه، نصب، استفاده و اجرای خزشگر — absolute crawler ban | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:مقدمه و بخش 1، خطوط 3–4، 28–43` |
+| 88 | `docs_bank_public_mcp_development_playbook_authoritative_inputs` · منابع مرجع و ورودی مأموریت | `references` | `docs_bank_public_mcp_development_playbook_approved_source_identity` · ثبت نسخه و SHA-256 اسناد، skill، گراف و Wheel | EXTRACTED (1.0) | policy | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L11-L19` |
+| 89 | `docs_bank_public_mcp_development_playbook_historical_crawler_precedence` · تقدم منع جاری خزشگر بر توصیهٔ تاریخی — current crawler ban precedence | `references` | `docs_bank_public_mcp_development_playbook_public_get_tls_scope` · ۱۵ ابزار عمومی با HTTPS GET ناشناس و TLS معتبر — public GET/TLS scope | EXTRACTED (1.0) | policy | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:5,7` |
+| 90 | `docs_bank_public_mcp_development_playbook_mandatory_owner_no_crawler` · قید الزام‌آور مالک: crawler ممنوع؛ کشف مستقیم منابع مشخص — mandatory owner no-crawler rule | `references` | `docs_bank_public_mcp_development_playbook_historical_crawler_precedence` · تقدم منع جاری خزشگر بر توصیهٔ تاریخی — current crawler ban precedence | EXTRACTED (1.0) | policy | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:5` |
+| 91 | `docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership` · هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership | `references` | `docs_shahab_mcp_engineering_lessons_service_category_identity_and_relations` · تفکیک صفحهٔ دسته از محصول مستقل و حفظ رابطهٔ والد/فرزند — category identity and product relation | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:30,72` |
+| 92 | `docs_shahab_mcp_engineering_lessons_c06_persian_search_scope_ranking` · جست‌وجوی فارسی، رتبه‌بندی، snippet و محدودهٔ بانک (C06) — Persian search scope and ranking | `references` | `docs_shahab_mcp_engineering_lessons_generic_public_content_extraction` · استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:108,172` |
+| 93 | `docs_shahab_mcp_engineering_lessons_current_read_only_scope` · سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 | `references` | `docs_shahab_mcp_engineering_lessons_absolute_crawler_ban` · ممنوعیت مطلق توسعه، نصب، استفاده و اجرای خزشگر — absolute crawler ban | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5` |
+| 94 | `docs_shahab_mcp_engineering_lessons_current_read_only_scope` · سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 | `references` | `docs_shahab_mcp_engineering_lessons_no_recursive_link_traversal` · ممنوعیت پیمایش خودکار یا بازگشتی پیوندها و گردآوری انبوه — no recursive link traversal | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5` |
+| 95 | `docs_shahab_mcp_engineering_lessons_direct_source_discovery` · کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery | `references` | `docs_shahab_mcp_engineering_lessons_absolute_crawler_ban` · ممنوعیت مطلق توسعه، نصب، استفاده و اجرای خزشگر — absolute crawler ban | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:38,41` |
+| 96 | `docs_shahab_mcp_engineering_lessons_four_layer_architecture` · معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture | `references` | `docs_shahab_mcp_engineering_lessons_adapter_responsibilities` · نگه‌داشتن استثناها و نگاشت اختصاصی بانک در Adapter — bank Adapter responsibilities | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:24` |
+| 97 | `docs_shahab_mcp_engineering_lessons_four_layer_architecture` · معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture | `references` | `docs_shahab_mcp_engineering_lessons_bank_profile_responsibilities` · متمرکزکردن هویت، origin، prefix، State و route در Profile — bank Profile responsibilities | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:24` |
+| 98 | `docs_shahab_mcp_engineering_lessons_four_layer_architecture` · معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture | `references` | `docs_shahab_mcp_engineering_lessons_bank_shared_layer_responsibilities` · لایهٔ مشترک بانکداری به‌عنوان مرز معماری مستقل — shared banking layer boundary | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:24` |
+| 99 | `docs_shahab_mcp_engineering_lessons_four_layer_architecture` · معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture | `references` | `docs_shahab_mcp_engineering_lessons_core_public_responsibilities` · مسئولیت‌های Core عمومی و مستقل از حوزه — public Core responsibilities | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:24` |
+| 100 | `docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary` · مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary | `references` | `docs_shahab_mcp_engineering_lessons_current_read_only_scope` · سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5` |
+| 101 | `docs_shahab_mcp_engineering_lessons_history_is_not_current_evidence` · دانش تاریخی، شاهد جاری نرخ یا وضعیت نیست — history is not current evidence | `references` | `docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary` · مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5,25` |
+| 102 | `docs_shahab_mcp_engineering_lessons_incremental_capability_workflow` · چرخهٔ نیاز تا منبع، استخراج، ثبت ابزار و تطبیق پاسخ — incremental capability workflow | `references` | `docs_shahab_mcp_engineering_lessons_direct_source_discovery` · کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:12,41` |
+| 103 | `docs_shahab_mcp_engineering_lessons_source_version_and_hash_preflight` · کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight | `references` | `docs_shahab_mcp_engineering_lessons_bounded_mission_and_checkpoint` · محدودکردن مأموریت و ثبت checkpoint — bounded mission and checkpoint | EXTRACTED (1.0) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:15,18` |
+| 104 | `docs_bank_public_mcp_development_playbook_20q_plan_and_rubric` · طرح و rubric آزمون ۲۰ سؤال، پنج معیار و امتیاز /200 — 20-question plan and rubric | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_acceptance_criteria_axes` · محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes | EXTRACTED (1.0) | testing | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:164-171,173-185,191-193` |
+| 105 | `docs_bank_public_mcp_development_playbook_gate_evidence_levels` · تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_twenty_question_acceptance` · آزمون ثابت ۲۰ سؤال با plan و run معتبر | EXTRACTED (1.0) | testing | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L134-L142` |
+| 106 | `docs_shahab_mcp_engineering_lessons_fixture_isolation_and_clean_checkout` · جداسازی Fixture و checkout تمیز | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_tool_result_vs_content_result` · تمایز نتیجه ابزار از نتیجه محتوا | EXTRACTED (1.0) | testing | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR8/PR9، خطوط 197–205` |
+| 107 | `docs_shahab_mcp_engineering_lessons_freeze_integrity` · حفظ Freeze و رد قبولی صوری | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring` · آزمون ثابت و طبقه‌بندی شکاف | EXTRACTED (1.0) | testing | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR13 و بخش 8، خطوط 239–242` |
+| 108 | `docs_shahab_mcp_engineering_lessons_gate_distinctions` · تفکیک گیت‌های G1 تا G3 | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_package_and_skill_gates` · گیت‌های بسته، Wheel و اسکیل | EXTRACTED (1.0) | testing | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 9 و PR12–PR14، خطوط 247–253` |
+| 109 | `docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels` · سطوح شاهد پذیرش MCP | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring` · آزمون ثابت و طبقه‌بندی شکاف | EXTRACTED (1.0) | testing | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 8، خطوط 174–230` |
+| 110 | `docs_shahab_mcp_engineering_lessons_package_and_skill_gates` · گیت‌های بسته، Wheel و اسکیل | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance` · Wheel، RECORD و provenance نصب | EXTRACTED (1.0) | testing | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR12–PR14، خطوط 247–250` |
+| 111 | `docs_bank_public_mcp_development_playbook_acceptance_criteria_axes` · محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes | `references` | `docs_bank_public_mcp_development_playbook_test_result_classes` · طبقه‌بندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes | EXTRACTED (1.0) | testing | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:164-171,173-175` |
+| 112 | `docs_bank_public_mcp_development_playbook_live_test_and_security_gate` · آزمون محتوایی زنده و gate امنیتی transport — live test and security gate | `references` | `docs_bank_public_mcp_development_playbook_six_stdio_user_journeys` · شش گردش پذیرش واقعی MCP/STDIO — six STDIO user journeys | EXTRACTED (1.0) | testing | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:155,157-159` |
+| 113 | `docs_bank_public_mcp_development_playbook_mission_inputs_and_ambiguity_gate` · ورودی‌های مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate | `references` | `docs_bank_public_mcp_development_playbook_time_budget_sequence` · ترتیب اجرا و بودجهٔ زمانی نمونه؛ هدف زمان تضمین‌شده نیست — time budget sequence | EXTRACTED (1.0) | testing | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:13,47-55,57,59-61,64,66,68` |
+| 114 | `docs_bank_public_mcp_development_playbook_question_scoring` · امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو | `references` | `docs_bank_public_mcp_development_playbook_twenty_question_acceptance` · آزمون ثابت ۲۰ سؤال با plan و run معتبر | EXTRACTED (1.0) | testing | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L188-L202` |
+| 115 | `docs_bank_public_mcp_development_playbook_scope_not_expand_to_other_bank` · عدم انتقال داده و fixture بانک دیگر به مقصد — do not expand scope to another bank | `references` | `docs_bank_public_mcp_development_playbook_mission_inputs_and_ambiguity_gate` · ورودی‌های مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate | EXTRACTED (1.0) | testing | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:13,15` |
+| 116 | `docs_shahab_mcp_engineering_lessons_20_question_acceptance` · آزمون ثابت ۲۰ سؤال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance | `references` | `docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke` · تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke | EXTRACTED (1.0) | testing | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:176` |
+| 117 | `docs_shahab_mcp_engineering_lessons_acceptance_live_vs_offline` · تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance | `references` | `docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke` · تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke | EXTRACTED (1.0) | testing | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:176,210,214` |
+| 118 | `docs_shahab_mcp_engineering_lessons_runtime_evidence_and_trace` · شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace | `references` | `docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke` · تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke | EXTRACTED (1.0) | testing | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:136,178,218` |
+| 119 | `docs_bank_public_mcp_development_playbook_tool_branches` · ابزار شعب (branches) — branches tool | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_table_workbook_structure` · حفظ ساختار جدول و Workbook، واحد، تاریخ و provenance — table and workbook structure | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:122` |
+| 120 | `docs_bank_public_mcp_development_playbook_tool_digital_systems` · ابزار سامانه‌های دیجیتال (digital_systems) — digital_systems tool | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence` · هویت، قابلیت، نسخه، پلتفرم و شاهد سامانهٔ دیجیتال (C05) — digital-system identity and evidence | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:120` |
+| 121 | `docs_bank_public_mcp_development_playbook_tool_news` · ابزار اخبار (news) — news tool | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_news_sort_before_limit` · مرتب‌سازی و فیلتر خبر بر پایهٔ تاریخ پیش از limit — sort news before limit | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:123` |
+| 122 | `docs_bank_public_mcp_development_playbook_tool_rss` · ابزار خوراک RSS (rss) — RSS tool | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_rss_xml_and_date_validation` · اعتبارسنجی XML، تاریخ و شرح RSS/Atom — RSS XML and date validation | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:124` |
+| 123 | `docs_bank_public_mcp_development_playbook_tool_branches` · ابزار شعب (branches) — branches tool | `references` | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L122` |
+| 124 | `docs_bank_public_mcp_development_playbook_tool_categories` · ابزار دسته‌ها (categories) — categories tool | `references` | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L107` |
+| 125 | `docs_bank_public_mcp_development_playbook_tool_contact` · ابزار تماس (contact) — contact tool | `references` | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L121` |
+| 126 | `docs_bank_public_mcp_development_playbook_tool_contract_table` · قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | `references` | `docs_bank_public_mcp_development_playbook_tool_sitemap` · ابزار نقشهٔ سایت (sitemap) — sitemap tool | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:111` |
+| 127 | `docs_bank_public_mcp_development_playbook_tool_contract_table` · قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | `references` | `docs_bank_public_mcp_development_playbook_tool_categories` · ابزار دسته‌ها (categories) — categories tool | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:112` |
+| 128 | `docs_bank_public_mcp_development_playbook_tool_contract_table` · قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | `references` | `docs_bank_public_mcp_development_playbook_tool_list_pages` · ابزار فهرست صفحات (list_pages) — list_pages tool | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:113` |
+| 129 | `docs_bank_public_mcp_development_playbook_tool_contract_table` · قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | `references` | `docs_bank_public_mcp_development_playbook_tool_read_page` · ابزار خواندن صفحه (read_page) — read_page tool | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:114` |
+| 130 | `docs_bank_public_mcp_development_playbook_tool_contract_table` · قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | `references` | `docs_bank_public_mcp_development_playbook_tool_services` · ابزار خدمات (services) — services tool | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:115` |
+| 131 | `docs_bank_public_mcp_development_playbook_tool_contract_table` · قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | `references` | `docs_bank_public_mcp_development_playbook_tool_service_details` · ابزار جزئیات خدمت (service_details) — service_details tool | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:116` |
+| 132 | `docs_bank_public_mcp_development_playbook_tool_contract_table` · قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | `references` | `docs_bank_public_mcp_development_playbook_tool_search` · ابزار جست‌وجو (search) — search tool | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:117` |
+| 133 | `docs_bank_public_mcp_development_playbook_tool_contract_table` · قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | `references` | `docs_bank_public_mcp_development_playbook_tool_digital_systems` · ابزار سامانه‌های دیجیتال (digital_systems) — digital_systems tool | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:120` |
+| 134 | `docs_bank_public_mcp_development_playbook_tool_contract_table` · قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | `references` | `docs_bank_public_mcp_development_playbook_tool_contact` · ابزار تماس (contact) — contact tool | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:121` |
+| 135 | `docs_bank_public_mcp_development_playbook_tool_contract_table` · قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | `references` | `docs_bank_public_mcp_development_playbook_tool_branches` · ابزار شعب (branches) — branches tool | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:122` |
+| 136 | `docs_bank_public_mcp_development_playbook_tool_contract_table` · قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | `references` | `docs_bank_public_mcp_development_playbook_tool_news` · ابزار اخبار (news) — news tool | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:123` |
+| 137 | `docs_bank_public_mcp_development_playbook_tool_contract_table` · قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | `references` | `docs_bank_public_mcp_development_playbook_tool_rss` · ابزار خوراک RSS (rss) — RSS tool | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:124` |
+| 138 | `docs_bank_public_mcp_development_playbook_tool_contract_table` · قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table | `references` | `docs_bank_public_mcp_development_playbook_tool_faq` · ابزار پرسش‌های متداول (faq) — FAQ tool | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:125` |
+| 139 | `docs_bank_public_mcp_development_playbook_tool_digital_systems` · ابزار سامانه‌های دیجیتال (digital_systems) — digital_systems tool | `references` | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L115` |
+| 140 | `docs_bank_public_mcp_development_playbook_tool_faq` · ابزار پرسش‌های متداول (faq) — FAQ tool | `references` | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L125` |
+| 141 | `docs_bank_public_mcp_development_playbook_tool_list_pages` · ابزار فهرست صفحات (list_pages) — list_pages tool | `references` | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L108` |
+| 142 | `docs_bank_public_mcp_development_playbook_tool_news` · ابزار اخبار (news) — news tool | `references` | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L123` |
+| 143 | `docs_bank_public_mcp_development_playbook_tool_read_page` · ابزار خواندن صفحه (read_page) — read_page tool | `references` | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L109` |
+| 144 | `docs_bank_public_mcp_development_playbook_tool_rss` · ابزار خوراک RSS (rss) — RSS tool | `references` | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L124` |
+| 145 | `docs_bank_public_mcp_development_playbook_tool_search` · ابزار جست‌وجو (search) — search tool | `references` | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L112` |
+| 146 | `docs_bank_public_mcp_development_playbook_tool_service_details` · ابزار جزئیات خدمت (service_details) — service_details tool | `references` | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L111` |
+| 147 | `docs_bank_public_mcp_development_playbook_tool_services` · ابزار خدمات (services) — services tool | `references` | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L110` |
+| 148 | `docs_bank_public_mcp_development_playbook_tool_sitemap` · ابزار نقشهٔ سایت (sitemap) — sitemap tool | `references` | `docs_bank_public_mcp_development_playbook_fifteen_public_tools` · قرارداد ۱۵ ابزار اطلاعات عمومی | EXTRACTED (1.0) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L106` |
+| 149 | `docs_shahab_mcp_engineering_lessons_graph_identity_and_lifecycle` · هویت گراف داده و چرخه عمر | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_link_local_context` · بافت محلی پیوند | INFERRED (0.75) | graph-retrieval | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:خطوط 70–77` |
+| 150 | `docs_shahab_mcp_engineering_lessons_performance_measurement` · اندازه‌گیری زمان و عملکرد | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_incremental_capability_workflow` · چرخهٔ نیاز تا منبع، استخراج، ثبت ابزار و تطبیق پاسخ — incremental capability workflow | INFERRED (0.75) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:اصول اجرایی و بخش 9، خطوط 9–18، 251–270` |
+| 151 | `docs_bank_public_mcp_development_playbook_dom_link_context` · بافت محدود و منبع‌دار پیوند از DOM | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links` · حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links | INFERRED (0.85) | content | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:TK08/PR12, lines 74-77` |
+| 152 | `docs_bank_public_mcp_development_playbook_tool_read_document` · ابزار خواندن سند (read_document) — read_document tool | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_c04_document_candidate_and_verified_chain` · زنجیرهٔ سند نامزد تا سند تأییدشده و list→read (C04) — verified document chain | INFERRED (0.85) | content | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:119` |
+| 153 | `docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle` · رابطهٔ نوع‌دار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_public_tool_registry_and_semantics` · تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics | INFERRED (0.85) | content | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:72,129` |
+| 154 | `docs_shahab_mcp_engineering_lessons_cache_freshness_per_item` · Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness | `conceptually_related_to` | `docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract` · قرارداد MCPResponse و وضعیت‌ها/تازگی پاسخ — response status and freshness contract | INFERRED (0.85) | content | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:165-167` |
+| 155 | `docs_shahab_mcp_engineering_lessons_transport_error_taxonomy` · تفکیک لایه‌های خطای شبکه و منبع | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_rea_vs_html_parser` · تفکیک تحلیل REA از parser مستقیم HTML | INFERRED (0.85) | network | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR7/PR11 و PR2، خطوط 62–69` |
+| 156 | `docs_shahab_mcp_engineering_lessons_authoritative_sources` · مرجعیت اسناد، کد و گراف | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_incremental_capability_workflow` · چرخهٔ نیاز تا منبع، استخراج، ثبت ابزار و تطبیق پاسخ — incremental capability workflow | INFERRED (0.85) | policy | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:مقدمه و اصول اجرایی، خطوط 5–7، 9–18` |
+| 157 | `docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring` · آزمون ثابت و طبقه‌بندی شکاف | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_historical_run_identity` · شناسه اجرا، deadline و مقایسه تاریخی | INFERRED (0.85) | testing | `docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR3 و بخش 8، خطوط 193–196، 222–230` |
+| 158 | `docs_bank_public_mcp_development_playbook_tool_categories` · ابزار دسته‌ها (categories) — categories tool | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership` · هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership | INFERRED (0.85) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:112` |
+| 159 | `docs_bank_public_mcp_development_playbook_tool_contact` · ابزار تماس (contact) — contact tool | `conceptually_related_to` | `docs_shahab_mcp_engineering_lessons_contact_evidence` · استخراج تماس از متن برچسب‌دار یا tel با حفظ provenance — contact evidence | INFERRED (0.85) | tool-contract | `docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:121` |
+
+## نکتهٔ پذیرش
+
+این فایل برای بازرسی کامل محتوای JSON ساخته شده است و جای سند مادر یا پذیرش مالک را نمی‌گیرد. تا تکمیل ممیزی مستقل و تعیین تکلیف افت کیفیت پرس‌وجوی پیش‌فرض، گراف نهایی پذیرفته‌شده محسوب نمی‌شود.

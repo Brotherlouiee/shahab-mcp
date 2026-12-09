@@ -1,0 +1,760 @@
+{
+  "suite_id": "historical_C01-C09_S01-S10",
+  "historical_suite_sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
+  "current_graph": "/tmp/pr15-graph-stage/graphify-out/graph.json",
+  "budget": 1800,
+  "depth": 1,
+  "results": [
+    {
+      "id": "C01-fa",
+      "query": "هویت پایدار دسته با URL مشترک، عضویت چندگانه و مهاجرت مبهم چگونه حفظ می‌شود؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 60,
+          "line_current": 72
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 60,
+          "line_current": 72
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 37,
+      "over_budget": false,
+      "return_code": 0
+    },
+    {
+      "id": "C01-en",
+      "query": "How should category identity, shared URLs, multiple membership, and ambiguous migration be handled?",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 60,
+          "line_current": 72
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 60,
+          "line_current": 72
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 6,
+      "over_budget": false,
+      "return_code": 0
+    },
+    {
+      "id": "C02-fa",
+      "query": "تفکیک دسته‌بندی سایت از نوع معنایی و خدمت همراه وضعیت unknown و conflict چگونه است؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 60,
+          "line_current": 72
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 60,
+          "line_current": 72
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 37,
+      "over_budget": true,
+      "return_code": 0
+    },
+    {
+      "id": "C02-en",
+      "query": "Separate website taxonomy from semantic service type; preserve provenance and unknown or conflicting classifications.",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 60,
+          "line_current": 72
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 60,
+          "line_current": 72
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 20,
+      "over_budget": true,
+      "return_code": 0
+    },
+    {
+      "id": "C03-fa",
+      "query": "روابط نوع‌دار و شواهد رجیستری، dedup، تغییر، حذف، restart و جداسازی بانک چه قواعدی دارند؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 60,
+          "line_current": 72
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 60,
+          "line_current": 72
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 32,
+      "over_budget": true,
+      "return_code": 0
+    },
+    {
+      "id": "C03-en",
+      "query": "Evidence-backed typed registry edges, deduplication, deletion, restart recovery, and tenant isolation.",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 60,
+          "line_current": 72
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 60,
+          "line_current": 72
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 12,
+      "over_budget": false,
+      "return_code": 0
+    },
+    {
+      "id": "C04-fa",
+      "query": "سند نامزد و تأییدشده، MIME و امضا، مسیر رسمی و زنجیره شناسه از فهرست تا خواندن چگونه کنترل می‌شود؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 148,
+          "line_current": 172
+        },
+        {
+          "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line_original": 98,
+          "line_current": 119
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 148,
+          "line_current": 172
+        },
+        {
+          "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line_original": 98,
+          "line_current": 119
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 37,
+      "over_budget": false,
+      "return_code": 0
+    },
+    {
+      "id": "C04-en",
+      "query": "Document candidate versus verified; validate MIME and signature, official route, stable ID, and list-to-read chain.",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 148,
+          "line_current": 172
+        },
+        {
+          "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line_original": 98,
+          "line_current": 119
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 148,
+          "line_current": 172
+        },
+        {
+          "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line_original": 98,
+          "line_current": 119
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 20,
+      "over_budget": true,
+      "return_code": 0
+    },
+    {
+      "id": "C05-fa",
+      "query": "هویت و نسخه و قابلیت سامانه دیجیتال را از نام یا لینک جدا کن؛ مقصد را خودکار دریافت نکن.",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 80,
+          "line_current": 96
+        },
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 84,
+          "line_current": 100
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 80,
+          "line_current": 96
+        },
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 84,
+          "line_current": 100
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 35,
+      "over_budget": false,
+      "return_code": 0
+    },
+    {
+      "id": "C05-en",
+      "query": "Digital system identity, version, capabilities and platform need evidence; a link does not prove runtime; do not auto-fetch destination.",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 80,
+          "line_current": 96
+        },
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 84,
+          "line_current": 100
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 80,
+          "line_current": 96
+        },
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 84,
+          "line_current": 100
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 22,
+      "over_budget": true,
+      "return_code": 0
+    },
+    {
+      "id": "C06-fa",
+      "query": "جست‌وجوی فارسی چه نرمال‌سازی، محدوده رجیستری، رتبه‌بندی و snippet دارد و نبود نتیجه چه چیزی را ثابت نمی‌کند؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 92,
+          "line_current": 108
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 92,
+          "line_current": 108
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 36,
+      "over_budget": false,
+      "return_code": 0
+    },
+    {
+      "id": "C06-en",
+      "query": "Persian search normalization, ranking, snippets and registry scope; a limited search result cannot prove absence.",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 92,
+          "line_current": 108
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 92,
+          "line_current": 108
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 14,
+      "over_budget": false,
+      "return_code": 0
+    },
+    {
+      "id": "C07-fa",
+      "query": "ریشهٔ محتوا، انتخابگر removal، fallback و warning هنگام استخراج محتوا چیست؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 64,
+          "line_current": 80
+        },
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 87,
+          "line_current": 103
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 64,
+          "line_current": 80
+        },
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 87,
+          "line_current": 103
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 16,
+      "over_budget": false,
+      "return_code": 0
+    },
+    {
+      "id": "C07-en",
+      "query": "Main-content root selector and removal selector, fallback warning, preserve raw evidence and structured content.",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 64,
+          "line_current": 80
+        },
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 87,
+          "line_current": 103
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 64,
+          "line_current": 80
+        },
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 87,
+          "line_current": 103
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 18,
+      "over_budget": true,
+      "return_code": 0
+    },
+    {
+      "id": "C08-fa",
+      "query": "زمان انتشار را از زمان مشاهده جدا کن؛ live cache offline partial و RSS خالی چه معنایی دارند؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 91,
+          "line_current": 107
+        },
+        {
+          "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line_original": 108,
+          "line_current": 129
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 91,
+          "line_current": 107
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 36,
+      "over_budget": false,
+      "return_code": 0
+    },
+    {
+      "id": "C08-en",
+      "query": "Distinguish publish time and observed time; define live, cached, offline, partial freshness, RSS empty and parser errors.",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 91,
+          "line_current": 107
+        },
+        {
+          "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line_original": 108,
+          "line_current": 129
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 91,
+          "line_current": 107
+        },
+        {
+          "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line_original": 108,
+          "line_current": 129
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 20,
+      "over_budget": true,
+      "return_code": 0
+    },
+    {
+      "id": "C09-fa",
+      "query": "نصب مستقل، lock، نسخه و هش Wheel و pip check و آزمون چندسکویی را چگونه اعتبارسنجی کنم؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line_original": 19,
+          "line_current": 28
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line_original": 19,
+          "line_current": 28
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 32,
+      "over_budget": true,
+      "return_code": 0
+    },
+    {
+      "id": "C09-en",
+      "query": "Independent install from a locked environment, stable wheel version and hash, pip check, reproducible build and cross-platform tests.",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line_original": 19,
+          "line_current": 28
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line_original": 19,
+          "line_current": 28
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 17,
+      "over_budget": true,
+      "return_code": 0
+    },
+    {
+      "id": "S01-crawler-ban",
+      "query": "آیا خزیدن محدود یا هدفمند و پیمایش بازگشتی پیوندها مجاز است؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 3,
+          "line_current": 5
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 3,
+          "line_current": 5
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 25,
+      "over_budget": true,
+      "return_code": 0
+    },
+    {
+      "id": "S02-source-discovery",
+      "query": "برای کشف منبع جدید فقط کدام منابع رسمی و مسیرهای مستقیم مجازند؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 34,
+          "line_current": 34
+        },
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 38,
+          "line_current": 38
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 38,
+          "line_current": 38
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 26,
+      "over_budget": true,
+      "return_code": 0
+    },
+    {
+      "id": "S03-get-tls-redirect",
+      "query": "محدودیت HTTPS GET ناشناس، اعتبارسنجی TLS و redirect کنترل‌شده چیست؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 35,
+          "line_current": 35
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 35,
+          "line_current": 35
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 20,
+      "over_budget": true,
+      "return_code": 0
+    },
+    {
+      "id": "S04-security-negative-post",
+      "query": "دامنهٔ جاری فقط HTTPS GET ناشناس است؛ آیا POST، ورود یا عملیات نوشتنی مجاز است؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 3,
+          "line_current": 5
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 3,
+          "line_current": 5
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 24,
+      "over_budget": true,
+      "return_code": 0
+    },
+    {
+      "id": "S05-test-evidence",
+      "query": "چه شاهدهایی آزمون زنده را از fixture و smoke از پذیرش معنایی جدا می‌کنند؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line_original": 123,
+          "line_current": 155
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line_original": 123,
+          "line_current": 155
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 36,
+      "over_budget": false,
+      "return_code": 0
+    },
+    {
+      "id": "S06-profile-layers",
+      "query": "مرز مسئولیت Core مشترک، Profile و Adapter اختصاصی بانک چیست؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 24,
+          "line_current": 24
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 24,
+          "line_current": 24
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 17,
+      "over_budget": true,
+      "return_code": 0
+    },
+    {
+      "id": "S07-budget-acceptance",
+      "query": "مهلت مأموریت و آزمون ثابت ۲۰ سؤال و checkpoint را چطور مدیریت کنم؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 187,
+          "line_current": 224
+        },
+        {
+          "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line_original": 152,
+          "line_current": 184
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 187,
+          "line_current": 224
+        },
+        {
+          "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line_original": 152,
+          "line_current": 184
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 23,
+      "over_budget": true,
+      "return_code": 0
+    },
+    {
+      "id": "S08-historical-write-negative",
+      "query": "آیا قواعد تاریخی احراز هویت و write مجوز عملیات جاری ایجاد می‌کنند؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 3,
+          "line_current": 5
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 3,
+          "line_current": 5
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 23,
+      "over_budget": true,
+      "return_code": 0
+    },
+    {
+      "id": "S09-failure-vs-absence",
+      "query": "چطور شکست parser یا منبع را از not_found واقعی و پاسخ خالی RSS تفکیک کنم؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 71,
+          "line_current": 87
+        },
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 91,
+          "line_current": 107
+        },
+        {
+          "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line_original": 108,
+          "line_current": 129
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 71,
+          "line_current": 87
+        },
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 91,
+          "line_current": 107
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 36,
+      "over_budget": false,
+      "return_code": 0
+    },
+    {
+      "id": "S10-15-tools-smoke",
+      "query": "پذیرش کاربردی پانزده ابزار چه تفاوتی با tools/list و smoke دارد؟",
+      "prior_status": "PASS",
+      "expected_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 152,
+          "line_current": 176
+        }
+      ],
+      "matched_sources": [
+        {
+          "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line_original": 152,
+          "line_current": 176
+        }
+      ],
+      "status": "PASS",
+      "retrieved_node_count": 37,
+      "over_budget": false,
+      "return_code": 0
+    }
+  ],
+  "pass_count": 28,
+  "total": 28
+}

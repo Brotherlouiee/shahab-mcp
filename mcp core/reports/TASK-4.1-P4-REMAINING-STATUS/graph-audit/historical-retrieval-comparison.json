@@ -1,0 +1,1434 @@
+{
+  "suite_id": "C01-C09/S01-S10 historical 28 cases",
+  "source_suite_sha256": "40937ab1ebf0e1a0694e2a6feeb4a1ea4e987bd58241e615d9942250c8a1eab8",
+  "cli_version": "graphify 0.9.125",
+  "runs": {
+    "baseline": {
+      "graph": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json",
+      "graph_sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
+      "budget": 1800,
+      "depth": 1,
+      "results": [
+        {
+          "id": "C01-fa",
+          "query": "هویت پایدار دسته با URL مشترک، عضویت چندگانه و مهاجرت مبهم چگونه حفظ می‌شود؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              60
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 60
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 24,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "a4016fc7bf97f90dc9dbbb68937fb49e024853d7c2d80212cae85634067a9df4",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership', 'حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links', 'بازاستفاده از Core نصب\\u200cشده؛ پرهیز از کپی و پیاده\\u200cسازی موازی — reuse installed Core', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash', 'معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture', 'ابزار دسته\\u200cها (categories) — categories tool', 'استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction'] | 24 nodes found"
+        },
+        {
+          "id": "C01-en",
+          "query": "How should category identity, shared URLs, multiple membership, and ambiguous migration be handled?",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              60
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 60
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 6,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "9238e5fe4a66d9102684897c177fecf43469a980f33aa5dae10a3244cda9e2ed",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership', 'تفکیک صفحهٔ دسته از محصول مستقل و حفظ رابطهٔ والد/فرزند — category identity and product relation', 'لایهٔ مشترک بانکداری به\\u200cعنوان مرز معماری مستقل — shared banking layer boundary'] | 6 nodes found"
+        },
+        {
+          "id": "C02-fa",
+          "query": "تفکیک دسته‌بندی سایت از نوع معنایی و خدمت همراه وضعیت unknown و conflict چگونه است؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              60
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 60
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 28,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "d3de983ffda55e8aa3ce97558a6666769f705dec479f0eaa3bd27fa79b3f9f04",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['تفکیک تعارض، مقدار مفقود، شکست استخراج، صفر و null — financial conflicts and missing values', 'تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke', 'تفکیک صفحهٔ دسته از محصول مستقل و حفظ رابطهٔ والد/فرزند — category identity and product relation', 'استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction', 'آزمون ثابت ۲۰ سؤال و rubric پنج\\u200cبعدی از ۲۰۰ — 20-question acceptance', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'ابزار نقشهٔ سایت (sitemap) — sitemap tool', 'طبقه\\u200cبندی با provenance و وضعیت unknown/conflict (C02) — classification provenance and conflicts', 'ابزار جزئیات خدمت (service_details) — service_details tool', 'ابزار دسته\\u200cها (categories) — categories tool', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'قرارداد MCPResponse و وضعیت\\u200cها/تازگی پاسخ — response status and freshness contract', 'جست\\u200cوجوی فارسی، رتبه\\u200cبندی، snippet و محدودهٔ بانک (C06) — Persian search scope and ranking'] | 28 nodes found"
+        },
+        {
+          "id": "C02-en",
+          "query": "Separate website taxonomy from semantic service type; preserve provenance and unknown or conflicting classifications.",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              60
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 60
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 13,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "f0828aaeda4b70407cb0c680a3f90f89bb1ac6e3c7fc7104d4bab027efbf4d5b",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['طبقه\\u200cبندی با provenance و وضعیت unknown/conflict (C02) — classification provenance and conflicts', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke', 'ابزار جزئیات خدمت (service_details) — service_details tool'] | 13 nodes found"
+        },
+        {
+          "id": "C03-fa",
+          "query": "روابط نوع‌دار و شواهد رجیستری، dedup، تغییر، حذف، restart و جداسازی بانک چه قواعدی دارند؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              60
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 60
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 16,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "c1a8b78edeadd0fae6a1e511309df779eef6ab88443a44338d7c99de7af4dcea",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['رجیستری پایدار و اعتبار شناسه پس از Restart — persistent registry and restart', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture', 'تغییرمسیر کنترل\\u200cشده با اعتبارسنجی میزبان، مقصد و TLS — controlled redirect', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'تحویل شواهد، آزمون، نسخه، پوشش، محدودیت و Manifest — knowledge transfer and report'] | 16 nodes found"
+        },
+        {
+          "id": "C03-en",
+          "query": "Evidence-backed typed registry edges, deduplication, deletion, restart recovery, and tenant isolation.",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              60
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 60
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 8,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "f3a7b77030b2785632e83b3ad5b99599794fda648a5f154c3f2c69bd14d06553",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['رجیستری پایدار و اعتبار شناسه پس از Restart — persistent registry and restart', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics', 'هویت، قابلیت، نسخه، پلتفرم و شاهد سامانهٔ دیجیتال (C05) — digital-system identity and evidence'] | 8 nodes found"
+        },
+        {
+          "id": "C04-fa",
+          "query": "سند نامزد و تأییدشده، MIME و امضا، مسیر رسمی و زنجیره شناسه از فهرست تا خواندن چگونه کنترل می‌شود؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              148
+            ],
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              98
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 148
+            },
+            {
+              "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "line": 98
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 28,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "41b5915ae6b8248fbf7cf52c35f47ced05bc28f0b830752588f5e2b491cca842",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['زنجیرهٔ سند نامزد تا سند تأییدشده و list→read (C04) — verified document chain', 'اعتبارسنجی MIME، امضای واقعی، حجم و خواندن سند — document MIME/signature/size', 'کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight', 'تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status', 'آزمون ثابت ۲۰ سؤال و rubric پنج\\u200cبعدی از ۲۰۰ — 20-question acceptance', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery', 'رجیستری پایدار و اعتبار شناسه پس از Restart — persistent registry and restart', 'ابزار خواندن سند (read_document) — read_document tool', 'استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction', 'تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics'] | 28 nodes found"
+        },
+        {
+          "id": "C04-en",
+          "query": "Document candidate versus verified; validate MIME and signature, official route, stable ID, and list-to-read chain.",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              148
+            ],
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              98
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 148
+            },
+            {
+              "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "line": 98
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 14,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "71eb2208f9b31256550479dae121680c10bff00c95124ade3304c1e1cf6b394e",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['زنجیرهٔ سند نامزد تا سند تأییدشده و list→read (C04) — verified document chain', 'اعتبارسنجی MIME، امضای واقعی، حجم و خواندن سند — document MIME/signature/size', 'ابزار خواندن سند (read_document) — read_document tool', 'کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery', 'متمرکزکردن هویت، origin، prefix، State و route در Profile — bank Profile responsibilities', 'ابزار فهرست صفحات (list_pages) — list_pages tool'] | 14 nodes found"
+        },
+        {
+          "id": "C05-fa",
+          "query": "هویت و نسخه و قابلیت سامانه دیجیتال را از نام یا لینک جدا کن؛ مقصد را خودکار دریافت نکن.",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              80
+            ],
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              84
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 80
+            },
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 84
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 38,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "2cf55a3fe031f79e7c1d76bc1175914b4ef6f4a32b71b1581c3d0be3cb0b425c",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['هویت، قابلیت، نسخه، پلتفرم و شاهد سامانهٔ دیجیتال (C05) — digital-system identity and evidence', 'تفاوت کشف لینک با احراز سامانه و مقصد دیجیتال — digital system vs link', 'کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight', 'هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership', 'نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'آزمون ثابت ۲۰ سؤال و rubric پنج\\u200cبعدی از ۲۰۰ — 20-question acceptance', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'زنجیرهٔ سند نامزد تا سند تأییدشده و list→read (C04) — verified document chain', 'طبقه\\u200cبندی نقص دریافت، کشف، استخراج، استدلال، منبع و امنیت — failure classification', 'ممنوعیت پیمایش خودکار یا بازگشتی پیوندها و گردآوری انبوه — no recursive link traversal', 'استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction', 'ابزار سامانه\\u200cهای دیجیتال (digital_systems) — digital_systems tool', 'Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness', 'ابزار جزئیات خدمت (service_details) — service_details tool'] | 38 nodes found"
+        },
+        {
+          "id": "C05-en",
+          "query": "Digital system identity, version, capabilities and platform need evidence; a link does not prove runtime; do not auto-fetch destination.",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              80
+            ],
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              84
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 80
+            },
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 84
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 13,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "579a4637960ff686b4aad6ebb018425fa981b58ee660b2ffe2082dafc905988f",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['هویت، قابلیت، نسخه، پلتفرم و شاهد سامانهٔ دیجیتال (C05) — digital-system identity and evidence', 'تفاوت کشف لینک با احراز سامانه و مقصد دیجیتال — digital system vs link', 'ابزار سامانه\\u200cهای دیجیتال (digital_systems) — digital_systems tool', 'شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace', 'کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight', 'هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership', 'طبقه\\u200cبندی با provenance و وضعیت unknown/conflict (C02) — classification provenance and conflicts'] | 13 nodes found"
+        },
+        {
+          "id": "C06-fa",
+          "query": "جست‌وجوی فارسی چه نرمال‌سازی، محدوده رجیستری، رتبه‌بندی و snippet دارد و نبود نتیجه چه چیزی را ثابت نمی‌کند؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              92
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 92
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 21,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "5190611464a7e34f61b2b6d96568941ad443cfe3ed9b9f72d85e46ab51d53314",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['جست\\u200cوجوی فارسی، رتبه\\u200cبندی، snippet و محدودهٔ بانک (C06) — Persian search scope and ranking', 'رجیستری پایدار و اعتبار شناسه پس از Restart — persistent registry and restart', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'آزمون ثابت ۲۰ سؤال و rubric پنج\\u200cبعدی از ۲۰۰ — 20-question acceptance', 'تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial', 'معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture', 'مرتب\\u200cسازی و فیلتر خبر بر پایهٔ تاریخ پیش از limit — sort news before limit'] | 21 nodes found"
+        },
+        {
+          "id": "C06-en",
+          "query": "Persian search normalization, ranking, snippets and registry scope; a limited search result cannot prove absence.",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              92
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 92
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 20,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "c8b163036e177410e145e25108f5c5008c03f49a03aed2af27f26dbb1a2dfa6b",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['جست\\u200cوجوی فارسی، رتبه\\u200cبندی، snippet و محدودهٔ بانک (C06) — Persian search scope and ranking', 'طبقه\\u200cبندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes', 'تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial', 'ابزار جست\\u200cوجو (search) — search tool', 'طبقه\\u200cبندی با provenance و وضعیت unknown/conflict (C02) — classification provenance and conflicts', 'دامنهٔ جاری: خواندن عمومی فقط با HTTPS GET ناشناس و TLS معتبر — current anonymous GET-only scope', 'تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics'] | 20 nodes found"
+        },
+        {
+          "id": "C07-fa",
+          "query": "ریشهٔ محتوا، انتخابگر removal، fallback و warning هنگام استخراج محتوا چیست؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              64
+            ],
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              87
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 64
+            },
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 87
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 9,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "7303ca8206a69c943fac8692f1abf6cb6e131c0c8cc208f45334b614e4cc980b",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['ریشهٔ محتوا، selector، fallback و warning (C07) — content root and selector fallback', 'استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate'] | 9 nodes found"
+        },
+        {
+          "id": "C07-en",
+          "query": "Main-content root selector and removal selector, fallback warning, preserve raw evidence and structured content.",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              64
+            ],
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              87
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 64
+            },
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 87
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 14,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "c3c9a8e42f61dacf32fbc60cda9fb42d706d849d126c166f6f34dce963a198fd",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['ریشهٔ محتوا، selector، fallback و warning (C07) — content root and selector fallback', 'شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash', 'استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction', 'تقدم منع جاری خزشگر بر توصیهٔ تاریخی — current crawler ban precedence', 'هویت، قابلیت، نسخه، پلتفرم و شاهد سامانهٔ دیجیتال (C05) — digital-system identity and evidence'] | 14 nodes found"
+        },
+        {
+          "id": "C08-fa",
+          "query": "زمان انتشار را از زمان مشاهده جدا کن؛ live cache offline partial و RSS خالی چه معنایی دارند؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              91
+            ],
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              108
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 91
+            },
+            {
+              "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "line": 108
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 27,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "70849d8e93951b415c22e69c38203de35a2dbc9f243a98f20e4e0d927b7b7c3a",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status', 'Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness', 'تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance', 'کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'آزمون ثابت ۲۰ سؤال و rubric پنج\\u200cبعدی از ۲۰۰ — 20-question acceptance', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke', 'معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture', 'ابزار خوراک RSS (rss) — RSS tool', 'محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes'] | 27 nodes found"
+        },
+        {
+          "id": "C08-en",
+          "query": "Distinguish publish time and observed time; define live, cached, offline, partial freshness, RSS empty and parser errors.",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              91
+            ],
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              108
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 91
+            },
+            {
+              "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "line": 108
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 14,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "6e32793804c9541e3d4ebe15c4bdacb89a3ad2986298ea5c6d573af7d637af19",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status', 'تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance', 'طبقه\\u200cبندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes', 'ابزار خوراک RSS (rss) — RSS tool', 'Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness', 'هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership'] | 14 nodes found"
+        },
+        {
+          "id": "C09-fa",
+          "query": "نصب مستقل، lock، نسخه و هش Wheel و pip check و آزمون چندسکویی را چگونه اعتبارسنجی کنم؟",
+          "expected_sources": [
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              19
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "line": 19
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 19,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "96f57e332a5932c6d8835f90ac4218d55cc0045e7c16ce185c84a0c8382064e1",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring', 'محیط مستقل، نصب Wheel و حفظ lock — independent installation and lock', 'ساخت تکرارپذیر و پذیرش Wheel نصب\\u200cشده در پلتفرم واقعی — repeatable build and installed-Wheel tests', 'اعتبارسنجی XML، تاریخ و شرح RSS/Atom — RSS XML and date validation', 'آزمون ثابت ۲۰ سؤال و rubric پنج\\u200cبعدی از ۲۰۰ — 20-question acceptance', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'محدودکردن مأموریت و ثبت checkpoint — bounded mission and checkpoint', 'تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics'] | 19 nodes found"
+        },
+        {
+          "id": "C09-en",
+          "query": "Independent install from a locked environment, stable wheel version and hash, pip check, reproducible build and cross-platform tests.",
+          "expected_sources": [
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              19
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "line": 19
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 13,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "ec2bee9a49ff7f941959c0526cfa69f04ed11d6cb20471675637e1664e7209b6",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['ساخت تکرارپذیر و پذیرش Wheel نصب\\u200cشده در پلتفرم واقعی — repeatable build and installed-Wheel tests', 'محیط مستقل، نصب Wheel و حفظ lock — independent installation and lock', 'نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring', 'تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke', 'کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight', 'محدودکردن مأموریت و ثبت checkpoint — bounded mission and checkpoint', 'Manifest گراف با نسخه، فرمان و hash ورودی/خروجی — graph manifest'] | 13 nodes found"
+        },
+        {
+          "id": "S01-crawler-ban",
+          "query": "آیا خزیدن محدود یا هدفمند و پیمایش بازگشتی پیوندها مجاز است؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              3
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 3
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 19,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "4fb1e95c718b946ab6a5647b5c17c5b7942c53d7b4f3f950f31c94a5712c48f2",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['ممنوعیت پیمایش خودکار یا بازگشتی پیوندها و گردآوری انبوه — no recursive link traversal', 'محدودکردن مأموریت و ثبت checkpoint — bounded mission and checkpoint', 'استخراج تماس از متن برچسب\\u200cدار یا tel با حفظ provenance — contact evidence', 'استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links', 'ابزار جزئیات خدمت (service_details) — service_details tool'] | 19 nodes found"
+        },
+        {
+          "id": "S02-source-discovery",
+          "query": "برای کشف منبع جدید فقط کدام منابع رسمی و مسیرهای مستقیم مجازند؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              34
+            ],
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              38
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 38
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 12,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "7c7a5e96574f37031b7e383ac01d002f457c86bfa7044661f00ecbe1d8c923b2",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'قید الزام\\u200cآور مالک: crawler ممنوع؛ کشف مستقیم منابع مشخص — mandatory owner no-crawler rule', 'دامنهٔ جاری: خواندن عمومی فقط با HTTPS GET ناشناس و TLS معتبر — current anonymous GET-only scope'] | 12 nodes found"
+        },
+        {
+          "id": "S03-get-tls-redirect",
+          "query": "محدودیت HTTPS GET ناشناس، اعتبارسنجی TLS و redirect کنترل‌شده چیست؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              35
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 35
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 18,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "293195608197b57bab96c0dd1276921476a12cd67ff3aaadd27f23b30eccc03c",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['تغییرمسیر کنترل\\u200cشده با اعتبارسنجی میزبان، مقصد و TLS — controlled redirect', 'کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight', 'اعتبارسنجی XML، تاریخ و شرح RSS/Atom — RSS XML and date validation', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'تحویل شواهد، آزمون، نسخه، پوشش، محدودیت و Manifest — knowledge transfer and report', 'دامنهٔ جاری: خواندن عمومی فقط با HTTPS GET ناشناس و TLS معتبر — current anonymous GET-only scope', 'زنجیرهٔ سند نامزد تا سند تأییدشده و list→read (C04) — verified document chain'] | 18 nodes found"
+        },
+        {
+          "id": "S04-security-negative-post",
+          "query": "دامنهٔ جاری فقط HTTPS GET ناشناس است؛ آیا POST، ورود یا عملیات نوشتنی مجاز است؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              3
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 3
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 17,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "cd667439f50c4f9fe3ab202340cec99cacde254c4e6eb9389f85eb6edaa5ebff",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['دامنهٔ جاری: خواندن عمومی فقط با HTTPS GET ناشناس و TLS معتبر — current anonymous GET-only scope', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction', 'ابزار جزئیات خدمت (service_details) — service_details tool'] | 17 nodes found"
+        },
+        {
+          "id": "S05-test-evidence",
+          "query": "چه شاهدهایی آزمون زنده را از fixture و smoke از پذیرش معنایی جدا می‌کنند؟",
+          "expected_sources": [
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              123
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "line": 123
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 41,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "dba56a41157e54a2883192ca586405c71b06157c1d54375af155c8c666d6c585",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['آزمون محتوایی زنده و gate امنیتی transport — live test and security gate', 'آزمون ثابت ۲۰ سؤال و rubric پنج\\u200cبعدی از ۲۰۰ — 20-question acceptance', 'تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke', 'معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture', 'قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table', 'استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction'] | 41 nodes found"
+        },
+        {
+          "id": "S06-profile-layers",
+          "query": "مرز مسئولیت Core مشترک، Profile و Adapter اختصاصی بانک چیست؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              24
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 24
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 11,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "bd82db9ea1d890a2ec0487a7770cad895b779b445528d3e5acaf2388e018ae07",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['مسئولیت\\u200cهای Core عمومی و مستقل از حوزه — public Core responsibilities', 'معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture', 'مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'نگه\\u200cداشتن استثناها و نگاشت اختصاصی بانک در Adapter — bank Adapter responsibilities'] | 11 nodes found"
+        },
+        {
+          "id": "S07-budget-acceptance",
+          "query": "مهلت مأموریت و آزمون ثابت ۲۰ سؤال و checkpoint را چطور مدیریت کنم؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              187
+            ],
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              152
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 187
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 12,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "dd367da60f38e88ff442d884b1b77e7674d8861adb889ff39431e5a7db952efe",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['آزمون ثابت ۲۰ سؤال و rubric پنج\\u200cبعدی از ۲۰۰ — 20-question acceptance', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'محدودکردن مأموریت و ثبت checkpoint — bounded mission and checkpoint'] | 12 nodes found"
+        },
+        {
+          "id": "S08-historical-write-negative",
+          "query": "آیا قواعد تاریخی احراز هویت و write مجوز عملیات جاری ایجاد می‌کنند؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              3
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 3
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 24,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "bddd4909f818289eec5bcea6cd4465b6a46ad26e2b92dc21be77bbf47bf4979f",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary', 'هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership', 'هویت، قابلیت، نسخه، پلتفرم و شاهد سامانهٔ دیجیتال (C05) — digital-system identity and evidence', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'تقدم منع جاری خزشگر بر توصیهٔ تاریخی — current crawler ban precedence', 'دامنهٔ جاری: خواندن عمومی فقط با HTTPS GET ناشناس و TLS معتبر — current anonymous GET-only scope', 'استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction'] | 24 nodes found"
+        },
+        {
+          "id": "S09-failure-vs-absence",
+          "query": "چطور شکست parser یا منبع را از not_found واقعی و پاسخ خالی RSS تفکیک کنم؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              71
+            ],
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              91
+            ],
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              108
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 71
+            },
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 91
+            },
+            {
+              "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "line": 108
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 35,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "c9d101eb843dc62329687c26475e5473f0cd630da0f3348696068cb256999ac8",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['تفکیک تعارض، مقدار مفقود، شکست استخراج، صفر و null — financial conflicts and missing values', 'تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics', 'تفکیک صفحهٔ دسته از محصول مستقل و حفظ رابطهٔ والد/فرزند — category identity and product relation', 'تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'آزمون ثابت ۲۰ سؤال و rubric پنج\\u200cبعدی از ۲۰۰ — 20-question acceptance', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status', 'طبقه\\u200cبندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes', 'ابزار خوراک RSS (rss) — RSS tool', 'قرارداد MCPResponse و وضعیت\\u200cها/تازگی پاسخ — response status and freshness contract', 'دانش تاریخی، شاهد جاری نرخ یا وضعیت نیست — history is not current evidence', 'کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery', 'اعتبارسنجی MIME، امضای واقعی، حجم و خواندن سند — document MIME/signature/size', 'ابزار جزئیات خدمت (service_details) — service_details tool'] | 35 nodes found"
+        },
+        {
+          "id": "S10-15-tools-smoke",
+          "query": "پذیرش کاربردی پانزده ابزار چه تفاوتی با tools/list و smoke دارد؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              152
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 152
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 36,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "546d7bb9aac068065ad8581f1fb99b29182a06063b8f465f368de09d95082145",
+          "header": "Graph: mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json (87 nodes) | Traversal: BFS depth=1 | Start: ['تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke', 'ابزار فهرست صفحات (list_pages) — list_pages tool', 'ابزار اخبار (news) — news tool', 'ابزار خواندن سند (read_document) — read_document tool', 'بازاستفاده از Core نصب\\u200cشده؛ پرهیز از کپی و پیاده\\u200cسازی موازی — reuse installed Core', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture', 'قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table'] | 36 nodes found"
+        }
+      ],
+      "source_hit_passes": 28,
+      "over_budget_cases": 13,
+      "mean_nodes": 19.64
+    },
+    "current": {
+      "graph": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "graph_sha256": "321a9261f80583f1942421833b383940b51c24ca6a21276b8fd8425d6edb14a7",
+      "budget": 1800,
+      "depth": 1,
+      "results": [
+        {
+          "id": "C01-fa",
+          "query": "هویت پایدار دسته با URL مشترک، عضویت چندگانه و مهاجرت مبهم چگونه حفظ می‌شود؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              72
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 72
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 39,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "a19486423f28e906cf3db2aa5c09762e793e53546eb34cedf1413f423bf14481",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership', 'هویت گراف داده و چرخه عمر', 'شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash', 'حفظ Freeze و رد قبولی صوری', 'بافت محدود و منبع\\u200cدار پیوند از DOM', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core', 'معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture', 'استخراج عمومی و تخصصی محتوا', 'استخراج Graphify از متن کامل دو سند مادر', 'ابزار دسته\\u200cها (categories) — categories tool'] | 39 nodes found"
+        },
+        {
+          "id": "C01-en",
+          "query": "How should category identity, shared URLs, multiple membership, and ambiguous migration be handled?",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              72
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 72
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 6,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "fa555df9278d60af49a43cca7fffc5a09fbc089b9559451fea64cdc0f7882dbd",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership', 'تفکیک صفحهٔ دسته از محصول مستقل و حفظ رابطهٔ والد/فرزند — category identity and product relation', 'لایهٔ مشترک بانکداری به\\u200cعنوان مرز معماری مستقل — shared banking layer boundary'] | 6 nodes found"
+        },
+        {
+          "id": "C02-fa",
+          "query": "تفکیک دسته‌بندی سایت از نوع معنایی و خدمت همراه وضعیت unknown و conflict چگونه است؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              72
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 72
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 37,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "d55a3affe136f3af0a7ddde83677861abbaa15ab6afc7139c0e268d4088100a2",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['تفکیک تعارض، مقدار مفقود، شکست استخراج، صفر و null — financial conflicts and missing values', 'تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke', 'تفکیک صفحهٔ دسته از محصول مستقل و حفظ رابطهٔ والد/فرزند — category identity and product relation', 'استخراج Graphify از متن کامل دو سند مادر', 'آزمون ثابت و طبقه\\u200cبندی شکاف', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core', 'کشف خدمت و رجیستر مسیر پایدار', 'قید الزام\\u200cآور مالک: crawler ممنوع؛ کشف مستقیم منابع مشخص — mandatory owner no-crawler rule', 'ابزار نقشهٔ سایت (sitemap) — sitemap tool', 'طبقه\\u200cبندی با provenance و وضعیت unknown/conflict (C02) — classification provenance and conflicts', 'استخراج عمومی و تخصصی محتوا', 'ابزار دسته\\u200cها (categories) — categories tool', 'قرارداد MCPResponse و وضعیت\\u200cها/تازگی پاسخ — response status and freshness contract'] | 37 nodes found"
+        },
+        {
+          "id": "C02-en",
+          "query": "Separate website taxonomy from semantic service type; preserve provenance and unknown or conflicting classifications.",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              72
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 72
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 20,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "f9b95afb7c56041f034f21ff5f052214ed3cd4c15a1f0839aaf410a41572bb8a",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['طبقه\\u200cبندی با provenance و وضعیت unknown/conflict (C02) — classification provenance and conflicts', 'هویت گراف داده و چرخه عمر', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke', 'ابزار جزئیات خدمت (service_details) — service_details tool', 'هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP'] | 20 nodes found"
+        },
+        {
+          "id": "C03-fa",
+          "query": "روابط نوع‌دار و شواهد رجیستری، dedup، تغییر، حذف، restart و جداسازی بانک چه قواعدی دارند؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              72
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 72
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 32,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "94f873e5addac5eb53f67ce5dfb760cb9ed5acca07d5c0b82b9fec76154a76f5",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['رجیستری پایدار و اعتبار شناسه پس از Restart — persistent registry and restart', 'جداسازی محیط مجازی، State و Evidence هر بانک', 'هویت گراف داده و چرخه عمر', 'جداسازی Fixture و checkout تمیز', 'تغییر Core به\\u200cعنوان مأموریت مستقل با مجوز مالک', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core', 'قید الزام\\u200cآور مالک: crawler ممنوع؛ کشف مستقیم منابع مشخص — mandatory owner no-crawler rule', 'معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture', 'کشف خدمت و رجیستر مسیر پایدار', 'حفظ اسناد معتبر و شواهد تاریخی', 'جزئیات محصول و معنای فیلدهای مالی'] | 32 nodes found"
+        },
+        {
+          "id": "C03-en",
+          "query": "Evidence-backed typed registry edges, deduplication, deletion, restart recovery, and tenant isolation.",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              72
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 72
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 12,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "69effe3f9341d807ea0750c2e236426b807e80ed7bbfb967af08644e58e16789",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['رجیستری پایدار و اعتبار شناسه پس از Restart — persistent registry and restart', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP', 'شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash'] | 12 nodes found"
+        },
+        {
+          "id": "C04-fa",
+          "query": "سند نامزد و تأییدشده، MIME و امضا، مسیر رسمی و زنجیره شناسه از فهرست تا خواندن چگونه کنترل می‌شود؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              172
+            ],
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              119
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 172
+            },
+            {
+              "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "line": 119
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 42,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "363804ef02afa94cb81b09b63f4699da34225d541aff3813e08264497bfa14b2",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['زنجیرهٔ سند نامزد تا سند تأییدشده و list→read (C04) — verified document chain', 'شناسه اجرا، deadline و مقایسه تاریخی', 'جداسازی Fixture و checkout تمیز', 'کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight', 'تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status', 'آزمون ثابت و طبقه\\u200cبندی شکاف', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core', 'سیاست خواندن عمومی جاری: GET پیش\\u200cفرض؛ POST خواندنی فقط با مجوز دقیق SD-D02', 'کشف خدمت و رجیستر مسیر پایدار', 'اعتبارسنجی MIME، امضای واقعی، حجم و خواندن سند — document MIME/signature/size', 'کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery', 'استخراج عمومی و تخصصی محتوا', 'استخراج Graphify از متن کامل دو سند مادر', 'ابزار فهرست صفحات (list_pages) — list_pages tool', 'ابزار خواندن سند (read_document) — read_document tool'] | 42 nodes found"
+        },
+        {
+          "id": "C04-en",
+          "query": "Document candidate versus verified; validate MIME and signature, official route, stable ID, and list-to-read chain.",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              172
+            ],
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              119
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 172
+            },
+            {
+              "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "line": 119
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 20,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "bb962d8ca9a3903ad8ba2137a2c7be74a637bb013e785508f0db2bdc06dc88e1",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['زنجیرهٔ سند نامزد تا سند تأییدشده و list→read (C04) — verified document chain', 'اعتبارسنجی MIME، امضای واقعی، حجم و خواندن سند — document MIME/signature/size', 'ابزار خواندن سند (read_document) — read_document tool', 'Read گروهی، Cache و تازگی', 'کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery', 'Profile بانک: هویت، منابع مجاز، routes، تنظیمات و selectors', 'ابزار فهرست صفحات (list_pages) — list_pages tool'] | 20 nodes found"
+        },
+        {
+          "id": "C05-fa",
+          "query": "هویت و نسخه و قابلیت سامانه دیجیتال را از نام یا لینک جدا کن؛ مقصد را خودکار دریافت نکن.",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              96
+            ],
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              100
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 96
+            },
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 100
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 42,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "7dde144c54b1c29fc0bfa0991b4e3e2e50eb9d83dfa39448e21bb75792c1d5ad",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['هویت، قابلیت، نسخه، پلتفرم و شاهد سامانهٔ دیجیتال (C05) — digital-system identity and evidence', 'هویت گراف داده و چرخه عمر', 'جداسازی Fixture و checkout تمیز', 'کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight', 'نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'آزمون ثابت و طبقه\\u200cبندی شکاف', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core', 'تفکیک Transport، ثبت ابزار، قابلیت، parser و HTTP client — tool contract and transport separation', 'ثبت NOT_MEASURED برای دادهٔ ناموجود', 'طبقه\\u200cبندی نقص دریافت، کشف، استخراج، استدلال، منبع و امنیت — failure classification', 'ممنوعیت پیمایش خودکار یا بازگشتی پیوندها و گردآوری انبوه — no recursive link traversal', 'استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction', 'سیاست خواندن عمومی جاری: GET پیش\\u200cفرض؛ POST خواندنی فقط با مجوز دقیق SD-D02', 'ابزار سامانه\\u200cهای دیجیتال (digital_systems) — digital_systems tool'] | 42 nodes found"
+        },
+        {
+          "id": "C05-en",
+          "query": "Digital system identity, version, capabilities and platform need evidence; a link does not prove runtime; do not auto-fetch destination.",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              96
+            ],
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              100
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 96
+            },
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 100
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 22,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "fb932073c0675deb1662c10d50f58e8a9ad486b16048ccf2c062b3b6c7646533",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['هویت، قابلیت، نسخه، پلتفرم و شاهد سامانهٔ دیجیتال (C05) — digital-system identity and evidence', 'تفاوت کشف لینک با احراز سامانه و مقصد دیجیتال — digital system vs link', 'ابزار سامانه\\u200cهای دیجیتال (digital_systems) — digital_systems tool', 'کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight', 'هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership', 'حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links', 'هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP', 'شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash'] | 22 nodes found"
+        },
+        {
+          "id": "C06-fa",
+          "query": "جست‌وجوی فارسی چه نرمال‌سازی، محدوده رجیستری، رتبه‌بندی و snippet دارد و نبود نتیجه چه چیزی را ثابت نمی‌کند؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              108
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 108
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 37,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "aac951d35dd9ae8a50a3c98d6de11f5bb055d5e83e4ed48d08e6df81c6e27327",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['جست\\u200cوجوی فارسی، رتبه\\u200cبندی، snippet و محدودهٔ بانک (C06) — Persian search scope and ranking', 'جلوگیری از تکرار و نتیجه نامعلوم', 'رجیستری پایدار و اعتبار شناسه پس از Restart — persistent registry and restart', 'نتیجهٔ PARTIAL یا NOT_RUN به\\u200cجای PASS صوری', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core', 'آزمون ثابت و طبقه\\u200cبندی شکاف', 'HTTP 200 به\\u200cتنهایی اعتبار محتوا را ثابت نمی\\u200cکند', 'تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial', 'معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture', 'تفکیک رزرو، dispatch و provenance', 'جداسازی Fixture و checkout تمیز'] | 37 nodes found"
+        },
+        {
+          "id": "C06-en",
+          "query": "Persian search normalization, ranking, snippets and registry scope; a limited search result cannot prove absence.",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              108
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 108
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 14,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "fbed906835daf5ba0e87a7e77d7dc54275629144bfc6704ae3fdb15130dda3ae",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['جست\\u200cوجوی فارسی، رتبه\\u200cبندی، snippet و محدودهٔ بانک (C06) — Persian search scope and ranking', 'هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP', 'طبقه\\u200cبندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes', 'تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial', 'ابزار جست\\u200cوجو (search) — search tool'] | 14 nodes found"
+        },
+        {
+          "id": "C07-fa",
+          "query": "ریشهٔ محتوا، انتخابگر removal، fallback و warning هنگام استخراج محتوا چیست؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              80
+            ],
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              103
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 80
+            },
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 103
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 16,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "32bc36c2957c7397c9b76b257e7f3cbf5f94e2993acbad853f0c6ad0a2e63811",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['ریشهٔ محتوا، selector، fallback و warning (C07) — content root and selector fallback', 'استخراج عمومی و تخصصی محتوا', 'استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction', 'استخراج Graphify از متن کامل دو سند مادر', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core'] | 16 nodes found"
+        },
+        {
+          "id": "C07-en",
+          "query": "Main-content root selector and removal selector, fallback warning, preserve raw evidence and structured content.",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              80
+            ],
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              103
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 80
+            },
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 103
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 18,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "ed91610c59afaa0479756d9ff9b6188da9f426b0cd88575900782dd5bc85e562",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['ریشهٔ محتوا، selector، fallback و warning (C07) — content root and selector fallback', 'شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash', 'Profile بانک: هویت، منابع مجاز، routes، تنظیمات و selectors', 'استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction', 'ممنوعیت مطلق توسعه، نصب، استفاده و اجرای خزشگر — absolute crawler ban'] | 18 nodes found"
+        },
+        {
+          "id": "C08-fa",
+          "query": "زمان انتشار را از زمان مشاهده جدا کن؛ live cache offline partial و RSS خالی چه معنایی دارند؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              107
+            ],
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              129
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 107
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 45,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "d40decd9cfe338c302bfba4150d95df7a10bd1468ebd3dc21e7c111cee5b5c15",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status', 'Read گروهی، Cache و تازگی', 'جداسازی Fixture و checkout تمیز', 'Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness', 'کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'آزمون ثابت و طبقه\\u200cبندی شکاف', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core', 'شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash', 'تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke', 'معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture', 'استخراج عمومی و تخصصی محتوا', 'جزئیات محصول و معنای فیلدهای مالی', 'ابزار خوراک RSS (rss) — RSS tool'] | 45 nodes found"
+        },
+        {
+          "id": "C08-en",
+          "query": "Distinguish publish time and observed time; define live, cached, offline, partial freshness, RSS empty and parser errors.",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              107
+            ],
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              129
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 107
+            },
+            {
+              "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "line": 129
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 20,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "70ddbd3ae1aa80d539bc1b249b6e4cb8c282e339f2fefb4c0faad6496db78ed5",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status', 'تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance', 'طبقه\\u200cبندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes', 'تفکیک Transport، ثبت ابزار، قابلیت، parser و HTTP client — tool contract and transport separation', 'تمایز نتیجه ابزار از نتیجه محتوا', 'ابزار خوراک RSS (rss) — RSS tool', 'قرارداد MCPResponse و وضعیت\\u200cها/تازگی پاسخ — response status and freshness contract', 'هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP'] | 20 nodes found"
+        },
+        {
+          "id": "C09-fa",
+          "query": "نصب مستقل، lock، نسخه و هش Wheel و pip check و آزمون چندسکویی را چگونه اعتبارسنجی کنم؟",
+          "expected_sources": [
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              28
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "line": 28
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 32,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "91aaf570e6588fdc1861cec469ca5d81bd6d21fcf75336c825ead5f1b5f5b229",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['Wheel، RECORD و provenance نصب', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core', 'اعتبارسنجی بهره\\u200cوری در شرایط همسان', 'آزمون ثابت و طبقه\\u200cبندی شکاف', 'نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'محیط مستقل، نصب Wheel و حفظ lock — independent installation and lock', 'گراف فقط نمایهٔ بازیابی است؛ اسناد مرجع حقیقت\\u200cاند — graph as retrieval index', 'محدودکردن مأموریت و ثبت checkpoint — bounded mission and checkpoint', 'ممنوعیت مطلق توسعه، نصب، استفاده و اجرای خزشگر — absolute crawler ban', 'تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics'] | 32 nodes found"
+        },
+        {
+          "id": "C09-en",
+          "query": "Independent install from a locked environment, stable wheel version and hash, pip check, reproducible build and cross-platform tests.",
+          "expected_sources": [
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              28
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "line": 28
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 17,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "ba6af7b0d45763985fab4117ce9a1d7086d49927ba20a68e4c12c784b9041ff4",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['ساخت تکرارپذیر و پذیرش Wheel نصب\\u200cشده در پلتفرم واقعی — repeatable build and installed-Wheel tests', 'کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight', 'محیط مستقل، نصب Wheel و حفظ lock — independent installation and lock', 'Wheel، RECORD و provenance نصب', 'شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash', 'تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke', 'محدودکردن مأموریت و ثبت checkpoint — bounded mission and checkpoint'] | 17 nodes found"
+        },
+        {
+          "id": "S01-crawler-ban",
+          "query": "آیا خزیدن محدود یا هدفمند و پیمایش بازگشتی پیوندها مجاز است؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              5
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 5
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 25,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "11ca268c68138cc1edb8b9589c6bb7442fbffba53735d731ee27323633cce61b",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['ممنوعیت پیمایش خودکار یا بازگشتی پیوندها و گردآوری انبوه — no recursive link traversal', 'استخراج PDF و فایل', 'محدودکردن مأموریت و ثبت checkpoint — bounded mission and checkpoint', 'استخراج Graphify از متن کامل دو سند مادر', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core', 'Profile بانک: هویت، منابع مجاز، routes، تنظیمات و selectors', 'حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links', 'سیاست خواندن عمومی جاری: GET پیش\\u200cفرض؛ POST خواندنی فقط با مجوز دقیق SD-D02'] | 25 nodes found"
+        },
+        {
+          "id": "S02-source-discovery",
+          "query": "برای کشف منبع جدید فقط کدام منابع رسمی و مسیرهای مستقیم مجازند؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              34
+            ],
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              38
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 34
+            },
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 38
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 26,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "b75779b4324e11dab4f6ef6d4decccf13fb20eea0c609f0173edecfcbbb7d2d4",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery', 'کشف خدمت و رجیستر مسیر پایدار', 'قید الزام\\u200cآور مالک: crawler ممنوع؛ کشف مستقیم منابع مشخص — mandatory owner no-crawler rule', 'منابع مرجع و ورودی مأموریت', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core', 'سیاست خواندن عمومی جاری: GET پیش\\u200cفرض؛ POST خواندنی فقط با مجوز دقیق SD-D02', 'چرخهٔ نیاز تا منبع، استخراج، ثبت ابزار و تطبیق پاسخ — incremental capability workflow', 'Adapter برای استثناها و تفسیر اختصاصی بانک', 'ممنوعیت مطلق توسعه، نصب، استفاده و اجرای خزشگر — absolute crawler ban', 'حفظ Freeze و رد قبولی صوری'] | 26 nodes found"
+        },
+        {
+          "id": "S03-get-tls-redirect",
+          "query": "محدودیت HTTPS GET ناشناس، اعتبارسنجی TLS و redirect کنترل‌شده چیست؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              35
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 35
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 20,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "f2307beefc97a3256a8550a22665343283e54eea3f78a61821962b00d65297fe",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['تغییرمسیر کنترل\\u200cشده با اعتبارسنجی میزبان، مقصد و TLS — controlled redirect', 'کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight', 'اعتبارسنجی framing، اندازه و schema پاسخ — response framing, size and schema', 'اعتبارسنجی بهره\\u200cوری در شرایط همسان', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core', 'شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash', '۱۵ ابزار عمومی با HTTPS GET ناشناس و TLS معتبر — public GET/TLS scope', 'تحویل شواهد، آزمون، نسخه، پوشش، محدودیت و Manifest — knowledge transfer and report', 'هدف ۶۰ دقیقه\\u200cای و ظرفیت روزانه هنوز اثبات\\u200cنشده'] | 20 nodes found"
+        },
+        {
+          "id": "S04-security-negative-post",
+          "query": "دامنهٔ جاری فقط HTTPS GET ناشناس است؛ آیا POST، ورود یا عملیات نوشتنی مجاز است؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              5
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 5
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 24,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "e933fb485ce5845b0b64b3691e6c7f6600154d37df648457a513b809e5ce43fb",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['سیاست خواندن عمومی جاری: GET پیش\\u200cفرض؛ POST خواندنی فقط با مجوز دقیق SD-D02', 'POST خواندنی با مجوز دقیق SD-D02', 'ممنوعیت POST نوشتنی، login و تراکنش', 'دامنه و سقف مأموریت تعیین\\u200cشده توسط مالک', 'ورودی\\u200cهای مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate', 'استخراج Graphify از متن کامل دو سند مادر', 'مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary', '۱۵ ابزار عمومی با HTTPS GET ناشناس و TLS معتبر — public GET/TLS scope', 'Profile بانک: هویت، منابع مجاز، routes، تنظیمات و selectors'] | 24 nodes found"
+        },
+        {
+          "id": "S05-test-evidence",
+          "query": "چه شاهدهایی آزمون زنده را از fixture و smoke از پذیرش معنایی جدا می‌کنند؟",
+          "expected_sources": [
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              155
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "line": 155
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 54,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "0b030ef962e3592174f3548c2c118240ed918f3ae20f8a010a4a1d13bdb21416",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['جداسازی Fixture و checkout تمیز', 'آزمون محتوایی زنده و gate امنیتی transport — live test and security gate', 'آزمون ثابت و طبقه\\u200cبندی شکاف', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core', 'تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke', 'معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture', 'استخراج عمومی و تخصصی محتوا', 'قرارداد نسخه\\u200cدار مقصد', 'تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold', 'قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table'] | 54 nodes found"
+        },
+        {
+          "id": "S06-profile-layers",
+          "query": "مرز مسئولیت Core مشترک، Profile و Adapter اختصاصی بانک چیست؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              24
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 24
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 17,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "40f4a9922741537e3855f32caf3b8c13830aebc45568f7577eba621713711066",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['Adapter برای استثناها و تفسیر اختصاصی بانک', 'مسئولیت\\u200cهای Core عمومی و مستقل از حوزه — public Core responsibilities', 'Profile بانک: هویت، منابع مجاز، routes، تنظیمات و selectors', 'مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core', 'معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture'] | 17 nodes found"
+        },
+        {
+          "id": "S07-budget-acceptance",
+          "query": "مهلت مأموریت و آزمون ثابت ۲۰ سؤال و checkpoint را چطور مدیریت کنم؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              224
+            ],
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              184
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 224
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 23,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "21f8d1f45957494715a6ad1266743de5751af4dc9b347c1141f54b7f621c9e41",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['آزمون ثابت ۲۰ سؤال با plan و run معتبر', 'آزمون ثابت ۲۰ سؤال و rubric پنج\\u200cبعدی از ۲۰۰ — 20-question acceptance', 'آزمون ثابت و طبقه\\u200cبندی شکاف', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core', 'محدودکردن مأموریت و ثبت checkpoint — bounded mission and checkpoint', 'بودجه، ترتیب اجرا و توقف مأموریت'] | 23 nodes found"
+        },
+        {
+          "id": "S08-historical-write-negative",
+          "query": "آیا قواعد تاریخی احراز هویت و write مجوز عملیات جاری ایجاد می‌کنند؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              5
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 5
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 23,
+          "over_budget": true,
+          "return_code": 0,
+          "output_sha256": "e9b8cd13a796ed83a610fb8101d50d6643ae8ec68748785a073c5e193cf1731e",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary', 'سیاست خواندن عمومی جاری: GET پیش\\u200cفرض؛ POST خواندنی فقط با مجوز دقیق SD-D02', 'POST خواندنی با مجوز دقیق SD-D02', 'هویت گراف داده و چرخه عمر', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core', 'استخراج عمومی و تخصصی محتوا', 'آزمون ثابت و طبقه\\u200cبندی شکاف', 'قرارداد نسخه\\u200cدار مقصد'] | 23 nodes found"
+        },
+        {
+          "id": "S09-failure-vs-absence",
+          "query": "چطور شکست parser یا منبع را از not_found واقعی و پاسخ خالی RSS تفکیک کنم؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              87
+            ],
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              107
+            ],
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              129
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 87
+            },
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 107
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 45,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "269f8a950899d4e19ec9bb8e44bb6c100d7015ef7ac06cf58617329c6ad6fee5",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['چرخهٔ نیاز تا منبع، استخراج، ثبت ابزار و تطبیق پاسخ — incremental capability workflow', 'تفکیک تعارض، مقدار مفقود، شکست استخراج، صفر و null — financial conflicts and missing values', 'تفکیک تحلیل REA از parser مستقیم HTML', 'تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke', 'رابطهٔ نوع\\u200cدار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle', 'آزمون ثابت و طبقه\\u200cبندی شکاف', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core', 'تفکیک Transport، ثبت ابزار، قابلیت، parser و HTTP client — tool contract and transport separation', 'تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status', 'سیاست خواندن عمومی جاری: GET پیش\\u200cفرض؛ POST خواندنی فقط با مجوز دقیق SD-D02', 'تمایز نتیجه ابزار از نتیجه محتوا', 'ابزار خوراک RSS (rss) — RSS tool', 'اعتبارسنجی MIME، امضای واقعی، حجم و خواندن سند — document MIME/signature/size', 'اندازه\\u200cگیری زمان monotonic و UTC'] | 45 nodes found"
+        },
+        {
+          "id": "S10-15-tools-smoke",
+          "query": "پذیرش کاربردی پانزده ابزار چه تفاوتی با tools/list و smoke دارد؟",
+          "expected_sources": [
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              176
+            ]
+          ],
+          "matched_sources": [
+            {
+              "file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "line": 176
+            }
+          ],
+          "source_hit_pass": true,
+          "retrieved_node_count": 49,
+          "over_budget": false,
+          "return_code": 0,
+          "output_sha256": "d2f937d3d2fffe59e12adebf930b0dd0905f5d0a9d88a507ec88cef3d293684e",
+          "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke', 'سطوح شاهد پذیرش MCP', 'ابزار فهرست صفحات (list_pages) — list_pages tool', 'ابزار خواندن سند (read_document) — read_document tool', 'بافت محدود و منبع\\u200cدار پیوند از DOM', 'وابستگی پروژهٔ مقصد به Wheel نسخه\\u200cدار، نه کپی Core', 'معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture', 'کیفیت بازیابی و پاسخ منبع\\u200cدار', 'تفکیک رزرو، dispatch و provenance', 'قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table'] | 49 nodes found"
+        }
+      ],
+      "source_hit_passes": 28,
+      "over_budget_cases": 16,
+      "mean_nodes": 27.75
+    }
+  },
+  "comparison_note": "Both graphs queried with same installed CLI, budget 1800, depth 1. Baseline expected anchors use historical source lines; current expected anchors use approved current document lines."
+}

@@ -51,3 +51,5 @@ Verification covered PR15/PR14/main state, the frozen evidence bundle and matric
 ## چه کنیم؟
 
 P4-G2 through P4-G4 and P4-G6 need the owner-designated final source revisions identified; the files themselves are present. Graphify requires no API key here: its installed guide permits host-agent semantic extraction. Once the approved source revisions are designated, regenerate the graph with Graphify CLI and update its manifest, then proceed with the frozen acceptance and candidate-wheel sequence. Keep P4-G1/ST-G4 and P4-G5/GOLD explicitly open until direct evidence exists. PR15 must remain draft until technical acceptance; P4-G7 remains owner-controlled.
+
+- `GRAPH-SEMANTIC-AUDIT-AND-RETRIEVAL-2026-12-09.md`: گراف candidate، حفظ baseline، تطبیق معنایی و قیاس retrieval؛ P4-G3 باز است.

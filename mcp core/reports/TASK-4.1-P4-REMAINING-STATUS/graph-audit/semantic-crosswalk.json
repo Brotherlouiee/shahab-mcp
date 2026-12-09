@@ -1,0 +1,750 @@
+{
+  "crosswalk_version": 1,
+  "map_count": 31,
+  "entries": [
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_public_read_policy",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
+      "classification": "REFINES_EXISTING_ID",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "مقدمه، خطوط 3–5",
+      "label": "سیاست خواندن عمومی و محدودیت دامنه"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_authoritative_sources",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_authoritative_sources",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "مقدمه و اصول اجرایی، خطوط 5–7، 21–22",
+      "label": "مرجعیت اسناد، کد و گراف"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_incremental_delivery",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_incremental_capability_workflow",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "اصول اجرایی، خطوط 9–18",
+      "label": "تحویل افزایشی قابلیت واقعی"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_four_layer_architecture",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "اصول اجرایی، خطوط 19–22",
+      "label": "چهار مرز معماری"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_service_discovery_and_registry",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_service_discovery_and_registry",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 1، خطوط 28–43",
+      "label": "کشف خدمت و رجیستر مسیر پایدار"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_no_crawler",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_absolute_crawler_ban",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "مقدمه و بخش 1، خطوط 3–4، 28–43",
+      "label": "ممنوعیت خزش و پیمایش خودکار"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_versioned_contract",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_versioned_contract",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 1، خطوط 30–42",
+      "label": "قرارداد نسخه‌دار مقصد"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_read_only_post_sd_d02",
+      "canonical_id": "docs_shared_readonly_post_sd_d02",
+      "classification": "CROSS_SOURCE_EXACT_MERGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR10، خطوط 44–47",
+      "label": "POST خواندنی با مجوز دقیق SD-D02"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_transport_error_taxonomy",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65",
+      "label": "تفکیک لایه‌های خطای شبکه و منبع"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_raw_source_provenance",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 2، خطوط 50–60",
+      "label": "شاهد خام و منشأ دریافت"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_response_integrity",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_response_framing_size_schema",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 2، خطوط 51–59",
+      "label": "کامل‌بودن و اعتبار پاسخ"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_rea_vs_html_parser",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_rea_vs_html_parser",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR2، خطوط 66–69",
+      "label": "تفکیک تحلیل REA از parser مستقیم HTML"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_graph_identity_and_lifecycle",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_graph_identity_and_lifecycle",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "هویت، گراف داده و چرخه عمر، خطوط 70–73",
+      "label": "هویت گراف داده و چرخه عمر"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_link_local_context",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_link_local_context",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس TK08/PR12، خطوط 74–77",
+      "label": "بافت محلی پیوند"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_general_and_specialized_extraction",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_general_and_specialized_extraction",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 3، خطوط 78–109",
+      "label": "استخراج عمومی و تخصصی محتوا"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_product_details_and_financial_fields",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_product_details_and_financial_fields",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 3، خطوط 82–99",
+      "label": "جزئیات محصول و معنای فیلدهای مالی"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_file_and_pdf_extraction",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_file_and_pdf_extraction",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 3، خطوط 100–109",
+      "label": "استخراج PDF و فایل"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_host_owned_budget",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_host_owned_budget",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس TK05/PR12، خطوط 110–113",
+      "label": "بودجه تجمعی با مرجعیت میزبان"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_adapter_mcp_architecture",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 4، خطوط 114–138",
+      "label": "مرزبندی Adapter و قرارداد MCP"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_wheel_runtime_independence",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_wheel_runtime_independence",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 4، خطوط 115، 134–142",
+      "label": "هویت Wheel و استقلال Runtime"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_historical_auth_and_write",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "مقدمه و بخش‌های 5–6، خطوط 3–4، 143–160",
+      "label": "دانش تاریخی احراز هویت و عملیات نوشتنی"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 6، خطوط 152–160",
+      "label": "جلوگیری از تکرار و نتیجه نامعلوم"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_grouped_reads_cache_freshness",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_grouped_reads_cache_freshness",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 7، خطوط 161–173",
+      "label": "Read گروهی، Cache و تازگی"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_retrieval_quality",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_retrieval_quality",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش‌های 7–8، خطوط 170–192",
+      "label": "کیفیت بازیابی و پاسخ منبع‌دار"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 8، خطوط 174–220",
+      "label": "سطوح شاهد پذیرش MCP"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_fixed_questions_and_scoring",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 8، خطوط 222–230",
+      "label": "آزمون ثابت و طبقه‌بندی شکاف"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_historical_run_identity",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_historical_run_identity",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR3، خطوط 193–196",
+      "label": "شناسه اجرا، deadline و مقایسه تاریخی"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_fixture_isolation_and_clean_checkout",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_fixture_isolation_and_clean_checkout",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR9، خطوط 197–200",
+      "label": "جداسازی Fixture و checkout تمیز"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_tool_result_vs_content_result",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_tool_result_vs_content_result",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR8/PR9، خطوط 201–205",
+      "label": "تمایز نتیجه ابزار از نتیجه محتوا"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_contract_capture",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_contract_capture",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR1/PR4/PR5/PR8، خطوط 231–234",
+      "label": "ثبت قرارداد ابزار و Capture"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR11، خطوط 235–238",
+      "label": "تفکیک رزرو، dispatch و provenance"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_freeze_integrity",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_freeze_integrity",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR13، خطوط 239–242",
+      "label": "حفظ Freeze و رد قبولی صوری"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR14، خطوط 243–246",
+      "label": "Wheel، RECORD و provenance نصب"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_package_and_skill_gates",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_package_and_skill_gates",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "درس PR12–PR14، خطوط 247–250",
+      "label": "گیت‌های بسته، Wheel و اسکیل"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_gate_distinctions",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_gate_distinctions",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 9، خطوط 251–253",
+      "label": "تفکیک گیت‌های G1 تا G3"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_performance_measurement",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_performance_measurement",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 9، خطوط 251–270",
+      "label": "اندازه‌گیری زمان و عملکرد"
+    },
+    {
+      "extracted_id": "shahab_mcp_engineering_lessons_knowledge_maintenance",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_knowledge_maintenance",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "قاعده نگهداری سند، خطوط 271–273",
+      "label": "قاعده نگهداری سند دانش"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_owner_crawler_prohibition",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_mandatory_owner_no_crawler",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L5",
+      "label": "قید الزام‌آور مالک: ممنوعیت خزشگر"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_targeted_source_discovery",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_direct_source_discovery",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L5",
+      "label": "کشف هدفمند منابع رسمی"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_readonly_post_sd_d02",
+      "canonical_id": "docs_shared_readonly_post_sd_d02",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7, L79, L141, L158",
+      "label": "POST خواندنی با مجوز اختصاصی SD-D02"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_no_write_login_transactions",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_no_write_login_transactions",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7, L158",
+      "label": "ممنوعیت POST نوشتنی، login و تراکنش"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7, L32, L99-L130",
+      "label": "قرارداد ۱۵ ابزار اطلاعات عمومی"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_sixty_minute_target_unproven",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7, L45-L68, L223-L231",
+      "label": "هدف ۶۰ دقیقه‌ای و ظرفیت روزانه هنوز اثبات‌نشده"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_mission_owner_scope",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_mission_owner_scope",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7, L11-L15, L60-L68",
+      "label": "دامنه و سقف مأموریت تعیین‌شده توسط مالک"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_authoritative_inputs",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_authoritative_inputs",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L11-L19",
+      "label": "منابع مرجع و ورودی مأموریت"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_approved_source_identity",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_approved_source_identity",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L17-L19",
+      "label": "ثبت نسخه و SHA-256 اسناد، skill، گراف و Wheel"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_no_damaging_history",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_no_damaging_history",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L19",
+      "label": "حفظ اسناد معتبر و شواهد تاریخی"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_wheel_provenance",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_wheel_provenance",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L23-L31",
+      "label": "اثبات نسخه و منشأ Wheel مرجع"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_four_layer_architecture",
+      "canonical_id": "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32",
+      "label": "معماری چهارلایهٔ Core و بانک"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_public_core",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_public_core",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32",
+      "label": "هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_banking_shared_layer",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_banking_shared_layer",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32",
+      "label": "لایهٔ مشترک بانکداری: قرارداد ابزارها و مدل/منطق مشترک"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_bank_profile",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_bank_profile",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32",
+      "label": "Profile بانک: هویت، منابع مجاز، routes، تنظیمات و selectors"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_bank_adapter",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_bank_adapter",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32",
+      "label": "Adapter برای استثناها و تفسیر اختصاصی بانک"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_versioned_dependency",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_versioned_dependency",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L34-L44",
+      "label": "وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_separate_bank_state",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_separate_bank_state",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L35-L44",
+      "label": "جداسازی محیط مجازی، State و Evidence هر بانک"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_core_change_authorization",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_core_change_authorization",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L39",
+      "label": "تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_real_core_path_trace",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_real_core_path_trace",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L40-L44",
+      "label": "اثبات استفادهٔ واقعی از Core در مسیر ابزارها"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_mission_time_budget",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_mission_time_budget",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L45-L68",
+      "label": "بودجه، ترتیب اجرا و توقف مأموریت"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_monotonic_utc_timing",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_monotonic_utc_timing",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L56-L61, L67-L68",
+      "label": "اندازه‌گیری زمان monotonic و UTC"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_no_false_pass_partial",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_no_false_pass_partial",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L64-L68",
+      "label": "نتیجهٔ PARTIAL یا NOT_RUN به‌جای PASS صوری"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_knowledge_gate",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_knowledge_gate",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L70-L74",
+      "label": "دروازهٔ دانش پیش از retry، تغییر یا اعلام مانع"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_graph_is_index",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L70-L74, L93-L94, L205-L217",
+      "label": "گراف نمایه است و اسناد جاری مرجع‌اند"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L76",
+      "label": "چرخهٔ منبع رسمی تا assertion محتوایی MCP"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_no_http_200_assumption",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_no_http_200_assumption",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L76, L81",
+      "label": "HTTP 200 به‌تنهایی اعتبار محتوا را ثابت نمی‌کند"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_sitemap_tool",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_tool_sitemap",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L106",
+      "label": "ابزار sitemap"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_categories_tool",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_tool_categories",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L107",
+      "label": "ابزار categories"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_list_pages_tool",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_tool_list_pages",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L108",
+      "label": "ابزار list_pages"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_read_page_tool",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_tool_read_page",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L109",
+      "label": "ابزار read_page"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_services_tool",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_tool_services",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L110",
+      "label": "ابزار services"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_service_details_tool",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_tool_service_details",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L111",
+      "label": "ابزار service_details"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_search_tool",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_tool_search",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L112",
+      "label": "ابزار search"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_documents_tool",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_tool_documents",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L113",
+      "label": "ابزار documents"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_read_document_tool",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_tool_read_document",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L114",
+      "label": "ابزار read_document"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_digital_systems_tool",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_tool_digital_systems",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L115",
+      "label": "ابزار digital_systems"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_contact_tool",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_tool_contact",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L121",
+      "label": "ابزار contact"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_branches_tool",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_tool_branches",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L122",
+      "label": "ابزار branches"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_news_tool",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_tool_news",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L123",
+      "label": "ابزار news"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_rss_tool",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_tool_rss",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L124",
+      "label": "ابزار rss"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_faq_tool",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_tool_faq",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L125",
+      "label": "ابزار faq"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_response_freshness_states",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L127-L130",
+      "label": "وضعیت‌های پاسخ و تازگی: live، cached و offline"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_gate_evidence_levels",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_gate_evidence_levels",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L134-L142",
+      "label": "تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_budget_atomicity",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_budget_atomicity",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L144-L146",
+      "label": "رزرو و تسویهٔ اتمیک بودجهٔ مشترک"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_dom_link_context",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_dom_link_context",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L146",
+      "label": "بافت محدود و منبع‌دار پیوند از DOM"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_twenty_question_acceptance",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_twenty_question_acceptance",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L184-L202",
+      "label": "آزمون ثابت ۲۰ سؤال با plan و run معتبر"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_question_scoring",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_question_scoring",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L188-L202",
+      "label": "امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_graph_retrieval_audit",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L205-L207",
+      "label": "ممیزی رفتاری بازیابی گراف با query، نتیجه و تصمیم"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_graphify_full_source_extraction",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_graphify_full_source_extraction",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L207, L209, L217",
+      "label": "استخراج Graphify از متن کامل دو سند مادر"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_installed_graphify_guide",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_installed_graphify_guide",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L207-L209",
+      "label": "راهنما و قرارداد استخراج Graphify نصب‌شده"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_graph_manifest",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+      "classification": "MERGED_EXACT_SYNONYM",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L93-L94, L209-L217",
+      "label": "Manifest گراف با نسخه، فرمان، هش ورودی‌ها و خروجی‌ها"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_parent_documents_immutable",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_parent_documents_immutable",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L215-L217",
+      "label": "ثبت تغییر اسناد مادر از مسیر commit و PR با تأیید مالک"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_final_delivery_manifest",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_final_delivery_manifest",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L213-L219",
+      "label": "تحویل، checkpoint و شواهد قابل بازتولید"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_productivity_validation",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_productivity_validation",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L223-L231",
+      "label": "اعتبارسنجی بهره‌وری در شرایط همسان"
+    },
+    {
+      "extracted_id": "bank_public_mcp_development_playbook_not_measured_is_not_zero",
+      "canonical_id": "docs_bank_public_mcp_development_playbook_not_measured_is_not_zero",
+      "classification": "NEW_SOURCE_KNOWLEDGE",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L231",
+      "label": "ثبت NOT_MEASURED برای دادهٔ ناموجود"
+    }
+  ]
+}
