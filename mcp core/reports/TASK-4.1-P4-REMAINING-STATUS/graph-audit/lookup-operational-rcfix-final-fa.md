@@ -42,6 +42,10 @@ PR: [#15](https://github.com/Brotherlouiee/shahab-mcp/pull/15)، شاخه `evide
 - score: `lookup-operational-rcfix-final-score.json`, SHA-256 `bc667f16e8cdfaf4a67be6a1120360432286d278982405c399abdfed50c76f1b`.
 - کنترل‌ها: `lookup-operational-rcfix-controls.json`; diff واقعی: `lookup-operational-rcfix.patch`.
 
+## وضعیت اسکیل‌ها
+
+قواعد `bank-mcp-builder` از `.agents/skills/bank-mcp-builder/SKILL.md` در blob مرجع `35659c09eb5aa33711af463c72f40ff9889b7836` خوانده و در مسیر بازیاب/ثبت شواهد اعمال شدند؛ فعال‌سازی مستقل runtime این اسکیل در محیط جاری قابل احراز نبود و به‌عنوان `UNVERIFIED` ثبت می‌شود. اسکیل `shahab-planner` به فراخوانی صریح `@shahab-planner` برای برنامه‌ریزی `shahab-demo` محدود است؛ این مأموریت آزمون بازیاب MCP است، بنابراین آن اسکیل فعال یا اجرا نشده است.
+
 `lookup-operational-rcfix-final-score.json` جزئیات هر ۴۶ مورد، locatorها، نگاشت‌های یکتا و متن منبع خوانده‌شده را ثبت می‌کند. ledger مأموریت نیز نتیجه را ثبت می‌کند. هیچ helper یا تغییر گراف ساخته/احیا نشد؛ ST-G4 به‌سبب اجرای این بازیاب بسته نمی‌شود. نتیجه برای پذیرش مالک آمادهٔ بازبینی است؛ PR draft باقی می‌ماند و merge، tag و انتشار انجام نمی‌شود.
 
 بستهٔ قابل دانلود شهاب: [P4-G3-RETRIEVAL-RCFIX.zip](https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-G3-RETRIEVAL-RCFIX/a172d68e-205c-57fb-9fe8-c84c728b633a/P4-G3-RETRIEVAL-RCFIX.zip) — Asset ID `866930551`، حجم 347545 بایت، SHA-256 `d0fc9a9d53e7fbfd2512a86e0b9f93c6eccbd7d5929a871542effa2a7781a3aa`، انقضا `2026-12-18T19:36:16.889702Z`. دریافت و هش تأیید شدند؛ دارایی در hold است و هنوز تأیید دریافت مالک ثبت نشده است.
