@@ -800,7 +800,7 @@
         "label": "سیاست خواندن عمومی و محدودیت دامنه",
         "rationale": "GET ناشناس با TLS معتبر پیش‌فرض است. POST خواندنی فقط با مجوز دقیق، ثبت عملیات و اثبات بی‌اثری مجاز است؛ POST نوشتنی، login، تراکنش و خزش خارج دامنه‌اند.",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "مقدمه، خطوط 3–5"
+        "source_location": "5,44-47"
       }
     ],
     "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
@@ -825,11 +825,11 @@
         "label": "ممنوعیت خزش و پیمایش خودکار",
         "rationale": "دریافت مستقیم منابع مشخص و redirect کنترل‌شده مجازند؛ خزش و دنبال‌کردن خودکار پیوندها مجاز نیست.",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "مقدمه و بخش 1، خطوط 3–4، 28–43"
+        "source_location": "5,14,30,34,38,40-41"
       }
     ],
     "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "5",
+    "source_location": "5,14,30,34,38,40-41",
     "source_url": null
   },
   {
@@ -873,11 +873,11 @@
         "label": "دانش تاریخی احراز هویت و عملیات نوشتنی",
         "rationale": "این دانش تاریخی مجوز اجرای جاری نیست. رمز و OTP نباید از پیام مدل گرفته شوند؛ تأیید نوشتن باید مستقل و مقید باشد و timeout نباید موجب retry کورکورانه شود.",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "مقدمه و بخش‌های 5–6، خطوط 3–4، 143–160"
+        "source_location": "5,143-160"
       }
     ],
     "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "5",
+    "source_location": "5,143-160",
     "source_url": null
   },
   {
@@ -5577,11 +5577,11 @@
       "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
       "proposition": "docs_shahab_mcp_engineering_lessons_current_read_only_scope --rationale_for--> docs_shared_readonly_post_sd_d02",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "مقدمه و درس PR10، خطوط 3–4، 44–47"
+      "source_location": "5,44-47"
     },
     "source": "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
     "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "مقدمه و درس PR10، خطوط 3–4، 44–47",
+    "source_location": "5,44-47",
     "target": "docs_shared_readonly_post_sd_d02",
     "weight": 1.0
   },
@@ -5595,11 +5595,11 @@
       "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
       "proposition": "docs_shahab_mcp_engineering_lessons_service_discovery_and_registry --rationale_for--> docs_shahab_mcp_engineering_lessons_absolute_crawler_ban",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "مقدمه و بخش 1، خطوط 3–4، 28–43"
+      "source_location": "14,28-43"
     },
     "source": "docs_shahab_mcp_engineering_lessons_service_discovery_and_registry",
     "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "مقدمه و بخش 1، خطوط 3–4، 28–43",
+    "source_location": "14,28-43",
     "target": "docs_shahab_mcp_engineering_lessons_absolute_crawler_ban",
     "weight": 1.0
   },

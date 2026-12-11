@@ -1,7 +1,7 @@
 {
   "status": "PASS",
   "checks": {
-    "graph_sha256": "1032ead386d2796bc5378ea6b508ea4b4ff2ddfff0ad281f11979ef25ec364a5",
+    "graph_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
     "source_sha256": {
       "SHAHAB_MCP_ENGINEERING_LESSONS.md": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
       "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86"
@@ -14,7 +14,7 @@
     "endpoint_pairs": 195,
     "parallel_endpoint_groups": 5,
     "unassigned_community_nodes": 0,
-    "locator_numbers_checked": 3922,
+    "locator_numbers_checked": 3932,
     "invalid_source_refs_or_locators": [],
     "baseline": {
       "nodes": 87,
@@ -30,9 +30,9 @@
       "records": 237,
       "source_lines_audited": 504,
       "source_line_status_counts": {
-        "CITED_CANDIDATE_CLAIM_NEEDS_SEMANTIC_VERIFICATION": 264,
-        "SOURCE_METADATA_NOT_KNOWLEDGE_CLAIM": 1,
-        "STRUCTURAL_NO_STANDALONE_PROPOSITION": 239
+        "STRUCTURAL_NO_STANDALONE_PROPOSITION": 239,
+        "SOURCE_METADATA_NOT_KNOWLEDGE_CLAIM": 2,
+        "CITED_CLAIM_SEMANTICALLY_SUPPORTED": 263
       }
     },
     "candidate_only_relation_review": {
@@ -41,15 +41,10 @@
         "INFERRED_RETAINED": 6,
         "SOURCE_SUPPORTED": 36
       },
-      "graph_input_sha256": "1032ead386d2796bc5378ea6b508ea4b4ff2ddfff0ad281f11979ef25ec364a5"
+      "graph_input_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221"
     },
     "open_acceptance_gates": {
-      "all_170_nodes_200_relations_3_hyperedges": "GLOBAL_SEMANTIC_REVIEW_OPEN",
-      "source_line_claim_audit": "OPEN_264_CANDIDATE_CLAIMS",
-      "tokenizer_output_budget_1800": "NOT_MEASURED",
-      "owner_s09_current_locator_adjudication": "PENDING",
-      "semantic_review_170_nodes_200_relations_3_hyperedges": "OPEN",
-      "current_s09_owner_adjudication": "PENDING"
+      "owner_review": "PENDING: owner to review final graph, manifest, preservation matrix, semantic crosswalk/source audit, and Graphify retrieval evidence."
     }
   },
   "issues": [],

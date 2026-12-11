@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "graph_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+  "graphify_version": "0.9.125",
+  "method": "Standard Graphify CLI query; depth 1; exact graph-node seed; budget 3000; no helper or live external requests.",
+  "cases": [
+    {
+      "id": "read_only_post",
+      "question": "When is POST allowed for public MCP reads, and what POST requests are forbidden?",
+      "seed_node_id": "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
+      "command": [
+        "/workspace/.tools/graphify/tool-dir/graphifyy/bin/graphify",
+        "query",
+        "When is POST allowed for public MCP reads, and what POST requests are forbidden?",
+        "--graph",
+        "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+        "--seed",
+        "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
+        "--budget",
+        "3000",
+        "--depth",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (170 nodes) | Traversal: BFS depth=1 | Start (given): ['سیاست خواندن عمومی جاری: GET پیش\\u200cفرض؛ POST خواندنی فقط با مجوز دقیق SD-D02'] | 6 nodes found\n\nNODE سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=5,44-47 community=Community 1]\nNODE ممنوعیت مطلق توسعه، نصب، استفاده و اجرای خزشگر — absolute crawler ban [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=5,14,30,34,38,40-41 community=Community 1]\nNODE مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=5,143-160 community=Community 1]\nNODE POST خواندنی با مجوز دقیق SD-D02 [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=درس PR10، خطوط 44–47 community=Community 1]\nNODE تغییرمسیر کنترل‌شده با اعتبارسنجی میزبان، مقصد و TLS — controlled redirect [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=35 community=Community 1]\nNODE ممنوعیت پیمایش خودکار یا بازگشتی پیوندها و گردآوری انبوه — no recursive link traversal [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=5 community=Community 1]\nEDGE سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 --references [EXTRACTED context=network]--> تغییرمسیر کنترل‌شده با اعتبارسنجی میزبان، مقصد و TLS — controlled redirect at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5,35\nEDGE سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 --rationale_for [EXTRACTED context=policy]--> POST خواندنی با مجوز دقیق SD-D02 at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5,44-47\nEDGE سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 --references [EXTRACTED context=policy]--> ممنوعیت مطلق توسعه، نصب، استفاده و اجرای خزشگر — absolute crawler ban at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5\nEDGE سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 --references [EXTRACTED context=policy]--> ممنوعیت پیمایش خودکار یا بازگشتی پیوندها و گردآوری انبوه — no recursive link traversal at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5\nEDGE مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary --references [EXTRACTED context=policy]--> سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5\n",
+      "stderr": ""
+    },
+    {
+      "id": "budget_dispatch",
+      "question": "How is the host-owned retrieval budget enforced and dispatch provenance recorded?",
+      "seed_node_id": "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+      "command": [
+        "/workspace/.tools/graphify/tool-dir/graphifyy/bin/graphify",
+        "query",
+        "How is the host-owned retrieval budget enforced and dispatch provenance recorded?",
+        "--graph",
+        "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+        "--seed",
+        "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+        "--budget",
+        "3000",
+        "--depth",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (170 nodes) | Traversal: BFS depth=1 | Start (given): ['تفکیک رزرو، dispatch و provenance'] | 3 nodes found\n\nNODE تفکیک رزرو، dispatch و provenance [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=درس PR11، خطوط 235–238 community=Community 6]\nNODE شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=52,58 community=Community 6]\nNODE بودجه تجمعی با مرجعیت میزبان [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=درس TK05/PR12، خطوط 110–113 community=Community 6]\nEDGE تفکیک رزرو، dispatch و provenance --implements [EXTRACTED context=network]--> شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 2 و درس PR11، خطوط 50–60، 235–238\nEDGE بودجه تجمعی با مرجعیت میزبان --implements [EXTRACTED context=budget]--> تفکیک رزرو، dispatch و provenance at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس TK05 و PR11، خطوط 110–113، 235–238\nEDGE بودجه تجمعی با مرجعیت میزبان --records_dispatch_provenance [EXTRACTED context=source-explicit-retrieval-control]--> تفکیک رزرو، dispatch و provenance at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:110-113,235-238\n",
+      "stderr": ""
+    },
+    {
+      "id": "local_link_context",
+      "question": "How should local DOM content and child-link evidence be handled and cited?",
+      "seed_node_id": "docs_bank_public_mcp_development_playbook_dom_link_context",
+      "command": [
+        "/workspace/.tools/graphify/tool-dir/graphifyy/bin/graphify",
+        "query",
+        "How should local DOM content and child-link evidence be handled and cited?",
+        "--graph",
+        "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+        "--seed",
+        "docs_bank_public_mcp_development_playbook_dom_link_context",
+        "--budget",
+        "3000",
+        "--depth",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (170 nodes) | Traversal: BFS depth=1 | Start (given): ['بافت محدود و منبع\\u200cدار پیوند از DOM'] | 3 nodes found\n\nNODE بافت محدود و منبع‌دار پیوند از DOM [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=L146 community=Community 3]\nNODE چرخهٔ منبع رسمی تا assertion محتوایی MCP [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=L76 community=Community 3]\nNODE حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=81 community=Community 3]\nEDGE بافت محدود و منبع‌دار پیوند از DOM --conceptually_related_to [EXTRACTED context=content]--> چرخهٔ منبع رسمی تا assertion محتوایی MCP at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:L146\nEDGE بافت محدود و منبع‌دار پیوند از DOM --conceptually_related_to [INFERRED context=content]--> حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:TK08/PR12, lines 74-77\nEDGE بافت محدود و منبع‌دار پیوند از DOM --qualifies [EXTRACTED context=source-explicit-retrieval-control]--> حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:74-77\n",
+      "stderr": ""
+    },
+    {
+      "id": "transport_errors",
+      "question": "How are network, source, parsing errors and retry behavior distinguished?",
+      "seed_node_id": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+      "command": [
+        "/workspace/.tools/graphify/tool-dir/graphifyy/bin/graphify",
+        "query",
+        "How are network, source, parsing errors and retry behavior distinguished?",
+        "--graph",
+        "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+        "--seed",
+        "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+        "--budget",
+        "3000",
+        "--depth",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (170 nodes) | Traversal: BFS depth=1 | Start (given): ['تفکیک لایه\\u200cهای خطای شبکه و منبع'] | 3 nodes found\n\nNODE تفکیک لایه‌های خطای شبکه و منبع [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=بخش 2 و درس PR7/PR11، خطوط 48–65 community=Community 6]\nNODE شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=52,58 community=Community 6]\nNODE تفکیک تحلیل REA از parser مستقیم HTML [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=درس PR2، خطوط 66–69 community=Community 6]\nEDGE تفکیک لایه‌های خطای شبکه و منبع --implements [EXTRACTED context=network]--> شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 2 و درس PR7/PR11، خطوط 48–65\nEDGE تفکیک لایه‌های خطای شبکه و منبع --conceptually_related_to [INFERRED context=network]--> تفکیک تحلیل REA از parser مستقیم HTML at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR7/PR11 و PR2، خطوط 62–69\nEDGE تفکیک لایه‌های خطای شبکه و منبع --distinguishes [EXTRACTED context=source-explicit-semantics]--> تفکیک تحلیل REA از parser مستقیم HTML at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:62-69\n",
+      "stderr": ""
+    },
+    {
+      "id": "history_boundary",
+      "question": "How is valid historical knowledge kept distinct from current policy evidence?",
+      "seed_node_id": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary",
+      "command": [
+        "/workspace/.tools/graphify/tool-dir/graphifyy/bin/graphify",
+        "query",
+        "How is valid historical knowledge kept distinct from current policy evidence?",
+        "--graph",
+        "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+        "--seed",
+        "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary",
+        "--budget",
+        "3000",
+        "--depth",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (170 nodes) | Traversal: BFS depth=1 | Start (given): ['مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary'] | 4 nodes found\n\nNODE مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=5,143-160 community=Community 1]\nNODE سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=5,44-47 community=Community 1]\nNODE دانش تاریخی، شاهد جاری نرخ یا وضعیت نیست — history is not current evidence [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=25 community=Community 1]\nNODE جلوگیری از تکرار و نتیجه نامعلوم [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=بخش 6، خطوط 152–160 community=Community 1]\nEDGE مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary --implements [EXTRACTED context=policy]--> جلوگیری از تکرار و نتیجه نامعلوم at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:بخش 5–6، خطوط 143–160\nEDGE مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary --references [EXTRACTED context=policy]--> سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5\nEDGE دانش تاریخی، شاهد جاری نرخ یا وضعیت نیست — history is not current evidence --references [EXTRACTED context=policy]--> مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5,25\n",
+      "stderr": ""
+    },
+    {
+      "id": "wheel_record",
+      "question": "What is the Wheel RECORD integrity check and which installed-wheel evidence is required?",
+      "seed_node_id": "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+      "command": [
+        "/workspace/.tools/graphify/tool-dir/graphifyy/bin/graphify",
+        "query",
+        "What is the Wheel RECORD integrity check and which installed-wheel evidence is required?",
+        "--graph",
+        "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+        "--seed",
+        "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+        "--budget",
+        "3000",
+        "--depth",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (170 nodes) | Traversal: BFS depth=1 | Start (given): ['Wheel، RECORD و provenance نصب'] | 4 nodes found\n\nNODE Wheel، RECORD و provenance نصب [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=درس PR14، خطوط 243–246 community=Community 2]\nNODE گیت‌های بسته، Wheel و اسکیل [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=درس PR12–PR14، خطوط 247–250 community=Community 2]\nNODE نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=37 community=Community 2]\nNODE هویت Wheel و استقلال Runtime [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=بخش 4، خطوط 115، 134–142 community=Community 2]\nEDGE گیت‌های بسته، Wheel و اسکیل --conceptually_related_to [EXTRACTED context=testing]--> Wheel، RECORD و provenance نصب at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR12–PR14، خطوط 247–250\nEDGE Wheel، RECORD و provenance نصب --implements [EXTRACTED context=architecture-wheel]--> هویت Wheel و استقلال Runtime at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:درس PR14، خطوط 243–246\nEDGE Wheel، RECORD و provenance نصب --corroborates [EXTRACTED context=source-explicit-retrieval-control]--> نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:23-31,134-142\n",
+      "stderr": ""
+    },
+    {
+      "id": "freeze_vs_semantic",
+      "question": "How are frozen regression results distinguished from semantic acceptance and smoke checks?",
+      "seed_node_id": "docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke",
+      "command": [
+        "/workspace/.tools/graphify/tool-dir/graphifyy/bin/graphify",
+        "query",
+        "How are frozen regression results distinguished from semantic acceptance and smoke checks?",
+        "--graph",
+        "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+        "--seed",
+        "docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke",
+        "--budget",
+        "3000",
+        "--depth",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (170 nodes) | Traversal: BFS depth=1 | Start (given): ['تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke'] | 5 nodes found\n\nNODE تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=176,178,181,184-188 community=Community 7]\nNODE آزمون محتوایی زنده و gate امنیتی transport — live test and security gate [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=155,157-158 community=Community 7]\nNODE تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=210,214 community=Community 7]\nNODE آزمون ثابت ۲۰ سؤال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=224-225 community=Community 7]\nNODE شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=136,218 community=Community 7]\nEDGE آزمون ثابت ۲۰ سؤال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance --references [EXTRACTED context=testing]--> تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:176\nEDGE تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance --references [EXTRACTED context=testing]--> تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:176,210,214\nEDGE شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace --references [EXTRACTED context=testing]--> تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:136,178,218\nEDGE تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke --distinguishes [INFERRED context=cross-source-evidence-retrieval]--> آزمون محتوایی زنده و gate امنیتی transport — live test and security gate at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:176,210,214\n",
+      "stderr": ""
+    }
+  ]
+}

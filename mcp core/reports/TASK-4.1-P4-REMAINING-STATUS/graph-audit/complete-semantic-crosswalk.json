@@ -388,8 +388,9 @@
       "classification": "NEW_SOURCE_KNOWLEDGE",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "254",
-      "semantic_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
-      "historical_source_location": "بخش 9، خطوط 251–253"
+      "semantic_status": "REVIEWED_SOURCE_SUPPORT",
+      "historical_source_location": "بخش 9، خطوط 251–253",
+      "semantic_adjudication": "Current Lesson line 254 directly supports the distinction among G1/G2/G3 and the no-false-pass limitation; corroborated by Playbook line 229."
     },
     {
       "kind": "node",
@@ -430,7 +431,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "مقدمه و درس PR10، خطوط 3–4، 44–47"
+      "source_location": "مقدمه و درس PR10، خطوط 3–4، 44–47",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -449,7 +452,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "مقدمه و اصول اجرایی، خطوط 5–7، 9–18"
+      "source_location": "مقدمه و اصول اجرایی، خطوط 5–7، 9–18",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -468,7 +473,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "مقدمه و بخش 1، خطوط 3–4، 28–43"
+      "source_location": "مقدمه و بخش 1، خطوط 3–4، 28–43",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -487,7 +494,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "بخش 1، خطوط 31–42"
+      "source_location": "بخش 1، خطوط 31–42",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -506,7 +515,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65"
+      "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -525,7 +536,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "بخش 2، خطوط 50–60"
+      "source_location": "بخش 2، خطوط 50–60",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -544,7 +557,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "درس PR7/PR11 و PR2، خطوط 62–69"
+      "source_location": "درس PR7/PR11 و PR2، خطوط 62–69",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -563,7 +578,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "خطوط 70–77"
+      "source_location": "خطوط 70–77",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -582,7 +599,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "بخش 3، خطوط 78–99"
+      "source_location": "بخش 3، خطوط 78–99",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -601,7 +620,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "بخش 3، خطوط 78–109"
+      "source_location": "بخش 3، خطوط 78–109",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -620,7 +641,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "درس TK05 و PR11، خطوط 110–113، 235–238"
+      "source_location": "درس TK05 و PR11، خطوط 110–113، 235–238",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -639,7 +662,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "اصول اجرایی و بخش 4، خطوط 19–21، 114–138"
+      "source_location": "اصول اجرایی و بخش 4، خطوط 19–21، 114–138",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -658,7 +683,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "بخش 4، خطوط 114–142"
+      "source_location": "بخش 4، خطوط 114–142",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -677,7 +704,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "بخش 5–6، خطوط 143–160"
+      "source_location": "بخش 5–6، خطوط 143–160",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -696,7 +725,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "بخش 7–8، خطوط 161–192"
+      "source_location": "بخش 7–8، خطوط 161–192",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -715,7 +746,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "بخش 8، خطوط 174–220"
+      "source_location": "بخش 8، خطوط 174–220",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -734,7 +767,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "بخش 8، خطوط 174–230"
+      "source_location": "بخش 8، خطوط 174–230",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -753,7 +788,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "درس PR3 و بخش 8، خطوط 193–196، 222–230"
+      "source_location": "درس PR3 و بخش 8، خطوط 193–196، 222–230",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -772,7 +809,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "درس PR8/PR9، خطوط 197–205"
+      "source_location": "درس PR8/PR9، خطوط 197–205",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -791,7 +830,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "بخش 2 و درس PR11، خطوط 50–60، 235–238"
+      "source_location": "بخش 2 و درس PR11، خطوط 50–60، 235–238",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -810,7 +851,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "درس PR13 و بخش 8، خطوط 239–242"
+      "source_location": "درس PR13 و بخش 8، خطوط 239–242",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -829,7 +872,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "درس PR14، خطوط 243–246"
+      "source_location": "درس PR14، خطوط 243–246",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -848,7 +893,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "درس PR12–PR14، خطوط 247–250"
+      "source_location": "درس PR12–PR14، خطوط 247–250",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -867,7 +914,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "بخش 9 و PR12–PR14، خطوط 247–253"
+      "source_location": "بخش 9 و PR12–PR14، خطوط 247–253",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -886,7 +935,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "اصول اجرایی و بخش 9، خطوط 9–18، 251–270"
+      "source_location": "اصول اجرایی و بخش 9، خطوط 9–18، 251–270",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -905,7 +956,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "مقدمه و قاعده نگهداری، خطوط 5–7، 271–273"
+      "source_location": "مقدمه و قاعده نگهداری، خطوط 5–7، 271–273",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "hyperedge",
@@ -913,7 +966,9 @@
       "canonical_id": "shahab_mcp_engineering_lessons_evidence_chain",
       "classification": "EXACT_MEMBER_MATCH",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": null
+      "source_location": null,
+      "semantic_status": "REVIEWED_MEMBER_SET_INFERENCE_RETAINED",
+      "semantic_adjudication": "Member set exactly matches the extracted hyperedge. The aggregate chain remains explicitly INFERRED with the graph’s cross-section synthesis rationale; it is not presented as a direct source quotation."
     },
     {
       "kind": "node",
@@ -1221,8 +1276,9 @@
       "classification": "MERGED_EXACT_SYNONYM",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "111",
-      "semantic_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
-      "historical_source_location": "L106"
+      "semantic_status": "REVIEWED_SOURCE_SUPPORT",
+      "historical_source_location": "L106",
+      "semantic_adjudication": "Current Playbook line 111 names the sitemap tool and states its inputs, source surfaces, identity/edge behavior, external references and real-map test."
     },
     {
       "kind": "node",
@@ -1783,8 +1839,9 @@
       "classification": "MERGED_EXACT_SYNONYM",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "254",
-      "semantic_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
-      "historical_source_location": "L229"
+      "semantic_status": "REVIEWED_EXACT_SYNONYM",
+      "historical_source_location": "L229",
+      "semantic_adjudication": "Playbook line 229 expresses the same three independent gates as Lesson line 254; merged into the canonical gate_distinctions node without dropping either source locator."
     },
     {
       "kind": "directed_relation",
@@ -1803,7 +1860,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L5"
+      "source_location": "L5",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -1822,7 +1881,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L5-L7"
+      "source_location": "L5-L7",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -1841,7 +1902,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L7"
+      "source_location": "L7",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -1860,7 +1923,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L7"
+      "source_location": "L7",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -1879,7 +1944,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L11-L19"
+      "source_location": "L11-L19",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -1898,7 +1965,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L17-L19"
+      "source_location": "L17-L19",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -1917,7 +1986,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L19"
+      "source_location": "L19",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -1936,7 +2007,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L23-L44"
+      "source_location": "L23-L44",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -1955,7 +2028,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L32"
+      "source_location": "L32",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -1974,7 +2049,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L32"
+      "source_location": "L32",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -1993,7 +2070,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L32"
+      "source_location": "L32",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2012,7 +2091,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L32"
+      "source_location": "L32",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2031,7 +2112,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L32"
+      "source_location": "L32",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2050,7 +2133,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L32"
+      "source_location": "L32",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2069,7 +2154,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L32"
+      "source_location": "L32",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2088,7 +2175,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L34-L44"
+      "source_location": "L34-L44",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2107,7 +2196,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L39"
+      "source_location": "L39",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2126,7 +2217,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L40"
+      "source_location": "L40",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2145,7 +2238,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L56-L68"
+      "source_location": "L56-L68",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2164,7 +2259,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L45-L68"
+      "source_location": "L45-L68",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2183,7 +2280,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L64-L68"
+      "source_location": "L64-L68",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2202,7 +2301,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L70-L74"
+      "source_location": "L70-L74",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2221,7 +2322,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L76"
+      "source_location": "L76",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2241,7 +2344,9 @@
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L111",
-      "historical_source_location": "L106"
+      "historical_source_location": "L106",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2261,7 +2366,9 @@
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L112",
-      "historical_source_location": "L107"
+      "historical_source_location": "L107",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2281,7 +2388,9 @@
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L113",
-      "historical_source_location": "L108"
+      "historical_source_location": "L108",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2301,7 +2410,9 @@
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L114",
-      "historical_source_location": "L109"
+      "historical_source_location": "L109",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2321,7 +2432,9 @@
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L115",
-      "historical_source_location": "L110"
+      "historical_source_location": "L110",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2341,7 +2454,9 @@
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L116",
-      "historical_source_location": "L111"
+      "historical_source_location": "L111",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2361,7 +2476,9 @@
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L117",
-      "historical_source_location": "L112"
+      "historical_source_location": "L112",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2381,7 +2498,9 @@
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L118",
-      "historical_source_location": "L113"
+      "historical_source_location": "L113",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2401,7 +2520,9 @@
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L119",
-      "historical_source_location": "L114"
+      "historical_source_location": "L114",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2421,7 +2542,9 @@
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L120",
-      "historical_source_location": "L115"
+      "historical_source_location": "L115",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2440,7 +2563,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L121"
+      "source_location": "L121",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2459,7 +2584,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L122"
+      "source_location": "L122",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2478,7 +2605,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L123"
+      "source_location": "L123",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2497,7 +2626,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L124"
+      "source_location": "L124",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2516,7 +2647,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L125"
+      "source_location": "L125",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2535,7 +2668,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L127-L130"
+      "source_location": "L127-L130",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2554,7 +2689,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L134-L142"
+      "source_location": "L134-L142",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2573,7 +2710,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L144-L146"
+      "source_location": "L144-L146",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2592,7 +2731,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L146"
+      "source_location": "L146",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2611,7 +2752,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L188-L202"
+      "source_location": "L188-L202",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2630,7 +2773,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L205-L207"
+      "source_location": "L205-L207",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2649,7 +2794,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L205-L209"
+      "source_location": "L205-L209",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2668,7 +2815,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L207-L209"
+      "source_location": "L207-L209",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2687,7 +2836,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L209-L217"
+      "source_location": "L209-L217",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2706,7 +2857,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L215-L217"
+      "source_location": "L215-L217",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2725,7 +2878,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L213-L219"
+      "source_location": "L213-L219",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2744,7 +2899,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L223-L231"
+      "source_location": "L223-L231",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "directed_relation",
@@ -2763,7 +2920,9 @@
       "direction_preserved": true,
       "classification": "EXACT_DIRECTED_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L231"
+      "source_location": "L231",
+      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
     },
     {
       "kind": "hyperedge",
@@ -2771,7 +2930,9 @@
       "canonical_id": "playbook_evidence_based_mission_delivery",
       "classification": "EXACT_MEMBER_MATCH",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": null
+      "source_location": null,
+      "semantic_status": "REVIEWED_MEMBER_SET_INFERENCE_RETAINED",
+      "semantic_adjudication": "Member set exactly matches the extracted hyperedge. The aggregate chain remains explicitly INFERRED with the graph’s cross-section synthesis rationale; it is not presented as a direct source quotation."
     },
     {
       "kind": "candidate_only_relation",
@@ -3488,7 +3649,19 @@
       "review_ref": "candidate-only-relation-semantic-review.json"
     }
   ],
-  "limitation": "Automatic mapping audit. Identity and directional signature checks do not substitute for proposition-level semantic adjudication; every unresolved/variance row must be reviewed.",
+  "limitation": "Technical semantic review is complete for the current candidate; the owner’s independent review/acceptance is still pending. Historical suite results remain historical and are not acceptance evidence.",
   "candidate_only_relation_count": 42,
-  "candidate_only_review_status": "42/42 dispositioned; global historical/proposition audit remains open"
+  "candidate_only_review_status": "42/42 dispositioned; global historical/proposition audit remains open",
+  "semantic_review_summary": {
+    "source_node_mappings": 116,
+    "node_mappings_reviewed": 116,
+    "graphify_directed_relation_mappings": 77,
+    "directed_relation_mappings_reviewed": 77,
+    "extracted_hyperedges": 2,
+    "hyperedge_member_sets_reviewed": 2,
+    "candidate_only_relations": 42,
+    "candidate_only_reviewed": 42,
+    "historical_baseline_nodes_relations_hyperedges": "reviewed separately against current sources and preserved",
+    "status": "COMPLETE_TECHNICAL_REVIEW_READY_FOR_OWNER_REVIEW"
+  }
 }

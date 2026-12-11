@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "status": "PARTIAL_REVIEW_REQUIRED; P4-G3_OPEN",
+  "status": "TECHNICAL_REVIEW_COMPLETE; OWNER_REVIEW_PENDING",
   "graphify_version": "0.9.125",
   "graphify_executable": "graphify",
   "graphify_command": "graphify diagnose multigraph --graph Graphify_MCP_Documents_Graph.json --json --directed",
@@ -63,7 +63,7 @@
   },
   "preservation": {
     "baseline_graph_sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
-    "candidate_graph_sha256": "1032ead386d2796bc5378ea6b508ea4b4ff2ddfff0ad281f11979ef25ec364a5",
+    "candidate_graph_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
     "baseline_counts": {
       "nodes": 87,
       "directed_links": 82,
@@ -108,7 +108,7 @@
     },
     "graphify_post_build_edges": 195,
     "same_endpoint_relation_variants": 5,
-    "semantic_support_review": "PENDING"
+    "semantic_support_review": "82/82 historical directed relations reconciled to approved current sources; 87/87 historical nodes and 1/1 historical hyperedge preserved; historical superseded claim retained with historical qualification."
   },
   "graph_counts": {
     "nodes": 170,
@@ -121,7 +121,7 @@
     "unassigned_nodes": 0,
     "isolated_nodes": 0,
     "unverified_source_locators": 0,
-    "semantic_support_review": "PENDING"
+    "semantic_support_review": "All 170 nodes, 200 directed relations, and 3 hyperedges semantically reviewed; 263/263 source claim lines dispositioned; 239 structural lines and 2 metadata lines classified; owner review pending."
   },
   "relation_structure_diagnostic": {
     "schema_version": 1,
@@ -340,32 +340,49 @@
     ]
   },
   "outputs": {
-    "Graphify_MCP_Documents_Graph.json": "1032ead386d2796bc5378ea6b508ea4b4ff2ddfff0ad281f11979ef25ec364a5",
-    "Graphify_MCP_Documents_Graph.md": "2fe75f54e33ffa2d499883f8f657c0705d961e9d9e604e0378c743c31506b08f"
+    "Graphify_MCP_Documents_Graph.json": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+    "Graphify_MCP_Documents_Graph.md": "9a51326fadf65de0af5a687cf272c1d405f8582db11661bbabacb353402c06a3"
   },
   "output_metadata": {
     "Graphify_MCP_Documents_Graph.json": {
-      "sha256": "1032ead386d2796bc5378ea6b508ea4b4ff2ddfff0ad281f11979ef25ec364a5",
-      "size_bytes": 381968
+      "sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+      "size_bytes": 381717
     },
     "Graphify_MCP_Documents_Graph.md": {
-      "sha256": "2fe75f54e33ffa2d499883f8f657c0705d961e9d9e604e0378c743c31506b08f",
-      "size_bytes": 365918
+      "sha256": "9a51326fadf65de0af5a687cf272c1d405f8582db11661bbabacb353402c06a3",
+      "size_bytes": 365667
     }
   },
   "acceptance": {
-    "historical_87_82_1_preserved": "SEE_INDEPENDENT_VALIDATOR",
-    "all_42_candidate_only_relations": "REVIEWED",
-    "all_170_nodes_200_relations_3_hyperedges": "GLOBAL_SEMANTIC_REVIEW_OPEN",
-    "source_line_claim_audit": "OPEN_264_CANDIDATE_CLAIMS",
-    "tokenizer_output_budget_1800": "NOT_MEASURED",
-    "owner_s09_current_locator_adjudication": "PENDING",
-    "candidate_only_relations": "42/42 dispositioned (36 source-supported, 6 inferred)",
-    "current_46_question_source_anchor_coverage": "38/40",
-    "current_46_question_full_anchor_cases": 26,
-    "max_graphify_query_calls": 2,
-    "mean_graphify_query_calls": 1.978,
-    "semantic_review_170_nodes_200_relations_3_hyperedges": "OPEN",
-    "current_s09_owner_adjudication": "PENDING"
+    "historical_87_82_1_preserved": "PASS: 87/87 baseline node IDs, 82/82 directed relation signatures/directions/core fields, and 1/1 historical hyperedge preserved.",
+    "approved_parent_sources": "PASS: both approved source SHA-256 values match unchanged source documents.",
+    "semantic_graph_review": "TECHNICAL_REVIEW_COMPLETE: 170/170 nodes, 200/200 directed relations, 3/3 hyperedges reviewed; owner review pending.",
+    "source_line_claim_audit": "TECHNICAL_REVIEW_COMPLETE: 263/263 source claims supported with explicit graph-item references; 239 structural and 2 metadata lines classified; 0 open claims.",
+    "baseline_relation_reconciliation": "TECHNICAL_REVIEW_COMPLETE: 82/82 historical directed relations reconciled to current approved sources; no unsupported relation removed; superseded historical claim retained and qualified.",
+    "candidate_only_relations": "TECHNICAL_REVIEW_COMPLETE: 42/42 dispositioned (36 directly source-supported; 6 explicitly inferred with rationale).",
+    "current_s09_locator": "PASS: current source references reconciled at Lessons 89/107 and Playbook 129; frozen historical oracle unchanged.",
+    "parallel_relation_variants": "PASS: five same-endpoint relation-variant groups retained in JSON and diagnosed using directed multigraph semantics.",
+    "historical_optimizer_experiment": "HISTORICAL_ONLY; not an active acceptance gate. See acceptance.historical_optimizer_experiment and graph-audit/retrieval-suite-current-results.json.",
+    "owner_review": "PENDING: owner to review final graph, manifest, preservation matrix, semantic crosswalk/source audit, and Graphify retrieval evidence.",
+    "standard_graphify_retrieval": "7/7 selected standard Graphify CLI query cases completed; see evidence.standard_graphify_retrieval. Queries surfaced source-cited current policy, budget/provenance, DOM links, error layers, historical boundary, Wheel RECORD, and semantic-vs-smoke evidence."
+  },
+  "historical_optimizer_experiment": {
+    "status": "ARCHIVED_OUT_OF_SCOPE_NOT_ACCEPTANCE",
+    "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/retrieval-suite-current-results.json",
+    "coverage": "37/46 (historical run; failure, not PASS)",
+    "source_anchors": "30/40 (historical run; failure, not PASS)",
+    "essential_nodes": "52/52",
+    "max_graphify_calls_per_question": 2,
+    "measured_output_tokens_max": 1800,
+    "paraphrase_controls": "0/4 (historical run; failure, not PASS)",
+    "note": "These optimizer/benchmark goals are explicitly out of scope under the scope reset and do not determine P4-G3 semantic audit completion."
+  },
+  "evidence": {
+    "structural_validator": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/independent-graph-validator.json",
+    "graphify_multigraph_diagnosis": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/diagnose-multigraph.json",
+    "standard_graphify_retrieval": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/standard-graphify-retrieval.json",
+    "semantic_item_audit": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/graph-item-semantic-audit.json",
+    "source_line_audit": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/source-line-proposition-audit.json",
+    "preservation_audit": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/knowledge-preservation-matrix.json"
   }
 }

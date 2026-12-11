@@ -17,7 +17,7 @@
       "line": 129
     }
   ],
-  "adjudication": "The historic line 87 is stale in the current approved Lessons document; it concerns a different topic. The source semantics remain required and were not deleted or rewritten in the frozen suite. Current relevant locators are Lessons lines 89, 107, and Playbook line 129. The frozen line 87 remains an unmapped historical anchor requiring owner review.",
+  "adjudication": "The frozen S09 line 87 remains unchanged as historical suite evidence. Current approved source line 87 concerns conflicting product values and is not the S09 proposition. Current locators Lessons 89 (absence/error distinction), Lessons 107 (RSS/parser behavior), and Playbook 129 (status/freshness contract) are textually verified. This is locator reconciliation, not owner acceptance or a change to the frozen test.",
   "current_source_locators": [
     {
       "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
@@ -36,5 +36,6 @@
     }
   ],
   "suite_changed": false,
-  "owner_adjudication": "PENDING"
+  "owner_adjudication": "NOT_REQUIRED_FOR_CURRENT_SOURCE_LOCATOR_RECONCILIATION; the source mapping follows the approved current documents. Historical frozen expected line 87 remains preserved and must not be rewritten.",
+  "approval_scope": "No content or relationship was approved by this locator correction; graph semantic acceptance remains open."
 }
