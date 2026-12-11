@@ -37,6 +37,7 @@ PR: [#15](https://github.com/Brotherlouiee/shahab-mcp/pull/15)، شاخه `evide
 
 - پایهٔ checkout: commit `cc0c583f4b29c41909f4b5425de26fc560dcca11`; branch `codex/p4-g3-targeted-fix`. PR#15 از GitHub به‌عنوان open/draft احراز شد. اجرای آزمون به نسخهٔ بازیاب کاری با هش نامزد فوق منتسب است.
 - Python `3.12.14`; بازهٔ اجرای ۴۶ فراخوانی: `2026-12-11T19:25:45.519107+00:00` تا `2026-12-11T19:25:48.690110+00:00` (۳٫۱۷۱ ثانیه).
+- تایمر دیواری مأموریت از پایان پیش‌بررسی تا تحویل: `2026-12-11T19:23:04.729817+00:00` تا `2026-12-11T19:38:23.884540+00:00`، برابر ۹۱۹٫۱۵۵ ثانیه؛ وقفه‌های احتمالی در این زمان دیواری لحاظ می‌شوند.
 - oracle جاری: `retrieval-oracle-current.json`, SHA-256 `57deaa816636f4559ce447e9e45c16ef49f6afe799b603ef6a80956fa6f07604`.
 - raw: `lookup-operational-rcfix-final.json`, SHA-256 `d53bf17a6df1600beca56d531fe9336cda47f608812589e52ab6af0401ce91c9`.
 - score: `lookup-operational-rcfix-final-score.json`, SHA-256 `bc667f16e8cdfaf4a67be6a1120360432286d278982405c399abdfed50c76f1b`.
