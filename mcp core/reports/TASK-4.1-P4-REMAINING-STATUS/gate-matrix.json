@@ -48,14 +48,11 @@
       "status": "PARTIAL",
       "evidence": "PR ancestry and source hashes verified; final skill structurally validated. Related final-head CI is green; ST-G4 fresh Codex activation remains blocked.",
       "open": [
-        "Explicit @bank-mcp-builder 0.1.1 invocation and active revision-13 content proof remain unavailable; see latest ST-G4 activation report."
+        "Direct @bank-mcp-builder invocation and active revision-13 skill-content proof are not observable in this primary response runtime."
       ],
       "latest_evidence": {
-        "status": "PARTIAL",
-        "local_skill_validator": "PASS",
-        "direct_lookup": "PASS",
-        "synthetic_stdio": "PASS_OFFLINE",
-        "plugin_activation": "BLOCKED",
+        "activation": "NOT_EVALUATED_PRIMARY_SESSION_TOOL_RESULT_NOT_EXPOSED",
+        "prior_secondary_cli_probe_excluded": true,
         "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.md"
       }
     },
@@ -116,28 +113,27 @@
         "revision": 13,
         "validator": "PASS; revision/canonical path/hash/LF/R4 manifest checked",
         "lookup_path_smoke": "PASS, exact command and output saved",
-        "activation": "BLOCKED_PLUGIN_NOT_AVAILABLE_AND_CHATGPT_BACKEND_PROXY_403",
+        "activation": "NOT_EVALUATED_PRIMARY_SESSION_TOOL_RESULT_NOT_EXPOSED",
         "latest_attempt": {
-          "fresh_cli_session": "created but backend unavailable",
-          "plugin_version_observed": null,
-          "revision_13_local_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
-          "validator": "PASS",
-          "lookup": "PASS_DIRECT_FILES_LOOKUP",
-          "stdio_test": "PASS_OFFLINE_SYNTHETIC_1_OF_1",
-          "plugin_activation": "BLOCKED",
+          "owner_reported_plugin_version": "0.1.2",
+          "plugin_type": "skill; no dedicated MCP server per owner",
+          "plugin_tag_present": true,
+          "callable_tool_or_result_exposed": false,
+          "active_skill_content_observed": false,
+          "prior_secondary_cli_403_used_as_evidence": false,
           "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.md"
         }
       },
       "open": [
-        "Actual plugin activation and active skill-content hash in a fresh usable Codex runtime remain unverified."
+        "Visible direct plugin invocation and active skill content in the primary Codex session remain unverified."
       ]
     },
     {
       "id": "P4-G5",
       "status": "PARTIAL",
-      "evidence": "Original 26 criterion/aggregate rows preserved; six EV-G1–EV-G6 aggregate rows added separately, with frozen membership and runner-contract/CI evidence. Both Linux/Windows frozen runner steps and Windows PS5.1/7 succeeded on a293273. ST-G4 remains blocked. Latest owner-requested ST-G4 test: direct lookup and synthetic STDIO PASS, plugin invocation remains blocked; see graph-audit/st-g4-final-activation-2026-12-12-fa.md.",
+      "evidence": "Original 26 criterion/aggregate rows preserved; six EV-G1–EV-G6 aggregate rows added separately, with frozen membership and runner-contract/CI evidence. Both Linux/Windows frozen runner steps and Windows PS5.1/7 succeeded on a293273. ST-G4 remains blocked. Latest owner-requested ST-G4 test: direct lookup and synthetic STDIO PASS, plugin invocation remains blocked; see graph-audit/st-g4-final-activation-2026-12-12-fa.md. Activation-only follow-up in the primary session remains NOT_EVALUATED; secondary CLI result and codex mcp list were excluded as health signals.",
       "open": [
-        "Explicit plugin invocation and plugin-generated synthetic scenario result remain unverified; see latest ST-G4 activation report."
+        "Primary-session plugin invocation and plugin-generated skill behavior remain unverified; see latest ST-G4 activation report."
       ],
       "separate_status": "GOLD_PENDING live-bank semantic Gold is unchanged and is not conflated with Toolkit technical acceptance.",
       "latest_evidence": {
@@ -782,15 +778,13 @@
   },
   "latest_st_g4_final_activation": {
     "mission": "TASK-4.1-P4-ST-G4-FINAL-ACTIVATION",
+    "scope": "activation-only follow-up in primary Codex conversation",
     "tested_head": "2eb1bd99d2e731d277640c7d4e10fb483642f269",
-    "overall_status": "BLOCKED_PLUGIN_ACTIVATION",
-    "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.md",
-    "raw_retrieval": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-retrieval.json",
-    "stdio_log": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-stdio.log",
-    "skill_revision": 13,
-    "skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
-    "lookup": "VERIFIED_FILES_LOOKUP",
-    "stdio_test": "PASS_OFFLINE_SYNTHETIC_1_OF_1",
-    "plugin_version_observed": null
+    "overall_status": "NOT_EVALUATED_PRIMARY_SESSION_TOOL_RESULT_NOT_EXPOSED",
+    "owner_reported_plugin_version": "0.1.2",
+    "plugin_tag_present": true,
+    "callable_tool_or_active_result_exposed": false,
+    "prior_secondary_cli_probe_excluded": true,
+    "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.md"
   }
 }

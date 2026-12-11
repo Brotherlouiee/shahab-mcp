@@ -190,7 +190,7 @@ reports/TASK-4.1-P4-REMAINING-STATUS/artifact-delivery-receipt.json,1614,a7c87bd
 reports/TASK-4.1-P4-REMAINING-STATUS/closure-evidence-index.json,9081,7dac5f457b6e256fe0ffc4dcc2cdec286c47a6f3152e06f654f136e56a1e5098
 reports/TASK-4.1-P4-REMAINING-STATUS/closure-validation-results.json,2710,2f282eb306ebef047a8131a083b02fff65823d4af4aa4955c6eec427b900584d
 reports/TASK-4.1-P4-REMAINING-STATUS/execution_ledger.jsonl,99461,216a87076e701e76806e75efbac80234f5fde2b19472923abf89c9d1ce970adc
-reports/TASK-4.1-P4-REMAINING-STATUS/gate-matrix.json,41371,44d110bc461958682254d5926990e74c2cb18f202a462cedcf86019cedde4950
+reports/TASK-4.1-P4-REMAINING-STATUS/gate-matrix.json,41183,40a8fb28096ba10273cead37b2bb22c9181ec430ad4c22b4f87a544a74c6196b
 reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/USE-GRAPH-RETRIEVAL-HELPER.md,1446,7d9255dca6a756e4e47e0fea8de3794299071f342e56930aa77b7ccdf2688d3c
 reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/artifact-delivery-receipt.json,1506,79f2e3d984c59f24c2f8dcdef84858939b2056bcb79351feb28d3e7bfdb7131b
 reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/artifact-download-verification-final-correction.json,1180,533e27f5341d58c8294eb0fcc96d535495fe01e65d5084d92a8140481586db82
@@ -244,8 +244,8 @@ reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/skill-knowledge-smoke.json,5276
 reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/source-line-proposition-audit.json,1094823,9277a6d7bc5f7148f2f2e9e989ad1cca89860b33ae467780d51cb0daa02c811f
 reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/source-locator-corrections.json,56319,9cd760dc1b698ed414bbe9ed5e7d10f7fc005a1456a09e291989f8d54580794f
 reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/source-reconciliation.json,74131,f54ef33e29a49c2e82cf930ed3c0ec36f695f466c180e8ff99bf877f73e007fb
-reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.json,5219,eb826795aaf28efde5d714169932d0aa0823c874f7515f830d44d4841dc2308e
-reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.md,6600,a9f8456dc472b99e28e2ea1301c1ab0daa26d6fe5b39c43c97a7920ebf092afe
+reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.json,6541,8c95062a6a03240fcf4805acd7737cbb8c8ac4836a5007d165215abf9455eddb
+reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.md,4030,0bdf62dd778992750ed362da26d087a3f5c115d795456e8d758fcd13b8d5879e
 reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-retrieval.json,4492,cf1fb302eaeb787be92338bdd01ad4bb3029611bb40e6795cb41c6133607ea40
 reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-stdio.log,217,0a611f338f18b9dd7f087f7d37a539ba35058289c6c9954305eebd54bfeda15e
 reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/standard-graphify-retrieval.json,19036,91ab452c46dd82fcc3d3d469c883e3c2bac0d9b94b3f507a43c05e1529139e02
@@ -256,7 +256,7 @@ reports/TASK-4.1-P4-REMAINING-STATUS/scope-closure-artifact-receipt.json,1560,f2
 reports/TASK-4.1-P4-REMAINING-STATUS/scope-closure-artifact-verification-v1.json,376,25f9385854b4d4942ce87322a4b6d82935093c045160671deb4478d03e385d30
 reports/TASK-4.1-P4-REMAINING-STATUS/scope-closure-artifact-verification.json,376,c5d4cd86136281c11de028b1e1ccbfa36b433b751dc40eed5334f8aba753e8df
 reports/TASK-4.1-P4-REMAINING-STATUS/skill-sync-change-log.json,3102,5292d1fd17a096736f61daf9b1b638104cf7b084573b9574cd676fd3da234ae2
-reports/TASK-4.1-P4-REMAINING-STATUS/st-g4-final-status.json,4737,57e0220370542a058e3494cf4eb4ac22859ef72d82f0ea3efdb22a33dac6a7e7
+reports/TASK-4.1-P4-REMAINING-STATUS/st-g4-final-status.json,2724,5587303ca917bd52118961179a2573ed4f68f677cda6a940a37b965f687ed662
 reports/TASK-4.1-P4-REMAINING-STATUS/wheel-0.2.5-manifest.json,2997,b70f7b2fd34dea23e809b133d9be11742794266a578cbf3a93e6eb836f363e84
 reports/TASK-4.1-P4-REMAINING-STATUS/wheel-consumer-inventory.json,2921,eac7c4a91e177e2ab801f9c55b36eda9592fb61f93f608f900be87ddfa740a84
 reports/TASK-4.1-P4-REMAINING-STATUS/wheel-impact-inventory.json,5523,21e0874ebadadce6b79034f8c7ff3e3270f1afbd8639027244e920f2b8fbe261

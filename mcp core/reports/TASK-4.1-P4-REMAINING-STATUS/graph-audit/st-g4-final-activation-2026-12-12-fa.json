@@ -5,23 +5,20 @@
   "pr": 15,
   "branch": "evidence/task4-1-r4-status-scope-20261208",
   "tested_head": "2eb1bd99d2e731d277640c7d4e10fb483642f269",
-  "overall_status": "BLOCKED_PLUGIN_ACTIVATION",
+  "overall_status": "NOT_EVALUATED_PLUGIN_ACTIVATION_IN_MAIN_SESSION",
   "plugin": {
     "id": "plugins_6b1c6cf291808191a43692e99105743c",
-    "owner_requested_version": "0.1.1",
-    "version_observed": null,
-    "explicit_invocation_status": "NOT_AVAILABLE_IN_ACTIVE_TOOL_CATALOG",
+    "owner_reported_current_version": "0.1.2",
+    "version_independently_observed": false,
+    "activation_status": "NOT_EVALUATED",
     "active_skill_content_observed": false,
-    "observations": {
-      "cloud_tool_catalog": "No bank-mcp-builder callable tool present.",
-      "codex_mcp_list": "No MCP servers configured yet.",
-      "plugin_url_browser_result": "ERR_TUNNEL_CONNECTION_FAILED",
-      "codex_cli_version": "0.172.0-alpha.2",
-      "fresh_codex_cli_session_created": true,
-      "fresh_codex_cli_session_id": "01a26717-cf28-7190-be40-92a7c5d619cd",
-      "chatgpt_backend_connection": "Proxy connection failed: HTTP CONNECT failed with status 403",
-      "session_skill_invocation": false
-    }
+    "callable_plugin_tool_exposed_to_this_response": false,
+    "observations": [
+      "Owner states the plugin is selected in the primary session and current version is 0.1.2.",
+      "The @bank-mcp-builder reference is present in the owner message.",
+      "The active response API exposes no callable bank-mcp-builder tool or plugin result/event.",
+      "Owner confirms this plugin is a skill-type plugin with no dedicated MCP Server; codex mcp list output is not treated as an activation health signal."
+    ]
   },
   "skill_file": {
     "path": ".agents/skills/bank-mcp-builder/SKILL.md",
@@ -99,9 +96,9 @@
   },
   "gate_status": {
     "P4-G1": "PARTIAL",
-    "P4-G4_ST-G4": "BLOCKED",
+    "P4-G4_ST-G4": "PARTIAL_ACTIVATION_NOT_EVALUATED",
     "P4-G5": "PARTIAL",
-    "reason": "Plugin invocation and active skill content could not be observed in this session, despite successful local validation, direct lookup, source reading and synthetic STDIO test.",
+    "reason": "The main response runtime exposed no callable plugin operation or active-skill response. Existing local and offline test evidence does not establish primary-session activation.",
     "pr15_must_remain_open_draft": true,
     "merge_tag_release_performed": false
   },
@@ -111,5 +108,33 @@
     "ST_G4_requirement": "behavioral skill invocation in a fresh Codex runtime with version/hash/manifest/validator evidence; fresh runtime absence must be BLOCKED or NOT_EVALUATED, never PASS",
     "previous_status_path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/st-g4-final-status.json",
     "previous_status_sha256": "c162381f875c3f4d6c74311b9251acb8d333d3c70c0ab339ac14fa1443488ebb"
+  },
+  "main_session_identity": {
+    "scope": "current primary Codex conversation where owner selected @bank-mcp-builder",
+    "session_id_exposed_to_runtime": false,
+    "plugin_tag_present_in_owner_message": true
+  },
+  "previous_secondary_cli_probe": {
+    "session_scope": "separate ephemeral Codex CLI in cloud environment",
+    "connection_error": "HTTP CONNECT 403",
+    "used_as_evidence_about_primary_plugin_activation": false,
+    "reason": "This secondary CLI did not test the primary plugin-selected session and is excluded from the current activation conclusion."
+  },
+  "historical_successful_evidence_not_repeated": {
+    "source_commit": "4bff973e8d13b9c5df650daf744d13d4f2807ff9",
+    "lookup": {
+      "status": "VERIFIED_FILES_LOOKUP",
+      "query": "wheel provenance and retrieval preflight",
+      "exit_code": 0,
+      "raw_output": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-retrieval.json"
+    },
+    "stdio_test": {
+      "status": "PASS_OFFLINE_SYNTHETIC_1_OF_1",
+      "installed_core": "0.2.5.dev13",
+      "installed_wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
+      "stable_candidate_0_2_5_tested": false,
+      "mcp_sdk": "2.3.0"
+    },
+    "repeated_in_this_activation_only_followup": false
   }
 }
