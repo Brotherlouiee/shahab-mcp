@@ -1,0 +1,24 @@
+{
+  "mission_id": "TASK-4.1-P4-G3-SCOPE-CLOSURE",
+  "repository": "Brotherlouiee/shahab-artifact-exchange",
+  "filename": "TASK-4.1-P4-G3-FINAL-SEMANTIC-CORRECTION.zip",
+  "asset_id": 866491918,
+  "delivery_id": "214a3d53-a36c-5aef-bccb-4821ed008985",
+  "direct_download_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-G3-SCOPE-CLOSURE/214a3d53-a36c-5aef-bccb-4821ed008985/TASK-4.1-P4-G3-FINAL-SEMANTIC-CORRECTION.zip",
+  "size_bytes": 538042,
+  "sha256": "ed5a7b15a85c5c8e286b5901fe944a8256c5174942ddf5cb938f35721f29306f",
+  "download_command": "shahab-artifact download 866491918 --output /workspace/TASK-4.1-P4-G3-FINAL-SEMANTIC-CORRECTION-downloaded.zip",
+  "api_download_verification": {
+    "status": "PASS",
+    "size_bytes": 538042,
+    "sha256": "ed5a7b15a85c5c8e286b5901fe944a8256c5174942ddf5cb938f35721f29306f"
+  },
+  "readback_verification": {
+    "status": "PASS",
+    "size_bytes": 538042,
+    "sha256": "ed5a7b15a85c5c8e286b5901fe944a8256c5174942ddf5cb938f35721f29306f"
+  },
+  "hold": true,
+  "owner_acknowledgement": "pending; hold remains active",
+  "expires_at_utc": "2026-12-18T17:42:42.606531Z"
+}

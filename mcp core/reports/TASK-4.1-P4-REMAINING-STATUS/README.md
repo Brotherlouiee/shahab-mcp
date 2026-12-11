@@ -1,6 +1,16 @@
 # TASK-4.1 Package 4 remaining work — status
 
-**Status: PARTIAL / BLOCKED_INPUT.** This is an independent preflight record for PR #15. It does not claim Package 4 acceptance, a new test result, a new knowledge revision, a regenerated graph, or a stable `0.2.5` Wheel.
+**وضعیت فعلی: P4-G3 از نظر فنی آمادهٔ بازبینی و پذیرش مالک است؛ پذیرش مالک هنوز pending است.** PR15 باز و draft باقی مانده است.
+
+> **یادداشت تاریخچه:** متن پیش‌پروازِ زیر پیش از اصلاح معنایی نهایی نوشته شده بود. موارد `BLOCKED_INPUT`، گراف دست‌نخورده، هش گراف قدیمی و وضعیت artifact آن، snapshot تاریخی همان مرحله‌اند و با گزارش نهایی زیر تکمیل/جایگزین شده‌اند؛ سوابق قبلی حذف نشده‌اند.
+
+- گزارش اصلاح نهایی: `P4-G3-FINAL-SEMANTIC-CORRECTION-2026-12-11-fa.md`.
+- گراف نهایی SHA-256: `42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d`.
+- validator: `PASS`; ۶۱/۶۱ شاهد گره و ۱۵۸/۱۵۸ شاهد رابطه تعیین‌تکلیف شده‌اند؛ baseline ۸۷/۸۲/۱ حفظ شده است.
+- بستهٔ فعلی روی Shahab Artifact: [دانلود گراف و شواهد نهایی](https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-G3-SCOPE-CLOSURE/214a3d53-a36c-5aef-bccb-4821ed008985/TASK-4.1-P4-G3-FINAL-SEMANTIC-CORRECTION.zip), Asset ID `866491918`, size `538042`, SHA-256 `ed5a7b15a85c5c8e286b5901fe944a8256c5174942ddf5cb938f35721f29306f`, `hold=true`.
+- ادغام، Tag و انتشار انجام نشده‌اند و به تأیید مالک نیاز دارند.
+
+**تاریخی: PARTIAL / BLOCKED_INPUT.** متن زیر snapshot پیش‌پرواز همان مرحله است.
 
 ## Verified baseline
 

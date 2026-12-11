@@ -61,7 +61,7 @@
 - **P4-G5:** `PARTIAL`؛ شواهد فعال `ST-G4` و پذیرش معنایی مستقل بانک واقعی (`GOLD_PENDING`) باقی‌اند. `GOLD_PENDING` به‌تنهایی مانع پذیرش Toolkit نیست و ضعف آزمایشی helper بازیابی گیت فعال نیست.
 - گیت‌های دیگر طبق وضعیت مصوب حفظ شده‌اند. هیچ‌یک به‌واسطهٔ این اصلاح بسته یا بازطبقه‌بندی نشده‌اند.
 - ادغام، Tag، انتشار، اعلام Gold و تماس زنده انجام نشد.
-- بستهٔ ZIP نهایی در مسیر `TASK-4.1-P4-G3-SCOPE-CLOSURE` به Shahab Artifact منتقل می‌شود؛ رسید دانلود، SHA-256، اندازه، Asset ID و hold جداگانه در گزارش/رسید تحویل ثبت خواهد شد.
+- بستهٔ واحد در [Shahab Artifact](https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-G3-SCOPE-CLOSURE/214a3d53-a36c-5aef-bccb-4821ed008985/TASK-4.1-P4-G3-FINAL-SEMANTIC-CORRECTION.zip) بارگذاری و واقعاً دریافت شد: ۵۳۸٬۰۴۲ بایت، SHA-256 `ed5a7b15a85c5c8e286b5901fe944a8256c5174942ddf5cb938f35721f29306f`، Asset ID `866491918`، delivery `214a3d53-a36c-5aef-bccb-4821ed008985`؛ `hold=true` و تأیید دریافت مالک در انتظار است. رسید و readback در `artifact-delivery-receipt.json` و `graph-audit/artifact-download-verification-final-correction.json` ثبت شده‌اند. بستهٔ قبلی حفظ شده است.
 
 مدارک تفصیلی در `graph-audit/semantic-correction-evidence.json`، `lookup-knowledge-final-correction.json`، `s09-final-graphify-retrieval.json` و خروجی‌های validator/diagnose موجودند.
 
