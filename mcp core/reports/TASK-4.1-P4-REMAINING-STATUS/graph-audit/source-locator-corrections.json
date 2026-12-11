@@ -1,0 +1,1160 @@
+{
+  "schema_version": 1,
+  "approved_source_file": "mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+  "approved_source_sha256": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86",
+  "locator_correction": "Only stale locations equal to the old row of the exact tool node were shifted; all other current source locations were left unchanged. Tool rows map sitemap..digital_systems to Playbook 111..120. Historical locators remain in historical_source_location.",
+  "locator_changes": 48,
+  "source_path_normalizations": 172,
+  "changes": [
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_categories",
+      "old": "L107",
+      "new": "L112"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_digital_systems",
+      "old": "L115",
+      "new": "L120"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "docs_bank_public_mcp_development_playbook_tool_documents",
+      "old": "L113",
+      "new": "L118"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "docs_bank_public_mcp_development_playbook_tool_list_pages",
+      "old": "L108",
+      "new": "L113"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_read_document",
+      "old": "L114",
+      "new": "L119"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "docs_bank_public_mcp_development_playbook_tool_read_page",
+      "old": "L109",
+      "new": "L114"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_search",
+      "old": "L112",
+      "new": "L117"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_service_details",
+      "old": "L111",
+      "new": "L116"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_services",
+      "old": "L110",
+      "new": "L115"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "docs_bank_public_mcp_development_playbook_tool_documents",
+      "old": "L113",
+      "new": "L118"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "docs_bank_public_mcp_development_playbook_tool_documents",
+      "old": "L113",
+      "new": "L118"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_read_document",
+      "old": "L114",
+      "new": "L119"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_read_document",
+      "old": "L114",
+      "new": "L119"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_categories",
+      "old": "L107",
+      "new": "L112"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_categories",
+      "old": "L107",
+      "new": "L112"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_digital_systems",
+      "old": "L115",
+      "new": "L120"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_digital_systems",
+      "old": "L115",
+      "new": "L120"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "docs_bank_public_mcp_development_playbook_tool_list_pages",
+      "old": "L108",
+      "new": "L113"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "docs_bank_public_mcp_development_playbook_tool_list_pages",
+      "old": "L108",
+      "new": "L113"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "docs_bank_public_mcp_development_playbook_tool_read_page",
+      "old": "L109",
+      "new": "L114"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "docs_bank_public_mcp_development_playbook_tool_read_page",
+      "old": "L109",
+      "new": "L114"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_search",
+      "old": "L112",
+      "new": "L117"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_search",
+      "old": "L112",
+      "new": "L117"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_service_details",
+      "old": "L111",
+      "new": "L116"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_service_details",
+      "old": "L111",
+      "new": "L116"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_services",
+      "old": "L110",
+      "new": "L115"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_services",
+      "old": "L110",
+      "new": "L115"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_sitemap",
+      "old": "L106",
+      "new": "L111"
+    },
+    {
+      "file": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "entity": "bank_public_mcp_development_playbook_tool_sitemap",
+      "old": "L106",
+      "new": "L111"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "entity": "bank_public_mcp_development_playbook_tool_sitemap",
+      "old": "L106",
+      "new": "L111"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "entity": "bank_public_mcp_development_playbook_tool_categories",
+      "old": "L107",
+      "new": "L112"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "entity": "docs_bank_public_mcp_development_playbook_tool_list_pages",
+      "old": "L108",
+      "new": "L113"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "entity": "docs_bank_public_mcp_development_playbook_tool_read_page",
+      "old": "L109",
+      "new": "L114"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "entity": "bank_public_mcp_development_playbook_tool_services",
+      "old": "L110",
+      "new": "L115"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "entity": "bank_public_mcp_development_playbook_tool_service_details",
+      "old": "L111",
+      "new": "L116"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "entity": "bank_public_mcp_development_playbook_tool_search",
+      "old": "L112",
+      "new": "L117"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "entity": "docs_bank_public_mcp_development_playbook_tool_documents",
+      "old": "L113",
+      "new": "L118"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "entity": "bank_public_mcp_development_playbook_tool_read_document",
+      "old": "L114",
+      "new": "L119"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "entity": "bank_public_mcp_development_playbook_tool_digital_systems",
+      "old": "L115",
+      "new": "L120"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/semantic-crosswalk.json",
+      "entity": "bank_public_mcp_development_playbook_tool_categories",
+      "old": "L107",
+      "new": "L112"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/semantic-crosswalk.json",
+      "entity": "docs_bank_public_mcp_development_playbook_tool_list_pages",
+      "old": "L108",
+      "new": "L113"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/semantic-crosswalk.json",
+      "entity": "docs_bank_public_mcp_development_playbook_tool_read_page",
+      "old": "L109",
+      "new": "L114"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/semantic-crosswalk.json",
+      "entity": "bank_public_mcp_development_playbook_tool_services",
+      "old": "L110",
+      "new": "L115"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/semantic-crosswalk.json",
+      "entity": "bank_public_mcp_development_playbook_tool_service_details",
+      "old": "L111",
+      "new": "L116"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/semantic-crosswalk.json",
+      "entity": "bank_public_mcp_development_playbook_tool_search",
+      "old": "L112",
+      "new": "L117"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/semantic-crosswalk.json",
+      "entity": "docs_bank_public_mcp_development_playbook_tool_documents",
+      "old": "L113",
+      "new": "L118"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/semantic-crosswalk.json",
+      "entity": "bank_public_mcp_development_playbook_tool_read_document",
+      "old": "L114",
+      "new": "L119"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/semantic-crosswalk.json",
+      "entity": "bank_public_mcp_development_playbook_tool_digital_systems",
+      "old": "L115",
+      "new": "L120"
+    }
+  ],
+  "source_path_normalizations_detail": [
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    },
+    {
+      "file": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "old": "[absolute workspace-specific source path retained in local audit only]",
+      "new": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    }
+  ]
+}

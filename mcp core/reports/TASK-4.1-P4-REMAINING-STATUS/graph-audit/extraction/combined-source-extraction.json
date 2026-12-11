@@ -6,7 +6,7 @@
       "edges": 26,
       "hyperedges": 1,
       "coverage": {
-        "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md": 273
+        "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md": 273
       }
     },
     "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": {
@@ -14,7 +14,7 @@
       "edges": 51,
       "hyperedges": 1,
       "coverage": {
-        "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": 231
+        "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": 231
       }
     }
   },
@@ -23,7 +23,7 @@
       "id": "shahab_mcp_engineering_lessons_public_read_policy",
       "label": "سیاست خواندن عمومی و محدودیت دامنه",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "مقدمه، خطوط 3–5",
       "source_url": null,
       "captured_at": null,
@@ -35,7 +35,7 @@
       "id": "shahab_mcp_engineering_lessons_authoritative_sources",
       "label": "مرجعیت اسناد، کد و گراف",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "مقدمه و اصول اجرایی، خطوط 5–7، 21–22",
       "source_url": null,
       "captured_at": null,
@@ -47,7 +47,7 @@
       "id": "shahab_mcp_engineering_lessons_incremental_delivery",
       "label": "تحویل افزایشی قابلیت واقعی",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "اصول اجرایی، خطوط 9–18",
       "source_url": null,
       "captured_at": null,
@@ -59,7 +59,7 @@
       "id": "shahab_mcp_engineering_lessons_four_layer_architecture",
       "label": "چهار مرز معماری",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "اصول اجرایی، خطوط 19–22",
       "source_url": null,
       "captured_at": null,
@@ -71,7 +71,7 @@
       "id": "shahab_mcp_engineering_lessons_service_discovery_and_registry",
       "label": "کشف خدمت و رجیستر مسیر پایدار",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 1، خطوط 28–43",
       "source_url": null,
       "captured_at": null,
@@ -83,7 +83,7 @@
       "id": "shahab_mcp_engineering_lessons_no_crawler",
       "label": "ممنوعیت خزش و پیمایش خودکار",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "مقدمه و بخش 1، خطوط 3–4، 28–43",
       "source_url": null,
       "captured_at": null,
@@ -95,7 +95,7 @@
       "id": "shahab_mcp_engineering_lessons_versioned_contract",
       "label": "قرارداد نسخه‌دار مقصد",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 1، خطوط 30–42",
       "source_url": null,
       "captured_at": null,
@@ -107,7 +107,7 @@
       "id": "shahab_mcp_engineering_lessons_read_only_post_sd_d02",
       "label": "POST خواندنی با مجوز دقیق SD-D02",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR10، خطوط 44–47",
       "source_url": null,
       "captured_at": null,
@@ -119,7 +119,7 @@
       "id": "shahab_mcp_engineering_lessons_transport_error_taxonomy",
       "label": "تفکیک لایه‌های خطای شبکه و منبع",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65",
       "source_url": null,
       "captured_at": null,
@@ -131,7 +131,7 @@
       "id": "shahab_mcp_engineering_lessons_raw_source_provenance",
       "label": "شاهد خام و منشأ دریافت",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 2، خطوط 50–60",
       "source_url": null,
       "captured_at": null,
@@ -143,7 +143,7 @@
       "id": "shahab_mcp_engineering_lessons_response_integrity",
       "label": "کامل‌بودن و اعتبار پاسخ",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 2، خطوط 51–59",
       "source_url": null,
       "captured_at": null,
@@ -155,7 +155,7 @@
       "id": "shahab_mcp_engineering_lessons_rea_vs_html_parser",
       "label": "تفکیک تحلیل REA از parser مستقیم HTML",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR2، خطوط 66–69",
       "source_url": null,
       "captured_at": null,
@@ -167,7 +167,7 @@
       "id": "shahab_mcp_engineering_lessons_graph_identity_and_lifecycle",
       "label": "هویت گراف داده و چرخه عمر",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "هویت، گراف داده و چرخه عمر، خطوط 70–73",
       "source_url": null,
       "captured_at": null,
@@ -179,7 +179,7 @@
       "id": "shahab_mcp_engineering_lessons_link_local_context",
       "label": "بافت محلی پیوند",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس TK08/PR12، خطوط 74–77",
       "source_url": null,
       "captured_at": null,
@@ -190,7 +190,7 @@
       "id": "shahab_mcp_engineering_lessons_general_and_specialized_extraction",
       "label": "استخراج عمومی و تخصصی محتوا",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 3، خطوط 78–109",
       "source_url": null,
       "captured_at": null,
@@ -202,7 +202,7 @@
       "id": "shahab_mcp_engineering_lessons_product_details_and_financial_fields",
       "label": "جزئیات محصول و معنای فیلدهای مالی",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 3، خطوط 82–99",
       "source_url": null,
       "captured_at": null,
@@ -214,7 +214,7 @@
       "id": "shahab_mcp_engineering_lessons_file_and_pdf_extraction",
       "label": "استخراج PDF و فایل",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 3، خطوط 100–109",
       "source_url": null,
       "captured_at": null,
@@ -226,7 +226,7 @@
       "id": "shahab_mcp_engineering_lessons_host_owned_budget",
       "label": "بودجه تجمعی با مرجعیت میزبان",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس TK05/PR12، خطوط 110–113",
       "source_url": null,
       "captured_at": null,
@@ -238,7 +238,7 @@
       "id": "shahab_mcp_engineering_lessons_adapter_mcp_architecture",
       "label": "مرزبندی Adapter و قرارداد MCP",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 4، خطوط 114–138",
       "source_url": null,
       "captured_at": null,
@@ -250,7 +250,7 @@
       "id": "shahab_mcp_engineering_lessons_wheel_runtime_independence",
       "label": "هویت Wheel و استقلال Runtime",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 4، خطوط 115، 134–142",
       "source_url": null,
       "captured_at": null,
@@ -262,7 +262,7 @@
       "id": "shahab_mcp_engineering_lessons_historical_auth_and_write",
       "label": "دانش تاریخی احراز هویت و عملیات نوشتنی",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "مقدمه و بخش‌های 5–6، خطوط 3–4، 143–160",
       "source_url": null,
       "captured_at": null,
@@ -274,7 +274,7 @@
       "id": "shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes",
       "label": "جلوگیری از تکرار و نتیجه نامعلوم",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 6، خطوط 152–160",
       "source_url": null,
       "captured_at": null,
@@ -286,7 +286,7 @@
       "id": "shahab_mcp_engineering_lessons_grouped_reads_cache_freshness",
       "label": "Read گروهی، Cache و تازگی",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 7، خطوط 161–173",
       "source_url": null,
       "captured_at": null,
@@ -298,7 +298,7 @@
       "id": "shahab_mcp_engineering_lessons_retrieval_quality",
       "label": "کیفیت بازیابی و پاسخ منبع‌دار",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش‌های 7–8، خطوط 170–192",
       "source_url": null,
       "captured_at": null,
@@ -310,7 +310,7 @@
       "id": "shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels",
       "label": "سطوح شاهد پذیرش MCP",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 8، خطوط 174–220",
       "source_url": null,
       "captured_at": null,
@@ -322,7 +322,7 @@
       "id": "shahab_mcp_engineering_lessons_fixed_questions_and_scoring",
       "label": "آزمون ثابت و طبقه‌بندی شکاف",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 8، خطوط 222–230",
       "source_url": null,
       "captured_at": null,
@@ -334,7 +334,7 @@
       "id": "shahab_mcp_engineering_lessons_historical_run_identity",
       "label": "شناسه اجرا، deadline و مقایسه تاریخی",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR3، خطوط 193–196",
       "source_url": null,
       "captured_at": null,
@@ -346,7 +346,7 @@
       "id": "shahab_mcp_engineering_lessons_fixture_isolation_and_clean_checkout",
       "label": "جداسازی Fixture و checkout تمیز",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR9، خطوط 197–200",
       "source_url": null,
       "captured_at": null,
@@ -358,7 +358,7 @@
       "id": "shahab_mcp_engineering_lessons_tool_result_vs_content_result",
       "label": "تمایز نتیجه ابزار از نتیجه محتوا",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR8/PR9، خطوط 201–205",
       "source_url": null,
       "captured_at": null,
@@ -370,7 +370,7 @@
       "id": "shahab_mcp_engineering_lessons_contract_capture",
       "label": "ثبت قرارداد ابزار و Capture",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR1/PR4/PR5/PR8، خطوط 231–234",
       "source_url": null,
       "captured_at": null,
@@ -382,7 +382,7 @@
       "id": "shahab_mcp_engineering_lessons_budget_dispatch_provenance",
       "label": "تفکیک رزرو، dispatch و provenance",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR11، خطوط 235–238",
       "source_url": null,
       "captured_at": null,
@@ -394,7 +394,7 @@
       "id": "shahab_mcp_engineering_lessons_freeze_integrity",
       "label": "حفظ Freeze و رد قبولی صوری",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR13، خطوط 239–242",
       "source_url": null,
       "captured_at": null,
@@ -406,7 +406,7 @@
       "id": "shahab_mcp_engineering_lessons_wheel_record_install_provenance",
       "label": "Wheel، RECORD و provenance نصب",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR14، خطوط 243–246",
       "source_url": null,
       "captured_at": null,
@@ -418,7 +418,7 @@
       "id": "shahab_mcp_engineering_lessons_package_and_skill_gates",
       "label": "گیت‌های بسته، Wheel و اسکیل",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR12–PR14، خطوط 247–250",
       "source_url": null,
       "captured_at": null,
@@ -430,7 +430,7 @@
       "id": "shahab_mcp_engineering_lessons_gate_distinctions",
       "label": "تفکیک گیت‌های G1 تا G3",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "254",
       "source_url": null,
       "captured_at": null,
@@ -443,7 +443,7 @@
       "id": "shahab_mcp_engineering_lessons_performance_measurement",
       "label": "اندازه‌گیری زمان و عملکرد",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 9، خطوط 251–270",
       "source_url": null,
       "captured_at": null,
@@ -455,7 +455,7 @@
       "id": "shahab_mcp_engineering_lessons_knowledge_maintenance",
       "label": "قاعده نگهداری سند دانش",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "قاعده نگهداری سند، خطوط 271–273",
       "source_url": null,
       "captured_at": null,
@@ -467,7 +467,7 @@
       "id": "bank_public_mcp_development_playbook_owner_crawler_prohibition",
       "label": "قید الزام‌آور مالک: ممنوعیت خزشگر",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L5",
       "rationale": "کشف خودکار یا بازگشتی پیوندها و گردآوری انبوه ممنوع است؛ این قید بر توصیهٔ تاریخی متعارض مقدم است."
     },
@@ -475,21 +475,21 @@
       "id": "bank_public_mcp_development_playbook_targeted_source_discovery",
       "label": "کشف هدفمند منابع رسمی",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L5"
     },
     {
       "id": "bank_public_mcp_development_playbook_readonly_post_sd_d02",
       "label": "POST خواندنی با مجوز اختصاصی SD-D02",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L7, L79, L141, L158"
     },
     {
       "id": "bank_public_mcp_development_playbook_no_write_login_transactions",
       "label": "ممنوعیت POST نوشتنی، login و تراکنش",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L7, L158",
       "rationale": "مجوز POST خواندنی عام نیست و برای endpoint و عملیات مشخص باید احراز read-only بودن، مجوز، سهمیه و امنیت برقرار باشد."
     },
@@ -497,14 +497,14 @@
       "id": "bank_public_mcp_development_playbook_fifteen_public_tools",
       "label": "قرارداد ۱۵ ابزار اطلاعات عمومی",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L7, L32, L99-L130"
     },
     {
       "id": "bank_public_mcp_development_playbook_sixty_minute_target_unproven",
       "label": "هدف ۶۰ دقیقه‌ای و ظرفیت روزانه هنوز اثبات‌نشده",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L7, L45-L68, L223-L231",
       "rationale": "پذیرش فنی و سرعت جدا گزارش شوند؛ نتیجهٔ بهره‌وری فقط با سنجش چند مأموریت هم‌شرایط قابل ادعاست."
     },
@@ -512,28 +512,28 @@
       "id": "bank_public_mcp_development_playbook_mission_owner_scope",
       "label": "دامنه و سقف مأموریت تعیین‌شده توسط مالک",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L7, L11-L15, L60-L68"
     },
     {
       "id": "bank_public_mcp_development_playbook_authoritative_inputs",
       "label": "منابع مرجع و ورودی مأموریت",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L11-L19"
     },
     {
       "id": "bank_public_mcp_development_playbook_approved_source_identity",
       "label": "ثبت نسخه و SHA-256 اسناد، skill، گراف و Wheel",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L17-L19"
     },
     {
       "id": "bank_public_mcp_development_playbook_no_damaging_history",
       "label": "حفظ اسناد معتبر و شواهد تاریخی",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L19",
       "rationale": "سند معتبر یا شاهد تاریخی برای هماهنگ‌کردن نتیجه حذف یا بازنویسی نمی‌شود."
     },
@@ -541,49 +541,49 @@
       "id": "bank_public_mcp_development_playbook_wheel_provenance",
       "label": "اثبات نسخه و منشأ Wheel مرجع",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L23-L31"
     },
     {
       "id": "bank_public_mcp_development_playbook_four_layer_architecture",
       "label": "معماری چهارلایهٔ Core و بانک",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L32"
     },
     {
       "id": "bank_public_mcp_development_playbook_public_core",
       "label": "هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L32"
     },
     {
       "id": "bank_public_mcp_development_playbook_banking_shared_layer",
       "label": "لایهٔ مشترک بانکداری: قرارداد ابزارها و مدل/منطق مشترک",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L32"
     },
     {
       "id": "bank_public_mcp_development_playbook_bank_profile",
       "label": "Profile بانک: هویت، منابع مجاز، routes، تنظیمات و selectors",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L32"
     },
     {
       "id": "bank_public_mcp_development_playbook_bank_adapter",
       "label": "Adapter برای استثناها و تفسیر اختصاصی بانک",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L32"
     },
     {
       "id": "bank_public_mcp_development_playbook_versioned_dependency",
       "label": "وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L34-L44",
       "rationale": "Core و سورس مقصد مستقل بمانند؛ نسخه و hash از Wheel و محیط نصب‌شده احراز شوند."
     },
@@ -591,14 +591,14 @@
       "id": "bank_public_mcp_development_playbook_separate_bank_state",
       "label": "جداسازی محیط مجازی، State و Evidence هر بانک",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L35-L44"
     },
     {
       "id": "bank_public_mcp_development_playbook_core_change_authorization",
       "label": "تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L39",
       "rationale": "کمبود واقعی Core با شاهد ثبت شود و با کپی پنهانی جبران نشود."
     },
@@ -606,28 +606,28 @@
       "id": "bank_public_mcp_development_playbook_real_core_path_trace",
       "label": "اثبات استفادهٔ واقعی از Core در مسیر ابزارها",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L40-L44"
     },
     {
       "id": "bank_public_mcp_development_playbook_mission_time_budget",
       "label": "بودجه، ترتیب اجرا و توقف مأموریت",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L45-L68"
     },
     {
       "id": "bank_public_mcp_development_playbook_monotonic_utc_timing",
       "label": "اندازه‌گیری زمان monotonic و UTC",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L56-L61, L67-L68"
     },
     {
       "id": "bank_public_mcp_development_playbook_no_false_pass_partial",
       "label": "نتیجهٔ PARTIAL یا NOT_RUN به‌جای PASS صوری",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L64-L68",
       "rationale": "کمبود زمان مجوز دور زدن کنترل، حذف Gate یا موفقیت صوری نیست."
     },
@@ -635,14 +635,14 @@
       "id": "bank_public_mcp_development_playbook_knowledge_gate",
       "label": "دروازهٔ دانش پیش از retry، تغییر یا اعلام مانع",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L70-L74"
     },
     {
       "id": "bank_public_mcp_development_playbook_graph_is_index",
       "label": "گراف نمایه است و اسناد جاری مرجع‌اند",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L70-L74, L93-L94, L205-L217",
       "rationale": "در mismatch هش یا تعارض، متن سند جاری و API واقعی بررسی می‌شوند؛ رابطهٔ استنباطی گراف شاهد اجرایی نیست."
     },
@@ -650,14 +650,14 @@
       "id": "bank_public_mcp_development_playbook_evidence_to_mcp_flow",
       "label": "چرخهٔ منبع رسمی تا assertion محتوایی MCP",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L76"
     },
     {
       "id": "bank_public_mcp_development_playbook_no_http_200_assumption",
       "label": "HTTP 200 به‌تنهایی اعتبار محتوا را ثابت نمی‌کند",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L76, L81",
       "rationale": "صفحهٔ خطا با HTTP 200 باید رد شود."
     },
@@ -665,161 +665,161 @@
       "id": "bank_public_mcp_development_playbook_sitemap_tool",
       "label": "ابزار sitemap",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L106"
     },
     {
       "id": "bank_public_mcp_development_playbook_categories_tool",
       "label": "ابزار categories",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L107"
     },
     {
       "id": "bank_public_mcp_development_playbook_list_pages_tool",
       "label": "ابزار list_pages",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L108"
     },
     {
       "id": "bank_public_mcp_development_playbook_read_page_tool",
       "label": "ابزار read_page",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L109"
     },
     {
       "id": "bank_public_mcp_development_playbook_services_tool",
       "label": "ابزار services",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L110"
     },
     {
       "id": "bank_public_mcp_development_playbook_service_details_tool",
       "label": "ابزار service_details",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L111"
     },
     {
       "id": "bank_public_mcp_development_playbook_search_tool",
       "label": "ابزار search",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L112"
     },
     {
       "id": "bank_public_mcp_development_playbook_documents_tool",
       "label": "ابزار documents",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L113"
     },
     {
       "id": "bank_public_mcp_development_playbook_read_document_tool",
       "label": "ابزار read_document",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L114"
     },
     {
       "id": "bank_public_mcp_development_playbook_digital_systems_tool",
       "label": "ابزار digital_systems",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L115"
     },
     {
       "id": "bank_public_mcp_development_playbook_contact_tool",
       "label": "ابزار contact",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L121"
     },
     {
       "id": "bank_public_mcp_development_playbook_branches_tool",
       "label": "ابزار branches",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L122"
     },
     {
       "id": "bank_public_mcp_development_playbook_news_tool",
       "label": "ابزار news",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L123"
     },
     {
       "id": "bank_public_mcp_development_playbook_rss_tool",
       "label": "ابزار rss",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L124"
     },
     {
       "id": "bank_public_mcp_development_playbook_faq_tool",
       "label": "ابزار faq",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L125"
     },
     {
       "id": "bank_public_mcp_development_playbook_response_freshness_states",
       "label": "وضعیت‌های پاسخ و تازگی: live، cached و offline",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L127-L130"
     },
     {
       "id": "bank_public_mcp_development_playbook_gate_evidence_levels",
       "label": "تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L134-L142"
     },
     {
       "id": "bank_public_mcp_development_playbook_budget_atomicity",
       "label": "رزرو و تسویهٔ اتمیک بودجهٔ مشترک",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L144-L146"
     },
     {
       "id": "bank_public_mcp_development_playbook_dom_link_context",
       "label": "بافت محدود و منبع‌دار پیوند از DOM",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L146"
     },
     {
       "id": "bank_public_mcp_development_playbook_twenty_question_acceptance",
       "label": "آزمون ثابت ۲۰ سؤال با plan و run معتبر",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L184-L202"
     },
     {
       "id": "bank_public_mcp_development_playbook_question_scoring",
       "label": "امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L188-L202"
     },
     {
       "id": "bank_public_mcp_development_playbook_graph_retrieval_audit",
       "label": "ممیزی رفتاری بازیابی گراف با query، نتیجه و تصمیم",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L205-L207"
     },
     {
       "id": "bank_public_mcp_development_playbook_graphify_full_source_extraction",
       "label": "استخراج Graphify از متن کامل دو سند مادر",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L207, L209, L217",
       "rationale": "گراف قبلی ورودی استخراج نیست؛ فقط برای مقایسه و تشخیص افت دانش استفاده می‌شود."
     },
@@ -827,21 +827,21 @@
       "id": "bank_public_mcp_development_playbook_installed_graphify_guide",
       "label": "راهنما و قرارداد استخراج Graphify نصب‌شده",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L207-L209"
     },
     {
       "id": "bank_public_mcp_development_playbook_graph_manifest",
       "label": "Manifest گراف با نسخه، فرمان، هش ورودی‌ها و خروجی‌ها",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L93-L94, L209-L217"
     },
     {
       "id": "bank_public_mcp_development_playbook_parent_documents_immutable",
       "label": "ثبت تغییر اسناد مادر از مسیر commit و PR با تأیید مالک",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L215-L217",
       "rationale": "فایل canonical دستی جایگزین نمی‌شود؛ بازبینی و تأیید مالک پیش از merge لازم است."
     },
@@ -849,21 +849,21 @@
       "id": "bank_public_mcp_development_playbook_final_delivery_manifest",
       "label": "تحویل، checkpoint و شواهد قابل بازتولید",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L213-L219"
     },
     {
       "id": "bank_public_mcp_development_playbook_productivity_validation",
       "label": "اعتبارسنجی بهره‌وری در شرایط همسان",
       "file_type": "concept",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L223-L231"
     },
     {
       "id": "bank_public_mcp_development_playbook_not_measured_is_not_zero",
       "label": "ثبت NOT_MEASURED برای دادهٔ ناموجود",
       "file_type": "rationale",
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L231",
       "rationale": "دادهٔ ناموجود نباید به‌صورت صفر یا هزینهٔ تخمینی گزارش شود."
     },
@@ -1082,7 +1082,7 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "مقدمه و درس PR10، خطوط 3–4، 44–47",
       "weight": 1.0
     },
@@ -1092,7 +1092,7 @@
       "relation": "conceptually_related_to",
       "confidence": "INFERRED",
       "confidence_score": 0.85,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "مقدمه و اصول اجرایی، خطوط 5–7، 9–18",
       "weight": 1.0
     },
@@ -1102,7 +1102,7 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "مقدمه و بخش 1، خطوط 3–4، 28–43",
       "weight": 1.0
     },
@@ -1112,7 +1112,7 @@
       "relation": "implements",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 1، خطوط 31–42",
       "weight": 1.0
     },
@@ -1122,7 +1122,7 @@
       "relation": "implements",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65",
       "weight": 1.0
     },
@@ -1132,7 +1132,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 2، خطوط 50–60",
       "weight": 1.0
     },
@@ -1142,7 +1142,7 @@
       "relation": "conceptually_related_to",
       "confidence": "INFERRED",
       "confidence_score": 0.85,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR7/PR11 و PR2، خطوط 62–69",
       "weight": 1.0
     },
@@ -1152,7 +1152,7 @@
       "relation": "conceptually_related_to",
       "confidence": "INFERRED",
       "confidence_score": 0.75,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "خطوط 70–77",
       "weight": 1.0
     },
@@ -1162,7 +1162,7 @@
       "relation": "implements",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 3، خطوط 78–99",
       "weight": 1.0
     },
@@ -1172,7 +1172,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 3، خطوط 78–109",
       "weight": 1.0
     },
@@ -1182,7 +1182,7 @@
       "relation": "implements",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس TK05 و PR11، خطوط 110–113، 235–238",
       "weight": 1.0
     },
@@ -1192,7 +1192,7 @@
       "relation": "implements",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "اصول اجرایی و بخش 4، خطوط 19–21، 114–138",
       "weight": 1.0
     },
@@ -1202,7 +1202,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 4، خطوط 114–142",
       "weight": 1.0
     },
@@ -1212,7 +1212,7 @@
       "relation": "implements",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 5–6، خطوط 143–160",
       "weight": 1.0
     },
@@ -1222,7 +1222,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 7–8، خطوط 161–192",
       "weight": 1.0
     },
@@ -1232,7 +1232,7 @@
       "relation": "implements",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 8، خطوط 174–220",
       "weight": 1.0
     },
@@ -1242,7 +1242,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 8، خطوط 174–230",
       "weight": 1.0
     },
@@ -1252,7 +1252,7 @@
       "relation": "conceptually_related_to",
       "confidence": "INFERRED",
       "confidence_score": 0.85,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR3 و بخش 8، خطوط 193–196، 222–230",
       "weight": 1.0
     },
@@ -1262,7 +1262,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR8/PR9، خطوط 197–205",
       "weight": 1.0
     },
@@ -1272,7 +1272,7 @@
       "relation": "implements",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 2 و درس PR11، خطوط 50–60، 235–238",
       "weight": 1.0
     },
@@ -1282,7 +1282,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR13 و بخش 8، خطوط 239–242",
       "weight": 1.0
     },
@@ -1292,7 +1292,7 @@
       "relation": "implements",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR14، خطوط 243–246",
       "weight": 1.0
     },
@@ -1302,7 +1302,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR12–PR14، خطوط 247–250",
       "weight": 1.0
     },
@@ -1312,7 +1312,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 9 و PR12–PR14، خطوط 247–253",
       "weight": 1.0
     },
@@ -1322,7 +1322,7 @@
       "relation": "conceptually_related_to",
       "confidence": "INFERRED",
       "confidence_score": 0.75,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "اصول اجرایی و بخش 9، خطوط 9–18، 251–270",
       "weight": 1.0
     },
@@ -1332,7 +1332,7 @@
       "relation": "implements",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "مقدمه و قاعده نگهداری، خطوط 5–7، 271–273",
       "weight": 1.0
     },
@@ -1342,7 +1342,7 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L5",
       "weight": 1.0
     },
@@ -1352,7 +1352,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L5-L7",
       "weight": 1.0
     },
@@ -1362,7 +1362,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L7",
       "weight": 1.0
     },
@@ -1372,7 +1372,7 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L7",
       "weight": 1.0
     },
@@ -1382,7 +1382,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L11-L19",
       "weight": 1.0
     },
@@ -1392,7 +1392,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L17-L19",
       "weight": 1.0
     },
@@ -1402,7 +1402,7 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L19",
       "weight": 1.0
     },
@@ -1412,7 +1412,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L23-L44",
       "weight": 1.0
     },
@@ -1422,7 +1422,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L32",
       "weight": 1.0
     },
@@ -1432,7 +1432,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L32",
       "weight": 1.0
     },
@@ -1442,7 +1442,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L32",
       "weight": 1.0
     },
@@ -1452,7 +1452,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L32",
       "weight": 1.0
     },
@@ -1462,7 +1462,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L32",
       "weight": 1.0
     },
@@ -1472,7 +1472,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L32",
       "weight": 1.0
     },
@@ -1482,7 +1482,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L32",
       "weight": 1.0
     },
@@ -1492,7 +1492,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L34-L44",
       "weight": 1.0
     },
@@ -1502,7 +1502,7 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L39",
       "weight": 1.0
     },
@@ -1512,7 +1512,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L40",
       "weight": 1.0
     },
@@ -1522,7 +1522,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L56-L68",
       "weight": 1.0
     },
@@ -1532,7 +1532,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L45-L68",
       "weight": 1.0
     },
@@ -1542,7 +1542,7 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L64-L68",
       "weight": 1.0
     },
@@ -1552,7 +1552,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L70-L74",
       "weight": 1.0
     },
@@ -1562,7 +1562,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L76",
       "weight": 1.0
     },
@@ -1572,7 +1572,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L106",
       "weight": 1.0
     },
@@ -1582,7 +1582,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L107",
       "weight": 1.0
     },
@@ -1592,7 +1592,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L108",
       "weight": 1.0
     },
@@ -1602,7 +1602,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L109",
       "weight": 1.0
     },
@@ -1612,7 +1612,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L110",
       "weight": 1.0
     },
@@ -1622,7 +1622,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L111",
       "weight": 1.0
     },
@@ -1632,7 +1632,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L112",
       "weight": 1.0
     },
@@ -1642,7 +1642,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L113",
       "weight": 1.0
     },
@@ -1652,7 +1652,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L114",
       "weight": 1.0
     },
@@ -1662,7 +1662,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L115",
       "weight": 1.0
     },
@@ -1672,7 +1672,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L121",
       "weight": 1.0
     },
@@ -1682,7 +1682,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L122",
       "weight": 1.0
     },
@@ -1692,7 +1692,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L123",
       "weight": 1.0
     },
@@ -1702,7 +1702,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L124",
       "weight": 1.0
     },
@@ -1712,7 +1712,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L125",
       "weight": 1.0
     },
@@ -1722,7 +1722,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L127-L130",
       "weight": 1.0
     },
@@ -1732,7 +1732,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L134-L142",
       "weight": 1.0
     },
@@ -1742,7 +1742,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L144-L146",
       "weight": 1.0
     },
@@ -1752,7 +1752,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L146",
       "weight": 1.0
     },
@@ -1762,7 +1762,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L188-L202",
       "weight": 1.0
     },
@@ -1772,7 +1772,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L205-L207",
       "weight": 1.0
     },
@@ -1782,7 +1782,7 @@
       "relation": "conceptually_related_to",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L205-L209",
       "weight": 1.0
     },
@@ -1792,7 +1792,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L207-L209",
       "weight": 1.0
     },
@@ -1802,7 +1802,7 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L209-L217",
       "weight": 1.0
     },
@@ -1812,7 +1812,7 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L215-L217",
       "weight": 1.0
     },
@@ -1822,7 +1822,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L213-L219",
       "weight": 1.0
     },
@@ -1832,7 +1832,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L223-L231",
       "weight": 1.0
     },
@@ -1842,7 +1842,7 @@
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
       "source_location": "L231",
       "weight": 1.0
     }
@@ -1860,7 +1860,7 @@
       "relation": "form",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
     },
     {
       "id": "playbook_evidence_based_mission_delivery",
@@ -1876,7 +1876,7 @@
       "relation": "form",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "/workspace/pr15-continuation/mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
     }
   ]
 }

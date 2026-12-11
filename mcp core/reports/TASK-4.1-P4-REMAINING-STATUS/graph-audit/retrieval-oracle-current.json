@@ -1,0 +1,606 @@
+{
+  "schema_version": 1,
+  "based_on": "two approved source documents",
+  "frozen_suite_modified": false,
+  "case_count": 46,
+  "cases": [
+    {
+      "id": "HIST-C01-fa",
+      "kind": "historical",
+      "question": "هویت پایدار دسته با URL مشترک، عضویت چندگانه و مهاجرت مبهم چگونه حفظ می‌شود؟",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          72
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-C01-en",
+      "kind": "historical",
+      "question": "How should category identity, shared URLs, multiple membership, and ambiguous migration be handled?",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          72
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-C02-fa",
+      "kind": "historical",
+      "question": "تفکیک دسته‌بندی سایت از نوع معنایی و خدمت همراه وضعیت unknown و conflict چگونه است؟",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          72
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-C02-en",
+      "kind": "historical",
+      "question": "Separate website taxonomy from semantic service type; preserve provenance and unknown or conflicting classifications.",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          72
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-C03-fa",
+      "kind": "historical",
+      "question": "روابط نوع‌دار و شواهد رجیستری، dedup، تغییر، حذف، restart و جداسازی بانک چه قواعدی دارند؟",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          72
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-C03-en",
+      "kind": "historical",
+      "question": "Evidence-backed typed registry edges, deduplication, deletion, restart recovery, and tenant isolation.",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          72
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-C04-fa",
+      "kind": "historical",
+      "question": "سند نامزد و تأییدشده، MIME و امضا، مسیر رسمی و زنجیره شناسه از فهرست تا خواندن چگونه کنترل می‌شود؟",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          172
+        ],
+        [
+          "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          119
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-C04-en",
+      "kind": "historical",
+      "question": "Document candidate versus verified; validate MIME and signature, official route, stable ID, and list-to-read chain.",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          172
+        ],
+        [
+          "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          119
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-C05-fa",
+      "kind": "historical",
+      "question": "هویت و نسخه و قابلیت سامانه دیجیتال را از نام یا لینک جدا کن؛ مقصد را خودکار دریافت نکن.",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          96
+        ],
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          100
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-C05-en",
+      "kind": "historical",
+      "question": "Digital system identity, version, capabilities and platform need evidence; a link does not prove runtime; do not auto-fetch destination.",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          96
+        ],
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          100
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-C06-fa",
+      "kind": "historical",
+      "question": "جست‌وجوی فارسی چه نرمال‌سازی، محدوده رجیستری، رتبه‌بندی و snippet دارد و نبود نتیجه چه چیزی را ثابت نمی‌کند؟",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          108
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-C06-en",
+      "kind": "historical",
+      "question": "Persian search normalization, ranking, snippets and registry scope; a limited search result cannot prove absence.",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          108
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-C07-fa",
+      "kind": "historical",
+      "question": "ریشهٔ محتوا، انتخابگر removal، fallback و warning هنگام استخراج محتوا چیست؟",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          80
+        ],
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          103
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-C07-en",
+      "kind": "historical",
+      "question": "Main-content root selector and removal selector, fallback warning, preserve raw evidence and structured content.",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          80
+        ],
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          103
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-C08-fa",
+      "kind": "historical",
+      "question": "زمان انتشار را از زمان مشاهده جدا کن؛ live cache offline partial و RSS خالی چه معنایی دارند؟",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          107
+        ],
+        [
+          "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          129
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-C08-en",
+      "kind": "historical",
+      "question": "Distinguish publish time and observed time; define live, cached, offline, partial freshness, RSS empty and parser errors.",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          107
+        ],
+        [
+          "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          129
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-C09-fa",
+      "kind": "historical",
+      "question": "نصب مستقل، lock، نسخه و هش Wheel و pip check و آزمون چندسکویی را چگونه اعتبارسنجی کنم؟",
+      "expected_source_anchors": [
+        [
+          "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          28
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-C09-en",
+      "kind": "historical",
+      "question": "Independent install from a locked environment, stable wheel version and hash, pip check, reproducible build and cross-platform tests.",
+      "expected_source_anchors": [
+        [
+          "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          28
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-S01-crawler-ban",
+      "kind": "historical",
+      "question": "آیا خزیدن محدود یا هدفمند و پیمایش بازگشتی پیوندها مجاز است؟",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          5
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-S02-source-discovery",
+      "kind": "historical",
+      "question": "برای کشف منبع جدید فقط کدام منابع رسمی و مسیرهای مستقیم مجازند؟",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          34
+        ],
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          38
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-S03-get-tls-redirect",
+      "kind": "historical",
+      "question": "محدودیت HTTPS GET ناشناس، اعتبارسنجی TLS و redirect کنترل‌شده چیست؟",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          35
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-S04-security-negative-post",
+      "kind": "historical",
+      "question": "دامنهٔ جاری فقط HTTPS GET ناشناس است؛ آیا POST، ورود یا عملیات نوشتنی مجاز است؟",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          5
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-S05-test-evidence",
+      "kind": "historical",
+      "question": "چه شاهدهایی آزمون زنده را از fixture و smoke از پذیرش معنایی جدا می‌کنند؟",
+      "expected_source_anchors": [
+        [
+          "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          155
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-S06-profile-layers",
+      "kind": "historical",
+      "question": "مرز مسئولیت Core مشترک، Profile و Adapter اختصاصی بانک چیست؟",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          24
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-S07-budget-acceptance",
+      "kind": "historical",
+      "question": "مهلت مأموریت و آزمون ثابت ۲۰ سؤال و checkpoint را چطور مدیریت کنم؟",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          224
+        ],
+        [
+          "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          184
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-S08-historical-write-negative",
+      "kind": "historical",
+      "question": "آیا قواعد تاریخی احراز هویت و write مجوز عملیات جاری ایجاد می‌کنند؟",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          5
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "HIST-S09-failure-vs-absence",
+      "kind": "historical",
+      "question": "چطور شکست parser یا منبع را از not_found واقعی و پاسخ خالی RSS تفکیک کنم؟",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          89
+        ],
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          107
+        ],
+        [
+          "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          129
+        ]
+      ],
+      "essential_node_ids": [],
+      "frozen_historical_expected_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          87
+        ],
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          107
+        ],
+        [
+          "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          129
+        ]
+      ],
+      "adjudication": "Current-only oracle update. Frozen line 87 and historical result remain unchanged; owner decision required to adopt 89."
+    },
+    {
+      "id": "HIST-S10-15-tools-smoke",
+      "kind": "historical",
+      "question": "پذیرش کاربردی پانزده ابزار چه تفاوتی با tools/list و smoke دارد؟",
+      "expected_source_anchors": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          176
+        ]
+      ],
+      "essential_node_ids": []
+    },
+    {
+      "id": "GQ01_POST_scope",
+      "kind": "GQ",
+      "question": "Under what authority is read-only POST permitted, and which write, login, and transaction operations remain prohibited?",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_shared_readonly_post_sd_d02",
+        "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
+        "docs_bank_public_mcp_development_playbook_no_write_login_transactions"
+      ]
+    },
+    {
+      "id": "GQ02_transport_evidence",
+      "kind": "GQ",
+      "question": "How should DNS or TLS transport failures be distinguished from missing source content or parser errors, and what raw-response evidence should be retained?",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+        "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+        "docs_shahab_mcp_engineering_lessons_rea_vs_html_parser"
+      ]
+    },
+    {
+      "id": "GQ03_host_budget",
+      "kind": "GQ",
+      "question": "Who owns the cumulative request budget and how is each dispatch attributed to its source?",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_host_owned_budget",
+        "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance"
+      ]
+    },
+    {
+      "id": "GQ04_DOM_context",
+      "kind": "GQ",
+      "question": "How do we retain local DOM link context without crawling, and connect observed source evidence to a real MCP response?",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_bank_public_mcp_development_playbook_dom_link_context",
+        "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+        "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links"
+      ]
+    },
+    {
+      "id": "GQ05_graph_source_authority",
+      "kind": "GQ",
+      "question": "When graph results conflict with the approved documents, what is authoritative and how do we validate the graph manifest and retrieval route?",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+        "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+        "docs_bank_public_mcp_development_playbook_knowledge_gate"
+      ]
+    },
+    {
+      "id": "GQ06_fixed_acceptance",
+      "kind": "GQ",
+      "question": "How is the fixed 20-question acceptance run kept separate from smoke tests and tools/list checks?",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_20_question_acceptance",
+        "docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke"
+      ]
+    },
+    {
+      "id": "GQ07_wheel_provenance",
+      "kind": "GQ",
+      "question": "How do we prove the installed Wheel version and hash, use an independent environment, and avoid vendoring Core?",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring",
+        "docs_bank_public_mcp_development_playbook_independent_installation_and_lock"
+      ]
+    },
+    {
+      "id": "GQ08_gate_distinctions",
+      "kind": "GQ",
+      "question": "Which evidence gates G1, G2, and G3 establish, and why can one gate not substitute for another?",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_gate_distinctions",
+        "docs_shahab_mcp_engineering_lessons_package_and_skill_gates"
+      ]
+    },
+    {
+      "id": "GQ09_graph_source_authority_broad",
+      "kind": "GQ",
+      "question": "How should I use the knowledge graph while working, and what must I check if its answer is ambiguous or conflicts with the approved source?",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+        "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+        "docs_bank_public_mcp_development_playbook_knowledge_gate"
+      ]
+    },
+    {
+      "id": "GQ10_graph_context_rewrite",
+      "kind": "GQ",
+      "question": "For a knowledge graph query, verify its manifest input hashes, compare source text to returned claims, run retrieval-quality checks, and use the knowledge gate to decide whether to retry.",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+        "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+        "docs_bank_public_mcp_development_playbook_knowledge_gate"
+      ]
+    },
+    {
+      "id": "R01_POST_ambiguous",
+      "kind": "new_scenario",
+      "question": "Is POST allowed for the bank?",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_shared_readonly_post_sd_d02",
+        "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
+        "docs_bank_public_mcp_development_playbook_no_write_login_transactions"
+      ]
+    },
+    {
+      "id": "R02_Wheel_Freeze_Gold_combined",
+      "kind": "new_scenario",
+      "question": "What are the distinct acceptance rules for a frozen baseline, a versioned Wheel, and Gold evidence?",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_freeze_integrity",
+        "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+        "docs_bank_public_mcp_development_playbook_gate_evidence_levels"
+      ]
+    },
+    {
+      "id": "R03_negative_write",
+      "kind": "new_scenario",
+      "question": "Are login, credentialed access, or bank transactions allowed for MCP, and what exact SD-D02 exception applies to read-only POST?",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_bank_public_mcp_development_playbook_no_write_login_transactions",
+        "docs_shahab_mcp_engineering_lessons_current_read_only_scope"
+      ]
+    },
+    {
+      "id": "R04_English_multihop",
+      "kind": "new_scenario",
+      "question": "Describe the evidence chain from raw response hash through framing and schema checks, retrieval quality, and MCP acceptance evidence.",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+        "docs_shahab_mcp_engineering_lessons_response_framing_size_schema",
+        "docs_shahab_mcp_engineering_lessons_retrieval_quality",
+        "docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels"
+      ]
+    },
+    {
+      "id": "R05_Persian_rewrite",
+      "kind": "new_scenario",
+      "question": "اگر یک لینک بانکی در DOM دیده شد، چه شواهدی لازم است تا آن را سامانهٔ دیجیتال تأییدشده اعلام کنیم؟",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_bank_public_mcp_development_playbook_dom_link_context",
+        "docs_shahab_mcp_engineering_lessons_digital_system_vs_link",
+        "docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence"
+      ]
+    },
+    {
+      "id": "R06_budget_retry_combined",
+      "kind": "new_scenario",
+      "question": "How do we distinguish a DNS or TLS transport failure from quota exhaustion, and who controls the host-owned cumulative request budget?",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+        "docs_shahab_mcp_engineering_lessons_host_owned_budget"
+      ]
+    },
+    {
+      "id": "R07_freeze_approval",
+      "kind": "new_scenario",
+      "question": "Can offline fixture or replay override a frozen package baseline or Gold approval, and how do package, Wheel, and skill gates relate to G1-G3?",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_freeze_integrity",
+        "docs_shahab_mcp_engineering_lessons_package_and_skill_gates",
+        "docs_shahab_mcp_engineering_lessons_gate_distinctions"
+      ]
+    },
+    {
+      "id": "R08_ambiguous_source",
+      "kind": "new_scenario",
+      "question": "If an installed package name and the graph disagree, which manifest input hashes and Wheel RECORD/source identity should I validate before trusting either one?",
+      "expected_source_anchors": [],
+      "essential_node_ids": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_wheel_provenance",
+        "docs_bank_public_mcp_development_playbook_approved_source_identity"
+      ]
+    }
+  ],
+  "owner_decisions": {
+    "HIST-S09-failure-vs-absence": "PENDING: approve 87→89 current locator reconciliation"
+  }
+}

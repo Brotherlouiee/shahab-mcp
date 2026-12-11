@@ -529,72 +529,81 @@
       "canonical_id": "docs_bank_public_mcp_development_playbook_tool_categories",
       "classification": "MERGED_EXACT_SYNONYM",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L107",
-      "label": "ابزار categories"
+      "source_location": "L112",
+      "label": "ابزار categories",
+      "historical_source_location": "L107"
     },
     {
       "extracted_id": "bank_public_mcp_development_playbook_list_pages_tool",
       "canonical_id": "docs_bank_public_mcp_development_playbook_tool_list_pages",
       "classification": "MERGED_EXACT_SYNONYM",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L108",
-      "label": "ابزار list_pages"
+      "source_location": "L113",
+      "label": "ابزار list_pages",
+      "historical_source_location": "L108"
     },
     {
       "extracted_id": "bank_public_mcp_development_playbook_read_page_tool",
       "canonical_id": "docs_bank_public_mcp_development_playbook_tool_read_page",
       "classification": "MERGED_EXACT_SYNONYM",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L109",
-      "label": "ابزار read_page"
+      "source_location": "L114",
+      "label": "ابزار read_page",
+      "historical_source_location": "L109"
     },
     {
       "extracted_id": "bank_public_mcp_development_playbook_services_tool",
       "canonical_id": "docs_bank_public_mcp_development_playbook_tool_services",
       "classification": "MERGED_EXACT_SYNONYM",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L110",
-      "label": "ابزار services"
+      "source_location": "L115",
+      "label": "ابزار services",
+      "historical_source_location": "L110"
     },
     {
       "extracted_id": "bank_public_mcp_development_playbook_service_details_tool",
       "canonical_id": "docs_bank_public_mcp_development_playbook_tool_service_details",
       "classification": "MERGED_EXACT_SYNONYM",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L111",
-      "label": "ابزار service_details"
+      "source_location": "L116",
+      "label": "ابزار service_details",
+      "historical_source_location": "L111"
     },
     {
       "extracted_id": "bank_public_mcp_development_playbook_search_tool",
       "canonical_id": "docs_bank_public_mcp_development_playbook_tool_search",
       "classification": "MERGED_EXACT_SYNONYM",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L112",
-      "label": "ابزار search"
+      "source_location": "L117",
+      "label": "ابزار search",
+      "historical_source_location": "L112"
     },
     {
       "extracted_id": "bank_public_mcp_development_playbook_documents_tool",
       "canonical_id": "docs_bank_public_mcp_development_playbook_tool_documents",
       "classification": "MERGED_EXACT_SYNONYM",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L113",
-      "label": "ابزار documents"
+      "source_location": "L118",
+      "label": "ابزار documents",
+      "historical_source_location": "L113"
     },
     {
       "extracted_id": "bank_public_mcp_development_playbook_read_document_tool",
       "canonical_id": "docs_bank_public_mcp_development_playbook_tool_read_document",
       "classification": "MERGED_EXACT_SYNONYM",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L114",
-      "label": "ابزار read_document"
+      "source_location": "L119",
+      "label": "ابزار read_document",
+      "historical_source_location": "L114"
     },
     {
       "extracted_id": "bank_public_mcp_development_playbook_digital_systems_tool",
       "canonical_id": "docs_bank_public_mcp_development_playbook_tool_digital_systems",
       "classification": "MERGED_EXACT_SYNONYM",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "L115",
-      "label": "ابزار digital_systems"
+      "source_location": "L120",
+      "label": "ابزار digital_systems",
+      "historical_source_location": "L115"
     },
     {
       "extracted_id": "bank_public_mcp_development_playbook_contact_tool",

@@ -1,6 +1,6 @@
 {
   "baseline_graph_sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
-  "candidate_graph_sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9",
+  "candidate_graph_sha256": "1032ead386d2796bc5378ea6b508ea4b4ff2ddfff0ad281f11979ef25ec364a5",
   "baseline_counts": {
     "nodes": 87,
     "directed_links": 82,
@@ -11,7 +11,9 @@
     "directed_links": 200,
     "hyperedges": 3,
     "directed_unique_endpoint_pairs": 195,
-    "graphify_post_build_edges": 195
+    "graphify_post_build_edges": 195,
+    "communities": 20,
+    "unassigned_nodes": 0
   },
   "all_87_baseline_node_ids_preserved": true,
   "missing_baseline_node_ids": [],
@@ -35,7 +37,7 @@
   "directed_endpoint_pair_unique": false,
   "directed_unique_endpoint_pairs": 195,
   "same_endpoint_relation_variants": 5,
-  "graphify_query_projection": "DiGraph collapses 5 relation variants across 5 endpoint groups; source JSON retains each distinct relation signature. This remains an acceptance limitation.",
+  "graphify_query_projection": "Graphify 0.9.125 diagnose uses directed DiGraph projection; 195 endpoint-pair edges while JSON preserves 200 signatures including five parallel endpoint groups.",
   "source_anchors_unchanged": 51,
   "source_anchors_rebased": 237,
   "unverified_source_anchors": 0,
@@ -70,5 +72,6 @@
     "extracted_relations": 77,
     "extracted_hyperedges": 2,
     "records": 195
-  }
+  },
+  "semantic_support_review": "42 candidate-only relations reviewed; historical relation and all source proposition semantic review remains OPEN."
 }
