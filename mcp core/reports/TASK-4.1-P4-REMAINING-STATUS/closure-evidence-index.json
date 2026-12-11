@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "mission": "TASK-4.1-P4-FINAL-CLOSURE",
+  "pr": 15,
+  "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+  "note": "Exact source paths, sizes and SHA-256 for approved inputs, final graph, final retrieval, semantic audit and frozen package evidence. Closure-specific files have hashes in the bundle manifest to avoid recursive self-reference. No private state, credentials, bank data, venv or cache is included.",
+  "shahab_demo_architecture_readonly": {
+    "repo": "Brotherlouiee/shahab-demo",
+    "path": "docs/SHAHAB_PHASE_2_DEVELOPMENT_BLUEPRINT.md",
+    "commit": "40f6871c68bf146fa6d41093121dd8a3a92e20bd",
+    "blob_sha": "9681c2bf6c3149317c3788516748084cfb6eac7c",
+    "sha256": "0709c84fe9e47e1d9218c6d0f93a82c89a62d6b234565e9b0ca2d4158759f266",
+    "local_changes": false
+  },
+  "evidence": [
+    {
+      "path": "mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "role": "approved source, unchanged",
+      "size_bytes": 74757,
+      "sha256": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089"
+    },
+    {
+      "path": "mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "role": "approved source, unchanged",
+      "size_bytes": 56487,
+      "sha256": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86"
+    },
+    {
+      "path": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+      "role": "final graph, byte-exact in Git",
+      "size_bytes": 415347,
+      "sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d"
+    },
+    {
+      "path": "mcp core/docs/Graphify_MCP_Documents_Graph.md",
+      "role": "final graph, byte-exact in Git",
+      "size_bytes": 398415,
+      "sha256": "bb3b6bb8b4ee99e1eca7886367efff74846299c4742604dd1fb43e9fbabb884a"
+    },
+    {
+      "path": "mcp core/docs/Graphify_MCP_Documents_Graph.manifest.json",
+      "role": "final graph manifest",
+      "size_bytes": 16404,
+      "sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6"
+    },
+    {
+      "path": "mcp core/scripts/lookup_knowledge.py",
+      "role": "approved operational lookup implementation",
+      "size_bytes": 6501,
+      "sha256": "7c7e4964e11ff59239daafb832a9d1b077ff24481b6910d97106e89e05e88bfd"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/retrieval-oracle-current.json",
+      "role": "retrieval oracle",
+      "size_bytes": 21408,
+      "sha256": "57deaa816636f4559ce447e9e45c16ef49f6afe799b603ef6a80956fa6f07604"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/lookup-operational-rcfix-final.json",
+      "role": "final 46-query raw output",
+      "size_bytes": 264336,
+      "sha256": "d53bf17a6df1600beca56d531fe9336cda47f608812589e52ab6af0401ce91c9"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/lookup-operational-rcfix-final-score.json",
+      "role": "final 46-query scoring",
+      "size_bytes": 819113,
+      "sha256": "bc667f16e8cdfaf4a67be6a1120360432286d278982405c399abdfed50c76f1b"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/lookup-operational-rcfix-final-fa.md",
+      "role": "final retrieval report",
+      "size_bytes": 8610,
+      "sha256": "b94f2064390f27597f0caa8281ad0c978e5eb8a37f3923804704853478f699ce"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/graph-item-semantic-audit.json",
+      "role": "final proposition/item audit",
+      "size_bytes": 2454020,
+      "sha256": "ded5827a29093ad24a2a036de3723dd225d2e33f4ee5808c35ae4b02aa878010"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/source-line-proposition-audit.json",
+      "role": "source-line adjudication",
+      "size_bytes": 1094823,
+      "sha256": "9277a6d7bc5f7148f2f2e9e989ad1cca89860b33ae467780d51cb0daa02c811f"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/complete-semantic-crosswalk.json",
+      "role": "semantic graph/source crosswalk",
+      "size_bytes": 184822,
+      "sha256": "ffb58f04946ae298aff85833037375c63a84fc236e5f2a71e172b171506c7571"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/knowledge-preservation-matrix.json",
+      "role": "historical knowledge preservation",
+      "size_bytes": 4648,
+      "sha256": "4046a2da0eee0a4d1a028ce9052d753f98f4cac1cd0f6d4c8917183aec353c91"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-0.2.5-manifest.json",
+      "role": "technical stable candidate record",
+      "size_bytes": 2997,
+      "sha256": "b70f7b2fd34dea23e809b133d9be11742794266a578cbf3a93e6eb836f363e84"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-consumer-inventory.json",
+      "role": "consumer evidence",
+      "size_bytes": 2921,
+      "sha256": "eac7c4a91e177e2ab801f9c55b36eda9592fb61f93f608f900be87ddfa740a84"
+    },
+    {
+      "path": "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl",
+      "role": "technical stable candidate bytes",
+      "size_bytes": 56180,
+      "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
+    },
+    {
+      "path": "mcp core/dist/shahab_mcp_core-0.2.5.dev13-py3-none-any.whl",
+      "role": "frozen historical replay bytes",
+      "size_bytes": 56263,
+      "sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9"
+    },
+    {
+      "path": "mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl",
+      "role": "rollback bytes",
+      "size_bytes": 31304,
+      "sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-DOCUMENTS-OWNER-APPROVAL/acceptance-evidence-crosswalk.json",
+      "role": "historical source matrix, unchanged",
+      "size_bytes": 33616,
+      "sha256": "983bb73347d8c67261f37308dc7ef9dc2c244b608b499b3e6d857280b8659587"
+    },
+    {
+      "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE.json",
+      "role": "Package 2 freeze",
+      "size_bytes": 11532,
+      "sha256": "dbfd22943de1568dcfe6cab6a2b94cef0229fc2a1a69a2359712306f8481ec9c"
+    },
+    {
+      "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+      "role": "Package 2 freeze V2",
+      "size_bytes": 11539,
+      "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+    },
+    {
+      "path": "mcp core/acceptance/package3/PRE_CHANGE_TRACEABILITY_FA.md",
+      "role": "Package 3 frozen criteria",
+      "size_bytes": 6350,
+      "sha256": "3187321c4a3cdcc65d36c4c91a033a8b272112442a575d37f0e520b41f4bffef"
+    },
+    {
+      "path": "mcp core/acceptance/package3/mission_checkpoint.json",
+      "role": "Package 3 checkpoint",
+      "size_bytes": 14709,
+      "sha256": "865d104b976baf15db3c2cc74be461fdbb387b7e9c4418b22fd723990ee45335"
+    }
+  ]
+}

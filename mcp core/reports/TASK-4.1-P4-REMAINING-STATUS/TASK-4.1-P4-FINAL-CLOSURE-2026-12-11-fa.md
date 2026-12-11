@@ -10,7 +10,7 @@
 | P4-G2 | PASS | دو سند مادر با manifest مصوب byte-identical و بدون تغییر هستند. |
 | P4-G3 | READY_FOR_OWNER_REVIEW | گراف، حفظ baseline و بازیاب از نظر فنی شاهد دارند؛ پذیرش معنایی نهایی و نگاشت S09 نزد مالک باز است. |
 | P4-G4 | PARTIAL | نامزد revision 13 همگام و validator موفق است؛ فعال‌سازی واقعی ST-G4 مسدود است. |
-| P4-G5 | PARTIAL | crosswalk جاری ۲۶ ردیف دارد؛ ST-G4 باز است و CI مربوط به HEAD نهایی همگام‌سازی باید readback شود. |
+| P4-G5 | PARTIAL | crosswalk جاری ۲۶ ردیف دارد؛ CI مربوط به HEAD نهایی همگام‌سازی روی Linux/Windows و PowerShell 5.1/7 موفق است؛ ST-G4 همچنان باز است. |
 | P4-G6 | PASS فنی نامزد | Wheel `0.2.5`، SHA-256 `4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391`. `0.2.5.dev13` فقط replay تاریخی و `0.2.4` فقط rollback است. نامزد 0.2.5 منتشرنشده است. |
 | P4-G7 | NOT_EVALUATED | پذیرش مالک و مجوز جداگانهٔ merge/Tag/release لازم است؛ PR draft حفظ می‌شود. |
 
@@ -32,7 +32,7 @@
 
 Canonical skill در `.agents/skills/bank-mcp-builder/SKILL.md` باقی ماند؛ revision و frontmatter همان ۱۳ است؛ SHA-256 نهایی `b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94` است. فقط سه خلأ مرجع همگام شد: مسیر یکتا نسبت به ریشهٔ checkout، انتخاب Wheelهای 0.2.5/dev13/0.2.4 با manifest و hash دقیق، و اجرای بازیاب از پوشهٔ `mcp core/` با `python -B ... --limit 5` و تفسیر status/fallback/source. قواعد امنیت، KG، توقف، retry، live permission، معیارهای منجمد، plan DRAFT و جدایی Gold حفظ شدند.
 
-Wheel `0.2.5`، dev13 و rollback 0.2.4 در بایت موجود با هش مورد انتظار تطبیق دارند. `pyproject.toml` فقط `src/shahab_mcp_core*` و `data/*.json` را بسته‌بندی می‌کند؛ منبع Wheel، lockها و مصرف‌کنندگان ذکرشده تغییر نکردند. پس ساخت/نصب Wheel یا اجرای کامل replay دوباره لازم نبود. وضعیت CI روی HEAD آزموده‌شدهٔ `3ace81e`: Core run `48860427203`، Package 3 `48860427163`، acceptance harness `48860427295`، همگی success. برای معیار ST-G6، نتیجهٔ CI مربوط به commit نهایی همگام‌سازی جداگانه پس از push کنترل می‌شود.
+Wheel `0.2.5`، dev13 و rollback 0.2.4 در بایت موجود با هش مورد انتظار تطبیق دارند. `pyproject.toml` فقط `src/shahab_mcp_core*` و `data/*.json` را بسته‌بندی می‌کند؛ منبع Wheel، lockها و مصرف‌کنندگان ذکرشده تغییر نکردند. پس ساخت/نصب Wheel یا اجرای کامل replay دوباره لازم نبود. وضعیت CI روی HEAD آزموده‌شدهٔ `8081c9c`: Core run `48871769521`، Package 3 `48871769483`، acceptance harness `48871769425` روی همین head، همگی success؛ Windows PowerShell 5.1/7 و replay بستهٔ دوم نیز در run پذیرش کنترل شدند. ST-G6 current-head CI بسته است.
 
 ## آزمون‌های اجرای closure
 
@@ -50,9 +50,9 @@ CLI موجود `codex-cli 0.172.0-alpha.2` است، اما `$HOME/.codex` در e
 
 ## ماتریس و تحویل
 
-`integrated-acceptance-crosswalk-current.json` ۲۶ ردیف منجمد را با تاریخچه، محدودیت‌ها، مسیر/hash منبع، اثر PR15، شواهد بازاستفاده‌شده، نیاز به بازاجرا و مسئول اقدام ثبت می‌کند. شمار ۲۶ = ۸ معیار TK + ۸ معیار EV + ۶ گیت ST + ۴ گیت تجمیعی Package 1؛ گیت تجمیعی دوباره به‌عنوان معیار مستقل شمرده نشده است. رکورد اصلی تاریخی تغییر نکرده است. `GOLD_PENDING` جدا باقی می‌ماند.
+`integrated-acceptance-crosswalk-current.json` ۲۶ ردیف منجمد را با تاریخچه، محدودیت‌ها، مسیر/hash منبع، اثر PR15، شواهد بازاستفاده‌شده، نیاز به بازاجرا و مسئول اقدام ثبت می‌کند. شمار ۲۶ = ۸ معیار TK + ۸ معیار EV + ۶ گیت ST + ۴ گیت تجمیعی Package 1؛ گیت تجمیعی دوباره به‌عنوان معیار مستقل شمرده نشده است. رکورد اصلی تاریخی تغییر نکرده است. `GOLD_PENDING` جدا باقی می‌ماند. شواهد hash/path در `closure-evidence-index.json` و نتایج آزمون در `closure-validation-results.json` فهرست شده‌اند.
 
-**بستهٔ بازبینی Shahab Artifact:** در انتظار ساخت و کنترل امن ZIP، آپلود با mission `TASK-4.1-P4-FINAL-CLOSURE`، دانلود مجدد و ثبت receipt در PR15؛ تا ثبت receipt، تحویل artifact باز است.
+**بستهٔ بازبینی Shahab Artifact:** ZIP از همین head پس از کنترل محتوا ساخته و با mission `TASK-4.1-P4-FINAL-CLOSURE` تحویل می‌شود؛ receipt دانلود و کنترل هش/اندازه در PR15 و بیرون از ZIP ثبت می‌شود تا ZIP به خودش ارجاع ندهد.
 
 ## اقدام‌های باقی‌مانده نزد مالک
 

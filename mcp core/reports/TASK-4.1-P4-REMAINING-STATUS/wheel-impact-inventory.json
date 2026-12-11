@@ -2,9 +2,24 @@
   "schema_version": 1,
   "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
   "tested_head_ci": {
-    "core": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48860427203",
-    "package3": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48860427163",
-    "acceptance": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48860427295"
+    "core": {
+      "run_id": 48871769521,
+      "conclusion": "success",
+      "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769521"
+    },
+    "package3": {
+      "run_id": 48871769483,
+      "conclusion": "success",
+      "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769483"
+    },
+    "acceptance": {
+      "run_id": 48871769425,
+      "conclusion": "success",
+      "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+    }
   },
   "wheel": {
     "active_0_2_5": {
@@ -124,5 +139,7 @@
       "role": "historical_freeze_or_replay"
     }
   ],
-  "conclusion": "No Wheel input, Wheel hash, lock, freeze or listed consumer changed in this closure worktree. Preserve prior technical candidate evidence; no rebuild/reinstall/full replay."
+  "conclusion": "No Wheel input, Wheel hash, lock, freeze or listed consumer changed in this closure worktree. Preserve prior technical candidate evidence; no rebuild/reinstall/full replay.",
+  "final_sync_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+  "final_sync_head_ci": "PASS for Core, Package 3, acceptance harness; no Wheel input changes."
 }

@@ -6,8 +6,8 @@
   "source_main_sha": "30161663d420aeb547db62fe3c92002369ef3caf",
   "criteria_count": 26,
   "count_note": "26 source rows = TK01–TK08 (8) + EV01–EV08 (8) + ST-G1–ST-G6 (6) + Package 1 aggregate G1–G4 (4). These aggregate gates are not double-counted as independent TK criteria.",
-  "evaluated_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
-  "delivery_head": "Recorded by PR readback after closure commit; no self-referential commit hash.",
+  "evaluated_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+  "delivery_head": "Current PR head is obtained by GitHub readback; report avoids self-reference.",
   "environment": {
     "os": "Linux",
     "python": "3.12.14",
@@ -35,7 +35,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -46,7 +46,8 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
       "current_status": "PASS_REUSED_NO_IMPACT",
@@ -75,7 +76,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -86,7 +87,8 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
       "current_status": "PASS_REUSED_NO_IMPACT",
@@ -115,7 +117,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -126,7 +128,8 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
       "current_status": "PASS_REUSED_NO_IMPACT",
@@ -154,7 +157,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -165,7 +168,8 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
       "current_status": "PASS_REUSED_NO_IMPACT",
@@ -193,7 +197,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -204,7 +208,8 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
       "current_status": "PASS_REUSED_NO_IMPACT",
@@ -232,7 +237,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -243,7 +248,8 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
       "current_status": "PASS_REUSED_NO_IMPACT",
@@ -271,7 +277,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -282,7 +288,8 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
       "current_status": "PASS_REUSED_NO_IMPACT",
@@ -310,7 +317,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -321,7 +328,8 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
       "current_status": "PASS_REUSED_NO_IMPACT",
@@ -354,7 +362,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -365,10 +373,18 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [
+          {
+            "run_id": 48871769425,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+          }
+        ],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
-      "current_status": "PASS_REUSED_NO_IMPACT",
+      "current_status": "PASS_REUSED_PLUS_CURRENT_ACCEPTANCE_CI",
       "open_item": null,
       "decision_owner": null
     },
@@ -399,7 +415,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -410,10 +426,18 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [
+          {
+            "run_id": 48871769425,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+          }
+        ],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
-      "current_status": "PASS_REUSED_NO_IMPACT",
+      "current_status": "PASS_REUSED_PLUS_CURRENT_ACCEPTANCE_CI",
       "open_item": null,
       "decision_owner": null
     },
@@ -442,7 +466,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -453,10 +477,18 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [
+          {
+            "run_id": 48871769425,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+          }
+        ],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
-      "current_status": "PASS_REUSED_NO_IMPACT",
+      "current_status": "PASS_REUSED_PLUS_CURRENT_ACCEPTANCE_CI",
       "open_item": null,
       "decision_owner": null
     },
@@ -485,7 +517,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -496,10 +528,18 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [
+          {
+            "run_id": 48871769425,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+          }
+        ],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
-      "current_status": "PASS_REUSED_NO_IMPACT",
+      "current_status": "PASS_REUSED_PLUS_CURRENT_ACCEPTANCE_CI",
       "open_item": null,
       "decision_owner": null
     },
@@ -526,7 +566,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -537,10 +577,18 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [
+          {
+            "run_id": 48871769425,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+          }
+        ],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
-      "current_status": "PASS_REUSED_NO_IMPACT",
+      "current_status": "PASS_REUSED_PLUS_CURRENT_ACCEPTANCE_CI",
       "open_item": null,
       "decision_owner": null
     },
@@ -569,7 +617,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -580,10 +628,18 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [
+          {
+            "run_id": 48871769425,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+          }
+        ],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
-      "current_status": "PASS_REUSED_NO_IMPACT",
+      "current_status": "PASS_REUSED_PLUS_CURRENT_ACCEPTANCE_CI",
       "open_item": null,
       "decision_owner": null
     },
@@ -611,7 +667,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -622,10 +678,18 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [
+          {
+            "run_id": 48871769425,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+          }
+        ],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
-      "current_status": "PASS_REUSED_NO_IMPACT",
+      "current_status": "PASS_REUSED_PLUS_CURRENT_ACCEPTANCE_CI",
       "open_item": null,
       "decision_owner": null
     },
@@ -654,7 +718,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -665,10 +729,18 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [
+          {
+            "run_id": 48871769425,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+          }
+        ],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
-      "current_status": "PASS_REUSED_NO_IMPACT",
+      "current_status": "PASS_REUSED_PLUS_CURRENT_ACCEPTANCE_CI",
       "open_item": null,
       "decision_owner": null
     },
@@ -696,7 +768,7 @@
       ],
       "pr15_impact": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [
           "48860427203",
           "48860427163",
@@ -711,10 +783,30 @@
           }
         ],
         "impact_analysis": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [
+          {
+            "run_id": 48871769521,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769521"
+          },
+          {
+            "run_id": 48871769483,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769483"
+          },
+          {
+            "run_id": 48871769425,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+          }
+        ],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
-      "current_status": "PASS_REUSED_NO_IMPACT",
+      "current_status": "PASS_REUSED_PLUS_CURRENT_CI",
       "open_item": null,
       "decision_owner": null
     },
@@ -741,7 +833,7 @@
       ],
       "pr15_impact": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [
           "48860427203",
           "48860427163",
@@ -756,10 +848,30 @@
           }
         ],
         "impact_analysis": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [
+          {
+            "run_id": 48871769521,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769521"
+          },
+          {
+            "run_id": 48871769483,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769483"
+          },
+          {
+            "run_id": 48871769425,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+          }
+        ],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
-      "current_status": "PASS_REUSED_NO_IMPACT",
+      "current_status": "PASS_REUSED_PLUS_CURRENT_CI",
       "open_item": null,
       "decision_owner": null
     },
@@ -787,7 +899,7 @@
       ],
       "pr15_impact": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [
           "48860427203",
           "48860427163",
@@ -802,10 +914,30 @@
           }
         ],
         "impact_analysis": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [
+          {
+            "run_id": 48871769521,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769521"
+          },
+          {
+            "run_id": 48871769483,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769483"
+          },
+          {
+            "run_id": 48871769425,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+          }
+        ],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
-      "current_status": "PASS_REUSED_NO_IMPACT",
+      "current_status": "PASS_REUSED_PLUS_CURRENT_CI",
       "open_item": null,
       "decision_owner": null
     },
@@ -832,7 +964,7 @@
       ],
       "pr15_impact": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [
           "48860427203",
           "48860427163",
@@ -847,10 +979,30 @@
           }
         ],
         "impact_analysis": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed.",
+        "final_head_ci": [
+          {
+            "run_id": 48871769521,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769521"
+          },
+          {
+            "run_id": 48871769483,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769483"
+          },
+          {
+            "run_id": 48871769425,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+          }
+        ],
         "skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
         "runtime_status": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY",
-        "activation_performed": false
+        "activation_performed": false,
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": true,
       "current_status": "BLOCKED",
@@ -881,7 +1033,7 @@
       ],
       "pr15_impact": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [
           "48860427203",
           "48860427163",
@@ -896,10 +1048,30 @@
           }
         ],
         "impact_analysis": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [
+          {
+            "run_id": 48871769521,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769521"
+          },
+          {
+            "run_id": 48871769483,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769483"
+          },
+          {
+            "run_id": 48871769425,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+          }
+        ],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
-      "current_status": "PASS_REUSED_NO_IMPACT",
+      "current_status": "PASS_REUSED_PLUS_CURRENT_CI",
       "open_item": null,
       "decision_owner": null
     },
@@ -927,7 +1099,7 @@
       ],
       "pr15_impact": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [
           "48860427203",
           "48860427163",
@@ -942,13 +1114,33 @@
           }
         ],
         "impact_analysis": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed.",
-        "retest_reason": "Frozen criterion requires related current-head CI; final skill/manifest synchronization changes preflight inputs."
+        "final_head_ci": [
+          {
+            "run_id": 48871769521,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769521"
+          },
+          {
+            "run_id": 48871769483,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769483"
+          },
+          {
+            "run_id": 48871769425,
+            "conclusion": "success",
+            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+          }
+        ],
+        "retest_reason": "Frozen criterion requires related current-head CI; final skill/manifest synchronization changes preflight inputs.",
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
-      "retest_needed": true,
-      "current_status": "PENDING_FINAL_HEAD_CI",
-      "open_item": "Current-head CI after skill/manifest sync",
-      "decision_owner": "CI readback, then owner for acceptance"
+      "retest_needed": false,
+      "current_status": "PASS_CURRENT_HEAD_CI",
+      "open_item": null,
+      "decision_owner": null
     },
     {
       "id": "G1",
@@ -971,7 +1163,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -982,7 +1174,8 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
       "current_status": "PASS_REUSED_NO_IMPACT",
@@ -1010,7 +1203,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -1021,7 +1214,8 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
       "current_status": "PASS_REUSED_NO_IMPACT",
@@ -1049,7 +1243,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -1060,7 +1254,8 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
       "current_status": "PASS_REUSED_NO_IMPACT",
@@ -1088,7 +1283,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
       "current_evidence": {
-        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -1099,7 +1294,8 @@
           }
         ],
         "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
-        "final_head_ci": "Pending after closure commit; no new run is claimed."
+        "final_head_ci": [],
+        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
       },
       "retest_needed": false,
       "current_status": "PASS_REUSED_NO_IMPACT",
@@ -1115,8 +1311,8 @@
     "ST-G3": "PASS historical/reused.",
     "ST-G4": "BLOCKED; exact final skill runtime activation not evidenced.",
     "ST-G5": "PASS historical/reused.",
-    "ST-G6": "Awaiting current-head CI after candidate synchronization.",
-    "P4-G5": "PARTIAL until ST-G4 criterion is resolved or the owner explicitly decides its acceptance effect; live-bank Gold is separate."
+    "ST-G6": "PASS on current skill/manifest synchronization head; Linux/Windows Core and Package 3 plus acceptance/PS 5.1/7 CI all green.",
+    "P4-G5": "PARTIAL only because ST-G4 is BLOCKED; all current-head CI and other available rows are recorded. GOLD_PENDING remains separate."
   },
   "semantic_audit_status_reconciliation": {
     "current_audit": "graph-audit/graph-item-semantic-audit.json",

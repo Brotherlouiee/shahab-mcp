@@ -2,19 +2,19 @@
 
 **Status: READY_FOR_OWNER_REVIEW_WITH_OPEN_GATES / PARTIAL.** PR #15 is OPEN and draft. No merge, Tag, product release, or owner acceptance is claimed. The material below “Historical preflight snapshot” is retained for audit only.
 
-## Current evidence (tested head `3ace81ef2a16c73f004193438a50892bad2f4cde`)
+## Current evidence (tested head `8081c9c5b9b16c07041be5adb6d1b23cd434e8ef`)
 
 - **P4-G1:** PARTIAL; canonical skill structure passes; ST-G4 fresh runtime activation is blocked by read-only Codex state.
 - **P4-G2:** PASS; both approved parent documents are unchanged and exact manifest hashes match.
 - **P4-G3:** READY_FOR_OWNER_REVIEW; final graph has 170 nodes / 200 directed relations / 3 hyperedges, preserving baseline 87/82/1. Final operational lookup: Q 45/46, A 39/40, N 52/52; all 46 CLI runs exited 0 with `VERIFIED_FILES_LOOKUP`; zero item-level regressions. Graph semantic acceptance and S09 mapping remain owner decisions.
 - **P4-G4:** PARTIAL; revision-13 skill synchronized and structurally validated at SHA-256 `b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94`; fresh-session activation is BLOCKED.
-- **P4-G5:** PARTIAL; current 26-row crosswalk covers TK01–TK08, EV01–EV08, ST-G1–ST-G6 and Package 1 aggregate G1–G4. ST-G4 remains open; final-sync-head CI is pending.
+- **P4-G5:** PARTIAL; current 26-row crosswalk covers TK01–TK08, EV01–EV08, ST-G1–ST-G6 and Package 1 aggregate G1–G4. related final-head CI is green; ST-G4 remains open.
 - **P4-G6:** PASS for technical candidate `0.2.5`, SHA-256 `4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391`. Historical `0.2.5.dev13` stays frozen for replay and `0.2.4` stays rollback. No Wheel input, lock or listed consumer changed in this closure.
 - **P4-G7:** NOT_EVALUATED; owner acceptance and separate merge/Tag/release approval are pending.
 
-GitHub Actions readback at `3ace81e`: Core run [48860427203](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48860427203), Package 3 run [48860427163](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48860427163), acceptance harness [48860427295](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48860427295), all successful. The final closure head must receive related CI before ST-G6 is marked current-head PASS.
+GitHub Actions readback at `8081c9c`: Core run [48871769521](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769521), Package 3 run [48871769483](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769483), acceptance harness [48871769425](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425), all successful. These runs are for the exact skill/manifest synchronization head; ST-G6 current-head CI is PASS.
 
-Canonical evidence: [gate matrix](gate-matrix.json), [26-row integrated acceptance crosswalk](integrated-acceptance-crosswalk-current.json), [skill sync record](skill-sync-change-log.json), [Wheel impact inventory](wheel-impact-inventory.json), [ST-G4 blocker evidence](st-g4-final-status.json), [retrieval smoke evidence](graph-audit/skill-knowledge-smoke.json). Final RCFIX raw/score and graph hashes remain unchanged and are listed in the gate matrix.
+Canonical evidence: [gate matrix](gate-matrix.json), [26-row integrated acceptance crosswalk](integrated-acceptance-crosswalk-current.json), [skill sync record](skill-sync-change-log.json), [Wheel impact inventory](wheel-impact-inventory.json), [ST-G4 blocker evidence](st-g4-final-status.json), [retrieval smoke evidence](graph-audit/skill-knowledge-smoke.json), [validator and CI results](closure-validation-results.json), and [immutable evidence index](closure-evidence-index.json). Final RCFIX raw/score and graph hashes remain unchanged and are listed in the gate matrix.
 
 **ST-G4:** Codex CLI `0.172.0-alpha.2` exists, but this executor's Codex home is not writable. Only `codex --version` was run; no fresh Codex session or skill invocation occurred. Preserve `BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY`. Owner's next test is a genuinely fresh authorized session with writable managed state, explicit activation of the exact skill SHA above, and frozen behavioral evidence linked to PR15.
 

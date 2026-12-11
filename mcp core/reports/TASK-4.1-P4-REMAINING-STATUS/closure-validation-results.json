@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "mission": "TASK-4.1-P4-FINAL-CLOSURE",
+  "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+  "environment": {
+    "os": "Linux",
+    "python": "3.12.14",
+    "acceptance_venv_mcp_sdk": "2.3.0"
+  },
+  "checks": [
+    {
+      "command": "python -B mcp core/scripts/validate_skill_discovery.py --repo-root .",
+      "status": "PASS",
+      "result": {
+        "revision": 13,
+        "skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
+        "canonical_path_count": 1,
+        "R4_payloads": 36
+      }
+    },
+    {
+      "command": "python -B -m unittest tests.test_package3_invariants -v",
+      "status": "PASS",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "command": "python -B -m unittest discover -s tests -p test_skill_workflow.py -v",
+      "status": "PASS",
+      "passed": 10,
+      "failed": 0,
+      "interpreter": "existing acceptance venv Python 3.12.14; mcp 2.3.0"
+    },
+    {
+      "command": "same test_skill_workflow using default Codex executor Python",
+      "status": "ENV_MISMATCH_RESOLVED",
+      "passed_before_environment_correction": 8,
+      "errors_before_environment_correction": 2,
+      "cause": "Default runtime SDK does not expose mcp.Client. Existing acceptance venv passed all 10; no install performed."
+    },
+    {
+      "command": "python -B scripts/lookup_knowledge.py \"wheel provenance and retrieval preflight\" --limit 5",
+      "status": "PASS",
+      "lookup_status": "VERIFIED_FILES_LOOKUP",
+      "evidence": "graph-audit/skill-knowledge-smoke.json"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS"
+    },
+    {
+      "command": "Local PowerShell preflight",
+      "status": "NOT_RUN",
+      "reason": "pwsh is unavailable in this executor; final-head GitHub Actions exercised Windows PowerShell 5.1 and PowerShell 7."
+    }
+  ],
+  "github_actions": [
+    {
+      "run_id": 48871769521,
+      "workflow": "Core Step 04 Windows validation",
+      "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+      "conclusion": "success",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769521"
+    },
+    {
+      "run_id": 48871769483,
+      "workflow": "Package 3 bank template and reuse",
+      "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+      "conclusion": "success",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769483"
+    },
+    {
+      "run_id": 48871769425,
+      "workflow": "Bank MCP acceptance harness",
+      "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+      "conclusion": "success",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+    }
+  ]
+}
