@@ -75,9 +75,11 @@
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/graph-item-semantic-audit.json",
-      "role": "final proposition/item audit",
-      "size_bytes": 2454020,
-      "sha256": "ded5827a29093ad24a2a036de3723dd225d2e33f4ee5808c35ae4b02aa878010"
+      "role": "Current proposition/item audit after source-matched witness-label reconciliation; original delivery snapshot remains in archived review ZIP and prior Git commit.",
+      "size_bytes": 2464612,
+      "sha256": "404c1f301eb6e247c94d8452e344e7d033c828fcd19e132432f48b50b3ef6df9",
+      "previous_snapshot_sha256": "ded5827a29093ad24a2a036de3723dd225d2e33f4ee5808c35ae4b02aa878010",
+      "previous_snapshot_size_bytes": 2454020
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/source-line-proposition-audit.json",
@@ -157,5 +159,44 @@
       "size_bytes": 14709,
       "sha256": "865d104b976baf15db3c2cc74be461fdbb387b7e9c4418b22fd723990ee45335"
     }
-  ]
+  ],
+  "documentary_correction": {
+    "base_head": "a29327375042026ba596f3683cd35c3e5e0d24be",
+    "owner_acceptance": {
+      "date": "2026-12-12",
+      "source": "Owner's explicit reply in this conversation: '1- تایید است. 2- دقیق و با موفقیت انجام بده' to the proposed graph/lookup/S09 acceptance and documentation repair.",
+      "scope": "Final graph, its manifest, operational lookup and current S09 mapping accepted. Final package acceptance, ST-G4, merge, Tag and release are not approved or performed.",
+      "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+      "manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6",
+      "lookup_sha256": "7c7e4964e11ff59239daafb832a9d1b077ff24481b6910d97106e89e05e88bfd",
+      "retrieval": {
+        "Q": "45/46",
+        "A": "39/40",
+        "N": "52/52"
+      },
+      "S09": {
+        "status": "OWNER_APPROVED_CURRENT_MAPPING",
+        "current": [
+          [
+            "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            89
+          ],
+          [
+            "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            107
+          ],
+          [
+            "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            129
+          ]
+        ],
+        "historical_line_87_retained": true,
+        "oracle_snapshot_sha256": "57deaa816636f4559ce447e9e45c16ef49f6afe799b603ef6a80956fa6f07604",
+        "interpretation": "Current mapping approved separately; immutable oracle and previous results retain their as-of pending text and exact bytes."
+      }
+    },
+    "current_crosswalk_sha256": "16fff183c2c3fd650394d2d41707ee155de2e5737058a92b011687fc64a26c47",
+    "current_gate_matrix_sha256": "4bbb493020aa75c4875a0f6f8cf3c7edf4c9e67617998e1e32aeeac9094bce4a",
+    "note": "Archived 708062-byte delivery ZIP remains immutable; current documentation is in PR15."
+  }
 }

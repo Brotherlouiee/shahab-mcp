@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mission": "TASK-4.1-P4-FINAL-CLOSURE",
-  "status": "READY_FOR_OWNER_REVIEW_WITH_OPEN_GATES",
+  "status": "GRAPH_AND_LOOKUP_OWNER_ACCEPTED_ST_G4_OPEN",
   "classification": "PARTIAL_TECHNICAL_GATES_OPEN",
   "repository": "Brotherlouiee/shahab-mcp",
   "pr": {
@@ -10,10 +10,10 @@
     "draft": true,
     "base": "main",
     "branch": "evidence/task4-1-r4-status-scope-20261208",
-    "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+    "head": "a29327375042026ba596f3683cd35c3e5e0d24be",
     "source_head_before_graph_work": "9922d1fb30f6cd58066342088582ff371b13c996",
     "execution_head_before_report_commit": "9922d1fb30f6cd58066342088582ff371b13c996",
-    "head_context": "GitHub readback: PR15 OPEN/draft on this head; Core, Package 3 and acceptance harness all succeeded. No merge/tag/release.",
+    "head_context": "Last verified delivery/CI head before documentation-only owner-acceptance commit; use PR API for new head.",
     "head_at_correction_start": "be8acfb3f41243d20a31c7b34da082080ad04089",
     "evaluated_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef"
   },
@@ -58,17 +58,46 @@
     },
     {
       "id": "P4-G3",
-      "status": "READY_FOR_OWNER_REVIEW",
+      "status": "PASS",
       "evidence": {
         "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
         "manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6",
         "counts": "170 nodes / 200 directed relations / 3 hyperedges; baseline 87/82/1 preserved",
-        "semantic_audit": "373/373 graph items and 263/263 source claim lines technically reviewed; 82/82 baseline relations source-reconciled; 42/42 new candidate relations dispositioned. Owner acceptance remains pending.",
+        "semantic_audit": "373/373 technical item reviews recorded; 147 stale witness labels reconciled individually to final graph (146 EXTRACTED, 1 INFERRED), no remaining obsolete current labels. Owner explicitly accepted the final graph/manifest and lookup; no new full independent semantic audit claimed.",
         "retrieval": "Q 45/46; A 39/40; N 52/52; all 46 CLI exits 0 and VERIFIED_FILES_LOOKUP; zero item-level regressions vs prior run.",
-        "owner_decisions": [
-          "Final graph/manifest semantic acceptance",
-          "S09 mapping acceptance; current lines 89/107 and Playbook 129, historic oracle line 87 retained."
-        ]
+        "owner_decisions": {
+          "date": "2026-12-12",
+          "source": "Owner's explicit reply in this conversation: '1- تایید است. 2- دقیق و با موفقیت انجام بده' to the proposed graph/lookup/S09 acceptance and documentation repair.",
+          "scope": "Final graph, its manifest, operational lookup and current S09 mapping accepted. Final package acceptance, ST-G4, merge, Tag and release are not approved or performed.",
+          "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+          "manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6",
+          "lookup_sha256": "7c7e4964e11ff59239daafb832a9d1b077ff24481b6910d97106e89e05e88bfd",
+          "retrieval": {
+            "Q": "45/46",
+            "A": "39/40",
+            "N": "52/52"
+          },
+          "S09": {
+            "status": "OWNER_APPROVED_CURRENT_MAPPING",
+            "current": [
+              [
+                "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                89
+              ],
+              [
+                "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                107
+              ],
+              [
+                "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                129
+              ]
+            ],
+            "historical_line_87_retained": true,
+            "oracle_snapshot_sha256": "57deaa816636f4559ce447e9e45c16ef49f6afe799b603ef6a80956fa6f07604",
+            "interpretation": "Current mapping approved separately; immutable oracle and previous results retain their as-of pending text and exact bytes."
+          }
+        }
       }
     },
     {
@@ -88,10 +117,9 @@
     {
       "id": "P4-G5",
       "status": "PARTIAL",
-      "evidence": "Integrated 26-row crosswalk finalized on head 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef. Related Core, Package 3 and acceptance workflows all succeeded on this head; only ST-G4 remains blocked.",
+      "evidence": "Original 26 criterion/aggregate rows preserved; six EV-G1–EV-G6 aggregate rows added separately, with frozen membership and runner-contract/CI evidence. Both Linux/Windows frozen runner steps and Windows PS5.1/7 succeeded on a293273. ST-G4 remains blocked.",
       "open": [
-        "ST-G4 real activation evidence in fresh writable Codex runtime.",
-        "Owner decision if Toolkit/package acceptance is requested with ST-G4 open."
+        "ST-G4 fresh real activation evidence. Owner requires completion before final package acceptance."
       ],
       "separate_status": "GOLD_PENDING live-bank semantic Gold is unchanged and is not conflated with Toolkit technical acceptance."
     },
@@ -182,13 +210,15 @@
     "baseline_hyperedges": 1,
     "user_constraint": "All valid baseline knowledge and relations must survive; approved parent documents must remain untouched.",
     "tracked_graph_promoted_or_overwritten": true,
-    "completion_status": "PARTIAL: all 87 baseline nodes, 82 directed relations and the historical hyperedge are structurally present; current source locators were corrected. Semantic proposition audit and retrieval-quality gate remain open.",
-    "candidate_graph_sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9",
+    "completion_status": "Owner accepted the final graph with recorded technical preservation and semantic review; retrieval targets met. This does not claim a fresh full independent semantic audit.",
+    "candidate_graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
     "candidate_counts": {
       "nodes": 170,
       "directed_relations": 200,
       "hyperedges": 3
-    }
+    },
+    "historical_completion_status": "PARTIAL: all 87 baseline nodes, 82 directed relations and the historical hyperedge are structurally present; current source locators were corrected. Semantic proposition audit and retrieval-quality gate remain open.",
+    "historical_candidate_graph_sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9"
   },
   "parent_documents_changed": 0,
   "graph_candidate_updated": true,
@@ -548,14 +578,25 @@
       },
       "historical_relations_reconciled": "82/82",
       "candidate_only_relations_dispositioned": "42/42",
-      "owner_semantic_acceptance": "PENDING",
-      "legacy_claim_status_in_graph_field_occurrences": 0,
+      "owner_semantic_acceptance": "OWNER_APPROVED",
       "source_line_status_counts": {
         "CITED_CLAIM_SEMANTICALLY_SUPPORTED": 263,
         "STRUCTURAL_NO_STANDALONE_PROPOSITION": 239,
         "SOURCE_METADATA_NOT_KNOWLEDGE_CLAIM": 2
       },
-      "historical_147_note": "The final current audit has no claim_status_in_graph field (0 occurrences). The prior 147 count is historical only; no mass relabeling or graph/source edit was performed."
+      "documentary_reconciliation": {
+        "date": "2026-12-12",
+        "prior_audit_sha256": "ded5827a29093ad24a2a036de3723dd225d2e33f4ee5808c35ae4b02aa878010",
+        "method": "Matched each stale witness to one unique directed graph relation by source ID, target ID and relation label, then required exact matching source filename and locator and matching graph confidence/claim_status. Kept prior label separately; no graph or source changes.",
+        "corrected_witnesses": 147,
+        "extracted": 146,
+        "inferred": 1,
+        "remaining_stale_current_labels": 0,
+        "claim_status_in_graph_field_retained": true,
+        "previous_closure_zero_field_claim": "Incorrect: field existed; only obsolete current values needed reconciliation.",
+        "independent_full_semantic_reaudit": false,
+        "current_audit_sha256": "404c1f301eb6e247c94d8452e344e7d033c828fcd19e132432f48b50b3ef6df9"
+      }
     },
     "projection_note": "Graphify DiGraph projection reports 195 edges from 200 raw directed relations because five parallel same-endpoint relation variants are collapsed in the projection; JSON retains all 200.",
     "retrieval": {
@@ -575,8 +616,8 @@
     "S09": {
       "current_source_locations": "Lessons L89/L107 and Playbook L129; graph-audit/s09-final-graphify-retrieval.json",
       "historical_location": "line 87 retained in immutable historical oracle",
-      "retrieval_result": "positive in current operational lookup; does not establish owner approval",
-      "owner_mapping_acceptance": "PENDING"
+      "retrieval_result": "Positive in current operational lookup; current mapping approved by owner; frozen historical oracle unchanged.",
+      "owner_mapping_acceptance": "OWNER_APPROVED"
     },
     "historical_status_note": "Prior graph hashes/counts, helper experiment results, source-line intermediate status, and 150-node snapshots are preserved under historical_graph_inputs__superseded_2026_12_09 and historical reports; they are not current metrics."
   },
@@ -620,8 +661,10 @@
   "integrated_crosswalk": {
     "path": "integrated-acceptance-crosswalk-current.json",
     "criteria_count": 26,
-    "sha256": "ea6996da15218cbbe197b91d9c238b22bde40dad9b931d19ead1f829911b0e47",
-    "status": "CURRENT; HISTORICAL SOURCE MATRIX UNCHANGED"
+    "sha256": "16fff183c2c3fd650394d2d41707ee155de2e5737058a92b011687fc64a26c47",
+    "status": "CURRENT; ORIGINAL 26 HISTORICAL SOURCE ROWS UNCHANGED; EV AGGREGATES EXPLICIT",
+    "additional_aggregate_gates": 6,
+    "total_displayed_rows": 32
   },
   "skill_sync": {
     "path": "skill-sync-change-log.json",
@@ -652,5 +695,64 @@
   "closure_evidence_index": {
     "path": "closure-evidence-index.json",
     "sha256": "fa612dee99c2c33ac81e9d8940c8bf03d7800aa7d78148d28b79f9badad4b3d9"
+  },
+  "owner_acceptance": {
+    "date": "2026-12-12",
+    "source": "Owner's explicit reply in this conversation: '1- تایید است. 2- دقیق و با موفقیت انجام بده' to the proposed graph/lookup/S09 acceptance and documentation repair.",
+    "scope": "Final graph, its manifest, operational lookup and current S09 mapping accepted. Final package acceptance, ST-G4, merge, Tag and release are not approved or performed.",
+    "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+    "manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6",
+    "lookup_sha256": "7c7e4964e11ff59239daafb832a9d1b077ff24481b6910d97106e89e05e88bfd",
+    "retrieval": {
+      "Q": "45/46",
+      "A": "39/40",
+      "N": "52/52"
+    },
+    "S09": {
+      "status": "OWNER_APPROVED_CURRENT_MAPPING",
+      "current": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          89
+        ],
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          107
+        ],
+        [
+          "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          129
+        ]
+      ],
+      "historical_line_87_retained": true,
+      "oracle_snapshot_sha256": "57deaa816636f4559ce447e9e45c16ef49f6afe799b603ef6a80956fa6f07604",
+      "interpretation": "Current mapping approved separately; immutable oracle and previous results retain their as-of pending text and exact bytes."
+    }
+  },
+  "documentary_correction": {
+    "date": "2026-12-12",
+    "prior_audit_sha256": "ded5827a29093ad24a2a036de3723dd225d2e33f4ee5808c35ae4b02aa878010",
+    "method": "Matched each stale witness to one unique directed graph relation by source ID, target ID and relation label, then required exact matching source filename and locator and matching graph confidence/claim_status. Kept prior label separately; no graph or source changes.",
+    "corrected_witnesses": 147,
+    "extracted": 146,
+    "inferred": 1,
+    "remaining_stale_current_labels": 0,
+    "claim_status_in_graph_field_retained": true,
+    "previous_closure_zero_field_claim": "Incorrect: field existed; only obsolete current values needed reconciliation.",
+    "independent_full_semantic_reaudit": false,
+    "base_head": "a29327375042026ba596f3683cd35c3e5e0d24be",
+    "package2_ci": {
+      "id": 48873352205,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48873352205",
+      "head": "a29327375042026ba596f3683cd35c3e5e0d24be",
+      "conclusion": "success",
+      "linux_frozen_runner_step": "success",
+      "windows_frozen_runner_step": "success",
+      "windows_ps51_step": "success",
+      "windows_ps7_step": "success",
+      "snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d6b"
+    },
+    "graph_and_lookup_unchanged": true,
+    "final_package_approval_pending": true
   }
 }

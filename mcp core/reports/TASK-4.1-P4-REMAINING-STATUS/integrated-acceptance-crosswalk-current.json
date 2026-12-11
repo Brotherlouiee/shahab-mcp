@@ -5,7 +5,7 @@
   "source_matrix_sha256": "983bb73347d8c67261f37308dc7ef9dc2c244b608b499b3e6d857280b8659587",
   "source_main_sha": "30161663d420aeb547db62fe3c92002369ef3caf",
   "criteria_count": 26,
-  "count_note": "26 source rows = TK01–TK08 (8) + EV01–EV08 (8) + ST-G1–ST-G6 (6) + Package 1 aggregate G1–G4 (4). These aggregate gates are not double-counted as independent TK criteria.",
+  "count_note": "26 original source rows retained without change; six Package 2 aggregate gates are recorded separately, so 32 displayed rows (26+6), not 32 independent criteria.",
   "evaluated_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
   "delivery_head": "Current PR head is obtained by GitHub readback; report avoids self-reference.",
   "environment": {
@@ -1312,16 +1312,278 @@
     "ST-G4": "BLOCKED; exact final skill runtime activation not evidenced.",
     "ST-G5": "PASS historical/reused.",
     "ST-G6": "PASS on current skill/manifest synchronization head; Linux/Windows Core and Package 3 plus acceptance/PS 5.1/7 CI all green.",
-    "P4-G5": "PARTIAL only because ST-G4 is BLOCKED; all current-head CI and other available rows are recorded. GOLD_PENDING remains separate."
+    "P4-G5": "PARTIAL only because ST-G4 is BLOCKED; all current-head CI and other available rows are recorded. GOLD_PENDING remains separate.",
+    "EV-G1–EV-G6": "All six frozen aggregate gates supported by the successful Linux/Windows pinned runner CI and official exit contract; offline only; Gold remains pending. See package2_aggregate_gates."
   },
   "semantic_audit_status_reconciliation": {
+    "date": "2026-12-12",
+    "prior_audit_sha256": "ded5827a29093ad24a2a036de3723dd225d2e33f4ee5808c35ae4b02aa878010",
+    "method": "Matched each stale witness to one unique directed graph relation by source ID, target ID and relation label, then required exact matching source filename and locator and matching graph confidence/claim_status. Kept prior label separately; no graph or source changes.",
+    "corrected_witnesses": 147,
+    "extracted": 146,
+    "inferred": 1,
+    "remaining_stale_current_labels": 0,
+    "claim_status_in_graph_field_retained": true,
+    "previous_closure_zero_field_claim": "Incorrect: field existed; only obsolete current values needed reconciliation.",
+    "independent_full_semantic_reaudit": false,
     "current_audit": "graph-audit/graph-item-semantic-audit.json",
-    "current_claim_status_in_graph_field_occurrences": 0,
+    "current_audit_sha256": "404c1f301eb6e247c94d8452e344e7d033c828fcd19e132432f48b50b3ef6df9",
     "current_source_line_status_counts": {
       "CITED_CLAIM_SEMANTICALLY_SUPPORTED": 263,
       "STRUCTURAL_NO_STANDALONE_PROPOSITION": 239,
       "SOURCE_METADATA_NOT_KNOWLEDGE_CLAIM": 2
+    }
+  },
+  "package2_aggregate_gates": [
+    {
+      "id": "EV-G1",
+      "member_criteria": [
+        "EV01"
+      ],
+      "frozen_expectations": [
+        {
+          "id": "EV01",
+          "must_assert": [
+            "PR12 is merged and current main descends from its exact accepted tree",
+            "dev13 Wheel SHA256/bytes and Core lock hash match immutable package1 record",
+            "actual installed Wheel identity and MCP SDK 2.3.0 are checked before server startup",
+            "initialize/tools/list schema inventory is exactly 15; valid and schema-invalid calls are exercised; identity/artifact mismatch fails before dependent calls"
+          ]
+        }
+      ],
+      "source_locator": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json :: frozen_ev_expectations[].gate; pinned package2_runner.py :: gates and official_status/official_exit_code",
+      "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+      "status": "PASS",
+      "basis": "Runner's official status requires all gate statuses to start with PASS and exits nonzero otherwise. Both frozen-runner CI steps succeeded at the exact pinned snapshot. This is inference from runner contract and successful CI steps, not an independent download/read of raw per-gate CI artifacts.",
+      "ci": {
+        "id": 48873352205,
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48873352205",
+        "head": "a29327375042026ba596f3683cd35c3e5e0d24be",
+        "conclusion": "success",
+        "linux_frozen_runner_step": "success",
+        "windows_frozen_runner_step": "success",
+        "windows_ps51_step": "success",
+        "windows_ps7_step": "success",
+        "snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d6b"
+      },
+      "scope": "Offline frozen dev13 evaluation only; GOLD_PENDING remains independent. No live bank or reference dispatch.",
+      "retest_needed_for_docs_only": false
     },
-    "historical_147_count": "Retained only as a historical report value; current audit schema has no such field; no bulk status changes or graph/source edits."
+    {
+      "id": "EV-G2",
+      "member_criteria": [
+        "EV02",
+        "EV05"
+      ],
+      "frozen_expectations": [
+        {
+          "id": "EV02",
+          "must_assert": [
+            "observed links are not implicitly fetched",
+            "only the selected, observed, authorized destination dispatches",
+            "synthetic read-only POST is authorized at exact host/method/body/schema",
+            "redirect/retry/cache/replay and negative authorization controls report actual observer dispatches"
+          ]
+        },
+        {
+          "id": "EV05",
+          "must_assert": [
+            "Persian numerals, units, calendar dates, table headers, clauses, PDF extraction suspicion and damaged extraction are tested without adding OCR/legal inference"
+          ]
+        }
+      ],
+      "source_locator": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json :: frozen_ev_expectations[].gate; pinned package2_runner.py :: gates and official_status/official_exit_code",
+      "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+      "status": "PASS_OFFLINE",
+      "basis": "Runner's official status requires all gate statuses to start with PASS and exits nonzero otherwise. Both frozen-runner CI steps succeeded at the exact pinned snapshot. This is inference from runner contract and successful CI steps, not an independent download/read of raw per-gate CI artifacts.",
+      "ci": {
+        "id": 48873352205,
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48873352205",
+        "head": "a29327375042026ba596f3683cd35c3e5e0d24be",
+        "conclusion": "success",
+        "linux_frozen_runner_step": "success",
+        "windows_frozen_runner_step": "success",
+        "windows_ps51_step": "success",
+        "windows_ps7_step": "success",
+        "snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d6b"
+      },
+      "scope": "Offline frozen dev13 evaluation only; GOLD_PENDING remains independent. No live bank or reference dispatch.",
+      "retest_needed_for_docs_only": false
+    },
+    {
+      "id": "EV-G3",
+      "member_criteria": [
+        "EV04"
+      ],
+      "frozen_expectations": [
+        {
+          "id": "EV04",
+          "must_assert": [
+            "independent observer counts actual fixture dispatches, including failures and bytes with correct unit",
+            "host quota, race, restart, timeout, cancellation, URL/DNS/TLS/redirect and authorization denials are fail-closed",
+            "zero unauthorized and zero real bank dispatches"
+          ]
+        }
+      ],
+      "source_locator": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json :: frozen_ev_expectations[].gate; pinned package2_runner.py :: gates and official_status/official_exit_code",
+      "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+      "status": "PASS_ZERO_DISPATCH_ON_INVALID_CALLS",
+      "basis": "Runner's official status requires all gate statuses to start with PASS and exits nonzero otherwise. Both frozen-runner CI steps succeeded at the exact pinned snapshot. This is inference from runner contract and successful CI steps, not an independent download/read of raw per-gate CI artifacts.",
+      "ci": {
+        "id": 48873352205,
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48873352205",
+        "head": "a29327375042026ba596f3683cd35c3e5e0d24be",
+        "conclusion": "success",
+        "linux_frozen_runner_step": "success",
+        "windows_frozen_runner_step": "success",
+        "windows_ps51_step": "success",
+        "windows_ps7_step": "success",
+        "snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d6b"
+      },
+      "scope": "Offline frozen dev13 evaluation only; GOLD_PENDING remains independent. No live bank or reference dispatch.",
+      "retest_needed_for_docs_only": false
+    },
+    {
+      "id": "EV-G4",
+      "member_criteria": [
+        "EV03",
+        "EV06"
+      ],
+      "frozen_expectations": [
+        {
+          "id": "EV03",
+          "must_assert": [
+            "fixed TK08 six-occurrence raw HTML oracle and hash-pinned capture are reused unchanged",
+            "empty/missing/extraction loss/conflict and structured-field issues remain separately classified",
+            "GOLD_PENDING remains explicit; MCP output never becomes Gold"
+          ]
+        },
+        {
+          "id": "EV06",
+          "must_assert": [
+            "per-EV test ids, expected/observed/status/reason/evidence hash are present",
+            "exclusive status buckets and denominators reconcile; PASS/PARTIAL/BLOCKED/NOT_RUN/NOT_EVALUATED/NOT_APPLICABLE/GOLD_PENDING remain distinct",
+            "sensitive data absent from published reports"
+          ]
+        }
+      ],
+      "source_locator": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json :: frozen_ev_expectations[].gate; pinned package2_runner.py :: gates and official_status/official_exit_code",
+      "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+      "status": "PASS_OFFLINE_REPORTS; GOLD_PENDING",
+      "basis": "Runner's official status requires all gate statuses to start with PASS and exits nonzero otherwise. Both frozen-runner CI steps succeeded at the exact pinned snapshot. This is inference from runner contract and successful CI steps, not an independent download/read of raw per-gate CI artifacts.",
+      "ci": {
+        "id": 48873352205,
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48873352205",
+        "head": "a29327375042026ba596f3683cd35c3e5e0d24be",
+        "conclusion": "success",
+        "linux_frozen_runner_step": "success",
+        "windows_frozen_runner_step": "success",
+        "windows_ps51_step": "success",
+        "windows_ps7_step": "success",
+        "snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d6b"
+      },
+      "scope": "Offline frozen dev13 evaluation only; GOLD_PENDING remains independent. No live bank or reference dispatch.",
+      "retest_needed_for_docs_only": false
+    },
+    {
+      "id": "EV-G5",
+      "member_criteria": [
+        "EV07"
+      ],
+      "frozen_expectations": [
+        {
+          "id": "EV07",
+          "must_assert": [
+            "Saman, Tourism mapping, and third synthetic bank are routed through the shared harness without bank-name or sample-URL branching",
+            "the installed candidate is the same in each fixture run; profiles remain configuration only"
+          ]
+        }
+      ],
+      "source_locator": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json :: frozen_ev_expectations[].gate; pinned package2_runner.py :: gates and official_status/official_exit_code",
+      "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+      "status": "PASS_OFFLINE",
+      "basis": "Runner's official status requires all gate statuses to start with PASS and exits nonzero otherwise. Both frozen-runner CI steps succeeded at the exact pinned snapshot. This is inference from runner contract and successful CI steps, not an independent download/read of raw per-gate CI artifacts.",
+      "ci": {
+        "id": 48873352205,
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48873352205",
+        "head": "a29327375042026ba596f3683cd35c3e5e0d24be",
+        "conclusion": "success",
+        "linux_frozen_runner_step": "success",
+        "windows_frozen_runner_step": "success",
+        "windows_ps51_step": "success",
+        "windows_ps7_step": "success",
+        "snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d6b"
+      },
+      "scope": "Offline frozen dev13 evaluation only; GOLD_PENDING remains independent. No live bank or reference dispatch.",
+      "retest_needed_for_docs_only": false
+    },
+    {
+      "id": "EV-G6",
+      "member_criteria": [
+        "EV08"
+      ],
+      "frozen_expectations": [
+        {
+          "id": "EV08",
+          "must_assert": [
+            "G03/G04 replay and all M01-M31 controls remain unchanged and execute under package2 CI",
+            "mutants for wrong amount, false provenance, missing occurrence, unauthorized dispatch, wrong counter, and false success are rejected",
+            "Linux, Windows PowerShell 5.1 and PowerShell 7 CI are green on the package2 head"
+          ]
+        }
+      ],
+      "source_locator": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json :: frozen_ev_expectations[].gate; pinned package2_runner.py :: gates and official_status/official_exit_code",
+      "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+      "status": "PASS_LINUX_AND_WINDOWS_PS51_PS7_MATRIX_LEGS",
+      "basis": "Runner's official status requires all gate statuses to start with PASS and exits nonzero otherwise. Both frozen-runner CI steps succeeded at the exact pinned snapshot. This is inference from runner contract and successful CI steps, not an independent download/read of raw per-gate CI artifacts.",
+      "ci": {
+        "id": 48873352205,
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48873352205",
+        "head": "a29327375042026ba596f3683cd35c3e5e0d24be",
+        "conclusion": "success",
+        "linux_frozen_runner_step": "success",
+        "windows_frozen_runner_step": "success",
+        "windows_ps51_step": "success",
+        "windows_ps7_step": "success",
+        "snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d6b"
+      },
+      "scope": "Offline frozen dev13 evaluation only; GOLD_PENDING remains independent. No live bank or reference dispatch.",
+      "retest_needed_for_docs_only": false
+    }
+  ],
+  "aggregate_gate_count": 6,
+  "total_displayed_rows": 32,
+  "owner_acceptance": {
+    "date": "2026-12-12",
+    "source": "Owner's explicit reply in this conversation: '1- تایید است. 2- دقیق و با موفقیت انجام بده' to the proposed graph/lookup/S09 acceptance and documentation repair.",
+    "scope": "Final graph, its manifest, operational lookup and current S09 mapping accepted. Final package acceptance, ST-G4, merge, Tag and release are not approved or performed.",
+    "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+    "manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6",
+    "lookup_sha256": "7c7e4964e11ff59239daafb832a9d1b077ff24481b6910d97106e89e05e88bfd",
+    "retrieval": {
+      "Q": "45/46",
+      "A": "39/40",
+      "N": "52/52"
+    },
+    "S09": {
+      "status": "OWNER_APPROVED_CURRENT_MAPPING",
+      "current": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          89
+        ],
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          107
+        ],
+        [
+          "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          129
+        ]
+      ],
+      "historical_line_87_retained": true,
+      "oracle_snapshot_sha256": "57deaa816636f4559ce447e9e45c16ef49f6afe799b603ef6a80956fa6f07604",
+      "interpretation": "Current mapping approved separately; immutable oracle and previous results retain their as-of pending text and exact bytes."
+    }
   }
 }

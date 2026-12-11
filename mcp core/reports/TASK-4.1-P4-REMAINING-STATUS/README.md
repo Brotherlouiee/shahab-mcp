@@ -1,8 +1,13 @@
 # TASK-4.1 Package 4 — current closure status
 
-**Status: READY_FOR_OWNER_REVIEW_WITH_OPEN_GATES / PARTIAL.** PR #15 is OPEN and draft. No merge, Tag, product release, or owner acceptance is claimed. The material below “Historical preflight snapshot” is retained for audit only.
+**Status: GRAPH_AND_LOOKUP_OWNER_ACCEPTED_ST_G4_OPEN / PARTIAL.** PR #15 remains OPEN and draft. Final package acceptance, merge, Tag and product release remain pending. The material below “Historical preflight snapshot” is retained for audit only.
 
-## Current evidence (tested head `8081c9c5b9b16c07041be5adb6d1b23cd434e8ef`)
+
+## Owner acceptance and documentary reconciliation — 2026-12-12
+
+The owner explicitly accepted the final graph, operational lookup (Q45/46, A39/40, N52/52), and current S09 mapping (Lessons 89/107 and Playbook 129; historical line 87 and oracle bytes unchanged). P4-G3 is PASS. The earlier zero-field statement was incorrect: 147 stale current witness labels were individually matched to unique final directed relations with exact source locators, resulting in 146 EXTRACTED and 1 INFERRED; historical labels retained, zero obsolete current labels remain. The original 26 rows remain unchanged; six explicit frozen Package 2 aggregate gate records EV-G1–EV-G6 are added separately (32 displayed rows, no double-counting). Their offline statuses are supported by the pinned runner exit contract and successful Linux/Windows CI at a293273; raw per-gate CI artifacts were not independently downloaded. GOLD_PENDING is separate. ST-G4 remains BLOCKED until real fresh-session activation is evidenced. P4-G1/G4/G5 remain PARTIAL; P4-G2/G3/G6 PASS; P4-G7 NOT_EVALUATED. No final package acceptance, merge, Tag or release. The previous report/ZIP is an immutable historical snapshot; the current gate matrix, crosswalk and audit supersede its affected assertions.
+
+## Historical closure evidence (tested head `8081c9c5b9b16c07041be5adb6d1b23cd434e8ef`)
 
 - **P4-G1:** PARTIAL; canonical skill structure passes; ST-G4 fresh runtime activation is blocked by read-only Codex state.
 - **P4-G2:** PASS; both approved parent documents are unchanged and exact manifest hashes match.
