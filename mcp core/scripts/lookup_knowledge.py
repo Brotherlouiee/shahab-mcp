@@ -1,6 +1,6 @@
 """Read an existing verified Graphify graph, never generate or modify a graph."""
 from __future__ import annotations
-import argparse, hashlib, json, re, math
+import argparse, hashlib, json, re, math, unicodedata
 from collections import Counter
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -10,7 +10,27 @@ MANIFEST='Graphify_MCP_Documents_Graph.manifest.json'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 def fallback(reason):return {'status':'FALLBACK_TO_TEXT','reason':reason,'reference':'BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md §4 (knowledge map); read only related lessons sections'}
-def norm(s):return str(s).casefold().replace('ي','ی').replace('ك','ک').replace('\u200c',' ')
+# Stop words affect retrieval ranking only, never interpretation of source evidence.
+STOP=set('a an the of to in on at for from by with as is are was were be been being have has had do does did can could should would may might must will shall it its this that these those which who whom what where when why how and or if then than before after while during into through about between among each all any both either such also use using make keep get need needful tell explain describe define distinguish separate check verify prove نشان بده از به در با برای را که این آن و یا چه چگونه چطور کدام آیا است هستند بود باشد شود شده می باید کنیم کنید کنم کن دارد دارند داشته باشد کردن کرد کنیم کنید خود هر همه یک دو تا هنگام پیش پس اگر وقتی سپس میان بین روی نسبت مورد درباره نیز فقط همین'.split())
+def norm(s):return unicodedata.normalize('NFKC',str(s or '')).casefold().replace('ي','ی').replace('ك','ک').replace('\u200c',' ').replace('_',' ')
+def terms(s):
+ return {t for t in re.findall(r'[^\W_]+',norm(s)) if t not in STOP and (len(t)>1 or t.isdigit())}
+def locs(value, line_count):
+ s=str(value).translate(str.maketrans('۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩','01234567890123456789')).replace('–','-').replace('—','-')
+ if 'خطوط' in s:s=s.rsplit('خطوط',1)[1]
+ elif 'خط ' in s:s=s.rsplit('خط ',1)[1]
+ if not re.fullmatch(r'[\sL\d,،\-]+',s):raise ValueError('unsupported source locator')
+ result=set()
+ # Require complete comma-delimited components, not arbitrary numbers in headings/PR IDs.
+ for part in re.split(r'[,،]',s):
+  match=re.fullmatch(r'\s*L?(\d+)\s*(?:-\s*L?(\d+)\s*)?',part)
+  if not match:raise ValueError('invalid source locator')
+  a=int(match.group(1));b=int(match.group(2) or a)
+  if not 1<=a<=b<=line_count:raise ValueError('source locator out of bounds')
+  result.update(range(a,b+1))
+ if not result:raise ValueError('empty source locator')
+ return result
+
 def lookup(docdir,query,limit=5):
  try:
   m=read(docdir/MANIFEST)
@@ -19,57 +39,55 @@ def lookup(docdir,query,limit=5):
    if set(m[group])!=set(names):return fallback('manifest scope mismatch')
    if any(m[group][n]!=sha(docdir/n) for n in names):return fallback('graph or source hash mismatch')
   g=read(docdir/GRAPHS[0]);nodes={n['id']:n for n in g['nodes']};links=g.get('links',[])
+  source_lines={name:(docdir/name).read_text(encoding='utf-8-sig').splitlines() for name in DOCS}
+  fields={};refs={};source_names={}
+  for i,n in nodes.items():
+   name=str(n.get('source_file','')).replace('\\','/').rsplit('/',1)[-1]
+   if name not in DOCS:raise ValueError('unapproved graph node source')
+   lines=locs(n.get('source_location'),len(source_lines[name]))
+   source_names[i]=name;refs[i]={(name,l) for l in lines}
+   fields[i]=(terms(n.get('label')),terms(n.get('rationale')),terms(i),[terms(source_lines[name][l-1]) for l in sorted(lines)])
  except (OSError,ValueError,TypeError,KeyError) as e:return fallback(type(e).__name__)
- query_clauses=[set(re.findall(r'\w+',part)) for part in re.split(r'[,;?!،؛/]+|\b(?:and|or)\b|(?<=\s)و(?=\s)|(?<=\s)یا(?=\s)',norm(query))]
- query_clauses=[part for part in query_clauses if part]
- if not query_clauses:return fallback('empty query')
- document_frequency=Counter()
- for node in nodes.values():
-  terms=set(re.findall(r'\w+',norm(node.get('label','')+' '+node.get('rationale','')+' '+str(node.get('id','')).replace('_',' '))))
-  document_frequency.update(terms)
- def score_terms(n,words):
-  label=set(re.findall(r'\w+',norm(n.get('label',''))));body=set(re.findall(r'\w+',norm(n.get('rationale',''))))
-  identifier=set(re.findall(r'\w+',norm(str(n.get('id','')).replace('_',' '))))
-  value=0.0
-  for word in words:
-   weight=math.log((len(nodes)+1)/(document_frequency[word]+1))+1
-   value+=(4*weight if word in label else 0)+(weight if word in body else 0)+(3*weight if word in identifier else 0)
-  return value
- def clause_scores(n):return [score_terms(n,part) for part in query_clauses]
- def score(n):
-  values=sorted(clause_scores(n),reverse=True)
-  return values[0]+0.15*sum(values[1:])
- def row(n):
-  source=str(n.get('source_file','')).replace('\\','/').rsplit('/',1)[-1]
-  return {'label':n.get('label'),'source_file':source if source in DOCS else None,'source_location':n.get('source_location'),'read_actual_source':True}
- candidates=[n for n in nodes.values() if score(n)>0 and row(n)['source_file']]
- ordered=[];covered_clauses=set()
- while candidates and len(ordered)<limit:
-  candidates.sort(key=lambda n:(-sum(value*(0.25 if index in covered_clauses else 1.0) for index,value in enumerate(clause_scores(n))),str(n['id'])))
-  selected=candidates.pop(0)
-  if sum(value*(0.25 if index in covered_clauses else 1.0) for index,value in enumerate(clause_scores(selected)))<=0:break
-  ordered.append(selected)
-  covered_clauses.update(index for index,value in enumerate(clause_scores(selected)) if value>0)
+ q=terms(query)
+ if not q:return fallback('empty query')
+ df=Counter()
+ for a,b,ident,src in fields.values():df.update(a|b|ident|set().union(*src))
+ weights={t:1+math.log((len(nodes)+1)/(v+1)) for t,v in df.items()}
+ def meta(i):
+  a,b,ident,src=fields[i]
+  return math.fsum(weights.get(t,1)*((4 if t in a else 0)+(1 if t in b else 0)+(3 if t in ident else 0)) for t in sorted(q))
+ def srcscore(i):
+  a,b,ident,src=fields[i]
+  return max((math.fsum(weights.get(t,1) for t in sorted(q&line))/math.sqrt(max(len(line),1)) for line in src),default=0)
+ def ranks(fn):
+  scores={i:fn(i) for i in nodes}
+  return {i:k+1 for k,i in enumerate(sorted((i for i in nodes if scores[i]>0),key=lambda i:(-scores[i],i)))}
+ mr=ranks(meta);sr=ranks(srcscore)
+ def rel(i):return (1/(10+mr[i]) if i in mr else 0)+(1/(10+sr[i]) if i in sr else 0)
+ ordered=[];covered=set()
+ while len(ordered)<limit:
+  candidates=[i for i in nodes if rel(i)>0 and i not in ordered]
+  if not candidates:break
+  def priority(i):return rel(i)*(1-.5*len(refs[i]&covered)/max(1,len(refs[i])))
+  selected=min(candidates,key=lambda i:(-priority(i),i))
+  ordered.append(selected);covered.update(refs[selected])
  if not ordered:return fallback('no matching source-backed label')
- out=[]
- matched_ids={n['id'] for n in ordered}
- emitted_related=set()
- for n in ordered:
-  item=row(n);related=[]
-  neighbors=[]
+ def row(i):
+  n=nodes[i]
+  return {'label':n.get('label'),'source_file':source_names[i],'source_location':n.get('source_location'),'read_actual_source':True}
+ out=[];emitted=set(ordered)
+ for i in ordered:
+  neighbors={}
   for edge in links:
-   a,b=edge.get('source'),edge.get('target');other=b if a==n['id'] else a if b==n['id'] else None
-   if other in nodes and other!=n['id'] and other not in matched_ids and row(nodes[other])['source_file']:
-    relation=edge.get('relation');confidence=edge.get('confidence','UNKNOWN')
-    key=(other,relation,confidence)
-    if key not in emitted_related:neighbors.append((nodes[other],relation,confidence,key))
-  neighbors.sort(key=lambda x:(-score(x[0]),str(x[0]['id']),str(x[1]),str(x[2])))
-  for neighbor,relation,confidence,key in neighbors:
-   if key in emitted_related:continue
-   emitted_related.add(key)
-   related.append({**row(neighbor),'relation':relation,'confidence':confidence})
-   if len(related)>=3:break
-  out.append({**item,'related':related})
+   a,b=edge.get('source'),edge.get('target');other=b if a==i else a if b==i else None
+   if other in nodes and other!=i and other not in emitted:
+    pair=(edge.get('relation'),edge.get('confidence','UNKNOWN'))
+    if other not in neighbors or tuple(map(str,pair))<tuple(map(str,neighbors[other])):neighbors[other]=pair
+  related=[]
+  for j in sorted(neighbors,key=lambda j:(-rel(j),j))[:3]:
+   relation,confidence=neighbors[j];emitted.add(j)
+   related.append({**row(j),'relation':relation,'confidence':confidence})
+  out.append({**row(i),'related':related})
  return {'status':'VERIFIED_FILES_LOOKUP','note':'hash agreement is not proof of graph correctness; verify actual source lines','matches':out}
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('query');p.add_argument('--limit',type=int,default=5,choices=range(1,11));a=p.parse_args();print(json.dumps(lookup(ROOT/'docs',a.query,a.limit),ensure_ascii=False,indent=2))
