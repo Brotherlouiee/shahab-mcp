@@ -1,8 +1,5 @@
 {
   "schema_version": 1,
-  "graph_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
-  "graphify_version": "0.9.125",
-  "command": "graphify diagnose multigraph --graph mcp core/docs/Graphify_MCP_Documents_Graph.json --json --directed",
   "summary": {
     "node_count": 170,
     "unverified_node_count": 0,
@@ -27,6 +24,7 @@
     "post_build_node_count": 170,
     "post_build_edge_count": 195,
     "post_build_error": "",
+    "input_path": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
     "effective_directed": true
   },
   "examples": [
@@ -37,6 +35,17 @@
       "relations": [
         "implements",
         "records_dispatch_provenance"
+      ],
+      "source_files": [
+        "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+      ],
+      "source_locations": [
+        "110-113,235-238",
+        "\u062f\u0631\u0633 TK05 \u0648 PR11\u060c \u062e\u0637\u0648\u0637 110\u2013113\u060c 235\u2013238"
+      ],
+      "contexts": [
+        "budget",
+        "source-explicit-retrieval-control"
       ]
     },
     {
@@ -46,6 +55,17 @@
       "relations": [
         "references",
         "validates_with"
+      ],
+      "source_files": [
+        "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+      ],
+      "source_locations": [
+        "11,93",
+        "93"
+      ],
+      "contexts": [
+        "graph-retrieval",
+        "source-explicit-retrieval-control"
       ]
     },
     {
@@ -55,6 +75,17 @@
       "relations": [
         "conceptually_related_to",
         "distinguishes"
+      ],
+      "source_files": [
+        "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+      ],
+      "source_locations": [
+        "249,254",
+        "\u0628\u062e\u0634 9 \u0648 PR12\u2013PR14\u060c \u062e\u0637\u0648\u0637 247\u2013253"
+      ],
+      "contexts": [
+        "source-explicit-retrieval-control",
+        "testing"
       ]
     },
     {
@@ -64,6 +95,17 @@
       "relations": [
         "conceptually_related_to",
         "qualifies"
+      ],
+      "source_files": [
+        "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+      ],
+      "source_locations": [
+        "74-77",
+        "TK08/PR12, lines 74-77"
+      ],
+      "contexts": [
+        "content",
+        "source-explicit-retrieval-control"
       ]
     },
     {
@@ -73,12 +115,102 @@
       "relations": [
         "conceptually_related_to",
         "distinguishes"
+      ],
+      "source_files": [
+        "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+      ],
+      "source_locations": [
+        "62-69",
+        "\u062f\u0631\u0633 PR7/PR11 \u0648 PR2\u060c \u062e\u0637\u0648\u0637 62\u201369"
+      ],
+      "contexts": [
+        "network",
+        "source-explicit-semantics"
       ]
     }
   ],
+  "producer_suppression": {
+    "path": "/workspace/.tools/graphify/tool-dir/graphifyy/lib/python3.12/site-packages/graphify/extract.py",
+    "total_sites": 12,
+    "sites": [
+      {
+        "line": 2087,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids = {n[\"id\"] for n in nodes}"
+      },
+      {
+        "line": 2785,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids = {n[\"id\"] for n in nodes}"
+      },
+      {
+        "line": 2787,
+        "name": "seen_doc_refs",
+        "tuple_arity": 0,
+        "sample": "seen_doc_refs: set[str] = set()"
+      },
+      {
+        "line": 3413,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = {n[\"id\"] for n in nodes}"
+      },
+      {
+        "line": 3560,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids = {n.get(\"id\") for n in nodes}"
+      },
+      {
+        "line": 6008,
+        "name": "seen_keys",
+        "tuple_arity": 0,
+        "sample": "seen_keys: set[tuple] = set()"
+      },
+      {
+        "line": 6194,
+        "name": "seen_keys",
+        "tuple_arity": 0,
+        "sample": "seen_keys: set[tuple] = set()"
+      },
+      {
+        "line": 11245,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = set()"
+      },
+      {
+        "line": 11353,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = set()"
+      },
+      {
+        "line": 11432,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = set()"
+      },
+      {
+        "line": 11957,
+        "name": "seen_ids",
+        "tuple_arity": 0,
+        "sample": "seen_ids: set[str] = set()"
+      },
+      {
+        "line": 11958,
+        "name": "seen_edges",
+        "tuple_arity": 4,
+        "sample": "seen_edges: set[tuple[str, str, str, str | None]] = set()"
+      }
+    ],
+    "error": ""
+  },
   "notes": [
-    "All five relation-variant groups remain in the directed JSON multigraph.",
-    "Graphify post-build projection is DiGraph and collapses same-endpoint variants; use raw JSON for relation identity and direction.",
-    "Read-only diagnostic; producer suppression evidence is heuristic and not treated as an acceptance failure."
+    "Diagnostics are read-only.",
+    "A normal graph.json is already post-build and cannot recover raw producer edges.",
+    "Producer suppression sites are heuristic source-code evidence."
   ]
 }

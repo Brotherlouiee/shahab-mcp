@@ -63,7 +63,7 @@
   },
   "preservation": {
     "baseline_graph_sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
-    "candidate_graph_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+    "candidate_graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
     "baseline_counts": {
       "nodes": 87,
       "directed_links": 82,
@@ -340,8 +340,8 @@
     ]
   },
   "outputs": {
-    "Graphify_MCP_Documents_Graph.json": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
-    "Graphify_MCP_Documents_Graph.md": "9a51326fadf65de0af5a687cf272c1d405f8582db11661bbabacb353402c06a3"
+    "Graphify_MCP_Documents_Graph.json": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+    "Graphify_MCP_Documents_Graph.md": "bb3b6bb8b4ee99e1eca7886367efff74846299c4742604dd1fb43e9fbabb884a"
   },
   "output_metadata": {
     "Graphify_MCP_Documents_Graph.json": {
@@ -356,15 +356,15 @@
   "acceptance": {
     "historical_87_82_1_preserved": "PASS: 87/87 baseline node IDs, 82/82 directed relation signatures/directions/core fields, and 1/1 historical hyperedge preserved.",
     "approved_parent_sources": "PASS: both approved source SHA-256 values match unchanged source documents.",
-    "semantic_graph_review": "TECHNICAL_REVIEW_COMPLETE: 170/170 nodes, 200/200 directed relations, 3/3 hyperedges reviewed; owner review pending.",
+    "semantic_graph_review": "TECHNICAL_REVIEW_COMPLETE: 170/170 nodes, 200/200 directed relations, 3/3 hyperedges reviewed; owner review pending; all 61 node and 158 relation review witnesses reconciled individually.",
     "source_line_claim_audit": "TECHNICAL_REVIEW_COMPLETE: 263/263 source claims supported with explicit graph-item references; 239 structural and 2 metadata lines classified; 0 open claims.",
     "baseline_relation_reconciliation": "TECHNICAL_REVIEW_COMPLETE: 82/82 historical directed relations reconciled to current approved sources; no unsupported relation removed; superseded historical claim retained and qualified.",
     "candidate_only_relations": "TECHNICAL_REVIEW_COMPLETE: 42/42 dispositioned (36 directly source-supported; 6 explicitly inferred with rationale).",
-    "current_s09_locator": "PASS: current source references reconciled at Lessons 89/107 and Playbook 129; frozen historical oracle unchanged.",
+    "current_s09_locator": "PASS: final-graph standard Graphify query found Lessons 89-90/107 and Playbook 129; frozen historical S09 unchanged; owner semantic acceptance pending.",
     "parallel_relation_variants": "PASS: five same-endpoint relation-variant groups retained in JSON and diagnosed using directed multigraph semantics.",
     "historical_optimizer_experiment": "HISTORICAL_ONLY; not an active acceptance gate. See acceptance.historical_optimizer_experiment and graph-audit/retrieval-suite-current-results.json.",
     "owner_review": "PENDING: owner to review final graph, manifest, preservation matrix, semantic crosswalk/source audit, and Graphify retrieval evidence.",
-    "standard_graphify_retrieval": "7/7 selected standard Graphify CLI query cases completed; see evidence.standard_graphify_retrieval. Queries surfaced source-cited current policy, budget/provenance, DOM links, error layers, historical boundary, Wheel RECORD, and semantic-vs-smoke evidence."
+    "standard_graphify_retrieval": "7/7 selected queries are preserved as historical evidence on prior graph SHA 463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221; targeted final-graph S09 query is separately recorded in evidence.s09_final_graph_query."
   },
   "historical_optimizer_experiment": {
     "status": "ARCHIVED_OUT_OF_SCOPE_NOT_ACCEPTANCE",
@@ -383,6 +383,16 @@
     "standard_graphify_retrieval": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/standard-graphify-retrieval.json",
     "semantic_item_audit": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/graph-item-semantic-audit.json",
     "source_line_audit": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/source-line-proposition-audit.json",
-    "preservation_audit": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/knowledge-preservation-matrix.json"
-  }
+    "preservation_audit": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/knowledge-preservation-matrix.json",
+    "semantic_correction_evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/semantic-correction-evidence.json",
+    "approved_lookup_final_graph": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/lookup-knowledge-final-correction.json",
+    "s09_final_graph_query": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/s09-final-graphify-retrieval.json"
+  },
+  "hash_history": [
+    {
+      "role": "pre-targeted-semantic-correction-current-graph",
+      "sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+      "replaced_by": "current outputs after N01-N03 semantic witness reconciliation"
+    }
+  ]
 }

@@ -13,11 +13,15 @@
     "hyperedges": 3
   },
   "hashes": {
-    "current_graph_sha256": "1032ead386d2796bc5378ea6b508ea4b4ff2ddfff0ad281f11979ef25ec364a5",
+    "current_graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
     "baseline_graph_sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
     "sources": {
       "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86",
       "SHAHAB_MCP_ENGINEERING_LESSONS.md": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089"
+    },
+    "previous_audit_input_graph_sha256": {
+      "sha256": "1032ead386d2796bc5378ea6b508ea4b4ff2ddfff0ad281f11979ef25ec364a5",
+      "role": "stale pre-correction audit input hash; retained for traceability"
     }
   },
   "graph_items": [
@@ -43,16 +47,18 @@
               "text": "چهار لایه: هسته عمومی (HTTP، TLS، cache، provenance، registry، parser عمومی و runtime MCP)، لایه مشترک بانکداری (قرارداد ۱۵ ابزار و مدل/منطق بانکی مشترک)، Profile بانک (هویت، منابع مجاز، routes، تنظیمات، selectors)، Adapter (استثنا و تفسیر اختصاصی). از قابلیت موجود هسته استفاده کن، نه کپی یا مسیر موازی. منطق بانکی وارد هسته عمومی نشود."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -308,16 +314,18 @@
               "text": "| `<p>_faq` | category_id, service_id, query, limit | گروه Q/A واقعی؛ ارتباط سؤال با category/service فقط با شاهد | چند زوج واقعی و فیلتر؛ عدم انتساب ساختگی |"
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -716,16 +724,18 @@
               "text": "| `<p>_sitemap` | refresh, limit, page_token | منو/زیرمنو/footer/sitemap واقعی، ID/edge مستقل و external refs | نقشه واقعی، چند صفحه خروجی، حفظ رابطه والدها، شکاف صریح |"
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -750,16 +760,18 @@
               "text": "نامزد سند را از سند تأییدشده جدا نگه دار؛ MIME و امضای واقعی فایل، محدودیت اندازه و خواندن واقعی سند لازم‌اند. شاهد معرفی خدمت، مقصد و قابلیت عملیاتی سه سطح جدا هستند و هیچ‌کدام بدون شاهد به سطح بعد ارتقا نمی‌یابد. بازیابی باید متن فارسی، ranking/snippet و محدوده بانک را بسنجد و هرگز به crawl تبدیل نشود. انتخابگر root/removal واقعی در استخراج اعمال شود و fallback/warning در خروجی آشکار بماند. زمان انتشار را با زمان مشاهده اشتباه نگیر؛ live/cache/offline/partial و RSS خالی باید معنای صریح داشته باشند."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -794,16 +806,18 @@
               "text": "نامزد سند را از سند تأییدشده جدا نگه دار؛ MIME و امضای واقعی فایل، محدودیت اندازه و خواندن واقعی سند لازم‌اند. شاهد معرفی خدمت، مقصد و قابلیت عملیاتی سه سطح جدا هستند و هیچ‌کدام بدون شاهد به سطح بعد ارتقا نمی‌یابد. بازیابی باید متن فارسی، ranking/snippet و محدوده بانک را بسنجد و هرگز به crawl تبدیل نشود. انتخابگر root/removal واقعی در استخراج اعمال شود و fallback/warning در خروجی آشکار بماند. زمان انتشار را با زمان مشاهده اشتباه نگیر؛ live/cache/offline/partial و RSS خالی باید معنای صریح داشته باشند."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -833,16 +847,18 @@
               "text": "نامزد سند را از سند تأییدشده جدا نگه دار؛ MIME و امضای واقعی فایل، محدودیت اندازه و خواندن واقعی سند لازم‌اند. شاهد معرفی خدمت، مقصد و قابلیت عملیاتی سه سطح جدا هستند و هیچ‌کدام بدون شاهد به سطح بعد ارتقا نمی‌یابد. بازیابی باید متن فارسی، ranking/snippet و محدوده بانک را بسنجد و هرگز به crawl تبدیل نشود. انتخابگر root/removal واقعی در استخراج اعمال شود و fallback/warning در خروجی آشکار بماند. زمان انتشار را با زمان مشاهده اشتباه نگیر؛ live/cache/offline/partial و RSS خالی باید معنای صریح داشته باشند."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -877,16 +893,18 @@
               "text": "- در Cache Hit نیز سقف حجم، نوع محتوا و محدودیت‌های درخواست فعلی را اعمال کن؛ تازگی و زمان مشاهده را از منشأ هر قلم تعیین کن."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -911,16 +929,18 @@
               "text": "- شماره تماس از متن برچسب‌دار یا tel معتبر استخراج شود؛ ارقام فارسی/عربی را نرمال کن و برچسب و منشأ را حفظ کن. پیوند عادی تماس نیست و عدد مشاهده‌شده را hardcode نکن."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -945,16 +965,18 @@
               "text": "- برچسب منتشرشده Android/iOS/Web را از نصب، دسترس‌پذیری مقصد و اجرای اپلیکیشن متمایز کن؛ تصویر یا نام فایل PWA فقط سرنخ است. ارجاع‌های نامعلوم و شریک تجاری را از هویت مستقل سامانه جدا نگه دار."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -984,16 +1006,18 @@
               "text": "نامزد سند را از سند تأییدشده جدا نگه دار؛ MIME و امضای واقعی فایل، محدودیت اندازه و خواندن واقعی سند لازم‌اند. شاهد معرفی خدمت، مقصد و قابلیت عملیاتی سه سطح جدا هستند و هیچ‌کدام بدون شاهد به سطح بعد ارتقا نمی‌یابد. بازیابی باید متن فارسی، ranking/snippet و محدوده بانک را بسنجد و هرگز به crawl تبدیل نشود. انتخابگر root/removal واقعی در استخراج اعمال شود و fallback/warning در خروجی آشکار بماند. زمان انتشار را با زمان مشاهده اشتباه نگیر؛ live/cache/offline/partial و RSS خالی باید معنای صریح داشته باشند."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -1018,16 +1042,18 @@
               "text": "- اخبار: تاریخ انتشار معتبر را قبل از limit و pagination مرتب و فیلتر کن؛ تاریخ مشاهده جای تاریخ انتشار نیست. خبر بی‌تاریخ نتیجه قطعی بازه زمانی نیست. RSS: کشف feed، دریافت XML، استخراج آیتم و مدیریت خطا را جدا آزمون کن؛ feed خالی با parser معیوب یکی نیست."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -1057,16 +1083,18 @@
               "text": "- استخراج عمومی PDF/XLSX مستقل از بانک است؛ به جای تکرار parser، قابلیت موجود هسته را مصرف کن. glyph ناخوانا نباید به متن قابل اعتماد یا نمایه تبدیل شود؛ نبود قابلیت عمومی را ثبت کن. OCR فقط در صورت نیاز اثبات‌شده، مجاز و آزموده، نه پیش‌فرض."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -1096,16 +1124,18 @@
               "text": "- اخبار: تاریخ انتشار معتبر را قبل از limit و pagination مرتب و فیلتر کن؛ تاریخ مشاهده جای تاریخ انتشار نیست. خبر بی‌تاریخ نتیجه قطعی بازه زمانی نیست. RSS: کشف feed، دریافت XML، استخراج آیتم و مدیریت خطا را جدا آزمون کن؛ feed خالی با parser معیوب یکی نیست."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -1130,16 +1160,18 @@
               "text": "- ساختار جدول و مختصات سلول، رابطه واقعی Workbook، تاریخ/واحد/تعریف شاخص و منشأ را حفظ کن. صفر و missing و drift را جدا کن؛ دقت عددی لازم را نگه دار. PDF مبهم را با منبع معتبر تطبیق بده یا عدم قطعیت اعلام کن. حجم فایل پس از بازشدن نیز محدود شود."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -1282,16 +1314,18 @@
               "text": "- در دریافت مستقیم منبع مشخص، تغییرمسیر HTTP مجاز را با کنترل میزبان، مقصد و TLS دنبال کن و URL نهایی را ثبت کن؛ این مجوز خزش یا دنبال‌کردن پیوندهای صفحه نیست."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -1440,16 +1474,18 @@
               "text": "- ابتدا گراف معتبر را برای یافتن بند مرتبط و سپس متن معتبر و کد/قرارداد واقعی هسته را بررسی کن؛ در نبود گراف یا عدم تطابق هش، از نمایه موضوعی راهنما و متن جاری استفاده کن. پیش از هر قابلیت وجود تابع مشترک، قرارداد ورودی/خروجی و خطاهای شناخته‌شده مرتبط را کنترل کن، نه پس از پیاده‌سازی تکراری. تحقیق مجدد درباره مسیر یا قالب اثبات‌شده ممنوع است مگر شاهد تغییر منبع وجود داشته باشد. داده قدیمی شاهد تاریخی است نه نرخ یا شرط جاری."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -1548,16 +1584,18 @@
               "text": "دامنه خواندن عمومی منابع رسمی بانک‌ها پیش‌فرضاً HTTPS GET ناشناس با TLS معتبر است. POST خواندنی در جعبه‌ابزار، ابزار ارزیابی و MCP مجاز است، مشروط به مجوز اختصاصی و ثبت مقصد، endpoint، روش، عملیات و ورودی دقیق، اثبات بی‌اثر بودن بر وضعیت سامانه و رعایت سهمیه و کنترل‌های امنیتی؛ این اجازه، مجوز عام برای هر بانک یا endpoint نیست. ورود، تراکنش، تغییر وضعیت و POST نوشتنی خارج از دامنه‌اند. توسعه، نصب و اجرای هرگونه خزشگر (Crawler)، حتی محدود، ممنوع است. پیمایش خودکار یا بازگشتی پیوندها و گردآوری انبوه ممنوع است. دریافت مستقیم منابع مشخص و مرتبط، استخراج محتوای همان پاسخ و redirect کنترل‌شده مجازند. فصل‌های ۵ و ۶ درباره احراز هویت و نوشتن، دانش تاریخی دامنه‌های آینده‌اند و مجوز اجرای آن‌ها را ایجاد نمی‌کنند."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2002,16 +2040,18 @@
               "text": "برای ادامه کار یک checkpoint کوچک در `reports/mission_checkpoint.json` مقصد از `template/mission_checkpoint.json` بساز و بعد از هر قابلیت با جایگزینی اتمیک به‌روز کن؛ شناسه مأموریت و زمان آغاز ثابت، نسخه/هش اسناد و Wheel، وضعیت قابلیت، فایل/تابع، آزمون و شاهد، علت و اقدام بعدی. قبل از ادامه فقط تطبیق ورودی‌ها و تغییرات مؤثر؛ آزمون غیرمتأثر معتبر تا Gate بعدی بازاستفاده شود. آموخته جدید در همین گزارش با مسئله، علت اثبات‌شده یا نامشخص، راه‌حل، لایه مالک، شاهد و آزمون پیشگیری ثبت شود؛ سند مستقل موازی ایجاد نکن."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2120,16 +2160,18 @@
               "text": "ورودی مالک: نام و شناسه بانک، دامنه رسمی مجاز، مسیر مطلق پروژه مقصد، مسیر هسته و نسخه/هش Wheel مرجع، سقف زمانی، نوع مأموریت (ساخت جدید، بازسازی، اصلاح محدود)، و در صورت وجود مسیر دانش قبلی همان بانک و آزمون ۲۰ سؤال مصوب. ورودی‌های قابل استخراج از محیط (مسیر اسکیل، metadata، هش، وضعیت نصب و checkpoint) را عامل خودش احراز کند و فقط درباره ابهام مؤثر بر مجوز/هویت/دامنه/مسیر/بودجه سؤال کند. نام پیشوند ابزار یکتا و سازگار با قرارداد باشد. ابهام مؤثر بر هویت، مجوز یا مسیر باید قبل از نوشتن رفع شود."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2154,16 +2196,18 @@
               "text": "در بازسازی، پروژه قبلی فقط خواندنی است. Profile، URL، انتخابگر، نمونه خام، آزمون و تجربه معتبر همان بانک بازاستفاده شود؛ سرور مستقل قبلی، state عملیاتی، کش و وابستگی‌های آن کپی نشوند. بانک دیگر صرفاً منبع الگوی عمومی/تاریخی است، نه منبع داده مقصد."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2263,16 +2307,18 @@
               "text": "زمان‌سنج `scripts/development_timer.py --store <absolute-store> start <mission> --category wall`؛ `status` و `stop <token>` با همان `--store`. برای ساخت جدید، فایل زمان‌سنج با شناسه یکتا در TEMP سیستم ایجاد شود، نه در مقصد خالی (ژنراتور مقصد غیرخالی را رد می‌کند). بعد از تولید پروژه مسیر و token در checkpoint مقصد ثبت شود؛ در پایان فایل timer در reports بانک تحویل داده شود. برای پروژه موجود مسیر reports مقصد مجاز است. مسیر خارج Core اجباری؛ یک writer؛ شناسه مأموریت ثابت، بازه‌های جزئی با label یکتا و دسته knowledge/install/implementation/debug/test/tool_wait. UTC زمان وقفه را هم حساب می‌کند؛ تغییر ساعت و زمان نامعلوم جدا ثبت شود. جمع بازه‌های هم‌پوشان زمان کل نیست."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2302,16 +2348,18 @@
               "text": "- قبل از شروع یا ادامه، مسیر مطلق پروژه، هویت بانک، نسخه مرجع، Checkpoint و هش فایل‌های ضروری را تطبیق بده؛ آرشیو پژوهشی را فضای توسعه فعال تلقی نکن. در اختلاف مسیر، پیش از نوشتن یا تکرار آزمون وضعیت را بازیابی کن."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2336,16 +2384,18 @@
               "text": "- قبل از شروع یا ادامه، مسیر مطلق پروژه، هویت بانک، نسخه مرجع، Checkpoint و هش فایل‌های ضروری را تطبیق بده؛ آرشیو پژوهشی را فضای توسعه فعال تلقی نکن. در اختلاف مسیر، پیش از نوشتن یا تکرار آزمون وضعیت را بازیابی کن."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2385,16 +2435,18 @@
               "text": "- زمان‌سنج قبل از اولین اقدام آغاز شود؛ اولین تغییر کد و زمان هر گروه ثبت شود. از مطالعه کامل تاریخچه، ساخت ابزار جدید و بسته‌بندی مکرر در هر اصلاح اجتناب کن. سقف مأموریت را مالک تعیین می‌کند؛ با پایان آن checkpoint واقعی تحویل بده، نه ادامه خودکار. آزمون ثابت پایان مرحله از بودجه مستثنا نیست. نصب مجدد محیط سالم و ساخت دوباره Wheel بدون تغییر واقعی یا نقص اثبات‌شده، هزینه زائد است."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2424,16 +2476,18 @@
               "text": "امتیاز هر سؤال پنج بعد از صفر تا دو: صحت، کامل بودن، اعتبار و ردیابی منبع، تازگی، اجرای صحیح ابزار. مجموع از ۲۰۰. برای ارزیابی جدید یا تکمیل rubric مصوب: ۲ یعنی بعد کامل و شواهدمحور، ۱ یعنی جزئی/محدود با نقص صریح، ۰ یعنی فاقد شاهد یا نامعتبر. صحت: مطابقت ادعا با شاهد؛ کامل بودن: پوشش اقلام مورد تقاضا؛ منبع: انتساب مستقیم و قابل ردیابی؛ تازگی: زمان مشاهده و اعتبار زمانی متناسب سؤال (صرف GET جدید تاریخ نرخ را تازه نمی‌کند)؛ اجرا: فراخوانی معتبر ابزار مناسب و گردش لازم (SDK موفق با نتیجه اشتباه امتیاز خودکار کامل نیست). در بازسازی rubric عددی مصوب قبلی مقدم است و هر تفاوت rubric باید در مقایسه ثبت شود. وضعیت‌ها: PASS، PASS_WITH_SOURCE_LIMITATIONS، PARTIAL، FAIL. محدودیت منبع فقط با شاهد؛ علت نامشخص را جدا نگه دار. کسر امتیاز به تفکیک سؤال و بعد به گروه نقص کد، یکپارچگی، بازیابی/استخراج، محدودیت منبع، نقص آزمون یا نامشخص منتسب شود؛ جمع با اختلاف امتیاز برابر باشد. یک امتیاز را دوبار نشمار. کیفیت پاسخ و پذیرش مهندسی مستقل‌اند؛ امتیاز را درصد تکمیل پروژه معرفی نکن."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2498,16 +2552,18 @@
               "text": "| زمان | wall_seconds کل تلاش در سقف مصوب مالک، هدف برنامه‌ریزی پیش‌فرض ۳۶۰۰ ثانیه، یک مأموریت و تحویل واقعی |"
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2532,16 +2588,18 @@
               "text": "وضعیت هر ابزار: `PASS_LIVE`, `PASS_OFFLINE`, `NOT_SUPPORTED_EVIDENCED`, `PARTIAL`, `BLOCKED`, `UNVERIFIED`, `FAIL`, `NOT_RUN`. `PASS_LIVE` می‌تواند داده ناشناخته منتشرنشده را با فیلد null و هشدار داشته باشد، اگر استخراج وظیفه موردنظر صحیح است و محدودیت منبع ثابت شده؛ نقص Parser/پوشش با همین عبارت پوشانده نشود. اگر OCR یا محتوای کم‌متن باقی است، وضعیت محدودیت سند ثبت شود؛ پذیرش کامل خواندن همه اسناد ادعا نشود. محدودیت واقعی منبع با نقص parser فرق دارد. نبود واقعی قابلیت اختیاری، در صورت احراز، مانع پذیرش همه بانک نیست. هر شکاف ضروری حل‌نشده، پذیرش بانک را PARTIAL/BLOCKED می‌کند؛ برای موارد خارج دامنه مسیر B آزمون اجباری نیست."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2576,16 +2634,18 @@
               "text": "4. آزمون مثبت زنده: هر ابزار دارای منبع فعال، داده واقعی و شاهد معتبر. ID صفحه/خدمت/سند/feed را از خروجی فهرست دریافت کن. Shared live capture مجاز است؛ هر قلم historical/cached را live معرفی نکن. not_found آزمون مثبت نیست. برای RSS/FAQ/اسناد فاقد منبع، محدوده جست‌وجوی کافی و شاهد را ثبت کن."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2610,16 +2670,18 @@
               "text": "5. شش گردش واقعی STDIO: sitemap→categories→list_pages→read_page؛ services→detail (خانواده‌ها)؛ search→detail؛ digital؛ documents→read_document؛ contact/branches/news/RSS/FAQ. Cold State برای ابزار مستقل؛ Restart با registry پایدار برای IDهای صادرشده. تست جداگانه هر ابزار در Process تازه فقط به اندازه لازم برای استقلال؛ از ۱۵ بار دریافت تکراری یک صفحه اجتناب کن."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2644,16 +2706,18 @@
               "text": "- برای اسناد از routeهای رسمی قبلاً اثبات‌شده استفاده کن؛ جست‌وجوی صفحات با فیلتر document جایگزین رجیستر DOCUMENTS نیست. سند مستقل بانک را بی‌دلیل با category_id=services محدود نکن. در cold state نیز فهرست→خواندن باید کار کند."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2678,16 +2742,18 @@
               "text": "- خانواده حساب، سپرده و تسهیلات، محصول مستقل، صفحه معرفی و فرم را جدا نگه دار. یک خدمت می‌تواند عضو چند خانواده باشد؛ فرم رسمی به تنهایی وجود محصول مستقل یا شرایط آن را ثابت نمی‌کند. فیلتر اسناد را با فهرست بدون فیلتر و رابطه مستند بسنج."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2727,16 +2793,18 @@
               "text": "- شناسه دقیق موجودیت و زمان مشاهده را در قرارداد خروجی نگه دار؛ صفر، null، فیلد غایب و خطا معانی متفاوت دارند."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2761,16 +2829,18 @@
               "text": "- هر پاسخ ناقص را با خروجی کامل ابزار و منبع تطبیق بده: نقص دریافت/کشف/استخراج، ضعف انتخاب ابزار/استدلال، محدودیت منبع و محدودیت امنیتی جدا هستند. parser سالم ممکن است قربانی انتخاب ابزار یا قضاوت نادرست پاسخ شود؛ کشف feed و خواندن آیتم دو گام متفاوت‌اند. پاسخ و امتیاز تاریخی را تغییر نده؛ اصلاح قضاوت را جدا ثبت کن."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2800,16 +2870,18 @@
               "text": "- پژوهش گسترده، MCP Factory، آزمایش مصنوعی تکراری و گزارش‌های بدون کاربرد مستقیم را پیش‌فرض قرار نده. استفاده از هر نوع خزشگر (Crawler) ممنوع است."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -2839,16 +2911,18 @@
               "text": "- در مأموریت بازسازی که مالک هسته را ثابت اعلام کرده، فقط از نسخه مرجع استفاده کن؛ کمبود هسته را به عنوان مانع یا نامزد اصلاح مستقل گزارش کن، نه پیاده‌سازی موازی یا تغییر خودسرانه هسته."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -3297,16 +3371,18 @@
               "text": "در دسته‌بندی، URL مشترک به معنی هویت مشترک دسته نیست؛ شناسه مستقل و پایدار دسته و عضویت چندگانه را حفظ کن. طبقه‌بندی باید provenance و وضعیت‌های unknown/conflict را نگه دارد و فیلتر نامعتبر را با نتیجه خالی موفق جا نزند. روابط نوع‌دار همراه شاهد و مبدأ ثبت شوند؛ dedup هویت رابطه را حذف نکند. تغییر، حذف، restart، داده قدیمی مبهم و جداسازی بانک باید در آزمون‌های رجیستری پوشش یابند. مهاجرت مبهم را خودکار حدس نزن؛ رکورد حل‌نشده و اثر احتمالی را گزارش کن."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -3331,16 +3407,18 @@
               "text": "در دسته‌بندی، URL مشترک به معنی هویت مشترک دسته نیست؛ شناسه مستقل و پایدار دسته و عضویت چندگانه را حفظ کن. طبقه‌بندی باید provenance و وضعیت‌های unknown/conflict را نگه دارد و فیلتر نامعتبر را با نتیجه خالی موفق جا نزند. روابط نوع‌دار همراه شاهد و مبدأ ثبت شوند؛ dedup هویت رابطه را حذف نکند. تغییر، حذف، restart، داده قدیمی مبهم و جداسازی بانک باید در آزمون‌های رجیستری پوشش یابند. مهاجرت مبهم را خودکار حدس نزن؛ رکورد حل‌نشده و اثر احتمالی را گزارش کن."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -3365,16 +3443,18 @@
               "text": "در دسته‌بندی، URL مشترک به معنی هویت مشترک دسته نیست؛ شناسه مستقل و پایدار دسته و عضویت چندگانه را حفظ کن. طبقه‌بندی باید provenance و وضعیت‌های unknown/conflict را نگه دارد و فیلتر نامعتبر را با نتیجه خالی موفق جا نزند. روابط نوع‌دار همراه شاهد و مبدأ ثبت شوند؛ dedup هویت رابطه را حذف نکند. تغییر، حذف، restart، داده قدیمی مبهم و جداسازی بانک باید در آزمون‌های رجیستری پوشش یابند. مهاجرت مبهم را خودکار حدس نزن؛ رکورد حل‌نشده و اثر احتمالی را گزارش کن."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -3399,7 +3479,8 @@
               "text": "- G1 پذیرش عملیاتی مرجع، G2 آمادگی بسته انتقال، G3 اجرای تجربی بانک دوم در بودجه هستند؛ فقدان G3 به تنهایی مانع G2 نیست. هیچ gate را صرفاً برای پایان دادن به کار قبول اعلام نکن."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         },
         {
           "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
@@ -3417,12 +3498,13 @@
         }
       ],
       "adjudication": {
-        "status": "SOURCE_SUPPORTED_CROSSWALK_REVIEWED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Existing semantic crosswalk reviewed the source-to-canonical mapping (MERGED_EXACT_SYNONYM, NEW_SOURCE_KNOWLEDGE); exact current source text and the canonical node meaning agree. Similar concepts remain distinct; exact synonyms are merged only where the crosswalk class records that decision."
+        "notes": "Existing semantic crosswalk reviewed the source-to-canonical mapping (MERGED_EXACT_SYNONYM, NEW_SOURCE_KNOWLEDGE); exact current source text and the canonical node meaning agree. Similar concepts remain distinct; exact synonyms are merged only where the crosswalk class records that decision.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -3501,16 +3583,18 @@
               "text": "- هر ابزار مستقل باید بدون فراخوانی قبلی ابزار دیگر مسیر اختصاصی خود را از رجیستر پایدار یا دریافت مستقیم منبع مشخص بازیابی کند. شناسه‌های صادرشده پس از Restart معتبر بمانند؛ Cache پیش‌شرط صحت نباشد."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -3545,16 +3629,18 @@
               "text": "- هر ابزار مستقل باید بدون فراخوانی قبلی ابزار دیگر مسیر اختصاصی خود را از رجیستر پایدار یا دریافت مستقیم منبع مشخص بازیابی کند. شناسه‌های صادرشده پس از Restart معتبر بمانند؛ Cache پیش‌شرط صحت نباشد."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -3579,16 +3665,18 @@
               "text": "- صفحه دسته را با محصول مستقل اشتباه نگیر. اگر فهرست دسته شامل کارت‌های فرزند است، همان مسیرهای رسمی مشاهده‌شده را در کاتالوگ و رجیستر قابل خواندن کن؛ دریافت مستقیم یک صفحه مشخص مربوط به دسته مورد تقاضا مجاز است؛ دنبال‌کردن خودکار پیوندها ممنوع است. نام دسته به‌تنهایی شاهد نبود شرایط محصول نیست."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -4537,16 +4625,18 @@
               "text": "نامزد سند را از سند تأییدشده جدا نگه دار؛ MIME و امضای واقعی فایل، محدودیت اندازه و خواندن واقعی سند لازم‌اند. شاهد معرفی خدمت، مقصد و قابلیت عملیاتی سه سطح جدا هستند و هیچ‌کدام بدون شاهد به سطح بعد ارتقا نمی‌یابد. بازیابی باید متن فارسی، ranking/snippet و محدوده بانک را بسنجد و هرگز به crawl تبدیل نشود. انتخابگر root/removal واقعی در استخراج اعمال شود و fallback/warning در خروجی آشکار بماند. زمان انتشار را با زمان مشاهده اشتباه نگیر؛ live/cache/offline/partial و RSS خالی باید معنای صریح داشته باشند."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -4576,16 +4666,18 @@
               "text": "نامزد سند را از سند تأییدشده جدا نگه دار؛ MIME و امضای واقعی فایل، محدودیت اندازه و خواندن واقعی سند لازم‌اند. شاهد معرفی خدمت، مقصد و قابلیت عملیاتی سه سطح جدا هستند و هیچ‌کدام بدون شاهد به سطح بعد ارتقا نمی‌یابد. بازیابی باید متن فارسی، ranking/snippet و محدوده بانک را بسنجد و هرگز به crawl تبدیل نشود. انتخابگر root/removal واقعی در استخراج اعمال شود و fallback/warning در خروجی آشکار بماند. زمان انتشار را با زمان مشاهده اشتباه نگیر؛ live/cache/offline/partial و RSS خالی باید معنای صریح داشته باشند."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -4620,16 +4712,18 @@
               "text": "- شناسه دقیق موجودیت و زمان مشاهده را در قرارداد خروجی نگه دار؛ صفر، null، فیلد غایب و خطا معانی متفاوت دارند."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -4659,16 +4753,18 @@
               "text": "- مبلغ، basis، واحد، نرخ، مدت، تناوب و قیود را جدا مدل کن؛ نرمال‌سازی نباید معنای اقتصادی داده را تغییر دهد."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -4693,16 +4789,18 @@
               "text": "- روش پیش‌فرض خواندن عمومی: محتوای اصلی، عنوان، پاراگراف، فهرست، جدول با header و لینک معتبر را همراه provenance حفظ کن؛ مدل زبانی مسئول تحلیل است. Parser تخصصی فقط برای نیاز ساختاری/مالی مشاهده‌شده؛ فقدان فیلد تخصصی غیرضروری شکست نیست. استخراج عمومی را کنار فیلد تخصصی نگه دار."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -4727,16 +4825,18 @@
               "text": "- صفحه index نیز محتوای اصلی و روابط فرزند دارد؛ استخراج عمومی را صرفاً به دلیل official_index حذف نکن. منو/فوتر به‌جای محتوا و از دست رفتن رابطه کارت با مقصد نقص است؛ نبود نرخ در خروجی اثبات عدم انتشار نیست."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -4766,16 +4866,18 @@
               "text": "- اجزای ارتباطی و اعتبارسنجی مشترک را بازاستفاده کن و mapping هر خدمت را در Adapter اختصاصی نگه دار."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -4800,16 +4902,18 @@
               "text": "- تنظیمات هویت، origin، prefix، State و routes را در profile متمرکز کن؛ ایزوله‌سازی مصنوعی دو Profile انتقال واقعی parser بین بانک‌ها را ثابت نمی‌کند."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -4834,16 +4938,18 @@
               "text": "- چهار مرز معماری: هسته عمومی مستقل از حوزه، لایه مشترک بانکداری، Profile بانک، Adapter اختصاصی. منطق عمومی و بانکی را دوباره در Adapter نساز؛ انتخابگر و استثنای واقعی بانک را به هسته تحمیل نکن. ساخت قابلیت فرضی برای بانک‌های آینده ممنوع؛ کمبود واقعی هسته را با نمونه و اثر ثبت کن."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -4868,16 +4974,18 @@
               "text": "- چهار مرز معماری: هسته عمومی مستقل از حوزه، لایه مشترک بانکداری، Profile بانک، Adapter اختصاصی. منطق عمومی و بانکی را دوباره در Adapter نساز؛ انتخابگر و استثنای واقعی بانک را به هسته تحمیل نکن. ساخت قابلیت فرضی برای بانک‌های آینده ممنوع؛ کمبود واقعی هسته را با نمونه و اثر ثبت کن."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -5644,16 +5752,18 @@
               "text": "- پنج معیار صفر تا دو: صحت، کامل بودن، اعتبار/ردیابی منبع، تازگی و اجرای ابزار. امتیاز از ۲۰۰ کیفیت پاسخ است نه درصد تکمیل مهندسی. علت کسر هر امتیاز جدا: نقص کد، یکپارچگی، بازیابی/استخراج، محدودیت مستند منبع، نقص آزمون، یا نامشخص. نبود خطای SDK دلیل نبود نقص نیست. مجموع کسرها باید با اختلاف امتیاز سازگار باشد."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -5683,16 +5793,18 @@
               "text": "- آزمون زنده MCP/STDIO با منبع رسمی و Assertion محتوایی در اولویت تخصیص زمان و پذیرش است؛ offline/replay/fixture فقط مکمل رگرسیون است و جای اثبات ارزش کاربردی را نمی‌گیرد."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -5722,16 +5834,18 @@
               "text": "- freshness، status، coverage و موفقیت محتوایی را مستقل ثبت کن. پاسخ مشتق از کاتالوگ یا cache همان فراخوانی را fetch تازه معرفی نکن. HTTP 200، ثبت ابزار یا discovery خوراک بدون خواندن XML/آیتم، موفقیت کاربردی نیست."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -5791,16 +5905,18 @@
               "text": "- برای هر قابلیت واقعی، یک آزمون مثبت با منبع معتبر و آزمون‌های منفی لازم بر اساس خطا و ریسک همان قابلیت انجام بده. نمونه پاسخ مجاز را برای regression بازاستفاده کن؛ از تکرار مجموعه‌های مصنوعی نامرتبط خودداری کن."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -5825,16 +5941,18 @@
               "text": "**قید الزام‌آور مالک (۳۰ نوامبر ۲۰۲۶):** توسعه، نصب، استفاده و اجرای خزشگر (Crawler) در هسته مشترک و MCPهای بانکی، حتی به‌صورت محدود یا هدفمند، ممنوع است. کشف منابع فقط با بررسی مستقیم نقشه سایت، منو، API رسمی مجاز و آدرس‌های مشخصِ مرتبط با قابلیت انجام شود؛ استخراج محتوا از پاسخ همان درخواست مجاز است، اما پیمایش خودکار یا بازگشتی پیوندها، frontier/BFS و گردآوری انبوه ممنوع است. جست‌وجو و تازه‌سازی فقط بر منابع مشخص و مجاز انجام شوند. این قید بر هر توصیه تاریخی متعارض مقدم است؛ سایر محدودیت‌های امنیتی و مجوزها بدون تغییر باقی می‌مانند."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -5893,16 +6011,18 @@
               "text": "دامنه: ۱۵ ابزار اطلاعات عمومی، روش پیش‌فرض HTTPS GET ناشناس با TLS معتبر است. POST خواندنی در جعبه‌ابزار، ابزار ارزیابی و MCP مجاز است؛ اجرای هر عملیات مشخص فقط با مجوز اختصاصی مقصد/endpoint/روش/عملیات/ورودی، احراز read-only بودن و کنترل سهمیه و امنیت طبق SD-D02 مجاز است. این قاعده مجوز عام برای هر endpoint یا بانک نیست. POST نوشتنی، login و تراکنش ممنوع‌اند؛ در هر مأموریت، دامنهٔ مجاز همان مأموریت تعیین می‌کند چه endpointی فراخوانی شود. هدف برنامه‌ریزی ۶۰ دقیقه برای یک بانک و ظرفیت ۷–۸ بانک در روز هنوز اثبات نشده؛ سقف هر مأموریت را مالک تعیین می‌کند. پذیرش و سرعت جدا گزارش شوند. این نسخه جایگزین روش تاریخی کپی سورس بانک مرجع است. نسخه پیشین خارج مسیر فعال حفظ می‌شود."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -6277,16 +6397,18 @@
               "text": "- نسخه را با metadata نصب‌شده (`importlib.metadata.version`) تطبیق بده؛ مقدار `__version__` در نصب واقعی باید با metadata برابر باشد؛ نام فایل به‌تنهایی کافی نیست. قالب توسعه باید در Wheel نصب‌شده، Profile خارجی متعلق به بانک را با مسیر صریح و مستقل از محل نصب ماژول پیدا کند؛ موفقیت اجرای `PYTHONPATH` یا editable، پذیرش نصب مستقل نیست. قالب/lock که به نسخه یا مسیر قدیمی اشاره دارد پیش از ساخت بانک تعیین تکلیف شود."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -6331,16 +6453,18 @@
               "text": "- نسخه و SHA-256 Wheel هسته، dependency بانک، `pip check`، مسیر import واقعی و عدم وجود `shahab_mcp_core/` در Wheel بانک را ثبت کن. نسخه‌های قدیمی آرشیوی و غیرمرجع‌اند. ارتقا خودکار انجام نشود."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -6365,16 +6489,18 @@
               "text": "- نسخه و SHA-256 Wheel هسته، dependency بانک، `pip check`، مسیر import واقعی و عدم وجود `shahab_mcp_core/` در Wheel بانک را ثبت کن. نسخه‌های قدیمی آرشیوی و غیرمرجع‌اند. ارتقا خودکار انجام نشود."
             }
           ],
-          "claim_status_in_graph": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "HISTORICAL_BASELINE_PRESERVED_AND_CURRENTLY_RECONCILED",
+        "status": "SOURCE_SUPPORTED_CURRENTLY_RECONCILED",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "NOT_APPLICABLE_NODE",
         "limitations_preserved": "YES",
-        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning."
+        "notes": "Historical baseline node identity and proposition are preserved; the current source text and locator support the node meaning.",
+        "semantic_review": "Matched current source proposition and locator; witness label resolved while preserving the original status."
       }
     },
     {
@@ -13975,10 +14101,10 @@
     },
     {
       "item_type": "directed_relation",
-      "graph_item_id": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary --implements--> docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes",
+      "graph_item_id": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes",
       "source_node_id": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary",
       "target_node_id": "docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes",
-      "relation_label": "implements",
+      "relation_label": "conceptually_related_to",
       "node_label": null,
       "historical_baseline_item": false,
       "graph_origin": "semantic",
@@ -14080,17 +14206,21 @@
               "text": ""
             }
           ],
-          "claim_status_in_graph": "RELATION_REQUIRES_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "INFERRED",
+          "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "SOURCE_SUPPORTED_EXACT_GRAPHIFY_DIRECTED_MATCH",
-        "source_support": "DIRECT_GRAPHIFY_EXTRACTION_AND_APPROVED_SOURCE",
+        "status": "INFERRED_RELATION_RETAINED_AFTER_TEXT_REVIEW",
+        "source_support": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
         "semantic_fidelity": "MATCH",
         "directionality": "PRESERVED_SOURCE_TO_TARGET",
         "limitations_preserved": "YES",
-        "notes": "The existing crosswalk records an exact source-node / relation-type / target-node match with direction_preserved=true. The complete current source passage at بخش 5–6، خطوط 143–160 supports this extracted relation; no relation was inferred or reversed."
-      }
+        "notes": "Lessons §§5–6 (lines 143–160) present authentication/session and write/idempotency as separate historical, out-of-scope chapters. The former does not implement the latter; retain a directional inferred conceptual association only, without turning historical material into authorization.",
+        "semantic_review_reason": "Lessons §§5–6 (lines 143–160) present authentication/session and write/idempotency as separate historical, out-of-scope chapters. The former does not implement the latter; retain a directional inferred conceptual association only, without turning historical material into authorization."
+      },
+      "previous_graph_item_id": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary --implements--> docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes",
+      "previous_relation_label": "implements"
     },
     {
       "item_type": "directed_relation",
@@ -17525,16 +17655,18 @@
               "text": ""
             }
           ],
-          "claim_status_in_graph": "RELATION_REQUIRES_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "INFERRED",
+          "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "SOURCE_SUPPORTED_EXACT_GRAPHIFY_DIRECTED_MATCH",
-        "source_support": "DIRECT_GRAPHIFY_EXTRACTION_AND_APPROVED_SOURCE",
+        "status": "INFERRED_RELATION_RETAINED_AFTER_TEXT_REVIEW",
+        "source_support": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
         "semantic_fidelity": "MATCH",
         "directionality": "PRESERVED_SOURCE_TO_TARGET",
         "limitations_preserved": "YES",
-        "notes": "The existing crosswalk records an exact source-node / relation-type / target-node match with direction_preserved=true. The complete current source passage at خطوط 70–77 supports this extracted relation; no relation was inferred or reversed."
+        "notes": "Only separate C01–C03 lifecycle and TK08 parser lessons occur in lines 70–77; no sentence asserts this cross-lesson relation.",
+        "semantic_review_reason": "Only separate C01–C03 lifecycle and TK08 parser lessons occur in lines 70–77; no sentence asserts this cross-lesson relation."
       }
     },
     {
@@ -17704,16 +17836,18 @@
               "text": ""
             }
           ],
-          "claim_status_in_graph": "RELATION_REQUIRES_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "INFERRED",
+          "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "SOURCE_SUPPORTED_EXACT_GRAPHIFY_DIRECTED_MATCH",
-        "source_support": "DIRECT_GRAPHIFY_EXTRACTION_AND_APPROVED_SOURCE",
+        "status": "INFERRED_RELATION_RETAINED_AFTER_TEXT_REVIEW",
+        "source_support": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
         "semantic_fidelity": "MATCH",
         "directionality": "PRESERVED_SOURCE_TO_TARGET",
         "limitations_preserved": "YES",
-        "notes": "The existing crosswalk records an exact source-node / relation-type / target-node match with direction_preserved=true. The complete current source passage at اصول اجرایی و بخش 9، خطوط 9–18، 251–270 supports this extracted relation; no relation was inferred or reversed."
+        "notes": "Lines 9–18 describe incremental capability work and lines 251–270 describe measurement; co-presence does not state a direct relation between them.",
+        "semantic_review_reason": "Lines 9–18 describe incremental capability work and lines 251–270 describe measurement; co-presence does not state a direct relation between them."
       }
     },
     {
@@ -17787,16 +17921,18 @@
               "text": "| `<p>_read_document` | document_id, page_range, sheet, max_rows, max_chars | استخراج عمومی هسته در صورت وجود؛ PDF/XLSX در صورت قالب واقعی؛ MIME/امضا، حجم و unpack، کیفیت متن و OCR لازم | یک فایل واقعی هر قالب پشتیبانی‌شده، hash/text/table؛ عدم تعمیم XLSX به XLS |"
             }
           ],
-          "claim_status_in_graph": "RELATION_REQUIRES_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "INFERRED",
+          "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "SOURCE_SUPPORTED_BASELINE_EDGE_DIRECTION_PRESERVED",
-        "source_support": "DIRECT_CURRENT_SOURCE",
+        "status": "INFERRED_RELATION_RETAINED_AFTER_TEXT_REVIEW",
+        "source_support": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
         "semantic_fidelity": "MATCH",
         "directionality": "PRESERVED_SOURCE_TO_TARGET",
         "limitations_preserved": "YES",
-        "notes": "The current approved source passage supports the related concepts. This relation is explicitly a semantic association, not causation or identity; historical source→target orientation and relation type are preserved. Current locator: 119."
+        "notes": "Playbook line 119 specifies document reading and format evidence; it does not assert the C04 candidate-to-verified chain.",
+        "semantic_review_reason": "Playbook line 119 specifies document reading and format evidence; it does not assert the C04 candidate-to-verified chain."
       }
     },
     {
@@ -17826,16 +17962,18 @@
               "text": "- هر ابزار مستقل باید بدون فراخوانی قبلی ابزار دیگر مسیر اختصاصی خود را از رجیستر پایدار یا دریافت مستقیم منبع مشخص بازیابی کند. شناسه‌های صادرشده پس از Restart معتبر بمانند؛ Cache پیش‌شرط صحت نباشد."
             }
           ],
-          "claim_status_in_graph": "RELATION_REQUIRES_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "SOURCE_SUPPORTED_BASELINE_EDGE_DIRECTION_PRESERVED",
+        "status": "SOURCE_SUPPORTED_DIRECT_RELATION_AFTER_TEXT_REVIEW",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "PRESERVED_SOURCE_TO_TARGET",
         "limitations_preserved": "YES",
-        "notes": "The current approved source passage supports the related concepts. This relation is explicitly a semantic association, not causation or identity; historical source→target orientation and relation type are preserved. Current locator: 72,129."
+        "notes": "Lessons lines 72 and 129 explicitly connect typed registry lifecycle, persistent public-tool registry, and stable IDs across restart.",
+        "semantic_review_reason": "Lessons lines 72 and 129 explicitly connect typed registry lifecycle, persistent public-tool registry, and stable IDs across restart."
       }
     },
     {
@@ -17870,16 +18008,18 @@
               "text": "- در Cache Hit نیز سقف حجم، نوع محتوا و محدودیت‌های درخواست فعلی را اعمال کن؛ تازگی و زمان مشاهده را از منشأ هر قلم تعیین کن."
             }
           ],
-          "claim_status_in_graph": "RELATION_REQUIRES_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "SOURCE_SUPPORTED_BASELINE_EDGE_DIRECTION_PRESERVED",
+        "status": "SOURCE_SUPPORTED_DIRECT_RELATION_AFTER_TEXT_REVIEW",
         "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "PRESERVED_SOURCE_TO_TARGET",
         "limitations_preserved": "YES",
-        "notes": "The current approved source passage supports the related concepts. This relation is explicitly a semantic association, not causation or identity; historical source→target orientation and relation type are preserved. Current locator: 165-167."
+        "notes": "Lessons lines 165–167 and Playbook line 129 both expressly define freshness at source/item level.",
+        "semantic_review_reason": "Lessons lines 165–167 and Playbook line 129 both expressly define freshness at source/item level."
       }
     },
     {
@@ -17939,16 +18079,18 @@
               "text": ""
             }
           ],
-          "claim_status_in_graph": "RELATION_REQUIRES_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "INFERRED",
+          "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "SOURCE_SUPPORTED_EXACT_GRAPHIFY_DIRECTED_MATCH",
-        "source_support": "DIRECT_GRAPHIFY_EXTRACTION_AND_APPROVED_SOURCE",
+        "status": "INFERRED_RELATION_RETAINED_AFTER_TEXT_REVIEW",
+        "source_support": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
         "semantic_fidelity": "MATCH",
         "directionality": "PRESERVED_SOURCE_TO_TARGET",
         "limitations_preserved": "YES",
-        "notes": "The existing crosswalk records an exact source-node / relation-type / target-node match with direction_preserved=true. The complete current source passage at درس PR7/PR11 و PR2، خطوط 62–69 supports this extracted relation; no relation was inferred or reversed."
+        "notes": "Lessons lines 62–69 place network-error taxonomy and REA-versus-parser distinction in adjacent but separate lessons; no explicit relation is asserted.",
+        "semantic_review_reason": "Lessons lines 62–69 place network-error taxonomy and REA-versus-parser distinction in adjacent but separate lessons; no explicit relation is asserted."
       }
     },
     {
@@ -18033,16 +18175,18 @@
               "text": "- قبل از شروع یا ادامه، مسیر مطلق پروژه، هویت بانک، نسخه مرجع، Checkpoint و هش فایل‌های ضروری را تطبیق بده؛ آرشیو پژوهشی را فضای توسعه فعال تلقی نکن. در اختلاف مسیر، پیش از نوشتن یا تکرار آزمون وضعیت را بازیابی کن."
             }
           ],
-          "claim_status_in_graph": "RELATION_REQUIRES_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "EXTRACTED",
+          "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "SOURCE_SUPPORTED_EXACT_GRAPHIFY_DIRECTED_MATCH",
-        "source_support": "DIRECT_GRAPHIFY_EXTRACTION_AND_APPROVED_SOURCE",
+        "status": "SOURCE_SUPPORTED_DIRECT_RELATION_AFTER_TEXT_REVIEW",
+        "source_support": "DIRECT_CURRENT_SOURCE",
         "semantic_fidelity": "MATCH",
         "directionality": "PRESERVED_SOURCE_TO_TARGET",
         "limitations_preserved": "YES",
-        "notes": "The existing crosswalk records an exact source-node / relation-type / target-node match with direction_preserved=true. The complete current source passage at مقدمه و اصول اجرایی، خطوط 5–7، 9–18 supports this extracted relation; no relation was inferred or reversed."
+        "notes": "Lessons lines 5–7 identify official sources as authoritative, and line 12 explicitly starts the incremental workflow at the official source.",
+        "semantic_review_reason": "Lessons lines 5–7 identify official sources as authoritative, and line 12 explicitly starts the incremental workflow at the official source."
       }
     },
     {
@@ -18127,16 +18271,18 @@
               "text": ""
             }
           ],
-          "claim_status_in_graph": "RELATION_REQUIRES_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "INFERRED",
+          "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "SOURCE_SUPPORTED_EXACT_GRAPHIFY_DIRECTED_MATCH",
-        "source_support": "DIRECT_GRAPHIFY_EXTRACTION_AND_APPROVED_SOURCE",
+        "status": "INFERRED_RELATION_RETAINED_AFTER_TEXT_REVIEW",
+        "source_support": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
         "semantic_fidelity": "MATCH",
         "directionality": "PRESERVED_SOURCE_TO_TARGET",
         "limitations_preserved": "YES",
-        "notes": "The existing crosswalk records an exact source-node / relation-type / target-node match with direction_preserved=true. The complete current source passage at درس PR3 و بخش 8، خطوط 193–196، 222–230 supports this extracted relation; no relation was inferred or reversed."
+        "notes": "Lines 193–196 describe historical run identity and lines 222–230 describe the fixed rubric; their shared test context does not assert the relation.",
+        "semantic_review_reason": "Lines 193–196 describe historical run identity and lines 222–230 describe the fixed rubric; their shared test context does not assert the relation."
       }
     },
     {
@@ -18161,16 +18307,18 @@
               "text": "| `<p>_categories` | parent_id, query, limit | رجیستر sitemap؛ root و taxonomy بانک؛ گروه رسمی/داخلی جدا؛ readiness از گراف معتبر | والد/فرزند واقعی و جست‌وجوی عنوان |"
             }
           ],
-          "claim_status_in_graph": "RELATION_REQUIRES_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "INFERRED",
+          "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "SOURCE_SUPPORTED_BASELINE_EDGE_DIRECTION_PRESERVED",
-        "source_support": "DIRECT_CURRENT_SOURCE",
+        "status": "INFERRED_RELATION_RETAINED_AFTER_TEXT_REVIEW",
+        "source_support": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
         "semantic_fidelity": "MATCH",
         "directionality": "PRESERVED_SOURCE_TO_TARGET",
         "limitations_preserved": "YES",
-        "notes": "The current approved source passage supports the related concepts. This relation is explicitly a semantic association, not causation or identity; historical source→target orientation and relation type are preserved. Current locator: 112."
+        "notes": "Playbook line 112 names category-tool behavior; it does not explicitly assert the C01 identity/multimembership lesson.",
+        "semantic_review_reason": "Playbook line 112 names category-tool behavior; it does not explicitly assert the C01 identity/multimembership lesson."
       }
     },
     {
@@ -18195,16 +18343,18 @@
               "text": "| `<p>_contact` | channel_type, department | منابع تماس و سازمانی، کاربرد هر کانال، بدون submit فرم | تطبیق تلفن/کانال و فیلتر با منبع رسمی |"
             }
           ],
-          "claim_status_in_graph": "RELATION_REQUIRES_SEMANTIC_REVIEW"
+          "claim_status_in_graph": "INFERRED",
+          "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW"
         }
       ],
       "adjudication": {
-        "status": "SOURCE_SUPPORTED_BASELINE_EDGE_DIRECTION_PRESERVED",
-        "source_support": "DIRECT_CURRENT_SOURCE",
+        "status": "INFERRED_RELATION_RETAINED_AFTER_TEXT_REVIEW",
+        "source_support": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
         "semantic_fidelity": "MATCH",
         "directionality": "PRESERVED_SOURCE_TO_TARGET",
         "limitations_preserved": "YES",
-        "notes": "The current approved source passage supports the related concepts. This relation is explicitly a semantic association, not causation or identity; historical source→target orientation and relation type are preserved. Current locator: 121."
+        "notes": "Playbook line 121 specifies contact-tool behavior; the separate Lessons evidence-extraction concept is not related by an explicit proposition there.",
+        "semantic_review_reason": "Playbook line 121 specifies contact-tool behavior; the separate Lessons evidence-extraction concept is not related by an explicit proposition there."
       }
     },
     {
@@ -40356,7 +40506,7 @@
     }
   },
   "note": "All graph items and source claim lines now have exact current source text, a semantic disposition, and a reviewed status. The matrix does not claim owner acceptance, independent review, merge, or release.",
-  "graph_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+  "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
   "semantic_findings": {
     "historical_nodes_relations_hyperedge": "All 87 baseline nodes, 82 directed relations, and 1 hyperedge remain; current source support and direction were reviewed.",
     "obsolete_relation_replacement": "No baseline directed relation was unsupported or obsolete after source review; none was removed. The prior GET-only wording remains preserved only as historical_claim while current policy is separate.",
@@ -40371,6 +40521,21 @@
       "shahab_mcp_engineering_lessons_evidence_chain"
     ],
     "parallel_relations": "Five valid parallel endpoint groups remain preserved in the JSON multigraph; no DiGraph projection used to remove variants.",
-    "approved_sources_unchanged": true
+    "approved_sources_unchanged": true,
+    "N01_relation_classification": "10 individually source-reviewed: 3 EXTRACTED/direct, 7 INFERRED retained; no blanket promotion.",
+    "N02_historical_write_relation": "implements replaced by inferred conceptually_related_to; both historical nodes, source direction, and out-of-scope limitation preserved.",
+    "N03_witness_labels": "61/61 node and 158/158 relation review witnesses reconciled; previous labels retained per witness; unresolved review labels: 0.",
+    "N04_graph_hash": "current_graph_sha256 and top-level graph_sha256 equal the actual candidate graph bytes; the stale previous audit-input hash is explicitly historical."
+  },
+  "witness_reconciliation": {
+    "node_witnesses_reviewed": 61,
+    "node_witnesses_currently_extracted": 61,
+    "relation_witnesses_reviewed": 158,
+    "relation_witnesses_currently_extracted": 149,
+    "relation_witnesses_currently_inferred": 9,
+    "unreviewed_node_witnesses": 0,
+    "unreviewed_relation_witnesses": 0,
+    "previous_labels_preserved": true,
+    "method": "Exact graph item ID/source/locator mapping to existing semantic audit; no bulk promotion without item-level review."
   }
 }

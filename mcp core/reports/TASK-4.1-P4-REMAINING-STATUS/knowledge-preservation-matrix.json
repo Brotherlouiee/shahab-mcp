@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "status": "PARTIAL_OWNER_AUDIT_PENDING",
-  "p4_g3": "OPEN",
+  "status": "TECHNICAL_REVIEW_COMPLETE_OWNER_ACCEPTANCE_PENDING",
+  "p4_g3": "READY_FOR_OWNER_REVIEW_PENDING_OWNER_ACCEPTANCE",
   "baseline": {
     "sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
     "nodes": 87,
@@ -9,13 +9,13 @@
     "hyperedges": 1
   },
   "candidate": {
-    "sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9",
+    "sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
     "nodes": 170,
     "directed_relations": 200,
     "hyperedges": 3,
     "unique_directed_endpoint_pairs": 195,
     "graphify_post_build_edges": 195,
-    "unassigned_community_nodes": 20
+    "unassigned_community_nodes": 0
   },
   "preservation": {
     "all_87_historical_node_ids_present": true,
@@ -48,7 +48,16 @@
     "source_node_count": 116,
     "extracted_relations": 77,
     "extracted_hyperedges": 2,
-    "semantic_claim_review": "PENDING"
+    "semantic_claim_review": "COMPLETE_TECHNICAL_REVIEW_READY_FOR_OWNER_REVIEW",
+    "witness_reconciliation": {
+      "node_witnesses_reviewed": 61,
+      "node_witnesses_currently_extracted": 61,
+      "relation_witnesses_reviewed": 158,
+      "relation_witnesses_currently_extracted": 149,
+      "relation_witnesses_currently_inferred": 9,
+      "unreviewed_node_witnesses": 0,
+      "unreviewed_relation_witnesses": 0
+    }
   },
   "retrieval": {
     "historical_suite": "C01-C09/S01-S10, 28 frozen cases",
@@ -71,13 +80,15 @@
     "helper_new_scenario_total": 8,
     "helper_over_budget_cases": 0,
     "model_token_telemetry": "NOT_MEASURED",
-    "status": "PARTIAL: final native retrieval has 25/28 full-anchor cases and 37/40 anchors, equal to prior and below baseline (26/28, 38/40); over-budget cases rise to 17/28 and mean nodes to 30.54 versus prior 16/28 and 27.75. Helper full-anchor and direct-source results are separate; total model-token telemetry is NOT_MEASURED.",
+    "status": "HISTORICAL_ONLY_PRECORRECTION_GRAPH; final-graph S09 checked separately",
     "baseline_all_expected_anchor_cases": 26,
     "prior_candidate_all_expected_anchor_cases": 25,
     "final_candidate_all_expected_anchor_cases": 25,
     "baseline_matched_expected_anchors": "38/40",
     "prior_candidate_matched_expected_anchors": "37/40",
-    "final_candidate_matched_expected_anchors": "37/40"
+    "final_candidate_matched_expected_anchors": "37/40",
+    "graph_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+    "scope_note": "All counts in this section are historical retrieval observations for the pre-correction candidate graph SHA 4635…; this scoped correction did not rerun the full suite. Final-graph targeted S09 evidence is recorded separately."
   },
   "owner_independent_review": {
     "required": true,

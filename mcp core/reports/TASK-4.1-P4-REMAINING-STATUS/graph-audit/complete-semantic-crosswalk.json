@@ -450,11 +450,13 @@
         "docs_shahab_mcp_engineering_lessons_incremental_capability_workflow"
       ],
       "direction_preserved": true,
-      "classification": "EXACT_DIRECTED_MATCH",
+      "classification": "SOURCE_SUPPORTED_DIRECT_RELATION",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "مقدمه و اصول اجرایی، خطوط 5–7، 9–18",
-      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
-      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
+      "semantic_status": "REVIEWED_SOURCE_DIRECT_RELATION",
+      "semantic_adjudication": "Lessons lines 5–7 identify official sources as authoritative, and line 12 explicitly starts the incremental workflow at the official source.",
+      "previous_semantic_status": "REVIEWED_SOURCE_DIRECT_RELATION",
+      "previous_classification": "SOURCE_SUPPORTED_DIRECT_RELATION"
     },
     {
       "kind": "directed_relation",
@@ -555,11 +557,13 @@
         "docs_shahab_mcp_engineering_lessons_rea_vs_html_parser"
       ],
       "direction_preserved": true,
-      "classification": "EXACT_DIRECTED_MATCH",
+      "classification": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR7/PR11 و PR2، خطوط 62–69",
-      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
-      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
+      "semantic_status": "REVIEWED_INFERRED_RELATION_RETAINED",
+      "semantic_adjudication": "Lessons lines 62–69 place network-error taxonomy and REA-versus-parser distinction in adjacent but separate lessons; no explicit relation is asserted.",
+      "previous_semantic_status": "REVIEWED_INFERRED_RELATION_RETAINED",
+      "previous_classification": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED"
     },
     {
       "kind": "directed_relation",
@@ -576,11 +580,13 @@
         "docs_shahab_mcp_engineering_lessons_link_local_context"
       ],
       "direction_preserved": true,
-      "classification": "EXACT_DIRECTED_MATCH",
+      "classification": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "خطوط 70–77",
-      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
-      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
+      "semantic_status": "REVIEWED_INFERRED_RELATION_RETAINED",
+      "semantic_adjudication": "Only separate C01–C03 lifecycle and TK08 parser lessons occur in lines 70–77; no sentence asserts this cross-lesson relation.",
+      "previous_semantic_status": "REVIEWED_INFERRED_RELATION_RETAINED",
+      "previous_classification": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED"
     },
     {
       "kind": "directed_relation",
@@ -695,18 +701,26 @@
       "source_canonical_id": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary",
       "target_canonical_id": "docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes",
       "extracted_relation": "implements",
-      "candidate_relation": "implements",
+      "candidate_relation": "conceptually_related_to",
       "candidate_signature": [
+        "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary",
+        "conceptually_related_to",
+        "docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes"
+      ],
+      "direction_preserved": true,
+      "classification": "SEMANTICALLY_CORRECTED_RELATION_TYPE_INFERRED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "بخش 5–6، خطوط 143–160",
+      "semantic_status": "REVIEWED_INFERRED_RELATION_RETAINED",
+      "semantic_adjudication": "Lessons §§5–6 (lines 143–160) present authentication/session and write/idempotency as separate historical, out-of-scope chapters. The former does not implement the latter; retain a directional inferred conceptual association only, without turning historical material into authorization.",
+      "previous_candidate_relation": "implements",
+      "previous_candidate_signature": [
         "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary",
         "implements",
         "docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes"
       ],
-      "direction_preserved": true,
-      "classification": "EXACT_DIRECTED_MATCH",
-      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-      "source_location": "بخش 5–6، خطوط 143–160",
-      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
-      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
+      "previous_semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
+      "previous_classification": "EXACT_DIRECTED_MATCH"
     },
     {
       "kind": "directed_relation",
@@ -786,11 +800,13 @@
         "docs_shahab_mcp_engineering_lessons_historical_run_identity"
       ],
       "direction_preserved": true,
-      "classification": "EXACT_DIRECTED_MATCH",
+      "classification": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "درس PR3 و بخش 8، خطوط 193–196، 222–230",
-      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
-      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
+      "semantic_status": "REVIEWED_INFERRED_RELATION_RETAINED",
+      "semantic_adjudication": "Lines 193–196 describe historical run identity and lines 222–230 describe the fixed rubric; their shared test context does not assert the relation.",
+      "previous_semantic_status": "REVIEWED_INFERRED_RELATION_RETAINED",
+      "previous_classification": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED"
     },
     {
       "kind": "directed_relation",
@@ -933,11 +949,13 @@
         "docs_shahab_mcp_engineering_lessons_incremental_capability_workflow"
       ],
       "direction_preserved": true,
-      "classification": "EXACT_DIRECTED_MATCH",
+      "classification": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "اصول اجرایی و بخش 9، خطوط 9–18، 251–270",
-      "semantic_status": "REVIEWED_SOURCE_SUPPORTED_EXACT_DIRECTED_MATCH",
-      "semantic_adjudication": "The extracted source-node, relation type, target-node signature exactly matches the current graph relation; direction_preserved is true and the cited current approved source line supports this relation."
+      "semantic_status": "REVIEWED_INFERRED_RELATION_RETAINED",
+      "semantic_adjudication": "Lines 9–18 describe incremental capability work and lines 251–270 describe measurement; co-presence does not state a direct relation between them.",
+      "previous_semantic_status": "REVIEWED_INFERRED_RELATION_RETAINED",
+      "previous_classification": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED"
     },
     {
       "kind": "directed_relation",

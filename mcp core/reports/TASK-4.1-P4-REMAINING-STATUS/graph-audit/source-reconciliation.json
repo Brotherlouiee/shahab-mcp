@@ -1868,7 +1868,7 @@
   "unchanged_anchor_count": 51,
   "rebased_anchor_count": 237,
   "unverified_anchors": [],
-  "candidate_graph_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+  "candidate_graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
   "semantic_review_summary": {
     "baseline_nodes": 87,
     "baseline_nodes_current_source_reconciled": 87,

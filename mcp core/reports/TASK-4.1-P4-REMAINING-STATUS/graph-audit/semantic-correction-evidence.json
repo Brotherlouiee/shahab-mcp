@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "mission": "TASK-4.1-P4-G3-SCOPE-CLOSURE",
+  "pr": 15,
+  "pr_status": "OPEN_DRAFT_OWNER_REVIEW_PENDING",
+  "pre_correction_head": "be8acfb3f41243d20a31c7b34da082080ad04089",
+  "graph_sha256_before": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+  "graph_sha256_final": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+  "graph_manifest_sha256_final": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6",
+  "sources": {
+    "SHAHAB_MCP_ENGINEERING_LESSONS.md": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
+    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86"
+  },
+  "reference_A_version_note": "Explicit filename with (3) suffix was absent. The available attached/checkpoint copies were byte-identical (SHA-256 274696d96d320132b0dbbfb0b8673fd2a2645646058f4c1fa19996ffd61d5bd5) and contained the required sections; filename/version suffix limitation retained.",
+  "n01": {
+    "before": "10 confidence=INFERRED graph edges had direct-source audit labels.",
+    "decisions": [
+      {
+        "item": 1,
+        "final_claim_status": "INFERRED",
+        "source_basis": "Lessons 70–77: C01–C03 and TK08 are separate lessons; no explicit cross-relation."
+      },
+      {
+        "item": 2,
+        "final_claim_status": "INFERRED",
+        "source_basis": "Lessons 9–18 and 251–270: workflow and performance guidance co-occur but relation is not asserted."
+      },
+      {
+        "item": 3,
+        "final_claim_status": "INFERRED",
+        "source_basis": "Playbook 119 describes document reading; it does not assert C04 verified-chain relation."
+      },
+      {
+        "item": 4,
+        "final_claim_status": "EXTRACTED",
+        "source_basis": "Lessons 72 and 129 explicitly connect typed registry lifecycle to persistent registry/stable IDs across restart."
+      },
+      {
+        "item": 5,
+        "final_claim_status": "EXTRACTED",
+        "source_basis": "Lessons 165–167 and Playbook 129 explicitly define freshness at source/item level."
+      },
+      {
+        "item": 6,
+        "final_claim_status": "INFERRED",
+        "source_basis": "Lessons 62–69 separate network error taxonomy and REA/parser distinction; relation is not asserted."
+      },
+      {
+        "item": 7,
+        "final_claim_status": "EXTRACTED",
+        "source_basis": "Lessons 5–7 identify official sources as authoritative; line 12 explicitly starts the workflow at an official source."
+      },
+      {
+        "item": 8,
+        "final_claim_status": "INFERRED",
+        "source_basis": "Lessons 193–196 and 222–230 share test context but do not assert this relation."
+      },
+      {
+        "item": 9,
+        "final_claim_status": "INFERRED",
+        "source_basis": "Playbook 112 specifies categories; it does not explicitly assert the C01 identity/multimembership relation."
+      },
+      {
+        "item": 10,
+        "final_claim_status": "INFERRED",
+        "source_basis": "Playbook 121 specifies contact tool behavior; it does not explicitly assert the separate contact evidence relation."
+      }
+    ],
+    "result": "3 direct EXTRACTED and 7 INFERRED. Every relation remains directional/source→target; no relation was removed."
+  },
+  "n02": {
+    "before": "historical_auth_write_boundary --implements--> idempotency_uncertain_outcomes, EXTRACTED 1.0; audit called it direct and non-baseline.",
+    "after": "same endpoints with conceptually_related_to, INFERRED 0.85; historical material remains out of scope and is not authorization. Previous relation/signature/confidence and node content preserved in evidence.",
+    "source": "Lessons §§5–6, lines 143–160; distinct headings mark both subjects historical/out-of-scope; lines 152–159 describe controls, not that auth boundary implements idempotency."
+  },
+  "n03": {
+    "before": "61 node and 158 relation evidence labels open.",
+    "after": {
+      "node_witnesses": {
+        "reviewed": 61,
+        "EXTRACTED": 61,
+        "unreviewed": 0
+      },
+      "relation_witnesses": {
+        "reviewed": 158,
+        "EXTRACTED": 149,
+        "INFERRED": 9,
+        "unreviewed": 0
+      }
+    },
+    "previous_status_retained_per_witness": true,
+    "mapping": "Exact graph item ID, source file and locator mapped to existing graph-item semantic audit; no blanket promotion."
+  },
+  "n04": {
+    "final_graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+    "graph_markdown_sha256": "d6f062e8828ba7a6b165b6b760e2e654185c48c2670c0d14aa202f114ec2cdfb",
+    "manifest_sha256": "54d944acdce546b63a3e5b160d574c0cdafdddcb3f5adf828bef1fc85854efee",
+    "old_stale_audit_input_sha256": "1032ead386d2796bc5378ea6b508ea4b4ff2ddfff0ad281f11979ef25ec364a5",
+    "old_prior_candidate_graph_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+    "note": "Historical hashes preserved with explicit roles; all current pointers updated to bytes they describe."
+  },
+  "s09": {
+    "frozen_suite_unchanged": true,
+    "fresh_final_graphify_result": "graph-audit/s09-final-graphify-retrieval.json",
+    "current_source_lines": [
+      89,
+      90,
+      107,
+      129
+    ],
+    "owner_acceptance": "PENDING; not inferred."
+  },
+  "lookup_knowledge": {
+    "script": "mcp core/scripts/lookup_knowledge.py",
+    "targeted_queries": 12,
+    "verified_file_lookup_results": 12,
+    "evidence_file": "graph-audit/lookup-knowledge-final-correction.json",
+    "limitation": "Lookup verifies graph/source hashes and provides source candidates; source passages were read independently."
+  },
+  "validation": {
+    "validator_status": "PASS",
+    "validator_evidence": "graph-audit/independent-graph-validator.json",
+    "graphify_diagnose": "graph-audit/diagnose-multigraph.json",
+    "raw_directed_relations": 200,
+    "unique_directed_endpoint_pairs": 195,
+    "parallel_endpoint_groups": 5,
+    "graphify_projection_edges": 195,
+    "projection_loss_note": "Graphify DiGraph projection collapses five same-endpoint relation variants; JSON multigraph retains all 200."
+  },
+  "gates": {
+    "P4-G3": "READY_FOR_OWNER_REVIEW; owner acceptance pending",
+    "P4-G5": "PARTIAL; ST-G4 and independent GOLD_PENDING semantic acceptance remain open; GOLD_PENDING alone does not block Toolkit acceptance; retrieval-helper experiments are not an active gate.",
+    "merge_tag_release": "NOT_PERFORMED"
+  },
+  "historical_baseline": {
+    "nodes": 87,
+    "directed_relations": 82,
+    "hyperedges": 1,
+    "preserved": true,
+    "parent_sources_unchanged": true
+  },
+  "retrieval_history": {
+    "prior_standard_graphify_cases": 7,
+    "prior_graph_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+    "reused_as_current_results": false,
+    "targeted_final_graph_queries": 1,
+    "final_graph_s09_query": "graph-audit/s09-final-graphify-retrieval.json"
+  },
+  "graph_markdown_sha256": "bb3b6bb8b4ee99e1eca7886367efff74846299c4742604dd1fb43e9fbabb884a"
+}

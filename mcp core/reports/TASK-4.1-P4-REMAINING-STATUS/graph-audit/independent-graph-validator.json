@@ -1,7 +1,7 @@
 {
   "status": "PASS",
   "checks": {
-    "graph_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+    "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
     "source_sha256": {
       "SHAHAB_MCP_ENGINEERING_LESSONS.md": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
       "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86"
@@ -41,7 +41,7 @@
         "INFERRED_RETAINED": 6,
         "SOURCE_SUPPORTED": 36
       },
-      "graph_input_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221"
+      "graph_input_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d"
     },
     "open_acceptance_gates": {
       "owner_review": "PENDING: owner to review final graph, manifest, preservation matrix, semantic crosswalk/source audit, and Graphify retrieval evidence."

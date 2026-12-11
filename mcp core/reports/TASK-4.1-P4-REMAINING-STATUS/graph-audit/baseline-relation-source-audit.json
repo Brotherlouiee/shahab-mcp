@@ -1716,14 +1716,16 @@
       "current_source_location": "112",
       "source_anchor_reconciled": true,
       "source_anchor_status": "CURRENT_APPROVED_SOURCE_LOCATION",
-      "semantic_disposition": "Current approved source passages support the related concepts. The relation is an association, not an identity or causal claim; the historical source→target orientation and relation type remain unchanged. Current source locator: BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:112.",
-      "semantic_status": "CURRENT_SOURCE_SUPPORTED_DIRECTION_PRESERVED",
+      "semantic_disposition": "Playbook line 112 names category-tool behavior; it does not explicitly assert the C01 identity/multimembership lesson.",
+      "semantic_status": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
       "semantic_review": {
-        "status": "SUPPORTED",
+        "status": "INFERRED_RETAINED",
         "direction": "source_to_target_preserved",
-        "source_support": "DIRECT_CURRENT_APPROVED_SOURCE",
-        "limitations_preserved": "YES"
-      }
+        "source_support": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
+        "limitations_preserved": "YES",
+        "reason": "Playbook line 112 names category-tool behavior; it does not explicitly assert the C01 identity/multimembership lesson."
+      },
+      "previous_source_support": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED"
     },
     {
       "baseline_index": 79,
@@ -1738,14 +1740,16 @@
       "current_source_location": "121",
       "source_anchor_reconciled": true,
       "source_anchor_status": "CURRENT_APPROVED_SOURCE_LOCATION",
-      "semantic_disposition": "Current approved source passages support the related concepts. The relation is an association, not an identity or causal claim; the historical source→target orientation and relation type remain unchanged. Current source locator: BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:121.",
-      "semantic_status": "CURRENT_SOURCE_SUPPORTED_DIRECTION_PRESERVED",
+      "semantic_disposition": "Playbook line 121 specifies contact-tool behavior; the separate Lessons evidence-extraction concept is not related by an explicit proposition there.",
+      "semantic_status": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
       "semantic_review": {
-        "status": "SUPPORTED",
+        "status": "INFERRED_RETAINED",
         "direction": "source_to_target_preserved",
-        "source_support": "DIRECT_CURRENT_APPROVED_SOURCE",
-        "limitations_preserved": "YES"
-      }
+        "source_support": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
+        "limitations_preserved": "YES",
+        "reason": "Playbook line 121 specifies contact-tool behavior; the separate Lessons evidence-extraction concept is not related by an explicit proposition there."
+      },
+      "previous_source_support": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED"
     },
     {
       "baseline_index": 80,
@@ -1760,14 +1764,16 @@
       "current_source_location": "119",
       "source_anchor_reconciled": true,
       "source_anchor_status": "CURRENT_APPROVED_SOURCE_LOCATION",
-      "semantic_disposition": "Current approved source passages support the related concepts. The relation is an association, not an identity or causal claim; the historical source→target orientation and relation type remain unchanged. Current source locator: BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:119.",
-      "semantic_status": "CURRENT_SOURCE_SUPPORTED_DIRECTION_PRESERVED",
+      "semantic_disposition": "Playbook line 119 specifies document reading and format evidence; it does not assert the C04 candidate-to-verified chain.",
+      "semantic_status": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
       "semantic_review": {
-        "status": "SUPPORTED",
+        "status": "INFERRED_RETAINED",
         "direction": "source_to_target_preserved",
-        "source_support": "DIRECT_CURRENT_APPROVED_SOURCE",
-        "limitations_preserved": "YES"
-      }
+        "source_support": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED",
+        "limitations_preserved": "YES",
+        "reason": "Playbook line 119 specifies document reading and format evidence; it does not assert the C04 candidate-to-verified chain."
+      },
+      "previous_source_support": "INFERRED_ENDPOINTS_SOURCE_SUPPORTED"
     },
     {
       "baseline_index": 81,
@@ -1782,14 +1788,16 @@
       "current_source_location": "72,129",
       "source_anchor_reconciled": true,
       "source_anchor_status": "CURRENT_APPROVED_SOURCE_LOCATION",
-      "semantic_disposition": "Current approved source passages support the related concepts. The relation is an association, not an identity or causal claim; the historical source→target orientation and relation type remain unchanged. Current source locator: SHAHAB_MCP_ENGINEERING_LESSONS.md:72,129.",
-      "semantic_status": "CURRENT_SOURCE_SUPPORTED_DIRECTION_PRESERVED",
+      "semantic_disposition": "Lessons lines 72 and 129 explicitly connect typed registry lifecycle, persistent public-tool registry, and stable IDs across restart.",
+      "semantic_status": "CURRENT_SOURCE_DIRECT_RELATION",
       "semantic_review": {
         "status": "SUPPORTED",
         "direction": "source_to_target_preserved",
         "source_support": "DIRECT_CURRENT_APPROVED_SOURCE",
-        "limitations_preserved": "YES"
-      }
+        "limitations_preserved": "YES",
+        "reason": "Lessons lines 72 and 129 explicitly connect typed registry lifecycle, persistent public-tool registry, and stable IDs across restart."
+      },
+      "previous_source_support": "DIRECT_CURRENT_APPROVED_SOURCE"
     },
     {
       "baseline_index": 82,
@@ -1804,14 +1812,16 @@
       "current_source_location": "165-167",
       "source_anchor_reconciled": true,
       "source_anchor_status": "CURRENT_APPROVED_SOURCE_LOCATION",
-      "semantic_disposition": "Current approved source passages support the related concepts. The relation is an association, not an identity or causal claim; the historical source→target orientation and relation type remain unchanged. Current source locator: SHAHAB_MCP_ENGINEERING_LESSONS.md:165-167.",
-      "semantic_status": "CURRENT_SOURCE_SUPPORTED_DIRECTION_PRESERVED",
+      "semantic_disposition": "Lessons lines 165–167 and Playbook line 129 both expressly define freshness at source/item level.",
+      "semantic_status": "CURRENT_SOURCE_DIRECT_RELATION",
       "semantic_review": {
         "status": "SUPPORTED",
         "direction": "source_to_target_preserved",
         "source_support": "DIRECT_CURRENT_APPROVED_SOURCE",
-        "limitations_preserved": "YES"
-      }
+        "limitations_preserved": "YES",
+        "reason": "Lessons lines 165–167 and Playbook line 129 both expressly define freshness at source/item level."
+      },
+      "previous_source_support": "DIRECT_CURRENT_APPROVED_SOURCE"
     }
   ],
   "obsolete_claim_review": {
@@ -1840,7 +1850,7 @@
     ],
     "semantic_acceptance": "The historic GET-only phrase remains in the current_read_only_scope node’s historical_claim field. Current approved lines 5 and 44–47 define the current GET-default plus exact-authorized read-only POST policy. No valid baseline relationship was deleted or replaced."
   },
-  "candidate_graph_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+  "candidate_graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
   "semantic_review_summary": {
     "baseline_relations": 82,
     "source_anchors_reconciled": 82,

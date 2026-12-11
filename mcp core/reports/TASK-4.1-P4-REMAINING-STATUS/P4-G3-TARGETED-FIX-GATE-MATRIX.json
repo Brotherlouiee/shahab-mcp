@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "mission": "TASK-4.1-P4-G3-TARGETED-FIX",
-  "status": "PARTIAL_REVIEW_REQUIRED; P4-G3_OPEN",
+  "status": "READY_FOR_OWNER_REVIEW; OWNER_ACCEPTANCE_PENDING",
   "pr": "15 draft",
-  "generated_utc": "2026-12-11T11:58:55Z",
-  "graph_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+  "generated_utc": "2026-12-11T17:34:00Z",
+  "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
   "helper_sha256": "7ca6f2d5d2328bf8165cd7c809347c452f19770b98163c92e9c88b66de81795d",
   "gates": [
     {
@@ -27,8 +27,8 @@
     },
     {
       "gate": "global_semantic_review_170_200_3",
-      "status": "OPEN",
-      "evidence": "264 candidate-claim lines remain semantically unverified; baseline semantic acceptance is open"
+      "status": "COMPLETE_TECHNICAL_REVIEW_READY_FOR_OWNER_REVIEW",
+      "evidence": "170/170 nodes, 200/200 relations and 3/3 hyperedges item-reviewed; 263/263 claim lines; 61/61 node witnesses and 158/158 relation witnesses reconciled; N01-N04 corrections recorded."
     },
     {
       "gate": "graph_consistency_and_manifest",
@@ -42,7 +42,8 @@
         "parallel_groups": 5,
         "communities": 20,
         "unassigned_nodes": 0,
-        "JSON_MD_mirror": "PASS"
+        "JSON_MD_mirror": "PASS",
+        "candidate_graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d"
       }
     },
     {
@@ -52,7 +53,8 @@
         "maximum": 2,
         "mean": 1.978,
         "total": 91
-      }
+      },
+      "scope_note": "Historical experimental evidence only; not an active acceptance criterion for this correction mission."
     },
     {
       "gate": "current_46_question_coverage",
@@ -62,7 +64,8 @@
         "full_anchor_cases": 26,
         "required": "46/46",
         "essential_nodes": "44/52"
-      }
+      },
+      "scope_note": "Historical experimental evidence only; not an active acceptance criterion for this correction mission."
     },
     {
       "gate": "source_hash_and_whitelist_negative_tests",
@@ -164,5 +167,6 @@
   },
   "superseded_by": "gate-matrix.json (scope reset dated 2026-12-11)",
   "historical_snapshot_only": true,
-  "note": "Earlier strict optimizer acceptance matrix; failures are historical evidence and are out of scope for the active scope-reset semantic closure."
+  "note": "Earlier strict optimizer acceptance matrix; failures are historical evidence and are out of scope for the active scope-reset semantic closure.",
+  "manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6"
 }

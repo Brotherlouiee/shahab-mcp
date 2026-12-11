@@ -110,9 +110,11 @@
       "source_evidence": [
         {
           "label": "معماری runtime چهارلایه و جایگاه قرارداد ۱۵ ابزار — four-layer runtime architecture",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-          "source_location": "32"
+          "source_location": "32",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -226,9 +228,11 @@
       "source_evidence": [
         {
           "label": "قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-          "source_location": "99,107,111-125"
+          "source_location": "99,107,111-125",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -511,7 +515,9 @@
           "source_location": "111",
           "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
           "historical_source_location": "L106",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ],
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
@@ -536,9 +542,11 @@
       "source_evidence": [
         {
           "label": "زنجیرهٔ سند نامزد تا سند تأییدشده و list→read (C04) — verified document chain",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "172"
+          "source_location": "172",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -559,9 +567,11 @@
       "source_evidence": [
         {
           "label": "هویت، قابلیت، نسخه، پلتفرم و شاهد سامانهٔ دیجیتال (C05) — digital-system identity and evidence",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "96,100,172"
+          "source_location": "96,100,172",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -582,9 +592,11 @@
       "source_evidence": [
         {
           "label": "تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "107,172"
+          "source_location": "107,172",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -605,9 +617,11 @@
       "source_evidence": [
         {
           "label": "Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "165-167"
+          "source_location": "165-167",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -628,9 +642,11 @@
       "source_evidence": [
         {
           "label": "استخراج تماس از متن برچسب‌دار یا tel با حفظ provenance — contact evidence",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "105"
+          "source_location": "105",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -651,9 +667,11 @@
       "source_evidence": [
         {
           "label": "تفاوت کشف لینک با احراز سامانه و مقصد دیجیتال — digital system vs link",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "100"
+          "source_location": "100",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -674,9 +692,11 @@
       "source_evidence": [
         {
           "label": "اعتبارسنجی MIME، امضای واقعی، حجم و خواندن سند — document MIME/signature/size",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "99,172"
+          "source_location": "99,172",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -697,9 +717,11 @@
       "source_evidence": [
         {
           "label": "مرتب‌سازی و فیلتر خبر بر پایهٔ تاریخ پیش از limit — sort news before limit",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "107"
+          "source_location": "107",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -720,9 +742,11 @@
       "source_evidence": [
         {
           "label": "کیفیت متن PDF، صفحات کم‌متن و OCR فارسی — PDF text quality and Persian OCR",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "98,106"
+          "source_location": "98,106",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -743,9 +767,11 @@
       "source_evidence": [
         {
           "label": "اعتبارسنجی XML، تاریخ و شرح RSS/Atom — RSS XML and date validation",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "101,107"
+          "source_location": "101,107",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -766,9 +792,11 @@
       "source_evidence": [
         {
           "label": "حفظ ساختار جدول و Workbook، واحد، تاریخ و provenance — table and workbook structure",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "97"
+          "source_location": "97",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -840,9 +868,11 @@
       "source_evidence": [
         {
           "label": "تغییرمسیر کنترل‌شده با اعتبارسنجی میزبان، مقصد و TLS — controlled redirect",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "35"
+          "source_location": "35",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -888,9 +918,11 @@
       "source_evidence": [
         {
           "label": "دانش تاریخی، شاهد جاری نرخ یا وضعیت نیست — history is not current evidence",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "25"
+          "source_location": "25",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -936,9 +968,11 @@
       "source_evidence": [
         {
           "label": "ممنوعیت پیمایش خودکار یا بازگشتی پیوندها و گردآوری انبوه — no recursive link traversal",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "5"
+          "source_location": "5",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1065,9 +1099,11 @@
       "source_evidence": [
         {
           "label": "تحویل شواهد، آزمون، نسخه، پوشش، محدودیت و Manifest — knowledge transfer and report",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-          "source_location": "211,215,219"
+          "source_location": "211,215,219",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1111,9 +1147,11 @@
       "source_evidence": [
         {
           "label": "ورودی‌های مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-          "source_location": "13"
+          "source_location": "13",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1134,9 +1172,11 @@
       "source_evidence": [
         {
           "label": "عدم انتقال داده و fixture بانک دیگر به مقصد — do not expand scope to another bank",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-          "source_location": "15"
+          "source_location": "15",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1157,9 +1197,11 @@
       "source_evidence": [
         {
           "label": "ترتیب اجرا و بودجهٔ زمانی نمونه؛ هدف زمان تضمین‌شده نیست — time budget sequence",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-          "source_location": "47-55,57,59-61,64,66,68"
+          "source_location": "47-55,57,59-61,64,66,68",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1180,9 +1222,11 @@
       "source_evidence": [
         {
           "label": "محدودکردن مأموریت و ثبت checkpoint — bounded mission and checkpoint",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "15,18"
+          "source_location": "15,18",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1203,9 +1247,11 @@
       "source_evidence": [
         {
           "label": "کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "18"
+          "source_location": "18",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1226,9 +1272,11 @@
       "source_evidence": [
         {
           "label": "بودجهٔ کل زمان، توقف در سقف و checkpoint — time budget and checkpoint",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "253,260,262,265"
+          "source_location": "253,260,262,265",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1249,9 +1297,11 @@
       "source_evidence": [
         {
           "label": "طرح و rubric آزمون ۲۰ سؤال، پنج معیار و امتیاز /200 — 20-question plan and rubric",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-          "source_location": "191,193"
+          "source_location": "191,193",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1272,9 +1322,11 @@
       "source_evidence": [
         {
           "label": "محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-          "source_location": "164-171,173"
+          "source_location": "164-171,173",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1295,9 +1347,11 @@
       "source_evidence": [
         {
           "label": "طبقه‌بندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-          "source_location": "175"
+          "source_location": "175",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1318,9 +1372,11 @@
       "source_evidence": [
         {
           "label": "آزمون محتوایی زنده و gate امنیتی transport — live test and security gate",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-          "source_location": "155,157-158"
+          "source_location": "155,157-158",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1341,9 +1397,11 @@
       "source_evidence": [
         {
           "label": "شش گردش پذیرش واقعی MCP/STDIO — six STDIO user journeys",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-          "source_location": "159"
+          "source_location": "159",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1364,9 +1422,11 @@
       "source_evidence": [
         {
           "label": "استقلال رجیستر اسناد از جست‌وجوی صفحات و دستهٔ services — independent document registry",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "31"
+          "source_location": "31",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1387,9 +1447,11 @@
       "source_evidence": [
         {
           "label": "رابطهٔ سند، محصول، صفحهٔ معرفی و خانوادهٔ خدمت — document/product/service-family relations",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "104"
+          "source_location": "104",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1410,9 +1472,11 @@
       "source_evidence": [
         {
           "label": "تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "55-56,89-90"
+          "source_location": "55-56,89-90",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1433,9 +1497,11 @@
       "source_evidence": [
         {
           "label": "طبقه‌بندی نقص دریافت، کشف، استخراج، استدلال، منبع و امنیت — failure classification",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "177"
+          "source_location": "177",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1456,9 +1522,11 @@
       "source_evidence": [
         {
           "label": "پرهیز از Factory فرضی و تعمیم بی‌شاهد — no speculative factory or overgeneralization",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "13-14"
+          "source_location": "13-14",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1479,9 +1547,11 @@
       "source_evidence": [
         {
           "label": "بازاستفاده از Core نصب‌شده؛ پرهیز از کپی و پیاده‌سازی موازی — reuse installed Core",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "23,26"
+          "source_location": "23,26",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1652,9 +1722,11 @@
       "source_evidence": [
         {
           "label": "هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "72"
+          "source_location": "72",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1675,9 +1747,11 @@
       "source_evidence": [
         {
           "label": "طبقه‌بندی با provenance و وضعیت unknown/conflict (C02) — classification provenance and conflicts",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "72"
+          "source_location": "72",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1698,9 +1772,11 @@
       "source_evidence": [
         {
           "label": "رابطهٔ نوع‌دار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "72"
+          "source_location": "72",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1724,7 +1800,9 @@
           "rationale": "G1 پذیرش عملیاتی، G2 آمادگی انتقال و G3 اجرای بانک دوم هستند؛ فقدان G3 به‌تنهایی مانع G2 نیست و gate برای خاتمه کار PASS نمی‌شود.",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
           "historical_source_location": "بخش 9، خطوط 251–253",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW"
+          "claim_status": "EXTRACTED",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         },
         {
           "claim_status": "EXTRACTED",
@@ -1781,9 +1859,11 @@
       "source_evidence": [
         {
           "label": "رجیستری پایدار و اعتبار شناسه پس از Restart — persistent registry and restart",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "34,129"
+          "source_location": "34,129",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1804,9 +1884,11 @@
       "source_evidence": [
         {
           "label": "تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "85,93,129"
+          "source_location": "85,93,129",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -1827,9 +1909,11 @@
       "source_evidence": [
         {
           "label": "تفکیک صفحهٔ دسته از محصول مستقل و حفظ رابطهٔ والد/فرزند — category identity and product relation",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "30"
+          "source_location": "30",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2123,9 +2207,11 @@
       "source_evidence": [
         {
           "label": "جست‌وجوی فارسی، رتبه‌بندی، snippet و محدودهٔ بانک (C06) — Persian search scope and ranking",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "108,172"
+          "source_location": "108,172",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2146,9 +2232,11 @@
       "source_evidence": [
         {
           "label": "ریشهٔ محتوا، selector، fallback و warning (C07) — content root and selector fallback",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "103,172"
+          "source_location": "103,172",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2169,9 +2257,11 @@
       "source_evidence": [
         {
           "label": "تفکیک تعارض، مقدار مفقود، شکست استخراج، صفر و null — financial conflicts and missing values",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "87,89-90"
+          "source_location": "87,89-90",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2192,9 +2282,11 @@
       "source_evidence": [
         {
           "label": "معنای فیلدهای مالی: مبلغ، واحد، نرخ، مدت و قید — financial field semantics",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "83,88"
+          "source_location": "83,88",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2215,9 +2307,11 @@
       "source_evidence": [
         {
           "label": "استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "80"
+          "source_location": "80",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2238,9 +2332,11 @@
       "source_evidence": [
         {
           "label": "حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "81"
+          "source_location": "81",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2261,9 +2357,11 @@
       "source_evidence": [
         {
           "label": "نگه‌داشتن استثناها و نگاشت اختصاصی بانک در Adapter — bank Adapter responsibilities",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "24,122"
+          "source_location": "24,122",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2284,9 +2382,11 @@
       "source_evidence": [
         {
           "label": "متمرکزکردن هویت، origin، prefix، State و route در Profile — bank Profile responsibilities",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "118"
+          "source_location": "118",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2307,9 +2407,11 @@
       "source_evidence": [
         {
           "label": "لایهٔ مشترک بانکداری به‌عنوان مرز معماری مستقل — shared banking layer boundary",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "24"
+          "source_location": "24",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2330,9 +2432,11 @@
       "source_evidence": [
         {
           "label": "مسئولیت‌های Core عمومی و مستقل از حوزه — public Core responsibilities",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "24"
+          "source_location": "24",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2534,9 +2638,11 @@
       "source_evidence": [
         {
           "label": "آزمون ثابت ۲۰ سؤال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "224-225"
+          "source_location": "224-225",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2557,9 +2663,11 @@
       "source_evidence": [
         {
           "label": "تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "210,214"
+          "source_location": "210,214",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2580,9 +2688,11 @@
       "source_evidence": [
         {
           "label": "شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "136,218"
+          "source_location": "136,218",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2603,9 +2713,11 @@
       "source_evidence": [
         {
           "label": "تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-          "source_location": "176,178,181,184-188"
+          "source_location": "176,178,181,184-188",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2626,9 +2738,11 @@
       "source_evidence": [
         {
           "label": "تقدم منع جاری خزشگر بر توصیهٔ تاریخی — current crawler ban precedence",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-          "source_location": "5"
+          "source_location": "5",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2674,9 +2788,11 @@
       "source_evidence": [
         {
           "label": "۱۵ ابزار عمومی با HTTPS GET ناشناس و TLS معتبر — public GET/TLS scope",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-          "source_location": "7"
+          "source_location": "7",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2820,9 +2936,11 @@
       "source_evidence": [
         {
           "label": "محیط مستقل، نصب Wheel و حفظ lock — independent installation and lock",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-          "source_location": "28,35-36"
+          "source_location": "28,35-36",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2843,9 +2961,11 @@
       "source_evidence": [
         {
           "label": "ساخت تکرارپذیر و پذیرش Wheel نصب‌شده در پلتفرم واقعی — repeatable build and installed-Wheel tests",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-          "source_location": "28,34-37"
+          "source_location": "28,34-37",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -2866,9 +2986,11 @@
       "source_evidence": [
         {
           "label": "نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring",
-          "claim_status": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "claim_status": "EXTRACTED",
           "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-          "source_location": "37"
+          "source_location": "37",
+          "claim_status_before_correction": "SOURCE_ANCHORED_NEEDS_SEMANTIC_REVIEW",
+          "semantic_review_status": "SOURCE_ANCHORED_CLAIM_RECONCILED_TO_MATCHED_GRAPH_ITEM_AUDIT"
         }
       ]
     },
@@ -4026,10 +4148,12 @@
       "source_location": "159",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "159",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_categories --conceptually_related_to--> docs_bank_public_mcp_development_playbook_tool_list_pages"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_categories --conceptually_related_to--> docs_bank_public_mcp_development_playbook_tool_list_pages",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4044,10 +4168,12 @@
       "source_location": "159",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "159",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_list_pages --conceptually_related_to--> docs_bank_public_mcp_development_playbook_tool_read_page"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_list_pages --conceptually_related_to--> docs_bank_public_mcp_development_playbook_tool_read_page",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4062,10 +4188,12 @@
       "source_location": "159",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "159",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_search --conceptually_related_to--> docs_bank_public_mcp_development_playbook_tool_service_details"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_search --conceptually_related_to--> docs_bank_public_mcp_development_playbook_tool_service_details",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4080,10 +4208,12 @@
       "source_location": "159",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "159",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_services --conceptually_related_to--> docs_bank_public_mcp_development_playbook_tool_service_details"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_services --conceptually_related_to--> docs_bank_public_mcp_development_playbook_tool_service_details",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4098,10 +4228,12 @@
       "source_location": "159",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "159",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_sitemap --conceptually_related_to--> docs_bank_public_mcp_development_playbook_tool_categories"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_sitemap --conceptually_related_to--> docs_bank_public_mcp_development_playbook_tool_categories",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4116,10 +4248,12 @@
       "source_location": "129",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "129",
-        "proposition": "docs_shahab_mcp_engineering_lessons_public_tool_registry_and_semantics --references--> docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart"
+        "proposition": "docs_shahab_mcp_engineering_lessons_public_tool_registry_and_semantics --references--> docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4134,10 +4268,12 @@
       "source_location": "121,127-129",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "121,127-129",
-        "proposition": "docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation --references--> docs_shahab_mcp_engineering_lessons_public_tool_registry_and_semantics"
+        "proposition": "docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation --references--> docs_shahab_mcp_engineering_lessons_public_tool_registry_and_semantics",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4152,10 +4288,12 @@
       "source_location": "L32",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L32",
-        "proposition": "docs_bank_public_mcp_development_playbook_bank_profile --conceptually_related_to--> docs_bank_public_mcp_development_playbook_bank_adapter"
+        "proposition": "docs_bank_public_mcp_development_playbook_bank_profile --conceptually_related_to--> docs_bank_public_mcp_development_playbook_bank_adapter",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4170,10 +4308,12 @@
       "source_location": "L32",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L32",
-        "proposition": "docs_bank_public_mcp_development_playbook_banking_shared_layer --conceptually_related_to--> docs_bank_public_mcp_development_playbook_bank_profile"
+        "proposition": "docs_bank_public_mcp_development_playbook_banking_shared_layer --conceptually_related_to--> docs_bank_public_mcp_development_playbook_bank_profile",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4188,10 +4328,12 @@
       "source_location": "L32",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L32",
-        "proposition": "docs_bank_public_mcp_development_playbook_public_core --conceptually_related_to--> docs_bank_public_mcp_development_playbook_banking_shared_layer"
+        "proposition": "docs_bank_public_mcp_development_playbook_public_core --conceptually_related_to--> docs_bank_public_mcp_development_playbook_banking_shared_layer",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4206,10 +4348,12 @@
       "source_location": "L34-L44",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L34-L44",
-        "proposition": "docs_bank_public_mcp_development_playbook_versioned_dependency --conceptually_related_to--> docs_bank_public_mcp_development_playbook_separate_bank_state"
+        "proposition": "docs_bank_public_mcp_development_playbook_versioned_dependency --conceptually_related_to--> docs_bank_public_mcp_development_playbook_separate_bank_state",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4224,10 +4368,12 @@
       "source_location": "L23-L44",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L23-L44",
-        "proposition": "docs_bank_public_mcp_development_playbook_wheel_provenance --conceptually_related_to--> docs_bank_public_mcp_development_playbook_versioned_dependency"
+        "proposition": "docs_bank_public_mcp_development_playbook_wheel_provenance --conceptually_related_to--> docs_bank_public_mcp_development_playbook_versioned_dependency",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4242,10 +4388,12 @@
       "source_location": "بخش 4، خطوط 114–142",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "بخش 4، خطوط 114–142",
-        "proposition": "docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_wheel_runtime_independence"
+        "proposition": "docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_wheel_runtime_independence",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4260,10 +4408,12 @@
       "source_location": "درس PR14، خطوط 243–246",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "درس PR14، خطوط 243–246",
-        "proposition": "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance --implements--> docs_shahab_mcp_engineering_lessons_wheel_runtime_independence"
+        "proposition": "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance --implements--> docs_shahab_mcp_engineering_lessons_wheel_runtime_independence",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4278,10 +4428,12 @@
       "source_location": "32,99,106-107",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "32,99,106-107",
-        "proposition": "docs_bank_public_mcp_development_playbook_four_layer_runtime_architecture --references--> docs_bank_public_mcp_development_playbook_tool_contract_table"
+        "proposition": "docs_bank_public_mcp_development_playbook_four_layer_runtime_architecture --references--> docs_bank_public_mcp_development_playbook_tool_contract_table",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4296,10 +4448,12 @@
       "source_location": "28,35,37",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "28,35,37",
-        "proposition": "docs_bank_public_mcp_development_playbook_independent_installation_and_lock --references--> docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring"
+        "proposition": "docs_bank_public_mcp_development_playbook_independent_installation_and_lock --references--> docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4314,10 +4468,12 @@
       "source_location": "L40",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L40",
-        "proposition": "docs_bank_public_mcp_development_playbook_real_core_path_trace --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+        "proposition": "docs_bank_public_mcp_development_playbook_real_core_path_trace --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4332,10 +4488,12 @@
       "source_location": "28,34-37",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "28,34-37",
-        "proposition": "docs_bank_public_mcp_development_playbook_repeatable_build_and_smoke --references--> docs_bank_public_mcp_development_playbook_independent_installation_and_lock"
+        "proposition": "docs_bank_public_mcp_development_playbook_repeatable_build_and_smoke --references--> docs_bank_public_mcp_development_playbook_independent_installation_and_lock",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4350,10 +4508,12 @@
       "source_location": "L32",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L32",
-        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --references--> docs_bank_public_mcp_development_playbook_bank_adapter"
+        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --references--> docs_bank_public_mcp_development_playbook_bank_adapter",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4368,10 +4528,12 @@
       "source_location": "L32",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L32",
-        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --references--> docs_bank_public_mcp_development_playbook_bank_profile"
+        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --references--> docs_bank_public_mcp_development_playbook_bank_profile",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4386,10 +4548,12 @@
       "source_location": "L32",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L32",
-        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --references--> docs_bank_public_mcp_development_playbook_banking_shared_layer"
+        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --references--> docs_bank_public_mcp_development_playbook_banking_shared_layer",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4404,10 +4568,12 @@
       "source_location": "L32",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L32",
-        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --references--> docs_bank_public_mcp_development_playbook_public_core"
+        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --references--> docs_bank_public_mcp_development_playbook_public_core",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4422,10 +4588,12 @@
       "source_location": "13-14,23,26",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "13-14,23,26",
-        "proposition": "docs_shahab_mcp_engineering_lessons_no_speculative_factory_or_overgeneralization --references--> docs_shahab_mcp_engineering_lessons_reuse_installed_core"
+        "proposition": "docs_shahab_mcp_engineering_lessons_no_speculative_factory_or_overgeneralization --references--> docs_shahab_mcp_engineering_lessons_reuse_installed_core",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4440,10 +4608,12 @@
       "source_location": "L144-L146",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L144-L146",
-        "proposition": "docs_bank_public_mcp_development_playbook_budget_atomicity --conceptually_related_to--> docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow"
+        "proposition": "docs_bank_public_mcp_development_playbook_budget_atomicity --conceptually_related_to--> docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4458,10 +4628,12 @@
       "source_location": "L45-L68",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L45-L68",
-        "proposition": "docs_bank_public_mcp_development_playbook_mission_time_budget --conceptually_related_to--> docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven"
+        "proposition": "docs_bank_public_mcp_development_playbook_mission_time_budget --conceptually_related_to--> docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4476,10 +4648,12 @@
       "source_location": "درس TK05 و PR11، خطوط 110–113، 235–238",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "درس TK05 و PR11، خطوط 110–113، 235–238",
-        "proposition": "docs_shahab_mcp_engineering_lessons_host_owned_budget --implements--> docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance"
+        "proposition": "docs_shahab_mcp_engineering_lessons_host_owned_budget --implements--> docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4494,10 +4668,12 @@
       "source_location": "L64-L68",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L64-L68",
-        "proposition": "docs_bank_public_mcp_development_playbook_no_false_pass_partial --rationale_for--> docs_bank_public_mcp_development_playbook_mission_time_budget"
+        "proposition": "docs_bank_public_mcp_development_playbook_no_false_pass_partial --rationale_for--> docs_bank_public_mcp_development_playbook_mission_time_budget",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4512,10 +4688,12 @@
       "source_location": "L56-L68",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L56-L68",
-        "proposition": "docs_bank_public_mcp_development_playbook_mission_time_budget --references--> docs_bank_public_mcp_development_playbook_monotonic_utc_timing"
+        "proposition": "docs_bank_public_mcp_development_playbook_mission_time_budget --references--> docs_bank_public_mcp_development_playbook_monotonic_utc_timing",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4530,10 +4708,12 @@
       "source_location": "15,265",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "15,265",
-        "proposition": "docs_shahab_mcp_engineering_lessons_time_budget_and_checkpoint --references--> docs_shahab_mcp_engineering_lessons_bounded_mission_and_checkpoint"
+        "proposition": "docs_shahab_mcp_engineering_lessons_time_budget_and_checkpoint --references--> docs_shahab_mcp_engineering_lessons_bounded_mission_and_checkpoint",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4548,10 +4728,12 @@
       "source_location": "L146",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L146",
-        "proposition": "docs_bank_public_mcp_development_playbook_dom_link_context --conceptually_related_to--> docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow"
+        "proposition": "docs_bank_public_mcp_development_playbook_dom_link_context --conceptually_related_to--> docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4566,10 +4748,12 @@
       "source_location": "L127-L130",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L127-L130",
-        "proposition": "docs_bank_public_mcp_development_playbook_fifteen_public_tools --conceptually_related_to--> docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract"
+        "proposition": "docs_bank_public_mcp_development_playbook_fifteen_public_tools --conceptually_related_to--> docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4584,10 +4768,12 @@
       "source_location": "159",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "159",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_documents --conceptually_related_to--> docs_bank_public_mcp_development_playbook_tool_read_document"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_documents --conceptually_related_to--> docs_bank_public_mcp_development_playbook_tool_read_document",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4602,10 +4788,12 @@
       "source_location": "119",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "119",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_read_document --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_document_mime_signature_and_size"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_read_document --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_document_mime_signature_and_size",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4620,10 +4808,12 @@
       "source_location": "114",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "114",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_read_page --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_c07_content_root_selector_fallback"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_read_page --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_c07_content_root_selector_fallback",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4638,10 +4828,12 @@
       "source_location": "72",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "72",
-        "proposition": "docs_shahab_mcp_engineering_lessons_c02_classification_provenance_unknown_conflict --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership"
+        "proposition": "docs_shahab_mcp_engineering_lessons_c02_classification_provenance_unknown_conflict --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4656,10 +4848,12 @@
       "source_location": "72",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "72",
-        "proposition": "docs_shahab_mcp_engineering_lessons_c02_classification_provenance_unknown_conflict --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle"
+        "proposition": "docs_shahab_mcp_engineering_lessons_c02_classification_provenance_unknown_conflict --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4674,10 +4868,12 @@
       "source_location": "بخش 3، خطوط 78–109",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "بخش 3، خطوط 78–109",
-        "proposition": "docs_shahab_mcp_engineering_lessons_general_and_specialized_extraction --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_file_and_pdf_extraction"
+        "proposition": "docs_shahab_mcp_engineering_lessons_general_and_specialized_extraction --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_file_and_pdf_extraction",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4692,10 +4888,12 @@
       "source_location": "بخش 3، خطوط 78–99",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "بخش 3، خطوط 78–99",
-        "proposition": "docs_shahab_mcp_engineering_lessons_general_and_specialized_extraction --implements--> docs_shahab_mcp_engineering_lessons_product_details_and_financial_fields"
+        "proposition": "docs_shahab_mcp_engineering_lessons_general_and_specialized_extraction --implements--> docs_shahab_mcp_engineering_lessons_product_details_and_financial_fields",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4710,10 +4908,12 @@
       "source_location": "L215-L217",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L215-L217",
-        "proposition": "docs_bank_public_mcp_development_playbook_parent_documents_immutable --rationale_for--> docs_bank_public_mcp_development_playbook_no_damaging_history"
+        "proposition": "docs_bank_public_mcp_development_playbook_parent_documents_immutable --rationale_for--> docs_bank_public_mcp_development_playbook_no_damaging_history",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4728,10 +4928,12 @@
       "source_location": "107,129",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "107,129",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4746,10 +4948,12 @@
       "source_location": "118",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "118",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_documents"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_documents",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4764,10 +4968,12 @@
       "source_location": "119",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "119",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_read_document"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_read_document",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4782,11 +4988,13 @@
       "source_location": "L118",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L118",
         "proposition": "docs_bank_public_mcp_development_playbook_tool_documents --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools",
-        "historical_source_location": "L113"
+        "historical_source_location": "L113",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       },
       "historical_source_location": "L113"
     },
@@ -4802,10 +5010,12 @@
       "source_location": "119",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "119",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_read_document --references--> docs_shahab_mcp_engineering_lessons_pdf_text_quality_and_ocr"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_read_document --references--> docs_shahab_mcp_engineering_lessons_pdf_text_quality_and_ocr",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4820,11 +5030,13 @@
       "source_location": "L119",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L119",
         "proposition": "docs_bank_public_mcp_development_playbook_tool_read_document --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools",
-        "historical_source_location": "L114"
+        "historical_source_location": "L114",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       },
       "historical_source_location": "L114"
     },
@@ -4840,10 +5052,12 @@
       "source_location": "72,129",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "72,129",
-        "proposition": "docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle --references--> docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart"
+        "proposition": "docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle --references--> docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4858,10 +5072,12 @@
       "source_location": "99,172",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "99,172",
-        "proposition": "docs_shahab_mcp_engineering_lessons_c04_document_candidate_and_verified_chain --references--> docs_shahab_mcp_engineering_lessons_document_mime_signature_and_size"
+        "proposition": "docs_shahab_mcp_engineering_lessons_c04_document_candidate_and_verified_chain --references--> docs_shahab_mcp_engineering_lessons_document_mime_signature_and_size",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4876,10 +5092,12 @@
       "source_location": "96,100,172",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "96,100,172",
-        "proposition": "docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence --references--> docs_shahab_mcp_engineering_lessons_digital_system_vs_link"
+        "proposition": "docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence --references--> docs_shahab_mcp_engineering_lessons_digital_system_vs_link",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4894,10 +5112,12 @@
       "source_location": "103,172",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "103,172",
-        "proposition": "docs_shahab_mcp_engineering_lessons_c07_content_root_selector_fallback --references--> docs_shahab_mcp_engineering_lessons_generic_public_content_extraction"
+        "proposition": "docs_shahab_mcp_engineering_lessons_c07_content_root_selector_fallback --references--> docs_shahab_mcp_engineering_lessons_generic_public_content_extraction",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4912,10 +5132,12 @@
       "source_location": "101,107,172",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "101,107,172",
-        "proposition": "docs_shahab_mcp_engineering_lessons_c08_freshness_status_rss --references--> docs_shahab_mcp_engineering_lessons_rss_xml_and_date_validation"
+        "proposition": "docs_shahab_mcp_engineering_lessons_c08_freshness_status_rss --references--> docs_shahab_mcp_engineering_lessons_rss_xml_and_date_validation",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4930,10 +5152,12 @@
       "source_location": "31,104",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "31,104",
-        "proposition": "docs_shahab_mcp_engineering_lessons_document_service_family_relationships --references--> docs_shahab_mcp_engineering_lessons_document_registry_independence"
+        "proposition": "docs_shahab_mcp_engineering_lessons_document_service_family_relationships --references--> docs_shahab_mcp_engineering_lessons_document_registry_independence",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4948,10 +5172,12 @@
       "source_location": "87-90",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "87-90",
-        "proposition": "docs_shahab_mcp_engineering_lessons_financial_field_semantics --references--> docs_shahab_mcp_engineering_lessons_financial_conflicts_and_missing_values"
+        "proposition": "docs_shahab_mcp_engineering_lessons_financial_field_semantics --references--> docs_shahab_mcp_engineering_lessons_financial_conflicts_and_missing_values",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4966,10 +5192,12 @@
       "source_location": "80,88",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "80,88",
-        "proposition": "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction --references--> docs_shahab_mcp_engineering_lessons_financial_field_semantics"
+        "proposition": "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction --references--> docs_shahab_mcp_engineering_lessons_financial_field_semantics",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -4984,10 +5212,12 @@
       "source_location": "80-81",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "80-81",
-        "proposition": "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction --references--> docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links"
+        "proposition": "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction --references--> docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5002,10 +5232,12 @@
       "source_location": "165-167,172",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "165-167,172",
-        "proposition": "docs_shahab_mcp_engineering_lessons_c08_freshness_status_rss --references--> docs_shahab_mcp_engineering_lessons_cache_freshness_per_item"
+        "proposition": "docs_shahab_mcp_engineering_lessons_c08_freshness_status_rss --references--> docs_shahab_mcp_engineering_lessons_cache_freshness_per_item",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5020,10 +5252,12 @@
       "source_location": "L76",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L76",
-        "proposition": "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow --conceptually_related_to--> docs_bank_public_mcp_development_playbook_no_http_200_assumption"
+        "proposition": "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow --conceptually_related_to--> docs_bank_public_mcp_development_playbook_no_http_200_assumption",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5038,10 +5272,12 @@
       "source_location": "L205-L207",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L205-L207",
-        "proposition": "docs_bank_public_mcp_development_playbook_graph_retrieval_audit --conceptually_related_to--> docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index"
+        "proposition": "docs_bank_public_mcp_development_playbook_graph_retrieval_audit --conceptually_related_to--> docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5056,10 +5292,12 @@
       "source_location": "L205-L209",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L205-L209",
-        "proposition": "docs_bank_public_mcp_development_playbook_graph_retrieval_audit --conceptually_related_to--> docs_bank_public_mcp_development_playbook_graphify_full_source_extraction"
+        "proposition": "docs_bank_public_mcp_development_playbook_graph_retrieval_audit --conceptually_related_to--> docs_bank_public_mcp_development_playbook_graphify_full_source_extraction",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5074,10 +5312,12 @@
       "source_location": "L70-L74",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L70-L74",
-        "proposition": "docs_bank_public_mcp_development_playbook_knowledge_gate --conceptually_related_to--> docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index"
+        "proposition": "docs_bank_public_mcp_development_playbook_knowledge_gate --conceptually_related_to--> docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5092,10 +5332,12 @@
       "source_location": "بخش 7–8، خطوط 161–192",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "بخش 7–8، خطوط 161–192",
-        "proposition": "docs_shahab_mcp_engineering_lessons_grouped_reads_cache_freshness --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_retrieval_quality"
+        "proposition": "docs_shahab_mcp_engineering_lessons_grouped_reads_cache_freshness --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_retrieval_quality",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5110,10 +5352,12 @@
       "source_location": "بخش 8، خطوط 174–220",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "بخش 8، خطوط 174–220",
-        "proposition": "docs_shahab_mcp_engineering_lessons_retrieval_quality --implements--> docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels"
+        "proposition": "docs_shahab_mcp_engineering_lessons_retrieval_quality --implements--> docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5128,10 +5372,12 @@
       "source_location": "L209-L217",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L209-L217",
-        "proposition": "docs_bank_public_mcp_development_playbook_graphify_full_source_extraction --rationale_for--> docs_bank_public_mcp_development_playbook_manifest_for_graph"
+        "proposition": "docs_bank_public_mcp_development_playbook_graphify_full_source_extraction --rationale_for--> docs_bank_public_mcp_development_playbook_manifest_for_graph",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5146,10 +5392,12 @@
       "source_location": "L17-L19",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L17-L19",
-        "proposition": "docs_bank_public_mcp_development_playbook_approved_source_identity --references--> docs_bank_public_mcp_development_playbook_manifest_for_graph"
+        "proposition": "docs_bank_public_mcp_development_playbook_approved_source_identity --references--> docs_bank_public_mcp_development_playbook_manifest_for_graph",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5164,10 +5412,12 @@
       "source_location": "L213-L219",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L213-L219",
-        "proposition": "docs_bank_public_mcp_development_playbook_final_delivery_manifest --references--> docs_bank_public_mcp_development_playbook_approved_source_identity"
+        "proposition": "docs_bank_public_mcp_development_playbook_final_delivery_manifest --references--> docs_bank_public_mcp_development_playbook_approved_source_identity",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5182,10 +5432,12 @@
       "source_location": "L207-L209",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L207-L209",
-        "proposition": "docs_bank_public_mcp_development_playbook_graphify_full_source_extraction --references--> docs_bank_public_mcp_development_playbook_installed_graphify_guide"
+        "proposition": "docs_bank_public_mcp_development_playbook_graphify_full_source_extraction --references--> docs_bank_public_mcp_development_playbook_installed_graphify_guide",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5200,10 +5452,12 @@
       "source_location": "11,93",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "11,93",
-        "proposition": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index --references--> docs_bank_public_mcp_development_playbook_manifest_for_graph"
+        "proposition": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index --references--> docs_bank_public_mcp_development_playbook_manifest_for_graph",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5218,10 +5472,12 @@
       "source_location": "211,215-216",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "211,215-216",
-        "proposition": "docs_bank_public_mcp_development_playbook_knowledge_transfer_and_report --references--> docs_bank_public_mcp_development_playbook_manifest_for_graph"
+        "proposition": "docs_bank_public_mcp_development_playbook_knowledge_transfer_and_report --references--> docs_bank_public_mcp_development_playbook_manifest_for_graph",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5259,10 +5515,12 @@
       "source_location": "بخش 2 و درس PR11، خطوط 50–60، 235–238",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "بخش 2 و درس PR11، خطوط 50–60، 235–238",
-        "proposition": "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance --implements--> docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash"
+        "proposition": "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance --implements--> docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5277,10 +5535,12 @@
       "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65",
-        "proposition": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy --implements--> docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash"
+        "proposition": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy --implements--> docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5295,10 +5555,12 @@
       "source_location": "5,35",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "5,35",
-        "proposition": "docs_shahab_mcp_engineering_lessons_current_read_only_scope --references--> docs_shahab_mcp_engineering_lessons_controlled_redirect"
+        "proposition": "docs_shahab_mcp_engineering_lessons_current_read_only_scope --references--> docs_shahab_mcp_engineering_lessons_controlled_redirect",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5313,10 +5575,12 @@
       "source_location": "55-56,89-90,177",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "55-56,89-90,177",
-        "proposition": "docs_shahab_mcp_engineering_lessons_failure_classification --references--> docs_shahab_mcp_engineering_lessons_error_vs_absence_vs_partial"
+        "proposition": "docs_shahab_mcp_engineering_lessons_failure_classification --references--> docs_shahab_mcp_engineering_lessons_error_vs_absence_vs_partial",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5331,10 +5595,12 @@
       "source_location": "L231",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L231",
-        "proposition": "docs_bank_public_mcp_development_playbook_not_measured_is_not_zero --rationale_for--> docs_bank_public_mcp_development_playbook_productivity_validation"
+        "proposition": "docs_bank_public_mcp_development_playbook_not_measured_is_not_zero --rationale_for--> docs_bank_public_mcp_development_playbook_productivity_validation",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5349,10 +5615,12 @@
       "source_location": "L223-L231",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L223-L231",
-        "proposition": "docs_bank_public_mcp_development_playbook_productivity_validation --references--> docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven"
+        "proposition": "docs_bank_public_mcp_development_playbook_productivity_validation --references--> docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5367,10 +5635,12 @@
       "source_location": "117",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "117",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_search --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_c06_persian_search_scope_ranking"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_search --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_c06_persian_search_scope_ranking",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5385,10 +5655,12 @@
       "source_location": "L5-L7",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L5-L7",
-        "proposition": "docs_shahab_mcp_engineering_lessons_direct_source_discovery --conceptually_related_to--> docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+        "proposition": "docs_shahab_mcp_engineering_lessons_direct_source_discovery --conceptually_related_to--> docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5403,10 +5675,12 @@
       "source_location": "L7",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L7",
-        "proposition": "docs_shared_readonly_post_sd_d02 --conceptually_related_to--> docs_bank_public_mcp_development_playbook_no_write_login_transactions"
+        "proposition": "docs_shared_readonly_post_sd_d02 --conceptually_related_to--> docs_bank_public_mcp_development_playbook_no_write_login_transactions",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5421,28 +5695,35 @@
       "source_location": "اصول اجرایی و بخش 4، خطوط 19–21، 114–138",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "اصول اجرایی و بخش 4، خطوط 19–21، 114–138",
-        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --implements--> docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation"
+        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --implements--> docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
       "source": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary",
       "target": "docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes",
-      "relation": "implements",
+      "relation": "conceptually_related_to",
       "_origin": "semantic",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
       "context": "policy",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "بخش 5–6، خطوط 143–160",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "INFERRED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "بخش 5–6، خطوط 143–160",
-        "proposition": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary --implements--> docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes"
+        "proposition": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "previous_relation": "implements",
+        "previous_confidence": "EXTRACTED",
+        "previous_confidence_score": 1.0,
+        "semantic_review": "N02: Lessons §§5–6 (lines 143–160) present authentication/session and write/idempotency as separate historical, out-of-scope chapters. The former does not implement the latter; retain a directional inferred conceptual association only, without turning historical material into authorization."
       }
     },
     {
@@ -5457,10 +5738,12 @@
       "source_location": "مقدمه و قاعده نگهداری، خطوط 5–7، 271–273",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "مقدمه و قاعده نگهداری، خطوط 5–7، 271–273",
-        "proposition": "docs_shahab_mcp_engineering_lessons_knowledge_maintenance --implements--> docs_shahab_mcp_engineering_lessons_authoritative_sources"
+        "proposition": "docs_shahab_mcp_engineering_lessons_knowledge_maintenance --implements--> docs_shahab_mcp_engineering_lessons_authoritative_sources",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5475,10 +5758,12 @@
       "source_location": "بخش 1، خطوط 31–42",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "بخش 1، خطوط 31–42",
-        "proposition": "docs_shahab_mcp_engineering_lessons_service_discovery_and_registry --implements--> docs_shahab_mcp_engineering_lessons_versioned_contract"
+        "proposition": "docs_shahab_mcp_engineering_lessons_service_discovery_and_registry --implements--> docs_shahab_mcp_engineering_lessons_versioned_contract",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5493,10 +5778,12 @@
       "source_location": "L39",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L39",
-        "proposition": "docs_bank_public_mcp_development_playbook_core_change_authorization --rationale_for--> docs_bank_public_mcp_development_playbook_public_core"
+        "proposition": "docs_bank_public_mcp_development_playbook_core_change_authorization --rationale_for--> docs_bank_public_mcp_development_playbook_public_core",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5511,10 +5798,12 @@
       "source_location": "L5",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L5",
-        "proposition": "docs_bank_public_mcp_development_playbook_mandatory_owner_no_crawler --rationale_for--> docs_shahab_mcp_engineering_lessons_direct_source_discovery"
+        "proposition": "docs_bank_public_mcp_development_playbook_mandatory_owner_no_crawler --rationale_for--> docs_shahab_mcp_engineering_lessons_direct_source_discovery",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5529,10 +5818,12 @@
       "source_location": "L19",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L19",
-        "proposition": "docs_bank_public_mcp_development_playbook_no_damaging_history --rationale_for--> docs_bank_public_mcp_development_playbook_authoritative_inputs"
+        "proposition": "docs_bank_public_mcp_development_playbook_no_damaging_history --rationale_for--> docs_bank_public_mcp_development_playbook_authoritative_inputs",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5547,10 +5838,12 @@
       "source_location": "L7",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L7",
-        "proposition": "docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven --rationale_for--> docs_bank_public_mcp_development_playbook_mission_owner_scope"
+        "proposition": "docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven --rationale_for--> docs_bank_public_mcp_development_playbook_mission_owner_scope",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5565,10 +5858,12 @@
       "source_location": "5,44-47",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "5,44-47",
-        "proposition": "docs_shahab_mcp_engineering_lessons_current_read_only_scope --rationale_for--> docs_shared_readonly_post_sd_d02"
+        "proposition": "docs_shahab_mcp_engineering_lessons_current_read_only_scope --rationale_for--> docs_shared_readonly_post_sd_d02",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5583,10 +5878,12 @@
       "source_location": "14,28-43",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "14,28-43",
-        "proposition": "docs_shahab_mcp_engineering_lessons_service_discovery_and_registry --rationale_for--> docs_shahab_mcp_engineering_lessons_absolute_crawler_ban"
+        "proposition": "docs_shahab_mcp_engineering_lessons_service_discovery_and_registry --rationale_for--> docs_shahab_mcp_engineering_lessons_absolute_crawler_ban",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5601,10 +5898,12 @@
       "source_location": "L11-L19",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L11-L19",
-        "proposition": "docs_bank_public_mcp_development_playbook_authoritative_inputs --references--> docs_bank_public_mcp_development_playbook_approved_source_identity"
+        "proposition": "docs_bank_public_mcp_development_playbook_authoritative_inputs --references--> docs_bank_public_mcp_development_playbook_approved_source_identity",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5619,10 +5918,12 @@
       "source_location": "5,7",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "5,7",
-        "proposition": "docs_bank_public_mcp_development_playbook_historical_crawler_precedence --references--> docs_bank_public_mcp_development_playbook_public_get_tls_scope"
+        "proposition": "docs_bank_public_mcp_development_playbook_historical_crawler_precedence --references--> docs_bank_public_mcp_development_playbook_public_get_tls_scope",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5637,10 +5938,12 @@
       "source_location": "5",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "5",
-        "proposition": "docs_bank_public_mcp_development_playbook_mandatory_owner_no_crawler --references--> docs_bank_public_mcp_development_playbook_historical_crawler_precedence"
+        "proposition": "docs_bank_public_mcp_development_playbook_mandatory_owner_no_crawler --references--> docs_bank_public_mcp_development_playbook_historical_crawler_precedence",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5655,10 +5958,12 @@
       "source_location": "30,72",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "30,72",
-        "proposition": "docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership --references--> docs_shahab_mcp_engineering_lessons_service_category_identity_and_relations"
+        "proposition": "docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership --references--> docs_shahab_mcp_engineering_lessons_service_category_identity_and_relations",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5673,10 +5978,12 @@
       "source_location": "108,172",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "108,172",
-        "proposition": "docs_shahab_mcp_engineering_lessons_c06_persian_search_scope_ranking --references--> docs_shahab_mcp_engineering_lessons_generic_public_content_extraction"
+        "proposition": "docs_shahab_mcp_engineering_lessons_c06_persian_search_scope_ranking --references--> docs_shahab_mcp_engineering_lessons_generic_public_content_extraction",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5691,10 +5998,12 @@
       "source_location": "5",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "5",
-        "proposition": "docs_shahab_mcp_engineering_lessons_current_read_only_scope --references--> docs_shahab_mcp_engineering_lessons_absolute_crawler_ban"
+        "proposition": "docs_shahab_mcp_engineering_lessons_current_read_only_scope --references--> docs_shahab_mcp_engineering_lessons_absolute_crawler_ban",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5709,10 +6018,12 @@
       "source_location": "5",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "5",
-        "proposition": "docs_shahab_mcp_engineering_lessons_current_read_only_scope --references--> docs_shahab_mcp_engineering_lessons_no_recursive_link_traversal"
+        "proposition": "docs_shahab_mcp_engineering_lessons_current_read_only_scope --references--> docs_shahab_mcp_engineering_lessons_no_recursive_link_traversal",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5727,10 +6038,12 @@
       "source_location": "38,41",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "38,41",
-        "proposition": "docs_shahab_mcp_engineering_lessons_direct_source_discovery --references--> docs_shahab_mcp_engineering_lessons_absolute_crawler_ban"
+        "proposition": "docs_shahab_mcp_engineering_lessons_direct_source_discovery --references--> docs_shahab_mcp_engineering_lessons_absolute_crawler_ban",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5745,10 +6058,12 @@
       "source_location": "24",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "24",
-        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --references--> docs_shahab_mcp_engineering_lessons_adapter_responsibilities"
+        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --references--> docs_shahab_mcp_engineering_lessons_adapter_responsibilities",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5763,10 +6078,12 @@
       "source_location": "24",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "24",
-        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --references--> docs_shahab_mcp_engineering_lessons_bank_profile_responsibilities"
+        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --references--> docs_shahab_mcp_engineering_lessons_bank_profile_responsibilities",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5781,10 +6098,12 @@
       "source_location": "24",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "24",
-        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --references--> docs_shahab_mcp_engineering_lessons_bank_shared_layer_responsibilities"
+        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --references--> docs_shahab_mcp_engineering_lessons_bank_shared_layer_responsibilities",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5799,10 +6118,12 @@
       "source_location": "24",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "24",
-        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --references--> docs_shahab_mcp_engineering_lessons_core_public_responsibilities"
+        "proposition": "docs_shahab_mcp_engineering_lessons_four_layer_architecture --references--> docs_shahab_mcp_engineering_lessons_core_public_responsibilities",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5817,10 +6138,12 @@
       "source_location": "5",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "5",
-        "proposition": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary --references--> docs_shahab_mcp_engineering_lessons_current_read_only_scope"
+        "proposition": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary --references--> docs_shahab_mcp_engineering_lessons_current_read_only_scope",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5835,10 +6158,12 @@
       "source_location": "5,25",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "5,25",
-        "proposition": "docs_shahab_mcp_engineering_lessons_history_is_not_current_evidence --references--> docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary"
+        "proposition": "docs_shahab_mcp_engineering_lessons_history_is_not_current_evidence --references--> docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5853,10 +6178,12 @@
       "source_location": "12,41",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "12,41",
-        "proposition": "docs_shahab_mcp_engineering_lessons_incremental_capability_workflow --references--> docs_shahab_mcp_engineering_lessons_direct_source_discovery"
+        "proposition": "docs_shahab_mcp_engineering_lessons_incremental_capability_workflow --references--> docs_shahab_mcp_engineering_lessons_direct_source_discovery",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5871,10 +6198,12 @@
       "source_location": "15,18",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "15,18",
-        "proposition": "docs_shahab_mcp_engineering_lessons_source_version_and_hash_preflight --references--> docs_shahab_mcp_engineering_lessons_bounded_mission_and_checkpoint"
+        "proposition": "docs_shahab_mcp_engineering_lessons_source_version_and_hash_preflight --references--> docs_shahab_mcp_engineering_lessons_bounded_mission_and_checkpoint",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5889,10 +6218,12 @@
       "source_location": "164-171,173-185,191-193",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "164-171,173-185,191-193",
-        "proposition": "docs_bank_public_mcp_development_playbook_20q_plan_and_rubric --conceptually_related_to--> docs_bank_public_mcp_development_playbook_acceptance_criteria_axes"
+        "proposition": "docs_bank_public_mcp_development_playbook_20q_plan_and_rubric --conceptually_related_to--> docs_bank_public_mcp_development_playbook_acceptance_criteria_axes",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5907,10 +6238,12 @@
       "source_location": "L134-L142",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L134-L142",
-        "proposition": "docs_bank_public_mcp_development_playbook_gate_evidence_levels --conceptually_related_to--> docs_bank_public_mcp_development_playbook_twenty_question_acceptance"
+        "proposition": "docs_bank_public_mcp_development_playbook_gate_evidence_levels --conceptually_related_to--> docs_bank_public_mcp_development_playbook_twenty_question_acceptance",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5925,10 +6258,12 @@
       "source_location": "درس PR8/PR9، خطوط 197–205",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "درس PR8/PR9، خطوط 197–205",
-        "proposition": "docs_shahab_mcp_engineering_lessons_fixture_isolation_and_clean_checkout --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_tool_result_vs_content_result"
+        "proposition": "docs_shahab_mcp_engineering_lessons_fixture_isolation_and_clean_checkout --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_tool_result_vs_content_result",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5943,10 +6278,12 @@
       "source_location": "درس PR13 و بخش 8، خطوط 239–242",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "درس PR13 و بخش 8، خطوط 239–242",
-        "proposition": "docs_shahab_mcp_engineering_lessons_freeze_integrity --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring"
+        "proposition": "docs_shahab_mcp_engineering_lessons_freeze_integrity --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5961,10 +6298,12 @@
       "source_location": "بخش 9 و PR12–PR14، خطوط 247–253",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "بخش 9 و PR12–PR14، خطوط 247–253",
-        "proposition": "docs_shahab_mcp_engineering_lessons_gate_distinctions --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_package_and_skill_gates"
+        "proposition": "docs_shahab_mcp_engineering_lessons_gate_distinctions --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_package_and_skill_gates",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5979,10 +6318,12 @@
       "source_location": "بخش 8، خطوط 174–230",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "بخش 8، خطوط 174–230",
-        "proposition": "docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring"
+        "proposition": "docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -5997,10 +6338,12 @@
       "source_location": "درس PR12–PR14، خطوط 247–250",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "درس PR12–PR14، خطوط 247–250",
-        "proposition": "docs_shahab_mcp_engineering_lessons_package_and_skill_gates --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance"
+        "proposition": "docs_shahab_mcp_engineering_lessons_package_and_skill_gates --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6015,10 +6358,12 @@
       "source_location": "164-171,173-175",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "164-171,173-175",
-        "proposition": "docs_bank_public_mcp_development_playbook_acceptance_criteria_axes --references--> docs_bank_public_mcp_development_playbook_test_result_classes"
+        "proposition": "docs_bank_public_mcp_development_playbook_acceptance_criteria_axes --references--> docs_bank_public_mcp_development_playbook_test_result_classes",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6033,10 +6378,12 @@
       "source_location": "155,157-159",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "155,157-159",
-        "proposition": "docs_bank_public_mcp_development_playbook_live_test_and_security_gate --references--> docs_bank_public_mcp_development_playbook_six_stdio_user_journeys"
+        "proposition": "docs_bank_public_mcp_development_playbook_live_test_and_security_gate --references--> docs_bank_public_mcp_development_playbook_six_stdio_user_journeys",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6051,10 +6398,12 @@
       "source_location": "13,47-55,57,59-61,64,66,68",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "13,47-55,57,59-61,64,66,68",
-        "proposition": "docs_bank_public_mcp_development_playbook_mission_inputs_and_ambiguity_gate --references--> docs_bank_public_mcp_development_playbook_time_budget_sequence"
+        "proposition": "docs_bank_public_mcp_development_playbook_mission_inputs_and_ambiguity_gate --references--> docs_bank_public_mcp_development_playbook_time_budget_sequence",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6069,10 +6418,12 @@
       "source_location": "L188-L202",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L188-L202",
-        "proposition": "docs_bank_public_mcp_development_playbook_question_scoring --references--> docs_bank_public_mcp_development_playbook_twenty_question_acceptance"
+        "proposition": "docs_bank_public_mcp_development_playbook_question_scoring --references--> docs_bank_public_mcp_development_playbook_twenty_question_acceptance",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6087,10 +6438,12 @@
       "source_location": "13,15",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "13,15",
-        "proposition": "docs_bank_public_mcp_development_playbook_scope_not_expand_to_other_bank --references--> docs_bank_public_mcp_development_playbook_mission_inputs_and_ambiguity_gate"
+        "proposition": "docs_bank_public_mcp_development_playbook_scope_not_expand_to_other_bank --references--> docs_bank_public_mcp_development_playbook_mission_inputs_and_ambiguity_gate",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6105,10 +6458,12 @@
       "source_location": "176",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "176",
-        "proposition": "docs_shahab_mcp_engineering_lessons_20_question_acceptance --references--> docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke"
+        "proposition": "docs_shahab_mcp_engineering_lessons_20_question_acceptance --references--> docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6123,10 +6478,12 @@
       "source_location": "176,210,214",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "176,210,214",
-        "proposition": "docs_shahab_mcp_engineering_lessons_acceptance_live_vs_offline --references--> docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke"
+        "proposition": "docs_shahab_mcp_engineering_lessons_acceptance_live_vs_offline --references--> docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6141,10 +6498,12 @@
       "source_location": "136,178,218",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "136,178,218",
-        "proposition": "docs_shahab_mcp_engineering_lessons_runtime_evidence_and_trace --references--> docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke"
+        "proposition": "docs_shahab_mcp_engineering_lessons_runtime_evidence_and_trace --references--> docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6159,10 +6518,12 @@
       "source_location": "122",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "122",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_branches --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_table_workbook_structure"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_branches --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_table_workbook_structure",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6177,10 +6538,12 @@
       "source_location": "120",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "120",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_digital_systems --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_digital_systems --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6195,10 +6558,12 @@
       "source_location": "123",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "123",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_news --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_news_sort_before_limit"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_news --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_news_sort_before_limit",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6213,10 +6578,12 @@
       "source_location": "124",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "124",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_rss --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_rss_xml_and_date_validation"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_rss --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_rss_xml_and_date_validation",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6231,10 +6598,12 @@
       "source_location": "L122",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L122",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_branches --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_branches --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6249,11 +6618,13 @@
       "source_location": "L112",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L112",
         "proposition": "docs_bank_public_mcp_development_playbook_tool_categories --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools",
-        "historical_source_location": "L107"
+        "historical_source_location": "L107",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       },
       "historical_source_location": "L107"
     },
@@ -6269,10 +6640,12 @@
       "source_location": "L121",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L121",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contact --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contact --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6287,10 +6660,12 @@
       "source_location": "111",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "111",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_sitemap"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_sitemap",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6305,10 +6680,12 @@
       "source_location": "112",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "112",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_categories"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_categories",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6323,10 +6700,12 @@
       "source_location": "113",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "113",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_list_pages"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_list_pages",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6341,10 +6720,12 @@
       "source_location": "114",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "114",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_read_page"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_read_page",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6359,10 +6740,12 @@
       "source_location": "115",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "115",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_services"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_services",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6377,10 +6760,12 @@
       "source_location": "116",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "116",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_service_details"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_service_details",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6395,10 +6780,12 @@
       "source_location": "117",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "117",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_search"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_search",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6413,10 +6800,12 @@
       "source_location": "120",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "120",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_digital_systems"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_digital_systems",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6431,10 +6820,12 @@
       "source_location": "121",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "121",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_contact"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_contact",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6449,10 +6840,12 @@
       "source_location": "122",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "122",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_branches"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_branches",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6467,10 +6860,12 @@
       "source_location": "123",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "123",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_news"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_news",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6485,10 +6880,12 @@
       "source_location": "124",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "124",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_rss"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_rss",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6503,10 +6900,12 @@
       "source_location": "125",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "125",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_faq"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contract_table --references--> docs_bank_public_mcp_development_playbook_tool_faq",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6521,11 +6920,13 @@
       "source_location": "L120",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L120",
         "proposition": "docs_bank_public_mcp_development_playbook_tool_digital_systems --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools",
-        "historical_source_location": "L115"
+        "historical_source_location": "L115",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       },
       "historical_source_location": "L115"
     },
@@ -6541,10 +6942,12 @@
       "source_location": "L125",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L125",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_faq --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_faq --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6559,11 +6962,13 @@
       "source_location": "L113",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L113",
         "proposition": "docs_bank_public_mcp_development_playbook_tool_list_pages --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools",
-        "historical_source_location": "L108"
+        "historical_source_location": "L108",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       },
       "historical_source_location": "L108"
     },
@@ -6579,10 +6984,12 @@
       "source_location": "L123",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L123",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_news --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_news --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6597,11 +7004,13 @@
       "source_location": "L114",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L114",
         "proposition": "docs_bank_public_mcp_development_playbook_tool_read_page --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools",
-        "historical_source_location": "L109"
+        "historical_source_location": "L109",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       },
       "historical_source_location": "L109"
     },
@@ -6617,10 +7026,12 @@
       "source_location": "L124",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L124",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_rss --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_rss --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6635,11 +7046,13 @@
       "source_location": "L117",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L117",
         "proposition": "docs_bank_public_mcp_development_playbook_tool_search --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools",
-        "historical_source_location": "L112"
+        "historical_source_location": "L112",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       },
       "historical_source_location": "L112"
     },
@@ -6655,11 +7068,13 @@
       "source_location": "L116",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L116",
         "proposition": "docs_bank_public_mcp_development_playbook_tool_service_details --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools",
-        "historical_source_location": "L111"
+        "historical_source_location": "L111",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       },
       "historical_source_location": "L111"
     },
@@ -6675,11 +7090,13 @@
       "source_location": "L115",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L115",
         "proposition": "docs_bank_public_mcp_development_playbook_tool_services --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools",
-        "historical_source_location": "L110"
+        "historical_source_location": "L110",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       },
       "historical_source_location": "L110"
     },
@@ -6695,11 +7112,13 @@
       "source_location": "L111",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "L111",
         "proposition": "docs_bank_public_mcp_development_playbook_tool_sitemap --references--> docs_bank_public_mcp_development_playbook_fifteen_public_tools",
-        "historical_source_location": "L106"
+        "historical_source_location": "L106",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       },
       "historical_source_location": "L106"
     },
@@ -6715,10 +7134,12 @@
       "source_location": "خطوط 70–77",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "INFERRED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "خطوط 70–77",
-        "proposition": "docs_shahab_mcp_engineering_lessons_graph_identity_and_lifecycle --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_link_local_context"
+        "proposition": "docs_shahab_mcp_engineering_lessons_graph_identity_and_lifecycle --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_link_local_context",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review": "N01 source-text adjudication: Only separate C01–C03 lifecycle and TK08 parser lessons occur in lines 70–77; no sentence asserts this cross-lesson relation."
       }
     },
     {
@@ -6733,10 +7154,12 @@
       "source_location": "اصول اجرایی و بخش 9، خطوط 9–18، 251–270",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "INFERRED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "اصول اجرایی و بخش 9، خطوط 9–18، 251–270",
-        "proposition": "docs_shahab_mcp_engineering_lessons_performance_measurement --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_incremental_capability_workflow"
+        "proposition": "docs_shahab_mcp_engineering_lessons_performance_measurement --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_incremental_capability_workflow",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review": "N01 source-text adjudication: Lines 9–18 describe incremental capability work and lines 251–270 describe measurement; co-presence does not state a direct relation between them."
       }
     },
     {
@@ -6751,7 +7174,7 @@
       "source_location": "TK08/PR12, lines 74-77",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "INFERRED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "TK08/PR12, lines 74-77",
         "proposition": "docs_bank_public_mcp_development_playbook_dom_link_context --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links",
@@ -6762,7 +7185,9 @@
           "rationale": "This relation is a cross-section synthesis; the cited passages support the two endpoint concepts, while the relationship itself is an inference. It remains explicitly INFERRED with this rationale and is not represented as a source quotation.",
           "reviewed_source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
           "reviewed_source_location": "TK08/PR12, lines 74-77"
-        }
+        },
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review_status": "SOURCE_BACKED_ITEM_LEVEL_SEMANTIC_REVIEW_COMPLETED"
       }
     },
     {
@@ -6777,10 +7202,12 @@
       "source_location": "119",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "INFERRED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "119",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_read_document --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_c04_document_candidate_and_verified_chain"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_read_document --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_c04_document_candidate_and_verified_chain",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review": "N01 source-text adjudication: Playbook line 119 specifies document reading and format evidence; it does not assert the C04 candidate-to-verified chain."
       }
     },
     {
@@ -6788,17 +7215,19 @@
       "target": "docs_shahab_mcp_engineering_lessons_public_tool_registry_and_semantics",
       "relation": "conceptually_related_to",
       "_origin": "semantic",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
       "context": "content",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "72,129",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "72,129",
-        "proposition": "docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_public_tool_registry_and_semantics"
+        "proposition": "docs_shahab_mcp_engineering_lessons_c03_typed_registry_lifecycle --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_public_tool_registry_and_semantics",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review": "N01 source-text adjudication: Lessons lines 72 and 129 explicitly connect typed registry lifecycle, persistent public-tool registry, and stable IDs across restart."
       }
     },
     {
@@ -6806,17 +7235,19 @@
       "target": "docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract",
       "relation": "conceptually_related_to",
       "_origin": "semantic",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
       "context": "content",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "165-167",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "165-167",
-        "proposition": "docs_shahab_mcp_engineering_lessons_cache_freshness_per_item --conceptually_related_to--> docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract"
+        "proposition": "docs_shahab_mcp_engineering_lessons_cache_freshness_per_item --conceptually_related_to--> docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review": "N01 source-text adjudication: Lessons lines 165–167 and Playbook line 129 both expressly define freshness at source/item level."
       }
     },
     {
@@ -6831,10 +7262,12 @@
       "source_location": "درس PR7/PR11 و PR2، خطوط 62–69",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "INFERRED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "درس PR7/PR11 و PR2، خطوط 62–69",
-        "proposition": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_rea_vs_html_parser"
+        "proposition": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_rea_vs_html_parser",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review": "N01 source-text adjudication: Lessons lines 62–69 place network-error taxonomy and REA-versus-parser distinction in adjacent but separate lessons; no explicit relation is asserted."
       }
     },
     {
@@ -6842,17 +7275,19 @@
       "target": "docs_shahab_mcp_engineering_lessons_incremental_capability_workflow",
       "relation": "conceptually_related_to",
       "_origin": "semantic",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
       "context": "policy",
       "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
       "source_location": "مقدمه و اصول اجرایی، خطوط 5–7، 9–18",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "EXTRACTED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "مقدمه و اصول اجرایی، خطوط 5–7، 9–18",
-        "proposition": "docs_shahab_mcp_engineering_lessons_authoritative_sources --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_incremental_capability_workflow"
+        "proposition": "docs_shahab_mcp_engineering_lessons_authoritative_sources --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_incremental_capability_workflow",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review": "N01 source-text adjudication: Lessons lines 5–7 identify official sources as authoritative, and line 12 explicitly starts the incremental workflow at the official source."
       }
     },
     {
@@ -6867,10 +7302,12 @@
       "source_location": "درس PR3 و بخش 8، خطوط 193–196، 222–230",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "INFERRED",
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
         "source_location": "درس PR3 و بخش 8، خطوط 193–196، 222–230",
-        "proposition": "docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_historical_run_identity"
+        "proposition": "docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_historical_run_identity",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review": "N01 source-text adjudication: Lines 193–196 describe historical run identity and lines 222–230 describe the fixed rubric; their shared test context does not assert the relation."
       }
     },
     {
@@ -6885,10 +7322,12 @@
       "source_location": "112",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "INFERRED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "112",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_categories --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_categories --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review": "N01 source-text adjudication: Playbook line 112 names category-tool behavior; it does not explicitly assert the C01 identity/multimembership lesson."
       }
     },
     {
@@ -6903,10 +7342,12 @@
       "source_location": "121",
       "weight": 1.0,
       "relation_evidence": {
-        "claim_status": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "claim_status": "INFERRED",
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
         "source_location": "121",
-        "proposition": "docs_bank_public_mcp_development_playbook_tool_contact --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_contact_evidence"
+        "proposition": "docs_bank_public_mcp_development_playbook_tool_contact --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_contact_evidence",
+        "claim_status_before_correction": "RELATION_REQUIRES_SEMANTIC_REVIEW",
+        "semantic_review": "N01 source-text adjudication: Playbook line 121 specifies contact-tool behavior; the separate Lessons evidence-extraction concept is not related by an explicit proposition there."
       }
     },
     {

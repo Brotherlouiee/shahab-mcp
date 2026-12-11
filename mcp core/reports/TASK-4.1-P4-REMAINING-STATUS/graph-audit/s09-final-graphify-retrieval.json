@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "case_id": "HIST-S09-failure-vs-absence",
+  "status": "FRESH_STANDARD_GRAPHIFY_QUERY_COMPLETED",
+  "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+  "graphify_version": "0.9.125",
+  "command": [
+    "/workspace/.tools/graphify/bin/graphify",
+    "query",
+    "چطور شکست parser یا منبع را از not_found واقعی و پاسخ خالی RSS تفکیک کنم؟",
+    "--graph",
+    "mcp core/docs/Graphify_MCP_Documents_Graph.json",
+    "--seed",
+    "docs_shahab_mcp_engineering_lessons_error_vs_absence_vs_partial",
+    "--budget",
+    "3000",
+    "--depth",
+    "1"
+  ],
+  "exit_code": 0,
+  "traversal": "BFS depth 1",
+  "nodes_found": 4,
+  "direct_source_locators": [
+    "SHAHAB_MCP_ENGINEERING_LESSONS.md:89-90",
+    "SHAHAB_MCP_ENGINEERING_LESSONS.md:107",
+    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:129"
+  ],
+  "frozen_suite_expected_lines_unchanged": [
+    87,
+    107,
+    129
+  ],
+  "interpretation": "Current retrieval finds the approved current-source locators 89-90, 107 and 129. Lessons 89-90 distinguishes source absence from extraction failure and conflicting/unknown values; Lessons 107 distinguishes empty RSS from parser failure; Playbook 129 defines not_found/partial/error and item-level freshness. Frozen historical expected line 87 remains unchanged; no owner acceptance is implied.",
+  "stdout": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (170 nodes) | Traversal: BFS depth=1 | Start (given): ['تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial'] | 4 nodes found\n\nNODE تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=55-56,89-90 community=Community 0]\nNODE قرارداد MCPResponse و وضعیت‌ها/تازگی پاسخ — response status and freshness contract [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=129 community=Community 0]\nNODE تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=107,172 community=Community 0]\nNODE طبقه‌بندی نقص دریافت، کشف، استخراج، استدلال، منبع و امنیت — failure classification [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=177 community=Community 0]\nEDGE تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial --distinguishes [INFERRED context=cross-source-evidence-retrieval]--> تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:89,107\nEDGE تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial --qualifies [EXTRACTED context=source-explicit-semantics]--> قرارداد MCPResponse و وضعیت‌ها/تازگی پاسخ — response status and freshness contract at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:129\nEDGE طبقه‌بندی نقص دریافت، کشف، استخراج، استدلال، منبع و امنیت — failure classification --references [EXTRACTED context=network]--> تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:55-56,89-90,177"
+}

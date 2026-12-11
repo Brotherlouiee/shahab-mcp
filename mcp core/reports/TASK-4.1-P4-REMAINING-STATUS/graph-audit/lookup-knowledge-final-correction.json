@@ -1,0 +1,1493 @@
+{
+  "method": "approved read-only mcp core/scripts/lookup_knowledge.py; final graph/manifest hash verified in-script; source citations still require direct source read",
+  "results": {
+    "N01-01": {
+      "query": "graph identity and link local context",
+      "exit_code": 0,
+      "result": {
+        "status": "VERIFIED_FILES_LOOKUP",
+        "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+        "matches": [
+          {
+            "label": "هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "72",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "طبقه‌بندی با provenance و وضعیت unknown/conflict (C02) — classification provenance and conflicts",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "72",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "تفکیک صفحهٔ دسته از محصول مستقل و حفظ رابطهٔ والد/فرزند — category identity and product relation",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "30",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "ابزار دسته‌ها (categories) — categories tool",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "112",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "INFERRED"
+              }
+            ]
+          },
+          {
+            "label": "هویت، قابلیت، نسخه، پلتفرم و شاهد سامانهٔ دیجیتال (C05) — digital-system identity and evidence",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "96,100,172",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "تفاوت کشف لینک با احراز سامانه و مقصد دیجیتال — digital system vs link",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "100",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "ابزار سامانه‌های دیجیتال (digital_systems) — digital_systems tool",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "120",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "تفاوت کشف لینک با احراز سامانه و مقصد دیجیتال — digital system vs link",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "100",
+                "read_actual_source": true,
+                "relation": "distinguishes",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "81",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "80",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "بافت محدود و منبع‌دار پیوند از DOM",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L146",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "INFERRED"
+              },
+              {
+                "label": "بافت محدود و منبع‌دار پیوند از DOM",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L146",
+                "read_actual_source": true,
+                "relation": "qualifies",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "تفکیک صفحهٔ دسته از محصول مستقل و حفظ رابطهٔ والد/فرزند — category identity and product relation",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "30",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "72",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "طرح و rubric آزمون ۲۰ سؤال، پنج معیار و امتیاز /200 — 20-question plan and rubric",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "191,193",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "164-171,173",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "N01-02": {
+      "query": "performance measurement incremental capability workflow",
+      "exit_code": 0,
+      "result": {
+        "status": "VERIFIED_FILES_LOOKUP",
+        "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+        "matches": [
+          {
+            "label": "چرخهٔ نیاز تا منبع، استخراج، ثبت ابزار و تطبیق پاسخ — incremental capability workflow",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "12",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "38,41",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "اندازه‌گیری زمان و عملکرد",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "بخش 9، خطوط 251–270",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "INFERRED"
+              },
+              {
+                "label": "مرجعیت اسناد، کد و گراف",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "مقدمه و اصول اجرایی، خطوط 5–7، 21–22",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "N01-03": {
+      "query": "read document candidate verified document chain",
+      "exit_code": 0,
+      "result": {
+        "status": "VERIFIED_FILES_LOOKUP",
+        "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+        "matches": [
+          {
+            "label": "زنجیرهٔ سند نامزد تا سند تأییدشده و list→read (C04) — verified document chain",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "172",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "اعتبارسنجی MIME، امضای واقعی، حجم و خواندن سند — document MIME/signature/size",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "99,172",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "ابزار خواندن سند (read_document) — read_document tool",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "119",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "INFERRED"
+              }
+            ]
+          },
+          {
+            "label": "ابزار خواندن سند (read_document) — read_document tool",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "119",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "ابزار فهرست اسناد (documents) — documents tool",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "118",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "اعتبارسنجی MIME، امضای واقعی، حجم و خواندن سند — document MIME/signature/size",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "99,172",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "99,107,111-125",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "Read گروهی، Cache و تازگی",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "بخش 7، خطوط 161–173",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "کیفیت بازیابی و پاسخ منبع‌دار",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "بخش‌های 7–8، خطوط 170–192",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "ابزار فهرست اسناد (documents) — documents tool",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "118",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "ابزار خواندن سند (read_document) — read_document tool",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "119",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "99,107,111-125",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "قرارداد ۱۵ ابزار اطلاعات عمومی",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L7, L32, L99-L130",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "ابزار خواندن صفحه (read_page) — read_page tool",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "114",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "ابزار فهرست صفحات (list_pages) — list_pages tool",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "113",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "ریشهٔ محتوا، selector، fallback و warning (C07) — content root and selector fallback",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "103,172",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "99,107,111-125",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "N01-04": {
+      "query": "typed registry lifecycle public tool registry persistent IDs",
+      "exit_code": 0,
+      "result": {
+        "status": "VERIFIED_FILES_LOOKUP",
+        "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+        "matches": [
+          {
+            "label": "رابطهٔ نوع‌دار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "72",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "طبقه‌بندی با provenance و وضعیت unknown/conflict (C02) — classification provenance and conflicts",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "72",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "رجیستری پایدار و اعتبار شناسه پس از Restart — persistent registry and restart",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "34,129",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "85,93,129",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "85,93,129",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "رجیستری پایدار و اعتبار شناسه پس از Restart — persistent registry and restart",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "34,129",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "تفکیک Transport، ثبت ابزار، قابلیت، parser و HTTP client — tool contract and transport separation",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "121,125-128",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "رابطهٔ نوع‌دار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "72",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "رجیستری پایدار و اعتبار شناسه پس از Restart — persistent registry and restart",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "34,129",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "85,93,129",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "رابطهٔ نوع‌دار، منشأ شاهد و چرخهٔ عمر رجیستری (C03) — typed relations and registry lifecycle",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "72",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "38,41",
+                "read_actual_source": true,
+                "relation": "records_path_identity",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "L32",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "لایهٔ مشترک بانکداری: قرارداد ابزارها و مدل/منطق مشترک",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L32",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "24",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L39",
+                "read_actual_source": true,
+                "relation": "rationale_for",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "۱۵ ابزار عمومی با HTTPS GET ناشناس و TLS معتبر — public GET/TLS scope",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "7",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "تقدم منع جاری خزشگر بر توصیهٔ تاریخی — current crawler ban precedence",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "5",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "N01-05": {
+      "query": "cache freshness per item response status freshness contract",
+      "exit_code": 0,
+      "result": {
+        "status": "VERIFIED_FILES_LOOKUP",
+        "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+        "matches": [
+          {
+            "label": "قرارداد MCPResponse و وضعیت‌ها/تازگی پاسخ — response status and freshness contract",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "129",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "قرارداد ۱۵ ابزار اطلاعات عمومی",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L7, L32, L99-L130",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "99,107,111-125",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "165-167",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "165-167",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "107,172",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "قرارداد MCPResponse و وضعیت‌ها/تازگی پاسخ — response status and freshness contract",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "129",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "107,172",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "اعتبارسنجی XML، تاریخ و شرح RSS/Atom — RSS XML and date validation",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "101,107",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "165-167",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "55-56,89-90",
+                "read_actual_source": true,
+                "relation": "distinguishes",
+                "confidence": "INFERRED"
+              }
+            ]
+          },
+          {
+            "label": "Read گروهی، Cache و تازگی",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "بخش 7، خطوط 161–173",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "کیفیت بازیابی و پاسخ منبع‌دار",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "بخش‌های 7–8، خطوط 170–192",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "L32",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "لایهٔ مشترک بانکداری: قرارداد ابزارها و مدل/منطق مشترک",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L32",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "24",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L39",
+                "read_actual_source": true,
+                "relation": "rationale_for",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "N01-06": {
+      "query": "transport error taxonomy REA HTML parser",
+      "exit_code": 0,
+      "result": {
+        "status": "VERIFIED_FILES_LOOKUP",
+        "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+        "matches": [
+          {
+            "label": "تفکیک تحلیل REA از parser مستقیم HTML",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "درس PR2، خطوط 66–69",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "تفکیک لایه‌های خطای شبکه و منبع",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "INFERRED"
+              },
+              {
+                "label": "تفکیک لایه‌های خطای شبکه و منبع",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65",
+                "read_actual_source": true,
+                "relation": "distinguishes",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "تفکیک Transport، ثبت ابزار، قابلیت، parser و HTTP client — tool contract and transport separation",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "121,125-128",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "85,93,129",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "هویت Wheel و استقلال Runtime",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "بخش 4، خطوط 115، 134–142",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "24",
+                "read_actual_source": true,
+                "relation": "implements",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "Read گروهی، Cache و تازگی",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "بخش 7، خطوط 161–173",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "کیفیت بازیابی و پاسخ منبع‌دار",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "بخش‌های 7–8، خطوط 170–192",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "آزمون محتوایی زنده و gate امنیتی transport — live test and security gate",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "155,157-158",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "شش گردش پذیرش واقعی MCP/STDIO — six STDIO user journeys",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "159",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "176,178,181,184-188",
+                "read_actual_source": true,
+                "relation": "distinguishes",
+                "confidence": "INFERRED"
+              }
+            ]
+          },
+          {
+            "label": "هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "L32",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "لایهٔ مشترک بانکداری: قرارداد ابزارها و مدل/منطق مشترک",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L32",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "24",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L39",
+                "read_actual_source": true,
+                "relation": "rationale_for",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "N01-07": {
+      "query": "authoritative official sources incremental capability workflow",
+      "exit_code": 0,
+      "result": {
+        "status": "VERIFIED_FILES_LOOKUP",
+        "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+        "matches": [
+          {
+            "label": "چرخهٔ نیاز تا منبع، استخراج، ثبت ابزار و تطبیق پاسخ — incremental capability workflow",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "12",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "38,41",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "اندازه‌گیری زمان و عملکرد",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "بخش 9، خطوط 251–270",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "INFERRED"
+              },
+              {
+                "label": "مرجعیت اسناد، کد و گراف",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "مقدمه و اصول اجرایی، خطوط 5–7، 21–22",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "38,41",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "قرارداد ۱۵ ابزار اطلاعات عمومی",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L7, L32, L99-L130",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "قید الزام‌آور مالک: crawler ممنوع؛ کشف مستقیم منابع مشخص — mandatory owner no-crawler rule",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "5",
+                "read_actual_source": true,
+                "relation": "rationale_for",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "ممنوعیت مطلق توسعه، نصب، استفاده و اجرای خزشگر — absolute crawler ban",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "5,14,30,34,38,40-41",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "N01-08": {
+      "query": "fixed questions scoring historical run identity",
+      "exit_code": 0,
+      "result": {
+        "status": "VERIFIED_FILES_LOOKUP",
+        "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+        "matches": [
+          {
+            "label": "معماری runtime چهارلایه و جایگاه قرارداد ۱۵ ابزار — four-layer runtime architecture",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "32",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "99,107,111-125",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L39",
+                "read_actual_source": true,
+                "relation": "constrains",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "نتیجهٔ PARTIAL یا NOT_RUN به‌جای PASS صوری",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "L64-L68",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "بودجه، ترتیب اجرا و توقف مأموریت",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L45-L68",
+                "read_actual_source": true,
+                "relation": "rationale_for",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "L32",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "لایهٔ مشترک بانکداری: قرارداد ابزارها و مدل/منطق مشترک",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L32",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "24",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L39",
+                "read_actual_source": true,
+                "relation": "rationale_for",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "طبقه‌بندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "175",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "164-171,173",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "اعتبارسنج امتیاز، ساختار را می‌سنجد نه حقیقت معنایی",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "201",
+                "read_actual_source": true,
+                "relation": "qualifies",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "آزمون ثابت ۲۰ سؤال با plan و run معتبر",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "L184-L202",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L134-L142",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L188-L202",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "مراحل مستقل اصلاح پروژهٔ موجود",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "97",
+                "read_actual_source": true,
+                "relation": "requires_stage_evidence",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "N01-09": {
+      "query": "tool categories category identity multimembership",
+      "exit_code": 0,
+      "result": {
+        "status": "VERIFIED_FILES_LOOKUP",
+        "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+        "matches": [
+          {
+            "label": "هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "72",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "طبقه‌بندی با provenance و وضعیت unknown/conflict (C02) — classification provenance and conflicts",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "72",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "تفکیک صفحهٔ دسته از محصول مستقل و حفظ رابطهٔ والد/فرزند — category identity and product relation",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "30",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "ابزار دسته‌ها (categories) — categories tool",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "112",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "INFERRED"
+              }
+            ]
+          },
+          {
+            "label": "ابزار دسته‌ها (categories) — categories tool",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "112",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "ابزار فهرست صفحات (list_pages) — list_pages tool",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "113",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "ابزار نقشهٔ سایت (sitemap) — sitemap tool",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "111",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "قرارداد ۱۵ ابزار اطلاعات عمومی",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L7, L32, L99-L130",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "تفکیک صفحهٔ دسته از محصول مستقل و حفظ رابطهٔ والد/فرزند — category identity and product relation",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "30",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "72",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "ابزار شعب (branches) — branches tool",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "122",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "حفظ ساختار جدول و Workbook، واحد، تاریخ و provenance — table and workbook structure",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "97",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "قرارداد ۱۵ ابزار اطلاعات عمومی",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L7, L32, L99-L130",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "99,107,111-125",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "ابزار تماس (contact) — contact tool",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "121",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "قرارداد ۱۵ ابزار اطلاعات عمومی",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L7, L32, L99-L130",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "99,107,111-125",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "استخراج تماس از متن برچسب‌دار یا tel با حفظ provenance — contact evidence",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "105",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "INFERRED"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "N01-10": {
+      "query": "tool contact contact evidence",
+      "exit_code": 0,
+      "result": {
+        "status": "VERIFIED_FILES_LOOKUP",
+        "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+        "matches": [
+          {
+            "label": "ابزار تماس (contact) — contact tool",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "121",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "قرارداد ۱۵ ابزار اطلاعات عمومی",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L7, L32, L99-L130",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "99,107,111-125",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "استخراج تماس از متن برچسب‌دار یا tel با حفظ provenance — contact evidence",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "105",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "INFERRED"
+              }
+            ]
+          },
+          {
+            "label": "استخراج تماس از متن برچسب‌دار یا tel با حفظ provenance — contact evidence",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "105",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "ابزار تماس (contact) — contact tool",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "121",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "INFERRED"
+              }
+            ]
+          },
+          {
+            "label": "جداسازی محیط مجازی، State و Evidence هر بانک",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "L35-L44",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L34-L44",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "ابزار شعب (branches) — branches tool",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "122",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "حفظ ساختار جدول و Workbook، واحد، تاریخ و provenance — table and workbook structure",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "97",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "قرارداد ۱۵ ابزار اطلاعات عمومی",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L7, L32, L99-L130",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "99,107,111-125",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "ابزار دسته‌ها (categories) — categories tool",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "112",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "ابزار فهرست صفحات (list_pages) — list_pages tool",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "113",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "ابزار نقشهٔ سایت (sitemap) — sitemap tool",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "111",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "قرارداد ۱۵ ابزار اطلاعات عمومی",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L7, L32, L99-L130",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "N02": {
+      "query": "historical auth write boundary idempotency uncertain outcome",
+      "exit_code": 0,
+      "result": {
+        "status": "VERIFIED_FILES_LOOKUP",
+        "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+        "matches": [
+          {
+            "label": "مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "5,143-160",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "جلوگیری از تکرار و نتیجه نامعلوم",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "بخش 6، خطوط 152–160",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "INFERRED"
+              },
+              {
+                "label": "سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "5,44-47",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "دانش تاریخی، شاهد جاری نرخ یا وضعیت نیست — history is not current evidence",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "25",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "لایهٔ مشترک بانکداری به‌عنوان مرز معماری مستقل — shared banking layer boundary",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "24",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "24",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "جلوگیری از تکرار و نتیجه نامعلوم",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "بخش 6، خطوط 152–160",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "5,143-160",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "INFERRED"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "S09": {
+      "query": "error absence partial not_found RSS parser failure",
+      "exit_code": 0,
+      "result": {
+        "status": "VERIFIED_FILES_LOOKUP",
+        "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+        "matches": [
+          {
+            "label": "تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "55-56,89-90",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "طبقه‌بندی نقص دریافت، کشف، استخراج، استدلال، منبع و امنیت — failure classification",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "177",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "107,172",
+                "read_actual_source": true,
+                "relation": "distinguishes",
+                "confidence": "INFERRED"
+              },
+              {
+                "label": "قرارداد MCPResponse و وضعیت‌ها/تازگی پاسخ — response status and freshness contract",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "129",
+                "read_actual_source": true,
+                "relation": "qualifies",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "107,172",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "اعتبارسنجی XML، تاریخ و شرح RSS/Atom — RSS XML and date validation",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "101,107",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "165-167",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "55-56,89-90",
+                "read_actual_source": true,
+                "relation": "distinguishes",
+                "confidence": "INFERRED"
+              }
+            ]
+          },
+          {
+            "label": "تفکیک تحلیل REA از parser مستقیم HTML",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "درس PR2، خطوط 66–69",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "تفکیک لایه‌های خطای شبکه و منبع",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "INFERRED"
+              },
+              {
+                "label": "تفکیک لایه‌های خطای شبکه و منبع",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65",
+                "read_actual_source": true,
+                "relation": "distinguishes",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "تفکیک Transport، ثبت ابزار، قابلیت، parser و HTTP client — tool contract and transport separation",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "121,125-128",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "85,93,129",
+                "read_actual_source": true,
+                "relation": "references",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "هویت Wheel و استقلال Runtime",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "بخش 4، خطوط 115، 134–142",
+                "read_actual_source": true,
+                "relation": "conceptually_related_to",
+                "confidence": "EXTRACTED"
+              },
+              {
+                "label": "معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture",
+                "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                "source_location": "24",
+                "read_actual_source": true,
+                "relation": "implements",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          },
+          {
+            "label": "نتیجهٔ PARTIAL یا NOT_RUN به‌جای PASS صوری",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "L64-L68",
+            "read_actual_source": true,
+            "related": [
+              {
+                "label": "بودجه، ترتیب اجرا و توقف مأموریت",
+                "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                "source_location": "L45-L68",
+                "read_actual_source": true,
+                "relation": "rationale_for",
+                "confidence": "EXTRACTED"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

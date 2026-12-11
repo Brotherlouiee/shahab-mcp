@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "42 candidate relation signatures outside the 87/82 historical baseline and 77 extracted relation crosswalk",
-  "graph_input_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+  "graph_input_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
   "row_count": 42,
   "counts": {
     "INFERRED_RETAINED": 6,
@@ -1320,5 +1320,7 @@
       "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
     }
   ],
-  "acceptance": "42/42 candidate-only relations semantically dispositioned (36 directly source-supported; 6 explicitly inferred with rationale); graph-level review is complete and owner review remains pending."
+  "acceptance": "42/42 candidate-only relations semantically dispositioned (36 directly source-supported; 6 explicitly inferred with rationale); graph-level review is complete and owner review remains pending.",
+  "previous_graph_input_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+  "previous_graph_input_role": "Graph hash before targeted N01–N03 semantic witness correction"
 }

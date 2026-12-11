@@ -10,10 +10,11 @@
     "draft": true,
     "base": "main",
     "branch": "evidence/task4-1-r4-status-scope-20261208",
-    "head": "9922d1fb30f6cd58066342088582ff371b13c996",
+    "head": "be8acfb3f41243d20a31c7b34da082080ad04089",
     "source_head_before_graph_work": "9922d1fb30f6cd58066342088582ff371b13c996",
     "execution_head_before_report_commit": "9922d1fb30f6cd58066342088582ff371b13c996",
-    "head_context": "PR15 head immediately before final reporting changes; the final report commit is the PR head after push. Graph tests used this exact head."
+    "head_context": "PR15 head observed before this targeted correction. After the correction commit is pushed, the GitHub PR API is the source of truth for the current PR head; no merge or draft-state change authorized.",
+    "head_at_correction_start": "be8acfb3f41243d20a31c7b34da082080ad04089"
   },
   "baseline": {
     "main_sha": "30161663d420aeb547db62fe3c92002369ef3caf",
@@ -163,13 +164,13 @@
         "Owner review and acceptance of final graph, manifest, preservation matrix, semantic crosswalk/source audit, and retrieval evidence."
       ],
       "evidence": {
-        "graph_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
-        "manifest_sha256": "a43a65d9caeb6af84e72e585180046a8ea0912276a83b1ef785fec74040a931d",
+        "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+        "manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6",
         "structural_validator": "PASS; 170 nodes, 200 directed relations, 3 hyperedges; 3,932 locators valid; historical baseline 87/82/1 preserved.",
-        "semantic_audit": "170/170 nodes, 200/200 directed relations, 3/3 hyperedges; 263/263 claim lines reviewed; 239 structural and 2 metadata lines classified; no unresolved claim lines.",
+        "semantic_audit": "170/170 nodes, 200/200 directed relations, 3/3 hyperedges, 263/263 claim lines reviewed; N01–N04 corrected; 0 unresolved N03 witnesses.",
         "baseline_relations": "82/82 reconciled to current approved sources; no unsupported relation removed; superseded historical claims remain historically qualified.",
         "candidate_only_relations": "42/42 dispositioned: 36 source-supported, 6 explicitly inferred.",
-        "retrieval": "7/7 selected standard Graphify CLI queries completed.",
+        "retrieval": "Prior 7/7 selected Graphify queries remain historical at graph SHA 463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221; affected final-graph S09 query completed at 42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d (see s09-final-graphify-retrieval.json).",
         "parallel_relation_diagnostic": "5 groups retained in JSON; Graphify DiGraph projection reports 195 edges from 200 and collapses 5 endpoint variants."
       }
     },
@@ -186,7 +187,7 @@
       "status": "PARTIAL",
       "open": [
         "ST-G4 real activation evidence",
-        "GOLD_PENDING semantic acceptance; retrieval quality gap still open"
+        "GOLD_PENDING live-bank semantic acceptance remains independently pending; GOLD_PENDING alone does not block Toolkit acceptance. Experimental retrieval-helper quality is not an active gate."
       ]
     },
     {
@@ -341,8 +342,8 @@
     "verification_path": "scope-closure-artifact-verification.json",
     "superseded_by": "Final scope-reset artifact version uploaded after Markdown-only diff cleanup"
   },
-  "final_graph_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
-  "final_manifest_sha256": "a43a65d9caeb6af84e72e585180046a8ea0912276a83b1ef785fec74040a931d",
+  "final_graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+  "final_manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6",
   "artifact_delivery_status": "UPLOADED_AND_VERIFIED_OWNER_REVIEW_PENDING",
   "artifact_delivery": {
     "schema_version": 1,
