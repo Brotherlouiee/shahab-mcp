@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "mission": "TASK-4.1-P4-FINAL-CLOSURE",
+  "evaluated_utc": "2026-12-11T20:32:54Z",
+  "final_skill_path": ".agents/skills/bank-mcp-builder/SKILL.md",
+  "final_skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
+  "revision": 13,
+  "structural_status": "PASS",
+  "activation_status": "BLOCKED",
+  "blocker": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY",
+  "observations": {
+    "codex_cli_version": "codex-cli 0.172.0-alpha.2",
+    "codex_cli_invocation": "codex --version only; emitted a read-only filesystem warning while attempting PATH alias creation; no Codex conversation/runtime was started.",
+    "codex_home_exists": true,
+    "codex_home_writable": false,
+    "fresh_writable_runtime_available": false,
+    "skill_invocation_performed": false,
+    "state_db_modified": false
+  },
+  "reason": "The current cloud executor cannot write its Codex home/state and offers no authorized fresh interactive Codex runtime. Prior checkpoint documents the same read-only-state blocker and exhausted one-retry boundary; no condition change permits retry or bypass.",
+  "owner_next_test": "After owner converts this candidate to an authorized plugin/skill runtime, start a genuinely fresh Codex session with writable managed state, explicitly invoke bank-mcp-builder, capture runtime/session identity and active content SHA-256 b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94, then demonstrate the frozen behavior: read lookup_knowledge output, open the relevant full source, and use only the authorized synthetic path. Attach evidence to PR15; do not infer PASS from CLI, validator, CI, or plugin file presence."
+}

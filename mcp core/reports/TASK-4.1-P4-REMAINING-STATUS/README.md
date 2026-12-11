@@ -1,18 +1,27 @@
-# TASK-4.1 Package 4 remaining work — status
+# TASK-4.1 Package 4 — current closure status
 
-**وضعیت فعلی: P4-G3 از نظر فنی آمادهٔ بازبینی و پذیرش مالک است؛ پذیرش مالک هنوز pending است.** PR15 باز و draft باقی مانده است.
+**Status: READY_FOR_OWNER_REVIEW_WITH_OPEN_GATES / PARTIAL.** PR #15 is OPEN and draft. No merge, Tag, product release, or owner acceptance is claimed. The material below “Historical preflight snapshot” is retained for audit only.
 
-> **یادداشت تاریخچه:** متن پیش‌پروازِ زیر پیش از اصلاح معنایی نهایی نوشته شده بود. موارد `BLOCKED_INPUT`، گراف دست‌نخورده، هش گراف قدیمی و وضعیت artifact آن، snapshot تاریخی همان مرحله‌اند و با گزارش نهایی زیر تکمیل/جایگزین شده‌اند؛ سوابق قبلی حذف نشده‌اند.
+## Current evidence (tested head `3ace81ef2a16c73f004193438a50892bad2f4cde`)
 
-- گزارش اصلاح نهایی: `P4-G3-FINAL-SEMANTIC-CORRECTION-2026-12-11-fa.md`.
-- گراف نهایی SHA-256: `42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d`.
-- validator: `PASS`; ۶۱/۶۱ شاهد گره و ۱۵۸/۱۵۸ شاهد رابطه تعیین‌تکلیف شده‌اند؛ baseline ۸۷/۸۲/۱ حفظ شده است.
-- بستهٔ فعلی روی Shahab Artifact: [دانلود گراف و شواهد نهایی](https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-G3-SCOPE-CLOSURE/214a3d53-a36c-5aef-bccb-4821ed008985/TASK-4.1-P4-G3-FINAL-SEMANTIC-CORRECTION.zip), Asset ID `866491918`, size `538042`, SHA-256 `ed5a7b15a85c5c8e286b5901fe944a8256c5174942ddf5cb938f35721f29306f`, `hold=true`.
-- ادغام، Tag و انتشار انجام نشده‌اند و به تأیید مالک نیاز دارند.
+- **P4-G1:** PARTIAL; canonical skill structure passes; ST-G4 fresh runtime activation is blocked by read-only Codex state.
+- **P4-G2:** PASS; both approved parent documents are unchanged and exact manifest hashes match.
+- **P4-G3:** READY_FOR_OWNER_REVIEW; final graph has 170 nodes / 200 directed relations / 3 hyperedges, preserving baseline 87/82/1. Final operational lookup: Q 45/46, A 39/40, N 52/52; all 46 CLI runs exited 0 with `VERIFIED_FILES_LOOKUP`; zero item-level regressions. Graph semantic acceptance and S09 mapping remain owner decisions.
+- **P4-G4:** PARTIAL; revision-13 skill synchronized and structurally validated at SHA-256 `b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94`; fresh-session activation is BLOCKED.
+- **P4-G5:** PARTIAL; current 26-row crosswalk covers TK01–TK08, EV01–EV08, ST-G1–ST-G6 and Package 1 aggregate G1–G4. ST-G4 remains open; final-sync-head CI is pending.
+- **P4-G6:** PASS for technical candidate `0.2.5`, SHA-256 `4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391`. Historical `0.2.5.dev13` stays frozen for replay and `0.2.4` stays rollback. No Wheel input, lock or listed consumer changed in this closure.
+- **P4-G7:** NOT_EVALUATED; owner acceptance and separate merge/Tag/release approval are pending.
 
-**تاریخی: PARTIAL / BLOCKED_INPUT.** متن زیر snapshot پیش‌پرواز همان مرحله است.
+GitHub Actions readback at `3ace81e`: Core run [48860427203](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48860427203), Package 3 run [48860427163](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48860427163), acceptance harness [48860427295](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48860427295), all successful. The final closure head must receive related CI before ST-G6 is marked current-head PASS.
 
-## Verified baseline
+Canonical evidence: [gate matrix](gate-matrix.json), [26-row integrated acceptance crosswalk](integrated-acceptance-crosswalk-current.json), [skill sync record](skill-sync-change-log.json), [Wheel impact inventory](wheel-impact-inventory.json), [ST-G4 blocker evidence](st-g4-final-status.json), [retrieval smoke evidence](graph-audit/skill-knowledge-smoke.json). Final RCFIX raw/score and graph hashes remain unchanged and are listed in the gate matrix.
+
+**ST-G4:** Codex CLI `0.172.0-alpha.2` exists, but this executor's Codex home is not writable. Only `codex --version` was run; no fresh Codex session or skill invocation occurred. Preserve `BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY`. Owner's next test is a genuinely fresh authorized session with writable managed state, explicit activation of the exact skill SHA above, and frozen behavioral evidence linked to PR15.
+
+**Open owner decisions:** semantic acceptance of the final graph; acceptance of the S09 locator mapping (current Lessons 89/107 and Playbook 129, historical line 87 retained); whether to accept the package with ST-G4 open; skill-to-plugin conversion if desired; final acceptance; merge/Tag/product release. `GOLD_PENDING` remains a separate live-bank semantic status; no bank calls were made.
+
+## Historical preflight snapshot (superseded; preserved for audit)
+
 
 - Repository: `Brotherlouiee/shahab-mcp`.
 - PR #14 is merged at `30161663d420aeb547db62fe3c92002369ef3caf`; both that SHA and PR #15's reported head are ancestors of the current checkout.

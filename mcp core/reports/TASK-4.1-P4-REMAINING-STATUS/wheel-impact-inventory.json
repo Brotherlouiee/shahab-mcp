@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+  "tested_head_ci": {
+    "core": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48860427203",
+    "package3": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48860427163",
+    "acceptance": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48860427295"
+  },
+  "wheel": {
+    "active_0_2_5": {
+      "path": "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl",
+      "exists": true,
+      "size_bytes": 56180,
+      "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
+    },
+    "historical_dev13": {
+      "path": "mcp core/dist/shahab_mcp_core-0.2.5.dev13-py3-none-any.whl",
+      "exists": true,
+      "size_bytes": 56263,
+      "sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9"
+    },
+    "rollback_0_2_4": {
+      "path": "mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl",
+      "exists": true,
+      "size_bytes": 31304,
+      "sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db"
+    },
+    "manifest": {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-0.2.5-manifest.json",
+      "exists": true,
+      "size_bytes": 2997,
+      "sha256": "b70f7b2fd34dea23e809b133d9be11742794266a578cbf3a93e6eb836f363e84"
+    },
+    "pyproject_sha256": "16b3a785263abc6ec067f8a73406ab563caa01fbe9e94325718eef7aa83f442d",
+    "wheel_build_inputs": "setuptools packages shahab_mcp_core* under src plus package data data/*.json; skill, lookup script, graph and reports are outside Wheel source inputs. No build/reinstall required because pyproject/src/package data and consumers are unchanged."
+  },
+  "required_consumers": [
+    {
+      "path": "mcp core/scripts/new_bank.py",
+      "exists": true,
+      "size_bytes": 5955,
+      "sha256": "a3e77d6e0b0471e6dec9380e7d939b098eec6cbbf39c71fc5ec4c55098e4279e",
+      "changed_since_tested_head": false,
+      "role": "active"
+    },
+    {
+      "path": "mcp core/template/acceptance_20q_plan.json",
+      "exists": true,
+      "size_bytes": 10052,
+      "sha256": "f07f5724cd1413a9defeaeeed5c3a78ff6bb8461eabed81828e2cdf5e86520d4",
+      "changed_since_tested_head": false,
+      "role": "active"
+    },
+    {
+      "path": "mcp core/acceptance/package2_runner.py",
+      "exists": true,
+      "size_bytes": 37148,
+      "sha256": "f61ff64371b7b78bbf7bcc3abac28c3b22174d30ff8faf8e62959aa9341e5d21",
+      "changed_since_tested_head": false,
+      "role": "historical_freeze_or_replay"
+    },
+    {
+      "path": "mcp core/scripts/verify_wheel.py",
+      "exists": true,
+      "size_bytes": 3795,
+      "sha256": "547a3c18ecac796c0045142bf803bfc0da31ae8b57b264ef9aaf00103ea33dd6",
+      "changed_since_tested_head": false,
+      "role": "active"
+    },
+    {
+      "path": ".github/workflows/package3-template-reuse.yml",
+      "exists": true,
+      "size_bytes": 3540,
+      "sha256": "eb5c3af6b26719eeb1007a2a1c9a28da6f66a7864284aea31fb1f8e557208eed",
+      "changed_since_tested_head": false,
+      "role": "active"
+    },
+    {
+      "path": ".github/workflows/acceptance-harness.yml",
+      "exists": true,
+      "size_bytes": 12354,
+      "sha256": "89b19c6d21e524582e31e1bc058ef45bed850e1f86a26e6bc7c64926c3699700",
+      "changed_since_tested_head": false,
+      "role": "active"
+    },
+    {
+      "path": ".github/workflows/core-step04-windows.yml",
+      "exists": true,
+      "size_bytes": 3949,
+      "sha256": "ad616ac6a2f9533284b1dac098bff3958279059572b50f7fa9ac532945f039a3",
+      "changed_since_tested_head": false,
+      "role": "active"
+    },
+    {
+      "path": "mcp core/tests/test_package3_template_reuse.py",
+      "exists": true,
+      "size_bytes": 16451,
+      "sha256": "7fa4149d042c6f19374f5577b89925a0b01416cd5f3c9906234e3b7eb09503d4",
+      "changed_since_tested_head": false,
+      "role": "active"
+    },
+    {
+      "path": "mcp core/pyproject.toml",
+      "exists": true,
+      "size_bytes": 644,
+      "sha256": "16b3a785263abc6ec067f8a73406ab563caa01fbe9e94325718eef7aa83f442d",
+      "changed_since_tested_head": false,
+      "role": "active"
+    },
+    {
+      "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE.json",
+      "exists": true,
+      "size_bytes": 11532,
+      "sha256": "dbfd22943de1568dcfe6cab6a2b94cef0229fc2a1a69a2359712306f8481ec9c",
+      "changed_since_tested_head": false,
+      "role": "historical_freeze_or_replay"
+    },
+    {
+      "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+      "exists": true,
+      "size_bytes": 11539,
+      "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+      "changed_since_tested_head": false,
+      "role": "historical_freeze_or_replay"
+    }
+  ],
+  "conclusion": "No Wheel input, Wheel hash, lock, freeze or listed consumer changed in this closure worktree. Preserve prior technical candidate evidence; no rebuild/reinstall/full replay."
+}

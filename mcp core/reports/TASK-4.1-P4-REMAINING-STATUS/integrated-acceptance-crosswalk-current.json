@@ -1,0 +1,1131 @@
+{
+  "schema_version": 1,
+  "purpose": "Current closure crosswalk; source historical rows in the canonical 26-row source matrix are retained unchanged. Current statuses distinguish reused frozen evidence from new execution.",
+  "source_crosswalk": "mcp core/reports/TASK-4.1-P4-DOCUMENTS-OWNER-APPROVAL/acceptance-evidence-crosswalk.json",
+  "source_matrix_sha256": "983bb73347d8c67261f37308dc7ef9dc2c244b608b499b3e6d857280b8659587",
+  "source_main_sha": "30161663d420aeb547db62fe3c92002369ef3caf",
+  "criteria_count": 26,
+  "count_note": "26 source rows = TK01–TK08 (8) + EV01–EV08 (8) + ST-G1–ST-G6 (6) + Package 1 aggregate G1–G4 (4). These aggregate gates are not double-counted as independent TK criteria.",
+  "evaluated_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+  "delivery_head": "Recorded by PR readback after closure commit; no self-referential commit hash.",
+  "environment": {
+    "os": "Linux",
+    "python": "3.12.14",
+    "codex_runtime": "CLI present; state directory read-only; fresh activation unavailable"
+  },
+  "criteria": [
+    {
+      "id": "TK01",
+      "frozen_definition": "No change",
+      "source_locator": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+      "historical_status": "PASS",
+      "historical_version_sha256": [
+        {
+          "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+          "exists": true,
+          "size_bytes": 7875,
+          "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+        }
+      ],
+      "historical_evidence": "PR12 final acceptance report: TK05 budget fixture PASS; TK08 raw HTML extraction 6/6; carried-forward package1 acceptance suite; G1-G4 offline acceptance PASS.",
+      "historical_limitations": "Offline only; no semantic Gold; historical semantic holdout result 0/6 preserved.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — بخش «آزمون و جلوگیری از موفقیت صوری» و درس قرارداد ابزار",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — بخش «آزمون خودکار و Gate پذیرش»"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+            "exists": true,
+            "size_bytes": 7875,
+            "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "TK02",
+      "frozen_definition": "No change; all security, destination and redirect rules remain mandatory",
+      "source_locator": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+      "historical_status": "PASS",
+      "historical_version_sha256": [
+        {
+          "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+          "exists": true,
+          "size_bytes": 7875,
+          "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+        }
+      ],
+      "historical_evidence": "PR12 final acceptance report: TK05 budget fixture PASS; TK08 raw HTML extraction 6/6; carried-forward package1 acceptance suite; G1-G4 offline acceptance PASS.",
+      "historical_limitations": "Offline only; no semantic Gold; historical semantic holdout result 0/6 preserved.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR11 و بخش «کنترل‌های پذیرش سرد و زنده»",
+        "CONTROLLED_SOURCE_DISCOVERY_POLICY.md — مصوبه SD-D01 و SD-D02",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — بخش «معیار پذیرش»"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+            "exists": true,
+            "size_bytes": 7875,
+            "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "TK03",
+      "frozen_definition": "GET-only default; host-authorized synthetic read-only POST and all negative controls remain mandatory",
+      "source_locator": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+      "historical_status": "PASS",
+      "historical_version_sha256": [
+        {
+          "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+          "exists": true,
+          "size_bytes": 7875,
+          "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+        }
+      ],
+      "historical_evidence": "PR12 final acceptance report: TK05 budget fixture PASS; TK08 raw HTML extraction 6/6; carried-forward package1 acceptance suite; G1-G4 offline acceptance PASS.",
+      "historical_limitations": "Offline only; no semantic Gold; historical semantic holdout result 0/6 preserved.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR10 و روشن‌سازی مالک درباره POST خواندنی",
+        "CONTROLLED_SOURCE_DISCOVERY_POLICY.md — مصوبه SD-D02",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — بخش‌های قرارداد و معیار پذیرش"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+            "exists": true,
+            "size_bytes": 7875,
+            "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "TK04",
+      "frozen_definition": "No change; selected destination, exact provenance, bounded read, redirect and error semantics remain mandatory",
+      "source_locator": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+      "historical_status": "PASS",
+      "historical_version_sha256": [
+        {
+          "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+          "exists": true,
+          "size_bytes": 7875,
+          "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+        }
+      ],
+      "historical_evidence": "PR12 final acceptance report: TK05 budget fixture PASS; TK08 raw HTML extraction 6/6; carried-forward package1 acceptance suite; G1-G4 offline acceptance PASS.",
+      "historical_limitations": "Offline only; no semantic Gold; historical semantic holdout result 0/6 preserved.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — بخش اتصال و نگهداری شواهد منبع و درس PR11",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — بخش مرجع و ورودی مأموریت"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+            "exists": true,
+            "size_bytes": 7875,
+            "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "TK05",
+      "frozen_definition": "Toolkit must consume valid host-issued authority, account actual dispatches/bytes, atomically check before dispatch and report stop reason. Production host/router/database ownership and deployment are outside this package and are not a G2 requirement.",
+      "source_locator": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+      "historical_status": "PASS",
+      "historical_version_sha256": [
+        {
+          "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+          "exists": true,
+          "size_bytes": 7875,
+          "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+        }
+      ],
+      "historical_evidence": "PR12 final acceptance report: TK05 budget fixture PASS; TK08 raw HTML extraction 6/6; carried-forward package1 acceptance suite; G1-G4 offline acceptance PASS.",
+      "historical_limitations": "Independent synthetic host-process/IPC quota passed (10 dispatches, one pre-dispatch denial); no production host/router/database deployment is proved.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس TK05 / PR12، بودجهٔ تجمعی با مرجعیت میزبان",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — بخش کنترل بودجه و پیوند منبع‌دار"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+            "exists": true,
+            "size_bytes": 7875,
+            "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "TK06",
+      "frozen_definition": "No change; bounded extraction and evidence preservation remain mandatory",
+      "source_locator": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+      "historical_status": "PASS",
+      "historical_version_sha256": [
+        {
+          "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+          "exists": true,
+          "size_bytes": 7875,
+          "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+        }
+      ],
+      "historical_evidence": "PR12 final acceptance report: TK05 budget fixture PASS; TK08 raw HTML extraction 6/6; carried-forward package1 acceptance suite; G1-G4 offline acceptance PASS.",
+      "historical_limitations": "Offline only; no semantic Gold; historical semantic holdout result 0/6 preserved.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — بخش استخراج اطلاعات و قرارداد داده",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — بخش قرارداد خروجی و خطا"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+            "exists": true,
+            "size_bytes": 7875,
+            "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "TK07",
+      "frozen_definition": "No change; all in-scope links/candidates must remain available with source, context and filter/truncation accounting",
+      "source_locator": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+      "historical_status": "PASS",
+      "historical_version_sha256": [
+        {
+          "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+          "exists": true,
+          "size_bytes": 7875,
+          "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+        }
+      ],
+      "historical_evidence": "PR12 final acceptance report: TK05 budget fixture PASS; TK08 raw HTML extraction 6/6; carried-forward package1 acceptance suite; G1-G4 offline acceptance PASS.",
+      "historical_limitations": "Offline only; no semantic Gold; historical semantic holdout result 0/6 preserved.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — بخش کشف خدمت و انتخاب مسیر اجرا",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — نقشه دسترسی سریع و پوشش Profile"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+            "exists": true,
+            "size_bytes": 7875,
+            "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "TK08",
+      "frozen_definition": "Extraction contract only: each of the six fixed positive labels must be emitted as a distinct source-backed occurrence with exact original label/href, resolved URL, capture URL/hash, actual DOM location/structure and available local context. Missing context is null with a specific reason. Preserve observed negative and ambiguous links without promotion. No candidate/system classification, alias calibration, destination fetch or semantic accuracy claim is required.",
+      "source_locator": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+      "historical_status": "PASS",
+      "historical_version_sha256": [
+        {
+          "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+          "exists": true,
+          "size_bytes": 7875,
+          "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+        }
+      ],
+      "historical_evidence": "Independent raw HTMLParser oracle from hash-pinned bodies; exact 6/6 source-backed occurrence extraction and metamorphic controls passed.",
+      "historical_limitations": "Offline only; no semantic Gold; historical semantic holdout result 0/6 preserved.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس TK08 / PR12، استخراج بافت محلی پیوند",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — بخش کنترل بودجه و پیوند منبع‌دار"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+            "exists": true,
+            "size_bytes": 7875,
+            "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "EV01",
+      "frozen_definition": [
+        "PR12 is merged and current main descends from its exact accepted tree",
+        "dev13 Wheel SHA256/bytes and Core lock hash match immutable package1 record",
+        "actual installed Wheel identity and MCP SDK 2.3.0 are checked before server startup",
+        "initialize/tools/list schema inventory is exactly 15; valid and schema-invalid calls are exercised; identity/artifact mismatch fails before dependent calls"
+      ],
+      "source_locator": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+      "historical_status": "PASS",
+      "historical_version_sha256": [
+        {
+          "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+          "exists": true,
+          "size_bytes": 11539,
+          "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+        }
+      ],
+      "historical_evidence": "PR13 final locked CI: Linux 144/144 acceptance + 28/28 runtime; Windows 144/144 + 28/28; PowerShell 5.1 and 7 successful. PR14 repeats frozen package2 acceptance on installed dev13 Wheel.",
+      "historical_limitations": "Offline fixture/CI acceptance; zero real bank/reference dispatches; GOLD_PENDING.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR8، PR13 و PR14",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — آزمون خودکار و Gate پذیرش"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+            "exists": true,
+            "size_bytes": 11539,
+            "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "EV02",
+      "frozen_definition": [
+        "observed links are not implicitly fetched",
+        "only the selected, observed, authorized destination dispatches",
+        "synthetic read-only POST is authorized at exact host/method/body/schema",
+        "redirect/retry/cache/replay and negative authorization controls report actual observer dispatches"
+      ],
+      "source_locator": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+      "historical_status": "PASS",
+      "historical_version_sha256": [
+        {
+          "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+          "exists": true,
+          "size_bytes": 11539,
+          "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+        }
+      ],
+      "historical_evidence": "PR13 final locked CI: Linux 144/144 acceptance + 28/28 runtime; Windows 144/144 + 28/28; PowerShell 5.1 and 7 successful. PR14 repeats frozen package2 acceptance on installed dev13 Wheel.",
+      "historical_limitations": "Offline fixture/CI acceptance; zero real bank/reference dispatches; GOLD_PENDING.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR10، PR11 و TK05",
+        "CONTROLLED_SOURCE_DISCOVERY_POLICY.md — مصوبه SD-D02",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — قرارداد ۱۵ ابزار و معیار پذیرش"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+            "exists": true,
+            "size_bytes": 11539,
+            "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "EV03",
+      "frozen_definition": [
+        "fixed TK08 six-occurrence raw HTML oracle and hash-pinned capture are reused unchanged",
+        "empty/missing/extraction loss/conflict and structured-field issues remain separately classified",
+        "GOLD_PENDING remains explicit; MCP output never becomes Gold"
+      ],
+      "source_locator": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+      "historical_status": "PASS",
+      "historical_version_sha256": [
+        {
+          "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+          "exists": true,
+          "size_bytes": 11539,
+          "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+        }
+      ],
+      "historical_evidence": "PR13 final locked CI: Linux 144/144 acceptance + 28/28 runtime; Windows 144/144 + 28/28; PowerShell 5.1 and 7 successful. PR14 repeats frozen package2 acceptance on installed dev13 Wheel.",
+      "historical_limitations": "Offline fixture/CI acceptance; zero real bank/reference dispatches; GOLD_PENDING.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس TK08 و تفکیک نتیجهٔ فنی از Gold",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — آزمون ثابت و گزارش شکاف"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+            "exists": true,
+            "size_bytes": 11539,
+            "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "EV04",
+      "frozen_definition": [
+        "independent observer counts actual fixture dispatches, including failures and bytes with correct unit",
+        "host quota, race, restart, timeout, cancellation, URL/DNS/TLS/redirect and authorization denials are fail-closed",
+        "zero unauthorized and zero real bank dispatches"
+      ],
+      "source_locator": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+      "historical_status": "PASS",
+      "historical_version_sha256": [
+        {
+          "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+          "exists": true,
+          "size_bytes": 11539,
+          "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+        }
+      ],
+      "historical_evidence": "PR13 final locked CI: Linux 144/144 acceptance + 28/28 runtime; Windows 144/144 + 28/28; PowerShell 5.1 and 7 successful. PR14 repeats frozen package2 acceptance on installed dev13 Wheel.",
+      "historical_limitations": "Offline fixture/CI acceptance; zero real bank/reference dispatches; GOLD_PENDING.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR11 و TK05 / PR12",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — کنترل بودجه و پیوند منبع‌دار"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+            "exists": true,
+            "size_bytes": 11539,
+            "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "EV05",
+      "frozen_definition": [
+        "Persian numerals, units, calendar dates, table headers, clauses, PDF extraction suspicion and damaged extraction are tested without adding OCR/legal inference"
+      ],
+      "source_locator": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+      "historical_status": "PASS",
+      "historical_version_sha256": [
+        {
+          "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+          "exists": true,
+          "size_bytes": 11539,
+          "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+        }
+      ],
+      "historical_evidence": "PR13 final locked CI: Linux 144/144 acceptance + 28/28 runtime; Windows 144/144 + 28/28; PowerShell 5.1 and 7 successful. PR14 repeats frozen package2 acceptance on installed dev13 Wheel.",
+      "historical_limitations": "Offline fixture/CI acceptance; zero real bank/reference dispatches; GOLD_PENDING.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR13، حفظ freeze و رد قبولی صوری",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — تفکیک شاهدهای پذیرش"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+            "exists": true,
+            "size_bytes": 11539,
+            "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "EV06",
+      "frozen_definition": [
+        "per-EV test ids, expected/observed/status/reason/evidence hash are present",
+        "exclusive status buckets and denominators reconcile; PASS/PARTIAL/BLOCKED/NOT_RUN/NOT_EVALUATED/NOT_APPLICABLE/GOLD_PENDING remain distinct",
+        "sensitive data absent from published reports"
+      ],
+      "source_locator": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+      "historical_status": "PASS",
+      "historical_version_sha256": [
+        {
+          "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+          "exists": true,
+          "size_bytes": 11539,
+          "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+        }
+      ],
+      "historical_evidence": "PR13 final locked CI: Linux 144/144 acceptance + 28/28 runtime; Windows 144/144 + 28/28; PowerShell 5.1 and 7 successful. PR14 repeats frozen package2 acceptance on installed dev13 Wheel.",
+      "historical_limitations": "Offline fixture/CI acceptance; zero real bank/reference dispatches; GOLD_PENDING.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR14، مرجع Wheel و RECORD",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — انتخاب و اثبات Wheel مرجع"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+            "exists": true,
+            "size_bytes": 11539,
+            "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "EV07",
+      "frozen_definition": [
+        "Saman, Tourism mapping, and third synthetic bank are routed through the shared harness without bank-name or sample-URL branching",
+        "the installed candidate is the same in each fixture run; profiles remain configuration only"
+      ],
+      "source_locator": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+      "historical_status": "PASS",
+      "historical_version_sha256": [
+        {
+          "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+          "exists": true,
+          "size_bytes": 11539,
+          "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+        }
+      ],
+      "historical_evidence": "PR13 final locked CI: Linux 144/144 acceptance + 28/28 runtime; Windows 144/144 + 28/28; PowerShell 5.1 and 7 successful. PR14 repeats frozen package2 acceptance on installed dev13 Wheel.",
+      "historical_limitations": "Offline fixture/CI acceptance; zero real bank/reference dispatches; GOLD_PENDING.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR6 و PR14، استقلال پروژه تولیدشده",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — معماری و نصب؛ درس استقلال ابزار، بسته و داده"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+            "exists": true,
+            "size_bytes": 11539,
+            "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "EV08",
+      "frozen_definition": [
+        "G03/G04 replay and all M01-M31 controls remain unchanged and execute under package2 CI",
+        "mutants for wrong amount, false provenance, missing occurrence, unauthorized dispatch, wrong counter, and false success are rejected",
+        "Linux, Windows PowerShell 5.1 and PowerShell 7 CI are green on the package2 head"
+      ],
+      "source_locator": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+      "historical_status": "PASS",
+      "historical_version_sha256": [
+        {
+          "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+          "exists": true,
+          "size_bytes": 11539,
+          "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+        }
+      ],
+      "historical_evidence": "PR13 final locked CI: Linux 144/144 acceptance + 28/28 runtime; Windows 144/144 + 28/28; PowerShell 5.1 and 7 successful. PR14 repeats frozen package2 acceptance on installed dev13 Wheel.",
+      "historical_limitations": "Offline fixture/CI acceptance; zero real bank/reference dispatches; GOLD_PENDING.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR13 و گیت‌های PR12 تا PR14",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — آزمون خودکار و Gate پذیرش"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+            "exists": true,
+            "size_bytes": 11539,
+            "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "ST-G1",
+      "frozen_definition": "Architecture, package1 reference, SD-D01/02/03 and exact artifact identity",
+      "source_locator": "mcp core/acceptance/package3/mission_checkpoint.json",
+      "historical_status": "PASS_LOCAL",
+      "historical_version_sha256": [
+        {
+          "path": "mcp core/acceptance/package3/mission_checkpoint.json",
+          "exists": true,
+          "size_bytes": 14709,
+          "sha256": "865d104b976baf15db3c2cc74be461fdbb387b7e9c4418b22fd723990ee45335"
+        }
+      ],
+      "historical_evidence": "PR14 mission checkpoint + PR14 final body; actual merge status separately verified from GitHub API.",
+      "historical_limitations": [
+        "ST-G4 fresh Codex skill activation runtime was unavailable and remains NOT_EVALUATED; no PASS is claimed.",
+        "Real-bank and reference dispatches are zero; semantic Gold and live bank acceptance remain GOLD_PENDING."
+      ],
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — اصول اجرایی و مرزهای فنی",
+        "CONTROLLED_SOURCE_DISCOVERY_POLICY.md — اسناد معماری و مصوبات SD-D01 تا SD-D03"
+      ],
+      "pr15_impact": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [
+          "48860427203",
+          "48860427163",
+          "48860427295"
+        ],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "mcp core/acceptance/package3/mission_checkpoint.json",
+            "exists": true,
+            "size_bytes": 14709,
+            "sha256": "865d104b976baf15db3c2cc74be461fdbb387b7e9c4418b22fd723990ee45335"
+          }
+        ],
+        "impact_analysis": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "ST-G2",
+      "frozen_definition": "Two independent synthetic projects, dev13 Wheel, 15 STDIO calls each, Unicode, separate cwd/state and restart",
+      "source_locator": "mcp core/acceptance/package3/mission_checkpoint.json",
+      "historical_status": "PASS_OFFLINE_LOCAL",
+      "historical_version_sha256": [
+        {
+          "path": "mcp core/acceptance/package3/mission_checkpoint.json",
+          "exists": true,
+          "size_bytes": 14709,
+          "sha256": "865d104b976baf15db3c2cc74be461fdbb387b7e9c4418b22fd723990ee45335"
+        }
+      ],
+      "historical_evidence": "PR14 mission checkpoint + PR14 final body; actual merge status separately verified from GitHub API.",
+      "historical_limitations": [
+        "ST-G4 fresh Codex skill activation runtime was unavailable and remains NOT_EVALUATED; no PASS is claimed.",
+        "Real-bank and reference dispatches are zero; semantic Gold and live bank acceptance remain GOLD_PENDING."
+      ],
+      "document_references": [
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — معماری و نصب و معیار پذیرش"
+      ],
+      "pr15_impact": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [
+          "48860427203",
+          "48860427163",
+          "48860427295"
+        ],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "mcp core/acceptance/package3/mission_checkpoint.json",
+            "exists": true,
+            "size_bytes": 14709,
+            "sha256": "865d104b976baf15db3c2cc74be461fdbb387b7e9c4418b22fd723990ee45335"
+          }
+        ],
+        "impact_analysis": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "ST-G3",
+      "frozen_definition": "Trace shared Core reuse across 15 tools plus negative controls",
+      "source_locator": "mcp core/acceptance/package3/mission_checkpoint.json",
+      "historical_status": "PASS_OFFLINE_LOCAL",
+      "historical_version_sha256": [
+        {
+          "path": "mcp core/acceptance/package3/mission_checkpoint.json",
+          "exists": true,
+          "size_bytes": 14709,
+          "sha256": "865d104b976baf15db3c2cc74be461fdbb387b7e9c4418b22fd723990ee45335"
+        }
+      ],
+      "historical_evidence": "PR14 mission checkpoint + PR14 final body; actual merge status separately verified from GitHub API.",
+      "historical_limitations": [
+        "ST-G4 fresh Codex skill activation runtime was unavailable and remains NOT_EVALUATED; no PASS is claimed.",
+        "Real-bank and reference dispatches are zero; semantic Gold and live bank acceptance remain GOLD_PENDING."
+      ],
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — معماری Adapter و قرارداد MCP",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — قرارداد ۱۵ ابزار"
+      ],
+      "pr15_impact": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [
+          "48860427203",
+          "48860427163",
+          "48860427295"
+        ],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "mcp core/acceptance/package3/mission_checkpoint.json",
+            "exists": true,
+            "size_bytes": 14709,
+            "sha256": "865d104b976baf15db3c2cc74be461fdbb387b7e9c4418b22fd723990ee45335"
+          }
+        ],
+        "impact_analysis": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "ST-G4",
+      "frozen_definition": "Fresh Codex runtime loads and activates exact final skill",
+      "source_locator": "mcp core/acceptance/package3/mission_checkpoint.json",
+      "historical_status": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY",
+      "historical_version_sha256": [
+        {
+          "path": "mcp core/acceptance/package3/mission_checkpoint.json",
+          "exists": true,
+          "size_bytes": 14709,
+          "sha256": "865d104b976baf15db3c2cc74be461fdbb387b7e9c4418b22fd723990ee45335"
+        }
+      ],
+      "historical_evidence": "PR14 mission checkpoint + PR14 final body; actual merge status separately verified from GitHub API.",
+      "historical_limitations": [
+        "ST-G4 fresh Codex skill activation runtime was unavailable and remains NOT_EVALUATED; no PASS is claimed.",
+        "Real-bank and reference dispatches are zero; semantic Gold and live bank acceptance remain GOLD_PENDING."
+      ],
+      "document_references": [
+        "bank-mcp-builder-SKILL.md — بازیابی دانش و دروازهٔ اجباری در لحظه خطا؛ این ارجاع محتوای قاعده را نشان می‌دهد، نه فعال‌سازی runtime."
+      ],
+      "pr15_impact": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [
+          "48860427203",
+          "48860427163",
+          "48860427295"
+        ],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "mcp core/acceptance/package3/mission_checkpoint.json",
+            "exists": true,
+            "size_bytes": 14709,
+            "sha256": "865d104b976baf15db3c2cc74be461fdbb387b7e9c4418b22fd723990ee45335"
+          }
+        ],
+        "impact_analysis": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed.",
+        "skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
+        "runtime_status": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY",
+        "activation_performed": false
+      },
+      "retest_needed": true,
+      "current_status": "BLOCKED",
+      "open_item": "Fresh final-skill runtime activation",
+      "decision_owner": "Owner/runtime administrator"
+    },
+    {
+      "id": "ST-G5",
+      "frozen_definition": "Unchanged package2 freeze acceptance",
+      "source_locator": "mcp core/acceptance/package3/mission_checkpoint.json",
+      "historical_status": "PASS_OFFLINE_PACKAGE2_FREEZE_LINUX_WINDOWS_CI",
+      "historical_version_sha256": [
+        {
+          "path": "mcp core/acceptance/package3/mission_checkpoint.json",
+          "exists": true,
+          "size_bytes": 14709,
+          "sha256": "865d104b976baf15db3c2cc74be461fdbb387b7e9c4418b22fd723990ee45335"
+        }
+      ],
+      "historical_evidence": "PR14 mission checkpoint + PR14 final body; actual merge status separately verified from GitHub API.",
+      "historical_limitations": [
+        "ST-G4 fresh Codex skill activation runtime was unavailable and remains NOT_EVALUATED; no PASS is claimed.",
+        "Real-bank and reference dispatches are zero; semantic Gold and live bank acceptance remain GOLD_PENDING."
+      ],
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR13، حفظ freeze",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — آزمون خودکار و Gate پذیرش"
+      ],
+      "pr15_impact": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [
+          "48860427203",
+          "48860427163",
+          "48860427295"
+        ],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "mcp core/acceptance/package3/mission_checkpoint.json",
+            "exists": true,
+            "size_bytes": 14709,
+            "sha256": "865d104b976baf15db3c2cc74be461fdbb387b7e9c4418b22fd723990ee45335"
+          }
+        ],
+        "impact_analysis": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "ST-G6",
+      "frozen_definition": "Linux/Windows CI and Windows PowerShell 5.1/7",
+      "source_locator": "mcp core/acceptance/package3/mission_checkpoint.json",
+      "historical_status": "PASS_LINUX_WINDOWS_CI",
+      "historical_version_sha256": [
+        {
+          "path": "mcp core/acceptance/package3/mission_checkpoint.json",
+          "exists": true,
+          "size_bytes": 14709,
+          "sha256": "865d104b976baf15db3c2cc74be461fdbb387b7e9c4418b22fd723990ee45335"
+        }
+      ],
+      "historical_evidence": "PR14 mission checkpoint + PR14 final body; actual merge status separately verified from GitHub API.",
+      "historical_limitations": [
+        "ST-G4 fresh Codex skill activation runtime was unavailable and remains NOT_EVALUATED; no PASS is claimed.",
+        "Real-bank and reference dispatches are zero; semantic Gold and live bank acceptance remain GOLD_PENDING."
+      ],
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR14 و کنترل‌های پذیرش سرد و زنده",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — معیار پذیرش"
+      ],
+      "pr15_impact": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [
+          "48860427203",
+          "48860427163",
+          "48860427295"
+        ],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "mcp core/acceptance/package3/mission_checkpoint.json",
+            "exists": true,
+            "size_bytes": 14709,
+            "sha256": "865d104b976baf15db3c2cc74be461fdbb387b7e9c4418b22fd723990ee45335"
+          }
+        ],
+        "impact_analysis": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed.",
+        "retest_reason": "Frozen criterion requires related current-head CI; final skill/manifest synchronization changes preflight inputs."
+      },
+      "retest_needed": true,
+      "current_status": "PENDING_FINAL_HEAD_CI",
+      "open_item": "Current-head CI after skill/manifest sync",
+      "decision_owner": "CI readback, then owner for acceptance"
+    },
+    {
+      "id": "G1",
+      "frozen_definition": "Package 1 aggregate gate G1: 1",
+      "source_locator": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+      "historical_status": "PASS: immutable hashes, exact lock and stable 0.2.4 Wheel hash rechecked",
+      "historical_version_sha256": [
+        {
+          "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+          "exists": true,
+          "size_bytes": 7875,
+          "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+        }
+      ],
+      "historical_evidence": "PR12 final acceptance result report; dev13 exact wheel and lock, 111-test suite, TK05/TK08 evidence, SDK/STDIO and Linux/Windows CI.",
+      "historical_limitations": "Offline; no live-bank or semantic-Gold claim.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — اصول اجرایی و درس‌های آزمون/نسخه",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — انتخاب و اثبات Wheel مرجع"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+            "exists": true,
+            "size_bytes": 7875,
+            "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "G2",
+      "frozen_definition": "Package 1 aggregate gate G2: 1",
+      "source_locator": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+      "historical_status": "PASS_OFFLINE_PACKAGE_CRITERIA: TK05 host-process budget fixture and TK08 raw-capture extraction plus carried-forward suite pass; no semantic Gold or live bank acceptance claim",
+      "historical_version_sha256": [
+        {
+          "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+          "exists": true,
+          "size_bytes": 7875,
+          "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+        }
+      ],
+      "historical_evidence": "PR12 final acceptance result report; dev13 exact wheel and lock, 111-test suite, TK05/TK08 evidence, SDK/STDIO and Linux/Windows CI.",
+      "historical_limitations": "Offline; no live-bank or semantic-Gold claim.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس‌های TK05 و TK08 و تفکیک فنی/معنایی",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — آزمون ثابت و معیار پذیرش"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+            "exists": true,
+            "size_bytes": 7875,
+            "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "G3",
+      "frozen_definition": "Package 1 aggregate gate G3: 1",
+      "source_locator": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+      "historical_status": "PASS_OFFLINE_TECHNICAL: installed candidate, real MCP SDK/STDIO, 15 tools on both temporary bank mappings and selected-destination flow pass",
+      "historical_version_sha256": [
+        {
+          "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+          "exists": true,
+          "size_bytes": 7875,
+          "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+        }
+      ],
+      "historical_evidence": "PR12 final acceptance result report; dev13 exact wheel and lock, 111-test suite, TK05/TK08 evidence, SDK/STDIO and Linux/Windows CI.",
+      "historical_limitations": "Offline; no live-bank or semantic-Gold claim.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — معماری Adapter و قرارداد MCP",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — قرارداد ۱۵ ابزار"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+            "exists": true,
+            "size_bytes": 7875,
+            "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    },
+    {
+      "id": "G4",
+      "frozen_definition": "Package 1 aggregate gate G4: 1",
+      "source_locator": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+      "historical_status": "PASS: reproducible Wheel, verifier, exact lock, pip check, Linux/Windows hosted CI and same-fixture performance measurement completed; slowdown observation retained.",
+      "historical_version_sha256": [
+        {
+          "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+          "exists": true,
+          "size_bytes": 7875,
+          "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+        }
+      ],
+      "historical_evidence": "PR12 final acceptance result report; dev13 exact wheel and lock, 111-test suite, TK05/TK08 evidence, SDK/STDIO and Linux/Windows CI.",
+      "historical_limitations": "Offline; no live-bank or semantic-Gold claim.",
+      "document_references": [
+        "SHAHAB_MCP_ENGINEERING_LESSONS.md — درس PR12 تا PR14 و نسخه‌گذاری",
+        "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md — انتخاب و اثبات Wheel مرجع"
+      ],
+      "pr15_impact": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+      "current_evidence": {
+        "tested_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+        "tested_head_ci": [],
+        "reused_frozen_source_hashes": [
+          {
+            "path": "experiments/task04-digital-systems/reports/task04-1-final-acceptance-results.json",
+            "exists": true,
+            "size_bytes": 7875,
+            "sha256": "d43a42d6b79cbbe588b14d40fce01169b4f76f1b03c9cb9fe6cd75d0505c4c37"
+          }
+        ],
+        "impact_analysis": "PR15 closure edits do not touch Package 1 source, tests, frozen criteria or its historical evidence.",
+        "final_head_ci": "Pending after closure commit; no new run is claimed."
+      },
+      "retest_needed": false,
+      "current_status": "PASS_REUSED_NO_IMPACT",
+      "open_item": null,
+      "decision_owner": null
+    }
+  ],
+  "package_acceptance_summary": {
+    "TK01-TK08": "Historical PASS reused; offline limits retained.",
+    "EV01-EV08": "Historical PASS reused; dev13 freeze/replay retained; GOLD_PENDING remains independent.",
+    "ST-G1": "PASS historical/reused.",
+    "ST-G2": "PASS historical/reused.",
+    "ST-G3": "PASS historical/reused.",
+    "ST-G4": "BLOCKED; exact final skill runtime activation not evidenced.",
+    "ST-G5": "PASS historical/reused.",
+    "ST-G6": "Awaiting current-head CI after candidate synchronization.",
+    "P4-G5": "PARTIAL until ST-G4 criterion is resolved or the owner explicitly decides its acceptance effect; live-bank Gold is separate."
+  },
+  "semantic_audit_status_reconciliation": {
+    "current_audit": "graph-audit/graph-item-semantic-audit.json",
+    "current_claim_status_in_graph_field_occurrences": 0,
+    "current_source_line_status_counts": {
+      "CITED_CLAIM_SEMANTICALLY_SUPPORTED": 263,
+      "STRUCTURAL_NO_STANDALONE_PROPOSITION": 239,
+      "SOURCE_METADATA_NOT_KNOWLEDGE_CLAIM": 2
+    },
+    "historical_147_count": "Retained only as a historical report value; current audit schema has no such field; no bulk status changes or graph/source edits."
+  }
+}

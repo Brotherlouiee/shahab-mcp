@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "mission": "TASK-4.1-PACKAGE-4-REMAINING",
-  "status": "P4-G3_TECHNICAL_REVIEW_COMPLETE_OWNER_REVIEW_PENDING",
+  "mission": "TASK-4.1-P4-FINAL-CLOSURE",
+  "status": "READY_FOR_OWNER_REVIEW_WITH_OPEN_GATES",
   "classification": "PARTIAL_TECHNICAL_GATES_OPEN",
   "repository": "Brotherlouiee/shahab-mcp",
   "pr": {
@@ -10,11 +10,12 @@
     "draft": true,
     "base": "main",
     "branch": "evidence/task4-1-r4-status-scope-20261208",
-    "head": "b5ea20060e42e3b58c2325e413bd7907c214d80b",
+    "head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
     "source_head_before_graph_work": "9922d1fb30f6cd58066342088582ff371b13c996",
     "execution_head_before_report_commit": "9922d1fb30f6cd58066342088582ff371b13c996",
-    "head_context": "Semantic correction commit containing the final graph/report; artifact receipt and index follow-up is on the same PR branch. PR API readback confirmed OPEN, draft=true, same branch.",
-    "head_at_correction_start": "be8acfb3f41243d20a31c7b34da082080ad04089"
+    "head_context": "Current PR15 head verified OPEN/draft by GitHub at evaluation time. This is the tested pre-closure head; report-only closure commit and artifact receipt are separate follow-ups.",
+    "head_at_correction_start": "be8acfb3f41243d20a31c7b34da082080ad04089",
+    "evaluated_head": "3ace81ef2a16c73f004193438a50892bad2f4cde"
   },
   "baseline": {
     "main_sha": "30161663d420aeb547db62fe3c92002369ef3caf",
@@ -34,249 +35,102 @@
     "wheel_stable_024": {
       "version": "0.2.4",
       "sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db"
+    },
+    "wheel_stable_candidate_025": {
+      "version": "0.2.5",
+      "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+      "status": "REPRODUCIBLE_STABLE_CANDIDATE; NOT_RELEASED"
     }
-  },
-  "graph_inputs": {
-    "parent_documents_available": true,
-    "engineering_lessons_sha256": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
-    "playbook_sha256": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86",
-    "manifest_playbook_sha256": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86",
-    "approval_designation": "OWNER_APPROVED_MANIFEST_MATCH",
-    "manifest_graphify_command": "/workspace/.tools/graphify/bin/graphify cluster-only <approved-source-stage> --no-viz --no-label",
-    "final_approved_inputs_designated": true,
-    "semantic_backend_detected": "host-agent inline extraction per installed Graphify Codex guide",
-    "semantic_backend_callable": true,
-    "semantic_backend_blockers": [],
-    "graph_regenerated": true,
-    "graphify_guide_read": true,
-    "graphify_version": "0.9.125",
-    "graphify_cli_path": "/workspace/.tools/graphify/bin/graphify",
-    "exploratory_temp_extraction_run": true,
-    "exploratory_result_promoted": false,
-    "promoted_graph": true,
-    "baseline_node_id_matches": 87,
-    "temporary_graph_generated": true,
-    "tracked_graph_updated": true,
-    "baseline_semantic_preservation": "ALL_HISTORICAL_IDS_RELATIONS_AND_HYPEREDGE_PRESERVED; OWNER_AUDIT_PENDING",
-    "baseline_comparison_note": "All 87 historical node IDs, 82 directional relations/core fields, and the historical hyperedge are structurally preserved; every historical relation source anchor has a current approved-source location. Independent semantic owner review and broad-query retrieval quality remain open.",
-    "semantic_audit_report": "GRAPH-SEMANTIC-AUDIT-AND-RETRIEVAL-2026-12-09.md",
-    "retrieval_queries_run": 275,
-    "retrieval_truncated": [
-      "broad default graph query GQ09 remains over the fixed 1800-token budget"
-    ],
-    "retrieval_initial_english_no_match": 0,
-    "retrieval_persian_adapted_relevant": 8,
-    "retrieval_persian_precision": "FOCUSED_CONTEXT_SEED_HIGH; BROAD_DEFAULT_LOW",
-    "extraction_coverage": {
-      "approved_source_lines": 504,
-      "extracted_source_lines": 504,
-      "extracted_concepts": 116,
-      "extracted_directed_relations": 77,
-      "extracted_hyperedges": 2,
-      "complete_crosswalk_records": 195,
-      "exact_synonym_merges": 32,
-      "current_scope_refinements": 1,
-      "cross_source_exact_merges": 1,
-      "new_unique_concepts": 82,
-      "source_line_audit_counts": {
-        "candidate_claim_citations": 264,
-        "structural_or_no_standalone_proposition": 239,
-        "source_revision_metadata": 1
-      },
-      "semantic_proposition_adjudication": "PENDING"
-    },
-    "final_graph_sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9",
-    "final_manifest_sha256": "018b2585cb424ab55e6afa34d4213b038bbdce43ba76948e9d1e7f72b42ab5fc",
-    "preservation_matrix": "knowledge-preservation-matrix.json",
-    "retrieval_comparison": "graph-audit/historical-retrieval-comparison.json",
-    "retrieval_results": "graph-audit/retrieval-results.json",
-    "baseline_relations_source_reconciled": 82,
-    "baseline_relation_source_audit": "graph-audit/baseline-relation-source-audit.json",
-    "retrieval_historical_cases": 28,
-    "retrieval_focused_and_stress_cases": 18,
-    "retrieval_source_hit_passes": {
-      "baseline": "28/28",
-      "prior_candidate": "28/28",
-      "candidate": "28/28"
-    },
-    "retrieval_over_budget": {
-      "baseline": 13,
-      "prior_candidate": 16,
-      "candidate": 17
-    },
-    "retrieval_mean_nodes": {
-      "baseline": 19.64,
-      "prior_candidate": 27.75,
-      "candidate": 30.54
-    },
-    "retrieval_root_cause": "Native Graphify selects multiple lexical seeds and unions broad BFS neighborhoods; final over-budget cases increased to 17/28. Five same-endpoint relation variants are collapsed in its DiGraph projection. The helper has full GQ/new-suite coverage but one stale frozen historical oracle case, and total model-token telemetry is NOT_MEASURED.",
-    "candidate_graph_nodes": 170,
-    "candidate_graph_edges": 200,
-    "candidate_graph_hyperedges": 3,
-    "candidate_graph_sha256": "321a9261f80583f1942421833b383940b51c24ca6a21276b8fd8425d6edb14a7",
-    "temporary_graph_sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9",
-    "retrieval_helper_coverage": {
-      "historical_complete": 27,
-      "historical_total": 28,
-      "gq_complete": 10,
-      "gq_total": 10,
-      "new_scenarios_complete": 8,
-      "new_scenarios_total": 8,
-      "graphify_over_budget": 0
-    },
-    "retrieval_helper_compact_output_chars": {
-      "total": 487371,
-      "max": 12883,
-      "unit": "UTF-8 characters; model token count NOT_MEASURED"
-    },
-    "semantic_proposition_review": "PENDING; 504 source lines classified, but referenced proposition-by-proposition review is incomplete.",
-    "sitemap_locator_corrected": "Current Playbook line 111; historic L106 retained.",
-    "g1_g2_g3_locator_corrected": "Current Lessons line 254; historic 251-253 retained.",
-    "retrieval_complete_anchor_cases": {
-      "baseline": "26/28",
-      "prior_candidate": "25/28",
-      "candidate": "25/28"
-    },
-    "retrieval_matched_anchors": {
-      "baseline": "38/40",
-      "prior_candidate": "37/40",
-      "candidate": "37/40"
-    },
-    "retrieval_source_hit_passes_note": "At least one expected anchor per query: 28/28 for all three graphs; this does not mean complete expected-anchor coverage."
   },
   "gates": [
     {
       "id": "P4-G1",
       "status": "PARTIAL",
+      "evidence": "PR14/main/PR15 ancestry checked; canonical skill structure validated in closure; fresh Codex activation not available.",
       "open": [
-        "ST-G4 fresh final-skill invocation in writable state"
+        "ST-G4 fresh final-skill invocation in writable Codex state; blocker confirmed in st-g4-final-status.json."
       ]
     },
     {
       "id": "P4-G2",
       "status": "PASS",
-      "evidence": "Owner-approved parent-document hashes match the manifest; both parent documents remain byte-identical."
+      "evidence": "Two owner-approved parent documents byte-identical to manifest; expected SHA-256 values match (50be67fa…d9a089 and ed214c8e…f376aa86)."
     },
     {
       "id": "P4-G3",
       "status": "READY_FOR_OWNER_REVIEW",
-      "open": [
-        "Owner review and acceptance of final graph, manifest, preservation matrix, semantic crosswalk/source audit, and retrieval evidence."
-      ],
       "evidence": {
         "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
         "manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6",
-        "structural_validator": "PASS; 170 nodes, 200 directed relations, 3 hyperedges; 3,932 locators valid; historical baseline 87/82/1 preserved.",
-        "semantic_audit": "170/170 nodes, 200/200 directed relations, 3/3 hyperedges, 263/263 claim lines reviewed; N01–N04 corrected; 0 unresolved N03 witnesses.",
-        "baseline_relations": "82/82 reconciled to current approved sources; no unsupported relation removed; superseded historical claims remain historically qualified.",
-        "candidate_only_relations": "42/42 dispositioned: 36 source-supported, 6 explicitly inferred.",
-        "retrieval": "Prior 7/7 selected Graphify queries remain historical at graph SHA 463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221; affected final-graph S09 query completed at 42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d (see s09-final-graphify-retrieval.json).",
-        "parallel_relation_diagnostic": "5 groups retained in JSON; Graphify DiGraph projection reports 195 edges from 200 and collapses 5 endpoint variants."
+        "counts": "170 nodes / 200 directed relations / 3 hyperedges; baseline 87/82/1 preserved",
+        "semantic_audit": "373/373 graph items and 263/263 source claim lines technically reviewed; 82/82 baseline relations source-reconciled; 42/42 new candidate relations dispositioned. Owner acceptance remains pending.",
+        "retrieval": "Q 45/46; A 39/40; N 52/52; all 46 CLI exits 0 and VERIFIED_FILES_LOOKUP; zero item-level regressions vs prior run.",
+        "owner_decisions": [
+          "Final graph/manifest semantic acceptance",
+          "S09 mapping acceptance; current lines 89/107 and Playbook 129, historic oracle line 87 retained."
+        ]
       }
     },
     {
       "id": "P4-G4",
       "status": "PARTIAL",
+      "evidence": {
+        "skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
+        "revision": 13,
+        "validator": "PASS; revision/canonical path/hash/LF/R4 manifest checked",
+        "lookup_path_smoke": "PASS, exact command and output saved",
+        "activation": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY"
+      },
       "open": [
-        "Candidate graph and manifest are delivered; owner audit and acceptance remain pending",
-        "ST-G4 real activation evidence"
+        "ST-G4 real activation evidence in fresh writable Codex runtime."
       ]
     },
     {
       "id": "P4-G5",
       "status": "PARTIAL",
+      "evidence": "Integrated 26-row current crosswalk records TK01–TK08, EV01–EV08, ST-G1–ST-G6 and Package 1 G1–G4 with history, source hashes and impact analysis. Existing current-head CI was green at 3ace81e; final synchronization-head CI pending.",
       "open": [
-        "ST-G4 real activation evidence",
-        "GOLD_PENDING live-bank semantic acceptance remains independently pending; GOLD_PENDING alone does not block Toolkit acceptance. Experimental retrieval-helper quality is not an active gate."
-      ]
+        "ST-G4; ST-G6 final-head CI readback; owner decision if P4 acceptance is desired with ST-G4 open."
+      ],
+      "separate_status": "GOLD_PENDING live-bank semantic Gold is unchanged and is not conflated with Toolkit technical acceptance."
     },
     {
       "id": "P4-G6",
       "status": "PASS",
-      "evidence": "Stable 0.2.5 exact-wheel acceptance on Linux/Windows, reproducible dual build, locked install, 15/15 schema-invalid STDIO calls rejected with zero HTTP dispatches, generated-project reuse, Windows PowerShell 5.1/7 checks; CI run 48361303733."
+      "evidence": "Wheel 0.2.5 candidate SHA remains exact; existing Windows/Linux, reproducible build, locked install, 15/15 invalid STDIO rejection/no HTTP, generated-project reuse and PS 5.1/7 acceptance remain valid. Current tested-head CI run ids 48860427203/48860427295/48860427163 all success. No Wheel inputs/consumers changed in closure. Final-head related CI pending."
     },
     {
       "id": "P4-G7",
       "status": "NOT_EVALUATED",
       "open": [
-        "Owner approval for merge, Tag, and publication"
+        "Owner final acceptance and separate merge/tag/release approval. PR15 stays OPEN/draft; no merge/tag/release performed."
       ]
-    }
-  ],
-  "tests_run": [
-    {
-      "command": "python -B mcp core/scripts/verify_wheel.py",
-      "status": "PASS",
-      "detail": "0.2.5 metadata, 16 source files, RECORD and isolated import"
-    },
-    {
-      "command": "pip check in /tmp/pr15-wheel-locked",
-      "status": "PASS",
-      "detail": "requirements.lock plus candidate Wheel"
-    },
-    {
-      "command": "acceptance/test_stable_candidate_wheel.py",
-      "status": "PASS",
-      "detail": "15 tools over real STDIO; invalid calls rejected; no HTTP dispatch"
-    },
-    {
-      "command": "tests/test_package3_template_reuse.py",
-      "status": "PASS",
-      "detail": "two independent generated projects, all 15 tools"
-    },
-    {
-      "command": "tests/test_generator.py",
-      "status": "PASS",
-      "detail": "6 tests"
-    },
-    {
-      "command": "tests/test_task041_selected_destination_stdio.py",
-      "status": "PASS",
-      "detail": "selected destination capture/discovery/read via STDIO"
-    },
-    {
-      "command": "python -B -m unittest discover -s 'mcp core/tests' -v",
-      "status": "PASS",
-      "detail": "117 run; 117 pass after aligning the preflight with the approved canonical revision 13 and refreshing the core file manifest."
-    },
-    {
-      "command": "python -B -m unittest discover -s 'mcp core/acceptance' -p 'test_*.py' -v",
-      "status": "PASS",
-      "detail": "145 run; 143 pass; 2 conditional skips (the dev13 and stable installed-wheel integration tests); stable candidate test separately passed with its gate enabled."
-    },
-    {
-      "command": "python -B -m unittest discover -s 'mcp core/tests' -v (initial run)",
-      "status": "RESOLVED",
-      "detail": "Initial 114/117 run exposed stale revision 11 expectation; corrected validator, tests, README and manifest; final full run 117/117 PASS."
-    },
-    {
-      "command": "GitHub Actions: core-step04-windows.yml on PR head d31cb00",
-      "status": "PASS",
-      "detail": "Linux and Windows Python 3.12; verify stable/candidate Wheel and full Core regression."
-    },
-    {
-      "command": "GitHub Actions: package3-template-reuse.yml on PR head d31cb00",
-      "status": "PASS",
-      "detail": "Ubuntu and Windows; canonical skill/R4 preflight; generated projects on Windows PowerShell 5.1 and 7."
-    },
-    {
-      "command": "GitHub Actions: acceptance-harness.yml run 48361303733",
-      "status": "PASS",
-      "detail": "Stable candidate installed-wheel STDIO, offline acceptance, frozen Package 2 from dev13 snapshot; Linux and Windows. Package 2: 144/144 acceptance and 28/28 core on both."
-    },
-    {
-      "command": "Frozen Package 2 local replay from b3f8748 snapshot",
-      "status": "PASS_OFFLINE_REMEDIATION",
-      "detail": "144/144 acceptance and 28/28 core; no live bank/reference requests."
     }
   ],
   "live_bank_requests": 0,
   "release_or_merge": false,
   "execution_update": "P4-G3-SCOPE-RESET-CLOSURE-2026-12-11-fa.md",
   "st_g4_preflight": {
-    "status": "BLOCKED",
-    "blocker": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY; no fresh writable Codex session can be initiated/observed from this shell context",
-    "invocation_performed": false
+    "schema_version": 1,
+    "mission": "TASK-4.1-P4-FINAL-CLOSURE",
+    "evaluated_utc": "2026-12-11T20:32:54Z",
+    "final_skill_path": ".agents/skills/bank-mcp-builder/SKILL.md",
+    "final_skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
+    "revision": 13,
+    "structural_status": "PASS",
+    "activation_status": "BLOCKED",
+    "blocker": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY",
+    "observations": {
+      "codex_cli_version": "codex-cli 0.172.0-alpha.2",
+      "codex_cli_invocation": "codex --version only; emitted a read-only filesystem warning while attempting PATH alias creation; no Codex conversation/runtime was started.",
+      "codex_home_exists": true,
+      "codex_home_writable": false,
+      "fresh_writable_runtime_available": false,
+      "skill_invocation_performed": false,
+      "state_db_modified": false
+    },
+    "reason": "The current cloud executor cannot write its Codex home/state and offers no authorized fresh interactive Codex runtime. Prior checkpoint documents the same read-only-state blocker and exhausted one-retry boundary; no condition change permits retry or bypass.",
+    "owner_next_test": "After owner converts this candidate to an authorized plugin/skill runtime, start a genuinely fresh Codex session with writable managed state, explicitly invoke bank-mcp-builder, capture runtime/session identity and active content SHA-256 b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94, then demonstrate the frozen behavior: read lookup_knowledge output, open the relevant full source, and use only the authorized synthetic path. Attach evidence to PR15; do not infer PASS from CLI, validator, CI, or plugin file presence."
   },
   "wheel_preflight": {
     "source_version": "0.2.5",
@@ -289,7 +143,7 @@
     "pip_check": "PASS",
     "installed_STDIO_invalid_tool_calls": "15/15 rejected; zero observed HTTP dispatches",
     "consumer_manifest_migration": "PASS",
-    "cross_platform_status": "PASS",
+    "cross_platform_status": "PASS on tested head 3ace81e; final synchronization-head workflow rerun pending",
     "platforms_not_evaluated": [],
     "windows_powershell_tooling_available": true,
     "linux_python": "3.12.14",
@@ -297,7 +151,25 @@
     "acceptance_ci_run": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48361303733",
     "package3_ci_run": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48361303725",
     "frozen_package2_snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d1e6b",
-    "frozen_package2_result": "PASS on Linux and Windows"
+    "frozen_package2_result": "PASS on Linux and Windows",
+    "latest_head_ci": {
+      "core": {
+        "run_id": 48860427203,
+        "conclusion": "success",
+        "head": "3ace81ef2a16c73f004193438a50892bad2f4cde"
+      },
+      "package3": {
+        "run_id": 48860427163,
+        "conclusion": "success",
+        "head": "3ace81ef2a16c73f004193438a50892bad2f4cde"
+      },
+      "acceptance": {
+        "run_id": 48860427295,
+        "conclusion": "success",
+        "head": "3ace81ef2a16c73f004193438a50892bad2f4cde"
+      },
+      "final_sync_head_rerun": "PENDING"
+    }
   },
   "preparation_report": "SEMANTIC-AUDIT-AND-PREP-2026-12-09.md",
   "baseline_knowledge_preservation_requirement": {
@@ -344,7 +216,7 @@
   },
   "final_graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
   "final_manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6",
-  "artifact_delivery_status": "UPLOADED_AND_VERIFIED_OWNER_REVIEW_PENDING",
+  "artifact_delivery_status": "PENDING; single public-reviewed ZIP will be uploaded after PR evidence commit and independent archive verification.",
   "artifact_delivery": {
     "schema_version": 1,
     "mission_id": "TASK-4.1-P4-G3-SCOPE-CLOSURE",
@@ -456,5 +328,307 @@
         866198318
       ]
     }
-  ]
+  ],
+  "historical_graph_inputs__superseded_2026_12_09": {
+    "parent_documents_available": true,
+    "engineering_lessons_sha256": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
+    "playbook_sha256": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86",
+    "manifest_playbook_sha256": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86",
+    "approval_designation": "OWNER_APPROVED_MANIFEST_MATCH",
+    "manifest_graphify_command": "/workspace/.tools/graphify/bin/graphify cluster-only <approved-source-stage> --no-viz --no-label",
+    "final_approved_inputs_designated": true,
+    "semantic_backend_detected": "host-agent inline extraction per installed Graphify Codex guide",
+    "semantic_backend_callable": true,
+    "semantic_backend_blockers": [],
+    "graph_regenerated": true,
+    "graphify_guide_read": true,
+    "graphify_version": "0.9.125",
+    "graphify_cli_path": "/workspace/.tools/graphify/bin/graphify",
+    "exploratory_temp_extraction_run": true,
+    "exploratory_result_promoted": false,
+    "promoted_graph": true,
+    "baseline_node_id_matches": 87,
+    "temporary_graph_generated": true,
+    "tracked_graph_updated": true,
+    "baseline_semantic_preservation": "ALL_HISTORICAL_IDS_RELATIONS_AND_HYPEREDGE_PRESERVED; OWNER_AUDIT_PENDING",
+    "baseline_comparison_note": "All 87 historical node IDs, 82 directional relations/core fields, and the historical hyperedge are structurally preserved; every historical relation source anchor has a current approved-source location. Independent semantic owner review and broad-query retrieval quality remain open.",
+    "semantic_audit_report": "GRAPH-SEMANTIC-AUDIT-AND-RETRIEVAL-2026-12-09.md",
+    "retrieval_queries_run": 275,
+    "retrieval_truncated": [
+      "broad default graph query GQ09 remains over the fixed 1800-token budget"
+    ],
+    "retrieval_initial_english_no_match": 0,
+    "retrieval_persian_adapted_relevant": 8,
+    "retrieval_persian_precision": "FOCUSED_CONTEXT_SEED_HIGH; BROAD_DEFAULT_LOW",
+    "extraction_coverage": {
+      "approved_source_lines": 504,
+      "extracted_source_lines": 504,
+      "extracted_concepts": 116,
+      "extracted_directed_relations": 77,
+      "extracted_hyperedges": 2,
+      "complete_crosswalk_records": 195,
+      "exact_synonym_merges": 32,
+      "current_scope_refinements": 1,
+      "cross_source_exact_merges": 1,
+      "new_unique_concepts": 82,
+      "source_line_audit_counts": {
+        "candidate_claim_citations": 264,
+        "structural_or_no_standalone_proposition": 239,
+        "source_revision_metadata": 1
+      },
+      "semantic_proposition_adjudication": "PENDING"
+    },
+    "final_graph_sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9",
+    "final_manifest_sha256": "018b2585cb424ab55e6afa34d4213b038bbdce43ba76948e9d1e7f72b42ab5fc",
+    "preservation_matrix": "knowledge-preservation-matrix.json",
+    "retrieval_comparison": "graph-audit/historical-retrieval-comparison.json",
+    "retrieval_results": "graph-audit/retrieval-results.json",
+    "baseline_relations_source_reconciled": 82,
+    "baseline_relation_source_audit": "graph-audit/baseline-relation-source-audit.json",
+    "retrieval_historical_cases": 28,
+    "retrieval_focused_and_stress_cases": 18,
+    "retrieval_source_hit_passes": {
+      "baseline": "28/28",
+      "prior_candidate": "28/28",
+      "candidate": "28/28"
+    },
+    "retrieval_over_budget": {
+      "baseline": 13,
+      "prior_candidate": 16,
+      "candidate": 17
+    },
+    "retrieval_mean_nodes": {
+      "baseline": 19.64,
+      "prior_candidate": 27.75,
+      "candidate": 30.54
+    },
+    "retrieval_root_cause": "Native Graphify selects multiple lexical seeds and unions broad BFS neighborhoods; final over-budget cases increased to 17/28. Five same-endpoint relation variants are collapsed in its DiGraph projection. The helper has full GQ/new-suite coverage but one stale frozen historical oracle case, and total model-token telemetry is NOT_MEASURED.",
+    "candidate_graph_nodes": 170,
+    "candidate_graph_edges": 200,
+    "candidate_graph_hyperedges": 3,
+    "candidate_graph_sha256": "321a9261f80583f1942421833b383940b51c24ca6a21276b8fd8425d6edb14a7",
+    "temporary_graph_sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9",
+    "retrieval_helper_coverage": {
+      "historical_complete": 27,
+      "historical_total": 28,
+      "gq_complete": 10,
+      "gq_total": 10,
+      "new_scenarios_complete": 8,
+      "new_scenarios_total": 8,
+      "graphify_over_budget": 0
+    },
+    "retrieval_helper_compact_output_chars": {
+      "total": 487371,
+      "max": 12883,
+      "unit": "UTF-8 characters; model token count NOT_MEASURED"
+    },
+    "semantic_proposition_review": "PENDING; 504 source lines classified, but referenced proposition-by-proposition review is incomplete.",
+    "sitemap_locator_corrected": "Current Playbook line 111; historic L106 retained.",
+    "g1_g2_g3_locator_corrected": "Current Lessons line 254; historic 251-253 retained.",
+    "retrieval_complete_anchor_cases": {
+      "baseline": "26/28",
+      "prior_candidate": "25/28",
+      "candidate": "25/28"
+    },
+    "retrieval_matched_anchors": {
+      "baseline": "38/40",
+      "prior_candidate": "37/40",
+      "candidate": "37/40"
+    },
+    "retrieval_source_hit_passes_note": "At least one expected anchor per query: 28/28 for all three graphs; this does not mean complete expected-anchor coverage."
+  },
+  "historical_test_runs__before_final_closure": [
+    {
+      "command": "python -B mcp core/scripts/verify_wheel.py",
+      "status": "PASS",
+      "detail": "0.2.5 metadata, 16 source files, RECORD and isolated import"
+    },
+    {
+      "command": "pip check in /tmp/pr15-wheel-locked",
+      "status": "PASS",
+      "detail": "requirements.lock plus candidate Wheel"
+    },
+    {
+      "command": "acceptance/test_stable_candidate_wheel.py",
+      "status": "PASS",
+      "detail": "15 tools over real STDIO; invalid calls rejected; no HTTP dispatch"
+    },
+    {
+      "command": "tests/test_package3_template_reuse.py",
+      "status": "PASS",
+      "detail": "two independent generated projects, all 15 tools"
+    },
+    {
+      "command": "tests/test_generator.py",
+      "status": "PASS",
+      "detail": "6 tests"
+    },
+    {
+      "command": "tests/test_task041_selected_destination_stdio.py",
+      "status": "PASS",
+      "detail": "selected destination capture/discovery/read via STDIO"
+    },
+    {
+      "command": "python -B -m unittest discover -s 'mcp core/tests' -v",
+      "status": "PASS",
+      "detail": "117 run; 117 pass after aligning the preflight with the approved canonical revision 13 and refreshing the core file manifest."
+    },
+    {
+      "command": "python -B -m unittest discover -s 'mcp core/acceptance' -p 'test_*.py' -v",
+      "status": "PASS",
+      "detail": "145 run; 143 pass; 2 conditional skips (the dev13 and stable installed-wheel integration tests); stable candidate test separately passed with its gate enabled."
+    },
+    {
+      "command": "python -B -m unittest discover -s 'mcp core/tests' -v (initial run)",
+      "status": "RESOLVED",
+      "detail": "Initial 114/117 run exposed stale revision 11 expectation; corrected validator, tests, README and manifest; final full run 117/117 PASS."
+    },
+    {
+      "command": "GitHub Actions: core-step04-windows.yml on PR head d31cb00",
+      "status": "PASS",
+      "detail": "Linux and Windows Python 3.12; verify stable/candidate Wheel and full Core regression."
+    },
+    {
+      "command": "GitHub Actions: package3-template-reuse.yml on PR head d31cb00",
+      "status": "PASS",
+      "detail": "Ubuntu and Windows; canonical skill/R4 preflight; generated projects on Windows PowerShell 5.1 and 7."
+    },
+    {
+      "command": "GitHub Actions: acceptance-harness.yml run 48361303733",
+      "status": "PASS",
+      "detail": "Stable candidate installed-wheel STDIO, offline acceptance, frozen Package 2 from dev13 snapshot; Linux and Windows. Package 2: 144/144 acceptance and 28/28 core on both."
+    },
+    {
+      "command": "Frozen Package 2 local replay from b3f8748 snapshot",
+      "status": "PASS_OFFLINE_REMEDIATION",
+      "detail": "144/144 acceptance and 28/28 core; no live bank/reference requests."
+    }
+  ],
+  "graph_inputs": {
+    "source_hashes": {
+      "mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
+      "mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86"
+    },
+    "graph_files": {
+      "json_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+      "markdown_sha256": "bb3b6bb8b4ee99e1eca7886367efff74846299c4742604dd1fb43e9fbabb884a",
+      "manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6"
+    },
+    "counts": {
+      "nodes": 170,
+      "directed_relations": 200,
+      "hyperedges": 3,
+      "historical_baseline": {
+        "nodes": 87,
+        "directed_relations": 82,
+        "hyperedges": 1
+      }
+    },
+    "semantic_audit": {
+      "status": "COMPLETE_TECHNICAL_REVIEW_READY_FOR_OWNER_REVIEW",
+      "graph_items": {
+        "reviewed": 373,
+        "total": 373
+      },
+      "source_claim_lines": {
+        "reviewed": 263,
+        "total": 263
+      },
+      "structural_lines": {
+        "reviewed": 239,
+        "total": 239
+      },
+      "metadata_lines": {
+        "classified": 2,
+        "total": 2
+      },
+      "historical_relations_reconciled": "82/82",
+      "candidate_only_relations_dispositioned": "42/42",
+      "owner_semantic_acceptance": "PENDING",
+      "legacy_claim_status_in_graph_field_occurrences": 0,
+      "source_line_status_counts": {
+        "CITED_CLAIM_SEMANTICALLY_SUPPORTED": 263,
+        "STRUCTURAL_NO_STANDALONE_PROPOSITION": 239,
+        "SOURCE_METADATA_NOT_KNOWLEDGE_CLAIM": 2
+      },
+      "historical_147_note": "The final current audit has no claim_status_in_graph field (0 occurrences). The prior 147 count is historical only; no mass relabeling or graph/source edit was performed."
+    },
+    "projection_note": "Graphify DiGraph projection reports 195 edges from 200 raw directed relations because five parallel same-endpoint relation variants are collapsed in the projection; JSON retains all 200.",
+    "retrieval": {
+      "runner": "scripts/lookup_knowledge.py; helper not used",
+      "oracle_sha256": "57deaa816636f4559ce447e9e45c16ef49f6afe799b603ef6a80956fa6f07604",
+      "raw_sha256": "d53bf17a6df1600beca56d531fe9336cda47f608812589e52ab6af0401ce91c9",
+      "score_sha256": "bc667f16e8cdfaf4a67be6a1120360432286d278982405c399abdfed50c76f1b",
+      "queries": 46,
+      "cli_exit_zero": "46/46",
+      "status": "VERIFIED_FILES_LOOKUP 46/46",
+      "Q": "45/46",
+      "A": "39/40",
+      "N": "52/52",
+      "regressions_vs_previous_operational_run": 0,
+      "unresolved_case": "HIST-C08-fa; Lessons L107 returned, Playbook L129 absent; retained as future optimization, not reopened in this closure"
+    },
+    "S09": {
+      "current_source_locations": "Lessons L89/L107 and Playbook L129; graph-audit/s09-final-graphify-retrieval.json",
+      "historical_location": "line 87 retained in immutable historical oracle",
+      "retrieval_result": "positive in current operational lookup; does not establish owner approval",
+      "owner_mapping_acceptance": "PENDING"
+    },
+    "historical_status_note": "Prior graph hashes/counts, helper experiment results, source-line intermediate status, and 150-node snapshots are preserved under historical_graph_inputs__superseded_2026_12_09 and historical reports; they are not current metrics."
+  },
+  "tests_run": [
+    {
+      "command": "python -B mcp core/scripts/validate_skill_discovery.py --repo-root .",
+      "status": "PASS",
+      "detail": "revision 13, unique canonical path, exact SHA, LF, 36 R4 manifest entries, project manifest; closure worktree based on 3ace81e."
+    },
+    {
+      "command": "python -B -m unittest tests.test_package3_invariants -v",
+      "status": "PASS",
+      "detail": "2/2; 0.2.4 rollback and frozen Package 2 references intact; Python 3.12.14."
+    },
+    {
+      "command": "python -B -m unittest discover -s tests -p test_skill_workflow.py -v",
+      "status": "PASS",
+      "detail": "10/10 using existing acceptance-venv Python 3.12.14 + mcp 2.3.0."
+    },
+    {
+      "command": "python -B -m unittest discover -s tests -p test_skill_workflow.py -v (executor default Python)",
+      "status": "ENV_MISMATCH_RESOLVED",
+      "detail": "8 pass, 2 errors because Codex primary runtime ships incompatible mcp import (no mcp.Client); rerun under existing project acceptance venv passed all 10. No dependency installed."
+    },
+    {
+      "command": "python -B scripts/lookup_knowledge.py \"wheel provenance and retrieval preflight\" --limit 5",
+      "status": "PASS",
+      "detail": "One path smoke; VERIFIED_FILES_LOOKUP; five main nodes; source locations/read_actual_source; saved in graph-audit/skill-knowledge-smoke.json."
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "detail": "No whitespace errors in current tracked diff at evaluation."
+    }
+  ],
+  "integrated_crosswalk": {
+    "path": "integrated-acceptance-crosswalk-current.json",
+    "criteria_count": 26,
+    "sha256": "0b93bb865e5300c4ef32a9067c0de3b1681b34671fe51b53d3fe635336210d26",
+    "status": "CURRENT; HISTORICAL SOURCE MATRIX UNCHANGED"
+  },
+  "skill_sync": {
+    "path": "skill-sync-change-log.json",
+    "sha256": "5292d1fd17a096736f61daf9b1b638104cf7b084573b9574cd676fd3da234ae2",
+    "skill_path": ".agents/skills/bank-mcp-builder/SKILL.md",
+    "skill_revision": 13,
+    "skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
+    "status": "STRUCTURAL_PASS; RUNTIME_ACTIVATION_BLOCKED"
+  },
+  "wheel_impact_inventory": {
+    "path": "wheel-impact-inventory.json",
+    "sha256": "ed883f63dca7b3143658ba39e9b16d63b8290cc5eedc7d87055737356233059e",
+    "no_wheel_inputs_or_required_consumers_changed": true
+  },
+  "closure_timer": {
+    "started_utc": "2026-12-11T20:19:29.892004Z",
+    "deadline_utc": "2026-12-11T21:19:29.892004Z"
+  }
 }

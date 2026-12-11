@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "mission": "TASK-4.1-P4-FINAL-CLOSURE",
+  "base_head": "3ace81ef2a16c73f004193438a50892bad2f4cde",
+  "skill_path": ".agents/skills/bank-mcp-builder/SKILL.md",
+  "skill_revision": 13,
+  "skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
+  "changes": [
+    {
+      "section": "ورود و کنترل اولیه",
+      "current_issue": "متن چهار والد را به صورت Root/Core بیان می‌کرد و به cwd مستقل از checkout صریح نبود.",
+      "authoritative_source": "مسیر canonical در مخزن و preflight validate_skill_discovery.py؛ repo root/.agents/skills/... و repo root/mcp core/.",
+      "replacement": "مسیر یکتای skill و Core به صورت نسبی از ریشهٔ checkout معتبر تعریف شد؛ cwd/مسیر مطلق میزبان مرجع نیست.",
+      "consumer_or_check": "validator canonical path/unique copy; mcp core README; PROJECT_FILE_MANIFEST.csv."
+    },
+    {
+      "section": "قرارداد انتخاب Wheel",
+      "current_issue": "انتخاب از مرجع پذیرش می‌گفت اما artifact جاری، hash و تمایز candidate/dev13/rollback را نام نمی‌برد.",
+      "authoritative_source": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-0.2.5-manifest.json; three exact wheel bytes.",
+      "replacement": "ثبت Wheel 0.2.5 به‌عنوان نامزد پایدار فنی (نه منتشرشده/تأییدشدهٔ مالک)، SHA؛ dev13 برای replay منجمد؛ 0.2.4 برای rollback.",
+      "consumer_or_check": "validator revision/hash; Core README; root README; manifest regenerated."
+    },
+    {
+      "section": "بازیابی دانش پیش از قابلیت",
+      "current_issue": "فرمان بدون cwd و -B و قرارداد خروجی/حدود همسایه‌ها روشن نبود.",
+      "authoritative_source": "mcp core/scripts/lookup_knowledge.py and successful direct CLI smoke against manifest.",
+      "replacement": "اجرای python -B از mcp core با --limit 5؛ تعریف VERIFIED_FILES_LOOKUP، fallback, 5 گرهٔ اصلی، حداکثر 3 همسایهٔ مستقیم یکتا در هر ردیف، locator و خواندن متن کامل منبع.",
+      "consumer_or_check": "lookup CLI smoke; test_skill_workflow.py; ST-G4 remains separate."
+    }
+  ],
+  "preserved": [
+    "frontmatter and bank-mcp-builder name",
+    "revision 13",
+    "GitHub-first and evidence-led workflow",
+    "all security, KG, stop, retry and budget rules",
+    "live-first conditional permission; GET default and restricted synthetic read-only POST",
+    "DRAFT/approval_ref/Gold separation",
+    "Core/Wheel/adapter boundaries",
+    "package1/package2/package3 frozen criteria"
+  ],
+  "not_changed": [
+    "parent documents",
+    "graph JSON/MD/manifest",
+    "lookup_knowledge.py",
+    "Core source",
+    "Wheel files/versions",
+    "freeze/plan/gold criteria",
+    "workflows"
+  ],
+  "structural_validation": "PASS",
+  "activation_evidence": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY"
+}
