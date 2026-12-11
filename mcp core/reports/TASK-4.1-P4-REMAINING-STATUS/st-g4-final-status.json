@@ -7,16 +7,76 @@
   "revision": 13,
   "structural_status": "PASS",
   "activation_status": "BLOCKED",
-  "blocker": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY",
+  "blocker": "BLOCKED_PLUGIN_NOT_AVAILABLE_AND_CHATGPT_BACKEND_PROXY_403",
   "observations": {
     "codex_cli_version": "codex-cli 0.172.0-alpha.2",
-    "codex_cli_invocation": "codex --version only; emitted a read-only filesystem warning while attempting PATH alias creation; no Codex conversation/runtime was started.",
-    "codex_home_exists": true,
-    "codex_home_writable": false,
-    "fresh_writable_runtime_available": false,
+    "default_codex_home_writable": false,
+    "ephemeral_codex_session_initialized": true,
+    "ephemeral_session_id": "01a26717-cf28-7190-be40-92a7c5d619cd",
+    "fresh_usable_agent_runtime_available": false,
+    "plugin_tool_registered": false,
+    "codex_mcp_list": "No MCP servers configured yet.",
+    "chatgpt_backend_connection": "Proxy connection failed: HTTP CONNECT failed with status 403",
     "skill_invocation_performed": false,
+    "active_skill_content_sha256_observed": false,
+    "local_skill_validator_passed": true,
+    "direct_lookup_passed": true,
+    "synthetic_stdio_test_passed": true,
+    "network_policy_changed": false,
     "state_db_modified": false
   },
-  "reason": "The current cloud executor cannot write its Codex home/state and offers no authorized fresh interactive Codex runtime. Prior checkpoint documents the same read-only-state blocker and exhausted one-retry boundary; no condition change permits retry or bypass.",
-  "owner_next_test": "After owner converts this candidate to an authorized plugin/skill runtime, start a genuinely fresh Codex session with writable managed state, explicitly invoke bank-mcp-builder, capture runtime/session identity and active content SHA-256 b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94, then demonstrate the frozen behavior: read lookup_knowledge output, open the relevant full source, and use only the authorized synthetic path. Attach evidence to PR15; do not infer PASS from CLI, validator, CI, or plugin file presence."
+  "reason": "A fresh ephemeral Codex CLI session initialized but could not reach its ChatGPT backend (proxy HTTP CONNECT 403); the bank-mcp-builder plugin is not registered in the active tool catalog/MCP servers. Thus no plugin invocation or active skill-content proof was produced. Direct approved lookup, source reading and the synthetic offline STDIO behavior test passed separately.",
+  "owner_next_test": "In a fresh session where @bank-mcp-builder 0.1.1 is actually callable and its backend is reachable, invoke the plugin explicitly and capture active skill content/revision/hash; then verify the plugin itself performs the already-evidenced lookup/source-read behavior and produces the authorized synthetic offline result. Do not infer activation from local validator, direct lookup, STDIO test or CI.",
+  "previous_blocker": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY",
+  "latest_attempt": {
+    "mission": "TASK-4.1-P4-ST-G4-FINAL-ACTIVATION",
+    "tested_head": "2eb1bd99d2e731d277640c7d4e10fb483642f269",
+    "local_date": "2026-12-12",
+    "plugin_id": "plugins_6b1c6cf291808191a43692e99105743c",
+    "owner_requested_plugin_version": "0.1.1",
+    "plugin_version_observed": null,
+    "explicit_plugin_tool_available": false,
+    "fresh_codex_cli_session_created": true,
+    "codex_cli_version": "codex-cli 0.172.0-alpha.2",
+    "codex_cli_session_id": "01a26717-cf28-7190-be40-92a7c5d619cd",
+    "codex_cli_session_connected": false,
+    "connection_error": "Proxy connection failed: HTTP CONNECT failed with status 403",
+    "plugin_skill_invoked": false,
+    "canonical_skill_local_validator": "PASS",
+    "canonical_skill_revision": 13,
+    "canonical_skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
+    "lookup": {
+      "status": "VERIFIED_FILES_LOOKUP",
+      "exit_code": 0,
+      "query": "wheel provenance and retrieval preflight",
+      "raw_output": "graph-audit/st-g4-final-activation-retrieval.json"
+    },
+    "behavior_test": {
+      "status": "PASS",
+      "exit_code": 0,
+      "test": "WorkflowTests.test_real_stdio_capture_with_persian_replay",
+      "tests_passed": 1,
+      "installed_core": "0.2.5.dev13",
+      "mcp_sdk": "2.3.0",
+      "transport": "MCP SDK STDIO",
+      "mode": "offline"
+    },
+    "gate_result": "ST-G4 remains BLOCKED because plugin activation and active skill content were not observed; P4-G1/P4-G5 remain PARTIAL.",
+    "baseline_inputs": {
+      "PRE_CHANGE_TRACEABILITY_FA.md": {
+        "path": "mcp core/acceptance/package3/PRE_CHANGE_TRACEABILITY_FA.md",
+        "sha256": "3187321c4a3cdcc65d36c4c91a033a8b272112442a575d37f0e520b41f4bffef"
+      },
+      "st-g4-final-status.json_at_test_start_sha256": "c162381f875c3f4d6c74311b9251acb8d333d3c70c0ab339ac14fa1443488ebb"
+    },
+    "wheel": {
+      "manifest_path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-0.2.5-manifest.json",
+      "manifest_sha256": "b70f7b2fd34dea23e809b133d9be11742794266a578cbf3a93e6eb836f363e84",
+      "candidate_version": "0.2.5",
+      "candidate_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+      "installed_test_core": "0.2.5.dev13",
+      "installed_test_wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9"
+    }
+  },
+  "previous_reason": "The current cloud executor cannot write its Codex home/state and offers no authorized fresh interactive Codex runtime. Prior checkpoint documents the same read-only-state blocker and exhausted one-retry boundary; no condition change permits retry or bypass."
 }
