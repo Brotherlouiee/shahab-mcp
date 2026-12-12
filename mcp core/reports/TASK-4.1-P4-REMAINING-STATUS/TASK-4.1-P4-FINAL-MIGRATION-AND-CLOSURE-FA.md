@@ -5,7 +5,7 @@
 **مخزن/PR:** `Brotherlouiee/shahab-mcp`، PR #15، شاخهٔ `evidence/task4-1-r4-status-scope-20261208` به `main`
 **HEAD مبنا:** `be2ac74333ff8f3dac376806e506a08d120245c0`؛ checkout هنگام آغاز روی این HEAD نبود و ۳۳ commit عقب بود، با fast-forward بدون تغییر محلی به HEAD PR رسید.
 **وضع PR در آغاز:** OPEN و draft؛ merge، tag و release انجام نشد.
-**وضعیت این گزارش:** فنی جزئی؛ نتیجهٔ CI نهایی، انتشار config محیط و نشست اصلی تازه هنوز باید احراز شود.
+**وضعیت این گزارش:** فنی جزئی؛ CI نهایی روی revision `82c2c148f8737b8c8503368a12677bd192643cf8` موفق است. پس از آن فقط همگام‌سازی اسناد/manifest انجام شد؛ انتشار config محیط و نشست اصلی تازه هنوز باید احراز شود.
 
 ## نتیجهٔ نسخه و حفاظت
 
@@ -30,7 +30,7 @@ Wheel پایدار موجود در HEAD همان artifact مانیفست است:
 - `mcp core/STATE.md`: الحاقیهٔ تاریخ‌دار افزوده شد تا وضعیت snapshot قدیمی ۰.۲.۴ با وضعیت جاری ۰.۲.۵ اشتباه نشود؛ متن تاریخی حفظ شد.
 - `mcp core/README.md`: دستور preflight manifest پیش از نصب Wheel اضافه شد؛ وضعیت نامزد، نه release، و rollback ۰.۲.۴ حفظ شد.
 - در محیط `SHAHAB-MCP-DEVELOPMENT`، `ENVIRONMENT_SETUP_SCRIPT.sh` و `ENVIRONMENT_PREFLIGHT_SCRIPT.py` به candidate ۰.۲.۵، replay مستقل dev13 و revision/hash اسکیل ۱۳ به‌روز شدند. `ENVIRONMENT_CONFIGURATION.json` نیز در working copy همین هدف اصلاح شد. اسکریپت setup پس از اصلاح با exit 0 اجرا شد و هر دو `pip check` موفق بودند.
-- preflight قدیمی محیط به‌صورت کامل PASS نشد: شواهد همان اجرا `evidence/p4-final-preflight.json` شامل PASS برای stable wheel، provenance نصب، lockها، pip check و آزمون‌های STDIO است، اما همچنین دو FAIL قدیمی/نامرتبط دارد: انتظار hash اسکیل revision 11 در ابتدای اجرای آن شمار ۳۷ اعلام‌شده در manifest R4 در برابر ۳۶ ردیف یکتا دارد؛ هر ۳۶ payload تأیید شد. این موارد به PASS تبدیل یا پنهان نشدند.
+- preflight نهایی محیط stable wheel، provenance نصب، lockها، pip check، آزمون‌های STDIO و hashهای ورودی/خروجی گراف را PASS کرد. تنها اختلاف تاریخی باقیمانده در R4 شمار ۳۷ اعلام‌شده در برابر ۳۶ مسیر یکتا است؛ هر ۳۶ payload تأیید شده‌اند و این اختلاف به‌عنوان PASS گزارش نشده است.
 
 ## آزمون‌های اجراشده روی محیط درست
 
@@ -69,11 +69,10 @@ Wheel پایدار موجود در HEAD همان artifact مانیفست است:
 | P4-G3 | PASS پیشین حفظ؛ گراف بازگشایی نشد؛ hash ورودی‌ها و خروجی‌ها در preflight با manifest تطبیق یافت. |
 | P4-G4 | پذیرش ساختاری/رفتاری پیشین حفظ؛ activation همچنان NOT_EVALUATED، استثنای مالک مستقل. |
 | P4-G5 | PARTIAL؛ stable acceptance و frozen replay در CI روی Linux/Windows موفق‌اند؛ crosswalk نهایی معیارها و تفکیک ST-G4 همچنان جداگانه ثبت شده است. |
-| P4-G6 | PASS برای نسخهٔ جاری در Linux و Windows، همراه با Package 3، Acceptance harness و PowerShell 5.1/7؛ runهای 48950228677، 48950228886 و 48950228679. |
+| P4-G6 | PASS روی revision آزموده‌شدهٔ `82c2c148f8737b8c8503368a12677bd192643cf8` برای سه workflow جاری: Core run `48951098613`، Package 3 run `48951100350` و Acceptance run `48951098610`؛ Linux/Windows موفق، PowerShell 5.1/7 در Windows موفق، و frozen Package 2 replay موفق در هر دو سیستم‌عامل. |
 | P4-G7 | NOT_EVALUATED؛ تصمیم merge/release فقط با مالک است. PR draft باقی می‌ماند. |
 
 ## اقدام باقیمانده
 
-1. CI سه workflow تغییریافته روی HEAD نهایی باید از GitHub با job/step و conclusion واقعی بازخوانی شود؛ تا آن زمان وضعیت آن PENDING است.
-2. Cloud config باید در محیط تنظیمات بازبینی و publish شود؛ سپس نشست اصلی تازه و نسخهٔ default با همان preflight/STDIO احراز گردد. فایل محلی، setup موفق یا نشست فعلی جای آن را نمی‌گیرد.
-3. گزارش، ماتریس current و project manifest پس از تعیین HEAD تحویل همگام شوند. پس از این‌ها وضعیت مناسب «آمادهٔ ممیزی و پذیرش نهایی مالک با استثنای مستند ST-G4» است؛ در حال حاضر این نتیجه هنوز صادر نمی‌شود.
+1. Cloud config باید در محیط تنظیمات بازبینی و publish شود؛ سپس نشست اصلی تازه و نسخهٔ default با همان preflight/STDIO احراز گردد. فایل محلی، setup موفق یا نشست فعلی جای آن را نمی‌گیرد.
+2. پس از publish و نشست تازه، مالک می‌تواند پذیرش نهایی را با استثنای مستند ST-G4 بررسی کند؛ این گزارش هنوز پذیرش نهایی را صادر نمی‌کند.
