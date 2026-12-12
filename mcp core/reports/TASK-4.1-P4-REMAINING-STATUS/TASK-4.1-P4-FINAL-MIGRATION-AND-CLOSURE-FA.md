@@ -5,7 +5,7 @@
 **مخزن/PR:** `Brotherlouiee/shahab-mcp`، PR #15، شاخهٔ `evidence/task4-1-r4-status-scope-20261208` به `main`
 **HEAD مبنا:** `be2ac74333ff8f3dac376806e506a08d120245c0`؛ checkout هنگام آغاز روی این HEAD نبود و ۳۳ commit عقب بود، با fast-forward بدون تغییر محلی به HEAD PR رسید.
 **وضع PR در آغاز:** OPEN و draft؛ merge، tag و release انجام نشد.
-**وضعیت این گزارش:** فنی جزئی؛ CI نهایی روی revision `82c2c148f8737b8c8503368a12677bd192643cf8` موفق است. پس از آن فقط همگام‌سازی اسناد/manifest انجام شد؛ انتشار config محیط و نشست اصلی تازه هنوز باید احراز شود.
+**وضعیت این گزارش:** فنی جزئی؛ هر سه workflow روی commit نهایی code/evidence `45dba4c0d0963af6e734aec8dac55ffa6ddc0c18` موفق شدند. این بروزرسانی صرفاً نتایج CI را ثبت می‌کند؛ انتشار config محیط و نشست اصلی تازه هنوز باید احراز شود.
 
 ## نتیجهٔ نسخه و حفاظت
 
@@ -69,7 +69,7 @@ Wheel پایدار موجود در HEAD همان artifact مانیفست است:
 | P4-G3 | PASS پیشین حفظ؛ گراف بازگشایی نشد؛ hash ورودی‌ها و خروجی‌ها در preflight با manifest تطبیق یافت. |
 | P4-G4 | پذیرش ساختاری/رفتاری پیشین حفظ؛ activation همچنان NOT_EVALUATED، استثنای مالک مستقل. |
 | P4-G5 | PARTIAL؛ stable acceptance و frozen replay در CI روی Linux/Windows موفق‌اند؛ crosswalk نهایی معیارها و تفکیک ST-G4 همچنان جداگانه ثبت شده است. |
-| P4-G6 | PASS روی revision آزموده‌شدهٔ `82c2c148f8737b8c8503368a12677bd192643cf8` برای سه workflow جاری: Core run `48951098613`، Package 3 run `48951100350` و Acceptance run `48951098610`؛ Linux/Windows موفق، PowerShell 5.1/7 در Windows موفق، و frozen Package 2 replay موفق در هر دو سیستم‌عامل. |
+| P4-G6 | PASS روی commit `45dba4c0d0963af6e734aec8dac55ffa6ddc0c18`: Core run `48951809244`، Package 3 run `48951809194` و Acceptance run `48951809221`؛ Linux/Windows موفق، PowerShell 5.1/7 در Windows موفق، و frozen Package 2 replay موفق در هر دو سیستم‌عامل. |
 | P4-G7 | NOT_EVALUATED؛ تصمیم merge/release فقط با مالک است. PR draft باقی می‌ماند. |
 
 ## اقدام باقیمانده
