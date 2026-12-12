@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "mission": "TASK-4.1-P4-FINAL-CLOSURE",
-  "status": "PARTIAL_PENDING_CLOUD_CONFIGURATION_PUBLISH_AND_FRESH_PRIMARY_SESSION",
-  "classification": "TECHNICAL_CORRECTIONS_COMPLETE; CLOUD_DURABILITY_UNVERIFIED; OWNER_EXCEPTION_NONBLOCKING",
+  "status": "READY_FOR_OWNER_FINAL_ACCEPTANCE_WITH_NONBLOCKING_ST_G4_EXCEPTION",
+  "classification": "APPROVED_TECHNICAL_SCOPE_COMPLETE; CLOUD_DURABILITY_PASS; BASIC_LIVE_BOTH_BANKS_PASS; OWNER_EXCEPTION_NONBLOCKING; OWNER_FINAL_ACCEPTANCE_PENDING",
   "repository": "Brotherlouiee/shahab-mcp",
   "pr": {
     "number": 15,
@@ -10,12 +10,13 @@
     "draft": true,
     "base": "main",
     "branch": "evidence/task4-1-r4-status-scope-20261208",
-    "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+    "head": "105d6d90e7f33774f303224f575748e9ed53253f",
     "source_head_before_graph_work": "9922d1fb30f6cd58066342088582ff371b13c996",
     "execution_head_before_report_commit": "9922d1fb30f6cd58066342088582ff371b13c996",
-    "head_context": "Latest verified PR HEAD; all three workflows succeeded on this SHA.",
+    "head_context": "Exact Cloud audit and documentary base head; latest documentation commit is tracked by PR, not self-referential. CI status recorded separately; Acceptance cancelled on base, all three green on 35bcd.",
     "head_at_correction_start": "be8acfb3f41243d20a31c7b34da082080ad04089",
-    "evaluated_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef"
+    "evaluated_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+    "previous_verified_head": "bf14016a4a9dcb36274d32be43c79a813b328f64"
   },
   "baseline": {
     "main_sha": "30161663d420aeb547db62fe3c92002369ef3caf",
@@ -45,15 +46,32 @@
   "gates": [
     {
       "id": "P4-G1",
-      "status": "PARTIAL",
-      "evidence": "Consumer version selection, stable migration guide and acceptance evidence are corrected; the stable 0.2.5 runtime is installed and verified in the existing development environment. The cloud configuration draft is saved but unpublished; fresh primary-session durability is not evaluated.",
-      "open": [
-        "Publish the saved cloud configuration and verify stable 0.2.5 in a fresh primary session."
-      ],
+      "status": "PASS",
+      "evidence": "Approved stable candidate/consumer migration complete; published configuration exact pin and fresh primary-session readiness verified in owner-supplied audit; deployment controls 15/15 across prior preflight and latest audit.",
+      "open": [],
       "latest_evidence": {
-        "activation": "NOT_EVALUATED_PRIMARY_SESSION_TOOL_RESULT_NOT_EXPOSED",
-        "prior_secondary_cli_probe_excluded": true,
-        "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.md"
+        "cloud": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/fresh-primary-session-audit-2026-12-12.json",
+          "size_bytes": 3054,
+          "sha256": "e26bf20ec74bf35cbfa85933353b4061f0ec1e397cf9fc44d521767a8b48a79f"
+        },
+        "deployment": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/deployment-primary-session-checks.json",
+          "size_bytes": 11550,
+          "sha256": "87c3dd75220e36780967692b2611132e72d677094470992726ab3c5b94d43cd2"
+        }
+      },
+      "previous_status_snapshot": {
+        "status": "PARTIAL",
+        "evidence": "Consumer version selection, stable migration guide and acceptance evidence are corrected; the stable 0.2.5 runtime is installed and verified in the existing development environment. The cloud configuration draft is saved but unpublished; fresh primary-session durability is not evaluated.",
+        "open": [
+          "Publish the saved cloud configuration and verify stable 0.2.5 in a fresh primary session."
+        ],
+        "latest_evidence": {
+          "activation": "NOT_EVALUATED_PRIMARY_SESSION_TOOL_RESULT_NOT_EXPOSED",
+          "prior_secondary_cli_probe_excluded": true,
+          "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.md"
+        }
       }
     },
     {
@@ -131,12 +149,10 @@
     },
     {
       "id": "P4-G5",
-      "status": "PARTIAL",
-      "evidence": "All 8 stable offline EV groups reconciled to 62 required assignments in actual CI, 53 unique test IDs; no required ID missing. Frozen dev13 runner remains historical. Only Cloud publish and fresh primary session remain pending; ST-G4 nonblocking owner exception.",
-      "open": [
-        "Publish the saved environment configuration and verify 0.2.5 in a fresh primary session."
-      ],
-      "separate_status": "GOLD_PENDING live-bank semantic Gold remains independent.",
+      "status": "PASS",
+      "evidence": "All 8 stable offline EV groups reconciled (62 required assignments, 53 unique IDs); frozen runner evidence preserved separately; Cloud durability PASS; supplemental Windows basic live GET source retrieval PASS both banks. Owner ST-G4 exception remains nonblocking.",
+      "open": [],
+      "separate_status": "GOLD_PENDING; online full tool execution and 20Q not evaluated.",
       "latest_evidence": {
         "stable_criteria": {
           "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
@@ -171,7 +187,60 @@
           ]
         },
         "owner_exception": "ST-G4 accepted documentary exception; NONBLOCKING; technical activation NOT_EVALUATED",
-        "cloud_configuration": "saved draft; requires publish and fresh-session verification"
+        "cloud_configuration": "PUBLISHED; fresh primary session PASS",
+        "deployment": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/deployment-primary-session-checks.json",
+          "size_bytes": 11550,
+          "sha256": "87c3dd75220e36780967692b2611132e72d677094470992726ab3c5b94d43cd2"
+        },
+        "windows_live": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/windows-live-core-0.2.5-evidence-2026-12-12.json",
+          "size_bytes": 7768,
+          "sha256": "05001896f9aab9dc62390c57d606bb46db72121effcd7df594c2f9539ef39a98"
+        }
+      },
+      "previous_status_snapshot": {
+        "status": "PARTIAL",
+        "evidence": "All 8 stable offline EV groups reconciled to 62 required assignments in actual CI, 53 unique test IDs; no required ID missing. Frozen dev13 runner remains historical. Only Cloud publish and fresh primary session remain pending; ST-G4 nonblocking owner exception.",
+        "open": [
+          "Publish the saved environment configuration and verify 0.2.5 in a fresh primary session."
+        ],
+        "latest_evidence": {
+          "stable_criteria": {
+            "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+            "size_bytes": 81555,
+            "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+            "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "criteria_passed": 8,
+            "required_assignments": 62,
+            "unique_test_ids": 53,
+            "ci_runs": [
+              {
+                "run_id": 48956095197,
+                "workflow": "Core Step 04 Windows validation",
+                "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+                "conclusion": "success",
+                "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+              },
+              {
+                "run_id": 48956095172,
+                "workflow": "Package 3 bank template and reuse",
+                "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+                "conclusion": "success",
+                "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+              },
+              {
+                "run_id": 48956095185,
+                "workflow": "Bank MCP acceptance harness",
+                "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+                "conclusion": "success",
+                "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+              }
+            ]
+          },
+          "owner_exception": "ST-G4 accepted documentary exception; NONBLOCKING; technical activation NOT_EVALUATED",
+          "cloud_configuration": "saved draft; requires publish and fresh-session verification"
+        }
       }
     },
     {
@@ -735,11 +804,11 @@
   "integrated_crosswalk": {
     "path": "integrated-acceptance-crosswalk-current.json",
     "criteria_count": 26,
-    "sha256": "e05b34bd73a93fbf97f37bb59442fb4e4b13c893f4b92dc9354e60f343299130",
+    "sha256": "f039712f9a675a50a544d21dd7b88761d540418dc9ab985e15e0734d766390ee",
     "status": "CURRENT; original 26 criterion IDs and 6 historical aggregate gates retained; stable EV01–EV08 reconciled.",
     "additional_aggregate_gates": 6,
     "total_displayed_rows": 32,
-    "size_bytes": 171027
+    "size_bytes": 174957
   },
   "skill_sync": {
     "path": "skill-sync-change-log.json",
@@ -747,7 +816,7 @@
     "skill_path": ".agents/skills/bank-mcp-builder/SKILL.md",
     "skill_revision": 13,
     "skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
-    "status": "STRUCTURAL_PASS; RUNTIME_ACTIVATION_BLOCKED"
+    "status": "STRUCTURAL_PASS; RUNTIME_ACTIVATION_NOT_EVALUATED; OWNER_EXCEPTION_NONBLOCKING"
   },
   "wheel_impact_inventory": {
     "path": "wheel-impact-inventory.json",
@@ -765,8 +834,8 @@
   },
   "closure_validation_results": {
     "path": "closure-validation-results.json",
-    "sha256": "7d91b84c5ba8941d585b6a96c050d4c53935ddc54058b84b64859656a389aeac",
-    "size_bytes": 8084
+    "sha256": "d06ed3ec678f21bef6ddc5c36eaf58d8852364388668af2f5e4dc12024bcf2a8",
+    "size_bytes": 14662
   },
   "closure_evidence_index": {
     "path": "closure-evidence-index.json",
@@ -886,7 +955,8 @@
         "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
       }
     ],
-    "merge_tag_release": false
+    "merge_tag_release": false,
+    "historical_snapshot": true
   },
   "stable_acceptance_documentary_reconciliation": {
     "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
@@ -934,6 +1004,87 @@
       48959540304,
       48959540309,
       48959540328
+    ],
+    "historical_snapshot": true
+  },
+  "live_bank_requests_scope": "Historical package offline evaluation only; supplemental owner Windows runs are separately counted in latest_final_operational_acceptance/windows_live; no new requests in documentary closure.",
+  "latest_final_operational_acceptance": {
+    "date": "2026-12-12",
+    "status": "READY_FOR_OWNER_FINAL_ACCEPTANCE_WITH_NONBLOCKING_ST_G4_EXCEPTION",
+    "tested_code_head": "105d6d90e7f33774f303224f575748e9ed53253f",
+    "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+    "cloud": {
+      "status": "PASS",
+      "controls_passed": 15,
+      "scope": "15/15 deployment controls across prior verified preflight and owner-reported fresh-session audit; DEP-14 retained from prior preflight; fresh session evidenced ready state, not cold reinstall.",
+      "evidence": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/fresh-primary-session-audit-2026-12-12.json",
+        "size_bytes": 3054,
+        "sha256": "e26bf20ec74bf35cbfa85933353b4061f0ec1e397cf9fc44d521767a8b48a79f"
+      },
+      "control_matrix": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/deployment-primary-session-checks.json",
+        "size_bytes": 11550,
+        "sha256": "87c3dd75220e36780967692b2611132e72d677094470992726ab3c5b94d43cd2"
+      }
+    },
+    "windows_live": {
+      "status": "PASS_BASIC_LIVE_BOTH_BANKS",
+      "evidence": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/windows-live-core-0.2.5-evidence-2026-12-12.json",
+        "size_bytes": 7768,
+        "sha256": "05001896f9aab9dc62390c57d606bb46db72121effcd7df594c2f9539ef39a98"
+      },
+      "scope": "Owner-reported two successful live digital_systems source retrievals, TLS and reported raw hash matches; all 15 tools registered, only one invoked per successful run; initial Saman timeout preserved."
+    },
+    "stable_offline": "8/8 EV groups; 62/62 assignments; 53 unique IDs; frozen historical acceptance unchanged",
+    "st_g4": "NOT_EVALUATED; owner-approved NONBLOCKING exception",
+    "gold": "GOLD_PENDING; complete online 15-tool/20Q and semantic acceptance separate",
+    "owner_final_acceptance": "PENDING",
+    "merge_tag_release": "NOT_PERFORMED",
+    "evidence_provenance": "Owner-supplied PowerShell output and Codex audit pasted in the conversation on 2026-12-12. ChatGPT transcribed the observed results; local report.json files, raw bank bodies and underlying Cloud logs were not transferred or independently read by ChatGPT. Reported Get-FileHash results were compared with the reported Core source hashes; no fabricated raw artifact or independent execution is claimed.",
+    "ci_at_documentary_base": [
+      {
+        "head": "35bcd6341744cbe2b492142b265a1406163f7381",
+        "runs": [
+          {
+            "id": 48959540304,
+            "conclusion": "success",
+            "name": "Core"
+          },
+          {
+            "id": 48959540309,
+            "conclusion": "success",
+            "name": "Package 3"
+          },
+          {
+            "id": 48959540328,
+            "conclusion": "success",
+            "name": "Acceptance"
+          }
+        ]
+      },
+      {
+        "head": "105d6d90e7f33774f303224f575748e9ed53253f",
+        "runs": [
+          {
+            "id": 48962734957,
+            "conclusion": "success",
+            "name": "Core"
+          },
+          {
+            "id": 48962734923,
+            "conclusion": "success",
+            "name": "Package 3"
+          },
+          {
+            "id": 48962734946,
+            "conclusion": "cancelled",
+            "name": "Acceptance"
+          }
+        ],
+        "note": "Cancelled, not PASS; no code changes since prior green documentation commit."
+      }
     ]
   }
 }

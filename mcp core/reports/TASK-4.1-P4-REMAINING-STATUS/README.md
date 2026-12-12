@@ -1,6 +1,10 @@
 # TASK-4.1 Package 4 — current closure status
 
-## Current — stable acceptance evidence reconciled (2026-12-12)
+## Current — ready for final owner acceptance (2026-12-12)
+
+P4-G1/G2/G3/G5/G6 PASS; P4-G4 PARTIAL technical with approved NONBLOCKING ST-G4 exception; P4-G7 NOT_EVALUATED pending owner final acceptance/merge/release. Cloud readiness DEP 15/15 across prior preflight and owner-supplied fresh session audit; Windows basic live GET retrieval PASS for both Saman and Tourism, with source hashes checked by owner. Raw local files not transferred to ChatGPT; no claim of independent execution, full online 15-tool/20Q acceptance or semantic Gold. Offline EV 8/8, 62 assignments and 53 unique test IDs preserved. See [final report](TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-FA.md), [fresh session](fresh-primary-session-audit-2026-12-12.json), [Windows evidence](windows-live-core-0.2.5-evidence-2026-12-12.json), [deployment matrix](deployment-primary-session-checks.json), [gate matrix](gate-matrix.json). GOLD_PENDING remains independent. PR #15 open/draft; no merge/tag/release. **All following sections are historical and superseded for current status.**
+
+## Historical — stable acceptance evidence reconciled (2026-12-12)
 
 **8/8 EV groups, 62 criterion-to-test assignments, 53 unique IDs** reconciled against actual CI at `8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd`. See [test-ID evidence](stable-0.2.5-ci-criterion-reconciliation.json), [crosswalk](integrated-acceptance-crosswalk-current.json), [gates](gate-matrix.json). No official frozen runner invocation on stable claimed. ST-G4 technically NOT_EVALUATED, accepted owner exception NONBLOCKING. Only Cloud persistence (correct ref, publish, fresh primary session) remains technically open. Final owner acceptance and merge/tag/release pending; GOLD_PENDING separate. **All sections below are historical snapshots superseded for current status by this section.**
 

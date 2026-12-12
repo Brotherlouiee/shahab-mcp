@@ -2,8 +2,8 @@
   "schema_version": 1,
   "mission": "TASK-4.1-P4-FINAL-CLOSURE",
   "pr": 15,
-  "tested_head": "35bcd6341744cbe2b492142b265a1406163f7381",
-  "note": "Exact source paths, sizes and SHA-256 for approved inputs, final graph, final retrieval, semantic audit and frozen package evidence. Current migration artifacts are indexed below. The gate-matrix self-reference is omitted to avoid a recursive hash; bundle manifest records all files. No private state, credentials, bank data, venv or cache is included.",
+  "tested_head": "105d6d90e7f33774f303224f575748e9ed53253f",
+  "note": "Exact source paths, sizes and SHA-256 for approved inputs and current documentary evidence. Historical reports retained. New owner-provided transcript summaries are not raw Windows HTML or Cloud logs. No credentials, private state, venv or cache included.",
   "shahab_demo_architecture_readonly": {
     "repo": "Brotherlouiee/shahab-demo",
     "path": "docs/SHAHAB_PHASE_2_DEVELOPMENT_BLUEPRINT.md",
@@ -180,32 +180,32 @@
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/integrated-acceptance-crosswalk-current.json",
       "role": "Criterion-level frozen dev13 and stable candidate evidence",
-      "size_bytes": 171027,
-      "sha256": "e05b34bd73a93fbf97f37bb59442fb4e4b13c893f4b92dc9354e60f343299130"
+      "size_bytes": 174957,
+      "sha256": "f039712f9a675a50a544d21dd7b88761d540418dc9ab985e15e0734d766390ee"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/gate-matrix.json",
       "role": "Current gate status and nonblocking owner exception",
-      "size_bytes": 48283,
-      "sha256": "f0dfa1d9f39a3db39ed8a1f204579ad8e9b1c63af1c45800a96a3281a96221da"
+      "size_bytes": 55954,
+      "sha256": "1794e9468461d71fd609a357b725df649c51e74d478eeb444b801b3b5db9ac86"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/current-migration-evidence.json",
       "role": "Local verification and current cloud durability status",
-      "size_bytes": 11876,
-      "sha256": "56feebb06fe11362da1f048edd7b493d2fdc330d60c7e1a12e85b88b9dace927"
+      "size_bytes": 16020,
+      "sha256": "07c7fe96db89c9413b85cf8fe2208dbd8c21582ef0b6a6311d4206de4ac52439"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/closure-validation-results.json",
       "role": "Current local, environment and workflow checks",
-      "size_bytes": 11020,
-      "sha256": "9712e0a9d1458d9441e83f7b2eb6823c5e1056f2d450a574b0e844b95f7aa86d"
+      "size_bytes": 14662,
+      "sha256": "d06ed3ec678f21bef6ddc5c36eaf58d8852364388668af2f5e4dc12024bcf2a8"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-FA.md",
       "role": "Final task report",
-      "size_bytes": 9770,
-      "sha256": "958d949b1998093ad999551e0e7292847462818dbd7ffe57f1fae33934f395c5"
+      "size_bytes": 14446,
+      "sha256": "3e6c9dcb164298e6550a40b223fc66db9fb111aeda1cb2977729ce7ac421ef60"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
@@ -215,15 +215,27 @@
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/DEPLOYMENT-FOLLOW-UP-35BCD-2026-12-12-fa.md",
-      "role": "latest stable Core deployment follow-up and DEP-01..DEP-15 status",
+      "role": "Historical deployment follow-up at 35bcd; superseded by fresh-session audit",
       "size_bytes": 6831,
       "sha256": "ff1447b37bd19a9322969d639614f2a5498afc7fbfcca8f1da96fcb1d4d5b669"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/deployment-primary-session-checks.json",
-      "role": "machine-readable stable Core deployment controls and exact Cloud published/draft state",
-      "size_bytes": 4804,
-      "sha256": "451457722e513002612633d5851815502ecb7bd45771d582617a71e76c19beb3"
+      "role": "Current DEP 15/15 matrix with prior preflight snapshot preserved",
+      "size_bytes": 11550,
+      "sha256": "87c3dd75220e36780967692b2611132e72d677094470992726ab3c5b94d43cd2"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/fresh-primary-session-audit-2026-12-12.json",
+      "size_bytes": 3054,
+      "sha256": "e26bf20ec74bf35cbfa85933353b4061f0ec1e397cf9fc44d521767a8b48a79f",
+      "role": "Owner-supplied Codex fresh primary-session audit, transcribed with provenance limits"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/windows-live-core-0.2.5-evidence-2026-12-12.json",
+      "size_bytes": 7768,
+      "sha256": "05001896f9aab9dc62390c57d606bb46db72121effcd7df594c2f9539ef39a98",
+      "role": "Owner-supplied Windows console source metadata and hash comparison, transcribed; not raw HTML"
     }
   ],
   "documentary_correction": {
@@ -261,11 +273,11 @@
         "interpretation": "Current mapping approved separately; immutable oracle and previous results retain their as-of pending text and exact bytes."
       }
     },
-    "current_crosswalk_sha256": "e05b34bd73a93fbf97f37bb59442fb4e4b13c893f4b92dc9354e60f343299130",
-    "current_gate_matrix_sha256": "1b7a82677105ef21230c9bd5ef70251ffb934ac9b6e361ca1de4124335df45a4",
+    "current_crosswalk_sha256": "f039712f9a675a50a544d21dd7b88761d540418dc9ab985e15e0734d766390ee",
+    "current_gate_matrix_sha256": "1794e9468461d71fd609a357b725df649c51e74d478eeb444b801b3b5db9ac86",
     "note": "Archived 708062-byte delivery ZIP remains immutable; current documentation is in PR15.",
-    "previous_current_crosswalk_sha256": "4b2ea406cf12ee56501afe968c0fc98dc5352ed24722475cd1ba5296514fedd6",
-    "previous_current_gate_matrix_sha256": "75963a43214507d4cc1aec605d6f9e332f2a886f8661f690af3ca7af012d61d2"
+    "previous_current_crosswalk_sha256": "e05b34bd73a93fbf97f37bb59442fb4e4b13c893f4b92dc9354e60f343299130",
+    "previous_current_gate_matrix_sha256": "1b7a82677105ef21230c9bd5ef70251ffb934ac9b6e361ca1de4124335df45a4"
   },
   "current_migration_execution": {
     "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-FA.md",
@@ -273,7 +285,7 @@
     "consumer_inventory": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-consumer-inventory.json",
     "target_environment_evidence_outside_repo": "/workspace/SHAHAB-MCP-DEVELOPMENT/evidence/p4-final-preflight.json",
     "config_draft_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgdraft_960b13140d248198a9090299655cc667",
-    "config_draft_status": "saved_requires_publish; repository list intentionally not replaced because complete checkout discovery found two retained clones with duplicate origin identity; old pinned main lacks current wheel selector evidence.",
+    "config_draft_status": "Historical draft superseded by published version in fresh-session audit",
     "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/current-migration-evidence.json",
     "impact_inventory": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-impact-inventory.json",
     "merge": "not merged; PR15 remains open/draft",
@@ -281,7 +293,7 @@
     "stable_wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
     "independent_rebuild": "2 builds from post-consumer-migration source; SHA matches approved Wheel",
     "r4_count": "36 payloads plus manifest = 37 total",
-    "cloud_status": "draft saved; requires publish; fresh primary session NOT_EVALUATED",
+    "cloud_status": "PUBLISHED; fresh primary-session readiness PASS",
     "ci_runs": [
       {
         "run_id": 48955504710,
@@ -304,7 +316,8 @@
         "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
         "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
       }
-    ]
+    ],
+    "historical_cloud_status": "draft saved; requires publish; fresh primary session NOT_EVALUATED"
   },
   "stable_acceptance_documentary_reconciliation": {
     "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
@@ -351,6 +364,86 @@
     "status": "PARTIAL_PENDING_OWNER_PUBLISH",
     "deployment_checks": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/deployment-primary-session-checks.json",
     "draft_revision": 2,
-    "published_repository_ref": "NOT_READABLE_FROM_AVAILABLE_STATUS_API"
+    "published_repository_ref": "NOT_READABLE_FROM_AVAILABLE_STATUS_API",
+    "historical_snapshot": true
+  },
+  "latest_final_operational_acceptance": {
+    "date": "2026-12-12",
+    "status": "READY_FOR_OWNER_FINAL_ACCEPTANCE_WITH_NONBLOCKING_ST_G4_EXCEPTION",
+    "tested_code_head": "105d6d90e7f33774f303224f575748e9ed53253f",
+    "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+    "cloud": {
+      "status": "PASS",
+      "controls_passed": 15,
+      "scope": "15/15 deployment controls across prior verified preflight and owner-reported fresh-session audit; DEP-14 retained from prior preflight; fresh session evidenced ready state, not cold reinstall.",
+      "evidence": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/fresh-primary-session-audit-2026-12-12.json",
+        "size_bytes": 3054,
+        "sha256": "e26bf20ec74bf35cbfa85933353b4061f0ec1e397cf9fc44d521767a8b48a79f"
+      },
+      "control_matrix": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/deployment-primary-session-checks.json",
+        "size_bytes": 11550,
+        "sha256": "87c3dd75220e36780967692b2611132e72d677094470992726ab3c5b94d43cd2"
+      }
+    },
+    "windows_live": {
+      "status": "PASS_BASIC_LIVE_BOTH_BANKS",
+      "evidence": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/windows-live-core-0.2.5-evidence-2026-12-12.json",
+        "size_bytes": 7768,
+        "sha256": "05001896f9aab9dc62390c57d606bb46db72121effcd7df594c2f9539ef39a98"
+      },
+      "scope": "Owner-reported two successful live digital_systems source retrievals, TLS and reported raw hash matches; all 15 tools registered, only one invoked per successful run; initial Saman timeout preserved."
+    },
+    "stable_offline": "8/8 EV groups; 62/62 assignments; 53 unique IDs; frozen historical acceptance unchanged",
+    "st_g4": "NOT_EVALUATED; owner-approved NONBLOCKING exception",
+    "gold": "GOLD_PENDING; complete online 15-tool/20Q and semantic acceptance separate",
+    "owner_final_acceptance": "PENDING",
+    "merge_tag_release": "NOT_PERFORMED",
+    "evidence_provenance": "Owner-supplied PowerShell output and Codex audit pasted in the conversation on 2026-12-12. ChatGPT transcribed the observed results; local report.json files, raw bank bodies and underlying Cloud logs were not transferred or independently read by ChatGPT. Reported Get-FileHash results were compared with the reported Core source hashes; no fabricated raw artifact or independent execution is claimed.",
+    "ci_at_documentary_base": [
+      {
+        "head": "35bcd6341744cbe2b492142b265a1406163f7381",
+        "runs": [
+          {
+            "id": 48959540304,
+            "conclusion": "success",
+            "name": "Core"
+          },
+          {
+            "id": 48959540309,
+            "conclusion": "success",
+            "name": "Package 3"
+          },
+          {
+            "id": 48959540328,
+            "conclusion": "success",
+            "name": "Acceptance"
+          }
+        ]
+      },
+      {
+        "head": "105d6d90e7f33774f303224f575748e9ed53253f",
+        "runs": [
+          {
+            "id": 48962734957,
+            "conclusion": "success",
+            "name": "Core"
+          },
+          {
+            "id": 48962734923,
+            "conclusion": "success",
+            "name": "Package 3"
+          },
+          {
+            "id": 48962734946,
+            "conclusion": "cancelled",
+            "name": "Acceptance"
+          }
+        ],
+        "note": "Cancelled, not PASS; no code changes since prior green documentation commit."
+      }
+    ]
   }
 }

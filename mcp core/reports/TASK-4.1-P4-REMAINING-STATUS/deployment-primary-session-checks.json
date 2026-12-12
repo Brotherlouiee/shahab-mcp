@@ -1,29 +1,28 @@
 {
   "schema_version": 1,
   "mission": "TASK-4.1-P4-PERSISTENT-DEPLOYMENT-FOLLOW-UP-20261212",
-  "tested_code_head": "35bcd6341744cbe2b492142b265a1406163f7381",
+  "date": "2026-12-12",
+  "tested_code_head": "105d6d90e7f33774f303224f575748e9ed53253f",
   "branch": "evidence/task4-1-r4-status-scope-20261208",
   "cloud": {
     "environment": "SHAHAB-MCP-DEVELOPMENT",
-    "environment_id": "ccarenv_b64_Y2NhcmVudl8wNDllMTA4ZDI3Nzg4MTkxOTVmN2MwYjAwMTRiMGUzNg",
     "desired_phase": "running",
     "observed_phase": "running",
-    "spec_revision": "5",
-    "source_config_version_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgver_6b1d19e9ec0c819887bc70c5b14964b8",
-    "latest_published_config_version_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgver_6b1d19e9ec0c819887bc70c5b14964b8",
-    "draft_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgdraft_f24c6006a73081988fa22c5f0bc409ed",
-    "draft_revision": 2,
-    "draft_status": "saved_requires_publish",
-    "published_repository_ref": "NOT_READABLE_FROM_AVAILABLE_STATUS_API",
-    "required_repository_ref": "35bcd6341744cbe2b492142b265a1406163f7381",
-    "fresh_primary_session": "NOT_EVALUATED",
-    "published_repository_ref_status": "source/latest version ID known; exact published repository list not exposed by available API",
-    "draft_repository_ref": "30161663d420aeb547db62fe3c92002369ef3caf"
+    "spec_revision": "1",
+    "observed_spec_revision": "1",
+    "source_config_version_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgver_6b1d84e0584c8198afc375e53175d770",
+    "latest_published_config_version_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgver_6b1d84e0584c8198afc375e53175d770",
+    "published_repository_ref": "105d6d90e7f33774f303224f575748e9ed53253f",
+    "required_repository_ref": "105d6d90e7f33774f303224f575748e9ed53253f",
+    "draft_status": "PUBLISHED",
+    "requires_publish": false,
+    "fresh_primary_session": "PASS",
+    "checkout_clean": true
   },
   "controls": {
     "DEP-01": "PASS",
-    "DEP-02": "BLOCKED_PUBLISHED_VERSION_UNCHANGED",
-    "DEP-03": "PARTIAL_RUNTIME_PIN_PASS_DRAFT_REF_STALE_PUBLISHED_REF_CONTENT_UNAVAILABLE",
+    "DEP-02": "PASS",
+    "DEP-03": "PASS",
     "DEP-04": "PASS",
     "DEP-05": "PASS",
     "DEP-06": "PASS",
@@ -35,9 +34,76 @@
     "DEP-12": "PASS",
     "DEP-13": "PASS",
     "DEP-14": "PASS",
-    "DEP-15": "BLOCKED_PUBLISH_AND_FRESH_PRIMARY_SESSION_REQUIRED"
+    "DEP-15": "PASS"
   },
-  "preflight": {
+  "control_provenance": {
+    "DEP-01": "Prior preflight and fresh-session audit support current PASS",
+    "DEP-02": "Owner-reported fresh-session audit",
+    "DEP-03": "Owner-reported fresh-session audit",
+    "DEP-04": "Prior preflight and fresh-session audit support current PASS",
+    "DEP-05": "Prior preflight and fresh-session audit support current PASS",
+    "DEP-06": "Prior preflight and fresh-session audit support current PASS",
+    "DEP-07": "Prior preflight and fresh-session audit support current PASS",
+    "DEP-08": "Prior preflight and fresh-session audit support current PASS",
+    "DEP-09": "Prior preflight and fresh-session audit support current PASS",
+    "DEP-10": "Prior preflight and fresh-session audit support current PASS",
+    "DEP-11": "Prior preflight and fresh-session audit support current PASS",
+    "DEP-12": "Prior preflight and fresh-session audit support current PASS",
+    "DEP-13": "Prior preflight and fresh-session audit support current PASS",
+    "DEP-14": "Prior preflight evidence preserved; historical and rollback artifacts separately verified; not newly rerun",
+    "DEP-15": "Owner-reported fresh-session audit"
+  },
+  "record_integrity": {
+    "entries": 42,
+    "hashed_entries": 25,
+    "mismatches": 0
+  },
+  "runtime": {
+    "core_version": "0.2.5",
+    "sdk_version": "2.3.0",
+    "wheel_path": "/workspace/shahab-mcp/mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl",
+    "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+    "wheel_git_tracked": true,
+    "independent_wheel_hash_matches": true,
+    "install_source": "pip from approved Wheel",
+    "direct_url_matches": true,
+    "core_import": "/workspace/SHAHAB-MCP-DEVELOPMENT/.venv-core/lib/python3.12/site-packages/shahab_mcp_core/__init__.py",
+    "sdk_import": "/workspace/SHAHAB-MCP-DEVELOPMENT/.venv-core/lib/python3.12/site-packages/mcp/__init__.py",
+    "core_record": {
+      "entries": 42,
+      "hashed_entries": 25,
+      "mismatches": 0
+    },
+    "sdk_record": {
+      "entries": 257,
+      "hashed_entries": 132,
+      "mismatches": 0
+    },
+    "core_lock": {
+      "matched": 36,
+      "total": 36
+    },
+    "tooling_lock": {
+      "matched": 10,
+      "total": 10
+    },
+    "pip_check": "No broken requirements found.",
+    "available_at_start_without_manual_install": true
+  },
+  "stdio": {
+    "files": [
+      "test_step04_all_tools_stdio.py",
+      "test_restart_stdio.py",
+      "test_stdio.py"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "seconds": 4.64,
+    "reported_output": ".... [100%]\n4 passed in 4.64s",
+    "tools_registered": 15,
+    "restart": "PASS"
+  },
+  "prior_preflight": {
     "pinned_pr_commit": "PASS",
     "core_lock_pin": "PASS",
     "python": "PASS",
@@ -69,29 +135,7 @@
     "live_bank_requests": "NOT_RUN",
     "elapsed_seconds": "INFO"
   },
-  "record_integrity": {
-    "version": "0.2.5",
-    "record_entries": 42,
-    "existing_files": 42,
-    "hashed_entries": 25,
-    "mismatches": [],
-    "status": "PASS"
-  },
-  "runtime": {
-    "python": "3.12.14",
-    "core": "0.2.5",
-    "core_wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
-    "core_lock_sha256": "37294d602fe5b50dde5fea39a2cce2009a01e29b77776934d9a99b17d083570e",
-    "mcp_sdk": "2.3.0",
-    "httpx": "0.29.0",
-    "venv": "/workspace/SHAHAB-MCP-DEVELOPMENT/.venv-core",
-    "import_path": "/workspace/SHAHAB-MCP-DEVELOPMENT/.venv-core/lib/python3.12/site-packages/shahab_mcp_core/__init__.py",
-    "stdio_restart": "4/4 PASS",
-    "dev13_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
-    "rollback_024_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db"
-  },
-  "r4": "36 payload hashes PASS; 37 files including manifest",
-  "ci": [
+  "prior_ci": [
     {
       "run_id": 48959540304,
       "workflow": "Core Step 04 Windows validation",
@@ -112,8 +156,133 @@
     }
   ],
   "EV01_EV08": "8/8 PASS preserved; no rerun",
-  "ST_G4": "owner-approved nonblocking exception preserved",
-  "live_bank_requests": "NOT_RUN",
+  "ST_G4": "owner-approved nonblocking exception preserved; technical NOT_EVALUATED",
+  "live_bank_requests": "NOT_RUN in Cloud audit; separate Windows evidence",
   "PR15": "OPEN_DRAFT_NOT_MERGED",
-  "disposition": "PARTIAL_PENDING_OWNER_REPOSITORY_REF_PUBLISH_AND_FRESH_PRIMARY_SESSION"
+  "disposition": "PASS_DEPLOYMENT_READINESS",
+  "scope": "15/15 deployment controls across prior verified preflight and owner-reported fresh-session audit; DEP-14 retained from prior preflight; fresh session evidenced ready state, not cold reinstall.",
+  "evidence": {
+    "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/fresh-primary-session-audit-2026-12-12.json",
+    "size_bytes": 3054,
+    "sha256": "e26bf20ec74bf35cbfa85933353b4061f0ec1e397cf9fc44d521767a8b48a79f"
+  },
+  "previous_snapshot": {
+    "schema_version": 1,
+    "mission": "TASK-4.1-P4-PERSISTENT-DEPLOYMENT-FOLLOW-UP-20261212",
+    "tested_code_head": "35bcd6341744cbe2b492142b265a1406163f7381",
+    "branch": "evidence/task4-1-r4-status-scope-20261208",
+    "cloud": {
+      "environment": "SHAHAB-MCP-DEVELOPMENT",
+      "environment_id": "ccarenv_b64_Y2NhcmVudl8wNDllMTA4ZDI3Nzg4MTkxOTVmN2MwYjAwMTRiMGUzNg",
+      "desired_phase": "running",
+      "observed_phase": "running",
+      "spec_revision": "5",
+      "source_config_version_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgver_6b1d19e9ec0c819887bc70c5b14964b8",
+      "latest_published_config_version_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgver_6b1d19e9ec0c819887bc70c5b14964b8",
+      "draft_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgdraft_f24c6006a73081988fa22c5f0bc409ed",
+      "draft_revision": 2,
+      "draft_status": "saved_requires_publish",
+      "published_repository_ref": "NOT_READABLE_FROM_AVAILABLE_STATUS_API",
+      "required_repository_ref": "35bcd6341744cbe2b492142b265a1406163f7381",
+      "fresh_primary_session": "NOT_EVALUATED",
+      "published_repository_ref_status": "source/latest version ID known; exact published repository list not exposed by available API",
+      "draft_repository_ref": "30161663d420aeb547db62fe3c92002369ef3caf"
+    },
+    "controls": {
+      "DEP-01": "PASS",
+      "DEP-02": "BLOCKED_PUBLISHED_VERSION_UNCHANGED",
+      "DEP-03": "PARTIAL_RUNTIME_PIN_PASS_DRAFT_REF_STALE_PUBLISHED_REF_CONTENT_UNAVAILABLE",
+      "DEP-04": "PASS",
+      "DEP-05": "PASS",
+      "DEP-06": "PASS",
+      "DEP-07": "PASS",
+      "DEP-08": "PASS",
+      "DEP-09": "PASS",
+      "DEP-10": "PASS",
+      "DEP-11": "PASS",
+      "DEP-12": "PASS",
+      "DEP-13": "PASS",
+      "DEP-14": "PASS",
+      "DEP-15": "BLOCKED_PUBLISH_AND_FRESH_PRIMARY_SESSION_REQUIRED"
+    },
+    "preflight": {
+      "pinned_pr_commit": "PASS",
+      "core_lock_pin": "PASS",
+      "python": "PASS",
+      "system_tools": "PASS",
+      "stable_025_wheel_sha256": "PASS",
+      "historical_dev13_replay_sha256": "PASS",
+      "stable_wheel_sha256": "PASS",
+      "canonical_skill_file": "PASS",
+      "r4_manifest_content": "PASS",
+      "r4_payload_and_total_count": "PASS",
+      "canonical_skill_and_r4_validator": "PASS",
+      "skill_discovery_summary": "PASS",
+      "core_locked_versions": "PASS",
+      "core_pip_check": "PASS",
+      "tooling_locked_versions": "PASS",
+      "tooling_pip_check": "PASS",
+      "network_locked_versions": "PASS",
+      "network_pip_check": "PASS",
+      "stable_025_installed_provenance": "PASS",
+      "core_sdk_imports": "PASS",
+      "skill_discovery_negative_fixtures": "PASS",
+      "fifteen_tools_stdio_and_restart": "PASS",
+      "legacy_archive_independence": "PASS",
+      "graphify_existing_graph_integrity": "PASS",
+      "graphify_auxiliary_manifest_files": "PASS",
+      "provider_policy": "NOT_VERIFIED",
+      "optional_rea_cli": "NOT_INSTALLED",
+      "optional_graphify_cli": "EXTERNAL_UV_TOOL_VALIDATED",
+      "live_bank_requests": "NOT_RUN",
+      "elapsed_seconds": "INFO"
+    },
+    "record_integrity": {
+      "version": "0.2.5",
+      "record_entries": 42,
+      "existing_files": 42,
+      "hashed_entries": 25,
+      "mismatches": [],
+      "status": "PASS"
+    },
+    "runtime": {
+      "python": "3.12.14",
+      "core": "0.2.5",
+      "core_wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+      "core_lock_sha256": "37294d602fe5b50dde5fea39a2cce2009a01e29b77776934d9a99b17d083570e",
+      "mcp_sdk": "2.3.0",
+      "httpx": "0.29.0",
+      "venv": "/workspace/SHAHAB-MCP-DEVELOPMENT/.venv-core",
+      "import_path": "/workspace/SHAHAB-MCP-DEVELOPMENT/.venv-core/lib/python3.12/site-packages/shahab_mcp_core/__init__.py",
+      "stdio_restart": "4/4 PASS",
+      "dev13_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
+      "rollback_024_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db"
+    },
+    "r4": "36 payload hashes PASS; 37 files including manifest",
+    "ci": [
+      {
+        "run_id": 48959540304,
+        "workflow": "Core Step 04 Windows validation",
+        "head": "35bcd6341744cbe2b492142b265a1406163f7381",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 48959540309,
+        "workflow": "Package 3 bank template and reuse",
+        "head": "35bcd6341744cbe2b492142b265a1406163f7381",
+        "conclusion": "success"
+      },
+      {
+        "run_id": 48959540328,
+        "workflow": "Bank MCP acceptance harness",
+        "head": "35bcd6341744cbe2b492142b265a1406163f7381",
+        "conclusion": "success"
+      }
+    ],
+    "EV01_EV08": "8/8 PASS preserved; no rerun",
+    "ST_G4": "owner-approved nonblocking exception preserved",
+    "live_bank_requests": "NOT_RUN",
+    "PR15": "OPEN_DRAFT_NOT_MERGED",
+    "disposition": "PARTIAL_PENDING_OWNER_REPOSITORY_REF_PUBLISH_AND_FRESH_PRIMARY_SESSION"
+  }
 }

@@ -116,12 +116,16 @@
     }
   },
   "cloud_configuration": {
-    "draft_status": "saved_requires_publish",
-    "draft_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgdraft_960b13140d248198a9090299655cc667",
-    "requires_publish": true,
-    "fresh_primary_session": "NOT_EVALUATED",
-    "repository_ref_current": "not yet repinned to final correction head",
-    "repo_ref_update": "BLOCKED_BY_COMPLETE_REPOSITORY_DISCOVERY_REQUIREMENTS: duplicate origin identity exists among retained checkouts; existing pinned main lacks current candidate manifest/helper"
+    "status": "PUBLISHED_AND_FRESH_PRIMARY_SESSION_PASS",
+    "requires_publish": false,
+    "repository_ref_current": "105d6d90e7f33774f303224f575748e9ed53253f",
+    "published_version_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgver_6b1d84e0584c8198afc375e53175d770",
+    "fresh_primary_session": "PASS",
+    "evidence": {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/fresh-primary-session-audit-2026-12-12.json",
+      "size_bytes": 3054,
+      "sha256": "e26bf20ec74bf35cbfa85933353b4061f0ec1e397cf9fc44d521767a8b48a79f"
+    }
   },
   "protected": {
     "wheel_024_sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
@@ -138,7 +142,7 @@
     "core_runtime_init_sha256": "90b3258175f549b68187945c52abe4205dcdc89b50eb2ae3bfee6485fb428e42",
     "protected_paths_changed_since_baseline": false
   },
-  "disposition": "PARTIAL_PENDING_CLOUD_CONFIG_PUBLISH_AND_FRESH_PRIMARY_SESSION",
+  "disposition": "READY_FOR_OWNER_FINAL_ACCEPTANCE_WITH_NONBLOCKING_ST_G4_EXCEPTION",
   "owner_exception": "ST-G4 technical activation remains NOT_EVALUATED; owner-accepted documentary exception is NONBLOCKING for package acceptance.",
   "stable_candidate_rebuild": {
     "source_commit": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
@@ -147,7 +151,7 @@
     "size_bytes": 56180,
     "byte_identical": true
   },
-  "pr_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+  "pr_head": "105d6d90e7f33774f303224f575748e9ed53253f",
   "stable_acceptance_documentary_reconciliation": {
     "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
     "size_bytes": 81555,
@@ -283,5 +287,92 @@
       "status": "PASS"
     },
     "durable_evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/deployment-primary-session-checks.json"
+  },
+  "historical_cloud_configuration": {
+    "draft_status": "saved_requires_publish",
+    "draft_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgdraft_960b13140d248198a9090299655cc667",
+    "requires_publish": true,
+    "fresh_primary_session": "NOT_EVALUATED",
+    "repository_ref_current": "not yet repinned to final correction head",
+    "repo_ref_update": "BLOCKED_BY_COMPLETE_REPOSITORY_DISCOVERY_REQUIREMENTS: duplicate origin identity exists among retained checkouts; existing pinned main lacks current candidate manifest/helper"
+  },
+  "latest_final_operational_acceptance": {
+    "date": "2026-12-12",
+    "status": "READY_FOR_OWNER_FINAL_ACCEPTANCE_WITH_NONBLOCKING_ST_G4_EXCEPTION",
+    "tested_code_head": "105d6d90e7f33774f303224f575748e9ed53253f",
+    "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+    "cloud": {
+      "status": "PASS",
+      "controls_passed": 15,
+      "scope": "15/15 deployment controls across prior verified preflight and owner-reported fresh-session audit; DEP-14 retained from prior preflight; fresh session evidenced ready state, not cold reinstall.",
+      "evidence": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/fresh-primary-session-audit-2026-12-12.json",
+        "size_bytes": 3054,
+        "sha256": "e26bf20ec74bf35cbfa85933353b4061f0ec1e397cf9fc44d521767a8b48a79f"
+      },
+      "control_matrix": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/deployment-primary-session-checks.json",
+        "size_bytes": 11550,
+        "sha256": "87c3dd75220e36780967692b2611132e72d677094470992726ab3c5b94d43cd2"
+      }
+    },
+    "windows_live": {
+      "status": "PASS_BASIC_LIVE_BOTH_BANKS",
+      "evidence": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/windows-live-core-0.2.5-evidence-2026-12-12.json",
+        "size_bytes": 7768,
+        "sha256": "05001896f9aab9dc62390c57d606bb46db72121effcd7df594c2f9539ef39a98"
+      },
+      "scope": "Owner-reported two successful live digital_systems source retrievals, TLS and reported raw hash matches; all 15 tools registered, only one invoked per successful run; initial Saman timeout preserved."
+    },
+    "stable_offline": "8/8 EV groups; 62/62 assignments; 53 unique IDs; frozen historical acceptance unchanged",
+    "st_g4": "NOT_EVALUATED; owner-approved NONBLOCKING exception",
+    "gold": "GOLD_PENDING; complete online 15-tool/20Q and semantic acceptance separate",
+    "owner_final_acceptance": "PENDING",
+    "merge_tag_release": "NOT_PERFORMED",
+    "evidence_provenance": "Owner-supplied PowerShell output and Codex audit pasted in the conversation on 2026-12-12. ChatGPT transcribed the observed results; local report.json files, raw bank bodies and underlying Cloud logs were not transferred or independently read by ChatGPT. Reported Get-FileHash results were compared with the reported Core source hashes; no fabricated raw artifact or independent execution is claimed.",
+    "ci_at_documentary_base": [
+      {
+        "head": "35bcd6341744cbe2b492142b265a1406163f7381",
+        "runs": [
+          {
+            "id": 48959540304,
+            "conclusion": "success",
+            "name": "Core"
+          },
+          {
+            "id": 48959540309,
+            "conclusion": "success",
+            "name": "Package 3"
+          },
+          {
+            "id": 48959540328,
+            "conclusion": "success",
+            "name": "Acceptance"
+          }
+        ]
+      },
+      {
+        "head": "105d6d90e7f33774f303224f575748e9ed53253f",
+        "runs": [
+          {
+            "id": 48962734957,
+            "conclusion": "success",
+            "name": "Core"
+          },
+          {
+            "id": 48962734923,
+            "conclusion": "success",
+            "name": "Package 3"
+          },
+          {
+            "id": 48962734946,
+            "conclusion": "cancelled",
+            "name": "Acceptance"
+          }
+        ],
+        "note": "Cancelled, not PASS; no code changes since prior green documentation commit."
+      }
+    ]
   }
 }

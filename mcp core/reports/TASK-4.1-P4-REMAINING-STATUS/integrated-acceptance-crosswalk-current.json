@@ -2640,8 +2640,10 @@
     "ST-G4": "NOT_EVALUATED; owner exception NONBLOCKING; no activation retest required for current package.",
     "ST-G5": "PASS historical/reused.",
     "ST-G6": "PASS on current skill/manifest synchronization head; Linux/Windows Core and Package 3 plus acceptance/PS 5.1/7 CI all green.",
-    "P4-G5": "Offline criterion evidence complete; PARTIAL solely for Cloud persistence/fresh-primary-session verification. GOLD_PENDING independent.",
-    "EV-G1–EV-G6": "Historical aggregate gate evidence retained. Current stable member controls separately reconciled; no claim of official frozen runner execution on stable."
+    "P4-G5": "PASS for approved integrated offline criteria and deployment durability; supplemental basic Windows live source tests PASS on both banks; GOLD_PENDING separate.",
+    "EV-G1–EV-G6": "Historical aggregate gate evidence retained. Current stable member controls separately reconciled; no claim of official frozen runner execution on stable.",
+    "P4-G1": "PASS: published pin and fresh-session operational readiness established (DEP 15/15 across reports).",
+    "Windows basic live": "PASS_BASIC_LIVE_BOTH_BANKS; owner-reported supplementary evidence; not full bank acceptance."
   },
   "semantic_audit_status_reconciliation": {
     "date": "2026-12-12",
@@ -3180,7 +3182,8 @@
     "consumer_selector": "PASS",
     "independent_wheel_rebuild": "PASS, two builds byte-identical to accepted artifact",
     "r4_count": "36 payloads + manifest = 37 total; verified",
-    "cloud_configuration": "saved draft, requires publish; fresh primary session NOT_EVALUATED"
+    "cloud_configuration": "Published configuration and fresh-session readiness PASS, tested 105d6d90e7f33774f303224f575748e9ed53253f",
+    "historical_cloud_configuration": "saved draft, requires publish; fresh primary session NOT_EVALUATED"
   },
   "stable_acceptance_documentary_reconciliation": {
     "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
@@ -3211,6 +3214,85 @@
         "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
         "conclusion": "success",
         "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+      }
+    ]
+  },
+  "latest_final_operational_acceptance": {
+    "date": "2026-12-12",
+    "status": "READY_FOR_OWNER_FINAL_ACCEPTANCE_WITH_NONBLOCKING_ST_G4_EXCEPTION",
+    "tested_code_head": "105d6d90e7f33774f303224f575748e9ed53253f",
+    "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+    "cloud": {
+      "status": "PASS",
+      "controls_passed": 15,
+      "scope": "15/15 deployment controls across prior verified preflight and owner-reported fresh-session audit; DEP-14 retained from prior preflight; fresh session evidenced ready state, not cold reinstall.",
+      "evidence": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/fresh-primary-session-audit-2026-12-12.json",
+        "size_bytes": 3054,
+        "sha256": "e26bf20ec74bf35cbfa85933353b4061f0ec1e397cf9fc44d521767a8b48a79f"
+      },
+      "control_matrix": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/deployment-primary-session-checks.json",
+        "size_bytes": 11550,
+        "sha256": "87c3dd75220e36780967692b2611132e72d677094470992726ab3c5b94d43cd2"
+      }
+    },
+    "windows_live": {
+      "status": "PASS_BASIC_LIVE_BOTH_BANKS",
+      "evidence": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/windows-live-core-0.2.5-evidence-2026-12-12.json",
+        "size_bytes": 7768,
+        "sha256": "05001896f9aab9dc62390c57d606bb46db72121effcd7df594c2f9539ef39a98"
+      },
+      "scope": "Owner-reported two successful live digital_systems source retrievals, TLS and reported raw hash matches; all 15 tools registered, only one invoked per successful run; initial Saman timeout preserved."
+    },
+    "stable_offline": "8/8 EV groups; 62/62 assignments; 53 unique IDs; frozen historical acceptance unchanged",
+    "st_g4": "NOT_EVALUATED; owner-approved NONBLOCKING exception",
+    "gold": "GOLD_PENDING; complete online 15-tool/20Q and semantic acceptance separate",
+    "owner_final_acceptance": "PENDING",
+    "merge_tag_release": "NOT_PERFORMED",
+    "evidence_provenance": "Owner-supplied PowerShell output and Codex audit pasted in the conversation on 2026-12-12. ChatGPT transcribed the observed results; local report.json files, raw bank bodies and underlying Cloud logs were not transferred or independently read by ChatGPT. Reported Get-FileHash results were compared with the reported Core source hashes; no fabricated raw artifact or independent execution is claimed.",
+    "ci_at_documentary_base": [
+      {
+        "head": "35bcd6341744cbe2b492142b265a1406163f7381",
+        "runs": [
+          {
+            "id": 48959540304,
+            "conclusion": "success",
+            "name": "Core"
+          },
+          {
+            "id": 48959540309,
+            "conclusion": "success",
+            "name": "Package 3"
+          },
+          {
+            "id": 48959540328,
+            "conclusion": "success",
+            "name": "Acceptance"
+          }
+        ]
+      },
+      {
+        "head": "105d6d90e7f33774f303224f575748e9ed53253f",
+        "runs": [
+          {
+            "id": 48962734957,
+            "conclusion": "success",
+            "name": "Core"
+          },
+          {
+            "id": 48962734923,
+            "conclusion": "success",
+            "name": "Package 3"
+          },
+          {
+            "id": 48962734946,
+            "conclusion": "cancelled",
+            "name": "Acceptance"
+          }
+        ],
+        "note": "Cancelled, not PASS; no code changes since prior green documentation commit."
       }
     ]
   }
