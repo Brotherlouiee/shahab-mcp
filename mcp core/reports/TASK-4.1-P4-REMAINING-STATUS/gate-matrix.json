@@ -786,5 +786,15 @@
     "callable_tool_or_active_result_exposed": false,
     "prior_secondary_cli_probe_excluded": true,
     "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.md"
+  },
+  "final_migration_2026_12_12": {
+    "P4-G1": "PARTIAL_LOCAL_RUNTIME_PASS_CONFIG_PUBLISH_AND_FRESH_SESSION_PENDING",
+    "P4-G2": "PASS_PREVIOUS_EVIDENCE_PRESERVED",
+    "P4-G3": "PASS_PREVIOUS_EVIDENCE_PRESERVED; target preflight graph validator TypeError remains separate",
+    "P4-G4": "PARTIAL_ACTIVATION_NOT_EVALUATED_OWNER_EXCEPTION_RECORDED",
+    "P4-G5": "PARTIAL_CI_PENDING",
+    "P4-G6": "PASS_LOCAL_STABLE_025_VALIDATION_CI_PENDING",
+    "P4-G7": "NOT_EVALUATED_OWNER_DECISION_REQUIRED",
+    "report": "TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-FA.md"
   }
 }

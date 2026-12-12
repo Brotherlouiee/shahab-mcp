@@ -6,6 +6,7 @@ from datetime import date
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from run_20q_acceptance import validate_plan, validate_scores, resolve, reference_core_wheel, _is_within_prefix, TOOLS, DIMS
+import current_wheel_manifest
 from lookup_knowledge import lookup, DOCS, GRAPHS, MANIFEST, sha
 
 def plan():
@@ -56,6 +57,23 @@ class WorkflowTests(unittest.TestCase):
  def test_reference_core_wheel_defaults_to_immutable_stable_wheel(self):
   wheel=ROOT/'dist'/'shahab_mcp_core-0.2.4-py3-none-any.whl'
   self.assertEqual(reference_core_wheel({'core_version':'0.2.4'}),(wheel,'repository_reference'))
+ def test_current_stable_wheel_defaults_to_manifest(self):
+  wheel=ROOT/'dist'/'shahab_mcp_core-0.2.5-py3-none-any.whl'
+  self.assertEqual(reference_core_wheel({'core_version':'0.2.5'}),(wheel,'current_manifest'))
+ def test_current_stable_wheel_rejects_manifest_digest_drift(self):
+  import json, tempfile
+  from unittest.mock import patch
+  original=current_wheel_manifest.MANIFEST
+  try:
+   data=json.loads(original.read_text(encoding='utf-8'))
+   data['wheel']['sha256']='0'*64
+   with tempfile.TemporaryDirectory() as td:
+    manifest=Path(td)/'manifest.json';manifest.write_text(json.dumps(data),encoding='utf-8')
+    with patch.object(current_wheel_manifest,'MANIFEST',manifest):
+     with self.assertRaisesRegex(ValueError,'manifest_drift'):
+      reference_core_wheel({'core_version':'0.2.5'})
+  finally:
+   current_wheel_manifest.MANIFEST=original
  def test_valid_plan_and_draft_rejected(self):
   p=plan();self.assertEqual(validate_plan(p),p)
   p['status']='DRAFT'

@@ -198,5 +198,13 @@
     "current_crosswalk_sha256": "16fff183c2c3fd650394d2d41707ee155de2e5737058a92b011687fc64a26c47",
     "current_gate_matrix_sha256": "4bbb493020aa75c4875a0f6f8cf3c7edf4c9e67617998e1e32aeeac9094bce4a",
     "note": "Archived 708062-byte delivery ZIP remains immutable; current documentation is in PR15."
+  },
+  "current_migration_execution": {
+    "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-FA.md",
+    "validation": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/closure-validation-results.json",
+    "consumer_inventory": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-consumer-inventory.json",
+    "target_environment_evidence_outside_repo": "/workspace/SHAHAB-MCP-DEVELOPMENT/evidence/p4-final-preflight.json",
+    "config_draft_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgdraft_960b13140d248198a9090299655cc667",
+    "config_draft_status": "saved_requires_publish"
   }
 }

@@ -49,6 +49,8 @@ jobs:
           python-version: '3.12'
       - name: Validate single skill, pinned revision and R4 payloads
         run: python -B "mcp core/scripts/validate_skill_discovery.py"
+      - name: Verify manifest approved stable Wheel before install or generation
+        run: python "mcp core/scripts/verify_wheel.py"
       - name: Exercise generated template from Windows PowerShell 5.1
         if: runner.os == 'Windows'
         shell: powershell

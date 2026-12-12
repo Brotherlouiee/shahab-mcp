@@ -5,6 +5,10 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 sys.dont_write_bytecode=True
 ROOT=Path(__file__).resolve().parents[1]
+try:
+ from .current_wheel_manifest import approved_wheel, verify_current_wheel
+except ImportError:
+ from current_wheel_manifest import approved_wheel, verify_current_wheel
 TOOLS=set('sitemap categories list_pages read_page services service_details search documents read_document digital_systems contact branches news rss faq'.split())
 DIMS=('correctness','completeness','source','freshness','execution')
 CAUSES={'software','integration','retrieval','source_limitation','test','unknown'}
@@ -14,6 +18,9 @@ def read(p):return json.loads(Path(p).read_text(encoding='utf-8-sig'))
 def reference_core_wheel(plan):
  spec=plan.get('core_wheel')
  if spec is None:
+  if plan.get('core_version')=='0.2.5':
+   wheel,_=approved_wheel()
+   return wheel,'current_manifest'
   wheel=ROOT/'dist'/f"shahab_mcp_core-{plan['core_version']}-py3-none-any.whl"
   if not wheel.is_file():raise ValueError('reference Core wheel for requested version is missing')
   return wheel,'repository_reference'
@@ -23,6 +30,9 @@ def reference_core_wheel(plan):
  path=path.resolve()
  if not path.is_file() or path.name!=f"shahab_mcp_core-{plan['core_version']}-py3-none-any.whl":raise ValueError('core_wheel_name_or_path_invalid')
  if not isinstance(spec['sha256'],str) or not re.fullmatch(r'[0-9a-f]{64}',spec['sha256']) or digest(path)!=spec['sha256']:raise ValueError('core_wheel_sha256_mismatch')
+ if plan.get('core_version')=='0.2.5':
+  try: verify_current_wheel(path)
+  except (OSError,ValueError) as exc: raise ValueError(f'current_manifest_rejected:{exc}') from exc
  return path,'plan_pinned'
 def clean(x):
  if isinstance(x,str):

@@ -50,6 +50,22 @@
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-0.2.5-manifest.json",
       "action": "canonical candidate metadata and validation evidence"
+    },
+    {
+      "path": "mcp core/scripts/current_wheel_manifest.py",
+      "action": "shared fail-closed manifest identity, size and digest verifier used before active wheel operations"
+    },
+    {
+      "path": "mcp core/scripts/verify_wheel.py",
+      "action": "validates current manifest before venv creation/install; validates source, metadata, RECORD, isolated import"
+    },
+    {
+      "path": "mcp core/scripts/run_20q_acceptance.py",
+      "action": "default stable 0.2.5 resolves only manifest artifact; explicit current plan pin also checked against manifest"
+    },
+    {
+      "path": "mcp core/tests/test_skill_workflow.py",
+      "action": "covers default stable manifest selection and manifest drift rejection"
     }
   ],
   "historical_package2_dev13_preserved": [
@@ -69,5 +85,10 @@
     "snapshot_commit": "b3f8748ec6092dcc8e8bbf3ac64055263e1d1e6b",
     "reason": "The frozen evaluator pins the dev13 pyproject and historical wheel. The 0.2.5 candidate checkout is a separate source freeze.",
     "ci": "PASS on Linux and Windows; Freeze and runner bytes unchanged."
+  },
+  "current_migration_execution": {
+    "head_at_start": "be2ac74333ff8f3dac376806e506a08d120245c0",
+    "result": "LOCAL_LINUX_CHECKS_PASS_CI_PENDING",
+    "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-FA.md"
   }
 }

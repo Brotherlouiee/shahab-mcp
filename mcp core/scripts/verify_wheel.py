@@ -5,12 +5,15 @@ from email.parser import BytesParser
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
+from current_wheel_manifest import verify_current_wheel
 PROJECT=tomllib.loads((ROOT/'pyproject.toml').read_text(encoding='utf-8'))['project']
 VERSION=PROJECT['version']
 wheels=list((ROOT/'dist').glob('shahab_mcp_core-*.whl'))
 wheel=ROOT/'dist'/f'shahab_mcp_core-{VERSION}-py3-none-any.whl'
-if not wheel.is_file():
-    raise SystemExit('Expected wheel with the project version is missing')
+try:
+    manifest_identity=verify_current_wheel(wheel)
+except (OSError,ValueError) as exc:
+    raise SystemExit(f'Current stable Wheel rejected before install: {exc}') from exc
 stable=ROOT/'dist'/'shahab_mcp_core-0.2.4-py3-none-any.whl'
 stable_hash='c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db'
 if not stable.is_file() or hashlib.sha256(stable.read_bytes()).hexdigest()!=stable_hash:
@@ -45,5 +48,5 @@ with tempfile.TemporaryDirectory(prefix='core-wheel-') as td:
     if probe['runtime']!=VERSION or probe['metadata']!=VERSION or env_dir.resolve() not in Path(probe['module']).resolve().parents:
         raise SystemExit('Installed version/import mismatch')
 print(json.dumps({'status':'PASS','wheel':wheel.name,'sha256':hashlib.sha256(wheel.read_bytes()).hexdigest(),
-                  'source_files':len(expected),'metadata':VERSION,'installed_runtime':probe['runtime'],
+                  'source_files':len(expected),'metadata':VERSION,'manifest':{k:str(v) for k,v in manifest_identity.items()},'installed_runtime':probe['runtime'],
                   'isolated_import':True,'record_verified':True},indent=2))

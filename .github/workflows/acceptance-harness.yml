@@ -32,6 +32,7 @@ jobs:
           python -B "mcp core/acceptance/verify_lock.py" "mcp core/acceptance/requirements.lock"
       - name: Install stable candidate Wheel
         run: |
+          python "mcp core/scripts/verify_wheel.py"
           python -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl"
           python -m pip check
       - name: Verify installed stable Wheel over real MCP STDIO

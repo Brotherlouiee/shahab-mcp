@@ -18,6 +18,7 @@
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock
+python .\scripts\verify_wheel.py
 .\.venv\Scripts\python.exe -m pip install --no-deps .\dist\shahab_mcp_core-0.2.5-py3-none-any.whl
 .\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -c "from importlib.metadata import version; import shahab_mcp_core; print(version('shahab-mcp-core')); print(shahab_mcp_core.__file__)"
