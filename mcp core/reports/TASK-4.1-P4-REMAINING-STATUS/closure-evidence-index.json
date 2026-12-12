@@ -2,7 +2,7 @@
   "schema_version": 1,
   "mission": "TASK-4.1-P4-FINAL-CLOSURE",
   "pr": 15,
-  "tested_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+  "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
   "note": "Exact source paths, sizes and SHA-256 for approved inputs, final graph, final retrieval, semantic audit and frozen package evidence. Current migration artifacts are indexed below. The gate-matrix self-reference is omitted to avoid a recursive hash; bundle manifest records all files. No private state, credentials, bank data, venv or cache is included.",
   "shahab_demo_architecture_readonly": {
     "repo": "Brotherlouiee/shahab-demo",
@@ -108,8 +108,8 @@
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-consumer-inventory.json",
       "role": "consumer evidence",
-      "size_bytes": 2921,
-      "sha256": "eac7c4a91e177e2ab801f9c55b36eda9592fb61f93f608f900be87ddfa740a84"
+      "size_bytes": 3919,
+      "sha256": "4ef4e82ed39ca5ff6d475ab4d5f4b796b2c8ef4d68bc6f3e4bcfadf231d899d3"
     },
     {
       "path": "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl",
@@ -181,35 +181,35 @@
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/integrated-acceptance-crosswalk-current.json",
       "role": "Criterion-level frozen dev13 and stable candidate evidence",
       "size_bytes": 105801,
-      "sha256": "6cc326b804358ba5a5a68ce97026e1109f81f831f61ee0447d396bc8461d46a5"
+      "sha256": "4b2ea406cf12ee56501afe968c0fc98dc5352ed24722475cd1ba5296514fedd6"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/gate-matrix.json",
       "role": "Current gate status and nonblocking owner exception",
-      "size_bytes": 43813,
-      "sha256": "88bac1bf0bd0c7820592bfc82fae2146ff81d59283cc7a99d083c15cb7c062b8"
+      "size_bytes": 43729,
+      "sha256": "75963a43214507d4cc1aec605d6f9e332f2a886f8661f690af3ca7af012d61d2"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/current-migration-evidence.json",
       "role": "Local verification and current cloud durability status",
-      "size_bytes": 5453,
-      "sha256": "b082d8d775a0ae7a028465ab5fc7736e0928c9e2e93585fe8a4ecdff8ac49528"
+      "size_bytes": 6221,
+      "sha256": "cc82fedb37e97111039b7d5b9c959d4845705b7039c738172578db8c4f48e732"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/closure-validation-results.json",
       "role": "Current local, environment and workflow checks",
-      "size_bytes": 5816,
-      "sha256": "f618ab03907edc8b4004c33f2d74c2ef45c4991f3aaa3bb32f598d0cce604c36"
+      "size_bytes": 5888,
+      "sha256": "f80e1ebc9fd50fad8f8d1dd2e7088440125607250ec0d5d08dd3268daa1c0b2d"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-FA.md",
       "role": "Final task report",
-      "size_bytes": 6307,
-      "sha256": "b4db8366250ad6644d8dcd04d890ceb21de32a48cf9db5ce138ab78eeab2c816"
+      "size_bytes": 6335,
+      "sha256": "00cfa5653518e0ddbc99b79212b6cdaee3f81d0476efe27a31edd687579156f7"
     }
   ],
   "documentary_correction": {
-    "base_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+    "base_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
     "owner_acceptance": {
       "date": "2026-12-12",
       "source": "Owner's explicit reply in this conversation: '1- تایید است. 2- دقیق و با موفقیت انجام بده' to the proposed graph/lookup/S09 acceptance and documentation repair.",
@@ -243,8 +243,8 @@
         "interpretation": "Current mapping approved separately; immutable oracle and previous results retain their as-of pending text and exact bytes."
       }
     },
-    "current_crosswalk_sha256": "6cc326b804358ba5a5a68ce97026e1109f81f831f61ee0447d396bc8461d46a5",
-    "current_gate_matrix_sha256": "88bac1bf0bd0c7820592bfc82fae2146ff81d59283cc7a99d083c15cb7c062b8",
+    "current_crosswalk_sha256": "4b2ea406cf12ee56501afe968c0fc98dc5352ed24722475cd1ba5296514fedd6",
+    "current_gate_matrix_sha256": "75963a43214507d4cc1aec605d6f9e332f2a886f8661f690af3ca7af012d61d2",
     "note": "Archived 708062-byte delivery ZIP remains immutable; current documentation is in PR15."
   },
   "current_migration_execution": {
@@ -257,10 +257,33 @@
     "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/current-migration-evidence.json",
     "impact_inventory": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-impact-inventory.json",
     "merge": "not merged; PR15 remains open/draft",
-    "tested_code_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+    "tested_code_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
     "stable_wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
     "independent_rebuild": "2 builds from post-consumer-migration source; SHA matches approved Wheel",
     "r4_count": "36 payloads plus manifest = 37 total",
-    "cloud_status": "draft saved; requires publish; fresh primary session NOT_EVALUATED"
+    "cloud_status": "draft saved; requires publish; fresh primary session NOT_EVALUATED",
+    "ci_runs": [
+      {
+        "run_id": 48955504710,
+        "workflow": "Core Step 04 Windows validation",
+        "conclusion": "success",
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504710"
+      },
+      {
+        "run_id": 48955504709,
+        "workflow": "Package 3 bank template and reuse",
+        "conclusion": "success",
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504709"
+      },
+      {
+        "run_id": 48955504773,
+        "workflow": "Bank MCP acceptance harness",
+        "conclusion": "success",
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
+      }
+    ]
   }
 }

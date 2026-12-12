@@ -6,8 +6,8 @@
   "source_main_sha": "30161663d420aeb547db62fe3c92002369ef3caf",
   "criteria_count": 26,
   "count_note": "26 original source rows retained without change; six Package 2 aggregate gates are recorded separately, so 32 displayed rows (26+6), not 32 independent criteria.",
-  "evaluated_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
-  "delivery_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+  "evaluated_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+  "delivery_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
   "environment": {
     "os": "Linux",
     "python": "3.12.14",
@@ -362,7 +362,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
       "current_evidence": {
-        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+        "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -375,10 +375,10 @@
         "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
         "final_head_ci": [
           {
-            "run_id": 48871769425,
-            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "run_id": 48955504773,
+            "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
             "conclusion": "success",
-            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
           }
         ],
         "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs.",
@@ -405,22 +405,22 @@
           "status": "PARTIAL",
           "wheel_version": "0.2.5",
           "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
-          "tested_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+          "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
           "ci_runs": [
             {
-              "run_id": 48952284629,
+              "run_id": 48955504710,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284629"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504710"
             },
             {
-              "run_id": 48952284649,
+              "run_id": 48955504709,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284649"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504709"
             },
             {
-              "run_id": 48952284657,
+              "run_id": 48955504773,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284657"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
             }
           ],
           "local_evidence": [
@@ -460,7 +460,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
       "current_evidence": {
-        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+        "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -473,10 +473,10 @@
         "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
         "final_head_ci": [
           {
-            "run_id": 48871769425,
-            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "run_id": 48955504773,
+            "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
             "conclusion": "success",
-            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
           }
         ],
         "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs.",
@@ -503,22 +503,22 @@
           "status": "PARTIAL",
           "wheel_version": "0.2.5",
           "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
-          "tested_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+          "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
           "ci_runs": [
             {
-              "run_id": 48952284629,
+              "run_id": 48955504710,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284629"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504710"
             },
             {
-              "run_id": 48952284649,
+              "run_id": 48955504709,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284649"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504709"
             },
             {
-              "run_id": 48952284657,
+              "run_id": 48955504773,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284657"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
             }
           ],
           "local_evidence": [
@@ -556,7 +556,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
       "current_evidence": {
-        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+        "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -569,10 +569,10 @@
         "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
         "final_head_ci": [
           {
-            "run_id": 48871769425,
-            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "run_id": 48955504773,
+            "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
             "conclusion": "success",
-            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
           }
         ],
         "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs.",
@@ -599,22 +599,22 @@
           "status": "PARTIAL",
           "wheel_version": "0.2.5",
           "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
-          "tested_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+          "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
           "ci_runs": [
             {
-              "run_id": 48952284629,
+              "run_id": 48955504710,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284629"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504710"
             },
             {
-              "run_id": 48952284649,
+              "run_id": 48955504709,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284649"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504709"
             },
             {
-              "run_id": 48952284657,
+              "run_id": 48955504773,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284657"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
             }
           ],
           "local_evidence": [
@@ -652,7 +652,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
       "current_evidence": {
-        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+        "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -665,10 +665,10 @@
         "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
         "final_head_ci": [
           {
-            "run_id": 48871769425,
-            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "run_id": 48955504773,
+            "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
             "conclusion": "success",
-            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
           }
         ],
         "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs.",
@@ -695,22 +695,22 @@
           "status": "PARTIAL",
           "wheel_version": "0.2.5",
           "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
-          "tested_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+          "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
           "ci_runs": [
             {
-              "run_id": 48952284629,
+              "run_id": 48955504710,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284629"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504710"
             },
             {
-              "run_id": 48952284649,
+              "run_id": 48955504709,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284649"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504709"
             },
             {
-              "run_id": 48952284657,
+              "run_id": 48955504773,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284657"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
             }
           ],
           "local_evidence": [
@@ -746,7 +746,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
       "current_evidence": {
-        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+        "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -759,10 +759,10 @@
         "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
         "final_head_ci": [
           {
-            "run_id": 48871769425,
-            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "run_id": 48955504773,
+            "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
             "conclusion": "success",
-            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
           }
         ],
         "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs.",
@@ -789,22 +789,22 @@
           "status": "PARTIAL",
           "wheel_version": "0.2.5",
           "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
-          "tested_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+          "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
           "ci_runs": [
             {
-              "run_id": 48952284629,
+              "run_id": 48955504710,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284629"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504710"
             },
             {
-              "run_id": 48952284649,
+              "run_id": 48955504709,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284649"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504709"
             },
             {
-              "run_id": 48952284657,
+              "run_id": 48955504773,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284657"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
             }
           ],
           "local_evidence": [
@@ -842,7 +842,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
       "current_evidence": {
-        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+        "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -855,10 +855,10 @@
         "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
         "final_head_ci": [
           {
-            "run_id": 48871769425,
-            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "run_id": 48955504773,
+            "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
             "conclusion": "success",
-            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
           }
         ],
         "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs.",
@@ -885,22 +885,22 @@
           "status": "PASS",
           "wheel_version": "0.2.5",
           "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
-          "tested_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+          "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
           "ci_runs": [
             {
-              "run_id": 48952284629,
+              "run_id": 48955504710,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284629"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504710"
             },
             {
-              "run_id": 48952284649,
+              "run_id": 48955504709,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284649"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504709"
             },
             {
-              "run_id": 48952284657,
+              "run_id": 48955504773,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284657"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
             }
           ],
           "local_evidence": [
@@ -937,7 +937,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
       "current_evidence": {
-        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+        "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -950,10 +950,10 @@
         "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
         "final_head_ci": [
           {
-            "run_id": 48871769425,
-            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "run_id": 48955504773,
+            "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
             "conclusion": "success",
-            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
           }
         ],
         "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs.",
@@ -980,22 +980,22 @@
           "status": "PASS",
           "wheel_version": "0.2.5",
           "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
-          "tested_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+          "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
           "ci_runs": [
             {
-              "run_id": 48952284629,
+              "run_id": 48955504710,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284629"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504710"
             },
             {
-              "run_id": 48952284649,
+              "run_id": 48955504709,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284649"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504709"
             },
             {
-              "run_id": 48952284657,
+              "run_id": 48955504773,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284657"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
             }
           ],
           "local_evidence": [
@@ -1033,7 +1033,7 @@
       ],
       "pr15_impact": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
       "current_evidence": {
-        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+        "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
         "tested_head_ci": [],
         "reused_frozen_source_hashes": [
           {
@@ -1046,10 +1046,10 @@
         "impact_analysis": "PR15 closure edits do not touch Package 2 runner, freeze, plan, candidate Wheel bytes or replay snapshot; historical dev13 replay remains immutable.",
         "final_head_ci": [
           {
-            "run_id": 48871769425,
-            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+            "run_id": 48955504773,
+            "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
             "conclusion": "success",
-            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
           }
         ],
         "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs.",
@@ -1076,22 +1076,22 @@
           "status": "PARTIAL",
           "wheel_version": "0.2.5",
           "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
-          "tested_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+          "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
           "ci_runs": [
             {
-              "run_id": 48952284629,
+              "run_id": 48955504710,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284629"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504710"
             },
             {
-              "run_id": 48952284649,
+              "run_id": 48955504709,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284649"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504709"
             },
             {
-              "run_id": 48952284657,
+              "run_id": 48955504773,
               "conclusion": "success",
-              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284657"
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
             }
           ],
           "local_evidence": [
@@ -1947,30 +1947,30 @@
     }
   },
   "current_migration_execution": {
-    "tested_code_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+    "tested_code_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
     "stable_wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
     "frozen_dev13_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
     "ci_runs": [
       {
-        "run_id": 48952284629,
+        "run_id": 48955504710,
         "workflow": "Core Step 04 Windows validation",
         "conclusion": "success",
-        "head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
-        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284629"
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504710"
       },
       {
-        "run_id": 48952284649,
+        "run_id": 48955504709,
         "workflow": "Package 3 bank template and reuse",
         "conclusion": "success",
-        "head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
-        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284649"
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504709"
       },
       {
-        "run_id": 48952284657,
+        "run_id": 48955504773,
         "workflow": "Bank MCP acceptance harness",
         "conclusion": "success",
-        "head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
-        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284657"
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
       }
     ],
     "consumer_selector": "PASS",

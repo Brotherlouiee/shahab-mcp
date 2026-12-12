@@ -10,10 +10,10 @@
     "draft": true,
     "base": "main",
     "branch": "evidence/task4-1-r4-status-scope-20261208",
-    "head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+    "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
     "source_head_before_graph_work": "9922d1fb30f6cd58066342088582ff371b13c996",
     "execution_head_before_report_commit": "9922d1fb30f6cd58066342088582ff371b13c996",
-    "head_context": "Latest verified code head; see final_migration_2026_12_12 and closure-validation-results for exact current checks.",
+    "head_context": "Latest verified PR HEAD; all three workflows succeeded on this SHA.",
     "head_at_correction_start": "be8acfb3f41243d20a31c7b34da082080ad04089",
     "evaluated_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef"
   },
@@ -146,7 +146,7 @@
     {
       "id": "P4-G6",
       "status": "PASS",
-      "evidence": "Stable Wheel 0.2.5 exact SHA retained; an independent source build from post-consumer-migration commit 1b512b7 was repeated twice and both 56,180-byte outputs were byte-identical to the approved Wheel. Current Linux/Windows and PowerShell CI runs 48952284629 / 48952284649 / 48952284657 succeeded. Installed stable candidate contract rejected 15/15 invalid calls with zero HTTP dispatches."
+      "evidence": "Stable Wheel SHA 4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391; independent two-build byte comparison PASS. Local selector 14/14, installed stable contract 1/1, generator/Package 3 tests 8/8. CI bf14016: Core 48955504710, Package 3 48955504709, Acceptance 48955504773 all successful across required Linux/Windows and PS 5.1/7 scopes."
     },
     {
       "id": "P4-G7",
@@ -788,7 +788,7 @@
     "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.md"
   },
   "final_migration_2026_12_12": {
-    "code_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+    "code_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
     "core_source_changed": false,
     "protected_core_wheels_graph_recovery_canonical_skill_and_parent_docs_changed": false,
     "consumer_selector": "PASS: 0.2.5 current manifest; only 0.2.4 approved historical fallback; all other versions require explicit valid path and SHA; malformed versions rejected.",
@@ -807,25 +807,25 @@
     "environment": "stable 0.2.5 installed in current development venv; cloud configuration draft saved, not published; fresh primary session NOT_EVALUATED.",
     "ci": [
       {
-        "run_id": 48952284629,
+        "run_id": 48955504710,
         "workflow": "Core Step 04 Windows validation",
         "conclusion": "success",
-        "head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
-        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284629"
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504710"
       },
       {
-        "run_id": 48952284649,
+        "run_id": 48955504709,
         "workflow": "Package 3 bank template and reuse",
         "conclusion": "success",
-        "head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
-        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284649"
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504709"
       },
       {
-        "run_id": 48952284657,
+        "run_id": 48955504773,
         "workflow": "Bank MCP acceptance harness",
         "conclusion": "success",
-        "head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
-        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284657"
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
       }
     ],
     "merge_tag_release": false

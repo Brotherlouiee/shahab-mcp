@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "mission": "TASK-4.1-P4-FINAL-CLOSURE",
-  "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+  "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
   "environment": {
     "os": "Linux",
     "python": "3.12.14",
@@ -79,7 +79,7 @@
   ],
   "current_migration_execution": {
     "mission": "TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-20261212",
-    "tested_code_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+    "tested_code_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
     "baseline_head": "be2ac74333ff8f3dac376806e506a08d120245c0",
     "environment": {
       "python": "3.12.14",
@@ -139,31 +139,32 @@
     ],
     "github_actions": [
       {
-        "run_id": 48952284629,
+        "run_id": 48955504710,
         "workflow": "Core Step 04 Windows validation",
-        "head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
         "conclusion": "success",
-        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284629"
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504710"
       },
       {
-        "run_id": 48952284649,
+        "run_id": 48955504709,
         "workflow": "Package 3 bank template and reuse",
-        "head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
         "conclusion": "success",
-        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284649"
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504709"
       },
       {
-        "run_id": 48952284657,
+        "run_id": 48955504773,
         "workflow": "Bank MCP acceptance harness",
-        "head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
         "conclusion": "success",
-        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284657"
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
       }
     ],
     "owner_exception": {
       "ST-G4_technical_activation": "NOT_EVALUATED",
       "acceptance_effect": "NONBLOCKING"
     },
-    "merge_tag_release": false
+    "merge_tag_release": false,
+    "post_push_status": "all three workflows success on exact PR HEAD"
   }
 }
