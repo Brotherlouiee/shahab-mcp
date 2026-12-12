@@ -1,78 +1,42 @@
-# گزارش مهاجرت و خاتمهٔ نهایی بستهٔ چهارم شهاب
+# گزارش اصلاحات نهایی مهاجرت و خاتمهٔ بستهٔ چهارم
 
 **شناسه:** `TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE`
-**تاریخ اجرا:** ۱۲ دسامبر ۲۰۲۶
-**مخزن/PR:** `Brotherlouiee/shahab-mcp`، PR #15، شاخهٔ `evidence/task4-1-r4-status-scope-20261208` به `main`
-**HEAD مبنا:** `be2ac74333ff8f3dac376806e506a08d120245c0`؛ checkout هنگام آغاز روی این HEAD نبود و ۳۳ commit عقب بود، با fast-forward بدون تغییر محلی به HEAD PR رسید.
-**وضع PR در آغاز:** OPEN و draft؛ merge، tag و release انجام نشد.
-**وضعیت این گزارش:** فنی جزئی؛ هر سه workflow روی commit نهایی code/evidence `45dba4c0d0963af6e734aec8dac55ffa6ddc0c18` موفق شدند. این بروزرسانی صرفاً نتایج CI را ثبت می‌کند؛ انتشار config محیط و نشست اصلی تازه هنوز باید احراز شود.
+**تاریخ:** ۱۲ دسامبر ۲۰۲۶
+**مخزن/PR:** `Brotherlouiee/shahab-mcp`، PR #15، شاخهٔ `evidence/task4-1-r4-status-scope-20261208`
+**HEAD مبنای اصلاحات:** `1b512b7b08a1385bd77f9109bfd311e45e01386e`
+**وضع PR:** باز و draft؛ merge، tag و release انجام نشده است.
 
-## نتیجهٔ نسخه و حفاظت
+## اصلاحات انجام‌شده
 
-Wheel پایدار موجود در HEAD همان artifact مانیفست است: `0.2.5`، ۵۶٬۱۸۰ بایت، SHA-256 برابر `4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391`. Wheel بازگشت `0.2.4` با SHA-256 `c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db` و Wheel replay تاریخی `0.2.5.dev13` با SHA-256 `c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9` دست‌نخورده‌اند. manifest مرجع و metadata نامزد تغییر نکردند. `pyproject.toml`، سورس runtime، lockها، freezeها، oracle و گراف در این اصلاح تغییر نکردند.
+1. **انتخاب Wheel مصرف‌کننده:** در `run_20q_acceptance.py` نسخهٔ جاری `0.2.5` فقط از manifest معتبر انتخاب می‌شود. تنها fallback تاریخی بی‌نیاز از pin، Wheel بازگشت `0.2.4` با SHA مصوب است. دیگر نسخه‌ها بدون مسیر مطلق و SHA-256 معتبر رد می‌شوند؛ نسخه‌های نامعتبر نیز رد می‌شوند. تست‌های selector: **۱۴/۱۴ PASS**.
+2. **راهنمای عملیات:** `CORE_MIGRATION_0_2_5.md` اکنون `0.2.5` را نامزد جاری معرفی می‌کند، dev13 را فقط replay تاریخی می‌داند و preflight، pinning، پشتیبان‌گیری و rollback را مستند می‌کند.
+3. **بازساخت مستقل Wheel:** دو build مستقل از source archive کامیت پس از انتقال مصرف‌کنندگان (`1b512b7`) با Python 3.12.14، pip 25.0.1، setuptools 84.2.1 و `SOURCE_DATE_EPOCH=0` ساخته شدند. هر دو ۵۶٬۱۸۰ بایت‌اند و byte-for-byte با یکدیگر و Wheel مصوب برابرند: SHA-256 `4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391`. سورس runtime، Wheelها، lock، گراف، recovery و skill canonical تغییر نکردند.
+4. **شواهد معیارها:** crosswalk اکنون برای EV01–EV08 شاهد frozen `0.2.5.dev13` را جدا از شاهد نامزد پایدار `0.2.5` ثبت می‌کند. وضعیت پایدار هر معیار محدود به همان پوشش مشاهده‌شده است؛ نتیجهٔ replay تاریخی به Wheel پایدار تعمیم داده نشده است.
+5. **استثنای ST-G4:** فعال‌سازی فنی `NOT_EVALUATED` باقی می‌ماند. استثنای مستند پذیرفته‌شدهٔ مالک برای تصمیم پذیرش غیرمسدودکننده است؛ هیچ PASS فنی ادعا نشده است.
+6. **R4:** همهٔ **۳۶ فایل payload** hash-اعتبارسنجی شدند. با احتساب `MANIFEST.json`، **۳۷ فایل کل** است. فیلد شمارش مانیفست تاریخی و تعریف شمارش منشأ ابهام‌اند؛ فایل مفقود نیست و محتوای R4 تغییر نکرده است. preflight محیط این تفسیر را PASS می‌کند.
 
-هش اسکیل canonical در آغاز `b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94` و revision 13 بود. هیچ فایل محافظت‌شده‌ای برای سازگارکردن نتیجه تغییر داده نشد.
+## راستی‌آزمایی محلی
 
-## تغییرات مصرف‌کننده
+- Wheel مصوب: نسخهٔ نصب‌شده در venv هدف `0.2.5`، MCP SDK `2.3.0`، SHA نصب‌شده مطابق manifest و `pip check` موفق.
+- تست‌های workflow/selector: **۱۴/۱۴ PASS**.
+- قرارداد acceptance روی Wheel نصب‌شده: **۱/۱ PASS**؛ هر ۱۵ فراخوانی نامعتبر رد شدند و dispatch شبکه صفر بود.
+- آزمون‌های generator/Package 3 و مقصد انتخابی: **۸/۸ PASS**.
+- preflight محیط: همهٔ بررسی‌های پیکربندی‌شدهٔ آفلاین PASS؛ policy شبکه به‌صورت فعال probe نشده و هیچ درخواست بانکی ارسال نشده است.
+- CI روی HEAD نهایی باید پس از push این اصلاحات دوباره تأیید شود؛ runهای موفق HEAD قبلی به‌جای CI این تغییرات شمرده نمی‌شوند.
 
-| مسیر | پیش از اصلاح | اصلاح / شاهد |
-|---|---|---|
-| `mcp core/scripts/verify_wheel.py` | Wheel پایدار انتخاب‌شده از `pyproject.toml` بود؛ SHA جاری پیش از نصب با manifest سنجیده نمی‌شد. | پیش از ساخت venv/نصب، هویت manifest، نام، نسخه، اندازه و SHA بایت‌های Wheel با helper مشترک سنجیده می‌شود. نصب ایزوله، metadata، dependencyها، RECORD، source و import حفظ شدند. اجرای واقعی: PASS، ۱۶ فایل source، runtime و metadata هر دو ۰.۲.۵. |
-| `mcp core/scripts/run_20q_acceptance.py` | پیش‌فرض `core_version` Wheel هم‌نام را برمی‌گزید؛ فقط pin صریح plan بررسی می‌شد. | پیش‌فرض ۰.۲.۵ فقط Wheel manifest را می‌پذیرد؛ مسیر صریح ۰.۲.۵ افزون بر pin plan با manifest تطبیق می‌شود. مسیر تاریخی ۰.۲.۴ از مرجع قبلی باقی است. |
-| `mcp core/scripts/current_wheel_manifest.py` | وجود نداشت. | helper مشترک fail-closed برای manifest، identity، filename، size و digest افزوده شد؛ خارج از runtime هسته است. |
-| سه workflow فعال Core، acceptance و Package 3 | نصب با نام ثابت Wheel بدون preflight manifest انجام می‌شد. | preflight `verify_wheel.py` پیش از نصب/ساخت فعال افزوده شد؛ نصب dev13 در snapshot تاریخی Package 2 تغییر نکرد. |
-| `mcp core/tests/test_skill_workflow.py` | تست پیش‌فرض جاری و drift manifest موجود نبود. | تست پیش‌فرض مانیفست و رد drift افزوده شد. |
+## استقرار ماندگار
 
-ماتریس تفصیلی مصرف‌کنندگان فعال، تاریخی و rollback در `wheel-consumer-inventory.json` تکمیل/ارجاع شده است. عدد نسخه یا hashهای ثابت در تست‌ها و baselineهای تاریخی عمداً به‌عنوان oracle باقی مانده‌اند.
+در نشست/venv توسعهٔ فعلی، stable `0.2.5` واقعاً نصب و hash آن بررسی شد. پیکربندی Cloud قبلی هنوز draft است و منتشر نشده؛ بنابراین نصب و اجرای default در یک نشست اصلی تازه **NOT_EVALUATED** می‌ماند.
 
-## مستندات عملیاتی
+تلاش قبلی برای بازکردن تنظیمات در مرورگر با `ERR_TUNNEL_CONNECTION_FAILED` متوقف شد و ابزار در دسترس این نشست فقط draft را ذخیره می‌کند، نه publish. همچنین draft فعلی به SHA قدیمی `main` اشاره دارد که manifest و helper موردنیاز candidate را ندارد. فهرست repoها را بدون بررسی کامل عوض نکردم: دو checkout نگه‌داشته‌شده به origin یکسان (`Brotherlouiee/shahab-artifact-exchange`) اشاره دارند و سیاست ابزار onboarding تغییر فهرست شامل همهٔ checkoutها و رد هویت‌های تکراری است. به همین دلیل نمی‌توان ادعا کرد draft فعلی برای نشست تازه آماده است یا منتشر شده.
 
-- `mcp core/STATE.md`: الحاقیهٔ تاریخ‌دار افزوده شد تا وضعیت snapshot قدیمی ۰.۲.۴ با وضعیت جاری ۰.۲.۵ اشتباه نشود؛ متن تاریخی حفظ شد.
-- `mcp core/README.md`: دستور preflight manifest پیش از نصب Wheel اضافه شد؛ وضعیت نامزد، نه release، و rollback ۰.۲.۴ حفظ شد.
-- در محیط `SHAHAB-MCP-DEVELOPMENT`، `ENVIRONMENT_SETUP_SCRIPT.sh` و `ENVIRONMENT_PREFLIGHT_SCRIPT.py` به candidate ۰.۲.۵، replay مستقل dev13 و revision/hash اسکیل ۱۳ به‌روز شدند. `ENVIRONMENT_CONFIGURATION.json` نیز در working copy همین هدف اصلاح شد. اسکریپت setup پس از اصلاح با exit 0 اجرا شد و هر دو `pip check` موفق بودند.
-- preflight نهایی محیط stable wheel، provenance نصب، lockها، pip check، آزمون‌های STDIO و hashهای ورودی/خروجی گراف را PASS کرد. تنها اختلاف تاریخی باقیمانده در R4 شمار ۳۷ اعلام‌شده در برابر ۳۶ مسیر یکتا است؛ هر ۳۶ payload تأیید شده‌اند و این اختلاف به‌عنوان PASS گزارش نشده است.
+## وضعیت گیت‌ها و اقدام باقی‌مانده
 
-## آزمون‌های اجراشده روی محیط درست
+- **P4-G1:** PARTIAL تا انتشار config معتبر و آزمون نشست اصلی تازه.
+- **P4-G2 / P4-G3:** PASSهای قبلی محفوظ؛ سندهای مادر و گراف دست‌نخورده‌اند.
+- **P4-G4:** ساختار/lookup قبلی حفظ؛ فعال‌سازی فنی ST-G4 `NOT_EVALUATED` و استثنا غیرمسدودکننده.
+- **P4-G5:** PARTIAL فقط به‌خاطر دوام Cloud و نشست تازه؛ ST-G4 مانع پذیرش نیست. وضعیت معیارهای پایدار در crosswalk تفکیک شده است.
+- **P4-G6:** بازساخت مستقل و آزمون‌های محلی PASS؛ نتیجهٔ workflowهای HEAD جدید پس از push در گزارش ثبت می‌شود.
+- **P4-G7:** `NOT_EVALUATED`؛ پذیرش نهایی و تصمیم جداگانهٔ merge/tag/release انجام نشده است.
 
-محیط: `/workspace/SHAHAB-MCP-DEVELOPMENT/.venv-core/bin/python`، Python 3.12.14، MCP SDK 2.3.0، Core نصب‌شده 0.2.5؛ منشأ نصب `direct_url.json` به artifact محلی مانیفست اشاره می‌کند و SHA برابر مقدار مرجع است.
-
-| فرمان/آزمون | نتیجه |
-|---|---|
-| `python mcp core/scripts/verify_wheel.py` | PASS؛ هویت manifest پیش از نصب، hash، source/metadata، RECORD و isolated import |
-| `unittest test_skill_workflow` | PASS؛ ۱۳/۱۳، شامل اجرای واقعی Persian replay از STDIO، انتخاب manifest، pin تاریخی ۰.۲.۴ و رد drift |
-| `unittest test_generator test_package3_template_reuse test_task041_selected_destination_stdio` | PASS؛ ۸/۸، شامل دو پروژهٔ مصنوعی مستقل با ۱۵ ابزار و مسیر مقصد انتخابی |
-| `acceptance/test_stable_candidate_wheel.py` با envهای workflow | PASS؛ ۱/۱، فهرست ۱۵ ابزار و رد schema-invalid بدون dispatch |
-| `pip check` در venv هدف | PASS؛ هیچ وابستگی شکسته‌ای گزارش نشد. `pywin32==312` در lock وابستگی شرطی Windows است و در Linux نصب نمی‌شود. |
-| اجرای suite همانطور که از Python عمومی executor آغاز شد | پیش از اجراهای معتبر دو خطای import به‌علت SDK متفاوت ثبت شد؛ suite با interpreter قفل‌شدهٔ venv هدف مجدداً اجرا و موفق شد. |
-
-شواهد آزمون‌ها در `closure-validation-results.json` و ledger این مأموریت ارجاع داده شده‌اند. بازساخت Wheel انجام نشد: تنها تغییرات مؤثر در مصرف‌کننده‌ها، اسناد و workflowها بودند؛ سورس runtime، pyproject، دادهٔ بسته‌بندی و lockهای Wheel نسبت به commit ساخت `c930c8d300b480203c3aa798ba95912b59d69bae` تغییر نکرده‌اند. دو ساخت مستقل و برابری hash پیشین مانیفست برقرار است.
-
-## استقرار محیط و دوام
-
-در venv موجود هدف، پیش از نصب Core برابر `0.2.5.dev13` با hash تاریخی بود. پس از بررسی lock و `pip check`، Wheel پایدار محلی مانیفست با `--no-deps --force-reinstall` نصب شد. پس از آن:
-
-- `importlib.metadata.version('shahab-mcp-core')` برابر ۰.۲.۵؛ `mcp` برابر ۲.۳.۰؛
-- archive hash و `direct_url.json` برابر manifest؛ import از venv هدف؛
-- setup script تکرارپذیر با ref شاخهٔ PR15 و wheel manifest اجرا شد؛
-- آزمون STDIO فارسی، generator و قرارداد ۱۵ ابزار از همان interpreter موفق شد.
-
-`ENVIRONMENT_CONFIGURATION.json` و setup/preflight محلی نشان‌دهندهٔ working-copy پیکربندی‌اند. config draft ابزار Cloud برای `install_script` و `start_skill` با شناسهٔ `a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgdraft_960b13140d248198a9090299655cc667` ذخیره شد و `requires_publish=true` است. **انتشار پیکربندی Cloud و آزمون یک نشست تازهٔ اصلی هنوز تأیید نشده است.** این اجرا معادل دوام پس از restore/publish نیست. استقرار محیط در این گزارش `PASS_TEMP_RUNTIME` است، نه پذیرش کامل دوام. Wheelهای dev13 replay و ۰.۲.۴ rollback دست‌نخورده‌اند.
-
-## ST-G4 و گیت‌ها
-
-تصمیم مالک ثبت‌شده در گفتگو: «محدودیت احراز فعال‌سازی ST-G4 را به‌عنوان استثنای مستند، می پذیریم.» و «ادغام هم بعد از اصلاح همه این موارد انجام می شود.» وضعیت فنی `activation_status=NOT_EVALUATED` باقی می‌ماند؛ استثنا صرفاً اثر آن را بر تصمیم نهایی غیرمسدودکننده می‌داند. هیچ MCP Server پلاگین، activation bypass یا ادعای فنی PASS ساخته/ثبت نشد.
-
-| گیت | وضعیت این نوبت |
-|---|---|
-| P4-G1 | PARTIAL؛ نصب و آزمون محلی stable انجام شد، انتشار config و نشست تازه در انتظار است. |
-| P4-G2 | PASS پیشین حفظ؛ این نوبت منابع محافظت‌شده دست‌نخورده‌اند. |
-| P4-G3 | PASS پیشین حفظ؛ گراف بازگشایی نشد؛ hash ورودی‌ها و خروجی‌ها در preflight با manifest تطبیق یافت. |
-| P4-G4 | پذیرش ساختاری/رفتاری پیشین حفظ؛ activation همچنان NOT_EVALUATED، استثنای مالک مستقل. |
-| P4-G5 | PARTIAL؛ stable acceptance و frozen replay در CI روی Linux/Windows موفق‌اند؛ crosswalk نهایی معیارها و تفکیک ST-G4 همچنان جداگانه ثبت شده است. |
-| P4-G6 | PASS روی commit `45dba4c0d0963af6e734aec8dac55ffa6ddc0c18`: Core run `48951809244`، Package 3 run `48951809194` و Acceptance run `48951809221`؛ Linux/Windows موفق، PowerShell 5.1/7 در Windows موفق، و frozen Package 2 replay موفق در هر دو سیستم‌عامل. |
-| P4-G7 | NOT_EVALUATED؛ تصمیم merge/release فقط با مالک است. PR draft باقی می‌ماند. |
-
-## اقدام باقیمانده
-
-1. Cloud config باید در محیط تنظیمات بازبینی و publish شود؛ سپس نشست اصلی تازه و نسخهٔ default با همان preflight/STDIO احراز گردد. فایل محلی، setup موفق یا نشست فعلی جای آن را نمی‌گیرد.
-2. پس از publish و نشست تازه، مالک می‌تواند پذیرش نهایی را با استثنای مستند ST-G4 بررسی کند؛ این گزارش هنوز پذیرش نهایی را صادر نمی‌کند.
+برای بستن مورد باقی‌مانده باید در تنظیمات محیط، repository pin به کامیت اصلاح‌شدهٔ قابل‌بازیابی تغییر کند، draft بازبینی و publish شود، سپس نشست اصلی تازه با preflight و STDIO اجرا شود. تا آن زمان PR15 باز و ادغام‌نشده باقی می‌ماند.

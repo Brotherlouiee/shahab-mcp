@@ -56,7 +56,16 @@ class WorkflowTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'core_wheel_sha256_mismatch'):reference_core_wheel(p)
  def test_reference_core_wheel_defaults_to_immutable_stable_wheel(self):
   wheel=ROOT/'dist'/'shahab_mcp_core-0.2.4-py3-none-any.whl'
-  self.assertEqual(reference_core_wheel({'core_version':'0.2.4'}),(wheel,'repository_reference'))
+  self.assertEqual(reference_core_wheel({'core_version':'0.2.4'}),(wheel,'historical_rollback_manifest'))
+ def test_non_current_versions_require_explicit_valid_pins(self):
+  historical_dev=ROOT/'dist'/'shahab_mcp_core-0.2.5.dev5-py3-none-any.whl'
+  self.assertTrue(historical_dev.is_file())
+  with self.assertRaisesRegex(ValueError,'core_wheel_pin_required_for_non_current_version'):
+   reference_core_wheel({'core_version':'0.2.5.dev5'})
+  with self.assertRaisesRegex(ValueError,'core_version_invalid'):
+   reference_core_wheel({'core_version':'0.2.5/../../0.2.4'})
+  p={'core_version':'0.2.5.dev5','core_wheel':{'path':str(historical_dev.resolve()),'sha256':hashlib.sha256(historical_dev.read_bytes()).hexdigest()}}
+  self.assertEqual(reference_core_wheel(p),(historical_dev.resolve(),'plan_pinned'))
  def test_current_stable_wheel_defaults_to_manifest(self):
   wheel=ROOT/'dist'/'shahab_mcp_core-0.2.5-py3-none-any.whl'
   self.assertEqual(reference_core_wheel({'core_version':'0.2.5'}),(wheel,'current_manifest'))

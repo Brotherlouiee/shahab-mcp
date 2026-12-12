@@ -79,6 +79,7 @@
   ],
   "current_migration_execution": {
     "mission": "TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-20261212",
+    "tested_code_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
     "baseline_head": "be2ac74333ff8f3dac376806e506a08d120245c0",
     "environment": {
       "python": "3.12.14",
@@ -90,101 +91,79 @@
       {
         "command": "python mcp core/scripts/verify_wheel.py",
         "status": "PASS",
-        "exit_code": 0,
         "source_files": 16,
         "record_verified": true,
         "isolated_import": true
       },
       {
-        "command": "unittest test_skill_workflow",
+        "command": "unittest test_skill_workflow.py",
         "status": "PASS",
-        "passed": 13,
+        "passed": 14,
         "failed": 0,
-        "interpreter": "/workspace/SHAHAB-MCP-DEVELOPMENT/.venv-core/bin/python",
-        "negative_cases": [
-          "missing manifest",
-          "malformed manifest",
-          "version mismatch",
-          "filename mismatch",
-          "missing artifact",
-          "size mismatch",
-          "digest mismatch"
-        ]
+        "selector_checks": "current manifest selection, historical 0.2.4, reject unpinned versions, accept explicit path+SHA, reject invalid versions"
       },
       {
-        "command": "unittest test_generator test_package3_template_reuse test_task041_selected_destination_stdio",
+        "command": "generator/package3/selected destination tests",
         "status": "PASS",
         "passed": 8,
-        "failed": 0,
-        "interpreter": "/workspace/SHAHAB-MCP-DEVELOPMENT/.venv-core/bin/python"
+        "failed": 0
       },
       {
-        "command": "acceptance/test_stable_candidate_wheel.py with workflow environment",
+        "command": "acceptance/test_stable_candidate_wheel.py",
         "status": "PASS",
         "passed": 1,
-        "failed": 0,
         "invalid_calls_rejected": 15,
-        "dispatches": 0
+        "http_dispatches": 0
       },
       {
-        "command": "target environment setup script",
+        "command": "independent wheel rebuild after consumer migration",
         "status": "PASS",
-        "exit_code": 0,
-        "pip_check": "PASS"
+        "builds": 2,
+        "size_bytes": 56180,
+        "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+        "byte_identical_to_approved_candidate": true
       },
       {
         "command": "target environment preflight",
-        "status": "PARTIAL",
-        "stable_provenance": "PASS",
-        "locks": "PASS",
-        "pip_check": "PASS",
-        "stdio_restart": "PASS",
-        "r4_declared_count": "37",
-        "r4_unique_rows": "36",
-        "graph_validator": "PASS: all manifest inputs and graph outputs match",
-        "live_bank_requests": "NOT_RUN",
-        "r4_manifest_count": "PARTIAL: 37 declared; 36 unique entries verified"
+        "status": "PASS_WITH_EXPLICIT_OFFLINE_LIMITS",
+        "all_configured_offline_checks": "PASS",
+        "r4": "36 payloads plus manifest = 37 total",
+        "provider_policy": "NOT_VERIFIED",
+        "live_bank_requests": "NOT_RUN"
       },
       {
-        "command": "GitHub Actions for changed HEAD",
-        "status": "PASS",
-        "note": "Requires push/readback; no result asserted here.",
-        "completed": {
-          "package3": {
-            "run_id": 48950228886,
-            "conclusion": "success",
-            "linux": "success",
-            "windows": "success",
-            "powershell_5_1": "success",
-            "powershell_7": "success",
-            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48950228886"
-          },
-          "core": {
-            "run_id": 48950228677,
-            "conclusion": "success",
-            "linux": "success",
-            "windows": "success",
-            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48950228677"
-          },
-          "acceptance": {
-            "run_id": 48950228679,
-            "conclusion": "success",
-            "linux": "success",
-            "windows": "success",
-            "powershell_5_1": "success",
-            "powershell_7": "success",
-            "stable_candidate_stdio": "success",
-            "historical_package2_replay": "success on respective Linux/Windows runners",
-            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48950228679"
-          }
-        }
+        "command": "cloud configuration persistence",
+        "status": "DRAFT_SAVED_REQUIRES_PUBLISH",
+        "fresh_primary_session": "NOT_EVALUATED"
       }
     ],
-    "limitations": [
-      "ST-G4 activation remains NOT_EVALUATED under owner exception.",
-      "R4 manifest declares 37 published files but contains 36 unique paths; all 36 listed payloads verified.",
-      "Cloud configuration draft requires publish; fresh primary session remains NOT_EVALUATED."
+    "github_actions": [
+      {
+        "run_id": 48952284629,
+        "workflow": "Core Step 04 Windows validation",
+        "head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284629"
+      },
+      {
+        "run_id": 48952284649,
+        "workflow": "Package 3 bank template and reuse",
+        "head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284649"
+      },
+      {
+        "run_id": 48952284657,
+        "workflow": "Bank MCP acceptance harness",
+        "head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284657"
+      }
     ],
-    "tested_code_head": "9a690e98e204b9b3adcf7c8f5fc467fe947195c1"
+    "owner_exception": {
+      "ST-G4_technical_activation": "NOT_EVALUATED",
+      "acceptance_effect": "NONBLOCKING"
+    },
+    "merge_tag_release": false
   }
 }

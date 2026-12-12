@@ -13,24 +13,33 @@ TOOLS=set('sitemap categories list_pages read_page services service_details sear
 DIMS=('correctness','completeness','source','freshness','execution')
 CAUSES={'software','integration','retrieval','source_limitation','test','unknown'}
 STATUSES={'PASS','PASS_WITH_SOURCE_LIMITATIONS','PARTIAL','FAIL'}
+CORE_VERSION_PATTERN=re.compile(r'(?:[0-9]+!)?[0-9]+(?:\.[0-9]+)*(?:(?:a|b|rc)[0-9]+)?(?:\.post[0-9]+)?(?:\.dev[0-9]+)?(?:\+[0-9A-Za-z]+(?:[-_.][0-9A-Za-z]+)*)?',re.IGNORECASE)
+# The immutable 0.2.4 rollback is the sole implicit historical reference.
+# Every other non-current version must arrive with an explicit path and SHA-256 pin.
+HISTORICAL_CORE_WHEELS={'0.2.4':{'filename':'shahab_mcp_core-0.2.4-py3-none-any.whl','sha256':'c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db'}}
 def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def read(p):return json.loads(Path(p).read_text(encoding='utf-8-sig'))
 def reference_core_wheel(plan):
+ version=plan.get('core_version')
+ if not isinstance(version,str) or not CORE_VERSION_PATTERN.fullmatch(version):raise ValueError('core_version_invalid')
  spec=plan.get('core_wheel')
  if spec is None:
-  if plan.get('core_version')=='0.2.5':
+  if version=='0.2.5':
    wheel,_=approved_wheel()
    return wheel,'current_manifest'
-  wheel=ROOT/'dist'/f"shahab_mcp_core-{plan['core_version']}-py3-none-any.whl"
-  if not wheel.is_file():raise ValueError('reference Core wheel for requested version is missing')
-  return wheel,'repository_reference'
+  historical=HISTORICAL_CORE_WHEELS.get(version)
+  if historical is None:raise ValueError('core_wheel_pin_required_for_non_current_version')
+  wheel=ROOT/'dist'/historical['filename']
+  if not wheel.is_file():raise ValueError('historical_core_wheel_missing')
+  if digest(wheel)!=historical['sha256']:raise ValueError('historical_core_wheel_sha256_mismatch')
+  return wheel,'historical_rollback_manifest'
  if not isinstance(spec,dict) or set(spec)!={'path','sha256'}:raise ValueError('core_wheel_requires_path_and_sha256')
  path=Path(spec['path'])
  if not path.is_absolute():raise ValueError('core_wheel_path_must_be_absolute')
  path=path.resolve()
  if not path.is_file() or path.name!=f"shahab_mcp_core-{plan['core_version']}-py3-none-any.whl":raise ValueError('core_wheel_name_or_path_invalid')
  if not isinstance(spec['sha256'],str) or not re.fullmatch(r'[0-9a-f]{64}',spec['sha256']) or digest(path)!=spec['sha256']:raise ValueError('core_wheel_sha256_mismatch')
- if plan.get('core_version')=='0.2.5':
+ if version=='0.2.5':
   try: verify_current_wheel(path)
   except (OSError,ValueError) as exc: raise ValueError(f'current_manifest_rejected:{exc}') from exc
  return path,'plan_pinned'

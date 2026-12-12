@@ -74,5 +74,41 @@
       "5.1",
       "7"
     ]
+  },
+  "post_consumer_migration_rebuild": {
+    "source_commit": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+    "source_archive_sha256": "da5d64178a17b3b44760524ecad7e7230cfb36d399d8d5b383d7dcd5bef4dd39",
+    "source_archive_paths": [
+      "mcp core/pyproject.toml",
+      "mcp core/LICENSE",
+      "mcp core/src/"
+    ],
+    "build_frontend": "pip wheel --no-deps --no-build-isolation",
+    "source_date_epoch": "0",
+    "environment": {
+      "python": "3.12.14",
+      "pip": "25.0.1",
+      "setuptools": "84.2.1",
+      "wheel_distribution_installed": false
+    },
+    "independent_source_extracts": [
+      {
+        "source": "/tmp/p4-wheel-rebuild.EVDehi/source-a/mcp core",
+        "output": "/tmp/p4-wheel-rebuild.EVDehi/out-a/shahab_mcp_core-0.2.5-py3-none-any.whl",
+        "exit_code": 0,
+        "size_bytes": 56180,
+        "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
+      },
+      {
+        "source": "/tmp/p4-wheel-rebuild.EVDehi/source-b/mcp core",
+        "output": "/tmp/p4-wheel-rebuild.EVDehi/out-b/shahab_mcp_core-0.2.5-py3-none-any.whl",
+        "exit_code": 0,
+        "size_bytes": 56180,
+        "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
+      }
+    ],
+    "two_builds_identical": true,
+    "accepted_candidate_byte_comparison": "PASS; both independent outputs match the approved 0.2.5 Wheel byte-for-byte",
+    "accepted_candidate_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
   }
 }

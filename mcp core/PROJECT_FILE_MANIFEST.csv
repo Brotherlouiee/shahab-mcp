@@ -123,7 +123,7 @@ dist/shahab_mcp_core-0.2.5.dev8-py3-none-any.whl,49960,5e48ce6b64de3f499380b4f15
 dist/shahab_mcp_core-0.2.5.dev9-py3-none-any.whl,51316,15758d8eee3099a121e7d9b7dd18a89c73fba04c313bc7f6f240b12c39474f61
 docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md,56487,ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86
 docs/CONTROLLED_SOURCE_DISCOVERY_POLICY.md,28045,38b68ce552e31beba4a1117ecef1a05e83be5e735432ec133b6c14f8ddb0041d
-docs/CORE_MIGRATION_0_2_5.md,1865,bfc9cde5d320ee5ae713de91f9d45bd32e1a2258cf89102f9a67e85e0dcc5278
+docs/CORE_MIGRATION_0_2_5.md,3575,27b6683f5e1df5f5e70d6868ceba974340b01017c26446a61b4bf803b60fdd31
 docs/Graphify_MCP_Documents_Graph.json,415347,42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d
 docs/Graphify_MCP_Documents_Graph.manifest.json,16404,ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6
 docs/Graphify_MCP_Documents_Graph.md,398415,bb3b6bb8b4ee99e1eca7886367efff74846299c4742604dd1fb43e9fbabb884a
@@ -186,13 +186,13 @@ reports/TASK-4.1-P4-REMAINING-STATUS/P4-G3-TARGETED-FIX-REPORT-fa.md,7487,f263c3
 reports/TASK-4.1-P4-REMAINING-STATUS/README.md,12495,8a5ad779640e8853087651a42ef6c415f29495251055e85710284c05a7812020
 reports/TASK-4.1-P4-REMAINING-STATUS/SEMANTIC-AUDIT-AND-PREP-2026-12-09.md,8458,0361871a8b72d7038b671847bc3633a7ada4f06225fb383c17c4e6212f252377
 reports/TASK-4.1-P4-REMAINING-STATUS/TASK-4.1-P4-FINAL-CLOSURE-2026-12-11-fa.md,10640,542e35deae7aefd4f9cf6fc59f11ecfa535a2b692947c6de867f413aba923594
-reports/TASK-4.1-P4-REMAINING-STATUS/TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-FA.md,11336,b1ea7fb3ebd9813056852d60bcf5af901bdae89c6ed73369a22f566b6f8806b1
+reports/TASK-4.1-P4-REMAINING-STATUS/TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-FA.md,6307,b4db8366250ad6644d8dcd04d890ceb21de32a48cf9db5ce138ab78eeab2c816
 reports/TASK-4.1-P4-REMAINING-STATUS/artifact-delivery-receipt.json,1614,a7c87bd732ec569a774e3f8e2125c275bb072c6c986c5a8405aed5922af85101
-reports/TASK-4.1-P4-REMAINING-STATUS/closure-evidence-index.json,9937,b4343edbc82ff4a790cd4b38f998e2a270b738ab55bad8569e4bc960c9ae458e
-reports/TASK-4.1-P4-REMAINING-STATUS/closure-validation-results.json,6603,2b95c4f36c73dc68010a1a05b74ea414f2954778faaf6e0dd7ae8953265f11a3
-reports/TASK-4.1-P4-REMAINING-STATUS/current-migration-evidence.json,4767,785d5b5e9208e0d767b02e3b6f6e73ff55de6a1a4abe4d09554b3b91dd1969df
-reports/TASK-4.1-P4-REMAINING-STATUS/execution_ledger.jsonl,103342,9fc7cdc7e4e78c21cfaed82b26358d3cb89bbe15c0522ee96662179f89031e30
-reports/TASK-4.1-P4-REMAINING-STATUS/gate-matrix.json,41944,d609c2f1070f88b48fe9f7eb2a2d73e81542c1b5fc033666963e440f5ba6b555
+reports/TASK-4.1-P4-REMAINING-STATUS/closure-evidence-index.json,12850,a8bf992203dfc37f383dfb1989180a24b5b9d6685fcd86b47cb2e02d01027088
+reports/TASK-4.1-P4-REMAINING-STATUS/closure-validation-results.json,5816,f618ab03907edc8b4004c33f2d74c2ef45c4991f3aaa3bb32f598d0cce604c36
+reports/TASK-4.1-P4-REMAINING-STATUS/current-migration-evidence.json,5453,b082d8d775a0ae7a028465ab5fc7736e0928c9e2e93585fe8a4ecdff8ac49528
+reports/TASK-4.1-P4-REMAINING-STATUS/execution_ledger.jsonl,104359,34dc039b973195ebb663ce39ca078d0ad2230d4de24601e3a2c025b61e70db01
+reports/TASK-4.1-P4-REMAINING-STATUS/gate-matrix.json,43813,88bac1bf0bd0c7820592bfc82fae2146ff81d59283cc7a99d083c15cb7c062b8
 reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/USE-GRAPH-RETRIEVAL-HELPER.md,1446,7d9255dca6a756e4e47e0fea8de3794299071f342e56930aa77b7ccdf2688d3c
 reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/artifact-delivery-receipt.json,1506,79f2e3d984c59f24c2f8dcdef84858939b2056bcb79351feb28d3e7bfdb7131b
 reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/artifact-download-verification-final-correction.json,1180,533e27f5341d58c8294eb0fcc96d535495fe01e65d5084d92a8140481586db82
@@ -251,7 +251,7 @@ reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-
 reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-retrieval.json,4492,cf1fb302eaeb787be92338bdd01ad4bb3029611bb40e6795cb41c6133607ea40
 reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-stdio.log,217,0a611f338f18b9dd7f087f7d37a539ba35058289c6c9954305eebd54bfeda15e
 reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/standard-graphify-retrieval.json,19036,91ab452c46dd82fcc3d3d469c883e3c2bac0d9b94b3f507a43c05e1529139e02
-reports/TASK-4.1-P4-REMAINING-STATUS/integrated-acceptance-crosswalk-current.json,85621,4703da53106651536cb21788225951919ef930072321c6e0c66574d4f6d35f2d
+reports/TASK-4.1-P4-REMAINING-STATUS/integrated-acceptance-crosswalk-current.json,105801,6cc326b804358ba5a5a68ce97026e1109f81f831f61ee0447d396bc8461d46a5
 reports/TASK-4.1-P4-REMAINING-STATUS/knowledge-preservation-matrix.json,4648,4046a2da0eee0a4d1a028ce9052d753f98f4cac1cd0f6d4c8917183aec353c91
 reports/TASK-4.1-P4-REMAINING-STATUS/scope-closure-artifact-receipt-v1.json,1492,7adc4d5de55565246098b0008e96b841a7552180202016cb98ebfffb8561e3ab
 reports/TASK-4.1-P4-REMAINING-STATUS/scope-closure-artifact-receipt.json,1560,f22c8c8ed38c64a243aa6254de5d80b25747c684e3e6b345e74892fd7e710410
@@ -259,7 +259,7 @@ reports/TASK-4.1-P4-REMAINING-STATUS/scope-closure-artifact-verification-v1.json
 reports/TASK-4.1-P4-REMAINING-STATUS/scope-closure-artifact-verification.json,376,c5d4cd86136281c11de028b1e1ccbfa36b433b751dc40eed5334f8aba753e8df
 reports/TASK-4.1-P4-REMAINING-STATUS/skill-sync-change-log.json,3102,5292d1fd17a096736f61daf9b1b638104cf7b084573b9574cd676fd3da234ae2
 reports/TASK-4.1-P4-REMAINING-STATUS/st-g4-final-status.json,3737,5be6746881df2ed122f2a4e9f7d835cfe8540cf2847f5505f0b1252fe107a7b9
-reports/TASK-4.1-P4-REMAINING-STATUS/wheel-0.2.5-manifest.json,2997,b70f7b2fd34dea23e809b133d9be11742794266a578cbf3a93e6eb836f363e84
+reports/TASK-4.1-P4-REMAINING-STATUS/wheel-0.2.5-manifest.json,4503,cfe93ee33687a3533bc8d9755bc12689743ba82715fe02d48000cfea513c043f
 reports/TASK-4.1-P4-REMAINING-STATUS/wheel-consumer-inventory.json,3919,4ef4e82ed39ca5ff6d475ab4d5f4b796b2c8ef4d68bc6f3e4bcfadf231d899d3
 reports/TASK-4.1-P4-REMAINING-STATUS/wheel-impact-inventory.json,7982,52d02bdf8440cb60fc4a4db7aef4e20ef7837a1562f32f127b38a5c3381065f8
 reports/TASK-4.1-P4-STAGE1-R4-STATUS-SCOPE/R4-count-correction.json,13776,f32b24704d01deb81d8fc89afc71f227d82c9b3a2544f01118a7537272dcbcb5
@@ -426,7 +426,7 @@ scripts/development_timer.py,2444,ee390702eae1b5f43388d2dc6ba7e815c1a91d1ee0ee49
 scripts/graph_retrieval_helper.py,46890,7ca6f2d5d2328bf8165cd7c809347c452f19770b98163c92e9c88b66de81795d
 scripts/lookup_knowledge.py,6501,7c7e4964e11ff59239daafb832a9d1b077ff24481b6910d97106e89e05e88bfd
 scripts/new_bank.py,5955,a3e77d6e0b0471e6dec9380e7d939b098eec6cbbf39c71fc5ec4c55098e4279e
-scripts/run_20q_acceptance.py,12280,b8a802a807fef95c578287947f06dc80f5e337e17169796e6bf3737f9c65980f
+scripts/run_20q_acceptance.py,13087,5f19699d361ade268768aa9d35101aa86040de394b55f4ddbf34ac0badcef457
 scripts/run_p4_g3_retrieval_suite.py,13326,dfc47e093bc583af8063307623ad534754ba72787ea5e3151861aa77655be2bc
 scripts/run_profile_acceptance.py,17930,edfbd0edbd95454f01e65864eb69f096e0a79605f0731c9ac47ca3107280ed8d
 scripts/run_synthetic_acceptance.py,3140,c92192923c4ede016c61703a6c5a79a883a23f916076771d6384eb6dba743f6a
@@ -480,7 +480,7 @@ tests/test_restart_stdio.py,1789,4f8d5db1d5b210d975e52c7edd60f14e662df7e4847c2c2
 tests/test_runner_replay.py,3103,dd14bc9468bc58ea4a70ed7d5a23835ce9143298e004393daab95c51fea27f6e
 tests/test_site_profile.py,2532,ae711fa5d6e2bccfa00c4383f1ce7eca5509b3a3ea6ea4fcd557ef65d865af33
 tests/test_skill_discovery.py,6957,baeb73c7bd615e2c7ce1368092e2d8849f846a0785a837802e03eb767bd49c85
-tests/test_skill_workflow.py,11837,c054799cae961c532ccd48a54254b05043e8763700986e3a2ed9765edd4b4098
+tests/test_skill_workflow.py,12542,24ded8ee2e7243af53f80af84939b9961fe78422f1f0823ade1897b3d287c5db
 tests/test_stdio.py,3322,75ed00a97d876eefdbfffe5eae235e20d25cd645f6765e6269a2b5c33a6f6afe
 tests/test_step02_content_documents_systems.py,23489,f4ad1ee79521c47323535ccb6b5325e2f3d76493a8af838a985d545189e7dd74
 tests/test_step03_search_freshness.py,8803,871c48b409543f7e50fc1b5009cbf6b886d419a50333504ebc7343a457a8cb1e

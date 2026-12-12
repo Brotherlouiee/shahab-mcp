@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "mission": "TASK-4.1-P4-FINAL-CLOSURE",
-  "status": "GRAPH_AND_LOOKUP_OWNER_ACCEPTED_ST_G4_OPEN",
-  "classification": "PARTIAL_TECHNICAL_GATES_OPEN",
+  "status": "PARTIAL_PENDING_CLOUD_CONFIGURATION_PUBLISH_AND_FRESH_PRIMARY_SESSION",
+  "classification": "TECHNICAL_CORRECTIONS_COMPLETE; CLOUD_DURABILITY_UNVERIFIED; OWNER_EXCEPTION_NONBLOCKING",
   "repository": "Brotherlouiee/shahab-mcp",
   "pr": {
     "number": 15,
@@ -10,10 +10,10 @@
     "draft": true,
     "base": "main",
     "branch": "evidence/task4-1-r4-status-scope-20261208",
-    "head": "a29327375042026ba596f3683cd35c3e5e0d24be",
+    "head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
     "source_head_before_graph_work": "9922d1fb30f6cd58066342088582ff371b13c996",
     "execution_head_before_report_commit": "9922d1fb30f6cd58066342088582ff371b13c996",
-    "head_context": "Last verified delivery/CI head before documentation-only owner-acceptance commit; use PR API for new head.",
+    "head_context": "Latest verified code head; see final_migration_2026_12_12 and closure-validation-results for exact current checks.",
     "head_at_correction_start": "be8acfb3f41243d20a31c7b34da082080ad04089",
     "evaluated_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef"
   },
@@ -46,9 +46,9 @@
     {
       "id": "P4-G1",
       "status": "PARTIAL",
-      "evidence": "PR ancestry and source hashes verified; final skill structurally validated. Related final-head CI is green; ST-G4 fresh Codex activation remains blocked.",
+      "evidence": "Consumer version selection, stable migration guide and acceptance evidence are corrected; the stable 0.2.5 runtime is installed and verified in the existing development environment. The cloud configuration draft is saved but unpublished; fresh primary-session durability is not evaluated.",
       "open": [
-        "Direct @bank-mcp-builder invocation and active revision-13 skill-content proof are not observable in this primary response runtime."
+        "Publish the saved cloud configuration and verify stable 0.2.5 in a fresh primary session."
       ],
       "latest_evidence": {
         "activation": "NOT_EVALUATED_PRIMARY_SESSION_TOOL_RESULT_NOT_EXPOSED",
@@ -122,32 +122,31 @@
           "active_skill_content_observed": false,
           "prior_secondary_cli_403_used_as_evidence": false,
           "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.md"
-        }
+        },
+        "acceptance_effect": "Owner-accepted documentary exception is NONBLOCKING for package acceptance; technical activation remains NOT_EVALUATED and is not reported as PASS."
       },
       "open": [
-        "Visible direct plugin invocation and active skill content in the primary Codex session remain unverified."
+        "Direct activation remains NOT_EVALUATED under the accepted ST-G4 exception; it does not block the migration decision."
       ]
     },
     {
       "id": "P4-G5",
       "status": "PARTIAL",
-      "evidence": "Original 26 criterion/aggregate rows preserved; six EV-G1–EV-G6 aggregate rows added separately, with frozen membership and runner-contract/CI evidence. Both Linux/Windows frozen runner steps and Windows PS5.1/7 succeeded on a293273. ST-G4 remains blocked. Latest owner-requested ST-G4 test: direct lookup and synthetic STDIO PASS, plugin invocation remains blocked; see graph-audit/st-g4-final-activation-2026-12-12-fa.md. Activation-only follow-up in the primary session remains NOT_EVALUATED; secondary CLI result and codex mcp list were excluded as health signals.",
+      "evidence": "Stable 0.2.5 evidence is now recorded criterion by criterion and kept separate from frozen dev13 replay. ST-G4 technical activation remains NOT_EVALUATED under the owner-accepted nonblocking exception. The outstanding partial item is unpublished cloud configuration and fresh-session verification.",
       "open": [
-        "Primary-session plugin invocation and plugin-generated skill behavior remain unverified; see latest ST-G4 activation report."
+        "Publish the saved environment configuration and verify 0.2.5 in a fresh primary session."
       ],
-      "separate_status": "GOLD_PENDING live-bank semantic Gold is unchanged and is not conflated with Toolkit technical acceptance.",
+      "separate_status": "GOLD_PENDING live-bank semantic Gold remains independent.",
       "latest_evidence": {
-        "local_lookup": "PASS",
-        "source_read": "PASS",
-        "stdio": "PASS_OFFLINE_SYNTHETIC_1_OF_1",
-        "plugin_activation": "BLOCKED",
-        "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.md"
+        "stable_criteria": "EV01-EV08 versioned evidence entries in integrated-acceptance-crosswalk-current.json",
+        "owner_exception": "ST-G4 accepted documentary exception; NONBLOCKING; technical activation NOT_EVALUATED",
+        "cloud_configuration": "saved draft; requires publish and fresh-session verification"
       }
     },
     {
       "id": "P4-G6",
       "status": "PASS",
-      "evidence": "Wheel 0.2.5 exact SHA retained; required Linux/Windows, locked install, 15/15 invalid STDIO rejection/no HTTP, generated-project reuse and PS 5.1/7 criteria confirmed by successful CI runs 48871769521 / 48871769425 / 48871769483 on head 8081c9c. No Wheel input/consumer changed."
+      "evidence": "Stable Wheel 0.2.5 exact SHA retained; an independent source build from post-consumer-migration commit 1b512b7 was repeated twice and both 56,180-byte outputs were byte-identical to the approved Wheel. Current Linux/Windows and PowerShell CI runs 48952284629 / 48952284649 / 48952284657 succeeded. Installed stable candidate contract rejected 15/15 invalid calls with zero HTTP dispatches."
     },
     {
       "id": "P4-G7",
@@ -715,7 +714,8 @@
   },
   "closure_evidence_index": {
     "path": "closure-evidence-index.json",
-    "sha256": "fa612dee99c2c33ac81e9d8940c8bf03d7800aa7d78148d28b79f9badad4b3d9"
+    "sha256": null,
+    "note": "Canonical file hash is recorded in PROJECT_FILE_MANIFEST.csv; null here avoids a recursive hash cycle."
   },
   "owner_acceptance": {
     "date": "2026-12-12",
@@ -788,13 +788,46 @@
     "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.md"
   },
   "final_migration_2026_12_12": {
-    "P4-G1": "PARTIAL_LOCAL_RUNTIME_PASS_CONFIG_PUBLISH_AND_FRESH_SESSION_PENDING",
-    "P4-G2": "PASS_PREVIOUS_EVIDENCE_PRESERVED",
-    "P4-G3": "PASS_PREVIOUS_EVIDENCE_PRESERVED; target environment graph manifest inputs/outputs hash verified",
-    "P4-G4": "PARTIAL_ACTIVATION_NOT_EVALUATED_OWNER_EXCEPTION_RECORDED",
-    "P4-G5": "PARTIAL; stable acceptance and frozen historical replay CI passed on Linux/Windows; final criteria mapping and ST-G4 disposition remain separately tracked",
-    "P4-G6": "PASS_CORE_LINUX_WINDOWS_AND_PACKAGE3_LINUX_WINDOWS_POWERSHELL_AND_ACCEPTANCE_HARNESS_LINUX_WINDOWS",
-    "P4-G7": "NOT_EVALUATED_OWNER_DECISION_REQUIRED",
-    "report": "TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-FA.md"
+    "code_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+    "core_source_changed": false,
+    "protected_core_wheels_graph_recovery_canonical_skill_and_parent_docs_changed": false,
+    "consumer_selector": "PASS: 0.2.5 current manifest; only 0.2.4 approved historical fallback; all other versions require explicit valid path and SHA; malformed versions rejected.",
+    "migration_guide": "mcp core/docs/CORE_MIGRATION_0_2_5.md updated for stable 0.2.5; dev13 is historical replay only.",
+    "independent_wheel_rebuild": {
+      "source_commit": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+      "builds": 2,
+      "output_size_bytes": 56180,
+      "approved_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+      "build_sha256": "da5d64178a17b3b44760524ecad7e7230cfb36d399d8d5b383d7dcd5bef4dd39",
+      "outputs_byte_identical_to_each_other_and_approved_wheel": true,
+      "environment": "Python 3.12.14, pip 25.0.1, setuptools 84.2.1, SOURCE_DATE_EPOCH=0"
+    },
+    "r4_count_interpretation": "36 verified payload files plus the manifest itself = 37 total files; historical count-field ambiguity, no missing payload, no R4 content changes.",
+    "st_g4": "technical activation NOT_EVALUATED; owner-accepted exception is NONBLOCKING for package acceptance.",
+    "environment": "stable 0.2.5 installed in current development venv; cloud configuration draft saved, not published; fresh primary session NOT_EVALUATED.",
+    "ci": [
+      {
+        "run_id": 48952284629,
+        "workflow": "Core Step 04 Windows validation",
+        "conclusion": "success",
+        "head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284629"
+      },
+      {
+        "run_id": 48952284649,
+        "workflow": "Package 3 bank template and reuse",
+        "conclusion": "success",
+        "head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284649"
+      },
+      {
+        "run_id": 48952284657,
+        "workflow": "Bank MCP acceptance harness",
+        "conclusion": "success",
+        "head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48952284657"
+      }
+    ],
+    "merge_tag_release": false
   }
 }

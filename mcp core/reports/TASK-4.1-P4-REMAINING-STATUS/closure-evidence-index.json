@@ -2,8 +2,8 @@
   "schema_version": 1,
   "mission": "TASK-4.1-P4-FINAL-CLOSURE",
   "pr": 15,
-  "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
-  "note": "Exact source paths, sizes and SHA-256 for approved inputs, final graph, final retrieval, semantic audit and frozen package evidence. Closure-specific files have hashes in the bundle manifest to avoid recursive self-reference. No private state, credentials, bank data, venv or cache is included.",
+  "tested_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+  "note": "Exact source paths, sizes and SHA-256 for approved inputs, final graph, final retrieval, semantic audit and frozen package evidence. Current migration artifacts are indexed below. The gate-matrix self-reference is omitted to avoid a recursive hash; bundle manifest records all files. No private state, credentials, bank data, venv or cache is included.",
   "shahab_demo_architecture_readonly": {
     "repo": "Brotherlouiee/shahab-demo",
     "path": "docs/SHAHAB_PHASE_2_DEVELOPMENT_BLUEPRINT.md",
@@ -101,9 +101,9 @@
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-0.2.5-manifest.json",
-      "role": "technical stable candidate record",
-      "size_bytes": 2997,
-      "sha256": "b70f7b2fd34dea23e809b133d9be11742794266a578cbf3a93e6eb836f363e84"
+      "role": "Approved wheel identity and independent post-migration reproducibility record",
+      "size_bytes": 4503,
+      "sha256": "cfe93ee33687a3533bc8d9755bc12689743ba82715fe02d48000cfea513c043f"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-consumer-inventory.json",
@@ -158,10 +158,58 @@
       "role": "Package 3 checkpoint",
       "size_bytes": 14709,
       "sha256": "865d104b976baf15db3c2cc74be461fdbb387b7e9c4418b22fd723990ee45335"
+    },
+    {
+      "path": "mcp core/scripts/run_20q_acceptance.py",
+      "role": "Consumer wheel selector with explicit historical allowlist and mandatory noncurrent pins",
+      "size_bytes": 13087,
+      "sha256": "5f19699d361ade268768aa9d35101aa86040de394b55f4ddbf34ac0badcef457"
+    },
+    {
+      "path": "mcp core/tests/test_skill_workflow.py",
+      "role": "Selector regression tests",
+      "size_bytes": 12542,
+      "sha256": "24ded8ee2e7243af53f80af84939b9961fe78422f1f0823ade1897b3d287c5db"
+    },
+    {
+      "path": "mcp core/docs/CORE_MIGRATION_0_2_5.md",
+      "role": "Current stable 0.2.5 operations guide",
+      "size_bytes": 3575,
+      "sha256": "27b6683f5e1df5f5e70d6868ceba974340b01017c26446a61b4bf803b60fdd31"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/integrated-acceptance-crosswalk-current.json",
+      "role": "Criterion-level frozen dev13 and stable candidate evidence",
+      "size_bytes": 105801,
+      "sha256": "6cc326b804358ba5a5a68ce97026e1109f81f831f61ee0447d396bc8461d46a5"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/gate-matrix.json",
+      "role": "Current gate status and nonblocking owner exception",
+      "size_bytes": 43813,
+      "sha256": "88bac1bf0bd0c7820592bfc82fae2146ff81d59283cc7a99d083c15cb7c062b8"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/current-migration-evidence.json",
+      "role": "Local verification and current cloud durability status",
+      "size_bytes": 5453,
+      "sha256": "b082d8d775a0ae7a028465ab5fc7736e0928c9e2e93585fe8a4ecdff8ac49528"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/closure-validation-results.json",
+      "role": "Current local, environment and workflow checks",
+      "size_bytes": 5816,
+      "sha256": "f618ab03907edc8b4004c33f2d74c2ef45c4991f3aaa3bb32f598d0cce604c36"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-FA.md",
+      "role": "Final task report",
+      "size_bytes": 6307,
+      "sha256": "b4db8366250ad6644d8dcd04d890ceb21de32a48cf9db5ce138ab78eeab2c816"
     }
   ],
   "documentary_correction": {
-    "base_head": "a29327375042026ba596f3683cd35c3e5e0d24be",
+    "base_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
     "owner_acceptance": {
       "date": "2026-12-12",
       "source": "Owner's explicit reply in this conversation: '1- تایید است. 2- دقیق و با موفقیت انجام بده' to the proposed graph/lookup/S09 acceptance and documentation repair.",
@@ -195,8 +243,8 @@
         "interpretation": "Current mapping approved separately; immutable oracle and previous results retain their as-of pending text and exact bytes."
       }
     },
-    "current_crosswalk_sha256": "16fff183c2c3fd650394d2d41707ee155de2e5737058a92b011687fc64a26c47",
-    "current_gate_matrix_sha256": "4bbb493020aa75c4875a0f6f8cf3c7edf4c9e67617998e1e32aeeac9094bce4a",
+    "current_crosswalk_sha256": "6cc326b804358ba5a5a68ce97026e1109f81f831f61ee0447d396bc8461d46a5",
+    "current_gate_matrix_sha256": "88bac1bf0bd0c7820592bfc82fae2146ff81d59283cc7a99d083c15cb7c062b8",
     "note": "Archived 708062-byte delivery ZIP remains immutable; current documentation is in PR15."
   },
   "current_migration_execution": {
@@ -205,8 +253,14 @@
     "consumer_inventory": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-consumer-inventory.json",
     "target_environment_evidence_outside_repo": "/workspace/SHAHAB-MCP-DEVELOPMENT/evidence/p4-final-preflight.json",
     "config_draft_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgdraft_960b13140d248198a9090299655cc667",
-    "config_draft_status": "saved_requires_publish",
+    "config_draft_status": "saved_requires_publish; repository list intentionally not replaced because complete checkout discovery found two retained clones with duplicate origin identity; old pinned main lacks current wheel selector evidence.",
     "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/current-migration-evidence.json",
-    "impact_inventory": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-impact-inventory.json"
+    "impact_inventory": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-impact-inventory.json",
+    "merge": "not merged; PR15 remains open/draft",
+    "tested_code_head": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+    "stable_wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+    "independent_rebuild": "2 builds from post-consumer-migration source; SHA matches approved Wheel",
+    "r4_count": "36 payloads plus manifest = 37 total",
+    "cloud_status": "draft saved; requires publish; fresh primary session NOT_EVALUATED"
   }
 }
