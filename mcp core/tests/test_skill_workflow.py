@@ -6,6 +6,7 @@ from datetime import date
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from run_20q_acceptance import validate_plan, validate_scores, resolve, reference_core_wheel, _is_within_prefix, TOOLS, DIMS
+import current_wheel_manifest
 from lookup_knowledge import lookup, DOCS, GRAPHS, MANIFEST, sha
 
 def plan():
@@ -55,7 +56,56 @@ class WorkflowTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'core_wheel_sha256_mismatch'):reference_core_wheel(p)
  def test_reference_core_wheel_defaults_to_immutable_stable_wheel(self):
   wheel=ROOT/'dist'/'shahab_mcp_core-0.2.4-py3-none-any.whl'
-  self.assertEqual(reference_core_wheel({'core_version':'0.2.4'}),(wheel,'repository_reference'))
+  self.assertEqual(reference_core_wheel({'core_version':'0.2.4'}),(wheel,'historical_rollback_manifest'))
+ def test_non_current_versions_require_explicit_valid_pins(self):
+  historical_dev=ROOT/'dist'/'shahab_mcp_core-0.2.5.dev5-py3-none-any.whl'
+  self.assertTrue(historical_dev.is_file())
+  with self.assertRaisesRegex(ValueError,'core_wheel_pin_required_for_non_current_version'):
+   reference_core_wheel({'core_version':'0.2.5.dev5'})
+  with self.assertRaisesRegex(ValueError,'core_version_invalid'):
+   reference_core_wheel({'core_version':'0.2.5/../../0.2.4'})
+  p={'core_version':'0.2.5.dev5','core_wheel':{'path':str(historical_dev.resolve()),'sha256':hashlib.sha256(historical_dev.read_bytes()).hexdigest()}}
+  self.assertEqual(reference_core_wheel(p),(historical_dev.resolve(),'plan_pinned'))
+ def test_current_stable_wheel_defaults_to_manifest(self):
+  wheel=ROOT/'dist'/'shahab_mcp_core-0.2.5-py3-none-any.whl'
+  self.assertEqual(reference_core_wheel({'core_version':'0.2.5'}),(wheel,'current_manifest'))
+ def test_current_stable_wheel_rejects_manifest_digest_drift(self):
+  import json, tempfile
+  from unittest.mock import patch
+  original=current_wheel_manifest.MANIFEST
+  try:
+   data=json.loads(original.read_text(encoding='utf-8'))
+   data['wheel']['sha256']='0'*64
+   with tempfile.TemporaryDirectory() as td:
+    manifest=Path(td)/'manifest.json';manifest.write_text(json.dumps(data),encoding='utf-8')
+    with patch.object(current_wheel_manifest,'MANIFEST',manifest):
+     with self.assertRaisesRegex(ValueError,'manifest_drift'):
+      reference_core_wheel({'core_version':'0.2.5'})
+  finally:
+   current_wheel_manifest.MANIFEST=original
+ def test_current_stable_wheel_fails_closed_for_missing_malformed_and_wrong_artifacts(self):
+  import json, tempfile
+  from unittest.mock import patch
+  original=current_wheel_manifest.MANIFEST
+  base=json.loads(original.read_text(encoding='utf-8'))
+  cases=[]
+  cases.append(('missing_manifest',None,'manifest_invalid'))
+  cases.append(('malformed_manifest','{','manifest_invalid'))
+  wrong_version=json.loads(json.dumps(base));wrong_version['version']='0.2.4';cases.append(('wrong_version',wrong_version,'identity_invalid'))
+  wrong_filename=json.loads(json.dumps(base));wrong_filename['wheel']['filename']='wrong.whl';cases.append(('wrong_filename',wrong_filename,'artifact_invalid'))
+  missing_wheel=json.loads(json.dumps(base));missing_wheel['wheel']['path']='mcp core/dist/missing/shahab_mcp_core-0.2.5-py3-none-any.whl';missing_wheel['accepted_candidate']['wheel_path']=missing_wheel['wheel']['path'];cases.append(('missing_wheel',missing_wheel,'wheel_missing'))
+  bad_size=json.loads(json.dumps(base));bad_size['wheel']['size_bytes']+=1;cases.append(('wrong_size',bad_size,'size_mismatch'))
+  bad_digest=json.loads(json.dumps(base));bad_digest['wheel']['sha256']='0'*64;bad_digest['accepted_candidate']['wheel_sha256']='0'*64;cases.append(('wrong_digest',bad_digest,'sha256_mismatch'))
+  try:
+   with tempfile.TemporaryDirectory() as td:
+    for name,value,expected in cases:
+     with self.subTest(case=name):
+      manifest=Path(td)/f'{name}.json'
+      if value is not None:manifest.write_text(value if isinstance(value,str) else json.dumps(value),encoding='utf-8')
+      with patch.object(current_wheel_manifest,'MANIFEST',manifest):
+       with self.assertRaisesRegex(ValueError,expected):reference_core_wheel({'core_version':'0.2.5'})
+  finally:
+   current_wheel_manifest.MANIFEST=original
  def test_valid_plan_and_draft_rejected(self):
   p=plan();self.assertEqual(validate_plan(p),p)
   p['status']='DRAFT'

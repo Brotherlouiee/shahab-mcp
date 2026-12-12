@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "status": "REPRODUCIBLE_STABLE_CANDIDATE_LINUX_VALIDATED",
+  "mission": "TASK-4.1-P4-REMAINING",
+  "distribution": "shahab-mcp-core",
+  "version": "0.2.5",
+  "wheel": {
+    "path": "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl",
+    "filename": "shahab_mcp_core-0.2.5-py3-none-any.whl",
+    "size_bytes": 56180,
+    "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
+  },
+  "source_commit": "c930c8d300b480203c3aa798ba95912b59d69bae",
+  "pyproject_sha256": "16b3a785263abc6ec067f8a73406ab563caa01fbe9e94325718eef7aa83f442d",
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "pip": "26.2.2",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0",
+    "source_date_epoch": "0",
+    "build_frontend": "pip wheel --no-deps --no-build-isolation"
+  },
+  "builds": [
+    {
+      "out_dir": "/tmp/pr15-wheel-a",
+      "exit_code": 0,
+      "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
+    },
+    {
+      "out_dir": "/tmp/pr15-wheel-b",
+      "exit_code": 0,
+      "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
+    }
+  ],
+  "dependencies": [
+    "mcp==2.3.0",
+    "httpx==0.29.0",
+    "beautifulsoup4==4.15.0",
+    "pypdf==7.2.0",
+    "openpyxl==3.1.5"
+  ],
+  "rollback_wheel": {
+    "path": "mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl",
+    "sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db"
+  },
+  "validation": {
+    "metadata_record_source": "PASS (scripts/verify_wheel.py; 16 files; RECORD and installed import matched)",
+    "clean_install": "PASS (fresh locked venv; exact stable Wheel; direct_url SHA matched)",
+    "pip_check": "PASS (requirements.lock + stable Wheel; no broken requirements)",
+    "stdio": "PASS (actual installed Wheel; all 15 tools invalid calls rejected; independent HTTP observer empty)",
+    "consumer_migration": "PASS (generator, two independent projects / all 15 tools, selected-destination STDIO)",
+    "cross_platform": "PASS (GitHub Actions run 48361303747 core Linux/Windows; run 48361303733 stable-wheel STDIO and package2 acceptance Linux/Windows; run 48361303725 Windows PowerShell 5.1/7 template checks)"
+  },
+  "accepted_candidate": {
+    "version": "0.2.5",
+    "wheel_path": "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl",
+    "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+    "mcp_sdk": "2.3.0"
+  },
+  "frozen_package2_validation": {
+    "status": "PASS_OFFLINE_REMEDIATION",
+    "evaluator_snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d1e6b",
+    "freeze_unchanged": true,
+    "acceptance_suite": "144/144 PASS",
+    "installed_core_runtime_suite": "28/28 PASS",
+    "github_actions_run": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48361303733",
+    "platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "windows_powershell": [
+      "5.1",
+      "7"
+    ]
+  },
+  "post_consumer_migration_rebuild": {
+    "source_commit": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+    "source_archive_sha256": "da5d64178a17b3b44760524ecad7e7230cfb36d399d8d5b383d7dcd5bef4dd39",
+    "source_archive_paths": [
+      "mcp core/pyproject.toml",
+      "mcp core/LICENSE",
+      "mcp core/src/"
+    ],
+    "build_frontend": "pip wheel --no-deps --no-build-isolation",
+    "source_date_epoch": "0",
+    "environment": {
+      "python": "3.12.14",
+      "pip": "25.0.1",
+      "setuptools": "84.2.1",
+      "wheel_distribution_installed": false
+    },
+    "independent_source_extracts": [
+      {
+        "source": "/tmp/p4-wheel-rebuild.EVDehi/source-a/mcp core",
+        "output": "/tmp/p4-wheel-rebuild.EVDehi/out-a/shahab_mcp_core-0.2.5-py3-none-any.whl",
+        "exit_code": 0,
+        "size_bytes": 56180,
+        "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
+      },
+      {
+        "source": "/tmp/p4-wheel-rebuild.EVDehi/source-b/mcp core",
+        "output": "/tmp/p4-wheel-rebuild.EVDehi/out-b/shahab_mcp_core-0.2.5-py3-none-any.whl",
+        "exit_code": 0,
+        "size_bytes": 56180,
+        "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
+      }
+    ],
+    "two_builds_identical": true,
+    "accepted_candidate_byte_comparison": "PASS; both independent outputs match the approved 0.2.5 Wheel byte-for-byte",
+    "accepted_candidate_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
+  }
+}

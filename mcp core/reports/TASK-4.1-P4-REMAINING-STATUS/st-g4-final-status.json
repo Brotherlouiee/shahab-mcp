@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "mission": "TASK-4.1-P4-FINAL-CLOSURE",
+  "evaluated_utc": "2026-12-11T20:32:54Z",
+  "final_skill_path": ".agents/skills/bank-mcp-builder/SKILL.md",
+  "final_skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
+  "revision": 13,
+  "structural_status": "PASS",
+  "activation_status": "NOT_EVALUATED",
+  "blocker": "PLUGIN_ACTIVATION_NOT_OBSERVABLE_IN_PRIMARY_RESPONSE_RUNTIME",
+  "observations": {
+    "primary_conversation_plugin_tag_present": true,
+    "owner_reported_plugin_version": "0.1.2",
+    "plugin_tool_or_result_exposed_to_response_runtime": false,
+    "active_skill_content_sha256_observed": false,
+    "owner_says_plugin_is_skill_type_without_dedicated_mcp_server": true,
+    "codex_mcp_list_is_activation_health_signal": false,
+    "prior_secondary_cli_probe_used_for_current_conclusion": false,
+    "prior_successful_lookup_and_stdio_tests_repeated": false,
+    "network_policy_changed": false,
+    "code_or_skill_changed": false
+  },
+  "reason": "In the primary conversation where the owner selected @bank-mcp-builder, this response runtime exposes no callable plugin operation or active-skill response/event. The owner states the plugin is current version 0.1.2 and is skill-type with no dedicated MCP Server. Therefore activation is NOT_EVALUATED here; the earlier secondary CLI 403 and empty codex mcp list are excluded as plugin-health signals.",
+  "owner_next_test": "In the same primary session, capture a direct @bank-mcp-builder plugin invocation/result and active skill content. The plugin tool/result must be exposed to this response runtime; do not infer activation from local skill hashes, prior direct lookup, prior STDIO test, secondary CLI state, or codex mcp list.",
+  "previous_blocker": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY",
+  "latest_attempt": {
+    "mission": "TASK-4.1-P4-ST-G4-FINAL-ACTIVATION",
+    "scope": "primary Codex conversation only; activation-only follow-up",
+    "local_date": "2026-12-12",
+    "plugin_id": "plugins_6b1c6cf291808191a43692e99105743c",
+    "owner_reported_version": "0.1.2",
+    "version_independently_observed": false,
+    "owner_selected_plugin_tag_present": true,
+    "callable_plugin_tool_exposed": false,
+    "plugin_invocation_or_result_observed": false,
+    "active_skill_content_observed": false,
+    "activation_status": "NOT_EVALUATED",
+    "gate_result": "P4-G1/P4-G4/P4-G5 remain partial pending visible primary-session activation evidence."
+  },
+  "previous_reason": "A fresh ephemeral Codex CLI session initialized but could not reach its ChatGPT backend (proxy HTTP CONNECT 403); this was a secondary session and is not evidence about the primary session selected by the owner.",
+  "owner_exception": {
+    "recorded_date": "2026-12-12",
+    "source": "Owner message executing this attached mission in the current conversation",
+    "owner_text": [
+      "محدودیت احراز فعال‌سازی ST-G4 را به‌عنوان استثنای مستند، می پذیریم.",
+      "ادغام هم بعد از اصلاح همه این موارد انجام می شود."
+    ],
+    "scope": "Accepts the ST-G4 activation observability limitation as a documentary exception for the final package decision only; does not accept or waive other technical failures, wheel/hash mismatches, tests, environment deployment, or current acceptance gaps.",
+    "acceptance_disposition": "ACCEPTED_DOCUMENTARY_EXCEPTION_NON_BLOCKING_FOR_PACKAGE_DECISION"
+  },
+  "acceptance_disposition": {
+    "technical_activation_status": "NOT_EVALUATED",
+    "exception": "ACCEPTED_DOCUMENTARY_EXCEPTION_NON_BLOCKING_FOR_PACKAGE_DECISION",
+    "merge_release": "NOT_APPROVED; owner decision remains separate"
+  },
+  "current_disposition_note": "Owner documentary exception is accepted and nonblocking. owner_next_test and latest_attempt.gate_result describe the previous activation attempt, not a remaining requirement for package closure."
+}

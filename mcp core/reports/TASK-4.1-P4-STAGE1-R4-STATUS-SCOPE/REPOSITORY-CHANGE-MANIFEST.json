@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "hash_algorithm": "SHA-256",
+  "file_count": 7,
+  "manifest_self_excluded": true,
+  "files": [
+    {
+      "path": "R4-count-correction.json",
+      "size_bytes": 13776,
+      "sha256": "f32b24704d01deb81d8fc89afc71f227d82c9b3a2544f01118a7537272dcbcb5"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 3050,
+      "sha256": "62bb62d1b6c13f719a7d142f17c732468e346e891b5eaae5f85c29064f83a1bd"
+    },
+    {
+      "path": "STATUS-SCOPE-ADDENDUM-v1-fa.md",
+      "size_bytes": 2056,
+      "sha256": "6fff1e3daa0e71ad79508cd13dec8c606aee7db679aa8a5fcde5c1b76d5d5505"
+    },
+    {
+      "path": "STATUS-SCOPE-ADDENDUM-v1.json",
+      "size_bytes": 3495,
+      "sha256": "3c34b4155fcc593def9fea82aa708d97d73d1f59f2c753aefe2fd8825ec29f8c"
+    },
+    {
+      "path": "STATUS-SCOPE-CHANGELOG.json",
+      "size_bytes": 835,
+      "sha256": "f111cb6bb38d5de72f9799d31a747ca0784ae734ab57bcf6d28938e2cbda7c85"
+    },
+    {
+      "path": "TASK-4.1-P4-STAGE1-R4-STATUS-SCOPE-PUBLIC.zip",
+      "size_bytes": 666134,
+      "sha256": "b7ca9bf029f27a0f2cb3d568814de3b04668b70957baf6006ccf210388b6b180"
+    },
+    {
+      "path": "r4-count-validation.json",
+      "size_bytes": 13776,
+      "sha256": "f32b24704d01deb81d8fc89afc71f227d82c9b3a2544f01118a7537272dcbcb5"
+    }
+  ]
+}

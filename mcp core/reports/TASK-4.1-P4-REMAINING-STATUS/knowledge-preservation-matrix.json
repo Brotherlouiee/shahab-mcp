@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "status": "TECHNICAL_REVIEW_COMPLETE_OWNER_ACCEPTANCE_PENDING",
+  "p4_g3": "READY_FOR_OWNER_REVIEW_PENDING_OWNER_ACCEPTANCE",
+  "baseline": {
+    "sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
+    "nodes": 87,
+    "directed_relations": 82,
+    "hyperedges": 1
+  },
+  "candidate": {
+    "sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+    "nodes": 170,
+    "directed_relations": 200,
+    "hyperedges": 3,
+    "unique_directed_endpoint_pairs": 195,
+    "graphify_post_build_edges": 195,
+    "unassigned_community_nodes": 0
+  },
+  "preservation": {
+    "all_87_historical_node_ids_present": true,
+    "all_82_directional_relation_signatures_and_core_fields_preserved": true,
+    "historical_hyperedge_preserved_exactly": true,
+    "missing_or_dangling_endpoints": 0,
+    "self_loops": 0,
+    "duplicate_directed_endpoint_pairs": 0,
+    "source_anchors_unchanged": 51,
+    "source_anchors_rebased": 237,
+    "unverified_source_anchors": 0,
+    "parent_docs_sha256": {
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86"
+    },
+    "parent_docs_unchanged": true,
+    "historical_hyperedge_preserved": true,
+    "distinct_relation_variants_collapsed_by_graphify": 5,
+    "source_locator_coverage_status": "All 504 lines classified; citations mechanically present where recorded, claim support not yet fully adjudicated."
+  },
+  "semantic_merge": {
+    "exact_synonym_mappings": 32,
+    "current_scope_refinements": 1,
+    "cross_source_exact_merges": 1,
+    "new_unique_concepts": 82,
+    "similar_but_non_synonymous_concepts_merged": false,
+    "historical_claims_preserved": true,
+    "crosswalk": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/semantic-crosswalk.json",
+    "source_reconciliation": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/source-reconciliation.json",
+    "source_node_count": 116,
+    "extracted_relations": 77,
+    "extracted_hyperedges": 2,
+    "semantic_claim_review": "COMPLETE_TECHNICAL_REVIEW_READY_FOR_OWNER_REVIEW",
+    "witness_reconciliation": {
+      "node_witnesses_reviewed": 61,
+      "node_witnesses_currently_extracted": 61,
+      "relation_witnesses_reviewed": 158,
+      "relation_witnesses_currently_extracted": 149,
+      "relation_witnesses_currently_inferred": 9,
+      "unreviewed_node_witnesses": 0,
+      "unreviewed_relation_witnesses": 0
+    }
+  },
+  "retrieval": {
+    "historical_suite": "C01-C09/S01-S10, 28 frozen cases",
+    "budget": 1800,
+    "depth": 1,
+    "baseline_source_hits": 28,
+    "prior_candidate_source_hits": 28,
+    "final_candidate_source_hits": 28,
+    "baseline_over_budget": 13,
+    "prior_candidate_over_budget": 16,
+    "final_candidate_over_budget": 17,
+    "baseline_mean_nodes": 19.64,
+    "prior_candidate_mean_nodes": 27.75,
+    "final_candidate_mean_nodes": 30.54,
+    "helper_historical_source_hits": 27,
+    "helper_historical_total": 28,
+    "helper_gq_essential_complete": 10,
+    "helper_gq_total": 10,
+    "helper_new_scenarios_complete": 8,
+    "helper_new_scenario_total": 8,
+    "helper_over_budget_cases": 0,
+    "model_token_telemetry": "NOT_MEASURED",
+    "status": "HISTORICAL_ONLY_PRECORRECTION_GRAPH; final-graph S09 checked separately",
+    "baseline_all_expected_anchor_cases": 26,
+    "prior_candidate_all_expected_anchor_cases": 25,
+    "final_candidate_all_expected_anchor_cases": 25,
+    "baseline_matched_expected_anchors": "38/40",
+    "prior_candidate_matched_expected_anchors": "37/40",
+    "final_candidate_matched_expected_anchors": "37/40",
+    "graph_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+    "scope_note": "All counts in this section are historical retrieval observations for the pre-correction candidate graph SHA 4635…; this scoped correction did not rerun the full suite. Final-graph targeted S09 evidence is recorded separately."
+  },
+  "owner_independent_review": {
+    "required": true,
+    "status": "PENDING",
+    "files": [
+      "Graphify_MCP_Documents_Graph.json",
+      "Graphify_MCP_Documents_Graph.md",
+      "Graphify_MCP_Documents_Graph.manifest.json",
+      "knowledge-preservation-matrix.json",
+      "graph-audit/semantic-crosswalk.json",
+      "graph-audit/source-reconciliation.json",
+      "graph-audit/historical-retrieval-comparison.json",
+      "graph-audit/retrieval-results.json"
+    ],
+    "merge_tag_release_publication": "Separate owner approval required; none performed."
+  }
+}

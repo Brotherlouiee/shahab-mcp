@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "mission": "TASK-4.1-P4-FINAL-CLOSURE",
+  "recorded_utc": "2026-12-11T20:32:54Z",
+  "cwd": "mcp core/",
+  "command": "python -B scripts/lookup_knowledge.py \"wheel provenance and retrieval preflight\" --limit 5",
+  "python": "3.12.14",
+  "lookup_sha256": "7c7e4964e11ff59239daafb832a9d1b077ff24481b6910d97106e89e05e88bfd",
+  "graph_json_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+  "graph_manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6",
+  "result": {
+    "status": "VERIFIED_FILES_LOOKUP",
+    "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+    "matches": [
+      {
+        "label": "Wheel، RECORD و provenance نصب",
+        "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "درس PR14، خطوط 243–246",
+        "read_actual_source": true,
+        "related": [
+          {
+            "label": "هویت Wheel و استقلال Runtime",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "بخش 4، خطوط 115، 134–142",
+            "read_actual_source": true,
+            "relation": "implements",
+            "confidence": "EXTRACTED"
+          }
+        ]
+      },
+      {
+        "label": "اثبات نسخه و منشأ Wheel مرجع",
+        "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "L23-L31",
+        "read_actual_source": true,
+        "related": [
+          {
+            "label": "وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "L34-L44",
+            "read_actual_source": true,
+            "relation": "conceptually_related_to",
+            "confidence": "EXTRACTED"
+          },
+          {
+            "label": "Wheel نسخه‌دار و حد اعتبار fixture",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "43",
+            "read_actual_source": true,
+            "relation": "qualifies",
+            "confidence": "EXTRACTED"
+          }
+        ]
+      },
+      {
+        "label": "گراف فقط نمایهٔ بازیابی است؛ اسناد مرجع حقیقت‌اند — graph as retrieval index",
+        "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "11,93",
+        "read_actual_source": true,
+        "related": [
+          {
+            "label": "ثبت نسخه و SHA-256 اسناد، skill، گراف و Wheel",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "L17-L19",
+            "read_actual_source": true,
+            "relation": "includes",
+            "confidence": "INFERRED"
+          },
+          {
+            "label": "ممیزی رفتاری بازیابی گراف با query، نتیجه و تصمیم",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "L205-L207",
+            "read_actual_source": true,
+            "relation": "conceptually_related_to",
+            "confidence": "EXTRACTED"
+          },
+          {
+            "label": "دروازهٔ دانش پیش از retry، تغییر یا اعلام مانع",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "L70-L74",
+            "read_actual_source": true,
+            "relation": "conceptually_related_to",
+            "confidence": "EXTRACTED"
+          }
+        ]
+      },
+      {
+        "label": "نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring",
+        "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "37",
+        "read_actual_source": true,
+        "related": [
+          {
+            "label": "محیط مستقل، نصب Wheel و حفظ lock — independent installation and lock",
+            "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+            "source_location": "28,35-36",
+            "read_actual_source": true,
+            "relation": "references",
+            "confidence": "EXTRACTED"
+          }
+        ]
+      },
+      {
+        "label": "گیت‌های بسته، Wheel و اسکیل",
+        "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "درس PR12–PR14، خطوط 247–250",
+        "read_actual_source": true,
+        "related": [
+          {
+            "label": "حفظ Freeze و رد قبولی صوری",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "درس PR13، خطوط 239–242",
+            "read_actual_source": true,
+            "relation": "qualifies",
+            "confidence": "INFERRED"
+          },
+          {
+            "label": "تفکیک گیت‌های G1 تا G3",
+            "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+            "source_location": "254",
+            "read_actual_source": true,
+            "relation": "conceptually_related_to",
+            "confidence": "EXTRACTED"
+          }
+        ]
+      }
+    ]
+  }
+}

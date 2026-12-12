@@ -1,0 +1,84 @@
+{
+  "baseline_graph_sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
+  "candidate_graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+  "baseline_counts": {
+    "nodes": 87,
+    "directed_links": 82,
+    "hyperedges": 1
+  },
+  "candidate_counts": {
+    "nodes": 170,
+    "directed_links": 200,
+    "hyperedges": 3,
+    "directed_unique_endpoint_pairs": 195,
+    "graphify_post_build_edges": 195,
+    "communities": 20,
+    "unassigned_nodes": 0
+  },
+  "all_87_baseline_node_ids_preserved": true,
+  "missing_baseline_node_ids": [],
+  "all_82_baseline_directed_relations_preserved": true,
+  "missing_baseline_relations": [],
+  "baseline_relation_direction_and_relation_type_preserved": true,
+  "baseline_relation_core_fields_preserved": true,
+  "baseline_relation_core_field_differences": [],
+  "baseline_hyperedge_preserved": true,
+  "missing_baseline_hyperedges": [],
+  "baseline_hyperedge_field_differences": [],
+  "baseline_hyperedge_source_location_correction": {
+    "id": "public_mcp_tool_surface",
+    "previous_location": "7,84,86,90-104",
+    "current_location": "7,109-125",
+    "historical_location_retained": "7,84,86,90-104"
+  },
+  "self_loop_count": 0,
+  "missing_or_dangling_edge_endpoints": [],
+  "dangling_hyperedge_nodes": [],
+  "directed_endpoint_pair_unique": false,
+  "directed_unique_endpoint_pairs": 195,
+  "same_endpoint_relation_variants": 5,
+  "graphify_query_projection": "Graphify 0.9.125 diagnose uses directed DiGraph projection; 195 endpoint-pair edges while JSON preserves 200 signatures including five parallel endpoint groups.",
+  "source_anchors_unchanged": 51,
+  "source_anchors_rebased": 237,
+  "unverified_source_anchors": 0,
+  "source_anchor_semantic_status": "Locator presence verified mechanically; proposition-level support review remains pending.",
+  "baseline_node_identity_count": 87,
+  "current_read_scope_corrected": "سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02",
+  "historical_get_only_claim_preserved_as_history": true,
+  "source_files": [
+    "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+  ],
+  "parent_sources_sha256": {
+    "SHAHAB_MCP_ENGINEERING_LESSONS.md": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
+    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86"
+  },
+  "provenance_normalization": {
+    "nodes_with_source_evidence": 170,
+    "nodes_total": 170,
+    "links_with_relation_evidence": 200,
+    "links_total": 200,
+    "hyperedges_with_source_evidence": 3,
+    "hyperedges_total": 3,
+    "semantic_support_review": "PENDING"
+  },
+  "source_line_status_counts": {
+    "STRUCTURAL_NO_STANDALONE_PROPOSITION": 239,
+    "SOURCE_METADATA_NOT_KNOWLEDGE_CLAIM": 2,
+    "CITED_CLAIM_SEMANTICALLY_SUPPORTED": 263
+  },
+  "crosswalk_counts": {
+    "extracted_nodes": 116,
+    "extracted_relations": 77,
+    "extracted_hyperedges": 2,
+    "records": 195
+  },
+  "semantic_support_review": "COMPLETE: 170 nodes / 200 directed relations / 3 hyperedges and 263 source claim lines reviewed against approved current text; 87/82/1 historical baseline retained; 36 candidate relations source-supported and 6 inferred relationships explicitly retained; owner acceptance pending.",
+  "provenance_corrections": {
+    "reason": "section number 3 had been parsed as source line 3 in two current locators",
+    "corrected_items": 5,
+    "historical_knowledge_changed": false,
+    "node_ids_or_edge_signatures_changed": false,
+    "parent_sources_changed": false
+  }
+}

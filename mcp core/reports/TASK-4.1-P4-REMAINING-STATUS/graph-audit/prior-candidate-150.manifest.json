@@ -1,0 +1,243 @@
+{
+  "manifest_version": 2,
+  "status": "CANDIDATE_READY_FOR_OWNER_AUDIT; P4-G3_OPEN",
+  "graphify_version": "0.9.125",
+  "graphify_executable": "/workspace/.tools/graphify/bin/graphify",
+  "generation_method": "Full-document semantic extraction by host agent per installed Graphify Codex skill/spec, followed by Graphify CLI cluster-only and diagnose; no API key or third-party backend was used.",
+  "commands": [
+    "graphify cluster-only /tmp/pr15-graph-stage --no-viz --no-label",
+    "graphify diagnose multigraph --graph Graphify_MCP_Documents_Graph.json --json --directed"
+  ],
+  "baseline_graph": {
+    "sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
+    "nodes": 87,
+    "directed_edges": 82,
+    "hyperedges": 1
+  },
+  "inputs": {
+    "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md": {
+      "sha256": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
+      "size_bytes": 74757,
+      "lines": 273
+    },
+    "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": {
+      "sha256": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86",
+      "size_bytes": 56487,
+      "lines": 231
+    }
+  },
+  "extraction": {
+    "complete_source_lines": 504,
+    "documents": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "coverage_lines": 273,
+        "nodes": 37,
+        "edges": 26,
+        "hyperedges": 1,
+        "sha256": "57e10e25bef6b0648235e9eb5e4b6c9a2678c3a2d8d5902c92a9ddf105fd0c6a"
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "coverage_lines": 231,
+        "nodes": 56,
+        "edges": 51,
+        "hyperedges": 1,
+        "sha256": "565234e2a3f2d6688bb18c76e72fdf30b8a42ae0efe88dbec22128c96222356d"
+      }
+    ],
+    "node_count": 93,
+    "edge_count": 77,
+    "hyperedge_count": 2
+  },
+  "semantic_merge": {
+    "exact_synonym_merges": 29,
+    "current_scope_refinements": 1,
+    "cross_source_exact_merges": 1,
+    "new_unique_concepts": 62,
+    "rule": "Only exact synonyms were mapped to historical IDs. Related concepts remain separate; relationships and provenance are explicit. The one current-scope refinement updates stale GET-only wording to the approved SD-D02-bounded policy and retains the old claim in historical_claim."
+  },
+  "preservation": {
+    "baseline_graph_sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
+    "candidate_graph_sha256": "c8717ba5a8c62b840d134bd3857e103b54722b26fe07355433905bf46e344c24",
+    "baseline_counts": {
+      "nodes": 87,
+      "directed_links": 82,
+      "hyperedges": 1
+    },
+    "candidate_counts": {
+      "nodes": 150,
+      "directed_links": 159,
+      "hyperedges": 3,
+      "communities": 25
+    },
+    "all_87_baseline_node_ids_preserved": true,
+    "missing_baseline_node_ids": [],
+    "all_82_baseline_directed_relations_preserved": true,
+    "missing_baseline_relations": [],
+    "baseline_relation_direction_and_relation_type_preserved": true,
+    "baseline_relation_core_fields_preserved": true,
+    "baseline_relation_core_field_differences": [],
+    "baseline_hyperedge_preserved": true,
+    "missing_baseline_hyperedges": [],
+    "baseline_hyperedge_field_differences": [],
+    "self_loop_count": 0,
+    "missing_or_dangling_edge_endpoints": [],
+    "dangling_hyperedge_nodes": [],
+    "directed_endpoint_pair_unique": true,
+    "directed_unique_endpoint_pairs": 159,
+    "source_anchors_unchanged": 51,
+    "source_anchors_rebased": 237,
+    "unverified_source_anchors": [],
+    "baseline_node_identity_count": 87,
+    "current_read_scope_corrected": "سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02",
+    "historical_get_only_claim_preserved_as_history": true,
+    "source_files": [
+      "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
+    ],
+    "parent_sources_sha256": {
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86"
+    }
+  },
+  "graph_counts": {
+    "nodes": 150,
+    "directed_edges": 159,
+    "hyperedges": 3,
+    "communities": 25,
+    "isolated_nodes": 0,
+    "unverified_nodes": 0
+  },
+  "relation_structure_diagnostic": {
+    "missing_endpoint_edges": 0,
+    "dangling_endpoint_edges": 0,
+    "self_loop_edges": 0,
+    "directed_same_endpoint_collapsed_edges": 0,
+    "raw_edge_count": 159,
+    "post_build_graph_type": "DiGraph",
+    "post_build_error": ""
+  },
+  "retrieval_comparison": {
+    "historical_suite_id": "C01-C09/S01-S10 (28 fixed cases)",
+    "budget": 1800,
+    "depth": 1,
+    "baseline_source_hit_passes": 28,
+    "current_source_hit_passes": 28,
+    "baseline_over_budget_cases": 13,
+    "current_over_budget_cases": 16,
+    "baseline_mean_nodes": 19.64,
+    "current_mean_nodes": 27.75,
+    "focused_new_queries": 8,
+    "focused_new_query_passes": 8,
+    "broad_default_query": {
+      "retrieved_nodes": 22,
+      "precision_on_expected": 0.09090909090909091,
+      "over_budget": true,
+      "budget": 1800
+    },
+    "same_query_with_seed_context": {
+      "retrieved_nodes": 4,
+      "precision_on_expected": 1.0,
+      "over_budget": false,
+      "budget": 1800
+    },
+    "status": "PARTIAL: broad unseeded retrieval remains low-precision and over budget; same-budget seed/context narrows it.",
+    "report": "TASK-4.1-P4-REMAINING-STATUS/GRAPH-SEMANTIC-AUDIT-AND-RETRIEVAL-2026-12-09.md"
+  },
+  "outputs": {
+    "Graphify_MCP_Documents_Graph.json": {
+      "sha256": "321a9261f80583f1942421833b383940b51c24ca6a21276b8fd8425d6edb14a7",
+      "size_bytes": 220156
+    },
+    "Graphify_MCP_Documents_Graph.md": {
+      "sha256": "d1e3b1d11604d7d14daef970d9ad9046e477ffa4af3e7c17af763e647793c57e",
+      "size_bytes": 109180
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/knowledge-preservation-matrix.json": {
+      "sha256": "0c4ddf7f6778f7b06aaa265fcefa68f2f87b5454e9616d3dab88c4da3c2cc000",
+      "size_bytes": 3023
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/GRAPH-SEMANTIC-AUDIT-AND-RETRIEVAL-2026-12-09.md": {
+      "sha256": "9c70e913d36f53813d486e0e2656e9a5037eaa41cae8b30057f63b2f4da588ee",
+      "size_bytes": 9251
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/execution_ledger.jsonl": {
+      "sha256": "9043537cafdd5caf2dfbe073d1b8b17d4fe75d9dfab18ca3ae08eedd3a10e7c5",
+      "size_bytes": 2689
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/preservation-audit.json": {
+      "sha256": "87ba08b86c57724a811e46168ceb7c504793cdd96f88bcdb0e008af7fba2c9ab",
+      "size_bytes": 1788
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/source-reconciliation.json": {
+      "sha256": "4357598a952f08b668631fb4892aef057b1424b26e04a9ade04cd071770666ab",
+      "size_bytes": 73712
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/semantic-crosswalk.json": {
+      "sha256": "2912737a66c96da0592af1e6ba454b655165c2111c951c4e9cecbe2a65258a36",
+      "size_bytes": 38450
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/previous-retrieval-results.json": {
+      "sha256": "fc86429ea4007aee64bfd892ee67b1f4508af898aea7e6f3f26d6bc0e4bd08fa",
+      "size_bytes": 21956
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/historical-retrieval-comparison.json": {
+      "sha256": "d7c2566b7f507148cd15ac07be7f78554492fd249754ba3aad84d446c6042768",
+      "size_bytes": 102855
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/retrieval-results.json": {
+      "sha256": "ff3dc1cb14a7a50ad13ef1dddff4a3df56182ecb8f9488f4dc62d4c971ec3497",
+      "size_bytes": 15586
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/diagnose-multigraph.json": {
+      "sha256": "beb5f7eb05b13200a9a25e1e78cf9a988457b73abb5cfdfcc5e7396ab77889d2",
+      "size_bytes": 3178
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline-relation-source-audit.json": {
+      "sha256": "6d30751d6d89fde3e45971f95aac4cbd4db19472cadf74a0c5ed93958583cc0f",
+      "size_bytes": 80026
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/extraction/combined-source-extraction.json": {
+      "sha256": "72296940377d438dbbf847f5cda091a6be96ab1ee5f8c14f3b3953ee7b847b8a",
+      "size_bytes": 81671
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.json": {
+      "sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
+      "size_bytes": 95795
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/baseline/Graphify_MCP_Documents_Graph.manifest.json": {
+      "sha256": "075a3a6d59a3d5b3892a204487d064aec0b06babbfd3a402ac09d18528469742",
+      "size_bytes": 3135
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/extraction/SHAHAB_MCP_ENGINEERING_LESSONS.extraction.json": {
+      "sha256": "57e10e25bef6b0648235e9eb5e4b6c9a2678c3a2d8d5902c92a9ddf105fd0c6a",
+      "size_bytes": 33156
+    },
+    "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/extraction/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.extraction.json": {
+      "sha256": "565234e2a3f2d6688bb18c76e72fdf30b8a42ae0efe88dbec22128c96222356d",
+      "size_bytes": 43310
+    }
+  },
+  "owner_review": {
+    "required": true,
+    "scope": [
+      "Graphify_MCP_Documents_Graph.json",
+      "Graphify_MCP_Documents_Graph.md",
+      "Graphify_MCP_Documents_Graph.manifest.json",
+      "knowledge-preservation-matrix.json",
+      "graph-audit/semantic-crosswalk.json",
+      "graph-audit/source-reconciliation.json",
+      "graph-audit/historical-retrieval-comparison.json",
+      "graph-audit/retrieval-results.json"
+    ],
+    "status": "PENDING_INDEPENDENT_AUDIT",
+    "p4_g3": "OPEN_PENDING_INDEPENDENT_AUDIT",
+    "merge_tag_release_publication": "Separate owner approval required; none performed."
+  },
+  "manifest_hash_policy": "Manifest does not hash itself.",
+  "graphify_command": "/workspace/.tools/graphify/bin/graphify cluster-only <approved-source-stage> --no-viz --no-label",
+  "graphify_diagnose_command": "/workspace/.tools/graphify/bin/graphify diagnose multigraph --graph \"mcp core/docs/Graphify_MCP_Documents_Graph.json\" --json --directed",
+  "graphify_query_command": "/workspace/.tools/graphify/bin/graphify query <fixed-query> --graph \"mcp core/docs/Graphify_MCP_Documents_Graph.json\" --budget 1800 --depth 1",
+  "graphify_cli_version": "0.9.125"
+}

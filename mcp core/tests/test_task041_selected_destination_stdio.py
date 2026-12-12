@@ -45,7 +45,7 @@ class TestHostAuthorization(ReadAuthorizationProvider):
         return (bank_id == self.allow["bank_id"] and operation in {"read_source", "read_selected_destination"}
                 and method == "GET" and len(request_sha256) == 64 and len(artifact.get("sha256", "")) == 64)
 
-if version("shahab-mcp-core") != "0.2.5.dev13":
+if version("shahab-mcp-core") != "0.2.5":
     raise RuntimeError("candidate_wheel_version_mismatch")
 root=Path(sys.argv[1])
 profile=load_profile(root/"config"/"bank_profile.json")

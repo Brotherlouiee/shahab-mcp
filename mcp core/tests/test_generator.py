@@ -35,7 +35,7 @@ class GeneratorTests(unittest.IsolatedAsyncioTestCase):
    self.assertEqual(artifact['repository_reference'],_approved_candidate()['wheel_path'])
    self.assertFalse((out/'src'/'shahab_mcp_core').exists())
    readme=(out/'README.md').read_text(encoding='utf-8')
-   self.assertIn('0.2.5.dev13',readme);self.assertIn(name.strip(),readme)
+   self.assertIn('0.2.5',readme);self.assertIn(name.strip(),readme)
    for token in ('{{CORE_VERSION}}','{{CORE_SHA256}}','{{CORE_SDK_VERSION}}','{{BANK_NAME_TEXT}}'):
     self.assertNotIn(token,readme)
  def test_generator_rejects_wrong_artifact_instead_of_downgrading(self):

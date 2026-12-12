@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "checks": {
+    "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+    "source_sha256": {
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86"
+    },
+    "counts": {
+      "nodes": 170,
+      "directed_edges": 200,
+      "hyperedges": 3
+    },
+    "endpoint_pairs": 195,
+    "parallel_endpoint_groups": 5,
+    "unassigned_community_nodes": 0,
+    "locator_numbers_checked": 3932,
+    "invalid_source_refs_or_locators": [],
+    "baseline": {
+      "nodes": 87,
+      "relations": 82,
+      "hyperedges": 1,
+      "missing_node_ids": [],
+      "missing_relation_signatures": []
+    },
+    "crosswalk": {
+      "extraction_nodes": 116,
+      "extraction_relations": 77,
+      "extraction_hyperedges": 2,
+      "records": 237,
+      "source_lines_audited": 504,
+      "source_line_status_counts": {
+        "STRUCTURAL_NO_STANDALONE_PROPOSITION": 239,
+        "SOURCE_METADATA_NOT_KNOWLEDGE_CLAIM": 2,
+        "CITED_CLAIM_SEMANTICALLY_SUPPORTED": 263
+      }
+    },
+    "candidate_only_relation_review": {
+      "rows": 42,
+      "counts": {
+        "INFERRED_RETAINED": 6,
+        "SOURCE_SUPPORTED": 36
+      },
+      "graph_input_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d"
+    },
+    "open_acceptance_gates": {
+      "owner_review": "PENDING: owner to review final graph, manifest, preservation matrix, semantic crosswalk/source audit, and Graphify retrieval evidence."
+    }
+  },
+  "issues": [],
+  "semantic_or_token_gates_open": true
+}

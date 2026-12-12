@@ -1,0 +1,317 @@
+{
+  "query_set_version": 2,
+  "graph": "/workspace/pr15-continuation/mcp core/docs/Graphify_MCP_Documents_Graph.json",
+  "cases": [
+    {
+      "id": "GQ01_POST_scope_seeded",
+      "question": "POST",
+      "seed_node_id": "docs_shared_readonly_post_sd_d02",
+      "contexts": [
+        "policy",
+        "mission-policy"
+      ],
+      "budget": 1800,
+      "depth": 1,
+      "exit_code": 0,
+      "expected_node_ids": [
+        "docs_shared_readonly_post_sd_d02",
+        "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
+        "docs_bank_public_mcp_development_playbook_no_write_login_transactions"
+      ],
+      "retrieved_node_ids": [
+        "docs_shared_readonly_post_sd_d02",
+        "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
+        "docs_bank_public_mcp_development_playbook_no_write_login_transactions"
+      ],
+      "expected_retrieved": [
+        "docs_shared_readonly_post_sd_d02",
+        "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
+        "docs_bank_public_mcp_development_playbook_no_write_login_transactions"
+      ],
+      "expected_coverage": 1.0,
+      "precision_on_expected": 1.0,
+      "over_budget": false,
+      "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start (given): ['POST خواندنی با مجوز دقیق SD-D02'] | Context: policy, mission-policy (explicit) | 3 nodes found"
+    },
+    {
+      "id": "GQ02_transport_evidence_seeded",
+      "question": "DNS",
+      "seed_node_id": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+      "contexts": [
+        "network"
+      ],
+      "budget": 1800,
+      "depth": 1,
+      "exit_code": 0,
+      "expected_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+        "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+        "docs_shahab_mcp_engineering_lessons_rea_vs_html_parser"
+      ],
+      "retrieved_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+        "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+        "docs_shahab_mcp_engineering_lessons_rea_vs_html_parser"
+      ],
+      "expected_retrieved": [
+        "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+        "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+        "docs_shahab_mcp_engineering_lessons_rea_vs_html_parser"
+      ],
+      "expected_coverage": 1.0,
+      "precision_on_expected": 1.0,
+      "over_budget": false,
+      "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start (given): ['تفکیک لایه\\u200cهای خطای شبکه و منبع'] | Context: network (explicit) | 3 nodes found"
+    },
+    {
+      "id": "GQ03_host_budget_seeded",
+      "question": "budget",
+      "seed_node_id": "docs_shahab_mcp_engineering_lessons_host_owned_budget",
+      "contexts": [
+        "budget"
+      ],
+      "budget": 1800,
+      "depth": 1,
+      "exit_code": 0,
+      "expected_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_host_owned_budget",
+        "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance"
+      ],
+      "retrieved_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_host_owned_budget",
+        "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance"
+      ],
+      "expected_retrieved": [
+        "docs_shahab_mcp_engineering_lessons_host_owned_budget",
+        "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance"
+      ],
+      "expected_coverage": 1.0,
+      "precision_on_expected": 1.0,
+      "over_budget": false,
+      "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start (given): ['بودجه تجمعی با مرجعیت میزبان'] | Context: budget (explicit) | 2 nodes found"
+    },
+    {
+      "id": "GQ04_DOM_context_seeded",
+      "question": "DOM context",
+      "seed_node_id": "docs_bank_public_mcp_development_playbook_dom_link_context",
+      "contexts": [
+        "content"
+      ],
+      "budget": 1800,
+      "depth": 1,
+      "exit_code": 0,
+      "expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_dom_link_context",
+        "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+        "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links"
+      ],
+      "retrieved_node_ids": [
+        "docs_bank_public_mcp_development_playbook_dom_link_context",
+        "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links",
+        "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow"
+      ],
+      "expected_retrieved": [
+        "docs_bank_public_mcp_development_playbook_dom_link_context",
+        "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+        "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links"
+      ],
+      "expected_coverage": 1.0,
+      "precision_on_expected": 1.0,
+      "over_budget": false,
+      "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start (given): ['بافت محدود و منبع\\u200cدار پیوند از DOM'] | Context: content (explicit) | 3 nodes found"
+    },
+    {
+      "id": "GQ05_graph_source_authority_seeded",
+      "question": "graph",
+      "seed_node_id": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+      "contexts": [
+        "graph-retrieval"
+      ],
+      "budget": 1800,
+      "depth": 1,
+      "exit_code": 0,
+      "expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+        "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+        "docs_bank_public_mcp_development_playbook_knowledge_gate"
+      ],
+      "retrieved_node_ids": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+        "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+        "docs_bank_public_mcp_development_playbook_knowledge_gate"
+      ],
+      "expected_retrieved": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+        "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+        "docs_bank_public_mcp_development_playbook_knowledge_gate"
+      ],
+      "expected_coverage": 1.0,
+      "precision_on_expected": 1.0,
+      "over_budget": false,
+      "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start (given): ['گراف فقط نمایهٔ بازیابی است؛ اسناد مرجع حقیقت\\u200cاند — graph as retrieval index'] | Context: graph-retrieval (explicit) | 4 nodes found"
+    },
+    {
+      "id": "GQ06_fixed_acceptance_seeded",
+      "question": "20Q",
+      "seed_node_id": "docs_shahab_mcp_engineering_lessons_20_question_acceptance",
+      "contexts": [
+        "testing"
+      ],
+      "budget": 1800,
+      "depth": 1,
+      "exit_code": 0,
+      "expected_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_20_question_acceptance",
+        "docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke"
+      ],
+      "retrieved_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_20_question_acceptance",
+        "docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke"
+      ],
+      "expected_retrieved": [
+        "docs_shahab_mcp_engineering_lessons_20_question_acceptance",
+        "docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke"
+      ],
+      "expected_coverage": 1.0,
+      "precision_on_expected": 1.0,
+      "over_budget": false,
+      "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start (given): ['آزمون ثابت ۲۰ سؤال و rubric پنج\\u200cبعدی از ۲۰۰ — 20-question acceptance'] | Context: testing (explicit) | 2 nodes found"
+    },
+    {
+      "id": "GQ07_wheel_provenance_seeded",
+      "question": "wheel",
+      "seed_node_id": "docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring",
+      "contexts": [
+        "architecture-wheel"
+      ],
+      "budget": 1800,
+      "depth": 1,
+      "exit_code": 0,
+      "expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring",
+        "docs_bank_public_mcp_development_playbook_independent_installation_and_lock"
+      ],
+      "retrieved_node_ids": [
+        "docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring",
+        "docs_bank_public_mcp_development_playbook_independent_installation_and_lock"
+      ],
+      "expected_retrieved": [
+        "docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring",
+        "docs_bank_public_mcp_development_playbook_independent_installation_and_lock"
+      ],
+      "expected_coverage": 1.0,
+      "precision_on_expected": 1.0,
+      "over_budget": false,
+      "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start (given): ['نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring'] | Context: architecture-wheel (explicit) | 2 nodes found"
+    },
+    {
+      "id": "GQ08_gate_distinctions",
+      "question": "G1 G2 G3",
+      "seed_node_id": null,
+      "contexts": [
+        "testing"
+      ],
+      "budget": 1800,
+      "depth": 1,
+      "exit_code": 0,
+      "expected_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_gate_distinctions",
+        "docs_shahab_mcp_engineering_lessons_package_and_skill_gates"
+      ],
+      "retrieved_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_gate_distinctions",
+        "docs_shahab_mcp_engineering_lessons_package_and_skill_gates"
+      ],
+      "expected_retrieved": [
+        "docs_shahab_mcp_engineering_lessons_gate_distinctions",
+        "docs_shahab_mcp_engineering_lessons_package_and_skill_gates"
+      ],
+      "expected_coverage": 1.0,
+      "precision_on_expected": 1.0,
+      "over_budget": false,
+      "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['تفکیک گیت\\u200cهای G1 تا G3'] | Context: testing (explicit) | 2 nodes found"
+    },
+    {
+      "id": "GQ09_broad_graph_query_default",
+      "question": "گراف فقط نمایه است سند مرجع حقیقت است",
+      "seed_node_id": null,
+      "contexts": [],
+      "budget": 1800,
+      "depth": 1,
+      "exit_code": 0,
+      "expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph"
+      ],
+      "retrieved_node_ids": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_graphify_full_source_extraction",
+        "docs_bank_public_mcp_development_playbook_tool_read_document",
+        "docs_shahab_mcp_engineering_lessons_authoritative_sources",
+        "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+        "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+        "docs_bank_public_mcp_development_playbook_installed_graphify_guide",
+        "docs_shahab_mcp_engineering_lessons_knowledge_maintenance",
+        "docs_shared_readonly_post_sd_d02",
+        "docs_shahab_mcp_engineering_lessons_incremental_capability_workflow",
+        "docs_shahab_mcp_engineering_lessons_c04_document_candidate_and_verified_chain",
+        "docs_shahab_mcp_engineering_lessons_document_mime_signature_and_size",
+        "docs_shahab_mcp_engineering_lessons_absolute_crawler_ban",
+        "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+        "docs_bank_public_mcp_development_playbook_tool_contract_table",
+        "docs_bank_public_mcp_development_playbook_tool_documents",
+        "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary",
+        "docs_bank_public_mcp_development_playbook_knowledge_gate",
+        "docs_shahab_mcp_engineering_lessons_controlled_redirect",
+        "docs_shahab_mcp_engineering_lessons_no_recursive_link_traversal",
+        "docs_shahab_mcp_engineering_lessons_pdf_text_quality_and_ocr"
+      ],
+      "expected_retrieved": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph"
+      ],
+      "expected_coverage": 1.0,
+      "precision_on_expected": 0.09090909090909091,
+      "over_budget": true,
+      "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start: ['گراف فقط نمایهٔ بازیابی است؛ اسناد مرجع حقیقت\\u200cاند — graph as retrieval index', 'مرجعیت اسناد، کد و گراف', 'استخراج Graphify از متن کامل دو سند مادر', 'سیاست خواندن عمومی جاری: GET پیش\\u200cفرض؛ POST خواندنی فقط با مجوز دقیق SD-D02', 'ابزار خواندن سند (read_document) — read_document tool'] | 22 nodes found"
+    },
+    {
+      "id": "GQ10_broad_graph_query_context_seed",
+      "question": "گراف",
+      "seed_node_id": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+      "contexts": [
+        "graph-retrieval"
+      ],
+      "budget": 1800,
+      "depth": 1,
+      "exit_code": 0,
+      "expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+        "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+        "docs_bank_public_mcp_development_playbook_knowledge_gate"
+      ],
+      "retrieved_node_ids": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+        "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+        "docs_bank_public_mcp_development_playbook_knowledge_gate"
+      ],
+      "expected_retrieved": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+        "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+        "docs_bank_public_mcp_development_playbook_knowledge_gate"
+      ],
+      "expected_coverage": 1.0,
+      "precision_on_expected": 1.0,
+      "over_budget": false,
+      "header": "Graph: mcp core/docs/Graphify_MCP_Documents_Graph.json (150 nodes) | Traversal: BFS depth=1 | Start (given): ['گراف فقط نمایهٔ بازیابی است؛ اسناد مرجع حقیقت\\u200cاند — graph as retrieval index'] | Context: graph-retrieval (explicit) | 4 nodes found"
+    }
+  ],
+  "note": "GQ09 is the default broad natural query stress case; GQ10 applies a graph-specific context filter. Focused cases use Graphify documented context/seed controls; budgets remain fixed at 1800."
+}

@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "tested_head": "9a690e98e204b9b3adcf7c8f5fc467fe947195c1",
+  "tested_head_ci": {
+    "core": {
+      "run_id": 48950228677,
+      "conclusion": "success",
+      "head": "9a690e98e204b9b3adcf7c8f5fc467fe947195c1",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48950228677"
+    },
+    "package3": {
+      "run_id": 48950228886,
+      "conclusion": "success",
+      "head": "9a690e98e204b9b3adcf7c8f5fc467fe947195c1",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48950228886"
+    },
+    "acceptance": {
+      "run_id": 48950228679,
+      "conclusion": "success",
+      "head": "9a690e98e204b9b3adcf7c8f5fc467fe947195c1",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48950228679"
+    }
+  },
+  "wheel": {
+    "active_0_2_5": {
+      "path": "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl",
+      "exists": true,
+      "size_bytes": 56180,
+      "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
+    },
+    "historical_dev13": {
+      "path": "mcp core/dist/shahab_mcp_core-0.2.5.dev13-py3-none-any.whl",
+      "exists": true,
+      "size_bytes": 56263,
+      "sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9"
+    },
+    "rollback_0_2_4": {
+      "path": "mcp core/dist/shahab_mcp_core-0.2.4-py3-none-any.whl",
+      "exists": true,
+      "size_bytes": 31304,
+      "sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db"
+    },
+    "manifest": {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-0.2.5-manifest.json",
+      "exists": true,
+      "size_bytes": 2997,
+      "sha256": "b70f7b2fd34dea23e809b133d9be11742794266a578cbf3a93e6eb836f363e84"
+    },
+    "pyproject_sha256": "16b3a785263abc6ec067f8a73406ab563caa01fbe9e94325718eef7aa83f442d",
+    "wheel_build_inputs": "Core src, pyproject, package data and lock are unchanged relative to candidate build commit c930c8d; consumer validators/workflows changed and were tested. No Wheel rebuild is needed because these files are not Wheel build inputs."
+  },
+  "required_consumers": [
+    {
+      "path": "mcp core/scripts/new_bank.py",
+      "exists": true,
+      "size_bytes": 5955,
+      "sha256": "a3e77d6e0b0471e6dec9380e7d939b098eec6cbbf39c71fc5ec4c55098e4279e",
+      "role": "active",
+      "changed_since_migration_base": false
+    },
+    {
+      "path": "mcp core/template/acceptance_20q_plan.json",
+      "exists": true,
+      "size_bytes": 10052,
+      "sha256": "f07f5724cd1413a9defeaeeed5c3a78ff6bb8461eabed81828e2cdf5e86520d4",
+      "role": "active",
+      "changed_since_migration_base": false
+    },
+    {
+      "path": "mcp core/acceptance/package2_runner.py",
+      "exists": true,
+      "size_bytes": 37148,
+      "sha256": "f61ff64371b7b78bbf7bcc3abac28c3b22174d30ff8faf8e62959aa9341e5d21",
+      "role": "historical_freeze_or_replay",
+      "changed_since_migration_base": false
+    },
+    {
+      "path": "mcp core/scripts/verify_wheel.py",
+      "exists": true,
+      "size_bytes": 3988,
+      "sha256": "ffa59ad133f6ba02dd59ed3dde49ca43fe4db2b4c22bfe5aa38f3c683476c70e",
+      "role": "active",
+      "changed_since_migration_base": true
+    },
+    {
+      "path": ".github/workflows/package3-template-reuse.yml",
+      "exists": true,
+      "size_bytes": 3676,
+      "sha256": "599b5a81b84db90bc30380b9432ae6dc172e241bc205e2014e98cf7bbbbb88cc",
+      "role": "active",
+      "changed_since_migration_base": true
+    },
+    {
+      "path": ".github/workflows/acceptance-harness.yml",
+      "exists": true,
+      "size_bytes": 12406,
+      "sha256": "d722964aac21529e9baf55be5fdc33de174e000de1074486f05561a5859accec",
+      "role": "active",
+      "changed_since_migration_base": true
+    },
+    {
+      "path": ".github/workflows/core-step04-windows.yml",
+      "exists": true,
+      "size_bytes": 4053,
+      "sha256": "39c5cbe424f80eb1ac1d17be57dc5ac9e1cad7fe09ed37f979ad87256b1b0622",
+      "role": "active",
+      "changed_since_migration_base": true
+    },
+    {
+      "path": "mcp core/tests/test_package3_template_reuse.py",
+      "exists": true,
+      "size_bytes": 16451,
+      "sha256": "7fa4149d042c6f19374f5577b89925a0b01416cd5f3c9906234e3b7eb09503d4",
+      "role": "active",
+      "changed_since_migration_base": false
+    },
+    {
+      "path": "mcp core/pyproject.toml",
+      "exists": true,
+      "size_bytes": 644,
+      "sha256": "16b3a785263abc6ec067f8a73406ab563caa01fbe9e94325718eef7aa83f442d",
+      "role": "active",
+      "changed_since_migration_base": false
+    },
+    {
+      "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE.json",
+      "exists": true,
+      "size_bytes": 11532,
+      "sha256": "dbfd22943de1568dcfe6cab6a2b94cef0229fc2a1a69a2359712306f8481ec9c",
+      "role": "historical_freeze_or_replay",
+      "changed_since_migration_base": false
+    },
+    {
+      "path": "mcp core/acceptance/PACKAGE2_EVALUATION_FREEZE_V2.json",
+      "exists": true,
+      "size_bytes": 11539,
+      "sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+      "role": "historical_freeze_or_replay",
+      "changed_since_migration_base": false
+    },
+    {
+      "path": "mcp core/scripts/run_20q_acceptance.py",
+      "exists": true,
+      "size_bytes": 12280,
+      "sha256": "b8a802a807fef95c578287947f06dc80f5e337e17169796e6bf3737f9c65980f",
+      "role": "active_manifest_consumer",
+      "changed_since_migration_base": true
+    },
+    {
+      "path": "mcp core/scripts/current_wheel_manifest.py",
+      "exists": true,
+      "size_bytes": 2472,
+      "sha256": "2ce0e8d3fda1bfa27abe887e195b4dccb5dc08141d6211158563901b471048cd",
+      "role": "shared_active_manifest_guard",
+      "changed_since_migration_base": true
+    },
+    {
+      "path": "mcp core/tests/test_skill_workflow.py",
+      "exists": true,
+      "size_bytes": 11837,
+      "sha256": "c054799cae961c532ccd48a54254b05043e8763700986e3a2ed9765edd4b4098",
+      "role": "active_consumer_tests",
+      "changed_since_migration_base": true
+    }
+  ],
+  "conclusion": "Stable 0.2.5 Wheel artifact and build inputs remain byte-identical; active consumers were hardened to the approved manifest and passed local tests plus Linux/Windows CI. Historical dev13 replay and 0.2.4 rollback remain separately pinned.",
+  "final_sync_head": "9a690e98e204b9b3adcf7c8f5fc467fe947195c1",
+  "final_sync_head_ci": "PASS for Core, Package 3, acceptance harness on tested code head; environment publish/fresh session remains open.",
+  "current_migration_execution": {
+    "tested_code_head": "9a690e98e204b9b3adcf7c8f5fc467fe947195c1",
+    "changed_consumers": [
+      ".github/workflows/acceptance-harness.yml",
+      ".github/workflows/core-step04-windows.yml",
+      ".github/workflows/package3-template-reuse.yml",
+      "mcp core/PROJECT_FILE_MANIFEST.csv",
+      "mcp core/README.md",
+      "mcp core/STATE.md",
+      "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-FA.md",
+      "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/closure-evidence-index.json",
+      "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/closure-validation-results.json",
+      "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/current-migration-evidence.json",
+      "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/execution_ledger.jsonl",
+      "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/gate-matrix.json",
+      "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/integrated-acceptance-crosswalk-current.json",
+      "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-consumer-inventory.json",
+      "mcp core/scripts/current_wheel_manifest.py",
+      "mcp core/scripts/run_20q_acceptance.py",
+      "mcp core/scripts/verify_wheel.py",
+      "mcp core/tests/test_skill_workflow.py"
+    ],
+    "local_checks": "PASS",
+    "cloud_environment": "PASS_TEMP_RUNTIME; draft unpublished; fresh session NOT_EVALUATED"
+  },
+  "migration_base_head": "be2ac74333ff8f3dac376806e506a08d120245c0"
+}

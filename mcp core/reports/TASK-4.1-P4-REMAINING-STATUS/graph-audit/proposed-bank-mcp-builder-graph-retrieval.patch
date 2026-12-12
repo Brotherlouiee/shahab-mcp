@@ -1,0 +1,6 @@
+--- a/.agents/skills/bank-mcp-builder/SKILL.md
++++ b/.agents/skills/bank-mcp-builder/SKILL.md
+@@
++### Bounded graph retrieval helper (proposed; owner review required)
++
++For a natural-language knowledge query, use the standalone `mcp core/scripts/graph_retrieval_helper.py` only after validating the current graph manifest hashes. Pass the question text only; keep expected node IDs and test oracles outside the helper. It uses the installed Graphify CLI, reduces the seed/depth when output exceeds the requested budget, deduplicates by stable node ID while retaining every provenance locator, and reads the two approved parent documents directly when the graph route is ambiguous or insufficient. Compare the returned claims with the cited parent text before treating them as evidence. Report the Graphify CLI budget separately from actual model token telemetry; use `NOT_MEASURED` where no telemetry exists. This helper does not authorize crawler use, network calls, installation/update of Graphify, or changes to Graphify's backend. Do not apply this proposal to the canonical skill until owner review.

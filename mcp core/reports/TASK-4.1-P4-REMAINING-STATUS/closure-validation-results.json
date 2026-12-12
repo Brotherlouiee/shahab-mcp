@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "mission": "TASK-4.1-P4-FINAL-CLOSURE",
+  "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+  "environment": {
+    "os": "Linux",
+    "python": "3.12.14",
+    "acceptance_venv_mcp_sdk": "2.3.0"
+  },
+  "checks": [
+    {
+      "command": "python -B mcp core/scripts/validate_skill_discovery.py --repo-root .",
+      "status": "PASS",
+      "result": {
+        "revision": 13,
+        "skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
+        "canonical_path_count": 1,
+        "R4_payloads": 36
+      }
+    },
+    {
+      "command": "python -B -m unittest tests.test_package3_invariants -v",
+      "status": "PASS",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "command": "python -B -m unittest discover -s tests -p test_skill_workflow.py -v",
+      "status": "PASS",
+      "passed": 10,
+      "failed": 0,
+      "interpreter": "existing acceptance venv Python 3.12.14; mcp 2.3.0"
+    },
+    {
+      "command": "same test_skill_workflow using default Codex executor Python",
+      "status": "ENV_MISMATCH_RESOLVED",
+      "passed_before_environment_correction": 8,
+      "errors_before_environment_correction": 2,
+      "cause": "Default runtime SDK does not expose mcp.Client. Existing acceptance venv passed all 10; no install performed."
+    },
+    {
+      "command": "python -B scripts/lookup_knowledge.py \"wheel provenance and retrieval preflight\" --limit 5",
+      "status": "PASS",
+      "lookup_status": "VERIFIED_FILES_LOOKUP",
+      "evidence": "graph-audit/skill-knowledge-smoke.json"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS"
+    },
+    {
+      "command": "Local PowerShell preflight",
+      "status": "NOT_RUN",
+      "reason": "pwsh is unavailable in this executor; final-head GitHub Actions exercised Windows PowerShell 5.1 and PowerShell 7."
+    }
+  ],
+  "github_actions": [
+    {
+      "run_id": 48871769521,
+      "workflow": "Core Step 04 Windows validation",
+      "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+      "conclusion": "success",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769521"
+    },
+    {
+      "run_id": 48871769483,
+      "workflow": "Package 3 bank template and reuse",
+      "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+      "conclusion": "success",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769483"
+    },
+    {
+      "run_id": 48871769425,
+      "workflow": "Bank MCP acceptance harness",
+      "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+      "conclusion": "success",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+    }
+  ],
+  "current_migration_execution": {
+    "mission": "TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-20261212",
+    "tested_code_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+    "baseline_head": "be2ac74333ff8f3dac376806e506a08d120245c0",
+    "environment": {
+      "python": "3.12.14",
+      "mcp_sdk": "2.3.0",
+      "core": "0.2.5",
+      "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
+    },
+    "checks": [
+      {
+        "command": "python mcp core/scripts/verify_wheel.py",
+        "status": "PASS",
+        "source_files": 16,
+        "record_verified": true,
+        "isolated_import": true
+      },
+      {
+        "command": "unittest test_skill_workflow.py",
+        "status": "PASS",
+        "passed": 14,
+        "failed": 0,
+        "selector_checks": "current manifest selection, historical 0.2.4, reject unpinned versions, accept explicit path+SHA, reject invalid versions"
+      },
+      {
+        "command": "generator/package3/selected destination tests",
+        "status": "PASS",
+        "passed": 8,
+        "failed": 0
+      },
+      {
+        "command": "acceptance/test_stable_candidate_wheel.py",
+        "status": "PASS",
+        "passed": 1,
+        "invalid_calls_rejected": 15,
+        "http_dispatches": 0
+      },
+      {
+        "command": "independent wheel rebuild after consumer migration",
+        "status": "PASS",
+        "builds": 2,
+        "size_bytes": 56180,
+        "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+        "byte_identical_to_approved_candidate": true
+      },
+      {
+        "command": "target environment preflight",
+        "status": "PASS_WITH_EXPLICIT_OFFLINE_LIMITS",
+        "all_configured_offline_checks": "PASS",
+        "r4": "36 payloads plus manifest = 37 total",
+        "provider_policy": "NOT_VERIFIED",
+        "live_bank_requests": "NOT_RUN"
+      },
+      {
+        "command": "cloud configuration persistence",
+        "status": "DRAFT_SAVED_REQUIRES_PUBLISH",
+        "fresh_primary_session": "NOT_EVALUATED"
+      }
+    ],
+    "github_actions": [
+      {
+        "run_id": 48955504710,
+        "workflow": "Core Step 04 Windows validation",
+        "conclusion": "success",
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504710"
+      },
+      {
+        "run_id": 48955504709,
+        "workflow": "Package 3 bank template and reuse",
+        "conclusion": "success",
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504709"
+      },
+      {
+        "run_id": 48955504773,
+        "workflow": "Bank MCP acceptance harness",
+        "conclusion": "success",
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
+      }
+    ],
+    "owner_exception": {
+      "ST-G4_technical_activation": "NOT_EVALUATED",
+      "acceptance_effect": "NONBLOCKING"
+    },
+    "merge_tag_release": false,
+    "post_push_status": "all three workflows success on exact PR HEAD"
+  },
+  "stable_acceptance_documentary_reconciliation": {
+    "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+    "size_bytes": 81555,
+    "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+    "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+    "criteria_passed": 8,
+    "required_assignments": 62,
+    "unique_test_ids": 53,
+    "ci_runs": [
+      {
+        "run_id": 48956095197,
+        "workflow": "Core Step 04 Windows validation",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+      },
+      {
+        "run_id": 48956095172,
+        "workflow": "Package 3 bank template and reuse",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+      },
+      {
+        "run_id": 48956095185,
+        "workflow": "Bank MCP acceptance harness",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+      }
+    ],
+    "status": "PASS_OFFLINE_CRITERION_EVIDENCE_RECONCILED",
+    "summary": {
+      "core_linux": {
+        "passed": 121,
+        "failed": 0
+      },
+      "core_windows": {
+        "passed": 121,
+        "subtests_passed": 71,
+        "failed": 0,
+        "individual_ids_not_printed": true
+      },
+      "acceptance_each_platform": {
+        "discovered": 145,
+        "passed": 143,
+        "skipped": 2,
+        "failed": 0,
+        "skips": [
+          "historical dev13-specific contract (separate frozen phase)",
+          "stable-specific contract (separate dedicated stable step 1/1 PASS)"
+        ]
+      },
+      "powershell": {
+        "ps51": "success",
+        "ps7": "success",
+        "scope": "Identity, Unicode/space paths, G04 synthetic/offline CLI, installed-wheel launcher, full offline fixture counters."
+      }
+    },
+    "tests_rerun": false,
+    "cloud_durability": "NOT_EVALUATED"
+  },
+  "latest_deployment_follow_up_2026_12_12": {
+    "tested_code_head": "35bcd6341744cbe2b492142b265a1406163f7381",
+    "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/DEPLOYMENT-FOLLOW-UP-35BCD-2026-12-12-fa.md",
+    "preflight": "/tmp/shahab-p4-deployment-preflight-35bcd.json",
+    "checks": {
+      "pinned_pr_commit": "PASS",
+      "core_lock_pin": "PASS",
+      "python": "PASS",
+      "system_tools": "PASS",
+      "stable_025_wheel_sha256": "PASS",
+      "historical_dev13_replay_sha256": "PASS",
+      "stable_wheel_sha256": "PASS",
+      "canonical_skill_file": "PASS",
+      "r4_manifest_content": "PASS",
+      "r4_payload_and_total_count": "PASS",
+      "canonical_skill_and_r4_validator": "PASS",
+      "skill_discovery_summary": "PASS",
+      "core_locked_versions": "PASS",
+      "core_pip_check": "PASS",
+      "tooling_locked_versions": "PASS",
+      "tooling_pip_check": "PASS",
+      "network_locked_versions": "PASS",
+      "network_pip_check": "PASS",
+      "stable_025_installed_provenance": "PASS",
+      "core_sdk_imports": "PASS",
+      "skill_discovery_negative_fixtures": "PASS",
+      "fifteen_tools_stdio_and_restart": "PASS",
+      "legacy_archive_independence": "PASS",
+      "graphify_existing_graph_integrity": "PASS",
+      "graphify_auxiliary_manifest_files": "PASS",
+      "provider_policy": "NOT_VERIFIED",
+      "optional_rea_cli": "NOT_INSTALLED",
+      "optional_graphify_cli": "EXTERNAL_UV_TOOL_VALIDATED",
+      "live_bank_requests": "NOT_RUN",
+      "elapsed_seconds": "INFO"
+    },
+    "record_integrity": {
+      "version": "0.2.5",
+      "record_entries": 42,
+      "existing_files": 42,
+      "hashed_entries": 25,
+      "mismatches": [],
+      "status": "PASS"
+    },
+    "cloud_config": {
+      "draft_status": "saved_requires_publish",
+      "draft_revision": 2,
+      "draft_repository_ref": "30161663d420aeb547db62fe3c92002369ef3caf",
+      "published_config_version": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgver_6b1d19e9ec0c819887bc70c5b14964b8",
+      "published_repository_ref": "NOT_READABLE_FROM_AVAILABLE_STATUS_API",
+      "fresh_primary_session": "NOT_EVALUATED"
+    },
+    "fresh_primary_session": "NOT_EVALUATED",
+    "ev_tests_rerun": false,
+    "live_bank_requests": "NOT_RUN",
+    "control_statuses": {
+      "DEP-01": "PASS",
+      "DEP-02": "BLOCKED_PUBLISHED_VERSION_UNCHANGED",
+      "DEP-03": "PARTIAL_RUNTIME_PIN_PASS_DRAFT_REF_STALE_PUBLISHED_REF_CONTENT_UNAVAILABLE",
+      "DEP-04": "PASS",
+      "DEP-05": "PASS",
+      "DEP-06": "PASS",
+      "DEP-07": "PASS",
+      "DEP-08": "PASS",
+      "DEP-09": "PASS",
+      "DEP-10": "PASS",
+      "DEP-11": "PASS",
+      "DEP-12": "PASS",
+      "DEP-13": "PASS",
+      "DEP-14": "PASS",
+      "DEP-15": "BLOCKED_PUBLISH_AND_FRESH_PRIMARY_SESSION_REQUIRED"
+    },
+    "durable_evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/deployment-primary-session-checks.json",
+    "historical_snapshot": true
+  },
+  "latest_final_operational_acceptance": {
+    "date": "2026-12-12",
+    "status": "READY_FOR_OWNER_FINAL_ACCEPTANCE_WITH_NONBLOCKING_ST_G4_EXCEPTION",
+    "tested_code_head": "105d6d90e7f33774f303224f575748e9ed53253f",
+    "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+    "cloud": {
+      "status": "PASS",
+      "controls_passed": 15,
+      "scope": "15/15 deployment controls across prior verified preflight and owner-reported fresh-session audit; DEP-14 retained from prior preflight; fresh session evidenced ready state, not cold reinstall.",
+      "evidence": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/fresh-primary-session-audit-2026-12-12.json",
+        "size_bytes": 3054,
+        "sha256": "e26bf20ec74bf35cbfa85933353b4061f0ec1e397cf9fc44d521767a8b48a79f"
+      },
+      "control_matrix": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/deployment-primary-session-checks.json",
+        "size_bytes": 11550,
+        "sha256": "87c3dd75220e36780967692b2611132e72d677094470992726ab3c5b94d43cd2"
+      }
+    },
+    "windows_live": {
+      "status": "PASS_BASIC_LIVE_BOTH_BANKS",
+      "evidence": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/windows-live-core-0.2.5-evidence-2026-12-12.json",
+        "size_bytes": 7768,
+        "sha256": "05001896f9aab9dc62390c57d606bb46db72121effcd7df594c2f9539ef39a98"
+      },
+      "scope": "Owner-reported two successful live digital_systems source retrievals, TLS and reported raw hash matches; all 15 tools registered, only one invoked per successful run; initial Saman timeout preserved."
+    },
+    "stable_offline": "8/8 EV groups; 62/62 assignments; 53 unique IDs; frozen historical acceptance unchanged",
+    "st_g4": "NOT_EVALUATED; owner-approved NONBLOCKING exception",
+    "gold": "GOLD_PENDING; complete online 15-tool/20Q and semantic acceptance separate",
+    "owner_final_acceptance": "PENDING",
+    "merge_tag_release": "NOT_PERFORMED",
+    "evidence_provenance": "Owner-supplied PowerShell output and Codex audit pasted in the conversation on 2026-12-12. ChatGPT transcribed the observed results; local report.json files, raw bank bodies and underlying Cloud logs were not transferred or independently read by ChatGPT. Reported Get-FileHash results were compared with the reported Core source hashes; no fabricated raw artifact or independent execution is claimed.",
+    "ci_at_documentary_base": [
+      {
+        "head": "35bcd6341744cbe2b492142b265a1406163f7381",
+        "runs": [
+          {
+            "id": 48959540304,
+            "conclusion": "success",
+            "name": "Core"
+          },
+          {
+            "id": 48959540309,
+            "conclusion": "success",
+            "name": "Package 3"
+          },
+          {
+            "id": 48959540328,
+            "conclusion": "success",
+            "name": "Acceptance"
+          }
+        ]
+      },
+      {
+        "head": "105d6d90e7f33774f303224f575748e9ed53253f",
+        "runs": [
+          {
+            "id": 48962734957,
+            "conclusion": "success",
+            "name": "Core"
+          },
+          {
+            "id": 48962734923,
+            "conclusion": "success",
+            "name": "Package 3"
+          },
+          {
+            "id": 48962734946,
+            "conclusion": "cancelled",
+            "name": "Acceptance"
+          }
+        ],
+        "note": "Cancelled, not PASS; no code changes since prior green documentation commit."
+      }
+    ]
+  },
+  "current_status": "READY_FOR_OWNER_FINAL_ACCEPTANCE_WITH_NONBLOCKING_ST_G4_EXCEPTION"
+}

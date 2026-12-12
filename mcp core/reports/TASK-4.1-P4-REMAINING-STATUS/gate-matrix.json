@@ -1,0 +1,1090 @@
+{
+  "schema_version": 1,
+  "mission": "TASK-4.1-P4-FINAL-CLOSURE",
+  "status": "READY_FOR_OWNER_FINAL_ACCEPTANCE_WITH_NONBLOCKING_ST_G4_EXCEPTION",
+  "classification": "APPROVED_TECHNICAL_SCOPE_COMPLETE; CLOUD_DURABILITY_PASS; BASIC_LIVE_BOTH_BANKS_PASS; OWNER_EXCEPTION_NONBLOCKING; OWNER_FINAL_ACCEPTANCE_PENDING",
+  "repository": "Brotherlouiee/shahab-mcp",
+  "pr": {
+    "number": 15,
+    "state": "OPEN",
+    "draft": true,
+    "base": "main",
+    "branch": "evidence/task4-1-r4-status-scope-20261208",
+    "head": "105d6d90e7f33774f303224f575748e9ed53253f",
+    "source_head_before_graph_work": "9922d1fb30f6cd58066342088582ff371b13c996",
+    "execution_head_before_report_commit": "9922d1fb30f6cd58066342088582ff371b13c996",
+    "head_context": "Exact Cloud audit and documentary base head; latest documentation commit is tracked by PR, not self-referential. CI status recorded separately; Acceptance cancelled on base, all three green on 35bcd.",
+    "head_at_correction_start": "be8acfb3f41243d20a31c7b34da082080ad04089",
+    "evaluated_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+    "previous_verified_head": "bf14016a4a9dcb36274d32be43c79a813b328f64"
+  },
+  "baseline": {
+    "main_sha": "30161663d420aeb547db62fe3c92002369ef3caf",
+    "pr14_state": "MERGED",
+    "pr14_merge_sha": "30161663d420aeb547db62fe3c92002369ef3caf",
+    "current_platform": "Linux",
+    "python": "3.12.14",
+    "graphify": {
+      "version": "0.9.125",
+      "path": "/workspace/.tools/graphify/bin/graphify",
+      "status": "INSTALLED"
+    },
+    "wheel_dev13": {
+      "version": "0.2.5.dev13",
+      "sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9"
+    },
+    "wheel_stable_024": {
+      "version": "0.2.4",
+      "sha256": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db"
+    },
+    "wheel_stable_candidate_025": {
+      "version": "0.2.5",
+      "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+      "status": "REPRODUCIBLE_STABLE_CANDIDATE; NOT_RELEASED"
+    }
+  },
+  "gates": [
+    {
+      "id": "P4-G1",
+      "status": "PASS",
+      "evidence": "Approved stable candidate/consumer migration complete; published configuration exact pin and fresh primary-session readiness verified in owner-supplied audit; deployment controls 15/15 across prior preflight and latest audit.",
+      "open": [],
+      "latest_evidence": {
+        "cloud": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/fresh-primary-session-audit-2026-12-12.json",
+          "size_bytes": 3054,
+          "sha256": "e26bf20ec74bf35cbfa85933353b4061f0ec1e397cf9fc44d521767a8b48a79f"
+        },
+        "deployment": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/deployment-primary-session-checks.json",
+          "size_bytes": 11550,
+          "sha256": "87c3dd75220e36780967692b2611132e72d677094470992726ab3c5b94d43cd2"
+        }
+      },
+      "previous_status_snapshot": {
+        "status": "PARTIAL",
+        "evidence": "Consumer version selection, stable migration guide and acceptance evidence are corrected; the stable 0.2.5 runtime is installed and verified in the existing development environment. The cloud configuration draft is saved but unpublished; fresh primary-session durability is not evaluated.",
+        "open": [
+          "Publish the saved cloud configuration and verify stable 0.2.5 in a fresh primary session."
+        ],
+        "latest_evidence": {
+          "activation": "NOT_EVALUATED_PRIMARY_SESSION_TOOL_RESULT_NOT_EXPOSED",
+          "prior_secondary_cli_probe_excluded": true,
+          "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.md"
+        }
+      }
+    },
+    {
+      "id": "P4-G2",
+      "status": "PASS",
+      "evidence": "Two owner-approved parent documents byte-identical to manifest; expected SHA-256 values match (50be67fa…d9a089 and ed214c8e…f376aa86)."
+    },
+    {
+      "id": "P4-G3",
+      "status": "PASS",
+      "evidence": {
+        "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+        "manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6",
+        "counts": "170 nodes / 200 directed relations / 3 hyperedges; baseline 87/82/1 preserved",
+        "semantic_audit": "373/373 technical item reviews recorded; 147 stale witness labels reconciled individually to final graph (146 EXTRACTED, 1 INFERRED), no remaining obsolete current labels. Owner explicitly accepted the final graph/manifest and lookup; no new full independent semantic audit claimed.",
+        "retrieval": "Q 45/46; A 39/40; N 52/52; all 46 CLI exits 0 and VERIFIED_FILES_LOOKUP; zero item-level regressions vs prior run.",
+        "owner_decisions": {
+          "date": "2026-12-12",
+          "source": "Owner's explicit reply in this conversation: '1- تایید است. 2- دقیق و با موفقیت انجام بده' to the proposed graph/lookup/S09 acceptance and documentation repair.",
+          "scope": "Final graph, its manifest, operational lookup and current S09 mapping accepted. Final package acceptance, ST-G4, merge, Tag and release are not approved or performed.",
+          "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+          "manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6",
+          "lookup_sha256": "7c7e4964e11ff59239daafb832a9d1b077ff24481b6910d97106e89e05e88bfd",
+          "retrieval": {
+            "Q": "45/46",
+            "A": "39/40",
+            "N": "52/52"
+          },
+          "S09": {
+            "status": "OWNER_APPROVED_CURRENT_MAPPING",
+            "current": [
+              [
+                "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                89
+              ],
+              [
+                "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+                107
+              ],
+              [
+                "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+                129
+              ]
+            ],
+            "historical_line_87_retained": true,
+            "oracle_snapshot_sha256": "57deaa816636f4559ce447e9e45c16ef49f6afe799b603ef6a80956fa6f07604",
+            "interpretation": "Current mapping approved separately; immutable oracle and previous results retain their as-of pending text and exact bytes."
+          }
+        }
+      }
+    },
+    {
+      "id": "P4-G4",
+      "status": "PARTIAL",
+      "evidence": {
+        "skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
+        "revision": 13,
+        "validator": "PASS; revision/canonical path/hash/LF/R4 manifest checked",
+        "lookup_path_smoke": "PASS, exact command and output saved",
+        "activation": "NOT_EVALUATED_PRIMARY_SESSION_TOOL_RESULT_NOT_EXPOSED",
+        "latest_attempt": {
+          "owner_reported_plugin_version": "0.1.2",
+          "plugin_type": "skill; no dedicated MCP server per owner",
+          "plugin_tag_present": true,
+          "callable_tool_or_result_exposed": false,
+          "active_skill_content_observed": false,
+          "prior_secondary_cli_403_used_as_evidence": false,
+          "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.md"
+        },
+        "acceptance_effect": "Owner-accepted documentary exception is NONBLOCKING for package acceptance; technical activation remains NOT_EVALUATED and is not reported as PASS."
+      },
+      "open": [
+        "Direct activation remains NOT_EVALUATED under the accepted ST-G4 exception; it does not block the migration decision."
+      ]
+    },
+    {
+      "id": "P4-G5",
+      "status": "PASS",
+      "evidence": "All 8 stable offline EV groups reconciled (62 required assignments, 53 unique IDs); frozen runner evidence preserved separately; Cloud durability PASS; supplemental Windows basic live GET source retrieval PASS both banks. Owner ST-G4 exception remains nonblocking.",
+      "open": [],
+      "separate_status": "GOLD_PENDING; online full tool execution and 20Q not evaluated.",
+      "latest_evidence": {
+        "stable_criteria": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "size_bytes": 81555,
+          "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "criteria_passed": 8,
+          "required_assignments": 62,
+          "unique_test_ids": 53,
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ]
+        },
+        "owner_exception": "ST-G4 accepted documentary exception; NONBLOCKING; technical activation NOT_EVALUATED",
+        "cloud_configuration": "PUBLISHED; fresh primary session PASS",
+        "deployment": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/deployment-primary-session-checks.json",
+          "size_bytes": 11550,
+          "sha256": "87c3dd75220e36780967692b2611132e72d677094470992726ab3c5b94d43cd2"
+        },
+        "windows_live": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/windows-live-core-0.2.5-evidence-2026-12-12.json",
+          "size_bytes": 7768,
+          "sha256": "05001896f9aab9dc62390c57d606bb46db72121effcd7df594c2f9539ef39a98"
+        }
+      },
+      "previous_status_snapshot": {
+        "status": "PARTIAL",
+        "evidence": "All 8 stable offline EV groups reconciled to 62 required assignments in actual CI, 53 unique test IDs; no required ID missing. Frozen dev13 runner remains historical. Only Cloud publish and fresh primary session remain pending; ST-G4 nonblocking owner exception.",
+        "open": [
+          "Publish the saved environment configuration and verify 0.2.5 in a fresh primary session."
+        ],
+        "latest_evidence": {
+          "stable_criteria": {
+            "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+            "size_bytes": 81555,
+            "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+            "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "criteria_passed": 8,
+            "required_assignments": 62,
+            "unique_test_ids": 53,
+            "ci_runs": [
+              {
+                "run_id": 48956095197,
+                "workflow": "Core Step 04 Windows validation",
+                "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+                "conclusion": "success",
+                "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+              },
+              {
+                "run_id": 48956095172,
+                "workflow": "Package 3 bank template and reuse",
+                "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+                "conclusion": "success",
+                "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+              },
+              {
+                "run_id": 48956095185,
+                "workflow": "Bank MCP acceptance harness",
+                "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+                "conclusion": "success",
+                "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+              }
+            ]
+          },
+          "owner_exception": "ST-G4 accepted documentary exception; NONBLOCKING; technical activation NOT_EVALUATED",
+          "cloud_configuration": "saved draft; requires publish and fresh-session verification"
+        }
+      }
+    },
+    {
+      "id": "P4-G6",
+      "status": "PASS",
+      "evidence": "Stable Wheel SHA 4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391; independent two-build byte comparison PASS. Local selector 14/14, installed stable contract 1/1, generator/Package 3 tests 8/8. CI bf14016: Core 48955504710, Package 3 48955504709, Acceptance 48955504773 all successful across required Linux/Windows and PS 5.1/7 scopes.",
+      "latest_ci": [
+        {
+          "run_id": 48956095197,
+          "workflow": "Core Step 04 Windows validation",
+          "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "conclusion": "success",
+          "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+        },
+        {
+          "run_id": 48956095172,
+          "workflow": "Package 3 bank template and reuse",
+          "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "conclusion": "success",
+          "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+        },
+        {
+          "run_id": 48956095185,
+          "workflow": "Bank MCP acceptance harness",
+          "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "conclusion": "success",
+          "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+        }
+      ]
+    },
+    {
+      "id": "P4-G7",
+      "status": "NOT_EVALUATED",
+      "open": [
+        "Owner final acceptance and separate merge/tag/release approval. PR15 stays OPEN/draft; no merge/tag/release performed."
+      ]
+    }
+  ],
+  "live_bank_requests": 0,
+  "release_or_merge": false,
+  "execution_update": "P4-G3-SCOPE-RESET-CLOSURE-2026-12-11-fa.md",
+  "st_g4_preflight": {
+    "schema_version": 1,
+    "mission": "TASK-4.1-P4-FINAL-CLOSURE",
+    "evaluated_utc": "2026-12-11T20:32:54Z",
+    "final_skill_path": ".agents/skills/bank-mcp-builder/SKILL.md",
+    "final_skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
+    "revision": 13,
+    "structural_status": "PASS",
+    "activation_status": "BLOCKED",
+    "blocker": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY",
+    "observations": {
+      "codex_cli_version": "codex-cli 0.172.0-alpha.2",
+      "codex_cli_invocation": "codex --version only; emitted a read-only filesystem warning while attempting PATH alias creation; no Codex conversation/runtime was started.",
+      "codex_home_exists": true,
+      "codex_home_writable": false,
+      "fresh_writable_runtime_available": false,
+      "skill_invocation_performed": false,
+      "state_db_modified": false
+    },
+    "reason": "The current cloud executor cannot write its Codex home/state and offers no authorized fresh interactive Codex runtime. Prior checkpoint documents the same read-only-state blocker and exhausted one-retry boundary; no condition change permits retry or bypass.",
+    "owner_next_test": "After owner converts this candidate to an authorized plugin/skill runtime, start a genuinely fresh Codex session with writable managed state, explicitly invoke bank-mcp-builder, capture runtime/session identity and active content SHA-256 b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94, then demonstrate the frozen behavior: read lookup_knowledge output, open the relevant full source, and use only the authorized synthetic path. Attach evidence to PR15; do not infer PASS from CLI, validator, CI, or plugin file presence."
+  },
+  "wheel_preflight": {
+    "source_version": "0.2.5",
+    "source_commit": "c930c8d300b480203c3aa798ba95912b59d69bae",
+    "stable_candidate_present": true,
+    "stable_candidate_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+    "two_builds_identical": true,
+    "metadata_RECORD_source": "PASS",
+    "clean_locked_install": "PASS",
+    "pip_check": "PASS",
+    "installed_STDIO_invalid_tool_calls": "15/15 rejected; zero observed HTTP dispatches",
+    "consumer_manifest_migration": "PASS",
+    "cross_platform_status": "PASS on tested head 3ace81e; final synchronization-head workflow rerun pending",
+    "platforms_not_evaluated": [],
+    "windows_powershell_tooling_available": true,
+    "linux_python": "3.12.14",
+    "core_ci_run": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48361303747",
+    "acceptance_ci_run": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48361303733",
+    "package3_ci_run": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48361303725",
+    "frozen_package2_snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d1e6b",
+    "frozen_package2_result": "PASS on Linux and Windows",
+    "latest_head_ci": {
+      "core": {
+        "run_id": 48871769521,
+        "conclusion": "success",
+        "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769521"
+      },
+      "package3": {
+        "run_id": 48871769483,
+        "conclusion": "success",
+        "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769483"
+      },
+      "acceptance": {
+        "run_id": 48871769425,
+        "conclusion": "success",
+        "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+      }
+    },
+    "final_sync_head_rerun": "PASS"
+  },
+  "preparation_report": "SEMANTIC-AUDIT-AND-PREP-2026-12-09.md",
+  "baseline_knowledge_preservation_requirement": {
+    "baseline_nodes": 87,
+    "baseline_directed_relations": 82,
+    "baseline_hyperedges": 1,
+    "user_constraint": "All valid baseline knowledge and relations must survive; approved parent documents must remain untouched.",
+    "tracked_graph_promoted_or_overwritten": true,
+    "completion_status": "Owner accepted the final graph with recorded technical preservation and semantic review; retrieval targets met. This does not claim a fresh full independent semantic audit.",
+    "candidate_graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+    "candidate_counts": {
+      "nodes": 170,
+      "directed_relations": 200,
+      "hyperedges": 3
+    },
+    "historical_completion_status": "PARTIAL: all 87 baseline nodes, 82 directed relations and the historical hyperedge are structurally present; current source locators were corrected. Semantic proposition audit and retrieval-quality gate remain open.",
+    "historical_candidate_graph_sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9"
+  },
+  "parent_documents_changed": 0,
+  "graph_candidate_updated": true,
+  "previous_artifact_delivery": {
+    "schema_version": 1,
+    "mission_id": "TASK-4.1-P4-G3-SCOPE-CLOSURE",
+    "repository": "Brotherlouiee/shahab-artifact-exchange",
+    "visibility": "public-reviewed",
+    "asset_id": 866218426,
+    "release_id": 478496325,
+    "delivery_id": "88118999-7640-58fa-8d4a-a152bbfb6ed6",
+    "filename": "TASK-4.1-P4-G3-SCOPE-CLOSURE-REVIEW.zip",
+    "download_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-G3-SCOPE-CLOSURE/88118999-7640-58fa-8d4a-a152bbfb6ed6/TASK-4.1-P4-G3-SCOPE-CLOSURE-REVIEW.zip",
+    "release_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/tag/shahab-artifact/TASK-4.1-P4-G3-SCOPE-CLOSURE/88118999-7640-58fa-8d4a-a152bbfb6ed6",
+    "size_bytes": 550213,
+    "sha256": "3990af7e0caee2d42ea2e988f1b6c4ec54670075db61d83ad39799f06f2b8847",
+    "created_at_utc": "2026-12-11T16:29:48.647402Z",
+    "expires_at_utc": "2026-12-18T16:29:48.647402Z",
+    "hold": true,
+    "state": "uploaded",
+    "download_verification": "PASS: public asset re-downloaded and exact size/SHA-256 verified",
+    "verified_asset_sha256": "3990af7e0caee2d42ea2e988f1b6c4ec54670075db61d83ad39799f06f2b8847",
+    "owner_acknowledgement": "pending; delivery remains on hold",
+    "source_pr": "https://github.com/Brotherlouiee/shahab-mcp/pull/15",
+    "source_head_at_packaging": "7234ef6d55ae64d14f40ee45e84ab9fb0c9a41b7",
+    "receipt_path": "scope-closure-artifact-receipt.json",
+    "verification_path": "scope-closure-artifact-verification.json",
+    "supersedes_delivery_id": "2f957e3e-10bd-5cfb-bd45-cbabb6a415c4"
+  },
+  "final_graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+  "final_manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6",
+  "artifact_delivery_status": "READY_FOR_PUBLIC_REVIEW_UPLOAD; verified receipt to be recorded in PR15 after upload.",
+  "artifact_delivery": {
+    "schema_version": 1,
+    "mission_id": "TASK-4.1-P4-G3-SCOPE-CLOSURE",
+    "repository": "Brotherlouiee/shahab-artifact-exchange",
+    "visibility": "public-reviewed; screened graph/reports; member manifest verified",
+    "asset_id": 866491918,
+    "release_id": 478602574,
+    "delivery_id": "214a3d53-a36c-5aef-bccb-4821ed008985",
+    "filename": "TASK-4.1-P4-G3-FINAL-SEMANTIC-CORRECTION.zip",
+    "download_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-G3-SCOPE-CLOSURE/214a3d53-a36c-5aef-bccb-4821ed008985/TASK-4.1-P4-G3-FINAL-SEMANTIC-CORRECTION.zip",
+    "release_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/tag/shahab-artifact/TASK-4.1-P4-G3-SCOPE-CLOSURE/214a3d53-a36c-5aef-bccb-4821ed008985",
+    "size_bytes": 538042,
+    "sha256": "ed5a7b15a85c5c8e286b5901fe944a8256c5174942ddf5cb938f35721f29306f",
+    "created_at_utc": "2026-12-11T17:42:42.606531Z",
+    "expires_at_utc": "2026-12-18T17:42:42.606531Z",
+    "hold": true,
+    "state": "uploaded",
+    "download_verification": "PASS: actual artifact download bytes read back and matched size/SHA-256",
+    "verified_asset_sha256": "ed5a7b15a85c5c8e286b5901fe944a8256c5174942ddf5cb938f35721f29306f",
+    "verified_download_size_bytes": 538042,
+    "owner_acknowledgement": "pending; delivery remains on hold",
+    "source_pr": "https://github.com/Brotherlouiee/shahab-mcp/pull/15",
+    "source_head_at_packaging": "b5ea20060e42e3b58c2325e413bd7907c214d80b",
+    "supersedes_delivery_id": "88118999-7640-58fa-8d4a-a152bbfb6ed6",
+    "superseded_assets_preserved": [
+      866218426,
+      866198318
+    ]
+  },
+  "artifact_delivery_history": [
+    {
+      "schema_version": 1,
+      "mission_id": "TASK-4.1-P4-G3-SCOPE-CLOSURE",
+      "repository": "Brotherlouiee/shahab-artifact-exchange",
+      "visibility": "public-reviewed",
+      "asset_id": 866198318,
+      "release_id": 478490158,
+      "delivery_id": "2f957e3e-10bd-5cfb-bd45-cbabb6a415c4",
+      "filename": "TASK-4.1-P4-G3-SCOPE-CLOSURE-REVIEW.zip",
+      "download_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-G3-SCOPE-CLOSURE/2f957e3e-10bd-5cfb-bd45-cbabb6a415c4/TASK-4.1-P4-G3-SCOPE-CLOSURE-REVIEW.zip",
+      "release_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/tag/shahab-artifact/TASK-4.1-P4-G3-SCOPE-CLOSURE/2f957e3e-10bd-5cfb-bd45-cbabb6a415c4",
+      "size_bytes": 550312,
+      "sha256": "bd8b3917d33e6b39c96512814a280c12fdf6a41aec83c9e6005083d672791880",
+      "created_at_utc": "2026-12-11T16:24:39.306971Z",
+      "expires_at_utc": "2026-12-18T16:24:39.306971Z",
+      "hold": true,
+      "state": "uploaded",
+      "download_verification": "PASS: public asset re-downloaded and exact size/SHA-256 verified",
+      "verified_asset_sha256": "bd8b3917d33e6b39c96512814a280c12fdf6a41aec83c9e6005083d672791880",
+      "owner_acknowledgement": "pending; delivery remains on hold",
+      "source_pr": "https://github.com/Brotherlouiee/shahab-mcp/pull/15",
+      "source_head_at_packaging": "7234ef6d55ae64d14f40ee45e84ab9fb0c9a41b7",
+      "receipt_path": "scope-closure-artifact-receipt.json",
+      "verification_path": "scope-closure-artifact-verification.json",
+      "superseded_by": "Final scope-reset artifact version uploaded after Markdown-only diff cleanup"
+    },
+    {
+      "schema_version": 1,
+      "mission_id": "TASK-4.1-P4-G3-SCOPE-CLOSURE",
+      "repository": "Brotherlouiee/shahab-artifact-exchange",
+      "visibility": "public-reviewed",
+      "asset_id": 866218426,
+      "release_id": 478496325,
+      "delivery_id": "88118999-7640-58fa-8d4a-a152bbfb6ed6",
+      "filename": "TASK-4.1-P4-G3-SCOPE-CLOSURE-REVIEW.zip",
+      "download_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-G3-SCOPE-CLOSURE/88118999-7640-58fa-8d4a-a152bbfb6ed6/TASK-4.1-P4-G3-SCOPE-CLOSURE-REVIEW.zip",
+      "release_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/tag/shahab-artifact/TASK-4.1-P4-G3-SCOPE-CLOSURE/88118999-7640-58fa-8d4a-a152bbfb6ed6",
+      "size_bytes": 550213,
+      "sha256": "3990af7e0caee2d42ea2e988f1b6c4ec54670075db61d83ad39799f06f2b8847",
+      "created_at_utc": "2026-12-11T16:29:48.647402Z",
+      "expires_at_utc": "2026-12-18T16:29:48.647402Z",
+      "hold": true,
+      "state": "uploaded",
+      "download_verification": "PASS: public asset re-downloaded and exact size/SHA-256 verified",
+      "verified_asset_sha256": "3990af7e0caee2d42ea2e988f1b6c4ec54670075db61d83ad39799f06f2b8847",
+      "owner_acknowledgement": "pending; delivery remains on hold",
+      "source_pr": "https://github.com/Brotherlouiee/shahab-mcp/pull/15",
+      "source_head_at_packaging": "7234ef6d55ae64d14f40ee45e84ab9fb0c9a41b7",
+      "receipt_path": "scope-closure-artifact-receipt.json",
+      "verification_path": "scope-closure-artifact-verification.json",
+      "supersedes_delivery_id": "2f957e3e-10bd-5cfb-bd45-cbabb6a415c4"
+    },
+    {
+      "schema_version": 1,
+      "mission_id": "TASK-4.1-P4-G3-SCOPE-CLOSURE",
+      "repository": "Brotherlouiee/shahab-artifact-exchange",
+      "visibility": "public-reviewed; screened graph/reports; member manifest verified",
+      "asset_id": 866491918,
+      "release_id": 478602574,
+      "delivery_id": "214a3d53-a36c-5aef-bccb-4821ed008985",
+      "filename": "TASK-4.1-P4-G3-FINAL-SEMANTIC-CORRECTION.zip",
+      "download_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-G3-SCOPE-CLOSURE/214a3d53-a36c-5aef-bccb-4821ed008985/TASK-4.1-P4-G3-FINAL-SEMANTIC-CORRECTION.zip",
+      "release_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/tag/shahab-artifact/TASK-4.1-P4-G3-SCOPE-CLOSURE/214a3d53-a36c-5aef-bccb-4821ed008985",
+      "size_bytes": 538042,
+      "sha256": "ed5a7b15a85c5c8e286b5901fe944a8256c5174942ddf5cb938f35721f29306f",
+      "created_at_utc": "2026-12-11T17:42:42.606531Z",
+      "expires_at_utc": "2026-12-18T17:42:42.606531Z",
+      "hold": true,
+      "state": "uploaded",
+      "download_verification": "PASS: actual artifact download bytes read back and matched size/SHA-256",
+      "verified_asset_sha256": "ed5a7b15a85c5c8e286b5901fe944a8256c5174942ddf5cb938f35721f29306f",
+      "verified_download_size_bytes": 538042,
+      "owner_acknowledgement": "pending; delivery remains on hold",
+      "source_pr": "https://github.com/Brotherlouiee/shahab-mcp/pull/15",
+      "source_head_at_packaging": "b5ea20060e42e3b58c2325e413bd7907c214d80b",
+      "supersedes_delivery_id": "88118999-7640-58fa-8d4a-a152bbfb6ed6",
+      "superseded_assets_preserved": [
+        866218426,
+        866198318
+      ]
+    }
+  ],
+  "historical_graph_inputs__superseded_2026_12_09": {
+    "parent_documents_available": true,
+    "engineering_lessons_sha256": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
+    "playbook_sha256": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86",
+    "manifest_playbook_sha256": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86",
+    "approval_designation": "OWNER_APPROVED_MANIFEST_MATCH",
+    "manifest_graphify_command": "/workspace/.tools/graphify/bin/graphify cluster-only <approved-source-stage> --no-viz --no-label",
+    "final_approved_inputs_designated": true,
+    "semantic_backend_detected": "host-agent inline extraction per installed Graphify Codex guide",
+    "semantic_backend_callable": true,
+    "semantic_backend_blockers": [],
+    "graph_regenerated": true,
+    "graphify_guide_read": true,
+    "graphify_version": "0.9.125",
+    "graphify_cli_path": "/workspace/.tools/graphify/bin/graphify",
+    "exploratory_temp_extraction_run": true,
+    "exploratory_result_promoted": false,
+    "promoted_graph": true,
+    "baseline_node_id_matches": 87,
+    "temporary_graph_generated": true,
+    "tracked_graph_updated": true,
+    "baseline_semantic_preservation": "ALL_HISTORICAL_IDS_RELATIONS_AND_HYPEREDGE_PRESERVED; OWNER_AUDIT_PENDING",
+    "baseline_comparison_note": "All 87 historical node IDs, 82 directional relations/core fields, and the historical hyperedge are structurally preserved; every historical relation source anchor has a current approved-source location. Independent semantic owner review and broad-query retrieval quality remain open.",
+    "semantic_audit_report": "GRAPH-SEMANTIC-AUDIT-AND-RETRIEVAL-2026-12-09.md",
+    "retrieval_queries_run": 275,
+    "retrieval_truncated": [
+      "broad default graph query GQ09 remains over the fixed 1800-token budget"
+    ],
+    "retrieval_initial_english_no_match": 0,
+    "retrieval_persian_adapted_relevant": 8,
+    "retrieval_persian_precision": "FOCUSED_CONTEXT_SEED_HIGH; BROAD_DEFAULT_LOW",
+    "extraction_coverage": {
+      "approved_source_lines": 504,
+      "extracted_source_lines": 504,
+      "extracted_concepts": 116,
+      "extracted_directed_relations": 77,
+      "extracted_hyperedges": 2,
+      "complete_crosswalk_records": 195,
+      "exact_synonym_merges": 32,
+      "current_scope_refinements": 1,
+      "cross_source_exact_merges": 1,
+      "new_unique_concepts": 82,
+      "source_line_audit_counts": {
+        "candidate_claim_citations": 264,
+        "structural_or_no_standalone_proposition": 239,
+        "source_revision_metadata": 1
+      },
+      "semantic_proposition_adjudication": "PENDING"
+    },
+    "final_graph_sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9",
+    "final_manifest_sha256": "018b2585cb424ab55e6afa34d4213b038bbdce43ba76948e9d1e7f72b42ab5fc",
+    "preservation_matrix": "knowledge-preservation-matrix.json",
+    "retrieval_comparison": "graph-audit/historical-retrieval-comparison.json",
+    "retrieval_results": "graph-audit/retrieval-results.json",
+    "baseline_relations_source_reconciled": 82,
+    "baseline_relation_source_audit": "graph-audit/baseline-relation-source-audit.json",
+    "retrieval_historical_cases": 28,
+    "retrieval_focused_and_stress_cases": 18,
+    "retrieval_source_hit_passes": {
+      "baseline": "28/28",
+      "prior_candidate": "28/28",
+      "candidate": "28/28"
+    },
+    "retrieval_over_budget": {
+      "baseline": 13,
+      "prior_candidate": 16,
+      "candidate": 17
+    },
+    "retrieval_mean_nodes": {
+      "baseline": 19.64,
+      "prior_candidate": 27.75,
+      "candidate": 30.54
+    },
+    "retrieval_root_cause": "Native Graphify selects multiple lexical seeds and unions broad BFS neighborhoods; final over-budget cases increased to 17/28. Five same-endpoint relation variants are collapsed in its DiGraph projection. The helper has full GQ/new-suite coverage but one stale frozen historical oracle case, and total model-token telemetry is NOT_MEASURED.",
+    "candidate_graph_nodes": 170,
+    "candidate_graph_edges": 200,
+    "candidate_graph_hyperedges": 3,
+    "candidate_graph_sha256": "321a9261f80583f1942421833b383940b51c24ca6a21276b8fd8425d6edb14a7",
+    "temporary_graph_sha256": "dfb5ec803cc697eee068a9ed1fd6f6c719c33ee7dc0c6b8dd49b944dfef496a9",
+    "retrieval_helper_coverage": {
+      "historical_complete": 27,
+      "historical_total": 28,
+      "gq_complete": 10,
+      "gq_total": 10,
+      "new_scenarios_complete": 8,
+      "new_scenarios_total": 8,
+      "graphify_over_budget": 0
+    },
+    "retrieval_helper_compact_output_chars": {
+      "total": 487371,
+      "max": 12883,
+      "unit": "UTF-8 characters; model token count NOT_MEASURED"
+    },
+    "semantic_proposition_review": "PENDING; 504 source lines classified, but referenced proposition-by-proposition review is incomplete.",
+    "sitemap_locator_corrected": "Current Playbook line 111; historic L106 retained.",
+    "g1_g2_g3_locator_corrected": "Current Lessons line 254; historic 251-253 retained.",
+    "retrieval_complete_anchor_cases": {
+      "baseline": "26/28",
+      "prior_candidate": "25/28",
+      "candidate": "25/28"
+    },
+    "retrieval_matched_anchors": {
+      "baseline": "38/40",
+      "prior_candidate": "37/40",
+      "candidate": "37/40"
+    },
+    "retrieval_source_hit_passes_note": "At least one expected anchor per query: 28/28 for all three graphs; this does not mean complete expected-anchor coverage."
+  },
+  "historical_test_runs__before_final_closure": [
+    {
+      "command": "python -B mcp core/scripts/verify_wheel.py",
+      "status": "PASS",
+      "detail": "0.2.5 metadata, 16 source files, RECORD and isolated import"
+    },
+    {
+      "command": "pip check in /tmp/pr15-wheel-locked",
+      "status": "PASS",
+      "detail": "requirements.lock plus candidate Wheel"
+    },
+    {
+      "command": "acceptance/test_stable_candidate_wheel.py",
+      "status": "PASS",
+      "detail": "15 tools over real STDIO; invalid calls rejected; no HTTP dispatch"
+    },
+    {
+      "command": "tests/test_package3_template_reuse.py",
+      "status": "PASS",
+      "detail": "two independent generated projects, all 15 tools"
+    },
+    {
+      "command": "tests/test_generator.py",
+      "status": "PASS",
+      "detail": "6 tests"
+    },
+    {
+      "command": "tests/test_task041_selected_destination_stdio.py",
+      "status": "PASS",
+      "detail": "selected destination capture/discovery/read via STDIO"
+    },
+    {
+      "command": "python -B -m unittest discover -s 'mcp core/tests' -v",
+      "status": "PASS",
+      "detail": "117 run; 117 pass after aligning the preflight with the approved canonical revision 13 and refreshing the core file manifest."
+    },
+    {
+      "command": "python -B -m unittest discover -s 'mcp core/acceptance' -p 'test_*.py' -v",
+      "status": "PASS",
+      "detail": "145 run; 143 pass; 2 conditional skips (the dev13 and stable installed-wheel integration tests); stable candidate test separately passed with its gate enabled."
+    },
+    {
+      "command": "python -B -m unittest discover -s 'mcp core/tests' -v (initial run)",
+      "status": "RESOLVED",
+      "detail": "Initial 114/117 run exposed stale revision 11 expectation; corrected validator, tests, README and manifest; final full run 117/117 PASS."
+    },
+    {
+      "command": "GitHub Actions: core-step04-windows.yml on PR head d31cb00",
+      "status": "PASS",
+      "detail": "Linux and Windows Python 3.12; verify stable/candidate Wheel and full Core regression."
+    },
+    {
+      "command": "GitHub Actions: package3-template-reuse.yml on PR head d31cb00",
+      "status": "PASS",
+      "detail": "Ubuntu and Windows; canonical skill/R4 preflight; generated projects on Windows PowerShell 5.1 and 7."
+    },
+    {
+      "command": "GitHub Actions: acceptance-harness.yml run 48361303733",
+      "status": "PASS",
+      "detail": "Stable candidate installed-wheel STDIO, offline acceptance, frozen Package 2 from dev13 snapshot; Linux and Windows. Package 2: 144/144 acceptance and 28/28 core on both."
+    },
+    {
+      "command": "Frozen Package 2 local replay from b3f8748 snapshot",
+      "status": "PASS_OFFLINE_REMEDIATION",
+      "detail": "144/144 acceptance and 28/28 core; no live bank/reference requests."
+    }
+  ],
+  "graph_inputs": {
+    "source_hashes": {
+      "mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
+      "mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86"
+    },
+    "graph_files": {
+      "json_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+      "markdown_sha256": "bb3b6bb8b4ee99e1eca7886367efff74846299c4742604dd1fb43e9fbabb884a",
+      "manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6"
+    },
+    "counts": {
+      "nodes": 170,
+      "directed_relations": 200,
+      "hyperedges": 3,
+      "historical_baseline": {
+        "nodes": 87,
+        "directed_relations": 82,
+        "hyperedges": 1
+      }
+    },
+    "semantic_audit": {
+      "status": "COMPLETE_TECHNICAL_REVIEW_READY_FOR_OWNER_REVIEW",
+      "graph_items": {
+        "reviewed": 373,
+        "total": 373
+      },
+      "source_claim_lines": {
+        "reviewed": 263,
+        "total": 263
+      },
+      "structural_lines": {
+        "reviewed": 239,
+        "total": 239
+      },
+      "metadata_lines": {
+        "classified": 2,
+        "total": 2
+      },
+      "historical_relations_reconciled": "82/82",
+      "candidate_only_relations_dispositioned": "42/42",
+      "owner_semantic_acceptance": "OWNER_APPROVED",
+      "source_line_status_counts": {
+        "CITED_CLAIM_SEMANTICALLY_SUPPORTED": 263,
+        "STRUCTURAL_NO_STANDALONE_PROPOSITION": 239,
+        "SOURCE_METADATA_NOT_KNOWLEDGE_CLAIM": 2
+      },
+      "documentary_reconciliation": {
+        "date": "2026-12-12",
+        "prior_audit_sha256": "ded5827a29093ad24a2a036de3723dd225d2e33f4ee5808c35ae4b02aa878010",
+        "method": "Matched each stale witness to one unique directed graph relation by source ID, target ID and relation label, then required exact matching source filename and locator and matching graph confidence/claim_status. Kept prior label separately; no graph or source changes.",
+        "corrected_witnesses": 147,
+        "extracted": 146,
+        "inferred": 1,
+        "remaining_stale_current_labels": 0,
+        "claim_status_in_graph_field_retained": true,
+        "previous_closure_zero_field_claim": "Incorrect: field existed; only obsolete current values needed reconciliation.",
+        "independent_full_semantic_reaudit": false,
+        "current_audit_sha256": "404c1f301eb6e247c94d8452e344e7d033c828fcd19e132432f48b50b3ef6df9"
+      }
+    },
+    "projection_note": "Graphify DiGraph projection reports 195 edges from 200 raw directed relations because five parallel same-endpoint relation variants are collapsed in the projection; JSON retains all 200.",
+    "retrieval": {
+      "runner": "scripts/lookup_knowledge.py; helper not used",
+      "oracle_sha256": "57deaa816636f4559ce447e9e45c16ef49f6afe799b603ef6a80956fa6f07604",
+      "raw_sha256": "d53bf17a6df1600beca56d531fe9336cda47f608812589e52ab6af0401ce91c9",
+      "score_sha256": "bc667f16e8cdfaf4a67be6a1120360432286d278982405c399abdfed50c76f1b",
+      "queries": 46,
+      "cli_exit_zero": "46/46",
+      "status": "VERIFIED_FILES_LOOKUP 46/46",
+      "Q": "45/46",
+      "A": "39/40",
+      "N": "52/52",
+      "regressions_vs_previous_operational_run": 0,
+      "unresolved_case": "HIST-C08-fa; Lessons L107 returned, Playbook L129 absent; retained as future optimization, not reopened in this closure"
+    },
+    "S09": {
+      "current_source_locations": "Lessons L89/L107 and Playbook L129; graph-audit/s09-final-graphify-retrieval.json",
+      "historical_location": "line 87 retained in immutable historical oracle",
+      "retrieval_result": "Positive in current operational lookup; current mapping approved by owner; frozen historical oracle unchanged.",
+      "owner_mapping_acceptance": "OWNER_APPROVED"
+    },
+    "historical_status_note": "Prior graph hashes/counts, helper experiment results, source-line intermediate status, and 150-node snapshots are preserved under historical_graph_inputs__superseded_2026_12_09 and historical reports; they are not current metrics."
+  },
+  "tests_run": [
+    {
+      "command": "python -B mcp core/scripts/validate_skill_discovery.py --repo-root .",
+      "status": "PASS",
+      "detail": "revision 13, unique canonical path, exact SHA, LF, 36 R4 manifest entries, project manifest; closure worktree based on 3ace81e."
+    },
+    {
+      "command": "python -B -m unittest tests.test_package3_invariants -v",
+      "status": "PASS",
+      "detail": "2/2; 0.2.4 rollback and frozen Package 2 references intact; Python 3.12.14."
+    },
+    {
+      "command": "python -B -m unittest discover -s tests -p test_skill_workflow.py -v",
+      "status": "PASS",
+      "detail": "10/10 using existing acceptance-venv Python 3.12.14 + mcp 2.3.0."
+    },
+    {
+      "command": "python -B -m unittest discover -s tests -p test_skill_workflow.py -v (executor default Python)",
+      "status": "ENV_MISMATCH_RESOLVED",
+      "detail": "8 pass, 2 errors because Codex primary runtime ships incompatible mcp import (no mcp.Client); rerun under existing project acceptance venv passed all 10. No dependency installed."
+    },
+    {
+      "command": "python -B scripts/lookup_knowledge.py \"wheel provenance and retrieval preflight\" --limit 5",
+      "status": "PASS",
+      "detail": "One path smoke; VERIFIED_FILES_LOOKUP; five main nodes; source locations/read_actual_source; saved in graph-audit/skill-knowledge-smoke.json."
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS",
+      "detail": "No whitespace errors in current tracked diff at evaluation."
+    },
+    {
+      "command": "GitHub Actions on PR15 head 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+      "status": "PASS",
+      "detail": "Core Step 04 Windows validation 48871769521; Package 3 bank template and reuse 48871769483; Bank MCP acceptance harness 48871769425. Linux/Windows; Windows PowerShell 5.1 and PowerShell 7; frozen Package 2 replay."
+    }
+  ],
+  "integrated_crosswalk": {
+    "path": "integrated-acceptance-crosswalk-current.json",
+    "criteria_count": 26,
+    "sha256": "f039712f9a675a50a544d21dd7b88761d540418dc9ab985e15e0734d766390ee",
+    "status": "CURRENT; original 26 criterion IDs and 6 historical aggregate gates retained; stable EV01–EV08 reconciled.",
+    "additional_aggregate_gates": 6,
+    "total_displayed_rows": 32,
+    "size_bytes": 174957
+  },
+  "skill_sync": {
+    "path": "skill-sync-change-log.json",
+    "sha256": "5292d1fd17a096736f61daf9b1b638104cf7b084573b9574cd676fd3da234ae2",
+    "skill_path": ".agents/skills/bank-mcp-builder/SKILL.md",
+    "skill_revision": 13,
+    "skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
+    "status": "STRUCTURAL_PASS; RUNTIME_ACTIVATION_NOT_EVALUATED; OWNER_EXCEPTION_NONBLOCKING"
+  },
+  "wheel_impact_inventory": {
+    "path": "wheel-impact-inventory.json",
+    "sha256": "21e0874ebadadce6b79034f8c7ff3e3270f1afbd8639027244e920f2b8fbe261",
+    "no_wheel_inputs_or_required_consumers_changed": true
+  },
+  "closure_timer": {
+    "started_utc": "2026-12-11T20:19:29.892004Z",
+    "deadline_utc": "2026-12-11T21:19:29.892004Z"
+  },
+  "review_archive": {
+    "mission": "TASK-4.1-P4-FINAL-CLOSURE",
+    "status": "READY_FOR_BUILD_AFTER_HEAD_CI",
+    "zip_is_self_receipt_excluded": true
+  },
+  "closure_validation_results": {
+    "path": "closure-validation-results.json",
+    "sha256": "d06ed3ec678f21bef6ddc5c36eaf58d8852364388668af2f5e4dc12024bcf2a8",
+    "size_bytes": 14662
+  },
+  "closure_evidence_index": {
+    "path": "closure-evidence-index.json",
+    "sha256": null,
+    "note": "Canonical file hash is recorded in PROJECT_FILE_MANIFEST.csv; null here avoids a recursive hash cycle."
+  },
+  "owner_acceptance": {
+    "date": "2026-12-12",
+    "source": "Owner's explicit reply in this conversation: '1- تایید است. 2- دقیق و با موفقیت انجام بده' to the proposed graph/lookup/S09 acceptance and documentation repair.",
+    "scope": "Final graph, its manifest, operational lookup and current S09 mapping accepted. Final package acceptance, ST-G4, merge, Tag and release are not approved or performed.",
+    "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+    "manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6",
+    "lookup_sha256": "7c7e4964e11ff59239daafb832a9d1b077ff24481b6910d97106e89e05e88bfd",
+    "retrieval": {
+      "Q": "45/46",
+      "A": "39/40",
+      "N": "52/52"
+    },
+    "S09": {
+      "status": "OWNER_APPROVED_CURRENT_MAPPING",
+      "current": [
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          89
+        ],
+        [
+          "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          107
+        ],
+        [
+          "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          129
+        ]
+      ],
+      "historical_line_87_retained": true,
+      "oracle_snapshot_sha256": "57deaa816636f4559ce447e9e45c16ef49f6afe799b603ef6a80956fa6f07604",
+      "interpretation": "Current mapping approved separately; immutable oracle and previous results retain their as-of pending text and exact bytes."
+    }
+  },
+  "documentary_correction": {
+    "date": "2026-12-12",
+    "prior_audit_sha256": "ded5827a29093ad24a2a036de3723dd225d2e33f4ee5808c35ae4b02aa878010",
+    "method": "Matched each stale witness to one unique directed graph relation by source ID, target ID and relation label, then required exact matching source filename and locator and matching graph confidence/claim_status. Kept prior label separately; no graph or source changes.",
+    "corrected_witnesses": 147,
+    "extracted": 146,
+    "inferred": 1,
+    "remaining_stale_current_labels": 0,
+    "claim_status_in_graph_field_retained": true,
+    "previous_closure_zero_field_claim": "Incorrect: field existed; only obsolete current values needed reconciliation.",
+    "independent_full_semantic_reaudit": false,
+    "base_head": "a29327375042026ba596f3683cd35c3e5e0d24be",
+    "package2_ci": {
+      "id": 48873352205,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48873352205",
+      "head": "a29327375042026ba596f3683cd35c3e5e0d24be",
+      "conclusion": "success",
+      "linux_frozen_runner_step": "success",
+      "windows_frozen_runner_step": "success",
+      "windows_ps51_step": "success",
+      "windows_ps7_step": "success",
+      "snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d6b"
+    },
+    "graph_and_lookup_unchanged": true,
+    "final_package_approval_pending": true
+  },
+  "latest_st_g4_final_activation": {
+    "mission": "TASK-4.1-P4-ST-G4-FINAL-ACTIVATION",
+    "scope": "activation-only follow-up in primary Codex conversation",
+    "tested_head": "2eb1bd99d2e731d277640c7d4e10fb483642f269",
+    "overall_status": "NOT_EVALUATED_PRIMARY_SESSION_TOOL_RESULT_NOT_EXPOSED",
+    "owner_reported_plugin_version": "0.1.2",
+    "plugin_tag_present": true,
+    "callable_tool_or_active_result_exposed": false,
+    "prior_secondary_cli_probe_excluded": true,
+    "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-2026-12-12-fa.md"
+  },
+  "final_migration_2026_12_12": {
+    "code_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+    "core_source_changed": false,
+    "protected_core_wheels_graph_recovery_canonical_skill_and_parent_docs_changed": false,
+    "consumer_selector": "PASS: 0.2.5 current manifest; only 0.2.4 approved historical fallback; all other versions require explicit valid path and SHA; malformed versions rejected.",
+    "migration_guide": "mcp core/docs/CORE_MIGRATION_0_2_5.md updated for stable 0.2.5; dev13 is historical replay only.",
+    "independent_wheel_rebuild": {
+      "source_commit": "1b512b7b08a1385bd77f9109bfd311e45e01386e",
+      "builds": 2,
+      "output_size_bytes": 56180,
+      "approved_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+      "build_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+      "outputs_byte_identical_to_each_other_and_approved_wheel": true,
+      "environment": "Python 3.12.14, pip 25.0.1, setuptools 84.2.1, SOURCE_DATE_EPOCH=0",
+      "source_archive_sha256": "da5d64178a17b3b44760524ecad7e7230cfb36d399d8d5b383d7dcd5bef4dd39",
+      "correction_note": "Previous build_sha256 was source archive SHA, not output SHA; aligned with wheel-0.2.5-manifest.json."
+    },
+    "r4_count_interpretation": "36 verified payload files plus the manifest itself = 37 total files; historical count-field ambiguity, no missing payload, no R4 content changes.",
+    "st_g4": "technical activation NOT_EVALUATED; owner-accepted exception is NONBLOCKING for package acceptance.",
+    "environment": "stable 0.2.5 installed in current development venv; cloud configuration draft saved, not published; fresh primary session NOT_EVALUATED.",
+    "ci": [
+      {
+        "run_id": 48955504710,
+        "workflow": "Core Step 04 Windows validation",
+        "conclusion": "success",
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504710"
+      },
+      {
+        "run_id": 48955504709,
+        "workflow": "Package 3 bank template and reuse",
+        "conclusion": "success",
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504709"
+      },
+      {
+        "run_id": 48955504773,
+        "workflow": "Bank MCP acceptance harness",
+        "conclusion": "success",
+        "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
+      }
+    ],
+    "merge_tag_release": false,
+    "historical_snapshot": true
+  },
+  "stable_acceptance_documentary_reconciliation": {
+    "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+    "size_bytes": 81555,
+    "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+    "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+    "criteria_passed": 8,
+    "required_assignments": 62,
+    "unique_test_ids": 53,
+    "ci_runs": [
+      {
+        "run_id": 48956095197,
+        "workflow": "Core Step 04 Windows validation",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+      },
+      {
+        "run_id": 48956095172,
+        "workflow": "Package 3 bank template and reuse",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+      },
+      {
+        "run_id": 48956095185,
+        "workflow": "Bank MCP acceptance harness",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+      }
+    ],
+    "status": "PASS_OFFLINE_8_OF_8"
+  },
+  "final_persistent_deployment_follow_up_2026_12_12": {
+    "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/DEPLOYMENT-FOLLOW-UP-35BCD-2026-12-12-fa.md",
+    "tested_head": "35bcd6341744cbe2b492142b265a1406163f7381",
+    "p4_g1": "PARTIAL_PENDING_OWNER_REPOSITORY_REF_PUBLISH_AND_FRESH_PRIMARY_SESSION",
+    "p4_g5": "PARTIAL_PENDING_OWNER_REPOSITORY_REF_PUBLISH_AND_FRESH_PRIMARY_SESSION",
+    "stable_ev": "8/8 PASS preserved; no rerun",
+    "st_g4": "owner-approved nonblocking exception preserved",
+    "draft": "saved_requires_publish; repository ref still stale",
+    "fresh_primary_session": "NOT_EVALUATED",
+    "ci_runs": [
+      48959540304,
+      48959540309,
+      48959540328
+    ],
+    "historical_snapshot": true
+  },
+  "live_bank_requests_scope": "Historical package offline evaluation only; supplemental owner Windows runs are separately counted in latest_final_operational_acceptance/windows_live; no new requests in documentary closure.",
+  "latest_final_operational_acceptance": {
+    "date": "2026-12-12",
+    "status": "READY_FOR_OWNER_FINAL_ACCEPTANCE_WITH_NONBLOCKING_ST_G4_EXCEPTION",
+    "tested_code_head": "105d6d90e7f33774f303224f575748e9ed53253f",
+    "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+    "cloud": {
+      "status": "PASS",
+      "controls_passed": 15,
+      "scope": "15/15 deployment controls across prior verified preflight and owner-reported fresh-session audit; DEP-14 retained from prior preflight; fresh session evidenced ready state, not cold reinstall.",
+      "evidence": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/fresh-primary-session-audit-2026-12-12.json",
+        "size_bytes": 3054,
+        "sha256": "e26bf20ec74bf35cbfa85933353b4061f0ec1e397cf9fc44d521767a8b48a79f"
+      },
+      "control_matrix": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/deployment-primary-session-checks.json",
+        "size_bytes": 11550,
+        "sha256": "87c3dd75220e36780967692b2611132e72d677094470992726ab3c5b94d43cd2"
+      }
+    },
+    "windows_live": {
+      "status": "PASS_BASIC_LIVE_BOTH_BANKS",
+      "evidence": {
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/windows-live-core-0.2.5-evidence-2026-12-12.json",
+        "size_bytes": 7768,
+        "sha256": "05001896f9aab9dc62390c57d606bb46db72121effcd7df594c2f9539ef39a98"
+      },
+      "scope": "Owner-reported two successful live digital_systems source retrievals, TLS and reported raw hash matches; all 15 tools registered, only one invoked per successful run; initial Saman timeout preserved."
+    },
+    "stable_offline": "8/8 EV groups; 62/62 assignments; 53 unique IDs; frozen historical acceptance unchanged",
+    "st_g4": "NOT_EVALUATED; owner-approved NONBLOCKING exception",
+    "gold": "GOLD_PENDING; complete online 15-tool/20Q and semantic acceptance separate",
+    "owner_final_acceptance": "PENDING",
+    "merge_tag_release": "NOT_PERFORMED",
+    "evidence_provenance": "Owner-supplied PowerShell output and Codex audit pasted in the conversation on 2026-12-12. ChatGPT transcribed the observed results; local report.json files, raw bank bodies and underlying Cloud logs were not transferred or independently read by ChatGPT. Reported Get-FileHash results were compared with the reported Core source hashes; no fabricated raw artifact or independent execution is claimed.",
+    "ci_at_documentary_base": [
+      {
+        "head": "35bcd6341744cbe2b492142b265a1406163f7381",
+        "runs": [
+          {
+            "id": 48959540304,
+            "conclusion": "success",
+            "name": "Core"
+          },
+          {
+            "id": 48959540309,
+            "conclusion": "success",
+            "name": "Package 3"
+          },
+          {
+            "id": 48959540328,
+            "conclusion": "success",
+            "name": "Acceptance"
+          }
+        ]
+      },
+      {
+        "head": "105d6d90e7f33774f303224f575748e9ed53253f",
+        "runs": [
+          {
+            "id": 48962734957,
+            "conclusion": "success",
+            "name": "Core"
+          },
+          {
+            "id": 48962734923,
+            "conclusion": "success",
+            "name": "Package 3"
+          },
+          {
+            "id": 48962734946,
+            "conclusion": "cancelled",
+            "name": "Acceptance"
+          }
+        ],
+        "note": "Cancelled, not PASS; no code changes since prior green documentation commit."
+      }
+    ]
+  }
+}

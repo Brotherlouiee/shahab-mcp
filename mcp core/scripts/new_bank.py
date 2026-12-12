@@ -12,20 +12,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = ROOT.parent
 TEMPLATE = ROOT / "template" / "bank_project"
-PACKAGE2_FREEZE = ROOT / "acceptance" / "PACKAGE2_EVALUATION_FREEZE_V2.json"
+CURRENT_WHEEL_MANIFEST = ROOT / "reports" / "TASK-4.1-P4-REMAINING-STATUS" / "wheel-0.2.5-manifest.json"
 CORE_DISTRIBUTION = "shahab-mcp-core"
 CORE_SDK = "2.3.0"
 
 
 def _approved_candidate() -> dict[str, object]:
-    freeze = json.loads(PACKAGE2_FREEZE.read_text(encoding="utf-8"))
-    candidate = freeze["accepted_package1_candidate"]
-    if freeze.get("repository") != "Brotherlouiee/shahab-mcp":
-        raise ValueError("package2_freeze_repository_mismatch")
-    if candidate.get("version") != "0.2.5.dev13" or candidate.get("wheel_sha256") != "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9":
-        raise ValueError("accepted_candidate_does_not_match_package2_freeze")
+    manifest = json.loads(CURRENT_WHEEL_MANIFEST.read_text(encoding="utf-8"))
+    candidate = manifest["accepted_candidate"]
+    if manifest.get("distribution") != CORE_DISTRIBUTION or candidate.get("version") != manifest.get("version"):
+        raise ValueError("stable_candidate_manifest_mismatch")
+    if candidate.get("version") != "0.2.5" or candidate.get("wheel_sha256") != manifest["wheel"]["sha256"]:
+        raise ValueError("stable_candidate_does_not_match_wheel_manifest")
     if candidate.get("mcp_sdk") != CORE_SDK:
-        raise ValueError("accepted_sdk_does_not_match_package2_freeze")
+        raise ValueError("stable_candidate_sdk_mismatch")
     return candidate
 
 

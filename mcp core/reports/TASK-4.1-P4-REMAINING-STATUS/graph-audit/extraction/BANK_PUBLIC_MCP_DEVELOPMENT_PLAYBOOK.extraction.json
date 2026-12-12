@@ -1,0 +1,1150 @@
+{
+  "nodes": [
+    {
+      "id": "bank_public_mcp_development_playbook_owner_crawler_prohibition",
+      "label": "قید الزام‌آور مالک: ممنوعیت خزشگر",
+      "file_type": "rationale",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L5",
+      "rationale": "کشف خودکار یا بازگشتی پیوندها و گردآوری انبوه ممنوع است؛ این قید بر توصیهٔ تاریخی متعارض مقدم است."
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_targeted_source_discovery",
+      "label": "کشف هدفمند منابع رسمی",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L5"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_readonly_post_sd_d02",
+      "label": "POST خواندنی با مجوز اختصاصی SD-D02",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7, L79, L141, L158"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_no_write_login_transactions",
+      "label": "ممنوعیت POST نوشتنی، login و تراکنش",
+      "file_type": "rationale",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7, L158",
+      "rationale": "مجوز POST خواندنی عام نیست و برای endpoint و عملیات مشخص باید احراز read-only بودن، مجوز، سهمیه و امنیت برقرار باشد."
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "label": "قرارداد ۱۵ ابزار اطلاعات عمومی",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7, L32, L99-L130"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_sixty_minute_target_unproven",
+      "label": "هدف ۶۰ دقیقه‌ای و ظرفیت روزانه هنوز اثبات‌نشده",
+      "file_type": "rationale",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7, L45-L68, L223-L231",
+      "rationale": "پذیرش فنی و سرعت جدا گزارش شوند؛ نتیجهٔ بهره‌وری فقط با سنجش چند مأموریت هم‌شرایط قابل ادعاست."
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_mission_owner_scope",
+      "label": "دامنه و سقف مأموریت تعیین‌شده توسط مالک",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7, L11-L15, L60-L68"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_authoritative_inputs",
+      "label": "منابع مرجع و ورودی مأموریت",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L11-L19"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_approved_source_identity",
+      "label": "ثبت نسخه و SHA-256 اسناد، skill، گراف و Wheel",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L17-L19"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_no_damaging_history",
+      "label": "حفظ اسناد معتبر و شواهد تاریخی",
+      "file_type": "rationale",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L19",
+      "rationale": "سند معتبر یا شاهد تاریخی برای هماهنگ‌کردن نتیجه حذف یا بازنویسی نمی‌شود."
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_wheel_provenance",
+      "label": "اثبات نسخه و منشأ Wheel مرجع",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L23-L31"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_four_layer_architecture",
+      "label": "معماری چهارلایهٔ Core و بانک",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_public_core",
+      "label": "هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_banking_shared_layer",
+      "label": "لایهٔ مشترک بانکداری: قرارداد ابزارها و مدل/منطق مشترک",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_bank_profile",
+      "label": "Profile بانک: هویت، منابع مجاز، routes، تنظیمات و selectors",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_bank_adapter",
+      "label": "Adapter برای استثناها و تفسیر اختصاصی بانک",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_versioned_dependency",
+      "label": "وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core",
+      "file_type": "rationale",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L34-L44",
+      "rationale": "Core و سورس مقصد مستقل بمانند؛ نسخه و hash از Wheel و محیط نصب‌شده احراز شوند."
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_separate_bank_state",
+      "label": "جداسازی محیط مجازی، State و Evidence هر بانک",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L35-L44"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_core_change_authorization",
+      "label": "تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک",
+      "file_type": "rationale",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L39",
+      "rationale": "کمبود واقعی Core با شاهد ثبت شود و با کپی پنهانی جبران نشود."
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_real_core_path_trace",
+      "label": "اثبات استفادهٔ واقعی از Core در مسیر ابزارها",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L40-L44"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_mission_time_budget",
+      "label": "بودجه، ترتیب اجرا و توقف مأموریت",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L45-L68"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_monotonic_utc_timing",
+      "label": "اندازه‌گیری زمان monotonic و UTC",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L56-L61, L67-L68"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_no_false_pass_partial",
+      "label": "نتیجهٔ PARTIAL یا NOT_RUN به‌جای PASS صوری",
+      "file_type": "rationale",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L64-L68",
+      "rationale": "کمبود زمان مجوز دور زدن کنترل، حذف Gate یا موفقیت صوری نیست."
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_knowledge_gate",
+      "label": "دروازهٔ دانش پیش از retry، تغییر یا اعلام مانع",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L70-L74"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_graph_is_index",
+      "label": "گراف نمایه است و اسناد جاری مرجع‌اند",
+      "file_type": "rationale",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L70-L74, L93-L94, L205-L217",
+      "rationale": "در mismatch هش یا تعارض، متن سند جاری و API واقعی بررسی می‌شوند؛ رابطهٔ استنباطی گراف شاهد اجرایی نیست."
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+      "label": "چرخهٔ منبع رسمی تا assertion محتوایی MCP",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L76"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_no_http_200_assumption",
+      "label": "HTTP 200 به‌تنهایی اعتبار محتوا را ثابت نمی‌کند",
+      "file_type": "rationale",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L76, L81",
+      "rationale": "صفحهٔ خطا با HTTP 200 باید رد شود."
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_sitemap_tool",
+      "label": "ابزار sitemap",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L106"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_categories_tool",
+      "label": "ابزار categories",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L107"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_list_pages_tool",
+      "label": "ابزار list_pages",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L108"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_read_page_tool",
+      "label": "ابزار read_page",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L109"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_services_tool",
+      "label": "ابزار services",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L110"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_service_details_tool",
+      "label": "ابزار service_details",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L111"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_search_tool",
+      "label": "ابزار search",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L112"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_documents_tool",
+      "label": "ابزار documents",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L113"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_read_document_tool",
+      "label": "ابزار read_document",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L114"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_digital_systems_tool",
+      "label": "ابزار digital_systems",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L115"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_contact_tool",
+      "label": "ابزار contact",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L121"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_branches_tool",
+      "label": "ابزار branches",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L122"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_news_tool",
+      "label": "ابزار news",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L123"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_rss_tool",
+      "label": "ابزار rss",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L124"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_faq_tool",
+      "label": "ابزار faq",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L125"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_response_freshness_states",
+      "label": "وضعیت‌های پاسخ و تازگی: live، cached و offline",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L127-L130"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_gate_evidence_levels",
+      "label": "تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L134-L142"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_budget_atomicity",
+      "label": "رزرو و تسویهٔ اتمیک بودجهٔ مشترک",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L144-L146"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_dom_link_context",
+      "label": "بافت محدود و منبع‌دار پیوند از DOM",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L146"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_twenty_question_acceptance",
+      "label": "آزمون ثابت ۲۰ سؤال با plan و run معتبر",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L184-L202"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_question_scoring",
+      "label": "امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L188-L202"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_graph_retrieval_audit",
+      "label": "ممیزی رفتاری بازیابی گراف با query، نتیجه و تصمیم",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L205-L207"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_graphify_full_source_extraction",
+      "label": "استخراج Graphify از متن کامل دو سند مادر",
+      "file_type": "rationale",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L207, L209, L217",
+      "rationale": "گراف قبلی ورودی استخراج نیست؛ فقط برای مقایسه و تشخیص افت دانش استفاده می‌شود."
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_installed_graphify_guide",
+      "label": "راهنما و قرارداد استخراج Graphify نصب‌شده",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L207-L209"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_graph_manifest",
+      "label": "Manifest گراف با نسخه، فرمان، هش ورودی‌ها و خروجی‌ها",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L93-L94, L209-L217"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_parent_documents_immutable",
+      "label": "ثبت تغییر اسناد مادر از مسیر commit و PR با تأیید مالک",
+      "file_type": "rationale",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L215-L217",
+      "rationale": "فایل canonical دستی جایگزین نمی‌شود؛ بازبینی و تأیید مالک پیش از merge لازم است."
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_final_delivery_manifest",
+      "label": "تحویل، checkpoint و شواهد قابل بازتولید",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L213-L219"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_productivity_validation",
+      "label": "اعتبارسنجی بهره‌وری در شرایط همسان",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L223-L231"
+    },
+    {
+      "id": "bank_public_mcp_development_playbook_not_measured_is_not_zero",
+      "label": "ثبت NOT_MEASURED برای دادهٔ ناموجود",
+      "file_type": "rationale",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L231",
+      "rationale": "دادهٔ ناموجود نباید به‌صورت صفر یا هزینهٔ تخمینی گزارش شود."
+    },
+    {
+      "id": "playbook_core_change_requires_authorization",
+      "label": "تغییر Core فقط با مجوز و مأموریت مستقل",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L38",
+      "rationale": "اگر کمبود قابلیت نیازمند توسعهٔ Core باشد، مأموریت مستقل با مجوز مالک لازم است؛ کپی پنهانی جایگزین نیست.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_wheel_fixture_scope_limits",
+      "label": "Wheel نسخه‌دار و حد اعتبار fixture",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L43",
+      "rationale": "پروژهٔ مقصد به Wheel نسخه‌دار وابسته است؛ fixture نصب و جداسازی را نشان می‌دهد، نه نتیجهٔ بانک واقعی یا صحت معنایی.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_source_knowledge_gate_before_retry",
+      "label": "دروازهٔ دانش پیش از retry یا تغییر محیط",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L72",
+      "rationale": "پیش از retry، تغییر کد/محیط، نصب یا اعلام نبود منبع، پرسش را با متن مرجع و شواهد در ledger بسنج.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_source_index_not_api_contract",
+      "label": "نمایهٔ جست‌وجو جای API یا منبع اجرایی را نمی‌گیرد",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L80",
+      "rationale": "جدول تنها نمایه است؛ قرارداد واقعی، سورس یا بستهٔ نصب‌شده و آزمون باید بررسی شود.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_quick_reference_connection_security_row",
+      "label": "کنترل اتصال، امنیت و evidence در نمایه",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L84",
+      "rationale": "HTTP 200 اعتبار محتوا را ثابت نمی‌کند؛ hash بایت خام، TLS، redirect و عدم نشت State بررسی می‌شوند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_quick_reference_catalog_pages_row",
+      "label": "کنترل نقشه، دسته، فهرست و صفحه",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L85",
+      "rationale": "پیمایش پیوندها ممنوع است؛ هویت و روابط جدا هستند و صفحهٔ index باید محتوای خود را حفظ کند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_quick_reference_services_row",
+      "label": "کنترل خدمات و جزئیات محصول",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L86",
+      "rationale": "selector اختصاصی در Profile می‌ماند؛ کارت خدمت با محصول اشتباه نمی‌شود و فیلد مالی باید شاهد داشته باشد.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_quick_reference_documents_row",
+      "label": "کنترل سند و ارتباط سند",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L87",
+      "rationale": "MIME/امضا و کیفیت glyph بررسی می‌شود؛ خانوادهٔ سند با محصول یکی نیست و شناسه از فهرست می‌آید.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_quick_reference_search_row",
+      "label": "کنترل دامنه و فارسی در جست‌وجو",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L88",
+      "rationale": "جست‌وجو فقط در محدودهٔ رجیستر است و متن خوانده‌شده باید سالم و قابل جست‌وجو باشد.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_quick_reference_digital_contact_branches_row",
+      "label": "کنترل سامانهٔ دیجیتال، تماس و شعب",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L89",
+      "rationale": "شمارهٔ متن و tel، لینک و سامانهٔ تأییدشده، GET پیش‌فرض و مرز مجوز دقیق SD-D02 باید تفکیک شوند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_quick_reference_news_rss_faq_row",
+      "label": "کنترل خبر، RSS و FAQ",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L90",
+      "rationale": "خبر پیش از limit مرتب می‌شود؛ تاریخ و XML معتبر و متن FAQ سالم بررسی می‌شوند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_quick_reference_contract_install_restart_row",
+      "label": "کنترل قرارداد، نصب و Restart",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L91",
+      "rationale": "۱۵ ابزار، version/hash، Profile بیرونی، no-copy و trace مسیر واقعی بررسی می‌شوند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_existing_project_repair_stages",
+      "label": "مراحل مستقل اصلاح پروژهٔ موجود",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L97",
+      "rationale": "یکپارچه‌سازی، رفع نقص، بازیابی هدفمند، محدودیت منبع و پذیرش نهایی مراحل جدا هستند؛ آزمون ثابت در هر مرحله اجرا می‌شود.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_tool_package_inventory_separation",
+      "label": "تفکیک inventory ابزارها از بسته‌های توزیع",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L103",
+      "rationale": "فهرست نام ابزارها و نام بسته‌های توزیع داده‌های مستقل‌اند و capture باید هر ۱۵ نام/schema را با قرارداد تطبیق دهد.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_acceptance_run_identity_deadline",
+      "label": "هویت و deadline اجرای آزمون تاریخی",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L150",
+      "rationale": "متن و IDهای تاریخی حفظ شوند؛ deadline هر run هنگام شروع معتبر باشد و روابط خروجی فقط به همان run ارجاع دهند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_security_positive_negative_post_scope",
+      "label": "آزمون مثبت و منفی مرز دسترسی POST",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L156",
+      "rationale": "POST خواندنی فقط برای endpoint و عملیات دارای مجوز دقیق SD-D02 آزموده شود؛ endpoint غیرمجاز، ورودی نامعتبر و redirect خارج scope آزمون منفی‌اند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_mission_branch_commit_controls",
+      "label": "کنترل شاخه و مبنای commit مأموریت",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L160",
+      "rationale": "رگرسیون نهایی باید خروجی خام و exit code را ثبت کند؛ commit فقط در شاخهٔ مأموریت با کنترل clean state و مبنا مجاز است.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_safety_and_merge_approval_boundary",
+      "label": "مرز ایمنی و approval پیش از merge",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L172",
+      "rationale": "ورود، Write بانکی، bypass و اپ خصوصی ممنوع‌اند؛ تغییرات مخزن نیازمند شاخهٔ مأموریت و بازبینی/تأیید پیش از merge هستند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_acceptance_uses_raw_tool_answers",
+      "label": "پاسخ پذیرش باید به دادهٔ ابزار متصل باشد",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L195",
+      "rationale": "پاسخ‌ها از دادهٔ ابزار و raw trace می‌آیند؛ اجرای توضیحی عملیات بانکی نیست و مجوز قاعده‌ای مجوز endpoint خاص محسوب نمی‌شود.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_20q_plan_requires_owner_alignment",
+      "label": "طرح آزمون ۲۰سؤالی نیازمند تثبیت متن و پارامترهاست",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L199",
+      "rationale": "قالب نمونه DRAFT است؛ متن، ترتیب، نگاشت فراخوانی‌ها و پارامترها باید با مالک تثبیت شوند و ID بانک دیگر منتقل نشود.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_score_validator_checks_structure_not_truth",
+      "label": "اعتبارسنج امتیاز، ساختار را می‌سنجد نه حقیقت معنایی",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L201",
+      "rationale": "validator ساختار، hash، معیارها و انتساب کسر امتیاز را می‌سنجد؛ ارزیاب باید شاهد واقعی هر ادعا را کنترل کند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_delivery_estimate_needs_comparable_measurement",
+      "label": "زمان و نرخ تحویل نیازمند اندازه‌گیری هم‌شرایط است",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L225",
+      "rationale": "تخمین و هدف روزانه اثبات‌شده نیستند؛ شبکه، retry و خطا در زمان دیواری‌اند و gateway مستقیم بودن مبدأ را ثابت نمی‌کند.",
+      "claim_status": "EXTRACTED"
+    },
+    {
+      "id": "playbook_g1_g2_g3_are_independent_gates",
+      "label": "دروازه‌های G1، G2 و G3 مستقل‌اند",
+      "file_type": "concept",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L229",
+      "rationale": "پذیرش عملیاتی، آمادگی انتقال بسته و آزمون توسعهٔ بانک جدید مستقل‌اند؛ موفقیت یک آزمون یا بانک جایگزین دیگری نیست.",
+      "claim_status": "EXTRACTED"
+    }
+  ],
+  "edges": [
+    {
+      "source": "bank_public_mcp_development_playbook_owner_crawler_prohibition",
+      "target": "bank_public_mcp_development_playbook_targeted_source_discovery",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_targeted_source_discovery",
+      "target": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L5-L7",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_readonly_post_sd_d02",
+      "target": "bank_public_mcp_development_playbook_no_write_login_transactions",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_sixty_minute_target_unproven",
+      "target": "bank_public_mcp_development_playbook_mission_owner_scope",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_authoritative_inputs",
+      "target": "bank_public_mcp_development_playbook_approved_source_identity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L11-L19",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_approved_source_identity",
+      "target": "bank_public_mcp_development_playbook_graph_manifest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L17-L19",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_no_damaging_history",
+      "target": "bank_public_mcp_development_playbook_authoritative_inputs",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_wheel_provenance",
+      "target": "bank_public_mcp_development_playbook_versioned_dependency",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L23-L44",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_public_core",
+      "target": "bank_public_mcp_development_playbook_banking_shared_layer",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_banking_shared_layer",
+      "target": "bank_public_mcp_development_playbook_bank_profile",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_bank_profile",
+      "target": "bank_public_mcp_development_playbook_bank_adapter",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_four_layer_architecture",
+      "target": "bank_public_mcp_development_playbook_public_core",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_four_layer_architecture",
+      "target": "bank_public_mcp_development_playbook_banking_shared_layer",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_four_layer_architecture",
+      "target": "bank_public_mcp_development_playbook_bank_profile",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_four_layer_architecture",
+      "target": "bank_public_mcp_development_playbook_bank_adapter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_versioned_dependency",
+      "target": "bank_public_mcp_development_playbook_separate_bank_state",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L34-L44",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_core_change_authorization",
+      "target": "bank_public_mcp_development_playbook_public_core",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L39",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_real_core_path_trace",
+      "target": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L40",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_mission_time_budget",
+      "target": "bank_public_mcp_development_playbook_monotonic_utc_timing",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L56-L68",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_mission_time_budget",
+      "target": "bank_public_mcp_development_playbook_sixty_minute_target_unproven",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L45-L68",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_no_false_pass_partial",
+      "target": "bank_public_mcp_development_playbook_mission_time_budget",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L64-L68",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_knowledge_gate",
+      "target": "bank_public_mcp_development_playbook_graph_is_index",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L70-L74",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+      "target": "bank_public_mcp_development_playbook_no_http_200_assumption",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L76",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_sitemap_tool",
+      "target": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L106",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_categories_tool",
+      "target": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L107",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_list_pages_tool",
+      "target": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L108",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_read_page_tool",
+      "target": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L109",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_services_tool",
+      "target": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L110",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_service_details_tool",
+      "target": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L111",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_search_tool",
+      "target": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L112",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_documents_tool",
+      "target": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L113",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_read_document_tool",
+      "target": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L114",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_digital_systems_tool",
+      "target": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L115",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_contact_tool",
+      "target": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L121",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_branches_tool",
+      "target": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L122",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_news_tool",
+      "target": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L123",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_rss_tool",
+      "target": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L124",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_faq_tool",
+      "target": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L125",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_fifteen_public_tools",
+      "target": "bank_public_mcp_development_playbook_response_freshness_states",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L127-L130",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_gate_evidence_levels",
+      "target": "bank_public_mcp_development_playbook_twenty_question_acceptance",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L134-L142",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_budget_atomicity",
+      "target": "bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L144-L146",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_dom_link_context",
+      "target": "bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L146",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_question_scoring",
+      "target": "bank_public_mcp_development_playbook_twenty_question_acceptance",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L188-L202",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_graph_retrieval_audit",
+      "target": "bank_public_mcp_development_playbook_graph_is_index",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L205-L207",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_graph_retrieval_audit",
+      "target": "bank_public_mcp_development_playbook_graphify_full_source_extraction",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L205-L209",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_graphify_full_source_extraction",
+      "target": "bank_public_mcp_development_playbook_installed_graphify_guide",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L207-L209",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_graphify_full_source_extraction",
+      "target": "bank_public_mcp_development_playbook_graph_manifest",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L209-L217",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_parent_documents_immutable",
+      "target": "bank_public_mcp_development_playbook_no_damaging_history",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L215-L217",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_final_delivery_manifest",
+      "target": "bank_public_mcp_development_playbook_approved_source_identity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L213-L219",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_productivity_validation",
+      "target": "bank_public_mcp_development_playbook_sixty_minute_target_unproven",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L223-L231",
+      "weight": 1.0
+    },
+    {
+      "source": "bank_public_mcp_development_playbook_not_measured_is_not_zero",
+      "target": "bank_public_mcp_development_playbook_productivity_validation",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "L231",
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "playbook_evidence_based_mission_delivery",
+      "label": "چرخهٔ مستند از ورودی مرجع تا تحویل قابل بازتولید",
+      "nodes": [
+        "bank_public_mcp_development_playbook_authoritative_inputs",
+        "bank_public_mcp_development_playbook_approved_source_identity",
+        "bank_public_mcp_development_playbook_wheel_provenance",
+        "bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+        "bank_public_mcp_development_playbook_gate_evidence_levels",
+        "bank_public_mcp_development_playbook_final_delivery_manifest"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": 231
+  }
+}

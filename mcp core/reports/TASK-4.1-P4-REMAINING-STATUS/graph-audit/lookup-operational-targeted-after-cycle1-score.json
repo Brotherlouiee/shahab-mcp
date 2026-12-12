@@ -1,0 +1,2284 @@
+{
+  "mission": "TASK-4.1-P4-G3-RETRIEVAL-95",
+  "phase": "targeted_after_correction_cycle_1",
+  "limits": {
+    "query_count": 14,
+    "limit": 5
+  },
+  "run": {
+    "start_utc": "2026-12-11T18:37:20.878587+00:00",
+    "end_utc": "2026-12-11T18:37:21.727885+00:00",
+    "tool_sha256": "63e6eab78e58531b9486a59e687a626415a39de6a3bc5e9f3c4788c13190eaff",
+    "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+    "oracle_sha256": "57deaa816636f4559ce447e9e45c16ef49f6afe799b603ef6a80956fa6f07604"
+  },
+  "result": {
+    "Q_complete_within_targeted_subset": 7,
+    "Q_subset_denominator": 14,
+    "A_hits_within_targeted_subset": 5,
+    "A_subset_denominator": 6,
+    "N_hits_within_targeted_subset": 27,
+    "N_subset_denominator": 35,
+    "exit_codes": {
+      "0": 14
+    }
+  },
+  "interpretation": "Targeted subset only; not a final suite result and cannot be combined with baseline/final metrics. Scoring follows fixed oracle after raw output was captured. N maps only unique (label, source basename, locator) matches.",
+  "cases": [
+    {
+      "case_id": "HIST-C08-fa",
+      "kind": "historical",
+      "question": "زمان انتشار را از زمان مشاهده جدا کن؛ live cache offline partial و RSS خالی چه معنایی دارند؟",
+      "Q_complete": true,
+      "anchors": [
+        {
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line": 107,
+          "retrieved": true,
+          "evidence": [
+            {
+              "level": "match",
+              "label": "تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status",
+              "source_location": "107,172"
+            },
+            {
+              "level": "related",
+              "label": "اعتبارسنجی XML، تاریخ و شرح RSS/Atom — RSS XML and date validation",
+              "source_location": "101,107"
+            }
+          ]
+        },
+        {
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line": 129,
+          "retrieved": true,
+          "evidence": [
+            {
+              "level": "related",
+              "label": "قرارداد MCPResponse و وضعیت‌ها/تازگی پاسخ — response status and freshness contract",
+              "source_location": "129"
+            }
+          ]
+        }
+      ],
+      "expected_node_ids": [],
+      "retrieved_expected_node_ids": [],
+      "missing_expected_node_ids": [],
+      "rows": [
+        {
+          "level": "match",
+          "label": "تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "107,172",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_c08_freshness_status_rss",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "55-56,89-90",
+          "relation": "distinguishes",
+          "confidence": "INFERRED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_error_vs_absence_vs_partial",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "اعتبارسنجی XML، تاریخ و شرح RSS/Atom — RSS XML and date validation",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "101,107",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_rss_xml_and_date_validation",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "210,214",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_acceptance_live_vs_offline",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "176,178,181,184-188",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "پاسخ پذیرش باید به دادهٔ ابزار متصل باشد",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "195",
+          "relation": "qualifies",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "playbook_acceptance_uses_raw_tool_answers",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "Read گروهی، Cache و تازگی",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "بخش 7، خطوط 161–173",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_grouped_reads_cache_freshness",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "کیفیت بازیابی و پاسخ منبع‌دار",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "بخش‌های 7–8، خطوط 170–192",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_retrieval_quality",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "آزمون محتوایی زنده و gate امنیتی transport — live test and security gate",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "155,157-158",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_live_test_and_security_gate",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "176,178,181,184-188",
+          "relation": "distinguishes",
+          "confidence": "INFERRED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "شش گردش پذیرش واقعی MCP/STDIO — six STDIO user journeys",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "159",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_six_stdio_user_journeys",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "165-167",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_cache_freshness_per_item",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "قرارداد MCPResponse و وضعیت‌ها/تازگی پاسخ — response status and freshness contract",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "129",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract",
+          "mapping_status": "UNIQUE"
+        }
+      ]
+    },
+    {
+      "case_id": "HIST-S05-test-evidence",
+      "kind": "historical",
+      "question": "چه شاهدهایی آزمون زنده را از fixture و smoke از پذیرش معنایی جدا می‌کنند؟",
+      "Q_complete": true,
+      "anchors": [
+        {
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line": 155,
+          "retrieved": true,
+          "evidence": [
+            {
+              "level": "related",
+              "label": "آزمون محتوایی زنده و gate امنیتی transport — live test and security gate",
+              "source_location": "155,157-158"
+            }
+          ]
+        }
+      ],
+      "expected_node_ids": [],
+      "retrieved_expected_node_ids": [],
+      "missing_expected_node_ids": [],
+      "rows": [
+        {
+          "level": "match",
+          "label": "تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "176,178,181,184-188",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "آزمون محتوایی زنده و gate امنیتی transport — live test and security gate",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "155,157-158",
+          "relation": "distinguishes",
+          "confidence": "INFERRED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_live_test_and_security_gate",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "آزمون ثابت ۲۰ سؤال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "224-225",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_20_question_acceptance",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "136,218",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_runtime_evidence_and_trace",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "210,214",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_acceptance_live_vs_offline",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "پاسخ پذیرش باید به دادهٔ ابزار متصل باشد",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "195",
+          "relation": "qualifies",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "playbook_acceptance_uses_raw_tool_answers",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "اعتبارسنج امتیاز، ساختار را می‌سنجد نه حقیقت معنایی",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "201",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "playbook_score_validator_checks_structure_not_truth",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "طبقه‌بندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "175",
+          "relation": "qualifies",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_test_result_classes",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "جداسازی Fixture و checkout تمیز",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس PR9، خطوط 197–200",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_fixture_isolation_and_clean_checkout",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تمایز نتیجه ابزار از نتیجه محتوا",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس PR8/PR9، خطوط 201–205",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_tool_result_vs_content_result",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L134-L142",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_gate_evidence_levels",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "آزمون ثابت ۲۰ سؤال با plan و run معتبر",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L184-L202",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_twenty_question_acceptance",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "حفظ Freeze و رد قبولی صوری",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس PR13، خطوط 239–242",
+          "relation": "does_not_replace",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_freeze_integrity",
+          "mapping_status": "UNIQUE"
+        }
+      ]
+    },
+    {
+      "case_id": "HIST-S09-failure-vs-absence",
+      "kind": "historical",
+      "question": "چطور شکست parser یا منبع را از not_found واقعی و پاسخ خالی RSS تفکیک کنم؟",
+      "Q_complete": false,
+      "anchors": [
+        {
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line": 89,
+          "retrieved": true,
+          "evidence": [
+            {
+              "level": "related",
+              "label": "تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial",
+              "source_location": "55-56,89-90"
+            }
+          ]
+        },
+        {
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "line": 107,
+          "retrieved": true,
+          "evidence": [
+            {
+              "level": "match",
+              "label": "تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status",
+              "source_location": "107,172"
+            },
+            {
+              "level": "related",
+              "label": "اعتبارسنجی XML، تاریخ و شرح RSS/Atom — RSS XML and date validation",
+              "source_location": "101,107"
+            }
+          ]
+        },
+        {
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "line": 129,
+          "retrieved": false,
+          "evidence": []
+        }
+      ],
+      "expected_node_ids": [],
+      "retrieved_expected_node_ids": [],
+      "missing_expected_node_ids": [],
+      "rows": [
+        {
+          "level": "match",
+          "label": "تفکیک تحلیل REA از parser مستقیم HTML",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس PR2، خطوط 66–69",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_rea_vs_html_parser",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک لایه‌های خطای شبکه و منبع",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65",
+          "relation": "conceptually_related_to",
+          "confidence": "INFERRED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک لایه‌های خطای شبکه و منبع",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65",
+          "relation": "distinguishes",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "تازگی، وضعیت live/cache/offline/partial و RSS خالی (C08) — freshness and RSS status",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "107,172",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_c08_freshness_status_rss",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "اعتبارسنجی XML، تاریخ و شرح RSS/Atom — RSS XML and date validation",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "101,107",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_rss_xml_and_date_validation",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "55-56,89-90",
+          "relation": "distinguishes",
+          "confidence": "INFERRED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_error_vs_absence_vs_partial",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "165-167",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_cache_freshness_per_item",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "طبقه‌بندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "175",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_test_result_classes",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "اعتبارسنج امتیاز، ساختار را می‌سنجد نه حقیقت معنایی",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "201",
+          "relation": "qualifies",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "playbook_score_validator_checks_structure_not_truth",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "164-171,173",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_acceptance_criteria_axes",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "چرخهٔ نیاز تا منبع، استخراج، ثبت ابزار و تطبیق پاسخ — incremental capability workflow",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "12",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_incremental_capability_workflow",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "38,41",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_direct_source_discovery",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "مرجعیت اسناد، کد و گراف",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "مقدمه و اصول اجرایی، خطوط 5–7، 21–22",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_authoritative_sources",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "اندازه‌گیری زمان و عملکرد",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "بخش 9، خطوط 251–270",
+          "relation": "conceptually_related_to",
+          "confidence": "INFERRED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_performance_measurement",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "کیفیت بازیابی و پاسخ منبع‌دار",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "بخش‌های 7–8، خطوط 170–192",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_retrieval_quality",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "اعتبارسنجی framing، اندازه و schema پاسخ — response framing, size and schema",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "53-56",
+          "relation": "supports",
+          "confidence": "INFERRED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_response_framing_size_schema",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "سطوح شاهد پذیرش MCP",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "بخش 8، خطوط 174–220",
+          "relation": "implements",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "Read گروهی، Cache و تازگی",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "بخش 7، خطوط 161–173",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_grouped_reads_cache_freshness",
+          "mapping_status": "UNIQUE"
+        }
+      ]
+    },
+    {
+      "case_id": "GQ01_POST_scope",
+      "kind": "GQ",
+      "question": "Under what authority is read-only POST permitted, and which write, login, and transaction operations remain prohibited?",
+      "Q_complete": true,
+      "anchors": [],
+      "expected_node_ids": [
+        "docs_shared_readonly_post_sd_d02",
+        "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
+        "docs_bank_public_mcp_development_playbook_no_write_login_transactions"
+      ],
+      "retrieved_expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_no_write_login_transactions",
+        "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
+        "docs_shared_readonly_post_sd_d02"
+      ],
+      "missing_expected_node_ids": [],
+      "rows": [
+        {
+          "level": "match",
+          "label": "ممنوعیت POST نوشتنی، login و تراکنش",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L7, L158",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_no_write_login_transactions",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "آزمون مثبت و منفی مرز دسترسی POST",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "156",
+          "relation": "constrains",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "playbook_security_positive_negative_post_scope",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "مرز ایمنی و approval پیش از merge",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "172",
+          "relation": "constrains",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "playbook_safety_and_merge_approval_boundary",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "5,44-47",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "ممنوعیت مطلق توسعه، نصب، استفاده و اجرای خزشگر — absolute crawler ban",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "5,14,30,34,38,40-41",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_absolute_crawler_ban",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تغییرمسیر کنترل‌شده با اعتبارسنجی میزبان، مقصد و TLS — controlled redirect",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "35",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_controlled_redirect",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "ممنوعیت پیمایش خودکار یا بازگشتی پیوندها و گردآوری انبوه — no recursive link traversal",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "5",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_no_recursive_link_traversal",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "POST خواندنی با مجوز دقیق SD-D02",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس PR10، خطوط 44–47",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shared_readonly_post_sd_d02",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "5,143-160",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "جلوگیری از تکرار و نتیجه نامعلوم",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "بخش 6، خطوط 152–160",
+          "relation": "conceptually_related_to",
+          "confidence": "INFERRED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "دانش تاریخی، شاهد جاری نرخ یا وضعیت نیست — history is not current evidence",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "25",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_history_is_not_current_evidence",
+          "mapping_status": "UNIQUE"
+        }
+      ]
+    },
+    {
+      "case_id": "GQ02_transport_evidence",
+      "kind": "GQ",
+      "question": "How should DNS or TLS transport failures be distinguished from missing source content or parser errors, and what raw-response evidence should be retained?",
+      "Q_complete": false,
+      "anchors": [],
+      "expected_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+        "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+        "docs_shahab_mcp_engineering_lessons_rea_vs_html_parser"
+      ],
+      "retrieved_expected_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+        "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy"
+      ],
+      "missing_expected_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_rea_vs_html_parser"
+      ],
+      "rows": [
+        {
+          "level": "match",
+          "label": "شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "52,58",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "اعتبارسنجی framing، اندازه و schema پاسخ — response framing, size and schema",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "53-56",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_response_framing_size_schema",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک لایه‌های خطای شبکه و منبع",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65",
+          "relation": "implements",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک رزرو، dispatch و provenance",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس PR11، خطوط 235–238",
+          "relation": "implements",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "تفکیک Transport، ثبت ابزار، قابلیت، parser و HTTP client — tool contract and transport separation",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "121,125-128",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "85,93,129",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_public_tool_registry_and_semantics",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "هویت Wheel و استقلال Runtime",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "بخش 4، خطوط 115، 134–142",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_wheel_runtime_independence",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "24",
+          "relation": "implements",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "تفکیک تعارض، مقدار مفقود، شکست استخراج، صفر و null — financial conflicts and missing values",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "87,89-90",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_financial_conflicts_and_missing_values",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "معنای فیلدهای مالی: مبلغ، واحد، نرخ، مدت و قید — financial field semantics",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "83,88",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_financial_field_semantics",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "قرارداد MCPResponse و وضعیت‌ها/تازگی پاسخ — response status and freshness contract",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "129",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "165-167",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_cache_freshness_per_item",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "قرارداد ۱۵ ابزار اطلاعات عمومی",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L7, L32, L99-L130",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "99,107,111-125",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_tool_contract_table",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "81",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "80",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "بافت محدود و منبع‌دار پیوند از DOM",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L146",
+          "relation": "conceptually_related_to",
+          "confidence": "INFERRED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_dom_link_context",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "بافت محدود و منبع‌دار پیوند از DOM",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L146",
+          "relation": "qualifies",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_dom_link_context",
+          "mapping_status": "UNIQUE"
+        }
+      ]
+    },
+    {
+      "case_id": "GQ04_DOM_context",
+      "kind": "GQ",
+      "question": "How do we retain local DOM link context without crawling, and connect observed source evidence to a real MCP response?",
+      "Q_complete": true,
+      "anchors": [],
+      "expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_dom_link_context",
+        "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+        "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links"
+      ],
+      "retrieved_expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_dom_link_context",
+        "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+        "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links"
+      ],
+      "missing_expected_node_ids": [],
+      "rows": [
+        {
+          "level": "match",
+          "label": "بافت محدود و منبع‌دار پیوند از DOM",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L146",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_dom_link_context",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "چرخهٔ منبع رسمی تا assertion محتوایی MCP",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L76",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "81",
+          "relation": "conceptually_related_to",
+          "confidence": "INFERRED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "81",
+          "relation": "qualifies",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "52,58",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "اعتبارسنجی framing، اندازه و schema پاسخ — response framing, size and schema",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "53-56",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_response_framing_size_schema",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک رزرو، dispatch و provenance",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس PR11، خطوط 235–238",
+          "relation": "implements",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک لایه‌های خطای شبکه و منبع",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65",
+          "relation": "implements",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "عدم انتقال داده و fixture بانک دیگر به مقصد — do not expand scope to another bank",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "15",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_scope_not_expand_to_other_bank",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "ورودی‌های مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "13",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_mission_inputs_and_ambiguity_gate",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "قرارداد MCPResponse و وضعیت‌ها/تازگی پاسخ — response status and freshness contract",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "129",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "165-167",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_cache_freshness_per_item",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "99,107,111-125",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_tool_contract_table",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "قرارداد ۱۵ ابزار اطلاعات عمومی",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L7, L32, L99-L130",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "18",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_source_version_and_hash_preflight",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "محدودکردن مأموریت و ثبت checkpoint — bounded mission and checkpoint",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "15,18",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_bounded_mission_and_checkpoint",
+          "mapping_status": "UNIQUE"
+        }
+      ]
+    },
+    {
+      "case_id": "GQ09_graph_source_authority_broad",
+      "kind": "GQ",
+      "question": "How should I use the knowledge graph while working, and what must I check if its answer is ambiguous or conflicts with the approved source?",
+      "Q_complete": false,
+      "anchors": [],
+      "expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+        "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+        "docs_bank_public_mcp_development_playbook_knowledge_gate"
+      ],
+      "retrieved_expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph"
+      ],
+      "missing_expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+        "docs_bank_public_mcp_development_playbook_knowledge_gate"
+      ],
+      "rows": [
+        {
+          "level": "match",
+          "label": "گراف فقط نمایهٔ بازیابی است؛ اسناد مرجع حقیقت‌اند — graph as retrieval index",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "11,93",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "Manifest گراف با نسخه، فرمان و hash ورودی/خروجی — graph manifest",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "93",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "Manifest گراف با نسخه، فرمان و hash ورودی/خروجی — graph manifest",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "93",
+          "relation": "validates_with",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "ثبت نسخه و SHA-256 اسناد، skill، گراف و Wheel",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L17-L19",
+          "relation": "includes",
+          "confidence": "INFERRED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_approved_source_identity",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "تفکیک تعارض، مقدار مفقود، شکست استخراج، صفر و null — financial conflicts and missing values",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "87,89-90",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_financial_conflicts_and_missing_values",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "معنای فیلدهای مالی: مبلغ، واحد، نرخ، مدت و قید — financial field semantics",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "83,88",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_financial_field_semantics",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "تحویل شواهد، آزمون، نسخه، پوشش، محدودیت و Manifest — knowledge transfer and report",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "211,215,219",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_knowledge_transfer_and_report",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "18",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_source_version_and_hash_preflight",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "محدودکردن مأموریت و ثبت checkpoint — bounded mission and checkpoint",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "15,18",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_bounded_mission_and_checkpoint",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "پرهیز از Factory فرضی و تعمیم بی‌شاهد — no speculative factory or overgeneralization",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "13-14",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_no_speculative_factory_or_overgeneralization",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "بازاستفاده از Core نصب‌شده؛ پرهیز از کپی و پیاده‌سازی موازی — reuse installed Core",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "23,26",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_reuse_installed_core",
+          "mapping_status": "UNIQUE"
+        }
+      ]
+    },
+    {
+      "case_id": "GQ10_graph_context_rewrite",
+      "kind": "GQ",
+      "question": "For a knowledge graph query, verify its manifest input hashes, compare source text to returned claims, run retrieval-quality checks, and use the knowledge gate to decide whether to retry.",
+      "Q_complete": true,
+      "anchors": [],
+      "expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+        "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+        "docs_bank_public_mcp_development_playbook_knowledge_gate"
+      ],
+      "retrieved_expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+        "docs_bank_public_mcp_development_playbook_knowledge_gate",
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_manifest_for_graph"
+      ],
+      "missing_expected_node_ids": [],
+      "rows": [
+        {
+          "level": "match",
+          "label": "کیفیت متن PDF، صفحات کم‌متن و OCR فارسی — PDF text quality and Persian OCR",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "98,106",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_pdf_text_quality_and_ocr",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "ابزار خواندن سند (read_document) — read_document tool",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "119",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_tool_read_document",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "Manifest گراف با نسخه، فرمان و hash ورودی/خروجی — graph manifest",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "93",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "دروازهٔ دانش پیش از retry، تغییر یا اعلام مانع",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L70-L74",
+          "relation": "validates_with",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_knowledge_gate",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "ثبت نسخه و SHA-256 اسناد، skill، گراف و Wheel",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L17-L19",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_approved_source_identity",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "استخراج Graphify از متن کامل دو سند مادر",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L207, L209, L217",
+          "relation": "rationale_for",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_graphify_full_source_extraction",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "گراف فقط نمایهٔ بازیابی است؛ اسناد مرجع حقیقت‌اند — graph as retrieval index",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "11,93",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "دروازهٔ دانش پیش از retry، تغییر یا اعلام مانع",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L70-L74",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_knowledge_gate",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "ثبت نسخه و SHA-256 اسناد، skill، گراف و Wheel",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L17-L19",
+          "relation": "includes",
+          "confidence": "INFERRED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_approved_source_identity",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "نمایهٔ جست‌وجو جای API یا منبع اجرایی را نمی‌گیرد",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "80",
+          "relation": "qualifies",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "playbook_source_index_not_api_contract",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "تحویل شواهد، آزمون، نسخه، پوشش، محدودیت و Manifest — knowledge transfer and report",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "211,215,219",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_knowledge_transfer_and_report",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "ممیزی رفتاری بازیابی گراف با query، نتیجه و تصمیم",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L205-L207",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "دروازهٔ دانش پیش از retry، تغییر یا اعلام مانع",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L70-L74",
+          "relation": "checks",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_knowledge_gate",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "استخراج Graphify از متن کامل دو سند مادر",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L207, L209, L217",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_graphify_full_source_extraction",
+          "mapping_status": "UNIQUE"
+        }
+      ]
+    },
+    {
+      "case_id": "R02_Wheel_Freeze_Gold_combined",
+      "kind": "new_scenario",
+      "question": "What are the distinct acceptance rules for a frozen baseline, a versioned Wheel, and Gold evidence?",
+      "Q_complete": false,
+      "anchors": [],
+      "expected_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_freeze_integrity",
+        "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+        "docs_bank_public_mcp_development_playbook_gate_evidence_levels"
+      ],
+      "retrieved_expected_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance"
+      ],
+      "missing_expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_gate_evidence_levels",
+        "docs_shahab_mcp_engineering_lessons_freeze_integrity"
+      ],
+      "rows": [
+        {
+          "level": "match",
+          "label": "نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "37",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "Wheel، RECORD و provenance نصب",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس PR14، خطوط 243–246",
+          "relation": "corroborates",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "136,218",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_runtime_evidence_and_trace",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "176,178,181,184-188",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "هویت، قابلیت، نسخه، پلتفرم و شاهد سامانهٔ دیجیتال (C05) — digital-system identity and evidence",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "96,100,172",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "ابزار سامانه‌های دیجیتال (digital_systems) — digital_systems tool",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "120",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_tool_digital_systems",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفاوت کشف لینک با احراز سامانه و مقصد دیجیتال — digital system vs link",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "100",
+          "relation": "distinguishes",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_digital_system_vs_link",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفاوت کشف لینک با احراز سامانه و مقصد دیجیتال — digital system vs link",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "100",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_digital_system_vs_link",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L34-L44",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_versioned_dependency",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "اثبات نسخه و منشأ Wheel مرجع",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L23-L31",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_wheel_provenance",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "جداسازی محیط مجازی، State و Evidence هر بانک",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L35-L44",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_separate_bank_state",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "محیط مستقل، نصب Wheel و حفظ lock — independent installation and lock",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "28,35-36",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_independent_installation_and_lock",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "ساخت تکرارپذیر و پذیرش Wheel نصب‌شده در پلتفرم واقعی — repeatable build and installed-Wheel tests",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "28,34-37",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_repeatable_build_and_smoke",
+          "mapping_status": "UNIQUE"
+        }
+      ]
+    },
+    {
+      "case_id": "R04_English_multihop",
+      "kind": "new_scenario",
+      "question": "Describe the evidence chain from raw response hash through framing and schema checks, retrieval quality, and MCP acceptance evidence.",
+      "Q_complete": false,
+      "anchors": [],
+      "expected_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+        "docs_shahab_mcp_engineering_lessons_response_framing_size_schema",
+        "docs_shahab_mcp_engineering_lessons_retrieval_quality",
+        "docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels"
+      ],
+      "retrieved_expected_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+        "docs_shahab_mcp_engineering_lessons_response_framing_size_schema",
+        "docs_shahab_mcp_engineering_lessons_retrieval_quality"
+      ],
+      "missing_expected_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels"
+      ],
+      "rows": [
+        {
+          "level": "match",
+          "label": "شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "52,58",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک رزرو، dispatch و provenance",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس PR11، خطوط 235–238",
+          "relation": "implements",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک لایه‌های خطای شبکه و منبع",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "بخش 2 و درس PR7/PR11، خطوط 48–65",
+          "relation": "implements",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "اعتبارسنجی framing، اندازه و schema پاسخ — response framing, size and schema",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "53-56",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_response_framing_size_schema",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "کیفیت بازیابی و پاسخ منبع‌دار",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "بخش‌های 7–8، خطوط 170–192",
+          "relation": "supports",
+          "confidence": "INFERRED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_retrieval_quality",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "کیفیت متن PDF، صفحات کم‌متن و OCR فارسی — PDF text quality and Persian OCR",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "98,106",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_pdf_text_quality_and_ocr",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "ابزار خواندن سند (read_document) — read_document tool",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "119",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_tool_read_document",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "قرارداد MCPResponse و وضعیت‌ها/تازگی پاسخ — response status and freshness contract",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "129",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "165-167",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_cache_freshness_per_item",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "99,107,111-125",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_tool_contract_table",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "قرارداد ۱۵ ابزار اطلاعات عمومی",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L7, L32, L99-L130",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "زنجیرهٔ سند نامزد تا سند تأییدشده و list→read (C04) — verified document chain",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "172",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_c04_document_candidate_and_verified_chain",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "اعتبارسنجی MIME، امضای واقعی، حجم و خواندن سند — document MIME/signature/size",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "99,172",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_document_mime_signature_and_size",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "ابزار خواندن سند (read_document) — read_document tool",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "119",
+          "relation": "conceptually_related_to",
+          "confidence": "INFERRED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_tool_read_document",
+          "mapping_status": "UNIQUE"
+        }
+      ]
+    },
+    {
+      "case_id": "R05_Persian_rewrite",
+      "kind": "new_scenario",
+      "question": "اگر یک لینک بانکی در DOM دیده شد، چه شواهدی لازم است تا آن را سامانهٔ دیجیتال تأییدشده اعلام کنیم؟",
+      "Q_complete": true,
+      "anchors": [],
+      "expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_dom_link_context",
+        "docs_shahab_mcp_engineering_lessons_digital_system_vs_link",
+        "docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence"
+      ],
+      "retrieved_expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_dom_link_context",
+        "docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence",
+        "docs_shahab_mcp_engineering_lessons_digital_system_vs_link"
+      ],
+      "missing_expected_node_ids": [],
+      "rows": [
+        {
+          "level": "match",
+          "label": "تفاوت کشف لینک با احراز سامانه و مقصد دیجیتال — digital system vs link",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "100",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_digital_system_vs_link",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "بافت محدود و منبع‌دار پیوند از DOM",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L146",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_dom_link_context",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "چرخهٔ منبع رسمی تا assertion محتوایی MCP",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L76",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "81",
+          "relation": "conceptually_related_to",
+          "confidence": "INFERRED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "81",
+          "relation": "qualifies",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "ابزار سامانه‌های دیجیتال (digital_systems) — digital_systems tool",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "120",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_tool_digital_systems",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "قرارداد ۱۵ ابزار اطلاعات عمومی",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L7, L32, L99-L130",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "99,107,111-125",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_tool_contract_table",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "هویت، قابلیت، نسخه، پلتفرم و شاهد سامانهٔ دیجیتال (C05) — digital-system identity and evidence",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "96,100,172",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "کنترل سامانهٔ دیجیتال، تماس و شعب",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "89",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "playbook_quick_reference_digital_contact_branches_row",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "نمایهٔ جست‌وجو جای API یا منبع اجرایی را نمی‌گیرد",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "80",
+          "relation": "indexes",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "playbook_source_index_not_api_contract",
+          "mapping_status": "UNIQUE"
+        }
+      ]
+    },
+    {
+      "case_id": "R06_budget_retry_combined",
+      "kind": "new_scenario",
+      "question": "How do we distinguish a DNS or TLS transport failure from quota exhaustion, and who controls the host-owned cumulative request budget?",
+      "Q_complete": false,
+      "anchors": [],
+      "expected_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+        "docs_shahab_mcp_engineering_lessons_host_owned_budget"
+      ],
+      "retrieved_expected_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_host_owned_budget"
+      ],
+      "missing_expected_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy"
+      ],
+      "rows": [
+        {
+          "level": "match",
+          "label": "تفکیک Transport، ثبت ابزار، قابلیت، parser و HTTP client — tool contract and transport separation",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "121,125-128",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک ابزار فهرست از جزئیات و بازیابی مستقل مسیر — public tool registry and semantics",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "85,93,129",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_public_tool_registry_and_semantics",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "24",
+          "relation": "implements",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "هویت Wheel و استقلال Runtime",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "بخش 4، خطوط 115، 134–142",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_wheel_runtime_independence",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "بودجهٔ کل زمان، توقف در سقف و checkpoint — time budget and checkpoint",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "253,260,262,265",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_time_budget_and_checkpoint",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "محدودکردن مأموریت و ثبت checkpoint — bounded mission and checkpoint",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "15,18",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_bounded_mission_and_checkpoint",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "بودجه تجمعی با مرجعیت میزبان",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس TK05/PR12، خطوط 110–113",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_host_owned_budget",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک رزرو، dispatch و provenance",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس PR11، خطوط 235–238",
+          "relation": "implements",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک رزرو، dispatch و provenance",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس PR11، خطوط 235–238",
+          "relation": "records_dispatch_provenance",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "طبقه‌بندی نقص دریافت، کشف، استخراج، استدلال، منبع و امنیت — failure classification",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "177",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_failure_classification",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تفکیک خطا، نبود داده، عدم دسترسی و نتیجهٔ ناقص — error vs absence vs partial",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "55-56,89-90",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_error_vs_absence_vs_partial",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "پرهیز از Factory فرضی و تعمیم بی‌شاهد — no speculative factory or overgeneralization",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "13-14",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_no_speculative_factory_or_overgeneralization",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "بازاستفاده از Core نصب‌شده؛ پرهیز از کپی و پیاده‌سازی موازی — reuse installed Core",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "23,26",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_reuse_installed_core",
+          "mapping_status": "UNIQUE"
+        }
+      ]
+    },
+    {
+      "case_id": "R07_freeze_approval",
+      "kind": "new_scenario",
+      "question": "Can offline fixture or replay override a frozen package baseline or Gold approval, and how do package, Wheel, and skill gates relate to G1-G3?",
+      "Q_complete": true,
+      "anchors": [],
+      "expected_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_freeze_integrity",
+        "docs_shahab_mcp_engineering_lessons_package_and_skill_gates",
+        "docs_shahab_mcp_engineering_lessons_gate_distinctions"
+      ],
+      "retrieved_expected_node_ids": [
+        "docs_shahab_mcp_engineering_lessons_freeze_integrity",
+        "docs_shahab_mcp_engineering_lessons_gate_distinctions",
+        "docs_shahab_mcp_engineering_lessons_package_and_skill_gates"
+      ],
+      "missing_expected_node_ids": [],
+      "rows": [
+        {
+          "level": "match",
+          "label": "عدم انتقال داده و fixture بانک دیگر به مقصد — do not expand scope to another bank",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "15",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_scope_not_expand_to_other_bank",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "ورودی‌های مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "13",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_mission_inputs_and_ambiguity_gate",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "گیت‌های بسته، Wheel و اسکیل",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس PR12–PR14، خطوط 247–250",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_package_and_skill_gates",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "Wheel، RECORD و provenance نصب",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس PR14، خطوط 243–246",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "حفظ Freeze و رد قبولی صوری",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس PR13، خطوط 239–242",
+          "relation": "qualifies",
+          "confidence": "INFERRED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_freeze_integrity",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "تفکیک گیت‌های G1 تا G3",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "254",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_gate_distinctions",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "164-171,173",
+          "relation": "qualifies",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_acceptance_criteria_axes",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L134-L142",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_gate_evidence_levels",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "آزمون ثابت ۲۰ سؤال با plan و run معتبر",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L184-L202",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_twenty_question_acceptance",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "حفظ Freeze و رد قبولی صوری",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس PR13، خطوط 239–242",
+          "relation": "does_not_replace",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_freeze_integrity",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "Wheel نسخه‌دار و حد اعتبار fixture",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "43",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "playbook_wheel_fixture_scope_limits",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "اثبات نسخه و منشأ Wheel مرجع",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L23-L31",
+          "relation": "qualifies",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_wheel_provenance",
+          "mapping_status": "UNIQUE"
+        }
+      ]
+    },
+    {
+      "case_id": "R08_ambiguous_source",
+      "kind": "new_scenario",
+      "question": "If an installed package name and the graph disagree, which manifest input hashes and Wheel RECORD/source identity should I validate before trusting either one?",
+      "Q_complete": false,
+      "anchors": [],
+      "expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+        "docs_bank_public_mcp_development_playbook_wheel_provenance",
+        "docs_bank_public_mcp_development_playbook_approved_source_identity"
+      ],
+      "retrieved_expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_approved_source_identity",
+        "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index"
+      ],
+      "missing_expected_node_ids": [
+        "docs_bank_public_mcp_development_playbook_wheel_provenance"
+      ],
+      "rows": [
+        {
+          "level": "match",
+          "label": "Wheel، RECORD و provenance نصب",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس PR14، خطوط 243–246",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "37",
+          "relation": "corroborates",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "هویت Wheel و استقلال Runtime",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "بخش 4، خطوط 115، 134–142",
+          "relation": "implements",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_wheel_runtime_independence",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "گیت‌های بسته، Wheel و اسکیل",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "درس PR12–PR14، خطوط 247–250",
+          "relation": "conceptually_related_to",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_package_and_skill_gates",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "Manifest گراف با نسخه، فرمان و hash ورودی/خروجی — graph manifest",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "93",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "ثبت نسخه و SHA-256 اسناد، skill، گراف و Wheel",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "L17-L19",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_approved_source_identity",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "تحویل شواهد، آزمون، نسخه، پوشش، محدودیت و Manifest — knowledge transfer and report",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "211,215,219",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_knowledge_transfer_and_report",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "گراف فقط نمایهٔ بازیابی است؛ اسناد مرجع حقیقت‌اند — graph as retrieval index",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "11,93",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "ساخت تکرارپذیر و پذیرش Wheel نصب‌شده در پلتفرم واقعی — repeatable build and installed-Wheel tests",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "28,34-37",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_repeatable_build_and_smoke",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "محیط مستقل، نصب Wheel و حفظ lock — independent installation and lock",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "28,35-36",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_bank_public_mcp_development_playbook_independent_installation_and_lock",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "کنترل مسیر، نسخه، checkpoint و hash ورودی — source version and hash preflight",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "18",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_source_version_and_hash_preflight",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "محدودکردن مأموریت و ثبت checkpoint — bounded mission and checkpoint",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "15,18",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_bounded_mission_and_checkpoint",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "match",
+          "label": "تفکیک صفحهٔ دسته از محصول مستقل و حفظ رابطهٔ والد/فرزند — category identity and product relation",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "30",
+          "relation": null,
+          "confidence": null,
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_service_category_identity_and_relations",
+          "mapping_status": "UNIQUE"
+        },
+        {
+          "level": "related",
+          "label": "هویت مستقل و پایدار دسته و عضویت چندگانه (C01) — category identity and multimembership",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "72",
+          "relation": "references",
+          "confidence": "EXTRACTED",
+          "unique_node_id": "docs_shahab_mcp_engineering_lessons_c01_category_identity_multimembership",
+          "mapping_status": "UNIQUE"
+        }
+      ]
+    }
+  ]
+}

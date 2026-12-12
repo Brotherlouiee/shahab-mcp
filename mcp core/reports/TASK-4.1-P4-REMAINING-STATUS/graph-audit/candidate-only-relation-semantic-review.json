@@ -1,0 +1,1326 @@
+{
+  "schema_version": 1,
+  "scope": "42 candidate relation signatures outside the 87/82 historical baseline and 77 extracted relation crosswalk",
+  "graph_input_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+  "row_count": 42,
+  "counts": {
+    "INFERRED_RETAINED": 6,
+    "SOURCE_SUPPORTED": 36
+  },
+  "review_method": "For each row, compare endpoints, relation and direction with the cited full source lines; inferred relations remain marked INFERRED and receive explicit rationale. No source fact is promoted from locator presence alone.",
+  "rows": [
+    {
+      "graph_index": 150,
+      "source": "docs_bank_public_mcp_development_playbook_dom_link_context",
+      "relation": "conceptually_related_to",
+      "target": "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links",
+      "direction": "source_to_target",
+      "relation_class": "INFERRED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "TK08/PR12, lines 74-77",
+      "source_excerpt": [
+        {
+          "line": 74,
+          "text": "### درس TK08 / PR12 — استخراج بافت محلی پیوند"
+        },
+        {
+          "line": 75,
+          "text": ""
+        },
+        {
+          "line": 76,
+          "text": "**مسئله:** بافت پیوند ممکن است از عنصر یا جزء نامرتبطی گرفته شود و توضیح کارت مجاور به پیوند نسبت داده شود. **علت:** خود پیوند می‌تواند داخل ساختارهای متفاوت باشد؛ جست‌وجوی صفحه‌ای یا container بیش از حد بزرگ مرز رابطه و منشأ را از بین می‌برد. **راهکار:** تابع ابتدا نزدیک‌ترین والد از میان li، tr، dt، dd، p و headingهای h1 تا h6 را می‌سنجد؛ در li/dt/dd محتوای فهرست‌های تو‌در‌تو را حذف می‌کند. اگر والد نزدیک heading باشد، فقط li/tr دربرگیرنده را نیز برای توضیح همان مورد می‌افزاید. وقتی چنین بلوکی موجود نیست، فقط sibling ساختاری بلافاصله پیشین از نوع p، heading یا blockquote را بررسی می‌کند. برچسب دسترس‌پذیری و heading در scope معنایی nav/section/article/aside و گروه محدود پیوندهای ul/ol/dl/nav نیز فقط طبق شرط‌های تابع افزوده می‌شوند. مسیر DOM و موقعیت ساختاری را حفظ کن، خروجی را محدود نگه دار و هرگز به متن کل صفحه یا کارت همسایه fallback نکن؛ اگر متن معتبر حاصل نشد context=null باشد. **مؤلفه مسئول:** parser عمومی Core و آزمون ساختار DOM. **محدودیت:** شش occurrence مثبت، صحت استخراج فنی در نمونه‌های آزموده‌شده را نشان می‌دهند؛ هویت یا معنای سامانهٔ بانکی را تعیین نمی‌کنند و جای ارزیابی معنایی را نمی‌گیرند. **شاهد:** [PR #12](https://github.com/Brotherlouiee/shahab-mcp/pull/12)، تابع _link_local_context در mcp core/src/shahab_mcp_core/parsers.py و آزمون test_task041_context_structure.py؛ نتیجهٔ occurrenceها در شواهد بستهٔ اول."
+        },
+        {
+          "line": 77,
+          "text": ""
+        }
+      ],
+      "proposition": "docs_bank_public_mcp_development_playbook_dom_link_context --conceptually_related_to--> docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links",
+      "disposition": "INFERRED_RETAINED",
+      "rationale": "This relation is a cross-section synthesis; the cited passages support the two endpoint concepts, while the relationship itself is an inference. It remains explicitly INFERRED with this rationale and is not represented as a source quotation."
+    },
+    {
+      "graph_index": 159,
+      "source": "playbook_source_index_not_api_contract",
+      "relation": "indexes",
+      "target": "playbook_quick_reference_connection_security_row",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "80,84",
+      "source_excerpt": [
+        {
+          "line": 80,
+          "text": "جدول فقط نمایه جست‌وجو است، نه API ثابت. ابتدا بند مشخص آموخته‌ها، سپس نام واقعی در سورس/بسته نصب‌شده و آزمون مرتبط را بررسی کن؛ نام یا مسیر تاریخی کافی نیست. قبل از نوشتن کد به سؤال «قابلیت آماده کجاست و چه ورودی/خروجی دارد؟» پاسخ بده. در صورت نبود شاهد کافی حداکثر دو دقیقه بررسی نخستین، سپس مانع و اقدام بعدی را ثبت کن."
+        },
+        {
+          "line": 84,
+          "text": "| اتصال، امنیت، evidence | §۲، §۴ | `source.py`, `adapter_base.py`, `test_core.py` | HTTP 200 دلیل اعتبار محتوا نیست؛ hash بایت خام، TLS و redirect؛ عدم نشت State |"
+        }
+      ],
+      "proposition": "The source explicitly identifies the table as a search index and lists this row.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 160,
+      "source": "playbook_source_index_not_api_contract",
+      "relation": "indexes",
+      "target": "playbook_quick_reference_catalog_pages_row",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "80,85",
+      "source_excerpt": [
+        {
+          "line": 80,
+          "text": "جدول فقط نمایه جست‌وجو است، نه API ثابت. ابتدا بند مشخص آموخته‌ها، سپس نام واقعی در سورس/بسته نصب‌شده و آزمون مرتبط را بررسی کن؛ نام یا مسیر تاریخی کافی نیست. قبل از نوشتن کد به سؤال «قابلیت آماده کجاست و چه ورودی/خروجی دارد؟» پاسخ بده. در صورت نبود شاهد کافی حداکثر دو دقیقه بررسی نخستین، سپس مانع و اقدام بعدی را ثبت کن."
+        },
+        {
+          "line": 85,
+          "text": "| نقشه، دسته، فهرست، صفحه | §۱، §۳ | `catalog.py`, `registry.py`, `parsers.py`, `test_site_profile.py` | پیمایش پیوندها ممنوع؛ هویت و روابط جدا؛ صفحه index بدون محتوا نشود |"
+        }
+      ],
+      "proposition": "The source explicitly identifies the table as a search index and lists this row.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 161,
+      "source": "playbook_source_index_not_api_contract",
+      "relation": "indexes",
+      "target": "playbook_quick_reference_services_row",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "80,86",
+      "source_excerpt": [
+        {
+          "line": 80,
+          "text": "جدول فقط نمایه جست‌وجو است، نه API ثابت. ابتدا بند مشخص آموخته‌ها، سپس نام واقعی در سورس/بسته نصب‌شده و آزمون مرتبط را بررسی کن؛ نام یا مسیر تاریخی کافی نیست. قبل از نوشتن کد به سؤال «قابلیت آماده کجاست و چه ورودی/خروجی دارد؟» پاسخ بده. در صورت نبود شاهد کافی حداکثر دو دقیقه بررسی نخستین، سپس مانع و اقدام بعدی را ثبت کن."
+        },
+        {
+          "line": 86,
+          "text": "| خدمات و جزئیات | §۳، §۴ | `catalog.py`, `parse_service_cards`, `test_adapter_e2e.py` | selector اختصاصی فقط Profile؛ کارت با محصول اشتباه نشود؛ پاراگراف/جدول و فیلدهای مالی شاهد داشته باشند |"
+        }
+      ],
+      "proposition": "The source explicitly identifies the table as a search index and lists this row.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 162,
+      "source": "playbook_source_index_not_api_contract",
+      "relation": "indexes",
+      "target": "playbook_quick_reference_documents_row",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "80,87",
+      "source_excerpt": [
+        {
+          "line": 80,
+          "text": "جدول فقط نمایه جست‌وجو است، نه API ثابت. ابتدا بند مشخص آموخته‌ها، سپس نام واقعی در سورس/بسته نصب‌شده و آزمون مرتبط را بررسی کن؛ نام یا مسیر تاریخی کافی نیست. قبل از نوشتن کد به سؤال «قابلیت آماده کجاست و چه ورودی/خروجی دارد؟» پاسخ بده. در صورت نبود شاهد کافی حداکثر دو دقیقه بررسی نخستین، سپس مانع و اقدام بعدی را ثبت کن."
+        },
+        {
+          "line": 87,
+          "text": "| سند و ارتباط سند | §۱، §۳ | `content.py`, `parse_document`, `test_adapter_e2e.py` | MIME/امضا، کیفیت glyph، رابطه خانواده ≠ محصول؛ شناسه از خروجی فهرست |"
+        }
+      ],
+      "proposition": "The source explicitly identifies the table as a search index and lists this row.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 163,
+      "source": "playbook_source_index_not_api_contract",
+      "relation": "indexes",
+      "target": "playbook_quick_reference_search_row",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "80,88",
+      "source_excerpt": [
+        {
+          "line": 80,
+          "text": "جدول فقط نمایه جست‌وجو است، نه API ثابت. ابتدا بند مشخص آموخته‌ها، سپس نام واقعی در سورس/بسته نصب‌شده و آزمون مرتبط را بررسی کن؛ نام یا مسیر تاریخی کافی نیست. قبل از نوشتن کد به سؤال «قابلیت آماده کجاست و چه ورودی/خروجی دارد؟» پاسخ بده. در صورت نبود شاهد کافی حداکثر دو دقیقه بررسی نخستین، سپس مانع و اقدام بعدی را ثبت کن."
+        },
+        {
+          "line": 88,
+          "text": "| جست‌وجو | §۱، §۳، §۸ | `catalog.py`, `searchable_text`, `test_core.py` | فارسی سالم؛ محدوده رجیستر ≠ کل سایت؛ محتوای خوانده‌شده قابل جست‌وجو |"
+        }
+      ],
+      "proposition": "The source explicitly identifies the table as a search index and lists this row.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 164,
+      "source": "playbook_source_index_not_api_contract",
+      "relation": "indexes",
+      "target": "playbook_quick_reference_digital_contact_branches_row",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "80,89",
+      "source_excerpt": [
+        {
+          "line": 80,
+          "text": "جدول فقط نمایه جست‌وجو است، نه API ثابت. ابتدا بند مشخص آموخته‌ها، سپس نام واقعی در سورس/بسته نصب‌شده و آزمون مرتبط را بررسی کن؛ نام یا مسیر تاریخی کافی نیست. قبل از نوشتن کد به سؤال «قابلیت آماده کجاست و چه ورودی/خروجی دارد؟» پاسخ بده. در صورت نبود شاهد کافی حداکثر دو دقیقه بررسی نخستین، سپس مانع و اقدام بعدی را ثبت کن."
+        },
+        {
+          "line": 89,
+          "text": "| دیجیتال، تماس، شعب | §۳، §۴ | `content.py`, `parse_contact_channels`, `test_adapter_e2e.py` | شماره متن و tel؛ لینک ≠ سامانه تأییدشده؛ GET پیش‌فرض و پشتیبانی POST خواندنی مجاز است، اجرای هر endpoint با مجوز دقیق SD-D02؛ محدودیت دسترسی شاهد می‌خواهد |"
+        }
+      ],
+      "proposition": "The source explicitly identifies the table as a search index and lists this row.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 165,
+      "source": "playbook_source_index_not_api_contract",
+      "relation": "indexes",
+      "target": "playbook_quick_reference_news_rss_faq_row",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "80,90",
+      "source_excerpt": [
+        {
+          "line": 80,
+          "text": "جدول فقط نمایه جست‌وجو است، نه API ثابت. ابتدا بند مشخص آموخته‌ها، سپس نام واقعی در سورس/بسته نصب‌شده و آزمون مرتبط را بررسی کن؛ نام یا مسیر تاریخی کافی نیست. قبل از نوشتن کد به سؤال «قابلیت آماده کجاست و چه ورودی/خروجی دارد؟» پاسخ بده. در صورت نبود شاهد کافی حداکثر دو دقیقه بررسی نخستین، سپس مانع و اقدام بعدی را ثبت کن."
+        },
+        {
+          "line": 90,
+          "text": "| خبر، RSS، FAQ | §۳، §۸ | `content.py`, `parse_rss`, `parse_public_news`, `sort_public_news`, `parse_faq` | sort پیش از limit، تاریخ معتبر، XML با is not None؛ متن FAQ سالم |"
+        }
+      ],
+      "proposition": "The source explicitly identifies the table as a search index and lists this row.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 166,
+      "source": "playbook_source_index_not_api_contract",
+      "relation": "indexes",
+      "target": "playbook_quick_reference_contract_install_restart_row",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "80,91",
+      "source_excerpt": [
+        {
+          "line": 80,
+          "text": "جدول فقط نمایه جست‌وجو است، نه API ثابت. ابتدا بند مشخص آموخته‌ها، سپس نام واقعی در سورس/بسته نصب‌شده و آزمون مرتبط را بررسی کن؛ نام یا مسیر تاریخی کافی نیست. قبل از نوشتن کد به سؤال «قابلیت آماده کجاست و چه ورودی/خروجی دارد؟» پاسخ بده. در صورت نبود شاهد کافی حداکثر دو دقیقه بررسی نخستین، سپس مانع و اقدام بعدی را ثبت کن."
+        },
+        {
+          "line": 91,
+          "text": "| قرارداد، نصب، Restart | §۴، §۸ | `contracts.py`, `server.py`, `tests/test_stdio.py`, `tests/test_restart_stdio.py`, `tests/test_generator.py` | ۱۵ ابزار، version/hash، Profile بیرونی، no-copy، trace مسیر واقعی |"
+        }
+      ],
+      "proposition": "The source explicitly identifies the table as a search index and lists this row.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 167,
+      "source": "docs_bank_public_mcp_development_playbook_core_change_authorization",
+      "relation": "constrains",
+      "target": "docs_bank_public_mcp_development_playbook_four_layer_runtime_architecture",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "38",
+      "source_excerpt": [
+        {
+          "line": 38,
+          "text": "- در مأموریت با هسته ثابت، فایل‌های آن را تغییر نده. کمبود واقعی را با منبع، قابلیت موردنیاز، شاهد و اثر ثبت کن؛ در صورت ضرورت توسعه هسته، مأموریت مستقل با مجوز مالک تعریف شود. نبود قابلیت را با کپی پنهانی جبران نکن."
+        }
+      ],
+      "proposition": "Core change is a separately authorized mission under the fixed-core architecture.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 168,
+      "source": "docs_bank_public_mcp_development_playbook_wheel_provenance",
+      "relation": "qualifies",
+      "target": "playbook_wheel_fixture_scope_limits",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "43",
+      "source_excerpt": [
+        {
+          "line": 43,
+          "text": "پروژه تولیدشده باید به Wheel نسخه‌دار وابسته باشد، نه کپی Core یا اجرای درجا. در capture، inventory ۱۵ ابزار را از نام توزیع‌های بسته جدا نگه دار. پروژه مصنوعی و fixture برای اثبات نصب، قرارداد، جداسازی و Restart مفیدند، اما نتیجه بانک واقعی یا صحت معنایی نیستند. این تفکیک از اصلاح capture در PR8 و قالب مبتنی بر Wheel در PR14 می‌آید؛ نتایج آن دو PR تاریخی‌اند و جای آزمون نسخه نهایی را نمی‌گیرند."
+        }
+      ],
+      "proposition": "A versioned Wheel is required; synthetic fixtures prove package/install boundaries, not bank correctness.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 169,
+      "source": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+      "relation": "qualifies",
+      "target": "playbook_source_index_not_api_contract",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "80",
+      "source_excerpt": [
+        {
+          "line": 80,
+          "text": "جدول فقط نمایه جست‌وجو است، نه API ثابت. ابتدا بند مشخص آموخته‌ها، سپس نام واقعی در سورس/بسته نصب‌شده و آزمون مرتبط را بررسی کن؛ نام یا مسیر تاریخی کافی نیست. قبل از نوشتن کد به سؤال «قابلیت آماده کجاست و چه ورودی/خروجی دارد؟» پاسخ بده. در صورت نبود شاهد کافی حداکثر دو دقیقه بررسی نخستین، سپس مانع و اقدام بعدی را ثبت کن."
+        }
+      ],
+      "proposition": "The quick-reference index is not an API contract; direct source and installed package evidence govern.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 170,
+      "source": "playbook_existing_project_repair_stages",
+      "relation": "requires_stage_evidence",
+      "target": "docs_bank_public_mcp_development_playbook_twenty_question_acceptance",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "97",
+      "source_excerpt": [
+        {
+          "line": 97,
+          "text": "در پروژه موجود، مراحل مستقل: یکپارچه‌سازی هسته (شاهد مسیر و عدم کد موازی)، رفع نقص کد (آزمون بازتولید و رفع)، تکمیل بازیابی هدفمند (شاهد محتوای موجود)، تعیین تکلیف محدودیت منبع (شاهد دسترسی/انتشار)، پذیرش نهایی. در ساخت جدید از ابتدا معماری مشترک را رعایت کن؛ این مراحل را به چرخه‌های تکراری غیرضروری تبدیل نکن. در پایان هر مرحله همان آزمون ثابت ۲۰ سؤال را اجرا و با مبنای قبلی مقایسه کن؛ قبل از عبور معیار همان مرحله احراز شود."
+        }
+      ],
+      "proposition": "Each independent repair stage is checked with the fixed acceptance suite before progression.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 171,
+      "source": "playbook_tool_package_inventory_separation",
+      "relation": "preserves_distinct_inventory",
+      "target": "docs_bank_public_mcp_development_playbook_fifteen_public_tools",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "103",
+      "source_excerpt": [
+        {
+          "line": 103,
+          "text": "در استخراج قرارداد، فهرست نام ابزارهای مورد انتظار و فهرست نام بسته‌های توزیع دو داده مستقل‌اند. آن‌ها را در متغیر/فیلدهای جدا ثبت کن؛ فهرست توزیع نباید `names` ابزارها را بازنویسی کند. پس از capture، هر ۱۵ نام و schema واقعی را با قرارداد Profile و نسخهٔ MCP SDK تطبیق بده. این قاعده از اصلاح `contract_capture.py` در PR8 آمده است؛ خود capture پذیرش محتوا نیست."
+        }
+      ],
+      "proposition": "The expected tool names remain separate from package distribution names.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 172,
+      "source": "playbook_acceptance_run_identity_deadline",
+      "relation": "constrains",
+      "target": "docs_bank_public_mcp_development_playbook_twenty_question_acceptance",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "150",
+      "source_excerpt": [
+        {
+          "line": 150,
+          "text": "در آزمون ۲۰ سؤال، IDهای تاریخی و متن/plan تأییدشده را حفظ کن؛ deadline هر run باید در زمان شروع معتبر باشد و روابط بین خروجی‌ها فقط با ID همان run ساخته شوند. اگر متن دقیق تاریخی یا HTML خام/trace استخراج در دسترس نیست، مقایسهٔ هم‌ارز یا علت قطعی اعلام نکن. برای آزمون‌های آفلاین، fixture server/Profile مستقل و ورودی معتبر به‌کار ببر؛ دادهٔ fixture با منبع واقعی مخلوط نشود. فراخوانی شرطی بدون پیش‌نیاز نباید به‌صورت موفق/skip پنهان شود. پیش از پذیرش checkout، commit مرجع، clean state و جدایی فایل‌های run را کنترل کن. Freeze تاریخی را بازنویسی نکن؛ مهاجرت syntax-only باید در نسخهٔ جدا با برابری معنایی سنجیده شود و هر SKIP یا NOT_RUN مانع PASS کامل است."
+        }
+      ],
+      "proposition": "Historical test identity and a valid run deadline are preserved.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 173,
+      "source": "playbook_security_positive_negative_post_scope",
+      "relation": "constrains",
+      "target": "docs_bank_public_mcp_development_playbook_no_write_login_transactions",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "156",
+      "source_excerpt": [
+        {
+          "line": 156,
+          "text": "2. امنیت مشترک: HTTPS و allowlist/redirect، سقف حجم و Cache Hit، رد ورود و POST نوشتنی؛ آزمون مثبت POST خواندنی فقط برای endpoint و عملیات دارای مجوز دقیق SD-D02 و آزمون منفی برای endpoint غیرمجاز، ورودی نامعتبر یا redirect خارج scope. عدم داده سایر بانک‌ها و fail-closed نیز کنترل شود. یک بار برای همه ابزارها کافی است."
+        }
+      ],
+      "proposition": "Authorized read-only POST tests remain within the explicit endpoint operation; unauthorized or write scopes are rejected.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 174,
+      "source": "playbook_mission_branch_commit_controls",
+      "relation": "constrains",
+      "target": "docs_bank_public_mcp_development_playbook_core_change_authorization",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "160",
+      "source_excerpt": [
+        {
+          "line": 160,
+          "text": "6. رگرسیون نهایی: یک اجرای کامل در مقصد؛ خروجی خام و exit code واقعی. هش manifest فایل‌های تحویل را ثبت کن؛ commit فقط در شاخهٔ مأموریت مجاز انجام شود، شاخهٔ پایه/مرجع تغییر نکند و پیش از اجرا/تحویل، clean state و commit مبنا کنترل شود."
+        }
+      ],
+      "proposition": "A commit is limited to the authorized mission branch and clean baseline.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 175,
+      "source": "playbook_safety_and_merge_approval_boundary",
+      "relation": "constrains",
+      "target": "docs_bank_public_mcp_development_playbook_no_write_login_transactions",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "172",
+      "source_excerpt": [
+        {
+          "line": 172,
+          "text": "| ایمنی | بدون ورود، Write بانکی، bypass یا اجرای اپ خصوصی؛ تغییرات مخزن فقط در شاخهٔ مأموریت مجاز، با حفظ شاخهٔ پایه و review/approval پیش از merge |"
+        }
+      ],
+      "proposition": "The delivery safety boundary prohibits bank writes, login and bypass; merge requires review/approval.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 176,
+      "source": "playbook_acceptance_uses_raw_tool_answers",
+      "relation": "qualifies",
+      "target": "docs_shahab_mcp_engineering_lessons_acceptance_live_vs_offline",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "195",
+      "source_excerpt": [
+        {
+          "line": 195,
+          "text": "متن واقعی ورودی فارسی در raw trace کنترل شود. پاسخ به هر سؤال از داده ابزار، نه دانش پیشین مدل یا پاسخ ثابت. برای حفظ مقایسه، گردش مشترک/Cache فقط طبق plan ثابت و با انتساب شفاف؛ آزمون مستقل ابزارها و Restart جدا. تغییر منبع زنده از بهبود نرم‌افزار تفکیک شود. آزمون توضیح مراحل بانکی به معنی اجرای واقعی عملیات نیست؛ ورود، تراکنش و POST نوشتنی ممنوع‌اند. POST خواندنی فقط با مجوز دقیق SD-D02 قابل آزمون است و مجوز این روش در سطح قاعده، مجوز فراخوانی endpoint خاص نیست. اجرای برنامه‌ریزی‌شده ابزارها با ارزیابی پاسخ، اثبات انتخاب خودمختار ابزار توسط مدل مستقل نیست."
+        }
+      ],
+      "proposition": "Acceptance answers must derive from tool data and raw trace; explanatory scenarios are not real operations.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 177,
+      "source": "playbook_20q_plan_requires_owner_alignment",
+      "relation": "constrains",
+      "target": "docs_bank_public_mcp_development_playbook_twenty_question_acceptance",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "199",
+      "source_excerpt": [
+        {
+          "line": 199,
+          "text": "طرح نمونه `template/acceptance_20q_plan.json` بی‌طرف و DRAFT است؛ از آن فقط برای بانک جدید استفاده کن یا plan مصوب موجود را تطبیق بده. پیش از اجرا متن دقیق، ترتیب، نگاشت فراخوانی‌ها و پارامترها را با مالک تثبیت کن؛ برای بانک بازسازی‌شده اگر متن کامل قبلی موجود نیست صریحاً ثبت کن و برابری مقایسه را ادعا نکن. هیچ شناسه ثابت بانک دیگر به طرح منتقل نشود. با Python محیط مستقل مقصد و `-B`، دستور `scripts/run_20q_acceptance.py --plan <bank>/reports/20q_plan.json --output <bank>/reports/20q_raw_<run>.json` از SDK واقعی و Wheel نصب‌شده استفاده می‌کند؛ فایل‌های Python/JSON نصب‌شده Core را با تنها Wheel مرجع تطبیق می‌دهد و هش، مسیر import و نسخه توزیع بانک را در raw ثبت می‌کند. کنترل مستقل Wheel بانک و dependency دقیق در Gate همچنان لازم است. `$ref` به خروجی قبلی با مسیر نقطه‌ای و index ارجاع می‌دهد؛ `$date_offset` تاریخ UTC اجرای جاری را برمی‌گرداند. plan دارای هش، mode، deadline، مسیر مفسر، module، Profile و mapping سؤال→call است. در صورت وابستگی حل‌نشده فراخوانی skipped و پذیرش ناقص است؛ شناسه حدسی جایگزین نشود. برای نمونه‌های پویا، plan بانک قبل از Gate با شناسه/selector معتبر همان بانک تنظیم شود. خروجی raw در مقصد یکتا، نه Core. `CAPTURE_COMPLETE` صرفاً تمام شدن فراخوانی‌هاست، نه قبولی محتوا. replay با mode=offline جداست."
+        }
+      ],
+      "proposition": "The exact acceptance plan text and parameters are aligned with the owner before running.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 178,
+      "source": "playbook_score_validator_checks_structure_not_truth",
+      "relation": "qualifies",
+      "target": "docs_bank_public_mcp_development_playbook_test_result_classes",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "201",
+      "source_excerpt": [
+        {
+          "line": 201,
+          "text": "پاسخ و rubric با شواهد raw توسط ارزیاب ثبت شود؛ نمونه ساختار `template/acceptance_20q_scores_example.json`. دستور `scripts/run_20q_acceptance.py --validate-scores <scores.json> --raw <raw.json>` صحت ساختار، هش، پنج بعد، مجموع و انتساب کسر امتیاز را می‌سنجد، نه درستی معنایی پاسخ یا اثبات محدودیت منبع. ارزیاب باید شاهد واقعی هر ادعا را کنترل کند. آزمون semantic انتخاب مستقل ابزار توسط مدل نیست. گزارش آزمون فنی، trace مصرف Core و رگرسیون مستقل حفظ شوند."
+        }
+      ],
+      "proposition": "Structural validation does not establish semantic truth; the evaluator checks source evidence.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 179,
+      "source": "playbook_delivery_estimate_needs_comparable_measurement",
+      "relation": "qualifies",
+      "target": "docs_shahab_mcp_engineering_lessons_performance_measurement",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "225",
+      "source_excerpt": [
+        {
+          "line": 225,
+          "text": "تخمین ۶۰ دقیقه و هدف ۷–۸ بانک در روز را نتیجهٔ اثبات‌شده معرفی نکن؛ فقط اندازه‌گیری هم‌شرایط چند مأموریت مستقل چنین ادعایی را پشتیبانی می‌کند. انتظار شبکه، پراکسی، retry، آماده‌سازی و خطا در زمان دیواری لحاظ می‌شوند. اگر گواهی یا پاسخ از gateway مدیریت‌شده آمده، مستقیم‌بودن اتصال به مبدأ را ادعا نکن. شکست DNS/TLS/HTTP یا 403 را نبود داده ننام. PR7 علت دقیق محدودیت شبکه را حل‌نشده ثبت کرد؛ PR11 runner بودجه‌دار داشت اما وضعیت واقعی آن `PARTIAL_OR_BLOCKED` گزارش شد."
+        }
+      ],
+      "proposition": "Delivery time goals require comparable measurement with network and retry wall time included.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 180,
+      "source": "docs_shahab_mcp_engineering_lessons_gate_distinctions",
+      "relation": "qualifies",
+      "target": "docs_bank_public_mcp_development_playbook_acceptance_criteria_axes",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "229",
+      "source_excerpt": [
+        {
+          "line": 229,
+          "text": "پذیرش عملیاتی مرجع (G1)، آمادگی انتقال/بسته مشترک (G2) و آزمون توسعه واقعی بانک دیگر در بودجه (G3) مستقل‌اند. هیچ حکم موفقیت کلی از تعداد آزمون، نصب موفق یا یک بانک استخراج نشود. برای توسعه جدید، زمان کل، تعداد خطوط کد اختصاصی، قابلیت‌های مصرف‌شده هسته و کیفیت پاسخ ثبت شوند؛ بازسازی همان بانک با دانش قبلی را با ساخت بانک ناشناخته یکسان ندان. مقایسه چند بانک با ساختار مختلف و شرایط یکسان لازم است. هدف ۷–۸ بانک در روز صرفاً هدف است. اگر سقف محقق نشد، عامل غالب (نصب، شناخت منبع، parser، شبکه، آزمون، رفع نقص) را با سنجه واقعی مشخص کن و فقط همان را بهبود بده."
+        }
+      ],
+      "proposition": "Operational acceptance, transferable package readiness and a new-bank exercise are independent gates.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 181,
+      "source": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+      "relation": "validates_with",
+      "target": "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "93",
+      "source_excerpt": [
+        {
+          "line": 93,
+          "text": "گراف معتبر با `docs/Graphify_MCP_Documents_Graph.manifest.json` کنترل شود. قالب JSON: کلیدهای `graphify_version` و `graphify_command` با مقادیر واقعی، `inputs` نگاشت نام دقیق دو سند به SHA-256، و `outputs` نگاشت نام دقیق JSON و MD گراف به SHA-256. ابزار فقط‌خواندنی `scripts/lookup_knowledge.py \"کلیدواژه\" --limit 5` اعتبار بایتی، عنوان، سطر منبع و حداکثر سه ارتباط یک‌گام برای هر نتیجه را نمایش می‌دهد؛ این ابزار گراف تولید نمی‌کند. در فقدان تطابق هش، جدول و متن مستقیم کافی است. پس از یافتن شاهد لازم مطالعه را متوقف کن. داده و آزمون معتبر همان بانک از آخرین Profile و trace مربوط انتخاب شود؛ گزارش تاریخی یا تاریخ مشاهده قدیمی مجوز فرض صحت امروز نیست."
+        }
+      ],
+      "proposition": "The graph index must be checked against its manifest hashes before use.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 182,
+      "source": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+      "relation": "requires_retrieval_audit",
+      "target": "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "170-192",
+      "source_excerpt": [
+        {
+          "line": 170,
+          "text": "### اسناد، شواهد و تازگی (C04–C08)"
+        },
+        {
+          "line": 171,
+          "text": ""
+        },
+        {
+          "line": 172,
+          "text": "نامزد سند را از سند تأییدشده جدا نگه دار؛ MIME و امضای واقعی فایل، محدودیت اندازه و خواندن واقعی سند لازم‌اند. شاهد معرفی خدمت، مقصد و قابلیت عملیاتی سه سطح جدا هستند و هیچ‌کدام بدون شاهد به سطح بعد ارتقا نمی‌یابد. بازیابی باید متن فارسی، ranking/snippet و محدوده بانک را بسنجد و هرگز به crawl تبدیل نشود. انتخابگر root/removal واقعی در استخراج اعمال شود و fallback/warning در خروجی آشکار بماند. زمان انتشار را با زمان مشاهده اشتباه نگیر؛ live/cache/offline/partial و RSS خالی باید معنای صریح داشته باشند."
+        },
+        {
+          "line": 173,
+          "text": ""
+        },
+        {
+          "line": 174,
+          "text": "## ۸. آزمون و جلوگیری از موفقیت صوری"
+        },
+        {
+          "line": 175,
+          "text": ""
+        },
+        {
+          "line": 176,
+          "text": "- آزمون پرسش طبیعی را پس از تست فنی روی MCP/STDIO واقعی اجرا کن؛ پاسخ اولیه و فراخوانی‌ها را قفل کن، ممیزی جدا انجام بده. اگر اجرای عامل مستقل و انتخاب خودمختار ابزار شاهد ندارد، نتیجه را آزمون گردش MCP و پاسخ ثبت‌شده بنام، نه اثبات کیفیت مدل مستقل. آزمون ۲۰ سؤال جایگزین آزمون فنی ابزارهای استفاده‌نشده نیست."
+        },
+        {
+          "line": 177,
+          "text": "- هر پاسخ ناقص را با خروجی کامل ابزار و منبع تطبیق بده: نقص دریافت/کشف/استخراج، ضعف انتخاب ابزار/استدلال، محدودیت منبع و محدودیت امنیتی جدا هستند. parser سالم ممکن است قربانی انتخاب ابزار یا قضاوت نادرست پاسخ شود؛ کشف feed و خواندن آیتم دو گام متفاوت‌اند. پاسخ و امتیاز تاریخی را تغییر نده؛ اصلاح قضاوت را جدا ثبت کن."
+        },
+        {
+          "line": 178,
+          "text": "- Runner عمومی باید علاوه بر status و sources، محتوای ضروری، هویت، شناسه و فیلدهای مرتبط را assert کند؛ برای هر قابلیت مهم یک شاهد مثبت کافی است. آزمون منفی، raw capture مفقود و replay را جایگزین شاهد زنده نکن. عدم انتشار را فقط پس از بررسی منبع مناسب اعلام کن."
+        },
+        {
+          "line": 179,
+          "text": "- خطای تاییدشده را فقط در لایه مالک آن رفع کن؛ پس از یک بازآزمون هدفمند و یک regression، توقف کن. از بازکردن دوباره مسائل سالم و الزام پوشش کل وب خودداری کن؛ آزمون ثابت ۲۰ سؤالی در پایان هر مرحله الزامی است. امتیاز کامل فقط با شواهد واقعی، نه حدس یا تغییر rubric، قابل ادعاست. مانع باقی‌مانده را با شاهد و اثر گزارش کن، نه چرخه بی‌انتها."
+        },
+        {
+          "line": 180,
+          "text": ""
+        },
+        {
+          "line": 181,
+          "text": "- پذیرش قابلیت خواندنی مستلزم پاسخ مثبت با داده واقعی و منشأ معتبر است؛ ثبت ابزار، خطای ثابت و JSON آماده معیار موفقیت نیستند."
+        },
+        {
+          "line": 182,
+          "text": "- سلامت MCP، سلامت ارتباط، موفقیت کاربردی، صحت داده و پوشش را جدا ارزیابی کن؛ پاسخ منبع‌دار منفی آزمون مثبت قابلیت نیست."
+        },
+        {
+          "line": 183,
+          "text": "- برای هر regression سورس، fixture و خروجی قبل/بعد را جدا و نسخه‌دار حفظ کن؛ اجرای موفق نسخه جدید جایگزین شاهد نسخه قبلی نیست."
+        },
+        {
+          "line": 184,
+          "text": "- آزمون مستقل منفی را بر اساس خطر و قرارداد طراحی کن، نه تعداد تست. موفقیت smoke، fixture، fake driver و تست نویسنده را از اجرای واقعی و اعتبار مستقل جدا کن."
+        },
+        {
+          "line": 185,
+          "text": "- ابزارهای مستقل را در Process و State تازه و شناسه‌های صادرشده را پس از Restart آزمایش کن؛ آزمون مثبت باید ورودی واقعی داشته باشد و آزمون منفی جدا گزارش شود."
+        },
+        {
+          "line": 186,
+          "text": "- تطابق معنایی شناسه، منبع و شاهد را مستقل از parse و تعداد ردیف‌ها بسنج."
+        },
+        {
+          "line": 187,
+          "text": "- نتیجه معتبر، فایل شاهد و checkpoint را در پایان هر واحد کار کوچک ذخیره کن؛ تحویل جدید با نسخه قبلی diff شود."
+        },
+        {
+          "line": 188,
+          "text": "- برای هر قابلیت واقعی، یک آزمون مثبت با منبع معتبر و آزمون‌های منفی لازم بر اساس خطا و ریسک همان قابلیت انجام بده. نمونه پاسخ مجاز را برای regression بازاستفاده کن؛ از تکرار مجموعه‌های مصنوعی نامرتبط خودداری کن."
+        },
+        {
+          "line": 189,
+          "text": "- نسخه ورودی و نتیجه مورد انتظار را صریح کن؛ کار را به قابلیت قابل تحویل محدود کن."
+        },
+        {
+          "line": 190,
+          "text": "- ورودی فارسی را در مرز PowerShell/CLI، STDIO و SDK با UTF-8 و متن یکسان آزمون کن؛ موفقیت با Unicode escaping را اثبات قطعی علت خطای encoding ندان."
+        },
+        {
+          "line": 191,
+          "text": "- آزمون خواندن مستند واقعی باید از شناسه صادرشده توسط ابزار فهرست استفاده کند؛ کیفیت استخراج و محدودیت منبع را جدا گزارش کن. برای سامانه دیجیتال، آزمون شناسایی عمومی را از آزمون اجرا و احراز هویت مرحله خصوصی تفکیک کن."
+        },
+        {
+          "line": 192,
+          "text": ""
+        }
+      ],
+      "proposition": "A successful retrieval query is not proof of correct retrieval; compare it to source text.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 183,
+      "source": "docs_bank_public_mcp_development_playbook_knowledge_gate",
+      "relation": "checks",
+      "target": "docs_bank_public_mcp_development_playbook_graph_retrieval_audit",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "72-74",
+      "source_excerpt": [
+        {
+          "line": 72,
+          "text": "پیش از هر قابلیت، بخش مرتبط هر دو سند مادر و سپس قرارداد Wheel/API و آزمون موجود را بررسی کن. هنگام هر خطا، پیش از retry، تغییر کد/محیط، نصب یا اعلام فقدان منبع، دروازه دانش اسکیل را اجرا و query، بخش منبع، شاهد متناظر، انطباق و اقدام را در ledger ثبت کن. گراف فقط نمایه است: اگر هش ورودی‌ها با manifest تطبیق ندارد، از گراف برای نتیجه‌گیری استفاده نکن و متن سند جاری را مستقیم بخوان. اجرای یک query موفق به معنی بازیابی درست نیست؛ نتیجه را با متن مادر مقابله کن."
+        },
+        {
+          "line": 73,
+          "text": ""
+        },
+        {
+          "line": 74,
+          "text": "ابتدا گراف معتبر را برای یافتن بخش مرتبط بخوان، سپس همان بندهای اسناد و API واقعی هسته را بررسی کن. در تعارض، قاعده جاری مالک و متن مرجع مقدم‌اند؛ روابط استنباطی گراف شاهد اجرایی نیستند. اسناد تاریخی را در هر مأموریت از ابتدا نخوان. از مسیرها و داده خام موجود شروع کن؛ تنها شکاف مرتبط با قابلیت جاری را با GET مستقیم منبع مشخص بررسی کن."
+        }
+      ],
+      "proposition": "The knowledge gate records the question, source passage, evidence match, and action before retry or change.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 184,
+      "source": "docs_bank_public_mcp_development_playbook_knowledge_gate",
+      "relation": "validates_with",
+      "target": "docs_bank_public_mcp_development_playbook_manifest_for_graph",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "72,93",
+      "source_excerpt": [
+        {
+          "line": 72,
+          "text": "پیش از هر قابلیت، بخش مرتبط هر دو سند مادر و سپس قرارداد Wheel/API و آزمون موجود را بررسی کن. هنگام هر خطا، پیش از retry، تغییر کد/محیط، نصب یا اعلام فقدان منبع، دروازه دانش اسکیل را اجرا و query، بخش منبع، شاهد متناظر، انطباق و اقدام را در ledger ثبت کن. گراف فقط نمایه است: اگر هش ورودی‌ها با manifest تطبیق ندارد، از گراف برای نتیجه‌گیری استفاده نکن و متن سند جاری را مستقیم بخوان. اجرای یک query موفق به معنی بازیابی درست نیست؛ نتیجه را با متن مادر مقابله کن."
+        },
+        {
+          "line": 93,
+          "text": "گراف معتبر با `docs/Graphify_MCP_Documents_Graph.manifest.json` کنترل شود. قالب JSON: کلیدهای `graphify_version` و `graphify_command` با مقادیر واقعی، `inputs` نگاشت نام دقیق دو سند به SHA-256، و `outputs` نگاشت نام دقیق JSON و MD گراف به SHA-256. ابزار فقط‌خواندنی `scripts/lookup_knowledge.py \"کلیدواژه\" --limit 5` اعتبار بایتی، عنوان، سطر منبع و حداکثر سه ارتباط یک‌گام برای هر نتیجه را نمایش می‌دهد؛ این ابزار گراف تولید نمی‌کند. در فقدان تطابق هش، جدول و متن مستقیم کافی است. پس از یافتن شاهد لازم مطالعه را متوقف کن. داده و آزمون معتبر همان بانک از آخرین Profile و trace مربوط انتخاب شود؛ گزارش تاریخی یا تاریخ مشاهده قدیمی مجوز فرض صحت امروز نیست."
+        }
+      ],
+      "proposition": "The knowledge gate rejects graph conclusions when the manifest input hashes do not match.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 185,
+      "source": "docs_shahab_mcp_engineering_lessons_host_owned_budget",
+      "relation": "records_dispatch_provenance",
+      "target": "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "110-113,235-238",
+      "source_excerpt": [
+        {
+          "line": 110,
+          "text": "### درس TK05 / PR12 — بودجهٔ تجمعی با مرجعیت میزبان"
+        },
+        {
+          "line": 111,
+          "text": ""
+        },
+        {
+          "line": 112,
+          "text": "**مسئله:** چند فراخوانی هم‌زمان یا restart فراخواننده می‌تواند از بودجهٔ درخواست/بایت عبور کند، اگر هر Client شمارندهٔ محلی خودش را داشته باشد. **علت:** مالکیت سهمیه باید نزد میزبان باشد؛ شمارش در جعبه‌ابزار یا ورودی caller به‌تنهایی مرجع مشترک و اتمیک نیست. **راهکار:** میزبان برای هر dispatch، پیش از شبکه، سهمیه را اتمیک رزرو کند و رزرو، dispatch مشاهده‌شده، بایت پاسخ مصرف‌شده و تسویه را جدا ثبت کند؛ وضعیت بودجه میان Clientها، نشست‌ها و processها حفظ شود؛ caller نتواند سهمیه را افزایش یا reset کند. در تمام‌شدن بودجه، درخواست بعدی پیش از transport رد شود و بدنهٔ ناقص به‌عنوان پاسخ موفق برنگردد. آزمون مرزی باید ۱۰ درخواست/۵ مگابایت را بپذیرد و درخواست یازدهم را رد کند. **مؤلفه مسئول:** مرجع بودجهٔ متعلق به میزبان، transport جعبه‌ابزار برای رعایت reservation، و observer مستقل برای اثبات dispatch. **محدودیت:** oracle و آزمون‌های PR12 قرارداد مصنوعی هستند؛ سرویس بودجهٔ تولیدی یا سیاست نهایی میزبان را اثبات نمی‌کنند. **شاهد:** [PR #12](https://github.com/Brotherlouiee/shahab-mcp/pull/12)، experiments/task04-digital-systems/reports/task04-1-budget-oracle-v1.json و آزمون‌های test_task041_budget_contract.py، test_task041_cross_process_budget.py و test_task041_host_budget_post.py."
+        },
+        {
+          "line": 113,
+          "text": ""
+        },
+        {
+          "line": 235,
+          "text": "### درس PR11 — جداسازی رزرو سهمیه، مقصد مشاهده‌شده و منشأ"
+        },
+        {
+          "line": 236,
+          "text": ""
+        },
+        {
+          "line": 237,
+          "text": "**مسئله:** رزرو سهمیه ممکن است با مصرف واقعی اشتباه شود؛ تغییرمسیر مجاز ممکن است بدون کنترل هر hop دنبال شود؛ یا URL منبع از خروجی حذف شود. **علت:** PR11 با hookهای HTTPX تعداد attemptهای آزمون زنده را شمرد، اما Core شمارندهٔ بومی نداشت؛ مجوز دقیق hop هم در Core قابل اعمال نبود، بنابراین redirects_followed=false و مسیر مجاز در وضعیت BLOCKED ماند. **راهکار:** در بستهٔ اول، Core تعداد attemptهای تحویل‌شده به transport و بایت بدنه را ثبت کرد؛ رزرو، dispatch، بایت و settlement جدا شدند؛ هر retry یا hop یک dispatch مجزا می‌گیرد و hop فقط با مجوز دقیق همان مقصد/عملیات/روش/ورودی پیش می‌رود. مقصد مشاهده‌شده، redirect_chain، source_url، هش بدنه و زمان را حفظ کن و بدون مجوز fail-closed بمان. **مؤلفه مسئول:** source transport، مرجع بودجهٔ میزبان، redirect_authorizer و provenance پاسخ. **محدودیت:** آزمون‌های بستهٔ اول fixture/آفلاین بودند و سرویس تولیدی یا امنیت کامل در برابر DNS rebinding را اثبات نمی‌کنند؛ آزمون زندهٔ PR11 نیز hop مجاز را اجرا نکرد. **شاهد:** [PR #11](https://github.com/Brotherlouiee/shahab-mcp/pull/11)، experiments/task04-digital-systems/reports/mission_report.md و provenance.json؛ تکمیل فنی بعدی در [PR #12](https://github.com/Brotherlouiee/shahab-mcp/pull/12)، task04-1-package-1-test-manifest.json، source.py و test_task041_budget_contract.py."
+        },
+        {
+          "line": 238,
+          "text": ""
+        }
+      ],
+      "proposition": "The host owns the cumulative budget and each dispatch is attributed with provenance.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 186,
+      "source": "docs_bank_public_mcp_development_playbook_dom_link_context",
+      "relation": "qualifies",
+      "target": "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "74-77",
+      "source_excerpt": [
+        {
+          "line": 74,
+          "text": "### درس TK08 / PR12 — استخراج بافت محلی پیوند"
+        },
+        {
+          "line": 75,
+          "text": ""
+        },
+        {
+          "line": 76,
+          "text": "**مسئله:** بافت پیوند ممکن است از عنصر یا جزء نامرتبطی گرفته شود و توضیح کارت مجاور به پیوند نسبت داده شود. **علت:** خود پیوند می‌تواند داخل ساختارهای متفاوت باشد؛ جست‌وجوی صفحه‌ای یا container بیش از حد بزرگ مرز رابطه و منشأ را از بین می‌برد. **راهکار:** تابع ابتدا نزدیک‌ترین والد از میان li، tr، dt، dd، p و headingهای h1 تا h6 را می‌سنجد؛ در li/dt/dd محتوای فهرست‌های تو‌در‌تو را حذف می‌کند. اگر والد نزدیک heading باشد، فقط li/tr دربرگیرنده را نیز برای توضیح همان مورد می‌افزاید. وقتی چنین بلوکی موجود نیست، فقط sibling ساختاری بلافاصله پیشین از نوع p، heading یا blockquote را بررسی می‌کند. برچسب دسترس‌پذیری و heading در scope معنایی nav/section/article/aside و گروه محدود پیوندهای ul/ol/dl/nav نیز فقط طبق شرط‌های تابع افزوده می‌شوند. مسیر DOM و موقعیت ساختاری را حفظ کن، خروجی را محدود نگه دار و هرگز به متن کل صفحه یا کارت همسایه fallback نکن؛ اگر متن معتبر حاصل نشد context=null باشد. **مؤلفه مسئول:** parser عمومی Core و آزمون ساختار DOM. **محدودیت:** شش occurrence مثبت، صحت استخراج فنی در نمونه‌های آزموده‌شده را نشان می‌دهند؛ هویت یا معنای سامانهٔ بانکی را تعیین نمی‌کنند و جای ارزیابی معنایی را نمی‌گیرند. **شاهد:** [PR #12](https://github.com/Brotherlouiee/shahab-mcp/pull/12)، تابع _link_local_context در mcp core/src/shahab_mcp_core/parsers.py و آزمون test_task041_context_structure.py؛ نتیجهٔ occurrenceها در شواهد بستهٔ اول."
+        },
+        {
+          "line": 77,
+          "text": ""
+        }
+      ],
+      "proposition": "Links remain local to the source page and retain the index page content and child-link context.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 187,
+      "source": "docs_shahab_mcp_engineering_lessons_gate_distinctions",
+      "relation": "distinguishes",
+      "target": "docs_shahab_mcp_engineering_lessons_package_and_skill_gates",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "249,254",
+      "source_excerpt": [
+        {
+          "line": 249,
+          "text": "**مسئله:** قبولی آفلاین یا CI ممکن است به‌اشتباه پذیرش کامل بسته یا بانک تلقی شود. **علت:** بسته‌های ۴.۱ سطوح مختلف را می‌سنجند: ابزار مشترک، ارزیاب، قالب و فعال‌سازی اسکیل؛ ST-G4 در runtime تازه نیازمند شاهد مستقل بود. **راهکار:** نتیجه هر TK/EV/ST را با نسخه، هش، محیط و artifact ثبت کن؛ آزمون نهایی را روی Wheel نصب‌شده اجرا کن؛ fixture و CI را جای شاهد زنده یا Gold نگذار؛ وضعیت ST-G4 را فقط با فراخوانی اسکیل در نشست تازه و state قابل‌نوشتن ببند. **مؤلفه مسئول:** فرایند release، هارنس، محیط Codex و مالک برای تصمیم انتشار. **محدودیت:** PR12/13 آفلاین و GOLD_PENDING بودند؛ PR14 ادغام شد اما ST-G4 مسدود ماند و Gold ایجاد نکرد. **شاهد:** ماتریس‌های TK01–TK08/G1–G4، EV01–EV08/EV-G1–EV-G6 و ST-G1–ST-G6 در PR12–PR14؛ وضعیت‌ها تاریخی‌اند و پذیرش تازه نیستند."
+        },
+        {
+          "line": 254,
+          "text": "- G1 پذیرش عملیاتی مرجع، G2 آمادگی بسته انتقال، G3 اجرای تجربی بانک دوم در بودجه هستند؛ فقدان G3 به تنهایی مانع G2 نیست. هیچ gate را صرفاً برای پایان دادن به کار قبول اعلام نکن."
+        }
+      ],
+      "proposition": "Package, Wheel, and skill controls remain distinct from G1-G3 evidence gates.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 188,
+      "source": "docs_bank_public_mcp_development_playbook_gate_evidence_levels",
+      "relation": "does_not_replace",
+      "target": "docs_shahab_mcp_engineering_lessons_freeze_integrity",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "210-220",
+      "source_excerpt": [
+        {
+          "line": 210,
+          "text": "- آزمون آفلاین منطق Runner را می‌سنجد. پذیرش منبع جاری نیازمند اجرای MCP روی HTTPS با TLS معتبر است؛ این دو سطح شاهد را جدا نگه دار."
+        },
+        {
+          "line": 211,
+          "text": ""
+        },
+        {
+          "line": 212,
+          "text": "### کنترل‌های پذیرش سرد و زنده"
+        },
+        {
+          "line": 213,
+          "text": ""
+        },
+        {
+          "line": 214,
+          "text": "- آزمون زنده MCP/STDIO با منبع رسمی و Assertion محتوایی در اولویت تخصیص زمان و پذیرش است؛ offline/replay/fixture فقط مکمل رگرسیون است و جای اثبات ارزش کاربردی را نمی‌گیرد."
+        },
+        {
+          "line": 215,
+          "text": "- Runner عمومی و Profile مستقل را از ابتدا به‌عنوان کنترل اجرایی بررسی کن؛ داده خاص بانک فقط در Profile باشد و گزارش خروجی جای Profile ورودی قرار نگیرد."
+        },
+        {
+          "line": 216,
+          "text": "- برای آزمون سرد مسیر state و capture یکتا و فاقد داده قبلی ایجاد کن؛ متغیرهای replay/offline را حذف و وضعیت قبل و بعد را ثبت کن. cache شبکه و سیستم‌عامل فقط در صورت کنترل واقعی به‌عنوان خالی گزارش شود."
+        },
+        {
+          "line": 217,
+          "text": "- Restart را با دو فرایند واقعی مستقل، خاتمه فرایند اول و استفاده مجدد از شناسه برگشتی بسنج؛ موفقیت یک گردش به همه شناسه‌ها تعمیم داده نشود."
+        },
+        {
+          "line": 218,
+          "text": "- freshness، status، coverage و موفقیت محتوایی را مستقل ثبت کن. پاسخ مشتق از کاتالوگ یا cache همان فراخوانی را fetch تازه معرفی نکن. HTTP 200، ثبت ابزار یا discovery خوراک بدون خواندن XML/آیتم، موفقیت کاربردی نیست."
+        },
+        {
+          "line": 219,
+          "text": "- یکپارچگی Manifest فقط سلامت بایتی مدخل‌ها را ثابت می‌کند؛ فایل خالی یا Assertion سطحی ممکن است هش معتبر داشته باشد. محتوا، پوشش و انتساب شاهد را مستقل بررسی کن."
+        },
+        {
+          "line": 220,
+          "text": "- استقلال Runtime را با اجرای نسخه مستقل بدون مسیرهای مرجع بسنج؛ اجرای offline جداسازی را می‌سنجد، نه موفقیت زنده محصول."
+        }
+      ],
+      "proposition": "Fixture, replay, STDIO, live, and Gold evidence levels do not remove Freeze integrity checks.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 189,
+      "source": "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+      "relation": "corroborates",
+      "target": "docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "23-31,134-142",
+      "source_excerpt": [
+        {
+          "line": 23,
+          "text": "### انتخاب و اثبات Wheel مرجع"
+        },
+        {
+          "line": 24,
+          "text": ""
+        },
+        {
+          "line": 25,
+          "text": "Wheel را فقط از رکورد پذیرش‌شده و با نام، نسخه و SHA-256 دقیق بردار؛ metadata، تعداد و محتویات METADATA، RECORD، هش archive و مسیر import محیط نصب‌شده را تطبیق بده. نام فایل یا موفقیت نصب کافی نیست. در اجرای گزارش‌شده، هارنس بستهٔ دوم روی محیط uv به‌علت نبود هش آرشیو در direct_url.json به‌درستی fail-closed شد؛ آن نتیجه خرابی Wheel را ثابت نکرد. راه‌حل بازاجرای همان کنترل در محیط تمیز pip با همان lock و Wheel دقیق بود، بدون تغییر کد/lock/validator، با --no-deps --force-reinstall. نوع نصب و artifact را در گزارش ثبت کن؛ در صورت نبود شاهد provenance مورد انتظار، نتیجه را PASS اعلام نکن."
+        },
+        {
+          "line": 26,
+          "text": ""
+        },
+        {
+          "line": 27,
+          "text": ""
+        },
+        {
+          "line": 28,
+          "text": "در نصب، lock باید روی نسخه و marker موجود حفظ شود؛ تغییر lock برای سبزکردن آزمون ممنوع است. کنترل پذیرش شامل نصب از Wheel، مسیر import، metadata، `pip check` و آزمون واقعی هر پلتفرم است. اجرای Linux یا mock جایگزین Windows واقعی نیست. بسته Core را از سورس پروژه بانک جدا نگه دار."
+        },
+        {
+          "line": 29,
+          "text": ""
+        },
+        {
+          "line": 30,
+          "text": ""
+        },
+        {
+          "line": 31,
+          "text": ""
+        },
+        {
+          "line": 134,
+          "text": "### تفکیک شاهدهای پذیرش"
+        },
+        {
+          "line": 135,
+          "text": ""
+        },
+        {
+          "line": 136,
+          "text": "برای هر معیار، نوع شاهد را صریح بنویس: آزمون واحد/آفلاین، fixture، replay تاریخی، اجرای SDK/STDIO، اجرای زندهٔ مجاز یا ارزیابی معنایی Gold. یک سطح، جای سطح بعدی را نمی‌گیرد. `COMPLETE_WITH_DOCUMENTED_LIMITATIONS` نشان‌دهندهٔ خاتمهٔ دامنهٔ آن PR است، نه قبولی بانک؛ `CAPTURE_COMPLETE` پایان اجرای فراخوانی‌هاست، نه قبولی پاسخ؛ `GOLD_PENDING` تا تأمین Gold مستقل باز می‌ماند. نتایج PR12–PR14 تاریخچه‌اند، نه اجرای تازه روی Wheel نهایی بستهٔ چهارم."
+        },
+        {
+          "line": 137,
+          "text": ""
+        },
+        {
+          "line": 138,
+          "text": "در تغییر Core، آزمون صرف tools/list کافی نیست: هر ۱۵ ابزار باید از MCP SDK/STDIO با fixture معنایی فراخوانی شوند، در دو اجرای جدا، همراه با restart، کنترل Unicode، جداسازی state و آزمون منفی transport برای TLS/allowlist/redirect/timeout/size. آزمون روش باید GET پیش‌فرض، مجازبودن POST خواندنی فقط با ثبت مجوز دقیق SD-D02 و رد POST نوشتنی یا endpoint غیرمجاز را بپوشاند. fixture آفلاین شاهد شبکه زنده یا داده جاری بانک نیست. قرارداد نام و schema ابزارها با نسخه پایدار مقایسه و تغییر افزایشی ثبت شود. آزمون‌های مهاجرت ابهام و بازگردانی نسخه باید داده را حفظ کنند؛ downgrade خودکار بدون آزمون ادعا نشود."
+        },
+        {
+          "line": 139,
+          "text": ""
+        },
+        {
+          "line": 140,
+          "text": "از runner و آزمون‌های مشترک موجود هسته استفاده کن. پیش از مصرف انتشار تازه، `verify_wheel.py`، رگرسیون، اعتبارسنجی نصب مستقل قالب و آزمون زنده را با وابستگی‌های lock و `pip check` موفق احراز کن؛ محیط تشخیصی مختلط یا نتیجه شبکه مسدود PASS کامل نیست. آزمون‌های مشترک بدون URL/fixture بانک دیگر اجرا شوند؛ انتظارهای اختصاصی در Profile مقصد ثبت شوند. تعداد ثابت گره یا متن بانک دیگر معیار پذیرش مقصد نیست."
+        },
+        {
+          "line": 141,
+          "text": ""
+        },
+        {
+          "line": 142,
+          "text": "Runner عمومی علاوه بر خانواده‌ها assertion محتوایی Profile را ارزیابی می‌کند، اما جایگزین آزمون‌های امنیت، پروتکل، رگرسیون و پوشش نیست."
+        }
+      ],
+      "proposition": "Wheel installation record and version/hash provenance are corroborated across approved sources.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 190,
+      "source": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+      "relation": "distinguishes",
+      "target": "docs_shahab_mcp_engineering_lessons_rea_vs_html_parser",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "62-69",
+      "source_excerpt": [
+        {
+          "line": 62,
+          "text": "### درس PR7 و PR11 — شبکه، واسطه و خطای منبع"
+        },
+        {
+          "line": 63,
+          "text": ""
+        },
+        {
+          "line": 64,
+          "text": "**مسئله:** پاسخ 503، 403 یا خطای اتصال ممکن است به‌اشتباه نبود منبع یا خرابی بانک تعبیر شوند. **علت:** مسیر شبکه می‌تواند از پراکسی/درگاه مدیریت‌شده عبور کند؛ مشاهده گواهی TLS در چنین مسیری، اتصال مستقیم به مبدأ را اثبات نمی‌کند و علت DNS/TCP/TLS/HTTP ممکن است نامشخص بماند. **راهکار:** خطا را در لایه DNS، TCP، TLS، HTTP، gateway، redirect یا ابزار دسته‌بندی کن؛ مقصد نهایی، گواهی، زمان، وضعیت، بایت خام مجاز و هش را ثبت کن؛ علت نامعلوم را حدس نزن. **مؤلفه مسئول:** transport، runner ارزیابی و گزارش شواهد. **محدودیت:** موفقیت gateway یا HTTP 200 صحت محتوا و اتصال مستقیم به origin را ثابت نمی‌کند؛ درخواست‌های PR7 از مسیر gateway گزارش شدند. **شاهد:** پنج GET تکمیلی PR7؛ PR11 از hookهای HTTPX برای شمردن attemptهای همان آزمون استفاده کرد، اما شمارندهٔ واقعی درخواست در Core نداشت و دنبال‌کردن hop مجاز به‌علت نبود مجوز دقیق در Core مسدود ماند. بستهٔ اول این دو شکاف را با شمارش native در transport، observer مستقل و مجوز دقیق هر hop پوشش داد؛ شواهد همگی تاریخی‌اند و در بسته ۴ درخواست زنده تکرار نشده است."
+        },
+        {
+          "line": 65,
+          "text": ""
+        },
+        {
+          "line": 66,
+          "text": "### درس PR2 — تفکیک استخراج HTML از شاهد REA هنگام اختلال اتصال"
+        },
+        {
+          "line": 67,
+          "text": ""
+        },
+        {
+          "line": 68,
+          "text": "**مسئله:** نبود ابزار REA در نشست، دسترس‌ناپذیری endpoint محلی یا شکست اتصال CDP ممکن است با «منبع بانکی در دسترس نیست» یا «REA تحلیل را انجام داد» اشتباه گرفته شود. **علت:** در PR2 ابزار MCP مربوط به REA در نشست فعال اعلان نشده بود؛ دو تلاش CLI برای CDP به endpoint loopback نرسیدند و علت این وضعیت اثبات نشد. در همان کار، تحلیل parser مستقیم روی HTMLهایی انجام شد که جداگانه با GET رسمی و TLS معتبر دریافت و هش شده بودند؛ این تحلیل، تحلیل REA نبود. **راهکار:** وضعیت provider/CLI/CDP، دریافت خام HTML و استخراج parser را سه شاهد جدا ثبت کن. در صورت شکست REA، از دادهٔ خامِ مجاز و هش‌دار فقط برای تحلیل مستقیم استفاده کن؛ گزارش را به همان روش محدود کن و علت نامعلوم را حدس نزن. نبود ابزار REA را نبود دادهٔ منبع تلقی نکن. **مؤلفه مسئول:** provider/اتصال REA، دریافت‌کنندهٔ منبع و parser مستقیم هرکدام برای لایهٔ خود. **محدودیت:** HTML بی‌اسکریپت وجود دادهٔ تولیدشده با JavaScript را رد نمی‌کند؛ بازپخش محلی و selector مشاهده‌شده اثبات وضعیت زنده یا استخراج موفق REA نیستند. هیچ درخواست بانکی تازه‌ای از این شاهد بازپخش نتیجه نمی‌شود. **شاهد:** [PR #2](https://github.com/Brotherlouiee/shahab-mcp/pull/2)، فایل‌های Gardeshgari-MCP/reports/rea-source-analysis/LIMITATIONS.md، evidence/REA_CONNECTIVITY_VALIDATION.json و SOURCE_ANALYSIS.md؛ علت عدم اتصال صریحاً نامشخص ثبت شده است."
+        },
+        {
+          "line": 69,
+          "text": ""
+        }
+      ],
+      "proposition": "Network/transport failure is distinguished from the REA versus direct-HTML parsing path.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 191,
+      "source": "docs_shahab_mcp_engineering_lessons_response_framing_size_schema",
+      "relation": "supports",
+      "target": "docs_shahab_mcp_engineering_lessons_retrieval_quality",
+      "direction": "source_to_target",
+      "relation_class": "INFERRED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "52-56,170-192",
+      "source_excerpt": [
+        {
+          "line": 52,
+          "text": "- نمونه پاسخ عمومی لازم برای قرارداد یا آزمون قابلیت را پیش از پردازش ذخیره کن: بایت خام، URL نهایی، زمان، وضعیت HTTP/TLS و SHA-256. گزیده مشتق را جدا نگه دار. اسرار و داده خصوصی را وارد مخزن شواهد نکن."
+        },
+        {
+          "line": 53,
+          "text": "- سقف حجم را حین دریافت و با رد صریح مازاد enforce کن؛ parse شدن JSON کافی نیست."
+        },
+        {
+          "line": 54,
+          "text": "- کامل بودن framing را مستقل از اعتبار JSON، حجم و Schema بسنج؛ پاسخ ناقص را موفق اعلام نکن."
+        },
+        {
+          "line": 55,
+          "text": "- خطای ابزار، محدودیت قالب و عدم دسترسی منبع را تفکیک کن؛ برای یک قابلیت جاری، دریافت با Client مجاز دیگری را در صورت امکان بررسی کن. نمونه خام مفید را همان زمان ذخیره کن؛ snapshot مرور وب معادل دریافت زنده مستقیم نیست."
+        },
+        {
+          "line": 56,
+          "text": "- HTTP 200 را به‌تنهایی شاهد محتوای معتبر ندان؛ صفحه رد درخواست، خطای نرم و بدنه نامتناسب را تشخیص بده. هش شاهد را از بایت خام محاسبه کن، نه صرفاً از طول رشته هش."
+        },
+        {
+          "line": 170,
+          "text": "### اسناد، شواهد و تازگی (C04–C08)"
+        },
+        {
+          "line": 171,
+          "text": ""
+        },
+        {
+          "line": 172,
+          "text": "نامزد سند را از سند تأییدشده جدا نگه دار؛ MIME و امضای واقعی فایل، محدودیت اندازه و خواندن واقعی سند لازم‌اند. شاهد معرفی خدمت، مقصد و قابلیت عملیاتی سه سطح جدا هستند و هیچ‌کدام بدون شاهد به سطح بعد ارتقا نمی‌یابد. بازیابی باید متن فارسی، ranking/snippet و محدوده بانک را بسنجد و هرگز به crawl تبدیل نشود. انتخابگر root/removal واقعی در استخراج اعمال شود و fallback/warning در خروجی آشکار بماند. زمان انتشار را با زمان مشاهده اشتباه نگیر؛ live/cache/offline/partial و RSS خالی باید معنای صریح داشته باشند."
+        },
+        {
+          "line": 173,
+          "text": ""
+        },
+        {
+          "line": 174,
+          "text": "## ۸. آزمون و جلوگیری از موفقیت صوری"
+        },
+        {
+          "line": 175,
+          "text": ""
+        },
+        {
+          "line": 176,
+          "text": "- آزمون پرسش طبیعی را پس از تست فنی روی MCP/STDIO واقعی اجرا کن؛ پاسخ اولیه و فراخوانی‌ها را قفل کن، ممیزی جدا انجام بده. اگر اجرای عامل مستقل و انتخاب خودمختار ابزار شاهد ندارد، نتیجه را آزمون گردش MCP و پاسخ ثبت‌شده بنام، نه اثبات کیفیت مدل مستقل. آزمون ۲۰ سؤال جایگزین آزمون فنی ابزارهای استفاده‌نشده نیست."
+        },
+        {
+          "line": 177,
+          "text": "- هر پاسخ ناقص را با خروجی کامل ابزار و منبع تطبیق بده: نقص دریافت/کشف/استخراج، ضعف انتخاب ابزار/استدلال، محدودیت منبع و محدودیت امنیتی جدا هستند. parser سالم ممکن است قربانی انتخاب ابزار یا قضاوت نادرست پاسخ شود؛ کشف feed و خواندن آیتم دو گام متفاوت‌اند. پاسخ و امتیاز تاریخی را تغییر نده؛ اصلاح قضاوت را جدا ثبت کن."
+        },
+        {
+          "line": 178,
+          "text": "- Runner عمومی باید علاوه بر status و sources، محتوای ضروری، هویت، شناسه و فیلدهای مرتبط را assert کند؛ برای هر قابلیت مهم یک شاهد مثبت کافی است. آزمون منفی، raw capture مفقود و replay را جایگزین شاهد زنده نکن. عدم انتشار را فقط پس از بررسی منبع مناسب اعلام کن."
+        },
+        {
+          "line": 179,
+          "text": "- خطای تاییدشده را فقط در لایه مالک آن رفع کن؛ پس از یک بازآزمون هدفمند و یک regression، توقف کن. از بازکردن دوباره مسائل سالم و الزام پوشش کل وب خودداری کن؛ آزمون ثابت ۲۰ سؤالی در پایان هر مرحله الزامی است. امتیاز کامل فقط با شواهد واقعی، نه حدس یا تغییر rubric، قابل ادعاست. مانع باقی‌مانده را با شاهد و اثر گزارش کن، نه چرخه بی‌انتها."
+        },
+        {
+          "line": 180,
+          "text": ""
+        },
+        {
+          "line": 181,
+          "text": "- پذیرش قابلیت خواندنی مستلزم پاسخ مثبت با داده واقعی و منشأ معتبر است؛ ثبت ابزار، خطای ثابت و JSON آماده معیار موفقیت نیستند."
+        },
+        {
+          "line": 182,
+          "text": "- سلامت MCP، سلامت ارتباط، موفقیت کاربردی، صحت داده و پوشش را جدا ارزیابی کن؛ پاسخ منبع‌دار منفی آزمون مثبت قابلیت نیست."
+        },
+        {
+          "line": 183,
+          "text": "- برای هر regression سورس، fixture و خروجی قبل/بعد را جدا و نسخه‌دار حفظ کن؛ اجرای موفق نسخه جدید جایگزین شاهد نسخه قبلی نیست."
+        },
+        {
+          "line": 184,
+          "text": "- آزمون مستقل منفی را بر اساس خطر و قرارداد طراحی کن، نه تعداد تست. موفقیت smoke، fixture، fake driver و تست نویسنده را از اجرای واقعی و اعتبار مستقل جدا کن."
+        },
+        {
+          "line": 185,
+          "text": "- ابزارهای مستقل را در Process و State تازه و شناسه‌های صادرشده را پس از Restart آزمایش کن؛ آزمون مثبت باید ورودی واقعی داشته باشد و آزمون منفی جدا گزارش شود."
+        },
+        {
+          "line": 186,
+          "text": "- تطابق معنایی شناسه، منبع و شاهد را مستقل از parse و تعداد ردیف‌ها بسنج."
+        },
+        {
+          "line": 187,
+          "text": "- نتیجه معتبر، فایل شاهد و checkpoint را در پایان هر واحد کار کوچک ذخیره کن؛ تحویل جدید با نسخه قبلی diff شود."
+        },
+        {
+          "line": 188,
+          "text": "- برای هر قابلیت واقعی، یک آزمون مثبت با منبع معتبر و آزمون‌های منفی لازم بر اساس خطا و ریسک همان قابلیت انجام بده. نمونه پاسخ مجاز را برای regression بازاستفاده کن؛ از تکرار مجموعه‌های مصنوعی نامرتبط خودداری کن."
+        },
+        {
+          "line": 189,
+          "text": "- نسخه ورودی و نتیجه مورد انتظار را صریح کن؛ کار را به قابلیت قابل تحویل محدود کن."
+        },
+        {
+          "line": 190,
+          "text": "- ورودی فارسی را در مرز PowerShell/CLI، STDIO و SDK با UTF-8 و متن یکسان آزمون کن؛ موفقیت با Unicode escaping را اثبات قطعی علت خطای encoding ندان."
+        },
+        {
+          "line": 191,
+          "text": "- آزمون خواندن مستند واقعی باید از شناسه صادرشده توسط ابزار فهرست استفاده کند؛ کیفیت استخراج و محدودیت منبع را جدا گزارش کن. برای سامانه دیجیتال، آزمون شناسایی عمومی را از آزمون اجرا و احراز هویت مرحله خصوصی تفکیک کن."
+        },
+        {
+          "line": 192,
+          "text": ""
+        }
+      ],
+      "proposition": "Response framing and integrity evidence feed source-aware retrieval quality checks.",
+      "disposition": "INFERRED_RETAINED",
+      "rationale": "This relation is a cross-section synthesis; the cited passages support the two endpoint concepts, while the relationship itself is an inference. It remains explicitly INFERRED with this rationale and is not represented as a source quotation."
+    },
+    {
+      "graph_index": 192,
+      "source": "docs_shahab_mcp_engineering_lessons_digital_system_vs_link",
+      "relation": "distinguishes",
+      "target": "docs_shahab_mcp_engineering_lessons_c05_digital_system_identity_evidence",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "84,100,148",
+      "source_excerpt": [
+        {
+          "line": 84,
+          "text": ""
+        },
+        {
+          "line": 100,
+          "text": "- برچسب منتشرشده Android/iOS/Web را از نصب، دسترس‌پذیری مقصد و اجرای اپلیکیشن متمایز کن؛ تصویر یا نام فایل PWA فقط سرنخ است. ارجاع‌های نامعلوم و شریک تجاری را از هویت مستقل سامانه جدا نگه دار."
+        },
+        {
+          "line": 148,
+          "text": "- اعتبار نشست و مجوز را نزدیک نقطه اجرای اثر دوباره بررسی کن؛ کنترل مجوز هنگام ورود به تنهایی کافی نیست."
+        }
+      ],
+      "proposition": "A link is not a verified digital system; identity requires its own evidence.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 193,
+      "source": "docs_shahab_mcp_engineering_lessons_freeze_integrity",
+      "relation": "qualifies",
+      "target": "docs_shahab_mcp_engineering_lessons_package_and_skill_gates",
+      "direction": "source_to_target",
+      "relation_class": "INFERRED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "241-249",
+      "source_excerpt": [
+        {
+          "line": 241,
+          "text": "**مسئله:** freeze تاریخی معیوب نحوی یا گزارش دارای SKIP می‌تواند باعث بازنویسی معیار قدیمی یا PASS صوری شود. **علت:** فایل freeze قدیمی از نظر syntax نامعتبر بود و شمارش کلی موفقیت ممکن است statusهای غیرقبول را پنهان کند. **راهکار:** فایل تاریخی را byte-for-byte حفظ کن؛ نسخهٔ V2 جدا بساز و فقط اصلاح نحوی لازم را انجام بده؛ برابری معنایی داده را با آزمون ثابت اثبات کن. runner باید شناسهٔ کامل آزمون و نتیجهٔ هر suite را بررسی کند؛ SKIP، NOT_RUN، RUNNING، UNRECORDED، UNKNOWN یا EXPECTED_FAILURE هیچ‌وقت PASS نیستند. تغییر معیارهای freezeشده ممنوع است. **مؤلفه مسئول:** package2 runner، schema و آزمون یکپارچگی freeze. **محدودیت:** سازگاری V2 معیار تازه‌ای نیست؛ پذیرش بستهٔ نهایی باید روی Wheel دقیق و نصب‌شده انجام شود. **شاهد:** [PR #13](https://github.com/Brotherlouiee/shahab-mcp/pull/13)، mcp core/acceptance/PACKAGE2_FREEZE_MIGRATION.json و test_package2_runner_integrity.py."
+        },
+        {
+          "line": 242,
+          "text": ""
+        },
+        {
+          "line": 243,
+          "text": "### درس PR14 — مرجع Wheel، RECORD و نشان نصب"
+        },
+        {
+          "line": 244,
+          "text": ""
+        },
+        {
+          "line": 245,
+          "text": "**مسئله:** نام فایل یا version ظاهری ممکن است Wheel پذیرفته‌شده را ثابت نکند؛ نصب با uv در یک اجرای هارنس direct_url.json بدون هش آرشیو ساخت و کنترل fail-closed شد. **علت:** روش نصب/ردیابی مورد انتظار هارنس با provenance ایجادشده توسط آن نصب هم‌راستا نبود؛ موفقیت نصب به‌تنهایی تطبیق Wheel مرجع را ثابت نمی‌کرد. **راهکار:** Wheel را فقط از مرجع پذیرفته‌شده انتخاب کن؛ SHA-256 بایت‌های Wheel، version و metadata، RECORD و مسیر import را تطبیق بده. برای بازاجرای قرارداد بستهٔ دوم، از محیط تمیز pip، همان lock و همان Wheel دقیق استفاده کن؛ اجرای گزارش‌شده این مسیر را با --no-deps --force-reinstall انجام داد. کد، lock یا validator را برای عبور از کنترل دستکاری نکن. **مؤلفه مسئول:** انتخاب artifact، installer، verifier و runner پذیرش. **محدودیت:** نبود هش در direct_url.json در آن مسیر uv به‌تنهایی خرابی محتویات Wheel را ثابت نمی‌کند؛ اما در هارنس موردنظر شاهد لازم را تأمین نکرد و پذیرش باید fail-closed بماند. **شاهد:** [PR #14](https://github.com/Brotherlouiee/shahab-mcp/pull/14)، گزارش handoff بستهٔ سوم، mcp core/scripts/verify_wheel.py و tests/test_package3_template_reuse.py؛ دو پروژهٔ مصنوعی در ماتریس Linux/Windows برای تولید مستقل، نصب و گردش MCP آزموده شدند. هارنس Windows نیز اجرای generator را جداگانه با PowerShell 5.1 و PowerShell 7 پوشش داد. این شواهد ثابت نمی‌کنند هر پروژهٔ مصنوعی جداگانه در هر دو نسخهٔ PowerShell اجرا شده باشد."
+        },
+        {
+          "line": 246,
+          "text": ""
+        },
+        {
+          "line": 247,
+          "text": "### درس PR12 تا PR14 — گیت‌های بسته، Wheel و اسکیل"
+        },
+        {
+          "line": 248,
+          "text": ""
+        },
+        {
+          "line": 249,
+          "text": "**مسئله:** قبولی آفلاین یا CI ممکن است به‌اشتباه پذیرش کامل بسته یا بانک تلقی شود. **علت:** بسته‌های ۴.۱ سطوح مختلف را می‌سنجند: ابزار مشترک، ارزیاب، قالب و فعال‌سازی اسکیل؛ ST-G4 در runtime تازه نیازمند شاهد مستقل بود. **راهکار:** نتیجه هر TK/EV/ST را با نسخه، هش، محیط و artifact ثبت کن؛ آزمون نهایی را روی Wheel نصب‌شده اجرا کن؛ fixture و CI را جای شاهد زنده یا Gold نگذار؛ وضعیت ST-G4 را فقط با فراخوانی اسکیل در نشست تازه و state قابل‌نوشتن ببند. **مؤلفه مسئول:** فرایند release، هارنس، محیط Codex و مالک برای تصمیم انتشار. **محدودیت:** PR12/13 آفلاین و GOLD_PENDING بودند؛ PR14 ادغام شد اما ST-G4 مسدود ماند و Gold ایجاد نکرد. **شاهد:** ماتریس‌های TK01–TK08/G1–G4، EV01–EV08/EV-G1–EV-G6 و ST-G1–ST-G6 در PR12–PR14؛ وضعیت‌ها تاریخی‌اند و پذیرش تازه نیستند."
+        }
+      ],
+      "proposition": "Freeze integrity and package/Wheel/skill gates are separate controls; one does not substitute for the other.",
+      "disposition": "INFERRED_RETAINED",
+      "rationale": "This relation is a cross-section synthesis; the cited passages support the two endpoint concepts, while the relationship itself is an inference. It remains explicitly INFERRED with this rationale and is not represented as a source quotation."
+    },
+    {
+      "graph_index": 194,
+      "source": "docs_shahab_mcp_engineering_lessons_package_and_skill_gates",
+      "relation": "distinguishes",
+      "target": "docs_shahab_mcp_engineering_lessons_gate_distinctions",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "247-250",
+      "source_excerpt": [
+        {
+          "line": 247,
+          "text": "### درس PR12 تا PR14 — گیت‌های بسته، Wheel و اسکیل"
+        },
+        {
+          "line": 248,
+          "text": ""
+        },
+        {
+          "line": 249,
+          "text": "**مسئله:** قبولی آفلاین یا CI ممکن است به‌اشتباه پذیرش کامل بسته یا بانک تلقی شود. **علت:** بسته‌های ۴.۱ سطوح مختلف را می‌سنجند: ابزار مشترک، ارزیاب، قالب و فعال‌سازی اسکیل؛ ST-G4 در runtime تازه نیازمند شاهد مستقل بود. **راهکار:** نتیجه هر TK/EV/ST را با نسخه، هش، محیط و artifact ثبت کن؛ آزمون نهایی را روی Wheel نصب‌شده اجرا کن؛ fixture و CI را جای شاهد زنده یا Gold نگذار؛ وضعیت ST-G4 را فقط با فراخوانی اسکیل در نشست تازه و state قابل‌نوشتن ببند. **مؤلفه مسئول:** فرایند release، هارنس، محیط Codex و مالک برای تصمیم انتشار. **محدودیت:** PR12/13 آفلاین و GOLD_PENDING بودند؛ PR14 ادغام شد اما ST-G4 مسدود ماند و Gold ایجاد نکرد. **شاهد:** ماتریس‌های TK01–TK08/G1–G4، EV01–EV08/EV-G1–EV-G6 و ST-G1–ST-G6 در PR12–PR14؛ وضعیت‌ها تاریخی‌اند و پذیرش تازه نیستند."
+        },
+        {
+          "line": 250,
+          "text": ""
+        }
+      ],
+      "proposition": "Package/Wheel/skill controls remain distinct from G1-G3 evidence gates.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 195,
+      "source": "docs_bank_public_mcp_development_playbook_approved_source_identity",
+      "relation": "includes",
+      "target": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
+      "direction": "source_to_target",
+      "relation_class": "INFERRED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "17-19,93",
+      "source_excerpt": [
+        {
+          "line": 17,
+          "text": "### کنترل هویت اسناد و شواهد پیش از کار"
+        },
+        {
+          "line": 18,
+          "text": ""
+        },
+        {
+          "line": 19,
+          "text": "نسخه و SHA-256 دو سند مادر، اسکیل، manifest گراف و Wheel را در checkpoint مأموریت ثبت کن. وجود فایل در workspace یا مخزن با تأیید مالک یکی نیست؛ اگر checkpoint نسخهٔ نهایی را نام‌گذاری نکرده است، نسخهٔ موجود را «در دسترس، تأییدنشده» علامت بزن، آن را به گراف نهایی یا انتشار ارتقا نده و کارهای مستقل را ادامه بده. هیچ سند معتبر یا شاهد تاریخی را برای هماهنگ‌کردن نتیجه حذف یا بازنویسی نکن."
+        },
+        {
+          "line": 93,
+          "text": "گراف معتبر با `docs/Graphify_MCP_Documents_Graph.manifest.json` کنترل شود. قالب JSON: کلیدهای `graphify_version` و `graphify_command` با مقادیر واقعی، `inputs` نگاشت نام دقیق دو سند به SHA-256، و `outputs` نگاشت نام دقیق JSON و MD گراف به SHA-256. ابزار فقط‌خواندنی `scripts/lookup_knowledge.py \"کلیدواژه\" --limit 5` اعتبار بایتی، عنوان، سطر منبع و حداکثر سه ارتباط یک‌گام برای هر نتیجه را نمایش می‌دهد؛ این ابزار گراف تولید نمی‌کند. در فقدان تطابق هش، جدول و متن مستقیم کافی است. پس از یافتن شاهد لازم مطالعه را متوقف کن. داده و آزمون معتبر همان بانک از آخرین Profile و trace مربوط انتخاب شود؛ گزارش تاریخی یا تاریخ مشاهده قدیمی مجوز فرض صحت امروز نیست."
+        }
+      ],
+      "proposition": "The approved source-identity manifest records the graph hash; the graph is only a retrieval index and approved source documents govern.",
+      "disposition": "INFERRED_RETAINED",
+      "rationale": "This relation is a cross-section synthesis; the cited passages support the two endpoint concepts, while the relationship itself is an inference. It remains explicitly INFERRED with this rationale and is not represented as a source quotation."
+    },
+    {
+      "graph_index": 196,
+      "source": "docs_shahab_mcp_engineering_lessons_direct_source_discovery",
+      "relation": "records_path_identity",
+      "target": "docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "34,38",
+      "source_excerpt": [
+        {
+          "line": 34,
+          "text": "- برای کشف خدمت از نزدیک‌ترین صفحه دسته‌بندی شناخته‌شده شروع کن. رجیستر مسیرهای رسمی، شناسه‌ها و روابط را پایدار نگه دار و اجرای بعدی را از همان مسیر انجام بده؛ پیمایش خودکار سایت، حتی محدود، ممنوع است."
+        },
+        {
+          "line": 38,
+          "text": "- ابتدا منبع واقعی دسته‌بندی خدمات بانک را شناسایی کن: API عمومی مجاز، داده ساختاریافته یا منوی HTML؛ برای شکاف باقی‌مانده فقط نقشه سایت و آدرس‌های مشخص مرتبط را مستقیم بررسی کن؛ خزش ممنوع است. شناسه دسته و رابطه والد/فرزند را حفظ کن؛ کشف مسیر را از اجرای ابزار جدا نگه دار."
+        }
+      ],
+      "proposition": "Starting at a known category and persisting the official registry path connects direct source discovery to stable identity.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    },
+    {
+      "graph_index": 197,
+      "source": "docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke",
+      "relation": "distinguishes",
+      "target": "docs_bank_public_mcp_development_playbook_live_test_and_security_gate",
+      "direction": "source_to_target",
+      "relation_class": "INFERRED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "176,210,214",
+      "source_excerpt": [
+        {
+          "line": 176,
+          "text": "- آزمون پرسش طبیعی را پس از تست فنی روی MCP/STDIO واقعی اجرا کن؛ پاسخ اولیه و فراخوانی‌ها را قفل کن، ممیزی جدا انجام بده. اگر اجرای عامل مستقل و انتخاب خودمختار ابزار شاهد ندارد، نتیجه را آزمون گردش MCP و پاسخ ثبت‌شده بنام، نه اثبات کیفیت مدل مستقل. آزمون ۲۰ سؤال جایگزین آزمون فنی ابزارهای استفاده‌نشده نیست."
+        },
+        {
+          "line": 210,
+          "text": "- آزمون آفلاین منطق Runner را می‌سنجد. پذیرش منبع جاری نیازمند اجرای MCP روی HTTPS با TLS معتبر است؛ این دو سطح شاهد را جدا نگه دار."
+        },
+        {
+          "line": 214,
+          "text": "- آزمون زنده MCP/STDIO با منبع رسمی و Assertion محتوایی در اولویت تخصیص زمان و پذیرش است؛ offline/replay/fixture فقط مکمل رگرسیون است و جای اثبات ارزش کاربردی را نمی‌گیرد."
+        }
+      ],
+      "proposition": "Smoke and offline checks are distinct from live MCP/STDIO acceptance with a content assertion.",
+      "disposition": "INFERRED_RETAINED",
+      "rationale": "This relation is a cross-section synthesis; the cited passages support the two endpoint concepts, while the relationship itself is an inference. It remains explicitly INFERRED with this rationale and is not represented as a source quotation."
+    },
+    {
+      "graph_index": 198,
+      "source": "docs_shahab_mcp_engineering_lessons_error_vs_absence_vs_partial",
+      "relation": "distinguishes",
+      "target": "docs_shahab_mcp_engineering_lessons_c08_freshness_status_rss",
+      "direction": "source_to_target",
+      "relation_class": "INFERRED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "89,107",
+      "source_excerpt": [
+        {
+          "line": 89,
+          "text": "- شناسه محصول را یکتا و قابل تطبیق نگه دار؛ داده غایب از منبع، شکست استخراج و تعارض را یکی نکن. گزیده ناقص دلیل نبود قطعی فیلد در کل صفحه نیست."
+        },
+        {
+          "line": 107,
+          "text": "- اخبار: تاریخ انتشار معتبر را قبل از limit و pagination مرتب و فیلتر کن؛ تاریخ مشاهده جای تاریخ انتشار نیست. خبر بی‌تاریخ نتیجه قطعی بازه زمانی نیست. RSS: کشف feed، دریافت XML، استخراج آیتم و مدیریت خطا را جدا آزمون کن؛ feed خالی با parser معیوب یکی نیست."
+        }
+      ],
+      "proposition": "A genuine absence is distinct from extraction failure and from empty RSS/parser failures.",
+      "disposition": "INFERRED_RETAINED",
+      "rationale": "This relation is a cross-section synthesis; the cited passages support the two endpoint concepts, while the relationship itself is an inference. It remains explicitly INFERRED with this rationale and is not represented as a source quotation."
+    },
+    {
+      "graph_index": 199,
+      "source": "docs_shahab_mcp_engineering_lessons_error_vs_absence_vs_partial",
+      "relation": "qualifies",
+      "target": "docs_bank_public_mcp_development_playbook_response_status_and_freshness_contract",
+      "direction": "source_to_target",
+      "relation_class": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "129",
+      "source_excerpt": [
+        {
+          "line": 129,
+          "text": "`MCPResponse` شامل status/data/sources/observed_at/freshness/coverage/warnings/error. `ok`, `partial`, `not_found`, `not_supported`, `blocked`, `error` قرارداد جاری. freshness در سطح منبع/قلم واقعی؛ `live`, `cached`, `offline`، منبع رجیستر تاریخی را صریح مشخص کن. برای قابلیت فاقد منبع، عدم پشتیبانی فقط در دامنه بررسی مستند؛ دسترسی مسدود یا تحقیق ناکافی UNVERIFIED/BLOCKED است، نه absence. پارامتر فاقد رابطه واقعی مثل service_id در FAQ به شکل not_supported مستند شود، نه نادیده گرفته شود."
+        }
+      ],
+      "proposition": "The response status contract distinguishes not_found from blocked/error and identifies freshness.",
+      "disposition": "SOURCE_SUPPORTED",
+      "rationale": "The cited approved source passage states the relation proposition and its direction; relation type matches the constraint/qualification/index/semantic distinction described in the passage."
+    }
+  ],
+  "acceptance": "42/42 candidate-only relations semantically dispositioned (36 directly source-supported; 6 explicitly inferred with rationale); graph-level review is complete and owner review remains pending.",
+  "previous_graph_input_sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
+  "previous_graph_input_role": "Graph hash before targeted N01–N03 semantic witness correction"
+}

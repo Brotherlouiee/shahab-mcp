@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "frozen_historical_suite": "C01-C09/S01-S10; unchanged",
+  "case_id": "HIST-S09-failure-vs-absence",
+  "frozen_query": "چطور شکست parser یا منبع را از not_found واقعی و پاسخ خالی RSS تفکیک کنم؟",
+  "frozen_expected_anchors": [
+    {
+      "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "line": 87
+    },
+    {
+      "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "line": 107
+    },
+    {
+      "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "line": 129
+    }
+  ],
+  "adjudication": "The frozen S09 line 87 remains unchanged as historical suite evidence. Current approved source line 87 concerns conflicting product values and is not the S09 proposition. Current locators Lessons 89 (absence/error distinction), Lessons 107 (RSS/parser behavior), and Playbook 129 (status/freshness contract) are textually verified. This is locator reconciliation, not owner acceptance or a change to the frozen test. Fresh standard Graphify depth-1 query on the final graph returned current source anchors Lessons 89-90, Lessons 107 and Playbook 129; frozen S09 expectations remain unchanged and owner acceptance remains open.",
+  "current_source_locators": [
+    {
+      "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "line": 89,
+      "proposition": "Differentiate source absence, response status and error/partial outcomes."
+    },
+    {
+      "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "line": 107,
+      "proposition": "Distinguish RSS empty-feed behavior from parser failure and preserve publication vs observation time."
+    },
+    {
+      "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "line": 129,
+      "proposition": "Response status and freshness contract, including not_found and partial."
+    }
+  ],
+  "suite_changed": false,
+  "owner_adjudication": "NOT_REQUIRED_FOR_CURRENT_SOURCE_LOCATOR_RECONCILIATION; the source mapping follows the approved current documents. Historical frozen expected line 87 remains preserved and must not be rewritten.",
+  "approval_scope": "No content or relationship was approved by this locator correction; graph semantic acceptance remains open.",
+  "current_graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+  "fresh_final_graph_query": "graph-audit/s09-final-graphify-retrieval.json",
+  "fresh_final_graph_query_sha256": "4bd17c10e86c52df9b6a5fb7d18b402974713b0b1d5beb249c18f6ac2c7c5e53"
+}

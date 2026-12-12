@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 
 SKILL_REL = Path(".agents/skills/bank-mcp-builder/SKILL.md")
-EXPECTED_SHA256 = "099fea5fcfdbc4e68d272a5f55209304d0b85963908e27360fcbf6a9b77c564b"
+EXPECTED_SHA256 = "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94"
 
 
 def fail(message: str) -> None:
@@ -49,8 +49,8 @@ def validate(repo: Path) -> dict[str, object]:
 
     data = skill.read_bytes()
     text = data.decode("utf-8")
-    if "بازنگری ۱۱" not in text[:1000]:
-        fail("skill_revision_11_not_detected")
+    if "بازنگری ۱۳" not in text[:1000]:
+        fail("skill_revision_13_not_detected")
     digest = hashlib.sha256(data).hexdigest()
     if digest != EXPECTED_SHA256:
         fail("skill_hash_mismatch")
@@ -92,7 +92,7 @@ def validate(repo: Path) -> dict[str, object]:
         "status": "PASS",
         "canonical_path": SKILL_REL.as_posix(),
         "skill_sha256": digest,
-        "revision": 11,
+        "revision": 13,
         "skill_copy_count": 1,
         "r4_manifest_payloads_verified": verified,
         "machine_specific_path": False,

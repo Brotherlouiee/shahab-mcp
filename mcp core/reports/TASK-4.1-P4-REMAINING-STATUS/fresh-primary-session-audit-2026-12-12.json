@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "source": "Owner-pasted Codex fresh-primary-session audit; owner separately confirmed saving the corrected repository pin",
+  "tested_head": "105d6d90e7f33774f303224f575748e9ed53253f",
+  "branch": "evidence/task4-1-r4-status-scope-20261208",
+  "environment": "SHAHAB-MCP-DEVELOPMENT",
+  "published_configuration": {
+    "status": "PASS",
+    "active_version_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgver_6b1d84e0584c8198afc375e53175d770",
+    "latest_published_version_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgver_6b1d84e0584c8198afc375e53175d770",
+    "spec_revision": 1,
+    "observed_spec_revision": 1,
+    "phase": "running",
+    "connection": "connected",
+    "repository_ref": "105d6d90e7f33774f303224f575748e9ed53253f",
+    "checkout_clean_before_and_after": true
+  },
+  "runtime": {
+    "core_version": "0.2.5",
+    "sdk_version": "2.3.0",
+    "wheel_path": "/workspace/shahab-mcp/mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl",
+    "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+    "wheel_git_tracked": true,
+    "independent_wheel_hash_matches": true,
+    "install_source": "pip from approved Wheel",
+    "direct_url_matches": true,
+    "core_import": "/workspace/SHAHAB-MCP-DEVELOPMENT/.venv-core/lib/python3.12/site-packages/shahab_mcp_core/__init__.py",
+    "sdk_import": "/workspace/SHAHAB-MCP-DEVELOPMENT/.venv-core/lib/python3.12/site-packages/mcp/__init__.py",
+    "core_record": {
+      "entries": 42,
+      "hashed_entries": 25,
+      "mismatches": 0
+    },
+    "sdk_record": {
+      "entries": 257,
+      "hashed_entries": 132,
+      "mismatches": 0
+    },
+    "core_lock": {
+      "matched": 36,
+      "total": 36
+    },
+    "tooling_lock": {
+      "matched": 10,
+      "total": 10
+    },
+    "pip_check": "No broken requirements found.",
+    "available_at_start_without_manual_install": true
+  },
+  "stdio": {
+    "files": [
+      "test_step04_all_tools_stdio.py",
+      "test_restart_stdio.py",
+      "test_stdio.py"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "seconds": 4.64,
+    "reported_output": ".... [100%]\n4 passed in 4.64s",
+    "tools_registered": 15,
+    "restart": "PASS"
+  },
+  "controls": {
+    "DEP-02": "PASS",
+    "DEP-03": "PASS",
+    "DEP-15": "PASS"
+  },
+  "limitations": [
+    "Fresh-session readiness and verified installed provenance are evidenced; a reinstall event or cold rebuild from an empty filesystem was not observed. Healthy existing installations are intentionally retained by setup.",
+    "No manual installation, checkout change, rerun of install script, corrective action, EV rerun or bank request occurred.",
+    "Underlying Codex Cloud API/tool logs not available to ChatGPT; this is the owner-provided audit transcript, not an independently executed audit.",
+    "ST-G4 direct activation and actual network provider allowlist were not tested by this audit."
+  ],
+  "status": "PASS_REPORTED_FRESH_PRIMARY_SESSION_READINESS"
+}

@@ -1,0 +1,22 @@
+{
+  "mission_id": "TASK-4.1-P4-STAGE1-R4-STATUS-SCOPE",
+  "added": [
+    "STATUS-SCOPE-ADDENDUM-v1.json",
+    "STATUS-SCOPE-ADDENDUM-v1-fa.md",
+    "STATUS-SCOPE-CHANGELOG.json",
+    "PACKAGE-MANIFEST.json"
+  ],
+  "modified": [
+    "corrected/review/R4-count-correction.json",
+    "corrected/review/r4-count-validation.json"
+  ],
+  "reviewed_unchanged": [
+    "corrected/review/acceptance-evidence-matrix.reviewed.json",
+    "CORRECTION-ADDENDUM-v1.json"
+  ],
+  "preserved_previous_members": "all 86 base ZIP members copied byte-for-byte under previous-package/",
+  "removed": [],
+  "canonical_raw_or_repository_changes": [],
+  "asset_changes": [],
+  "historical_root_passes": "Preserved byte-for-byte only in previous-package/; superseded by corrected/review/R4-count-correction.json and corrected/review/r4-count-validation.json."
+}

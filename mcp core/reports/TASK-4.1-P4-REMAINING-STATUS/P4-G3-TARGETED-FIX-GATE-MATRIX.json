@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "mission": "TASK-4.1-P4-G3-TARGETED-FIX",
+  "status": "READY_FOR_OWNER_REVIEW; OWNER_ACCEPTANCE_PENDING",
+  "pr": "15 draft",
+  "generated_utc": "2026-12-11T17:34:00Z",
+  "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+  "helper_sha256": "7ca6f2d5d2328bf8165cd7c809347c452f19770b98163c92e9c88b66de81795d",
+  "gates": [
+    {
+      "gate": "historical_baseline_preservation",
+      "status": "PASS_STRUCTURAL",
+      "evidence": "validator: 87 node IDs, 82 directed relation signatures and 1 hyperedge preserved; semantic acceptance separately open"
+    },
+    {
+      "gate": "source_extraction_counts",
+      "status": "PASS_STRUCTURAL",
+      "evidence": "Playbook 79 nodes/51 edges; Lessons 37 nodes/26 edges; combined 116/77/2"
+    },
+    {
+      "gate": "candidate_only_42_relations",
+      "status": "REVIEWED_42_OF_42",
+      "evidence": {
+        "INFERRED_RETAINED": 6,
+        "SOURCE_SUPPORTED": 36
+      }
+    },
+    {
+      "gate": "global_semantic_review_170_200_3",
+      "status": "COMPLETE_TECHNICAL_REVIEW_READY_FOR_OWNER_REVIEW",
+      "evidence": "170/170 nodes, 200/200 relations and 3/3 hyperedges item-reviewed; 263/263 claim lines; 61/61 node witnesses and 158/158 relation witnesses reconciled; N01-N04 corrections recorded."
+    },
+    {
+      "gate": "graph_consistency_and_manifest",
+      "status": "PASS",
+      "evidence": {
+        "validator": "PASS",
+        "issues": 0,
+        "nodes": 170,
+        "relations": 200,
+        "endpoint_pairs": 195,
+        "parallel_groups": 5,
+        "communities": 20,
+        "unassigned_nodes": 0,
+        "JSON_MD_mirror": "PASS",
+        "candidate_graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d"
+      }
+    },
+    {
+      "gate": "retrieval_max_graphify_calls",
+      "status": "PASS",
+      "evidence": {
+        "maximum": 2,
+        "mean": 1.978,
+        "total": 91
+      },
+      "scope_note": "Historical experimental evidence only; not an active acceptance criterion for this correction mission."
+    },
+    {
+      "gate": "current_46_question_coverage",
+      "status": "FAIL",
+      "evidence": {
+        "anchor_hits": "38/40",
+        "full_anchor_cases": 26,
+        "required": "46/46",
+        "essential_nodes": "44/52"
+      },
+      "scope_note": "Historical experimental evidence only; not an active acceptance criterion for this correction mission."
+    },
+    {
+      "gate": "source_hash_and_whitelist_negative_tests",
+      "status": "PASS",
+      "evidence": {
+        "source_hash_mismatch": "PASS_FAIL_CLOSED",
+        "unapproved_source_reference": "PASS_FAIL_CLOSED",
+        "condition_bearing_excerpt_integrity": "PASS",
+        "ambiguous_question_status": "PARTIAL",
+        "no_evidence_status": "PARTIAL",
+        "no_evidence_has_claims": false,
+        "s09_current_oracle_full_lines": {
+          "required": [
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              129
+            ],
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              89
+            ],
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              107
+            ]
+          ],
+          "returned": [
+            [
+              "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              129
+            ],
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              89
+            ],
+            [
+              "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              107
+            ]
+          ],
+          "pass": true
+        }
+      }
+    },
+    {
+      "gate": "parallel_relation_normal_output",
+      "status": "PASS",
+      "evidence": {
+        "natural_query": "بودجه تجمعی با مرجعیت میزبان تفکیک رزرو، dispatch و provenance",
+        "result_status": "PARTIAL",
+        "graphify_calls": 2,
+        "expected_variants": [
+          "implements",
+          "records_dispatch_provenance"
+        ],
+        "returned_variants": [
+          "implements",
+          "records_dispatch_provenance"
+        ],
+        "pass": true
+      }
+    },
+    {
+      "gate": "conditioned_full_excerpt",
+      "status": "PASS",
+      "evidence": "Exact source-line text equality verified; no excerpt truncation"
+    },
+    {
+      "gate": "output_1800_tokens",
+      "status": "NOT_MEASURED",
+      "evidence": "No compatible installed tokenizer; installation prohibited by task; output is PARTIAL"
+    },
+    {
+      "gate": "native_28_graphify_comparison",
+      "status": "REGRESSION_REQUIRES_OWNER_REVIEW",
+      "evidence": {
+        "queries": 28,
+        "queries_with_all_frozen_anchors": 26,
+        "anchor_hits": "38/40",
+        "over_cli_budget": 26,
+        "mean_elapsed_ms": 213.411,
+        "max_elapsed_ms": 279.68,
+        "calls_per_question": 1,
+        "baseline": "26/28 complete, 13 over budget",
+        "prior_candidate": "25/28 complete, 17 over budget"
+      }
+    },
+    {
+      "gate": "S09_current_locator_owner_adjudication",
+      "status": "PENDING_OWNER",
+      "evidence": "Current lines 89/107/129 pass current-case retrieval; frozen line87/result retained unchanged"
+    }
+  ],
+  "external_actions": {
+    "merge": "NOT_DONE_OWNER_APPROVAL_REQUIRED",
+    "tag": "NOT_DONE_OWNER_APPROVAL_REQUIRED",
+    "product_release": "NOT_DONE_OWNER_APPROVAL_REQUIRED",
+    "pr_status": "DRAFT"
+  },
+  "superseded_by": "gate-matrix.json (scope reset dated 2026-12-11)",
+  "historical_snapshot_only": true,
+  "note": "Earlier strict optimizer acceptance matrix; failures are historical evidence and are out of scope for the active scope-reset semantic closure.",
+  "manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6"
+}

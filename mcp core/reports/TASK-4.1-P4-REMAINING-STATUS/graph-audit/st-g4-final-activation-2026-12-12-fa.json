@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "mission": "TASK-4.1-P4-ST-G4-FINAL-ACTIVATION",
+  "repository": "Brotherlouiee/shahab-mcp",
+  "pr": 15,
+  "branch": "evidence/task4-1-r4-status-scope-20261208",
+  "tested_head": "2eb1bd99d2e731d277640c7d4e10fb483642f269",
+  "overall_status": "NOT_EVALUATED_PLUGIN_ACTIVATION_IN_MAIN_SESSION",
+  "plugin": {
+    "id": "plugins_6b1c6cf291808191a43692e99105743c",
+    "owner_reported_current_version": "0.1.2",
+    "version_independently_observed": false,
+    "activation_status": "NOT_EVALUATED",
+    "active_skill_content_observed": false,
+    "callable_plugin_tool_exposed_to_this_response": false,
+    "observations": [
+      "Owner states the plugin is selected in the primary session and current version is 0.1.2.",
+      "The @bank-mcp-builder reference is present in the owner message.",
+      "The active response API exposes no callable bank-mcp-builder tool or plugin result/event.",
+      "Owner confirms this plugin is a skill-type plugin with no dedicated MCP Server; codex mcp list output is not treated as an activation health signal."
+    ]
+  },
+  "skill_file": {
+    "path": ".agents/skills/bank-mcp-builder/SKILL.md",
+    "revision": 13,
+    "sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
+    "local_validator": "PASS",
+    "canonical_copy_count": 1,
+    "activation_proven": false
+  },
+  "retrieval": {
+    "command": "python -B scripts/lookup_knowledge.py \"wheel provenance and retrieval preflight\" --limit 5",
+    "python": "3.12.14",
+    "python_executable": "SHAHAB-MCP-DEVELOPMENT/.venv-core/bin/python",
+    "exit_code": 0,
+    "status": "VERIFIED_FILES_LOOKUP",
+    "matches": 5,
+    "raw_output": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-retrieval.json",
+    "raw_output_sha256": "cf1fb302eaeb787be92338bdd01ad4bb3029611bb40e6795cb41c6133607ea40",
+    "lookup_script_sha256": "7c7e4964e11ff59239daafb832a9d1b077ff24481b6910d97106e89e05e88bfd"
+  },
+  "source_review": {
+    "status": "PASS",
+    "sources": [
+      {
+        "path": "mcp core/docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "sections": [
+          "PR14 lesson, lines 243-246"
+        ],
+        "sha256": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089"
+      },
+      {
+        "path": "mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "sections": [
+          "lines 25-28",
+          "34-38",
+          "43",
+          "72-76",
+          "93"
+        ],
+        "sha256": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86"
+      }
+    ],
+    "applied_rules": [
+      "match accepted Wheel bytes, metadata, RECORD and import to manifest",
+      "keep exact dependency lock and avoid unnecessary reinstall/build",
+      "synthetic fixtures prove only contract/replay behavior, not a real-bank acceptance",
+      "read source text after lookup; graph status alone is not proof"
+    ]
+  },
+  "wheel": {
+    "approved_manifest": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-0.2.5-manifest.json",
+    "candidate_version": "0.2.5",
+    "candidate_sha256_expected": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+    "candidate_sha256_actual": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+    "candidate_size_bytes": 56180,
+    "installed_core_version": "0.2.5.dev13",
+    "installed_core_wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
+    "mcp_sdk": "2.3.0",
+    "installed_test_wheel_is_candidate_0_2_5": false,
+    "manifest_sha256": "b70f7b2fd34dea23e809b133d9be11742794266a578cbf3a93e6eb836f363e84"
+  },
+  "behavior_test": {
+    "command": "python -B tests/test_skill_workflow.py WorkflowTests.test_real_stdio_capture_with_persian_replay -v",
+    "exit_code": 0,
+    "tests_run": 1,
+    "tests_passed": 1,
+    "duration_seconds": 3.117,
+    "transport": "MCP SDK STDIO",
+    "mode": "offline fixture replay",
+    "registered_tools_asserted": 15,
+    "persian_replay_asserted": true,
+    "live_endpoint_calls": 0,
+    "raw_output": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-stdio.log",
+    "raw_output_sha256": "0a611f338f18b9dd7f087f7d37a539ba35058289c6c9954305eebd54bfeda15e"
+  },
+  "gate_status": {
+    "P4-G1": "PARTIAL",
+    "P4-G4_ST-G4": "PARTIAL_ACTIVATION_NOT_EVALUATED",
+    "P4-G5": "PARTIAL",
+    "reason": "The main response runtime exposed no callable plugin operation or active-skill response. Existing local and offline test evidence does not establish primary-session activation.",
+    "pr15_must_remain_open_draft": true,
+    "merge_tag_release_performed": false
+  },
+  "acceptance_baseline": {
+    "path": "mcp core/acceptance/package3/PRE_CHANGE_TRACEABILITY_FA.md",
+    "sha256": "3187321c4a3cdcc65d36c4c91a033a8b272112442a575d37f0e520b41f4bffef",
+    "ST_G4_requirement": "behavioral skill invocation in a fresh Codex runtime with version/hash/manifest/validator evidence; fresh runtime absence must be BLOCKED or NOT_EVALUATED, never PASS",
+    "previous_status_path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/st-g4-final-status.json",
+    "previous_status_sha256": "c162381f875c3f4d6c74311b9251acb8d333d3c70c0ab339ac14fa1443488ebb"
+  },
+  "main_session_identity": {
+    "scope": "current primary Codex conversation where owner selected @bank-mcp-builder",
+    "session_id_exposed_to_runtime": false,
+    "plugin_tag_present_in_owner_message": true
+  },
+  "previous_secondary_cli_probe": {
+    "session_scope": "separate ephemeral Codex CLI in cloud environment",
+    "connection_error": "HTTP CONNECT 403",
+    "used_as_evidence_about_primary_plugin_activation": false,
+    "reason": "This secondary CLI did not test the primary plugin-selected session and is excluded from the current activation conclusion."
+  },
+  "historical_successful_evidence_not_repeated": {
+    "source_commit": "4bff973e8d13b9c5df650daf744d13d4f2807ff9",
+    "lookup": {
+      "status": "VERIFIED_FILES_LOOKUP",
+      "query": "wheel provenance and retrieval preflight",
+      "exit_code": 0,
+      "raw_output": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/st-g4-final-activation-retrieval.json"
+    },
+    "stdio_test": {
+      "status": "PASS_OFFLINE_SYNTHETIC_1_OF_1",
+      "installed_core": "0.2.5.dev13",
+      "installed_wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
+      "stable_candidate_0_2_5_tested": false,
+      "mcp_sdk": "2.3.0"
+    },
+    "repeated_in_this_activation_only_followup": false
+  }
+}

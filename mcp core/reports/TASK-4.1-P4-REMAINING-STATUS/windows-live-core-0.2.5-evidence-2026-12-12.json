@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "source": "Owner-supplied PowerShell output and Codex audit pasted in the conversation on 2026-12-12. ChatGPT transcribed the observed results; local report.json files, raw bank bodies and underlying Cloud logs were not transferred or independently read by ChatGPT. Reported Get-FileHash results were compared with the reported Core source hashes; no fabricated raw artifact or independent execution is claimed.",
+  "repository": "Brotherlouiee/shahab-mcp",
+  "remote_branch": "evidence/task4-1-r4-status-scope-20261208",
+  "remote_head_observed": "105d6d90e7f33774f303224f575748e9ed53253f",
+  "checkout": "shallow clone of the verified branch completed; separate local git rev-parse output was requested but not supplied",
+  "platform": "Windows PowerShell (edition/version not reported)",
+  "python": "3.12.10",
+  "lab": "E:/SHAHAB-MCP/LIVE-025-TEST",
+  "runtime": {
+    "wheel": "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl",
+    "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+    "owner_get_file_hash_matches": true,
+    "core": "0.2.5",
+    "sdk": "2.3.0",
+    "lock_install": "Successfully installed all listed pinned dependencies",
+    "pip_check": "No broken requirements found.",
+    "module": "E:/SHAHAB-MCP/LIVE-025-TEST/.venv/Lib/site-packages/shahab_mcp_core/__init__.py"
+  },
+  "profile_basis": "Owner's existing task04-live-20261207-101517-343538 Profiles; BankProfile.model_validate succeeded; no services routes, selectors empty, replay None; copied into fresh separate labs; command asserts exact digital_systems route, zero cache TTL, zero redirects and no replay",
+  "method": "Installed Wheel invoked through existing verify_generated_project.session(..., app='shahab_mcp_core'); exact inventory check for 15 tools per bank, one digital_systems call per run. This is not verify_generated_project.main live services acceptance.",
+  "execution_order": [
+    {
+      "bank": "saman",
+      "tool": "sb_digital_systems",
+      "registered_tools": 15,
+      "status": "blocked",
+      "freshness": "offline",
+      "source": {
+        "requested_url": "https://www.sb24.com/e-services/e-banking",
+        "url": "https://www.sb24.com/e-services/e-banking",
+        "status": "error",
+        "error_code": "timeout",
+        "status_code": null,
+        "freshness": "offline",
+        "observed_at": null,
+        "sha256": null
+      },
+      "warnings": [
+        "public links are evidence of links only; destination identity and operation were not verified",
+        "one_or_more_configured_sources_failed"
+      ],
+      "local_report_relative_to_windows_lab": "saman-live-1siktxpm/report.json"
+    },
+    {
+      "bank": "tourism",
+      "result": "successful live source retrieval"
+    },
+    {
+      "bank": "saman",
+      "diagnostic": "direct HTTPX, outside Core; verify=True, trust_env=False, no redirects; timeout=12, connect=5",
+      "http_status": 200,
+      "response_bytes": 177675,
+      "seconds": 2.635381
+    },
+    {
+      "bank": "saman",
+      "result": "single controlled retry succeeded without changes"
+    }
+  ],
+  "banks": [
+    {
+      "bank": "tourism",
+      "tool": "tb_digital_systems",
+      "arguments": {},
+      "registered_tools": 15,
+      "tool_status": "partial",
+      "connection_acceptance": "PASS_BASIC_LIVE",
+      "freshness": "live",
+      "source": {
+        "requested_url": "https://www.tourismbank.ir/",
+        "url": "https://www.tourismbank.ir/",
+        "sha256": "a1514bc666b5aa55b09e1406371a1f24f8d243345bcd6e72bebf2e1dd9f2dee1",
+        "observed_at": "2026-12-12T16:53:23.032464+00:00",
+        "status_code": 200,
+        "content_type": "text/html",
+        "response_bytes": 85908,
+        "latency_ms": 1734,
+        "freshness": "live",
+        "tls_verification": "verified",
+        "served_at": "2026-12-12T16:53:23.032464+00:00",
+        "age_seconds": 0,
+        "timestamp_valid": true,
+        "cache_origin": "network",
+        "ttl_seconds": 0,
+        "ttl_remaining_seconds": null,
+        "redirect_chain": [],
+        "network_attempts": 1,
+        "total_response_body_bytes": 85908,
+        "method": "GET",
+        "operation": "read_source",
+        "request_sha256": "f2119898f455cee2713345c2c232ea7c1d50cd9bac38f6973a0fb373bb46c6bc",
+        "ttl_valid": null
+      },
+      "warnings": [
+        "public links are evidence of links only; destination identity and operation were not verified"
+      ],
+      "local_report_relative_to_windows_lab": "tourism-live-l54fia72/report.json",
+      "local_raw_relative_to_windows_lab": "tourism-live-l54fia72/evidence/raw/a1514bc666b5aa55b09e1406371a1f24f8d243345bcd6e72bebf2e1dd9f2dee1.body",
+      "owner_get_file_hash_sha256": "A1514BC666B5AA55B09E1406371A1F24F8D243345BCD6E72BEBF2E1DD9F2DEE1",
+      "reported_raw_hash_match": true
+    },
+    {
+      "bank": "saman",
+      "tool": "sb_digital_systems",
+      "arguments": {},
+      "registered_tools": 15,
+      "tool_status": "partial",
+      "connection_acceptance": "PASS_BASIC_LIVE",
+      "freshness": "live",
+      "source": {
+        "requested_url": "https://www.sb24.com/e-services/e-banking",
+        "url": "https://www.sb24.com/e-services/e-banking",
+        "sha256": "b16b2929f90a215dbf838c22f6811522c4c72bbcd315c0a823364adf301a1995",
+        "observed_at": "2026-12-12T17:24:20.818737+00:00",
+        "status_code": 200,
+        "content_type": "text/html",
+        "response_bytes": 177675,
+        "latency_ms": 3828,
+        "freshness": "live",
+        "tls_verification": "verified",
+        "served_at": "2026-12-12T17:24:20.827761+00:00",
+        "age_seconds": 0.009024,
+        "timestamp_valid": true,
+        "cache_origin": "network",
+        "ttl_seconds": 0,
+        "ttl_remaining_seconds": null,
+        "redirect_chain": [],
+        "network_attempts": 1,
+        "total_response_body_bytes": 177675,
+        "method": "GET",
+        "operation": "read_source",
+        "request_sha256": "30319b4410a96753d72a9b3f883849bba935530e07c036e4ae0f84e25847b50b",
+        "ttl_valid": null
+      },
+      "warnings": [
+        "public links are evidence of links only; destination identity and operation were not verified"
+      ],
+      "local_report_relative_to_windows_lab": "saman-live-retry-idzfrl7f/report.json",
+      "local_raw_relative_to_windows_lab": "saman-live-retry-idzfrl7f/evidence/raw/b16b2929f90a215dbf838c22f6811522c4c72bbcd315c0a823364adf301a1995.body",
+      "owner_get_file_hash_sha256": "B16B2929F90A215DBF838C22F6811522C4C72BBCD315C0A823364ADF301A1995",
+      "reported_raw_hash_match": true
+    }
+  ],
+  "summary": {
+    "status": "PASS_BASIC_LIVE_BOTH_BANKS",
+    "successful_live_core_calls": 2,
+    "blocked_initial_core_calls": 1,
+    "direct_diagnostic_calls": 1,
+    "tool_inventory_each": 15,
+    "full_tool_execution": "NOT_EVALUATED_ONLINE",
+    "twenty_question_live_acceptance": "NOT_RUN",
+    "semantic_gold": "GOLD_PENDING",
+    "timeout_root_cause": "UNDETERMINED; not reproduced on controlled retry; no persistent Core defect established"
+  },
+  "limitations": [
+    "Raw report files and bodies remain on owner Windows machine; only supplied console source metadata and independently reported PowerShell hashes are transcribed here.",
+    "Both tools returned partial intentionally because link identity and destination operation were not verified; no destination traversal or semantic completeness is claimed.",
+    "Only two successful public GET source responses; this is separate supplemental online smoke evidence, not the frozen EV evaluation and not a complete bank acceptance.",
+    "No extra live requests, source modifications, credential collection or replay during documentary recording."
+  ]
+}

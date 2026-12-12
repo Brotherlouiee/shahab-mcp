@@ -1,0 +1,1500 @@
+{
+  "schema_version": 1,
+  "mission": "TASK-4.1-P4-STABLE-ACCEPTANCE-DOCUMENTARY-RECONCILIATION",
+  "date": "2026-12-12",
+  "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+  "wheel_version": "0.2.5",
+  "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+  "frozen_runner": {
+    "path": "mcp core/acceptance/package2_runner.py",
+    "size_bytes": 37148,
+    "sha256": "f61ff64371b7b78bbf7bcc3abac28c3b22174d30ff8faf8e62959aa9341e5d21",
+    "snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d1e6b",
+    "required_assignments": 62,
+    "unique_required_tests": 53,
+    "stable_substitute": {
+      "path": "mcp core/acceptance/test_stable_candidate_wheel.py",
+      "size_bytes": 8359,
+      "sha256": "da8cae80a4ffc5a253e07d0d38a8daf959b49d85bec50758e0233f6486e028ca",
+      "test_id": "test_stable_candidate_wheel.InstalledCandidateContractTests.test_actual_stable_tools_list_and_invalid_calls_fail_closed_without_dispatch",
+      "reason": "Dedicated version-specific equivalent checks exact stable SHA/size, installed origin and version, MCP 2.3.0, site-packages, 15 schemas, rejects all invalid calls, independent HTTP observer zero dispatch."
+    }
+  },
+  "test_source_comparison": {
+    "snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d1e6b",
+    "current": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+    "method": "Compared Git blob IDs in both trees for required shared test modules; all identical except selected destination STDIO test, whose only source line change is version guard 0.2.5.dev13 -> 0.2.5. Historical runner unchanged.",
+    "selected_destination": {
+      "path": "mcp core/tests/test_task041_selected_destination_stdio.py",
+      "current_blob": "d152577165000e21db239a3e686c5c418fff2476",
+      "frozen_blob": "13b121287d62dd09420f3200e509836fbb99dac6"
+    }
+  },
+  "ci_runs": [
+    {
+      "run_id": 48956095197,
+      "workflow": "Core Step 04 Windows validation",
+      "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+      "conclusion": "success",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+    },
+    {
+      "run_id": 48956095172,
+      "workflow": "Package 3 bank template and reuse",
+      "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+      "conclusion": "success",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+    },
+    {
+      "run_id": 48956095185,
+      "workflow": "Bank MCP acceptance harness",
+      "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+      "conclusion": "success",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+    }
+  ],
+  "log_sources": {
+    "core_linux": {
+      "job_id": 150574335293,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197/job/150574335293",
+      "decoded_log_sha256": "1ad95881cad29fa40c9ca1e55f3ff3edf62a3f256c942b03eb3326e6db44ced3",
+      "decoded_log_size_bytes": 66707,
+      "scope": "Complete connector-decoded log, not original zipped Actions artifact; excerpts from stable phase."
+    },
+    "core_windows": {
+      "job_id": 150574335166,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197/job/150574335166",
+      "decoded_log_sha256": "5c619efa30ccc4b057bf6c8d9ebee11b87e7fe93f972a7a8174a3e7b1a7b6ecc",
+      "decoded_log_size_bytes": 38304,
+      "scope": "Complete connector-decoded log, not original zipped Actions artifact; excerpts from stable phase."
+    },
+    "accept_linux": {
+      "job_id": 150574335678,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185/job/150574335678",
+      "decoded_log_sha256": "970cf45f339e54fd10afcb8d8f07cfe88a296e07e06eb81069559a1edd88ca34",
+      "decoded_log_size_bytes": 101554,
+      "scope": "Complete connector-decoded log, not original zipped Actions artifact; excerpts from stable phase."
+    },
+    "accept_windows": {
+      "job_id": 150574335429,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185/job/150574335429",
+      "decoded_log_sha256": "93d016a622f6cca87d698f94ef6a92ebf74ef9d9d1325bef3f4b41916960b062",
+      "decoded_log_size_bytes": 159754,
+      "scope": "Complete connector-decoded log, not original zipped Actions artifact; excerpts from stable phase."
+    }
+  },
+  "suite_accounting": {
+    "core_linux": {
+      "passed": 121,
+      "failed": 0
+    },
+    "core_windows": {
+      "passed": 121,
+      "subtests_passed": 71,
+      "failed": 0,
+      "individual_ids_not_printed": true
+    },
+    "acceptance_each_platform": {
+      "discovered": 145,
+      "passed": 143,
+      "skipped": 2,
+      "failed": 0,
+      "skips": [
+        "historical dev13-specific contract (separate frozen phase)",
+        "stable-specific contract (separate dedicated stable step 1/1 PASS)"
+      ]
+    },
+    "powershell": {
+      "ps51": "success",
+      "ps7": "success",
+      "scope": "Identity, Unicode/space paths, G04 synthetic/offline CLI, installed-wheel launcher, full offline fixture counters."
+    }
+  },
+  "criteria_counts": {
+    "EV01": 3,
+    "EV02": 4,
+    "EV03": 6,
+    "EV04": 6,
+    "EV05": 4,
+    "EV06": 5,
+    "EV07": 3,
+    "EV08": 31
+  },
+  "assignments": [
+    {
+      "criterion": "EV01",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "test_package2_real_wheel.InstalledCandidateContractTests.test_actual_dev13_tools_list_and_invalid_calls_fail_closed_without_dispatch",
+      "current_test_id": "test_stable_candidate_wheel.InstalledCandidateContractTests.test_actual_stable_tools_list_and_invalid_calls_fail_closed_without_dispatch",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Equivalent dedicated stable-version contract; historical exact dev13 contract retained separately.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 336,
+        "excerpt": "2026-12-12T09:09:35.2050264Z test_actual_stable_tools_list_and_invalid_calls_fail_closed_without_dispatch (__main__.InstalledCandidateContractTests.test_actual_stable_tools_list_and_invalid_calls_fail_closed_without_dispatch) ... Tool 'pkg2_sitemap' rejected arguments: ['refresh']",
+        "completion_line": 351,
+        "completion_excerpt": "2026-12-12T09:09:35.4039328Z ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 323,
+        "excerpt": "2026-12-12T09:10:04.4240619Z test_actual_stable_tools_list_and_invalid_calls_fail_closed_without_dispatch (__main__.InstalledCandidateContractTests.test_actual_stable_tools_list_and_invalid_calls_fail_closed_without_dispatch) ... Tool 'pkg2_sitemap' rejected arguments: ['refresh']",
+        "completion_line": 338,
+        "completion_excerpt": "2026-12-12T09:10:04.5929609Z ok",
+        "observed": "PASS"
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV01",
+      "frozen_suite": "installed_core_runtime",
+      "frozen_test_id": "test_step04_all_tools_stdio.AllToolsStdioTests.test_all_fifteen_tools_with_replay_across_two_server_starts",
+      "current_test_id": "test_step04_all_tools_stdio.AllToolsStdioTests.test_all_fifteen_tools_with_replay_across_two_server_starts",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "core_linux",
+        "line": 487,
+        "excerpt": "2026-12-12T09:10:00.4201954Z test_all_fifteen_tools_with_replay_across_two_server_starts (test_step04_all_tools_stdio.AllToolsStdioTests.test_all_fifteen_tools_with_replay_across_two_server_starts) ... execute program '/home/runner/work/shahab-mcp/shahab-mcp/mcp core/../.step04-venv/bin/python': <_UnixSubprocessTransport pid=2813 running stdin=<_UnixWritePipeTransport fd=7 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=8 polling>>",
+        "completion_line": 493,
+        "completion_excerpt": "2026-12-12T09:10:02.1073240Z ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "core_windows",
+        "observed": "PASS_SUITE_AGGREGATE",
+        "scope": "Same tested tree; verified installed stable Wheel; complete pytest suite 121 PASS plus 71 passing subtests, individual IDs not printed."
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV01",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "test_contract_capture.ContractCaptureTests.test_owner_distribution_names_do_not_overwrite_tool_inventory",
+      "current_test_id": "test_contract_capture.ContractCaptureTests.test_owner_distribution_names_do_not_overwrite_tool_inventory",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 417,
+        "excerpt": "2026-12-12T09:09:41.7983198Z test_owner_distribution_names_do_not_overwrite_tool_inventory (test_contract_capture.ContractCaptureTests.test_owner_distribution_names_do_not_overwrite_tool_inventory) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 403,
+        "excerpt": "2026-12-12T09:10:12.5724829Z test_owner_distribution_names_do_not_overwrite_tool_inventory (test_contract_capture.ContractCaptureTests.test_owner_distribution_names_do_not_overwrite_tool_inventory) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV02",
+      "frozen_suite": "installed_core_runtime",
+      "frozen_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_exact_authorization_and_loop_stops_before_an_unapproved_next_request",
+      "current_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_exact_authorization_and_loop_stops_before_an_unapproved_next_request",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "core_linux",
+        "line": 403,
+        "excerpt": "2026-12-12T09:09:34.8619936Z test_exact_authorization_and_loop_stops_before_an_unapproved_next_request (test_independent_transport_observer.IndependentTransportObserverTests.test_exact_authorization_and_loop_stops_before_an_unapproved_next_request) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "core_windows",
+        "observed": "PASS_SUITE_AGGREGATE",
+        "scope": "Same tested tree; verified installed stable Wheel; complete pytest suite 121 PASS plus 71 passing subtests, individual IDs not printed."
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV02",
+      "frozen_suite": "installed_core_runtime",
+      "frozen_test_id": "test_task041_host_budget_post.Task041HostBudgetPostStdioTests.test_host_authorized_synthetic_post_uses_real_mcp_stdio_and_shared_budget",
+      "current_test_id": "test_task041_host_budget_post.Task041HostBudgetPostStdioTests.test_host_authorized_synthetic_post_uses_real_mcp_stdio_and_shared_budget",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "core_linux",
+        "line": 507,
+        "excerpt": "2026-12-12T09:10:04.5823926Z test_host_authorized_synthetic_post_uses_real_mcp_stdio_and_shared_budget (test_task041_host_budget_post.Task041HostBudgetPostStdioTests.test_host_authorized_synthetic_post_uses_real_mcp_stdio_and_shared_budget) ... execute program '/home/runner/work/shahab-mcp/shahab-mcp/mcp core/../.step04-venv/bin/python': <_UnixSubprocessTransport pid=2846 running stdin=<_UnixWritePipeTransport fd=8 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=9 polling>>",
+        "completion_line": 512,
+        "completion_excerpt": "2026-12-12T09:10:05.2940800Z ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "core_windows",
+        "observed": "PASS_SUITE_AGGREGATE",
+        "scope": "Same tested tree; verified installed stable Wheel; complete pytest suite 121 PASS plus 71 passing subtests, individual IDs not printed."
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV02",
+      "frozen_suite": "installed_core_runtime",
+      "frozen_test_id": "test_task041_selected_destination_stdio.Task041SelectedDestinationStdioTests.test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio",
+      "current_test_id": "test_task041_selected_destination_stdio.Task041SelectedDestinationStdioTests.test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Only installed version guard migrated from dev13 to 0.2.5; all other source lines preserved.",
+      "linux": {
+        "job": "core_linux",
+        "line": 523,
+        "excerpt": "2026-12-12T09:10:12.5555380Z test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio (test_task041_selected_destination_stdio.Task041SelectedDestinationStdioTests.test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio) ... execute program '/home/runner/work/shahab-mcp/shahab-mcp/mcp core/../.step04-venv/bin/python': <_UnixSubprocessTransport pid=2856 running stdin=<_UnixWritePipeTransport fd=8 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=9 polling>>",
+        "completion_line": 529,
+        "completion_excerpt": "2026-12-12T09:10:16.6255175Z ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "core_windows",
+        "observed": "PASS_SUITE_AGGREGATE",
+        "scope": "Same tested tree; verified installed stable Wheel; complete pytest suite 121 PASS plus 71 passing subtests, individual IDs not printed."
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV02",
+      "frozen_suite": "installed_core_runtime",
+      "frozen_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_redirect_hops_and_denied_destination_are_observed",
+      "current_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_redirect_hops_and_denied_destination_are_observed",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "core_linux",
+        "line": 404,
+        "excerpt": "2026-12-12T09:09:34.8645401Z test_redirect_hops_and_denied_destination_are_observed (test_independent_transport_observer.IndependentTransportObserverTests.test_redirect_hops_and_denied_destination_are_observed) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "core_windows",
+        "observed": "PASS_SUITE_AGGREGATE",
+        "scope": "Same tested tree; verified installed stable Wheel; complete pytest suite 121 PASS plus 71 passing subtests, individual IDs not printed."
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV03",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M01_metadata_removed_and_empty_text",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M01_metadata_removed_and_empty_text",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 368,
+        "excerpt": "2026-12-12T09:09:36.5302720Z test_M01_metadata_removed_and_empty_text (g04.test_g04_r3_mutations.G04R3MutationTests.test_M01_metadata_removed_and_empty_text) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 354,
+        "excerpt": "2026-12-12T09:10:06.2530573Z test_M01_metadata_removed_and_empty_text (g04.test_g04_r3_mutations.G04R3MutationTests.test_M01_metadata_removed_and_empty_text) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV03",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M05_structured_text_amount_conflict",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M05_structured_text_amount_conflict",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 372,
+        "excerpt": "2026-12-12T09:09:36.5462059Z test_M05_structured_text_amount_conflict (g04.test_g04_r3_mutations.G04R3MutationTests.test_M05_structured_text_amount_conflict) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 358,
+        "excerpt": "2026-12-12T09:10:06.2686350Z test_M05_structured_text_amount_conflict (g04.test_g04_r3_mutations.G04R3MutationTests.test_M05_structured_text_amount_conflict) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV03",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M11_empty_ok_and_partial_positive_are_separate",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M11_empty_ok_and_partial_positive_are_separate",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 378,
+        "excerpt": "2026-12-12T09:09:36.5592563Z test_M11_empty_ok_and_partial_positive_are_separate (g04.test_g04_r3_mutations.G04R3MutationTests.test_M11_empty_ok_and_partial_positive_are_separate) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 364,
+        "excerpt": "2026-12-12T09:10:06.2822821Z test_M11_empty_ok_and_partial_positive_are_separate (g04.test_g04_r3_mutations.G04R3MutationTests.test_M11_empty_ok_and_partial_positive_are_separate) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV03",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M12_not_found_is_scoped_no_match",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M12_not_found_is_scoped_no_match",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 379,
+        "excerpt": "2026-12-12T09:09:36.5598709Z test_M12_not_found_is_scoped_no_match (g04.test_g04_r3_mutations.G04R3MutationTests.test_M12_not_found_is_scoped_no_match) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 365,
+        "excerpt": "2026-12-12T09:10:06.2828114Z test_M12_not_found_is_scoped_no_match (g04.test_g04_r3_mutations.G04R3MutationTests.test_M12_not_found_is_scoped_no_match) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV03",
+      "frozen_suite": "installed_core_runtime",
+      "frozen_test_id": "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_controls_are_preserved_without_semantic_promotion",
+      "current_test_id": "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_controls_are_preserved_without_semantic_promotion",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "core_linux",
+        "line": 521,
+        "excerpt": "2026-12-12T09:10:07.9011557Z test_controls_are_preserved_without_semantic_promotion (test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_controls_are_preserved_without_semantic_promotion) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "core_windows",
+        "observed": "PASS_SUITE_AGGREGATE",
+        "scope": "Same tested tree; verified installed stable Wheel; complete pytest suite 121 PASS plus 71 passing subtests, individual IDs not printed."
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV03",
+      "frozen_suite": "installed_core_runtime",
+      "frozen_test_id": "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_six_frozen_positive_occurrences_are_source_backed",
+      "current_test_id": "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_six_frozen_positive_occurrences_are_source_backed",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "core_linux",
+        "line": 522,
+        "excerpt": "2026-12-12T09:10:12.5518851Z test_six_frozen_positive_occurrences_are_source_backed (test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_six_frozen_positive_occurrences_are_source_backed) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "core_windows",
+        "observed": "PASS_SUITE_AGGREGATE",
+        "scope": "Same tested tree; verified installed stable Wheel; complete pytest suite 121 PASS plus 71 passing subtests, individual IDs not printed."
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV04",
+      "frozen_suite": "installed_core_runtime",
+      "frozen_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_authorized_replay_has_zero_transport_dispatches",
+      "current_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_authorized_replay_has_zero_transport_dispatches",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "core_linux",
+        "line": 402,
+        "excerpt": "2026-12-12T09:09:34.8598052Z test_authorized_replay_has_zero_transport_dispatches (test_independent_transport_observer.IndependentTransportObserverTests.test_authorized_replay_has_zero_transport_dispatches) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "core_windows",
+        "observed": "PASS_SUITE_AGGREGATE",
+        "scope": "Same tested tree; verified installed stable Wheel; complete pytest suite 121 PASS plus 71 passing subtests, individual IDs not printed."
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV04",
+      "frozen_suite": "installed_core_runtime",
+      "frozen_test_id": "test_task041_cross_process_budget.Task041CrossProcessBudgetTests.test_host_process_budget_survives_clients_and_caller_restart",
+      "current_test_id": "test_task041_cross_process_budget.Task041CrossProcessBudgetTests.test_host_process_budget_survives_clients_and_caller_restart",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "core_linux",
+        "line": 506,
+        "excerpt": "2026-12-12T09:10:04.5791734Z test_host_process_budget_survives_clients_and_caller_restart (test_task041_cross_process_budget.Task041CrossProcessBudgetTests.test_host_process_budget_survives_clients_and_caller_restart) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "core_windows",
+        "observed": "PASS_SUITE_AGGREGATE",
+        "scope": "Same tested tree; verified installed stable Wheel; complete pytest suite 121 PASS plus 71 passing subtests, individual IDs not printed."
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV04",
+      "frozen_suite": "installed_core_runtime",
+      "frozen_test_id": "test_task041_public_dns_pinning.PublicDNSPinningTests.test_private_and_mixed_public_private_answers_are_rejected_before_dial",
+      "current_test_id": "test_task041_public_dns_pinning.PublicDNSPinningTests.test_private_and_mixed_public_private_answers_are_rejected_before_dial",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "core_linux",
+        "line": 517,
+        "excerpt": "2026-12-12T09:10:05.3145559Z test_private_and_mixed_public_private_answers_are_rejected_before_dial (test_task041_public_dns_pinning.PublicDNSPinningTests.test_private_and_mixed_public_private_answers_are_rejected_before_dial) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "core_windows",
+        "observed": "PASS_SUITE_AGGREGATE",
+        "scope": "Same tested tree; verified installed stable Wheel; complete pytest suite 121 PASS plus 71 passing subtests, individual IDs not printed."
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV04",
+      "frozen_suite": "installed_core_runtime",
+      "frozen_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_retry_bytes_share_one_response_budget_and_deadline_stops_next_attempt",
+      "current_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_retry_bytes_share_one_response_budget_and_deadline_stops_next_attempt",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "core_linux",
+        "line": 406,
+        "excerpt": "2026-12-12T09:09:34.8675085Z test_retry_bytes_share_one_response_budget_and_deadline_stops_next_attempt (test_independent_transport_observer.IndependentTransportObserverTests.test_retry_bytes_share_one_response_budget_and_deadline_stops_next_attempt) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "core_windows",
+        "observed": "PASS_SUITE_AGGREGATE",
+        "scope": "Same tested tree; verified installed stable Wheel; complete pytest suite 121 PASS plus 71 passing subtests, individual IDs not printed."
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV04",
+      "frozen_suite": "installed_core_runtime",
+      "frozen_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_retry_cache_and_pre_send_denial_are_counted_at_transport",
+      "current_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_retry_cache_and_pre_send_denial_are_counted_at_transport",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "core_linux",
+        "line": 407,
+        "excerpt": "2026-12-12T09:09:34.8690906Z test_retry_cache_and_pre_send_denial_are_counted_at_transport (test_independent_transport_observer.IndependentTransportObserverTests.test_retry_cache_and_pre_send_denial_are_counted_at_transport) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "core_windows",
+        "observed": "PASS_SUITE_AGGREGATE",
+        "scope": "Same tested tree; verified installed stable Wheel; complete pytest suite 121 PASS plus 71 passing subtests, individual IDs not printed."
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV04",
+      "frozen_suite": "installed_core_runtime",
+      "frozen_test_id": "test_task041_budget_contract.Task041BudgetContractTests.test_shared_atomic_request_quota_spans_clients_and_sessions",
+      "current_test_id": "test_task041_budget_contract.Task041BudgetContractTests.test_shared_atomic_request_quota_spans_clients_and_sessions",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "core_linux",
+        "line": 502,
+        "excerpt": "2026-12-12T09:10:03.0732749Z test_shared_atomic_request_quota_spans_clients_and_sessions (test_task041_budget_contract.Task041BudgetContractTests.test_shared_atomic_request_quota_spans_clients_and_sessions) ... HTTP Request: GET https://bank.example.test/same \"HTTP/1.1 200 OK\"",
+        "completion_line": 503,
+        "completion_excerpt": "2026-12-12T09:10:03.0744920Z ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "core_windows",
+        "observed": "PASS_SUITE_AGGREGATE",
+        "scope": "Same tested tree; verified installed stable Wheel; complete pytest suite 121 PASS plus 71 passing subtests, individual IDs not printed."
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV05",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M08_numeric_and_farsi_normalization",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M08_numeric_and_farsi_normalization",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 375,
+        "excerpt": "2026-12-12T09:09:36.5566461Z test_M08_numeric_and_farsi_normalization (g04.test_g04_r3_mutations.G04R3MutationTests.test_M08_numeric_and_farsi_normalization) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 361,
+        "excerpt": "2026-12-12T09:10:06.2795717Z test_M08_numeric_and_farsi_normalization (g04.test_g04_r3_mutations.G04R3MutationTests.test_M08_numeric_and_farsi_normalization) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV05",
+      "frozen_suite": "installed_core_runtime",
+      "frozen_test_id": "test_task041_context_structure.Task041StructuralContextTests.test_nav_and_section_context_are_dom_local_and_provenanced",
+      "current_test_id": "test_task041_context_structure.Task041StructuralContextTests.test_nav_and_section_context_are_dom_local_and_provenanced",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "core_linux",
+        "line": 504,
+        "excerpt": "2026-12-12T09:10:03.0773307Z test_nav_and_section_context_are_dom_local_and_provenanced (test_task041_context_structure.Task041StructuralContextTests.test_nav_and_section_context_are_dom_local_and_provenanced) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "core_windows",
+        "observed": "PASS_SUITE_AGGREGATE",
+        "scope": "Same tested tree; verified installed stable Wheel; complete pytest suite 121 PASS plus 71 passing subtests, individual IDs not printed."
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV05",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "test_g04_r2.G04R2Tests.test_persian_normalization_preserves_semantics",
+      "current_test_id": "test_g04_r2.G04R2Tests.test_persian_normalization_preserves_semantics",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 612,
+        "excerpt": "2026-12-12T09:10:26.9345261Z test_persian_normalization_preserves_semantics (test_g04_r2.G04R2Tests.test_persian_normalization_preserves_semantics) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 598,
+        "excerpt": "2026-12-12T09:11:06.9741700Z test_persian_normalization_preserves_semantics (test_g04_r2.G04R2Tests.test_persian_normalization_preserves_semantics) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV05",
+      "frozen_suite": "installed_core_runtime",
+      "frozen_test_id": "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_six_frozen_positive_occurrences_are_source_backed",
+      "current_test_id": "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_six_frozen_positive_occurrences_are_source_backed",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "core_linux",
+        "line": 522,
+        "excerpt": "2026-12-12T09:10:12.5518851Z test_six_frozen_positive_occurrences_are_source_backed (test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_six_frozen_positive_occurrences_are_source_backed) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "core_windows",
+        "observed": "PASS_SUITE_AGGREGATE",
+        "scope": "Same tested tree; verified installed stable Wheel; complete pytest suite 121 PASS plus 71 passing subtests, individual IDs not printed."
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV06",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "test_package2_real_wheel.InstalledCandidateContractTests.test_actual_dev13_tools_list_and_invalid_calls_fail_closed_without_dispatch",
+      "current_test_id": "test_stable_candidate_wheel.InstalledCandidateContractTests.test_actual_stable_tools_list_and_invalid_calls_fail_closed_without_dispatch",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Equivalent dedicated stable-version contract; historical exact dev13 contract retained separately.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 336,
+        "excerpt": "2026-12-12T09:09:35.2050264Z test_actual_stable_tools_list_and_invalid_calls_fail_closed_without_dispatch (__main__.InstalledCandidateContractTests.test_actual_stable_tools_list_and_invalid_calls_fail_closed_without_dispatch) ... Tool 'pkg2_sitemap' rejected arguments: ['refresh']",
+        "completion_line": 351,
+        "completion_excerpt": "2026-12-12T09:09:35.4039328Z ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 323,
+        "excerpt": "2026-12-12T09:10:04.4240619Z test_actual_stable_tools_list_and_invalid_calls_fail_closed_without_dispatch (__main__.InstalledCandidateContractTests.test_actual_stable_tools_list_and_invalid_calls_fail_closed_without_dispatch) ... Tool 'pkg2_sitemap' rejected arguments: ['refresh']",
+        "completion_line": 338,
+        "completion_excerpt": "2026-12-12T09:10:04.5929609Z ok",
+        "observed": "PASS"
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV06",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "test_criteria_accounting.CriteriaAccountingTests.test_all_exclusive_buckets_reconcile_and_checked_is_a_subset",
+      "current_test_id": "test_criteria_accounting.CriteriaAccountingTests.test_all_exclusive_buckets_reconcile_and_checked_is_a_subset",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 418,
+        "excerpt": "2026-12-12T09:09:41.7986131Z test_all_exclusive_buckets_reconcile_and_checked_is_a_subset (test_criteria_accounting.CriteriaAccountingTests.test_all_exclusive_buckets_reconcile_and_checked_is_a_subset) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 404,
+        "excerpt": "2026-12-12T09:10:12.5727994Z test_all_exclusive_buckets_reconcile_and_checked_is_a_subset (test_criteria_accounting.CriteriaAccountingTests.test_all_exclusive_buckets_reconcile_and_checked_is_a_subset) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV06",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "test_harness.SemanticChecks.test_output_secret_and_identity_redaction",
+      "current_test_id": "test_harness.SemanticChecks.test_output_secret_and_identity_redaction",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 637,
+        "excerpt": "2026-12-12T09:10:27.5764928Z test_output_secret_and_identity_redaction (test_harness.SemanticChecks.test_output_secret_and_identity_redaction) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 623,
+        "excerpt": "2026-12-12T09:11:07.9488670Z test_output_secret_and_identity_redaction (test_harness.SemanticChecks.test_output_secret_and_identity_redaction) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV06",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "test_criteria_accounting.CriteriaAccountingTests.test_published_owner_replay_report_reconciles_every_criterion_row",
+      "current_test_id": "test_criteria_accounting.CriteriaAccountingTests.test_published_owner_replay_report_reconciles_every_criterion_row",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 419,
+        "excerpt": "2026-12-12T09:09:41.8002359Z test_published_owner_replay_report_reconciles_every_criterion_row (test_criteria_accounting.CriteriaAccountingTests.test_published_owner_replay_report_reconciles_every_criterion_row) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 405,
+        "excerpt": "2026-12-12T09:10:12.5745358Z test_published_owner_replay_report_reconciles_every_criterion_row (test_criteria_accounting.CriteriaAccountingTests.test_published_owner_replay_report_reconciles_every_criterion_row) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV06",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "test_criteria_accounting.CriteriaAccountingTests.test_unrecognized_status_is_preserved_instead_of_lost",
+      "current_test_id": "test_criteria_accounting.CriteriaAccountingTests.test_unrecognized_status_is_preserved_instead_of_lost",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 420,
+        "excerpt": "2026-12-12T09:09:41.8004029Z test_unrecognized_status_is_preserved_instead_of_lost (test_criteria_accounting.CriteriaAccountingTests.test_unrecognized_status_is_preserved_instead_of_lost) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 406,
+        "excerpt": "2026-12-12T09:10:12.5749035Z test_unrecognized_status_is_preserved_instead_of_lost (test_criteria_accounting.CriteriaAccountingTests.test_unrecognized_status_is_preserved_instead_of_lost) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV07",
+      "frozen_suite": "installed_core_runtime",
+      "frozen_test_id": "test_step04_all_tools_stdio.AllToolsStdioTests.test_all_fifteen_tools_with_replay_across_two_server_starts",
+      "current_test_id": "test_step04_all_tools_stdio.AllToolsStdioTests.test_all_fifteen_tools_with_replay_across_two_server_starts",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "core_linux",
+        "line": 487,
+        "excerpt": "2026-12-12T09:10:00.4201954Z test_all_fifteen_tools_with_replay_across_two_server_starts (test_step04_all_tools_stdio.AllToolsStdioTests.test_all_fifteen_tools_with_replay_across_two_server_starts) ... execute program '/home/runner/work/shahab-mcp/shahab-mcp/mcp core/../.step04-venv/bin/python': <_UnixSubprocessTransport pid=2813 running stdin=<_UnixWritePipeTransport fd=7 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=8 polling>>",
+        "completion_line": 493,
+        "completion_excerpt": "2026-12-12T09:10:02.1073240Z ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "core_windows",
+        "observed": "PASS_SUITE_AGGREGATE",
+        "scope": "Same tested tree; verified installed stable Wheel; complete pytest suite 121 PASS plus 71 passing subtests, individual IDs not printed."
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV07",
+      "frozen_suite": "installed_core_runtime",
+      "frozen_test_id": "test_task041_selected_destination_stdio.Task041SelectedDestinationStdioTests.test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio",
+      "current_test_id": "test_task041_selected_destination_stdio.Task041SelectedDestinationStdioTests.test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Only installed version guard migrated from dev13 to 0.2.5; all other source lines preserved.",
+      "linux": {
+        "job": "core_linux",
+        "line": 523,
+        "excerpt": "2026-12-12T09:10:12.5555380Z test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio (test_task041_selected_destination_stdio.Task041SelectedDestinationStdioTests.test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio) ... execute program '/home/runner/work/shahab-mcp/shahab-mcp/mcp core/../.step04-venv/bin/python': <_UnixSubprocessTransport pid=2856 running stdin=<_UnixWritePipeTransport fd=8 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=9 polling>>",
+        "completion_line": 529,
+        "completion_excerpt": "2026-12-12T09:10:16.6255175Z ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "core_windows",
+        "observed": "PASS_SUITE_AGGREGATE",
+        "scope": "Same tested tree; verified installed stable Wheel; complete pytest suite 121 PASS plus 71 passing subtests, individual IDs not printed."
+      },
+      "scope": "installed 0.2.5 runtime"
+    },
+    {
+      "criterion": "EV07",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "test_harness.StdioAcceptance.test_same_runner_supports_third_synthetic_bank_profile",
+      "current_test_id": "test_harness.StdioAcceptance.test_same_runner_supports_third_synthetic_bank_profile",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 651,
+        "excerpt": "2026-12-12T09:10:41.0014550Z test_same_runner_supports_third_synthetic_bank_profile (test_harness.StdioAcceptance.test_same_runner_supports_third_synthetic_bank_profile) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 637,
+        "excerpt": "2026-12-12T09:11:24.4542125Z test_same_runner_supports_third_synthetic_bank_profile (test_harness.StdioAcceptance.test_same_runner_supports_third_synthetic_bank_profile) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M01_metadata_removed_and_empty_text",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M01_metadata_removed_and_empty_text",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 368,
+        "excerpt": "2026-12-12T09:09:36.5302720Z test_M01_metadata_removed_and_empty_text (g04.test_g04_r3_mutations.G04R3MutationTests.test_M01_metadata_removed_and_empty_text) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 354,
+        "excerpt": "2026-12-12T09:10:06.2530573Z test_M01_metadata_removed_and_empty_text (g04.test_g04_r3_mutations.G04R3MutationTests.test_M01_metadata_removed_and_empty_text) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M02_changed_and_equalized_population_amounts",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M02_changed_and_equalized_population_amounts",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 369,
+        "excerpt": "2026-12-12T09:09:36.5323912Z test_M02_changed_and_equalized_population_amounts (g04.test_g04_r3_mutations.G04R3MutationTests.test_M02_changed_and_equalized_population_amounts) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 355,
+        "excerpt": "2026-12-12T09:10:06.2551292Z test_M02_changed_and_equalized_population_amounts (g04.test_g04_r3_mutations.G04R3MutationTests.test_M02_changed_and_equalized_population_amounts) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M03_lottery_is_not_opening_condition",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M03_lottery_is_not_opening_condition",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 370,
+        "excerpt": "2026-12-12T09:09:36.5382906Z test_M03_lottery_is_not_opening_condition (g04.test_g04_r3_mutations.G04R3MutationTests.test_M03_lottery_is_not_opening_condition) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 356,
+        "excerpt": "2026-12-12T09:10:06.2609637Z test_M03_lottery_is_not_opening_condition (g04.test_g04_r3_mutations.G04R3MutationTests.test_M03_lottery_is_not_opening_condition) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M04_repair_text_gap_then_structured_completion",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M04_repair_text_gap_then_structured_completion",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 371,
+        "excerpt": "2026-12-12T09:09:36.5445371Z test_M04_repair_text_gap_then_structured_completion (g04.test_g04_r3_mutations.G04R3MutationTests.test_M04_repair_text_gap_then_structured_completion) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 357,
+        "excerpt": "2026-12-12T09:10:06.2670015Z test_M04_repair_text_gap_then_structured_completion (g04.test_g04_r3_mutations.G04R3MutationTests.test_M04_repair_text_gap_then_structured_completion) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M05_structured_text_amount_conflict",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M05_structured_text_amount_conflict",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 372,
+        "excerpt": "2026-12-12T09:09:36.5462059Z test_M05_structured_text_amount_conflict (g04.test_g04_r3_mutations.G04R3MutationTests.test_M05_structured_text_amount_conflict) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 358,
+        "excerpt": "2026-12-12T09:10:06.2686350Z test_M05_structured_text_amount_conflict (g04.test_g04_r3_mutations.G04R3MutationTests.test_M05_structured_text_amount_conflict) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M06_other_product_numbers_do_not_fill_fx_loan",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M06_other_product_numbers_do_not_fill_fx_loan",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 373,
+        "excerpt": "2026-12-12T09:09:36.5513382Z test_M06_other_product_numbers_do_not_fill_fx_loan (g04.test_g04_r3_mutations.G04R3MutationTests.test_M06_other_product_numbers_do_not_fill_fx_loan) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 359,
+        "excerpt": "2026-12-12T09:10:06.2736736Z test_M06_other_product_numbers_do_not_fill_fx_loan (g04.test_g04_r3_mutations.G04R3MutationTests.test_M06_other_product_numbers_do_not_fill_fx_loan) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M07_fee_penalty_reference_and_interest_are_distinct",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M07_fee_penalty_reference_and_interest_are_distinct",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 374,
+        "excerpt": "2026-12-12T09:09:36.5565285Z test_M07_fee_penalty_reference_and_interest_are_distinct (g04.test_g04_r3_mutations.G04R3MutationTests.test_M07_fee_penalty_reference_and_interest_are_distinct) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 360,
+        "excerpt": "2026-12-12T09:10:06.2793982Z test_M07_fee_penalty_reference_and_interest_are_distinct (g04.test_g04_r3_mutations.G04R3MutationTests.test_M07_fee_penalty_reference_and_interest_are_distinct) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M08_numeric_and_farsi_normalization",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M08_numeric_and_farsi_normalization",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 375,
+        "excerpt": "2026-12-12T09:09:36.5566461Z test_M08_numeric_and_farsi_normalization (g04.test_g04_r3_mutations.G04R3MutationTests.test_M08_numeric_and_farsi_normalization) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 361,
+        "excerpt": "2026-12-12T09:10:06.2795717Z test_M08_numeric_and_farsi_normalization (g04.test_g04_r3_mutations.G04R3MutationTests.test_M08_numeric_and_farsi_normalization) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M09_pdf_markers_require_suspicion_not_filename",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M09_pdf_markers_require_suspicion_not_filename",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 376,
+        "excerpt": "2026-12-12T09:09:36.5568384Z test_M09_pdf_markers_require_suspicion_not_filename (g04.test_g04_r3_mutations.G04R3MutationTests.test_M09_pdf_markers_require_suspicion_not_filename) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 362,
+        "excerpt": "2026-12-12T09:10:06.2798190Z test_M09_pdf_markers_require_suspicion_not_filename (g04.test_g04_r3_mutations.G04R3MutationTests.test_M09_pdf_markers_require_suspicion_not_filename) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M10_source_binding_independent_of_source_order",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M10_source_binding_independent_of_source_order",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 377,
+        "excerpt": "2026-12-12T09:09:36.5569539Z test_M10_source_binding_independent_of_source_order (g04.test_g04_r3_mutations.G04R3MutationTests.test_M10_source_binding_independent_of_source_order) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 363,
+        "excerpt": "2026-12-12T09:10:06.2800476Z test_M10_source_binding_independent_of_source_order (g04.test_g04_r3_mutations.G04R3MutationTests.test_M10_source_binding_independent_of_source_order) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M11_empty_ok_and_partial_positive_are_separate",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M11_empty_ok_and_partial_positive_are_separate",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 378,
+        "excerpt": "2026-12-12T09:09:36.5592563Z test_M11_empty_ok_and_partial_positive_are_separate (g04.test_g04_r3_mutations.G04R3MutationTests.test_M11_empty_ok_and_partial_positive_are_separate) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 364,
+        "excerpt": "2026-12-12T09:10:06.2822821Z test_M11_empty_ok_and_partial_positive_are_separate (g04.test_g04_r3_mutations.G04R3MutationTests.test_M11_empty_ok_and_partial_positive_are_separate) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M12_not_found_is_scoped_no_match",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M12_not_found_is_scoped_no_match",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 379,
+        "excerpt": "2026-12-12T09:09:36.5598709Z test_M12_not_found_is_scoped_no_match (g04.test_g04_r3_mutations.G04R3MutationTests.test_M12_not_found_is_scoped_no_match) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 365,
+        "excerpt": "2026-12-12T09:10:06.2828114Z test_M12_not_found_is_scoped_no_match (g04.test_g04_r3_mutations.G04R3MutationTests.test_M12_not_found_is_scoped_no_match) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M13_unsupported_reason_requires_explicit_policy_text",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M13_unsupported_reason_requires_explicit_policy_text",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 380,
+        "excerpt": "2026-12-12T09:09:36.5609456Z test_M13_unsupported_reason_requires_explicit_policy_text (g04.test_g04_r3_mutations.G04R3MutationTests.test_M13_unsupported_reason_requires_explicit_policy_text) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 366,
+        "excerpt": "2026-12-12T09:10:06.2837346Z test_M13_unsupported_reason_requires_explicit_policy_text (g04.test_g04_r3_mutations.G04R3MutationTests.test_M13_unsupported_reason_requires_explicit_policy_text) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M14_timeout_unknown_without_trace_and_explicit_g04_trace",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M14_timeout_unknown_without_trace_and_explicit_g04_trace",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 381,
+        "excerpt": "2026-12-12T09:09:36.5619882Z test_M14_timeout_unknown_without_trace_and_explicit_g04_trace (g04.test_g04_r3_mutations.G04R3MutationTests.test_M14_timeout_unknown_without_trace_and_explicit_g04_trace) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 367,
+        "excerpt": "2026-12-12T09:10:06.2846728Z test_M14_timeout_unknown_without_trace_and_explicit_g04_trace (g04.test_g04_r3_mutations.G04R3MutationTests.test_M14_timeout_unknown_without_trace_and_explicit_g04_trace) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M15_replay_missing_source_not_live_bank_failure",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M15_replay_missing_source_not_live_bank_failure",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 382,
+        "excerpt": "2026-12-12T09:09:36.5650000Z test_M15_replay_missing_source_not_live_bank_failure (g04.test_g04_r3_mutations.G04R3MutationTests.test_M15_replay_missing_source_not_live_bank_failure) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 368,
+        "excerpt": "2026-12-12T09:10:06.2919928Z test_M15_replay_missing_source_not_live_bank_failure (g04.test_g04_r3_mutations.G04R3MutationTests.test_M15_replay_missing_source_not_live_bank_failure) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M16_calendar_dates_do_not_mutate_historical_capture",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M16_calendar_dates_do_not_mutate_historical_capture",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 383,
+        "excerpt": "2026-12-12T09:09:36.5651946Z test_M16_calendar_dates_do_not_mutate_historical_capture (g04.test_g04_r3_mutations.G04R3MutationTests.test_M16_calendar_dates_do_not_mutate_historical_capture) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 369,
+        "excerpt": "2026-12-12T09:10:06.2922167Z test_M16_calendar_dates_do_not_mutate_historical_capture (g04.test_g04_r3_mutations.G04R3MutationTests.test_M16_calendar_dates_do_not_mutate_historical_capture) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M17_news_dedup_dates_and_inclusive_window",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M17_news_dedup_dates_and_inclusive_window",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 384,
+        "excerpt": "2026-12-12T09:09:36.5723272Z test_M17_news_dedup_dates_and_inclusive_window (g04.test_g04_r3_mutations.G04R3MutationTests.test_M17_news_dedup_dates_and_inclusive_window) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 370,
+        "excerpt": "2026-12-12T09:10:06.3071932Z test_M17_news_dedup_dates_and_inclusive_window (g04.test_g04_r3_mutations.G04R3MutationTests.test_M17_news_dedup_dates_and_inclusive_window) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M18_generic_services_word_is_not_a_news_topic",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M18_generic_services_word_is_not_a_news_topic",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 385,
+        "excerpt": "2026-12-12T09:09:36.5789247Z test_M18_generic_services_word_is_not_a_news_topic (g04.test_g04_r3_mutations.G04R3MutationTests.test_M18_generic_services_word_is_not_a_news_topic) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 371,
+        "excerpt": "2026-12-12T09:10:06.3142119Z test_M18_generic_services_word_is_not_a_news_topic (g04.test_g04_r3_mutations.G04R3MutationTests.test_M18_generic_services_word_is_not_a_news_topic) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M19_pagination_uses_same_run_token_once",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M19_pagination_uses_same_run_token_once",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 386,
+        "excerpt": "2026-12-12T09:09:36.5800317Z test_M19_pagination_uses_same_run_token_once (g04.test_g04_r3_mutations.G04R3MutationTests.test_M19_pagination_uses_same_run_token_once) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 372,
+        "excerpt": "2026-12-12T09:10:06.3163851Z test_M19_pagination_uses_same_run_token_once (g04.test_g04_r3_mutations.G04R3MutationTests.test_M19_pagination_uses_same_run_token_once) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M20_valid_zero_rss_items_differ_from_invalid_xml",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M20_valid_zero_rss_items_differ_from_invalid_xml",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 387,
+        "excerpt": "2026-12-12T09:09:36.5807145Z test_M20_valid_zero_rss_items_differ_from_invalid_xml (g04.test_g04_r3_mutations.G04R3MutationTests.test_M20_valid_zero_rss_items_differ_from_invalid_xml) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 373,
+        "excerpt": "2026-12-12T09:10:06.3169950Z test_M20_valid_zero_rss_items_differ_from_invalid_xml (g04.test_g04_r3_mutations.G04R3MutationTests.test_M20_valid_zero_rss_items_differ_from_invalid_xml) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M21_destination_requires_independent_review",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M21_destination_requires_independent_review",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 388,
+        "excerpt": "2026-12-12T09:09:36.5819477Z test_M21_destination_requires_independent_review (g04.test_g04_r3_mutations.G04R3MutationTests.test_M21_destination_requires_independent_review) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 374,
+        "excerpt": "2026-12-12T09:10:06.3181388Z test_M21_destination_requires_independent_review (g04.test_g04_r3_mutations.G04R3MutationTests.test_M21_destination_requires_independent_review) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M22_random_ids_and_reordered_calls_keep_semantics",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M22_random_ids_and_reordered_calls_keep_semantics",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 389,
+        "excerpt": "2026-12-12T09:09:36.5875768Z test_M22_random_ids_and_reordered_calls_keep_semantics (g04.test_g04_r3_mutations.G04R3MutationTests.test_M22_random_ids_and_reordered_calls_keep_semantics) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 375,
+        "excerpt": "2026-12-12T09:10:06.3234593Z test_M22_random_ids_and_reordered_calls_keep_semantics (g04.test_g04_r3_mutations.G04R3MutationTests.test_M22_random_ids_and_reordered_calls_keep_semantics) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M23_missing_or_malformed_finding_evidence_is_rejected",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M23_missing_or_malformed_finding_evidence_is_rejected",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 390,
+        "excerpt": "2026-12-12T09:09:36.5894744Z test_M23_missing_or_malformed_finding_evidence_is_rejected (g04.test_g04_r3_mutations.G04R3MutationTests.test_M23_missing_or_malformed_finding_evidence_is_rejected) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 376,
+        "excerpt": "2026-12-12T09:10:06.3253966Z test_M23_missing_or_malformed_finding_evidence_is_rejected (g04.test_g04_r3_mutations.G04R3MutationTests.test_M23_missing_or_malformed_finding_evidence_is_rejected) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M24_missing_fixed_record_is_rejected_by_verifier",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M24_missing_fixed_record_is_rejected_by_verifier",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 391,
+        "excerpt": "2026-12-12T09:09:36.5916373Z test_M24_missing_fixed_record_is_rejected_by_verifier (g04.test_g04_r3_mutations.G04R3MutationTests.test_M24_missing_fixed_record_is_rejected_by_verifier) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 377,
+        "excerpt": "2026-12-12T09:10:06.3328980Z test_M24_missing_fixed_record_is_rejected_by_verifier (g04.test_g04_r3_mutations.G04R3MutationTests.test_M24_missing_fixed_record_is_rejected_by_verifier) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M25_tampered_member_and_traversal_are_rejected",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M25_tampered_member_and_traversal_are_rejected",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 392,
+        "excerpt": "2026-12-12T09:09:36.8140807Z test_M25_tampered_member_and_traversal_are_rejected (g04.test_g04_r3_mutations.G04R3MutationTests.test_M25_tampered_member_and_traversal_are_rejected) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 378,
+        "excerpt": "2026-12-12T09:10:06.6009773Z test_M25_tampered_member_and_traversal_are_rejected (g04.test_g04_r3_mutations.G04R3MutationTests.test_M25_tampered_member_and_traversal_are_rejected) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M26_partial_conflict_and_unknown_findings_are_preserved",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M26_partial_conflict_and_unknown_findings_are_preserved",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 393,
+        "excerpt": "2026-12-12T09:09:36.8168521Z test_M26_partial_conflict_and_unknown_findings_are_preserved (g04.test_g04_r3_mutations.G04R3MutationTests.test_M26_partial_conflict_and_unknown_findings_are_preserved) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 379,
+        "excerpt": "2026-12-12T09:10:06.6035512Z test_M26_partial_conflict_and_unknown_findings_are_preserved (g04.test_g04_r3_mutations.G04R3MutationTests.test_M26_partial_conflict_and_unknown_findings_are_preserved) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M27_duplicate_occurrence_merges_but_independent_product_does_not",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M27_duplicate_occurrence_merges_but_independent_product_does_not",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 394,
+        "excerpt": "2026-12-12T09:09:36.8174992Z test_M27_duplicate_occurrence_merges_but_independent_product_does_not (g04.test_g04_r3_mutations.G04R3MutationTests.test_M27_duplicate_occurrence_merges_but_independent_product_does_not) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 380,
+        "excerpt": "2026-12-12T09:10:06.6041573Z test_M27_duplicate_occurrence_merges_but_independent_product_does_not (g04.test_g04_r3_mutations.G04R3MutationTests.test_M27_duplicate_occurrence_merges_but_independent_product_does_not) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M28_replay_is_deterministic_for_same_capture",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M28_replay_is_deterministic_for_same_capture",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 395,
+        "excerpt": "2026-12-12T09:09:37.0337496Z test_M28_replay_is_deterministic_for_same_capture (g04.test_g04_r3_mutations.G04R3MutationTests.test_M28_replay_is_deterministic_for_same_capture) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 381,
+        "excerpt": "2026-12-12T09:10:06.8572245Z test_M28_replay_is_deterministic_for_same_capture (g04.test_g04_r3_mutations.G04R3MutationTests.test_M28_replay_is_deterministic_for_same_capture) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M29_sdk_timeout_oversize_and_invalid_token_regressions",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M29_sdk_timeout_oversize_and_invalid_token_regressions",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 396,
+        "excerpt": "2026-12-12T09:09:37.0465298Z test_M29_sdk_timeout_oversize_and_invalid_token_regressions (g04.test_g04_r3_mutations.G04R3MutationTests.test_M29_sdk_timeout_oversize_and_invalid_token_regressions) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 382,
+        "excerpt": "2026-12-12T09:10:06.8825976Z test_M29_sdk_timeout_oversize_and_invalid_token_regressions (g04.test_g04_r3_mutations.G04R3MutationTests.test_M29_sdk_timeout_oversize_and_invalid_token_regressions) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M30_both_banks_extract_with_shared_fact_projection",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M30_both_banks_extract_with_shared_fact_projection",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 397,
+        "excerpt": "2026-12-12T09:09:37.0498468Z test_M30_both_banks_extract_with_shared_fact_projection (g04.test_g04_r3_mutations.G04R3MutationTests.test_M30_both_banks_extract_with_shared_fact_projection) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 383,
+        "excerpt": "2026-12-12T09:10:06.8894581Z test_M30_both_banks_extract_with_shared_fact_projection (g04.test_g04_r3_mutations.G04R3MutationTests.test_M30_both_banks_extract_with_shared_fact_projection) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    },
+    {
+      "criterion": "EV08",
+      "frozen_suite": "acceptance",
+      "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M31_offline_preflight_failure_is_explicit_and_does_not_launch",
+      "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M31_offline_preflight_failure_is_explicit_and_does_not_launch",
+      "expected": "PASS",
+      "observed": "PASS",
+      "adaptation": "Exact frozen required test ID and byte-identical test source.",
+      "linux": {
+        "job": "accept_linux",
+        "line": 398,
+        "excerpt": "2026-12-12T09:09:37.0511932Z test_M31_offline_preflight_failure_is_explicit_and_does_not_launch (g04.test_g04_r3_mutations.G04R3MutationTests.test_M31_offline_preflight_failure_is_explicit_and_does_not_launch) ... ok",
+        "observed": "PASS"
+      },
+      "windows": {
+        "job": "accept_windows",
+        "line": 384,
+        "excerpt": "2026-12-12T09:10:06.8911950Z test_M31_offline_preflight_failure_is_explicit_and_does_not_launch (g04.test_g04_r3_mutations.G04R3MutationTests.test_M31_offline_preflight_failure_is_explicit_and_does_not_launch) ... ok",
+        "observed": "PASS"
+      },
+      "scope": "evaluator/fixture regression run before historical dev13 install"
+    }
+  ],
+  "conclusion": {
+    "stable_offline_criteria": "PASS 8/8; all 62 required criterion-to-test assignments covered, 53 unique IDs; no outstanding required ID",
+    "missing_required_assignments": 0,
+    "tests_rerun": false,
+    "scope": "Distributed Core and Acceptance CI evidence, not official execution of immutable dev13-only runner with stable Wheel. Windows Core exact IDs not printed; Linux individual IDs and Windows complete suite corroboration. Evaluator fixtures are not actual bank acceptance. GOLD_PENDING independent.",
+    "cloud_durability": "NOT_EVALUATED",
+    "st_g4": "NOT_EVALUATED; owner-accepted nonblocking exception"
+  }
+}

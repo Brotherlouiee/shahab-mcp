@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "mission_id": "TASK-4.1-P4-G3-SCOPE-CLOSURE",
+  "repository": "Brotherlouiee/shahab-artifact-exchange",
+  "visibility": "public-reviewed; screened graph/reports; member manifest verified",
+  "asset_id": 866491918,
+  "release_id": 478602574,
+  "delivery_id": "214a3d53-a36c-5aef-bccb-4821ed008985",
+  "filename": "TASK-4.1-P4-G3-FINAL-SEMANTIC-CORRECTION.zip",
+  "download_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/download/shahab-artifact/TASK-4.1-P4-G3-SCOPE-CLOSURE/214a3d53-a36c-5aef-bccb-4821ed008985/TASK-4.1-P4-G3-FINAL-SEMANTIC-CORRECTION.zip",
+  "release_url": "https://github.com/Brotherlouiee/shahab-artifact-exchange/releases/tag/shahab-artifact/TASK-4.1-P4-G3-SCOPE-CLOSURE/214a3d53-a36c-5aef-bccb-4821ed008985",
+  "size_bytes": 538042,
+  "sha256": "ed5a7b15a85c5c8e286b5901fe944a8256c5174942ddf5cb938f35721f29306f",
+  "created_at_utc": "2026-12-11T17:42:42.606531Z",
+  "expires_at_utc": "2026-12-18T17:42:42.606531Z",
+  "hold": true,
+  "state": "uploaded",
+  "download_verification": "PASS: actual artifact download bytes read back and matched size/SHA-256",
+  "verified_asset_sha256": "ed5a7b15a85c5c8e286b5901fe944a8256c5174942ddf5cb938f35721f29306f",
+  "verified_download_size_bytes": 538042,
+  "owner_acknowledgement": "pending; delivery remains on hold",
+  "source_pr": "https://github.com/Brotherlouiee/shahab-mcp/pull/15",
+  "source_head_at_packaging": "b5ea20060e42e3b58c2325e413bd7907c214d80b",
+  "supersedes_delivery_id": "88118999-7640-58fa-8d4a-a152bbfb6ed6",
+  "superseded_assets_preserved": [
+    866218426,
+    866198318
+  ]
+}

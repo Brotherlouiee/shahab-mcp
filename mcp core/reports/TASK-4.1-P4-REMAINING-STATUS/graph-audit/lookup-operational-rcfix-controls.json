@@ -1,0 +1,86 @@
+{
+  "mission": "TASK-4.1-P4-G3-RETRIEVAL-RCFIX",
+  "candidate_sha256": "7c7e4964e11ff59239daafb832a9d1b077ff24481b6910d97106e89e05e88bfd",
+  "checks": {
+    "candidate_exact_hash": {
+      "status": "PASS",
+      "expected": "7c7e4964e11ff59239daafb832a9d1b077ff24481b6910d97106e89e05e88bfd"
+    },
+    "all_graph_source_locators_parse_and_are_in_bounds": {
+      "status": "PASS",
+      "nodes": 170
+    },
+    "all_nodes_use_one_of_two_approved_source_files": {
+      "status": "PASS"
+    },
+    "empty_query_fallback": {
+      "status": "PASS"
+    },
+    "no_match_fallback": {
+      "status": "PASS"
+    },
+    "graph_hash_mismatch_fallback": {
+      "status": "PASS",
+      "tested_on_temporary_copy": true
+    },
+    "invalid_manifest_fallback": {
+      "status": "PASS",
+      "tested_on_temporary_copy": true
+    },
+    "cli_import_and_execution": {
+      "status": "PASS",
+      "evidence": "46/46 operational invocations exited 0 with VERIFIED_FILES_LOOKUP"
+    },
+    "all_output_rows_have_valid_source_and_read_flag": {
+      "status": "PASS",
+      "rows": 627
+    },
+    "unique_output_node_ids_within_each_question": {
+      "status": "PASS",
+      "questions": 46
+    },
+    "one_step_neighbor_edges_exist_with_returned_relation_and_confidence": {
+      "status": "PASS",
+      "related_rows": 397
+    },
+    "direct_matches_within_limit_5": {
+      "status": "PASS",
+      "rows": 230
+    },
+    "related_per_match_within_3": {
+      "status": "PASS"
+    },
+    "graph_sources_manifest_and_docs_unchanged": {
+      "status": "PASS"
+    },
+    "previous_operational_case_regressions": {
+      "status": "NONE",
+      "newly_successful_cases": [
+        "HIST-C08-en",
+        "HIST-S09-failure-vs-absence",
+        "R04_English_multihop",
+        "R06_budget_retry_combined",
+        "R08_ambiguous_source"
+      ]
+    },
+    "remaining_miss": {
+      "status": "DOCUMENTED",
+      "case": "HIST-C08-fa",
+      "missing_anchor": {
+        "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "line": 129
+      }
+    },
+    "all_46_outputs_preserve_cli_json_contract": {
+      "status": "PASS",
+      "schema": "status/note/matches; match and related row fields preserved"
+    },
+    "no_item_level_regressions_from_previous_operational_run": {
+      "status": "PASS",
+      "query_regressions": 0,
+      "anchor_regressions": 0,
+      "node_regressions": 0
+    }
+  },
+  "outcome": "TARGETS_MET"
+}
