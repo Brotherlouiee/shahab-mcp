@@ -790,10 +790,10 @@
   "final_migration_2026_12_12": {
     "P4-G1": "PARTIAL_LOCAL_RUNTIME_PASS_CONFIG_PUBLISH_AND_FRESH_SESSION_PENDING",
     "P4-G2": "PASS_PREVIOUS_EVIDENCE_PRESERVED",
-    "P4-G3": "PASS_PREVIOUS_EVIDENCE_PRESERVED; target preflight graph validator TypeError remains separate",
+    "P4-G3": "PASS_PREVIOUS_EVIDENCE_PRESERVED; target environment graph manifest inputs/outputs hash verified",
     "P4-G4": "PARTIAL_ACTIVATION_NOT_EVALUATED_OWNER_EXCEPTION_RECORDED",
-    "P4-G5": "PARTIAL_CORE_AND_ACCEPTANCE_CI_PENDING",
-    "P4-G6": "PASS_LOCAL_LINUX_AND_CORE_WINDOWS_LINUX_AND_PACKAGE3_WINDOWS_LINUX_POWERSHELL_CI",
+    "P4-G5": "PARTIAL; stable acceptance and frozen historical replay CI passed on Linux/Windows; final criteria mapping and ST-G4 disposition remain separately tracked",
+    "P4-G6": "PASS_CORE_LINUX_WINDOWS_AND_PACKAGE3_LINUX_WINDOWS_POWERSHELL_AND_ACCEPTANCE_HARNESS_LINUX_WINDOWS",
     "P4-G7": "NOT_EVALUATED_OWNER_DECISION_REQUIRED",
     "report": "TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-FA.md"
   }

@@ -3,7 +3,7 @@
   "mission": "TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-20261212",
   "repository": "Brotherlouiee/shahab-mcp",
   "branch": "evidence/task4-1-r4-status-scope-20261208",
-  "tested_code_head": "c497e4d0e6cc1129e03ee28f8e20b9114c2d7a04",
+  "tested_code_head": "9a690e98e204b9b3adcf7c8f5fc467fe947195c1",
   "environment": {
     "name": "SHAHAB-MCP-DEVELOPMENT",
     "python": "3.12.14",
@@ -66,32 +66,37 @@
       "lock_checks": "PASS",
       "stdio_restart": "PASS",
       "r4_manifest_rows": "36 verified; 37 declared",
-      "graph_validator": "FAIL TypeError",
+      "graph_validator": "PASS: manifest input/output hashes match",
       "provider_policy": "NOT_VERIFIED",
       "live_bank_requests": "NOT_RUN"
     }
   ],
   "github_actions": {
     "package3": {
-      "run_id": 48949659697,
+      "run_id": 48950228886,
       "status": "success",
-      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48949659697",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48950228886",
       "linux": "success",
       "windows": "success",
       "powershell_5_1": "success",
       "powershell_7": "success"
     },
     "core_step04": {
-      "run_id": 48949659637,
+      "run_id": 48950228677,
       "status": "success",
-      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48949659637",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48950228677",
       "linux": "success",
       "windows": "success"
     },
     "acceptance_harness": {
-      "run_id": 48949659715,
-      "status": "in_progress",
-      "head_sha": "c497e4d0e6cc1129e03ee28f8e20b9114c2d7a04"
+      "run_id": 48950228679,
+      "status": "success",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48950228679",
+      "linux": "success",
+      "windows": "success",
+      "powershell_5_1": "success",
+      "powershell_7": "success",
+      "frozen_package2_replay": "success on respective Linux/Windows runners"
     }
   },
   "cloud_configuration": {
@@ -106,8 +111,15 @@
     "skill_revision_13_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
     "pyproject_sha256": "16b3a785263abc6ec067f8a73406ab563caa01fbe9e94325718eef7aa83f442d",
     "requirements_lock_sha256": "37294d602fe5b50dde5fea39a2cce2009a01e29b77776934d9a99b17d083570e",
-    "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d"
+    "graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
+    "package2_freeze_v2_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+    "package2_runner_sha256": "f61ff64371b7b78bbf7bcc3abac28c3b22174d30ff8faf8e62959aa9341e5d21",
+    "source_crosswalk_sha256": "983bb73347d8c67261f37308dc7ef9dc2c244b608b499b3e6d857280b8659587",
+    "graph_manifest_sha256": "ded4eb6c4d21b189baf116a69361ba9b3b45dd0ceac37904d47121c39da4b6f6",
+    "lookup_knowledge_sha256": "7c7e4964e11ff59239daafb832a9d1b077ff24481b6910d97106e89e05e88bfd",
+    "core_runtime_init_sha256": "90b3258175f549b68187945c52abe4205dcdc89b50eb2ae3bfee6485fb428e42",
+    "protected_paths_changed_since_baseline": false
   },
-  "disposition": "PARTIAL_PENDING_ACCEPTANCE_CI_AND_CLOUD_PUBLISH_FRESH_SESSION",
-  "owner_exception": "ST-G4 activation remains NOT_EVALUATED; owner exception is documentary and is not technical PASS."
+  "disposition": "PARTIAL_PENDING_CLOUD_CONFIG_PUBLISH_AND_FRESH_PRIMARY_SESSION",
+  "owner_exception": "Recorded in st-g4-final-status.json under owner_exception and acceptance_disposition; technical activation remains NOT_EVALUATED."
 }

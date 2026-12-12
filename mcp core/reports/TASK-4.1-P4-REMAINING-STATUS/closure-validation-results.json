@@ -141,41 +141,50 @@
         "stdio_restart": "PASS",
         "r4_declared_count": "37",
         "r4_unique_rows": "36",
-        "graph_validator": "FAIL TypeError",
-        "live_bank_requests": "NOT_RUN"
+        "graph_validator": "PASS: all manifest inputs and graph outputs match",
+        "live_bank_requests": "NOT_RUN",
+        "r4_manifest_count": "PARTIAL: 37 declared; 36 unique entries verified"
       },
       {
         "command": "GitHub Actions for changed HEAD",
-        "status": "PARTIAL",
+        "status": "PASS",
         "note": "Requires push/readback; no result asserted here.",
         "completed": {
           "package3": {
-            "run_id": 48949659697,
+            "run_id": 48950228886,
             "conclusion": "success",
             "linux": "success",
             "windows": "success",
             "powershell_5_1": "success",
             "powershell_7": "success",
-            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48949659697"
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48950228886"
           },
           "core": {
-            "run_id": 48949659637,
+            "run_id": 48950228677,
             "conclusion": "success",
             "linux": "success",
             "windows": "success",
-            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48949659637"
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48950228677"
           },
           "acceptance": {
-            "run_id": 48949659715,
-            "status": "in_progress"
+            "run_id": 48950228679,
+            "conclusion": "success",
+            "linux": "success",
+            "windows": "success",
+            "powershell_5_1": "success",
+            "powershell_7": "success",
+            "stable_candidate_stdio": "success",
+            "historical_package2_replay": "success on respective Linux/Windows runners",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48950228679"
           }
         }
       }
     ],
     "limitations": [
-      "Cloud configuration draft requires publication; fresh primary session not yet evaluated.",
-      "R4 manifest count inconsistency and existing graph validator TypeError preserved; no protected graph/source altered.",
-      "ST-G4 activation remains NOT_EVALUATED under owner exception."
-    ]
+      "ST-G4 activation remains NOT_EVALUATED under owner exception.",
+      "R4 manifest declares 37 published files but contains 36 unique paths; all 36 listed payloads verified.",
+      "Cloud configuration draft requires publish; fresh primary session remains NOT_EVALUATED."
+    ],
+    "tested_code_head": "9a690e98e204b9b3adcf7c8f5fc467fe947195c1"
   }
 }

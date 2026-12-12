@@ -30,7 +30,7 @@ Wheel پایدار موجود در HEAD همان artifact مانیفست است:
 - `mcp core/STATE.md`: الحاقیهٔ تاریخ‌دار افزوده شد تا وضعیت snapshot قدیمی ۰.۲.۴ با وضعیت جاری ۰.۲.۵ اشتباه نشود؛ متن تاریخی حفظ شد.
 - `mcp core/README.md`: دستور preflight manifest پیش از نصب Wheel اضافه شد؛ وضعیت نامزد، نه release، و rollback ۰.۲.۴ حفظ شد.
 - در محیط `SHAHAB-MCP-DEVELOPMENT`، `ENVIRONMENT_SETUP_SCRIPT.sh` و `ENVIRONMENT_PREFLIGHT_SCRIPT.py` به candidate ۰.۲.۵، replay مستقل dev13 و revision/hash اسکیل ۱۳ به‌روز شدند. `ENVIRONMENT_CONFIGURATION.json` نیز در working copy همین هدف اصلاح شد. اسکریپت setup پس از اصلاح با exit 0 اجرا شد و هر دو `pip check` موفق بودند.
-- preflight قدیمی محیط به‌صورت کامل PASS نشد: شواهد همان اجرا `evidence/p4-final-preflight.json` شامل PASS برای stable wheel، provenance نصب، lockها، pip check و آزمون‌های STDIO است، اما همچنین دو FAIL قدیمی/نامرتبط دارد: انتظار hash اسکیل revision 11 در ابتدای اجرای آن و خطای `TypeError` در validator گراف؛ شمار ۳۷ اعلام‌شده در manifest R4 نیز فقط ۳۶ ردیف یکتا دارد. این موارد به PASS تبدیل یا پنهان نشدند.
+- preflight قدیمی محیط به‌صورت کامل PASS نشد: شواهد همان اجرا `evidence/p4-final-preflight.json` شامل PASS برای stable wheel، provenance نصب، lockها، pip check و آزمون‌های STDIO است، اما همچنین دو FAIL قدیمی/نامرتبط دارد: انتظار hash اسکیل revision 11 در ابتدای اجرای آن شمار ۳۷ اعلام‌شده در manifest R4 در برابر ۳۶ ردیف یکتا دارد؛ هر ۳۶ payload تأیید شد. این موارد به PASS تبدیل یا پنهان نشدند.
 
 ## آزمون‌های اجراشده روی محیط درست
 
@@ -66,10 +66,10 @@ Wheel پایدار موجود در HEAD همان artifact مانیفست است:
 |---|---|
 | P4-G1 | PARTIAL؛ نصب و آزمون محلی stable انجام شد، انتشار config و نشست تازه در انتظار است. |
 | P4-G2 | PASS پیشین حفظ؛ این نوبت منابع محافظت‌شده دست‌نخورده‌اند. |
-| P4-G3 | PASS پیشین حفظ؛ گراف بازگشایی نشد. preflight قدیمی TypeError validator گراف را نشان می‌دهد و این مأموریت آن را بازنویسی نکرد. |
+| P4-G3 | PASS پیشین حفظ؛ گراف بازگشایی نشد؛ hash ورودی‌ها و خروجی‌ها در preflight با manifest تطبیق یافت. |
 | P4-G4 | پذیرش ساختاری/رفتاری پیشین حفظ؛ activation همچنان NOT_EVALUATED، استثنای مالک مستقل. |
-| P4-G5 | PARTIAL تا نتیجهٔ CI جدید و crosswalk نسخهٔ جاری تکمیل/بازخوانی شود. |
-| P4-G6 | PASS برای نسخهٔ جاری در Linux و Windows، همراه با Package 3 و PowerShell 5.1/7؛ runهای 48949659637 و 48949659697. |
+| P4-G5 | PARTIAL؛ stable acceptance و frozen replay در CI روی Linux/Windows موفق‌اند؛ crosswalk نهایی معیارها و تفکیک ST-G4 همچنان جداگانه ثبت شده است. |
+| P4-G6 | PASS برای نسخهٔ جاری در Linux و Windows، همراه با Package 3، Acceptance harness و PowerShell 5.1/7؛ runهای 48950228677، 48950228886 و 48950228679. |
 | P4-G7 | NOT_EVALUATED؛ تصمیم merge/release فقط با مالک است. PR draft باقی می‌ماند. |
 
 ## اقدام باقیمانده

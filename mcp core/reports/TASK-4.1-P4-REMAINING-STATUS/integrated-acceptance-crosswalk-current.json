@@ -1587,17 +1587,22 @@
     }
   },
   "current_migration_execution": {
-    "tested_code_head": "c497e4d0e6cc1129e03ee28f8e20b9114c2d7a04",
+    "tested_code_head": "9a690e98e204b9b3adcf7c8f5fc467fe947195c1",
     "candidate_version": "0.2.5",
     "candidate_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
     "local_current_candidate_checks": "PASS",
-    "package3_ci_run": 48949659697,
-    "core_ci_run": 48949659637,
+    "package3_ci_run": 48950228886,
+    "core_ci_run": 48950228677,
     "acceptance_ci_run": {
-      "id": 48949659715,
-      "status": "in_progress"
+      "id": 48950228679,
+      "status": "success",
+      "linux": "success",
+      "windows": "success",
+      "powershell_5_1": "success",
+      "powershell_7": "success"
     },
     "environment": "PASS_TEMP_RUNTIME; draft requires publish; fresh primary session NOT_EVALUATED",
-    "st_g4": "activation NOT_EVALUATED; owner exception recorded independently"
+    "st_g4": "activation NOT_EVALUATED; owner exception recorded independently",
+    "integrated_disposition": "PARTIAL_PENDING_FINAL_CRITERIA_RECONCILIATION_AND_ENVIRONMENT_FRESH_SESSION"
   }
 }

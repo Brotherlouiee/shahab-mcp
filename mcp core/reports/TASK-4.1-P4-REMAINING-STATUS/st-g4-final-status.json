@@ -37,5 +37,20 @@
     "activation_status": "NOT_EVALUATED",
     "gate_result": "P4-G1/P4-G4/P4-G5 remain partial pending visible primary-session activation evidence."
   },
-  "previous_reason": "A fresh ephemeral Codex CLI session initialized but could not reach its ChatGPT backend (proxy HTTP CONNECT 403); this was a secondary session and is not evidence about the primary session selected by the owner."
+  "previous_reason": "A fresh ephemeral Codex CLI session initialized but could not reach its ChatGPT backend (proxy HTTP CONNECT 403); this was a secondary session and is not evidence about the primary session selected by the owner.",
+  "owner_exception": {
+    "recorded_date": "2026-12-12",
+    "source": "Owner message executing this attached mission in the current conversation",
+    "owner_text": [
+      "محدودیت احراز فعال‌سازی ST-G4 را به‌عنوان استثنای مستند، می پذیریم.",
+      "ادغام هم بعد از اصلاح همه این موارد انجام می شود."
+    ],
+    "scope": "Accepts the ST-G4 activation observability limitation as a documentary exception for the final package decision only; does not accept or waive other technical failures, wheel/hash mismatches, tests, environment deployment, or current acceptance gaps.",
+    "acceptance_disposition": "ACCEPTED_DOCUMENTARY_EXCEPTION_NON_BLOCKING_FOR_PACKAGE_DECISION"
+  },
+  "acceptance_disposition": {
+    "technical_activation_status": "NOT_EVALUATED",
+    "exception": "ACCEPTED_DOCUMENTARY_EXCEPTION_NON_BLOCKING_FOR_PACKAGE_DECISION",
+    "merge_release": "NOT_APPROVED; owner decision remains separate"
+  }
 }
