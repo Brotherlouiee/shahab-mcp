@@ -132,13 +132,44 @@
     {
       "id": "P4-G5",
       "status": "PARTIAL",
-      "evidence": "Stable 0.2.5 evidence is now recorded criterion by criterion and kept separate from frozen dev13 replay. ST-G4 technical activation remains NOT_EVALUATED under the owner-accepted nonblocking exception. The outstanding partial item is unpublished cloud configuration and fresh-session verification.",
+      "evidence": "All 8 stable offline EV groups reconciled to 62 required assignments in actual CI, 53 unique test IDs; no required ID missing. Frozen dev13 runner remains historical. Only Cloud publish and fresh primary session remain pending; ST-G4 nonblocking owner exception.",
       "open": [
         "Publish the saved environment configuration and verify 0.2.5 in a fresh primary session."
       ],
       "separate_status": "GOLD_PENDING live-bank semantic Gold remains independent.",
       "latest_evidence": {
-        "stable_criteria": "EV01-EV08 versioned evidence entries in integrated-acceptance-crosswalk-current.json",
+        "stable_criteria": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "size_bytes": 81555,
+          "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "criteria_passed": 8,
+          "required_assignments": 62,
+          "unique_test_ids": 53,
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ]
+        },
         "owner_exception": "ST-G4 accepted documentary exception; NONBLOCKING; technical activation NOT_EVALUATED",
         "cloud_configuration": "saved draft; requires publish and fresh-session verification"
       }
@@ -146,7 +177,30 @@
     {
       "id": "P4-G6",
       "status": "PASS",
-      "evidence": "Stable Wheel SHA 4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391; independent two-build byte comparison PASS. Local selector 14/14, installed stable contract 1/1, generator/Package 3 tests 8/8. CI bf14016: Core 48955504710, Package 3 48955504709, Acceptance 48955504773 all successful across required Linux/Windows and PS 5.1/7 scopes."
+      "evidence": "Stable Wheel SHA 4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391; independent two-build byte comparison PASS. Local selector 14/14, installed stable contract 1/1, generator/Package 3 tests 8/8. CI bf14016: Core 48955504710, Package 3 48955504709, Acceptance 48955504773 all successful across required Linux/Windows and PS 5.1/7 scopes.",
+      "latest_ci": [
+        {
+          "run_id": 48956095197,
+          "workflow": "Core Step 04 Windows validation",
+          "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "conclusion": "success",
+          "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+        },
+        {
+          "run_id": 48956095172,
+          "workflow": "Package 3 bank template and reuse",
+          "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "conclusion": "success",
+          "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+        },
+        {
+          "run_id": 48956095185,
+          "workflow": "Bank MCP acceptance harness",
+          "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "conclusion": "success",
+          "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+        }
+      ]
     },
     {
       "id": "P4-G7",
@@ -681,10 +735,11 @@
   "integrated_crosswalk": {
     "path": "integrated-acceptance-crosswalk-current.json",
     "criteria_count": 26,
-    "sha256": "16fff183c2c3fd650394d2d41707ee155de2e5737058a92b011687fc64a26c47",
-    "status": "CURRENT; ORIGINAL 26 HISTORICAL SOURCE ROWS UNCHANGED; EV AGGREGATES EXPLICIT",
+    "sha256": "e05b34bd73a93fbf97f37bb59442fb4e4b13c893f4b92dc9354e60f343299130",
+    "status": "CURRENT; original 26 criterion IDs and 6 historical aggregate gates retained; stable EV01–EV08 reconciled.",
     "additional_aggregate_gates": 6,
-    "total_displayed_rows": 32
+    "total_displayed_rows": 32,
+    "size_bytes": 171027
   },
   "skill_sync": {
     "path": "skill-sync-change-log.json",
@@ -710,7 +765,8 @@
   },
   "closure_validation_results": {
     "path": "closure-validation-results.json",
-    "sha256": "2f282eb306ebef047a8131a083b02fff65823d4af4aa4955c6eec427b900584d"
+    "sha256": "7d91b84c5ba8941d585b6a96c050d4c53935ddc54058b84b64859656a389aeac",
+    "size_bytes": 8084
   },
   "closure_evidence_index": {
     "path": "closure-evidence-index.json",
@@ -798,9 +854,11 @@
       "builds": 2,
       "output_size_bytes": 56180,
       "approved_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
-      "build_sha256": "da5d64178a17b3b44760524ecad7e7230cfb36d399d8d5b383d7dcd5bef4dd39",
+      "build_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
       "outputs_byte_identical_to_each_other_and_approved_wheel": true,
-      "environment": "Python 3.12.14, pip 25.0.1, setuptools 84.2.1, SOURCE_DATE_EPOCH=0"
+      "environment": "Python 3.12.14, pip 25.0.1, setuptools 84.2.1, SOURCE_DATE_EPOCH=0",
+      "source_archive_sha256": "da5d64178a17b3b44760524ecad7e7230cfb36d399d8d5b383d7dcd5bef4dd39",
+      "correction_note": "Previous build_sha256 was source archive SHA, not output SHA; aligned with wheel-0.2.5-manifest.json."
     },
     "r4_count_interpretation": "36 verified payload files plus the manifest itself = 37 total files; historical count-field ambiguity, no missing payload, no R4 content changes.",
     "st_g4": "technical activation NOT_EVALUATED; owner-accepted exception is NONBLOCKING for package acceptance.",
@@ -829,5 +887,38 @@
       }
     ],
     "merge_tag_release": false
+  },
+  "stable_acceptance_documentary_reconciliation": {
+    "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+    "size_bytes": 81555,
+    "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+    "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+    "criteria_passed": 8,
+    "required_assignments": 62,
+    "unique_test_ids": 53,
+    "ci_runs": [
+      {
+        "run_id": 48956095197,
+        "workflow": "Core Step 04 Windows validation",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+      },
+      {
+        "run_id": 48956095172,
+        "workflow": "Package 3 bank template and reuse",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+      },
+      {
+        "run_id": 48956095185,
+        "workflow": "Bank MCP acceptance harness",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+      }
+    ],
+    "status": "PASS_OFFLINE_8_OF_8"
   }
 }

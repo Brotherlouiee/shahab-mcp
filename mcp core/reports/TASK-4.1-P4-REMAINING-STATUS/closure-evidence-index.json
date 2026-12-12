@@ -180,32 +180,38 @@
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/integrated-acceptance-crosswalk-current.json",
       "role": "Criterion-level frozen dev13 and stable candidate evidence",
-      "size_bytes": 105801,
-      "sha256": "4b2ea406cf12ee56501afe968c0fc98dc5352ed24722475cd1ba5296514fedd6"
+      "size_bytes": 171027,
+      "sha256": "e05b34bd73a93fbf97f37bb59442fb4e4b13c893f4b92dc9354e60f343299130"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/gate-matrix.json",
       "role": "Current gate status and nonblocking owner exception",
-      "size_bytes": 43729,
-      "sha256": "75963a43214507d4cc1aec605d6f9e332f2a886f8661f690af3ca7af012d61d2"
+      "size_bytes": 47574,
+      "sha256": "1b7a82677105ef21230c9bd5ef70251ffb934ac9b6e361ca1de4124335df45a4"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/current-migration-evidence.json",
       "role": "Local verification and current cloud durability status",
-      "size_bytes": 6221,
-      "sha256": "cc82fedb37e97111039b7d5b9c959d4845705b7039c738172578db8c4f48e732"
+      "size_bytes": 7610,
+      "sha256": "72c637411ac5a989aa3a494e154bcedda70e9efb324066f02515ca1285f457ef"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/closure-validation-results.json",
       "role": "Current local, environment and workflow checks",
-      "size_bytes": 5888,
-      "sha256": "f80e1ebc9fd50fad8f8d1dd2e7088440125607250ec0d5d08dd3268daa1c0b2d"
+      "size_bytes": 8084,
+      "sha256": "7d91b84c5ba8941d585b6a96c050d4c53935ddc54058b84b64859656a389aeac"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-FA.md",
       "role": "Final task report",
-      "size_bytes": 6335,
-      "sha256": "00cfa5653518e0ddbc99b79212b6cdaee3f81d0476efe27a31edd687579156f7"
+      "size_bytes": 8987,
+      "sha256": "93a230720fe84205212e719058c21da3b620b93c454c106a692d098c2f47b295"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+      "role": "Exact stable 0.2.5 CI criterion/test-ID reconciliation",
+      "size_bytes": 81555,
+      "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927"
     }
   ],
   "documentary_correction": {
@@ -243,9 +249,11 @@
         "interpretation": "Current mapping approved separately; immutable oracle and previous results retain their as-of pending text and exact bytes."
       }
     },
-    "current_crosswalk_sha256": "4b2ea406cf12ee56501afe968c0fc98dc5352ed24722475cd1ba5296514fedd6",
-    "current_gate_matrix_sha256": "75963a43214507d4cc1aec605d6f9e332f2a886f8661f690af3ca7af012d61d2",
-    "note": "Archived 708062-byte delivery ZIP remains immutable; current documentation is in PR15."
+    "current_crosswalk_sha256": "e05b34bd73a93fbf97f37bb59442fb4e4b13c893f4b92dc9354e60f343299130",
+    "current_gate_matrix_sha256": "1b7a82677105ef21230c9bd5ef70251ffb934ac9b6e361ca1de4124335df45a4",
+    "note": "Archived 708062-byte delivery ZIP remains immutable; current documentation is in PR15.",
+    "previous_current_crosswalk_sha256": "4b2ea406cf12ee56501afe968c0fc98dc5352ed24722475cd1ba5296514fedd6",
+    "previous_current_gate_matrix_sha256": "75963a43214507d4cc1aec605d6f9e332f2a886f8661f690af3ca7af012d61d2"
   },
   "current_migration_execution": {
     "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-FA.md",
@@ -283,6 +291,38 @@
         "conclusion": "success",
         "head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
         "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48955504773"
+      }
+    ]
+  },
+  "stable_acceptance_documentary_reconciliation": {
+    "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+    "size_bytes": 81555,
+    "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+    "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+    "criteria_passed": 8,
+    "required_assignments": 62,
+    "unique_test_ids": 53,
+    "ci_runs": [
+      {
+        "run_id": 48956095197,
+        "workflow": "Core Step 04 Windows validation",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+      },
+      {
+        "run_id": 48956095172,
+        "workflow": "Package 3 bank template and reuse",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+      },
+      {
+        "run_id": 48956095185,
+        "workflow": "Bank MCP acceptance harness",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
       }
     ]
   }

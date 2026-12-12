@@ -52,5 +52,6 @@
     "technical_activation_status": "NOT_EVALUATED",
     "exception": "ACCEPTED_DOCUMENTARY_EXCEPTION_NON_BLOCKING_FOR_PACKAGE_DECISION",
     "merge_release": "NOT_APPROVED; owner decision remains separate"
-  }
+  },
+  "current_disposition_note": "Owner documentary exception is accepted and nonblocking. owner_next_test and latest_attempt.gate_result describe the previous activation attempt, not a remaining requirement for package closure."
 }

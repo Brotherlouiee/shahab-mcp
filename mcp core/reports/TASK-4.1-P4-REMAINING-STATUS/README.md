@@ -1,5 +1,9 @@
 # TASK-4.1 Package 4 — current closure status
 
+## Current — stable acceptance evidence reconciled (2026-12-12)
+
+**8/8 EV groups, 62 criterion-to-test assignments, 53 unique IDs** reconciled against actual CI at `8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd`. See [test-ID evidence](stable-0.2.5-ci-criterion-reconciliation.json), [crosswalk](integrated-acceptance-crosswalk-current.json), [gates](gate-matrix.json). No official frozen runner invocation on stable claimed. ST-G4 technically NOT_EVALUATED, accepted owner exception NONBLOCKING. Only Cloud persistence (correct ref, publish, fresh primary session) remains technically open. Final owner acceptance and merge/tag/release pending; GOLD_PENDING separate. **All sections below are historical snapshots superseded for current status by this section.**
+
 **Status: GRAPH_AND_LOOKUP_OWNER_ACCEPTED_ST_G4_OPEN / PARTIAL.** PR #15 remains OPEN and draft. Final package acceptance, merge, Tag and product release remain pending. The material below “Historical preflight snapshot” is retained for audit only.
 
 

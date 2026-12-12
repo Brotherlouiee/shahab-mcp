@@ -385,11 +385,44 @@
         "evidence_scope": "frozen_dev13_historical_replay",
         "wheel_version": "0.2.5.dev13",
         "wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
-        "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+        "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+        "scope_note": "Earlier frozen dev13 evidence remains historical; stable current evidence is versioned below.",
+        "stable_current": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "size_bytes": 81555,
+          "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "criteria_passed": 8,
+          "required_assignments": 62,
+          "unique_test_ids": 53,
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ]
+        }
       },
       "retest_needed": false,
-      "current_status": "STABLE_0_2_5_PARTIAL",
-      "open_item": "Stable wheel identity/metadata, MCP SDK 2.3.0 and 15-tool offline STDIO contract were verified; does not reproduce every frozen dev13 gate.",
+      "current_status": "STABLE_0_2_5_PASS",
+      "open_item": null,
       "decision_owner": null,
       "versioned_evidence": {
         "frozen_dev13": {
@@ -401,6 +434,65 @@
           "acceptance_run_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425",
           "interpretation": "Historical frozen replay retained independently; no reclassification."
         },
+        "stable_candidate_0_2_5": {
+          "status": "PASS",
+          "wheel_version": "0.2.5",
+          "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ],
+          "coverage": "Stable installed identity, SDK, 15-tool valid and invalid STDIO calls and contract inventory; historic ancestry/dev13 checks remain historical.",
+          "required_test_ids": [
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "test_package2_real_wheel.InstalledCandidateContractTests.test_actual_dev13_tools_list_and_invalid_calls_fail_closed_without_dispatch",
+              "current_test_id": "test_stable_candidate_wheel.InstalledCandidateContractTests.test_actual_stable_tools_list_and_invalid_calls_fail_closed_without_dispatch",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "installed_core_runtime",
+              "frozen_test_id": "test_step04_all_tools_stdio.AllToolsStdioTests.test_all_fifteen_tools_with_replay_across_two_server_starts",
+              "current_test_id": "test_step04_all_tools_stdio.AllToolsStdioTests.test_all_fifteen_tools_with_replay_across_two_server_starts",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "test_contract_capture.ContractCaptureTests.test_owner_distribution_names_do_not_overwrite_tool_inventory",
+              "current_test_id": "test_contract_capture.ContractCaptureTests.test_owner_distribution_names_do_not_overwrite_tool_inventory",
+              "observed": "PASS"
+            }
+          ],
+          "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "evidence_sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "evidence_scope": "Offline current regression by exact frozen required ID mapping; not reclassification of historical runner."
+        }
+      },
+      "version_scope_note": "Stable candidate evidence does not overwrite or extend the frozen dev13 result.",
+      "prior_stable_reconciliation": {
+        "as_of": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "current_status": "STABLE_0_2_5_PARTIAL",
+        "open_item": "Stable wheel identity/metadata, MCP SDK 2.3.0 and 15-tool offline STDIO contract were verified; does not reproduce every frozen dev13 gate.",
         "stable_candidate_0_2_5": {
           "status": "PARTIAL",
           "wheel_version": "0.2.5",
@@ -430,8 +522,7 @@
           ],
           "coverage": "Stable wheel identity/metadata, MCP SDK 2.3.0 and 15-tool offline STDIO contract were verified; does not reproduce every frozen dev13 gate."
         }
-      },
-      "version_scope_note": "Stable candidate evidence does not overwrite or extend the frozen dev13 result."
+      }
     },
     {
       "id": "EV02",
@@ -483,11 +574,44 @@
         "evidence_scope": "frozen_dev13_historical_replay",
         "wheel_version": "0.2.5.dev13",
         "wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
-        "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+        "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+        "scope_note": "Earlier frozen dev13 evidence remains historical; stable current evidence is versioned below.",
+        "stable_current": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "size_bytes": 81555,
+          "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "criteria_passed": 8,
+          "required_assignments": 62,
+          "unique_test_ids": 53,
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ]
+        }
       },
       "retest_needed": false,
-      "current_status": "STABLE_0_2_5_PARTIAL",
-      "open_item": "Stable negative schema calls are rejected before HTTP observer dispatch; allowed destination, POST, redirect/retry/cache/replay full matrix not re-run.",
+      "current_status": "STABLE_0_2_5_PASS",
+      "open_item": null,
       "decision_owner": null,
       "versioned_evidence": {
         "frozen_dev13": {
@@ -499,6 +623,71 @@
           "acceptance_run_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425",
           "interpretation": "Historical frozen replay retained independently; no reclassification."
         },
+        "stable_candidate_0_2_5": {
+          "status": "PASS",
+          "wheel_version": "0.2.5",
+          "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ],
+          "coverage": "All exact required selected destination, authorization, read-only synthetic POST and redirect tests; related observer retry/cache/replay passed in EV04.",
+          "required_test_ids": [
+            {
+              "frozen_suite": "installed_core_runtime",
+              "frozen_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_exact_authorization_and_loop_stops_before_an_unapproved_next_request",
+              "current_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_exact_authorization_and_loop_stops_before_an_unapproved_next_request",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "installed_core_runtime",
+              "frozen_test_id": "test_task041_host_budget_post.Task041HostBudgetPostStdioTests.test_host_authorized_synthetic_post_uses_real_mcp_stdio_and_shared_budget",
+              "current_test_id": "test_task041_host_budget_post.Task041HostBudgetPostStdioTests.test_host_authorized_synthetic_post_uses_real_mcp_stdio_and_shared_budget",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "installed_core_runtime",
+              "frozen_test_id": "test_task041_selected_destination_stdio.Task041SelectedDestinationStdioTests.test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio",
+              "current_test_id": "test_task041_selected_destination_stdio.Task041SelectedDestinationStdioTests.test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "installed_core_runtime",
+              "frozen_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_redirect_hops_and_denied_destination_are_observed",
+              "current_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_redirect_hops_and_denied_destination_are_observed",
+              "observed": "PASS"
+            }
+          ],
+          "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "evidence_sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "evidence_scope": "Offline current regression by exact frozen required ID mapping; not reclassification of historical runner."
+        }
+      },
+      "version_scope_note": "Stable candidate evidence does not overwrite or extend the frozen dev13 result.",
+      "prior_stable_reconciliation": {
+        "as_of": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "current_status": "STABLE_0_2_5_PARTIAL",
+        "open_item": "Stable negative schema calls are rejected before HTTP observer dispatch; allowed destination, POST, redirect/retry/cache/replay full matrix not re-run.",
         "stable_candidate_0_2_5": {
           "status": "PARTIAL",
           "wheel_version": "0.2.5",
@@ -528,8 +717,7 @@
           ],
           "coverage": "Stable negative schema calls are rejected before HTTP observer dispatch; allowed destination, POST, redirect/retry/cache/replay full matrix not re-run."
         }
-      },
-      "version_scope_note": "Stable candidate evidence does not overwrite or extend the frozen dev13 result."
+      }
     },
     {
       "id": "EV03",
@@ -579,11 +767,44 @@
         "evidence_scope": "frozen_dev13_historical_replay",
         "wheel_version": "0.2.5.dev13",
         "wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
-        "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+        "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+        "scope_note": "Earlier frozen dev13 evidence remains historical; stable current evidence is versioned below.",
+        "stable_current": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "size_bytes": 81555,
+          "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "criteria_passed": 8,
+          "required_assignments": 62,
+          "unique_test_ids": 53,
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ]
+        }
       },
       "retest_needed": false,
-      "current_status": "STABLE_0_2_5_PARTIAL",
-      "open_item": "Stable Persian offline replay is covered; no Gold claim and not the full six-occurrence raw HTML oracle.",
+      "current_status": "STABLE_0_2_5_PASS",
+      "open_item": null,
       "decision_owner": null,
       "versioned_evidence": {
         "frozen_dev13": {
@@ -595,6 +816,83 @@
           "acceptance_run_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425",
           "interpretation": "Historical frozen replay retained independently; no reclassification."
         },
+        "stable_candidate_0_2_5": {
+          "status": "PASS",
+          "wheel_version": "0.2.5",
+          "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ],
+          "coverage": "Both exact frozen six-occurrence/raw-source oracle tests and four required missing/empty/conflict/not-found evaluator mutations.",
+          "required_test_ids": [
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M01_metadata_removed_and_empty_text",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M01_metadata_removed_and_empty_text",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M05_structured_text_amount_conflict",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M05_structured_text_amount_conflict",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M11_empty_ok_and_partial_positive_are_separate",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M11_empty_ok_and_partial_positive_are_separate",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M12_not_found_is_scoped_no_match",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M12_not_found_is_scoped_no_match",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "installed_core_runtime",
+              "frozen_test_id": "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_controls_are_preserved_without_semantic_promotion",
+              "current_test_id": "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_controls_are_preserved_without_semantic_promotion",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "installed_core_runtime",
+              "frozen_test_id": "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_six_frozen_positive_occurrences_are_source_backed",
+              "current_test_id": "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_six_frozen_positive_occurrences_are_source_backed",
+              "observed": "PASS"
+            }
+          ],
+          "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "evidence_sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "evidence_scope": "Offline current regression by exact frozen required ID mapping; not reclassification of historical runner."
+        }
+      },
+      "version_scope_note": "Stable candidate evidence does not overwrite or extend the frozen dev13 result.",
+      "prior_stable_reconciliation": {
+        "as_of": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "current_status": "STABLE_0_2_5_PARTIAL",
+        "open_item": "Stable Persian offline replay is covered; no Gold claim and not the full six-occurrence raw HTML oracle.",
         "stable_candidate_0_2_5": {
           "status": "PARTIAL",
           "wheel_version": "0.2.5",
@@ -624,8 +922,7 @@
           ],
           "coverage": "Stable Persian offline replay is covered; no Gold claim and not the full six-occurrence raw HTML oracle."
         }
-      },
-      "version_scope_note": "Stable candidate evidence does not overwrite or extend the frozen dev13 result."
+      }
     },
     {
       "id": "EV04",
@@ -675,11 +972,44 @@
         "evidence_scope": "frozen_dev13_historical_replay",
         "wheel_version": "0.2.5.dev13",
         "wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
-        "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+        "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+        "scope_note": "Earlier frozen dev13 evidence remains historical; stable current evidence is versioned below.",
+        "stable_current": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "size_bytes": 81555,
+          "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "criteria_passed": 8,
+          "required_assignments": 62,
+          "unique_test_ids": 53,
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ]
+        }
       },
       "retest_needed": false,
-      "current_status": "STABLE_0_2_5_PARTIAL",
-      "open_item": "Stable invalid-call contract observed zero HTTP dispatches; host quota/restart/network authorization controls not fully re-run.",
+      "current_status": "STABLE_0_2_5_PASS",
+      "open_item": null,
       "decision_owner": null,
       "versioned_evidence": {
         "frozen_dev13": {
@@ -691,6 +1021,83 @@
           "acceptance_run_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425",
           "interpretation": "Historical frozen replay retained independently; no reclassification."
         },
+        "stable_candidate_0_2_5": {
+          "status": "PASS",
+          "wheel_version": "0.2.5",
+          "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ],
+          "coverage": "Six exact required observer, retry/byte/deadline, replay, quota, process restart and DNS rejection controls.",
+          "required_test_ids": [
+            {
+              "frozen_suite": "installed_core_runtime",
+              "frozen_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_authorized_replay_has_zero_transport_dispatches",
+              "current_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_authorized_replay_has_zero_transport_dispatches",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "installed_core_runtime",
+              "frozen_test_id": "test_task041_cross_process_budget.Task041CrossProcessBudgetTests.test_host_process_budget_survives_clients_and_caller_restart",
+              "current_test_id": "test_task041_cross_process_budget.Task041CrossProcessBudgetTests.test_host_process_budget_survives_clients_and_caller_restart",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "installed_core_runtime",
+              "frozen_test_id": "test_task041_public_dns_pinning.PublicDNSPinningTests.test_private_and_mixed_public_private_answers_are_rejected_before_dial",
+              "current_test_id": "test_task041_public_dns_pinning.PublicDNSPinningTests.test_private_and_mixed_public_private_answers_are_rejected_before_dial",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "installed_core_runtime",
+              "frozen_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_retry_bytes_share_one_response_budget_and_deadline_stops_next_attempt",
+              "current_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_retry_bytes_share_one_response_budget_and_deadline_stops_next_attempt",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "installed_core_runtime",
+              "frozen_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_retry_cache_and_pre_send_denial_are_counted_at_transport",
+              "current_test_id": "test_independent_transport_observer.IndependentTransportObserverTests.test_retry_cache_and_pre_send_denial_are_counted_at_transport",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "installed_core_runtime",
+              "frozen_test_id": "test_task041_budget_contract.Task041BudgetContractTests.test_shared_atomic_request_quota_spans_clients_and_sessions",
+              "current_test_id": "test_task041_budget_contract.Task041BudgetContractTests.test_shared_atomic_request_quota_spans_clients_and_sessions",
+              "observed": "PASS"
+            }
+          ],
+          "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "evidence_sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "evidence_scope": "Offline current regression by exact frozen required ID mapping; not reclassification of historical runner."
+        }
+      },
+      "version_scope_note": "Stable candidate evidence does not overwrite or extend the frozen dev13 result.",
+      "prior_stable_reconciliation": {
+        "as_of": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "current_status": "STABLE_0_2_5_PARTIAL",
+        "open_item": "Stable invalid-call contract observed zero HTTP dispatches; host quota/restart/network authorization controls not fully re-run.",
         "stable_candidate_0_2_5": {
           "status": "PARTIAL",
           "wheel_version": "0.2.5",
@@ -720,8 +1127,7 @@
           ],
           "coverage": "Stable invalid-call contract observed zero HTTP dispatches; host quota/restart/network authorization controls not fully re-run."
         }
-      },
-      "version_scope_note": "Stable candidate evidence does not overwrite or extend the frozen dev13 result."
+      }
     },
     {
       "id": "EV05",
@@ -769,11 +1175,44 @@
         "evidence_scope": "frozen_dev13_historical_replay",
         "wheel_version": "0.2.5.dev13",
         "wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
-        "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+        "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+        "scope_note": "Earlier frozen dev13 evidence remains historical; stable current evidence is versioned below.",
+        "stable_current": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "size_bytes": 81555,
+          "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "criteria_passed": 8,
+          "required_assignments": 62,
+          "unique_test_ids": 53,
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ]
+        }
       },
       "retest_needed": false,
-      "current_status": "STABLE_0_2_5_PARTIAL",
-      "open_item": "Persian replay covered; complete numeric, units, dates and PDF extraction oracle not re-run on stable candidate.",
+      "current_status": "STABLE_0_2_5_PASS",
+      "open_item": null,
       "decision_owner": null,
       "versioned_evidence": {
         "frozen_dev13": {
@@ -785,6 +1224,71 @@
           "acceptance_run_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425",
           "interpretation": "Historical frozen replay retained independently; no reclassification."
         },
+        "stable_candidate_0_2_5": {
+          "status": "PASS",
+          "wheel_version": "0.2.5",
+          "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ],
+          "coverage": "Four exact numeric/Persian/context/oracle tests; M09 PDF and M16 date controls also passed under EV08.",
+          "required_test_ids": [
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M08_numeric_and_farsi_normalization",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M08_numeric_and_farsi_normalization",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "installed_core_runtime",
+              "frozen_test_id": "test_task041_context_structure.Task041StructuralContextTests.test_nav_and_section_context_are_dom_local_and_provenanced",
+              "current_test_id": "test_task041_context_structure.Task041StructuralContextTests.test_nav_and_section_context_are_dom_local_and_provenanced",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "test_g04_r2.G04R2Tests.test_persian_normalization_preserves_semantics",
+              "current_test_id": "test_g04_r2.G04R2Tests.test_persian_normalization_preserves_semantics",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "installed_core_runtime",
+              "frozen_test_id": "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_six_frozen_positive_occurrences_are_source_backed",
+              "current_test_id": "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_six_frozen_positive_occurrences_are_source_backed",
+              "observed": "PASS"
+            }
+          ],
+          "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "evidence_sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "evidence_scope": "Offline current regression by exact frozen required ID mapping; not reclassification of historical runner."
+        }
+      },
+      "version_scope_note": "Stable candidate evidence does not overwrite or extend the frozen dev13 result.",
+      "prior_stable_reconciliation": {
+        "as_of": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "current_status": "STABLE_0_2_5_PARTIAL",
+        "open_item": "Persian replay covered; complete numeric, units, dates and PDF extraction oracle not re-run on stable candidate.",
         "stable_candidate_0_2_5": {
           "status": "PARTIAL",
           "wheel_version": "0.2.5",
@@ -814,8 +1318,7 @@
           ],
           "coverage": "Persian replay covered; complete numeric, units, dates and PDF extraction oracle not re-run on stable candidate."
         }
-      },
-      "version_scope_note": "Stable candidate evidence does not overwrite or extend the frozen dev13 result."
+      }
     },
     {
       "id": "EV06",
@@ -865,7 +1368,40 @@
         "evidence_scope": "frozen_dev13_historical_replay",
         "wheel_version": "0.2.5.dev13",
         "wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
-        "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+        "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+        "scope_note": "Earlier frozen dev13 evidence remains historical; stable current evidence is versioned below.",
+        "stable_current": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "size_bytes": 81555,
+          "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "criteria_passed": 8,
+          "required_assignments": 62,
+          "unique_test_ids": 53,
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ]
+        }
       },
       "retest_needed": false,
       "current_status": "STABLE_0_2_5_PASS",
@@ -881,6 +1417,77 @@
           "acceptance_run_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425",
           "interpretation": "Historical frozen replay retained independently; no reclassification."
         },
+        "stable_candidate_0_2_5": {
+          "status": "PASS",
+          "wheel_version": "0.2.5",
+          "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ],
+          "coverage": "Dedicated stable invalid-call observer plus four exact accounting/status/redaction tests and this per-ID evidence accounting.",
+          "required_test_ids": [
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "test_package2_real_wheel.InstalledCandidateContractTests.test_actual_dev13_tools_list_and_invalid_calls_fail_closed_without_dispatch",
+              "current_test_id": "test_stable_candidate_wheel.InstalledCandidateContractTests.test_actual_stable_tools_list_and_invalid_calls_fail_closed_without_dispatch",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "test_criteria_accounting.CriteriaAccountingTests.test_all_exclusive_buckets_reconcile_and_checked_is_a_subset",
+              "current_test_id": "test_criteria_accounting.CriteriaAccountingTests.test_all_exclusive_buckets_reconcile_and_checked_is_a_subset",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "test_harness.SemanticChecks.test_output_secret_and_identity_redaction",
+              "current_test_id": "test_harness.SemanticChecks.test_output_secret_and_identity_redaction",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "test_criteria_accounting.CriteriaAccountingTests.test_published_owner_replay_report_reconciles_every_criterion_row",
+              "current_test_id": "test_criteria_accounting.CriteriaAccountingTests.test_published_owner_replay_report_reconciles_every_criterion_row",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "test_criteria_accounting.CriteriaAccountingTests.test_unrecognized_status_is_preserved_instead_of_lost",
+              "current_test_id": "test_criteria_accounting.CriteriaAccountingTests.test_unrecognized_status_is_preserved_instead_of_lost",
+              "observed": "PASS"
+            }
+          ],
+          "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "evidence_sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "evidence_scope": "Offline current regression by exact frozen required ID mapping; not reclassification of historical runner."
+        }
+      },
+      "version_scope_note": "Stable candidate evidence does not overwrite or extend the frozen dev13 result.",
+      "prior_stable_reconciliation": {
+        "as_of": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "current_status": "STABLE_0_2_5_PASS",
+        "open_item": null,
         "stable_candidate_0_2_5": {
           "status": "PASS",
           "wheel_version": "0.2.5",
@@ -910,8 +1517,7 @@
           ],
           "coverage": "Stable candidate evidence is separately versioned with wheel SHA, run head and outcome; dev13 evidence remains a distinct frozen replay record."
         }
-      },
-      "version_scope_note": "Stable candidate evidence does not overwrite or extend the frozen dev13 result."
+      }
     },
     {
       "id": "EV07",
@@ -960,7 +1566,40 @@
         "evidence_scope": "frozen_dev13_historical_replay",
         "wheel_version": "0.2.5.dev13",
         "wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
-        "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+        "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+        "scope_note": "Earlier frozen dev13 evidence remains historical; stable current evidence is versioned below.",
+        "stable_current": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "size_bytes": 81555,
+          "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "criteria_passed": 8,
+          "required_assignments": 62,
+          "unique_test_ids": 53,
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ]
+        }
       },
       "retest_needed": false,
       "current_status": "STABLE_0_2_5_PASS",
@@ -976,6 +1615,65 @@
           "acceptance_run_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425",
           "interpretation": "Historical frozen replay retained independently; no reclassification."
         },
+        "stable_candidate_0_2_5": {
+          "status": "PASS",
+          "wheel_version": "0.2.5",
+          "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ],
+          "coverage": "Exact all-tools/restart, Saman/Tourism selected-destination fixtures and shared third synthetic acceptance profile; not actual live bank identity.",
+          "required_test_ids": [
+            {
+              "frozen_suite": "installed_core_runtime",
+              "frozen_test_id": "test_step04_all_tools_stdio.AllToolsStdioTests.test_all_fifteen_tools_with_replay_across_two_server_starts",
+              "current_test_id": "test_step04_all_tools_stdio.AllToolsStdioTests.test_all_fifteen_tools_with_replay_across_two_server_starts",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "installed_core_runtime",
+              "frozen_test_id": "test_task041_selected_destination_stdio.Task041SelectedDestinationStdioTests.test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio",
+              "current_test_id": "test_task041_selected_destination_stdio.Task041SelectedDestinationStdioTests.test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "test_harness.StdioAcceptance.test_same_runner_supports_third_synthetic_bank_profile",
+              "current_test_id": "test_harness.StdioAcceptance.test_same_runner_supports_third_synthetic_bank_profile",
+              "observed": "PASS"
+            }
+          ],
+          "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "evidence_sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "evidence_scope": "Offline current regression by exact frozen required ID mapping; not reclassification of historical runner."
+        }
+      },
+      "version_scope_note": "Stable candidate evidence does not overwrite or extend the frozen dev13 result.",
+      "prior_stable_reconciliation": {
+        "as_of": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "current_status": "STABLE_0_2_5_PASS",
+        "open_item": null,
         "stable_candidate_0_2_5": {
           "status": "PASS",
           "wheel_version": "0.2.5",
@@ -1005,8 +1703,7 @@
           ],
           "coverage": "Stable candidate generator/Package 3 selected-destination suite passed 8/8; Windows PS 5.1/7 CI passed on current head."
         }
-      },
-      "version_scope_note": "Stable candidate evidence does not overwrite or extend the frozen dev13 result."
+      }
     },
     {
       "id": "EV08",
@@ -1056,11 +1753,44 @@
         "evidence_scope": "frozen_dev13_historical_replay",
         "wheel_version": "0.2.5.dev13",
         "wheel_sha256": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
-        "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac"
+        "freeze_sha256": "6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac",
+        "scope_note": "Earlier frozen dev13 evidence remains historical; stable current evidence is versioned below.",
+        "stable_current": {
+          "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "size_bytes": 81555,
+          "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "criteria_passed": 8,
+          "required_assignments": 62,
+          "unique_test_ids": 53,
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ]
+        }
       },
       "retest_needed": false,
-      "current_status": "STABLE_0_2_5_PARTIAL",
-      "open_item": "Stable candidate contract checked only the 15 invalid-call rejection case; full M01-M31 G03/G04 replay remains evidenced against frozen dev13.",
+      "current_status": "STABLE_0_2_5_PASS",
+      "open_item": null,
       "decision_owner": null,
       "versioned_evidence": {
         "frozen_dev13": {
@@ -1072,6 +1802,233 @@
           "acceptance_run_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425",
           "interpretation": "Historical frozen replay retained independently; no reclassification."
         },
+        "stable_candidate_0_2_5": {
+          "status": "PASS",
+          "wheel_version": "0.2.5",
+          "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+          "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+          "ci_runs": [
+            {
+              "run_id": 48956095197,
+              "workflow": "Core Step 04 Windows validation",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+            },
+            {
+              "run_id": 48956095172,
+              "workflow": "Package 3 bank template and reuse",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+            },
+            {
+              "run_id": 48956095185,
+              "workflow": "Bank MCP acceptance harness",
+              "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+              "conclusion": "success",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+            }
+          ],
+          "coverage": "All M01–M31 exact mutations on both platforms; G04 replay and PowerShell 5.1/7 synthetic/offline path successful; no live-bank claim.",
+          "required_test_ids": [
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M01_metadata_removed_and_empty_text",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M01_metadata_removed_and_empty_text",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M02_changed_and_equalized_population_amounts",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M02_changed_and_equalized_population_amounts",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M03_lottery_is_not_opening_condition",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M03_lottery_is_not_opening_condition",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M04_repair_text_gap_then_structured_completion",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M04_repair_text_gap_then_structured_completion",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M05_structured_text_amount_conflict",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M05_structured_text_amount_conflict",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M06_other_product_numbers_do_not_fill_fx_loan",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M06_other_product_numbers_do_not_fill_fx_loan",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M07_fee_penalty_reference_and_interest_are_distinct",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M07_fee_penalty_reference_and_interest_are_distinct",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M08_numeric_and_farsi_normalization",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M08_numeric_and_farsi_normalization",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M09_pdf_markers_require_suspicion_not_filename",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M09_pdf_markers_require_suspicion_not_filename",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M10_source_binding_independent_of_source_order",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M10_source_binding_independent_of_source_order",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M11_empty_ok_and_partial_positive_are_separate",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M11_empty_ok_and_partial_positive_are_separate",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M12_not_found_is_scoped_no_match",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M12_not_found_is_scoped_no_match",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M13_unsupported_reason_requires_explicit_policy_text",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M13_unsupported_reason_requires_explicit_policy_text",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M14_timeout_unknown_without_trace_and_explicit_g04_trace",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M14_timeout_unknown_without_trace_and_explicit_g04_trace",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M15_replay_missing_source_not_live_bank_failure",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M15_replay_missing_source_not_live_bank_failure",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M16_calendar_dates_do_not_mutate_historical_capture",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M16_calendar_dates_do_not_mutate_historical_capture",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M17_news_dedup_dates_and_inclusive_window",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M17_news_dedup_dates_and_inclusive_window",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M18_generic_services_word_is_not_a_news_topic",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M18_generic_services_word_is_not_a_news_topic",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M19_pagination_uses_same_run_token_once",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M19_pagination_uses_same_run_token_once",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M20_valid_zero_rss_items_differ_from_invalid_xml",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M20_valid_zero_rss_items_differ_from_invalid_xml",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M21_destination_requires_independent_review",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M21_destination_requires_independent_review",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M22_random_ids_and_reordered_calls_keep_semantics",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M22_random_ids_and_reordered_calls_keep_semantics",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M23_missing_or_malformed_finding_evidence_is_rejected",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M23_missing_or_malformed_finding_evidence_is_rejected",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M24_missing_fixed_record_is_rejected_by_verifier",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M24_missing_fixed_record_is_rejected_by_verifier",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M25_tampered_member_and_traversal_are_rejected",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M25_tampered_member_and_traversal_are_rejected",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M26_partial_conflict_and_unknown_findings_are_preserved",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M26_partial_conflict_and_unknown_findings_are_preserved",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M27_duplicate_occurrence_merges_but_independent_product_does_not",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M27_duplicate_occurrence_merges_but_independent_product_does_not",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M28_replay_is_deterministic_for_same_capture",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M28_replay_is_deterministic_for_same_capture",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M29_sdk_timeout_oversize_and_invalid_token_regressions",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M29_sdk_timeout_oversize_and_invalid_token_regressions",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M30_both_banks_extract_with_shared_fact_projection",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M30_both_banks_extract_with_shared_fact_projection",
+              "observed": "PASS"
+            },
+            {
+              "frozen_suite": "acceptance",
+              "frozen_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M31_offline_preflight_failure_is_explicit_and_does_not_launch",
+              "current_test_id": "g04.test_g04_r3_mutations.G04R3MutationTests.test_M31_offline_preflight_failure_is_explicit_and_does_not_launch",
+              "observed": "PASS"
+            }
+          ],
+          "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+          "evidence_sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+          "evidence_scope": "Offline current regression by exact frozen required ID mapping; not reclassification of historical runner."
+        }
+      },
+      "version_scope_note": "Stable candidate evidence does not overwrite or extend the frozen dev13 result.",
+      "prior_stable_reconciliation": {
+        "as_of": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "current_status": "STABLE_0_2_5_PARTIAL",
+        "open_item": "Stable candidate contract checked only the 15 invalid-call rejection case; full M01-M31 G03/G04 replay remains evidenced against frozen dev13.",
         "stable_candidate_0_2_5": {
           "status": "PARTIAL",
           "wheel_version": "0.2.5",
@@ -1101,8 +2058,7 @@
           ],
           "coverage": "Stable candidate contract checked only the 15 invalid-call rejection case; full M01-M31 G03/G04 replay remains evidenced against frozen dev13."
         }
-      },
-      "version_scope_note": "Stable candidate evidence does not overwrite or extend the frozen dev13 result."
+      }
     },
     {
       "id": "ST-G1",
@@ -1324,50 +2280,62 @@
       ],
       "pr15_impact": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
       "current_evidence": {
-        "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
-        "tested_head_ci": [
-          "48860427203",
-          "48860427163",
-          "48860427295"
-        ],
-        "reused_frozen_source_hashes": [
-          {
-            "path": "mcp core/acceptance/package3/mission_checkpoint.json",
-            "exists": true,
-            "size_bytes": 14709,
-            "sha256": "865d104b976baf15db3c2cc74be461fdbb387b7e9c4418b22fd723990ee45335"
-          }
-        ],
-        "impact_analysis": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
-        "final_head_ci": [
-          {
-            "run_id": 48871769521,
-            "conclusion": "success",
-            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
-            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769521"
-          },
-          {
-            "run_id": 48871769483,
-            "conclusion": "success",
-            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
-            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769483"
-          },
-          {
-            "run_id": 48871769425,
-            "conclusion": "success",
-            "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
-            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
-          }
-        ],
-        "skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
-        "runtime_status": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY",
+        "activation_status": "NOT_EVALUATED",
         "activation_performed": false,
-        "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
+        "owner_exception": "ACCEPTED_DOCUMENTARY_EXCEPTION_NON_BLOCKING_FOR_PACKAGE_DECISION",
+        "source": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/st-g4-final-status.json"
       },
-      "retest_needed": true,
-      "current_status": "BLOCKED",
-      "open_item": "Fresh final-skill runtime activation",
-      "decision_owner": "Owner/runtime administrator"
+      "retest_needed": false,
+      "current_status": "NOT_EVALUATED",
+      "open_item": null,
+      "decision_owner": "Owner/runtime administrator",
+      "prior_current_evidence": {
+        "current_status": "BLOCKED",
+        "current_evidence": {
+          "tested_head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+          "tested_head_ci": [
+            "48860427203",
+            "48860427163",
+            "48860427295"
+          ],
+          "reused_frozen_source_hashes": [
+            {
+              "path": "mcp core/acceptance/package3/mission_checkpoint.json",
+              "exists": true,
+              "size_bytes": 14709,
+              "sha256": "865d104b976baf15db3c2cc74be461fdbb387b7e9c4418b22fd723990ee45335"
+            }
+          ],
+          "impact_analysis": "PR15 changes only canonical skill instructions/hash references and reports; no Core/Wheel behavior or package3 frozen criterion is modified.",
+          "final_head_ci": [
+            {
+              "run_id": 48871769521,
+              "conclusion": "success",
+              "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769521"
+            },
+            {
+              "run_id": 48871769483,
+              "conclusion": "success",
+              "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769483"
+            },
+            {
+              "run_id": 48871769425,
+              "conclusion": "success",
+              "head": "8081c9c5b9b16c07041be5adb6d1b23cd434e8ef",
+              "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48871769425"
+            }
+          ],
+          "skill_sha256": "b611d5d4a4b24ae99945ecb120ce894f0819803f897fdeafd2d752ac4a88dc94",
+          "runtime_status": "BLOCKED_CODEX_RUNTIME_STATE_DB_READONLY",
+          "activation_performed": false,
+          "final_head_ci_note": "All three relevant GitHub Actions runs completed successfully at 8081c9c5b9b16c07041be5adb6d1b23cd434e8ef; use each row’s run ids/URLs."
+        },
+        "open_item": "Fresh final-skill runtime activation",
+        "retest_needed": true
+      },
+      "acceptance_disposition": "NONBLOCKING_OWNER_EXCEPTION"
     },
     {
       "id": "ST-G5",
@@ -1665,15 +2633,15 @@
   ],
   "package_acceptance_summary": {
     "TK01-TK08": "Historical PASS reused; offline limits retained.",
-    "EV01-EV08": "Frozen dev13 replay evidence remains separately identified; stable 0.2.5 evidence is recorded criterion by criterion below and is not promoted to full frozen-criterion PASS.",
+    "EV01-EV08": "8/8 stable offline criterion groups; 62 required test assignments, 53 unique IDs; no required IDs missing. Historical dev13 separate.",
     "ST-G1": "PASS historical/reused.",
     "ST-G2": "PASS historical/reused.",
     "ST-G3": "PASS historical/reused.",
-    "ST-G4": "NOT_EVALUATED technically; owner-accepted documentary exception is NONBLOCKING for final package decision; no technical PASS claimed.",
+    "ST-G4": "NOT_EVALUATED; owner exception NONBLOCKING; no activation retest required for current package.",
     "ST-G5": "PASS historical/reused.",
     "ST-G6": "PASS on current skill/manifest synchronization head; Linux/Windows Core and Package 3 plus acceptance/PS 5.1/7 CI all green.",
-    "P4-G5": "PARTIAL only for unpublished cloud configuration/fresh-primary-session verification and bounded stable-version criterion gaps. ST-G4 exception is NONBLOCKING. GOLD_PENDING remains separate.",
-    "EV-G1–EV-G6": "All six frozen aggregate gates supported by the successful Linux/Windows pinned runner CI and official exit contract; offline only; Gold remains pending. See package2_aggregate_gates."
+    "P4-G5": "Offline criterion evidence complete; PARTIAL solely for Cloud persistence/fresh-primary-session verification. GOLD_PENDING independent.",
+    "EV-G1–EV-G6": "Historical aggregate gate evidence retained. Current stable member controls separately reconciled; no claim of official frozen runner execution on stable."
   },
   "semantic_audit_status_reconciliation": {
     "date": "2026-12-12",
@@ -1727,7 +2695,46 @@
         "snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d6b"
       },
       "scope": "Offline frozen dev13 evaluation only; GOLD_PENDING remains independent. No live bank or reference dispatch.",
-      "retest_needed_for_docs_only": false
+      "retest_needed_for_docs_only": false,
+      "stable_current_evidence": {
+        "status": "PASS_OFFLINE_CRITERION_RECONCILIATION",
+        "member_criteria": [
+          "EV01"
+        ],
+        "all_member_required_controls_evidenced": true,
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+        "size_bytes": 81555,
+        "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+        "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "criteria_passed": 8,
+        "required_assignments": 62,
+        "unique_test_ids": 53,
+        "ci_runs": [
+          {
+            "run_id": 48956095197,
+            "workflow": "Core Step 04 Windows validation",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+          },
+          {
+            "run_id": 48956095172,
+            "workflow": "Package 3 bank template and reuse",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+          },
+          {
+            "run_id": 48956095185,
+            "workflow": "Bank MCP acceptance harness",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+          }
+        ],
+        "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+        "scope": "Current composed CI evidence; historical official frozen-runner result unchanged."
+      }
     },
     {
       "id": "EV-G2",
@@ -1768,7 +2775,47 @@
         "snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d6b"
       },
       "scope": "Offline frozen dev13 evaluation only; GOLD_PENDING remains independent. No live bank or reference dispatch.",
-      "retest_needed_for_docs_only": false
+      "retest_needed_for_docs_only": false,
+      "stable_current_evidence": {
+        "status": "PASS_OFFLINE_CRITERION_RECONCILIATION",
+        "member_criteria": [
+          "EV02",
+          "EV05"
+        ],
+        "all_member_required_controls_evidenced": true,
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+        "size_bytes": 81555,
+        "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+        "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "criteria_passed": 8,
+        "required_assignments": 62,
+        "unique_test_ids": 53,
+        "ci_runs": [
+          {
+            "run_id": 48956095197,
+            "workflow": "Core Step 04 Windows validation",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+          },
+          {
+            "run_id": 48956095172,
+            "workflow": "Package 3 bank template and reuse",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+          },
+          {
+            "run_id": 48956095185,
+            "workflow": "Bank MCP acceptance harness",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+          }
+        ],
+        "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+        "scope": "Current composed CI evidence; historical official frozen-runner result unchanged."
+      }
     },
     {
       "id": "EV-G3",
@@ -1801,7 +2848,46 @@
         "snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d6b"
       },
       "scope": "Offline frozen dev13 evaluation only; GOLD_PENDING remains independent. No live bank or reference dispatch.",
-      "retest_needed_for_docs_only": false
+      "retest_needed_for_docs_only": false,
+      "stable_current_evidence": {
+        "status": "PASS_OFFLINE_CRITERION_RECONCILIATION",
+        "member_criteria": [
+          "EV04"
+        ],
+        "all_member_required_controls_evidenced": true,
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+        "size_bytes": 81555,
+        "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+        "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "criteria_passed": 8,
+        "required_assignments": 62,
+        "unique_test_ids": 53,
+        "ci_runs": [
+          {
+            "run_id": 48956095197,
+            "workflow": "Core Step 04 Windows validation",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+          },
+          {
+            "run_id": 48956095172,
+            "workflow": "Package 3 bank template and reuse",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+          },
+          {
+            "run_id": 48956095185,
+            "workflow": "Bank MCP acceptance harness",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+          }
+        ],
+        "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+        "scope": "Current composed CI evidence; historical official frozen-runner result unchanged."
+      }
     },
     {
       "id": "EV-G4",
@@ -1843,7 +2929,47 @@
         "snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d6b"
       },
       "scope": "Offline frozen dev13 evaluation only; GOLD_PENDING remains independent. No live bank or reference dispatch.",
-      "retest_needed_for_docs_only": false
+      "retest_needed_for_docs_only": false,
+      "stable_current_evidence": {
+        "status": "PASS_OFFLINE_CRITERION_RECONCILIATION",
+        "member_criteria": [
+          "EV03",
+          "EV06"
+        ],
+        "all_member_required_controls_evidenced": true,
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+        "size_bytes": 81555,
+        "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+        "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "criteria_passed": 8,
+        "required_assignments": 62,
+        "unique_test_ids": 53,
+        "ci_runs": [
+          {
+            "run_id": 48956095197,
+            "workflow": "Core Step 04 Windows validation",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+          },
+          {
+            "run_id": 48956095172,
+            "workflow": "Package 3 bank template and reuse",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+          },
+          {
+            "run_id": 48956095185,
+            "workflow": "Bank MCP acceptance harness",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+          }
+        ],
+        "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+        "scope": "Current composed CI evidence; historical official frozen-runner result unchanged."
+      }
     },
     {
       "id": "EV-G5",
@@ -1875,7 +3001,46 @@
         "snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d6b"
       },
       "scope": "Offline frozen dev13 evaluation only; GOLD_PENDING remains independent. No live bank or reference dispatch.",
-      "retest_needed_for_docs_only": false
+      "retest_needed_for_docs_only": false,
+      "stable_current_evidence": {
+        "status": "PASS_OFFLINE_CRITERION_RECONCILIATION",
+        "member_criteria": [
+          "EV07"
+        ],
+        "all_member_required_controls_evidenced": true,
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+        "size_bytes": 81555,
+        "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+        "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "criteria_passed": 8,
+        "required_assignments": 62,
+        "unique_test_ids": 53,
+        "ci_runs": [
+          {
+            "run_id": 48956095197,
+            "workflow": "Core Step 04 Windows validation",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+          },
+          {
+            "run_id": 48956095172,
+            "workflow": "Package 3 bank template and reuse",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+          },
+          {
+            "run_id": 48956095185,
+            "workflow": "Bank MCP acceptance harness",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+          }
+        ],
+        "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+        "scope": "Current composed CI evidence; historical official frozen-runner result unchanged."
+      }
     },
     {
       "id": "EV-G6",
@@ -1908,7 +3073,46 @@
         "snapshot": "b3f8748ec6092dcc8e8bbf3ac64055263e1d6b"
       },
       "scope": "Offline frozen dev13 evaluation only; GOLD_PENDING remains independent. No live bank or reference dispatch.",
-      "retest_needed_for_docs_only": false
+      "retest_needed_for_docs_only": false,
+      "stable_current_evidence": {
+        "status": "PASS_OFFLINE_CRITERION_RECONCILIATION",
+        "member_criteria": [
+          "EV08"
+        ],
+        "all_member_required_controls_evidenced": true,
+        "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+        "size_bytes": 81555,
+        "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+        "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "criteria_passed": 8,
+        "required_assignments": 62,
+        "unique_test_ids": 53,
+        "ci_runs": [
+          {
+            "run_id": 48956095197,
+            "workflow": "Core Step 04 Windows validation",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+          },
+          {
+            "run_id": 48956095172,
+            "workflow": "Package 3 bank template and reuse",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+          },
+          {
+            "run_id": 48956095185,
+            "workflow": "Bank MCP acceptance harness",
+            "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+            "conclusion": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+          }
+        ],
+        "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+        "scope": "Current composed CI evidence; historical official frozen-runner result unchanged."
+      }
     }
   ],
   "aggregate_gate_count": 6,
@@ -1977,5 +3181,37 @@
     "independent_wheel_rebuild": "PASS, two builds byte-identical to accepted artifact",
     "r4_count": "36 payloads + manifest = 37 total; verified",
     "cloud_configuration": "saved draft, requires publish; fresh primary session NOT_EVALUATED"
+  },
+  "stable_acceptance_documentary_reconciliation": {
+    "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+    "size_bytes": 81555,
+    "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+    "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+    "criteria_passed": 8,
+    "required_assignments": 62,
+    "unique_test_ids": 53,
+    "ci_runs": [
+      {
+        "run_id": 48956095197,
+        "workflow": "Core Step 04 Windows validation",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+      },
+      {
+        "run_id": 48956095172,
+        "workflow": "Package 3 bank template and reuse",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+      },
+      {
+        "run_id": 48956095185,
+        "workflow": "Bank MCP acceptance harness",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+      }
+    ]
   }
 }

@@ -166,5 +166,67 @@
     },
     "merge_tag_release": false,
     "post_push_status": "all three workflows success on exact PR HEAD"
+  },
+  "stable_acceptance_documentary_reconciliation": {
+    "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
+    "size_bytes": 81555,
+    "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927",
+    "tested_head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+    "criteria_passed": 8,
+    "required_assignments": 62,
+    "unique_test_ids": 53,
+    "ci_runs": [
+      {
+        "run_id": 48956095197,
+        "workflow": "Core Step 04 Windows validation",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095197"
+      },
+      {
+        "run_id": 48956095172,
+        "workflow": "Package 3 bank template and reuse",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095172"
+      },
+      {
+        "run_id": 48956095185,
+        "workflow": "Bank MCP acceptance harness",
+        "head": "8a566dfb31bf72a1c2a0bb84007810f26b3bb1dd",
+        "conclusion": "success",
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
+      }
+    ],
+    "status": "PASS_OFFLINE_CRITERION_EVIDENCE_RECONCILED",
+    "summary": {
+      "core_linux": {
+        "passed": 121,
+        "failed": 0
+      },
+      "core_windows": {
+        "passed": 121,
+        "subtests_passed": 71,
+        "failed": 0,
+        "individual_ids_not_printed": true
+      },
+      "acceptance_each_platform": {
+        "discovered": 145,
+        "passed": 143,
+        "skipped": 2,
+        "failed": 0,
+        "skips": [
+          "historical dev13-specific contract (separate frozen phase)",
+          "stable-specific contract (separate dedicated stable step 1/1 PASS)"
+        ]
+      },
+      "powershell": {
+        "ps51": "success",
+        "ps7": "success",
+        "scope": "Identity, Unicode/space paths, G04 synthetic/offline CLI, installed-wheel launcher, full offline fixture counters."
+      }
+    },
+    "tests_rerun": false,
+    "cloud_durability": "NOT_EVALUATED"
   }
 }
