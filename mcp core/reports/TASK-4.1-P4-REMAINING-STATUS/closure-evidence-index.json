@@ -2,7 +2,7 @@
   "schema_version": 1,
   "mission": "TASK-4.1-P4-FINAL-CLOSURE",
   "pr": 15,
-  "tested_head": "bf14016a4a9dcb36274d32be43c79a813b328f64",
+  "tested_head": "35bcd6341744cbe2b492142b265a1406163f7381",
   "note": "Exact source paths, sizes and SHA-256 for approved inputs, final graph, final retrieval, semantic audit and frozen package evidence. Current migration artifacts are indexed below. The gate-matrix self-reference is omitted to avoid a recursive hash; bundle manifest records all files. No private state, credentials, bank data, venv or cache is included.",
   "shahab_demo_architecture_readonly": {
     "repo": "Brotherlouiee/shahab-demo",
@@ -186,32 +186,44 @@
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/gate-matrix.json",
       "role": "Current gate status and nonblocking owner exception",
-      "size_bytes": 47574,
-      "sha256": "1b7a82677105ef21230c9bd5ef70251ffb934ac9b6e361ca1de4124335df45a4"
+      "size_bytes": 48283,
+      "sha256": "f0dfa1d9f39a3db39ed8a1f204579ad8e9b1c63af1c45800a96a3281a96221da"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/current-migration-evidence.json",
       "role": "Local verification and current cloud durability status",
-      "size_bytes": 7610,
-      "sha256": "72c637411ac5a989aa3a494e154bcedda70e9efb324066f02515ca1285f457ef"
+      "size_bytes": 11876,
+      "sha256": "56feebb06fe11362da1f048edd7b493d2fdc330d60c7e1a12e85b88b9dace927"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/closure-validation-results.json",
       "role": "Current local, environment and workflow checks",
-      "size_bytes": 8084,
-      "sha256": "7d91b84c5ba8941d585b6a96c050d4c53935ddc54058b84b64859656a389aeac"
+      "size_bytes": 11020,
+      "sha256": "9712e0a9d1458d9441e83f7b2eb6823c5e1056f2d450a574b0e844b95f7aa86d"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/TASK-4.1-P4-FINAL-MIGRATION-AND-CLOSURE-FA.md",
       "role": "Final task report",
-      "size_bytes": 8987,
-      "sha256": "93a230720fe84205212e719058c21da3b620b93c454c106a692d098c2f47b295"
+      "size_bytes": 9770,
+      "sha256": "958d949b1998093ad999551e0e7292847462818dbd7ffe57f1fae33934f395c5"
     },
     {
       "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/stable-0.2.5-ci-criterion-reconciliation.json",
       "role": "Exact stable 0.2.5 CI criterion/test-ID reconciliation",
       "size_bytes": 81555,
       "sha256": "1d0cb4cda9b1a648b48ae76e21d42cfc74580fef55d55c5fc687153a21f8c927"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/DEPLOYMENT-FOLLOW-UP-35BCD-2026-12-12-fa.md",
+      "role": "latest stable Core deployment follow-up and DEP-01..DEP-15 status",
+      "size_bytes": 6831,
+      "sha256": "ff1447b37bd19a9322969d639614f2a5498afc7fbfcca8f1da96fcb1d4d5b669"
+    },
+    {
+      "path": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/deployment-primary-session-checks.json",
+      "role": "machine-readable stable Core deployment controls and exact Cloud published/draft state",
+      "size_bytes": 4804,
+      "sha256": "451457722e513002612633d5851815502ecb7bd45771d582617a71e76c19beb3"
     }
   ],
   "documentary_correction": {
@@ -325,5 +337,20 @@
         "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48956095185"
       }
     ]
+  },
+  "persistent_deployment_follow_up_2026_12_12": {
+    "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/DEPLOYMENT-FOLLOW-UP-35BCD-2026-12-12-fa.md",
+    "migration_evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/current-migration-evidence.json",
+    "gate_matrix": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/gate-matrix.json",
+    "validation": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/closure-validation-results.json",
+    "preflight_outside_repo": "/tmp/shahab-p4-deployment-preflight-35bcd.json",
+    "draft_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgdraft_f24c6006a73081988fa22c5f0bc409ed",
+    "published_version": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgver_6b1d19e9ec0c819887bc70c5b14964b8",
+    "required_repository_ref": "35bcd6341744cbe2b492142b265a1406163f7381",
+    "fresh_primary_session": "NOT_EVALUATED",
+    "status": "PARTIAL_PENDING_OWNER_PUBLISH",
+    "deployment_checks": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/deployment-primary-session-checks.json",
+    "draft_revision": 2,
+    "published_repository_ref": "NOT_READABLE_FROM_AVAILABLE_STATUS_API"
   }
 }

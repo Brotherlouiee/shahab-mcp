@@ -920,5 +920,20 @@
       }
     ],
     "status": "PASS_OFFLINE_8_OF_8"
+  },
+  "final_persistent_deployment_follow_up_2026_12_12": {
+    "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/DEPLOYMENT-FOLLOW-UP-35BCD-2026-12-12-fa.md",
+    "tested_head": "35bcd6341744cbe2b492142b265a1406163f7381",
+    "p4_g1": "PARTIAL_PENDING_OWNER_REPOSITORY_REF_PUBLISH_AND_FRESH_PRIMARY_SESSION",
+    "p4_g5": "PARTIAL_PENDING_OWNER_REPOSITORY_REF_PUBLISH_AND_FRESH_PRIMARY_SESSION",
+    "stable_ev": "8/8 PASS preserved; no rerun",
+    "st_g4": "owner-approved nonblocking exception preserved",
+    "draft": "saved_requires_publish; repository ref still stale",
+    "fresh_primary_session": "NOT_EVALUATED",
+    "ci_runs": [
+      48959540304,
+      48959540309,
+      48959540328
+    ]
   }
 }

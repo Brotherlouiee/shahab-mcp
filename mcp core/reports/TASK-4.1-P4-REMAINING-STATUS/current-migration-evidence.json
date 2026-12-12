@@ -181,5 +181,107 @@
     ],
     "status": "PASS_OFFLINE_8_OF_8",
     "scope": "Existing CI only; no local rerun or Cloud publish."
+  },
+  "deployment_follow_up_35bcd": {
+    "mission": "TASK-4.1-P4-PERSISTENT-DEPLOYMENT-FOLLOW-UP-20261212",
+    "tested_code_head": "35bcd6341744cbe2b492142b265a1406163f7381",
+    "branch": "evidence/task4-1-r4-status-scope-20261208",
+    "cloud": {
+      "environment_id": "ccarenv_b64_Y2NhcmVudl8wNDllMTA4ZDI3Nzg4MTkxOTVmN2MwYjAwMTRiMGUzNg",
+      "desired_phase": "running",
+      "observed_phase": "running",
+      "spec_revision": "5",
+      "source_config_version_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgver_6b1d19e9ec0c819887bc70c5b14964b8",
+      "latest_published_config_version_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgver_6b1d19e9ec0c819887bc70c5b14964b8",
+      "draft_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgdraft_f24c6006a73081988fa22c5f0bc409ed",
+      "draft_revision": 2,
+      "draft_status": "saved_requires_publish",
+      "draft_repository_ref": "30161663d420aeb547db62fe3c92002369ef3caf",
+      "required_ref": "35bcd6341744cbe2b492142b265a1406163f7381",
+      "fresh_primary_session": "NOT_EVALUATED",
+      "published_repository_ref": "NOT_READABLE_FROM_AVAILABLE_STATUS_API"
+    },
+    "checks": {
+      "pinned_pr_commit": "PASS",
+      "core_lock_pin": "PASS",
+      "python": "PASS",
+      "system_tools": "PASS",
+      "stable_025_wheel_sha256": "PASS",
+      "historical_dev13_replay_sha256": "PASS",
+      "stable_wheel_sha256": "PASS",
+      "canonical_skill_file": "PASS",
+      "r4_manifest_content": "PASS",
+      "r4_payload_and_total_count": "PASS",
+      "canonical_skill_and_r4_validator": "PASS",
+      "skill_discovery_summary": "PASS",
+      "core_locked_versions": "PASS",
+      "core_pip_check": "PASS",
+      "tooling_locked_versions": "PASS",
+      "tooling_pip_check": "PASS",
+      "network_locked_versions": "PASS",
+      "network_pip_check": "PASS",
+      "stable_025_installed_provenance": "PASS",
+      "core_sdk_imports": "PASS",
+      "skill_discovery_negative_fixtures": "PASS",
+      "fifteen_tools_stdio_and_restart": "PASS",
+      "legacy_archive_independence": "PASS",
+      "graphify_existing_graph_integrity": "PASS",
+      "graphify_auxiliary_manifest_files": "PASS",
+      "provider_policy": "NOT_VERIFIED",
+      "optional_rea_cli": "NOT_INSTALLED",
+      "optional_graphify_cli": "EXTERNAL_UV_TOOL_VALIDATED",
+      "live_bank_requests": "NOT_RUN",
+      "elapsed_seconds": "INFO"
+    },
+    "preflight_evidence_outside_repo": "/tmp/shahab-p4-deployment-preflight-35bcd.json",
+    "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/DEPLOYMENT-FOLLOW-UP-35BCD-2026-12-12-fa.md",
+    "duplicate_checkouts": [
+      {
+        "path": "/workspace/shahab-artifact-exchange",
+        "head": "b816fc59978109d16d9cceb240eace86f3a60612",
+        "origin": "Brotherlouiee/shahab-artifact-exchange"
+      },
+      {
+        "path": "/workspace/shahab-artifact-exchange-publication",
+        "head": "46f4001c521e7cb84d4bf10945c81f817f35824e",
+        "origin": "Brotherlouiee/shahab-artifact-exchange"
+      }
+    ],
+    "wheel": {
+      "version": "0.2.5",
+      "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+      "sdk": "2.3.0",
+      "record": "PASS",
+      "stdio_restart": "4/4 PASS",
+      "EV_rerun": false,
+      "live_bank_requests": "NOT_RUN"
+    },
+    "disposition": "PARTIAL_PENDING_OWNER_REPOSITORY_REF_PUBLISH_AND_FRESH_PRIMARY_SESSION",
+    "control_statuses": {
+      "DEP-01": "PASS",
+      "DEP-02": "BLOCKED_PUBLISHED_VERSION_UNCHANGED",
+      "DEP-03": "PARTIAL_RUNTIME_PIN_PASS_PUBLISHED_REF_STALE",
+      "DEP-04": "PASS",
+      "DEP-05": "PASS",
+      "DEP-06": "PASS",
+      "DEP-07": "PASS",
+      "DEP-08": "PASS",
+      "DEP-09": "PASS",
+      "DEP-10": "PASS",
+      "DEP-11": "PASS",
+      "DEP-12": "PASS",
+      "DEP-13": "PASS",
+      "DEP-14": "PASS",
+      "DEP-15": "BLOCKED_PUBLISH_AND_FRESH_PRIMARY_SESSION_REQUIRED"
+    },
+    "record_integrity": {
+      "version": "0.2.5",
+      "record_entries": 42,
+      "existing_files": 42,
+      "hashed_entries": 25,
+      "mismatches": [],
+      "status": "PASS"
+    },
+    "durable_evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/deployment-primary-session-checks.json"
   }
 }
