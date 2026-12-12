@@ -98,9 +98,18 @@
       {
         "command": "unittest test_skill_workflow",
         "status": "PASS",
-        "passed": 12,
+        "passed": 13,
         "failed": 0,
-        "interpreter": "/workspace/SHAHAB-MCP-DEVELOPMENT/.venv-core/bin/python"
+        "interpreter": "/workspace/SHAHAB-MCP-DEVELOPMENT/.venv-core/bin/python",
+        "negative_cases": [
+          "missing manifest",
+          "malformed manifest",
+          "version mismatch",
+          "filename mismatch",
+          "missing artifact",
+          "size mismatch",
+          "digest mismatch"
+        ]
       },
       {
         "command": "unittest test_generator test_package3_template_reuse test_task041_selected_destination_stdio",
@@ -137,8 +146,30 @@
       },
       {
         "command": "GitHub Actions for changed HEAD",
-        "status": "PENDING",
-        "note": "Requires push/readback; no result asserted here."
+        "status": "PARTIAL",
+        "note": "Requires push/readback; no result asserted here.",
+        "completed": {
+          "package3": {
+            "run_id": 48949659697,
+            "conclusion": "success",
+            "linux": "success",
+            "windows": "success",
+            "powershell_5_1": "success",
+            "powershell_7": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48949659697"
+          },
+          "core": {
+            "run_id": 48949659637,
+            "conclusion": "success",
+            "linux": "success",
+            "windows": "success",
+            "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/48949659637"
+          },
+          "acceptance": {
+            "run_id": 48949659715,
+            "status": "in_progress"
+          }
+        }
       }
     ],
     "limitations": [

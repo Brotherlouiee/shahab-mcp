@@ -205,6 +205,7 @@
     "consumer_inventory": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/wheel-consumer-inventory.json",
     "target_environment_evidence_outside_repo": "/workspace/SHAHAB-MCP-DEVELOPMENT/evidence/p4-final-preflight.json",
     "config_draft_id": "a2d9f859545cd7370ea3bc466ebe752984e86426c65c7cccbe994653e03f4ba0~cecfgdraft_960b13140d248198a9090299655cc667",
-    "config_draft_status": "saved_requires_publish"
+    "config_draft_status": "saved_requires_publish",
+    "evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/current-migration-evidence.json"
   }
 }

@@ -39,7 +39,7 @@ Wheel پایدار موجود در HEAD همان artifact مانیفست است:
 | فرمان/آزمون | نتیجه |
 |---|---|
 | `python mcp core/scripts/verify_wheel.py` | PASS؛ هویت manifest پیش از نصب، hash، source/metadata، RECORD و isolated import |
-| `unittest test_skill_workflow` | PASS؛ ۱۲/۱۲، شامل اجرای واقعی Persian replay از STDIO، انتخاب manifest، pin تاریخی ۰.۲.۴ و رد drift |
+| `unittest test_skill_workflow` | PASS؛ ۱۳/۱۳، شامل اجرای واقعی Persian replay از STDIO، انتخاب manifest، pin تاریخی ۰.۲.۴ و رد drift |
 | `unittest test_generator test_package3_template_reuse test_task041_selected_destination_stdio` | PASS؛ ۸/۸، شامل دو پروژهٔ مصنوعی مستقل با ۱۵ ابزار و مسیر مقصد انتخابی |
 | `acceptance/test_stable_candidate_wheel.py` با envهای workflow | PASS؛ ۱/۱، فهرست ۱۵ ابزار و رد schema-invalid بدون dispatch |
 | `pip check` در venv هدف | PASS؛ هیچ وابستگی شکسته‌ای گزارش نشد. `pywin32==312` در lock وابستگی شرطی Windows است و در Linux نصب نمی‌شود. |
@@ -69,7 +69,7 @@ Wheel پایدار موجود در HEAD همان artifact مانیفست است:
 | P4-G3 | PASS پیشین حفظ؛ گراف بازگشایی نشد. preflight قدیمی TypeError validator گراف را نشان می‌دهد و این مأموریت آن را بازنویسی نکرد. |
 | P4-G4 | پذیرش ساختاری/رفتاری پیشین حفظ؛ activation همچنان NOT_EVALUATED، استثنای مالک مستقل. |
 | P4-G5 | PARTIAL تا نتیجهٔ CI جدید و crosswalk نسخهٔ جاری تکمیل/بازخوانی شود. |
-| P4-G6 | پذیرش لینوکس جاری با شواهد بالا PASS؛ نتیجهٔ workflowهای جدید CI در انتظار است. |
+| P4-G6 | PASS برای نسخهٔ جاری در Linux و Windows، همراه با Package 3 و PowerShell 5.1/7؛ runهای 48949659637 و 48949659697. |
 | P4-G7 | NOT_EVALUATED؛ تصمیم merge/release فقط با مالک است. PR draft باقی می‌ماند. |
 
 ## اقدام باقیمانده

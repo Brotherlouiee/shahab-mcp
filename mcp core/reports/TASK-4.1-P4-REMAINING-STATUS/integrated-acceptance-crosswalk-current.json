@@ -1585,5 +1585,19 @@
       "oracle_snapshot_sha256": "57deaa816636f4559ce447e9e45c16ef49f6afe799b603ef6a80956fa6f07604",
       "interpretation": "Current mapping approved separately; immutable oracle and previous results retain their as-of pending text and exact bytes."
     }
+  },
+  "current_migration_execution": {
+    "tested_code_head": "c497e4d0e6cc1129e03ee28f8e20b9114c2d7a04",
+    "candidate_version": "0.2.5",
+    "candidate_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+    "local_current_candidate_checks": "PASS",
+    "package3_ci_run": 48949659697,
+    "core_ci_run": 48949659637,
+    "acceptance_ci_run": {
+      "id": 48949659715,
+      "status": "in_progress"
+    },
+    "environment": "PASS_TEMP_RUNTIME; draft requires publish; fresh primary session NOT_EVALUATED",
+    "st_g4": "activation NOT_EVALUATED; owner exception recorded independently"
   }
 }

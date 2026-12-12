@@ -74,6 +74,29 @@ class WorkflowTests(unittest.TestCase):
       reference_core_wheel({'core_version':'0.2.5'})
   finally:
    current_wheel_manifest.MANIFEST=original
+ def test_current_stable_wheel_fails_closed_for_missing_malformed_and_wrong_artifacts(self):
+  import json, tempfile
+  from unittest.mock import patch
+  original=current_wheel_manifest.MANIFEST
+  base=json.loads(original.read_text(encoding='utf-8'))
+  cases=[]
+  cases.append(('missing_manifest',None,'manifest_invalid'))
+  cases.append(('malformed_manifest','{','manifest_invalid'))
+  wrong_version=json.loads(json.dumps(base));wrong_version['version']='0.2.4';cases.append(('wrong_version',wrong_version,'identity_invalid'))
+  wrong_filename=json.loads(json.dumps(base));wrong_filename['wheel']['filename']='wrong.whl';cases.append(('wrong_filename',wrong_filename,'artifact_invalid'))
+  missing_wheel=json.loads(json.dumps(base));missing_wheel['wheel']['path']='mcp core/dist/missing/shahab_mcp_core-0.2.5-py3-none-any.whl';missing_wheel['accepted_candidate']['wheel_path']=missing_wheel['wheel']['path'];cases.append(('missing_wheel',missing_wheel,'wheel_missing'))
+  bad_size=json.loads(json.dumps(base));bad_size['wheel']['size_bytes']+=1;cases.append(('wrong_size',bad_size,'size_mismatch'))
+  bad_digest=json.loads(json.dumps(base));bad_digest['wheel']['sha256']='0'*64;bad_digest['accepted_candidate']['wheel_sha256']='0'*64;cases.append(('wrong_digest',bad_digest,'sha256_mismatch'))
+  try:
+   with tempfile.TemporaryDirectory() as td:
+    for name,value,expected in cases:
+     with self.subTest(case=name):
+      manifest=Path(td)/f'{name}.json'
+      if value is not None:manifest.write_text(value if isinstance(value,str) else json.dumps(value),encoding='utf-8')
+      with patch.object(current_wheel_manifest,'MANIFEST',manifest):
+       with self.assertRaisesRegex(ValueError,expected):reference_core_wheel({'core_version':'0.2.5'})
+  finally:
+   current_wheel_manifest.MANIFEST=original
  def test_valid_plan_and_draft_rejected(self):
   p=plan();self.assertEqual(validate_plan(p),p)
   p['status']='DRAFT'
