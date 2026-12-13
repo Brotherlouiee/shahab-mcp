@@ -757,8 +757,71 @@ def _numbered_glyph_entries(font, differences):
     return list(entries.values()) if len(entries) == len(widths) else []
 
 
+# Calibri Bold 6.23 contextual forms verified with HarfBuzz (fa).
+# GID -> component GIDs, SHA-256 of parent and component glyf records, Unicode.
+_RTL_OUTLINES = {
+    5623: ((4753, 6292), "70d67af76159abdb9eaf2fd51ad892638474029c7bd9492669267772d803e313", "0628"),
+    5915: ((5907,), "8a2648e4a9dd1d73e2b989656cd187bcc1a18469a7fc26968deee5d4865737e2", "06A9"),
+    5678: ((4774, 6293), "86f90bac164b12e15fedff081278ca54fd3a3bc570c16c1579d7e097c58ec11b", "06CC"),
+}
+
+
+def _identity_cmap(font):
+    """Repair explicit replacement entries only under a proven code=CID=GID mapping."""
+    import struct
+
+    if font.get("/Encoding") != "/Identity-H" or "/ToUnicode" not in font:
+        return None
+    original = font["/ToUnicode"].get_data()
+    if b"<FFFD>" not in original.upper():
+        return None
+    try:
+        cid = font["/DescendantFonts"][0].get_object()
+        if cid.get("/Subtype") != "/CIDFontType2" or cid.get("/CIDToGIDMap") != "/Identity":
+            return None
+        data = memoryview(cid["/FontDescriptor"]["/FontFile2"].get_data())
+        version, count = struct.unpack_from(">IH", data)
+        if version != 0x10000 or count > 256:
+            return None
+        tables = {}
+        for i in range(count):
+            tag, offset, size = struct.unpack_from(">4s4xII", data, 12+16*i)
+            if offset+size > len(data) or tag in tables:
+                return None
+            tables[tag] = data[offset:offset+size]
+        if struct.unpack_from(">h", tables[b"head"], 50)[0] != 1:
+            return None
+        loca, glyf = tables[b"loca"], tables[b"glyf"]
+        verified = {}
+        for gid, (components, expected, value) in _RTL_OUTLINES.items():
+            if (gid+2)*4 > len(loca):
+                continue
+            digest = sha256()
+            for index in (gid, *components):
+                start, end = struct.unpack_from(">II", loca, 4*index)
+                if not 0 <= start < end <= len(glyf):
+                    break
+                digest.update(glyf[start:end])
+            else:
+                if digest.hexdigest() == expected:
+                    verified[gid] = value.encode("ascii")
+    except (KeyError, IndexError, TypeError, AttributeError, struct.error):
+        return None
+
+    def repair(block):
+        def replace(pair):
+            value = verified.get(int(pair[2], 16))
+            return pair[0] if not value else pair[1] + value + b">"
+        return re.sub(rb"(<([0-9a-f]{4})>\s*<)fffd>", replace, block[0], flags=re.I)
+
+    adjusted = re.sub(rb"beginbfchar\b.*?\bendbfchar", repair, original, flags=re.S)
+    return adjusted if adjusted != original else None
+
+
 def _pdfium_cmap(font):
-    """Supply Unicode only for simple fonts with explicit glyph evidence."""
+    """Supply Unicode only for fonts with explicit glyph evidence."""
+    if font.get("/Subtype") == "/Type0":
+        return _identity_cmap(font)
     encoding = font.get("/Encoding")
     if font.get("/Subtype") not in ("/Type1", "/TrueType") or not encoding:
         return None

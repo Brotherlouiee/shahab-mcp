@@ -130,6 +130,35 @@ endcmap'''
             with self.subTest(key=key):
                 self.assertIsNone(_pdfium_cmap({**font, key:bad}))
 
+    def test_pdf_identity_glyph_requires_exact_outline(self):
+        import hashlib
+        import struct
+        from pypdf.generic import ArrayObject
+        from shahab_mcp_core import parsers
+
+        # Minimal long-loca fixture with a composite and a component.
+        data = bytearray(144)
+        struct.pack_into(">IH", data, 0, 0x10000, 3)
+        for i, record in enumerate([(b"head",60,54),(b"loca",116,16),(b"glyf",132,12)]):
+            struct.pack_into(">4s4xII",data,12+16*i,*record)
+        struct.pack_into(">h",data,110,1)
+        struct.pack_into(">4I",data,116,0,0,6,12)
+        data[132:] = b"parentchild!"
+        program = DecodedStreamObject()
+        program.set_data(bytes(data))
+        mapping = DecodedStreamObject()
+        mapping.set_data(b"2 beginbfchar\n<0001> <FFFD>\n<0002> <0627>\nendbfchar")
+        descendant = DictionaryObject({'/Subtype':'/CIDFontType2','/CIDToGIDMap':'/Identity',
+            '/FontDescriptor':DictionaryObject({'/FontFile2':program})})
+        font = DictionaryObject({'/Subtype':'/Type0','/Encoding':'/Identity-H',
+            '/DescendantFonts':ArrayObject([descendant]), '/ToUnicode':mapping})
+        digest = hashlib.sha256(data[132:]).hexdigest()
+        with patch.object(parsers, '_RTL_OUTLINES', {1:((2,),digest,'0628')}):
+            self.assertEqual(parsers._pdfium_cmap(font),mapping.get_data().replace(b'FFFD',b'0628'))
+            self.assertIn(b'FFFD',mapping.get_data())
+            program.set_data(bytes(data[:-1])+b'X')
+            self.assertIsNone(parsers._pdfium_cmap(font))
+
     def test_table_coordinates(self):
         rows = html('<table><tr><th rowspan="2">A</th><th colspan="2">B</th></tr>'
                     '<tr><td></td><td>C</td></tr><tr><td rowspan="-1" colspan="9999999">D</td>'
