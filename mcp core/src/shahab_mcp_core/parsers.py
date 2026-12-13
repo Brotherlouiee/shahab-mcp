@@ -6,6 +6,8 @@ import soupsieve
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 from io import BytesIO
+import unicodedata
+from threading import Lock
 import csv
 import json
 import re
@@ -24,7 +26,6 @@ def normalize(text: str) -> str:
 
 def normalize_search(text: str) -> str:
     """Search-only Unicode normalization; never use this to rewrite source output."""
-    import unicodedata
     text=(text or "").translate(_DIGIT_TRANSLATION).replace("\u200c", " ").replace("\u200f", " ")
     text="".join(ch for ch in unicodedata.normalize("NFKC",text)
                  if unicodedata.category(ch) not in {"Mn","Cf"})
@@ -55,6 +56,10 @@ def searchable_text(value, *, max_chars: int = 40000) -> str:
 
 def searchable_content(value, *, max_chars: int = 40000) -> str:
     """Boundedly flatten observed content while preserving its original Unicode for snippets."""
+    if isinstance(value, _ParsedHTML):
+        value = value.index_text
+    elif isinstance(value, dict) and "document_type" in value:
+        value = value.get("text", value.get("rows", []))
     parts=[];used=0
     secret_keys={"password","token","authorization","cookie","secret","access_token","refresh_token"}
     def visit(node,depth=0):
@@ -63,11 +68,12 @@ def searchable_content(value, *, max_chars: int = 40000) -> str:
         if isinstance(node,dict):
             for key,item in node.items():
                 if str(key).casefold() in secret_keys:continue
-                visit(str(key),depth+1);visit(item,depth+1)
+                if str(key).casefold() in {"url","href","src","@context","@type"}:continue
+                visit(item,depth+1)
         elif isinstance(node,(list,tuple)):
             for item in node:visit(item,depth+1)
         elif isinstance(node,(str,int,float)) and not isinstance(node,bool):
-            text=str(node).strip()
+            text=re.sub(r"https?://\S+", "", str(node), flags=re.I).strip()
             if text:
                 text=text[:max_chars-used];parts.append(text);used+=len(text)+1
     visit(value)
@@ -298,6 +304,45 @@ def _link_local_context(anchor: Tag, label: str) -> tuple[str | None, str | None
     primary = kinds[0] if kinds[0] in {"li", "tr", "dt", "dd", "p", "h1", "h2", "h3", "h4", "h5", "h6"} else "+".join(dict.fromkeys(kinds))
     return " | ".join(pieces)[:1000], primary, location or None
 
+def _table_rows(table):
+    # Sparse rectangles, one per physical cell. Never expand spans into copies.
+    trs = [tr for tr in table.select("tr") if tr.find_parent("table") is table]
+    merged = table.find(attrs={"rowspan": True}) or table.find(attrs={"colspan": True})
+    occupied = {}
+    for y, tr in enumerate(trs):
+        nodes = tr.find_all(["th", "td"], recursive=False)
+        cells = [normalize(c.get_text(" ", strip=True)) for c in nodes]
+        if not merged and not any(cells):
+            continue
+        row = {"header": any(c.name == "th" for c in nodes), "cells": cells}
+        if merged:
+            row["layout"] = []
+            x = 0
+            for node in nodes:
+                def span(key):
+                    raw = node.get(key, "").strip()
+                    return int(raw) if re.fullmatch(r"[1-9][0-9]?", raw) else 1
+                height = min(span("rowspan"), len(trs)-y)
+                width = span("colspan")
+                while occupied.get(x, 0) > y:
+                    x += 1
+                for col in range(x, x+width):
+                    if occupied.get(col, 0) > y:
+                        width = col-x
+                        break
+                    if height > 1:
+                        occupied[col] = y+height
+                row["layout"].append({"row": y, "column": x, "rowspan": height,
+                                      "colspan": width, "header": node.name == "th"})
+                x += width
+        yield row, nodes
+
+
+class _ParsedHTML(dict):
+    """Keep index-only prose out of serialized page and link evidence."""
+    index_text: str
+
+
 def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
                content_root_selector: str | None = None,
                remove_selectors: tuple[str, ...] = ("script", "style", "noscript", "template"),
@@ -415,13 +460,11 @@ def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
     tables=[];key_values=[];lists=[]
     for table in root.select("table"):
         rows=[]
-        for tr in table.select("tr"):
-            cells=[normalize(c.get_text(" ",strip=True)) for c in tr.find_all(["th","td"],recursive=False)]
-            if any(cells):
-                header=bool(tr.find("th",recursive=False));rows.append({"header":header,"cells":cells})
-                header_cells=tr.find_all("th",recursive=False);data_cells=tr.find_all("td",recursive=False)
-                if len(header_cells)==1 and data_cells and tr.find(["th","td"],recursive=False) is header_cells[0] and cells[0] and any(cells[1:]):
-                    key_values.append({"label":cells[0],"value":" ".join(x for x in cells[1:] if x),"evidence_type":"table_header_value"})
+        for row,nodes in _table_rows(table):
+            rows.append(row)
+            cells=row["cells"]
+            if cells and nodes[0].name=="th" and all(c.name=="td" for c in nodes[1:]) and cells[0] and any(cells[1:]):
+                key_values.append({"label":cells[0],"value":" ".join(x for x in cells[1:] if x),"evidence_type":"table_header_value"})
         if rows: tables.append({"rows":rows})
     for node in root.select("dl"):
         terms=node.find_all("dt",recursive=False);values=node.find_all("dd",recursive=False)
@@ -434,7 +477,7 @@ def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
         items=[item for item in items if item]
         if items:lists.append({"ordered":node.name=="ol","items":items})
     contact_html=str(root).encode("utf-8") if content_root_selector or remove_selectors != ("script", "style", "noscript", "template") else raw
-    return {"title":title or None,"text":text,"headings":headings,"heading_rows":heading_rows,
+    parsed = _ParsedHTML({"title":title or None,"text":text,"headings":headings,"heading_rows":heading_rows,
             "links":links,"external_references":external,"link_occurrences":link_occurrences,
             "invalid_links":invalid_links,"tables":tables,"lists":lists,
             "key_values":key_values,"structured_data":structured,"contact_channels":parse_contact_channels(contact_html),
@@ -444,7 +487,11 @@ def parse_html(raw: bytes, *, url: str, allowed_domains, max_text: int = 40000,
             "remove_selectors":list(remove_selectors),
             "removal_report":{"selectors":removal_counts,"invalid_selector_present":invalid_removal,
                 "link_occurrence_count":len(link_occurrences),"invalid_link_count":len(invalid_links),
-                "truncated_text_characters":max(0,len(normalize(root.get_text(" ",strip=True)))-max_text)}}
+                "truncated_text_characters":max(0,len(normalize(root.get_text(" ",strip=True)))-max_text)}})
+    for node in root.select('nav, footer, [role="navigation"], [role="menu"], [role="contentinfo"], .menu, .navbar, .footer, [class*="-menu"], [class*="menu-"]'):
+        node.decompose()
+    parsed.index_text = normalize(root.get_text(" ",strip=True))[:max_text]
+    return parsed
 
 def _persian_month_names():
     words=("0641 0631 0648 0631 062f 06cc 0646","0627 0631 062f 06cc 0628 0647 0634 062a",
@@ -668,6 +715,224 @@ def parse_rss(raw: bytes, *, feed_url: str, profile: BankProfile, source_sha256:
         if len(items)>=max(1,min(limit,100)):break
     return items
 
+# PDFium is not thread-safe, including across different documents.
+_pdfium_lock = Lock()
+_unmapped = re.compile(r"/(?:[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff]{0,16}uni[0-9A-Fa-f]{4,}|g\d+\b)")
+
+
+def _numbered_glyph_entries(font, differences):
+    """Match subset glyph IDs only when every declared advance agrees."""
+    from importlib.resources import files
+
+    name = font.get("/BaseFont")
+    if ("/ToUnicode" in font or font.get("/Subtype") != "/Type1"
+            or not re.fullmatch(r"/(?:[A-Z]{6}\+)?BMitraBold", str(name))):
+        return []
+    descriptor = font.get("/FontDescriptor")
+    if not descriptor or descriptor.get_object().get("/FontName") != name:
+        return []
+    first, last = font.get("/FirstChar"), font.get("/LastChar")
+    if not (isinstance(first, int) and isinstance(last, int) and 0 <= first <= last <= 255):
+        return []
+    widths = font["/Widths"] if "/Widths" in font else []
+    if not isinstance(widths, list) or len(widths) != last-first+1:
+        return []
+    ref = json.loads(files(__package__).joinpath("data", "bmitra-bold-201.json").read_bytes())
+    if descriptor.get_object().get("/FontBBox") != ref["bbox"]:
+        return []
+    entries = {}
+    code = None
+    for glyph in differences:
+        if isinstance(glyph, int):
+            code = glyph
+            continue
+        match = re.fullmatch(r"/g([0-9]{1,3})", str(glyph))
+        if not match or code is None or not first <= code <= last or code in entries:
+            return []
+        mapping = ref["glyphs"].get(match[1])
+        if not mapping or mapping[0] != widths[code-first]:
+            return []
+        entries[code] = f"<{code:02X}> <{mapping[1]}>"
+        code += 1
+    return list(entries.values()) if len(entries) == len(widths) else []
+
+
+# Calibri Bold 6.23 contextual forms verified with HarfBuzz (fa).
+# GID -> component GIDs, SHA-256 of parent and component glyf records, Unicode.
+_RTL_OUTLINES = {
+    5623: ((4753, 6292), "70d67af76159abdb9eaf2fd51ad892638474029c7bd9492669267772d803e313", "0628"),
+    5915: ((5907,), "8a2648e4a9dd1d73e2b989656cd187bcc1a18469a7fc26968deee5d4865737e2", "06A9"),
+    5678: ((4774, 6293), "86f90bac164b12e15fedff081278ca54fd3a3bc570c16c1579d7e097c58ec11b", "06CC"),
+}
+
+
+def _identity_cmap(font):
+    """Repair explicit replacement entries only under a proven code=CID=GID mapping."""
+    import struct
+
+    if font.get("/Encoding") != "/Identity-H" or "/ToUnicode" not in font:
+        return None
+    original = font["/ToUnicode"].get_data()
+    if b"<FFFD>" not in original.upper():
+        return None
+    try:
+        cid = font["/DescendantFonts"][0].get_object()
+        if cid.get("/Subtype") != "/CIDFontType2" or cid.get("/CIDToGIDMap") != "/Identity":
+            return None
+        data = memoryview(cid["/FontDescriptor"]["/FontFile2"].get_data())
+        version, count = struct.unpack_from(">IH", data)
+        if version != 0x10000 or count > 256:
+            return None
+        tables = {}
+        for i in range(count):
+            tag, offset, size = struct.unpack_from(">4s4xII", data, 12+16*i)
+            if offset+size > len(data) or tag in tables:
+                return None
+            tables[tag] = data[offset:offset+size]
+        if struct.unpack_from(">h", tables[b"head"], 50)[0] != 1:
+            return None
+        loca, glyf = tables[b"loca"], tables[b"glyf"]
+        verified = {}
+        for gid, (components, expected, value) in _RTL_OUTLINES.items():
+            if (gid+2)*4 > len(loca):
+                continue
+            digest = sha256()
+            for index in (gid, *components):
+                start, end = struct.unpack_from(">II", loca, 4*index)
+                if not 0 <= start < end <= len(glyf):
+                    break
+                digest.update(glyf[start:end])
+            else:
+                if digest.hexdigest() == expected:
+                    verified[gid] = value.encode("ascii")
+    except (KeyError, IndexError, TypeError, AttributeError, struct.error):
+        return None
+
+    def repair(block):
+        def replace(pair):
+            value = verified.get(int(pair[2], 16))
+            return pair[0] if not value else pair[1] + value + b">"
+        return re.sub(rb"(<([0-9a-f]{4})>\s*<)fffd>", replace, block[0], flags=re.I)
+
+    adjusted = re.sub(rb"beginbfchar\b.*?\bendbfchar", repair, original, flags=re.S)
+    return adjusted if adjusted != original else None
+
+
+def _pdfium_cmap(font):
+    """Supply Unicode only for fonts with explicit glyph evidence."""
+    if font.get("/Subtype") == "/Type0":
+        return _identity_cmap(font)
+    encoding = font.get("/Encoding")
+    if font.get("/Subtype") not in ("/Type1", "/TrueType") or not encoding:
+        return None
+    encoding = encoding.get_object()
+    if not isinstance(encoding, dict):
+        return None
+    code = None
+    entries = []
+    ligatures = {}
+    for name in encoding.get("/Differences", []):
+        if isinstance(name, int):
+            code = name
+            continue
+        if code is None or not 0 <= code <= 255:
+            return None
+        match = re.fullmatch(r"/uni((?:[0-9A-Fa-f]{4}){1,8})(?:\..*)?", str(name))
+        if match:
+            value = match[1].upper()
+            units = re.findall("....", value)
+            # PDFium reverses the entire RTL run, including letters inside a
+            # single glyph. Preorder only explicitly named RTL ligatures.
+            if len(units) > 1 and all(unicodedata.bidirectional(chr(int(u,16))) == "AL" for u in units):
+                visual = "".join(reversed(units))
+                ligatures[value.encode()] = visual.encode()
+                value = visual
+            entries.append(f"<{code:02X}> <{value}>")
+        code += 1
+    if "/ToUnicode" in font:
+        if not ligatures:
+            return None
+        original = font["/ToUnicode"].get_data()
+        # One-byte source codes: only a destination can be this long.
+        def reorder(match):
+            return b"<" + ligatures.get(match[1].upper(), match[1]) + b">"
+        adjusted = re.sub(rb"<([0-9A-Fa-f]{8,32})>", reorder, original)
+        return adjusted if adjusted != original else None
+    if not entries:
+        entries = _numbered_glyph_entries(font, encoding.get("/Differences", []))
+    if not entries:
+        return None
+    lines = ["begincmap", "/CMapType 2 def", "1 begincodespacerange",
+             "<00> <FF>", "endcodespacerange"]
+    for i in range(0, len(entries), 100):
+        block = entries[i:i+100]
+        lines.extend([f"{len(block)} beginbfchar", *block, "endbfchar"])
+    return "\n".join([*lines, "endcmap"]).encode("ascii")
+
+
+def _pdfium_pages(reader, indices):
+    """Create an in-memory extraction copy without mutating source evidence."""
+    from pypdf import PdfWriter
+    from pypdf.generic import DecodedStreamObject, NameObject
+
+    writer = PdfWriter()
+    seen = set()
+    for index in indices:
+        page = writer.add_page(reader.pages[index])
+        resources = page.get("/Resources")
+        if not resources:
+            continue
+        fonts = resources.get_object().get("/Font")
+        if not fonts:
+            continue
+        for ref in fonts.get_object().values():
+            font = ref.get_object()
+            if id(font) in seen:
+                continue
+            seen.add(id(font))
+            cmap = _pdfium_cmap(font)
+            if cmap:
+                stream = DecodedStreamObject()
+                stream.set_data(cmap)
+                font[NameObject("/ToUnicode")] = writer._add_object(stream)
+    output = BytesIO()
+    writer.write(output)
+    return output.getvalue()
+
+
+def _pdf_text(reader, raw, start, end):
+    pages = [reader.pages[i].extract_text() or "" for i in range(start, end)]
+    broken = [i for i, text in enumerate(pages) if _unmapped.search(text)]
+    warnings = []
+    if broken:
+        import pypdfium2 as pdfium
+        from contextlib import closing
+        from pypdf.errors import PdfReadError
+        indices = [start+i for i in broken]
+        try:
+            prepared = _pdfium_pages(reader, indices)
+            indices = range(len(broken))
+        except (PdfReadError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
+            prepared = raw
+        try:
+            with _pdfium_lock, closing(pdfium.PdfDocument(prepared)) as doc:
+                for i, index in zip(broken, indices):
+                    with closing(doc[index]) as page, closing(page.get_textpage()) as layer:
+                        # PDFium resolves visual RTL runs. Fold Arabic presentation forms.
+                        text = unicodedata.normalize("NFKC", layer.get_text_bounded())
+                        text = re.sub(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]", "\ufffd", text.replace("\r\n","\n"))
+                        pages[i] = text if not _unmapped.search(text) else ""
+        except pdfium.PdfiumError:
+            for i in broken:
+                if _unmapped.search(pages[i]):
+                    pages[i] = ""
+        if any(not pages[i].strip() or "\ufffd" in pages[i] for i in broken):
+            warnings.append("pdf_font_mapping_uncertain")
+    if not any(text.strip() for text in pages):
+        warnings.append("pdf_text_unavailable")
+    return "\n".join(pages), warnings
+
+
 def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str | None=None, sheet: str | None=None,
                   max_rows: int=100, max_chars: int=12000, claimed_type: str | None=None) -> dict:
     mime=content_type.split(";",1)[0].strip().lower(); low=url.lower()
@@ -693,8 +958,8 @@ def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str |
             if not match:raise ValueError("invalid_page_range")
             start=int(match.group(1))-1;end=int(match.group(2) or match.group(1))
             if start<0 or end<start or end>total:raise ValueError("page_range_out_of_bounds")
-        text="\n".join(reader.pages[i].extract_text() or "" for i in range(start,end))
-        return {"document_type":"pdf","pages_total":total,"page_range":{"start":start+1,"end":end},"text":text[:max_chars],"ocr_performed":False,"ocr_available":False}
+        text,warnings=_pdf_text(reader,raw,start,end)
+        return {"document_type":"pdf","pages_total":total,"page_range":{"start":start+1,"end":end},"text":text[:max_chars],"ocr_performed":False,"ocr_available":False,**({"extraction_warnings":warnings} if warnings else {})}
     if xlsx_claim:
         if mime not in {"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet","application/octet-stream",""}:
             raise ValueError("document_type_mismatch")

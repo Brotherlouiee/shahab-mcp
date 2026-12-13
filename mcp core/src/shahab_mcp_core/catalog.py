@@ -1,4 +1,5 @@
 from __future__ import annotations
+import re
 from datetime import datetime, timezone
 from .models import response
 from .parsers import parse_html, parse_service_cards, searchable_text, searchable_content, normalize_search, safe_link
@@ -197,7 +198,7 @@ class CatalogMixin:
                     if evidence not in stored_item["classification_evidence"]:
                         stored_item["classification_evidence"].append(evidence)
             existing=self.registry.get("services",service_id)
-            if existing:
+            if existing and existing.get("search_index_version")==2:
                 for key in ("search_content","content_source_url","content_source_sha256","content_observed_at"):
                     if key in existing:stored_item[key]=existing[key]
             stored=self.registry.put('services','service',stored_item['url'],stored_item,'service_id')
@@ -272,24 +273,36 @@ class CatalogMixin:
     def _search(self,query,category_id=None,content_type=None,limit=20):
         normalized=normalize_search(query)[:500]
         if not normalized:raise ValueError('query_required')
-        terms=normalized.split();rows=[];indexed=0
+        terms=normalized.split();rows=[];indexed=0;legacy=0
         for bucket in ('pages','services','documents'):
             for item in self.registry.values(bucket):
                 indexed+=1
                 if category_id and category_id not in self._category_ids_for(bucket,item):continue
                 actual_type=item.get('content_type') or item.get('service_type') or item.get('document_type')
                 if content_type and actual_type!=content_type:continue
-                fields={key:normalize_search(str(item.get(key) or ""))[:40000] for key in
-                        ('title','summary','url','document_type','search_content')}
+                # Legacy flattened text and its page summary can contain navigation.
+                # Retain identifiers and titles until the usual next read refreshes the index.
+                values={"title":item.get("title") or ""}
+                if "search_content" in item:
+                    if item.get("search_index_version")==2:
+                        values["search_content"]=item["search_content"]
+                    else:
+                        legacy+=1
+                elif bucket!="pages":
+                    values["summary"]=item.get("summary") or ""
+                fields={key:normalize_search(re.sub(r"https?://\S+", "", str(value), flags=re.I))[:40000]
+                        for key,value in values.items()}
                 combined=" ".join(fields.values())
                 if not all(term in combined for term in terms):continue
                 matches=[key for key,value in fields.items() if all(term in value for term in terms)]
-                title=fields['title'];body=fields['search_content']
+                title=fields['title'];body=fields.get('search_content','')
                 score=(100 if normalized in title else 0)+sum(term in title for term in terms)*10+(30 if normalized in body else 0)+sum(term in body for term in terms)
-                observed=item.get('content_observed_at') or item.get('observed_at')
-                source_url=item.get('content_source_url') or item.get('source_url') or item.get('url')
-                source_hash=item.get('content_source_sha256') or item.get('source_sha256')
-                snippet_source=str(item.get('search_content') or item.get('title') or item.get('summary') or '')
+                field = "search_content" if "search_content" in matches else (matches or ["title"])[0]
+                prefix = "content_" if field=="search_content" else ""
+                observed=item.get(prefix+"observed_at") or item.get("observed_at")
+                source_url=item.get(prefix+"source_url") or item.get("source_url") or item.get("url")
+                source_hash=item.get(prefix+"source_sha256") or item.get("source_sha256")
+                snippet_source=str(values[field])
                 snippet_match=normalize_search(snippet_source)
                 pos=snippet_match.find(normalized)
                 if pos<0:pos=min((snippet_match.find(term) for term in terms if snippet_match.find(term)>=0),default=0)
@@ -304,7 +317,8 @@ class CatalogMixin:
         selected=[row for row,_,_ in rows[:self._limit(limit,100)]]
         return response('ok' if rows else 'not_found',{'items':selected,
             'search_scope':'registered_and_previously_read_content','whole_site_search':False},
-            freshness='offline',coverage={'indexed_items':indexed,'returned':len(selected),'whole_site_search':False,
+            freshness='offline',warnings=['legacy_search_content_requires_reread'] if legacy else [],
+            coverage={'indexed_items':indexed,'returned':len(selected),'whole_site_search':False,
                 'ranking':'exact-title-phrase, title-term-coverage, exact-content-phrase, content-term-coverage; stable-id-tiebreak'})
 
 

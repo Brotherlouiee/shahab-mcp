@@ -171,7 +171,13 @@ def main():
               'status': 'FAIL', 'offline': {'status': 'NOT_RUN'}, 'live': []}
     try:
         expected = f'shahab_mcp_core-{VERSION}-py3-none-any.whl'
-        core = ROOT / 'dist' / expected
+        if __package__:
+            from .current_wheel_manifest import approved_wheel
+        else:
+            from current_wheel_manifest import approved_wheel
+        core, _ = approved_wheel()
+        if core.name != expected:
+            raise ValueError('project_version_not_selected')
         assert core.is_file(), 'Expected reference Core wheel matching project metadata'
         stable = ROOT / 'dist' / 'shahab_mcp_core-0.2.4-py3-none-any.whl'
         assert stable.is_file() and sha256(stable) == 'c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db', 'Stable 0.2.4 reference wheel missing or changed'
@@ -187,7 +193,7 @@ def main():
                 env_dir = lab / 'venv'
                 venv.EnvBuilder(with_pip=True).create(env_dir)
                 python = env_dir / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
-                run([python, '-m', 'pip', 'install', '-r', ROOT / 'requirements.lock'], cwd=unrelated)
+                run([python, '-m', 'pip', 'install', '-r', ROOT / f'requirements-{VERSION}.lock'], cwd=unrelated)
             prefix_info = json.loads(run([python, '-I', '-c', 'import sys,json;print(json.dumps([sys.prefix,sys.base_prefix]))'], cwd=unrelated).stdout)
             assert prefix_info[0] != prefix_info[1] and Path(prefix_info[0]).resolve() != Path(sys.prefix).resolve(), 'Use a distinct disposable venv'
             out = lab / 'dist'
@@ -222,7 +228,7 @@ def main():
             environment = json.loads(run([python, '-I', '-c', env_probe], cwd=unrelated).stdout)
             # Capture exact lock pins applying only their declared platform markers.
             lock = {}
-            for raw in (ROOT / 'requirements.lock').read_text(encoding='utf-8-sig').splitlines():
+            for raw in (ROOT / f'requirements-{VERSION}.lock').read_text(encoding='utf-8-sig').splitlines():
                 line = raw.strip()
                 if not line or line.startswith('#'):
                     continue
