@@ -136,7 +136,7 @@ async def capture(plan, path, output, *, policy=None, policy_sha256=None, prefli
  started=time.monotonic()
  if read(path)!=p:raise ValueError('plan changed')
  plan_hash=digest(path)
- hosted=p['core_version']=='0.2.5' and (p['mode']=='live' or policy is not None or preflight)
+ hosted=p['core_version']==CURRENT_VERSION and (p['mode']=='live' or policy is not None or preflight)
  if policy is not None and not hosted:raise ValueError('host requires current Core')
  if hosted and not preflight and policy is None:raise ValueError('host policy required')
  if hosted and not sys.flags.isolated:raise ValueError('run hosted capture with python -I')
@@ -222,8 +222,14 @@ async def capture(plan, path, output, *, policy=None, policy_sha256=None, prefli
      try:
       result=await client.call_tool(row['tool'],arguments);row['is_error']=bool(getattr(result,'is_error',getattr(result,'isError',False)));row['result']=result.structured_content;outputs[c['key']]=row['result']
      except Exception as e:row['is_error']=True;row['error']=type(e).__name__+': '+str(e)
+     # Core can return budget denials as structured results without an MCP transport error.
+     data=row.get('result')
+     if host and isinstance(data,dict) and data.get('status')=='blocked':
+      error=data.get('error')
+      if isinstance(error,dict) and str(error.get('code','')).startswith('request_budget_'):
+       row['dispatch_denied']=True
      row['seconds']=round(time.monotonic()-ct,6)
-    report['run_status']='CAPTURE_COMPLETE' if all(c.get('skipped_reason')=='pagination_exhausted' or (c['called'] and not c.get('is_error') and isinstance(c.get('result'),dict)) for c in report['calls']) else 'PARTIAL'
+    report['run_status']='CAPTURE_COMPLETE' if all(c.get('skipped_reason')=='pagination_exhausted' or (c['called'] and not c.get('is_error') and not c.get('dispatch_denied') and isinstance(c.get('result'),dict)) for c in report['calls']) else 'PARTIAL'
  except Exception as e:report['run_status']='PARTIAL';report['run_error']=type(e).__name__+': '+str(e)
  finally:
   if host:
@@ -241,7 +247,7 @@ async def capture(plan, path, output, *, policy=None, policy_sha256=None, prefli
   ended=sum(c.get('skipped_reason')=='pagination_exhausted' for c in report['calls'])
   report['call_counts']=dict(called=len(called),not_needed=ended,
       unresolved=len(report['calls'])-len(called)-ended,
-      failed=sum(bool(c.get('is_error')) or not isinstance(c.get('result'),dict) for c in called))
+      failed=sum(bool(c.get('is_error') or c.get('dispatch_denied')) or not isinstance(c.get('result'),dict) for c in called))
   report['seconds']=round(time.monotonic()-t,6);report['called_tools']=sorted({c['tool'] for c in report['calls'] if c['called']});report['finished_utc']=datetime.now(timezone.utc).isoformat();save(output,report)
  return report
 

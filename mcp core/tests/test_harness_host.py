@@ -16,7 +16,7 @@ from datetime import datetime, timezone, timedelta
 
 import httpx
 from scripts import test_host_authority as h
-from scripts.current_wheel_manifest import approved_wheel
+from scripts.current_wheel_manifest import CURRENT_VERSION, approved_wheel
 from scripts.new_bank import generate
 from scripts.run_20q_acceptance import TOOLS
 from shahab_mcp_core.profile import load_profile
@@ -137,7 +137,7 @@ def build_run(root,name,verb,python,wheel):
                 read_document=dict(document_id={"$ref":"c5.data.items[0].document_id"}),search=dict(query="catalog"))
     core = approved_wheel()[0]
     plan = {key:p[key] for key in ["status","approval_ref","module","mission_id","run_id","mode"]}
-    plan.update(core_version="0.2.5",core_wheel=dict(path=str(core),sha256=h.digest(core)),
+    plan.update(core_version=CURRENT_VERSION,core_wheel=dict(path=str(core),sha256=h.digest(core)),
                 bank_sha256=h.digest(wheel),bank_wheel=str(wheel),bank_distribution="bank-"+name+"-mcp",
                 bank_version="0.1.0",project_root=str(root),profile_path=str(profile),python=str(python),
                 tool_prefix=name,deadline_seconds=60,
@@ -222,6 +222,8 @@ class Installed(unittest.TestCase):
         result=subprocess.run(command(cmd,"alpha"),cwd=run,capture_output=True,timeout=120)
         self.assertEqual(result.returncode,2)
         raw=json.loads((run/"raw.json").read_bytes())
+        self.assertEqual(raw["run_status"],"PARTIAL")
+        self.assertEqual(raw["call_counts"]["failed"],2)
         for pos,key in ((3,"service_id"),(5,"document_id")):
             row=raw["calls"][pos]
             self.assertTrue(row["called"] and row["arguments"][key])
