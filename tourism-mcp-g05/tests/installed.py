@@ -8,6 +8,7 @@ def normalized(text):
     return ' '.join(text.translate(letters).replace(chr(8204),' ').replace(chr(8207),' ').split())
 from datetime import datetime,timezone
 from pathlib import Path
+from urllib.parse import urljoin
 from mcp import Client
 from mcp.client.stdio import StdioServerParameters
 from shahab_mcp_core.contracts import TOOLS
@@ -74,12 +75,25 @@ async def run():
         assert tree['entry_pages']['home'] in [p['page_id'] for p in pages]
         assert 'گردشگری' in (await get('read_page',page_id=pages[0]['page_id']))['data']['title']
         services=(await get('services'))['data']
+        raw=(root/'replay/132.body').read_bytes()
+        digest=hashlib.sha256(raw).hexdigest()
+        anchors={(normalized(a.get_text(' ',strip=True)),urljoin('https://www.tourismbank.ir/',a['href']))
+                 for a in BeautifulSoup(raw,'html.parser').select('a[href]')}
+        assert len(services['items'])==42
+        for row in services['items']:
+            assert row['source_sha256']==digest and (row['title'],row['url']) in anchors, row['title']
+        kinds={row['title']:row['service_type'] for row in services['items']}
+        assert kinds['انواع حساب ارزی']=='account' and kinds['ضمانت نامه ارزی']=='guarantee'
+        assert kinds['مدیریت سپرده های چند امضایی']=='digital_service'
+        assert kinds['کارت هدیه']=='card' and kinds['گردش کارت']=='loan'
         sid=services['unique_ids']['سپرده جاری']
         assert 'جاری' in (await get('service_details',service_id=sid))['data']['text']
         assert (await get('search',query='سپرده'))['data']['items']
         assert (await get('search',query='xyznevermatched9988'))['status']=='not_found'
         systems=(await get('digital_systems'))['data']['systems']
-        assert len(systems)>=2
+        assert {s['system_name'] for s in systems}=={'تلفن بانک','همراه بانک','اینترنت بانک'}
+        for system in systems:
+            assert system['source_sha256']==digest and (system['system_name'],system['url']) in anchors
         docs=(await get('documents'))['data']
         doc=docs['unique_ids']['برگ درخواست افتتاح حساب']
         assert (await get('read_document',document_id=doc))['data']['document_type']=='pdf'
@@ -92,6 +106,11 @@ async def run():
         assert (await get('news',limit=5,page_token=news['next_page_token']))['data']['items']
         r=await get('branches')
         assert r['status']=='partial' and r['warnings'] and not r['data']['items']
+        for province,city in [('تهران','تهران'),('فارس','شیراز'),('اصفهان','کاشان')]:
+            branch=await get('branches',province=province,city=city)
+            assert branch['status']=='partial' and not branch['data']['items']
+        empty=await get('branches',query='xyznevermatched9988')
+        assert empty['status']=='partial' and not empty['data']['items']
         r=await get('faq')
         raw=(root/'replay/175.body').read_bytes()
         assert r['sources'][0]['sha256']==hashlib.sha256(raw).hexdigest()

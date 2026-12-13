@@ -2,12 +2,12 @@
   "status": "DRAFT",
   "approval_ref": null,
   "mode": "live",
-  "core_version": "0.2.5",
+  "core_version": "0.2.6",
   "core_wheel": {
-    "path": "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl",
-    "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
+    "path": "mcp core/dist/shahab_mcp_core-0.2.6-py3-none-any.whl",
+    "sha256": "e3f3ac79834c4f6287fa591267307699746a01f0da422a80437428817978dc00"
   },
-  "bank_sha256": "8dfb61a2aa8e0bd1c0c5faefc7907b279468bef402105a1ebca9efe43146ff6b",
+  "bank_sha256": "3e770716af0aa159251b6d1936c84859809bff50e5090e9c6367a13de0cb5b98",
   "python": ".venv/Scripts/python.exe",
   "module": "bank_project",
   "project_root": "tourism-mcp-g05",

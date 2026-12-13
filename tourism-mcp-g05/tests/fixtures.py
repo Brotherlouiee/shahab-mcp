@@ -44,20 +44,15 @@ with tempfile.TemporaryDirectory() as tmp:
     # D04: exercise the installed generic error path without depending on a PDF.
     import sys
     from importlib.metadata import version
-    from pydantic import ValidationError
     from shahab_mcp_core.source import SourceError
     from shahab_mcp_core.adapter import GenericBankAdapter
-    assert version('shahab-mcp-core')=='0.2.5'
+    assert version('shahab-mcp-core')=='0.2.6'
     generic=GenericBankAdapter(profile,client=client)
     with patch.object(client,'fetch',side_effect=SourceError('replay_source_missing')):
-        try:
-            generic.call('rss',{'feed_id':feed})
-        except ValidationError as exc:
-            fields={e['loc']:e['type'] for e in exc.errors()}
-            assert fields=={('error',k):'string_type' for k in ('network_attempts','response_body_bytes')}
-            print('D04 reproduced',fields)
-        else:
-            raise AssertionError('Expected Core 0.2.5 validation defect')
+        result=generic.call('rss',{'feed_id':feed})
+        assert result.status=='error' and result.error['code']=='replay_source_missing'
+        assert (result.error['network_attempts'],result.error['response_body_bytes'])==('0','0')
+        print('D04 structured source error PASS')
 
     # D06: reuse the existing Core test host, never install it as a live authority.
     from bank_project.__main__ import main

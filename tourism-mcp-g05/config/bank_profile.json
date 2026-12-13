@@ -60,7 +60,7 @@
     ]
   },
   "selectors": {
-    "service_card": ".cnt-cnt a[href*=\"/sis_products_services/\"], a[href*=\"/s/mfabyEz\"], a[href*=\"/general_content/381737-\"], a[href*=\"/general_content/381738-\"], a[href*=\"/general_content/381742-\"]",
+    "service_card": ".cnt-cnt a[href*=\"/sis_products_services/\"], a[href*=\"/s/mfabyEz\"], a[href*=\"/general_content/381737-\"], a[href*=\"/general_content/381738-\"], a[href*=\"/general_content/381742-\"], a[href*=\"/s/mfabXzm\"], a[href*=\"/sis_products_services/45653-\"], a[href*=\"/general_content/381739-\"], a[href*=\"/general_content/381740-\"], a[href*=\"/general_content/381741-\"], a[href*=\"/general_content/381743-\"], a[href*=\"/general_content/381744-\"], a[href*=\"/general_content/381745-\"]",
     "faq_item": "section.sis-list-template1 .panel-default.sis-content-text",
     "faq_question": "h4.sis-title[itemprop=name]",
     "faq_answer": ".sis-abstract[itemprop=acceptedAnswer]",
@@ -83,8 +83,11 @@
         "rule_id": "deposit",
         "service_type": "deposit",
         "title_terms": [
-          "سپرده",
-          "پس انداز"
+          "سپرده جاری",
+          "سپرده کوتاه مدت",
+          "سپرده بلندمدت",
+          "پس انداز",
+          "در زمینه سپرده ها"
         ],
         "category_keys": [
           "services"
@@ -96,7 +99,74 @@
         "title_terms": [
           "تسهیلات",
           "خرید کالا",
-          "تعمیر و بازسازی"
+          "تعمیر و بازسازی",
+          "قرض الحسنه رفع احتیاجات ضروری",
+          "ایجاد و احداث طرح های گردشگری",
+          "تجهیز دفاتر و محل کار",
+          "گردش کارت"
+        ],
+        "category_keys": [
+          "services"
+        ]
+      },
+      {
+        "rule_id": "account",
+        "service_type": "account",
+        "title_terms": [
+          "انواع حساب ارزی"
+        ],
+        "category_keys": [
+          "services"
+        ]
+      },
+      {
+        "rule_id": "card",
+        "service_type": "card",
+        "title_terms": [
+          "کارت هدیه",
+          "کارت اعتباری",
+          "کارت خانواده",
+          "بن کارت",
+          "کارت مجازی",
+          "زائر کارت"
+        ],
+        "category_keys": [
+          "services"
+        ]
+      },
+      {
+        "rule_id": "digital_service",
+        "service_type": "digital_service",
+        "title_terms": [
+          "اینترنت بانک",
+          "مدیریت سپرده های چند امضایی",
+          "وب سرویس های مالی",
+          "همراه بانک",
+          "تلفن بانک"
+        ],
+        "category_keys": [
+          "services"
+        ]
+      },
+      {
+        "rule_id": "payment",
+        "service_type": "payment",
+        "title_terms": [
+          "پایانه فروشگاهی",
+          "درگاه پرداخت اینترنتی",
+          "پایانه پرداخت شعبه"
+        ],
+        "category_keys": [
+          "services"
+        ]
+      },
+      {
+        "rule_id": "guarantee",
+        "service_type": "guarantee",
+        "title_terms": [
+          "شرکت در مناقصه و مزایده",
+          "کسور وجه الضمان",
+          "ضمانت نامه ارزی"
         ],
         "category_keys": [
           "services"
@@ -142,6 +212,20 @@
         ],
         "context_terms": [
           "خدمات اینترنتی"
+        ]
+      },
+      {
+        "rule_id": "telephone",
+        "source_routes": [
+          "digital_systems"
+        ],
+        "system_name": "تلفن بانک",
+        "system_type": "telephone",
+        "anchor_terms": [
+          "تلفن بانک"
+        ],
+        "context_terms": [
+          "همراه بانک"
         ]
       }
     ]

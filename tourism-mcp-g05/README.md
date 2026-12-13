@@ -2,24 +2,24 @@
 
 در R01 راه‌اندازی مستقیم بدون مرجع سهمیه مسدود بود. در PR17-R02 مسیر آزمون آزمایشی از [راهنمای مشترک میزبان](../mcp%20core/scripts/HOST_AUTHORITY.md) می‌گذرد. میزبان موقت برای تولید نیست. اجرای زنده و پذیرش معنایی هنوز انجام نشده‌اند.
 
-## نصب از ریشهٔ همان commit بازبینی‌شدهٔ PR17 روی Windows با Python 3.12
+## نصب از ریشهٔ همان commit بازبینی‌شدهٔ PR16 روی Windows با Python 3.12
 
 ```powershell
 $RepoRoot = (Get-Location).Path
 $Bank = Join-Path $RepoRoot 'tourism-mcp-g05'
 $BankPython = Join-Path $Bank '.venv\Scripts\python.exe'
 py -3.12 -m venv "$Bank\.venv"
-$CoreWheel = Join-Path $RepoRoot 'mcp core\dist\shahab_mcp_core-0.2.5-py3-none-any.whl'
-$BankWheel = Join-Path $Bank 'dist\bank_tourism_mcp-0.1.1-py3-none-any.whl'
-if ((Get-FileHash $CoreWheel).Hash -ne '4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391' -or
-    (Get-FileHash $BankWheel).Hash -ne '8dfb61a2aa8e0bd1c0c5faefc7907b279468bef402105a1ebca9efe43146ff6b') { throw 'Wheel mismatch' }
+$CoreWheel = Join-Path $RepoRoot 'mcp core\dist\shahab_mcp_core-0.2.6-py3-none-any.whl'
+$BankWheel = Join-Path $Bank 'dist\bank_tourism_mcp-0.1.2-py3-none-any.whl'
+if ((Get-FileHash $CoreWheel).Hash -ne 'e3f3ac79834c4f6287fa591267307699746a01f0da422a80437428817978dc00' -or
+    (Get-FileHash $BankWheel).Hash -ne '3e770716af0aa159251b6d1936c84859809bff50e5090e9c6367a13de0cb5b98') { throw 'Wheel mismatch' }
 & $BankPython -m pip install -r "$Bank\requirements.lock"
 if ($LASTEXITCODE) { throw 'lock' }
 & $BankPython -m pip install --no-deps --no-index $CoreWheel $BankWheel
 if ($LASTEXITCODE) { throw 'install' }
 & $BankPython -m pip check
 if ($LASTEXITCODE) { throw 'preflight' }
-& $BankPython -I -B -c "import bank_project,shahab_mcp_core,importlib.metadata as m; print(bank_project.__file__,shahab_mcp_core.__file__); assert m.version('shahab-mcp-core')=='0.2.5' and m.version('bank-tourism-mcp')=='0.1.1'"
+& $BankPython -I -B -c "import bank_project,shahab_mcp_core,importlib.metadata as m; print(bank_project.__file__,shahab_mcp_core.__file__); assert m.version('shahab-mcp-core')=='0.2.6' and m.version('bank-tourism-mcp')=='0.1.2'"
 if ($LASTEXITCODE) { throw 'versions' }
 ```
 

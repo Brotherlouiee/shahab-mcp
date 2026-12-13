@@ -1,7 +1,7 @@
 {
   "distribution": "shahab-mcp-core",
-  "version": "0.2.5",
-  "wheel_sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
-  "repository_reference": "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl",
+  "version": "0.2.6",
+  "wheel_sha256": "e3f3ac79834c4f6287fa591267307699746a01f0da422a80437428817978dc00",
+  "repository_reference": "mcp core/dist/shahab_mcp_core-0.2.6-py3-none-any.whl",
   "mcp_sdk": "2.3.0"
 }
