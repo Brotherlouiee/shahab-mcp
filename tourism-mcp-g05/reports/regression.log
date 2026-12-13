@@ -1,0 +1,74 @@
+test_01_exactly_fifteen_unique_tools (test_core.CoreTests.test_01_exactly_fifteen_unique_tools) ... ok
+test_02_profile_rejects_non_https_and_parent_paths (test_core.CoreTests.test_02_profile_rejects_non_https_and_parent_paths) ... ok
+test_03_url_allowlist_and_no_non_get (test_core.CoreTests.test_03_url_allowlist_and_no_non_get) ... ok
+test_04_redirect_to_unlisted_host_blocked (test_core.CoreTests.test_04_redirect_to_unlisted_host_blocked) ... ok
+test_05_evidence_hash_matches_saved_body_and_cache (test_core.CoreTests.test_05_evidence_hash_matches_saved_body_and_cache) ... ok
+test_06_registry_survives_restart_and_isolates_bank (test_core.CoreTests.test_06_registry_survives_restart_and_isolates_bank) ... ok
+test_07_structured_html_and_sitemap_filters_hosts (test_core.CoreTests.test_07_structured_html_and_sitemap_filters_hosts) ... ok
+test_08_xlsx_is_not_guessed_for_arbitrary_zip (test_core.CoreTests.test_08_xlsx_is_not_guessed_for_arbitrary_zip) ... ok
+test_09_fixture_service_card_selector (test_core.CoreTests.test_09_fixture_service_card_selector) ... ok
+test_10_json_and_jsonld_structured_extract_and_secret_filter (test_core.CoreTests.test_10_json_and_jsonld_structured_extract_and_secret_filter) ... ok
+test_11_external_links_with_credentials_are_not_emitted (test_core.CoreTests.test_11_external_links_with_credentials_are_not_emitted) ... ok
+test_12_positive_document_rss_and_faq_parsers (test_core.CoreTests.test_12_positive_document_rss_and_faq_parsers) ... ok
+test_13_persian_arabic_letters_and_digits_normalize (test_core.CoreTests.test_13_persian_arabic_letters_and_digits_normalize) ... ok
+test_14_contact_numbers_extract_from_text_and_tel_links (test_core.CoreTests.test_14_contact_numbers_extract_from_text_and_tel_links) ... ok
+test_15_news_sort_shared_core_newest_first (test_core.CoreTests.test_15_news_sort_shared_core_newest_first) ... ok
+test_evidence_keeps_same_body_origins_and_replays_each (test_core.CoreTests.test_evidence_keeps_same_body_origins_and_replays_each) ... ok
+test_public_date_parser_handles_gregorian_and_jalali_dates (test_core.CoreTests.test_public_date_parser_handles_gregorian_and_jalali_dates) ... ok
+test_registry_instances_merge_concurrent_updates_and_refresh_reads (test_core.CoreTests.test_registry_instances_merge_concurrent_updates_and_refresh_reads) ... ok
+test_source_rejects_unrequested_content_type (test_core.CoreTests.test_source_rejects_unrequested_content_type) ... ok
+test_task041_budget_contract (unittest.loader._FailedTest.test_task041_budget_contract) ... ERROR
+test_task041_authorization_errors (unittest.loader._FailedTest.test_task041_authorization_errors) ... ERROR
+test_bank_profile_without_rules_remains_valid_and_rejects_bad_rule_targets (test_banking_domain.BankingDomainTests.test_bank_profile_without_rules_remains_valid_and_rejects_bad_rule_targets) ... ok
+test_category_deletion_scrubs_references_and_retracts_relations (test_banking_domain.BankingDomainTests.test_category_deletion_scrubs_references_and_retracts_relations) ... ok
+test_category_identity_is_semantic_stable_and_keeps_multiple_sources (test_banking_domain.BankingDomainTests.test_category_identity_is_semantic_stable_and_keeps_multiple_sources) ... ok
+test_classification_is_rule_based_multi_category_unknown_and_conflict_safe (test_banking_domain.BankingDomainTests.test_classification_is_rule_based_multi_category_unknown_and_conflict_safe) ... ok
+test_end_to_end_categories_services_pages_and_search_use_real_ids_and_relations (test_banking_domain.BankingDomainTests.test_end_to_end_categories_services_pages_and_search_use_real_ids_and_relations) ... ok
+test_generic_digital_system_candidate_is_conservative_and_unicode_safe (test_banking_domain.BankingDomainTests.test_generic_digital_system_candidate_is_conservative_and_unicode_safe) ... ok
+test_mcp_sdk_python_fields_and_unicode_payload_roundtrip (test_banking_domain.BankingDomainTests.test_mcp_sdk_python_fields_and_unicode_payload_roundtrip) ... ERROR
+test_registry_instance_refresh_detects_timestamp_collision (test_banking_domain.BankingDomainTests.test_registry_instance_refresh_detects_timestamp_collision) ... ok
+test_relation_witness_updates_from_registry_instances_are_not_lost_in_process (test_banking_domain.BankingDomainTests.test_relation_witness_updates_from_registry_instances_are_not_lost_in_process) ... ok
+test_reserved_document_and_system_relation_types_are_ready (test_banking_domain.BankingDomainTests.test_reserved_document_and_system_relation_types_are_ready) ... ok
+test_typed_relations_validate_evidence_are_idempotent_and_retract_on_delete (test_banking_domain.BankingDomainTests.test_typed_relations_validate_evidence_are_idempotent_and_retract_on_delete) ... ok
+test_v1_migration_preserves_ambiguous_legacy_ids_without_fake_mapping (test_banking_domain.BankingDomainTests.test_v1_migration_preserves_ambiguous_legacy_ids_without_fake_mapping) ... ok
+test_real_sdk_categories_services_and_page_filter_survive_restart (test_banking_domain.BankingStdioTests.test_real_sdk_categories_services_and_page_filter_survive_restart) ... Executing <Task pending name='Task-2' coro=<BankingStdioTests.test_real_sdk_categories_services_and_page_filter_survive_restart() running at /workspace/tmpa40ro977/g05/mcp core/tests/test_banking_domain.py:425> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.113 seconds
+ok
+
+======================================================================
+ERROR: test_task041_budget_contract (unittest.loader._FailedTest.test_task041_budget_contract)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_task041_budget_contract
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tmpa40ro977/g05/mcp core/tests/test_task041_budget_contract.py", line 14, in <module>
+    from tests.test_independent_transport_observer import IndependentTransportObserver, make_profile
+ModuleNotFoundError: No module named 'tests'
+
+
+======================================================================
+ERROR: test_task041_authorization_errors (unittest.loader._FailedTest.test_task041_authorization_errors)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_task041_authorization_errors
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/tmpa40ro977/g05/mcp core/tests/test_task041_authorization_errors.py", line 19, in <module>
+    from tests.test_independent_transport_observer import IndependentTransportObserver
+ModuleNotFoundError: No module named 'tests'
+
+
+======================================================================
+ERROR: test_mcp_sdk_python_fields_and_unicode_payload_roundtrip (test_banking_domain.BankingDomainTests.test_mcp_sdk_python_fields_and_unicode_payload_roundtrip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/tmpa40ro977/g05/mcp core/tests/test_banking_domain.py", line 80, in test_mcp_sdk_python_fields_and_unicode_payload_roundtrip
+    from scripts.c05_sdk_collector import serialize_call_result
+ModuleNotFoundError: No module named 'scripts'
+
+----------------------------------------------------------------------
+Ran 34 tests in 2.539s
+
+FAILED (errors=3)

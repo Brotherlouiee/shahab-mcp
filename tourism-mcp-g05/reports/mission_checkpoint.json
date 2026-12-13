@@ -1,0 +1,512 @@
+{
+  "mission": "TASK-05A-TOURISM-INDEPENDENT",
+  "status": "PARTIAL",
+  "owner_acceptance": "NOT_RUN",
+  "live": "NOT_RUN",
+  "base": "a7b7e743b7b1c380f605d35e1f9acfc0404553fe",
+  "adapter": "a93ed881b85cbe88d44ec1679129db069b12c682",
+  "trace": "private test/trace.jsonl (SHA-256 per line including LF)",
+  "rules": "REPORT.md",
+  "sources": "sources.json",
+  "assertions": "tests/installed.py",
+  "results": [
+    {
+      "line": 1,
+      "time": "2026-12-13T13:05:22.450400+00:00",
+      "tool": "sitemap",
+      "input": {
+        "refresh": {}
+      },
+      "refs": [],
+      "status": null,
+      "error": true,
+      "output_sha256": "3123386bc2c0733a16ed89e132efdf5fbbdbca7a0c058f2b4d9b0780c795fc6b"
+    },
+    {
+      "line": 2,
+      "time": "2026-12-13T13:05:22.456105+00:00",
+      "tool": "categories",
+      "input": {
+        "parent_id": {}
+      },
+      "refs": [],
+      "status": null,
+      "error": true,
+      "output_sha256": "633dcd3fe18b526221c4cfb3af4d670dd23d18834c4b050283fb9ec498128964"
+    },
+    {
+      "line": 3,
+      "time": "2026-12-13T13:05:22.459572+00:00",
+      "tool": "list_pages",
+      "input": {
+        "category_id": {}
+      },
+      "refs": [],
+      "status": null,
+      "error": true,
+      "output_sha256": "ebc7c69aa92205dec8ae047dadcde02ac40b75121b8128cd900a538045021109"
+    },
+    {
+      "line": 4,
+      "time": "2026-12-13T13:05:22.463115+00:00",
+      "tool": "read_page",
+      "input": {
+        "page_id": {}
+      },
+      "refs": [],
+      "status": null,
+      "error": true,
+      "output_sha256": "5eec67116fe6a8ead8fd43cd006e0e5489704dd4867fd87f0018ff2464e39d41"
+    },
+    {
+      "line": 5,
+      "time": "2026-12-13T13:05:22.466077+00:00",
+      "tool": "services",
+      "input": {
+        "category_id": {}
+      },
+      "refs": [],
+      "status": null,
+      "error": true,
+      "output_sha256": "e96e0cfc52e4db7f7ecb4fa2b676cd388e42c65fb36e49d119effb9f8ba71c29"
+    },
+    {
+      "line": 6,
+      "time": "2026-12-13T13:05:22.469172+00:00",
+      "tool": "service_details",
+      "input": {
+        "service_id": {}
+      },
+      "refs": [],
+      "status": null,
+      "error": true,
+      "output_sha256": "6cf345feb22e9ded1b65edafe938621d8e85bcc954d3e6f2fbccbd3e71730484"
+    },
+    {
+      "line": 7,
+      "time": "2026-12-13T13:05:22.472383+00:00",
+      "tool": "search",
+      "input": {
+        "query": {}
+      },
+      "refs": [],
+      "status": null,
+      "error": true,
+      "output_sha256": "8149517ddec32bee597fac0129e4492d09f83aa2ff6b817cea6dc33109660bf9"
+    },
+    {
+      "line": 8,
+      "time": "2026-12-13T13:05:22.476158+00:00",
+      "tool": "documents",
+      "input": {
+        "category_id": {}
+      },
+      "refs": [],
+      "status": null,
+      "error": true,
+      "output_sha256": "4b13d9712179188c18b25d28ab7fa4309956fdecd9d184fddca2a1d7f351cf71"
+    },
+    {
+      "line": 9,
+      "time": "2026-12-13T13:05:22.479540+00:00",
+      "tool": "read_document",
+      "input": {
+        "document_id": {}
+      },
+      "refs": [],
+      "status": null,
+      "error": true,
+      "output_sha256": "e43f5afb14785960995c9e663e3a9c4cf4ae510d8cdaec2cdae1c0b4097f7753"
+    },
+    {
+      "line": 10,
+      "time": "2026-12-13T13:05:22.482485+00:00",
+      "tool": "digital_systems",
+      "input": {
+        "platform": {}
+      },
+      "refs": [],
+      "status": null,
+      "error": true,
+      "output_sha256": "d279f120184bbce27fb8c71554a1d16d0d2e9ac1478ae4d6c09f77a0c43dc49e"
+    },
+    {
+      "line": 11,
+      "time": "2026-12-13T13:05:22.485439+00:00",
+      "tool": "contact",
+      "input": {
+        "channel_type": {}
+      },
+      "refs": [],
+      "status": null,
+      "error": true,
+      "output_sha256": "c35130d8d60bd3e2affc8eefdaf55d6d0cd8459ee4b80a2da46d35f021bcc374"
+    },
+    {
+      "line": 12,
+      "time": "2026-12-13T13:05:22.488597+00:00",
+      "tool": "branches",
+      "input": {
+        "province": {}
+      },
+      "refs": [],
+      "status": null,
+      "error": true,
+      "output_sha256": "c76f3f6a3a893c37a0b2a05364279a2a07bbc5449d78373cdfd08a78dc805acc"
+    },
+    {
+      "line": 13,
+      "time": "2026-12-13T13:05:22.491465+00:00",
+      "tool": "news",
+      "input": {
+        "query": {}
+      },
+      "refs": [],
+      "status": null,
+      "error": true,
+      "output_sha256": "ff759c87cfe49a0e5098c58ee3ca9f770d1e3dbfc7ce882fac14dcb534215a14"
+    },
+    {
+      "line": 14,
+      "time": "2026-12-13T13:05:22.494580+00:00",
+      "tool": "rss",
+      "input": {
+        "feed_id": {}
+      },
+      "refs": [],
+      "status": null,
+      "error": true,
+      "output_sha256": "01bc7325b4be69f53c5302b0a157f86985769293ba0468e048127e9120d22584"
+    },
+    {
+      "line": 15,
+      "time": "2026-12-13T13:05:22.497407+00:00",
+      "tool": "faq",
+      "input": {
+        "category_id": {}
+      },
+      "refs": [],
+      "status": null,
+      "error": true,
+      "output_sha256": "0a54ccd9e823777c6e46f933af0ba5d2dc54412018cb76556a6bb868e8bb592f"
+    },
+    {
+      "line": 16,
+      "time": "2026-12-13T13:05:22.500880+00:00",
+      "tool": "sitemap",
+      "input": {},
+      "refs": [],
+      "status": "partial",
+      "error": false,
+      "output_sha256": "470d88933d2bbc5115eb489f810486c52fb31d3dfb8142e799d583191dd6fae0"
+    },
+    {
+      "line": 17,
+      "time": "2026-12-13T13:05:22.592078+00:00",
+      "tool": "categories",
+      "input": {},
+      "refs": [],
+      "status": "ok",
+      "error": false,
+      "output_sha256": "190d94afb04167aa412d154475fbc57121873e64fb735e31fd59e2bae7f376e4"
+    },
+    {
+      "line": 18,
+      "time": "2026-12-13T13:05:22.610206+00:00",
+      "tool": "list_pages",
+      "input": {
+        "category_id": "b2f991dd3890cdf224ab7b32"
+      },
+      "refs": [],
+      "status": "ok",
+      "error": false,
+      "output_sha256": "cc867d9f77b62cb82f41cbd34e5a2ac0fd08fe1d0c99513092a1e8d81d78934c"
+    },
+    {
+      "line": 19,
+      "time": "2026-12-13T13:05:22.620960+00:00",
+      "tool": "read_page",
+      "input": {
+        "page_id": "9c30b2e8c7976c9aaf03a39c"
+      },
+      "refs": [
+        {
+          "captures": [
+            "060"
+          ],
+          "sha256": "bfe7d6bf0e70479153511efaa5225af213d608e0f281093ae00718a409020f70"
+        }
+      ],
+      "status": "ok",
+      "error": false,
+      "output_sha256": "75339b541c2e71de976e6a29341cd1c35f9bf72e4f3158c167175b9bdced9156"
+    },
+    {
+      "line": 20,
+      "time": "2026-12-13T13:05:22.808623+00:00",
+      "tool": "services",
+      "input": {},
+      "refs": [
+        {
+          "captures": [
+            "132"
+          ],
+          "sha256": "42258c3785176861ef2e69ffebb790cd8cb009144d8bdedef8de3f69def2350f"
+        }
+      ],
+      "status": "ok",
+      "error": false,
+      "output_sha256": "827227f860c4ec40f922fe15029197dd41971d9a4a3d613bf06fb7b194606714"
+    },
+    {
+      "line": 21,
+      "time": "2026-12-13T13:05:23.469423+00:00",
+      "tool": "service_details",
+      "input": {
+        "service_id": "5a3ee33cdac54fc606393176"
+      },
+      "refs": [
+        {
+          "captures": [
+            "130"
+          ],
+          "sha256": "3487c687db71f83f70106a37a1279711091bbae52fca7dcd280449a035854c3e"
+        }
+      ],
+      "status": "ok",
+      "error": false,
+      "output_sha256": "64c494ab8af53968c84e0849ecaa315b57abba5871be465e7076d2095330b849"
+    },
+    {
+      "line": 22,
+      "time": "2026-12-13T13:05:23.625255+00:00",
+      "tool": "search",
+      "input": {
+        "query": "سپرده"
+      },
+      "refs": [],
+      "status": "ok",
+      "error": false,
+      "output_sha256": "e0e60dfe5819778988c4c571108f8336e97bf98387120299dad18266e9c4e2d6"
+    },
+    {
+      "line": 23,
+      "time": "2026-12-13T13:05:23.707731+00:00",
+      "tool": "search",
+      "input": {
+        "query": "xyznevermatched9988"
+      },
+      "refs": [],
+      "status": "not_found",
+      "error": false,
+      "output_sha256": "4c9e9b773b37ed0a188fc8a388ad05f49bb15a89bc54cc2182d1be5af86addc5"
+    },
+    {
+      "line": 24,
+      "time": "2026-12-13T13:05:23.749464+00:00",
+      "tool": "digital_systems",
+      "input": {},
+      "refs": [
+        {
+          "captures": [
+            "132"
+          ],
+          "sha256": "42258c3785176861ef2e69ffebb790cd8cb009144d8bdedef8de3f69def2350f"
+        }
+      ],
+      "status": "ok",
+      "error": false,
+      "output_sha256": "01937acc6068927b878f4457f29b88ac636645dad7483dd9d970c44c715b184b"
+    },
+    {
+      "line": 25,
+      "time": "2026-12-13T13:05:24.018657+00:00",
+      "tool": "documents",
+      "input": {},
+      "refs": [
+        {
+          "captures": [
+            "168"
+          ],
+          "sha256": "e0f3ec1dc822cb50e4a19bc84bd22dd6279c3f069162c4fcf1e66def6b076f07"
+        }
+      ],
+      "status": "ok",
+      "error": false,
+      "output_sha256": "a7eb8ab45f06f54f1b61d54c4c05334e12ef1c7f4c53c105b0cbabe776d86d0b"
+    },
+    {
+      "line": 26,
+      "time": "2026-12-13T13:05:24.296607+00:00",
+      "tool": "read_document",
+      "input": {
+        "document_id": "5fff776becef71d0ab4f32df"
+      },
+      "refs": [
+        {
+          "captures": [
+            "122"
+          ],
+          "sha256": "1e4168ee3e53e9fe86d06be39cc105aea8e5ae4e9d742e08d1c535446e4595c2"
+        }
+      ],
+      "status": "ok",
+      "error": false,
+      "output_sha256": "aba3ea18ff7b70c6ef5cd93d1753073f830efe06ec29ded1d43205967fb72f34"
+    },
+    {
+      "line": 27,
+      "time": "2026-12-13T13:05:26.488000+00:00",
+      "tool": "contact",
+      "input": {},
+      "refs": [
+        {
+          "captures": [
+            "162"
+          ],
+          "sha256": "c0233e3b30fec5bd566a11e38d1fbf8ef6bcb63d7b3932d5565d35354c29d525"
+        }
+      ],
+      "status": "ok",
+      "error": false,
+      "output_sha256": "fc088f489cea69c9a0c929ada50d7824a53dda89e1d83d6e61e0e32e7f7edefb"
+    },
+    {
+      "line": 28,
+      "time": "2026-12-13T13:05:26.652863+00:00",
+      "tool": "news",
+      "input": {},
+      "refs": [
+        {
+          "captures": [
+            "060"
+          ],
+          "sha256": "bfe7d6bf0e70479153511efaa5225af213d608e0f281093ae00718a409020f70"
+        }
+      ],
+      "status": "ok",
+      "error": false,
+      "output_sha256": "97184904511183e9de9e42d218cb3959e1c5b9adafe5fd613ddfc946e34a9970"
+    },
+    {
+      "line": 29,
+      "time": "2026-12-13T13:05:26.822276+00:00",
+      "tool": "branches",
+      "input": {},
+      "refs": [
+        {
+          "captures": [
+            "138"
+          ],
+          "sha256": "53e96940152bfe7fe8bcf73b23931855bbfc14664d373a5100cdcef8b435f21b"
+        }
+      ],
+      "status": "partial",
+      "error": false,
+      "output_sha256": "24503b10183e6e429963b5701a4b5203bb62b70c303a36de4d28eabed521319c"
+    },
+    {
+      "line": 30,
+      "time": "2026-12-13T13:05:27.237134+00:00",
+      "tool": "faq",
+      "input": {},
+      "refs": [
+        {
+          "captures": [
+            "175"
+          ],
+          "sha256": "fb4e385681ea79e36384da837d32d425426f0b1fe278b87552b75e658b264edc"
+        }
+      ],
+      "status": "partial",
+      "error": false,
+      "output_sha256": "fe5399c52f90ee9e46b7b551e72f75ccb24e15ff5700cb26caf5d0c825e994b2"
+    },
+    {
+      "line": 31,
+      "time": "2026-12-13T13:05:27.421564+00:00",
+      "tool": "rss",
+      "input": {},
+      "refs": [],
+      "status": "ok",
+      "error": false,
+      "output_sha256": "9108eb301af87fc41758858c25b9922ad20d0e06e3e19af934a471751a6b0a76"
+    },
+    {
+      "line": 32,
+      "time": "2026-12-13T13:05:27.437227+00:00",
+      "tool": "rss",
+      "input": {
+        "feed_id": "8178cecd95f3dce1a95b7102"
+      },
+      "refs": [
+        {
+          "captures": [
+            "141"
+          ],
+          "sha256": "62db5f1418113380799da2a882c0eafdefacf32bce3fc1a6f4f8de651b1ffbd7"
+        }
+      ],
+      "status": "ok",
+      "error": false,
+      "output_sha256": "d4231a8f929ad39a41935ef7c7d011411a896af62aa5d0949bacb91297a507e9"
+    },
+    {
+      "line": 33,
+      "time": "2026-12-13T13:05:27.461230+00:00",
+      "tool": "services",
+      "input": {
+        "limit": 5
+      },
+      "refs": [
+        {
+          "captures": [
+            "132"
+          ],
+          "sha256": "42258c3785176861ef2e69ffebb790cd8cb009144d8bdedef8de3f69def2350f"
+        }
+      ],
+      "status": "ok",
+      "error": false,
+      "output_sha256": "52326321a0724ccd8b53261c18f2f5a4fcde2334e3ffa17cbf1d1bfe6f02baf2"
+    },
+    {
+      "line": 34,
+      "time": "2026-12-13T13:05:28.644119+00:00",
+      "tool": "services",
+      "input": {
+        "page_token": "5"
+      },
+      "refs": [
+        {
+          "captures": [
+            "132"
+          ],
+          "sha256": "42258c3785176861ef2e69ffebb790cd8cb009144d8bdedef8de3f69def2350f"
+        }
+      ],
+      "status": "ok",
+      "error": false,
+      "output_sha256": "b8597fa6715128c8b69edebc971c4755812cf7b29b3c1a65df3b9a144f130a4a"
+    },
+    {
+      "line": 35,
+      "time": "2026-12-13T13:05:31.059078+00:00",
+      "tool": "service_details",
+      "input": {
+        "service_id": "5a3ee33cdac54fc606393176"
+      },
+      "refs": [
+        {
+          "captures": [
+            "130"
+          ],
+          "sha256": "3487c687db71f83f70106a37a1279711091bbae52fca7dcd280449a035854c3e"
+        }
+      ],
+      "status": "ok",
+      "error": false,
+      "output_sha256": "2f5debc4647660767c13fe67066a37cdf77467c209ec4a586d3f4a0fe91c9074"
+    }
+  ]
+}
