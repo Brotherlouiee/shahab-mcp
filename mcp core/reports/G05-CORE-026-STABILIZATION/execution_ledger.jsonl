@@ -1,0 +1,63 @@
+{"utc":"2026-12-13T21:24:01Z","activity":"freeze locks, commit inputs, independent builds and clean envs","status":"start"}
+{"start":"2026-12-13T21:22:59Z","activity":"preflight Git PR19, historical SHA and consumer inventories","gate":"AGENTS, skill 45/69/90, REA README, Playbook 211, lessons 116/135. Explicit independent owner mandate, offline only. Preserved pins verified.","status":"PASS"}
+{"utc":"2026-12-13T21:24:07Z","activity":"trace pins and compatibility tests","status":"start"}
+{"utc":"2026-12-13T21:24:07Z","activity":"trace pins and compatibility tests","exit":0}
+{"utc":"2026-12-13T21:24:15Z","activity":"classify acceptance pins and verify frozen scope","status":"start"}
+{"utc":"2026-12-13T21:24:16Z","activity":"classify acceptance pins and verify frozen scope","exit":0}
+{"utc":"2026-12-13T21:24:21Z","activity":"clean 025 and 026 installs direct_url and STDIO compatibility","status":"start"}
+{"utc":"2026-12-13T21:24:21Z","activity":"clean 025 and 026 installs direct_url and STDIO compatibility","exit":0}
+{"utc":"2026-12-13T21:24:24Z","activity":"freeze locks, commit inputs, independent builds and clean envs","exit":0}
+{"utc":"2026-12-13T21:24:37Z","activity":"install pinned wheels and compare API schema, restart and PDF replay","status":"start"}
+{"utc":"2026-12-13T21:24:48Z","activity":"inspect versioned references and compare runtime","status":"start"}
+{"utc":"2026-12-13T21:24:48Z","activity":"inspect versioned references and compare runtime","exit":0}
+{"utc":"2026-12-13T21:24:55Z","activity":"inspect consumer metadata and legacy entry points","status":"start"}
+{"utc":"2026-12-13T21:24:55Z","activity":"inspect consumer metadata and legacy entry points","exit":0}
+{"utc":"2026-12-13T21:24:59Z","activity":"install pinned wheels and compare API schema, restart and PDF replay","exit":0}
+{"utc":"2026-12-13T21:25:03Z","activity":"verify clean replays and acceptance fixture","status":"start"}
+{"utc":"2026-12-13T21:25:03Z","activity":"verify clean replays and acceptance fixture","exit":0}
+{"utc":"2026-12-13T21:25:40Z","activity":"versioned build manifest, explicit resolver, legacy fail-closed paths","status":"start"}
+{"utc":"2026-12-13T21:25:40Z","activity":"versioned build manifest, explicit resolver, legacy fail-closed paths","exit":0}
+{"utc":"2026-12-13T21:25:45Z","activity":"review Windows lock and active test pins","status":"start"}
+{"utc":"2026-12-13T21:25:45Z","activity":"review Windows lock and active test pins","exit":0}
+{"utc":"2026-12-13T21:25:53Z","activity":"check active path contracts and stable acceptance","status":"start"}
+{"utc":"2026-12-13T21:25:53Z","activity":"check active path contracts and stable acceptance","exit":0}
+{"utc":"2026-12-13T21:25:59Z","activity":"find hard-coded artifact sizes and existing test guards","status":"start"}
+{"utc":"2026-12-13T21:25:59Z","activity":"find hard-coded artifact sizes and existing test guards","exit":0}
+{"utc":"2026-12-13T21:26:03Z","activity":"KG provenance and gates for lock, build, verification","status":"start"}
+{"utc":"2026-12-13T21:26:03Z","activity":"KG provenance and gates for lock, build, verification","exit":0}
+{"utc":"2026-12-13T21:26:09Z","activity":"lookup Wheel and verify actual mother sources","status":"start"}
+{"utc":"2026-12-13T21:26:09Z","activity":"lookup Wheel and verify actual mother sources","exit":0}
+{"utc":"2026-12-13T21:26:14Z","activity":"KG review RECORD and import origin","status":"start"}
+{"utc":"2026-12-13T21:26:14Z","activity":"KG review RECORD and import origin","exit":0}
+{"utc":"2026-12-13T21:26:53Z","activity":"sync active workflow and template consumers, keep frozen package2","status":"start"}
+{"utc":"2026-12-13T21:26:58Z","activity":"sync active workflow and template consumers, keep frozen package2","exit":0}
+{"utc":"2026-12-13T21:27:04Z","activity":"installed 026 C01-C04 consumer regression and installed acceptance contract","status":"start"}
+{"utc":"2026-12-13T21:27:11Z","activity":"active and historical line inventory for handoff","status":"start"}
+{"utc":"2026-12-13T21:27:12Z","activity":"active and historical line inventory for handoff","exit":0}
+{"utc":"2026-12-13T21:27:18Z","activity":"installed 026 C01-C04 consumer regression and installed acceptance contract","exit":0}
+{"utc":"2026-12-13T21:27:25Z","activity":"scope and Windows verification handoff","status":"start"}
+{"utc":"2026-12-13T21:27:25Z","activity":"scope and Windows verification handoff","exit":0}
+{"utc":"2026-12-13T21:27:33Z","activity":"check integration of lockfiles, selectors, preflight and frozen checkout","status":"start"}
+{"utc":"2026-12-13T21:27:33Z","activity":"check integration of lockfiles, selectors, preflight and frozen checkout","exit":0}
+{"utc":"2026-12-13T21:27:40Z","activity":"audit remaining active dependencies and template metadata","status":"start"}
+{"utc":"2026-12-13T21:27:40Z","activity":"audit remaining active dependencies and template metadata","exit":0}
+{"utc":"2026-12-13T21:27:47Z","activity":"check workflow gates against role boundaries","status":"start"}
+{"utc":"2026-12-13T21:27:47Z","activity":"check workflow gates against role boundaries","exit":0}
+{"utc":"2026-12-13T21:27:56Z","activity":"strengthen path, metadata and lock validation; check package3 workflow","status":"start"}
+{"utc":"2026-12-13T21:27:56Z","activity":"strengthen path, metadata and lock validation; check package3 workflow","exit":0}
+{"utc":"2026-12-13T21:28:14Z","activity":"final path and metadata checks, lock verify, clean historical pins","status":"start"}
+{"utc":"2026-12-13T21:28:17Z","activity":"final path and metadata checks, lock verify, clean historical pins","exit":1}
+{"utc":"2026-12-13T21:28:22Z","activity":"KG gate resolver unbound path attempt 1","status":"start"}
+{"utc":"2026-12-13T21:28:22Z","activity":"KG gate resolver unbound path attempt 1","exit":0}
+{"utc":"2026-12-13T21:28:32Z","activity":"resolver correction 1 and consumer gate","status":"start"}
+{"cause":"resolver path read before initialization","attempt":1,"KG":"VERIFIED_FILES_LOOKUP Wheel; lessons 245, playbook 25/211, REA README; local ordering defect from stricter path check, no exact historical match","action":"construct canonical path before comparison, retain all checks","validation":"test_skill_workflow"}
+{"utc":"2026-12-13T21:28:38Z","activity":"resolver correction 1 and consumer gate","exit":0}
+{"utc":"2026-12-13T21:28:45Z","activity":"build check after resolver path change and validate manifest coverage","status":"start"}
+{"utc":"2026-12-13T21:28:49Z","activity":"build check after resolver path change and validate manifest coverage","exit":0}
+{"utc":"2026-12-13T21:28:57Z","activity":"inspect schema/fixture proof, historical metadata and sync pins","status":"start"}
+{"utc":"2026-12-13T21:28:57Z","activity":"inspect schema/fixture proof, historical metadata and sync pins","exit":0}
+{"utc":"2026-12-13T21:29:05Z","activity":"compare public tool schemas after switch and explicit rollback preservation","status":"start"}
+{"utc":"2026-12-13T21:29:09Z","activity":"compare public tool schemas after switch and explicit rollback preservation","exit":0}
+{"utc":"2026-12-13T21:29:38Z","activity":"assemble sanitized evidence and regenerate project manifest","status":"start"}
+{"utc":"2026-12-13T21:29:38Z","activity":"assemble sanitized evidence and regenerate project manifest","exit":0}
+{"utc":"2026-12-13T21:29:42Z","activity":"publish PR19 technical evidence and candidate HEAD","status":"start"}

@@ -1,0 +1,124 @@
+{
+  "mission": "G05-CORE-026-STABILIZATION",
+  "status": "TECHNICAL_CANDIDATE_PENDING_OWNER_SYNC",
+  "start_utc": "2026-12-13T21:22:59Z",
+  "start": "3d4acc0c7658ac5792a219859f9e739a0bebcc2f",
+  "base": "a7b7e743b7b1c380f605d35e1f9acfc0404553fe",
+  "technical_commit": "ccbc9f226bfa7f44243f35818ae2adac2cd92967",
+  "final_head_and_ci": "PR 19 description, bound to final head after manifest commit",
+  "wheel_manifest": "wheel-0.2.6-manifest.json",
+  "active_changes": [
+    ".github/workflows/acceptance-harness.yml",
+    ".github/workflows/core-step04-windows.yml",
+    ".github/workflows/package3-template-reuse.yml",
+    "mcp core/acceptance/test_stable_candidate_wheel.py",
+    "mcp core/dist/shahab_mcp_core-0.2.6-py3-none-any.whl",
+    "mcp core/pyproject.toml",
+    "mcp core/reports/G05-CORE-026-STABILIZATION/wheel-0.2.6-manifest.json",
+    "mcp core/requirements-0.2.5.lock",
+    "mcp core/requirements-0.2.6.lock",
+    "mcp core/scripts/current_wheel_manifest.py",
+    "mcp core/scripts/new_bank.py",
+    "mcp core/scripts/run_20q_acceptance.py",
+    "mcp core/scripts/setup.ps1",
+    "mcp core/scripts/verify_generated_project.py",
+    "mcp core/scripts/verify_wheel.py",
+    "mcp core/template/acceptance_20q_plan.json",
+    "mcp core/tests/test_generator.py",
+    "mcp core/tests/test_package3_template_reuse.py",
+    "mcp core/tests/test_skill_workflow.py",
+    "mcp core/tests/test_task041_selected_destination_stdio.py"
+  ],
+  "active_template": "template/bank_project/pyproject.toml:8 uses {{CORE_VERSION}} from new_bank; core_artifact.json carries the pin",
+  "roles": {
+    "current": "0.2.6 PR only, explicit manifest; no promotion until owner review and merge",
+    "historical": "0.2.5 requires absolute repository path and exact pin. requirements.lock and identical requirements-0.2.5.lock retained. No automatic fallback.",
+    "frozen": "0.2.5.dev13 Package 2 at b3f8748ec6092dcc8e8bbf3ac64055263e1d1e6b with its own checkout lock. Package 3 invariants retain frozen hashes.",
+    "rollback": "0.2.4 sole implicit historical pin",
+    "development": "dev1-4 historical, requirements-candidate.lock includes original lock. dev4 runtime equality verified for all 17 files.",
+    "harness": "acceptance/requirements.lock remains frozen; workflow installs and verifies it alongside the 0.2.6 exact lock."
+  },
+  "preserved": {
+    "dist/shahab_mcp_core-0.2.4-py3-none-any.whl": "c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db",
+    "dist/shahab_mcp_core-0.2.5-py3-none-any.whl": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+    "dist/shahab_mcp_core-0.2.5.dev13-py3-none-any.whl": "c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9",
+    "dist/shahab_mcp_core-0.2.6.dev4-py3-none-any.whl": "9a559b78b6c40db37688a329d2882c70713cad7ec038fedaa164417ffe6bef0a",
+    "requirements.lock": "37294d602fe5b50dde5fea39a2cce2009a01e29b77776934d9a99b17d083570e",
+    "requirements-0.2.5.lock": "37294d602fe5b50dde5fea39a2cce2009a01e29b77776934d9a99b17d083570e",
+    "acceptance/requirements.lock": "f719705f4851cca64e37f2cd1c89cb90322fb018f2b7bbfb5b7c041afeb5c4cd",
+    "reports/TASK-4.1-P4-REMAINING-STATUS/wheel-0.2.5-manifest.json": "cfe93ee33687a3533bc8d9755bc12689743ba82715fe02d48000cfea513c043f"
+  },
+  "compatibility": [
+    {
+      "version": "0.2.5",
+      "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391",
+      "files": 16,
+      "isolated": true,
+      "direct_url": true,
+      "tools": "fc93a07f2c1403c88fd6a8cf4ff392e55aa6512582e5afd87c3cc0f3b1ad060a",
+      "api": "b4b61b8ba6903896a8e77d070160e9776d1a4010b15da35a24cb8c3b8a44a4d6",
+      "profile": "e5dff6a94d344b9ad7c1ea8bff824a65baa9ab8cedc69aaadbb4fc119f8c45cc",
+      "response": "59c5915e8e6a344b8b9528e651f7bac378a37d41aa19aea60652ac5a744fd4f3",
+      "adapter": "(self, tool_name: 'str', arguments: 'dict') -> 'MCPResponse'",
+      "schema_sha256": "4f42ffe7e32bd1df1c67e0c6e1441023c4978418d7308b2411cdc4b8c61bf968",
+      "pip_check": "PASS",
+      "stdio_replay": [
+        15,
+        15
+      ],
+      "starts": 2
+    },
+    {
+      "version": "0.2.6",
+      "sha256": "e3f3ac79834c4f6287fa591267307699746a01f0da422a80437428817978dc00",
+      "files": 17,
+      "isolated": true,
+      "direct_url": true,
+      "tools": "fc93a07f2c1403c88fd6a8cf4ff392e55aa6512582e5afd87c3cc0f3b1ad060a",
+      "api": "b4b61b8ba6903896a8e77d070160e9776d1a4010b15da35a24cb8c3b8a44a4d6",
+      "profile": "e5dff6a94d344b9ad7c1ea8bff824a65baa9ab8cedc69aaadbb4fc119f8c45cc",
+      "response": "59c5915e8e6a344b8b9528e651f7bac378a37d41aa19aea60652ac5a744fd4f3",
+      "adapter": "(self, tool_name: 'str', arguments: 'dict') -> 'MCPResponse'",
+      "schema_sha256": "4f42ffe7e32bd1df1c67e0c6e1441023c4978418d7308b2411cdc4b8c61bf968",
+      "pip_check": "PASS",
+      "stdio_replay": [
+        15,
+        15
+      ],
+      "starts": 2
+    }
+  ],
+  "scope": {
+    "api": "public classes/functions and method parameters by AST, Profile/response model schemas, adapter call signature, tool names and input schemas. Independent installed Python 3.12 venvs, pip --no-deps local Wheel and direct_url verified. Old environment SDK roundtrip also passed after selector change.",
+    "content_deltas": [
+      "C01 PDF mappings and warnings",
+      "C02 table layout metadata",
+      "C03 navigation filtering and legacy index warning",
+      "C04 string counters in structured errors"
+    ],
+    "pdf": "Private replay 3/3 ok, 12/12 anchors, no U+FFFD, byte-identical to dev4 at 12000. No live dispatch.",
+    "verification": "python scripts/verify_wheel.py; python -m unittest tests.test_core_r02 tests.test_skill_workflow tests.test_generator tests.test_package3_invariants; installed acceptance/test_stable_candidate_wheel.py; tests.test_step04_all_tools_stdio per venv. See PR for final CI."
+  },
+  "evidence_sha256": {
+    "pdf": "71bc908aab92f4ca703ae991636d1dc157ed627c89b9f912d1b4b0b80d127940",
+    "finalverify": "463767f7d3facd620bfb1845bede5bd16a3fb577c486949934d39f57e1198505",
+    "unit": "3633feb47f1b22198c6b32cc8b366e911a70c981cbeda0886e6cff5f837e8603",
+    "latest": "6ab8f2ab2e5db57fb317949bfecc421812feebcc053f259d28a3fd9c754ef835",
+    "accept": "eb5afb94f3c543916849a6e3e3b8fbf958c7963aa9f3000628255fa3380d464b",
+    "legacy": "c724caf4f1251636ee9f15fbd1977766cdfd9892ad3fb78e524f9eac3d370add",
+    "stdio5.json": "55043febbdee51eb619a94579de5855a9f98ab7f36b3325eae35b5fad4e7a45a",
+    "stdio6.json": "1019c58a399f5b41c9ff01ec15e4db1ff3f07c4373205cbb664cf4bce4940787"
+  },
+  "owner_sync": {
+    "status": "PENDING_OWNER_SYNC",
+    "README.md": "3,22-24,27,30,57: candidate, lock, install, digest, manifest, verification",
+    "STATE.md": "5: supersede active pointer while retaining historical snapshot",
+    "../.agents/skills/bank-mcp-builder/SKILL.md": "5 revision; 45 wheel roles and hashes; 67-69 upgrade gate. Do not treat PR as release.",
+    "scripts/validate_skill_discovery.py": "12 SHA; 52-56 revision and digest; 67-81 R4 manifest; 83-89 project CSV canonical row; 95 reported revision",
+    "tests/test_skill_discovery.py": "47,58,65,95-102 review v13 fixtures/assertions",
+    "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "23-35,140,211 general wheel and lock guidance; no direct current 0.2.5 literal",
+    "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md": "135,243-250 provenance, historical evidence stays pinned",
+    "docs/CORE_MIGRATION_0_2_5.md": "5,22 historical reference; separate future 0.2.6 guidance",
+    "after": "Validate graph source hashes after owner knowledge sync; regenerate PROJECT_FILE_MANIFEST.csv and run skill discovery and CI before merge."
+  }
+}
