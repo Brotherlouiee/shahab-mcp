@@ -50,7 +50,7 @@ jobs:
         working-directory: mcp core
         shell: bash
         run: |
-          python -B - <<'PYTHON'
+          code=$(cat <<'PYTHON'
           import re, sys, unittest
           suite = unittest.defaultTestLoader.loadTestsFromName("tests.test_harness_host")
           result = unittest.TextTestRunner(verbosity=2).run(suite)
@@ -60,6 +60,8 @@ jobs:
               print(f"::error::{test.id()} {lines[-4:]} {reason[:450]}")
           sys.exit(not result.wasSuccessful())
           PYTHON
+          )
+          python -B -c "$code"
       - name: Run offline acceptance harness tests
         run: python -B -m unittest discover -s "mcp core/acceptance" -p "test_*.py" -v
       - name: Exercise Windows PowerShell 5.1 identity and Unicode path cases

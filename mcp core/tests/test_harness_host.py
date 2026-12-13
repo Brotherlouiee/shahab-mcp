@@ -93,6 +93,15 @@ def make_env(root,name,domain):
     shutil.copytree(sysconfig.get_path("purelib"),site,dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns("bank_project","bank_*_mcp-*.dist-info","shahab_mcp_core*",
                                                    "sitecustomize*","*.pth","__pycache__"))
+    if os.name == "nt":
+        # MCP imports win32api/console modules via the locked pywin32 layout.
+        # Preserve only its owned .pth, not arbitrary developer startup hooks.
+        from importlib.metadata import distribution
+        win = distribution("pywin32")
+        assert win.version == "312"
+        pth, = [f for f in win.files if str(f) == "pywin32.pth"]
+        shutil.copyfile(pth.locate(),site/"pywin32.pth")
+        subprocess.run([python,"-I","-c","import win32api,win32con,win32job"],check=True)
     pip = [sys.executable,"-m","pip"]
     with (root/"build.log").open("w") as log:
         subprocess.run(pip+["wheel","--no-deps","--no-index","--no-build-isolation","-w",root,dest],
