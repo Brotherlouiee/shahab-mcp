@@ -4,6 +4,14 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'mcp core/reports/G05-CORE-026-STABILIZATION/wheel-0.2.6-manifest.json'
+      - 'mcp core/requirements-0.2.6.lock'
+      - 'mcp core/requirements-0.2.5.lock'
+      - 'mcp core/scripts/current_wheel_manifest.py'
+      - 'mcp core/scripts/verify_wheel.py'
+      - 'mcp core/dist/**'
+      - 'mcp core/pyproject.toml'
+      - 'mcp core/requirements.lock'
       - '.agents/skills/bank-mcp-builder/SKILL.md'
       - 'mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md'
       - 'mcp core/scripts/new_bank.py'
@@ -18,6 +26,14 @@ on:
   push:
     branches: [main]
     paths:
+      - 'mcp core/reports/G05-CORE-026-STABILIZATION/wheel-0.2.6-manifest.json'
+      - 'mcp core/requirements-0.2.6.lock'
+      - 'mcp core/requirements-0.2.5.lock'
+      - 'mcp core/scripts/current_wheel_manifest.py'
+      - 'mcp core/scripts/verify_wheel.py'
+      - 'mcp core/dist/**'
+      - 'mcp core/pyproject.toml'
+      - 'mcp core/requirements.lock'
       - '.agents/skills/bank-mcp-builder/SKILL.md'
       - 'mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md'
       - 'mcp core/scripts/new_bank.py'
@@ -61,7 +77,7 @@ jobs:
           & $python 'mcp core/scripts/new_bank.py' --name 'Synthetic PS51 Bank' --id 'ps51_bank' --domain 'ps51.synthetic.test' --output $project
           if ($LASTEXITCODE -ne 0) { throw 'Package 3 generator failed in Windows PowerShell 5.1.' }
           $artifact = Get-Content -Raw -Encoding UTF8 (Join-Path $project 'core_artifact.json') | ConvertFrom-Json
-          if ($artifact.version -ne '0.2.5' -or $artifact.wheel_sha256 -ne '4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391') { throw 'Generated artifact metadata mismatch in PowerShell 5.1.' }
+          if ($artifact.version -ne '0.2.6' -or $artifact.wheel_sha256 -ne 'e3f3ac79834c4f6287fa591267307699746a01f0da422a80437428817978dc00') { throw 'Generated artifact metadata mismatch in PowerShell 5.1.' }
       - name: Exercise generated template from PowerShell 7
         if: runner.os == 'Windows'
         shell: pwsh
@@ -72,4 +88,4 @@ jobs:
           & $python 'mcp core/scripts/new_bank.py' --name 'Synthetic PS7 Bank' --id 'ps7_bank' --domain 'ps7.synthetic.test' --output $project
           if ($LASTEXITCODE -ne 0) { throw 'Package 3 generator failed in PowerShell 7.' }
           $artifact = Get-Content -Raw -Encoding UTF8 (Join-Path $project 'core_artifact.json') | ConvertFrom-Json
-          if ($artifact.version -ne '0.2.5' -or $artifact.wheel_sha256 -ne '4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391') { throw 'Generated artifact metadata mismatch in PowerShell 7.' }
+          if ($artifact.version -ne '0.2.6' -or $artifact.wheel_sha256 -ne 'e3f3ac79834c4f6287fa591267307699746a01f0da422a80437428817978dc00') { throw 'Generated artifact metadata mismatch in PowerShell 7.' }

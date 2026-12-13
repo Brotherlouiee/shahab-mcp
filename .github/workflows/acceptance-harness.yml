@@ -4,11 +4,27 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - 'mcp core/reports/G05-CORE-026-STABILIZATION/wheel-0.2.6-manifest.json'
+      - 'mcp core/requirements-0.2.6.lock'
+      - 'mcp core/requirements-0.2.5.lock'
+      - 'mcp core/scripts/current_wheel_manifest.py'
+      - 'mcp core/scripts/verify_wheel.py'
+      - 'mcp core/dist/**'
+      - 'mcp core/pyproject.toml'
+      - 'mcp core/requirements.lock'
       - 'mcp core/acceptance/**'
       - '.github/workflows/acceptance-harness.yml'
   push:
     branches: [main]
     paths:
+      - 'mcp core/reports/G05-CORE-026-STABILIZATION/wheel-0.2.6-manifest.json'
+      - 'mcp core/requirements-0.2.6.lock'
+      - 'mcp core/requirements-0.2.5.lock'
+      - 'mcp core/scripts/current_wheel_manifest.py'
+      - 'mcp core/scripts/verify_wheel.py'
+      - 'mcp core/dist/**'
+      - 'mcp core/pyproject.toml'
+      - 'mcp core/requirements.lock'
       - 'mcp core/acceptance/**'
       - '.github/workflows/acceptance-harness.yml'
 
@@ -25,20 +41,24 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install pinned harness SDK
-        run: python -m pip install -r "mcp core/acceptance/requirements.lock"
+        run: python -m pip install -r "mcp core/acceptance/requirements.lock" -r "mcp core/requirements-0.2.6.lock"
       - name: Verify the exact locked environment
         run: |
           python -m pip check
           python -B "mcp core/acceptance/verify_lock.py" "mcp core/acceptance/requirements.lock"
+      - name: Verify the exact Core lock
+        run: python -B "mcp core/acceptance/verify_lock.py" "mcp core/requirements-0.2.6.lock"
       - name: Install stable candidate Wheel
         run: |
           python "mcp core/scripts/verify_wheel.py"
-          python -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl"
+      - name: Install verified artifact
+        run: |
+          python -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.6-py3-none-any.whl"
           python -m pip check
       - name: Verify installed stable Wheel over real MCP STDIO
         env:
           SHAHAB_PACKAGE2_INSTALLED_WHEEL: YES
-          SHAHAB_PACKAGE2_WHEEL_PATH: mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl
+          SHAHAB_PACKAGE2_WHEEL_PATH: mcp core/dist/shahab_mcp_core-0.2.6-py3-none-any.whl
         run: python -B "mcp core/acceptance/test_stable_candidate_wheel.py"
       - name: Run offline acceptance harness tests
         run: python -B -m unittest discover -s "mcp core/acceptance" -p "test_*.py" -v

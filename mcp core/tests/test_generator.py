@@ -29,13 +29,15 @@ class GeneratorTests(unittest.IsolatedAsyncioTestCase):
    project=tomllib.loads((out/'pyproject.toml').read_text(encoding='utf-8'))['project']
    self.assertEqual(project['dependencies'],[f'shahab-mcp-core=={CORE_VERSION}'])
    artifact=json.loads((out/'core_artifact.json').read_text(encoding='utf-8'))
+   self.assertEqual(artifact['version'],'0.2.6')
+   self.assertEqual(artifact['wheel_sha256'],'e3f3ac79834c4f6287fa591267307699746a01f0da422a80437428817978dc00')
    self.assertEqual(artifact['version'],CORE_VERSION)
    self.assertEqual(artifact['wheel_sha256'],_approved_candidate()['wheel_sha256'])
    self.assertEqual(artifact['mcp_sdk'],'2.3.0')
    self.assertEqual(artifact['repository_reference'],_approved_candidate()['wheel_path'])
    self.assertFalse((out/'src'/'shahab_mcp_core').exists())
    readme=(out/'README.md').read_text(encoding='utf-8')
-   self.assertIn('0.2.5',readme);self.assertIn(name.strip(),readme)
+   self.assertIn('0.2.6',readme);self.assertIn(name.strip(),readme)
    for token in ('{{CORE_VERSION}}','{{CORE_SHA256}}','{{CORE_SDK_VERSION}}','{{BANK_NAME_TEXT}}'):
     self.assertNotIn(token,readme)
  def test_generator_rejects_wrong_artifact_instead_of_downgrading(self):

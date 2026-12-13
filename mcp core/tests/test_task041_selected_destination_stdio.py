@@ -6,7 +6,6 @@ import os
 import sys
 import tempfile
 import unittest
-import tomllib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -16,7 +15,7 @@ from shahab_mcp_core.source import SourceClient
 
 
 CORE_ROOT = Path(__file__).resolve().parents[1]
-expected_version = tomllib.loads((CORE_ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+expected_version = "0.2.6"
 FIXTURE_ROOT = Path(__file__).resolve().parent / "fixtures" / "task041" / "real"
 HOST_SCRIPT = r'''import json, sys
 from datetime import datetime, timedelta, timezone
