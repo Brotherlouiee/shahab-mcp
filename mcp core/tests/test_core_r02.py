@@ -57,6 +57,55 @@ class CoreTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_document(b'%PDF-broken', url=URL+'a.pdf', content_type='application/pdf')
 
+    def test_pdf_rtl_ligature_and_unmapped_font(self):
+        from pypdf.generic import ArrayObject, NumberObject
+
+        def extract(names, cmap=None):
+            writer = PdfWriter()
+            page = writer.add_blank_page(240, 120)
+            font = DictionaryObject({
+                NameObject('/Type'): NameObject('/Font'),
+                NameObject('/Subtype'): NameObject('/Type1'),
+                NameObject('/BaseFont'): NameObject('/Helvetica'),
+                NameObject('/Encoding'): DictionaryObject({
+                    NameObject('/Differences'): ArrayObject([NumberObject(1), *map(NameObject, names)])
+                })
+            })
+            if cmap:
+                mapping = DecodedStreamObject()
+                mapping.set_data(cmap)
+                font[NameObject('/ToUnicode')] = writer._add_object(mapping)
+            page['/Resources'][NameObject('/Font')] = DictionaryObject({NameObject('/F'): font})
+            stream = DecodedStreamObject()
+            stream.set_data(b'BT /F 12 Tf 10 80 Td <01020304> Tj ET')
+            page[NameObject('/Contents')] = writer._add_object(stream)
+            buf = BytesIO()
+            writer.write(buf)
+            return parse_document(buf.getvalue(), url=URL+'a.pdf', content_type='application/pdf')
+
+        names = ['/uni0647.f','/uni0631','/uni06450627.fina','/uniFEB7']
+        result = extract(names)
+        self.assertEqual(result['text'].strip(), 'شماره')
+        self.assertNotIn('pdf_font_mapping_uncertain',result.get('extraction_warnings',[]))
+        # A second font with unmapped names can trigger fallback on a page
+        # whose primary font already supplies a logical RTL sequence.
+        cmap = b'''begincmap
+1 begincodespacerange
+<00> <FF>
+endcodespacerange
+4 beginbfchar
+<01> <0647>
+<02> <0631>
+<03> <06450627>
+<04> <FEB7>
+endbfchar
+endcmap'''
+        with patch('pypdf.PageObject.extract_text', return_value='/g12'):
+            self.assertEqual(extract(names,cmap)['text'].strip(), 'شماره')
+        unknown = extract(['/g12','/g3','/g90','/g47'])
+        self.assertIn('pdf_font_mapping_uncertain',unknown['extraction_warnings'])
+        self.assertNotIn('/g12',unknown['text'])
+
     def test_table_coordinates(self):
         rows = html('<table><tr><th rowspan="2">A</th><th colspan="2">B</th></tr>'
                     '<tr><td></td><td>C</td></tr><tr><td rowspan="-1" colspan="9999999">D</td>'

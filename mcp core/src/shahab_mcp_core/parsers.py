@@ -720,6 +720,84 @@ _pdfium_lock = Lock()
 _unmapped = re.compile(r"/(?:[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff]{0,16}uni[0-9A-Fa-f]{4,}|g\d+\b)")
 
 
+def _pdfium_cmap(font):
+    """Supply Unicode only for simple fonts with explicit glyph evidence."""
+    encoding = font.get("/Encoding")
+    if font.get("/Subtype") not in ("/Type1", "/TrueType") or not encoding:
+        return None
+    encoding = encoding.get_object()
+    if not isinstance(encoding, dict):
+        return None
+    code = None
+    entries = []
+    ligatures = {}
+    for name in encoding.get("/Differences", []):
+        if isinstance(name, int):
+            code = name
+            continue
+        if code is None or not 0 <= code <= 255:
+            return None
+        match = re.fullmatch(r"/uni((?:[0-9A-Fa-f]{4}){1,8})(?:\..*)?", str(name))
+        if match:
+            value = match[1].upper()
+            units = re.findall("....", value)
+            # PDFium reverses the entire RTL run, including letters inside a
+            # single glyph. Preorder only explicitly named RTL ligatures.
+            if len(units) > 1 and all(unicodedata.bidirectional(chr(int(u,16))) == "AL" for u in units):
+                visual = "".join(reversed(units))
+                ligatures[value.encode()] = visual.encode()
+                value = visual
+            entries.append(f"<{code:02X}> <{value}>")
+        code += 1
+    if "/ToUnicode" in font:
+        if not ligatures:
+            return None
+        original = font["/ToUnicode"].get_data()
+        # One-byte source codes: only a destination can be this long.
+        def reorder(match):
+            return b"<" + ligatures.get(match[1].upper(), match[1]) + b">"
+        adjusted = re.sub(rb"<([0-9A-Fa-f]{8,32})>", reorder, original)
+        return adjusted if adjusted != original else None
+    if not entries:
+        return None
+    lines = ["begincmap", "/CMapType 2 def", "1 begincodespacerange",
+             "<00> <FF>", "endcodespacerange"]
+    for i in range(0, len(entries), 100):
+        block = entries[i:i+100]
+        lines.extend([f"{len(block)} beginbfchar", *block, "endbfchar"])
+    return "\n".join([*lines, "endcmap"]).encode("ascii")
+
+
+def _pdfium_pages(reader, indices):
+    """Create an in-memory extraction copy without mutating source evidence."""
+    from pypdf import PdfWriter
+    from pypdf.generic import DecodedStreamObject, NameObject
+
+    writer = PdfWriter()
+    seen = set()
+    for index in indices:
+        page = writer.add_page(reader.pages[index])
+        resources = page.get("/Resources")
+        if not resources:
+            continue
+        fonts = resources.get_object().get("/Font")
+        if not fonts:
+            continue
+        for ref in fonts.get_object().values():
+            font = ref.get_object()
+            if id(font) in seen:
+                continue
+            seen.add(id(font))
+            cmap = _pdfium_cmap(font)
+            if cmap:
+                stream = DecodedStreamObject()
+                stream.set_data(cmap)
+                font[NameObject("/ToUnicode")] = writer._add_object(stream)
+    output = BytesIO()
+    writer.write(output)
+    return output.getvalue()
+
+
 def _pdf_text(reader, raw, start, end):
     pages = [reader.pages[i].extract_text() or "" for i in range(start, end)]
     broken = [i for i, text in enumerate(pages) if _unmapped.search(text)]
@@ -727,10 +805,17 @@ def _pdf_text(reader, raw, start, end):
     if broken:
         import pypdfium2 as pdfium
         from contextlib import closing
+        from pypdf.errors import PdfReadError
+        indices = [start+i for i in broken]
         try:
-            with _pdfium_lock, closing(pdfium.PdfDocument(raw)) as doc:
-                for i in broken:
-                    with closing(doc[start+i]) as page, closing(page.get_textpage()) as layer:
+            prepared = _pdfium_pages(reader, indices)
+            indices = range(len(broken))
+        except (PdfReadError, ValueError, TypeError, KeyError, AttributeError, RecursionError):
+            prepared = raw
+        try:
+            with _pdfium_lock, closing(pdfium.PdfDocument(prepared)) as doc:
+                for i, index in zip(broken, indices):
+                    with closing(doc[index]) as page, closing(page.get_textpage()) as layer:
                         # PDFium resolves visual RTL runs. Fold Arabic presentation forms.
                         text = unicodedata.normalize("NFKC", layer.get_text_bounded())
                         text = re.sub(r"[\x00-\x08\x0b-\x1f\x7f-\x9f]", "\ufffd", text.replace("\r\n","\n"))
@@ -739,7 +824,8 @@ def _pdf_text(reader, raw, start, end):
             for i in broken:
                 if _unmapped.search(pages[i]):
                     pages[i] = ""
-        warnings.append("pdf_font_mapping_uncertain")
+        if any(not pages[i].strip() or "\ufffd" in pages[i] for i in broken):
+            warnings.append("pdf_font_mapping_uncertain")
     if not any(text.strip() for text in pages):
         warnings.append("pdf_text_unavailable")
     return "\n".join(pages), warnings
