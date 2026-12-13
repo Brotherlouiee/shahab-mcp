@@ -28,6 +28,9 @@ $PolicyPath = Join-Path $Run 'host-policy.json'
 $AuditPath = Join-Path $Run 'evidence\host_budget.jsonl'
 
 $Plan = Get-Content -Raw -Encoding UTF8 $DraftPath | ConvertFrom-Json
+$Profile = Get-Content -Raw -Encoding UTF8 $Plan.profile_path | ConvertFrom-Json
+$Profile.runtime.cache_ttl_seconds = 0
+$Profile | ConvertTo-Json -Depth 50 | Set-Content -Encoding UTF8 $Plan.profile_path
 $Plan.status = 'APPROVED'
 $Plan.approval_ref = 'User approval in this chat: fixed 20-question read-only Tourism live test, 2026-12-13'
 $Plan.module = 'tourism_g05_live_host'
