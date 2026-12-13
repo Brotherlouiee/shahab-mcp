@@ -5,11 +5,17 @@ on:
   pull_request:
     paths:
       - 'mcp core/acceptance/**'
+      - 'mcp core/scripts/test_host_authority.py'
+      - 'mcp core/scripts/run_20q_acceptance.py'
+      - 'mcp core/tests/test_harness_host.py'
       - '.github/workflows/acceptance-harness.yml'
   push:
     branches: [main]
     paths:
       - 'mcp core/acceptance/**'
+      - 'mcp core/scripts/test_host_authority.py'
+      - 'mcp core/scripts/run_20q_acceptance.py'
+      - 'mcp core/tests/test_harness_host.py'
       - '.github/workflows/acceptance-harness.yml'
 
 jobs:
@@ -40,6 +46,9 @@ jobs:
           SHAHAB_PACKAGE2_INSTALLED_WHEEL: YES
           SHAHAB_PACKAGE2_WHEEL_PATH: mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl
         run: python -B "mcp core/acceptance/test_stable_candidate_wheel.py"
+      - name: Check shared temporary host with installed fixture Wheels
+        working-directory: mcp core
+        run: python -B -m unittest -v tests.test_harness_host
       - name: Run offline acceptance harness tests
         run: python -B -m unittest discover -s "mcp core/acceptance" -p "test_*.py" -v
       - name: Exercise Windows PowerShell 5.1 identity and Unicode path cases

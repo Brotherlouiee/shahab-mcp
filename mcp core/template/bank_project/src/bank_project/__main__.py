@@ -12,7 +12,7 @@ def resolve_profile_path(value: str | None = None) -> Path:
     return path
 
 
-def main():
+def main(*, authorization_provider=None):
     parser = argparse.ArgumentParser(description="Public read-only bank MCP")
     parser.add_argument("--profile", help="External bank Profile path (default: SHAHAB_BANK_PROFILE or ./config/bank_profile.json)")
     args = parser.parse_args()
@@ -24,7 +24,14 @@ def main():
     from shahab_mcp_core.server import run_stdio
     from .adapter import BankAdapter
     profile = load_profile(path)
-    run_stdio(profile, BankAdapter(profile))
+    if not profile.profile.runtime.replay_directory and authorization_provider is None:
+        if profile.profile.source_routes or profile.profile.category_routes:
+            parser.error("request_budget_authority_unavailable")
+        # Empty generated projects support offline contract discovery only.
+        from shahab_mcp_core.authorization import ReadAuthorizationProvider
+        authorization_provider = ReadAuthorizationProvider()
+    adapter = BankAdapter(profile, authorization_provider=authorization_provider)
+    run_stdio(profile, adapter, authorization_provider=authorization_provider)
 
 
 if __name__ == "__main__":
