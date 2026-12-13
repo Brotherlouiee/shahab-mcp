@@ -61,3 +61,39 @@
 {"utc":"2026-12-13T21:29:38Z","activity":"assemble sanitized evidence and regenerate project manifest","status":"start"}
 {"utc":"2026-12-13T21:29:38Z","activity":"assemble sanitized evidence and regenerate project manifest","exit":0}
 {"utc":"2026-12-13T21:29:42Z","activity":"publish PR19 technical evidence and candidate HEAD","status":"start"}
+{"utc":"2026-12-13T21:29:44Z","activity":"publish PR19 technical evidence and candidate HEAD","exit":0}
+{"utc":"2026-12-13T21:29:50Z","activity":"GitHub candidate byte roundtrip and PR checks","status":"start"}
+{"utc":"2026-12-13T21:29:53Z","activity":"GitHub candidate byte roundtrip and PR checks","exit":0}
+{"utc":"2026-12-13T21:29:56Z","activity":"check all workflow dispatches","status":"start"}
+{"utc":"2026-12-13T21:29:58Z","activity":"check all workflow dispatches","exit":0}
+{"utc":"2026-12-13T21:30:08Z","activity":"monitor six final checks","status":"start"}
+{"utc":"2026-12-13T21:30:15Z","activity":"check active runner steps","status":"start"}
+{"utc":"2026-12-13T21:30:18Z","activity":"check active runner steps","exit":0}
+{"utc":"2026-12-13T21:30:25Z","activity":"trace transport tests and package3 two independent fixtures","status":"start"}
+{"utc":"2026-12-13T21:30:25Z","activity":"trace transport tests and package3 two independent fixtures","exit":0}
+{"utc":"2026-12-13T21:32:05Z","activity":"monitor current gates and check frozen test step","status":"start"}
+{"utc":"2026-12-13T21:32:07Z","activity":"monitor current gates and check frozen test step","exit":0}
+{"utc":"2026-12-13T21:32:55Z","activity":"monitor six final checks","exit":0}
+{"utc":"2026-12-13T21:33:05Z","activity":"KG failed Windows core regression retrieve REA and annotations","status":"start"}
+{"utc":"2026-12-13T21:33:06Z","activity":"KG failed Windows core regression retrieve REA and annotations","exit":0}
+{"utc":"2026-12-13T21:33:14Z","activity":"Windows check annotation and job log availability","status":"start"}
+{"utc":"2026-12-13T21:33:16Z","activity":"Windows check annotation and job log availability","exit":0}
+{"utc":"2026-12-13T21:33:26Z","activity":"KG windows and blocked log retrieval evidence","status":"start"}
+{"cause":"CI Windows pytest exit 1, annotations generic; signed log redirect forbidden","KG":"Windows and Wheel lookup, Playbook 28/35-37, Lessons 245, AGENTS & REA; distinguish log access from actual tests. No lock or test relaxation","action":"read logs via authorized API and inspect path handling"}
+{"utc":"2026-12-13T21:33:26Z","activity":"KG windows and blocked log retrieval evidence","exit":0}
+{"utc":"2026-12-13T21:33:44Z","activity":"inspect failure candidates and historical suite status","status":"start"}
+{"utc":"2026-12-13T21:33:45Z","activity":"inspect failure candidates and historical suite status","exit":0}
+{"utc":"2026-12-13T21:33:52Z","activity":"reproduce aliased temporary path in missing fixture","status":"start"}
+{"utc":"2026-12-13T21:33:54Z","activity":"reproduce aliased temporary path in missing fixture","exit":0}
+{"utc":"2026-12-13T21:33:59Z","activity":"KG Windows alias fixture and observed failure","status":"start"}
+{"utc":"2026-12-13T21:34:01Z","activity":"KG Windows alias fixture and observed failure","exit":0}
+{"utc":"2026-12-13T21:34:16Z","activity":"fix only canonical test paths; retain pytest and report failing names","status":"start"}
+{"cause":"Aliased TMPDIR reproduced path_invalid instead of expected missing; Windows exact traceback unavailable (403)","attempt":1,"KG":"Windows lookup VERIFIED_FILES_LOOKUP; Playbook 35-37, lessons 245; canonical root required by existing guard","action":"Resolve temporary root and lock before injection. Keep expected failures and all checks. Record failing test identifiers for CI."}
+{"utc":"2026-12-13T21:34:17Z","activity":"fix only canonical test paths; retain pytest and report failing names","exit":0}
+{"utc":"2026-12-13T21:34:22Z","activity":"record path regression and finalize PR inventory","status":"start"}
+{"utc":"2026-12-13T21:34:23Z","activity":"record path regression and finalize PR inventory","exit":0}
+{"utc":"2026-12-13T21:34:27Z","activity":"check frozen CI result before finalizing ledger","status":"start"}
+{"utc":"2026-12-13T21:34:28Z","activity":"check frozen CI result before finalizing ledger","exit":0}
+{"utc":"2026-12-13T21:34:33Z","activity":"prior immutable acceptance run status","status":"start"}
+{"utc":"2026-12-13T21:34:33Z","activity":"prior immutable acceptance run status","exit":0}
+{"utc":"2026-12-13T21:34:46Z","activity":"publish corrected evidence with unmodified candidate","status":"start"}

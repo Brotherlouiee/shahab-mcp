@@ -4,7 +4,7 @@
   "start_utc": "2026-12-13T21:22:59Z",
   "start": "3d4acc0c7658ac5792a219859f9e739a0bebcc2f",
   "base": "a7b7e743b7b1c380f605d35e1f9acfc0404553fe",
-  "technical_commit": "ccbc9f226bfa7f44243f35818ae2adac2cd92967",
+  "technical_commit": "f44afbbc2072a7871e8a73c2f82a1af5d07ff20b",
   "final_head_and_ci": "PR 19 description, bound to final head after manifest commit",
   "wheel_manifest": "wheel-0.2.6-manifest.json",
   "active_changes": [
@@ -14,7 +14,6 @@
     "mcp core/acceptance/test_stable_candidate_wheel.py",
     "mcp core/dist/shahab_mcp_core-0.2.6-py3-none-any.whl",
     "mcp core/pyproject.toml",
-    "mcp core/reports/G05-CORE-026-STABILIZATION/wheel-0.2.6-manifest.json",
     "mcp core/requirements-0.2.5.lock",
     "mcp core/requirements-0.2.6.lock",
     "mcp core/scripts/current_wheel_manifest.py",
@@ -120,5 +119,15 @@
     "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md": "135,243-250 provenance, historical evidence stays pinned",
     "docs/CORE_MIGRATION_0_2_5.md": "5,22 historical reference; separate future 0.2.6 guidance",
     "after": "Validate graph source hashes after owner knowledge sync; regenerate PROJECT_FILE_MANIFEST.csv and run skill discovery and CI before merge."
-  }
+  },
+  "prior_ci": {
+    "head": "2a285fdbc5f6278f79895edb3c99103c889bce16",
+    "runs": [
+      "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49166376113",
+      "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49166376131",
+      "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49166376115"
+    ],
+    "failure": "Windows pytest returned 1. Signed job log denied. Reproduced aliased TMPDIR fixture locally and corrected it; both negative fixture tests passed. No runtime, artifact or gate relaxation."
+  },
+  "verification_record": "Final SHA, elapsed time, verified GitHub download and checks recorded on PR19 after GitHub assigns commit and run IDs."
 }
