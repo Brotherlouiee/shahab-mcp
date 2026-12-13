@@ -12,21 +12,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO_ROOT = ROOT.parent
 TEMPLATE = ROOT / "template" / "bank_project"
-CURRENT_WHEEL_MANIFEST = ROOT / "reports" / "TASK-4.1-P4-REMAINING-STATUS" / "wheel-0.2.5-manifest.json"
+if __package__:
+    from .current_wheel_manifest import approved_wheel
+else:
+    from current_wheel_manifest import approved_wheel
+
 CORE_DISTRIBUTION = "shahab-mcp-core"
 CORE_SDK = "2.3.0"
 
 
 def _approved_candidate() -> dict[str, object]:
-    manifest = json.loads(CURRENT_WHEEL_MANIFEST.read_text(encoding="utf-8"))
-    candidate = manifest["accepted_candidate"]
-    if manifest.get("distribution") != CORE_DISTRIBUTION or candidate.get("version") != manifest.get("version"):
-        raise ValueError("stable_candidate_manifest_mismatch")
-    if candidate.get("version") != "0.2.5" or candidate.get("wheel_sha256") != manifest["wheel"]["sha256"]:
-        raise ValueError("stable_candidate_does_not_match_wheel_manifest")
-    if candidate.get("mcp_sdk") != CORE_SDK:
-        raise ValueError("stable_candidate_sdk_mismatch")
-    return candidate
+    return approved_wheel()[1]["accepted_candidate"]
 
 
 CORE_VERSION = str(_approved_candidate()["version"])
@@ -125,7 +121,7 @@ def main() -> None:
     parser.add_argument("--id", required=True)
     parser.add_argument("--domain", required=True)
     parser.add_argument("--output", required=True)
-    parser.add_argument("--core-wheel", type=Path, help="Optional path to the exact package-2 approved Wheel; version and SHA must match the freeze.")
+    parser.add_argument("--core-wheel", type=Path, help="Optional path to the exact Core Wheel selected by the current manifest.")
     args = parser.parse_args()
     path = generate(args.name, args.id, args.domain, Path(args.output), core_wheel=args.core_wheel)
     print(path)

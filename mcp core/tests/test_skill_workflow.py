@@ -150,9 +150,44 @@ class WorkflowTests(unittest.TestCase):
    reference_core_wheel({'core_version':'0.2.5/../../0.2.4'})
   p={'core_version':'0.2.5.dev5','core_wheel':{'path':str(historical_dev.resolve()),'sha256':hashlib.sha256(historical_dev.read_bytes()).hexdigest()}}
   self.assertEqual(reference_core_wheel(p),(historical_dev.resolve(),'plan_pinned'))
- def test_current_stable_wheel_defaults_to_manifest(self):
+ def test_previous_stable_requires_exact_explicit_pin(self):
+  from shutil import copyfile
   wheel=ROOT/'dist'/'shahab_mcp_core-0.2.5-py3-none-any.whl'
-  self.assertEqual(reference_core_wheel({'core_version':'0.2.5'}),(wheel,'current_manifest'))
+  p={'core_version':'0.2.5'}
+  with self.assertRaisesRegex(ValueError,'pin_required'):reference_core_wheel(p)
+  p['core_wheel']={'path':str(wheel),'sha256':'4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391'}
+  self.assertEqual(reference_core_wheel(p),(wheel,'plan_pinned'))
+  with tempfile.TemporaryDirectory() as td:
+   other=Path(td)/wheel.name
+   copyfile(wheel,other)
+   p['core_wheel']['path']=str(other)
+   with self.assertRaisesRegex(ValueError,'path_invalid'):reference_core_wheel(p)
+ def test_manifest_paths_and_lock_fail_closed(self):
+  from unittest.mock import patch
+  base=json.loads(current_wheel_manifest.MANIFEST.read_text())
+  with tempfile.TemporaryDirectory() as td:
+   manifest=Path(td)/'manifest.json'
+   for key,val in [('wheel','mcp core/dist/../dist/'+base['wheel']['filename']),('lock','mcp core/requirements.lock')]:
+    data=json.loads(json.dumps(base))
+    data[key]['path']=val
+    if key=='wheel':data['accepted_candidate']['wheel_path']=val
+    manifest.write_text(json.dumps(data))
+    with patch.object(current_wheel_manifest,'MANIFEST',manifest):
+     with self.assertRaisesRegex(ValueError,'path_invalid|lock_mismatch'):current_wheel_manifest.approved_wheel()
+ def test_missing_current_artifact_and_lock_drift(self):
+  from unittest.mock import patch
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td).resolve()
+   with patch.object(current_wheel_manifest,'ROOT',root):
+    with self.assertRaisesRegex(ValueError,'wheel_missing'):current_wheel_manifest.approved_wheel()
+   lock=root/'requirements-0.2.6.lock'
+   original=current_wheel_manifest.LOCK.read_bytes()
+   lock.write_bytes(original.replace(b'5.15.2',b'5.15.1'))
+   with patch.object(current_wheel_manifest,'LOCK',lock):
+    with self.assertRaisesRegex(ValueError,'lock_mismatch'):current_wheel_manifest.approved_wheel()
+ def test_current_stable_wheel_defaults_to_manifest(self):
+  wheel=ROOT/'dist'/'shahab_mcp_core-0.2.6-py3-none-any.whl'
+  self.assertEqual(reference_core_wheel({'core_version':'0.2.6'}),(wheel,'current_manifest'))
  def test_current_stable_wheel_rejects_manifest_digest_drift(self):
   import json, tempfile
   from unittest.mock import patch
@@ -164,7 +199,7 @@ class WorkflowTests(unittest.TestCase):
     manifest=Path(td)/'manifest.json';manifest.write_text(json.dumps(data),encoding='utf-8')
     with patch.object(current_wheel_manifest,'MANIFEST',manifest):
      with self.assertRaisesRegex(ValueError,'manifest_drift'):
-      reference_core_wheel({'core_version':'0.2.5'})
+      reference_core_wheel({'core_version':'0.2.6'})
   finally:
    current_wheel_manifest.MANIFEST=original
  def test_current_stable_wheel_fails_closed_for_missing_malformed_and_wrong_artifacts(self):
@@ -177,7 +212,7 @@ class WorkflowTests(unittest.TestCase):
   cases.append(('malformed_manifest','{','manifest_invalid'))
   wrong_version=json.loads(json.dumps(base));wrong_version['version']='0.2.4';cases.append(('wrong_version',wrong_version,'identity_invalid'))
   wrong_filename=json.loads(json.dumps(base));wrong_filename['wheel']['filename']='wrong.whl';cases.append(('wrong_filename',wrong_filename,'artifact_invalid'))
-  missing_wheel=json.loads(json.dumps(base));missing_wheel['wheel']['path']='mcp core/dist/missing/shahab_mcp_core-0.2.5-py3-none-any.whl';missing_wheel['accepted_candidate']['wheel_path']=missing_wheel['wheel']['path'];cases.append(('missing_wheel',missing_wheel,'wheel_missing'))
+  missing_wheel=json.loads(json.dumps(base));missing_wheel['wheel']['path']='mcp core/dist/missing/shahab_mcp_core-0.2.6-py3-none-any.whl';missing_wheel['accepted_candidate']['wheel_path']=missing_wheel['wheel']['path'];cases.append(('missing_wheel',missing_wheel,'path_invalid'))
   bad_size=json.loads(json.dumps(base));bad_size['wheel']['size_bytes']+=1;cases.append(('wrong_size',bad_size,'size_mismatch'))
   bad_digest=json.loads(json.dumps(base));bad_digest['wheel']['sha256']='0'*64;bad_digest['accepted_candidate']['wheel_sha256']='0'*64;cases.append(('wrong_digest',bad_digest,'sha256_mismatch'))
   try:
@@ -187,7 +222,7 @@ class WorkflowTests(unittest.TestCase):
       manifest=Path(td)/f'{name}.json'
       if value is not None:manifest.write_text(value if isinstance(value,str) else json.dumps(value),encoding='utf-8')
       with patch.object(current_wheel_manifest,'MANIFEST',manifest):
-       with self.assertRaisesRegex(ValueError,expected):reference_core_wheel({'core_version':'0.2.5'})
+       with self.assertRaisesRegex(ValueError,expected):reference_core_wheel({'core_version':'0.2.6'})
   finally:
    current_wheel_manifest.MANIFEST=original
  def test_valid_plan_and_draft_rejected(self):

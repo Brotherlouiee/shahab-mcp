@@ -44,7 +44,7 @@ class SkillDiscoveryPreflightTests(unittest.TestCase):
         except json.JSONDecodeError:
             return result, None
 
-    def test_v13_read_only_post_exception_has_no_blanket_bank_post_ban(self) -> None:
+    def test_v14_read_only_post_exception_has_no_blanket_bank_post_ban(self) -> None:
         skill = (self.repo / ".agents/skills/bank-mcp-builder/SKILL.md").read_text(encoding="utf-8")
         operative = next(line for line in skill.splitlines() if "خطاهای جدول §۴ را پیش از کد کنترل کن" in line)
         self.assertIn("POST برای login، تراکنش یا تغییر وضعیت", operative)
@@ -62,7 +62,7 @@ class SkillDiscoveryPreflightTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
             self.assertEqual(report["status"], "PASS")
             self.assertEqual(report["skill_copy_count"], 1)
-            self.assertEqual(report["revision"], 13)
+            self.assertEqual(report["revision"], 14)
             self.assertEqual(report["r4_manifest_payloads_verified"], 36)
 
     def test_missing_skill_is_rejected(self) -> None:
@@ -96,10 +96,10 @@ class SkillDiscoveryPreflightTests(unittest.TestCase):
         temp, root = self._fixture()
         with temp:
             path = root / ".agents/skills/bank-mcp-builder/SKILL.md"
-            path.write_text(path.read_text(encoding="utf-8").replace("بازنگری ۱۳", "بازنگری ۱۲", 1), encoding="utf-8")
+            path.write_text(path.read_text(encoding="utf-8").replace("بازنگری ۱۴", "بازنگری ۱۳", 1), encoding="utf-8")
             result, report = self._run(root)
             self.assertNotEqual(result.returncode, 0)
-            self.assertEqual(report["reason"], "skill_revision_13_not_detected")
+            self.assertEqual(report["reason"], "skill_revision_14_not_detected")
         temp, root = self._fixture()
         with temp:
             path = root / ".agents/skills/bank-mcp-builder/SKILL.md"
@@ -134,3 +134,4 @@ class SkillDiscoveryPreflightTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

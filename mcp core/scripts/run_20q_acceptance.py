@@ -8,9 +8,9 @@ if __name__ == "__main__" and sys.flags.isolated:
  sys.path.insert(0,str(Path(__file__).resolve().parent))
 ROOT=Path(__file__).resolve().parents[1]
 try:
- from .current_wheel_manifest import approved_wheel, verify_current_wheel
+ from .current_wheel_manifest import CURRENT_VERSION, approved_wheel, previous_wheel, verify_current_wheel
 except ImportError:
- from current_wheel_manifest import approved_wheel, verify_current_wheel
+ from current_wheel_manifest import CURRENT_VERSION, approved_wheel, previous_wheel, verify_current_wheel
 TOOLS=set('sitemap categories list_pages read_page services service_details search documents read_document digital_systems contact branches news rss faq'.split())
 DIMS=('correctness','completeness','source','freshness','execution')
 CAUSES={'software','integration','retrieval','source_limitation','test','unknown'}
@@ -26,7 +26,7 @@ def reference_core_wheel(plan):
  if not isinstance(version,str) or not CORE_VERSION_PATTERN.fullmatch(version):raise ValueError('core_version_invalid')
  spec=plan.get('core_wheel')
  if spec is None:
-  if version=='0.2.5':
+  if version==CURRENT_VERSION:
    wheel,_=approved_wheel()
    return wheel,'current_manifest'
   historical=HISTORICAL_CORE_WHEELS.get(version)
@@ -37,13 +37,18 @@ def reference_core_wheel(plan):
   return wheel,'historical_rollback_manifest'
  if not isinstance(spec,dict) or set(spec)!={'path','sha256'}:raise ValueError('core_wheel_requires_path_and_sha256')
  path=Path(spec['path'])
+ if '..' in path.parts:raise ValueError('core_wheel_path_traversal')
  if not path.is_absolute():raise ValueError('core_wheel_path_must_be_absolute')
  path=path.resolve()
  if not path.is_file() or path.name!=f"shahab_mcp_core-{plan['core_version']}-py3-none-any.whl":raise ValueError('core_wheel_name_or_path_invalid')
  if not isinstance(spec['sha256'],str) or not re.fullmatch(r'[0-9a-f]{64}',spec['sha256']) or digest(path)!=spec['sha256']:raise ValueError('core_wheel_sha256_mismatch')
- if version=='0.2.5':
+ if version==CURRENT_VERSION:
   try: verify_current_wheel(path)
   except (OSError,ValueError) as exc: raise ValueError(f'current_manifest_rejected:{exc}') from exc
+ if version=='0.2.5' and path!=previous_wheel():
+  raise ValueError('historical_core_wheel_path_invalid')
+ if version=='0.2.4' and digest(path)!=HISTORICAL_CORE_WHEELS[version]['sha256']:
+  raise ValueError('historical_core_wheel_sha256_mismatch')
  return path,'plan_pinned'
 def clean(x):
  if isinstance(x,str):

@@ -20,8 +20,8 @@ from mcp import ClientSession
 from mcp.client.stdio import StdioServerParameters, stdio_client
 
 
-EXPECTED_VERSION = "0.2.5"
-EXPECTED_WHEEL_SHA256 = "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
+EXPECTED_VERSION = "0.2.6"
+EXPECTED_WHEEL_SHA256 = "e3f3ac79834c4f6287fa591267307699746a01f0da422a80437428817978dc00"
 EXPECTED_TOOLS = {
     "sitemap", "categories", "services", "list_pages", "read_page",
     "service_details", "search", "documents", "read_document",
@@ -102,7 +102,7 @@ class InstalledCandidateContractTests(unittest.IsolatedAsyncioTestCase):
         wheel = Path(os.environ["SHAHAB_PACKAGE2_WHEEL_PATH"]).resolve()
         self.assertTrue(wheel.is_file(), "candidate_wheel_missing")
         self.assertEqual(hashlib.sha256(wheel.read_bytes()).hexdigest(), EXPECTED_WHEEL_SHA256)
-        self.assertEqual(wheel.stat().st_size, 56180)
+        self.assertEqual(wheel.stat().st_size, 61702)
         self.assertEqual(importlib.metadata.version("shahab-mcp-core"), EXPECTED_VERSION)
         self.assertEqual(importlib.metadata.version("mcp"), "2.3.0")
         direct_url = json.loads(importlib.metadata.distribution("shahab-mcp-core").read_text("direct_url.json") or "{}")
@@ -113,7 +113,7 @@ class InstalledCandidateContractTests(unittest.IsolatedAsyncioTestCase):
         self.assertIsNotNone(spec)
         self.assertIn("site-packages", str(Path(spec.origin).resolve()).lower(), "package_import_did_not_use_installed_wheel")
         with zipfile.ZipFile(wheel) as archive_file:
-            self.assertIn("shahab_mcp_core-0.2.5.dist-info/RECORD", archive_file.namelist())
+            self.assertIn("shahab_mcp_core-0.2.6.dist-info/RECORD", archive_file.namelist())
 
         with tempfile.TemporaryDirectory(prefix="shahab-package2-std io-") as temp:
             root = Path(temp)

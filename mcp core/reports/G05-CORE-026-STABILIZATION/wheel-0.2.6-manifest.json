@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "status": "STABILIZED_CANDIDATE_PENDING_OWNER",
+  "mission": "G05-CORE-026-STABILIZATION",
+  "distribution": "shahab-mcp-core",
+  "version": "0.2.6",
+  "wheel": {
+    "filename": "shahab_mcp_core-0.2.6-py3-none-any.whl",
+    "path": "mcp core/dist/shahab_mcp_core-0.2.6-py3-none-any.whl",
+    "sha256": "e3f3ac79834c4f6287fa591267307699746a01f0da422a80437428817978dc00",
+    "size_bytes": 61702
+  },
+  "lock": {
+    "path": "mcp core/requirements-0.2.6.lock",
+    "sha256": "b8f3ec9803a244e29698049b90a88b81fe13cd25062710c7e2734380350c42c0",
+    "size_bytes": 852
+  },
+  "source_commit": "02c62f959f0913b840eca0ab31ccf0221bf3d82f",
+  "build_inputs": {
+    "pyproject.toml": "ee25b79aaf8413c8504829e0179ad506e0af21b4d190dbdf7265c948521acc4c",
+    "LICENSE": "3dd8c37df1102a9d117f19d595e9a77350b88a0fbe11017351d4c6e43b5975b4",
+    "scripts/build_core_wheel.py": "c119f72555a87935e4ad33f1f70237e628b69039ec3d1df61bc5c159a6425cfb",
+    "src/shahab_mcp_core/__init__.py": "90b3258175f549b68187945c52abe4205dcdc89b50eb2ae3bfee6485fb428e42",
+    "src/shahab_mcp_core/__main__.py": "bf79ba63e8550f78e1978076c7f872cc21961a7ffd3a34275fb45d5a0fb4e071",
+    "src/shahab_mcp_core/adapter.py": "054d6ca78ad038332695131481cbeafc204c5ff343ce70e3a101884161fb61d1",
+    "src/shahab_mcp_core/adapter_base.py": "4cd7d8e4534f7a0d29736070466cd718b76d4699bebc6252ae1023a032417b54",
+    "src/shahab_mcp_core/authorization.py": "4d16a85a4fea8213018d7008d68f4384f1375b9bfae976be61dd8bf8ca46023b",
+    "src/shahab_mcp_core/banking.py": "53c66d1c0ea3b2d1d793479196ac225d218bbf2aefa35151d2d39e6f868ec552",
+    "src/shahab_mcp_core/catalog.py": "a8a7eb348103aff20703cce28f83dd47e958afdaf641467d564597c60e4ed40a",
+    "src/shahab_mcp_core/cli.py": "7610fc06b4eb71fb8d30ff3ec782cc90e2d09154e938ff2c0469a15eac0541f8",
+    "src/shahab_mcp_core/content.py": "84a9509e4453f545a15d5b60d085070cd053ecc7cc0f83351ca542f2dd7c6bfc",
+    "src/shahab_mcp_core/contracts.py": "bfccbad6c94e89bd50288592d934bd59d731fc4e8ad9bc333b95eefb1a18bcca",
+    "src/shahab_mcp_core/data/bmitra-bold-201.json": "611d07b5c85f3027469649b9e11c34799c604b0194f105b9f7882301016117d2",
+    "src/shahab_mcp_core/models.py": "f48b557368808e3d43a04c7c76b5c0ad3d70ae1118ec2d7bae5805c21dba2df3",
+    "src/shahab_mcp_core/parsers.py": "83ad2fc3cb2bb7853854cc53efe6228bf8d378e142098a20baa85e6117dc5a28",
+    "src/shahab_mcp_core/profile.py": "953f51129c33fcdfab6a1a6fec00280c9c651d840635888bb967c2b1dd89c5a4",
+    "src/shahab_mcp_core/registry.py": "ce1ff42d4ffb0e2dac103cb3d4fe2e7d19ae71a58dee1e80dedf3b68604651e5",
+    "src/shahab_mcp_core/server.py": "6c9e30572dfb6dc31b52f6d4b8900ac69995edef9ef794cd3e26faeac58d971d",
+    "src/shahab_mcp_core/source.py": "5d72c0d78dbdb9199e14b144d93908616d578b8c41300f8f2164bd26d20974f1"
+  },
+  "builds": {
+    "command": "SOURCE_DATE_EPOCH=1704067200 python scripts/build_core_wheel.py",
+    "input": "two independent git archives of src, pyproject.toml, LICENSE and build script",
+    "python": "3.12.14",
+    "backend": "setuptools==84.2.1",
+    "sha256": [
+      "e3f3ac79834c4f6287fa591267307699746a01f0da422a80437428817978dc00",
+      "e3f3ac79834c4f6287fa591267307699746a01f0da422a80437428817978dc00"
+    ]
+  },
+  "dependencies": [
+    "mcp==2.3.0",
+    "httpx==0.29.0",
+    "beautifulsoup4==4.15.0",
+    "pypdf==7.2.0",
+    "pypdfium2==5.15.2",
+    "openpyxl==3.1.5"
+  ],
+  "accepted_candidate": {
+    "version": "0.2.6",
+    "wheel_path": "mcp core/dist/shahab_mcp_core-0.2.6-py3-none-any.whl",
+    "wheel_sha256": "e3f3ac79834c4f6287fa591267307699746a01f0da422a80437428817978dc00",
+    "mcp_sdk": "2.3.0"
+  }
+}
