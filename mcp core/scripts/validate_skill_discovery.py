@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 
 SKILL_REL = Path(".agents/skills/bank-mcp-builder/SKILL.md")
-EXPECTED_SHA256 = "db1a4121cd154b63557c152aa911a35206554d1c6d96ceeacdc60d74533c9047"
+EXPECTED_SHA256 = "0bfd49e67d2203d9169e554046c3c7ec4212cb143244520b5bff480862518ad0"
 
 
 def fail(message: str) -> None:
