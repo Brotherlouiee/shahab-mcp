@@ -45,7 +45,7 @@ jobs:
         run: python -m venv .step04-venv
       - name: Install exact Core lock and test runner
         run: |
-          .step04-venv\Scripts\python.exe -m pip install -r "mcp core/requirements-0.2.6.lock"
+          .step04-venv\Scripts\python.exe -m pip install -r "mcp core/requirements-0.2.6.lock" setuptools==84.2.1
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .step04-venv\Scripts\python.exe -m pip install pytest
           .step04-venv\Scripts\python.exe -m pip check
@@ -97,7 +97,7 @@ jobs:
         run: python -m venv .step04-venv
       - name: Install exact Core lock and verify dependencies
         run: |
-          .step04-venv/bin/python -m pip install -r "mcp core/requirements-0.2.6.lock"
+          .step04-venv/bin/python -m pip install -r "mcp core/requirements-0.2.6.lock" setuptools==84.2.1
           .step04-venv/bin/python -m pip check
       - name: Install the verified stabilization candidate
         run: |

@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "bank_id": "tourism",
+  "bank_name": "بانک گردشگری",
+  "tool_prefix": "tourism",
+  "official_domains": [
+    "www.tourismbank.ir"
+  ],
+  "base_url": "https://www.tourismbank.ir/",
+  "source_routes": {
+    "home": [
+      "https://www.tourismbank.ir/"
+    ],
+    "services": [
+      "https://www.tourismbank.ir/fa/sis_static_pages/86180-لیست-خدمات-محصولات-بانک-گردشگری.html"
+    ],
+    "documents": [
+      "https://www.tourismbank.ir/fa/general_content/45790-فرم-ها-قراردادها.html"
+    ],
+    "news": [
+      "https://www.tourismbank.ir/"
+    ],
+    "contact": [
+      "https://www.tourismbank.ir/fa/sis_contact_us/45800-a-2-s-2-quot-fa-quot-s-32-quot-%D8%B4%D8%B1%DA%A9%D8%AA-%D8%A8%D8%A7%D9%86%DA%A9.html"
+    ],
+    "branches": [
+      "https://www.tourismbank.ir/fa/page/100550.html"
+    ],
+    "faq": [
+      "https://www.tourismbank.ir/fa/page/50904-پرسش-های-متداول.html"
+    ],
+    "digital_systems": [
+      "https://www.tourismbank.ir/fa/sis_static_pages/86180-لیست-خدمات-محصولات-بانک-گردشگری.html"
+    ],
+    "rss": [
+      "https://www.tourismbank.ir/fa/rssfeeds/func/main2/rssData/W3sicGFyYW1zIjp7ImNvbnRlbnRfdHlwZSI6IjU4NSIsIndkX2lkIjo1MDQyMSwiZGlzcGxheV9iYXNlZCI6IjEiLCJkaXNwbGF5X2RheXMiOiIiLCJpdGVtc19jb3VudCI6IiJ9fV0%3D/rssModule/cdk/"
+    ]
+  },
+  "category_routes": {
+    "home": [
+      "https://www.tourismbank.ir/"
+    ],
+    "services": [
+      "https://www.tourismbank.ir/fa/sis_static_pages/86180-لیست-خدمات-محصولات-بانک-گردشگری.html"
+    ],
+    "documents": [
+      "https://www.tourismbank.ir/fa/general_content/45790-فرم-ها-قراردادها.html"
+    ],
+    "news": [
+      "https://www.tourismbank.ir/"
+    ],
+    "contact": [
+      "https://www.tourismbank.ir/fa/sis_contact_us/45800-a-2-s-2-quot-fa-quot-s-32-quot-%D8%B4%D8%B1%DA%A9%D8%AA-%D8%A8%D8%A7%D9%86%DA%A9.html"
+    ],
+    "branches": [
+      "https://www.tourismbank.ir/fa/page/100550.html"
+    ],
+    "faq": [
+      "https://www.tourismbank.ir/fa/page/50904-پرسش-های-متداول.html"
+    ]
+  },
+  "selectors": {
+    "service_card": ".cnt-cnt a[href*=\"/sis_products_services/\"], a[href*=\"/s/mfabyEz\"], a[href*=\"/general_content/381737-\"], a[href*=\"/general_content/381738-\"], a[href*=\"/general_content/381742-\"], a[href*=\"/s/mfabXzm\"], a[href*=\"/sis_products_services/45653-\"], a[href*=\"/general_content/381739-\"], a[href*=\"/general_content/381740-\"], a[href*=\"/general_content/381741-\"], a[href*=\"/general_content/381743-\"], a[href*=\"/general_content/381744-\"], a[href*=\"/general_content/381745-\"]",
+    "faq_item": "section.sis-list-template1 .panel-default.sis-content-text",
+    "faq_question": "h4.sis-title[itemprop=name]",
+    "faq_answer": ".sis-abstract[itemprop=acceptedAnswer]",
+    "news_item": ".sis-content-text:has(> h4.sis-title)",
+    "news_title": "h4.sis-title a[href*=\"/news/\"]",
+    "news_summary": ".sis-abstract"
+  },
+  "runtime": {
+    "state_dir": "offline-state",
+    "evidence_dir": "offline-evidence",
+    "cache_ttl_seconds": 300,
+    "max_response_bytes": 4000000,
+    "timeout_seconds": 12,
+    "connect_timeout_seconds": 5,
+    "max_redirects": 4,
+    "replay_directory": "replay"
+  },
+  "banking": {
+    "service_classification_rules": [
+      {
+        "rule_id": "deposit",
+        "service_type": "deposit",
+        "title_terms": [
+          "سپرده جاری",
+          "سپرده کوتاه مدت",
+          "سپرده بلندمدت",
+          "پس انداز",
+          "در زمینه سپرده ها"
+        ],
+        "category_keys": [
+          "services"
+        ]
+      },
+      {
+        "rule_id": "loan",
+        "service_type": "loan",
+        "title_terms": [
+          "تسهیلات",
+          "خرید کالا",
+          "تعمیر و بازسازی",
+          "قرض الحسنه رفع احتیاجات ضروری",
+          "ایجاد و احداث طرح های گردشگری",
+          "تجهیز دفاتر و محل کار",
+          "گردش کارت"
+        ],
+        "category_keys": [
+          "services"
+        ]
+      },
+      {
+        "rule_id": "account",
+        "service_type": "account",
+        "title_terms": [
+          "انواع حساب ارزی"
+        ],
+        "category_keys": [
+          "services"
+        ]
+      },
+      {
+        "rule_id": "card",
+        "service_type": "card",
+        "title_terms": [
+          "کارت هدیه",
+          "کارت اعتباری",
+          "کارت خانواده",
+          "بن کارت",
+          "کارت مجازی",
+          "زائر کارت"
+        ],
+        "category_keys": [
+          "services"
+        ]
+      },
+      {
+        "rule_id": "digital_service",
+        "service_type": "digital_service",
+        "title_terms": [
+          "اینترنت بانک",
+          "مدیریت سپرده های چند امضایی",
+          "وب سرویس های مالی",
+          "همراه بانک",
+          "تلفن بانک"
+        ],
+        "category_keys": [
+          "services"
+        ]
+      },
+      {
+        "rule_id": "payment",
+        "service_type": "payment",
+        "title_terms": [
+          "پایانه فروشگاهی",
+          "درگاه پرداخت اینترنتی",
+          "پایانه پرداخت شعبه"
+        ],
+        "category_keys": [
+          "services"
+        ]
+      },
+      {
+        "rule_id": "guarantee",
+        "service_type": "guarantee",
+        "title_terms": [
+          "شرکت در مناقصه و مزایده",
+          "کسور وجه الضمان",
+          "ضمانت نامه ارزی"
+        ],
+        "category_keys": [
+          "services"
+        ]
+      }
+    ],
+    "document_discovery_rules": [
+      {
+        "rule_id": "forms",
+        "source_routes": [
+          "documents"
+        ],
+        "document_type": "pdf",
+        "url_path_prefixes": [
+          "/fa/cdk/func/getFile/file_ctp_id/602/"
+        ]
+      }
+    ],
+    "digital_system_rules": [
+      {
+        "rule_id": "mobile",
+        "source_routes": [
+          "digital_systems"
+        ],
+        "system_name": "همراه بانک",
+        "system_type": "mobile",
+        "anchor_terms": [
+          "همراه بانک"
+        ],
+        "context_terms": [
+          "تلفن بانک"
+        ]
+      },
+      {
+        "rule_id": "internet",
+        "source_routes": [
+          "digital_systems"
+        ],
+        "system_name": "اینترنت بانک",
+        "system_type": "internet",
+        "anchor_terms": [
+          "اینترنت بانک"
+        ],
+        "context_terms": [
+          "خدمات اینترنتی"
+        ]
+      },
+      {
+        "rule_id": "telephone",
+        "source_routes": [
+          "digital_systems"
+        ],
+        "system_name": "تلفن بانک",
+        "system_type": "telephone",
+        "anchor_terms": [
+          "تلفن بانک"
+        ],
+        "context_terms": [
+          "همراه بانک"
+        ]
+      }
+    ]
+  },
+  "content_extraction": {
+    "by_operation": {
+      "service_details": {
+        "root_selector": ".sis-view-template2"
+      }
+    }
+  }
+}

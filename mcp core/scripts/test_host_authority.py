@@ -1,0 +1,410 @@
+"""Ephemeral harness authority v1. Trusted local operator, one host per approved run."""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import re
+import tempfile
+import threading
+import time
+from datetime import datetime
+from pathlib import Path
+from urllib.parse import urlsplit
+from uuid import uuid4
+
+from shahab_mcp_core.authorization import ReadAuthorization, ReadAuthorizationProvider
+from shahab_mcp_core.source import SourceClient
+
+SELECTED = "read_selected_destination"
+SEED = "read_source"
+VERSION = 1
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def require(condition, reason="invalid host policy"):
+    if not condition:
+        raise ValueError(reason)
+
+
+def number(n):
+    return type(n) in (int, float) and math.isfinite(n) and n > 0
+
+
+def expiry(value):
+    dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    require(dt.tzinfo is not None and dt.timestamp() > time.time(), "expired grant")
+    return dt.timestamp()
+
+
+def read_grant(rule, bank, session):
+    options = {}
+    if rule["method"] == "POST":
+        require(rule["effect"] == "public_read_only" and rule["evidence"].strip())
+        options = dict(request_body=rule["body"].encode(), request_schema=rule["schema"],
+                       request_body_sha256=rule["body_sha256"], repeat_safe=rule["repeat_safe"],
+                       read_only_evidence_ref=rule["evidence"])
+    grant = ReadAuthorization(bank, session, SELECTED, rule["url"], rule["method"],
+                              rule["ref"], rule["expires"], rule["max_bytes"], **options)
+    require(grant.valid_for(bank_id=bank, session_id=session, operation=SELECTED,
+                            exact_url=rule["url"], method=rule["method"]), "invalid read grant")
+    return grant
+
+
+def validate(policy, plan, profile, plan_path, profile_path):
+    p = policy
+    require(type(p["version"]) is int and p["version"] == VERSION)
+    for key in ("run_id", "mission_id", "approval_ref", "module", "bank_sha256", "mode"):
+        require(isinstance(p[key], str) and p[key].strip() and p[key] == plan[key], key)
+    require(p["status"] == plan["status"] == "APPROVED")
+    require(re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", p["run_id"]))
+    require(p["mode"] in ("live", "offline") and p["bank_id"] == profile.bank_id)
+    require(p["plan_sha256"] == digest(plan_path) and p["profile_sha256"] == digest(profile_path))
+    require(p["core_sha256"] == plan["core_wheel"]["sha256"])
+    require(p["launcher_sha256"] == digest(__file__), "launcher mismatch")
+    require(p["units"] == "dispatch/decoded_bytes/seconds")
+    require(number(plan["deadline_seconds"]) and number(p["seconds"]))
+    require(number(plan.get("budgets",{}).get("deadline_seconds",plan["deadline_seconds"])))
+    require(type(p.get("reads")) is list)
+    require(set(p) - {"catalog_reads"} == set("version status approval_ref bank_id mode module mission_id run_id profile_sha256 launcher_sha256 units domains requests total_bytes response_bytes seconds expires seeds reads redirects cache replay plan_sha256 core_sha256 bank_sha256".split()), "policy fields")
+    expiry(p["expires"])
+    for k in ("requests", "total_bytes", "response_bytes"):
+        require(type(p[k]) is int and p[k] > 0, k)
+    require(profile.runtime.max_response_bytes <= p["response_bytes"] <= p["total_bytes"])
+    require(type(p["domains"]) is list and p["domains"] and set(p["domains"]) <= set(profile.official_domains))
+    seeds = {SourceClient.canonical_url(u) for routes in (profile.source_routes, profile.category_routes)
+             for urls in routes.values() for u in urls}
+
+    def url(u):
+        a = urlsplit(u)
+        require(a.scheme == "https" and a.hostname in p["domains"] and a.port in (None, 443)
+                and a.username is None and not a.fragment and u == SourceClient.canonical_url(u))
+
+    for k in ("seeds", "reads", "redirects", "cache", "replay"):
+        require(type(p[k]) is list)
+    require(p["seeds"] and set(p["seeds"]) <= seeds, "unapproved seed")
+    for u in p["seeds"]:
+        url(u)
+    require(not p["replay"] if p["mode"] == "live" else not p["cache"])
+    destinations = set()
+    for r in p["reads"]:
+        url(r["url"])
+        require(r["url"] not in destinations and r["parent"] in p["seeds"])
+        destinations.add(r["url"])
+        require(re.fullmatch("[a-f0-9]{64}", r["parent_sha256"]))
+        require(type(r["max_bytes"]) is int and 0 < r["max_bytes"] <= p["response_bytes"])
+        require(expiry(r["expires"]) <= expiry(p["expires"]))
+        require(r["method"] in ("GET", "POST") and r["operation"] == SELECTED)
+        fields = set("operation method url parent parent_sha256 ref expires max_bytes".split())
+        if r["method"] == "POST":
+            fields.update(("body","body_sha256","schema","repeat_safe","effect","evidence"))
+        require(set(r) == fields)
+        if r["method"] == "GET":
+            require(not set(r).intersection({"body","schema","body_sha256","effect","repeat_safe"}))
+        read_grant(r, p["bank_id"], "preflight")
+    catalog = p.get("catalog_reads", [])
+    require(type(catalog) is list and (not catalog or p["mode"] == "live"))
+    targets = set()
+    for r in catalog:
+        require(set(r) == {"operation","method","url","parent","parent_sha256","ref","expires","max_bytes"})
+        require(r["operation"] == SEED and r["method"] == "GET" and r["ref"].strip())
+        url(r["url"])
+        require(r["url"] not in seeds and r["url"] not in targets and r["parent"] in p["seeds"])
+        require(re.fullmatch("[a-f0-9]{64}", r["parent_sha256"]))
+        require(type(r["max_bytes"]) is int and profile.runtime.max_response_bytes <= r["max_bytes"] <= p["response_bytes"])
+        require(expiry(r["expires"]) <= expiry(p["expires"]))
+        targets.add(r["url"])
+    for r in p["redirects"]:
+        require(set(r)=={"from","to","status"} and type(r["status"]) is int)
+        url(r["from"])
+        url(r["to"])
+        require(r["from"] in p["seeds"] and r["status"] in (301,302,303,307,308))
+    for r in p["cache"] + p["replay"]:
+        require(set(r)=={"url","sha256","request_sha256"})
+        require(r["url"] in p["seeds"] and re.fullmatch("[a-f0-9]{64}", r["sha256"])
+                and re.fullmatch("[a-f0-9]{64}", r["request_sha256"]))
+
+
+def publish(path, data):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, allow_nan=False), encoding="utf8")
+    tmp.replace(path)
+
+
+class Host:
+    """Single writer. Used bytes + outstanding unconsumed reservations <= total."""
+    def __init__(self, policy, audit, seconds, *, loaded=None):
+        self.loaded = loaded
+        self.p = policy
+        self.audit = audit
+        self.end = time.monotonic() + min(seconds, policy["seconds"], expiry(policy["expires"]) - time.time())
+        self.active, self.pending, self.sessions = {}, {}, {}
+        self.spent = set()
+        self.requests = self.used = self.reserved = 0
+        self.stopped = threading.Event()
+        self.lock = threading.RLock()
+        self.pins = {}
+        self.workers = []
+        self.failure = None
+
+    def log(self, event, **info):
+        with self.audit.open("a", encoding="utf8") as f:
+            print(json.dumps(dict(event=event, run=self.p["run_id"], timestamp=time.time(),
+                                  remaining=self.p["requests"]-self.requests, consumed=self.used,
+                                  outstanding=self.reserved, available=self.p["total_bytes"]-self.used-self.reserved,
+                                  **info)), file=f)
+
+    def remaining(self):
+        return min(self.end-time.monotonic(), expiry(self.p["expires"])-time.time())
+
+    def channel(self):
+        # EV04 file IPC, private mailbox per worker with strictly ordered RPCs.
+        folder = tempfile.TemporaryDirectory(prefix="mcp-host-")
+        path = Path(folder.name)
+        thread = threading.Thread(target=self.serve, args=(path, uuid4().hex,), daemon=True)
+        self.workers.append((thread, folder))
+        thread.start()
+        return path
+
+    def close(self):
+        self.stopped.set()
+        for thread, folder in self.workers:
+            thread.join()
+            folder.cleanup()
+        self.log("closed", failure=self.failure, unsettled=len(self.active))
+
+    def serve(self, path, owner):
+        seq = 0
+        try:
+            while not self.stopped.wait(.003):
+                require(self.remaining() > 0, "deadline")
+                request = path/"request.json"
+                if not request.exists():
+                    continue
+                message = json.loads(request.read_bytes())
+                request.unlink()
+                seq += 1
+                require(message["seq"] == seq and time.monotonic() < message["until"])
+                with self.lock:
+                    require(not self.stopped.is_set())
+                    require(all(digest(f) == pin for f,pin in self.pins.items()), "input changed")
+                    require(self.remaining() > 0)
+                    value = self.handle(owner, message["method"], message["args"])
+                    self.log(message["method"] if value else "denied", action=message["method"],
+                             worker=owner, sequence=seq)
+                    publish(path/"response.json", dict(seq=seq, value=value))
+        except Exception as e:
+            self.failure = type(e).__name__
+            self.stopped.set()
+            self.log("ipc_error_or_expiry", reason=self.failure)
+
+    def catalog_allowed(self, url, limit, timeout):
+        # Core reports a URL, not a tool ID. Verify its stored discovery witness
+        # and the parent observation in the fresh, plan-bound run directory.
+        if self.loaded is None:
+            return False
+        rule = next((r for r in self.p.get("catalog_reads", []) if r["url"] == url), None)
+        if not rule or limit > rule["max_bytes"]:
+            return False
+        cfg = self.loaded.profile.runtime
+        state = self.loaded.resolve_project_path(cfg.state_dir) / "public-catalog.json"
+        raw = self.loaded.resolve_project_path(cfg.evidence_dir) / "raw"
+        sha = rule["parent_sha256"]
+        parent = rule["parent"]
+        bank = self.p["bank_id"]
+        try:
+            catalog = json.loads(state.read_bytes())
+            if catalog["bank_id"] != bank or digest(raw / (sha+".body")) != sha:
+                return False
+            metadata = json.loads((raw / (sha+".json")).read_bytes())
+            times = {o["observed_at"] for o in metadata["observations"]
+                     if o["bank_id"] == bank and o["sha256"] == sha and o["status_code"] == 200
+                     and o["method"] == "GET" and o["operation"] == SEED and o["freshness"] == "live"
+                     and o["requested_url"] == o["url"] == parent}
+            for bucket in ("services", "documents"):
+                for row in catalog[bucket].values():
+                    if (row.get("bank_id") == bank and row.get("source_sha256") == sha
+                            and row.get("source_url") == parent and row.get("observed_at") in times
+                            and SourceClient.canonical_url(row["url"]) == url):
+                        return time.time()+timeout <= expiry(rule["expires"]) and timeout <= self.remaining()
+        except (OSError, KeyError, TypeError, ValueError):
+            return False
+        return False
+
+    def handle(self, owner, method, a):
+        p = self.p
+        if method in ("record", "settle"):
+            token = a["token"]
+            row = self.active.get(token)
+            if not row or row["owner"] != owner:
+                return False
+            if method == "record":
+                n = a["count"]
+                if type(n) is not int or not 0 <= n <= row["left"]:
+                    return False
+                row["left"] -= n
+                self.reserved -= n
+                self.used += n
+                self.log("bytes", index=row["index"], count=n)
+            else:
+                n = a["response_bytes"]
+                if type(n) is not int or n != row["limit"]-row["left"]:
+                    self.log("ambiguous_settlement",index=row["index"])
+                    require(False, "ambiguous settlement")
+                require(a["outcome"] in ("response","transport_error","retry","redirect"))
+                self.reserved -= row["left"]
+                del self.active[token]
+                self.log("settled", index=row["index"], count=n, outcome=a["outcome"])
+            return True
+
+        if a["bank_id"] != p["bank_id"]:
+            return False
+        op = a["operation"]
+        if method == "reserve":
+            require(set(a)==set("bank_id operation exact_url method request_bytes max_response_bytes deadline_seconds".split()))
+            if p["mode"] != "live":
+                return False
+            url, verb, size = a["exact_url"], a["method"], a["request_bytes"]
+            limit, timeout = a["max_response_bytes"], a["deadline_seconds"]
+            if not (type(size) is int and type(limit) is int and 0 < limit <= p["response_bytes"]
+                    and number(timeout) and timeout <= self.remaining()
+                    and self.requests < p["requests"] and self.used+self.reserved+limit <= p["total_bytes"]):
+                return False
+            if not (op == SEED and verb == "GET" and size == 0 and (url in p["seeds"] or self.catalog_allowed(url, limit, timeout))):
+                expected = self.pending.pop(owner, None)
+                if not expected or expected[:4] != (op,url,verb,size) or limit > expected[4]:
+                    return False
+                if time.time()+timeout > expected[5]:
+                    return False
+            self.pending.pop(owner, None)
+            token = uuid4().hex
+            self.requests += 1
+            self.reserved += limit
+            self.active[token] = dict(owner=owner, index=self.requests, left=limit, limit=limit)
+            self.log("reserved", index=self.requests, worker=owner, operation=op, method=verb,
+                     destination=hashlib.sha256(url.encode()).hexdigest(), ceiling=limit)
+            return token
+
+        session = a["session_id"]
+        if not session or self.sessions.setdefault(owner, session) != session:
+            return False
+        if method == "read" and op == SELECTED and p["mode"] == "live":
+            ref = a["reference"]
+            for r in p["reads"]:
+                url = r["url"]
+                if (url == a["exact_url"] == SourceClient.canonical_url(ref["url"]) and url not in self.spent
+                    and ref["bank_id"] == p["bank_id"] and ref["session_id"] == session
+                    and ref["parent_source_url"] == r["parent"] and ref["parent_source_sha256"] == r["parent_sha256"]):
+                    g = read_grant(r, p["bank_id"], session)
+                    self.spent.add(url)
+                    self.pending[owner] = (op,url,g.method,len(g.request_body or b""),g.max_bytes,expiry(r["expires"]))
+                    return r
+        if op != SEED or a.get("method") != "GET":
+            return False
+        if method == "redirect":
+            for r in p["redirects"]:
+                if (r["from"],r["to"],r["status"]) == (a["current_url"],a["target_url"],a["status_code"]):
+                    self.pending[owner] = (op,r["to"],"GET",0,p["response_bytes"],expiry(p["expires"]))
+                    return True
+        if method in ("cache","replay"):
+            artifact = a["source" if method == "cache" else "artifact"]
+            return any(r["url"] == artifact["requested_url"] == a.get("exact_url",r["url"])
+                       and r["sha256"] == artifact["sha256"] and r["request_sha256"] == a["request_sha256"]
+                       for r in p[method])
+        return False
+
+
+class Provider(ReadAuthorizationProvider):
+    def __init__(self, path):
+        self.path = Path(path)
+        self.seq = 0
+        self.lock = threading.Lock()
+        self.failed = False
+
+    def rpc(self, action, **args):
+        with self.lock:
+            require(not self.failed, "host channel closed")
+            self.failed = True
+            self.seq += 1
+            end = time.monotonic()+3
+            publish(self.path/"request.json", dict(seq=self.seq, until=end, method=action, args=args))
+            reply = self.path/"response.json"
+            while time.monotonic() < end:
+                if reply.exists():
+                    result = json.loads(reply.read_bytes())
+                    reply.unlink()
+                    require(result["seq"] == self.seq)
+                    self.failed = False
+                    return result["value"]
+                time.sleep(.003)
+            raise TimeoutError("host unavailable")
+
+    def reserve_dispatch(self, **args):
+        return self.rpc("reserve", **args) or None
+
+    def record_response_bytes(self, reservation, count):
+        return self.rpc("record", token=reservation, count=count) is True
+
+    def settle_dispatch(self, reservation, *, response_bytes, outcome):
+        if not self.rpc("settle", token=reservation, response_bytes=response_bytes, outcome=outcome):
+            self.failed = True
+            raise ValueError("invalid settlement")
+
+    def authorize_read(self, **args):
+        rule = self.rpc("read", **args)
+        return read_grant(rule, args["bank_id"], args["session_id"]) if rule else None
+
+    def authorize_redirect(self, **args):
+        return self.rpc("redirect", **args) is True
+
+    def authorize_cache(self, **args):
+        return self.rpc("cache", **args) is True
+
+    def authorize_replay(self, **args):
+        return self.rpc("replay", **args) is True
+
+
+def verify_bank(plan, probe):
+    import zipfile
+    from email.parser import BytesParser
+    module = plan["module"]
+    require(re.fullmatch("[a-zA-Z_][a-zA-Z_0-9]*",module), "invalid bank module")
+    wheel = Path(plan["bank_wheel"])
+    require(wheel.is_absolute() and wheel.suffix == ".whl" and digest(wheel) == plan["bank_sha256"],
+            "bank wheel mismatch")
+    with zipfile.ZipFile(wheel) as z:
+        meta, = [name for name in z.namelist() if name.endswith(".dist-info/METADATA")]
+        data = BytesParser().parsebytes(z.read(meta))
+        require(data["Name"] == plan["bank_distribution"] and data["Version"] == plan["bank_version"]
+                and probe["bank_distributions"] == {data["Name"]:data["Version"]}, "bank distribution mismatch")
+        installed = Path(probe["bank_origin"]).resolve()
+        require(installed.name == "__init__.py" and installed.parent.name == module)
+        files = {n:z.read(n) for n in z.namelist() if n.startswith(module+"/") and not n.endswith("/")}
+        actual = {f.relative_to(installed.parent.parent).as_posix():f.read_bytes()
+                  for f in installed.parent.rglob("*") if f.is_file() and "__pycache__" not in f.parts}
+        require(files == actual and module+"/__main__.py" in files, "installed bank differs from wheel")
+        probe.update(bank_wheel_sha256=digest(wheel), bank_files_verified=len(files),
+                     launcher_sha256=digest(__file__), launcher_version=VERSION)
+
+
+def entry(module):
+    import importlib
+    import inspect
+    main = importlib.import_module(module+".__main__").main
+    parameter = inspect.signature(main).parameters.get("authorization_provider")
+    require(parameter and parameter.kind == inspect.Parameter.KEYWORD_ONLY, "incompatible bank entrypoint")
+    return main
+
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1] == "probe":
+        entry(sys.argv[2])
+    else:
+        _, module, folder, profile, expected = sys.argv
+        require(digest(profile) == expected, "profile changed")
+        sys.argv = [module,"--profile",profile]
+        entry(module)(authorization_provider=Provider(folder))

@@ -1,0 +1,386 @@
+{
+  "mission": "G05-STAGE-03",
+  "base": "120dd6f8",
+  "main": "7da28c4",
+  "merge": "5755966",
+  "bank_commit": "e35512b",
+  "skill_revision": 14,
+  "skill_sha256": "0bfd49e67d2203d9169e554046c3c7ec4212cb143244520b5bff480862518ad0",
+  "artifact": {
+    "core": "e3f3ac79834c4f6287fa591267307699746a01f0da422a80437428817978dc00",
+    "tourism_0.1.2": "3e770716af0aa159251b6d1936c84859809bff50e5090e9c6367a13de0cb5b98",
+    "lock": "34c01818de5fff0e585e0d63e4a8bd53376ca5d050d9e36cac0ede4a4e925ebe",
+    "isolated_install": "Python 3.12, verify_wheel RECORD PASS, pip check PASS"
+  },
+  "historical": {
+    "archive": "af9b46490b42f3d85cd1a162d2bad822d64b87810b7643e8e805866f1e36c81c",
+    "captures_verified": 190,
+    "owner_zip": "e1af57bef1fcd40f7ad170372a7b05ac6d1eb79fde8fadc1061e8754f5d64d5c",
+    "owner_body_count": 39,
+    "replay_only": true
+  },
+  "stdio": {
+    "contract_before_and_after": "b6a7a85495210478ddf32a5da2ccc5de6e42965512135378a39064d0db2aa024",
+    "baseline_rows": 39,
+    "previous_cases_preserved": true,
+    "results": [
+      [
+        "sitemap",
+        "invalid",
+        "rejected"
+      ],
+      [
+        "categories",
+        "invalid",
+        "rejected"
+      ],
+      [
+        "list_pages",
+        "invalid",
+        "rejected"
+      ],
+      [
+        "read_page",
+        "invalid",
+        "rejected"
+      ],
+      [
+        "services",
+        "invalid",
+        "rejected"
+      ],
+      [
+        "service_details",
+        "invalid",
+        "rejected"
+      ],
+      [
+        "search",
+        "invalid",
+        "rejected"
+      ],
+      [
+        "documents",
+        "invalid",
+        "rejected"
+      ],
+      [
+        "read_document",
+        "invalid",
+        "rejected"
+      ],
+      [
+        "digital_systems",
+        "invalid",
+        "rejected"
+      ],
+      [
+        "contact",
+        "invalid",
+        "rejected"
+      ],
+      [
+        "branches",
+        "invalid",
+        "rejected"
+      ],
+      [
+        "news",
+        "invalid",
+        "rejected"
+      ],
+      [
+        "rss",
+        "invalid",
+        "rejected"
+      ],
+      [
+        "faq",
+        "invalid",
+        "rejected"
+      ],
+      [
+        "sitemap",
+        "valid",
+        "partial"
+      ],
+      [
+        "categories",
+        "valid",
+        "ok"
+      ],
+      [
+        "list_pages",
+        "valid",
+        "ok"
+      ],
+      [
+        "read_page",
+        "valid",
+        "ok"
+      ],
+      [
+        "services",
+        "valid",
+        "ok"
+      ],
+      [
+        "service_details",
+        "valid",
+        "ok"
+      ],
+      [
+        "search",
+        "valid",
+        "ok"
+      ],
+      [
+        "search",
+        "valid",
+        "not_found"
+      ],
+      [
+        "digital_systems",
+        "valid",
+        "ok"
+      ],
+      [
+        "documents",
+        "valid",
+        "ok"
+      ],
+      [
+        "read_document",
+        "valid",
+        "ok"
+      ],
+      [
+        "contact",
+        "valid",
+        "ok"
+      ],
+      [
+        "news",
+        "valid",
+        "ok"
+      ],
+      [
+        "news",
+        "valid",
+        "partial"
+      ],
+      [
+        "news",
+        "valid",
+        "ok"
+      ],
+      [
+        "news",
+        "valid",
+        "ok"
+      ],
+      [
+        "branches",
+        "valid",
+        "partial"
+      ],
+      [
+        "branches",
+        "valid",
+        "partial"
+      ],
+      [
+        "branches",
+        "valid",
+        "partial"
+      ],
+      [
+        "branches",
+        "valid",
+        "partial"
+      ],
+      [
+        "branches",
+        "valid",
+        "partial"
+      ],
+      [
+        "faq",
+        "valid",
+        "ok"
+      ],
+      [
+        "faq",
+        "valid",
+        "partial"
+      ],
+      [
+        "rss",
+        "valid",
+        "ok"
+      ],
+      [
+        "rss",
+        "valid",
+        "ok"
+      ],
+      [
+        "services",
+        "valid",
+        "ok"
+      ],
+      [
+        "services",
+        "valid",
+        "ok"
+      ],
+      [
+        "service_details",
+        "valid",
+        "ok"
+      ]
+    ],
+    "rss": {
+      "038": 20,
+      "141": 0
+    },
+    "faq_pairs": 10,
+    "services": [
+      34,
+      42
+    ],
+    "classified": [
+      13,
+      33
+    ],
+    "systems": [
+      2,
+      3
+    ],
+    "source_132": "42258c3785176861ef2e69ffebb790cd8cb009144d8bdedef8de3f69def2350f",
+    "selection": "Use only named official catalog links and headings, retain Core URL identity and leave ambiguous types unclassified. No destination availability inferred.",
+    "owner_replay": {
+      "branches": {
+        "source": "5260b39f0d4b24d2cd058e8d9e35473aeb936472000e38d37145de92ec9fd610",
+        "status": "partial",
+        "output_sha256": "cd78217bbf4a7b9f7802e71e77adf55065f66a328b77cec524a6c0e7090d3cef"
+      },
+      "digital_systems": {
+        "source": "624e1a89ba89fd3b350a629889763e4c7b9b02731e18875b585eaebfdb702dbe",
+        "status": "ok",
+        "output_sha256": "0ad6c59ede06593508e413004c7a0ada4a48afc019b4f83b1c62229054318fbb"
+      },
+      "documents": {
+        "source": "2e25eed91fb661e3d7ba3e26e2ffb901134cb74f6884eee189c53e8eeb2f667e",
+        "status": "ok",
+        "output_sha256": "92c2ccf433530c53831b6007c210e789bae5e0564b323887d1d9a13ffc302d57"
+      },
+      "faq": {
+        "source": "8c8be6f86e7584b6e3f57c386b31512e706faed35b6328d58381ba12c3c620c7",
+        "status": "ok",
+        "output_sha256": "678b87fd7fcb48c43a80b6f341295f0709e65bb368daf25b66fcdbee92e31840"
+      },
+      "read_document-0": {
+        "source": "1e4168ee3e53e9fe86d06be39cc105aea8e5ae4e9d742e08d1c535446e4595c2",
+        "status": "ok",
+        "output_sha256": "b01cdeef4490d1d957065c61f3eff840af025ed4d500e9a0679af245a981a640"
+      },
+      "read_document-1": {
+        "source": "3400f33d47d98bee452f78d209dba30f45c75fd4eada8046277966e61cefd516",
+        "status": "ok",
+        "output_sha256": "2cfd89f5c6dda1e0dc89c315f679de25f4c2b1e30ea42174848a19b4c3ae9be5"
+      },
+      "read_document-2": {
+        "source": "db5e1b78d4d227fe6ea9f3e92e914ef2562d275e10154e96ba2240d99de1d86e",
+        "status": "ok",
+        "output_sha256": "401e284f7f56c56112f5e623f2715250598d8b52ee6f9f05e2c0927e0ac9e482"
+      },
+      "services": {
+        "source": "624e1a89ba89fd3b350a629889763e4c7b9b02731e18875b585eaebfdb702dbe",
+        "status": "ok",
+        "output_sha256": "afab1b057a0b2fa839f152bb9509f5eaaa2315996e034d6afa6b8eb9dc783949"
+      }
+    },
+    "owner_service_ids_and_types_match": true,
+    "pdf_anchors": [
+      4,
+      4,
+      4
+    ],
+    "pdf_replacement_characters": 0
+  },
+  "branches": {
+    "route": "https://www.tourismbank.ir/fa/page/100550.html",
+    "captures": {
+      "014": "14b9be05e66ed32fb80dfd9c9a5e4f2b53958b6fb00f2666fa63a1567de074a8",
+      "032": "484fb25c58482a9d1265c1f0e9de8f9b23d818ffb34bdce371e35769b83b76ff",
+      "033": "4bdd2173cab75cbe284df59fef676ee0ab881812690ace079d84581cc77db07c",
+      "092": "aaf88cbd49770dfb4a464d56b2e54bedf615416713c5d05172623fb72f5f47cf",
+      "138": "53e96940152bfe7fe8bcf73b23931855bbfc14664d373a5100cdcef8b435f21b",
+      "148": "93e74fa979a1dee8627bee9cf5e90c1d771af30b23dfb9188d1192d496e50ce4",
+      "167": "d68f8fb79b88196f6262b302fea2d0965462168c84c73e1d586af84fbca88be6",
+      "186": "41f6c76e038da68ee4059c1cdb74ad166c71e915a23e4541bc58a85cbe15d6aa"
+    },
+    "tables": 0,
+    "search": "POST form content_search_form_210660 with CSRF, generation time and security controls. No POST sent. Tool accepts GET tables only.",
+    "fields": [
+      "sisSearchParams[agn_address2]",
+      "sisSearchParams[agn_category2]",
+      "sisSearchParams[agn_category3]",
+      "sisSearchParams[agn_city3]",
+      "sisSearchParams[agn_code2]",
+      "sisSearchParams[agn_facilities0]",
+      "sisSearchParams[agn_postal_code4]",
+      "sisSearchParams[agn_pre_code5]",
+      "sisSearchParams[agn_province2]",
+      "sisSearchParams[agn_status4]",
+      "sisSearchParams[agn_title3]"
+    ],
+    "script_assets": 4,
+    "paging": "No verified result pagination or JSON endpoint",
+    "linked_province_page": "100553 (link only)",
+    "probes": [
+      {
+        "url": "https://www.tourismbank.ir/fa/page/100537-%D8%B4%D8%B9%D8%A8-%D9%86%D9%85%D8%A7%DB%8C%D9%86%D8%AF%DA%AF%DB%8C-%D9%87%D8%A7.html",
+        "http": 503,
+        "body_sha256": "2f85832e31ca57711e6107af6b142363351ae516adb71c69afc643fac26be7f6",
+        "reason": "Envoy upstream connection timeout before origin headers"
+      },
+      {
+        "url": "https://www.tourismbank.ir/fa/page/100930-%D8%B4%D8%B9%D8%A8%D9%87.html",
+        "http": 503,
+        "body_sha256": "2f85832e31ca57711e6107af6b142363351ae516adb71c69afc643fac26be7f6",
+        "reason": "Envoy upstream connection timeout before origin headers"
+      }
+    ],
+    "filters": "Tehran, Shiraz, Kashan and unmatched query all partial on replay. Invalid province type rejected. No branch records verified."
+  },
+  "supplemental": {
+    "owner_links": "No XLS/XLSX/CSV, JSON/XML file or sitemap links found in owner HTML. Six RSS links, no extra feed validated. vbank and guarantee links only.",
+    "faq": "Page 2 f207913s=10 and 100993, 46905 linked only. No added route without verified answer bodies.",
+    "documents": "25 catalog entries, 3 owner PDFs replayed",
+    "news": "13 homepage, 2 filtered; token and exhaustion tested"
+  },
+  "validation": {
+    "pre_host": "13/13 on 0.2.5",
+    "core_unittest": "145/147 on 0.2.6. test_alpha and test_beta failed installed version/origin mismatch.",
+    "host": "run_20q_acceptance.py:139 limits hosted mode to 0.2.5, test_harness_host.py:140 pins 0.2.5 against 0.2.6 Wheel",
+    "preflight": {
+      "run_status": "PREFLIGHT_FAILED",
+      "error": "ValueError",
+      "reason": "preflight requires current Core",
+      "finished_utc": "2026-12-13T22:50:51.998641+00:00",
+      "plan_sha256": "f5f726b001936c2ce9b9bf8a9580de8fe28aef11a8010418643635ee0d6ae60a",
+      "exit_code": 2
+    },
+    "live_calls_unchanged": 43,
+    "official_20q": false,
+    "synthetic_only": "D04 error details and D06 atomic budget fixture PASS"
+  },
+  "knowledge": [
+    "bank-mcp-builder r14",
+    "Playbook 35-36,86,115,120,122",
+    "Engineering lessons 44-47,62,72,110,135",
+    "Core banking.classify_service, parsers.parse_service_cards, content._branches, adapter_base.call"
+  ]
+}

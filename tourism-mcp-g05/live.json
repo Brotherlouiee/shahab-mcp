@@ -1,0 +1,681 @@
+{
+  "status": "DRAFT",
+  "approval_ref": null,
+  "mode": "live",
+  "core_version": "0.2.6",
+  "core_wheel": {
+    "path": "mcp core/dist/shahab_mcp_core-0.2.6-py3-none-any.whl",
+    "sha256": "e3f3ac79834c4f6287fa591267307699746a01f0da422a80437428817978dc00"
+  },
+  "bank_sha256": "3e770716af0aa159251b6d1936c84859809bff50e5090e9c6367a13de0cb5b98",
+  "python": ".venv/Scripts/python.exe",
+  "module": "bank_project",
+  "project_root": "tourism-mcp-g05",
+  "profile_path": "config/bank_profile.json",
+  "tool_prefix": "tourism",
+  "deadline_seconds": 600,
+  "budgets": {
+    "max_calls": 49,
+    "max_calls_per_group": 15,
+    "deadline_seconds": 600,
+    "call_timeout_seconds": 30,
+    "max_response_bytes": 1048576,
+    "retries": 0
+  },
+  "question_sha256": "dbc6910d07ff29ff82168e755d424080ff9c5002ea030ea4afaaec468e9f7378",
+  "questions": [
+    {
+      "id": 1,
+      "text": "انواع حساب‌ها و سپرده‌های بانک گردشگری چیست؟"
+    },
+    {
+      "id": 2,
+      "text": "شرایط، مدارک و فرم‌های مورد نیاز افتتاح حساب چیست؟"
+    },
+    {
+      "id": 3,
+      "text": "شرایط، مدارک و فرم‌های افتتاح سپرده ارزی چیست؟"
+    },
+    {
+      "id": 4,
+      "text": "نرخ سود، مدت و شرایط برداشت سپرده‌های کوتاه‌مدت و بلندمدت چیست؟"
+    },
+    {
+      "id": 5,
+      "text": "تسهیلات قابل ارائه به اشخاص حقیقی و حقوقی چگونه دسته‌بندی می‌شوند؟"
+    },
+    {
+      "id": 6,
+      "text": "مبلغ، شرایط، کارمزد، مدت بازپرداخت و تضامین وام ازدواج چیست؟"
+    },
+    {
+      "id": 7,
+      "text": "شرایط، مدارک، نرخ و مدت تسهیلات سرمایه در گردش شرکت‌ها چیست؟"
+    },
+    {
+      "id": 8,
+      "text": "مبلغ، مدارک و دوره بازپرداخت تسهیلات جعاله تعمیر مسکن در تهران و شهرستان‌ها چیست؟"
+    },
+    {
+      "id": 9,
+      "text": "بانک چه تسهیلات ارزی ارائه می‌دهد و شرایط آن چیست؟"
+    },
+    {
+      "id": 10,
+      "text": "تسهیلات ازدواج، جعاله تعمیر مسکن و سرمایه در گردش از نظر مخاطب، هدف، مبلغ، هزینه، مدارک و بازپرداخت چه تفاوتی دارند؟"
+    },
+    {
+      "id": 11,
+      "text": "خدمات دیجیتال و غیرحضوری بانک همراه با لینک رسمی کدام‌اند؟"
+    },
+    {
+      "id": 12,
+      "text": "روش دانلود و فعال‌سازی همراه‌بانک، نسخه‌های موجود و قابلیت‌های آن چیست؟"
+    },
+    {
+      "id": 13,
+      "text": "روش ثبت، تأیید و مدیریت چک صیادی چیست؟"
+    },
+    {
+      "id": 14,
+      "text": "شماره تماس، مسیرهای پاسخ‌گویی و سایر راه‌های ارتباط با بانک چیست؟"
+    },
+    {
+      "id": 15,
+      "text": "شعب بانک در تهران همراه با نام، نشانی و شماره تماس کدام‌اند؟"
+    },
+    {
+      "id": 16,
+      "text": "فرم‌ها و مدارک رسمی افتتاح حساب و تسهیلات همراه با لینک معتبر کدام‌اند؟"
+    },
+    {
+      "id": 17,
+      "text": "جست‌وجوی اطلاعات مربوط به ضمانت، ضامن و وثیقه چه شواهدی ارائه می‌دهد؟"
+    },
+    {
+      "id": 18,
+      "text": "پنج خبر آخر بانک همراه با تاریخ، عنوان و لینک رسمی چیست؟"
+    },
+    {
+      "id": 19,
+      "text": "اخبار ۳۰ روز گذشته مربوط به تسهیلات، حساب‌ها و خدمات دیجیتال کدام‌اند؟"
+    },
+    {
+      "id": 20,
+      "text": "یک مشتری جدید برای افتتاح حساب، فعال‌سازی خدمات دیجیتال و دریافت تسهیلات تعمیر مسکن چه مراحلی باید طی کند؟"
+    }
+  ],
+  "calls": [
+    {
+      "key": "sitemap",
+      "questions": [
+        1,
+        11,
+        20
+      ],
+      "tool": "sitemap",
+      "arguments": {
+        "limit": 100
+      }
+    },
+    {
+      "key": "categories",
+      "questions": [
+        1,
+        5,
+        20
+      ],
+      "tool": "categories",
+      "arguments": {
+        "limit": 100
+      }
+    },
+    {
+      "key": "read_home_seed",
+      "questions": [
+        1,
+        2,
+        11,
+        14,
+        20
+      ],
+      "tool": "read_page",
+      "arguments": {
+        "page_id": {
+          "$ref": "sitemap.data.entry_pages.home"
+        },
+        "max_chars": 12000
+      }
+    },
+    {
+      "key": "read_services_seed",
+      "questions": [
+        1,
+        5,
+        20
+      ],
+      "tool": "read_page",
+      "arguments": {
+        "page_id": {
+          "$ref": "sitemap.data.entry_pages.services"
+        },
+        "max_chars": 20000
+      }
+    },
+    {
+      "key": "services_catalog",
+      "questions": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        20
+      ],
+      "tool": "services",
+      "arguments": {
+        "limit": 200
+      }
+    },
+    {
+      "key": "list_site_pages",
+      "questions": [
+        1,
+        2,
+        4,
+        5,
+        15,
+        18,
+        20
+      ],
+      "tool": "list_pages",
+      "arguments": {
+        "category_id": {
+          "$ref": "categories.data.unique_ids.home"
+        },
+        "include_descendants": true,
+        "limit": 200
+      }
+    },
+    {
+      "key": "list_services_category_pages",
+      "questions": [
+        1,
+        5,
+        20
+      ],
+      "tool": "list_pages",
+      "arguments": {
+        "category_id": {
+          "$ref": "categories.data.unique_ids.services"
+        },
+        "include_descendants": true,
+        "limit": 200
+      }
+    },
+    {
+      "key": "detail_savings",
+      "questions": [
+        1,
+        2,
+        4,
+        20
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$ref": "services_catalog.data.unique_ids.قرض الحسنه پس انداز"
+        }
+      }
+    },
+    {
+      "key": "detail_current_deposit",
+      "questions": [
+        1,
+        2,
+        4,
+        20
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$ref": "services_catalog.data.unique_ids.سپرده جاری"
+        }
+      }
+    },
+    {
+      "key": "detail_short_deposit_normal",
+      "questions": [
+        1,
+        2,
+        4
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$ref": "services_catalog.data.unique_ids.سپرده کوتاه مدت عادی"
+        }
+      }
+    },
+    {
+      "key": "detail_short_deposit_special",
+      "questions": [
+        1,
+        2,
+        4
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$ref": "services_catalog.data.unique_ids.سپرده کوتاه مدت ویژه"
+        }
+      }
+    },
+    {
+      "key": "detail_long_deposit",
+      "questions": [
+        1,
+        2,
+        4
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$ref": "services_catalog.data.unique_ids.سپرده بلندمدت"
+        }
+      }
+    },
+    {
+      "key": "detail_marriage_loan",
+      "questions": [
+        5,
+        6,
+        10
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$ref": "services_catalog.data.unique_ids.تسهیلات قرض الحسنه ازدواج"
+        }
+      }
+    },
+    {
+      "key": "detail_working_capital",
+      "questions": [
+        5,
+        7,
+        10
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$ref": "services_catalog.data.unique_ids.تسهیلات سرمایه در گردش"
+        }
+      }
+    },
+    {
+      "key": "detail_home_repair",
+      "questions": [
+        5,
+        8,
+        10,
+        20
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$ref": "services_catalog.data.unique_ids.تعمیر و بازسازی مسکن"
+        }
+      }
+    },
+    {
+      "key": "detail_fx_accounts",
+      "questions": [
+        1,
+        3
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$ref": "services_catalog.data.unique_ids.انواع حساب ارزی"
+        }
+      }
+    },
+    {
+      "key": "detail_fx_deposit_services",
+      "questions": [
+        1,
+        3
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$ref": "services_catalog.data.unique_ids.خدمات ارزی بانک در زمینه سپرده ها"
+        }
+      }
+    },
+    {
+      "key": "detail_fx_loan",
+      "questions": [
+        5,
+        9
+      ],
+      "tool": "service_details",
+      "arguments": {
+        "service_id": {
+          "$ref": "services_catalog.data.unique_ids.تسهیلات ارزی"
+        }
+      }
+    },
+    {
+      "key": "documents_catalog",
+      "questions": [
+        2,
+        3,
+        13,
+        16,
+        17,
+        20
+      ],
+      "tool": "documents",
+      "arguments": {
+        "limit": 200
+      }
+    },
+    {
+      "key": "read_account_form",
+      "questions": [
+        2,
+        16,
+        20
+      ],
+      "tool": "read_document",
+      "arguments": {
+        "document_id": {
+          "$ref": "documents_catalog.data.unique_ids.برگ درخواست افتتاح حساب"
+        },
+        "max_chars": 12000
+      }
+    },
+    {
+      "key": "read_fx_account_form",
+      "questions": [
+        3,
+        16
+      ],
+      "tool": "read_document",
+      "arguments": {
+        "document_id": {
+          "$ref": "documents_catalog.data.unique_ids.برگ درخواست افتتاح حساب سپرده ارزی"
+        },
+        "max_chars": 12000
+      }
+    },
+    {
+      "key": "read_cheque_form",
+      "questions": [
+        13,
+        16
+      ],
+      "tool": "read_document",
+      "arguments": {
+        "document_id": {
+          "$ref": "documents_catalog.data.unique_ids.برگ درخواست ثبت عملیات چک در سامانه صیاد"
+        },
+        "max_chars": 12000
+      }
+    },
+    {
+      "key": "search_guarantee",
+      "questions": [
+        17
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "ضمانت",
+        "limit": 50
+      }
+    },
+    {
+      "key": "search_guarantor",
+      "questions": [
+        17
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "ضامن",
+        "limit": 50
+      }
+    },
+    {
+      "key": "search_collateral",
+      "questions": [
+        17
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "وثیقه",
+        "limit": 50
+      }
+    },
+    {
+      "key": "search_mobile_banking",
+      "questions": [
+        12
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "همراه بانک",
+        "limit": 50
+      }
+    },
+    {
+      "key": "search_cheque",
+      "questions": [
+        13
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "چک صیادی",
+        "limit": 50
+      }
+    },
+    {
+      "key": "search_fx_deposit",
+      "questions": [
+        3
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "سپرده ارزی",
+        "limit": 50
+      }
+    },
+    {
+      "key": "search_fx_loan",
+      "questions": [
+        9
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "تسهیلات ارزی",
+        "limit": 50
+      }
+    },
+    {
+      "key": "search_recent_installments",
+      "questions": [
+        19
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "تسهیلات",
+        "limit": 50
+      }
+    },
+    {
+      "key": "search_recent_accounts",
+      "questions": [
+        19
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "حساب",
+        "limit": 50
+      }
+    },
+    {
+      "key": "search_recent_digital_services",
+      "questions": [
+        19
+      ],
+      "tool": "search",
+      "arguments": {
+        "query": "خدمات دیجیتال",
+        "limit": 50
+      }
+    },
+    {
+      "key": "digital_catalog",
+      "questions": [
+        11,
+        12,
+        13,
+        20
+      ],
+      "tool": "digital_systems",
+      "arguments": {
+        "limit": 100
+      }
+    },
+    {
+      "key": "faq_mobile_banking",
+      "questions": [
+        12,
+        20
+      ],
+      "tool": "faq",
+      "arguments": {
+        "query": "همراه بانک",
+        "limit": 50
+      }
+    },
+    {
+      "key": "faq_cheque_sayad",
+      "questions": [
+        13
+      ],
+      "tool": "faq",
+      "arguments": {
+        "query": "چک صیادی",
+        "limit": 50
+      }
+    },
+    {
+      "key": "contact_channels",
+      "questions": [
+        14
+      ],
+      "tool": "contact",
+      "arguments": {}
+    },
+    {
+      "key": "tehran_branches",
+      "questions": [
+        15
+      ],
+      "tool": "branches",
+      "arguments": {
+        "city": "تهران",
+        "limit": 100
+      }
+    },
+    {
+      "key": "latest_news",
+      "questions": [
+        18
+      ],
+      "tool": "news",
+      "arguments": {
+        "limit": 100
+      }
+    },
+    {
+      "key": "news_page_2",
+      "questions": [
+        18
+      ],
+      "tool": "news",
+      "arguments": {
+        "page_token": {
+          "$ref": "latest_news.data.next_page_token"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "key": "news_last_30_days",
+      "questions": [
+        19
+      ],
+      "tool": "news",
+      "arguments": {
+        "from_date": {
+          "$date_offset": -29
+        },
+        "to_date": {
+          "$date_offset": 0
+        },
+        "limit": 200
+      }
+    },
+    {
+      "key": "news_last_30_days_page_2",
+      "questions": [
+        19
+      ],
+      "tool": "news",
+      "arguments": {
+        "from_date": {
+          "$date_offset": -29
+        },
+        "to_date": {
+          "$date_offset": 0
+        },
+        "page_token": {
+          "$ref": "news_last_30_days.data.next_page_token"
+        },
+        "limit": 100
+      }
+    },
+    {
+      "key": "rss_catalog",
+      "questions": [
+        18,
+        19
+      ],
+      "tool": "rss",
+      "arguments": {
+        "limit": 100
+      }
+    },
+    {
+      "key": "rss_items",
+      "questions": [
+        18,
+        19
+      ],
+      "tool": "rss",
+      "arguments": {
+        "feed_id": {
+          "$ref": "rss_catalog.data.items[0].feed_id"
+        },
+        "limit": 100
+      }
+    }
+  ]
+}
