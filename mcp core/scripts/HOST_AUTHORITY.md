@@ -1,0 +1,111 @@
+# Temporary test host v1 (non-production)
+
+Use a private working directory per run. Trust the operator, installed interpreter,
+reviewed packages, scripts and account ACLs. The separate approved policy digest
+is an operator input, not a signature or proof of identity. Never source it from
+MCP, the environment or an unreviewed download. Protect the venv, temporary
+directory and inputs from other writers. Do not copy fixture overrides to live.
+
+## Windows PowerShell 5.1 / PowerShell 7
+
+From the repository root, after installation per the bank README, prepare a
+fresh destination. This preparation only creates a draft. The direct bank CLI
+has no operational authority. Use the shared runner below for hosted capture.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$Root = (Get-Location).Path
+$Bank = Join-Path $Root 'tourism-mcp-g05'
+$Python = Join-Path $Bank '.venv\Scripts\python.exe'
+$Scripts = Join-Path $Root 'mcp core\scripts'
+$Harness = Join-Path $Scripts 'run_20q_acceptance.py'
+$Run = & (Join-Path $Bank 'Prepare.ps1')
+$Draft = Join-Path $Run 'draft.json'
+$Plan = Join-Path $Run 'approved.json'
+$Policy = Join-Path $Run 'policy.json'
+Copy-Item -LiteralPath (Join-Path $Scripts 'host_policy.draft.json') -Destination $Policy
+& $Python -I -B $Harness --preflight --plan $Draft --output (Join-Path $Run 'identity.json')
+if ($LASTEXITCODE -ne 0) { throw "Identity failed ($LASTEXITCODE)" }
+```
+
+IDENTITY_ONLY verifies installation, entrypoint and pins without starting MCP.
+For any bank use absolute paths for python, project_root, profile_path (under
+project_root/config or project_root), bank_wheel and core_wheel.path. Include
+bank_distribution, bank_version, bank_sha256, module (top-level installed bank
+package), tool_prefix, mission_id and unique run_id. Keep the approved question
+set, dependencies, budgets and mode. Use the verified 0.2.5 manifest. The same
+provider must reach the adapter and run_stdio. Historical offline plans without
+policy retain their original CLI. Use the pinned commits for historical artifacts.
+
+1. Finalize only the private profile copy before approval. No replay for live.
+   If a cold run is explicitly authorized, set cache_ttl_seconds to zero before
+   approval. A cache miss and a denied cache hit have different semantics.
+2. Owner reviews and saves the final approved plan with status APPROVED and
+   actual approval_ref, then binds the policy to that exact plan. Fill all
+   fields in the draft. Copy mission_id, run_id, module, mode, approval_ref
+   and bank_sha256. Bind bank_id to the profile and core_sha256 to the approved
+   Core artifact. Use lowercase SHA-256 of exact file bytes for plan, profile
+   and scripts/test_host_authority.py. No policy digest inside the plan.
+3. Choose positive integer dispatch count, per-response decoded bytes (at
+   least profile.runtime.max_response_bytes) and cumulative decoded bytes.
+   These are HTTPX iter_bytes units. Each attempt reserves its entire ceiling.
+   Seconds and ISO-8601 expiry with UTC offset bound the run together with plan
+   deadlines. Preserve the 600-second task ceiling. A call whose remaining
+   Core timeout exceeds the run allowance is refused. MCP calls do not
+   determine HTTP quotas.
+4. domains must be exact official hosts. seeds are exact HTTPX canonical HTTPS
+   URLs from profile routes for GET read_source. No wildcard, implicit crawling
+   or automatic expansion for discovered service/document URLs. redirect rows
+   are {from,to,status} for an exact seed GET hop. cache and replay rows are
+   {url,sha256,request_sha256} scoped to the mode. Empty arrays deny. Local
+   cache/replay cannot grant a new dispatch.
+5. reads are single-use selected destinations observed by Core in this bank
+   session. Each has operation read_selected_destination, method GET or POST,
+   url, parent (approved seed), parent_sha256, ref, expires and max_bytes.
+   POST also requires effect public_read_only, evidence (specific reviewed
+   no-side-effect reference), body (exact UTF-8 JSON string), body_sha256,
+   schema and boolean repeat_safe. The operator verifies the effect independently.
+   Never approve login, unknown, transaction or state-changing operations.
+   There is no POST retry. Core validates schema and dispatches the grant body.
+6. Only the owner approves the policy and supplies its final SHA-256 independently.
+   A changed file or a consumed run requires new approval. Keep host.jsonl
+   even after crashes. Never resume a lost host by clearing its directory.
+
+```powershell
+$Pin = Read-Host 'Owner-approved policy SHA-256'
+$Inputs = @('--plan',$Plan,'--policy',$Policy,'--policy-sha256',$Pin)
+& $Python -I -B $Harness @Inputs --preflight --output (Join-Path $Run 'preflight.json')
+if ($LASTEXITCODE -ne 0) { throw "Preflight failed ($LASTEXITCODE)" }
+& $Python -I -B $Harness @Inputs --output (Join-Path $Run 'raw.json')
+if ($LASTEXITCODE -ne 0) { throw "Capture incomplete ($LASTEXITCODE)" }
+```
+
+Use a new output name for repeated preflight. Exit 2 indicates a rejected or
+partial run. Any nonzero exit requires inspection. No automatic credit. Keep
+raw.json (including host limits, hashes and installed origins), host.jsonl,
+identity/preflight files and evidence/raw/*.body plus *.json private. Match
+sources by digest and observation. Include state only in protected storage.
+Transfer only through an approved private channel. Core can fail before saving
+a body. The host logs reservations, decoded consumption and reported outcomes,
+not wire traffic. Audit indices correlate reservations and settlements. Core
+does not expose those indices in MCP results. Unsettled capacity stays charged.
+A worker mailbox is private to one process. IPC uncertainty invalidates it.
+The host does not survive process loss. Protect the run marker with the same
+operator ACL as the approved inputs. This is not a distributed enforcement service.
+
+## Second input example, entirely synthetic
+
+From the same root with the installed build dependencies, use the test below.
+It generates beta.example.test from the current template, builds and installs
+its Wheel and Core into a disposable venv, then calls the same command with
+--plan, --policy, --policy-sha256 and --output in a path containing spaces.
+The fixture replaces only HTTP transport. Alpha also exercises synthetic POST.
+No bank traffic, score or live authorization is involved.
+
+```powershell
+Push-Location (Join-Path $Root 'mcp core')
+try {
+  & $Python -B -m unittest -v tests.test_harness_host.Installed.test_beta
+  if ($LASTEXITCODE -ne 0) { throw 'Synthetic capture failed' }
+} finally { Pop-Location }
+```

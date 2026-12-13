@@ -48,7 +48,18 @@ jobs:
         run: python -B "mcp core/acceptance/test_stable_candidate_wheel.py"
       - name: Check shared temporary host with installed fixture Wheels
         working-directory: mcp core
-        run: python -B -m unittest -v tests.test_harness_host
+        shell: bash
+        run: |
+          python -B - <<'PYTHON'
+          import re, sys, unittest
+          suite = unittest.defaultTestLoader.loadTestsFromName("tests.test_harness_host")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          for test, trace in result.errors + result.failures:
+              lines = re.findall(r'line (\d+), in (\w+)', trace)
+              reason = re.sub(r'[A-Za-z]:[\\/][^\n]+', '<path>', trace.splitlines()[-1])
+              print(f"::error::{test.id()} {lines[-4:]} {reason[:450]}")
+          sys.exit(not result.wasSuccessful())
+          PYTHON
       - name: Run offline acceptance harness tests
         run: python -B -m unittest discover -s "mcp core/acceptance" -p "test_*.py" -v
       - name: Exercise Windows PowerShell 5.1 identity and Unicode path cases
