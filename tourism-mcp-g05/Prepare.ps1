@@ -12,6 +12,11 @@ New-Item -ItemType Directory -Path $Config | Out-Null
 $Plan.project_root = $Run
 $Plan.profile_path = Join-Path $Config 'bank_profile.json'
 $Plan.python = $Python
+$Plan | Add-Member -NotePropertyName bank_wheel -NotePropertyValue $Wheel
+$Plan | Add-Member -NotePropertyName bank_distribution -NotePropertyValue 'bank-tourism-mcp'
+$Plan | Add-Member -NotePropertyName bank_version -NotePropertyValue '0.1.1'
+$Plan | Add-Member -NotePropertyName run_id -NotePropertyValue (Split-Path $Run -Leaf)
+$Plan | Add-Member -NotePropertyName mission_id -NotePropertyValue 'TASK-05A'
 Copy-Item (Join-Path $Root 'config\bank_profile.json') $Plan.profile_path
 if ((Get-Content -Raw -Encoding UTF8 $Plan.profile_path | ConvertFrom-Json).runtime.replay_directory) { throw 'Unexpected replay' }
 $Draft = Join-Path $Run 'draft.json'
