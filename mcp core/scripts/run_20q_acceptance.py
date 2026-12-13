@@ -101,6 +101,29 @@ def resolve(value, outputs, today):
  if isinstance(value,list):return [resolve(v,outputs,today) for v in value]
  return value
 
+def pagination_exhausted(call, arguments, previous, prefix):
+ # A null continuation is meaningful only on a successful page of the same tool.
+ binding=call.get('arguments',{}).get('page_token')
+ if not isinstance(binding,dict) or set(binding)!={'$ref'}:return False
+ key,_,field=binding['$ref'].partition('.')
+ parent=previous[key]
+ result=parent.get('result')
+ if (field!='data.next_page_token' or parent['tool']!=prefix+call['tool']
+     or call['tool'] not in {'news','services','list_pages','branches','sitemap'}
+     or parent.get('is_error') or not isinstance(result,dict)
+     or result.get('status') not in ('ok','not_found','partial') or result.get('error') is not None
+     or 'one_or_more_configured_sources_failed' in result.get('warnings',[])):
+  raise ValueError('invalid pagination source')
+ data=result['data']
+ if not isinstance(data,dict) or not isinstance(data.get('items'),list):
+  raise ValueError('invalid page data')
+ token=data['next_page_token']
+ if token is None:return True
+ # Core _page_slice emits a positive decimal offset. Forward the string unchanged.
+ if not isinstance(token,str) or not re.fullmatch('[1-9][0-9]*',token) or arguments['page_token']!=token:
+  raise ValueError('invalid continuation')
+ return False
+
 async def capture(plan, path, output, *, policy=None, policy_sha256=None, preflight=False):
  from mcp import Client
  from mcp.client.stdio import StdioServerParameters
@@ -179,18 +202,23 @@ async def capture(plan, path, output, *, policy=None, policy_sha256=None, prefli
    async with Client(StdioServerParameters(command=str(python),args=args,cwd=str(project),env=env),read_timeout_seconds=45) as client:
     report['registered_tools']=sorted(x.name for x in (await client.list_tools()).tools)
     if set(report['registered_tools'])!=expected or len(report['registered_tools'])!=15:raise ValueError('tool registration mismatch')
+    previous={}
     for c in p['calls']:
      if host and (host.stopped.is_set() or digest(policy)!=policy_sha256.lower() or digest(path)!=plan_hash or digest(profile)!=profile_hash):
       raise ValueError('host stopped or input changed')
      row={'key':c['key'],'questions':c['questions'],'tool':prefix+c['tool'],'called':False};report['calls'].append(row)
-     try: arguments=resolve(c.get('arguments',{}),outputs,start.date());clean(arguments)
+     previous[c['key']]=row
+     try:
+      arguments=resolve(c.get('arguments',{}),outputs,start.date());clean(arguments)
+      if pagination_exhausted(c,arguments,previous,prefix):
+       row['skipped_reason']='pagination_exhausted';continue
      except (KeyError,IndexError,TypeError,ValueError) as e:row['skipped_reason']=f'unresolved dependency: {type(e).__name__}';continue
      row['arguments']=arguments;row['called']=True;ct=time.monotonic()
      try:
       result=await client.call_tool(row['tool'],arguments);row['is_error']=bool(getattr(result,'is_error',getattr(result,'isError',False)));row['result']=result.structured_content;outputs[c['key']]=row['result']
      except Exception as e:row['is_error']=True;row['error']=type(e).__name__+': '+str(e)
      row['seconds']=round(time.monotonic()-ct,6)
-    report['run_status']='CAPTURE_COMPLETE' if all(c['called'] and not c.get('is_error') and isinstance(c.get('result'),dict) for c in report['calls']) else 'PARTIAL'
+    report['run_status']='CAPTURE_COMPLETE' if all(c.get('skipped_reason')=='pagination_exhausted' or (c['called'] and not c.get('is_error') and isinstance(c.get('result'),dict)) for c in report['calls']) else 'PARTIAL'
  except Exception as e:report['run_status']='PARTIAL';report['run_error']=type(e).__name__+': '+str(e)
  finally:
   if host:
@@ -204,6 +232,11 @@ async def capture(plan, path, output, *, policy=None, policy_sha256=None, prefli
   if host:
    report['host']['exit_code']=0 if report['run_status']=='CAPTURE_COMPLETE' else 2
    report['host']['finished_utc']=datetime.now(timezone.utc).isoformat()
+  called=[c for c in report['calls'] if c['called']]
+  ended=sum(c.get('skipped_reason')=='pagination_exhausted' for c in report['calls'])
+  report['call_counts']=dict(called=len(called),not_needed=ended,
+      unresolved=len(report['calls'])-len(called)-ended,
+      failed=sum(bool(c.get('is_error')) or not isinstance(c.get('result'),dict) for c in called))
   report['seconds']=round(time.monotonic()-t,6);report['called_tools']=sorted({c['tool'] for c in report['calls'] if c['called']});report['finished_utc']=datetime.now(timezone.utc).isoformat();save(output,report)
  return report
 
