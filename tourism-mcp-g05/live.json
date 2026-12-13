@@ -218,22 +218,6 @@
       }
     },
     {
-      "key": "list_official_service_pages",
-      "questions": [
-        1,
-        5,
-        20
-      ],
-      "tool": "list_pages",
-      "arguments": {
-        "category_id": {
-          "$ref": "categories.data.unique_ids.services"
-        },
-        "include_descendants": true,
-        "limit": 200
-      }
-    },
-    {
       "key": "detail_savings",
       "questions": [
         1,

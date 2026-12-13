@@ -28,13 +28,59 @@ class WorkflowTests(unittest.TestCase):
    (d/MANIFEST).write_text(json.dumps({'graphify_version':'synthetic_test_only','graphify_command':'synthetic_test_only','inputs':{n:sha(d/n) for n in DOCS},'outputs':{n:sha(d/n) for n in GRAPHS}}))
    result=lookup(d,'RSS');self.assertEqual(result['status'],'VERIFIED_FILES_LOOKUP');self.assertEqual(result['matches'][0]['related'][0]['label'],'XML')
    (d/DOCS[0]).write_text('changed');self.assertEqual(lookup(d,'RSS')['status'],'FALLBACK_TO_TEXT')
+ def test_news_page_contract(self):
+  from run_20q_acceptance import pagination_exhausted
+  fixed=json.loads((ROOT.parent/'tourism-mcp-g05/live.json').read_bytes())
+  calls={c['key']:c for c in fixed['calls']}
+  for key in ('news_page_2','news_last_30_days_page_2'):
+   call=calls[key]
+   source=call['arguments']['page_token']['$ref'].split('.')[0]
+   def ended(result,failed=False):
+    previous={source:dict(tool='test_news',result=result,is_error=failed)}
+    args=resolve(call['arguments'],{source:result},date.today())
+    return pagination_exhausted(call,args,previous,'test_')
+   data=dict(items=[{'title':'test'}],next_page_token=None)
+   page=dict(status='ok',data=data,error=None,warnings=[])
+   self.assertTrue(ended(page))
+   self.assertTrue(ended(dict(page,status='partial',warnings=['undated_news_items_excluded_from_date_filtered_results'])))
+   self.assertTrue(ended(dict(page,status='not_found',data=dict(items=[],next_page_token=None))))
+   self.assertFalse(ended(dict(page,data=dict(data,next_page_token='100'))))
+   with self.assertRaises(ValueError):ended(page,True)
+   with self.assertRaises(KeyError):ended(dict(page,data={'items':[]}))
+   for change in (dict(status='error'),dict(status='blocked'),dict(error={'code':'bad'}),
+                  dict(data={'next_page_token':None}),dict(warnings=['one_or_more_configured_sources_failed'])):
+    with self.assertRaises(ValueError):ended(dict(page,**change))
+   for invalid in (False,0,1,'','0','-1',' 2','x',[],{}):
+    with self.assertRaises(ValueError):ended(dict(page,data=dict(data,next_page_token=invalid)))
+
+ def test_fixed_plan_dependencies(self):
+  p=json.loads((ROOT.parent/'tourism-mcp-g05/live.json').read_bytes())
+  self.assertEqual(p['status'],'DRAFT')
+  validate_plan(dict(p,status='APPROVED',approval_ref='synthetic_validation_only'))
+  self.assertEqual(hashlib.sha256(json.dumps(p['questions'],sort_keys=True).encode()).hexdigest(),
+                   '46912e1858ca3a4fa4844307362f3c98bbd30924d3b7111b3cfde48ca99bef1f')
+  seen=set()
+  def check(value):
+   if isinstance(value,dict):
+    if '$ref' in value:self.assertIn(value['$ref'].split('.')[0],seen)
+    for v in value.values():check(v)
+   elif isinstance(value,list):
+    for v in value:check(v)
+  for call in p['calls']:
+   check(call['arguments'])
+   seen.add(call['key'])
+  kept=next(c for c in p['calls'] if c['key']=='list_services_category_pages')
+  self.assertEqual(sum(all(c[k]==kept[k] for k in ('tool','arguments','questions')) for c in p['calls']),1)
+  self.assertEqual(len(seen),43)
+  self.assertTrue({'news_page_2','news_last_30_days_page_2'}<=seen)
+
  def test_real_stdio_capture_with_persian_replay(self):
   from new_bank import generate
   from verify_generated_project import capture_fixture
   with tempfile.TemporaryDirectory() as td:
    bank=Path(td)/'bank';generate('بانک نمونه','synthetic_bank','bank.example.test',bank)
    cfg=bank/'config'/'bank_profile.json';p=json.loads(cfg.read_text(encoding='utf-8'));p['source_routes']={'services':['https://bank.example.test/services']};p['selectors']={'service_card':'.card','service_title':'h2','service_link':'a'};p['runtime']['replay_directory']='replay';cfg.write_text(json.dumps(p,ensure_ascii=False),encoding='utf-8')
-   capture_fixture(bank,'services','https://bank.example.test/services','<main><div class="card"><h2>تسهیلات نمونه</h2><a href="https://bank.example.test/loan">جزئیات</a></div></main>'.encode())
+   capture_fixture(bank,'services','https://bank.example.test/services','<main><div class="card"><h2>تسهیلات نمونه</h2><a href="https://bank.example.test/loan">جزئیات</a></div><div class="card"><h2>Second</h2><a href="/second">Second</a></div></main>'.encode())
    capture_fixture(bank,'loan','https://bank.example.test/loan','<main><h1>تسهیلات نمونه</h1><p>مدارک هویتی الزامی است.</p></main>'.encode())
    specs=[('services',{}),('service_details',{'service_id':{'$ref':'services.data.services[0].service_id'}}),('search',{'query':'مدارک هویتی'}),('sitemap',{}),('categories',{}),('list_pages',{'category_id':'synthetic_missing'}),('read_page',{'page_id':'synthetic_missing'}),('documents',{}),('read_document',{'document_id':'synthetic_missing'}),('digital_systems',{}),('contact',{}),('branches',{}),('news',{}),('rss',{}),('faq',{'query':'فعال سازی'})]
    core_version=installed_version('shahab-mcp-core')
@@ -44,10 +90,35 @@ class WorkflowTests(unittest.TestCase):
    self.assertEqual(len(wheel_candidates),1,'one wheel matching the installed Core version is required')
    wheel=wheel_candidates[0]
    q=plan();q.update(core_version=core_version,python=sys.executable,module='shahab_mcp_core',project_root=str(bank),profile_path=str(cfg),tool_prefix=p['tool_prefix'],calls=[{'key':t,'tool':t,'questions':[j+1] if j<14 else list(range(15,21)),'arguments':a} for j,(t,a) in enumerate(specs)],core_wheel={'path':str(wheel.resolve()),'sha256':hashlib.sha256(wheel.read_bytes()).hexdigest()})
+   q['calls'][0]['arguments']={'limit':1}
+   def page(key,ref):
+    return {'key':key,'tool':'services','questions':[1],
+            'arguments':{'limit':1,'page_token':{'$ref':ref}}}
+   q['calls'].extend([page('page2','services.data.next_page_token'),page('end','page2.data.next_page_token')])
    pp=bank/'plan.json';pp.write_text(json.dumps(q,ensure_ascii=False),encoding='utf-8');out=bank/'raw.json'
    proc=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/run_20q_acceptance.py'),'--plan',str(pp),'--output',str(out)],capture_output=True,text=True,timeout=80)
    self.assertEqual(proc.returncode,0,proc.stderr+proc.stdout);r=json.loads(out.read_text(encoding='utf-8'));self.assertEqual(r['mode'],'offline');self.assertEqual(len(r['called_tools']),15);self.assertEqual(r['calls'][1]['result']['status'],'ok');self.assertIn('مدارک هویتی',r['calls'][1]['result']['data']['text']);self.assertEqual(r['calls'][1]['result']['freshness'],'offline');self.assertEqual(r['calls'][2]['result']['status'],'ok')
    self.assertEqual(r['installed']['core_wheel_source'],'plan_pinned')
+   first,second,end=r['calls'][0],r['calls'][-2],r['calls'][-1]
+   token=first['result']['data']['next_page_token']
+   self.assertEqual(token,'1')
+   self.assertEqual(second['arguments']['page_token'],token)
+   self.assertTrue(second['called'])
+   self.assertIsNone(second['result']['data']['next_page_token'])
+   self.assertFalse(end['called'])
+   self.assertEqual(end['skipped_reason'],'pagination_exhausted')
+   self.assertEqual(r['run_status'],'CAPTURE_COMPLETE')
+   self.assertEqual(r['call_counts']['not_needed'],1)
+   q['calls'].insert(1,page('bad','services.data.missing'))
+   pp=bank/'broken.json';pp.write_text(json.dumps(q),encoding='utf-8')
+   out=bank/'broken-output.json'
+   proc=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/run_20q_acceptance.py'),'--plan',str(pp),'--output',str(out)],capture_output=True,text=True,timeout=80)
+   self.assertEqual(proc.returncode,2)
+   broken=json.loads(out.read_bytes())
+   self.assertEqual(broken['run_status'],'PARTIAL')
+   self.assertIn('unresolved dependency',broken['calls'][1]['skipped_reason'])
+   self.assertTrue(broken['calls'][2]['called'])
+   self.assertEqual(broken['call_counts']['unresolved'],1)
  def test_reference_core_wheel_is_explicitly_hash_pinned(self):
   wheel=ROOT/'reports'/'core-upgrade'/'step-01'/'artifacts'/'shahab_mcp_core-0.2.4.dev0+c01c03.7a0cefb-py3-none-any.whl'
   p={'core_version':'0.2.4.dev0+c01c03.7a0cefb','core_wheel':{'path':str(wheel.resolve()),'sha256':hashlib.sha256(wheel.read_bytes()).hexdigest()}}
