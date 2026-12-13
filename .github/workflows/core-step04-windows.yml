@@ -49,9 +49,9 @@ jobs:
         run: |
           python "mcp core/scripts/verify_wheel.py" --candidate
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          .step04-venv\Scripts\python.exe -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.6.dev2-py3-none-any.whl"
+          .step04-venv\Scripts\python.exe -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.6.dev3-py3-none-any.whl"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          .step04-venv\Scripts\python.exe -I -c "import importlib.metadata as m; import shahab_mcp_core; assert m.version('shahab-mcp-core') == shahab_mcp_core.__version__ == '0.2.6.dev2'; print(shahab_mcp_core.__file__)"
+          .step04-venv\Scripts\python.exe -I -c "import importlib.metadata as m; import shahab_mcp_core; assert m.version('shahab-mcp-core') == shahab_mcp_core.__version__ == '0.2.6.dev3'; print(shahab_mcp_core.__file__)"
       - name: Check installed dependencies
         run: .step04-venv\Scripts\python.exe -m pip check
       - name: Verify stable and candidate wheels
@@ -88,8 +88,8 @@ jobs:
       - name: Install the verified development Wheel
         run: |
           python "mcp core/scripts/verify_wheel.py" --candidate
-          .step04-venv/bin/python -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.6.dev2-py3-none-any.whl"
-          .step04-venv/bin/python -I -c "import importlib.metadata as m; import shahab_mcp_core; assert m.version('shahab-mcp-core') == shahab_mcp_core.__version__ == '0.2.6.dev2'; print(shahab_mcp_core.__file__)"
+          .step04-venv/bin/python -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.6.dev3-py3-none-any.whl"
+          .step04-venv/bin/python -I -c "import importlib.metadata as m; import shahab_mcp_core; assert m.version('shahab-mcp-core') == shahab_mcp_core.__version__ == '0.2.6.dev3'; print(shahab_mcp_core.__file__)"
       - name: Check installed dependencies
         run: .step04-venv/bin/python -m pip check
       - name: Verify stable and candidate wheels

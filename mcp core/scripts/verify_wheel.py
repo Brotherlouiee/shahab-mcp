@@ -18,8 +18,8 @@ try:
 except (OSError,ValueError) as exc:
     raise SystemExit(f'Current stable Wheel rejected before install: {exc}') from exc
 if candidate:
-    if VERSION != "0.2.6.dev2" or hashlib.sha256(wheel.read_bytes()).hexdigest() != (
-        "0c18c0cb30b4f9dbfe0da780e8ec93df0ffe17ac90d608db1b6f713e223ca2c6"
+    if VERSION != "0.2.6.dev3" or hashlib.sha256(wheel.read_bytes()).hexdigest() != (
+        "f4c15095712aec4d879d5810b6566612fcebc9adfc0fe42f6d0a398cfe6d515f"
     ):
         raise SystemExit("Unrecognized development Wheel")
 stable=ROOT/'dist'/'shahab_mcp_core-0.2.4-py3-none-any.whl'

@@ -720,6 +720,43 @@ _pdfium_lock = Lock()
 _unmapped = re.compile(r"/(?:[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff]{0,16}uni[0-9A-Fa-f]{4,}|g\d+\b)")
 
 
+def _numbered_glyph_entries(font, differences):
+    """Match subset glyph IDs only when every declared advance agrees."""
+    from importlib.resources import files
+
+    name = font.get("/BaseFont")
+    if ("/ToUnicode" in font or font.get("/Subtype") != "/Type1"
+            or not re.fullmatch(r"/(?:[A-Z]{6}\+)?BMitraBold", str(name))):
+        return []
+    descriptor = font.get("/FontDescriptor")
+    if not descriptor or descriptor.get_object().get("/FontName") != name:
+        return []
+    first, last = font.get("/FirstChar"), font.get("/LastChar")
+    if not (isinstance(first, int) and isinstance(last, int) and 0 <= first <= last <= 255):
+        return []
+    widths = font["/Widths"] if "/Widths" in font else []
+    if not isinstance(widths, list) or len(widths) != last-first+1:
+        return []
+    ref = json.loads(files(__package__).joinpath("data", "bmitra-bold-201.json").read_bytes())
+    if descriptor.get_object().get("/FontBBox") != ref["bbox"]:
+        return []
+    entries = {}
+    code = None
+    for glyph in differences:
+        if isinstance(glyph, int):
+            code = glyph
+            continue
+        match = re.fullmatch(r"/g([0-9]{1,3})", str(glyph))
+        if not match or code is None or not first <= code <= last or code in entries:
+            return []
+        mapping = ref["glyphs"].get(match[1])
+        if not mapping or mapping[0] != widths[code-first]:
+            return []
+        entries[code] = f"<{code:02X}> <{mapping[1]}>"
+        code += 1
+    return list(entries.values()) if len(entries) == len(widths) else []
+
+
 def _pdfium_cmap(font):
     """Supply Unicode only for simple fonts with explicit glyph evidence."""
     encoding = font.get("/Encoding")
@@ -758,6 +795,8 @@ def _pdfium_cmap(font):
             return b"<" + ligatures.get(match[1].upper(), match[1]) + b">"
         adjusted = re.sub(rb"<([0-9A-Fa-f]{8,32})>", reorder, original)
         return adjusted if adjusted != original else None
+    if not entries:
+        entries = _numbered_glyph_entries(font, encoding.get("/Differences", []))
     if not entries:
         return None
     lines = ["begincmap", "/CMapType 2 def", "1 begincodespacerange",

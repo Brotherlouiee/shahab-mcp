@@ -106,6 +106,30 @@ endcmap'''
         self.assertIn('pdf_font_mapping_uncertain',unknown['extraction_warnings'])
         self.assertNotIn('/g12',unknown['text'])
 
+    def test_pdf_numbered_glyphs_require_matching_metrics(self):
+        from pypdf.generic import ArrayObject, NumberObject
+        from shahab_mcp_core.parsers import _pdfium_cmap
+
+        font = DictionaryObject()
+        font.update({
+            '/Subtype': '/Type1', '/BaseFont': '/ABCDEF+BMitraBold',
+            '/FontDescriptor': DictionaryObject({
+                '/FontName': '/ABCDEF+BMitraBold', '/FontBBox': [-96,-509,1179,1099]}),
+            '/Encoding': DictionaryObject({'/Differences': ArrayObject([
+                NumberObject(5), *map(NameObject, ['/g129','/g89','/g3','/g12'])])}),
+            '/FirstChar': 5, '/LastChar': 8, '/Widths': ArrayObject([362,202,227,223]),
+        })
+        cmap = _pdfium_cmap(font)
+        self.assertIn(b'<05> <0632>', cmap)
+        self.assertIn(b'<06> <0627>', cmap)
+        self.assertIn(b'<07> <0020>', cmap)
+        self.assertIn(b'<08> <002E>', cmap)
+        for key, bad in [('/Widths',[362,202,227,224]), ('/BaseFont','/ABCDEF+Other'),
+                         ('/LastChar',9), ('/FontDescriptor',DictionaryObject({
+                             '/FontName':'/ABCDEF+BMitraBold','/FontBBox':[0,0,1,1]}))]:
+            with self.subTest(key=key):
+                self.assertIsNone(_pdfium_cmap({**font, key:bad}))
+
     def test_table_coordinates(self):
         rows = html('<table><tr><th rowspan="2">A</th><th colspan="2">B</th></tr>'
                     '<tr><td></td><td>C</td></tr><tr><td rowspan="-1" colspan="9999999">D</td>'
