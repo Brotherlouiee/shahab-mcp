@@ -1,5 +1,11 @@
 """Private replay required. Run in a new lab with config/offline.json and replay/."""
 import sys,json,asyncio,hashlib
+from bs4 import BeautifulSoup
+from xml.etree import ElementTree
+
+def normalized(text):
+    letters=str.maketrans('يىك۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩','ییک01234567890123456789')
+    return ' '.join(text.translate(letters).replace(chr(8204),' ').replace(chr(8207),' ').split())
 from datetime import datetime,timezone
 from pathlib import Path
 from mcp import Client
@@ -28,7 +34,29 @@ async def call(client,key,args,invalid=False):
                 assert hashlib.sha256((root/'replay'/(ref['sha256']+'.body')).read_bytes()).hexdigest()==ref['sha256']
     rows.append([t,key,'invalid' if invalid else 'valid','rejected' if invalid else data['status']])
     return None if invalid else data
+async def check_feed(c,key,count):
+    feeds=(await call(c,'rss',{}))['data']['items']
+    assert len(feeds)==1
+    r=await call(c,'rss',{'feed_id':feeds[0]['feed_id']})
+    raw=(root/'replay'/(key+'.body')).read_bytes()
+    source=r['sources'][0]
+    assert source['sha256']==hashlib.sha256(raw).hexdigest()
+    assert source['requested_url']==source['url']==feeds[0]['feed_url']
+    expected=ElementTree.fromstring(raw).findall('./channel/item')
+    actual=r['data']['items']
+    assert r['status']=='ok' and len(expected)==len(actual)==count
+    assert r['coverage']['feed_empty']==(count==0)
+    for x,y in zip(expected,actual,strict=True):
+        assert normalized(x.findtext('title'))==y['title']
+        assert x.findtext('link')==y['url']
+        assert x.findtext('pubDate')==y['published_at']
+    print('PASS RSS',key,count)
+
 async def run():
+    if (root/'replay/038.json').exists():
+        async with Client(params,read_timeout_seconds=45) as c:
+            await check_feed(c,'038',20)
+        return
     async with Client(params,read_timeout_seconds=45) as c:
         tools=(await c.list_tools()).tools
         assert len(tools)==15
@@ -55,14 +83,27 @@ async def run():
         docs=(await get('documents'))['data']
         doc=docs['unique_ids']['برگ درخواست افتتاح حساب']
         assert (await get('read_document',document_id=doc))['data']['document_type']=='pdf'
-        for key in ['contact','news']:
-            assert (await get(key))['data']['items']
-        for key in ['branches','faq']:
-            r=await get(key)
-            assert r['status']=='partial' and r['warnings'] and r['sources']
-        feed=(await get('rss'))['data']['items']
-        assert len(feed)==1
-        assert (await get('rss',feed_id=feed[0]['feed_id']))['status']=='ok'
+        assert (await get('contact'))['data']['items']
+        for filters,count in [({'limit':100},13),({'limit':200,'from_date':'2026-11-14','to_date':'2026-12-13'},2)]:
+            data=(await get('news',**filters))['data']
+            assert len(data['items'])==count and data['next_page_token'] is None
+        news=(await get('news',limit=5))['data']
+        assert news['next_page_token']
+        assert (await get('news',limit=5,page_token=news['next_page_token']))['data']['items']
+        r=await get('branches')
+        assert r['status']=='partial' and r['warnings'] and not r['data']['items']
+        r=await get('faq')
+        raw=(root/'replay/175.body').read_bytes()
+        assert r['sources'][0]['sha256']==hashlib.sha256(raw).hexdigest()
+        sections=BeautifulSoup(raw,'html.parser').find_all('section',itemtype='http://schema.org/Question')
+        sections=[node for node in sections if node.find(itemprop='acceptedAnswer')]
+        assert len(sections)==len(r['data']['items'])==10 and r['status']=='ok'
+        for node,item in zip(sections,r['data']['items'],strict=True):
+            for prop,field in [('name','question'),('acceptedAnswer','answer')]:
+                expected=normalized(node.find(itemprop=prop).get_text(' ',strip=True))
+                assert expected and expected==item[field]
+        assert not (await get('faq',query='xyznevermatched9988'))['data']['items']
+        await check_feed(c,'141',0)
         first=(await get('services',limit=5))['data']
         second=(await get('services',page_token=first['next_page_token']))['data']
         assert [x['service_id'] for x in first['items']+second['items']]==[x['service_id'] for x in services['items']]

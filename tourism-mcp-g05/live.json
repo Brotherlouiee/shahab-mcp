@@ -7,7 +7,7 @@
     "path": "mcp core/dist/shahab_mcp_core-0.2.5-py3-none-any.whl",
     "sha256": "4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391"
   },
-  "bank_sha256": "03a51fa4a5e6a43287b41f2fd3e61b3d028db0ea1ca8c44b69012ae993e77107",
+  "bank_sha256": "8dfb61a2aa8e0bd1c0c5faefc7907b279468bef402105a1ebca9efe43146ff6b",
   "python": ".venv/Scripts/python.exe",
   "module": "bank_project",
   "project_root": "tourism-mcp-g05",

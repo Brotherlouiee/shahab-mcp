@@ -40,3 +40,64 @@ with tempfile.TemporaryDirectory() as tmp:
         assert json.loads((raw/(h+'.json')).read_text())['sha256']==h
     client.close()
     print('PASS synthetic FAQ branches RSS, content.parse_faq spy, 3 recorder body/metadata pairs')
+
+    # D04: exercise the installed generic error path without depending on a PDF.
+    import sys
+    from importlib.metadata import version
+    from pydantic import ValidationError
+    from shahab_mcp_core.source import SourceError
+    from shahab_mcp_core.adapter import GenericBankAdapter
+    assert version('shahab-mcp-core')=='0.2.5'
+    generic=GenericBankAdapter(profile,client=client)
+    with patch.object(client,'fetch',side_effect=SourceError('replay_source_missing')):
+        try:
+            generic.call('rss',{'feed_id':feed})
+        except ValidationError as exc:
+            fields={e['loc']:e['type'] for e in exc.errors()}
+            assert fields=={('error',k):'string_type' for k in ('network_attempts','response_body_bytes')}
+            print('D04 reproduced',fields)
+        else:
+            raise AssertionError('Expected Core 0.2.5 validation defect')
+
+    # D06: reuse the existing Core test host, never install it as a live authority.
+    from bank_project.__main__ import main
+    from shahab_mcp_core.authorization import ReadAuthorizationProvider
+    from shahab_mcp_core import server, adapter_base
+    from contextlib import redirect_stderr
+    from io import StringIO
+    sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'mcp core'))
+    from tests.test_task041_budget_contract import SharedHostBudget
+    class TestHost(SharedHostBudget, ReadAuthorizationProvider):
+        pass
+    host=TestHost(request_limit=2,byte_limit=10000000)
+    sent=[]
+    def observe(request):
+        assert len(host.active)==1 and host.requests==len(sent)+1
+        sent.append(request.method)
+        return serve(request)
+    def exercise(loaded,adapter,*,authorization_provider):
+        assert adapter.client.budget_authority is authorization_provider is host
+        assert adapter.call('faq',{}).status=='ok'
+        assert adapter.call('branches',{}).status=='ok'
+        try:
+            adapter._fetch(base+'rss')
+        except SourceError as e:
+            assert e.code=='request_budget_exhausted'
+        else:
+            raise AssertionError('dispatch should be denied')
+        assert sent==['GET','GET'] and host.requests==2 and len(host.settled)==2 and not host.active
+        adapter.client.close()
+    with patch.object(sys,'argv',['bank_project','--profile',str(f)]), \
+         patch.object(server,'run_stdio',side_effect=exercise) as start, \
+         patch.object(adapter_base,'SourceClient',side_effect=lambda p:SourceClient(p,transport=httpx.MockTransport(observe))):
+        for invalid in [None,object(),ReadAuthorizationProvider()]:
+            err=StringIO()
+            with redirect_stderr(err):
+                try:main(authorization_provider=invalid)
+                except SystemExit as exc:assert exc.code==2
+                else:raise AssertionError('untrusted launch')
+            assert 'request_budget_authority_unavailable' in err.getvalue()
+            start.assert_not_called()
+        main(authorization_provider=host)
+        start.assert_called_once()
+        print('PASS D06 missing/incomplete/default authority denied; 2 reservations before dispatch; third denied')

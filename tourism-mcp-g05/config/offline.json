@@ -61,6 +61,9 @@
   },
   "selectors": {
     "service_card": ".cnt-cnt a[href*=\"/sis_products_services/\"], a[href*=\"/s/mfabyEz\"], a[href*=\"/general_content/381737-\"], a[href*=\"/general_content/381738-\"], a[href*=\"/general_content/381742-\"]",
+    "faq_item": "section.sis-list-template1 .panel-default.sis-content-text",
+    "faq_question": "h4.sis-title[itemprop=name]",
+    "faq_answer": ".sis-abstract[itemprop=acceptedAnswer]",
     "news_item": ".sis-content-text:has(> h4.sis-title)",
     "news_title": "h4.sis-title a[href*=\"/news/\"]",
     "news_summary": ".sis-abstract"

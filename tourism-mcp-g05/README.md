@@ -1,6 +1,6 @@
 # گردشگری G05
 
-وضعیت فعلی PARTIAL است. اجرای زنده مجاز نشده است. در این نسخه runner عمومی مرجع سهمیهٔ اتمیک را به سرور تزریق نمی‌کند و شرط اجرای صفحهٔ دوم را ندارد. پیش از احراز این موارد و تأیید مالک طرح را اجرا نکنید. اسکریپت آماده‌سازی فقط DRAFT می‌نویسد.
+وضعیت اجرای زنده TASK-05A-R01 در نسخه ۰٫۱٫۱ برابر BLOCKED است. هسته مرجع عملیاتی سهمیه را به میزبان واگذار می‌کند. مسیر CLI فاقد این مرجع است و پیش از راه‌اندازی متوقف می‌شود. از مرجع آزمایشی برای اجرای زنده استفاده نکنید. طرح‌ها مجوز اجرای زنده نیستند.
 
 ## نصب از ریشهٔ شاخهٔ PR 16 روی Windows با Python 3.12
 
@@ -13,20 +13,21 @@ $Run = & "$Bank\Prepare.ps1"
 $Plan = Get-Content -Raw -Encoding UTF8 "$Run\draft.json" | ConvertFrom-Json
 & $BankPython -m pip install -r "$Bank\requirements.lock"
 if ($LASTEXITCODE) { throw 'lock' }
-& $BankPython -m pip install --no-deps --no-index $Plan.core_wheel.path "$Bank\dist\bank_tourism_mcp-0.1.0-py3-none-any.whl"
+& $BankPython -m pip install --no-deps --no-index $Plan.core_wheel.path "$Bank\dist\bank_tourism_mcp-0.1.1-py3-none-any.whl"
 if ($LASTEXITCODE) { throw 'install' }
 & $BankPython -m pip check
 if ($LASTEXITCODE) { throw 'preflight' }
-& $BankPython -I -B -c "import bank_project,shahab_mcp_core,importlib.metadata as m; print(bank_project.__file__,shahab_mcp_core.__file__); assert m.version('shahab-mcp-core')=='0.2.5' and m.version('bank-tourism-mcp')=='0.1.0'"
+& $BankPython -I -B -c "import bank_project,shahab_mcp_core,importlib.metadata as m; print(bank_project.__file__,shahab_mcp_core.__file__); assert m.version('shahab-mcp-core')=='0.2.5' and m.version('bank-tourism-mcp')=='0.1.1'"
 if ($LASTEXITCODE) { throw 'versions' }
-$ApprovedLivePlan = Join-Path $Run 'approved.json'
 $UniqueRawOutput = Join-Path $Run 'raw.json'
 ```
 
-برای هر اجرا مسیر جدید از Prepare.ps1 بگیرید. approved.json نسخهٔ تصویب‌شدهٔ همان draft با APPROVED و approval_ref واقعی است. تغییر مسیر اجرا نیازمند تطبیق دوباره است. فرمان زیر فقط پس از رفع موانع گزارش و تصویب است. سقف ۶۰۰ ثانیه و فقط خواندن عمومی مجاز است. این فرمان روی Windows در ابر اجرا نشده است.
+## راه‌اندازی دستی STDIO
+
+فرمان مستقیم Windows پس از نصب زیر آمده است. در این نسخه با پروفایل زنده و بدون میزبان معتبر، نتیجه مورد انتظار کد خروج ۲ و request_budget_authority_unavailable است. فرمان روی Windows اجرا نشده است. برای اجرای زنده، میزبان مورد اعتماد باید در همان پردازه مرجع مشترک را به bank_project.__main__.main با پارامتر authorization_provider تزریق کند. آرگومان CLI برای اعطای سهمیه وجود ندارد.
 
 ```powershell
-& $BankPython -B (Join-Path $RepoRoot 'mcp core\scripts\run_20q_acceptance.py') --plan $ApprovedLivePlan --output $UniqueRawOutput
+& $BankPython -I -B -m bank_project --profile "$Run\config\bank_profile.json"
 ```
 
 ## نگهداری خصوصی
@@ -34,7 +35,9 @@ $UniqueRawOutput = Join-Path $Run 'raw.json'
 در raw.json هر calls[].result.sources[].sha256 را با نام و هش فایل body در evidence/raw و observations فایل json متناظر تطبیق دهید. زمان cache از مشاهدهٔ اولیه است. خطا پیش از دریافت ممکن است بدنه نداشته باشد. trace قابل ارائهٔ runner همان calls است و مسیر داخلی مستقل ثبت نمی‌شود. state در پوشهٔ state همان اجرا می‌ماند. فایل جمع‌آوری‌شده را فقط در مسیر خصوصی تحویل دهید.
 
 ```powershell
-$Files = @($ApprovedLivePlan,$UniqueRawOutput,$Plan.profile_path)
+# Export private client calls to $UniqueRawOutput first.
+$Files = @($UniqueRawOutput,$Plan.profile_path)
+if (Test-Path "$Run\approved.json") { $Files += "$Run\approved.json" }
 if (Test-Path "$Run\evidence\raw") { $Files += "$Run\evidence\raw" }
 Compress-Archive -LiteralPath $Files -DestinationPath "$Run\private-review.zip"
 ```
@@ -47,6 +50,8 @@ Compress-Archive -LiteralPath $Files -DestinationPath "$Run\private-review.zip"
 & $BankPython -I -B tests/prepare_replay.py $PrivateArchive $NewLab
 & $BankPython -I -B tests/installed.py $NewLab
 & $BankPython -I -B tests/fixtures.py
+& $BankPython -I -B tests/prepare_replay.py $PrivateArchive "$NewLab-rss038" --rss038
+& $BankPython -I -B tests/installed.py "$NewLab-rss038"
 ```
 
 ## شاهد ارزیابی دستی مالک
