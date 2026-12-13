@@ -640,6 +640,12 @@
       ],
       "tool": "news",
       "arguments": {
+        "from_date": {
+          "$date_offset": -29
+        },
+        "to_date": {
+          "$date_offset": 0
+        },
         "page_token": {
           "$ref": "news_last_30_days.data.next_page_token"
         },

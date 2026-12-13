@@ -28,6 +28,19 @@ class WorkflowTests(unittest.TestCase):
    (d/MANIFEST).write_text(json.dumps({'graphify_version':'synthetic_test_only','graphify_command':'synthetic_test_only','inputs':{n:sha(d/n) for n in DOCS},'outputs':{n:sha(d/n) for n in GRAPHS}}))
    result=lookup(d,'RSS');self.assertEqual(result['status'],'VERIFIED_FILES_LOOKUP');self.assertEqual(result['matches'][0]['related'][0]['label'],'XML')
    (d/DOCS[0]).write_text('changed');self.assertEqual(lookup(d,'RSS')['status'],'FALLBACK_TO_TEXT')
+ def test_news_last_30_days_page_2_keeps_dates(self):
+  plan=json.loads((ROOT.parent/'tourism-mcp-g05/live.json').read_bytes())
+  args={c['key']:c['arguments'] for c in plan['calls']}
+  key='news_last_30_days'
+  first,second=args[key],args[key+'_page_2']
+  for field in ('from_date','to_date'):
+   self.assertEqual(second.get(field),first[field])
+  today=date(2026,1,10)
+  page=resolve(second,{key:{'data':{'next_page_token':'200'}}},today)
+  self.assertEqual(page['page_token'],'200')
+  initial=resolve(first,{},today)
+  for field in ('from_date','to_date'):
+   self.assertEqual(page[field],initial[field])
  def test_news_page_contract(self):
   from run_20q_acceptance import pagination_exhausted
   fixed=json.loads((ROOT.parent/'tourism-mcp-g05/live.json').read_bytes())
