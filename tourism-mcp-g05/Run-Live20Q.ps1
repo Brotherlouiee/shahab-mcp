@@ -44,7 +44,8 @@ $env:SHAHAB_TOURISM_HOST_POLICY = $PolicyPath
 try {
   Write-Host "RUN: $Run"
   Write-Host 'Starting approved, read-only 20-question capture through the existing STDIO harness.'
-  & $Python -I -B $CoreHarness --plan $ApprovedPath --output (Join-Path $Run 'raw.json')
+  $HarnessCode = "import runpy,sys; from pathlib import Path; script=Path(sys.argv[3]).resolve(); sys.path.insert(0,str(script.parent)); plan=sys.argv[1]; output=sys.argv[2]; sys.argv=[str(script), '--plan', plan, '--output', output]; runpy.run_path(str(script), run_name='__main__')"
+  & $Python -I -B -c $HarnessCode $ApprovedPath (Join-Path $Run 'raw.json') $CoreHarness
   $HarnessExit = $LASTEXITCODE
 }
 finally {
