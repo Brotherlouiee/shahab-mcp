@@ -102,6 +102,8 @@ class PublicRegistry:
             raise StateError("registry_identity_key_not_supported")
         identifier=category_identifier(self.bank_id,identity_key) if identity_key is not None else entity_id(self.bank_id,kind,url)
         clean={k:v for k,v in row.items() if k not in {"body","raw_body","cookies","authorization","secret"}}
+        if "search_content" in clean:
+            clean.setdefault("search_index_version", 2)
         clean["url"]=url;clean[id_field]=identifier;clean["bank_id"]=self.bank_id
         if identity_key is not None:clean["category_key"]=identity_key
         with self.lock:

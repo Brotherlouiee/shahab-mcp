@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "shahab-mcp-core"
-version = "0.2.5"
+version = "0.2.6.dev1"
 description = "Reusable, read-only MCP core for public bank information"
 requires-python = ">=3.11"
 license = "LicenseRef-Shahab-Proprietary"
@@ -14,6 +14,7 @@ dependencies = [
   "httpx==0.29.0",
   "beautifulsoup4==4.15.0",
   "pypdf==7.2.0",
+  "pypdfium2==5.15.2",
   "openpyxl==3.1.5",
 ]
 

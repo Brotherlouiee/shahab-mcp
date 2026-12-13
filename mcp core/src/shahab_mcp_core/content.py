@@ -58,7 +58,11 @@ class ContentMixin:
             "detected_document_type":data.get('document_type'),'verification_method':'content_signature_and_parser' if data.get('document_type') in {'pdf','xlsx','csv','text'} else 'unsupported',
             "verification_status":'verified_content' if data.get('document_type') in {'pdf','xlsx','csv','text'} else 'unsupported'},"document_id")
         data["document_id"]=stored["document_id"]
-        return response('ok' if data.get('document_type')!='unsupported' else 'not_supported',data,sources=[result.source_ref()],freshness=result.freshness)
+        warnings=data.get("extraction_warnings",[])
+        status="not_supported" if data.get("document_type")=="unsupported" else "ok"
+        if "pdf_font_mapping_uncertain" in warnings:
+            status="partial"
+        return response(status,data,warnings=warnings,sources=[result.source_ref()],freshness=result.freshness)
 
     def _digital_systems(self,platform=None,query=None,service_id=None):
         if service_id and not self.registry.get('services',service_id):return response('not_found',{'systems':[],'external_references':[]},warnings=['service_id_not_observed'])
