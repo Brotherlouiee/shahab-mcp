@@ -9,3 +9,4 @@
 {"event":"URL encoding","query":"replay requested_url normalization","reference":"source.py 326-341","resolution":"unique digest, observation and decoded URL pair"}
 {"event":"replay preparation","query":"replay body hash","reference":"source.py 339-350","resolution":"supply digest and capture filenames","evidence":"recheck.log","status":"PASS"}
 {"utc":"2026-12-13T13:11:52Z","event":"evidence push observed","commit":"b16ac0b","status":"PARTIAL"}
+{"event":"delivery","asset_id":874680907,"verified":true,"hold":true,"elapsed_seconds":885.25038,"status":"PARTIAL"}
