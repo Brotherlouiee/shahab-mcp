@@ -1,0 +1,10 @@
+[build-system]
+requires=["setuptools==84.2.1"]
+build-backend="setuptools.build_meta"
+[project]
+name="bank-tourism-mcp"
+version="0.1.0"
+requires-python=">=3.11"
+dependencies=["shahab-mcp-core==0.2.5"]
+[tool.setuptools.packages.find]
+where=["src"]
