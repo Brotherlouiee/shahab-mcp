@@ -21,6 +21,7 @@
   "domains": [],
   "seeds": [],
   "reads": [],
+  "catalog_reads": [],
   "redirects": [],
   "cache": [],
   "replay": []

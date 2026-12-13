@@ -59,7 +59,22 @@ policy retain their original CLI. Use the pinned commits for historical artifact
    are {from,to,status} for an exact seed GET hop. cache and replay rows are
    {url,sha256,request_sha256} scoped to the mode. Empty arrays deny. Local
    cache/replay cannot grant a new dispatch.
-5. reads are single-use selected destinations observed by Core in this bank
+5. For ordinary registered reads outside seeds, add one catalog_reads row per
+   exact approved URL. Missing or empty means deny. Example shape only:
+   `{"operation":"read_source","method":"GET","url":"<canonical destination>","parent":"<exact seed>","parent_sha256":"<64 lowercase hex>","ref":"<owner evidence ref>","expires":"<UTC timestamp>","max_bytes":null}`.
+   Set a positive byte ceiling covering the profile's full response limit
+   within policy.response_bytes. Expiry cannot exceed policy expiry.
+   Before approval, verify each required service and document against a
+   trusted parent capture. Pin the decoded parent body SHA-256. Preflight
+   checks declarations only. At reservation the host matches the current
+   bank's public-catalog.json service/document row against that run's raw
+   parent body, GET observation, timestamp, URL and hash. Changed content,
+   missing evidence or a redirected parent fails closed. Never add a
+   discovered link to seeds to bypass the check. Core passes a URL rather
+   than a tool ID. A registered page at the same authorized service URL
+   may use the grant again, consuming quota on each dispatch. This does
+   not authorize arbitrary pages, selected reads, redirects or cache hits.
+6. reads are single-use selected destinations observed by Core in this bank
    session. Each has operation read_selected_destination, method GET or POST,
    url, parent (approved seed), parent_sha256, ref, expires and max_bytes.
    POST also requires effect public_read_only, evidence (specific reviewed
@@ -67,7 +82,7 @@ policy retain their original CLI. Use the pinned commits for historical artifact
    schema and boolean repeat_safe. The operator verifies the effect independently.
    Never approve login, unknown, transaction or state-changing operations.
    There is no POST retry. Core validates schema and dispatches the grant body.
-6. Only the owner approves the policy and supplies its final SHA-256 independently.
+7. Only the owner approves the policy and supplies its final SHA-256 independently.
    A changed file or a consumed run requires new approval. Keep host.jsonl
    even after crashes. Never resume a lost host by clearing its directory.
 

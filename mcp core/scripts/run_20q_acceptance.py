@@ -164,7 +164,7 @@ async def capture(plan, path, output, *, policy=None, policy_sha256=None, prefli
    raise ValueError('input changed during probe')
   audit.touch(mode=0o600,exist_ok=False)
   budget=min(p['deadline_seconds'],p.get('budgets',{}).get('deadline_seconds',p['deadline_seconds']),rules['seconds'])
-  host=authority.Host(rules,audit,budget-(time.monotonic()-started))
+  host=authority.Host(rules,audit,budget-(time.monotonic()-started),loaded=loaded)
   host.pins={path:plan_hash,profile:profile_hash,policy:policy_sha256.lower(),script:rules['launcher_sha256']}
   host.log('start',policy_sha256=policy_sha256)
   args=['-I','-B',script,module,str(host.channel()),str(profile),profile_hash]

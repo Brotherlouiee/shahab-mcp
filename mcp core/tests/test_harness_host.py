@@ -25,6 +25,9 @@ from shahab_mcp_core.source import SourceClient, SourceError
 ROOT = Path(__file__).resolve().parents[1]
 RUNNER = ROOT/'scripts/run_20q_acceptance.py'
 SEED = b'<html><main><h1>Services</h1><a href="/api/catalog">Public catalog</a></main></html>'
+INDEX = b'<main><div class="card"><h2>Offer</h2><a href="/detail">Offer</a></div><a href="/terms.txt">Terms</a></main>'
+DETAIL = b'<html><main><h1>Catalog</h1>Public status</main></html>'
+TERMS = b'Official terms'
 BODY = '{"query":"catalog-status"}'
 SHA = lambda b: hashlib.sha256(b).hexdigest()
 
@@ -73,6 +76,8 @@ def respond(req):
     assert req.url.host.endswith('.example.test')
     with Path('observed.jsonl').open('a') as out:
         print(json.dumps([req.method,str(req.url),hashlib.sha256(req.content).hexdigest()]),file=out)
+    if req.url.path=='/index':return httpx.Response(200,headers={'content-type':'text/html'},content=INDEX)
+    if req.url.path=='/terms.txt':return httpx.Response(200,headers={'content-type':'text/plain'},content=TERMS)
     if req.method=='POST':return httpx.Response(200,json={'items':[{'status':'public'}]})
     if req.url.path=='/news':
         return httpx.Response(302,headers={'Location':'/latest'})
@@ -109,16 +114,27 @@ def make_env(root,name,domain):
         wheel, = root.glob("*.whl")
         subprocess.run(pip+["--python",python,"install","--no-index","--no-deps",approved_wheel()[0],wheel],
                        stdout=log,check=True)
-    (site/"sitecustomize.py").write_text("SEED="+repr(SEED)+"\n"+OBSERVER,encoding="utf8")
+    (site/"sitecustomize.py").write_text("SEED, INDEX, TERMS="+repr((SEED,INDEX,TERMS))+"\n"+OBSERVER,encoding="utf8")
     return python,wheel
 
 
 def build_run(root,name,verb,python,wheel):
     p, profile = inputs(root,name,verb)
-    tools = ["digital_systems","read_page"]+sorted(TOOLS-{"digital_systems","read_page"})+["categories"]*5
+    base="https://"+name+".example.test"
+    index=base+"/index"
+    cfg=json.loads(profile.read_bytes())
+    cfg["source_routes"].update(services=[index],documents=[index])
+    cfg["selectors"]=dict(service_card=".card",service_title="h2",service_link="a")
+    p["profile_sha256"]=h.digest(write(profile,cfg))
+    p["seeds"].append(index)
+    p["catalog_reads"]=[dict(operation=h.SEED,method="GET",url=base+path,parent=index,
+                             parent_sha256=SHA(INDEX),ref="fixture-catalog",expires=future(200),max_bytes=4096)
+                        for path in ("/detail","/terms.txt")]
+    tools=["digital_systems","read_page","services","service_details","documents","read_document","sitemap"]
+    tools+=sorted(TOOLS-set(tools))+["categories"]*4+["read_page"]
     args = dict(read_page={"reference_id":{"$ref":"c1.data.external_references[0].reference_id"}},
-                list_pages=dict(category_id="missing"),service_details=dict(service_id="missing"),
-                read_document=dict(document_id="missing"),search=dict(query="catalog"))
+                list_pages=dict(category_id="missing"),service_details=dict(service_id={"$ref":"c3.data.items[0].service_id"}),
+                read_document=dict(document_id={"$ref":"c5.data.items[0].document_id"}),search=dict(query="catalog"))
     core = approved_wheel()[0]
     plan = {key:p[key] for key in ["status","approval_ref","module","mission_id","run_id","mode"]}
     plan.update(core_version="0.2.5",core_wheel=dict(path=str(core),sha256=h.digest(core)),
@@ -128,6 +144,7 @@ def build_run(root,name,verb,python,wheel):
                 questions=[dict(id=i,text="Synthetic "+str(i)) for i in range(1,21)],
                 calls=[dict(key="c"+str(i),questions=[i],tool=t,arguments=args.get(t,{}))
                        for i,t in enumerate(tools,1)])
+    plan["calls"][-1]["arguments"]={"page_id":{"$ref":"c7.data.items[-1].page_id"}}
     path=write(root/"plan.json",plan)
     p.update(plan_sha256=h.digest(path),core_sha256=h.digest(core),bank_sha256=h.digest(wheel))
     policy=write(root/"policy.json",p)
@@ -160,11 +177,26 @@ class Installed(unittest.TestCase):
             self.assertEqual(raw["calls"][1]["result"]["status"],"ok",raw["calls"][1]["result"].get("error"))
             self.assertEqual(raw["calls"][1]["result"]["data"]["authorization"]["method"],verb)
             observed=[json.loads(l) for l in (run/"observed.jsonl").read_text().splitlines()]
-            self.assertEqual([x[0] for x in observed],["GET",verb,"GET","GET"])
+            self.assertEqual([x[0] for x in observed],["GET",verb]+["GET"]*7)
+            for pos,source,key,target,text,body in (
+                (3,2,"service_id","/detail","Public status",DETAIL),
+                (5,4,"document_id","/terms.txt","Official terms",TERMS),
+                (19,6,"page_id","/detail","Public status",DETAIL)):
+                row=raw["calls"][pos]
+                registered=raw["calls"][source]["result"]["data"]["items"][-1 if key=="page_id" else 0]
+                self.assertEqual(row["arguments"][key],registered[key])
+                value=row["result"]
+                self.assertEqual(value["status"],"ok")
+                self.assertIn(text,value["data"]["text"])
+                self.assertEqual(value["sources"][0]["url"],"https://"+name+".example.test"+target)
+                self.assertEqual(value["sources"][0]["sha256"],SHA(body))
+            self.assertEqual([x[1].split(".test")[-1] for x in observed],
+                             ["/seed","/api/catalog","/index","/detail","/index","/terms.txt","/news","/latest","/detail"])
             self.assertEqual(observed[1][2],SHA(BODY.encode() if verb=="POST" else b""))
             audit=[json.loads(l) for l in (run/"host.jsonl").read_text().splitlines()]
             self.assertEqual(sum(r["event"]=="reserved" for r in audit),len(observed))
             self.assertEqual(audit[-1]["unsettled"],0)
+            self.assertEqual(audit[-1]["remaining"],1)
             for call in raw["calls"]:
                 for s in call["result"]["sources"]:
                     body=run/"evidence/raw"/(s["sha256"]+".body")
@@ -175,7 +207,35 @@ class Installed(unittest.TestCase):
             if os.getenv("HA_TEST_OUTPUT"):
                 shutil.copytree(run,Path(os.environ["HA_TEST_OUTPUT"])/name)
             if name=="alpha":
+                self.reject_catalog(root,python,wheel)
                 self.reject_mutations(root,python,wheel)
+
+    def reject_catalog(self,root,python,wheel):
+        # Same approved synthetic seeds, one missing grant and one untrue parent hash.
+        run=root/"denied catalog"
+        run.mkdir()
+        cmd=build_run(run,"alpha","POST",python,wheel)
+        path=run/"policy.json"
+        policy=json.loads(path.read_bytes())
+        policy["catalog_reads"]=[dict(policy["catalog_reads"][1],parent_sha256="a"*64)]
+        cmd[-1]=h.digest(write(path,policy))
+        result=subprocess.run(command(cmd,"alpha"),cwd=run,capture_output=True,timeout=120)
+        self.assertEqual(result.returncode,2)
+        raw=json.loads((run/"raw.json").read_bytes())
+        for pos,key in ((3,"service_id"),(5,"document_id")):
+            row=raw["calls"][pos]
+            self.assertTrue(row["called"] and row["arguments"][key])
+            self.assertTrue(row["is_error"] or row["result"]["status"]!="ok")
+        audit=[json.loads(line) for line in (run/"host.jsonl").read_text().splitlines()]
+        self.assertEqual(sum(r["event"]=="denied" and r["action"]=="reserve" for r in audit),2)
+        observed=[json.loads(line)[1] for line in (run/"observed.jsonl").read_text().splitlines()]
+        self.assertEqual([url.split(".test")[-1] for url in observed],
+                         ["/seed","/api/catalog","/index","/index","/news","/latest","/seed"])
+        # With no registered detail page the final sitemap entry is the original seed.
+        self.assertEqual(raw["calls"][-1]["result"]["sources"][0]["url"],policy["seeds"][0])
+        self.assertEqual(audit[-1]["remaining"],3)
+        if os.getenv("HA_TEST_OUTPUT"):
+            shutil.copytree(run,Path(os.environ["HA_TEST_OUTPUT"])/"negative")
 
     def test_alpha(self):
         self.exercise("alpha","POST")
@@ -387,6 +447,36 @@ class Contract(unittest.TestCase):
             with self.assertRaises(ValueError):
                 h.validate(dict(p,**change),plan,profile,path,self.f)
         self.assertEqual(self.host.requests,0)
+
+    def test_catalog_scope(self):
+        plan={k:self.p[k] for k in ("run_id","mission_id","approval_ref","module","mode","status")}
+        plan.update(bank_sha256="a"*64,deadline_seconds=45,core_wheel={"sha256":"b"*64})
+        path=write(self.root/"plan",plan)
+        p=dict(self.p,bank_sha256="a"*64,plan_sha256=h.digest(path),core_sha256="b"*64)
+        loaded=load_profile(self.f)
+        rule=dict(operation=h.SEED,method="GET",url=self.url+"/detail",parent=self.url,
+                  parent_sha256=SHA(SEED),ref="fixture",expires=future(100),max_bytes=4096)
+        for change in (dict(url="https://other.example.test/detail"),dict(parent=self.url+"/other"),
+                       dict(operation=h.SELECTED),dict(method="POST"),dict(expires=future(-1)),
+                       dict(max_bytes=4095),dict(parent_sha256=""),dict(ref="")):
+            with self.assertRaises(ValueError):
+                h.validate(dict(p,catalog_reads=[dict(rule,**change)]),plan,loaded.profile,path,self.f)
+        self.host.loaded=loaded
+        self.p["catalog_reads"]=[rule]
+        observed=[]
+        def observe(request):
+            observed.append(str(request.url))
+            return httpx.Response(200,content=SEED)
+        client=SourceClient(loaded,transport=httpx.MockTransport(observe),budget_authority=self.provider)
+        try:
+            for url in (rule["url"],rule["url"]+"?other=1"):
+                with self.assertRaises(SourceError):client.fetch(url)
+            for change in (dict(operation=h.SELECTED),dict(method="POST"),dict(bank_id="other")):
+                self.assertIsNone(self.provider.reserve_dispatch(**dict(self.a,exact_url=rule["url"],**change)))
+            self.assertFalse(observed)
+            self.assertEqual(self.host.requests,0)
+        finally:
+            client.close()
 
     def test_cancel_and_crash(self):
         token=self.provider.reserve_dispatch(**self.a)

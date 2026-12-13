@@ -69,7 +69,7 @@ def validate(policy, plan, profile, plan_path, profile_path):
     require(number(plan["deadline_seconds"]) and number(p["seconds"]))
     require(number(plan.get("budgets",{}).get("deadline_seconds",plan["deadline_seconds"])))
     require(type(p.get("reads")) is list)
-    require(set(p) == set("version status approval_ref bank_id mode module mission_id run_id profile_sha256 launcher_sha256 units domains requests total_bytes response_bytes seconds expires seeds reads redirects cache replay plan_sha256 core_sha256 bank_sha256".split()), "policy fields")
+    require(set(p) - {"catalog_reads"} == set("version status approval_ref bank_id mode module mission_id run_id profile_sha256 launcher_sha256 units domains requests total_bytes response_bytes seconds expires seeds reads redirects cache replay plan_sha256 core_sha256 bank_sha256".split()), "policy fields")
     expiry(p["expires"])
     for k in ("requests", "total_bytes", "response_bytes"):
         require(type(p[k]) is int and p[k] > 0, k)
@@ -105,6 +105,18 @@ def validate(policy, plan, profile, plan_path, profile_path):
         if r["method"] == "GET":
             require(not set(r).intersection({"body","schema","body_sha256","effect","repeat_safe"}))
         read_grant(r, p["bank_id"], "preflight")
+    catalog = p.get("catalog_reads", [])
+    require(type(catalog) is list and (not catalog or p["mode"] == "live"))
+    targets = set()
+    for r in catalog:
+        require(set(r) == {"operation","method","url","parent","parent_sha256","ref","expires","max_bytes"})
+        require(r["operation"] == SEED and r["method"] == "GET" and r["ref"].strip())
+        url(r["url"])
+        require(r["url"] not in seeds and r["url"] not in targets and r["parent"] in p["seeds"])
+        require(re.fullmatch("[a-f0-9]{64}", r["parent_sha256"]))
+        require(type(r["max_bytes"]) is int and profile.runtime.max_response_bytes <= r["max_bytes"] <= p["response_bytes"])
+        require(expiry(r["expires"]) <= expiry(p["expires"]))
+        targets.add(r["url"])
     for r in p["redirects"]:
         require(set(r)=={"from","to","status"} and type(r["status"]) is int)
         url(r["from"])
@@ -124,7 +136,8 @@ def publish(path, data):
 
 class Host:
     """Single writer. Used bytes + outstanding unconsumed reservations <= total."""
-    def __init__(self, policy, audit, seconds):
+    def __init__(self, policy, audit, seconds, *, loaded=None):
+        self.loaded = loaded
         self.p = policy
         self.audit = audit
         self.end = time.monotonic() + min(seconds, policy["seconds"], expiry(policy["expires"]) - time.time())
@@ -188,6 +201,39 @@ class Host:
             self.stopped.set()
             self.log("ipc_error_or_expiry", reason=self.failure)
 
+    def catalog_allowed(self, url, limit, timeout):
+        # Core reports a URL, not a tool ID. Verify its stored discovery witness
+        # and the parent observation in the fresh, plan-bound run directory.
+        if self.loaded is None:
+            return False
+        rule = next((r for r in self.p.get("catalog_reads", []) if r["url"] == url), None)
+        if not rule or limit > rule["max_bytes"]:
+            return False
+        cfg = self.loaded.profile.runtime
+        state = self.loaded.resolve_project_path(cfg.state_dir) / "public-catalog.json"
+        raw = self.loaded.resolve_project_path(cfg.evidence_dir) / "raw"
+        sha = rule["parent_sha256"]
+        parent = rule["parent"]
+        bank = self.p["bank_id"]
+        try:
+            catalog = json.loads(state.read_bytes())
+            if catalog["bank_id"] != bank or digest(raw / (sha+".body")) != sha:
+                return False
+            metadata = json.loads((raw / (sha+".json")).read_bytes())
+            times = {o["observed_at"] for o in metadata["observations"]
+                     if o["bank_id"] == bank and o["sha256"] == sha and o["status_code"] == 200
+                     and o["method"] == "GET" and o["operation"] == SEED and o["freshness"] == "live"
+                     and o["requested_url"] == o["url"] == parent}
+            for bucket in ("services", "documents"):
+                for row in catalog[bucket].values():
+                    if (row.get("bank_id") == bank and row.get("source_sha256") == sha
+                            and row.get("source_url") == parent and row.get("observed_at") in times
+                            and SourceClient.canonical_url(row["url"]) == url):
+                        return time.time()+timeout <= expiry(rule["expires"]) and timeout <= self.remaining()
+        except (OSError, KeyError, TypeError, ValueError):
+            return False
+        return False
+
     def handle(self, owner, method, a):
         p = self.p
         if method in ("record", "settle"):
@@ -227,7 +273,7 @@ class Host:
                     and number(timeout) and timeout <= self.remaining()
                     and self.requests < p["requests"] and self.used+self.reserved+limit <= p["total_bytes"]):
                 return False
-            if not (op == SEED and verb == "GET" and size == 0 and url in p["seeds"]):
+            if not (op == SEED and verb == "GET" and size == 0 and (url in p["seeds"] or self.catalog_allowed(url, limit, timeout))):
                 expected = self.pending.pop(owner, None)
                 if not expected or expected[:4] != (op,url,verb,size) or limit > expected[4]:
                     return False

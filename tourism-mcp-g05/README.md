@@ -1,43 +1,41 @@
 # گردشگری G05
 
-وضعیت اجرای زنده TASK-05A-R01 در نسخه ۰٫۱٫۱ برابر BLOCKED است. هسته مرجع عملیاتی سهمیه را به میزبان واگذار می‌کند. مسیر CLI فاقد این مرجع است و پیش از راه‌اندازی متوقف می‌شود. از مرجع آزمایشی برای اجرای زنده استفاده نکنید. طرح‌ها مجوز اجرای زنده نیستند.
+در R01 راه‌اندازی مستقیم بدون مرجع سهمیه مسدود بود. در PR17-R02 مسیر آزمون آزمایشی از [راهنمای مشترک میزبان](../mcp%20core/scripts/HOST_AUTHORITY.md) می‌گذرد. میزبان موقت برای تولید نیست. اجرای زنده و پذیرش معنایی هنوز انجام نشده‌اند.
 
-## نصب از ریشهٔ شاخهٔ PR 16 روی Windows با Python 3.12
+## نصب از ریشهٔ همان commit بازبینی‌شدهٔ PR17 روی Windows با Python 3.12
 
 ```powershell
 $RepoRoot = (Get-Location).Path
 $Bank = Join-Path $RepoRoot 'tourism-mcp-g05'
 $BankPython = Join-Path $Bank '.venv\Scripts\python.exe'
 py -3.12 -m venv "$Bank\.venv"
-$Run = & "$Bank\Prepare.ps1"
-$Plan = Get-Content -Raw -Encoding UTF8 "$Run\draft.json" | ConvertFrom-Json
+$CoreWheel = Join-Path $RepoRoot 'mcp core\dist\shahab_mcp_core-0.2.5-py3-none-any.whl'
+$BankWheel = Join-Path $Bank 'dist\bank_tourism_mcp-0.1.1-py3-none-any.whl'
+if ((Get-FileHash $CoreWheel).Hash -ne '4cd098be9cb949653ca207fe4e3f2345320b52ecab1fbd87f637a26b7e8ed391' -or
+    (Get-FileHash $BankWheel).Hash -ne '8dfb61a2aa8e0bd1c0c5faefc7907b279468bef402105a1ebca9efe43146ff6b') { throw 'Wheel mismatch' }
 & $BankPython -m pip install -r "$Bank\requirements.lock"
 if ($LASTEXITCODE) { throw 'lock' }
-& $BankPython -m pip install --no-deps --no-index $Plan.core_wheel.path "$Bank\dist\bank_tourism_mcp-0.1.1-py3-none-any.whl"
+& $BankPython -m pip install --no-deps --no-index $CoreWheel $BankWheel
 if ($LASTEXITCODE) { throw 'install' }
 & $BankPython -m pip check
 if ($LASTEXITCODE) { throw 'preflight' }
 & $BankPython -I -B -c "import bank_project,shahab_mcp_core,importlib.metadata as m; print(bank_project.__file__,shahab_mcp_core.__file__); assert m.version('shahab-mcp-core')=='0.2.5' and m.version('bank-tourism-mcp')=='0.1.1'"
 if ($LASTEXITCODE) { throw 'versions' }
-$UniqueRawOutput = Join-Path $Run 'raw.json'
 ```
 
-## راه‌اندازی دستی STDIO
+## آزمون با میزبان مشترک
 
-فرمان مستقیم Windows پس از نصب زیر آمده است. در این نسخه با پروفایل زنده و بدون میزبان معتبر، نتیجه مورد انتظار کد خروج ۲ و request_budget_authority_unavailable است. فرمان روی Windows اجرا نشده است. برای اجرای زنده، میزبان مورد اعتماد باید در همان پردازه مرجع مشترک را به bank_project.__main__.main با پارامتر authorization_provider تزریق کند. آرگومان CLI برای اعطای سهمیه وجود ندارد.
+پس از نصب، از همان ریشه فقط [مسیر مشترک PowerShell](../mcp%20core/scripts/HOST_AUTHORITY.md) را دنبال کنید. برای هر اجرا فقط یک بار در همان راهنما Prepare.ps1 را اجرا کنید. پس از بررسی هویت، مالک باید طرح و سیاست نهایی را مستقل تأیید کند. برای خدمت‌ها و اسناد خارج از seed، پوشش مقصد و هش فهرست را در catalog_reads بررسی کنید. بدون مجوز دقیق یا در صورت تغییر فهرست، دریافت آن مقصد مسدود می‌شود. فقط پس از موفقیت preflight مصوب، capture مشترک را در همان پوشه اجرا کنید.
 
-```powershell
-& $BankPython -I -B -m bank_project --profile "$Run\config\bank_profile.json"
-```
+اجرای مستقیم `python -I -B -m bank_project` با پروفایل زنده و بدون میزبان صرفاً آزمون منفی است و باید با کد ۲ و `request_budget_authority_unavailable` متوقف شود.
 
 ## نگهداری خصوصی
 
 در raw.json هر calls[].result.sources[].sha256 را با نام و هش فایل body در evidence/raw و observations فایل json متناظر تطبیق دهید. زمان cache از مشاهدهٔ اولیه است. خطا پیش از دریافت ممکن است بدنه نداشته باشد. trace قابل ارائهٔ runner همان calls است و مسیر داخلی مستقل ثبت نمی‌شود. state در پوشهٔ state همان اجرا می‌ماند. فایل جمع‌آوری‌شده را فقط در مسیر خصوصی تحویل دهید.
 
 ```powershell
-# Export private client calls to $UniqueRawOutput first.
-$Files = @($UniqueRawOutput,$Plan.profile_path)
-if (Test-Path "$Run\approved.json") { $Files += "$Run\approved.json" }
+$Files = @($Plan,$Policy,"$Run\config\bank_profile.json","$Run\raw.json","$Run\host.jsonl","$Run\preflight.json","$Run\identity.json")
+$Files = @($Files | Where-Object { Test-Path -LiteralPath $_ })
 if (Test-Path "$Run\evidence\raw") { $Files += "$Run\evidence\raw" }
 Compress-Archive -LiteralPath $Files -DestinationPath "$Run\private-review.zip"
 ```
