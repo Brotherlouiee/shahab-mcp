@@ -49,7 +49,7 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .step04-venv\Scripts\python.exe -m pip install pytest
           .step04-venv\Scripts\python.exe -m pip check
-      - name: Install the verified development Wheel
+      - name: Install the verified stabilization candidate
         run: |
           python "mcp core/scripts/verify_wheel.py"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -65,7 +65,17 @@ jobs:
         working-directory: mcp core
         env:
           SHAHAB_PACKAGE3_REPORT_DIR: ${{ runner.temp }}/shahab-package3-evidence
-        run: ..\.step04-venv\Scripts\python.exe -B -m pytest -q tests
+        run: |
+          ..\.step04-venv\Scripts\python.exe -B -m pytest -q tests | Tee-Object -Variable regression
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            foreach ($line in $regression) {
+              if ($line -match '^(FAILED|ERROR) (tests[\\/][A-Za-z0-9_./\\:]+)') {
+                Write-Output "::error::$($Matches[2])"
+              }
+            }
+            exit $code
+          }
       - name: Upload Package 3 synthetic reuse evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -89,7 +99,7 @@ jobs:
         run: |
           .step04-venv/bin/python -m pip install -r "mcp core/requirements-0.2.6.lock"
           .step04-venv/bin/python -m pip check
-      - name: Install the verified development Wheel
+      - name: Install the verified stabilization candidate
         run: |
           python "mcp core/scripts/verify_wheel.py"
           .step04-venv/bin/python -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.6-py3-none-any.whl"

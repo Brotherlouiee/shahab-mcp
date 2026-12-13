@@ -93,10 +93,10 @@ class WorkflowTests(unittest.TestCase):
  def test_missing_current_artifact_and_lock_drift(self):
   from unittest.mock import patch
   with tempfile.TemporaryDirectory() as td:
-   root=Path(td)
+   root=Path(td).resolve()
    with patch.object(current_wheel_manifest,'ROOT',root):
     with self.assertRaisesRegex(ValueError,'wheel_missing'):current_wheel_manifest.approved_wheel()
-   lock=Path(td)/'requirements-0.2.6.lock'
+   lock=root/'requirements-0.2.6.lock'
    original=current_wheel_manifest.LOCK.read_bytes()
    lock.write_bytes(original.replace(b'5.15.2',b'5.15.1'))
    with patch.object(current_wheel_manifest,'LOCK',lock):
