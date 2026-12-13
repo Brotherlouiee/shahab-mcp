@@ -6,6 +6,7 @@ import os
 import sys
 import tempfile
 import unittest
+import tomllib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -15,6 +16,7 @@ from shahab_mcp_core.source import SourceClient
 
 
 CORE_ROOT = Path(__file__).resolve().parents[1]
+expected_version = tomllib.loads((CORE_ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
 FIXTURE_ROOT = Path(__file__).resolve().parent / "fixtures" / "task041" / "real"
 HOST_SCRIPT = r'''import json, sys
 from datetime import datetime, timedelta, timezone
@@ -45,7 +47,7 @@ class TestHostAuthorization(ReadAuthorizationProvider):
         return (bank_id == self.allow["bank_id"] and operation in {"read_source", "read_selected_destination"}
                 and method == "GET" and len(request_sha256) == 64 and len(artifact.get("sha256", "")) == 64)
 
-if version("shahab-mcp-core") != "0.2.5":
+if version("shahab-mcp-core") != sys.argv[2]:
     raise RuntimeError("candidate_wheel_version_mismatch")
 root=Path(sys.argv[1])
 profile=load_profile(root/"config"/"bank_profile.json")
@@ -119,7 +121,7 @@ class Task041SelectedDestinationStdioTests(unittest.IsolatedAsyncioTestCase):
                 env = {key: value for key, value in os.environ.items()
                        if key not in {"PYTHONPATH", "PYTHONHOME", "SHAHAB_BANK_PROFILE"}}
                 params = StdioServerParameters(command=sys.executable,
-                    args=["-I", "-c", HOST_SCRIPT, str(root)], cwd=str(root), env=env)
+                    args=["-I", "-c", HOST_SCRIPT, str(root), expected_version], cwd=str(root), env=env)
                 async with Client(params, read_timeout_seconds=30) as client:
                     tools = (await client.list_tools()).tools
                     names = {tool.name for tool in tools}
