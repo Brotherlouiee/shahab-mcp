@@ -70,6 +70,11 @@ def validate_schema(schema, depth):
 
 
 def validate_fields(codec, fields, cap):
+    if codec["kind"]=="payload":
+        from .read_payload import mime
+        check(set(codec)=={"kind","schema","format","media","options","template"})
+        mime(codec)
+        return
     check(set(codec)=={"kind","schema","pairs","charset"})
     charset(codec["charset"])
     specs = codec["pairs"]
@@ -94,4 +99,8 @@ def encode(codec, values, cap):
     check(Draft202012Validator(codec["schema"]).is_valid(values))
     if codec["kind"]=="ordered":
         return ordered(codec,values,cap), "application/x-www-form-urlencoded", {}
-    raise ValueError("unsupported_read_codec")
+    from .read_payload import pack, mime, template
+    value=template(codec["template"],values)
+    raw=pack(codec["format"],value,codec["options"])
+    check(len(raw)<=cap["request"])
+    return raw,mime(codec),{}

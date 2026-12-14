@@ -1,0 +1,347 @@
+"""Contract-selected representation codecs. Optional dependencies load only on use."""
+import base64
+import configparser
+import csv
+from email import policy
+from email.message import EmailMessage
+from email.parser import BytesParser
+import hashlib
+import io
+import json
+import re
+import struct
+import tomllib
+
+from .read_codec import _require as check, strict_loads, safe_xml
+from .read_fields import charset
+
+TOKEN = r"[A-Za-z0-9!#$&^_.+-]+"
+TEXT = {"text","html","xhtml","graphql","sql","sparql"}
+FORMATS = TEXT | set("empty absent opaque bytes json decimal json-seq ndjson sse csv tsv toml ini yaml "
+                     "xml multipart cbor cbor-seq msgpack bson protobuf der ber avro arrow fixed "
+                     "framed base64 base64url hex".split())
+
+
+def media(value):
+    check(re.fullmatch(TOKEN+"/"+TOKEN+r'(?:; *'+TOKEN+r'=(?:'+TOKEN+r'|"[a-zA-Z0-9:/._+-]+"))*',value))
+    return value.split(";")[0].lower()
+
+
+def template(node, fields):
+    if isinstance(node,dict):
+        if node.keys()=={"$field"}:
+            return fields[node["$field"]]
+        return {k:template(v,fields) for k,v in node.items()}
+    if isinstance(node,list):
+        return [template(v,fields) for v in node]
+    return node
+
+
+def compact(value):
+    return json.dumps(value,ensure_ascii=False,allow_nan=False,separators=(",",":"))
+
+
+def manifest(options):
+    cfg = options["manifest"]
+    check(hashlib.sha256(compact(cfg).encode()).hexdigest()==options["sha256"]
+          and set(cfg)=={"version","mime","frame","payload"} and cfg["version"]==1
+          and cfg["frame"] in ("u32be","u16le","lf") and cfg["payload"] in ("json","text"))
+    media(cfg["mime"])
+    return cfg
+
+
+def mime(spec):
+    kind=spec["format"]
+    check(kind in FORMATS)
+    value=spec["media"]
+    if kind=="absent":
+        check(value is None)
+        return None
+    typ=media(value)
+    opts=spec["options"]
+    if kind=="framed":
+        check(value==manifest(opts)["mime"])
+    if kind=="multipart":
+        boundary=opts["boundary"]
+        check(typ.startswith("multipart/") and re.fullmatch(r"[a-zA-Z0-9_-]{12,70}",boundary)
+              and value==typ+"; boundary="+boundary)
+    if "charset" in opts:
+        charset(opts["charset"])
+        check("charset="+opts["charset"].lower() in value.lower())
+    return value
+
+
+def fixed_format(options):
+    fmt=options["struct"]
+    check(re.fullmatch(r"[<>!](?:[bBhHiIlLqQfd]|[1-9][0-9]{0,3}s){1,64}",fmt))
+    return struct.Struct(fmt)
+
+
+def protobuf(opts):
+    from google.protobuf import descriptor_pb2, descriptor_pool, message_factory
+    raw=base64.b64decode(opts["descriptor"],validate=True)
+    check(hashlib.sha256(raw).hexdigest()==opts["sha256"])
+    pool=descriptor_pool.DescriptorPool()
+    for f in descriptor_pb2.FileDescriptorSet.FromString(raw).file:
+        pool.Add(f)
+    return message_factory.GetMessageClass(pool.FindMessageTypeByName(opts["message"]))
+
+
+def xml(raw,opts):
+    from lxml import etree as et
+    parser=et.XMLParser(resolve_entities=False,no_network=True,load_dtd=False,recover=False)
+    root=et.fromstring(raw,parser)
+    check(not root.getroottree().docinfo.doctype and not any(
+        el.tag in ("{http://www.w3.org/2001/XInclude}include","{http://www.w3.org/2001/XInclude}fallback")
+        for el in root.iter()))
+    if "xsd" in opts:
+        schema=et.fromstring(opts["xsd"].encode(),parser)
+        check(not schema.getroottree().docinfo.doctype and not any(
+            el.get("schemaLocation") is not None or el.tag.rsplit("}",1)[-1] in ("include","import","redefine","override")
+            for el in schema.iter() if isinstance(el.tag,str)))
+        check(et.XMLSchema(schema).validate(root))
+    return et.tostring(root,method="c14n") if opts.get("canonical") else raw
+
+
+def multipart(value,opts):
+    root=EmailMessage(policy=policy.SMTP)
+    root.set_type("multipart/mixed")
+    root.set_boundary(opts["boundary"])
+    for spec in value:
+        part=EmailMessage(policy=policy.SMTP)
+        media(spec["media"])
+        part["Content-Type"]=spec["media"]
+        for key,val in spec.get("headers",{}).items():
+            check(key.lower() in ("content-id","content-language","content-location") and val.isprintable())
+            part[key]=val
+        if "disposition" in spec:
+            check(spec["disposition"] in ("form-data","attachment","inline"))
+            args={k:spec[k] for k in ("name","filename") if k in spec}
+            check(all(v.isprintable() for v in args.values()))
+            part.add_header("Content-Disposition",spec["disposition"],**args)
+        payload=pack(spec["format"],spec["value"],spec.get("options",{}))
+        check(opts["boundary"].encode() not in payload)
+        part.set_payload(payload)
+        root.attach(part)
+    return root.as_bytes().split(b"\r\n\r\n",1)[1]
+
+
+def pack(kind,value,opts):
+    enc=charset(opts.get("charset","utf-8"))
+    if kind in ("empty","absent"):
+        check(value is None)
+        return b""
+    if kind in ("bytes","opaque"):
+        return base64.b64decode(value,validate=True)
+    if kind in TEXT:
+        return value.encode(enc)
+    if kind=="json":
+        return compact(value).encode(enc)
+    if kind=="decimal":
+        from decimal import Decimal
+        import simplejson
+        return simplejson.dumps(Decimal(value),use_decimal=True,allow_nan=False).encode()
+    if kind=="xml":
+        return xml(value.encode(enc),opts)
+    if kind=="multipart":
+        return multipart(value,opts)
+    if kind in ("csv","tsv","ini"):
+        out=io.StringIO(newline="")
+        if kind=="ini":
+            config=configparser.ConfigParser(interpolation=None)
+            config.optionxform=str
+            config.read_dict(value)
+            config.write(out)
+        else:
+            csv.writer(out,delimiter=opts.get("delimiter","," if kind=="csv" else "\t")).writerows(value)
+        return out.getvalue().encode(enc)
+    if kind=="toml":
+        import tomli_w
+        return tomli_w.dumps(value).encode()
+    if kind=="yaml":
+        import yaml
+        return yaml.safe_dump(value,allow_unicode=True).encode(enc)
+    if kind in ("ndjson","json-seq","sse"):
+        prefix={"ndjson":"","json-seq":"\x1e","sse":"data: "}[kind]
+        return "".join(prefix+compact(x)+("\n\n" if kind=="sse" else "\n") for x in value).encode()
+    if kind=="framed":
+        cfg=manifest(opts)
+        parts=[]
+        for row in value:
+            raw=pack(cfg["payload"],row,{})
+            if cfg["frame"]=="lf":
+                check(b"\n" not in raw)
+                parts.append(raw+b"\n")
+            else:
+                parts.append(struct.pack(">I" if cfg["frame"]=="u32be" else "<H",len(raw))+raw)
+        return b"".join(parts)
+    if kind=="fixed":
+        fmt=fixed_format(opts)
+        return b"".join(fmt.pack(*v) for v in value)
+    if kind in ("base64","base64url","hex"):
+        data=value.encode(enc)
+        return {"base64":base64.b64encode,"base64url":base64.urlsafe_b64encode,"hex":lambda b:b.hex().encode()}[kind](data)
+    if kind in ("cbor","cbor-seq"):
+        import cbor2
+        return b"".join(cbor2.dumps(x,canonical=True) for x in (value if kind=="cbor-seq" else [value]))
+    if kind=="msgpack":
+        import msgpack
+        return msgpack.packb(value,use_bin_type=True)
+    if kind=="bson":
+        from bson import BSON
+        return bytes(BSON.encode(value))
+    if kind=="protobuf":
+        from google.protobuf.json_format import ParseDict
+        return ParseDict(value,protobuf(opts)()).SerializeToString(deterministic=True)
+    if kind in ("der","ber"):
+        from pyasn1.codec.der.encoder import encode
+        from pyasn1.type.char import UTF8String
+        return encode(UTF8String(value))
+    if kind=="avro":
+        import fastavro
+        buf=io.BytesIO()
+        fastavro.schemaless_writer(buf,opts["schema"],value,strict=True)
+        return buf.getvalue()
+    if kind=="arrow":
+        import pyarrow as pa
+        buf=pa.BufferOutputStream()
+        table=pa.Table.from_pylist(value)
+        with pa.ipc.new_stream(buf,table.schema) as writer:
+            writer.write_table(table)
+        return buf.getvalue().to_pybytes()
+    raise ValueError("unapproved_payload")
+
+
+def unpack(kind,raw,opts):
+    enc=charset(opts.get("charset","utf-8"))
+    if kind in ("empty","absent"):
+        check(not raw)
+        return None
+    if kind in ("opaque","bytes"):
+        return dict(size=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+    if kind in TEXT:
+        return raw.decode(enc)
+    if kind=="json":
+        return strict_loads(raw.decode(enc).encode())
+    if kind=="decimal":
+        from decimal import Decimal
+        value=Decimal(raw.decode("ascii"))
+        check(value.is_finite())
+        return str(value)
+    if kind=="xml":
+        return xml(raw,opts).decode(enc)
+    if kind=="multipart":
+        boundary=opts["boundary"]
+        check(re.fullmatch(r"[a-zA-Z0-9_-]{12,70}",boundary))
+        msg=BytesParser(policy=policy.strict).parsebytes(
+            b"Content-Type: multipart/mixed; boundary="+boundary.encode()+b"\r\n\r\n"+raw)
+        check(msg.is_multipart() and not msg.defects)
+        return [dict(media=p.get_content_type(),id=p.get("Content-ID"),
+                     sha256=hashlib.sha256(p.get_payload(decode=True)).hexdigest())
+                for p in msg.walk() if not p.is_multipart()]
+    if kind in ("csv","tsv","ini"):
+        buf=io.StringIO(raw.decode(enc),newline="")
+        if kind=="ini":
+            config=configparser.ConfigParser(interpolation=None)
+            config.optionxform=str
+            config.read_file(buf)
+            return {k:dict(config[k]) for k in config.sections()}
+        return list(csv.reader(buf,strict=True,delimiter=opts.get("delimiter","," if kind=="csv" else "\t")))
+    if kind=="toml":
+        return tomllib.loads(raw.decode())
+    if kind=="yaml":
+        import yaml
+        check(not any(isinstance(ev,yaml.events.AliasEvent) for ev in yaml.parse(raw.decode(enc),Loader=yaml.SafeLoader)))
+        return yaml.safe_load(raw.decode(enc))
+    if kind in ("ndjson","json-seq","sse"):
+        return list(records(kind,[raw],len(raw)))
+    if kind=="framed":
+        cfg=manifest(opts)
+        if cfg["frame"]=="lf":
+            check(raw.endswith(b"\n"))
+            return [unpack(cfg["payload"],v,{}) for v in raw[:-1].split(b"\n")]
+        fmt=struct.Struct(">I" if cfg["frame"]=="u32be" else "<H")
+        data=io.BytesIO(raw)
+        out=[]
+        while data.tell()<len(raw):
+            size,=fmt.unpack(data.read(fmt.size))
+            check(0<size<=len(raw)-data.tell())
+            out.append(unpack(cfg["payload"],data.read(size),{}))
+        return out
+    if kind=="fixed":
+        return list(map(list,fixed_format(opts).iter_unpack(raw)))
+    if kind in ("base64","base64url","hex"):
+        data=bytes.fromhex(raw.decode()) if kind=="hex" else base64.b64decode(
+            raw,altchars=b"-_" if kind=="base64url" else None,validate=True)
+        return data.decode(enc)
+    if kind in ("cbor","cbor-seq"):
+        import cbor2
+        data=io.BytesIO(raw)
+        decoder=cbor2.CBORDecoder(data,allow_duplicate_keys=False,max_depth=48)
+        out=[]
+        while data.tell()<len(raw):
+            out.append(decoder.decode())
+        check(out and (len(out)==1 or kind=="cbor-seq"))
+        return out if kind=="cbor-seq" else out[0]
+    if kind=="msgpack":
+        import msgpack
+        return msgpack.unpackb(raw,raw=False)
+    if kind=="bson":
+        from bson import BSON
+        check(len(raw)>=5 and int.from_bytes(raw[:4],"little")==len(raw))
+        return BSON(raw).decode()
+    if kind=="protobuf":
+        from google.protobuf.json_format import MessageToDict
+        msg=protobuf(opts).FromString(raw)
+        size=msg.ByteSize()
+        msg.DiscardUnknownFields()
+        check(size==msg.ByteSize() and msg.IsInitialized())
+        return MessageToDict(msg,preserving_proto_field_name=True)
+    if kind in ("der","ber"):
+        from pyasn1.codec.der.decoder import decode as der
+        from pyasn1.codec.ber.decoder import decode as ber
+        from pyasn1.type.char import UTF8String
+        value,rest=(der if kind=="der" else ber)(raw,asn1Spec=UTF8String())
+        check(not rest)
+        return str(value)
+    if kind=="avro":
+        import fastavro
+        buf=io.BytesIO(raw)
+        obj=fastavro.schemaless_reader(buf,opts["schema"])
+        check(not buf.read())
+        return obj
+    if kind=="arrow":
+        import pyarrow as pa
+        with pa.ipc.open_stream(raw) as reader:
+            return reader.read_all().to_pylist()
+    raise ValueError("unapproved_payload")
+
+
+def records(kind,chunks,limit):
+    """Bounded pull parser. A final unterminated record is not a successful EOF."""
+    buf=bytearray()
+    event=[]
+    total=0
+    for chunk in chunks:
+        total+=len(chunk)
+        check(total<=limit)
+        buf.extend(chunk)
+        start=0
+        while (end:=buf.find(b"\n",start))!=-1:
+            line=bytes(buf[start:end]).removesuffix(b"\r")
+            start=end+1
+            if kind=="sse":
+                if line.startswith(b"data:"):
+                    event.append(line[5:].removeprefix(b" "))
+                elif not line and event:
+                    yield strict_loads(b"\n".join(event))
+                    event.clear()
+                else:
+                    check(not line or line.startswith((b":",b"id:",b"retry:",b"event:")))
+                continue
+            if kind=="json-seq":
+                check(line.startswith(b"\x1e"))
+                line=line[1:]
+            yield strict_loads(line)
+        del buf[:start]
+    check(not buf and not event)

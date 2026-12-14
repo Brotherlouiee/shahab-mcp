@@ -308,7 +308,8 @@ class Host:
                 extra.update(step["headers"])
                 expected = b""
                 if verb == "POST":
-                    if not 0 < a["size"] <= rule["max_request_bytes"]:
+                    minimum = 0 if step["codec"].get("format") in ("absent","empty") else 1
+                    if not minimum <= a["size"] <= rule["max_request_bytes"]:
                         return False
                     expected = None
                     if not step["bindings"] and not (i >= len(rule["steps"])-1 and rule["paging"]):

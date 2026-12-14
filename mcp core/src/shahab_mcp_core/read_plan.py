@@ -51,6 +51,9 @@ def metadata(step):
     if codec is None:
         return None, {}
     kind = codec["kind"]
+    if kind == "payload":
+        from .read_payload import mime
+        return mime(codec), {}
     if kind == "ordered":
         return "application/x-www-form-urlencoded", {}
     keys = {"kind", "schema"}
@@ -91,11 +94,17 @@ def validate_plan(r, domains, limit):
         check(set(pair) == {"parent", "child", "allowed"} and 0 < len(pair["allowed"]) <= 512
               and [r["filters"][pair["parent"]], r["filters"][pair["child"]]] in pair["allowed"])
     ids, available = {}, set()
+    result = r["result"]
+    decoder = result.get("decoder")
+    if decoder:
+        from .read_payload import media, mime
+        check("resources" in r and set(decoder)=={"format","media","options"}
+              and media(mime(decoder))==steps[-1]["accept"])
     for i, step in enumerate(steps):
         check(set(step) == set("id method url accept codec mapping headers bindings send set".split()))
         target = endpoint(step["url"], domains)
         check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.netloc == origin.netloc
-              and step["accept"] in MEDIA and str(httpx.URL(step["url"])) == step["url"])
+              and (step["accept"] in MEDIA or decoder and i==len(steps)-1) and str(httpx.URL(step["url"])) == step["url"])
         check(type(step["send"]) is list and type(step["set"]) is list
               and all(len(set(step[k])) == len(step[k]) for k in ("set","send")))
         check(set(step["send"]) <= available and set(step["set"]) <= cookies.keys())
@@ -146,7 +155,7 @@ def validate_plan(r, domains, limit):
             check(step["method"] == "POST" and codec and len(set(fields)) == len(fields))
             schema = codec["schema"]
             check(schema["type"] == "object" and set(fields) == schema["properties"].keys())
-            extended = codec["kind"] == "ordered"
+            extended = codec["kind"] in ("ordered","payload")
             if extended:
                 check("resources" in r and schema["additionalProperties"] is False)
                 read_fields.validate_schema(schema,cap["depth"])
@@ -167,7 +176,8 @@ def validate_plan(r, domains, limit):
     check(steps[-1]["method"] == "POST")
     if not r["paging"]:
         check(r["paging"] is None and r["pages"] == 1)
-    validate_profile(r["result"], steps[-1]["accept"])
+    validate_profile({k:v for k,v in result.items() if k!="decoder"},
+                     "application/json" if decoder else steps[-1]["accept"])
 
 
 def controls(doc, source):
@@ -262,7 +272,7 @@ def receive_cookies(rule, step, jar, headers):
 
 
 def encode_step(rule, step, fields):
-    if step["codec"]["kind"] == "ordered":
+    if step["codec"]["kind"] in ("ordered","payload"):
         return read_fields.encode(step["codec"], fields, read_fields.limits(rule))
     return encode_read(step["codec"], fields)
 
@@ -349,11 +359,16 @@ def run_plan(client, session, run, rule, expires, limit):
         sources.append(result.source_ref())
         changed = receive_cookies(rule, step, jar, headers)
         secrets.update(changed.values())
-        doc = document(result)
+        decoder = rule["result"].get("decoder") if i>=len(rule["steps"])-1 else None
+        if decoder:
+            from .read_payload import unpack
+            doc = unpack(decoder["format"],result.body,decoder["options"])
+        else:
+            doc = document(result)
         if i < len(rule["steps"]) - 1:
             capture(rule, step, doc, headers, changed, stored, secrets, now())
             continue
-        status, items = project(doc, rule["result"], step["accept"])
+        status, items = project(doc, rule["result"], "application/json" if decoder else step["accept"])
         if status not in ("ok", "not_found"):
             break
         next_value = None
