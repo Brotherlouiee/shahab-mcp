@@ -49,3 +49,4 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 - 17:17:03 UTC · parent 3c3ab83 · harden numeric, YAML, charset and binary codecs and verify golden vectors · 14 targeted tests OK including incremental record boundaries. Next protocol and file projections.
 - 17:18:03 UTC · parent 0a61f17 · bind opaque responses to MIME disposition and digest and validate JSON templates · 3 tests OK including 20 attachment cases. No file parsing or untrusted filename use. Next extraction.
 - 17:19:33 UTC · parent 92ab245 · bind ordered image coordinates and typed fields and extract approved intermediate values · 17 tests OK including six seed formats, malformed stops and session composition. Next GraphQL and status handling.
+- 17:20:33 UTC · parent 708abd3 · authorize exact APQ fallback and reject ambiguous partial search results · 6 protocol tests OK including single and double dispatch. Next transport.

@@ -21,6 +21,7 @@ def graphql(request, approval):
     ext=request.get("extensions",{})
     check(set(ext)<= {"persistedQuery"})
     if ext or "query" not in request:
+        check(type(ext.get("persistedQuery",{}).get("version")) is int)
         check(ext=={"persistedQuery":{"version":1,"sha256Hash":hashlib.sha256(query.encode()).hexdigest()}})
 
 
@@ -116,6 +117,15 @@ def reply(kind,doc,request):
         check(len(entries)==(len(request) if batch else 1))
         check(all(isinstance(x,dict) and x.keys() <= {"data","errors","extensions"} and
                   ("data" in x or x.get("errors")) for x in entries))
+        for entry in entries:
+            if "errors" in entry:
+                errors=entry["errors"]
+                check(isinstance(errors,list) and errors and all(
+                    isinstance(err,dict) and isinstance(err.get("message"),str) for err in errors))
+            if "extensions" in entry:
+                check(isinstance(entry["extensions"],dict))
+            check(isinstance(entry.get("data"),dict) or
+                  entry.get("data") is None and bool(entry.get("errors")))
         successes=[x["data"] for x in entries if isinstance(x.get("data"),dict)]
         check(successes)
         return (successes if batch else successes[0]),any("errors" in x for x in entries)
@@ -148,13 +158,17 @@ def reply(kind,doc,request):
     if kind=="msearch":
         entries=doc["responses"]
         check(len(entries)==len(request)//2)
-        out=[x["hits"] for x in entries if "error" not in x]
+        out=[x["hits"] for x in entries if "error" not in x and not x.get("timed_out")
+             and x.get("_shards",{}).get("failed",0)==0]
         check(out)
         return out,len(out)!=len(entries)
     if kind=="search":
-        check("hits" in doc and not doc.get("timed_out"))
+        check("hits" in doc and not doc.get("timed_out") and not doc.get("error")
+              and doc.get("_shards",{}).get("failed",0)==0)
     elif kind=="solr":
-        check(doc["responseHeader"]["status"]==0 and "response" in doc)
+        header=doc["responseHeader"]
+        check(type(header["status"]) is int and header["status"]==0 and not header.get("partialResults")
+              and "response" in doc and "error" not in doc)
     elif kind=="odata-query":
         check(isinstance(doc["value"],list))
     elif kind=="sparql":

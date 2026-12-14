@@ -166,6 +166,18 @@ def validate_plan(r, domains, limit):
         if "on_status" in step:
             check("resources" in r)
             validate_transition(steps,i)
+        if "apq_fallback" in step:
+            check("resources" in r and i==len(steps)-2 and step["apq_fallback"] is True
+                  and not r["paging"] and not decoder and step["accept"]=="application/json"
+                  and not step["set"] and "provider" not in step and "on_status" not in step)
+            dest=steps[i+1]
+            codec=step["codec"]
+            spec=codec["protocol"]
+            template=codec["template"]
+            check(step["method"]=="POST" and codec["format"]=="json" and spec["kind"]=="graphql"
+                  and isinstance(template,dict) and "query" not in template and "extensions" in template)
+            check(dest==dict({k:v for k,v in step.items() if k!="apq_fallback"},
+                            id=dest["id"],codec=dict(codec,template=dict(template,query=spec["document"]))))
         if "decode" in step:
             from .read_payload import media, mime
             spec=step["decode"]
@@ -173,7 +185,7 @@ def validate_plan(r, domains, limit):
                   and "on_status" not in step and set(spec)=={"format","media","options"}
                   and spec["format"] in ("cbor","msgpack","protobuf","multipart","bson","json")
                   and media(mime(spec))==step["accept"])
-        check(set(step)-{"wire","form_check","on_status","provider","decode"} == set("id method url accept codec mapping headers bindings send set".split()))
+        check(set(step)-{"wire","form_check","on_status","provider","decode","apq_fallback"} == set("id method url accept codec mapping headers bindings send set".split()))
         target = endpoint(step["url"], domains)
         check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.hostname in origins
               and (step["accept"] in MEDIA or "decode" in step or decoder and i==len(steps)-1) and str(httpx.URL(step["url"])) == step["url"])
@@ -504,6 +516,11 @@ def run_plan(client, session, run, rule, expires, limit):
             doc = strict_loads(result.body)
         else:
             doc = document(result)
+        if step.get("apq_fallback") and isinstance(doc,dict) and set(doc)=={"errors"}:
+            error=one(doc["errors"])
+            check(isinstance(error.get("message"),str) and
+                  error["extensions"]["code"]=="PERSISTED_QUERY_NOT_FOUND")
+            continue
         partial = False
         if protocol:
             from .read_payload import unpack
@@ -514,7 +531,7 @@ def run_plan(client, session, run, rule, expires, limit):
                 request_body=decode(request_body,step["wire"]["request"],rule["max_request_bytes"],step["wire"]["ratio"])
             request = unpack(step["codec"]["format"],request_body,step["codec"]["options"])
             doc,partial = reply(protocol["kind"],doc,request)
-        if i < len(rule["steps"]) - 1:
+        if i < len(rule["steps"]) - 1 and not step.get("apq_fallback"):
             check(not partial)
             capture(rule, step, doc, headers, changed, stored, secrets, now())
             continue
