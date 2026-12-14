@@ -58,16 +58,36 @@ def approved(folder, pin, artifact):
     return policy
 
 
+def selection(rule):
+    from shahab_mcp_core.contracts import TOOLS
+    from jsonschema import Draft202012Validator
+    spec, = [spec for spec in TOOLS if spec.name==rule["operation"]]
+    schema=spec.json_schema()
+    supplied={k:v for k,v in rule["filters"].items() if k in schema["properties"]}
+    require(Draft202012Validator(schema).is_valid(supplied))
+    require(supplied.get("page_token") is None)
+    if "limit" in supplied:
+        require(type(supplied["limit"]) is int and 1<=supplied["limit"]<=200)
+    return supplied
+
+
 def inputs(folder, policy, wheel):
     plan_path, profile = folder/"plan.json", folder/"bank.json"
     plan = strict_loads(plan_path.read_bytes())
     loaded = load_profile(profile)
-    require(policy["version"]==3 and policy["core_sha256"]==wheel and len(policy["reads"])==1
+    require(policy["version"] in (3,4) and policy["core_sha256"]==wheel and len(policy["reads"])==1
             and policy["bank_sha256"]==digest(HERE) and not loaded.profile.runtime.replay_directory)
     host.validate(policy,plan,loaded.profile,plan_path,profile)
     rule = policy["reads"][0]
-    require(rule["operation"]=="branches" and set(rule["filters"])==
-            {"province","city","branch_code","query","sort"})
+    selection(rule)
+    if policy["version"]==4:
+        require(plan.get("optional_lock_sha256")==digest(HERE.parent/"requirements-post-optional.lock"))
+        for line in (HERE.parent/"requirements-post-optional.lock").read_text().splitlines():
+            key,version=line.split("==")
+            require(md.version(key)==version)
+        require(not plan.get("unresolved"))
+        require(sum(step.get("wire",{}).get("raw_limit",0) for step in rule["steps"])*rule["pages"]
+                <= policy["total_bytes"])
     require(plan.get("authorization_ref")==policy["approval_ref"] and plan["read_only_ref"]==rule["evidence"]
             and plan["read_only_ref"].strip() and plan["deadline_seconds"] >= policy["seconds"]
             and plan.get("budgets",{}).get("deadline_seconds",policy["seconds"]) >= policy["seconds"])
@@ -78,7 +98,7 @@ WORKER = r'''
 import sys, socket, hashlib, json, logging
 logging.getLogger("httpx").setLevel(logging.WARNING)
 from pathlib import Path
-scripts, mailbox, profile, pins, mode, order = sys.argv[1:]
+scripts, mailbox, profile, pins, mode, scenario = sys.argv[1:]
 if mode=="fixture":
     def offline(event,args):
         if (event=="socket.connect" and args[1][0] in ("127.0.0.1","::1")
@@ -98,12 +118,23 @@ from shahab_mcp_core.profile import load_profile
 from test_host_authority import Provider
 provider=Provider(mailbox)
 loaded=load_profile(profile)
+from shahab_mcp_core.models import response
+from shahab_mcp_core.source import SourceError
+from run_post_candidate import selection
+rule=json.loads((Path(profile).parent/"policy.json").read_bytes())["reads"][0]
+expected=selection(rule)
 class Sample(GenericBankAdapter):
-    def _branches(self,province=None,city=None,branch_code=None,query=None,limit=50,page_token=None):
-        if page_token is not None:
-            raise ValueError("external cursor unavailable")
-        filters=dict(province=province,city=city,branch_code=branch_code,query=query,sort=json.loads(order))
-        return self._read_contract("branches",filters,limit=self._limit(limit,200))
+    def call(self,tool_name,arguments):
+        if tool_name!=rule["operation"] or tool_name not in self.tool_names:
+            return response("blocked")
+        spec,=[x for x in self.tool_specs if x.name==tool_name]
+        defaults={k:v for k,_,v,_ in spec.fields if v is not ...}
+        if (defaults|arguments)!=(defaults|expected):
+            return response("blocked")
+        try:
+            return self._read_contract(tool_name,rule["filters"],limit=arguments.get("limit",1024))
+        except SourceError as exc:
+            return response("blocked",error={"code":exc.code,"message":"read rejected"})
 transport=None
 if mode=="fixture":
     import httpx
@@ -112,6 +143,9 @@ if mode=="fixture":
     page=0
     def observe(req):
         global page
+        if scenario:
+            from unified_stdio import observe_case
+            return observe_case(scenario,req)
         if req.url.path=="/search":
             page+=1
         return reply(req,page)
@@ -123,14 +157,16 @@ run_stdio(loaded,adapter=Sample(loaded,client=source,authorization_provider=prov
 '''
 
 
-async def run(folder, work, policy, artifact, *, live=False, ready=False, approval_pin=None):
+async def run(folder, work, policy, artifact, *, live=False, ready=False, approval_pin=None, scenario="", expected_rows=None):
     from mcp import Client
     from mcp.client.stdio import StdioServerParameters
     loaded, profile, rule = inputs(folder,policy,artifact["wheel"])
-    args = rule["filters"].copy()
-    order = args.pop("sort")
+    args = selection(rule)
     pins = {f:digest(f) for f in (profile,folder/"policy.json",folder/"plan.json",HERE,
         Path(host.__file__),candidate.WHEEL,candidate.LOCK,candidate.MANIFEST)}
+    if policy["version"]==4:
+        lock=HERE.parent/"requirements-post-optional.lock"
+        pins[lock]=digest(lock)
     require(strict_loads((folder/"policy.json").read_bytes()) == policy
             and pins[profile] == policy["profile_sha256"] and pins[folder/"plan.json"] == policy["plan_sha256"]
             and pins[HERE] == policy["bank_sha256"] and pins[Path(host.__file__)] == policy["launcher_sha256"])
@@ -139,6 +175,7 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
         require(pins[folder/"approval.json"]==approval_pin and approved(folder,approval_pin,artifact)==policy)
         require(rule["evidence"]!="synthetic-search-reviewed" and
                 all(not d.endswith(".test") for d in policy["domains"]))
+        require(not (folder/"dispatch.started").exists() and not scenario)
         if ready:
             return dict(status="READY_FOR_APPROVED_LIVE")
         # A reviewed plan cannot be silently retried by restarting this launcher.
@@ -150,10 +187,10 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
     try:
         params = StdioServerParameters(command=sys.executable,cwd=str(work),args=["-I","-B","-c",WORKER,
             str(HERE.parent),str(h.channel()),str(profile),json.dumps({str(k):v for k,v in pins.items()}),
-            "approved" if live else "fixture",json.dumps(order)])
+            "approved" if live else "fixture",scenario])
         async with asyncio.timeout(policy["seconds"]), Client(params,read_timeout_seconds=policy["seconds"]) as client:
             require(len((await client.list_tools()).tools)==15)
-            result = (await client.call_tool(loaded.profile.tool_prefix+"_branches",args)).structured_content
+            result = (await client.call_tool(loaded.profile.tool_prefix+"_"+rule["operation"],args)).structured_content
             require(result["status"] in ("ok","not_found"))
     finally:
         h.close()
@@ -161,16 +198,19 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
     rows = result["data"]["items"]
     if not live:
         from r01_fixture import SECRETS
-        count = rule["pages"]
-        require(result["status"]=="ok" and len(rows)==count and h.requests==len(rule["steps"])+count-1)
+        count = rule["pages"] if expected_rows is None else expected_rows
+        require(result["status"]=="ok" and len(rows)==count and h.requests==len(rule["steps"])+rule["pages"]-1)
         for secret in (*SECRETS,"cursor_nonce"):
             require(secret not in json.dumps(result) and not any(
                 secret.encode() in p.read_bytes() for p in work.rglob("*") if p.is_file()))
     receipts = [json.loads(line) for line in audit.read_text().splitlines()]
     pairs = [[r["request_sha256"],r["sha256"]] for r in receipts if r.get("redacted")]
     require(len(pairs)==h.requests)
-    return dict(status="LIVE_PASS" if live else "PREFLIGHT_PASS",requests=h.requests,decoded_bytes=h.used,
-                records=len(rows),policy=pins[folder/"policy.json"],receipts=pairs)
+    evidence=dict(status="PENDING_OWNER_REVIEW" if live else "PREFLIGHT_PASS",requests=h.requests,
+                  decoded_bytes=h.used,records=len(rows),policy=pins[folder/"policy.json"],receipts=pairs)
+    if live:
+        evidence.update(items=rows,sources=result["sources"],freshness=result["freshness"],technical=result["status"])
+    return evidence
 
 
 async def preflight(artifact):
