@@ -78,3 +78,31 @@ class Bindings(unittest.TestCase):
                             (dict(kind="css",selector="div *",attr="value"),"text/html")):
             with self.assertRaises(ValueError):
                 validate_source(source,dict(accept=mime))
+
+    def test_keyset(self):
+        from test_payload import payload_plan
+        for direction in ("asc","desc"):
+            for bad in (None,"repeat","mismatch","missing"):
+                start,first,last=(10,20,30) if direction=="asc" else (30,20,10)
+                def change(p):
+                    r=payload_plan(p,"json","application/json",{"after":{"$field":"position"}})
+                    r.update(pages=2,paging=dict(kind="keyset",key="code",field="position",order=direction,
+                             start=start,source=dict(kind="json",path=["next"])))
+                    r["steps"][0]["codec"]["schema"]["properties"]["position"]=dict(type="integer")
+                def respond(req):
+                    self.assertEqual(json.loads(req.content)["after"],start if len(sent)==1 else first)
+                    number=first if len(sent)==1 or bad=="repeat" else last
+                    obj={"data":{"فهرست":[{"کد":str(number)}]}}
+                    if bad!="missing":
+                        obj["next"]=(first+(bad=="mismatch")) if len(sent)==1 else None
+                    return httpx.Response(200,json=obj)
+                with self.subTest(direction=direction,bad=bad),exercise(respond,change=change) as (a,h,sent):
+                    if bad in ("repeat","mismatch"):
+                        with self.assertRaises(SourceError):
+                            search(a)
+                    elif bad=="missing":
+                        self.assertEqual(search(a).status,"partial")
+                    else:
+                        result=search(a)
+                        self.assertEqual([x["code"] for x in result.data["items"]],[str(first),str(last)])
+                    self.assertEqual(len(sent),1 if bad in ("missing","mismatch") else 2)

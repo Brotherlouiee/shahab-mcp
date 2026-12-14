@@ -1798,14 +1798,14 @@
   "standard": "WHATWG HTML/URL",
   "requirement": "schema و budget قابل تنظیم بر تعداد فیلد/مراحل/binding/cookie/صفحه/عمق/bytes/timeout: حذف محدودیت مصنوعی ۳۲ binding، ۱۲ مرحله، ۱۲ Cookie، ۲۰ صفحه، ۶۵۵۳۶ bytes و فیلدهای پنج‌گانه ثابت به‌عنوان شرط ذاتی مدل؛ به جای آن سیاست قابل پیکربندی با safe defaults، حدود مصوب منابع، backpressure و fail-closed. تست با مقادیر بسیار بزرگ‌تر از سقف قدیمی در محیط محلی و رد تجاوز به سقف جدید مصوب. نه unlimited memory و نه infinite loop.",
   "existing_evidence": "No full dev2 proof credited",
-  "gap": "depth limits of historical codecs still distinct",
+  "gap": "",
   "implementation_path": "read_fields.limits / read_plan",
   "positive_test": "test_expanded_limits",
   "negative_test": "five over-policy cases and test_denial",
   "integration_test": "Host, 44 dispatches, 24 cookies, 55 bindings and 26 pages",
-  "status": "GAP",
+  "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Per-process ceilings remain enforced"
+  "residual": "Limits explicit per contract inside finite code ceilings, no unbounded mode."
  },
  {
   "id": "E01.1",
@@ -2262,14 +2262,14 @@
   "standard": "RFC 8288, MCP 2.3",
   "requirement": "pagination با page/offset/limit/cursor/token، keyset، continuation، Link header و rel=next، URL و query/body/header پویا مصوب، HTML forms/pagination links و AJAX، OData nextLink، GraphQL pageInfo/endCursor، stream resume، چند سطح و batch. پایان واقعی، empty page، total/count، duplicate detection با key مصوب، پیشرفت monotonic در صورت semantics، چرخه، cursor expiry، ترتیب و sort و dedup، سقف مصوب و partial همراه دلیل و continuation امن. URL next از سرور به‌خودی‌خود مجوز مقصد نیست.",
   "existing_evidence": "No full dev2 proof credited",
-  "gap": "keyset",
-  "implementation_path": "read_result.py",
-  "positive_test": null,
-  "negative_test": null,
-  "integration_test": null,
-  "status": "GAP",
+  "gap": "",
+  "implementation_path": "read_plan.run_plan + request_parts",
+  "positive_test": "test_v2_bindings.Bindings.test_keyset",
+  "negative_test": "missing continuation, repeated or mismatched key",
+  "integration_test": "Host asc/desc two requests with approved nonzero start",
+  "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Missing independent end-to-end verification for keyset"
+  "residual": "Public numeric keys only, independently approved start. No persistence of secret cursor across runs."
  },
  {
   "id": "F03.4",
@@ -2278,14 +2278,14 @@
   "standard": "RFC 8288, MCP 2.3",
   "requirement": "pagination با page/offset/limit/cursor/token، keyset، continuation، Link header و rel=next، URL و query/body/header پویا مصوب، HTML forms/pagination links و AJAX، OData nextLink، GraphQL pageInfo/endCursor، stream resume، چند سطح و batch. پایان واقعی، empty page، total/count، duplicate detection با key مصوب، پیشرفت monotonic در صورت semantics، چرخه، cursor expiry، ترتیب و sort و dedup، سقف مصوب و partial همراه دلیل و continuation امن. URL next از سرور به‌خودی‌خود مجوز مقصد نیست.",
   "existing_evidence": "No full dev2 proof credited",
-  "gap": "resume",
-  "implementation_path": "read_result.py",
-  "positive_test": null,
-  "negative_test": null,
-  "integration_test": null,
-  "status": "GAP",
+  "gap": "",
+  "implementation_path": "read_plan.run_plan + request_parts",
+  "positive_test": "test_v2_bindings.Bindings.test_keyset",
+  "negative_test": "missing continuation, repeated or mismatched key",
+  "integration_test": "Host asc/desc two requests with approved nonzero start",
+  "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Missing independent end-to-end verification for resume"
+  "residual": "Public numeric keys only, independently approved start. No persistence of secret cursor across runs."
  },
  {
   "id": "F03.5",

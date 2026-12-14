@@ -276,7 +276,12 @@ def validate_plan(r, domains, limit):
                     validate_source(paging["source"],step)
                 check(not any(b["to"]=="query" for b in step["bindings"]))
             else:
-                check(set(paging) == {"kind", "field", "source"} and paging["kind"] in ("page", "offset", "cursor"))
+                if paging["kind"]=="keyset":
+                    check("resources" in r and set(paging)=={"kind","field","key","source","start","order"}
+                          and paging["key"] in result["fields"].values() and paging["order"] in ("asc","desc")
+                          and type(paging["start"]) is int and 0<=paging["start"]<2**63)
+                else:
+                    check(set(paging) == {"kind", "field", "source"} and paging["kind"] in ("page", "offset", "cursor"))
                 validate_source(paging["source"], step)
                 fields.append(paging["field"])
         codec = step["codec"]
@@ -485,13 +490,14 @@ def run_plan(client, session, run, rule, expires, limit):
     rows, sources = [], []
     known=set()
     paging = rule["paging"]
-    page = {"offset": 0, "page": 1, "cursor": None, "next_url":None}[paging["kind"]] if paging else None
+    page = {"offset": 0, "page": 1, "cursor": None, "next_url":None,"keyset":paging.get("start")}[paging["kind"]] if paging else None
     parent = None
     jar = client._http().cookies
     status = "partial"
     for i in range(count(rule)):
         step = at(rule, i)
-        parts = request_parts(rule, step, stored, page, expires, jar)
+        position=page if i>=len(rule["steps"])-1 else None
+        parts = request_parts(rule, step, stored, position, expires, jar)
         check(now() < parts[-1])
         if "provider" in step:
             from .authorization import provider_headers
@@ -605,6 +611,18 @@ def run_plan(client, session, run, rule, expires, limit):
             if next_value is not None and paging["kind"] == "cursor":
                 check(type(next_value) is str and VALUE.fullmatch(next_value))
                 secrets.add(next_value)
+        if paging and paging["kind"]=="keyset":
+            previous=page
+            for item in items:
+                value=item[paging["key"]]
+                if isinstance(value,str):
+                    check(re.fullmatch(r"0|[1-9][0-9]{0,18}",value))
+                    value=int(value)
+                check(type(value) is int and 0<=value<2**63)
+                check(value>previous if paging["order"]=="asc" else value<previous)
+                previous=value
+            if next_value is not None:
+                check(items and type(next_value) is int and next_value==previous)
         fresh=[]
         for item in items:
             key=item[paging["key"]] if paging and paging["kind"]=="next_url" else tuple(sorted(item.items()))
@@ -627,7 +645,7 @@ def run_plan(client, session, run, rule, expires, limit):
                 break
             check(isinstance(next_value,str) and "#" not in next_value and
                   SourceClient.canonical_url(urljoin(step["url"],next_value))==at(rule,i+1)["url"])
-        elif paging["kind"] != "cursor":
+        elif paging["kind"] not in ("cursor","keyset"):
             if isinstance(next_value, str) and re.fullmatch("[0-9]{1,15}", next_value):
                 next_value = int(next_value)
             check(type(next_value) is int and next_value == page + (1 if paging["kind"] == "page" else len(items)))
