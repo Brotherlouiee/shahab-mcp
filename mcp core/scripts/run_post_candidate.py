@@ -68,14 +68,15 @@ def inputs(folder, policy, wheel):
     rule = policy["reads"][0]
     require(rule["operation"]=="branches" and set(rule["filters"])==
             {"province","city","branch_code","query","sort"})
-    require(plan["authorization_ref"]==policy["approval_ref"] and plan["read_only_ref"]==rule["evidence"]
+    require(plan.get("authorization_ref")==policy["approval_ref"] and plan["read_only_ref"]==rule["evidence"]
             and plan["read_only_ref"].strip() and plan["deadline_seconds"] >= policy["seconds"]
             and plan.get("budgets",{}).get("deadline_seconds",policy["seconds"]) >= policy["seconds"])
     return loaded, profile, rule
 
 
 WORKER = r'''
-import sys, socket, hashlib, json
+import sys, socket, hashlib, json, logging
+logging.getLogger("httpx").setLevel(logging.WARNING)
 from pathlib import Path
 scripts, mailbox, profile, pins, mode, order = sys.argv[1:]
 if mode=="fixture":
@@ -122,7 +123,7 @@ run_stdio(loaded,adapter=Sample(loaded,client=source,authorization_provider=prov
 '''
 
 
-async def run(folder, work, policy, artifact, *, live=False, ready=False):
+async def run(folder, work, policy, artifact, *, live=False, ready=False, approval_pin=None):
     from mcp import Client
     from mcp.client.stdio import StdioServerParameters
     loaded, profile, rule = inputs(folder,policy,artifact["wheel"])
@@ -130,8 +131,12 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False):
     order = args.pop("sort")
     pins = {f:digest(f) for f in (profile,folder/"policy.json",folder/"plan.json",HERE,
         Path(host.__file__),candidate.WHEEL,candidate.LOCK,candidate.MANIFEST)}
+    require(strict_loads((folder/"policy.json").read_bytes()) == policy
+            and pins[profile] == policy["profile_sha256"] and pins[folder/"plan.json"] == policy["plan_sha256"]
+            and pins[HERE] == policy["bank_sha256"] and pins[Path(host.__file__)] == policy["launcher_sha256"])
     if live:
         pins[folder/"approval.json"] = digest(folder/"approval.json")
+        require(pins[folder/"approval.json"]==approval_pin and approved(folder,approval_pin,artifact)==policy)
         require(rule["evidence"]!="synthetic-search-reviewed" and
                 all(not d.endswith(".test") for d in policy["domains"]))
         if ready:
@@ -204,7 +209,7 @@ def main():
         folder = ns.bundle.resolve(strict=True)
         policy = approved(folder,ns.approval_sha256,artifact)
         with tempfile.TemporaryDirectory() as work:
-            result = asyncio.run(run(folder,Path(work),policy,artifact,live=True,ready=ns.mode=="ready"))
+            result = asyncio.run(run(folder,Path(work),policy,artifact,live=True,ready=ns.mode=="ready",approval_pin=ns.approval_sha256))
     print(json.dumps(dict(artifact=artifact,**result)))
 
 
