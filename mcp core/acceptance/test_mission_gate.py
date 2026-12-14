@@ -80,6 +80,23 @@ class MissionGateTests(unittest.TestCase):
                                                  for name in L3_CHECKS},
                                       "effectiveness_evidence": [self.ev(bid + ".txt", b"synthetic evidence")]} 
                                      for bid in ("B1", "B2")]}
+        self.bind_review_axes()
+
+    def bind_review_axes(self):
+        for row in self.review["behaviors"]:
+            bid = row["id"]
+            behavior = next(b for req in self.doc["requirements"] for b in req["behaviors"] if b["id"] == bid)
+            tests = [t for t in self.doc["tests"] if t["id"] in behavior["tests"]]
+            lanes = {lane for t in tests for lane in t["lanes"]}
+            refs = [r["raw_log"] for r in self.execution["runs"] if r["id"] in lanes]
+            contract_ref = {"path": "approval.json", "sha256": self.pin}
+            for axis, check in row["checks"].items():
+                check.update(criterion={"requirement": "R1", "behavior": bid, "axis": axis,
+                                        "contract_sha256": self.pin},
+                             source_refs=[contract_ref, *row["implementation_refs"], *row["assessment_refs"]],
+                             evidence_refs=[*refs, *row["effectiveness_evidence"],
+                                            *(f["raw_log"] for f in self.execution["faults"]
+                                              if f["id"] in {c["id"] for c in behavior["effectiveness"]["cases"]})])
 
     def git(self, *args):
         return subprocess.check_output(["git", "-C", str(self.repo), *args], stderr=subprocess.PIPE)
@@ -120,7 +137,9 @@ class MissionGateTests(unittest.TestCase):
         if owner:
             owner_doc = {"identity": self.identity.copy(), "execution_sha256": epin,
                          "independent_review_sha256": rpin, "decision": "APPROVED",
-                         "owner_ref": "synthetic decision only"} if decision is None else decision
+                         "owner_ref": "synthetic decision only", "semantic_review": {
+                             "decision": "CONFIRMED_ALL_CLAIMS", "review_sha256": rpin,
+                             "behavior_ids": ["B1", "B2"], "axes": list(L3_CHECKS)}} if decision is None else decision
             opts.update(decision=encoded(owner_doc), decision_pin=digest(encoded(owner_doc)))
         return assess(self.candidate, "approval.json", self.pin, **opts)
 
@@ -131,6 +150,8 @@ class MissionGateTests(unittest.TestCase):
                          "candidate_commit": self.candidate.commit}
         self.execution["identity"] = self.identity.copy()
         self.review["identity"] = self.identity.copy()
+        if self.doc["schema_version"] == 2:
+            self.bind_review_axes()
 
     def install_fault_case(self, weak=False):
         # Real isolated Python assertion: valid implementation returns 1; mutant returns 2.
@@ -167,13 +188,14 @@ class MissionGateTests(unittest.TestCase):
             "raw_log": self.ev("fault.log", b"Mutant execution\n" + result.stdout + result.stderr),
             "test_rows": [{"id": "T2", "status": status, "started": True, "subtests": []}]}]
         self.assertEqual(status, "PASS" if weak else "FAIL")
+        self.bind_review_axes()
         return mutant
 
     def test_actual_mutant_detected_by_real_assertion(self):
         self.install_fault_case()
         result = self.full()
-        self.assertEqual(result["status"], "READY_FOR_OWNER_REVIEW")
-        self.assertEqual(result["rows"][1]["effectiveness"], "PASS")
+        self.assertEqual(result["status"], "OWNER_SEMANTIC_REVIEW_REQUIRED")
+        self.assertEqual(result["rows"][1]["effectiveness"], "CLAIM_SUPPORTED_STRUCTURALLY")
 
     def test_actual_surviving_mutant_blocks_green_baseline(self):
         self.install_fault_case(weak=True)
@@ -298,7 +320,7 @@ class MissionGateTests(unittest.TestCase):
         self.assertEqual(self.preflight(self.commit())["status"], "CONTRACT_INTEGRITY_OK")
 
     def test_all_levels_require_separate_owner_decision(self):
-        self.assertEqual(self.full()["status"], "READY_FOR_OWNER_REVIEW")
+        self.assertEqual(self.full()["status"], "OWNER_SEMANTIC_REVIEW_REQUIRED")
         self.assertEqual(self.full(owner=True)["status"], "OWNER_DECISION_PIN_VERIFIED")
 
     def test_level3_not_inferred_from_test_pass(self):
@@ -340,6 +362,98 @@ class MissionGateTests(unittest.TestCase):
         result["runs"][0]["return_code"] = 1
         self.assertEqual(self.full(execution=result)["status"], "NOT_ACCEPTABLE")
 
+    def test_mixed_suite_preserves_individual_results(self):
+        execution = copy.deepcopy(self.execution)
+        execution["runs"][0]["return_code"] = 1
+        execution["runs"][0]["test_rows"][1]["status"] = "FAIL"
+        result = self.full(execution=execution)
+        self.assertEqual(result["status"], "NOT_ACCEPTABLE")
+        self.assertEqual([r["L2"] for r in result["rows"]], ["PASS", "FAIL"])
+        self.assertEqual([r["status"] for r in result["suite_gates"]], ["FAIL", "PASS"])
+        self.assertEqual([t["raw_status"] for t in result["test_outcomes"]], ["PASS", "FAIL", "PASS"])
+        with self.assertRaisesRegex(GateError, "cannot_approve"):
+            self.full(execution=execution, owner=True)
+
+    def test_nonzero_process_or_extra_failure_blocks_without_relabeling(self):
+        for extra in (False, True):
+            execution = copy.deepcopy(self.execution)
+            if extra:
+                execution["runs"][0]["test_rows"].append({"id": "SUPPLEMENT", "status": "FAIL", "started": True, "subtests": []})
+            else:
+                execution["runs"][0]["return_code"] = 1
+            result = self.full(execution=execution)
+            self.assertEqual(result["status"], "NOT_ACCEPTABLE")
+            self.assertEqual([r["L2"] for r in result["rows"]], ["PASS", "PASS"])
+            self.assertEqual(result["suite_gates"][0]["status"], "FAIL")
+
+    def test_unstarted_skip_and_unknown_not_false_fail(self):
+        for status, started, expected in (("SKIP", True, "NOT_RUN"), ("PASS", False, "NOT_RUN"),
+                                          ("XFAIL", True, "UNVERIFIED")):
+            execution = copy.deepcopy(self.execution)
+            execution["runs"][0]["test_rows"][1].update(status=status, started=started)
+            result = self.full(execution=execution)
+            self.assertEqual(result["rows"][1]["L2"], expected)
+            self.assertEqual(result["rows"][0]["L2"], "PASS")
+            self.assertEqual(result["status"], "NOT_ACCEPTABLE")
+
+    def test_axis_evidence_not_just_reason(self):
+        review = copy.deepcopy(self.review)
+        review["behaviors"][0]["checks"]["scope"] = {"status": "PASS", "rationale": "fabricated"}
+        with self.assertRaisesRegex(GateError, "fields:l3_check:scope"):
+            self.full(review=review)
+        review = copy.deepcopy(self.review)
+        review["behaviors"][0]["checks"]["oracle"]["source_refs"] = [{"path": "src.py", "start_line": 1, "end_line": 1}]
+        with self.assertRaisesRegex(GateError, "l3_axis_source_coverage"):
+            self.full(review=review)
+        review = copy.deepcopy(self.review)
+        review["behaviors"][0]["checks"]["assertions"]["evidence_refs"] = [self.execution["artifacts"]["example-artifact"]]
+        with self.assertRaisesRegex(GateError, "l3_axis_execution_coverage"):
+            self.full(review=review)
+        review = copy.deepcopy(self.review)
+        review["behaviors"][0]["checks"]["scope"]["criterion"]["behavior"] = "B2"
+        with self.assertRaisesRegex(GateError, "l3_criterion_mismatch"):
+            self.full(review=review)
+
+    def test_self_pinned_semantic_claim_remains_unverified(self):
+        review = copy.deepcopy(self.review)
+        for row in review["behaviors"]:
+            row["rationale"] = "Intentionally false fixture claim"
+            for c in row["checks"].values():
+                c["rationale"] = "Intentionally false fixture rationale"
+        result = self.full(review=review)
+        self.assertEqual(result["status"], "OWNER_SEMANTIC_REVIEW_REQUIRED")
+        self.assertEqual(result["acceptance"], "NOT_ACCEPTED")
+        self.assertFalse(result["semantic_truth_verified_by_machine"])
+        self.assertTrue(all(r["L3"] == "UNVERIFIED" and r["L3_claim"] == "PASS" for r in result["rows"]))
+
+    def test_ordinary_approval_cannot_replace_semantic_adjudication(self):
+        decision = {"identity": self.identity.copy(), "execution_sha256": digest(encoded(self.execution)),
+                    "independent_review_sha256": digest(encoded(self.review)), "decision": "APPROVED",
+                    "owner_ref": "synthetic owner"}
+        with self.assertRaisesRegex(GateError, "fields:owner_decision"):
+            self.full(owner=True, decision=decision)
+        decision["semantic_review"] = {"decision": "CONFIRMED_ALL_CLAIMS", "review_sha256": digest(encoded(self.review)),
+                                       "behavior_ids": ["B1"], "axes": list(L3_CHECKS)}
+        with self.assertRaisesRegex(GateError, "owner_semantic_review_mismatch"):
+            self.full(owner=True, decision=decision)
+
+    def test_frozen_direct_comparison_catches_false_pass(self):
+        self.doc["tests"][1]["comparisons"] = {"linux": [{"id": "exact", "expected_file": "oracle.bin"}]}
+        self.bind()
+        row = self.execution["runs"][0]["test_rows"][1]
+        row["comparisons"] = [{"id": "exact", "actual": self.ev("observed.bin", b"wrong")}]
+        result = self.full()
+        self.assertEqual(result["status"], "NOT_ACCEPTABLE")
+        self.assertEqual(result["rows"][1]["L2"], "FAIL")
+        self.assertEqual(result["rows"][1]["L3"], "FAIL")
+        self.assertEqual(result["test_outcomes"][1]["raw_status"], "PASS")
+        self.assertEqual(result["test_outcomes"][1]["comparisons"][0]["status"], "FAIL")
+        row["comparisons"][0]["actual"] = self.ev("observed.bin", b"\x00\xff\x01")
+        self.assertEqual(self.full()["status"], "OWNER_SEMANTIC_REVIEW_REQUIRED")
+        row["comparisons"] = []
+        with self.assertRaisesRegex(GateError, "comparison_inventory_mismatch"):
+            self.full()
+
     def test_no_missing_review_rows_or_oracle(self):
         review = copy.deepcopy(self.review)
         review["behaviors"].pop()
@@ -373,7 +487,7 @@ class MissionGateTests(unittest.TestCase):
         decision = {"identity": {**self.identity, "candidate_commit": "0" * 40},
                     "execution_sha256": digest(encoded(self.execution)),
                     "independent_review_sha256": digest(encoded(self.review)),
-                    "decision": "APPROVED", "owner_ref": "synthetic only"}
+                    "decision": "APPROVED", "owner_ref": "synthetic only", "semantic_review": {}}
         with self.assertRaisesRegex(GateError, "owner_decision_mismatch"):
             self.full(owner=True, decision=decision)
 

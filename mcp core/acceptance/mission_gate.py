@@ -89,6 +89,7 @@ class Candidate:
         actual = self.git("rev-parse", "--verify", commit + "^{commit}").decode().strip()
         require(actual == commit, "candidate_commit_mismatch")
         self.commit = commit
+        self._read_cache = {}
 
     def git(self, *args):
         try:
@@ -100,6 +101,8 @@ class Candidate:
 
     def read(self, rel):
         rel = path_name(rel)
+        if rel in self._read_cache:
+            return self._read_cache[rel]
         entries = self.git("ls-tree", "-z", "--full-tree", self.commit, "--", rel)
         parts = entries.split(b"\x00")
         require(len(parts) == 2 and parts[1] == b"" and b"\t" in parts[0],
@@ -108,10 +111,12 @@ class Candidate:
         mode, kind, oid = header.split()
         require(mode in (b"100644", b"100755") and kind == b"blob"
                 and name == rel.encode("utf-8"), "not_regular_git_file:" + rel)
-        return self.git("cat-file", "blob", oid.decode("ascii"))
+        raw = self.git("cat-file", "blob", oid.decode("ascii"))
+        self._read_cache[rel] = raw
+        return raw
 
 
-def evidence_bytes(root, ref):
+def evidence_bytes(root, ref, *, allow_empty=False):
     fields(ref, "path sha256", "evidence")
     rel = path_name(ref["path"])
     require(sha(ref["sha256"]), "invalid_evidence_hash")
@@ -123,7 +128,7 @@ def evidence_bytes(root, ref):
     require(target.is_file() and target.resolve().is_relative_to(root),
             "evidence_missing:" + rel)
     raw = target.read_bytes()
-    require(bool(raw) and digest(raw) == ref["sha256"], "evidence_hash_mismatch:" + rel)
+    require((allow_empty or bool(raw)) and digest(raw) == ref["sha256"], "evidence_hash_mismatch:" + rel)
     return raw
 
 
@@ -151,7 +156,8 @@ def contract(candidate, rel, pin):
     tests = inventory(doc["tests"], "tests")
     lanes = {}
     for tid, test in tests.items():
-        fields(test, "id file assertion expected oracle_files lanes required_subtests", "test:" + tid)
+        fields(test, "id file assertion expected oracle_files lanes required_subtests"
+               + (" comparisons" if "comparisons" in test else ""), "test:" + tid)
         require(test["file"] in doc["frozen_files"] and nonempty(test["assertion"])
                 and nonempty(test["expected"]), "test_not_frozen_or_undefined:" + tid)
         require(unique(test["oracle_files"], tid + ":oracles") <= doc["frozen_files"].keys(),
@@ -163,6 +169,16 @@ def contract(candidate, rel, pin):
         for lane in test_lanes:
             unique(required_subtests[lane], tid + ":subtests:" + lane, empty=True)
             lanes.setdefault(lane, set()).add(tid)
+        # Optional, independently approved direct byte comparisons. Use a frozen
+        # canonical representation for structured data; no universal serialization.
+        comparisons = test.get("comparisons", {})
+        require(type(comparisons) is dict and set(comparisons) <= test_lanes,
+                "comparison_lane_inventory:" + tid)
+        for lane, planned in comparisons.items():
+            for cid, comparison in inventory(planned, tid + ":comparisons:" + lane).items():
+                fields(comparison, "id expected_file", "comparison:" + cid)
+                require(comparison["expected_file"] in test["oracle_files"],
+                        "comparison_oracle_not_frozen:" + cid)
     reqs = inventory(doc["requirements"], "requirements")
     require(bool(reqs), "empty_requirement_inventory")
     behaviors = {}
@@ -243,7 +259,7 @@ def verified_execution(candidate, pin, doc, lanes, raw, expected, evidence_root)
     tests = {t["id"]: t for t in doc["tests"]}
     runs = inventory(execution["runs"], "runs")
     require(set(runs) == set(lanes), "required_lane_inventory_mismatch")
-    results = {}
+    results, outcomes, suite_gates = {}, {}, {}
     for lane, run in runs.items():
         fields(run, "id return_code raw_log test_rows", "run:" + lane)
         require(type(run["return_code"]) is int, "invalid_return_code:" + lane)
@@ -252,7 +268,8 @@ def verified_execution(candidate, pin, doc, lanes, raw, expected, evidence_root)
         require(lanes[lane] <= rows.keys(), "missing_required_test:" + lane)
         suite_ok = run["return_code"] == 0
         for tid, row in rows.items():
-            fields(row, "id status started subtests", "test_result:" + tid)
+            fields(row, "id status started subtests" + (" comparisons" if "comparisons" in row else ""),
+                   "test_result:" + tid)
             require(type(row["started"]) is bool and nonempty(row["status"]), "invalid_test_result:" + tid)
             sub = inventory(row["subtests"], "subtests:" + tid)
             for subrow in sub.values():
@@ -261,15 +278,44 @@ def verified_execution(candidate, pin, doc, lanes, raw, expected, evidence_root)
             if tid in lanes[lane]:
                 require(set(tests[tid]["required_subtests"][lane]) <= sub.keys(),
                         "missing_required_subtest:" + tid)
-            passed = row["started"] is True and row["status"] in ("PASS", "OK") and all(
+            planned = inventory(tests.get(tid, {}).get("comparisons", {}).get(lane, []), "planned_comparisons")
+            actual = inventory(row.get("comparisons", []), "observed_comparisons")
+            require(set(planned) == set(actual), "comparison_inventory_mismatch:" + lane + ":" + tid)
+            comparisons = []
+            for cid, comparison in planned.items():
+                ref = actual[cid]
+                fields(ref, "id actual", "observed_comparison:" + cid)
+                actual_bytes = evidence_bytes(evidence_root, ref["actual"], allow_empty=True)
+                expected_bytes = candidate.read(comparison["expected_file"])
+                comparisons.append({"id": cid, "expected_file": comparison["expected_file"],
+                                    "expected_sha256": digest(expected_bytes), "actual": ref["actual"],
+                                    "status": "PASS" if actual_bytes == expected_bytes else "FAIL"})
+            raw_pass = row["started"] is True and row["status"] in ("PASS", "OK") and all(
                 subrow["status"] in ("PASS", "OK") for subrow in sub.values())
+            comparison_ok = all(c["status"] == "PASS" for c in comparisons)
+            passed = raw_pass and comparison_ok
+            statuses = [row["status"], *(sr["status"] for sr in sub.values())]
+            if not row["started"]:
+                outcome = "NOT_RUN"
+            elif any(v in ("FAIL", "ERROR") for v in statuses) or not comparison_ok:
+                outcome = "FAIL"
+            elif passed:
+                outcome = "PASS"
+            elif any(v in ("SKIP", "SKIPPED", "NOT_RUN") for v in statuses):
+                outcome = "NOT_RUN"
+            else:
+                outcome = "UNVERIFIED"
             results[lane, tid] = passed
+            outcomes[lane, tid] = {"lane": lane, "test": tid, "raw_status": row["status"],
+                                   "started": row["started"], "subtests": row["subtests"],
+                                   "comparisons": comparisons, "outcome": outcome,
+                                   "required": tid in lanes[lane]}
             suite_ok = suite_ok and passed
-        # A failing extra test or failing process cannot be hidden by required rows.
-        if not suite_ok:
-            for tid in lanes[lane]:
-                results[lane, tid] = False
-    return results, execution
+        # Preserve each observed test outcome. A nonzero process or supplemental
+        # failure blocks the whole lane, not the already observed successful tests.
+        suite_gates[lane] = {"lane": lane, "return_code": run["return_code"],
+                             "status": "PASS" if suite_ok else "FAIL"}
+    return results, execution, outcomes, suite_gates
 
 
 def verify_faults(candidate, contract_path, doc, behaviors, lanes, execution, baseline, evidence_root):
@@ -331,7 +377,8 @@ def locator(candidate, ref):
             "invalid_source_range:" + ref["path"])
 
 
-def verified_review(candidate, pin, doc, behaviors, execution_pin, raw, expected, evidence_root):
+def verified_review(candidate, contract_path, pin, doc, behaviors, execution_pin, raw, expected,
+                    evidence_root, execution):
     review = pinned(raw, expected, "independent_review")
     fields(review, "identity execution_sha256 reviewer_ref behaviors", "review")
     require(review["identity"] == identity(candidate, pin, doc) and
@@ -339,6 +386,9 @@ def verified_review(candidate, pin, doc, behaviors, execution_pin, raw, expected
             "review_identity_mismatch")
     rows = inventory(review["behaviors"], "review_behaviors")
     require(set(rows) == set(behaviors), "review_behavior_inventory_mismatch")
+    tests = {t["id"]: t for t in doc["tests"]}
+    runs = {r["id"]: r for r in execution["runs"]}
+    fault_cases = {r["id"]: r for r in execution["faults"]}
     for bid, row in rows.items():
         fields(row, "id L1 L3 implementation_refs assessment_refs rationale checks effectiveness_evidence"
                if doc["schema_version"] == 2 else "id L1 L3 implementation_refs assessment_refs rationale",
@@ -356,9 +406,36 @@ def verified_review(candidate, pin, doc, behaviors, execution_pin, raw, expected
             checks = row["checks"]
             require(type(checks) is dict and set(checks) == set(L3_CHECKS), "l3_check_inventory:" + bid)
             for name, check in checks.items():
-                fields(check, "status rationale", "l3_check:" + name)
+                fields(check, "status rationale criterion source_refs evidence_refs", "l3_check:" + name)
                 require(check["status"] in REVIEW_STATUSES and nonempty(check["rationale"]),
                         "invalid_l3_check:" + name)
+                require(check["criterion"] == {"requirement": behaviors[bid][0], "behavior": bid,
+                                               "axis": name, "contract_sha256": pin},
+                        "l3_criterion_mismatch:" + bid + ":" + name)
+                for key in ("source_refs", "evidence_refs"):
+                    require(type(check[key]) is list and (check["status"] != "PASS" or bool(check[key])),
+                            "l3_axis_evidence_missing:" + bid + ":" + name + ":" + key)
+                for ref in check["source_refs"]:
+                    locator(candidate, ref)
+                for ref in check["evidence_refs"]:
+                    evidence_bytes(evidence_root, ref, allow_empty=True)
+                if check["status"] == "PASS":
+                    assigned = behaviors[bid][1]
+                    implementation = {ref["path"] for ref in row["implementation_refs"]}
+                    test_paths = {tests[tid]["file"] for tid in assigned}
+                    oracle_paths = {path for tid in assigned for path in tests[tid]["oracle_files"]}
+                    required_paths = {"scope": {contract_path}, "implementation": implementation,
+                                      "assertions": test_paths, "oracle": oracle_paths,
+                                      "limits_and_interactions": implementation | {contract_path},
+                                      "effectiveness": test_paths}[name]
+                    require(bool(required_paths) and required_paths <= {ref["path"] for ref in check["source_refs"]},
+                            "l3_axis_source_coverage:" + bid + ":" + name)
+                    # Source paths alone are insufficient: bind all relevant independent
+                    # lane logs to each passing axis. Reuse the same legitimate log.
+                    required_logs = { (runs[lane]["raw_log"]["path"], runs[lane]["raw_log"]["sha256"])
+                                     for tid in assigned for lane in tests[tid]["lanes"] }
+                    recorded = {(ref["path"], ref["sha256"]) for ref in check["evidence_refs"]}
+                    require(required_logs <= recorded, "l3_axis_execution_coverage:" + bid + ":" + name)
             require(row["L3"] != "PASS" or all(c["status"] == "PASS" for c in checks.values()),
                     "l3_check_not_passed:" + bid)
             plan = next(b["effectiveness"] for req in doc["requirements"]
@@ -369,6 +446,12 @@ def verified_review(candidate, pin, doc, behaviors, execution_pin, raw, expected
                     or row["L3"] != "PASS" or bool(refs)), "alternative_evidence_missing:" + bid)
             for ref in refs:
                 evidence_bytes(evidence_root, ref)
+            if checks["effectiveness"]["status"] == "PASS":
+                recorded = {(ref["path"], ref["sha256"]) for ref in checks["effectiveness"]["evidence_refs"]}
+                required_refs = refs if method == "INDEPENDENT_ALTERNATIVE" else [
+                    fault_cases[f["id"]]["raw_log"] for f in plan["cases"]]
+                require({(ref["path"], ref["sha256"]) for ref in required_refs} <= recorded,
+                        "l3_axis_effectiveness_coverage:" + bid)
         # L3 must explicitly cover every frozen test file and oracle for this behavior.
         if row["L3"] == "PASS":
             assigned = behaviors[bid][1]
@@ -401,31 +484,53 @@ def assess(candidate, contract_path, contract_pin, *, execution=None, execution_
     require(all(v is not None for v in (execution_pin, evidence_root, review, review_pin)),
             "independent_execution_and_review_required")
     require(doc["schema_version"] == 2, "legacy_contract_requires_approved_v2_for_acceptance")
-    results, observed = verified_execution(candidate, contract_pin, doc, lanes, execution, execution_pin, evidence_root)
+    results, observed, outcomes, suite_gates = verified_execution(
+        candidate, contract_pin, doc, lanes, execution, execution_pin, evidence_root)
     fault_outcome, plans = verify_faults(candidate, contract_path, doc, behaviors, lanes, observed, results, evidence_root)
-    assessed = verified_review(candidate, contract_pin, doc, behaviors, execution_pin, review, review_pin, evidence_root)
+    assessed = verified_review(candidate, contract_path, contract_pin, doc, behaviors, execution_pin,
+                               review, review_pin, evidence_root, observed)
     rows = []
     for bid, (rid, assigned) in behaviors.items():
-        passed = all(results[lane, tid] for lane, ids in lanes.items() for tid in assigned & ids)
+        members = [outcomes[lane, tid] for lane, ids in lanes.items() for tid in sorted(assigned & ids)]
+        states = {m["outcome"] for m in members}
+        l2 = "FAIL" if "FAIL" in states else "NOT_RUN" if "NOT_RUN" in states else (
+            "UNVERIFIED" if "UNVERIFIED" in states else "PASS")
         row = assessed[bid]
         effectiveness = fault_outcome[bid] and row["checks"]["effectiveness"]["status"] == "PASS"
-        l3 = "FAIL" if not fault_outcome[bid] else row["L3"]
-        rows.append({"requirement": rid, "behavior": bid, "L1": row["L1"],
-                     "L2": "PASS" if passed else "FAIL", "L3": l3,
-                     "effectiveness_method": plans[bid], "effectiveness": "PASS" if effectiveness else "NOT_PASSED"})
-    complete = all(all(row[k] == "PASS" for k in ("L1", "L2", "L3")) for row in rows)
-    out.update(status="READY_FOR_OWNER_REVIEW" if complete else "NOT_ACCEPTABLE",
-               acceptance="OWNER_DECISION_REQUIRED" if complete else "NOT_ACCEPTABLE",
-               rows=rows, execution_sha256=execution_pin, independent_review_sha256=review_pin)
+        contradicted = not fault_outcome[bid] or any(c["status"] == "FAIL" for m in members for c in m["comparisons"])
+        l3_claim = row["L3"]
+        l3 = "FAIL" if contradicted else ("UNVERIFIED" if l3_claim == "PASS" else l3_claim)
+        rows.append({"requirement": rid, "behavior": bid, "L1": row["L1"], "L2": l2, "L3": l3,
+                     "L3_claim": l3_claim, "semantic_adjudication": "PENDING" if l3_claim == "PASS" else "NOT_PASSED",
+                     "effectiveness_method": plans[bid],
+                     "effectiveness": "CLAIM_SUPPORTED_STRUCTURALLY" if effectiveness else "NOT_PASSED"})
+    complete = (all(row["L1"] == row["L2"] == row["L3_claim"] == "PASS"
+                    and row["L3"] == "UNVERIFIED" and row["effectiveness"] == "CLAIM_SUPPORTED_STRUCTURALLY"
+                    for row in rows) and all(g["status"] == "PASS" for g in suite_gates.values()))
+    # Structural validity is never an independent semantic PASS. Only a separate
+    # owner decision over the exact complete claim inventory can adjudicate it.
+    out.update(status="OWNER_SEMANTIC_REVIEW_REQUIRED" if complete else "NOT_ACCEPTABLE",
+               acceptance="NOT_ACCEPTED" if complete else "NOT_ACCEPTABLE",
+               rows=rows, test_outcomes=list(outcomes.values()), suite_gates=list(suite_gates.values()),
+               execution_sha256=execution_pin, independent_review_sha256=review_pin,
+               semantic_truth_verified_by_machine=False)
     if decision is not None or decision_pin is not None:
         require(complete, "cannot_approve_incomplete_levels")
         require(decision is not None, "missing_owner_decision")
         owner = pinned(decision, decision_pin, "owner_decision")
-        fields(owner, "identity execution_sha256 independent_review_sha256 decision owner_ref", "owner_decision")
+        fields(owner, "identity execution_sha256 independent_review_sha256 decision owner_ref semantic_review", "owner_decision")
         require(owner["identity"] == out["identity"] and owner["execution_sha256"] == execution_pin
                 and owner["independent_review_sha256"] == review_pin
                 and owner["decision"] == "APPROVED" and nonempty(owner["owner_ref"]),
                 "owner_decision_mismatch")
+        semantic = owner["semantic_review"]
+        fields(semantic, "decision review_sha256 behavior_ids axes", "owner_semantic_review")
+        require(semantic["decision"] == "CONFIRMED_ALL_CLAIMS" and semantic["review_sha256"] == review_pin
+                and unique(semantic["behavior_ids"], "owner_behavior_ids") == set(behaviors)
+                and unique(semantic["axes"], "owner_axes") == set(L3_CHECKS), "owner_semantic_review_mismatch")
+        for row in rows:
+            row["L3"] = "PASS"  # owner-adjudicated, never a machine semantic proof
+            row["semantic_adjudication"] = "OWNER_DECISION_PIN_VERIFIED"
         out.update(status="OWNER_DECISION_PIN_VERIFIED", acceptance="OWNER_DECISION_PIN_VERIFIED",
                    owner_decision_sha256=decision_pin)
     return out
@@ -459,7 +564,7 @@ def main(argv=None):
                      review=args.review.read_bytes() if args.review else None, review_pin=args.review_sha256,
                      decision=args.decision.read_bytes() if args.decision else None, decision_pin=args.decision_sha256)
         print(json.dumps(out, ensure_ascii=False, indent=2))
-        return int(out["status"] == "NOT_ACCEPTABLE")
+        return 2 if out["status"] == "OWNER_SEMANTIC_REVIEW_REQUIRED" else int(out["status"] == "NOT_ACCEPTABLE")
     except (GateError, OSError, TypeError, KeyError, ValueError) as exc:
         print(json.dumps({"status": "REJECTED", "reason": str(exc)}, ensure_ascii=False))
         return 1
