@@ -163,3 +163,28 @@ class ProtocolV2(unittest.TestCase):
                     with self.assertRaises(SourceError):
                         search(a)
                 self.assertEqual(h.requests,1)
+
+    def test_sparql(self):
+        from test_payload import payload_plan
+        from urllib.parse import parse_qs
+        from shahab_mcp_core.read_protocol import sparql_rows
+        for query,fmt,media,body,key,expected in [
+              ("ASK { ?s ?p ?o }","xml","application/sparql-results+xml",
+               b'<sparql xmlns="http://www.w3.org/2005/sparql-results#"><head/><boolean>false</boolean></sparql>',"value","false"),
+              ("SELECT ?s WHERE { ?s ?p ?o }","json","application/sparql-results+json",
+               b'{"head":{"vars":["s"]},"results":{"bindings":[{"s":{"type":"uri","value":"urn:a"}}]}}',"s","urn:a"),
+              ("CONSTRUCT { ?s ?p ?o } WHERE { ?s ?p ?o }","rdf","text/turtle",
+               b'<urn:a> <urn:b> "x".',"object","x"),
+              ("DESCRIBE <urn:a>","rdf","text/turtle",b'<urn:a> <urn:b> "x".',"subject","urn:a")]:
+            def change(p):
+                decoder=dict(format=fmt,media=media,options=dict(syntax="turtle") if fmt=="rdf" else {})
+                r=payload_plan(p,"sparql-form","application/x-www-form-urlencoded",query,decoder=decoder)
+                r["steps"][0]["codec"]["protocol"]=dict(kind="sparql",document=query)
+                r["result"]["fields"]={key:"name"}
+            def answer(req):
+                self.assertEqual(parse_qs(req.content.decode()),{"query":[query]})
+                return httpx.Response(200,headers={"content-type":media},content=body)
+            with self.subTest(fmt=fmt,query=query),exercise(answer,change=change) as (a,h,sent):
+                self.assertEqual(search(a).data["items"],[dict(name=expected)])
+        with self.assertRaises(ValueError):
+            sparql_rows(b'{"boolean":"false"}',"application/sparql-results+json","ASK { ?s ?p ?o }")

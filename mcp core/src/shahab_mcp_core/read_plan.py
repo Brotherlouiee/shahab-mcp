@@ -634,7 +634,14 @@ def run_plan(client, session, run, rule, expires, limit):
                 from .read_wire import decode
                 request_body=decode(request_body,step["wire"]["request"],rule["max_request_bytes"],step["wire"]["ratio"])
             request = unpack(step["codec"]["format"],request_body,step["codec"]["options"])
-            if protocol["kind"]=="flight-get":
+            if protocol["kind"]=="sparql" and result.content_type in (
+                    "application/sparql-results+xml","application/sparql-results+json"):
+                from .read_protocol import sparql_rows
+                doc=sparql_rows(result.body,result.content_type,request)
+            elif protocol["kind"]=="sparql" and decoder and decoder["format"]=="rdf":
+                from rdflib.plugins.sparql.parser import parseQuery
+                check(parseQuery(request)[1].name in ("ConstructQuery","DescribeQuery"))
+            elif protocol["kind"]=="flight-get":
                 from .read_protocol import flight_rows
                 doc=flight_rows(doc,rule["resources"]["records"])
             else:

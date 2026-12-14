@@ -65,3 +65,4 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 - 17:33:37 UTC · parent 89ac596 · verify IDNA wire paths, charset precedence and technical login denials · 6 tests passed covering Unicode URL, corrupt escapes, metadata, login and HTTP conditions. Next batch envelopes.
 - 17:34:35 UTC · parent 5a0cdf1 · bind vendor framing manifest to transport request validation and projection · 4 tests passed including independent reference bytes and wrong tag. Next batch parsing.
 - 17:35:32 UTC · parent 5759d39 · correlate embedded HTTP read batches and validate OData query terms · 5 focused tests passed including denial of DELETE and incomplete embedded HTTP. Next SPARQL responses.
+- 17:36:12 UTC · parent b5d32e9 · parse standard SPARQL result documents and support query form encoding · ASK false, SELECT binding, CONSTRUCT and DESCRIBE passed. Next shared Host and browser fixture.

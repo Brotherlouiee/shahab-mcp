@@ -18,7 +18,7 @@ from .read_frames import FRAMED,frame,unframe
 from . import read_binary
 
 TOKEN = r"[A-Za-z0-9!#$&^_.+-]+"
-TEXT = {"text","html","xhtml","graphql","sql","sparql"}
+TEXT = {"sparql-form","text","html","xhtml","graphql","sql","sparql"}
 FORMATS = read_binary.FORMATS | FRAMED | TEXT | set("rdf empty absent opaque bytes json decimal json-seq ndjson sse csv tsv toml ini yaml "
                      "xml multipart cbor cbor-seq msgpack bson protobuf der ber tlv avro arrow fixed "
                      "framed base64 base64url hex".split())
@@ -204,6 +204,9 @@ def pack(kind,value,opts):
         return b""
     if kind in ("bytes","opaque"):
         return base64.b64decode(value,validate=True)
+    if kind=="sparql-form":
+        from urllib.parse import urlencode
+        return urlencode({"query":value}).encode("ascii")
     if kind in TEXT:
         return value.encode(enc)
     if kind=="json":
@@ -301,6 +304,11 @@ def unpack(kind,raw,opts):
         return None
     if kind in ("opaque","bytes"):
         return dict(size=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+    if kind=="sparql-form":
+        from urllib.parse import parse_qsl
+        [(key,value)]=parse_qsl(raw.decode("ascii"),strict_parsing=True,errors="strict")
+        check(key=="query")
+        return value
     if kind in TEXT:
         return text_value(kind,raw,opts)
     if kind=="json":

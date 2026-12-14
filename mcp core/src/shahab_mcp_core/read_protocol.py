@@ -279,3 +279,26 @@ def incremental_graphql(parts):
             check(isinstance(array,list) and len(array)==path[-1])
             array.extend(patch["items"])
     return {"data":data}
+
+
+def sparql_rows(body,media,request):
+    """Standard SPARQL Results only. RDF graphs remain with the local graph decoder."""
+    from io import BytesIO
+    from rdflib.query import Result
+    from rdflib.plugins.sparql.parser import parseQuery
+    expected=parseQuery(request)[1].name
+    if media=="application/sparql-results+xml":
+        safe_xml(body)
+        fmt="xml"
+    else:
+        check(media=="application/sparql-results+json")
+        obj=strict_loads(body)
+        check(isinstance(obj,dict) and ("boolean" in obj)!=("results" in obj))
+        if "boolean" in obj:
+            check(type(obj["boolean"]) is bool)
+        fmt="json"
+    result=Result.parse(source=BytesIO(body),format=fmt)
+    check({"SelectQuery":"SELECT","AskQuery":"ASK"}.get(expected)==result.type)
+    if result.type=="ASK":
+        return [{"value":str(result.askAnswer).lower()}]
+    return [{str(key):str(value) for key,value in row.items()} for row in result.bindings]

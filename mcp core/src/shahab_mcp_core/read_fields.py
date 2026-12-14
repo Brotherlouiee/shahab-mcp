@@ -139,7 +139,7 @@ def encode(codec, values, cap):
         from .read_protocol import validate_request
         validate_request(value,codec["protocol"])
     else:
-        check(codec["format"] not in ("graphql","sql","sparql"))
+        check(codec["format"] not in ("graphql","sql","sparql","sparql-form"))
     raw=pack(codec["format"],value,codec["options"])
     check(len(raw)<=cap["request"])
     return raw,mime(codec),{}

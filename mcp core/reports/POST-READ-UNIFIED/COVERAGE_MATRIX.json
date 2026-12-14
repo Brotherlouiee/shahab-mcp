@@ -1446,14 +1446,14 @@
   "standard": "GraphQL HTTP, JSON-RPC, OData 4, gRPC, W3C SPARQL",
   "requirement": "SPARQL protocol query (SELECT/ASK/CONSTRUCT/DESCRIBE)، application/sparql-query و form encoding و پاسخ‌های استاندارد JSON/XML/RDF؛ رد UPDATE و دسترسی خارج از قرارداد. RDF Turtle/N-Triples/JSON-LD/RDF/XML و فرمت‌های پاسخ متداول.",
   "existing_evidence": "No full dev2 proof credited",
-  "gap": "Only exact approved syntax and bounded result shapes",
-  "implementation_path": "read_protocol.py + read_plan.py",
-  "positive_test": "test_protocol.Protocol.test_reads",
-  "negative_test": "test_reject_effect / test_correlation",
-  "integration_test": "test_unified_stdio.test_sdk + test_protocol.test_reads",
-  "status": "GAP",
+  "gap": "",
+  "implementation_path": "read_protocol.sparql_rows / read_payload.rdf",
+  "positive_test": "test_v2_protocol.test_sparql",
+  "negative_test": "test_sparql string boolean / test_protocol.test_reject_effect",
+  "integration_test": "Host form SELECT/ASK/CONSTRUCT/DESCRIBE and SDK direct SPARQL",
+  "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact approved documents, no account or write flow"
+  "residual": "Local RDFLib parse only, approved documents and no remote imports."
  },
  {
   "id": "C06.2",
