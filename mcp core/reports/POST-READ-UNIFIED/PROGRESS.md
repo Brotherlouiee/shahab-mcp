@@ -1,0 +1,16 @@
+# SHAHAB-POST-READ-UNIFIED · PR20
+Start 2026-12-14 14:15:39 UTC. Base 6049610a75f0a25f1de26aba26a8300e61dd5cfc verified with PR and wheel, manifest, lock. Resolve the checkpoint itself with git log -1 -- reports/POST-READ-UNIFIED/PROGRESS.md. Resume only from current branch head.
+
+Reviewed shahab-demo 18be0669 ADR-RAG-04, blueprint 471–490, R02 requirements and handoff 6291–6333 and AC 6347–6356. Host owns permissions, quota and receipts. SourceClient owns destination and transport. Adapter owns mappings. No agent, knowledge state, new service or bank changes. dev2 witnesses for four codecs, bounded v3, Host and 15 tools remain historical.
+
+|Scope|Reuse and smallest delta|Estimate, dependencies|Exit|
+|---|---|---|---|
+|D E G|read_plan, Host, bs4, urllib, configurable ordered bindings|15–30 min, existing|57 pairs, 20 rows, large negative budgets|
+|B C|read_codec, stdlib, optional pinned serializers|45–120 min, optional packages|vectors, malformed and Host integration|
+|A|SourceClient, TLS library, bounded transport|30–90 min, optional protocols|loopback versions, denial, quotas|
+|F|read_result and existing SDK runner|15–35 min, D/E|projection, typed errors, pagination|
+|G owner|existing launcher, offline drafts|15–30 min, F|pins, denial and scripts|
+|U01–15|existing CI, build and verification|15–30 min, frozen code|two builds, installed tests, Windows/Linux|
+
+No new spend authorized. Stop each row at verified evidence or explicit blocker, at most two unsuccessful correction cycles per issue. No real target calls. Full gate once after freeze. Pending owner live. Next implement common request binding and observed fixture. Matrix contains initial gaps, no inferred acceptance.
+- 14:16:59 UTC · parent 6049610 · scope and recovery checkpoint · git status, gh pr view, sha256sum passed. Next D/E/G.
