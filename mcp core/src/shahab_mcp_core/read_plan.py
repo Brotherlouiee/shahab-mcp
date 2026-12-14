@@ -595,6 +595,10 @@ def run_plan(client, session, run, rule, expires, limit):
                 message["Content-Type"]=headers["content-type"]
                 check([v for k,v in message.get_params() if k=="boundary"]==[decoder["options"]["boundary"]])
             doc = streamed[0] if streamed else unpack(decoder["format"],result.body,decoder["options"])
+            if decoder["format"] in ("html","xhtml"):
+                from bs4 import BeautifulSoup
+                dom=BeautifulSoup(doc,"html.parser")
+                check(not dom.select_one('form,script,input[type="password" i],[role="alert"],[id*="captcha" i]'))
             if not protocol and decoder["format"] in ("text","html","xhtml","decimal","hex","base64","base64url"):
                 doc=[{"text":doc}]
             if decoder["format"] in ("bytes","opaque"):

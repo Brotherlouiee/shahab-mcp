@@ -644,6 +644,8 @@ class SourceClient:
                     from email.message import Message
                     declared=Message()
                     declared["Content-Type"]=response.headers.get("content-type","")
+                    if len([v for k,v in declared.get_params() if k=="charset"])>1:
+                        raise SourceError("unsupported_charset")
                     actual_charset=declared.get_param("charset")
                     expected_charset=options.get("charset","utf-8")
                     if actual_charset and charset(actual_charset)!=charset(expected_charset):

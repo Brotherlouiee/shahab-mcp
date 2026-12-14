@@ -27,6 +27,8 @@ def check(ok):
 
 
 def endpoint(url, domains):
+    check(isinstance(url,str) and url.isascii() and url.isprintable() and "\\" not in url
+          and not re.search(r"%(?![0-9A-Fa-f]{2})|%(?:0[ad]|00)",url,re.I))
     p = urlsplit(url)
     check(p.scheme == "https" and p.hostname in domains and p.port in (None, 443)
           and p.username is None and "#" not in url and url == SourceClient.canonical_url(url))

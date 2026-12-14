@@ -62,3 +62,4 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 - 17:30:06 UTC · parent c824257 · decode pinned Flight DoGet through the existing gRPC Host path · TLS PyArrow reference returned two records, DoPut and ticket change blocked. Next streaming response controls.
 - 17:31:38 UTC · parent dba14f8 · parse response chunks under budget and enforce GraphQL stream completion · 8 focused tests passed including 3-byte boundaries and early termination. Next cancellation and resume.
 - 17:32:49 UTC · parent d27c532 · stop cancelled HTTP and native gRPC reads and check SSE resume progress · 7 targeted plus real gRPC cancellation OK, zero unsettled reservation. Next charset and endpoint cases.
+- 17:33:37 UTC · parent 89ac596 · verify IDNA wire paths, charset precedence and technical login denials · 6 tests passed covering Unicode URL, corrupt escapes, metadata, login and HTTP conditions. Next batch envelopes.

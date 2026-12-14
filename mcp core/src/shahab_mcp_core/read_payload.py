@@ -265,7 +265,7 @@ def unpack(kind,raw,opts):
     if kind in ("opaque","bytes"):
         return dict(size=len(raw),sha256=hashlib.sha256(raw).hexdigest())
     if kind in TEXT:
-        return raw.decode(enc)
+        return text_value(kind,raw,opts)
     if kind=="json":
         return strict_loads(raw.decode(enc).encode())
     if kind=="decimal":
@@ -549,3 +549,18 @@ def stream_parts(chunks,opts,maximum):
     return [dict(media=p.get_content_type(),id=p.get("Content-ID"),
                  sha256=hashlib.sha256(p.get_payload(decode=True)).hexdigest())
             for p in msg.walk() if not p.is_multipart()]
+
+
+def text_value(kind,raw,opts):
+    """Use a Unicode BOM before declared transport encoding and static HTML metadata."""
+    import codecs
+    from bs4.dammit import EncodingDetector
+    for prefix,name in ((codecs.BOM_UTF32_LE,"utf-32"),(codecs.BOM_UTF32_BE,"utf-32"),
+                        (codecs.BOM_UTF8,"utf-8-sig"),(codecs.BOM_UTF16_LE,"utf-16"),
+                        (codecs.BOM_UTF16_BE,"utf-16")):
+        if raw.startswith(prefix):
+            return raw.decode(name)
+    name=opts.get("charset")
+    if not name and kind in ("html","xhtml"):
+        name=EncodingDetector.find_declared_encoding(raw[:1024],is_html=True)
+    return raw.decode(charset(name or "utf-8"))

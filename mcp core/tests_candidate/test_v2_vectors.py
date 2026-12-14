@@ -164,3 +164,45 @@ class Related(unittest.TestCase):
         self.assertEqual([x["media"] for x in unpack("multipart",wire,opts)],["text/plain","text/html"])
         with self.assertRaises(ValueError):
             unpack("multipart",wire[:-22],opts)
+
+
+class Encoding(unittest.TestCase):
+    def test_meta(self):
+        for kind in ("html","xhtml"):
+            value='<meta charset="windows-1256"><p>آب</p>'
+            self.assertEqual(unpack(kind,value.encode("cp1256"),{}),value)
+            self.assertEqual(unpack(kind,value.encode("utf-16"),{}),value)
+            self.assertEqual(unpack(kind,value.encode(),dict(charset="utf-8")),value)
+        with self.assertRaises((ValueError,LookupError)):
+            unpack("html",b'<meta charset="base64_codec">',{})
+
+    def test_login(self):
+        import httpx
+        from test_payload import payload_plan
+        from test_read_flow import exercise, search, SourceError
+        for kind,mime in (("html","text/html"),("xhtml","application/xhtml+xml")):
+            def change(p):
+                r=payload_plan(p,kind,mime,"<p>آب</p>",decoder=dict(format=kind,media=mime,options={}))
+                r["result"]["fields"]={"text":"text"}
+            for bad in (False,True):
+                def respond(req):
+                    self.assertEqual(req.content,"<p>آب</p>".encode())
+                    return httpx.Response(200,headers={"content-type":mime},
+                        content=b'<form><input type="password"></form>' if bad else req.content)
+                with exercise(respond,change=change) as (a,h,sent):
+                    if bad:
+                        with self.assertRaises(SourceError):
+                            search(a)
+                    else:
+                        self.assertEqual(search(a).data["items"],[dict(text="<p>آب</p>")])
+
+    def test_url(self):
+        from shahab_mcp_core.read_flow import endpoint
+        from shahab_mcp_core.source import SourceClient
+        url=SourceClient.canonical_url("https://مثال.example.test/آب/a%2Fb?x=1&x=2")
+        host="xn--mgbh0fb.example.test"
+        self.assertEqual(endpoint(url,[host]).hostname,host)
+        self.assertTrue(url.endswith("/%D8%A2%D8%A8/a%2Fb?x=1&x=2"))
+        for tail in ("#a","%0a","%","%XZ","\\x","\r"):
+            with self.assertRaises(ValueError):
+                endpoint(url+tail,[host])
