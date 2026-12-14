@@ -1,0 +1,97 @@
+"""Approved v4 field expressions. No evaluation, filesystem or external schema retrieval."""
+import codecs
+import json
+from urllib.parse import urlencode
+
+from jsonschema import Draft202012Validator
+
+from .read_codec import _require as check
+
+CAPACITY = dict(steps=256, cookies=256, bindings=4096, pages=2048, fields=8192,
+                request=16_777_216, depth=48, records=100_000)
+DEFAULT = dict(steps=12, cookies=12, bindings=32, pages=20, fields=128,
+               request=65536, depth=12, records=1024)
+
+
+def limits(rule):
+    if "resources" not in rule:
+        return DEFAULT
+    caps = rule["resources"]
+    check(isinstance(caps, dict) and caps.keys() == CAPACITY.keys())
+    for name,value in caps.items():
+        check(type(value) is int and 0 < value <= CAPACITY[name])
+    return caps
+
+
+def charset(name):
+    codec = codecs.lookup(name)
+    check(codec.name.startswith(("utf-", "iso8859-", "cp125", "shift_jis", "euc_"))
+          or codec.name in ("ascii", "gb18030", "big5", "gbk"))
+    return codec.name
+
+
+def pairs(specs, values):
+    out = []
+    for spec in specs:
+        if "field" in spec and spec["field"] not in values and spec.get("optional"):
+            continue
+        if "value" in spec:
+            val = spec["value"]
+        elif "join" in spec:
+            val = spec["separator"].join(values[key] for key in spec["join"])
+        else:
+            val = values[spec["field"]]
+        if "lookup" in spec:
+            val = spec["lookup"][val]
+        for item in val if isinstance(val,list) else [val]:
+            check(type(item) in (str,int))
+            out.append((spec["name"],str(item)))
+    return out
+
+
+def ordered(codec, values, cap):
+    items = pairs(codec["pairs"], values)
+    check(len(items) <= cap["fields"])
+    return urlencode(items,encoding=charset(codec["charset"]),errors="strict").encode("ascii")
+
+
+def validate_schema(schema, depth):
+    def local(value, level):
+        check(level <= depth)
+        if isinstance(value,dict):
+            check(not value.keys() & {"$ref","$dynamicRef","$recursiveRef","$id","$schema","pattern","patternProperties"})
+            for item in value.values():
+                local(item,level+1)
+        elif isinstance(value,list):
+            for item in value:
+                local(item,level+1)
+    local(schema,0)
+    Draft202012Validator.check_schema(schema)
+
+
+def validate_fields(codec, fields, cap):
+    check(set(codec)=={"kind","schema","pairs","charset"})
+    charset(codec["charset"])
+    specs = codec["pairs"]
+    check(type(specs) is list and 0 < len(specs) <= cap["fields"])
+    used = set()
+    for spec in specs:
+        check(isinstance(spec["name"],str) and spec["name"] and spec["name"].isprintable())
+        if "value" in spec:
+            check(set(spec)=={"name","value"} and type(spec["value"]) in (str,int))
+        elif "join" in spec:
+            check(set(spec)=={"name","join","separator"} and isinstance(spec["separator"],str)
+                  and type(spec["join"]) is list)
+            used.update(spec["join"])
+        else:
+            check(spec.keys() <= {"name","field","lookup","optional"}
+                  and type(spec.get("optional",False)) is bool)
+            used.add(spec["field"])
+    check(used == set(fields))
+
+
+def encode(codec, values, cap):
+    check(Draft202012Validator(codec["schema"]).is_valid(values))
+    if codec["kind"]=="ordered":
+        return ordered(codec,values,cap), "application/x-www-form-urlencoded", {}
+    raise ValueError("unsupported_read_codec")

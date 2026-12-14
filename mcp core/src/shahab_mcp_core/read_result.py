@@ -128,7 +128,10 @@ def document(result):
         return data
     if mime == "text/html":
         from bs4 import BeautifulSoup
-        return BeautifulSoup(result.body.decode("utf8"), "html.parser")
+        raw = result.body.decode("utf8")
+        dom = BeautifulSoup(raw, "html.parser")
+        dom._read_exact = raw
+        return dom
     if mime == "text/plain":
         return result.body.decode("utf8").strip()
     root = safe_xml(result.body)

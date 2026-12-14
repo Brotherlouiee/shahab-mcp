@@ -57,7 +57,7 @@ def read_grant(rule, bank, session):
 
 def validate(policy, plan, profile, plan_path, profile_path):
     p = policy
-    require(type(p["version"]) is int and p["version"] in (VERSION, 2, 3))
+    require(type(p["version"]) is int and p["version"] in (VERSION, 2, 3, 4))
     for key in ("run_id", "mission_id", "approval_ref", "module", "bank_sha256", "mode"):
         require(isinstance(p[key], str) and p[key].strip() and p[key] == plan[key], key)
     require(p["status"] == plan["status"] == "APPROVED")
@@ -91,15 +91,16 @@ def validate(policy, plan, profile, plan_path, profile_path):
         url(u)
     require(not p["replay"] if p["mode"] == "live" else not p["cache"])
     destinations = set()
-    if p["version"] in (2, 3):
+    if p["version"] in (2, 3, 4):
         require(p["mode"] == "live" and p["reads"] and not any(
             p.get(k) for k in ("catalog_reads","redirects","cache","replay")))
     for r in p["reads"]:
-        if p["version"] in (2, 3):
+        if p["version"] in (2, 3, 4):
             from shahab_mcp_core.read_flow import validate_rule
-            require(("steps" in r) == (p["version"] == 3))
+            require(("steps" in r) == (p["version"] in (3, 4)))
+            require(("resources" in r) == (p["version"] == 4))
             validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
-            if p["version"] == 3:
+            if p["version"] in (3, 4):
                 from shahab_mcp_core.read_plan import count
                 require(count(r) <= p["requests"])
             require(r["contract"] not in destinations
@@ -153,7 +154,7 @@ def publish(path, data):
 class Host:
     """Single writer. Used bytes + outstanding unconsumed reservations <= total."""
     def __init__(self, policy, audit, seconds, *, loaded=None):
-        require(type(policy["version"]) is int and policy["version"] in (1,2,3))
+        require(type(policy["version"]) is int and policy["version"] in (1,2,3,4))
         self.loaded = loaded
         self.p = policy
         self.audit = audit
@@ -285,7 +286,7 @@ class Host:
         if not state or state["until"] <= time.time():
             return False
         rule, i = state["rule"], state["index"]
-        v3 = p["version"] == 3
+        v3 = p["version"] in (3, 4)
         if v3:
             from shahab_mcp_core.read_plan import count, at, metadata
             if i >= count(rule):
@@ -311,8 +312,8 @@ class Host:
                         return False
                     expected = None
                     if not step["bindings"] and not (i >= len(rule["steps"])-1 and rule["paging"]):
-                        from shahab_mcp_core.read_codec import encode_read
-                        expected = encode_read(step["codec"], {
+                        from shahab_mcp_core.read_plan import encode_step
+                        expected = encode_step(rule, step, {
                             v:rule["filters"][k] for k,v in step["mapping"].items()})[0]
             else:
                 mime, extra = validate_rule(rule, p["domains"], p["response_bytes"])
@@ -364,7 +365,7 @@ class Host:
             return self._handle(owner, method, a)
 
     def _handle(self, owner, method, a):
-        v2 = self.p.get("version") in (2, 3)
+        v2 = self.p.get("version") in (2, 3, 4)
         if v2 and method not in ("record","settle"):
             decision = self._flow(owner, method, a)
             if method != "reserve" or not decision:
@@ -397,7 +398,7 @@ class Host:
                     state["phase"] = "closed"
                     if a["outcome"] == "response":
                         require(re.fullmatch("[0-9a-f]{64}", a["response_sha256"]))
-                        if self.p["version"] == 3:
+                        if self.p["version"] in (3, 4):
                             from shahab_mcp_core.read_plan import at
                             state["times"][at(state["rule"], state["index"])["id"]] = time.time()
                         elif not state["index"] and state["rule"]["csrf"]:

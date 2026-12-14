@@ -37,7 +37,7 @@ B01.3|B|vendor MIME|RFC 8259, 7464, 8949, 7578, MIME 2045/46, W3C XML|dev2 R01, 
 B02.1|B|JSON schema|RFC 8259, 7464, 8949, 7578, MIME 2045/46, W3C XML|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|JSON schema|read_codec.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 B02.2|B|decimal|RFC 8259, 7464, 8949, 7578, MIME 2045/46, W3C XML|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|decimal|read_codec.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 B02.3|B|duplicate keys|RFC 8259, 7464, 8949, 7578, MIME 2045/46, W3C XML|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|duplicate keys|read_codec.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
-B03.1|B|ordered form|RFC 8259, 7464, 8949, 7578, MIME 2045/46, W3C XML|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|ordered form|read_codec.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
+B03.1|B|ordered form|RFC 8259, 7464, 8949, 7578, MIME 2045/46, W3C XML|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|—|read_fields.py + read_plan.py|test_unified.Unified.test_observed|test_unified.Unified.test_denial|Host → Provider → SourceClient|PASS_NEW|THIN_INTEGRATION|Synthetic values and 20 sample records only. No live pagination claim.
 B04.1|B|multipart form files|RFC 8259, 7464, 8949, 7578, MIME 2045/46, W3C XML|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|multipart form files|read_codec.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 B04.2|B|mixed related alternative nested|RFC 8259, 7464, 8949, 7578, MIME 2045/46, W3C XML|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|mixed related alternative nested|read_codec.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 B04.3|B|attachments|RFC 8259, 7464, 8949, 7578, MIME 2045/46, W3C XML|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|attachments|read_codec.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
@@ -107,7 +107,7 @@ C09.3|C|WebSocket|GraphQL HTTP, JSON-RPC, OData 4, gRPC, W3C SPARQL|dev2 R01, te
 C09.4|C|WebTransport|GraphQL HTTP, JSON-RPC, OData 4, gRPC, W3C SPARQL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|outside HTTP POST|read_plan.py|—|—|—|NOT_APPLICABLE_BY_SEMANTICS|OUT_OF_SCOPE|Not HTTP POST
 C09.5|C|GET EventSource|GraphQL HTTP, JSON-RPC, OData 4, gRPC, W3C SPARQL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|outside HTTP POST|read_plan.py|—|—|—|NOT_APPLICABLE_BY_SEMANTICS|OUT_OF_SCOPE|Not HTTP POST
 C10.1|C|extension manifest|GraphQL HTTP, JSON-RPC, OData 4, gRPC, W3C SPARQL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|extension manifest|read_plan.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
-D01.1|D|ordered fields|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|ordered fields|read_plan.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
+D01.1|D|ordered fields|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|—|read_fields.py + read_plan.py|test_unified.Unified.test_observed|test_unified.Unified.test_denial|Host → Provider → SourceClient|PASS_NEW|THIN_INTEGRATION|Synthetic values and 20 sample records only. No live pagination claim.
 D02.1|D|typed transforms|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|typed transforms|read_plan.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 D02.2|D|lookup|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|lookup|read_plan.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 D02.3|D|internal filters|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|internal filters|read_plan.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
@@ -149,9 +149,9 @@ F03.3|F|keyset|RFC 8288, MCP 2.3|dev2 R01, test_read_flow + test_read_codec + te
 F03.4|F|resume|RFC 8288, MCP 2.3|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|resume|read_result.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 F03.5|F|dedup|RFC 8288, MCP 2.3|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|dedup|read_result.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 F04.1|F|SDK registry|RFC 8288, MCP 2.3|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|SDK registry|read_result.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
-G01.1|G|observations|HAR 1.2|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|observations|tests_candidate|—|—|—|GAP|THIN_INTEGRATION|No unified proof
-G02.1|G|57 pairs|HAR 1.2|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|57 pairs|tests_candidate|—|—|—|GAP|THIN_INTEGRATION|No unified proof
-G03.1|G|20 records|HAR 1.2|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|20 records|tests_candidate|—|—|—|GAP|THIN_INTEGRATION|No unified proof
+G01.1|G|observations|HAR 1.2|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|—|tests_candidate|HAR structure 2/38/75 and 35/71/108|redacted values excluded|catalogue.json|PASS_EXISTING|DIRECT_REUSE|No token equality inferred
+G02.1|G|57 pairs|HAR 1.2|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|—|read_fields.py + read_plan.py|test_unified.Unified.test_observed|test_unified.Unified.test_denial|Host → Provider → SourceClient|PASS_NEW|THIN_INTEGRATION|Synthetic values and 20 sample records only. No live pagination claim.
+G03.1|G|20 records|HAR 1.2|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|—|read_fields.py + read_plan.py|test_unified.Unified.test_observed|test_unified.Unified.test_denial|Host → Provider → SourceClient|PASS_NEW|THIN_INTEGRATION|Synthetic values and 20 sample records only. No live pagination claim.
 G04.1|G|local HAR|HAR 1.2|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|local HAR|tests_candidate|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 G05.1|G|large form|HAR 1.2|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|large form|tests_candidate|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 G05.2|G|RPC session|HAR 1.2|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|RPC session|tests_candidate|—|—|—|GAP|THIN_INTEGRATION|No unified proof

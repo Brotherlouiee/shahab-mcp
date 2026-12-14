@@ -6,13 +6,14 @@ from urllib.parse import parse_qs, urlsplit
 import httpx
 
 from .read_codec import _validate, _MISSING, _xml, encode_read
+from . import read_fields
 from .read_flow import MEDIA, ID, VALUE, check, endpoint
 from .read_result import document, locate, one, project, scalar, validate_profile
 
 TOKEN_HEADERS = {"X-CSRF-Token", "X-XSRF-Token", "X-Request-Token"}
-SOURCES = {"html": {"form", "name", "attr"}, "header": {"name"}, "cookie": {"name"},
+SOURCES = {"plain_html": {"length"}, "html": {"form", "name", "attr"}, "header": {"name"}, "cookie": {"name"},
            "json": {"path"}, "xml": {"path"}, "text": set(), "link": {"id", "url"}}
-TYPES = {"link": {"text/html"}, "html": {"text/html"}, "json": {"application/json"}, "text": {"text/plain"},
+TYPES = {"plain_html": {"text/html"}, "link": {"text/html"}, "html": {"text/html"}, "json": {"application/json"}, "text": {"text/plain"},
          "xml": {"application/xml", "application/soap+xml", "text/xml"}}
 
 
@@ -28,6 +29,8 @@ def at(rule, index):
 def validate_source(source, step):
     kind = source["kind"]
     check(set(source) == {"kind"} | SOURCES[kind] and step["accept"] in TYPES.get(kind, MEDIA))
+    if kind == "plain_html":
+        check(type(source["length"]) is int and 0 < source["length"] <= 4096)
     if kind == "link":
         check(ID.fullmatch(source["id"]) and source["url"] == step["url"])
     if kind == "html":
@@ -48,6 +51,8 @@ def metadata(step):
     if codec is None:
         return None, {}
     kind = codec["kind"]
+    if kind == "ordered":
+        return "application/x-www-form-urlencoded", {}
     keys = {"kind", "schema"}
     if kind == "multipart":
         keys.add("boundary")
@@ -65,21 +70,22 @@ def metadata(step):
 
 
 def validate_plan(r, domains, limit):
-    check(set(r) == set("operation contract effect evidence expires max_bytes max_request_bytes "
+    cap = read_fields.limits(r)
+    check(set(r)-{"resources"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
                         "filters steps pages paging cookies ttl result pairs".split()))
     check(ID.fullmatch(r["operation"]) and ID.fullmatch(r["contract"])
           and r["effect"] == "public_read_only" and r["evidence"].strip())
     for key, maximum in (("ttl", 300), ("max_bytes", min(20_000_000, limit)),
-                         ("max_request_bytes", 65536), ("pages", 20)):
+                         ("max_request_bytes", cap["request"]), ("pages", cap["pages"])):
         check(type(r[key]) is int and 1 <= r[key] <= maximum)
     steps, cookies = r["steps"], r["cookies"]
     check(type(cookies) is dict and type(r["pairs"]) is list)
-    check(type(steps) is list and 1 <= len(steps) <= 12 and len(cookies) <= 12
+    check(type(steps) is list and 1 <= len(steps) <= cap["steps"] and len(cookies) <= cap["cookies"]
           and count(r) * r["max_bytes"] <= 20_000_000)
     origin = endpoint(steps[0]["url"], domains)
     for name, path in cookies.items():
         check(ID.fullmatch(name) and re.fullmatch(r"/[a-zA-Z0-9_/.-]{0,255}", path))
-    check(isinstance(r["filters"], dict) and len(r["filters"]) <= 128
+    check(isinstance(r["filters"], dict) and len(r["filters"]) <= cap["fields"]
           and all(ID.fullmatch(k) for k in r["filters"]) and len(r["pairs"]) <= 32)
     for pair in r["pairs"]:
         check(set(pair) == {"parent", "child", "allowed"} and 0 < len(pair["allowed"]) <= 512
@@ -96,7 +102,7 @@ def validate_plan(r, domains, limit):
         for name in set(step["send"] + step["set"]):
             path = cookies[name]
             check(target.path == path or target.path.startswith(path.rstrip("/") + "/"))
-        check(type(step["bindings"]) is list and len(step["bindings"]) <= 32)
+        check(type(step["bindings"]) is list and len(step["bindings"]) <= cap["bindings"])
         check(len({(b["to"], b["name"]) for b in step["bindings"]}) == len(step["bindings"]))
         for key, value in step["headers"].items():
             check(value.isascii() and value.isprintable() and (
@@ -106,7 +112,11 @@ def validate_plan(r, domains, limit):
         fields = list(step["mapping"].values())
         check(step["mapping"].keys() <= r["filters"].keys())
         for binding in step["bindings"]:
-            check(set(binding) == set("from source to name ttl schema optional".split())
+            if "class" in binding:
+                check("resources" in r and binding["class"] in ("PUBLIC","SECRET","INTERNAL"))
+                if binding["class"] == "PUBLIC":
+                    check(binding["source"]["kind"] in ("json","html","xml") and binding["schema"].get("enum"))
+            check(set(binding)-{"class"} == set("from source to name ttl schema optional".split())
                   and type(binding["ttl"]) is int and 1 <= binding["ttl"] <= 120
                   and type(binding["optional"]) is bool)
             check(binding["from"] in ids and binding["source"]["kind"] != "link")
@@ -136,10 +146,19 @@ def validate_plan(r, domains, limit):
             check(step["method"] == "POST" and codec and len(set(fields)) == len(fields))
             schema = codec["schema"]
             check(schema["type"] == "object" and set(fields) == schema["properties"].keys())
-            _validate(schema, _MISSING, codec["kind"], [1024])
+            extended = codec["kind"] == "ordered"
+            if extended:
+                check("resources" in r and schema["additionalProperties"] is False)
+                read_fields.validate_schema(schema,cap["depth"])
+                read_fields.validate_fields(codec,fields,cap)
+            else:
+                _validate(schema, _MISSING, codec["kind"], [1024])
             for key, name in step["mapping"].items():
                 spec = schema["properties"][name]
-                _validate(spec, r["filters"][key], codec["kind"], [1024], 1)
+                if extended:
+                    check(read_fields.Draft202012Validator(spec).is_valid(r["filters"][key]))
+                else:
+                    _validate(spec, r["filters"][key], codec["kind"], [1024], 1)
                 if key == "sort":
                     check("enum" in spec)
             metadata(step)
@@ -155,10 +174,17 @@ def controls(doc, source):
     form = one([f for f in doc.find_all("form") if source["form"] in (f.get("id"), f.get("name"))])
     values = []
     attr = source["attr"]
-    for tag in form.find_all(["input", "select", "textarea", "button"], attrs={"name": source["name"]}):
-        if tag.has_attr("disabled") or tag.find_parent("fieldset", disabled=True):
+    for tag in doc.find_all(["input", "select", "textarea", "button"], attrs={"name": source["name"]}):
+        if tag.has_attr("form"):
+            if not form.get("id") or tag["form"] != form["id"]:
+                continue
+        elif tag.find_parent("form") is not form:
             continue
-        check(not tag.has_attr("form") and tag.find_parent("form") is form)
+        if tag.has_attr("disabled") or any(
+                not any(legend is parent for parent in tag.parents)
+                for fs in tag.find_parents("fieldset", disabled=True)
+                for legend in [fs.find("legend", recursive=False)]):
+            continue
         kind = tag.get("type", "submit" if tag.name == "button" else "text").lower()
         check(kind in ("text", "hidden", "checkbox", "radio", "submit", "number", "search"))
         if (kind == "submit") != (attr == "submit"):
@@ -191,6 +217,10 @@ def controls(doc, source):
 
 def extract(source, doc, headers, changed):
     kind = source["kind"]
+    if kind == "plain_html":
+        value = doc._read_exact
+        check(len(value)==source["length"] and re.fullmatch(r"[a-zA-Z0-9._~+/=-]+",value))
+        return [value]
     if kind == "link":
         links = doc.find_all("a", id=source["id"])
         if not links:
@@ -231,6 +261,12 @@ def receive_cookies(rule, step, jar, headers):
     return changed
 
 
+def encode_step(rule, step, fields):
+    if step["codec"]["kind"] == "ordered":
+        return read_fields.encode(step["codec"], fields, read_fields.limits(rule))
+    return encode_read(step["codec"], fields)
+
+
 def request_parts(rule, step, stored, page, expires, jar):
     fields = {v: rule["filters"][k] for k, v in step["mapping"].items()}
     extra = step["headers"].copy()
@@ -262,7 +298,7 @@ def request_parts(rule, step, stored, page, expires, jar):
         key = rule["paging"]["field"]
         spec = step["codec"]["schema"]["properties"][key]
         fields[key] = page if spec["type"] == "integer" else str(page)
-    body, mime, headers = encode_read(step["codec"], fields)
+    body, mime, headers = encode_step(rule, step, fields)
     check(len(body) <= rule["max_request_bytes"])
     return body, mime, extra | headers, expires
 
@@ -278,7 +314,7 @@ def capture(rule, step, doc, headers, changed, stored, secrets, now):
             schema = b["schema"]
             value = values if schema["type"] == "array" and b["source"]["kind"] == "html" else one(values)
             _validate(schema, value, "json", [128])
-            if b["to"] != "query":
+            if b["to"] != "query" and b.get("class") != "PUBLIC":
                 for v in value if isinstance(value, list) else [value]:
                     check(isinstance(v, (str, int, float, bool)))
                     if v != "":
@@ -290,7 +326,8 @@ def run_plan(client, session, run, rule, expires, limit):
     from .read_flow import dispatch
     from .models import response
 
-    check(type(limit) is int and 1 <= limit <= 1024)
+    check(type(limit) is int and limit > 0)
+    limit = min(limit, read_fields.limits(rule)["records"])
     def now():
         return client._clock().timestamp()
 
@@ -354,5 +391,5 @@ def run_plan(client, session, run, rule, expires, limit):
     check(now() < expires)
     for row in rows:
         for value in row.values():
-            check(not any(v in str(value) for v in secrets))
+            check(not any(v == str(value) or (len(v) >= 4 and v in str(value)) for v in secrets))
     return response(status, {"items": rows[:limit]}, sources=sources, freshness="live")

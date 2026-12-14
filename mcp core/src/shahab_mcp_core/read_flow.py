@@ -106,7 +106,10 @@ def scope_for(bank, session, run, rule, index, parent):
             sha256(json.dumps(rule, separators=(",",":")).encode()).hexdigest()]
     if "steps" in rule:
         from .read_plan import at
-        scope += [3, at(rule, index)["id"]]
+        if "resources" in rule:
+            scope += [4, at(rule, index)["id"], rule["max_request_bytes"]]
+        else:
+            scope += [3, at(rule, index)["id"]]
     return scope
 
 

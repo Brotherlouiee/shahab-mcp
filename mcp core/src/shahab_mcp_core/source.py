@@ -574,11 +574,13 @@ class SourceClient:
                              effective, scope)
         allowed = {"Cookie", "SOAPAction"}
         planned = grant and isinstance(scope, list) and len(scope) == 10 and scope[8] == 3
+        extended = grant and isinstance(scope, list) and len(scope)==11 and scope[8]==4
+        planned = planned or extended
         if planned:
             from .read_plan import TOKEN_HEADERS
             allowed.update(TOKEN_HEADERS | {"Origin", "Referer", "X-Requested-With"})
         if (identity != actual or set(headers) - allowed
-                or "authorization" in request.headers or len(request.content) > 65536
+                or "authorization" in request.headers or len(request.content) > (scope[10] if extended else 65536)
                 or (grant is not None and not scope)):
             raise SourceError("read_wire_mismatch")
         binding = {} if grant is None else dict(grant=grant, identity=identity)
