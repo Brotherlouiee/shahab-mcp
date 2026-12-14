@@ -43,10 +43,10 @@ class MissionGateTests(unittest.TestCase):
                  "reason": None, "behaviors": [
                      {"id": "B1", "description": "First behavior", "tests": ["T1"],
                       "effectiveness": {"method": "INDEPENDENT_ALTERNATIVE",
-                                        "rationale": "Synthetic independent comparison", "cases": []}},
+                                        "rationale": "Synthetic independent comparison", "specification": "runner.json", "cases": []}},
                      {"id": "B2", "description": "Second behavior", "tests": ["T2"],
                       "effectiveness": {"method": "INDEPENDENT_ALTERNATIVE",
-                                        "rationale": "Synthetic independent comparison", "cases": []}}]},
+                                        "rationale": "Synthetic independent comparison", "specification": "runner.json", "cases": []}}]},
                 {"id": "R2", "applicability": "NOT_APPLICABLE", "description": "Excluded by fixture",
                  "reason": "Explicit synthetic scope exclusion", "behaviors": []}],
             "tests": [
@@ -73,6 +73,7 @@ class MissionGateTests(unittest.TestCase):
                        "behaviors": [{"id": bid, "L1": "PASS", "L3": "PASS",
                                       "implementation_refs": [{"path": "src.py", "start_line": 1, "end_line": 2}],
                                       "assessment_refs": [{"path": "test.py", "start_line": 1, "end_line": 1},
+                                                          {"path": "runner.json", "sha256": self.doc["frozen_files"]["runner.json"]},
                                                           {"path": "oracle.bin", "sha256": self.doc["frozen_files"]["oracle.bin"]}],
                                       "rationale": "Synthetic fixture, not a real review",
                                       "checks": {name: {"status": "PASS", "rationale": "Synthetic review only"}
@@ -143,9 +144,11 @@ class MissionGateTests(unittest.TestCase):
         self.doc["frozen_files"]["fault.txt"] = digest((self.repo / "fault.txt").read_bytes())
         self.doc["requirements"][0]["behaviors"][1]["effectiveness"] = {
             "method": "FAULT_CASES", "rationale": "Detect incorrect value with independent expected value",
+            "specification": None,
             "cases": [{"id": "F1", "description": "Wrong result", "lane": "linux",
                        "tests": ["T2"], "changed_paths": ["src.py"], "specification": "fault.txt"}]}
         self.bind()
+        self.review["behaviors"][1]["assessment_refs"].append({"path": "fault.txt", "sha256": self.doc["frozen_files"]["fault.txt"]})
         base = subprocess.run([sys.executable, "-B", "test.py"], cwd=self.repo, capture_output=True)
         self.assertEqual(base.returncode, 0, base.stderr)
         # Record the actual test output alongside the other synthetic fixture rows.
@@ -217,6 +220,19 @@ class MissionGateTests(unittest.TestCase):
         review = copy.deepcopy(self.review)
         review["behaviors"][0]["effectiveness_evidence"] = []
         with self.assertRaisesRegex(GateError, "alternative_evidence_missing"):
+            self.full(review=review)
+
+    def test_alternative_requires_frozen_specification(self):
+        self.doc["requirements"][0]["behaviors"][0]["effectiveness"]["specification"] = "src.py"
+        self.bind()
+        with self.assertRaisesRegex(GateError, "alternative_specification_missing"):
+            self.preflight()
+
+    def test_fault_specification_must_be_reviewed(self):
+        self.install_fault_case()
+        review = copy.deepcopy(self.review)
+        review["behaviors"][1]["assessment_refs"].pop()
+        with self.assertRaisesRegex(GateError, "review_missing_test_or_oracle_reference"):
             self.full(review=review)
 
     def test_legacy_contract_read_only_not_accepted(self):
