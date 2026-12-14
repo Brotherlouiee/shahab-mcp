@@ -604,6 +604,7 @@ class SourceClient:
             request_bytes=len(payload or b""), max_response_bytes=limit,
             deadline_seconds=remaining, **binding)
         consumed=0;outcome="transport_error";chain=[]
+        raw_count=0
         try:
             remaining = deadline - self._monotonic()
             if remaining <= 0 or (expires and self._clock().timestamp() >= expires):
@@ -644,6 +645,7 @@ class SourceClient:
                         raise SourceError("unsupported_content_encoding")
                     packed=bytearray()
                     for piece in response.iter_raw():
+                        raw_count=min(len(packed)+len(piece),wire["raw_limit"])
                         if len(packed)+len(piece)>wire["raw_limit"]:
                             raise SourceError("response_too_large")
                         packed.extend(piece)
@@ -682,7 +684,10 @@ class SourceClient:
         except OSError as exc:raise SourceError("evidence_write_failed",type(exc).__name__,network_attempts=1,response_body_bytes=consumed) from exc
         finally:
             if grant:
+                evidence={}
+                if extended:
+                    evidence["raw_bytes"]=max(raw_count,request.extensions.get("encoded_count",0)) if wire else consumed
                 self.budget_authority.settle_dispatch(reservation, response_bytes=consumed,
-                    outcome=outcome, response_sha256=result.sha256 if outcome == "response" else None)
+                    outcome=outcome, response_sha256=result.sha256 if outcome == "response" else None,**evidence)
             else:
                 self._settle_dispatch(reservation,response_bytes=consumed,outcome=outcome)

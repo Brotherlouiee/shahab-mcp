@@ -344,3 +344,15 @@ class Unified(unittest.TestCase):
                     else:
                         self.assertEqual(search(a).data["items"],[{"code":"1"},{"code":"2"}])
                         self.assertEqual(str(sent[1].url),url+query)
+
+    def test_wire_quotas(self):
+        for key in ("outbound","raw","streams"):
+            def change(p):
+                r=ordered(p)
+                r["quota"]=dict(outbound=300000,raw=30000,streams=3)
+                r["quota"][key]=1
+            with exercise(respond,kind="form",change=change) as (a,h,sent):
+                with self.assertRaises(SourceError):
+                    search(a)
+                self.assertEqual(len(sent),dict(outbound=2,raw=0,streams=1)[key])
+                self.assertFalse(h.active or h.reserved)

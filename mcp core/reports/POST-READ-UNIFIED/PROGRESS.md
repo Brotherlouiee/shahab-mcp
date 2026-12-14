@@ -31,3 +31,4 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 - 14:41:37 UTC · parent c6f10e0 · scope local provider injection, charset declarations and private response commitments · test_encoding 7 round trips and test_provider 6 synthetic interface cases passed. Next composition and receipt budget checks.
 - 14:42:21 UTC · parent 90be91c · exercise rotated session GraphQL and JSON-RPC over local TLS HTTP2 · test_compound 2 pass including MIME related XOP. Next endpoint and page validation.
 - 14:43:17 UTC · parent f49e40e · pin page URLs and deduplicate by approved record key · Four Link and OData scenarios passed, including denial before page 2. Next byte budgets and streaming.
+- 14:44:04 UTC · parent 39daa33 · charge per-flow stream, request and encoded response budgets · Three denial points assert exact dispatch counts and clean settlement, compound regressions pass. Next extension proof and owner validation.

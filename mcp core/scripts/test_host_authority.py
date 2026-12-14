@@ -273,7 +273,7 @@ class Host:
                         and json.dumps(r["filters"], sort_keys=True) == json.dumps(a["filters"], sort_keys=True)):
                     self.spent.add(r["contract"])
                     self.flows[owner] = dict(rule=r, index=0, parent=None, phase="ready",
-                                             until=min(expiry(r["expires"]), time.time()+r.get("ttl", 300)), times={})
+                                             until=min(expiry(r["expires"]), time.time()+r.get("ttl", 300)), times={},outbound=0,raw=0,streams=0)
                     return dict(rule=r, run=p["run_id"])
             return False
         if method == "close_flow":
@@ -361,6 +361,13 @@ class Host:
                     p["bank_id"],rule["operation"],url,verb,state["size"],rule["max_bytes"])
                 or not number(a["deadline_seconds"]) or a["deadline_seconds"] > self.remaining()):
             return False
+        if p["version"]==4:
+            raw_limit=step.get("wire",{}).get("raw_limit",rule["max_bytes"])
+            quota=rule.get("quota",dict(outbound=100_000_000,raw=100_000_000,streams=4096))
+            if (state["outbound"]+state["size"]>quota["outbound"]
+                    or state["raw"]+raw_limit>quota["raw"] or state["streams"]>=quota["streams"]):
+                return False
+            state["raw_limit"]=raw_limit
         state["phase"] = "closed"
         self.pending[owner] = (rule["operation"],url,verb,state["size"],rule["max_bytes"],state["until"])
         return True
@@ -401,6 +408,12 @@ class Host:
                 if v2:
                     state = self.flows[owner]
                     state["phase"] = "closed"
+                    if self.p["version"]==4:
+                        raw=a["raw_bytes"]
+                        require(type(raw) is int and 0<=raw<=state["raw_limit"])
+                        state["raw"]+=raw
+                        self.log("wire_accounting",index=row["index"],encoded_response=raw,
+                                 outbound=state["size"],streams=state["streams"])
                     if a["outcome"] == "response":
                         require(re.fullmatch("[0-9a-f]{64}", a["response_sha256"]))
                         if self.p["version"] in (3, 4):
@@ -438,6 +451,10 @@ class Host:
             token = uuid4().hex
             if v2:
                 self.flows[owner]["phase"] = "active"
+                if p["version"]==4:
+                    state=self.flows[owner]
+                    state["outbound"]+=size
+                    state["streams"]+=1
             self.requests += 1
             self.reserved += limit
             self.active[token] = dict(owner=owner, index=self.requests, left=limit, limit=limit)

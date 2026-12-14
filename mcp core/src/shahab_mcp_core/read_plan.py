@@ -107,13 +107,18 @@ def metadata(step):
 
 def validate_plan(r, domains, limit):
     cap = read_fields.limits(r)
-    check(set(r)-{"resources","origins"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
+    check(set(r)-{"resources","origins","quota"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
                         "filters steps pages paging cookies ttl result pairs".split()))
     check(ID.fullmatch(r["operation"]) and ID.fullmatch(r["contract"])
           and r["effect"] == "public_read_only" and r["evidence"].strip())
     for key, maximum in (("ttl", 300), ("max_bytes", min(20_000_000, limit)),
                          ("max_request_bytes", cap["request"]), ("pages", cap["pages"])):
         check(type(r[key]) is int and 1 <= r[key] <= maximum)
+    if "quota" in r:
+        quota=r["quota"]
+        check("resources" in r and set(quota)=={"outbound","raw","streams"})
+        for key,maximum in (("outbound",100_000_000),("raw",100_000_000),("streams",4096)):
+            check(type(quota[key]) is int and 0<quota[key]<=maximum)
     steps, cookies = r["steps"], r["cookies"]
     check(type(cookies) is dict and type(r["pairs"]) is list)
     check(type(steps) is list and 1 <= len(steps) <= cap["steps"] and len(cookies) <= cap["cookies"]

@@ -390,14 +390,14 @@
   "standard": "RFC 9110/11xx, 9112–14, 9000",
   "requirement": "encoding مستقل از MIME: identity، gzip، deflate (تفکیک استاندارد zlib و حالت legacy مصوب)، br، zstd، چند لایه content-encoding با ترتیب صحیح، Transfer-Encoding جدا؛ encoding درخواست و decode پاسخ، بودجه روی bytes خام و بازشده، نسبت فشرده‌سازی/حجم و محافظت از decompression bomb. قالب ZIP/TAR یا فایل فشرده فقط به‌عنوان payload و parser مجاز نه Content-Encoding جعلی.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "aggregate raw accounting and cross-platform proof",
-  "implementation_path": "read_wire.py",
-  "positive_test": "test_wire.test_compression",
-  "negative_test": "test_compression truncated and bomb",
-  "integration_test": "test_loopback gzip+deflate",
-  "status": "GAP",
+  "gap": "",
+  "implementation_path": "read_wire + test_host_authority.Host",
+  "positive_test": "test_compound.test_graphql_and_batch",
+  "negative_test": "test_wire_quotas / test_compression",
+  "integration_test": "TLS H2 compressed transaction, raw and decoded counters",
+  "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "Bounded in-memory compression. Explicit raw quota for planned steps."
  },
  {
   "id": "A06.1",

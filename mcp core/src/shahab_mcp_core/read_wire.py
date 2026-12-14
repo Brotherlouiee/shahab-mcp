@@ -86,6 +86,8 @@ def perform(request,address,port,ca):
     headers=bytearray()
     def writer(buf,size):
         def append(chunk):
+            if buf is raw:
+                request.extensions["encoded_count"]=min(len(buf)+len(chunk),size)
             if len(buf)+len(chunk)>size:
                 return 0xFFFFFFFF
             buf.extend(chunk)
