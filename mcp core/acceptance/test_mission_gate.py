@@ -513,5 +513,191 @@ class MissionGateTests(unittest.TestCase):
         self.assertEqual(json.loads(bad.stdout)["status"], "REJECTED")
 
 
+    def real_control_fixture(self, variant="correct"):
+        """One independent, offline miniature mission; actual subprocess outputs, no product code."""
+        good = b"def sample(n):\n    return 1 if n > 0 else 0\n"
+        wrong = b"def sample(n):\n    return 1\n"
+        if variant == "missing":
+            (self.repo / "src.py").unlink()
+        else:
+            self.write("src.py", wrong if variant == "wrong" else good)
+        self.write("positive.bin", b"1\n")
+        self.write("zero.bin", b"0\n")
+        self.write("test.py", b"import pathlib, sys\nfrom src import sample\nn = int(sys.argv[1])\nexpected = pathlib.Path(sys.argv[2]).read_bytes()\nactual = (str(sample(n)) + '\\n').encode('ascii')\nsys.stdout.buffer.write(actual)\nif actual != expected:\n    raise AssertionError('output differs from frozen oracle')\n")
+        self.write("fault.txt", b"Change the zero-input output from 0 to 1. The test must detect this specific fault.\n")
+        cases = [("positive", 1)] if variant == "weak" else [("positive", 1), ("zero", 0)]
+        tids = [name for name, _ in cases]
+        fault_tid = tids[-1]
+        self.doc = {"schema_version": 2, "mission_id": "PR21-CONTROLS-SYNTHETIC-ONLY", "revision": "1",
+                    "approval_ref": "test-fixture-only-not-owner-approval", "runner_files": ["test.py"],
+                    "artifact_ids": [], "frozen_files": {p: digest((self.repo / p).read_bytes())
+                        for p in ("test.py", "positive.bin", "zero.bin", "fault.txt")},
+                    "requirements": [{"id": "R1", "applicability": "REQUIRED", "reason": None,
+                        "description": "Return 1 for positive input and 0 for zero input.", "behaviors": [{
+                            "id": "B1", "description": "Both approved input classes must return exact values.",
+                            "tests": tids, "effectiveness": {"method": "FAULT_CASES",
+                                "rationale": "Zero input must be distinguished from positive input.",
+                                "specification": None, "cases": [{"id": "F1", "description": "Wrong zero result",
+                                    "lane": "local", "tests": [fault_tid], "changed_paths": ["src.py"],
+                                    "specification": "fault.txt"}]}}]}],
+                    "tests": [{"id": name, "file": "test.py", "assertion": "Compare actual value with frozen bytes",
+                        "expected": "Exact oracle bytes", "oracle_files": [name + ".bin"], "lanes": ["local"],
+                        "required_subtests": {"local": []}, "comparisons": {"local": [{"id": "value",
+                            "expected_file": name + ".bin"}]}} for name, _ in cases]}
+        self.pin = self.save_contract()
+        self.candidate = self.commit()
+        self.identity = {"mission_id": self.doc["mission_id"], "contract_sha256": self.pin,
+                         "candidate_commit": self.candidate.commit}
+
+        def observe(name, value, prefix, comparison=True):
+            p = subprocess.run([sys.executable, "-B", "test.py", str(value), name + ".bin"],
+                               cwd=self.repo, capture_output=True, timeout=20)
+            status = "PASS" if p.returncode == 0 else ("FAIL" if b"AssertionError: output differs" in p.stderr else "ERROR")
+            row = {"id": name, "started": True, "status": status, "subtests": []}
+            if comparison:
+                row["comparisons"] = [{"id": "value", "actual": self.ev(prefix + "-" + name + ".bin", p.stdout)}]
+            log = (name + " return_code=" + str(p.returncode) + " status=" + status + "\n").encode() + p.stdout + p.stderr
+            return row, p.returncode, log
+
+        baseline = [observe(name, value, "baseline") for name, value in cases]
+        baseline_ref = self.ev("real-baseline.log", b"\n".join(x[2] for x in baseline))
+        # For a baseline already returning 1 on zero, a different incorrect result
+        # preserves a real nonempty diff; the weak test still cannot see the defect.
+        mutant_src = b"def sample(n):\n    return 1 if n > 0 else 2\n" if variant == "wrong" else wrong
+        self.write("src.py", mutant_src)
+        mutant = self.commit()
+        fault = observe(fault_tid, dict(cases)[fault_tid], "mutant", False)
+        fault_ref = self.ev("real-fault.log", fault[2])
+        if variant == "weak":
+            # The omitted approved input really is wrong on the mutant, despite the green narrow test.
+            omitted = observe("zero", 0, "omitted", False)
+            self.assertEqual(omitted[0]["status"], "FAIL")
+            self.ev("omitted-behavior.log", omitted[2])
+        delta = self.candidate.git("diff", "--no-ext-diff", "--no-textconv", "--no-renames",
+                                   "--binary", "--full-index", self.candidate.commit, mutant.commit, "--")
+        self.execution = {"identity": self.identity.copy(), "artifacts": {}, "runs": [{"id": "local",
+            "return_code": int(any(x[1] != 0 for x in baseline)), "raw_log": baseline_ref,
+            "test_rows": [x[0] for x in baseline]}], "faults": [{"id": "F1", "mutant_commit": mutant.commit,
+            "diff_sha256": digest(delta), "return_code": fault[1], "raw_log": fault_ref, "test_rows": [fault[0]]}]}
+        # Check implementation existence against the exact baseline Git object, not the mutant worktree.
+        if variant == "missing":
+            with self.assertRaisesRegex(GateError, "missing_or_ambiguous_git_file:src.py"):
+                self.candidate.read("src.py")
+        else:
+            self.assertIn(b"def sample(n):", self.candidate.read("src.py"))
+        complete_claim = variant != "missing"
+        self.review = {"identity": self.identity.copy(), "execution_sha256": digest(encoded(self.execution)),
+            "reviewer_ref": "synthetic independent fixture, not a real owner", "behaviors": [{"id": "B1",
+                "L1": "PASS" if complete_claim else "FAIL", "L3": "PASS" if complete_claim else "FAIL",
+                "implementation_refs": [{"path": "src.py", "sha256": digest(self.candidate.read("src.py"))}] if complete_claim else [],
+                "assessment_refs": [{"path": p, "sha256": self.doc["frozen_files"][p]} for p in self.doc["frozen_files"]],
+                "rationale": "Synthetic adversarial claim" if complete_claim else "Implementation file absent in exact Git commit",
+                "checks": {axis: {"status": "PASS" if complete_claim else "FAIL", "rationale": "Fixture-only assessment"}
+                           for axis in L3_CHECKS}, "effectiveness_evidence": []}]}
+        self.bind_review_axes()
+        self.assertEqual([x[0]["status"] for x in baseline],
+                         ["ERROR"] * len(cases) if variant == "missing" else
+                         ["PASS", "FAIL"] if variant == "wrong" else ["PASS"] * len(cases))
+        self.assertEqual(fault[0]["status"], "PASS" if variant == "weak" else "FAIL")
+
+    def real_control_cli(self, *, release=False, decision=None, execution_pin=None, review_pin=None):
+        """Exercise the production CLI from the trusted test directory, not candidate code."""
+        eraw = encoded(self.execution)
+        epin = digest(eraw)
+        review = copy.deepcopy(self.review)
+        review["execution_sha256"] = epin
+        rraw = encoded(review)
+        rpin = digest(rraw)
+        (self.evidence / "execution.json").write_bytes(eraw)
+        (self.evidence / "review.json").write_bytes(rraw)
+        cmd = [sys.executable, "-I", "-B", str(Path(__file__).with_name("mission_gate.py")),
+               "release-check" if release else "review", "--repo", str(self.repo), "--commit", self.candidate.commit,
+               "--contract", "approval.json", "--contract-sha256", self.pin,
+               "--execution", str(self.evidence / "execution.json"), "--execution-sha256", execution_pin or epin,
+               "--review", str(self.evidence / "review.json"), "--review-sha256", review_pin or rpin,
+               "--evidence-root", str(self.evidence)]
+        if decision is not None:
+            owner = {"identity": self.identity.copy(), "execution_sha256": epin,
+                     "independent_review_sha256": rpin, "decision": "APPROVED", "owner_ref": "synthetic test ONLY",
+                     "semantic_review": {"decision": "CONFIRMED_ALL_CLAIMS", "review_sha256": rpin,
+                                         "behavior_ids": ["B1"], "axes": list(L3_CHECKS)}}
+            if decision == "incomplete":
+                owner["semantic_review"]["axes"].pop()
+            raw = encoded(owner)
+            (self.evidence / "decision.json").write_bytes(raw)
+            cmd += ["--decision", str(self.evidence / "decision.json"), "--decision-sha256", digest(raw)]
+        p = subprocess.run(cmd, capture_output=True, timeout=60)
+        result = json.loads(p.stdout)
+        return p.returncode, result
+
+    def test_closure_01_missing_implementation(self):
+        self.real_control_fixture("missing")
+        rc, result = self.real_control_cli()
+        self.assertEqual((rc, result["status"], result["rows"][0]["L1"]), (1, "NOT_ACCEPTABLE", "FAIL"))
+        # A false presence assertion cannot point to a nonexistent source in the exact commit.
+        row = self.review["behaviors"][0]
+        row["L1"] = "PASS"
+        row["implementation_refs"] = [{"path": "src.py", "start_line": 1, "end_line": 2}]
+        rc, result = self.real_control_cli()
+        self.assertEqual((rc, result["status"]), (1, "REJECTED"))
+        self.assertIn("missing_or_ambiguous_git_file:src.py", result["reason"])
+
+    def test_closure_02_actual_failed_test_and_false_pass(self):
+        self.real_control_fixture("wrong")
+        rc, result = self.real_control_cli()
+        self.assertEqual((rc, result["status"], result["rows"][0]["L2"]), (1, "NOT_ACCEPTABLE", "FAIL"))
+        self.assertEqual([r["outcome"] for r in result["test_outcomes"]], ["PASS", "FAIL"])
+        # Even re-labeling the failed test and process as successful does not change observed bytes.
+        self.execution["runs"][0]["return_code"] = 0
+        self.execution["runs"][0]["test_rows"][1]["status"] = "PASS"
+        rc, result = self.real_control_cli()
+        self.assertEqual((rc, result["status"], result["rows"][0]["L2"], result["rows"][0]["L3"]),
+                         (1, "NOT_ACCEPTABLE", "FAIL", "FAIL"))
+        self.assertEqual(result["test_outcomes"][1]["comparisons"][0]["status"], "FAIL")
+
+    def test_closure_03_green_but_inadequate_tests(self):
+        self.real_control_fixture("weak")
+        rc, result = self.real_control_cli()
+        self.assertEqual((rc, result["status"]), (1, "NOT_ACCEPTABLE"))
+        self.assertEqual((result["rows"][0]["L1"], result["rows"][0]["L2"], result["rows"][0]["L3"]),
+                         ("PASS", "PASS", "FAIL"))
+        rc, result = self.real_control_cli(release=True, decision="complete")
+        self.assertEqual((rc, result["status"], result["reason"]), (1, "REJECTED", "cannot_approve_incomplete_levels"))
+
+    def test_closure_04_incomplete_or_self_certified_review(self):
+        self.real_control_fixture()
+        original = copy.deepcopy(self.review)
+        for corruption in ("axis", "evidence", "behavior"):
+            self.review = copy.deepcopy(original)
+            if corruption == "axis":
+                self.review["behaviors"][0]["checks"].pop("oracle")
+            elif corruption == "evidence":
+                self.review["behaviors"][0]["checks"]["oracle"]["evidence_refs"] = []
+            else:
+                self.review["behaviors"] = []
+            rc, result = self.real_control_cli()
+            self.assertEqual((rc, result["status"]), (1, "REJECTED"), corruption)
+        self.review = original
+        self.review["behaviors"][0]["rationale"] = "Deliberately unsupported self-certified claim"
+        rc, result = self.real_control_cli()
+        self.assertEqual((rc, result["status"], result["acceptance"], result["rows"][0]["L3"]),
+                         (2, "OWNER_SEMANTIC_REVIEW_REQUIRED", "NOT_ACCEPTED", "UNVERIFIED"))
+        rc, result = self.real_control_cli(release=True)
+        self.assertEqual((rc, result["status"], result["reason"]), (1, "REJECTED", "owner_decision_required"))
+        rc, result = self.real_control_cli(release=True, decision="incomplete")
+        self.assertEqual((rc, result["status"], result["reason"]), (1, "REJECTED", "owner_semantic_review_mismatch"))
+
+    def test_closure_05_valid_positive_control(self):
+        self.real_control_fixture()
+        rc, result = self.real_control_cli()
+        self.assertEqual((rc, result["status"], result["rows"][0]["L3"]),
+                         (2, "OWNER_SEMANTIC_REVIEW_REQUIRED", "UNVERIFIED"))
+        self.assertEqual([r["outcome"] for r in result["test_outcomes"]], ["PASS", "PASS"])
+        # Synthetic decision proves the happy path; never a real owner approval.
+        rc, result = self.real_control_cli(release=True, decision="complete")
+        self.assertEqual((rc, result["status"], result["rows"][0]["L3"]),
+                         (0, "OWNER_DECISION_PIN_VERIFIED", "PASS"))
+        self.assertFalse(result["semantic_truth_verified_by_machine"])
+
 if __name__ == "__main__":
     unittest.main()
