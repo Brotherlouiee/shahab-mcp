@@ -15,6 +15,14 @@ class UnifiedStdio(unittest.IsolatedAsyncioTestCase):
     async def test_sdk(self):
         await self.run_cases(["observed","large","service",*[x[0] for x in cases()]])
 
+    async def test_tool_registry(self):
+        from shahab_mcp_core.contracts import TOOLS
+        self.assertEqual(len(TOOLS),15)
+        await self.run_cases(["tool-"+tool.name for tool in TOOLS])
+
+    async def test_rpc_sdk(self):
+        await self.run_cases(["stream-"+kind for kind in ("grpc","grpc-web","grpc-web-text","connect")])
+
     async def test_codec_sdk(self):
         await self.run_cases(["wire-"+x[0] for x in all_vectors()])
 
@@ -31,6 +39,32 @@ class UnifiedStdio(unittest.IsolatedAsyncioTestCase):
                     vector=next(x for x in all_vectors() if x[0]==scenario[5:])
                     r=case(p,vector,"json","single")
                     count=1
+                elif scenario.startswith("tool-"):
+                    from shahab_mcp_core.contracts import TOOLS
+                    operation=scenario[5:]
+                    spec=next(t for t in TOOLS if t.name==operation)
+                    fields=spec.json_schema()["required"] or (["page_id"] if operation=="read_page" else [])
+                    filters={key:"catalog" for key in fields}
+                    r=payload_plan(p,"json","application/json",{"operation":operation,
+                                   "args":{key:{"$field":key} for key in fields}})
+                    r.update(operation=operation,filters=filters,pairs=[],
+                             result=dict(path=["items"],fields={"name":"name"},empty=True))
+                    config=json.loads(profile.read_bytes())
+                    config["read_contracts"]={operation:"search"}
+                    p["profile_sha256"]=host.digest(write(profile,config))
+                    step=r["steps"][0]
+                    step["mapping"]={key:key for key in fields}
+                    step["codec"]["schema"].update(properties={key:{"type":"string"} for key in fields},required=fields)
+                    count=1
+                elif scenario.startswith("stream-"):
+                    from unified_stdio import stream_profile
+                    kind=scenario[7:]
+                    media,opts=stream_profile(kind)
+                    r=payload_plan(p,kind,media,[{"name":{"$field":"q"}}],opts,
+                                   dict(format=kind,media=media,options=opts))
+                    if kind=="grpc":
+                        r["steps"][0]["wire"]=dict(version="2",request=[],response=[],ratio=10,raw_limit=4096)
+                    count=2
                 elif scenario=="service":
                     r=payload_plan(p,"json","application/json",{"name":{"$field":"service_id"}})
                     config=json.loads(profile.read_bytes())
