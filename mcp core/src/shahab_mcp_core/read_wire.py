@@ -122,6 +122,11 @@ def perform(request,address,port,ca):
         sections=[s for s in bytes(headers).split(b"\r\n\r\n") if s.startswith(b"HTTP/")]
         parsed=BytesParser().parsebytes(sections[-1].split(b"\r\n",1)[1])
         check(not parsed.defects)
+        if request.headers.get("content-type")=="application/grpc":
+            end=bytes(headers).split(b"\r\n\r\n")[-1]
+            trailers=BytesParser().parsebytes(end)
+            if (parsed.get_all("grpc-status",[])+trailers.get_all("grpc-status",[]))!=["0"]:
+                raise SourceError("grpc_status_error")
         return httpx.Response(status,headers=list(parsed.raw_items()),stream=httpx.ByteStream(bytes(raw)),
                               extensions={"http_version":("HTTP/"+version).encode()})
     except CurlError as error:

@@ -14,10 +14,11 @@ import tomllib
 
 from .read_codec import _require as check, strict_loads, safe_xml
 from .read_fields import charset
+from .read_frames import FRAMED,frame,unframe
 
 TOKEN = r"[A-Za-z0-9!#$&^_.+-]+"
 TEXT = {"text","html","xhtml","graphql","sql","sparql"}
-FORMATS = TEXT | set("empty absent opaque bytes json decimal json-seq ndjson sse csv tsv toml ini yaml "
+FORMATS = FRAMED | TEXT | set("empty absent opaque bytes json decimal json-seq ndjson sse csv tsv toml ini yaml "
                      "xml multipart cbor cbor-seq msgpack bson protobuf der ber avro arrow fixed "
                      "framed base64 base64url hex".split())
 
@@ -128,6 +129,8 @@ def multipart(value,opts):
 
 def pack(kind,value,opts):
     enc=charset(opts.get("charset","utf-8"))
+    if kind in FRAMED:
+        return frame(kind,value,opts)
     if kind in ("empty","absent"):
         check(value is None)
         return b""
@@ -214,6 +217,8 @@ def pack(kind,value,opts):
 
 def unpack(kind,raw,opts):
     enc=charset(opts.get("charset","utf-8"))
+    if kind in FRAMED:
+        return unframe(kind,raw,opts)
     if kind in ("empty","absent"):
         check(not raw)
         return None

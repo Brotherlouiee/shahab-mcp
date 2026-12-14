@@ -85,6 +85,13 @@ def representation(step):
 
 def metadata(step):
     mime,extra=representation(step)
+    codec=step["codec"] or {}
+    if codec.get("format")=="grpc":
+        check(step["wire"]["version"]=="2" and mime=="application/grpc")
+        extra["TE"]="trailers"
+        if codec["options"]["gzip"]:
+            extra["grpc-encoding"]="gzip"
+            extra["grpc-accept-encoding"]="gzip"
     if "wire" in step:
         from .read_wire import coding
         wire=step["wire"]

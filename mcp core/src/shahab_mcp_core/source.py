@@ -586,7 +586,7 @@ class SourceClient:
         wire = scope[11] if extended else None
         if wire:
             request.extensions["approved_wire"]=wire
-            allowed.update({"Accept-Encoding","Content-Encoding"})
+            allowed.update({"Accept-Encoding","Content-Encoding","TE","grpc-encoding","grpc-accept-encoding"})
         planned = planned or extended
         if planned:
             from .read_plan import TOKEN_HEADERS

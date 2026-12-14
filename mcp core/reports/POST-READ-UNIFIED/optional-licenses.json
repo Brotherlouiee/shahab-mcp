@@ -130,5 +130,25 @@
   "jsonpointer": [
     "3.0.0",
     "Modified BSD License"
+  ],
+  "grpcio": [
+    "1.86.0",
+    "Apache-2.0"
+  ],
+  "thriftpy2": [
+    "0.7.3",
+    [
+      "The MIT License (MIT)"
+    ]
+  ],
+  "ijson": [
+    "3.6.0",
+    "BSD-3-Clause AND ISC"
+  ],
+  "ply": [
+    "3.11",
+    [
+      "BSD"
+    ]
   ]
 }
