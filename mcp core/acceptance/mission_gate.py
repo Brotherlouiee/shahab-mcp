@@ -200,14 +200,16 @@ def effectiveness_plan(doc, behaviors, lanes):
         for behavior in req["behaviors"]:
             bid = behavior["id"]
             plan = behavior["effectiveness"]
-            fields(plan, "method rationale cases", "effectiveness_plan:" + bid)
+            fields(plan, "method rationale specification cases", "effectiveness_plan:" + bid)
             require(nonempty(plan["rationale"]), "effectiveness_rationale_missing:" + bid)
             rows = inventory(plan["cases"], "fault_cases:" + bid)
             plans[bid] = plan["method"]
             if plan["method"] == "INDEPENDENT_ALTERNATIVE":
-                require(not rows, "alternative_cannot_hide_fault_cases:" + bid)
+                require(not rows and plan["specification"] in doc["frozen_files"],
+                        "alternative_specification_missing_or_faults_hidden:" + bid)
                 continue
-            require(plan["method"] == "FAULT_CASES" and bool(rows), "effectiveness_plan_missing:" + bid)
+            require(plan["method"] == "FAULT_CASES" and bool(rows) and plan["specification"] is None,
+                    "effectiveness_plan_missing:" + bid)
             for fid, fault in rows.items():
                 fields(fault, "id description lane tests changed_paths specification", "fault:" + fid)
                 require(fid not in cases and nonempty(fault["description"]), "duplicate_or_undefined_fault:" + fid)
@@ -359,8 +361,9 @@ def verified_review(candidate, pin, doc, behaviors, execution_pin, raw, expected
                         "invalid_l3_check:" + name)
             require(row["L3"] != "PASS" or all(c["status"] == "PASS" for c in checks.values()),
                     "l3_check_not_passed:" + bid)
-            method = next(b["effectiveness"]["method"] for req in doc["requirements"]
-                          for b in req["behaviors"] if b["id"] == bid)
+            plan = next(b["effectiveness"] for req in doc["requirements"]
+                        for b in req["behaviors"] if b["id"] == bid)
+            method = plan["method"]
             refs = row["effectiveness_evidence"]
             require(type(refs) is list and (method != "INDEPENDENT_ALTERNATIVE"
                     or row["L3"] != "PASS" or bool(refs)), "alternative_evidence_missing:" + bid)
@@ -372,6 +375,11 @@ def verified_review(candidate, pin, doc, behaviors, execution_pin, raw, expected
             relevant = [t for t in doc["tests"] if t["id"] in assigned]
             required_paths = {t["file"] for t in relevant}
             required_paths.update(p for t in relevant for p in t["oracle_files"])
+            if doc["schema_version"] == 2:
+                if method == "INDEPENDENT_ALTERNATIVE":
+                    required_paths.add(plan["specification"])
+                else:
+                    required_paths.update(f["specification"] for f in plan["cases"])
             require(required_paths <= {ref["path"] for ref in row["assessment_refs"]},
                     "review_missing_test_or_oracle_reference:" + bid)
     return rows
@@ -384,7 +392,8 @@ def assess(candidate, contract_path, contract_pin, *, execution=None, execution_
            "required_requirements": sum(r["applicability"] == "REQUIRED" for r in doc["requirements"]),
            "not_applicable_requirements": sum(r["applicability"] == "NOT_APPLICABLE" for r in doc["requirements"]),
            "required_behaviors": len(behaviors), "required_test_lane_pairs": sum(map(len, lanes.values())),
-           "acceptance": "NOT_ASSESSED"}
+           "acceptance": "NOT_ASSESSED", "contract_schema_version": doc["schema_version"],
+           "effectiveness_plan": "DECLARED" if doc["schema_version"] == 2 else "LEGACY_INSPECTION_ONLY"}
     if execution is None:
         require(all(v is None for v in (execution_pin, evidence_root, review, review_pin, decision, decision_pin)),
                 "incomplete_review_inputs")
@@ -400,7 +409,7 @@ def assess(candidate, contract_path, contract_pin, *, execution=None, execution_
         passed = all(results[lane, tid] for lane, ids in lanes.items() for tid in assigned & ids)
         row = assessed[bid]
         effectiveness = fault_outcome[bid] and row["checks"]["effectiveness"]["status"] == "PASS"
-        l3 = row["L3"] if effectiveness else ("FAIL" if not fault_outcome[bid] else "UNVERIFIED")
+        l3 = "FAIL" if not fault_outcome[bid] else row["L3"]
         rows.append({"requirement": rid, "behavior": bid, "L1": row["L1"],
                      "L2": "PASS" if passed else "FAIL", "L3": l3,
                      "effectiveness_method": plans[bid], "effectiveness": "PASS" if effectiveness else "NOT_PASSED"})
