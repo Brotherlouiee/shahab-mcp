@@ -400,3 +400,27 @@ class ReadTests(unittest.TestCase):
             self.assertEqual((b.accounted,b.settled),(2,2))
             self.assertEqual([req.content for req in sent],[raw]*3)
             c.close()
+
+    def test_isolation_policy_pin_and_fresh_state_before_launch(self):
+        with tempfile.TemporaryDirectory() as td, patch("subprocess.check_output") as launch:
+            root = Path(td).resolve()
+            policy,plan,loaded,path,profile = fixture(root)
+            wheel = runner.approved_wheel()[0]
+            plan.update(core_version="0.2.6",core_wheel=dict(path=str(wheel),sha256=host.digest(wheel)),
+                project_root=str(root),profile_path=str(profile),python=sys.executable,tool_prefix="alpha",
+                questions=[dict(id=i,text="fixture") for i in range(1,21)],
+                calls=[dict(key=k,tool=k,questions=list(range(1,21))) for k in runner.TOOLS])
+            policy.update(version=1,reads=[],core_sha256=host.digest(wheel),
+                          plan_sha256=host.digest(write(path,plan)))
+            pinned = write(root/"policy.json",policy)
+            def capture(pin):
+                asyncio.run(runner.capture(plan,path,root/"raw.json",policy=pinned,policy_sha256=pin))
+            from types import SimpleNamespace
+            with patch.object(runner,"sys",SimpleNamespace(flags=SimpleNamespace(isolated=0))), self.assertRaisesRegex(ValueError,"python -I"):
+                capture(host.digest(pinned))
+            with self.assertRaisesRegex(ValueError,"policy pin mismatch"):
+                capture("0"*64)
+            loaded.resolve_project_path(loaded.profile.runtime.state_dir).mkdir()
+            with self.assertRaisesRegex(ValueError,"fresh run directory"):
+                capture(host.digest(pinned))
+            launch.assert_not_called()

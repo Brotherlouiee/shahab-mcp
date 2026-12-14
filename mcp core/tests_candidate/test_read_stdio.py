@@ -13,12 +13,20 @@ import shahab_mcp_core
 from test_read_flow import fixture, host, post_candidate, FILTERS, write, ROOT, sha256, mapped
 
 WORKER = r'''
-import sys, json, hashlib, httpx
+import sys, json, hashlib, httpx, socket
 from pathlib import Path
 def deny_network(event, args):
+    # Windows asyncio makes its internal wakeup pair over local TCP.
+    if (event == "socket.connect" and args[1][0] in ("127.0.0.1","::1")
+            and sys._getframe(1).f_code is socket._fallback_socketpair.__code__):
+        return
     if event in ("socket.connect","socket.getaddrinfo","socket.sendto"):
         raise PermissionError("offline fixture")
 sys.addaudithook(deny_network)
+# Exercise the Windows fallback on both CI systems.
+with_pair = socket._fallback_socketpair()
+for end in with_pair:
+    end.close()
 from shahab_mcp_core.adapter import GenericBankAdapter
 from shahab_mcp_core.server import run_stdio
 from shahab_mcp_core.profile import load_profile

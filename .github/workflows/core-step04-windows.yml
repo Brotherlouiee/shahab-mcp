@@ -157,5 +157,18 @@ jobs:
           "$py" -I -m pip install --no-index --no-deps dist/shahab_mcp_core-0.2.7.dev1-py3-none-any.whl
           "$py" -I -m pip check
           "$py" -I -c 'from pathlib import Path; import sys,shahab_mcp_core as c; assert c.__version__=="0.2.7.dev1" and Path(c.__file__).resolve().is_relative_to(Path(sys.prefix).resolve()); print(c.__file__)'
-          "$py" -I -B -m unittest discover -s tests_candidate -v
+      - name: Exercise candidate over isolated MCP STDIO
+        run: |
+          set -eu
+          py=../.candidate/bin/python
+          if [[ "$RUNNER_OS" == "Windows" ]]; then py=../.candidate/Scripts/python.exe; fi
+          "$py" -I -B -m unittest discover -s tests_candidate -v 2>&1 | tee "$RUNNER_TEMP/candidate.log" || {
+            grep -E '^(ERROR|FAIL|[[:alpha:]]+Error):' "$RUNNER_TEMP/candidate.log" | cut -c1-180 | sed 's/^/::error::/'
+            exit 1
+          }
+      - name: Exercise historical suite with the pinned test candidate
+        run: |
+          set -eu
+          py=../.candidate/bin/python
+          if [[ "$RUNNER_OS" == "Windows" ]]; then py=../.candidate/Scripts/python.exe; fi
           SHAHAB_TEST_POST_WHEEL=0.2.7.dev1 SHAHAB_PACKAGE3_REPORT_DIR="$RUNNER_TEMP/candidate-reuse" "$py" -B -m unittest discover -s tests -v
