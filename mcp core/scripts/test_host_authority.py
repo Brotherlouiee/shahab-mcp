@@ -160,7 +160,7 @@ def mailbox_io(operation, until):
                 raise
 
 
-def publish(path, data, until):
+def publish(path, data, until=0):
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, allow_nan=False), encoding="utf8")
     mailbox_io(lambda: tmp.replace(path), until)
