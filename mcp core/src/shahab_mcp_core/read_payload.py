@@ -277,6 +277,11 @@ def unpack(kind,raw,opts):
         msg=BytesParser(policy=policy.strict).parsebytes(
             b"Content-Type: multipart/mixed; boundary="+boundary.encode()+b"\r\n\r\n"+raw)
         check(msg.is_multipart() and not msg.defects)
+        if "part_id" in opts:
+            parts=[p for p in msg.walk() if not p.is_multipart() and p.get("Content-ID")==opts["part_id"]]
+            check(len(parts)==1 and len(parts[0].get_all("Content-ID"))==1
+                  and parts[0].get_content_type()=="application/json")
+            return strict_loads(parts[0].get_payload(decode=True))
         return [dict(media=p.get_content_type(),id=p.get("Content-ID"),
                      sha256=hashlib.sha256(p.get_payload(decode=True)).hexdigest())
                 for p in msg.walk() if not p.is_multipart()]

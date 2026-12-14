@@ -12,10 +12,10 @@ from .read_result import document, locate, one, project, scalar, validate_profil
 from .source import SourceClient
 
 TOKEN_HEADERS = {"X-CSRF-Token", "X-XSRF-Token", "X-Request-Token"}
-SOURCES = {"pointer":{"pointer"}, "meta":{"name"}, "state":{"id","path"}, "attribute":{"id","name"},
+SOURCES = {"xpath":{"selector"},"css":{"selector","attr"},"decoded":{"path"},"pointer":{"pointer"}, "meta":{"name"}, "state":{"id","path"}, "attribute":{"id","name"},
            "plain_html": {"length"}, "html": {"form", "name", "attr"}, "header": {"name"}, "cookie": {"name"},
            "json": {"path"}, "xml": {"path"}, "text": set(), "link": {"id", "url"}}
-TYPES = {"pointer":{"application/json"},"meta":{"text/html"},"state":{"text/html"},"attribute":{"text/html"},
+TYPES = {"xpath":{"application/xml","text/xml","application/soap+xml"},"css":{"text/html"},"pointer":{"application/json"},"meta":{"text/html"},"state":{"text/html"},"attribute":{"text/html"},
          "plain_html": {"text/html"}, "link": {"text/html"}, "html": {"text/html"}, "json": {"application/json"}, "text": {"text/plain"},
          "xml": {"application/xml", "application/soap+xml", "text/xml"}}
 
@@ -34,7 +34,16 @@ def at(rule, index):
 
 def validate_source(source, step):
     kind = source["kind"]
-    check(set(source) == {"kind"} | SOURCES[kind] and step["accept"] in TYPES.get(kind, MEDIA))
+    check(set(source) == {"kind"} | SOURCES[kind])
+    if kind=="decoded":
+        check("decode" in step)
+    else:
+        check(step["accept"] in TYPES.get(kind, MEDIA))
+    if kind=="xpath":
+        check(re.fullmatch(r"[.](?:/[a-zA-Z_][a-zA-Z0-9_.-]{0,63}){1,12}",source["selector"]))
+    if kind=="css":
+        check(re.fullmatch(r"[a-zA-Z][a-zA-Z0-9-]{0,31}[.#][a-zA-Z_][a-zA-Z0-9_-]{0,63}",source["selector"])
+              and re.fullmatch(r"content|value|data-[a-zA-Z0-9_-]+",source["attr"]))
     if kind=="pointer":
         from jsonpointer import JsonPointer
         check(len(JsonPointer(source["pointer"]).parts)<=48)
@@ -157,10 +166,17 @@ def validate_plan(r, domains, limit):
         if "on_status" in step:
             check("resources" in r)
             validate_transition(steps,i)
-        check(set(step)-{"wire","form_check","on_status","provider"} == set("id method url accept codec mapping headers bindings send set".split()))
+        if "decode" in step:
+            from .read_payload import media, mime
+            spec=step["decode"]
+            check("resources" in r and i<len(steps)-1 and step["method"] in ("GET","POST")
+                  and "on_status" not in step and set(spec)=={"format","media","options"}
+                  and spec["format"] in ("cbor","msgpack","protobuf","multipart","bson","json")
+                  and media(mime(spec))==step["accept"])
+        check(set(step)-{"wire","form_check","on_status","provider","decode"} == set("id method url accept codec mapping headers bindings send set".split()))
         target = endpoint(step["url"], domains)
         check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.hostname in origins
-              and (step["accept"] in MEDIA or decoder and i==len(steps)-1) and str(httpx.URL(step["url"])) == step["url"])
+              and (step["accept"] in MEDIA or "decode" in step or decoder and i==len(steps)-1) and str(httpx.URL(step["url"])) == step["url"])
         check(type(step["send"]) is list and type(step["set"]) is list
               and all(len(set(step[k])) == len(step[k]) for k in ("set","send")))
         check(set(step["send"]) <= available and set(step["set"]) <= cookies.keys())
@@ -307,6 +323,12 @@ def controls(doc, source):
 
 def extract(source, doc, headers, changed):
     kind = source["kind"]
+    if kind=="xpath":
+        return [scalar(one(doc.findall(source["selector"])))]
+    if kind=="css":
+        return [one(doc.select(source["selector"]))[source["attr"]]]
+    if kind=="decoded":
+        return [locate(doc,source["path"])]
     if kind=="pointer":
         from jsonpointer import resolve_pointer
         return [resolve_pointer(doc,source["pointer"])]
@@ -462,10 +484,15 @@ def run_plan(client, session, run, rule, expires, limit):
         if step["method"] in ("HEAD","OPTIONS"):
             continue
         secrets.update(changed.values())
-        decoder = rule["result"].get("decoder") if i>=len(rule["steps"])-1 else None
+        decoder = rule["result"].get("decoder") if i>=len(rule["steps"])-1 else step.get("decode")
         protocol = (step["codec"] or {}).get("protocol")
         if decoder:
             from .read_payload import unpack
+            if decoder["format"]=="multipart":
+                from email.message import Message
+                message=Message()
+                message["Content-Type"]=headers["content-type"]
+                check([v for k,v in message.get_params() if k=="boundary"]==[decoder["options"]["boundary"]])
             doc = unpack(decoder["format"],result.body,decoder["options"])
             if not protocol and decoder["format"] in ("text","html","xhtml","decimal","hex","base64","base64url"):
                 doc=[{"text":doc}]
@@ -581,6 +608,9 @@ def verify_form(doc,origin,destination,spec):
     check(SourceClient.canonical_url(target)==destination["url"] and method==destination["method"])
     if method=="POST":
         check(encoding==metadata(destination)[0].split(";")[0])
+        if submit.get("type","").lower()=="image":
+            coord=one([spec for spec in destination["codec"]["pairs"] if "coordinates" in spec])
+            check(coord["name"]==submit.get("name",""))
 
 
 def validate_transition(steps,index):

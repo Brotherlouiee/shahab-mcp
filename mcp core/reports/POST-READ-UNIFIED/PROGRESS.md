@@ -48,3 +48,4 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 - 17:15:47 UTC · parent 5bc3a06 · compare form controls and overrides to offline Chromium and document five blockers · D03.1 and D03.2 test_submitter passed, C07.1–3 remain blocked. Next wire and payload vectors.
 - 17:17:03 UTC · parent 3c3ab83 · harden numeric, YAML, charset and binary codecs and verify golden vectors · 14 targeted tests OK including incremental record boundaries. Next protocol and file projections.
 - 17:18:03 UTC · parent 0a61f17 · bind opaque responses to MIME disposition and digest and validate JSON templates · 3 tests OK including 20 attachment cases. No file parsing or untrusted filename use. Next extraction.
+- 17:19:33 UTC · parent 92ab245 · bind ordered image coordinates and typed fields and extract approved intermediate values · 17 tests OK including six seed formats, malformed stops and session composition. Next GraphQL and status handling.

@@ -35,6 +35,10 @@ def pairs(specs, values):
     for spec in specs:
         if "field" in spec and spec["field"] not in values and spec.get("optional"):
             continue
+        if "coordinates" in spec:
+            prefix=spec["name"]+"." if spec["name"] else ""
+            out.extend((prefix+k,str(v)) for k,v in zip(("x","y"),spec["coordinates"]))
+            continue
         if "value" in spec:
             val = spec["value"]
         elif "join" in spec:
@@ -42,7 +46,19 @@ def pairs(specs, values):
         else:
             val = values[spec["field"]]
         if "lookup" in spec:
+            check(isinstance(val,str) and val in spec["lookup"])
             val = spec["lookup"][val]
+        if "transform" in spec:
+            transform=spec["transform"]
+            if transform=="boolean":
+                check(type(val) is bool)
+                val="true" if val else "false"
+            elif transform=="integer":
+                check(type(val) is int)
+                val=str(val)
+            else:
+                check(transform=="trim" and isinstance(val,str))
+                val=val.strip()
         for item in val if isinstance(val,list) else [val]:
             check(type(item) in (str,int))
             out.append((spec["name"],str(item)))
@@ -84,7 +100,13 @@ def validate_fields(codec, fields, cap):
     check(type(specs) is list and 0 < len(specs) <= cap["fields"])
     used = set()
     for spec in specs:
-        check(isinstance(spec["name"],str) and spec["name"] and spec["name"].isprintable())
+        check(isinstance(spec["name"],str) and spec["name"].isprintable())
+        if "coordinates" in spec:
+            xy=spec["coordinates"]
+            check(set(spec)=={"name","coordinates"} and isinstance(xy,list) and len(xy)==2
+                  and all(type(n) is int and 0<=n<=2147483647 for n in xy))
+            continue
+        check(spec["name"])
         if "value" in spec:
             check(set(spec)=={"name","value"} and type(spec["value"]) in (str,int))
         elif "join" in spec:
@@ -92,8 +114,12 @@ def validate_fields(codec, fields, cap):
                   and type(spec["join"]) is list)
             used.update(spec["join"])
         else:
-            check(spec.keys() <= {"name","field","lookup","optional"}
+            check(spec.keys() <= {"name","field","lookup","optional","transform"}
                   and type(spec.get("optional",False)) is bool)
+            if "lookup" in spec:
+                check(isinstance(spec["lookup"],dict) and bool(spec["lookup"]))
+            if "transform" in spec:
+                check(spec["transform"] in ("trim","integer","boolean"))
             used.add(spec["field"])
     check(used == set(fields))
 
