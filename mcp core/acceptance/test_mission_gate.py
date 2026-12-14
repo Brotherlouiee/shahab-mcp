@@ -1,0 +1,275 @@
+"""Exercise the actual Q01-Q09 verifier with synthetic Git commits and pinned evidence."""
+import copy
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from mission_gate import Candidate, GateError, assess, digest
+
+
+def encoded(value):
+    return (json.dumps(value, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
+
+
+class MissionGateTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.repo = self.root / "نامزد candidate"
+        self.repo.mkdir()
+        self.evidence = self.root / "شواهد reviewer"
+        self.evidence.mkdir()
+        self.git("init", "-q")
+        self.git("config", "user.name", "Synthetic Fixture")
+        self.git("config", "user.email", "fixture@example.invalid")
+        self.git("config", "core.autocrlf", "false")
+        self.git("config", "commit.gpgsign", "false")
+        self.write("test.py", b"assert result == expected\n")
+        self.write("oracle.bin", b"\x00\xff\x01")
+        self.write("runner.json", b'{"mode":"strict"}\n')
+        self.write("src.py", b"def sample():\n    return 1\n")
+        self.doc = {
+            "schema_version": 1, "mission_id": "SYNTHETIC-ONLY", "revision": "1",
+            "approval_ref": "fixture-only-not-owner-approval",
+            "frozen_files": {name: digest((self.repo / name).read_bytes())
+                             for name in ("test.py", "oracle.bin", "runner.json")},
+            "runner_files": ["runner.json"], "artifact_ids": ["example-artifact"],
+            "requirements": [
+                {"id": "R1", "applicability": "REQUIRED", "description": "Two required behaviors",
+                 "reason": None, "behaviors": [
+                     {"id": "B1", "description": "First behavior", "tests": ["T1"]},
+                     {"id": "B2", "description": "Second behavior", "tests": ["T2"]}]},
+                {"id": "R2", "applicability": "NOT_APPLICABLE", "description": "Excluded by fixture",
+                 "reason": "Explicit synthetic scope exclusion", "behaviors": []}],
+            "tests": [
+                {"id": "T1", "file": "test.py", "assertion": "assert exact data",
+                 "expected": "reference bytes", "oracle_files": ["oracle.bin"],
+                 "lanes": ["linux", "windows"], "required_subtests": {"linux": ["unicode"], "windows": ["unicode"]}},
+                {"id": "T2", "file": "test.py", "assertion": "assert boundary",
+                 "expected": "expected boundary", "oracle_files": ["oracle.bin"],
+                 "lanes": ["linux"], "required_subtests": {"linux": []}}]}
+        self.pin = self.save_contract()
+        self.candidate = self.commit()
+        self.identity = {"mission_id": self.doc["mission_id"], "contract_sha256": self.pin,
+                         "candidate_commit": self.candidate.commit}
+        self.execution = {"identity": self.identity.copy(), "artifacts": {
+            "example-artifact": self.ev("artifact.whl", b"synthetic artifact")},
+            "runs": [
+                {"id": lane, "return_code": 0, "raw_log": self.ev(lane + ".log", b"synthetic test execution\n"),
+                 "test_rows": [{"id": tid, "status": "PASS", "started": True,
+                                "subtests": [{"id": "unicode", "status": "PASS"}] if tid == "T1" else []}
+                               for tid in ids]}
+                for lane, ids in (("linux", ["T1", "T2"]), ("windows", ["T1"]))]}
+        self.review = {"identity": self.identity.copy(), "execution_sha256": digest(encoded(self.execution)),
+                       "reviewer_ref": "synthetic reviewer only",
+                       "behaviors": [{"id": bid, "L1": "PASS", "L3": "PASS",
+                                      "implementation_refs": [{"path": "src.py", "start_line": 1, "end_line": 2}],
+                                      "assessment_refs": [{"path": "test.py", "start_line": 1, "end_line": 1},
+                                                          {"path": "oracle.bin", "sha256": self.doc["frozen_files"]["oracle.bin"]}],
+                                      "rationale": "Synthetic fixture, not a real review"}
+                                     for bid in ("B1", "B2")]}
+
+    def git(self, *args):
+        return subprocess.check_output(["git", "-C", str(self.repo), *args], stderr=subprocess.PIPE)
+
+    def write(self, path, data):
+        dest = self.repo / path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(data)
+
+    def ev(self, path, data):
+        (self.evidence / path).write_bytes(data)
+        return {"path": path, "sha256": digest(data)}
+
+    def save_contract(self):
+        data = encoded(self.doc)
+        self.write("approval.json", data)
+        return digest(data)
+
+    def commit(self):
+        self.git("add", "-A")
+        self.git("commit", "-qm", "synthetic fixture")
+        return Candidate(self.repo, self.git("rev-parse", "HEAD").decode().strip())
+
+    def preflight(self, candidate=None, pin=None):
+        return assess(candidate or self.candidate, "approval.json", self.pin if pin is None else pin)
+
+    def full(self, *, execution=None, review=None, execution_pin=None, review_pin=None, owner=False, decision=None):
+        execution = self.execution if execution is None else execution
+        review = copy.deepcopy(self.review if review is None else review)
+        eraw = encoded(execution)
+        epin = execution_pin or digest(eraw)
+        # Independent fixture author deliberately binds the supplied result to the review.
+        review["execution_sha256"] = epin
+        rraw = encoded(review)
+        rpin = review_pin or digest(rraw)
+        opts = dict(execution=eraw, execution_pin=epin, review=rraw, review_pin=rpin,
+                    evidence_root=self.evidence)
+        if owner:
+            owner_doc = {"identity": self.identity.copy(), "execution_sha256": epin,
+                         "independent_review_sha256": rpin, "decision": "APPROVED",
+                         "owner_ref": "synthetic decision only"} if decision is None else decision
+            opts.update(decision=encoded(owner_doc), decision_pin=digest(encoded(owner_doc)))
+        return assess(self.candidate, "approval.json", self.pin, **opts)
+
+    def test_preflight_is_not_acceptance(self):
+        result = self.preflight()
+        self.assertEqual(result["status"], "CONTRACT_INTEGRITY_OK")
+        self.assertEqual(result["acceptance"], "NOT_ASSESSED")
+        self.assertEqual((result["required_requirements"], result["not_applicable_requirements"],
+                          result["required_behaviors"], result["required_test_lane_pairs"]), (1, 1, 2, 3))
+
+    def test_changed_assertion_rejected(self):
+        self.write("test.py", b"assert True\n")
+        with self.assertRaisesRegex(GateError, "frozen_file_changed:test.py"):
+            self.preflight(self.commit())
+
+    def test_delete_oracle_or_runner_rejected(self):
+        for path in ("oracle.bin", "runner.json"):
+            with self.subTest(path=path):
+                old = (self.repo / path).read_bytes()
+                (self.repo / path).unlink()
+                with self.assertRaisesRegex(GateError, "missing_or_ambiguous_git_file"):
+                    self.preflight(self.commit())
+                self.write(path, old)
+                self.commit()
+
+    def test_self_rehash_and_remove_requirement_rejected(self):
+        self.write("test.py", b"assert True\n")
+        self.doc["frozen_files"]["test.py"] = digest(b"assert True\n")
+        self.doc["requirements"].pop(0)
+        self.save_contract()
+        with self.assertRaisesRegex(GateError, "hash_mismatch:contract"):
+            self.preflight(self.commit())
+
+    def test_uncovered_required_behavior_rejected_even_in_new_pin(self):
+        self.doc["requirements"][0]["behaviors"][0]["tests"] = []
+        pin = self.save_contract()
+        with self.assertRaisesRegex(GateError, "inventory:B1"):
+            self.preflight(self.commit(), pin)
+
+    def test_duplicate_json_rejected(self):
+        self.write("approval.json", b'{"mission_id":"a","mission_id":"b"}')
+        candidate = self.commit()
+        with self.assertRaisesRegex(GateError, "duplicate_json_key"):
+            self.preflight(candidate, digest(candidate.read("approval.json")))
+
+    def test_candidate_commit_not_worktree(self):
+        self.write("test.py", b"assert True\n")
+        self.assertEqual(self.preflight()["acceptance"], "NOT_ASSESSED")
+        with self.assertRaisesRegex(GateError, "full_sha"):
+            Candidate(self.repo, "HEAD")
+
+    def test_engineering_changes_and_additional_tests_allowed(self):
+        self.write("src.py", b"def sample():\n    return 2\n")
+        self.write("additional_test.py", b"assert True\n")
+        self.assertEqual(self.preflight(self.commit())["status"], "CONTRACT_INTEGRITY_OK")
+
+    def test_all_levels_require_separate_owner_decision(self):
+        self.assertEqual(self.full()["status"], "READY_FOR_OWNER_REVIEW")
+        self.assertEqual(self.full(owner=True)["status"], "OWNER_DECISION_PIN_VERIFIED")
+
+    def test_level3_not_inferred_from_test_pass(self):
+        self.review["behaviors"][0]["L3"] = "PARTIAL"
+        result = self.full()
+        self.assertEqual(result["status"], "NOT_ACCEPTABLE")
+        self.assertEqual(result["rows"][0]["L2"], "PASS")
+        self.assertEqual(result["rows"][0]["L3"], "PARTIAL")
+        with self.assertRaisesRegex(GateError, "cannot_approve"):
+            self.full(owner=True)
+
+    def test_level1_not_inferred_from_review_or_test_pass(self):
+        self.review["behaviors"][0]["L1"] = "UNVERIFIED"
+        self.assertEqual(self.full()["status"], "NOT_ACCEPTABLE")
+
+    def test_missing_lane_or_required_test_or_subtest(self):
+        for mode in ("lane", "test", "subtest"):
+            with self.subTest(mode=mode):
+                result = copy.deepcopy(self.execution)
+                if mode == "lane":
+                    result["runs"].pop()
+                elif mode == "test":
+                    result["runs"][0]["test_rows"].pop()
+                else:
+                    result["runs"][0]["test_rows"][0]["subtests"] = []
+                with self.assertRaisesRegex(GateError, "required_lane|missing_required_test|missing_required_subtest"):
+                    self.full(execution=result)
+
+    def test_nonpass_status_and_subtests_fail(self):
+        for status in ("SKIP", "XFAIL", "EXPECTED_FAILURE", "NOT_RUN", "UNKNOWN", "ERROR"):
+            with self.subTest(status=status):
+                result = copy.deepcopy(self.execution)
+                result["runs"][0]["test_rows"][0]["status"] = status
+                self.assertEqual(self.full(execution=result)["status"], "NOT_ACCEPTABLE")
+        result = copy.deepcopy(self.execution)
+        result["runs"][0]["test_rows"][0]["subtests"][0]["status"] = "FAIL"
+        self.assertEqual(self.full(execution=result)["status"], "NOT_ACCEPTABLE")
+        result = copy.deepcopy(self.execution)
+        result["runs"][0]["return_code"] = 1
+        self.assertEqual(self.full(execution=result)["status"], "NOT_ACCEPTABLE")
+
+    def test_no_missing_review_rows_or_oracle(self):
+        review = copy.deepcopy(self.review)
+        review["behaviors"].pop()
+        with self.assertRaisesRegex(GateError, "review_behavior_inventory"):
+            self.full(review=review)
+        review = copy.deepcopy(self.review)
+        review["behaviors"][0]["assessment_refs"].pop()
+        with self.assertRaisesRegex(GateError, "review_missing_test_or_oracle"):
+            self.full(review=review)
+
+    def test_pin_and_commit_binding(self):
+        with self.assertRaisesRegex(GateError, "hash_mismatch:execution"):
+            self.full(execution_pin="0" * 64)
+        with self.assertRaisesRegex(GateError, "hash_mismatch:independent_review"):
+            self.full(review_pin="0" * 64)
+        result = copy.deepcopy(self.execution)
+        result["identity"]["candidate_commit"] = "0" * 40
+        with self.assertRaisesRegex(GateError, "execution_identity_mismatch"):
+            self.full(execution=result)
+
+    def test_tampered_artifact_or_raw_evidence_rejected(self):
+        (self.evidence / "artifact.whl").write_bytes(b"changed")
+        with self.assertRaisesRegex(GateError, "evidence_hash_mismatch:artifact.whl"):
+            self.full()
+        (self.evidence / "artifact.whl").write_bytes(b"synthetic artifact")
+        (self.evidence / "linux.log").write_bytes(b"changed")
+        with self.assertRaisesRegex(GateError, "evidence_hash_mismatch:linux.log"):
+            self.full()
+
+    def test_owner_decision_wrong_identity_rejected(self):
+        decision = {"identity": {**self.identity, "candidate_commit": "0" * 40},
+                    "execution_sha256": digest(encoded(self.execution)),
+                    "independent_review_sha256": digest(encoded(self.review)),
+                    "decision": "APPROVED", "owner_ref": "synthetic only"}
+        with self.assertRaisesRegex(GateError, "owner_decision_mismatch"):
+            self.full(owner=True, decision=decision)
+
+    def test_git_symlink_and_path_traversal_rejected(self):
+        with self.assertRaisesRegex(GateError, "invalid_relative_path"):
+            self.candidate.read("../outside")
+        oid = self.git("hash-object", "-w", "src.py").decode().strip()
+        self.git("update-index", "--add", "--cacheinfo", "120000," + oid + ",link")
+        self.git("commit", "-qm", "add git symlink")
+        candidate = Candidate(self.repo, self.git("rev-parse", "HEAD").decode().strip())
+        with self.assertRaisesRegex(GateError, "not_regular_git_file"):
+            candidate.read("link")
+
+    def test_cli_exit_codes_and_no_fake_acceptance(self):
+        cmd = [sys.executable, str(Path(__file__).with_name("mission_gate.py")), "preflight",
+               "--repo", str(self.repo), "--commit", self.candidate.commit,
+               "--contract", "approval.json", "--contract-sha256"]
+        ok = subprocess.run(cmd + [self.pin], capture_output=True, check=False)
+        self.assertEqual(ok.returncode, 0, ok.stdout)
+        self.assertEqual(json.loads(ok.stdout)["acceptance"], "NOT_ASSESSED")
+        bad = subprocess.run(cmd + ["0" * 64], capture_output=True, check=False)
+        self.assertEqual(bad.returncode, 1)
+        self.assertEqual(json.loads(bad.stdout)["status"], "REJECTED")
+
+
+if __name__ == "__main__":
+    unittest.main()
