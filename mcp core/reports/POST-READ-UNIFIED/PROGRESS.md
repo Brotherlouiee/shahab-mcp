@@ -32,3 +32,4 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 - 14:42:21 UTC · parent 90be91c · exercise rotated session GraphQL and JSON-RPC over local TLS HTTP2 · test_compound 2 pass including MIME related XOP. Next endpoint and page validation.
 - 14:43:17 UTC · parent f49e40e · pin page URLs and deduplicate by approved record key · Four Link and OData scenarios passed, including denial before page 2. Next byte budgets and streaming.
 - 14:44:04 UTC · parent 39daa33 · charge per-flow stream, request and encoded response budgets · Three denial points assert exact dispatch counts and clean settlement, compound regressions pass. Next extension proof and owner validation.
+- 16:47:18 UTC · parent be3e541 · exercise 36 wire formats through SDK and sanitize CI diagnostics · 36 SDK cases passed on source, next build dev3

@@ -9,6 +9,12 @@ from shahab_mcp_core.read_payload import pack
 def observe_case(scenario,req):
     if scenario in ("observed","large"):
         return respond(req)
+    if scenario.startswith("wire-"):
+        from test_composition import all_vectors,project_response
+        kind,value,opts=next(x for x in all_vectors() if x[0]==scenario[5:])
+        if req.content!=pack(kind,value,opts):
+            raise ValueError("fixture wire mismatch")
+        return project_response(req)
     if scenario=="service":
         return httpx.Response(200,json={"items":[{"name":"نمونه"}]})
     kind,opts,query,answer,path=next(x for x in cases() if x[0]==scenario)

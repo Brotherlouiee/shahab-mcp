@@ -8,18 +8,29 @@ from test_unified import ordered
 from test_protocol import cases,configure_protocol
 from test_payload import payload_plan
 import run_post_candidate as runner
+from test_composition import all_vectors,case
 
 
 class UnifiedStdio(unittest.IsolatedAsyncioTestCase):
     async def test_sdk(self):
+        await self.run_cases(["observed","large","service",*[x[0] for x in cases()]])
+
+    async def test_codec_sdk(self):
+        await self.run_cases(["wire-"+x[0] for x in all_vectors()])
+
+    async def run_cases(self,scenarios):
         pin=host.digest(post_candidate.WHEEL)
-        for scenario in ["observed","large","service",*[x[0] for x in cases()]]:
+        for scenario in scenarios:
             with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as td:
                 root=Path(td)
                 p,plan,_,path,profile=fixture(root,"form" if scenario in ("observed","large") else "json",core=pin)
                 if scenario in ("observed","large"):
                     r=ordered(p,150 if scenario=="large" else 0)
                     count=20
+                elif scenario.startswith("wire-"):
+                    vector=next(x for x in all_vectors() if x[0]==scenario[5:])
+                    r=case(p,vector,"json","single")
+                    count=1
                 elif scenario=="service":
                     r=payload_plan(p,"json","application/json",{"name":{"$field":"service_id"}})
                     config=json.loads(profile.read_bytes())
