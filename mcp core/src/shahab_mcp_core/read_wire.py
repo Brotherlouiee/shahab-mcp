@@ -11,8 +11,13 @@ CODES={"gzip","deflate","raw-deflate","br","zstd"}
 
 
 def validate(wire):
-    check(set(wire)=={"version","request","response","ratio","raw_limit"})
+    check(set(wire)-{"chunked","continue","trailer"}=={"version","request","response","ratio","raw_limit"})
     check(wire["version"] in ("1.0","1.1","2","3"))
+    for flag in ("chunked","continue"):
+        if flag in wire:
+            check(wire[flag] is True and wire["version"]=="1.1")
+    if "trailer" in wire:
+        check(wire["version"]!="1.0" and wire["trailer"] in ("X-Next-Page","X-Cursor","X-Request-Token"))
     for k in ("request","response"):
         check(isinstance(wire[k],list) and len(wire[k])<=4 and set(wire[k])<=CODES)
     for k,n in (("ratio",1000),("raw_limit",20_000_000)):
@@ -111,7 +116,11 @@ def perform(request,address,port,ca):
             check(request.method=="GET")
         lines=[k+b": "+v for k,v in request.headers.raw if k.lower() not in
                (b"host",b"connection",b"content-length",b"transfer-encoding")]
-        lines.append(b"Expect:")
+        lines.append(b"Expect: 100-continue" if wire.get("continue") else b"Expect:")
+        if wire.get("chunked"):
+            lines.append(b"Transfer-Encoding: chunked")
+        if "trailer" in wire and "te" not in request.headers:
+            lines.append(b"TE: trailers")
         if "content-type" not in request.headers:
             lines.append(b"Content-Type:")
         opts[O.HTTPHEADER]=lines
@@ -124,9 +133,13 @@ def perform(request,address,port,ca):
         sections=[s for s in bytes(headers).split(b"\r\n\r\n") if s.startswith(b"HTTP/")]
         parsed=BytesParser().parsebytes(sections[-1].split(b"\r\n",1)[1])
         check(not parsed.defects)
+        end=bytes(headers).split(b"\r\n\r\n")[-1]
+        trailers=BytesParser().parsebytes(end)
+        if "trailer" in wire:
+            key=wire["trailer"]
+            check(not trailers.defects and not parsed.get_all(key) and len(trailers.get_all(key,[]))==1)
+            parsed[key]=trailers[key]
         if request.headers.get("content-type")=="application/grpc":
-            end=bytes(headers).split(b"\r\n\r\n")[-1]
-            trailers=BytesParser().parsebytes(end)
             if (parsed.get_all("grpc-status",[])+trailers.get_all("grpc-status",[]))!=["0"]:
                 raise SourceError("grpc_status_error")
         return httpx.Response(status,headers=list(parsed.raw_items()),stream=httpx.ByteStream(bytes(raw)),

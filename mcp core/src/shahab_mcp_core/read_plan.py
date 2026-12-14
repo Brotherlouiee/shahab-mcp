@@ -185,7 +185,10 @@ def validate_plan(r, domains, limit):
                   and "on_status" not in step and set(spec)=={"format","media","options"}
                   and spec["format"] in ("cbor","msgpack","protobuf","multipart","bson","json")
                   and media(mime(spec))==step["accept"])
-        check(set(step)-{"wire","form_check","on_status","provider","decode","apq_fallback"} == set("id method url accept codec mapping headers bindings send set".split()))
+        if "quality" in step:
+            check("resources" in r and re.fullmatch(r"0[.]\d{1,3}|1(?:[.]0{1,3})?",step["quality"],re.ASCII)
+                  and float(step["quality"])>0)
+        check(set(step)-{"wire","form_check","on_status","provider","decode","apq_fallback","quality"} == set("id method url accept codec mapping headers bindings send set".split()))
         target = endpoint(step["url"], domains)
         check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.hostname in origins
               and (step["accept"] in MEDIA or "decode" in step or decoder and i==len(steps)-1) and str(httpx.URL(step["url"])) == step["url"])
@@ -200,6 +203,9 @@ def validate_plan(r, domains, limit):
         check(type(step["bindings"]) is list and len(step["bindings"]) <= cap["bindings"])
         check(len({(b["to"], b["name"]) for b in step["bindings"]}) == len(step["bindings"]))
         for key, value in step["headers"].items():
+            if key in ("Accept-Language","Accept-Charset"):
+                for item in value.split(","):
+                    check(re.fullmatch(r"(?:[a-zA-Z0-9_-]+|[*])(?:; *q=(?:0(?:[.]\d{1,3})?|1(?:[.]0{1,3})?))?",item.strip(),re.ASCII))
             check(value.isascii() and value.isprintable() and (
                 "resources" in r and key in ("Accept-Language","Accept-Charset","X-API-Version") and
                 0 < len(value) <= 512 or
@@ -648,7 +654,7 @@ def validate_transition(steps,index):
         if urlsplit(step["url"]).hostname!=urlsplit(dest["url"]).hostname:
             check(method=="GET" and not dest["send"] and not dest["bindings"] and not dest["headers"])
     if code in (307,308,429,503):
-        for key in ("codec","mapping","bindings","send","headers","wire"):
+        for key in ("codec","mapping","bindings","send","headers","wire","quality"):
             check(step.get(key)==dest.get(key))
 
 

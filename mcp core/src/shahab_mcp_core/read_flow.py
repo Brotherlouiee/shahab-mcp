@@ -95,7 +95,7 @@ def step_spec(rule, index):
     if "steps" in rule:
         from .read_plan import at
         step = at(rule, index)
-        return step["method"], step["url"], step["accept"]
+        return step["method"], step["url"], step["accept"]+(";q="+step["quality"] if "quality" in step else "")
     if index == 0 and rule["form"]:
         return "GET", rule["form"], "text/html"
     return "POST", rule["url"], rule["accept"]
