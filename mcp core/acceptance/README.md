@@ -136,3 +136,42 @@ python -B '.\mcp core\acceptance\gold_pipeline.py' demo --baseline saman --works
 در اصلاحیهٔ PR13، runner نتیجه را با شناسهٔ کامل آزمون و نام suite ثبت می‌کند. inventory هر suite پیش از اجرا ساخته می‌شود و تعداد برنامه‌ریزی‌شده، شروع‌شده، تکمیل‌شده و شمار هر وضعیت با ردیف‌های JSON تطبیق می‌یابد. فقط `PASS` یا `OK` صریح پذیرفته است؛ skip، نتیجهٔ مفقود یا نامعلوم، expected/unexpected failure، subtest ناموفق، شناسهٔ تکراری، اختلاف inventory یا لاگ خام خالی نتیجه را مردود می‌کند. اجرای suite پذیرش همچنان در subprocess مستقل انجام می‌شود و خروجی stdout/stderr خام همراه hash در artifact می‌ماند. وضعیت گزارش JSON، خلاصهٔ CI و exit code از یک تابع واحد محاسبه می‌شود. خط مبنا باید ۱۳۵ آزمون پذیرش و ۲۸ آزمون Core را با inventory hash دقیق حفظ کند؛ ۹ آزمون اصلاحی به مجموعهٔ پذیرش افزوده شده‌اند.
 
 فایل تاریخی `PACKAGE2_EVALUATION_FREEZE.json` به‌هیچ‌وجه تغییر نمی‌کند و Git blob SHA-1 آن `7376e8410fd5a317452a692dc4bff534e61e44a5` است. به‌دلیل جداکننده‌های جاافتاده، نسخهٔ تاریخی از ابتدا JSON استاندارد معتبری نبوده است؛ نسخهٔ نحوی معتبر `PACKAGE2_EVALUATION_FREEZE_V2.json` فقط با درج هفت ویرگول ساخته شده است. runner در زمان اجرا صرفاً V2 را با SHA-256 ثابت `6e2429eab58f452491469fa449e7ffd7f5474f9ae4551b523e40511dc41bb3ac` تطبیق می‌دهد و با `json.loads` مستقیم می‌خواند؛ هر drift، JSON خراب یا نسخهٔ ناسازگار پیش از آزمون‌های وابسته fail-closed می‌شود. برابری معنایی نسخه‌ها و هش تاریخی در رگرسیون آزموده می‌شود.
+
+
+## دروازه حاکمیت کیفیت مأموریت Q01–Q09
+
+`mission_gate.py` کنترل ساختاری جدید در همین هارنس است؛ runner، ابزار runtime یا داور معنایی جدید نیست. برای مأموریت عمومی یا بانک، پس از تصویب مستقل قرارداد آزمون، مسیر فایل قرارداد را در commit نامزد و SHA-256 تأییدشده آن را در checkpoint ثبت کن. **مرجع واقعی هش باید خارج از اختیار شاخه مجری و نزد مالک/بازبین مستقل باشد**؛ واردکردن هش محاسبه‌شده توسط مجری به جای هش مصوب، تمام ضمانت را از بین می‌برد. نام reviewer یا owner_ref در JSON احراز هویت نیست. verifier باید از checkout ثابت و مستقل مورد اعتماد اجرا شود، نه سورس نامزد. فایل‌ها از Git object همان SHA کامل خوانده می‌شوند، نه working tree.
+
+### قرارداد مصوب (نمونه ساختاری، نه مأموریت یا تأیید واقعی)
+
+ریشه JSON: `schema_version: 1`، `mission_id`، `revision`، `approval_ref`، `frozen_files` (نگاشت مسیر فایل‌های معیار، آزمون، oracle، داده و تنظیمات مؤثر به SHA-256)، `runner_files` (فهرست مسیرهای runner/config مؤثر که در frozen_files هستند)، `artifact_ids` (شناسه artifactهای مقرر؛ برای مأموریت بدون artifact می‌تواند خالی باشد)، `requirements` و `tests`. تمام اقلام اثرگذار را در طراحی مستقل تعیین کن؛ ابزار نمی‌تواند وابستگی‌های اعلام‌نشده یا کفایت علمی oracle را استنباط کند.
+
+- هر requirement: `id, applicability, description, reason, behaviors`. مقدار REQUIRED با reason=null و رفتارهای غیرخالی؛ NOT_APPLICABLE با دلیل صریح تصویب‌شده و behaviors=[].
+- هر behavior: `id, description, tests` (شناسه آزمون‌های الزامی). شناسه رفتار در کل قرارداد یکتا است.
+- هر test: `id, file, assertion, expected, oracle_files, lanes, required_subtests`. مسیر فایل آزمون و همه oracleها در frozen_files باشند؛ assertion و expected از قرارداد مستقل آمده باشند. lanes شناسه محیط/مسیر اجرای مصوب است و required_subtests نگاشت هر lane به شناسه زیرآزمون‌های الزامی (فهرست خالی وقتی زیرآزمون مقرر نشده). نام‌ها و تعداد laneها، رفتارها و آزمون‌ها از مأموریت می‌آیند، نه سقف ثابت ابزار. oracle باینری مجاز است.
+
+نمونه داده و تست‌های تخلف در `test_mission_gate.py` صرفاً fixture مصنوعی کنترل خود ابزار هستند؛ آن‌ها قرارداد POST یا پذیرش بانک نیستند. پیش از توسعه، معیارهای واقعی و مرجع تصویب را آماده کن.
+
+### اجرای مستقل
+
+از ریشه checkout **مورد اعتماد** (مسیرها و هش‌ها را از مرجع مصوب بگیر):
+
+```powershell
+python -I -B "mcp core/acceptance/mission_gate.py" preflight --repo "<candidate checkout>" --commit "<40 hex commit>" --contract "<relative approved contract>" --contract-sha256 "<independently approved SHA-256>"
+```
+
+این فرمان بدون اجرای کد نامزد، ثبت فایل مرجع، هش، شناسه‌ها، ردیابی و مخرج را می‌سنجد. `CONTRACT_INTEGRITY_OK` صرفاً صحت قرارداد است؛ `NOT_ASSESSED` یعنی هنوز هیچ سطحی قبول نشده. بعد از ادغام مصوب این ابزار، workflow موجود Bank MCP acceptance harness روی main نیز حالت dispatch با candidate_sha، contract_path و contract_sha256 را دارد؛ اجرای آن صرفاً preflight است.
+
+برای review، بازبین از شواهد واقعی runner موجود، بدون تفسیر یا حذف نتایج، envelope اجرایی مستقل بسازد: `identity` شامل mission_id/contract_sha256/candidate_commit؛ `artifacts` نگاشت artifact_id به مرجع `{path,sha256}` در evidence-root؛ `runs` با ردیف‌های `id,return_code,raw_log,test_rows`. raw_log همان مرجع path/sha256 به لاگ خام غیرخالی است؛ هر test_row شامل `id,status,started,subtests` و هر subtest شامل id/status است. از inventory و نتایج واقعی هارنس موجود استفاده کن؛ این verifier آزمون تازه‌ای اجرا نمی‌کند و نسبت دادن دستی PASS به آزمون اجرا‌نشده ممنوع است. اجرای لازم در محیط ناموجود، آزمون حذف‌شده، skip، xfail، failure، exit code غیرصفر یا زیرآزمون مفقود، PASS نمی‌شود. برای آزمون‌های تکمیلی می‌توان ردیف اضافی در همان lane گزارش کرد؛ آن‌ها جایگزین شناسه‌های الزام نیستند و شکست آن‌ها پنهان نمی‌شود.
+
+بازبین مستقل L1 و L3 را برای هر رفتار در JSON جدا ثبت کند: `identity, execution_sha256, reviewer_ref, behaviors`؛ هر ردیف `id,L1,L3,implementation_refs,assessment_refs,rationale`. locator برای متن `{path,start_line,end_line}` و برای فایل باینری یا شاهد بایتی `{path,sha256}` است. L3 باید فایل آزمون و oracle تمام تست‌های آن رفتار را با شاهد و دلیل بازبینی کند. فایل‌های مستقل execution و review باید به SHA همان commit و قرارداد متصل و هش آن‌ها مستقلاً تأیید شود. کنترل فایل و locator به‌تنهایی صحت معنایی داوری را ثابت نمی‌کند.
+
+```powershell
+python -I -B "mcp core/acceptance/mission_gate.py" review --repo "<candidate checkout>" --commit "<commit>" --contract "<relative approved contract>" --contract-sha256 "<owner pin>" --execution "<independent execution JSON>" --execution-sha256 "<independent execution pin>" --review "<independent review JSON>" --review-sha256 "<independent review pin>" --evidence-root "<independent evidence directory>"
+```
+
+`READY_FOR_OWNER_REVIEW` تنها در صورت PASS هر سه سطح تمام رفتارهای الزامی محاسبه می‌شود؛ پذیرش نهایی نیست. برای کنترل پیش از انتشار/ادغام، مالک پس از بررسی، JSON تصمیم مستقل شامل identity، execution_sha256، independent_review_sha256، decision=APPROVED و owner_ref را تصویب کند. همان فرمان با mode=`release-check` و دو گزینه `--decision "<owner decision JSON>" --decision-sha256 "<independent owner decision pin>"`، تطابق تصمیم با شواهد و سه سطح را کنترل می‌کند؛ `OWNER_DECISION_PIN_VERIFIED` اثبات تطابق بایتی تصمیم مصوب است، نه احراز هویت رمزنگاری‌شده یا اجرای خودکار merge.
+
+### حدود کنترل
+
+CI همین هارنس آزمون‌های مصنوعی خود verifier را روی Linux و Windows اجرا می‌کند. این CI جای اجرای review برای مأموریت واقعی نیست. هیچ branch protection، ruleset، جداسازی credential مالک/مجری یا required status check جدید در این تغییر اعمال نشده؛ تا وقتی گیت از ref مورد اعتماد با pin مستقل فراخوانی نشود، مجریِ دارای اختیار تغییر workflow یا ارائه pin خودساخته می‌تواند آن را دور بزند. الزام سازمانی این فراخوانی و پذیرش مالک همچنان لازم است. تغییرِ مورد تأیید معیار به نسخه و pin جدید نیاز دارد؛ پرونده تاریخی حفظ شود. ابزار نه محدودیت جدید runtime اعمال می‌کند، نه تصمیم امنیتی مصوب را تغییر می‌دهد، نه مأموریت dev5 را پذیرفته اعلام می‌کند.
