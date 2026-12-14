@@ -1,5 +1,5 @@
 """Policy v3. A finite list of public reads followed by a bounded final page step."""
-from http.cookies import SimpleCookie
+from . import read_cookies
 import re
 from urllib.parse import parse_qs, urlsplit
 
@@ -104,7 +104,7 @@ def metadata(step):
 
 def validate_plan(r, domains, limit):
     cap = read_fields.limits(r)
-    check(set(r)-{"resources"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
+    check(set(r)-{"resources","origins"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
                         "filters steps pages paging cookies ttl result pairs".split()))
     check(ID.fullmatch(r["operation"]) and ID.fullmatch(r["contract"])
           and r["effect"] == "public_read_only" and r["evidence"].strip())
@@ -116,8 +116,13 @@ def validate_plan(r, domains, limit):
     check(type(steps) is list and 1 <= len(steps) <= cap["steps"] and len(cookies) <= cap["cookies"]
           and count(r) * r["max_bytes"] <= 20_000_000)
     origin = endpoint(steps[0]["url"], domains)
-    for name, path in cookies.items():
-        check(ID.fullmatch(name) and re.fullmatch(r"/[a-zA-Z0-9_/.-]{0,255}", path))
+    origins={origin.hostname}
+    if "origins" in r:
+        check("resources" in r and type(r["origins"]) is list)
+        origins=set(r["origins"])
+        check(origins=={endpoint(s["url"],domains).hostname for s in steps})
+    for name in cookies:
+        read_cookies.validate(r,name,origins)
     check(isinstance(r["filters"], dict) and len(r["filters"]) <= cap["fields"]
           and all(ID.fullmatch(k) for k in r["filters"]) and len(r["pairs"]) <= 32)
     for pair in r["pairs"]:
@@ -140,13 +145,15 @@ def validate_plan(r, domains, limit):
                   and steps[ids[step["form_check"]["from"]]]["accept"]=="text/html")
         check(set(step)-{"wire","form_check"} == set("id method url accept codec mapping headers bindings send set".split()))
         target = endpoint(step["url"], domains)
-        check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.netloc == origin.netloc
+        check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.hostname in origins
               and (step["accept"] in MEDIA or decoder and i==len(steps)-1) and str(httpx.URL(step["url"])) == step["url"])
         check(type(step["send"]) is list and type(step["set"]) is list
               and all(len(set(step[k])) == len(step[k]) for k in ("set","send")))
         check(set(step["send"]) <= available and set(step["set"]) <= cookies.keys())
         for name in set(step["send"] + step["set"]):
-            path = cookies[name]
+            slot=read_cookies.slot(r,name)
+            check(slot["origin"]==target.hostname)
+            path=slot["path"]
             check(target.path == path or target.path.startswith(path.rstrip("/") + "/"))
         check(type(step["bindings"]) is list and len(step["bindings"]) <= cap["bindings"])
         check(len({(b["to"], b["name"]) for b in step["bindings"]}) == len(step["bindings"]))
@@ -154,8 +161,8 @@ def validate_plan(r, domains, limit):
             check(value.isascii() and value.isprintable() and (
                 "resources" in r and key in ("Accept-Language","Accept-Charset","X-API-Version") and
                 0 < len(value) <= 512 or
-                key == "Origin" and value == "https://" + origin.netloc or
-                key == "Referer" and endpoint(value, domains).netloc == origin.netloc or
+                key == "Origin" and value == "https://" + target.netloc or
+                key == "Referer" and endpoint(value, domains).netloc == target.netloc or
                 key == "X-Requested-With" and value == "XMLHttpRequest"))
         fields = list(step["mapping"].values())
         check(step["mapping"].keys() <= r["filters"].keys())
@@ -168,7 +175,9 @@ def validate_plan(r, domains, limit):
                   and type(binding["ttl"]) is int and 1 <= binding["ttl"] <= 120
                   and type(binding["optional"]) is bool)
             check(binding["from"] in ids and binding["source"]["kind"] != "link")
-            validate_source(binding["source"], steps[ids[binding["from"]]])
+            source_step=steps[ids[binding["from"]]]
+            check(urlsplit(source_step["url"]).hostname==target.hostname or binding.get("class")=="PUBLIC")
+            validate_source(binding["source"], source_step)
             _validate(binding["schema"], _MISSING, "json", [128])
             name = binding["name"]
             if binding["to"] == "body":
@@ -188,7 +197,10 @@ def validate_plan(r, domains, limit):
             validate_source(paging["source"], step)
             fields.append(paging["field"])
         codec = step["codec"]
-        if step["method"] == "GET":
+        if step["method"] in ("HEAD","OPTIONS"):
+            check("resources" in r and codec is None and not fields and not step["bindings"]
+                  and not step["set"] and not step["send"])
+        elif step["method"] == "GET":
             check(codec is None and not fields)
         else:
             check(step["method"] == "POST" and codec and len(set(fields)) == len(fields))
@@ -306,25 +318,6 @@ def extract(source, doc, headers, changed):
     return [scalar(locate(doc, path))]
 
 
-def receive_cookies(rule, step, jar, headers):
-    changed = {}
-    for raw in headers.get_list("set-cookie"):
-        check(len(raw) <= 4096)
-        parsed = SimpleCookie(raw)
-        name = one(list(parsed))
-        m = parsed[name]
-        check(name in step["set"] and name not in changed and not m["domain"] and m["secure"]
-              and m["path"] == rule["cookies"][name] and VALUE.fullmatch(m.value))
-        changed[name] = m.value
-    check(changed.keys() == set(step["set"]))
-    for cookie in jar.jar:
-        check(cookie.name in rule["cookies"] and cookie.path == rule["cookies"][cookie.name]
-              and not cookie.domain_specified and cookie.secure and not cookie.is_expired())
-    for name, value in changed.items():
-        check(jar.get(name) == value)
-    return changed
-
-
 def representation_bytes(rule, step, fields):
     if step["codec"]["kind"] in ("ordered","payload"):
         return read_fields.encode(step["codec"], fields, read_fields.limits(rule))
@@ -356,17 +349,8 @@ def request_parts(rule, step, stored, page, expires, jar):
             check(isinstance(value, str) and VALUE.fullmatch(value))
             extra[b["name"]] = value
     if step["send"]:
-        req = httpx.Request(step["method"], step["url"])
-        jar.set_cookie_header(req)
-        selected = SimpleCookie(req.headers.get("cookie", ""))
-        parts = []
-        for name in step["send"]:
-            cookie = one([c for c in jar.jar if c.name == name])
-            check(not cookie.is_expired() and selected[name].value == cookie.value)
-            expires = min(expires, cookie.expires or expires)
-            parts.append(name + "=" + cookie.value)
-        extra["Cookie"] = "; ".join(parts)
-    if step["method"] == "GET":
+        extra["Cookie"],expires=read_cookies.outgoing(rule,step,jar,expires)
+    if step["method"] in ("GET","HEAD","OPTIONS"):
         return None, None, extra, expires
     if page is not None:
         key = rule["paging"]["field"]
@@ -424,7 +408,9 @@ def run_plan(client, session, run, rule, expires, limit):
         check(now() < parts[-1])
         parent = result.sha256
         sources.append(result.source_ref())
-        changed = receive_cookies(rule, step, jar, headers)
+        changed = read_cookies.receive(rule, step, jar, headers)
+        if step["method"] in ("HEAD","OPTIONS"):
+            continue
         secrets.update(changed.values())
         decoder = rule["result"].get("decoder") if i>=len(rule["steps"])-1 else None
         protocol = (step["codec"] or {}).get("protocol")

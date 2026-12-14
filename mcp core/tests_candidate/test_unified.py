@@ -200,3 +200,40 @@ class Unified(unittest.TestCase):
         doc.button["formaction"]="https://elsewhere.invalid/"
         with self.assertRaises(ValueError):
             verify_form(doc,"https://alpha.example.test/start",dst,spec)
+
+    def test_scoped_origins(self):
+        from test_payload import payload_plan
+        alpha="alpha.example.test"
+        beta="beta.example.test"
+        def change(p):
+            r=payload_plan(p,"json","application/json",{"q":{"$field":"q"}})
+            r.update(origins=[alpha,beta],cookies={k:dict(name="sid",origin=alpha,path=path,
+                domain=domain,http_only=True) for k,path,domain in (("primary","/",alpha),("scoped","/search",None))})
+            final=r["steps"][0]
+            final.update(send=["scoped","primary"],set=["scoped"])
+            def step(i,method,domain):
+                return dict(id=i,method=method,url=f"https://{domain}/search",accept="text/plain",
+                            codec=None,mapping={},headers={},bindings=[],send=[],set=[])
+            first=step("start","GET",alpha)
+            first["set"]=["primary","scoped"]
+            r["steps"]=[first,step("head","HEAD",beta),step("options","OPTIONS",beta),final]
+        def answer(req):
+            if req.method=="GET":
+                return httpx.Response(200,headers=[("Content-Type","text/plain"),
+                    ("Set-Cookie","sid=tokenA; Secure; HttpOnly; Domain=alpha.example.test; Path=/"),
+                    ("Set-Cookie","sid=tokenB; Secure; HttpOnly; Path=/search")],content=b"ok")
+            if req.method in ("HEAD","OPTIONS"):
+                self.assertNotIn("cookie",req.headers)
+                return httpx.Response(204)
+            self.assertEqual(req.headers["cookie"],"sid=tokenB; sid=tokenA")
+            return httpx.Response(200,headers={"Set-Cookie":"sid=; Secure; HttpOnly; Path=/search; Max-Age=0"},
+                                  json={"data":{"فهرست":[{"کد":"safe"}]}})
+        with exercise(answer,change=change,extra_domains=[beta]) as (a,h,sent):
+            self.assertEqual(search(a).status,"ok")
+            self.assertEqual([x.method for x in sent],["GET","HEAD","OPTIONS","POST"])
+        def leak(p):
+            change(p)
+            p["reads"][0]["steps"][1]["send"]=["primary"]
+        with self.assertRaises(ValueError):
+            with exercise(answer,change=leak,extra_domains=[beta]):
+                self.fail("leaked scope")

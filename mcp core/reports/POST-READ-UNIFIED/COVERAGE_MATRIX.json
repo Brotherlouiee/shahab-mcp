@@ -1862,14 +1862,14 @@
   "standard": "RFC 6265, 6901, 9421",
   "requirement": "زنجیره محدود دریافت در read_plan/read_flow موجود: مراحل ترتیبی، وابستگی typed، شرط/شاخه و اجرای موازی فقط در صورت ضرورت واقعی پروتکل یا batch و با استفاده از سازوکار هم‌زمانی موجود؛ چند GET/POST خواندنی، handshake و HEAD/OPTIONS فقط برای endpoint مشخص و مصوب (نه کشف خودکار)، چند endpoint در یک origin و چند origin فقط با approval صریح هرکدام، قواعد انتقال اطلاعات حساس per-origin، تکرار محدود برای pagination/continuation، retry/cancel/timeout و پاک‌سازی. نه موتور DAG عمومی، scheduler، job orchestration، صف، فرایندهای پس‌زمینه یا اجرای دلخواه برنامه. اثر read-only هر عملیات باید با قرارداد و شاهد مستقل مالک از پیش احراز شده باشد؛ جعبه‌ابزار فقط تطابق فنی را کنترل می‌کند. هیچ هدف پویا نامصوب.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "HEAD OPTIONS",
-  "implementation_path": "read_flow.py",
-  "positive_test": null,
-  "negative_test": null,
-  "integration_test": null,
+  "gap": "Browser-specific cookies separate",
+  "implementation_path": "read_cookies.py + source.py",
+  "positive_test": "test_scoped_origins",
+  "negative_test": "cross-origin deny and test_no_post",
+  "integration_test": "GET HEAD OPTIONS POST via real Host",
   "status": "GAP",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "residual": "Exact-domain or host-only; no parent domain propagation"
  },
  {
   "id": "E01.5",
@@ -1878,14 +1878,14 @@
   "standard": "RFC 6265, 6901, 9421",
   "requirement": "زنجیره محدود دریافت در read_plan/read_flow موجود: مراحل ترتیبی، وابستگی typed، شرط/شاخه و اجرای موازی فقط در صورت ضرورت واقعی پروتکل یا batch و با استفاده از سازوکار هم‌زمانی موجود؛ چند GET/POST خواندنی، handshake و HEAD/OPTIONS فقط برای endpoint مشخص و مصوب (نه کشف خودکار)، چند endpoint در یک origin و چند origin فقط با approval صریح هرکدام، قواعد انتقال اطلاعات حساس per-origin، تکرار محدود برای pagination/continuation، retry/cancel/timeout و پاک‌سازی. نه موتور DAG عمومی، scheduler، job orchestration، صف، فرایندهای پس‌زمینه یا اجرای دلخواه برنامه. اثر read-only هر عملیات باید با قرارداد و شاهد مستقل مالک از پیش احراز شده باشد؛ جعبه‌ابزار فقط تطابق فنی را کنترل می‌کند. هیچ هدف پویا نامصوب.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "origins",
-  "implementation_path": "read_flow.py",
-  "positive_test": null,
-  "negative_test": null,
-  "integration_test": null,
+  "gap": "Browser-specific cookies separate",
+  "implementation_path": "read_cookies.py + source.py",
+  "positive_test": "test_scoped_origins",
+  "negative_test": "cross-origin deny and test_no_post",
+  "integration_test": "GET HEAD OPTIONS POST via real Host",
   "status": "GAP",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "residual": "Exact-domain or host-only; no parent domain propagation"
  },
  {
   "id": "E02.1",
@@ -2022,14 +2022,14 @@
   "standard": "RFC 6265, 6901, 9421",
   "requirement": "Cookie jar مطابق استاندارد: host-only، domain/path مجاز، Secure، HttpOnly، expiry/Max-Age و حذف، چرخش، duplicate names با scope متفاوت، SameSite و partitioned در browser context در صورت نیاز؛ تفکیک نشست و حساب، کنترل ارسال هر cookie به مقصد مصوب؛ cookie ناامن/دامنه گسترده یا غیرضروری نباید پذیرفته شود. support استاندارد با allowlist و policy، نه اجبار همگانی به یک Cookie و یک path. هیچ انتقال cookie بین کاربران/بانک‌ها.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "scoped cookies",
-  "implementation_path": "read_flow.py",
-  "positive_test": null,
-  "negative_test": null,
-  "integration_test": null,
+  "gap": "Browser-specific cookies separate",
+  "implementation_path": "read_cookies.py + source.py",
+  "positive_test": "test_scoped_origins",
+  "negative_test": "cross-origin deny and test_no_post",
+  "integration_test": "GET HEAD OPTIONS POST via real Host",
   "status": "GAP",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "residual": "Exact-domain or host-only; no parent domain propagation"
  },
  {
   "id": "E03.2",
@@ -2038,14 +2038,14 @@
   "standard": "RFC 6265, 6901, 9421",
   "requirement": "Cookie jar مطابق استاندارد: host-only، domain/path مجاز، Secure، HttpOnly، expiry/Max-Age و حذف، چرخش، duplicate names با scope متفاوت، SameSite و partitioned در browser context در صورت نیاز؛ تفکیک نشست و حساب، کنترل ارسال هر cookie به مقصد مصوب؛ cookie ناامن/دامنه گسترده یا غیرضروری نباید پذیرفته شود. support استاندارد با allowlist و policy، نه اجبار همگانی به یک Cookie و یک path. هیچ انتقال cookie بین کاربران/بانک‌ها.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "rotation",
-  "implementation_path": "read_flow.py",
-  "positive_test": null,
-  "negative_test": null,
-  "integration_test": null,
+  "gap": "Browser-specific cookies separate",
+  "implementation_path": "read_cookies.py + source.py",
+  "positive_test": "test_scoped_origins",
+  "negative_test": "cross-origin deny and test_no_post",
+  "integration_test": "GET HEAD OPTIONS POST via real Host",
   "status": "GAP",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "residual": "Exact-domain or host-only; no parent domain propagation"
  },
  {
   "id": "E03.3",

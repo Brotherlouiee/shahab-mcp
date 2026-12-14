@@ -40,12 +40,12 @@ def write(path, obj):
     return path
 
 
-def fixture(root, kind="json", *, bank="alpha", csrf=None, paging=None, pages=2, core="a"*64):
+def fixture(root, kind="json", *, bank="alpha", csrf=None, paging=None, pages=2, core="a"*64, extra_domains=()):
     domain = bank + ".example.test"
     base = "https://" + domain
     seed = base + "/form"
     config = dict(schema_version=1, bank_id=bank, bank_name=bank, tool_prefix=bank,
-                  official_domains=[domain], base_url=base+"/", source_routes={"branches":[seed]},
+                  official_domains=[domain,*extra_domains], base_url=base+"/", source_routes={"branches":[seed]},
                   read_contracts={"branches":"search"}, runtime=dict(state_dir="state",
                   evidence_dir="evidence", cache_ttl_seconds=0,max_response_bytes=4096,timeout_seconds=4))
     profile = write(root/"bank.json",config)
@@ -73,7 +73,7 @@ def fixture(root, kind="json", *, bank="alpha", csrf=None, paging=None, pages=2,
     policy = {k:v for k,v in plan.items() if k not in ("core_wheel","deadline_seconds")}
     policy.update(version=2,bank_id=bank,profile_sha256=host.digest(profile),
         plan_sha256=host.digest(path),core_sha256=core,launcher_sha256=host.digest(host.__file__),
-        units="dispatch/decoded_bytes/seconds",domains=[domain],requests=10,total_bytes=65536,
+        units="dispatch/decoded_bytes/seconds",domains=[domain,*extra_domains],requests=10,total_bytes=65536,
         response_bytes=4096,seconds=60,expires=future(300),seeds=[seed],reads=[rule],
         redirects=[],cache=[],replay=[])
     return policy, plan, load_profile(profile), path, profile

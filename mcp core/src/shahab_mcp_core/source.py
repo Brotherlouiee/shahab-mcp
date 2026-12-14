@@ -611,9 +611,10 @@ class SourceClient:
                         "status_code":response.status_code,"method":method,"decision":"denied",
                         "reason":"post_redirect_requires_separate_authorization"})
                     raise SourceError("redirect_unauthorized",redirect_chain=chain)
-                if response.status_code!=200:
+                handshake=extended and method in ("HEAD","OPTIONS")
+                if response.status_code!=200 and not (handshake and response.status_code==204):
                     raise SourceError("http_error",f"HTTP {response.status_code}",status_code=response.status_code)
-                if grant and len(response.headers.get_list("content-type")) != 1:
+                if grant and not handshake and len(response.headers.get_list("content-type")) != 1:
                     raise SourceError("unsupported_content_type")
                 if planned and response.encoding and response.encoding.lower() not in ("utf-8", "utf8"):
                     raise SourceError("unsupported_charset")
@@ -644,12 +645,12 @@ class SourceClient:
                     chunks.append(chunk)
                 if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
                 body=b"".join(chunks)
-                if not body:raise SourceError("empty_response")
+                if not body and not handshake:raise SourceError("empty_response")
                 ctype=response.headers.get("content-type","").split(";",1)[0].strip().lower()
                 accepted={x.split(";",1)[0].strip().lower() for x in accept.split(",")}
-                if not ctype or ("*/*" not in accepted and ctype not in accepted):raise SourceError("unsupported_content_type")
+                if not (handshake and not body) and (not ctype or ("*/*" not in accepted and ctype not in accepted)):raise SourceError("unsupported_content_type")
                 now=self._clock().isoformat()
-                result=FetchResult(url,str(response.url),200,ctype,response.headers.get("content-encoding"),
+                result=FetchResult(url,str(response.url),response.status_code,ctype,response.headers.get("content-encoding"),
                     body,sha256(body).hexdigest(),now,"live",len(body),round((self._monotonic()-started)*1000,3),
                     served_at=now,cache_origin="network",ttl_seconds=0,redirect_chain=tuple(chain),
                     network_attempts=1,total_response_body_bytes=consumed,method=method,operation=operation,
