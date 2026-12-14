@@ -176,3 +176,39 @@ def reply(kind,doc,request):
     else:
         check(kind=="sql")
     return doc,False
+
+
+def soap_contract(step):
+    """Match one pinned local WSDL 1.1 binding. Never resolve imports or follow service addresses."""
+    from .read_result import one
+    from lxml import etree
+    spec,codec=step["wsdl"],step["codec"]
+    check(codec["kind"] in ("soap11","soap12") and set(spec)=={"document","sha256","port"})
+    raw=spec["document"].encode()
+    check(len(raw)<=262144 and hashlib.sha256(raw).hexdigest()==spec["sha256"])
+    safe_xml(raw)
+    root=etree.fromstring(raw,etree.XMLParser(load_dtd=False,no_network=True,resolve_entities=False))
+    w="{http://schemas.xmlsoap.org/wsdl/}"
+    soap="{http://schemas.xmlsoap.org/wsdl/"+("soap12" if codec["kind"]=="soap12" else "soap")+"/}"
+    check(root.tag==w+"definitions" and root.get("targetNamespace")==codec["namespace"])
+    check(all(etree.QName(node).localname not in ("import","include","redefine","override")
+              for node in root.iter() if isinstance(node.tag,str)))
+    port=one([node for node in root.findall(w+"service/"+w+"port") if node.get("name")==spec["port"]])
+    check(one(port.findall(soap+"address")).get("location")==step["url"])
+    prefix,local=port.get("binding").split(":")
+    check(port.nsmap.get(prefix)==codec["namespace"])
+    binding=one([node for node in root.findall(w+"binding") if node.get("name")==local])
+    op=one([node for node in binding.findall(w+"operation") if node.get("name")==codec["operation"]])
+    check(one(op.findall(soap+"operation")).get("soapAction")==codec["action"])
+
+
+def address_soap(raw,step):
+    import xml.etree.ElementTree as ET
+    root=safe_xml(raw)
+    ns=root.tag.removesuffix("Envelope")
+    addr="{http://www.w3.org/2005/08/addressing}"
+    header=ET.Element(ns+"Header")
+    ET.SubElement(header,addr+"Action").text=step["codec"]["action"]
+    ET.SubElement(header,addr+"To").text=step["url"]
+    root.insert(0,header)
+    return ET.tostring(root,encoding="utf-8")

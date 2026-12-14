@@ -72,3 +72,41 @@ class ProtocolV2(unittest.TestCase):
                 reply(kind,bad,{})
         self.assertEqual(reply("msearch",dict(responses=[dict(hits=ROW),dict(hits=[],timed_out=True)]),[{}]*4),
                          ([ROW],True))
+
+    def test_wsdl(self):
+        from r01_fixture import configure
+        from shahab_mcp_core.read_fields import DEFAULT
+        from shahab_mcp_core.read_codec import safe_xml
+        for kind,binding in (("soap11","soap"),("soap12","soap12")):
+            def change(p):
+                r=configure(p,kind,"single","json")
+                p["version"]=4
+                r["resources"]=DEFAULT.copy()
+                step=r["steps"][0]
+                doc=f'''<definitions xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:t="urn:test"
+                     targetNamespace="urn:test" xmlns:s="http://schemas.xmlsoap.org/wsdl/{binding}/">
+                     <binding name="Read"><operation name="Search"><s:operation soapAction="urn:test:Search"/></operation></binding>
+                     <service name="Public"><port name="Lookup" binding="t:Read"><s:address location="{step['url']}"/></port></service>
+                     </definitions>'''
+                step["wsdl"]=dict(port="Lookup",document=doc,sha256=sha256(doc.encode()).hexdigest())
+                return step
+            def answer(req):
+                root=safe_xml(req.content)
+                ns="{http://www.w3.org/2005/08/addressing}"
+                self.assertEqual(root[0].findtext(ns+"To"),str(req.url))
+                self.assertEqual(root[0].findtext(ns+"Action"),"urn:test:Search")
+                return httpx.Response(200,json={"data":{"فهرست":[{"کد":"12"}]}})
+            with exercise(answer,kind=kind,change=change) as (a,h,sent):
+                self.assertEqual(search(a).status,"ok")
+            for bad in ("digest","address","action"):
+                def altered(p):
+                    step=change(p)
+                    spec=step["wsdl"]
+                    if bad=="digest":
+                        spec["sha256"]="0"*64
+                    elif bad=="address":
+                        step["url"]+="/changed"
+                    else:
+                        step["codec"]["action"]="urn:test:Other"
+                with self.assertRaises(ValueError),exercise(answer,kind=kind,change=altered):
+                    self.fail()

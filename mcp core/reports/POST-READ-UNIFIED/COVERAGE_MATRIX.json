@@ -1302,14 +1302,14 @@
   "standard": "W3C SOAP 1.2, WSDL and WS-Addressing",
   "requirement": "JSON-RPC 1.0/2.0، XML-RPC، SOAP 1.1/1.2 و WSDL، WS-Addressing و headerهای مرتبط؛ JSON-RPC batch، id correlation، notifications فقط اگر خواندنی و قرارداد اجازه دهد؛ خطا و partial success. RPC read-only بودن با allowlist method و schema تعیین شود، نه نام ظاهری متد.",
   "existing_evidence": "No full dev2 proof credited",
-  "gap": "SOAP WSDL WS-Addressing",
-  "implementation_path": "read_plan.py",
-  "positive_test": null,
-  "negative_test": null,
-  "integration_test": null,
-  "status": "GAP",
+  "gap": "",
+  "implementation_path": "read_protocol.soap_contract / address_soap",
+  "positive_test": "test_v2_protocol.test_wsdl",
+  "negative_test": "test_wsdl digest, port URL and action mismatch",
+  "integration_test": "Host SOAP11 and SOAP12 with WS-Addressing",
+  "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Missing independent end-to-end verification for SOAP WSDL WS-Addressing"
+  "residual": "Pinned local single WSDL 1.1 binding fragment, no discovery, imports or service invocation outside approved transport."
  },
  {
   "id": "C04.1",

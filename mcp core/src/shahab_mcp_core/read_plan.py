@@ -172,6 +172,10 @@ def validate_plan(r, domains, limit):
         if "on_status" in step:
             check("resources" in r)
             validate_transition(steps,i)
+        if "wsdl" in step:
+            from .read_protocol import soap_contract
+            check("resources" in r and step["method"]=="POST")
+            soap_contract(step)
         if "precondition" in step:
             spec=step["precondition"]
             status=spec["status"]
@@ -210,7 +214,7 @@ def validate_plan(r, domains, limit):
         if "quality" in step:
             check("resources" in r and re.fullmatch(r"0[.]\d{1,3}|1(?:[.]0{1,3})?",step["quality"],re.ASCII)
                   and float(step["quality"])>0)
-        check(set(step)-{"wire","form_check","on_status","provider","decode","apq_fallback","quality","precondition"} == set("id method url accept codec mapping headers bindings send set".split()))
+        check(set(step)-{"wire","form_check","on_status","provider","decode","apq_fallback","quality","precondition","wsdl"} == set("id method url accept codec mapping headers bindings send set".split()))
         target = endpoint(step["url"], domains)
         check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.hostname in origins
               and (step["accept"] in MEDIA or "decode" in step or decoder and i==len(steps)-1) and str(httpx.URL(step["url"])) == step["url"])
@@ -420,6 +424,9 @@ def representation_bytes(rule, step, fields):
 
 def encode_step(rule,step,fields):
     body,mime,extra=representation_bytes(rule,step,fields)
+    if "wsdl" in step:
+        from .read_protocol import address_soap
+        body=address_soap(body,step)
     if "wire" in step:
         from .read_wire import encode
         check(len(body)<=rule["max_request_bytes"])
@@ -704,7 +711,7 @@ def validate_transition(steps,index):
         if urlsplit(step["url"]).hostname!=urlsplit(dest["url"]).hostname:
             check(method=="GET" and not dest["send"] and not dest["bindings"] and not dest["headers"])
     if code in (307,308,429,503):
-        for key in ("codec","mapping","bindings","send","headers","wire","quality"):
+        for key in ("codec","mapping","bindings","send","headers","wire","quality","wsdl"):
             check(step.get(key)==dest.get(key))
 
 
