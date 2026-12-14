@@ -67,3 +67,4 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 - 17:35:32 UTC · parent 5759d39 · correlate embedded HTTP read batches and validate OData query terms · 5 focused tests passed including denial of DELETE and incomplete embedded HTTP. Next SPARQL responses.
 - 17:36:12 UTC · parent b5d32e9 · parse standard SPARQL result documents and support query form encoding · ASK false, SELECT binding, CONSTRUCT and DESCRIBE passed. Next shared Host and browser fixture.
 - 17:36:52 UTC · parent eb3f664 · verify dependent browser controls and concurrent reads sharing one Host · Independent Chromium synthetic form and shared Host two-contract budget passed. Audit dispositions before freeze.
+- 17:39:56 UTC · parent 5a42555 · verify six axes across 252 Host scenarios · Corrected incomplete version rotation after initial assertion. test_v2_pairs 1131/1131 modeled pairs. Next review optional dependencies and freeze.
