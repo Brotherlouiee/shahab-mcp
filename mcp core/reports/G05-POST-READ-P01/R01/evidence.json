@@ -1,0 +1,213 @@
+{
+  "base": "3934cbcf143f52a006fea7ad2d9fe881d2a31a00",
+  "code": "ebacb427aa6f20aa2ced2b3c9f4df6f1c6f3d0eb",
+  "local_observation_utc": "2026-12-14T12:00:59+00:00",
+  "status": "PREFLIGHT_PASS",
+  "artifact": {
+    "version": "0.2.7.dev2",
+    "wheel": "025b5c7d687f854f0ac35c80a7cfc22368124c1ac508d8a7a8bf58d4458e318c",
+    "manifest": "83635df44ed2e83d0e5ad9d67370ee294457b09c6d415b9388e01576fdf7c9cb",
+    "lock": "091665714b8fe2b45a134330584f7c1930a939b3f278f4864892576261d4ea23"
+  },
+  "builds": [
+    "025b5c7d687f854f0ac35c80a7cfc22368124c1ac508d8a7a8bf58d4458e318c",
+    "025b5c7d687f854f0ac35c80a7cfc22368124c1ac508d8a7a8bf58d4458e318c"
+  ],
+  "record": true,
+  "import_in_venv": true,
+  "pip_check": true,
+  "tools_sha256": "b6a7a85495210478ddf32a5da2ccc5de6e42965512135378a39064d0db2aa024",
+  "tests": {
+    "regression": 147,
+    "candidate": 38,
+    "additional_cli": 1
+  },
+  "logs_sha256": {
+    "reg": "adcefde9daec353c436183cfb6b2a268a52eca90f32156fd5aedb1de719f9470",
+    "candidate.log": "b1d43f916c347ff3ac1d5e645da6f3b528db0feaf8ddc40735d82bc3f0518412",
+    "cli": "1f409e3ca35c81a25cf195c08217ea6c58e262562bb35d6a507a28252f362f02",
+    "finalstdio": "aa3ca8ce5f436aaef0b8bf0f61cbf4819c352a2787c9933c39f06c50a151729b",
+    "verify": "edeba27d316c3cd8f58322a943dc56c72413873fe53682331da0e00b2480239b",
+    "build": "8f54e03846d738f1aed8bb86c159bbbe156aaf0c6d475889317fec94341fbaf7"
+  },
+  "columns": [
+    "codec",
+    "state",
+    "response",
+    "requests",
+    "records",
+    "decoded_bytes",
+    "policy_sha256",
+    "ordered_receipts_sha256"
+  ],
+  "matrix": [
+    [
+      "json",
+      "multi",
+      "application/json",
+      4,
+      2,
+      806,
+      "0279059fd2c44373b7d4132ff50d73cc00e131289ca78af94b5ba8b0f3fe3753",
+      "84f4c514532c0fbd18160a5a49b0e6200a69f05a576c672c499af61a4c789358"
+    ],
+    [
+      "json",
+      "form",
+      "text/html",
+      2,
+      1,
+      704,
+      "97dec6759d4927045cc968f0013728972c1cfe627a951b7d530ac3dd461ef61e",
+      "ff485a2fda238f480498ca5e8f343ef33bf4b376c5854426345897c16ac6a766"
+    ],
+    [
+      "json",
+      "consecutive",
+      "application/xml",
+      2,
+      1,
+      119,
+      "e47b02965a00eea14a88a9b198fe1b910bacbe6fc42b20fdda5c807b2d1efc37",
+      "778172f07bd6780dd85061645d3ac6470deb7bdbaad95df9cdd7f5e8587e8599"
+    ],
+    [
+      "json",
+      "single",
+      "text/plain",
+      1,
+      1,
+      10,
+      "e1939066c6bede34d55c6fa4f871fdadc1b7648e72fa5c4a5530421cb533bc2f",
+      "c19d29f290b668313df30d7eac448ff73bcc9b29223b24eccc5a070fb9e00547"
+    ],
+    [
+      "form",
+      "single",
+      "application/json",
+      1,
+      1,
+      87,
+      "8e1e6369243fa36f08ddf8c6a5936c1cbd45438c10c1ef72241f0e7250cba0f5",
+      "bed8bdf60d7b5a343c678dfff5088a1106e250566665e7fb4586fa45f50f7d2e"
+    ],
+    [
+      "form",
+      "multi",
+      "text/html",
+      4,
+      2,
+      808,
+      "1878ac32ec0798ee380f3527d988d58f22f2d3adf65b7dc0a1989a3e891d8da6",
+      "4fe1daf1227e5e20445baecdfb0c594a5e18192f6ac384627f604e5427df93ca"
+    ],
+    [
+      "form",
+      "form",
+      "application/xml",
+      2,
+      1,
+      709,
+      "64257abc252a227e071008c13afb895fcdc213d2104e7d7d709591833d8218f7",
+      "7c80fd02ade7bddb8510d13c9858954e373927d71aac95c65718d3ece0d808f7"
+    ],
+    [
+      "form",
+      "consecutive",
+      "text/plain",
+      2,
+      1,
+      31,
+      "a2f5bd58f8029140d4d9db471015458b02ebcc211920ebd13c4f0a45252a1503",
+      "bd0a277ec9d5e5a6d96f168f1eef094e7fc7ff1eb5510786e0e42bf2102a1680"
+    ],
+    [
+      "multipart",
+      "consecutive",
+      "application/json",
+      2,
+      1,
+      108,
+      "b9e0379dbf97bf029cf33ee6fb82d3e137bed7a427391c2ec76edbba77d1272f",
+      "d0c248dd691ad7e929765568d7c70a4bda0845fe10f2929244b5e8880062a719"
+    ],
+    [
+      "multipart",
+      "single",
+      "text/html",
+      1,
+      1,
+      93,
+      "e04ecb91af53ae9547e83f035097a4478388dd4ae03f2ae205dc1d5dee44cfd4",
+      "6ea70f6ffd53aa83a55d648ac3794d321f2417f193da95c41c36c26a33fd2a2b"
+    ],
+    [
+      "multipart",
+      "multi",
+      "application/xml",
+      4,
+      2,
+      813,
+      "82ca7d2ddecb87196e293d8b3fe75f4bd6240a4a5d43534fe006236a18a63608",
+      "4daf3e21606d64e270f325a221239a8622ccd31cb02cfb894d92bf7c62777efa"
+    ],
+    [
+      "multipart",
+      "form",
+      "text/plain",
+      2,
+      1,
+      621,
+      "0f91ba693dab16b441f293e3f0e34f205aee3d2f2637a01204577e73f8d66882",
+      "00e9964b891bb2f48ce4df14e6981d698ddc2b2fefff39cdbd8f247923ad79ac"
+    ],
+    [
+      "xml",
+      "form",
+      "application/json",
+      2,
+      1,
+      708,
+      "8cba6e1c2fa81aae9d8e22b5752c12009290a6cd260e3f2f9f4334a08f2029b5",
+      "458a0fd5e87e804fcba1e1425464db1cf2296c23ffe26e2bc99dc8aa2ee93726"
+    ],
+    [
+      "xml",
+      "consecutive",
+      "text/html",
+      2,
+      1,
+      114,
+      "f553fadac46c1d5cf08e5dc8c5302b7581449679ee056f841e5b2147d358844f",
+      "5c0360d3a2ccdb59f51a191761208e39bfbdebe7254f7f51b3e381b630218344"
+    ],
+    [
+      "xml",
+      "single",
+      "application/xml",
+      1,
+      1,
+      98,
+      "a1944de551f6dcf76a18966432ae463893f41eb1ccfaaea71f8a5c23cb3d1b5e",
+      "3128e5f7ba4094726f2f19500892e6b8cadbd6a1d9c2043bfffc1b4d1fd9dc22"
+    ],
+    [
+      "xml",
+      "multi",
+      "text/plain",
+      3,
+      1,
+      632,
+      "4346835c264e589be230c99801dab4d97e6c22d7d77499d5e113350edbbaea0d",
+      "52558eaddc5786951d4164422478296b3b8214aea67cb454ff7f1ac599741baa"
+    ]
+  ],
+  "ledger": [
+    "11:49 UTC | PR20 draft head=base, target mission/task05a-tourism-independent. Canonical builder rev14 at base. Clean start. No baseline rerun.",
+    "11:50 UTC | env metadata PackageNotFoundError setuptools / pypdfium2. Checked existing Python 3.12 environments and cache. REA audit T11.1 and toolkit 0.2.6 identity: existing environments incomplete. Naive lock split rejected Windows marker. Used pip platform markers in isolated venv, pinned dev1 dependencies identical to dev2. pip check and installed CLI passed.",
+    "11:53–11:54 UTC | 18 source combinations passed. Local checkpoint 47ace42.",
+    "11:55 UTC | test_bad_contract_before_dispatch KeyError and test_no_post wrong_schema assertion. Engineering lessons contract/fixture guidance at base, REA T16 SDK mismatch inapplicable. Checked read_codec._validate and fixture callback. Added prior-step membership check, attached intended test mutation. Both focused tests passed on first correction.",
+    "11:58 UTC | 11 source tests passed. 6f32f4a. Build and install once after runtime freeze. Verified two matching builds, RECORD, import and dependencies.",
+    "11:58–12:00 UTC | Local candidate gate, historical tests and isolated CLI. Rechecked offline CLI after additional file pin checks. ebacb42. No site traffic. CI evidence belongs to final PR head checks."
+  ]
+}
