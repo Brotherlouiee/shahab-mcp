@@ -43,6 +43,9 @@ def mapped(rule, token=None, page=None):
 
 
 def validate_rule(r, domains, limit):
+    if "steps" in r:
+        from .read_plan import validate_plan
+        return validate_plan(r, domains, limit)
     check(set(r) == set("operation contract effect evidence expires url accept max_bytes "
                         "max_request_bytes codec filters mapping pages paging form csrf cookie".split()))
     check(ID.fullmatch(r["operation"]) and ID.fullmatch(r["contract"])
@@ -89,14 +92,22 @@ def first_page(rule):
 
 
 def step_spec(rule, index):
+    if "steps" in rule:
+        from .read_plan import at
+        step = at(rule, index)
+        return step["method"], step["url"], step["accept"]
     if index == 0 and rule["form"]:
         return "GET", rule["form"], "text/html"
     return "POST", rule["url"], rule["accept"]
 
 
 def scope_for(bank, session, run, rule, index, parent):
-    return [bank, session, run, rule["operation"], rule["contract"], index, parent,
+    scope = [bank, session, run, rule["operation"], rule["contract"], index, parent,
             sha256(json.dumps(rule, separators=(",",":")).encode()).hexdigest()]
+    if "steps" in rule:
+        from .read_plan import at
+        scope += [3, at(rule, index)["id"]]
+    return scope
 
 
 def _token(spec, result, headers):
@@ -127,7 +138,7 @@ def _cookie(rule, client, headers):
     return morsel.value
 
 
-def execute(client, session, operation, filters):
+def execute(client, session, operation, filters, *, limit=1024):
     bank = client.profile.profile
     provider = client.budget_authority
     if not hasattr(provider, "open_flow") or bank.runtime.replay_directory:
@@ -138,13 +149,13 @@ def execute(client, session, operation, filters):
     if not opened:
         raise SourceError("blocked")
     rule, run = opened["rule"], opened["run"]
-    check((rule["operation"],rule["contract"],rule["filters"]) == (operation,contract,filters))
-    validate_rule(rule, client.allowed_hosts, bank.runtime.max_response_bytes)
     # No scoped cookie jar can be reused by an ordinary fetch or a different run.
     scoped = SourceClient(client.profile, transport=client._transport, clock=client._clock,
                           monotonic_clock=client._monotonic, budget_authority=provider)
     try:
-        return _steps(scoped, session, run, rule)
+        check((rule["operation"],rule["contract"],rule["filters"]) == (operation,contract,filters))
+        validate_rule(rule, client.allowed_hosts, bank.runtime.max_response_bytes)
+        return _steps(scoped, session, run, rule, limit)
     finally:
         if scoped._client is not None:
             scoped._client.cookies.clear()
@@ -153,10 +164,19 @@ def execute(client, session, operation, filters):
             raise SourceError("request_budget_authority_error")
 
 
-def _steps(client, session, run, rule):
+def _steps(client, session, run, rule, limit):
     bank = client.profile.profile
     expires = min(datetime.fromisoformat(rule["expires"]).timestamp(),
                   client._clock().timestamp() + 300)
+    if "steps" in rule:
+        from .read_plan import run_plan
+        try:
+            return run_plan(client, session, run, rule, expires, limit)
+        except SourceError as exc:
+            code = exc.code
+        except Exception:
+            code = "invalid_read_flow"
+        raise SourceError(code)
     token = cookie = parent = None
     page = first_page(rule)
     seen, rows, sources = set(), [], []
@@ -173,16 +193,7 @@ def _steps(client, session, run, rule):
                 client._http().cookies.set_cookie_header(req)
                 check(req.headers.get("cookie") == rule["cookie"]+"="+cookie)
                 extra["Cookie"] = req.headers["cookie"]
-        scope = scope_for(bank.bank_id, session, run, rule, index, parent)
-        body_hash = sha256(body or b"").hexdigest()
-        protected = {k:sha256(v.encode()).hexdigest() for k,v in extra.items()}
-        identity = wire_digest(method, url, mime, accept, body_hash, protected, scope)
-        grant = client.budget_authority.bind_step(scope=scope, body_hash=body_hash,
-            size=len(body or b""), mime=mime, headers=protected, identity=identity)
-        if not grant:
-            raise SourceError("blocked")
-        result, headers = client._send_read(url, rule["operation"], method, body, mime, accept,
-            extra, rule["max_bytes"], identity, grant=grant, expires=expires, scope=scope)
+        result, headers = dispatch(client, session, run, rule, index, parent, body, mime, extra, expires)
         parent = result.sha256
         sources.append(result.source_ref())
         if method == "GET":
@@ -215,3 +226,18 @@ def _steps(client, session, run, rule):
     else:
         status = "partial"
     return response(status, {"items": rows}, sources=sources, freshness="live")
+
+
+def dispatch(client, session, run, rule, index, parent, body, mime, extra, expires):
+    bank = client.profile.profile
+    method, url, accept = step_spec(rule, index)
+    scope = scope_for(bank.bank_id, session, run, rule, index, parent)
+    body_hash = sha256(body or b"").hexdigest()
+    protected = {k:sha256(v.encode()).hexdigest() for k,v in extra.items()}
+    identity = wire_digest(method, url, mime, accept, body_hash, protected, scope)
+    grant = client.budget_authority.bind_step(scope=scope, body_hash=body_hash,
+        size=len(body or b""), mime=mime, headers=protected, identity=identity)
+    if not grant:
+        raise SourceError("blocked")
+    return client._send_read(url, rule["operation"], method, body, mime, accept,
+        extra, rule["max_bytes"], identity, grant=grant, expires=expires, scope=scope)

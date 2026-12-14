@@ -572,7 +572,11 @@ class SourceClient:
         actual = wire_digest(request.method, str(request.url), request.headers.get("content-type"),
                              request.headers["accept"], sha256(request.content).hexdigest(),
                              effective, scope)
-        if (identity != actual or set(headers) - {"Cookie", "SOAPAction"}
+        allowed = {"Cookie", "SOAPAction"}
+        if grant and isinstance(scope, list) and len(scope) == 10 and scope[8] == 3:
+            from .read_plan import TOKEN_HEADERS
+            allowed.update(TOKEN_HEADERS | {"Origin", "Referer", "X-Requested-With"})
+        if (identity != actual or set(headers) - allowed
                 or "authorization" in request.headers or len(request.content) > 65536
                 or (grant is not None and not scope)):
             raise SourceError("read_wire_mismatch")

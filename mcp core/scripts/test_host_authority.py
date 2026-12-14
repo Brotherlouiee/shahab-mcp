@@ -1,4 +1,4 @@
-"""Ephemeral harness authority v1/v2. Trusted local operator, one host per approved run."""
+"""Ephemeral harness authority v1/v2/v3. Trusted local operator, one host per approved run."""
 from __future__ import annotations
 
 import hashlib
@@ -57,7 +57,7 @@ def read_grant(rule, bank, session):
 
 def validate(policy, plan, profile, plan_path, profile_path):
     p = policy
-    require(type(p["version"]) is int and p["version"] in (VERSION, 2))
+    require(type(p["version"]) is int and p["version"] in (VERSION, 2, 3))
     for key in ("run_id", "mission_id", "approval_ref", "module", "bank_sha256", "mode"):
         require(isinstance(p[key], str) and p[key].strip() and p[key] == plan[key], key)
     require(p["status"] == plan["status"] == "APPROVED")
@@ -91,13 +91,17 @@ def validate(policy, plan, profile, plan_path, profile_path):
         url(u)
     require(not p["replay"] if p["mode"] == "live" else not p["cache"])
     destinations = set()
-    if p["version"] == 2:
+    if p["version"] in (2, 3):
         require(p["mode"] == "live" and p["reads"] and not any(
             p.get(k) for k in ("catalog_reads","redirects","cache","replay")))
     for r in p["reads"]:
-        if p["version"] == 2:
+        if p["version"] in (2, 3):
             from shahab_mcp_core.read_flow import validate_rule
+            require(("steps" in r) == (p["version"] == 3))
             validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
+            if p["version"] == 3:
+                from shahab_mcp_core.read_plan import count
+                require(count(r) <= p["requests"])
             require(r["contract"] not in destinations
                     and profile.read_contracts.get(r["operation"]) == r["contract"]
                     and expiry(r["expires"]) <= expiry(p["expires"]))
@@ -149,7 +153,7 @@ def publish(path, data):
 class Host:
     """Single writer. Used bytes + outstanding unconsumed reservations <= total."""
     def __init__(self, policy, audit, seconds, *, loaded=None):
-        require(type(policy["version"]) is int and policy["version"] in (1,2))
+        require(type(policy["version"]) is int and policy["version"] in (1,2,3))
         self.loaded = loaded
         self.p = policy
         self.audit = audit
@@ -268,7 +272,7 @@ class Host:
                         and json.dumps(r["filters"], sort_keys=True) == json.dumps(a["filters"], sort_keys=True)):
                     self.spent.add(r["contract"])
                     self.flows[owner] = dict(rule=r, index=0, parent=None, phase="ready",
-                                             until=min(expiry(r["expires"]), time.time()+300))
+                                             until=min(expiry(r["expires"]), time.time()+r.get("ttl", 300),), times={})
                     return dict(rule=r, run=p["run_id"])
             return False
         if method == "close_flow":
@@ -281,32 +285,59 @@ class Host:
         if not state or state["until"] <= time.time():
             return False
         rule, i = state["rule"], state["index"]
+        v3 = p["version"] == 3
+        if v3:
+            from shahab_mcp_core.read_plan import count, at, metadata
+            if i >= count(rule):
+                return False
+            step = at(rule, i)
+            for b in step["bindings"]:
+                if time.time() >= state["times"][b["from"]] + b["ttl"]:
+                    return False
         verb, url, accept = step_spec(rule, i)
         if method == "bind_step":
-            if (state["phase"] != "ready" or i >= rule["pages"] + int(bool(rule["form"]))
+            if (state["phase"] != "ready" or (not v3 and i >= rule["pages"] + int(bool(rule["form"])))
                     or set(a) != {"scope","size","mime","body_hash","headers","identity"}):
                 return False
             scope = scope_for(p["bank_id"], self.sessions[owner], p["run_id"], rule, i, state["parent"])
             if a["scope"] != scope or type(a["size"]) is not int:
                 return False
-            mime, extra = validate_rule(rule, p["domains"], p["response_bytes"])
-            expected = b""
-            if verb == "GET":
-                mime, extra = None, {}
-            else:
-                if not 0 < a["size"] <= rule["max_request_bytes"]:
-                    return False
-                # Dynamic bytes are validated in the trusted worker. Only their commitment
-                # crosses the mailbox. For static content independently recompute it here.
-                if rule["csrf"] or i > int(bool(rule["form"])):
+            if v3:
+                mime, extra = metadata(step)
+                extra.update(step["headers"])
+                expected = b""
+                if verb == "POST":
+                    if not 0 < a["size"] <= rule["max_request_bytes"]:
+                        return False
                     expected = None
+                    if not step["bindings"] and not (i >= len(rule["steps"])-1 and rule["paging"]):
+                        from shahab_mcp_core.read_codec import encode_read
+                        expected = encode_read(step["codec"], {
+                            v:rule["filters"][k] for k,v in step["mapping"].items()})[0]
+            else:
+                mime, extra = validate_rule(rule, p["domains"], p["response_bytes"])
+                expected = b""
+                if verb == "GET":
+                    mime, extra = None, {}
                 else:
-                    expected = mapped(rule, page=first_page(rule))[0]
+                    if not 0 < a["size"] <= rule["max_request_bytes"]:
+                        return False
+                    # Dynamic bytes are validated in the trusted worker. Only their commitment
+                    # crosses the mailbox. For static content independently recompute it here.
+                    if rule["csrf"] or i > int(bool(rule["form"])):
+                        expected = None
+                    else:
+                        expected = mapped(rule, page=first_page(rule))[0]
             if expected is not None and (len(expected) != a["size"] or
                     hashlib.sha256(expected).hexdigest() != a["body_hash"]):
                 return False
             protected = {k:hashlib.sha256(v.encode()).hexdigest() for k,v in extra.items()}
-            if verb == "POST" and rule["cookie"]:
+            if v3:
+                for binding in step["bindings"]:
+                    if binding["to"] == "header":
+                        name = binding["name"]
+                        protected[name] = a["headers"].get(name)
+            if step["send"] if v3 else verb == "POST" and rule["cookie"]:
                 protected["Cookie"] = a["headers"].get("Cookie")
             if (a["mime"] != mime or a["headers"] != protected
                     or not all(isinstance(h,str) and re.fullmatch("[0-9a-f]{64}",h)
@@ -332,7 +363,7 @@ class Host:
             return self._handle(owner, method, a)
 
     def _handle(self, owner, method, a):
-        v2 = self.p.get("version") == 2
+        v2 = self.p.get("version") in (2, 3)
         if v2 and method not in ("record","settle"):
             decision = self._flow(owner, method, a)
             if method != "reserve" or not decision:
@@ -365,7 +396,10 @@ class Host:
                     state["phase"] = "closed"
                     if a["outcome"] == "response":
                         require(re.fullmatch("[0-9a-f]{64}", a["response_sha256"]))
-                        if not state["index"] and state["rule"]["csrf"]:
+                        if self.p["version"] == 3:
+                            from shahab_mcp_core.read_plan import at
+                            state["times"][at(state["rule"], state["index"])["id"]] = time.time()
+                        elif not state["index"] and state["rule"]["csrf"]:
                             state["until"] = min(state["until"], time.time()+state["rule"]["csrf"]["ttl"])
                         state.update(phase="ready", parent=a["response_sha256"], index=state["index"]+1)
                         self.log("redacted_response", index=row["index"], sha256=a["response_sha256"],

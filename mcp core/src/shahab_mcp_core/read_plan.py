@@ -1,0 +1,322 @@
+"""Policy v3. A finite list of public reads followed by a bounded final page step."""
+from http.cookies import SimpleCookie
+import json
+import re
+from urllib.parse import parse_qs, urlsplit
+
+import httpx
+
+from .read_codec import _validate, _MISSING, _xml, encode_read
+from .read_flow import MEDIA, ID, VALUE, check, endpoint
+from .read_result import document, locate, one, project, scalar, validate_profile
+
+TOKEN_HEADERS = {"X-CSRF-Token", "X-XSRF-Token", "X-Request-Token"}
+SOURCES = {"html": {"form", "name", "attr"}, "header": {"name"}, "cookie": {"name"},
+           "json": {"path"}, "xml": {"path"}, "text": set()}
+TYPES = {"html": {"text/html"}, "json": {"application/json"}, "text": {"text/plain"},
+         "xml": {"application/xml", "application/soap+xml", "text/xml"}}
+
+
+def count(rule):
+    return len(rule["steps"]) - 1 + rule["pages"]
+
+
+def at(rule, index):
+    check(0 <= index < count(rule))
+    return rule["steps"][min(index, len(rule["steps"]) - 1)]
+
+
+def validate_source(source, step):
+    kind = source["kind"]
+    check(set(source) == {"kind"} | SOURCES[kind] and step["accept"] in TYPES.get(kind, MEDIA))
+    if kind == "html":
+        check(0 < len(source["form"]) <= 128 and 0 < len(source["name"]) <= 128
+              and source["attr"] in ("value", "label", "data-code", "submit"))
+    if kind == "header":
+        check(source["name"] in TOKEN_HEADERS | {"X-Next-Page", "X-Cursor"})
+    if kind == "cookie":
+        check(source["name"] in step["set"])
+    if "path" in source:
+        path = source["path"]
+        check(type(path) is list and len(path) <= 12 and all(
+            isinstance(k, str) and 0 < len(k) <= 256 or type(k) is int and 0 <= k < 1024 for k in path))
+
+
+def metadata(step):
+    codec = step["codec"]
+    if codec is None:
+        return None, {}
+    kind = codec["kind"]
+    if kind == "multipart":
+        check(re.fullmatch(r"[A-Za-z0-9_-]{12,70}", codec["boundary"]))
+        return "multipart/form-data; boundary=" + codec["boundary"], {}
+    if kind in ("xml", "soap11", "soap12"):
+        return _xml(codec, [])[1:]
+    return {"json": "application/json", "form": "application/x-www-form-urlencoded"}[kind], {}
+
+
+def validate_plan(r, domains, limit):
+    check(set(r) == set("operation contract effect evidence expires max_bytes max_request_bytes "
+                        "filters steps pages paging cookies ttl result pairs".split()))
+    check(ID.fullmatch(r["operation"]) and ID.fullmatch(r["contract"])
+          and r["effect"] == "public_read_only" and r["evidence"].strip())
+    for key, maximum in (("ttl", 300), ("max_bytes", min(20_000_000, limit)),
+                         ("max_request_bytes", 65536), ("pages", 20)):
+        check(type(r[key]) is int and 1 <= r[key] <= maximum)
+    steps, cookies = r["steps"], r["cookies"]
+    check(type(steps) is list and 1 <= len(steps) <= 12 and len(cookies) <= 12
+          and count(r) * r["max_bytes"] <= 20_000_000)
+    origin = endpoint(steps[0]["url"], domains)
+    for name, path in cookies.items():
+        check(ID.fullmatch(name) and re.fullmatch(r"/[a-zA-Z0-9_/.-]{0,255}", path))
+    for pair in r["pairs"]:
+        check(set(pair) == {"parent", "child", "allowed"} and 0 < len(pair["allowed"]) <= 512
+              and [r["filters"][pair["parent"]], r["filters"][pair["child"]]] in pair["allowed"])
+    ids, available = {}, set()
+    for i, step in enumerate(steps):
+        check(set(step) == set("id method url accept codec mapping headers bindings send set".split()))
+        target = endpoint(step["url"], domains)
+        check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.netloc == origin.netloc
+              and step["accept"] in MEDIA and str(httpx.URL(step["url"])) == step["url"])
+        check(set(step["send"]) <= available and set(step["set"]) <= cookies.keys())
+        for name in set(step["send"] + step["set"]):
+            path = cookies[name]
+            check(target.path == path or target.path.startswith(path.rstrip("/") + "/"))
+        check(len(step["bindings"]) <= 32)
+        for key, value in step["headers"].items():
+            check(value.isascii() and value.isprintable() and (
+                key == "Origin" and value == "https://" + origin.netloc or
+                key == "Referer" and endpoint(value, domains).netloc == origin.netloc or
+                key == "X-Requested-With" and value == "XMLHttpRequest"))
+        fields = list(step["mapping"].values())
+        check(step["mapping"].keys() <= r["filters"].keys())
+        for binding in step["bindings"]:
+            check(set(binding) == set("from source to name ttl schema optional".split())
+                  and type(binding["ttl"]) is int and 1 <= binding["ttl"] <= 120
+                  and type(binding["optional"]) is bool)
+            validate_source(binding["source"], steps[ids[binding["from"]]])
+            _validate(binding["schema"], _MISSING, "json", [128])
+            name = binding["name"]
+            if binding["to"] == "body":
+                fields.append(name)
+            elif binding["to"] == "header":
+                check(name in TOKEN_HEADERS and not binding["optional"]
+                      and sum(b["to"] == "header" and b["name"] == name for b in step["bindings"]) == 1)
+            else:
+                # A public, pre-approved exact query is the only allowed URL binding.
+                check(binding["to"] == "query" and binding["source"]["kind"] in ("json", "html", "xml")
+                      and not binding["optional"] and binding["schema"].get("enum") ==
+                      [one(parse_qs(target.query, strict_parsing=True)[name])])
+        if i == len(steps)-1 and r["paging"]:
+            paging = r["paging"]
+            check(set(paging) == {"kind", "field", "source"} and paging["kind"] in ("page", "offset", "cursor"))
+            validate_source(paging["source"], step)
+            fields.append(paging["field"])
+        codec = step["codec"]
+        if step["method"] == "GET":
+            check(codec is None and not fields)
+        else:
+            check(step["method"] == "POST" and codec and len(set(fields)) == len(fields))
+            schema = codec["schema"]
+            check(schema["type"] == "object" and set(fields) == schema["properties"].keys())
+            _validate(schema, _MISSING, codec["kind"], [1024])
+            for key, name in step["mapping"].items():
+                spec = schema["properties"][name]
+                _validate(spec, r["filters"][key], codec["kind"], [1024], 1)
+                if key == "sort":
+                    check("enum" in spec)
+            metadata(step)
+        ids[step["id"]] = i
+        available.update(step["set"])
+    check(steps[-1]["method"] == "POST" and (r["paging"] is not None or r["pages"] == 1))
+    validate_profile(r["result"], steps[-1]["accept"])
+
+
+def controls(doc, source):
+    form = one([f for f in doc.find_all("form") if source["form"] in (f.get("id"), f.get("name"))])
+    values = []
+    attr = source["attr"]
+    for tag in form.find_all(["input", "select", "textarea", "button"], attrs={"name": source["name"]}):
+        if tag.has_attr("disabled") or tag.find_parent("fieldset", disabled=True):
+            continue
+        check(not tag.has_attr("form") and tag.find_parent("form") is form)
+        kind = tag.get("type", "submit" if tag.name == "button" else "text").lower()
+        check(kind in ("text", "hidden", "checkbox", "radio", "submit", "number", "search"))
+        if (kind == "submit") != (attr == "submit"):
+            continue
+        if kind in ("checkbox", "radio") and not tag.has_attr("checked"):
+            continue
+        if tag.name == "select":
+            choices = [o for o in tag.find_all("option") if not o.has_attr("disabled")
+                       and not o.find_parent("optgroup", disabled=True)]
+            selected = [o for o in choices if o.has_attr("selected")]
+            if not tag.has_attr("multiple"):
+                check(len(selected) <= 1)
+                selected = selected or choices[:1]
+            for option in selected:
+                text = option.get_text(strip=True)
+                values.append(option.get("label", text) if attr == "label" else option.get(attr, text))
+        elif attr == "data-code":
+            check(tag.has_attr(attr))
+            values.append(tag[attr])
+        elif tag.name == "textarea":
+            values.append(tag.get_text())
+        else:
+            values.append(tag.get("value", "on" if kind in ("checkbox", "radio") else ""))
+    return values
+
+
+def extract(source, doc, headers, changed):
+    kind = source["kind"]
+    if kind == "html":
+        return controls(doc, source)
+    if kind == "cookie":
+        return [changed[source["name"]]]
+    if kind == "header":
+        return headers.get_list(source["name"])
+    if kind == "text":
+        return [doc]
+    path = source["path"]
+    if kind == "json" and path and isinstance(parent := locate(doc, path[:-1]), dict) and path[-1] not in parent:
+        return []
+    return [scalar(locate(doc, path))]
+
+
+def receive_cookies(rule, step, jar, headers):
+    changed = {}
+    for raw in headers.get_list("set-cookie"):
+        check(len(raw) <= 4096)
+        parsed = SimpleCookie(raw)
+        name = one(list(parsed))
+        m = parsed[name]
+        check(name in step["set"] and name not in changed and not m["domain"] and m["secure"]
+              and m["path"] == rule["cookies"][name] and VALUE.fullmatch(m.value))
+        changed[name] = m.value
+    check(changed.keys() == set(step["set"]))
+    for cookie in jar.jar:
+        check(cookie.name in rule["cookies"] and cookie.path == rule["cookies"][cookie.name]
+              and not cookie.domain_specified and cookie.secure and not cookie.is_expired())
+    for name, value in changed.items():
+        check(jar.get(name) == value)
+    return changed
+
+
+def request_parts(rule, step, stored, page, expires, jar):
+    fields = {v: rule["filters"][k] for k, v in step["mapping"].items()}
+    extra = step["headers"].copy()
+    for b in step["bindings"]:
+        key = (step["id"], b["to"], b["name"])
+        if b["optional"] and key not in stored:
+            continue
+        value, until = stored[key]
+        expires = min(expires, until)
+        if b["to"] == "body":
+            fields[b["name"]] = value
+        elif b["to"] == "header":
+            check(isinstance(value, str) and VALUE.fullmatch(value))
+            extra[b["name"]] = value
+    if step["send"]:
+        req = httpx.Request(step["method"], step["url"])
+        jar.set_cookie_header(req)
+        selected = SimpleCookie(req.headers.get("cookie", ""))
+        parts = []
+        for name in step["send"]:
+            cookie = one([c for c in jar.jar if c.name == name])
+            check(not cookie.is_expired() and selected[name].value == cookie.value)
+            expires = min(expires, cookie.expires or expires)
+            parts.append(name + "=" + cookie.value)
+        extra["Cookie"] = "; ".join(parts)
+    if step["method"] == "GET":
+        return None, None, extra, expires
+    if page is not None:
+        fields[rule["paging"]["field"]] = str(page)
+    body, mime, headers = encode_read(step["codec"], fields)
+    check(len(body) <= rule["max_request_bytes"])
+    return body, mime, extra | headers, expires
+
+
+def capture(rule, step, doc, headers, changed, stored, secrets, now):
+    for dest in rule["steps"]:
+        for b in dest["bindings"]:
+            if b["from"] != step["id"]:
+                continue
+            values = extract(b["source"], doc, headers, changed)
+            if not values and b["optional"]:
+                continue
+            schema = b["schema"]
+            value = values if schema["type"] == "array" and b["source"]["kind"] == "html" else one(values)
+            _validate(schema, value, "json", [128])
+            if b["to"] != "query":
+                for v in value if isinstance(value, list) else [value]:
+                    check(isinstance(v, (str, int, float, bool)))
+                    if v != "":
+                        secrets.add(str(v))
+            stored[dest["id"], b["to"], b["name"]] = value, now + b["ttl"]
+
+
+def run_plan(client, session, run, rule, expires, limit):
+    from .read_flow import dispatch
+    from .models import response
+
+    check(type(limit) is int and 1 <= limit <= 1024)
+    now = lambda: client._clock().timestamp()
+    expires = min(expires, now() + rule["ttl"])
+    stored, secrets, seen = {}, set(), set()
+    rows, sources = [], []
+    paging = rule["paging"]
+    page = {"offset": 0, "page": 1, "cursor": None}[paging["kind"]] if paging else None
+    parent = None
+    jar = client._http().cookies
+    status = "partial"
+    for i in range(count(rule)):
+        step = at(rule, i)
+        parts = request_parts(rule, step, stored, page, expires, jar)
+        check(now() < parts[-1])
+        result, headers = dispatch(client, session, run, rule, i, parent, *parts)
+        check(now() < expires)
+        parent = result.sha256
+        sources.append(result.source_ref())
+        changed = receive_cookies(rule, step, jar, headers)
+        secrets.update(changed.values())
+        doc = document(result)
+        if i < len(rule["steps"]) - 1:
+            capture(rule, step, doc, headers, changed, stored, secrets, now())
+            continue
+        status, items = project(doc, rule["result"], step["accept"])
+        if status not in ("ok", "not_found"):
+            break
+        next_value = None
+        if paging:
+            source = paging["source"]
+            values = extract(source, doc, headers, changed)
+            if values:
+                next_value = one(values)
+            elif source["kind"] not in ("header", "html"):
+                status = "partial"
+                break
+            if next_value == "":
+                next_value = None
+            if next_value is not None and paging["kind"] == "cursor":
+                check(type(next_value) is str and VALUE.fullmatch(next_value))
+                secrets.add(next_value)
+        if rows and (not items or all(item in rows for item in items)):
+            status = "partial"
+            break
+        rows.extend(items)
+        if len(rows) > limit or len(rows) == limit and next_value is not None:
+            status = "partial"
+            break
+        if next_value is None:
+            break
+        if paging["kind"] != "cursor":
+            if isinstance(next_value, str) and re.fullmatch("[0-9]{1,15}", next_value):
+                next_value = int(next_value)
+            check(type(next_value) is int and next_value == page + (1 if paging["kind"] == "page" else len(items)))
+        status = "partial"
+        if not items or next_value in seen:
+            break
+        seen.add(next_value)
+        page = next_value
+    public = json.dumps(rows, ensure_ascii=False)
+    check(not any(v in public for v in secrets))
+    return response(status, {"items": rows[:limit]}, sources=sources, freshness="live")
