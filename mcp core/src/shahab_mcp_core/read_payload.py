@@ -578,6 +578,8 @@ def stream_parts(chunks,opts,maximum):
     check(0<len(leaves)<=min(maximum,4096) and all(not p.defects and len(p.get_all("Content-Type",[]))<=1
           and len(p.get_all("Content-ID",[]))<=1 for p in leaves))
     verify_xop([(p.get_content_type(),p.get("Content-ID"),p.get_payload(decode=True)) for p in leaves])
+    if "http_ids" in opts:
+        return http_results(leaves,opts["http_ids"])
     if opts.get("incremental"):
         check(all(p.get_content_type()=="application/json" for p in leaves))
         return [strict_loads(p.get_payload(decode=True)) for p in leaves]
@@ -604,3 +606,33 @@ def text_value(kind,raw,opts):
     if not name and kind in ("html","xhtml"):
         name=EncodingDetector.find_declared_encoding(raw[:1024],is_html=True)
     return raw.decode(charset(name or "utf-8"))
+
+
+def http_results(parts,expected):
+    """Parse each bounded embedded response using h11. No inner request is dispatched."""
+    import h11
+    check(isinstance(expected,list) and 0<len(expected)==len(parts)==len(set(expected)))
+    results={}
+    for part in parts:
+        key=part.get("Content-ID")
+        check(part.get_content_type()=="application/http" and key in expected and key not in results)
+        conn=h11.Connection(h11.CLIENT)
+        conn.send(h11.Request(method=b"GET",target=b"/",headers=[("Host","fixture.invalid")]))
+        conn.send(h11.EndOfMessage())
+        conn.receive_data(part.get_payload(decode=True))
+        conn.receive_data(b"")
+        event=conn.next_event()
+        check(isinstance(event,h11.Response))
+        check([v for k,v in event.headers if k==b"content-type"]==[b"application/json"])
+        body=bytearray()
+        while True:
+            chunk=conn.next_event()
+            if isinstance(chunk,h11.EndOfMessage):
+                break
+            check(isinstance(chunk,h11.Data))
+            body.extend(chunk.data)
+        check(not conn.trailing_data[0])
+        value=strict_loads(bytes(body))
+        check(event.status_code==200 and type(value) is dict and "error" not in value)
+        results[key]=value
+    return [results[key] for key in expected]

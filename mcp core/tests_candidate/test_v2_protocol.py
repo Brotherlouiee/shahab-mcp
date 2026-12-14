@@ -110,3 +110,56 @@ class ProtocolV2(unittest.TestCase):
                         step["codec"]["action"]="urn:test:Other"
                 with self.assertRaises(ValueError),exercise(answer,kind=kind,change=altered):
                     self.fail()
+
+    def test_odata(self):
+        for text,valid in (("$top=1&$skip=2&$filter=name%20eq%20%27a%27&$orderby=name&$select=id&$expand=City",True),
+                           ("$filter=a&$filter=b",False),("$top=-1",False),("$write=1",False)):
+            spec=dict(kind="odata-query",document=text)
+            if valid:
+                validate_request(text,spec)
+            else:
+                with self.assertRaises(ValueError):
+                    validate_request(text,spec)
+        req=dict(requests=[dict(id=k,method="GET",url="Items") for k in ("a","b")])
+        spec=dict(kind="odata-batch",max_items=2,targets=["Items"])
+        validate_request(req,spec)
+        a,b=[dict(id=k,status=200,body=dict(name=k)) for k in ("a","b")]
+        self.assertEqual(reply("odata-batch",dict(responses=[b,a]),req),([a["body"],b["body"]],False))
+        self.assertEqual(reply("odata-batch",dict(responses=[b,dict(a,status=404)]),req),([b["body"]],True))
+        for bad in ([a,a],[b],[dict(b,id="other"),a]):
+            with self.assertRaises(ValueError):
+                reply("odata-batch",dict(responses=bad),req)
+        req["requests"][1]["method"]="DELETE"
+        with self.assertRaises(ValueError):
+            validate_request(req,spec)
+
+    def test_http_batch(self):
+        from test_payload import payload_plan
+        from shahab_mcp_core.read_payload import pack
+        opts=dict(boundary="BatchBoundary",targets=[["alpha.example.test","/Items"]])
+        mime="multipart/mixed; boundary=BatchBoundary"
+        def part(identifier,content):
+            return dict(media="application/http",format="text",headers={"Content-ID":identifier},value=content)
+        def change(p):
+            req=[part(i,"GET /Items HTTP/1.1\r\nHost: alpha.example.test\r\n\r\n") for i in ("a","b")]
+            r=payload_plan(p,"multipart",mime,req,opts,
+                           dict(format="multipart",media=mime,options=dict(boundary="BatchBoundary",http_ids=["a","b"])))
+            r["steps"][0]["url"]="https://alpha.example.test/$batch"
+        for bad in ("ok","duplicate","truncated","status"):
+            def respond(req):
+                self.assertEqual(req.content.count(b"GET /Items HTTP/1.1"),2)
+                pieces=[]
+                for name in ("b","a"):
+                    body=json.dumps({"name":name})
+                    status="404 Error" if bad=="status" else "200 OK"
+                    size=len(body)+(bad=="truncated")
+                    pieces.append(part("a" if bad=="duplicate" else name,
+                             f"HTTP/1.1 {status}\r\nContent-Type: application/json\r\nContent-Length: {size}\r\n\r\n{body}"))
+                return httpx.Response(200,headers={"content-type":mime},content=pack("multipart",pieces,opts))
+            with self.subTest(bad=bad),exercise(respond,change=change) as (a,h,sent):
+                if bad=="ok":
+                    self.assertEqual(search(a).data["items"],[dict(name="a"),dict(name="b")])
+                else:
+                    with self.assertRaises(SourceError):
+                        search(a)
+                self.assertEqual(h.requests,1)

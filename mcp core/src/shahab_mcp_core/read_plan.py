@@ -340,6 +340,10 @@ def validate_plan(r, domains, limit):
                     _validate(spec, r["filters"][key], codec["kind"], [1024], 1)
                 if key == "sort":
                     check("enum" in spec)
+            if decoder and "http_ids" in decoder["options"] and i==len(steps)-1:
+                check(decoder["format"]==codec["format"]=="multipart"
+                      and all(x["media"]=="application/http" for x in codec["template"])
+                      and decoder["options"]["http_ids"]==[x["headers"]["Content-ID"] for x in codec["template"]])
             if codec.get("format")=="framed":
                 from .read_payload import manifest
                 cfg=manifest(codec["options"])

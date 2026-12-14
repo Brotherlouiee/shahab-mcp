@@ -73,6 +73,11 @@ def validate_request(value, spec):
         from urllib.parse import parse_qsl
         check(value==spec["document"])
         params=parse_qsl(value,strict_parsing=True)
+        check(len({k for k,_ in params})==len(params))
+        for key,val in params:
+            check(val and val.isprintable())
+            if key in ("$top","$skip"):
+                check(re.fullmatch(r"[0-9]{1,9}",val))
         check(params and all(k in ("$filter","$orderby","$select","$expand","$top","$skip") for k,v in params))
         return
     if kind=="odata-batch":
@@ -150,7 +155,9 @@ def reply(kind,doc,request):
             key=obj["id"]
             check(type(key) in (int,str) and key in order and key not in found)
             if kind=="odata-batch":
-                found[key]=(obj["status"]==200,obj.get("body"))
+                check(type(obj["status"]) is int and 100<=obj["status"]<=599)
+                body=obj.get("body")
+                found[key]=(obj["status"]==200 and isinstance(body,dict) and "error" not in body,body)
             elif kind=="rpc2":
                 check(obj["jsonrpc"]=="2.0" and ("result" in obj)!=("error" in obj))
                 if "error" in obj:
