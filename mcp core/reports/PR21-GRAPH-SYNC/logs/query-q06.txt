@@ -1,0 +1,35 @@
+Graph: build-candidate/Graphify_MCP_Documents_Graph.json (221 nodes) | Traversal: BFS depth=1 | Start: ['Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation', 'L2 اجرای موفق همه آزمون\u200cهای الزامی مصوب — execution success', 'L1 وجود پیاده\u200cسازی در مسیر واقعی محصول — implementation presence', 'L3 کفایت پیاده\u200cسازی و آزمون در کل دامنه — semantic adequacy'] | 14 nodes found
+
+[i] Complete answer over budget: all 14 nodes and 17 edges shown (~1826 tokens vs the requested ~1800-token budget). Edges are never dropped once every node fits, so this is already the full answer — raising --budget further will not shrink it. Use a smaller traversal depth or get_node for a specific symbol to reduce size instead.
+
+NODE Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=148 community=Community 5]
+NODE L1 وجود پیاده‌سازی در مسیر واقعی محصول — implementation presence [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=148 community=Community 5]
+NODE L2 اجرای موفق همه آزمون‌های الزامی مصوب — execution success [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=148 community=Community 5]
+NODE L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=148 community=Community 1]
+NODE شش حکم مستقل و شواهد ممیز — review evidence [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=173 community=Community 5]
+NODE استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=160 community=Community 1]
+NODE سطوح شاهد پذیرش MCP [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=174-175,178-212,223-232 community=Community 4]
+NODE درس PR20 نقص freeze تاریخی و استثنای مبهم — observed governance gap [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=218 community=Community 3]
+NODE یک شاهد مثبت فقط رفتار آزموده‌شده را ثابت می‌کند — witness sufficiency [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=180 community=Community 5]
+NODE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=136 community=Community 3]
+NODE Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=144 community=Community 5]
+NODE محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=213-220,222 community=Community 1]
+NODE تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=183-191 community=Community 4]
+NODE Q05 مرجع مستقل تشخیص صحت — independent oracle [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=146 community=Community 1]
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:148
+EDGE درس PR20 نقص freeze تاریخی و استثنای مبهم — observed governance gap --addressed_by [INFERRED]--> Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:220
+EDGE تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold --distinguishes [INFERRED]--> Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:148
+EDGE سطوح شاهد پذیرش MCP --distinguishes [INFERRED]--> Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:220
+EDGE Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation --requires [EXTRACTED]--> یک شاهد مثبت فقط رفتار آزموده‌شده را ثابت می‌کند — witness sufficiency at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:180
+EDGE شش حکم مستقل و شواهد ممیز — review evidence --requires [EXTRACTED]--> L2 اجرای موفق همه آزمون‌های الزامی مصوب — execution success at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:173
+EDGE شش حکم مستقل و شواهد ممیز — review evidence --requires [EXTRACTED]--> L1 وجود پیاده‌سازی در مسیر واقعی محصول — implementation presence at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:173
+EDGE محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes --requires [INFERRED]--> L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:219
+EDGE L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy --requires [EXTRACTED]--> استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:160
+EDGE L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy --requires [EXTRACTED]--> Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:148
+EDGE L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy --requires [EXTRACTED]--> Q05 مرجع مستقل تشخیص صحت — independent oracle at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:148
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:144
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q05 مرجع مستقل تشخیص صحت — independent oracle at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:146
+EDGE Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation --requires [EXTRACTED]--> L1 وجود پیاده‌سازی در مسیر واقعی محصول — implementation presence at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:148
+EDGE Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation --requires [EXTRACTED]--> L2 اجرای موفق همه آزمون‌های الزامی مصوب — execution success at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:148
+EDGE Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation --requires [EXTRACTED]--> L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:148
+EDGE استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review --requires [EXTRACTED]--> شش حکم مستقل و شواهد ممیز — review evidence at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:173

@@ -1,0 +1,3 @@
+Shortest path (4 hops):
+  Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation --requires [EXTRACTED]--> L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy --requires [EXTRACTED]--> استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review --requires [EXTRACTED]--> محور effectiveness ممیزی L3 — test effectiveness --can_use [EXTRACTED]--> مشخصات منجمد نقص عمدی — mutation fault case
+Path confidence: EXTRACTED (weakest hop 1: requires)
