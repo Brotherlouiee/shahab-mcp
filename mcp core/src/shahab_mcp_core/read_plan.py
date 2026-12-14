@@ -9,6 +9,7 @@ from .read_codec import _validate, _MISSING, _xml, encode_read
 from . import read_fields
 from .read_flow import MEDIA, ID, VALUE, check, endpoint
 from .read_result import document, locate, one, project, scalar, validate_profile
+from .source import SourceClient
 
 TOKEN_HEADERS = {"X-CSRF-Token", "X-XSRF-Token", "X-Request-Token"}
 SOURCES = {"pointer":{"pointer"}, "meta":{"name"}, "state":{"id","path"}, "attribute":{"id","name"},
@@ -134,7 +135,10 @@ def validate_plan(r, domains, limit):
             from .read_wire import validate
             check("resources" in r and step["method"]=="POST")
             validate(step["wire"])
-        check(set(step)-{"wire"} == set("id method url accept codec mapping headers bindings send set".split()))
+        if "form_check" in step:
+            check("resources" in r and step["form_check"]["from"] in ids
+                  and steps[ids[step["form_check"]["from"]]]["accept"]=="text/html")
+        check(set(step)-{"wire","form_check"} == set("id method url accept codec mapping headers bindings send set".split()))
         target = endpoint(step["url"], domains)
         check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.netloc == origin.netloc
               and (step["accept"] in MEDIA or decoder and i==len(steps)-1) and str(httpx.URL(step["url"])) == step["url"])
@@ -375,6 +379,8 @@ def request_parts(rule, step, stored, page, expires, jar):
 
 def capture(rule, step, doc, headers, changed, stored, secrets, now):
     for dest in rule["steps"]:
+        if dest.get("form_check",{}).get("from")==step["id"]:
+            verify_form(doc,step["url"],dest,dest["form_check"])
         for b in dest["bindings"]:
             if b["from"] != step["id"]:
                 continue
@@ -495,3 +501,24 @@ def run_plan(client, session, run, rule, expires, limit):
             check(not any(v == str(value) or (len(v) >= 4 and v in str(value)) for v in secrets))
     warnings=["incomplete_read"] if status=="partial" else []
     return response(status, {"items": rows[:limit]}, sources=sources, freshness="live",warnings=warnings)
+
+
+def verify_form(doc,origin,destination,spec):
+    """Check selected submitter overrides against the already approved step."""
+    from urllib.parse import urljoin
+    check(set(spec)=={"form","submitter","from"})
+    form=one([f for f in doc.find_all("form") if spec["form"] in (f.get("id"),f.get("name"))])
+    submit=one(doc.find_all(["input","button"],id=spec["submitter"]))
+    check((submit.get("form")==form.get("id") if submit.has_attr("form") else
+           submit.find_parent("form") is form) and not submit.has_attr("disabled")
+          and not submit.find_parent("fieldset",disabled=True)
+          and submit.get("type","submit" if submit.name=="button" else "text").lower() in ("submit","image"))
+    base=doc.find("base",href=True)
+    root=urljoin(origin,base["href"]) if base else origin
+    action=submit.get("formaction",form.get("action"))
+    target=urljoin(root,action) if action else origin
+    method=submit.get("formmethod",form.get("method","get")).upper()
+    encoding=submit.get("formenctype",form.get("enctype","application/x-www-form-urlencoded")).lower()
+    check(SourceClient.canonical_url(target)==destination["url"] and method==destination["method"])
+    if method=="POST":
+        check(encoding==metadata(destination)[0].split(";")[0])

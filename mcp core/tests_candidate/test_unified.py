@@ -182,3 +182,21 @@ class Unified(unittest.TestCase):
         dom.script["src"]="external"
         with self.assertRaises(ValueError):
             extract(dict(kind="state",id="catalog",path=[]),dom,{},{})
+
+    def test_submitter(self):
+        from bs4 import BeautifulSoup
+        from shahab_mcp_core.read_plan import controls,verify_form
+        doc=BeautifulSoup(Path(__file__).with_name("form_reference.html").read_bytes(),"html.parser",from_encoding="utf-8")
+        dst=dict(method="POST",url="https://alpha.example.test/search",codec={"kind":"ordered"})
+        spec=dict(form="q",submitter="go",**{"from":"start"})
+        verify_form(doc,"https://alpha.example.test/start",dst,spec)
+        expected=[["اهواز","آب"],["legend","ok"],["meta[]","1"],["meta[]","2"],["areas","東"],
+                  ["areas","غرب"],["x","on"],["radio","b"],["note","سلام 🌍"],["submit","yes"]]
+        actual=[]
+        for name in dict.fromkeys(t.get("name") for t in doc.find_all(attrs={"name":True})):
+            values=controls(doc,dict(form="q",name=name,attr="submit" if name=="submit" else "value"))
+            actual.extend([name,v] for v in values)
+        self.assertEqual(actual,expected)
+        doc.button["formaction"]="https://elsewhere.invalid/"
+        with self.assertRaises(ValueError):
+            verify_form(doc,"https://alpha.example.test/start",dst,spec)

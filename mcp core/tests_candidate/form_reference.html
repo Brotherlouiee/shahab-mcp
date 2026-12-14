@@ -1,0 +1,14 @@
+<!doctype html><meta charset="UTF-8"><base href="https://alpha.example.test/forms/">
+<input form="q" name="اهواز" value="آب">
+<form id="q" action="unused" method="get">
+<fieldset disabled><legend><input name="legend" value="ok"></legend><input name="skip" value="x"></fieldset>
+<input type="hidden" name="meta[]" value="1"><input name="meta[]" value="2" style="display:none">
+<select multiple name="areas"><optgroup disabled><option selected>skip</option></optgroup><option value="東" selected>east</option><option value="غرب" selected>west</option></select>
+<input name="x" type="checkbox" checked><input name="radio" type="radio" value="a"><input name="radio" type="radio" value="b" checked>
+<textarea name="note">سلام 🌍</textarea>
+<button name="submit" value="yes" id="go" formaction="../search" formmethod="POST" formenctype="application/x-www-form-urlencoded">Go</button></form>
+<pre id="result"></pre>
+<script>
+const s=document.querySelector("#go")
+document.querySelector("#result").textContent=JSON.stringify([s.formAction,s.formMethod,s.formEnctype,Array.from(new FormData(s.form,s))])
+</script>

@@ -1718,14 +1718,14 @@
   "standard": "WHATWG HTML/URL",
   "requirement": "HTML forms: input hidden/text/search/number/radio/checkbox/select/select multiple/textarea/button، form-associated controls و form attribute، disabled/fieldset/optgroup، selected/default، successful controls، submitter و overrideهای formaction/formmethod/formenctype، image submit، form order، default encoding، enctype، action نسبی/مطلق، base href، GET/POST، نام‌های تکراری، کنترل CSS-hidden ولی فعال. رفتار native browser با fixture مرجع مقایسه شود.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "successful controls",
-  "implementation_path": "read_plan.py",
-  "positive_test": null,
-  "negative_test": null,
-  "integration_test": null,
-  "status": "GAP",
+  "gap": "browser oracle unavailable",
+  "implementation_path": "read_plan.controls + verify_form",
+  "positive_test": "test_submitter",
+  "negative_test": "cross-origin override",
+  "integration_test": "form_reference.html",
+  "status": "BLOCKED",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "residual": "Chromium sandbox then headless timeout. No JS in runtime."
  },
  {
   "id": "D03.2",
@@ -1734,14 +1734,14 @@
   "standard": "WHATWG HTML/URL",
   "requirement": "HTML forms: input hidden/text/search/number/radio/checkbox/select/select multiple/textarea/button، form-associated controls و form attribute، disabled/fieldset/optgroup، selected/default، successful controls، submitter و overrideهای formaction/formmethod/formenctype، image submit، form order، default encoding، enctype، action نسبی/مطلق، base href، GET/POST، نام‌های تکراری، کنترل CSS-hidden ولی فعال. رفتار native browser با fixture مرجع مقایسه شود.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "submit overrides",
-  "implementation_path": "read_plan.py",
-  "positive_test": null,
-  "negative_test": null,
-  "integration_test": null,
-  "status": "GAP",
+  "gap": "browser oracle unavailable",
+  "implementation_path": "read_plan.controls + verify_form",
+  "positive_test": "test_submitter",
+  "negative_test": "cross-origin override",
+  "integration_test": "form_reference.html",
+  "status": "BLOCKED",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "residual": "Chromium sandbox then headless timeout. No JS in runtime."
  },
  {
   "id": "D03.3",

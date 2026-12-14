@@ -111,8 +111,8 @@ D01.1|D|ordered fields|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_code
 D02.1|D|typed transforms|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|typed transforms|read_plan.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 D02.2|D|lookup|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|lookup|read_plan.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 D02.3|D|internal filters|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|internal filters|read_plan.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
-D03.1|D|successful controls|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|successful controls|read_plan.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
-D03.2|D|submit overrides|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|submit overrides|read_plan.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
+D03.1|D|successful controls|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|browser oracle unavailable|read_plan.controls + verify_form|test_submitter|cross-origin override|form_reference.html|BLOCKED|THIN_INTEGRATION|Chromium sandbox then headless timeout. No JS in runtime.
+D03.2|D|submit overrides|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|browser oracle unavailable|read_plan.controls + verify_form|test_submitter|cross-origin override|form_reference.html|BLOCKED|THIN_INTEGRATION|Chromium sandbox then headless timeout. No JS in runtime.
 D03.3|D|image coordinates|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|image coordinates|read_plan.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 D04.1|D|hydration|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|hydration|read_plan.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 D04.2|D|browser dependent|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|browser dependent|read_plan.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
