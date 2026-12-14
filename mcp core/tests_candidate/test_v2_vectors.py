@@ -134,3 +134,33 @@ class Attachments(unittest.TestCase):
             rule["steps"][0]["codec"]["document_schema"]=dict(type="object",additionalProperties=False)
         with self.assertRaises(ValueError),exercise(lambda req:self.fail("unexpected send"),change=configure):
             self.fail("invalid template accepted")
+
+
+class Related(unittest.TestCase):
+    def test_graph(self):
+        opts=dict(boundary="RelatedBoundary")
+        root=('<e:Envelope xmlns:e="http://schemas.xmlsoap.org/soap/envelope/" '
+              'xmlns:x="http://www.w3.org/2004/08/xop/include">'
+              '<e:Body><x:Include href="cid:record"/></e:Body></e:Envelope>')
+        parts=[dict(format="xml",value=root,media="application/xop+xml",headers={"Content-ID":"<root>"}),
+               dict(format="bytes",value="AP8B",media="application/octet-stream",headers={"Content-ID":"<record>"})]
+        wire=pack("multipart",parts,opts)
+        self.assertEqual(unpack("multipart",wire,opts)[1]["sha256"],sha256(b"\0\xff\1").hexdigest())
+        for wrong in (b"cid:wrong",b"https://example.invalid",b"cid:root"):
+            with self.assertRaises(ValueError):
+                unpack("multipart",wire.replace(b"cid:record",wrong),opts)
+        with self.assertRaises(ValueError):
+            pack("multipart",parts*2,opts)
+        with self.assertRaises(ValueError):
+            unpack("multipart",wire.replace(b"<record>",b"<root>"),opts)
+
+    def test_nested(self):
+        opts=dict(boundary="OuterBoundary")
+        inner=dict(boundary="InnerBoundary")
+        nested=[dict(media="text/plain",format="text",value="one"),
+                dict(media="text/html",format="html",value="<b>one</b>")]
+        wire=pack("multipart",[dict(media="multipart/alternative; boundary=InnerBoundary",
+                          format="multipart",options=inner,value=nested)],opts)
+        self.assertEqual([x["media"] for x in unpack("multipart",wire,opts)],["text/plain","text/html"])
+        with self.assertRaises(ValueError):
+            unpack("multipart",wire[:-22],opts)

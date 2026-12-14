@@ -119,6 +119,7 @@ def xml(raw,opts):
 
 
 def multipart(value,opts):
+    items=[]
     root=EmailMessage(policy=policy.SMTP)
     root.set_type("multipart/mixed")
     root.set_boundary(opts["boundary"])
@@ -142,7 +143,9 @@ def multipart(value,opts):
             encode_base64(part)
         else:
             part.set_payload(payload)
+        items.append((part.get_content_type(),part.get("Content-ID"),payload))
         root.attach(part)
+    verify_xop(items)
     return root.as_bytes().split(b"\r\n\r\n",1)[1]
 
 
@@ -277,6 +280,10 @@ def unpack(kind,raw,opts):
         msg=BytesParser(policy=policy.strict).parsebytes(
             b"Content-Type: multipart/mixed; boundary="+boundary.encode()+b"\r\n\r\n"+raw)
         check(msg.is_multipart() and not msg.defects)
+        leaves=[p for p in msg.walk() if not p.is_multipart()]
+        check(0<len(leaves)<=4096 and all(not p.defects and len(p.get_all("Content-Type",[]))<=1
+              and len(p.get_all("Content-ID",[]))<=1 for p in leaves))
+        verify_xop([(p.get_content_type(),p.get("Content-ID"),p.get_payload(decode=True)) for p in leaves])
         if "part_id" in opts:
             parts=[p for p in msg.walk() if not p.is_multipart() and p.get("Content-ID")==opts["part_id"]]
             check(len(parts)==1 and len(parts[0].get_all("Content-ID"))==1
@@ -482,3 +489,27 @@ def attachment(summary,headers,decoder):
     if "disposition" in opts:
         check(disposition==opts["disposition"])
     return dict(summary,media=media(decoder["media"]),disposition=disposition)
+
+
+def verify_xop(parts):
+    """Validate the CID graph only. No CID lookup outside this MIME envelope."""
+    roots=[payload for typ,_,payload in parts if typ=="application/xop+xml"]
+    if not roots:
+        return
+    check(len(roots)==1)
+    ids=set()
+    for typ,identifier,_ in parts:
+        check(isinstance(identifier,str) and re.fullmatch(r"<[a-zA-Z0-9._@+-]{1,160}>",identifier)
+              and identifier not in ids)
+        ids.add(identifier)
+    root=safe_xml(roots[0])
+    env=root.tag.removesuffix("Envelope")
+    check(env in ("{http://schemas.xmlsoap.org/soap/envelope/}","{http://www.w3.org/2003/05/soap-envelope}")
+          and root.tag==env+"Envelope" and len(root.findall(env+"Body"))==1
+          and root.find(".//"+env+"Fault") is None)
+    used=set()
+    for item in root.iter("{http://www.w3.org/2004/08/xop/include}Include"):
+        href=item.get("href","")
+        check(href.startswith("cid:") and not len(item))
+        used.add("<"+href[4:]+">")
+    check(used and used=={key for typ,key,_ in parts if typ!="application/xop+xml"})
