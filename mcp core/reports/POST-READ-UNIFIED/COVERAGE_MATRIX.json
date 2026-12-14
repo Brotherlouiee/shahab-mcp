@@ -13,7 +13,8 @@
   "integration_test": "Host / TLS / Hypercorn + aioquic / HTTPServer",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Linux loopback, exact version, buffered payload"
+  "residual": "Linux loopback, exact version, buffered payload",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "A01.2",
@@ -29,7 +30,8 @@
   "integration_test": "Host / TLS / Hypercorn + aioquic / HTTPServer",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Linux loopback, exact version, buffered payload"
+  "residual": "Linux loopback, exact version, buffered payload",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "A01.3",
@@ -45,7 +47,8 @@
   "integration_test": "Host / TLS / Hypercorn + aioquic / HTTPServer",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Linux loopback, exact version, buffered payload"
+  "residual": "Linux loopback, exact version, buffered payload",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "A01.4",
@@ -61,7 +64,8 @@
   "integration_test": "Host / TLS / Hypercorn + aioquic / HTTPServer",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Linux loopback, exact version, buffered payload"
+  "residual": "Linux loopback, exact version, buffered payload",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "A01.5",
@@ -77,7 +81,8 @@
   "integration_test": "Reference TLS loopback",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Local self-signed CA in trusted fixture only, ALPN via negotiated protocol version"
+  "residual": "Local self-signed CA in trusted fixture only, ALPN via negotiated protocol version",
+  "baseline_status": "GAP"
  },
  {
   "id": "A01.6",
@@ -93,7 +98,8 @@
   "integration_test": "local TLS peer requires client certificate, observes CONNECT and SOCKS5 pinned IP",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "HTTP/1.1 provider only. No credentials in contract. Owner launcher rejects provider-only steps. Synthetic peer never forwards."
+  "residual": "HTTP/1.1 provider only. No credentials in contract. Owner launcher rejects provider-only steps. Synthetic peer never forwards.",
+  "baseline_status": "GAP"
  },
  {
   "id": "A01.7",
@@ -109,7 +115,8 @@
   "integration_test": "local TLS peer requires client certificate, observes CONNECT and SOCKS5 pinned IP",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "HTTP/1.1 provider only. No credentials in contract. Owner launcher rejects provider-only steps. Synthetic peer never forwards."
+  "residual": "HTTP/1.1 provider only. No credentials in contract. Owner launcher rejects provider-only steps. Synthetic peer never forwards.",
+  "baseline_status": "GAP"
  },
  {
   "id": "A01.8",
@@ -125,7 +132,8 @@
   "integration_test": "Host cancellation event, TLS grpcio and HTTPX synthetic SSE",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Public numeric SSE IDs with explicit starting grant only. Cancellation at chunk boundaries, deadline for stalled socket. HTTPX pools per flow. libcurl per dispatch."
+  "residual": "Public numeric SSE IDs with explicit starting grant only. Cancellation at chunk boundaries, deadline for stalled socket. HTTPX pools per flow. libcurl per dispatch.",
+  "baseline_status": "GAP"
  },
  {
   "id": "A02.1",
@@ -141,7 +149,8 @@
   "integration_test": "test_unified.test_pinned_page_urls",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Canonical ASCII wire identity via HTTPX, exact enumerated dynamic query only."
+  "residual": "Canonical ASCII wire identity via HTTPX, exact enumerated dynamic query only.",
+  "baseline_status": "GAP"
  },
  {
   "id": "A02.2",
@@ -157,7 +166,8 @@
   "integration_test": "Host / Link, @odata.nextLink with repeated Unicode query",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact public URL sequence only; no unapproved derived destinations."
+  "residual": "Exact public URL sequence only; no unapproved derived destinations.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "A02.3",
@@ -173,7 +183,8 @@
   "integration_test": "test_unified.test_pinned_page_urls",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Canonical ASCII wire identity via HTTPX, exact enumerated dynamic query only."
+  "residual": "Canonical ASCII wire identity via HTTPX, exact enumerated dynamic query only.",
+  "baseline_status": "GAP"
  },
  {
   "id": "A03.1",
@@ -189,7 +200,8 @@
   "integration_test": "Host normalized approved headers, pinned target and typed error accounting",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Allowlisted application headers only. Single media type with quality and language lists."
+  "residual": "Allowlisted application headers only. Single media type with quality and language lists.",
+  "baseline_status": "GAP"
  },
  {
   "id": "A03.2",
@@ -205,7 +217,8 @@
   "integration_test": "TLS HTTP/1.1 100 Continue, two chunked directions, single approved X-Cursor trailer, quality weights",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Bounded pre-encoded request. One allowed trailer promoted for existing header extraction. Quality on pinned response type."
+  "residual": "Bounded pre-encoded request. One allowed trailer promoted for existing header extraction. Quality on pinned response type.",
+  "baseline_status": "GAP"
  },
  {
   "id": "A03.3",
@@ -221,7 +234,8 @@
   "integration_test": "Host normalized approved headers, pinned target and typed error accounting",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Allowlisted application headers only. Single media type with quality and language lists."
+  "residual": "Allowlisted application headers only. Single media type with quality and language lists.",
+  "baseline_status": "GAP"
  },
  {
   "id": "A04.1",
@@ -237,7 +251,8 @@
   "integration_test": "TLS HTTP/1.1 100 Continue, two chunked directions, single approved X-Cursor trailer, quality weights",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Bounded pre-encoded request. One allowed trailer promoted for existing header extraction. Quality on pinned response type."
+  "residual": "Bounded pre-encoded request. One allowed trailer promoted for existing header extraction. Quality on pinned response type.",
+  "baseline_status": "GAP"
  },
  {
   "id": "A04.2",
@@ -253,7 +268,8 @@
   "integration_test": "TLS HTTP/1.1 100 Continue, two chunked directions, single approved X-Cursor trailer, quality weights",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Bounded pre-encoded request. One allowed trailer promoted for existing header extraction. Quality on pinned response type."
+  "residual": "Bounded pre-encoded request. One allowed trailer promoted for existing header extraction. Quality on pinned response type.",
+  "baseline_status": "GAP"
  },
  {
   "id": "A04.3",
@@ -269,7 +285,8 @@
   "integration_test": "TLS HTTP/1.1 100 Continue, two chunked directions, single approved X-Cursor trailer, quality weights",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Bounded pre-encoded request. One allowed trailer promoted for existing header extraction. Quality on pinned response type."
+  "residual": "Bounded pre-encoded request. One allowed trailer promoted for existing header extraction. Quality on pinned response type.",
+  "baseline_status": "GAP"
  },
  {
   "id": "A04.4",
@@ -285,7 +302,8 @@
   "integration_test": "Host GET gate then POST, status provenance",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "204/205/206/304 scoped to explicit intermediate GET. No cache substitution or implicit absence."
+  "residual": "204/205/206/304 scoped to explicit intermediate GET. No cache substitution or implicit absence.",
+  "baseline_status": "GAP"
  },
  {
   "id": "A04.5",
@@ -301,7 +319,8 @@
   "integration_test": "Host per hop, 14 combinations",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Explicit status and independently granted next step. Bounded jitter and Retry-After, no blind replay."
+  "residual": "Explicit status and independently granted next step. Bounded jitter and Retry-After, no blind replay.",
+  "baseline_status": "GAP"
  },
  {
   "id": "A05.1",
@@ -317,7 +336,8 @@
   "integration_test": "test_loopback gzip+deflate",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "No unified proof",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "A05.2",
@@ -333,7 +353,8 @@
   "integration_test": "test_loopback gzip+deflate",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Two explicit contracts. No automatic fallback."
+  "residual": "Two explicit contracts. No automatic fallback.",
+  "baseline_status": "GAP"
  },
  {
   "id": "A05.3",
@@ -349,7 +370,8 @@
   "integration_test": "test_wire.test_compression codec only",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No remote or intermediary negotiation evidence"
+  "residual": "No remote or intermediary negotiation evidence",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "A05.4",
@@ -365,7 +387,8 @@
   "integration_test": "test_wire.test_compression codec only",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No remote or intermediary negotiation evidence"
+  "residual": "No remote or intermediary negotiation evidence",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "A05.5",
@@ -381,7 +404,8 @@
   "integration_test": "test_loopback gzip+deflate",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "No unified proof",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "A05.6",
@@ -397,7 +421,8 @@
   "integration_test": "TLS H2 compressed transaction, raw and decoded counters",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Bounded in-memory compression. Explicit raw quota for planned steps."
+  "residual": "Bounded in-memory compression. Explicit raw quota for planned steps.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "A06.1",
@@ -413,7 +438,8 @@
   "integration_test": "Host normalized approved headers, pinned target and typed error accounting",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Allowlisted application headers only. Single media type with quality and language lists."
+  "residual": "Allowlisted application headers only. Single media type with quality and language lists.",
+  "baseline_status": "GAP"
  },
  {
   "id": "A06.2",
@@ -429,7 +455,8 @@
   "integration_test": "Host per hop, 14 combinations",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Explicit status and independently granted next step. Bounded jitter and Retry-After, no blind replay."
+  "residual": "Explicit status and independently granted next step. Bounded jitter and Retry-After, no blind replay.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B01.1",
@@ -445,7 +472,8 @@
   "integration_test": "Host / SourceClient / projection. 5 MIME labels x 4 variants",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Opaque transport only for PDF, OpenXML, image and unknown files. Synthetic octets. No format inference, parsing or storage. Schema subset without external references."
+  "residual": "Opaque transport only for PDF, OpenXML, image and unknown files. Synthetic octets. No format inference, parsing or storage. Schema subset without external references.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B01.2",
@@ -461,7 +489,8 @@
   "integration_test": "Host / SourceClient / projection. 5 MIME labels x 4 variants",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Opaque transport only for PDF, OpenXML, image and unknown files. Synthetic octets. No format inference, parsing or storage. Schema subset without external references."
+  "residual": "Opaque transport only for PDF, OpenXML, image and unknown files. Synthetic octets. No format inference, parsing or storage. Schema subset without external references.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B01.3",
@@ -477,7 +506,8 @@
   "integration_test": "Host / SourceClient / projection. 5 MIME labels x 4 variants",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Opaque transport only for PDF, OpenXML, image and unknown files. Synthetic octets. No format inference, parsing or storage. Schema subset without external references."
+  "residual": "Opaque transport only for PDF, OpenXML, image and unknown files. Synthetic octets. No format inference, parsing or storage. Schema subset without external references.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B02.1",
@@ -493,7 +523,8 @@
   "integration_test": "Host / SourceClient / projection. 5 MIME labels x 4 variants",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Opaque transport only for PDF, OpenXML, image and unknown files. Synthetic octets. No format inference, parsing or storage. Schema subset without external references."
+  "residual": "Opaque transport only for PDF, OpenXML, image and unknown files. Synthetic octets. No format inference, parsing or storage. Schema subset without external references.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B02.2",
@@ -509,7 +540,8 @@
   "integration_test": "test_composition.test_pairs / test_unified_stdio.test_codec_sdk (dev4 baseline), targeted source vectors now",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Canonical profile and malformed vectors. Decimal uses a separate exact textual representation. No alias expansion."
+  "residual": "Canonical profile and malformed vectors. Decimal uses a separate exact textual representation. No alias expansion.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B02.3",
@@ -525,7 +557,8 @@
   "integration_test": "test_composition.test_pairs / test_unified_stdio.test_codec_sdk (dev4 baseline), targeted source vectors now",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Canonical profile and malformed vectors. Decimal uses a separate exact textual representation. No alias expansion."
+  "residual": "Canonical profile and malformed vectors. Decimal uses a separate exact textual representation. No alias expansion.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B03.1",
@@ -541,7 +574,8 @@
   "integration_test": "Host → Provider → SourceClient",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Synthetic values and 20 sample records only. No live pagination claim."
+  "residual": "Synthetic values and 20 sample records only. No live pagination claim.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "B04.1",
@@ -557,7 +591,8 @@
   "integration_test": "test_compound.test_soap_related + test_v2_bindings multipart seed",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Bounded in-memory MIME. Validate exact local CID graph without dereferencing any external URL."
+  "residual": "Bounded in-memory MIME. Validate exact local CID graph without dereferencing any external URL.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B04.2",
@@ -573,7 +608,8 @@
   "integration_test": "test_compound.test_soap_related + test_v2_bindings multipart seed",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Bounded in-memory MIME. Validate exact local CID graph without dereferencing any external URL."
+  "residual": "Bounded in-memory MIME. Validate exact local CID graph without dereferencing any external URL.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B04.3",
@@ -589,7 +625,8 @@
   "integration_test": "test_compound.test_soap_related + test_v2_bindings multipart seed",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Bounded in-memory MIME. Validate exact local CID graph without dereferencing any external URL."
+  "residual": "Bounded in-memory MIME. Validate exact local CID graph without dereferencing any external URL.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B05.1",
@@ -605,7 +642,8 @@
   "integration_test": "test_r01.test_xml_source_and_exact_public_query / test_link_and_fault",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Local XSD only, C14N via lxml, SOAP 1.1 and 1.2 approved operations."
+  "residual": "Local XSD only, C14N via lxml, SOAP 1.1 and 1.2 approved operations.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B05.2",
@@ -621,7 +659,8 @@
   "integration_test": "test_r01.test_xml_source_and_exact_public_query / test_link_and_fault",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Local XSD only, C14N via lxml, SOAP 1.1 and 1.2 approved operations."
+  "residual": "Local XSD only, C14N via lxml, SOAP 1.1 and 1.2 approved operations.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B05.3",
@@ -637,7 +676,8 @@
   "integration_test": "test_r01.test_xml_source_and_exact_public_query / test_link_and_fault",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Local XSD only, C14N via lxml, SOAP 1.1 and 1.2 approved operations."
+  "residual": "Local XSD only, C14N via lxml, SOAP 1.1 and 1.2 approved operations.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B05.4",
@@ -653,7 +693,8 @@
   "integration_test": "test_compound.test_soap_related + test_v2_bindings multipart seed",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Bounded in-memory MIME. Validate exact local CID graph without dereferencing any external URL."
+  "residual": "Bounded in-memory MIME. Validate exact local CID graph without dereferencing any external URL.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B05.5",
@@ -669,7 +710,8 @@
   "integration_test": "test_r01.test_link_and_fault",
   "status": "PASS_EXISTING",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Local parser with forbidden DTD"
+  "residual": "Local parser with forbidden DTD",
+  "baseline_status": "PASS_EXISTING"
  },
  {
   "id": "B06.1",
@@ -685,7 +727,8 @@
   "integration_test": "test_r01.test_outcomes_and_progress, test_v2_transport.ReadErrors",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "BOM and meta handling for explicit text payload decoder. No executable page logic or semantic interpretation."
+  "residual": "BOM and meta handling for explicit text payload decoder. No executable page logic or semantic interpretation.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B06.2",
@@ -701,7 +744,8 @@
   "integration_test": "test_composition.test_pairs / test_unified_stdio.test_codec_sdk (dev4 baseline), targeted source vectors now",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Canonical profile and malformed vectors. Decimal uses a separate exact textual representation. No alias expansion."
+  "residual": "Canonical profile and malformed vectors. Decimal uses a separate exact textual representation. No alias expansion.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B06.3",
@@ -717,7 +761,8 @@
   "integration_test": "test_composition.test_pairs / test_unified_stdio.test_codec_sdk (dev4 baseline), targeted source vectors now",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Canonical profile and malformed vectors. Decimal uses a separate exact textual representation. No alias expansion."
+  "residual": "Canonical profile and malformed vectors. Decimal uses a separate exact textual representation. No alias expansion.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B06.4",
@@ -733,7 +778,8 @@
   "integration_test": "test_composition.test_pairs / test_unified_stdio.test_codec_sdk (dev4 baseline), targeted source vectors now",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Canonical profile and malformed vectors. Decimal uses a separate exact textual representation. No alias expansion."
+  "residual": "Canonical profile and malformed vectors. Decimal uses a separate exact textual representation. No alias expansion.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B06.5",
@@ -749,7 +795,8 @@
   "integration_test": "test_composition.test_pairs / test_unified_stdio.test_codec_sdk (dev4 baseline), targeted source vectors now",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Canonical profile and malformed vectors. Decimal uses a separate exact textual representation. No alias expansion."
+  "residual": "Canonical profile and malformed vectors. Decimal uses a separate exact textual representation. No alias expansion.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B06.6",
@@ -765,7 +812,8 @@
   "integration_test": "test_unified_stdio.test_sdk for SQL and SPARQL. RDF local graph fixtures.",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact SELECT and static SPARQL contract subset. No database or remote graph execution."
+  "residual": "Exact SELECT and static SPARQL contract subset. No database or remote graph execution.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B06.7",
@@ -781,7 +829,8 @@
   "integration_test": "test_unified_stdio.test_sdk for SQL and SPARQL. RDF local graph fixtures.",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact SELECT and static SPARQL contract subset. No database or remote graph execution."
+  "residual": "Exact SELECT and static SPARQL contract subset. No database or remote graph execution.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B06.8",
@@ -797,7 +846,8 @@
   "integration_test": "test_composition.test_pairs / test_unified_stdio.test_codec_sdk (dev4 baseline), targeted source vectors now",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "JSON data records. Pull parsing at codec layer, HTTP buffering tracked at C09."
+  "residual": "JSON data records. Pull parsing at codec layer, HTTP buffering tracked at C09.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B06.9",
@@ -813,7 +863,8 @@
   "integration_test": "test_composition.test_pairs / test_unified_stdio.test_codec_sdk (dev4 baseline), targeted source vectors now",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "JSON data records. Pull parsing at codec layer, HTTP buffering tracked at C09."
+  "residual": "JSON data records. Pull parsing at codec layer, HTTP buffering tracked at C09.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B06.10",
@@ -829,7 +880,8 @@
   "integration_test": "test_composition.test_pairs / test_unified_stdio.test_codec_sdk (dev4 baseline), targeted source vectors now",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "JSON data records. Pull parsing at codec layer, HTTP buffering tracked at C09."
+  "residual": "JSON data records. Pull parsing at codec layer, HTTP buffering tracked at C09.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B06.11",
@@ -845,7 +897,8 @@
   "integration_test": "Host / HTTPX 3-byte stream, stops before third record on budget",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Bounded SSE next/complete and multipart append-only path. MIME assembled at EOF. Whole-body retention for evidence. libcurl wire modes remain buffered."
+  "residual": "Bounded SSE next/complete and multipart append-only path. MIME assembled at EOF. Whole-body retention for evidence. libcurl wire modes remain buffered.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B07.1",
@@ -861,7 +914,8 @@
   "integration_test": "test_composition.test_pairs + test_unified_stdio.test_codec_sdk",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "B07.2",
@@ -877,7 +931,8 @@
   "integration_test": "test_composition.test_pairs + test_unified_stdio.test_codec_sdk",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "B07.3",
@@ -893,7 +948,8 @@
   "integration_test": "test_composition.test_pairs + test_unified_stdio.test_codec_sdk",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "B07.4",
@@ -909,7 +965,8 @@
   "integration_test": "test_composition.test_pairs + test_unified_stdio.test_codec_sdk",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "B07.5",
@@ -925,7 +982,8 @@
   "integration_test": "test_composition and SDK for BER DER, standalone typed TLV",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Context-specific integer and UTF8 TLV only."
+  "residual": "Context-specific integer and UTF8 TLV only.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B07.6",
@@ -941,7 +999,8 @@
   "integration_test": "test_composition.test_pairs + test_unified_stdio.test_codec_sdk",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "B07.7",
@@ -957,7 +1016,8 @@
   "integration_test": "test_composition.test_pairs + test_unified_stdio.test_codec_sdk",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "String record schema subset. No vendor IDL execution."
+  "residual": "String record schema subset. No vendor IDL execution.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "B07.8",
@@ -973,7 +1033,8 @@
   "integration_test": "test_composition.test_pairs + test_unified_stdio.test_codec_sdk",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "String record schema subset. No vendor IDL execution."
+  "residual": "String record schema subset. No vendor IDL execution.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "B07.9",
@@ -989,7 +1050,8 @@
   "integration_test": "test_composition.test_pairs + test_unified_stdio.test_codec_sdk",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "String record schema subset. No vendor IDL execution."
+  "residual": "String record schema subset. No vendor IDL execution.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "B07.10",
@@ -1005,7 +1067,8 @@
   "integration_test": "test_composition.test_pairs + test_unified_stdio.test_codec_sdk",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "B07.11",
@@ -1021,7 +1084,8 @@
   "integration_test": "test_composition.test_pairs + test_unified_stdio.test_codec_sdk",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "B07.12",
@@ -1037,7 +1101,8 @@
   "integration_test": "test_composition.test_pairs / test_unified_stdio.test_codec_sdk (dev4 baseline), targeted source vectors now",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "u16le, u32be or LF contract, digest pinned"
+  "residual": "u16le, u32be or LF contract, digest pinned",
+  "baseline_status": "GAP"
  },
  {
   "id": "B07.13",
@@ -1053,7 +1118,8 @@
   "integration_test": "test_composition.test_pairs / test_unified_stdio.test_codec_sdk (dev4 baseline), targeted source vectors now",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Canonical profile and malformed vectors. Decimal uses a separate exact textual representation. No alias expansion."
+  "residual": "Canonical profile and malformed vectors. Decimal uses a separate exact textual representation. No alias expansion.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B08.1",
@@ -1069,7 +1135,8 @@
   "integration_test": "Host / SourceClient / projection. 5 MIME labels x 4 variants",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Opaque transport only for PDF, OpenXML, image and unknown files. Synthetic octets. No format inference, parsing or storage. Schema subset without external references."
+  "residual": "Opaque transport only for PDF, OpenXML, image and unknown files. Synthetic octets. No format inference, parsing or storage. Schema subset without external references.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B08.2",
@@ -1085,7 +1152,8 @@
   "integration_test": "Host / SourceClient / projection. 5 MIME labels x 4 variants",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Opaque transport only for PDF, OpenXML, image and unknown files. Synthetic octets. No format inference, parsing or storage. Schema subset without external references."
+  "residual": "Opaque transport only for PDF, OpenXML, image and unknown files. Synthetic octets. No format inference, parsing or storage. Schema subset without external references.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B08.3",
@@ -1101,7 +1169,8 @@
   "integration_test": "Host / SourceClient / projection. 5 MIME labels x 4 variants",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Opaque transport only for PDF, OpenXML, image and unknown files. Synthetic octets. No format inference, parsing or storage. Schema subset without external references."
+  "residual": "Opaque transport only for PDF, OpenXML, image and unknown files. Synthetic octets. No format inference, parsing or storage. Schema subset without external references.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B08.4",
@@ -1117,7 +1186,8 @@
   "integration_test": "Host / SourceClient / projection. 5 MIME labels x 4 variants",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Opaque transport only for PDF, OpenXML, image and unknown files. Synthetic octets. No format inference, parsing or storage. Schema subset without external references."
+  "residual": "Opaque transport only for PDF, OpenXML, image and unknown files. Synthetic octets. No format inference, parsing or storage. Schema subset without external references.",
+  "baseline_status": "GAP"
  },
  {
   "id": "B09.1",
@@ -1133,7 +1203,8 @@
   "integration_test": "test_r01.test_outcomes_and_progress, test_v2_transport.ReadErrors",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "BOM and meta handling for explicit text payload decoder. No executable page logic or semantic interpretation."
+  "residual": "BOM and meta handling for explicit text payload decoder. No executable page logic or semantic interpretation.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C01.1",
@@ -1149,7 +1220,8 @@
   "integration_test": "Host normalized approved headers, pinned target and typed error accounting",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Allowlisted application headers only. Single media type with quality and language lists."
+  "residual": "Allowlisted application headers only. Single media type with quality and language lists.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C01.2",
@@ -1165,7 +1237,8 @@
   "integration_test": "Host + unknown vendor MIME u16le request and response, exact byte oracle",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Manifest v2 selects trusted existing transports and bounded schema checks. No executable plugin or external module loader."
+  "residual": "Manifest v2 selects trusted existing transports and bounded schema checks. No executable plugin or external module loader.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C02.1",
@@ -1181,7 +1254,8 @@
   "integration_test": "GraphQL AST and Host single hit or separately granted fallback, batch correlation at protocol layer",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Fallback only for unambiguous persisted-query miss, identical endpoint and variables. Conditional branch is specific to APQ."
+  "residual": "Fallback only for unambiguous persisted-query miss, identical endpoint and variables. Conditional branch is specific to APQ.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C02.2",
@@ -1197,7 +1271,8 @@
   "integration_test": "GraphQL AST and Host single hit or separately granted fallback, batch correlation at protocol layer",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Fallback only for unambiguous persisted-query miss, identical endpoint and variables. Conditional branch is specific to APQ."
+  "residual": "Fallback only for unambiguous persisted-query miss, identical endpoint and variables. Conditional branch is specific to APQ.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C02.3",
@@ -1213,7 +1288,8 @@
   "integration_test": "GraphQL AST and Host single hit or separately granted fallback, batch correlation at protocol layer",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Fallback only for unambiguous persisted-query miss, identical endpoint and variables. Conditional branch is specific to APQ."
+  "residual": "Fallback only for unambiguous persisted-query miss, identical endpoint and variables. Conditional branch is specific to APQ.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C02.4",
@@ -1229,7 +1305,8 @@
   "integration_test": "Host / HTTPX 3-byte stream, stops before third record on budget",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Bounded SSE next/complete and multipart append-only path. MIME assembled at EOF. Whole-body retention for evidence. libcurl wire modes remain buffered."
+  "residual": "Bounded SSE next/complete and multipart append-only path. MIME assembled at EOF. Whole-body retention for evidence. libcurl wire modes remain buffered.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C02.5",
@@ -1245,7 +1322,8 @@
   "integration_test": "Host / HTTPX 3-byte stream, stops before third record on budget",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Bounded SSE next/complete and multipart append-only path. MIME assembled at EOF. Whole-body retention for evidence. libcurl wire modes remain buffered."
+  "residual": "Bounded SSE next/complete and multipart append-only path. MIME assembled at EOF. Whole-body retention for evidence. libcurl wire modes remain buffered.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C03.1",
@@ -1261,7 +1339,8 @@
   "integration_test": "test_unified_stdio.test_sdk + test_protocol.test_reads",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Read-only named methods. No notifications or arbitrary method dispatch."
+  "residual": "Read-only named methods. No notifications or arbitrary method dispatch.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "C03.2",
@@ -1277,7 +1356,8 @@
   "integration_test": "test_unified_stdio.test_sdk + test_protocol.test_reads",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Read-only named methods. No notifications or arbitrary method dispatch."
+  "residual": "Read-only named methods. No notifications or arbitrary method dispatch.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "C03.3",
@@ -1293,7 +1373,8 @@
   "integration_test": "test_unified_stdio.test_sdk + test_protocol.test_reads",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Read-only named methods. No notifications or arbitrary method dispatch."
+  "residual": "Read-only named methods. No notifications or arbitrary method dispatch.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "C03.4",
@@ -1309,7 +1390,8 @@
   "integration_test": "Host SOAP11 and SOAP12 with WS-Addressing",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Pinned local single WSDL 1.1 binding fragment, no discovery, imports or service invocation outside approved transport."
+  "residual": "Pinned local single WSDL 1.1 binding fragment, no discovery, imports or service invocation outside approved transport.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C04.1",
@@ -1325,7 +1407,8 @@
   "integration_test": "Host cancellation event, TLS grpcio and HTTPX synthetic SSE",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Public numeric SSE IDs with explicit starting grant only. Cancellation at chunk boundaries, deadline for stalled socket. HTTPX pools per flow. libcurl per dispatch."
+  "residual": "Public numeric SSE IDs with explicit starting grant only. Cancellation at chunk boundaries, deadline for stalled socket. HTTPX pools per flow. libcurl per dispatch.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C04.2",
@@ -1341,7 +1424,8 @@
   "integration_test": "test_unified_stdio.test_rpc_sdk + test_rpc_stream.test_native TLS grpcio and test_web_connect",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Approved finite stream, gRPC-Web binary and text, Connect frames and error termination. Pull-level cancellation tracked at C09."
+  "residual": "Approved finite stream, gRPC-Web binary and text, Connect frames and error termination. Pull-level cancellation tracked at C09.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C04.3",
@@ -1357,7 +1441,8 @@
   "integration_test": "test_unified_stdio.test_rpc_sdk + test_rpc_stream.test_native TLS grpcio and test_web_connect",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Approved finite stream, gRPC-Web binary and text, Connect frames and error termination. Pull-level cancellation tracked at C09."
+  "residual": "Approved finite stream, gRPC-Web binary and text, Connect frames and error termination. Pull-level cancellation tracked at C09.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C04.4",
@@ -1373,7 +1458,8 @@
   "integration_test": "PyArrow FlightServerBase on TLS loopback through real Host, gRPC and IPC",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Public digest-pinned DoGet only. Scalar strings, integers, booleans. No dictionary batches or external endpoints."
+  "residual": "Public digest-pinned DoGet only. Scalar strings, integers, booleans. No dictionary batches or external endpoints.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C05.1",
@@ -1389,7 +1475,8 @@
   "integration_test": "Host multipart/mixed GET members and h11 response correlation + test_unified_stdio.test_sdk JSON batch",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact approved query and read targets. Embedded HTTP errors fail closed. JSON batches can report partial success."
+  "residual": "Exact approved query and read targets. Embedded HTTP errors fail closed. JSON batches can report partial success.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C05.2",
@@ -1405,7 +1492,8 @@
   "integration_test": "Host multipart/mixed GET members and h11 response correlation + test_unified_stdio.test_sdk JSON batch",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact approved query and read targets. Embedded HTTP errors fail closed. JSON batches can report partial success."
+  "residual": "Exact approved query and read targets. Embedded HTTP errors fail closed. JSON batches can report partial success.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C05.3",
@@ -1421,7 +1509,8 @@
   "integration_test": "test_unified_stdio.test_sdk + test_protocol.test_reads",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact request allowlists, reject partial shards, timeout and partial Solr result. Synthetic wire responses only."
+  "residual": "Exact request allowlists, reject partial shards, timeout and partial Solr result. Synthetic wire responses only.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C05.4",
@@ -1437,7 +1526,8 @@
   "integration_test": "test_unified_stdio.test_sdk + test_protocol.test_reads",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact request allowlists, reject partial shards, timeout and partial Solr result. Synthetic wire responses only."
+  "residual": "Exact request allowlists, reject partial shards, timeout and partial Solr result. Synthetic wire responses only.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C06.1",
@@ -1453,7 +1543,8 @@
   "integration_test": "Host form SELECT/ASK/CONSTRUCT/DESCRIBE and SDK direct SPARQL",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Local RDFLib parse only, approved documents and no remote imports."
+  "residual": "Local RDFLib parse only, approved documents and no remote imports.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C06.2",
@@ -1469,7 +1560,8 @@
   "integration_test": "test_unified_stdio.test_sdk for SQL and SPARQL. RDF local graph fixtures.",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact SELECT and static SPARQL contract subset. No database or remote graph execution."
+  "residual": "Exact SELECT and static SPARQL contract subset. No database or remote graph execution.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C07.1",
@@ -1485,7 +1577,8 @@
   "integration_test": null,
   "status": "BLOCKED",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No controlled adapter integrated. Reject unsupported codec rather than pass opaque data."
+  "residual": "No controlled adapter integrated. Reject unsupported codec rather than pass opaque data.",
+  "baseline_status": "BLOCKED"
  },
  {
   "id": "C07.2",
@@ -1501,7 +1594,8 @@
   "integration_test": null,
   "status": "BLOCKED",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No controlled adapter integrated. Reject unsupported codec rather than pass opaque data."
+  "residual": "No controlled adapter integrated. Reject unsupported codec rather than pass opaque data.",
+  "baseline_status": "BLOCKED"
  },
  {
   "id": "C07.3",
@@ -1517,7 +1611,8 @@
   "integration_test": null,
   "status": "BLOCKED",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No controlled adapter integrated. Reject unsupported codec rather than pass opaque data."
+  "residual": "No controlled adapter integrated. Reject unsupported codec rather than pass opaque data.",
+  "baseline_status": "BLOCKED"
  },
  {
   "id": "C08.1",
@@ -1533,7 +1628,8 @@
   "integration_test": "Host multipart/mixed GET members and h11 response correlation + test_unified_stdio.test_sdk JSON batch",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact approved query and read targets. Embedded HTTP errors fail closed. JSON batches can report partial success."
+  "residual": "Exact approved query and read targets. Embedded HTTP errors fail closed. JSON batches can report partial success.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C08.2",
@@ -1549,7 +1645,8 @@
   "integration_test": "Host multipart/mixed GET members and h11 response correlation + test_unified_stdio.test_sdk JSON batch",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact approved query and read targets. Embedded HTTP errors fail closed. JSON batches can report partial success."
+  "residual": "Exact approved query and read targets. Embedded HTTP errors fail closed. JSON batches can report partial success.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C09.1",
@@ -1565,7 +1662,8 @@
   "integration_test": "Host / HTTPX 3-byte stream, stops before third record on budget",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Bounded SSE next/complete and multipart append-only path. MIME assembled at EOF. Whole-body retention for evidence. libcurl wire modes remain buffered."
+  "residual": "Bounded SSE next/complete and multipart append-only path. MIME assembled at EOF. Whole-body retention for evidence. libcurl wire modes remain buffered.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C09.2",
@@ -1581,7 +1679,8 @@
   "integration_test": "Host cancellation event, TLS grpcio and HTTPX synthetic SSE",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Public numeric SSE IDs with explicit starting grant only. Cancellation at chunk boundaries, deadline for stalled socket. HTTPX pools per flow. libcurl per dispatch."
+  "residual": "Public numeric SSE IDs with explicit starting grant only. Cancellation at chunk boundaries, deadline for stalled socket. HTTPX pools per flow. libcurl per dispatch.",
+  "baseline_status": "GAP"
  },
  {
   "id": "C09.3",
@@ -1597,7 +1696,8 @@
   "integration_test": null,
   "status": "NOT_APPLICABLE_BY_SEMANTICS",
   "coverage": "OUT_OF_SCOPE",
-  "residual": "Not HTTP POST"
+  "residual": "Not HTTP POST",
+  "baseline_status": "NOT_APPLICABLE_BY_SEMANTICS"
  },
  {
   "id": "C09.4",
@@ -1613,7 +1713,8 @@
   "integration_test": null,
   "status": "NOT_APPLICABLE_BY_SEMANTICS",
   "coverage": "OUT_OF_SCOPE",
-  "residual": "Not HTTP POST"
+  "residual": "Not HTTP POST",
+  "baseline_status": "NOT_APPLICABLE_BY_SEMANTICS"
  },
  {
   "id": "C09.5",
@@ -1629,7 +1730,8 @@
   "integration_test": null,
   "status": "NOT_APPLICABLE_BY_SEMANTICS",
   "coverage": "OUT_OF_SCOPE",
-  "residual": "Not HTTP POST"
+  "residual": "Not HTTP POST",
+  "baseline_status": "NOT_APPLICABLE_BY_SEMANTICS"
  },
  {
   "id": "C10.1",
@@ -1645,7 +1747,8 @@
   "integration_test": "Host + unknown vendor MIME u16le request and response, exact byte oracle",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Manifest v2 selects trusted existing transports and bounded schema checks. No executable plugin or external module loader."
+  "residual": "Manifest v2 selects trusted existing transports and bounded schema checks. No executable plugin or external module loader.",
+  "baseline_status": "GAP"
  },
  {
   "id": "D01.1",
@@ -1661,7 +1764,8 @@
   "integration_test": "Host → Provider → SourceClient",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Synthetic values and 20 sample records only. No live pagination claim."
+  "residual": "Synthetic values and 20 sample records only. No live pagination claim.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "D02.1",
@@ -1677,7 +1781,8 @@
   "integration_test": "verify_form and ordered POST bytes",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Explicit trim, integer, boolean and pinned lookup. Coordinates are owner-declared, never synthesized by a browser script."
+  "residual": "Explicit trim, integer, boolean and pinned lookup. Coordinates are owner-declared, never synthesized by a browser script.",
+  "baseline_status": "GAP"
  },
  {
   "id": "D02.2",
@@ -1693,7 +1798,8 @@
   "integration_test": "verify_form and ordered POST bytes",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Explicit trim, integer, boolean and pinned lookup. Coordinates are owner-declared, never synthesized by a browser script."
+  "residual": "Explicit trim, integer, boolean and pinned lookup. Coordinates are owner-declared, never synthesized by a browser script.",
+  "baseline_status": "GAP"
  },
  {
   "id": "D02.3",
@@ -1709,7 +1815,8 @@
   "integration_test": "Host and SDK mapping, salted seed receipt, internal one-character overlap",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact selector provenance. No inference of aliases between arbitrary selectors."
+  "residual": "Exact selector provenance. No inference of aliases between arbitrary selectors.",
+  "baseline_status": "GAP"
  },
  {
   "id": "D03.1",
@@ -1725,7 +1832,8 @@
   "integration_test": "scripts/post_form_oracle.py -> tests_candidate/form_oracle.json -> test_unified.Unified.test_submitter",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Chromium 156 offline reference, fixed form fixture. Image coordinates tracked separately."
+  "residual": "Chromium 156 offline reference, fixed form fixture. Image coordinates tracked separately.",
+  "baseline_status": "BLOCKED"
  },
  {
   "id": "D03.2",
@@ -1741,7 +1849,8 @@
   "integration_test": "scripts/post_form_oracle.py -> tests_candidate/form_oracle.json -> test_unified.Unified.test_submitter",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Chromium 156 offline reference, fixed form fixture. Image coordinates tracked separately."
+  "residual": "Chromium 156 offline reference, fixed form fixture. Image coordinates tracked separately.",
+  "baseline_status": "BLOCKED"
  },
  {
   "id": "D03.3",
@@ -1757,7 +1866,8 @@
   "integration_test": "verify_form and ordered POST bytes",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Explicit trim, integer, boolean and pinned lookup. Coordinates are owner-declared, never synthesized by a browser script."
+  "residual": "Explicit trim, integer, boolean and pinned lookup. Coordinates are owner-declared, never synthesized by a browser script.",
+  "baseline_status": "GAP"
  },
  {
   "id": "D04.1",
@@ -1773,7 +1883,8 @@
   "integration_test": "Host, two POSTs, captured internal field, receipt redaction",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Child-only XPath, CSS tag with class or id, selected JSON MIME part, CBOR record and static embedded JSON. No script evaluation."
+  "residual": "Child-only XPath, CSS tag with class or id, selected JSON MIME part, CBOR record and static embedded JSON. No script evaluation.",
+  "baseline_status": "GAP"
  },
  {
   "id": "D04.2",
@@ -1789,7 +1900,8 @@
   "integration_test": "scripts/post_form_oracle.py /usr/bin/chromium dependent",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Offline synthetic change handler only. Runtime browser-required sites remain BLOCKED_EXTERNAL_BROWSER_DEPENDENCY."
+  "residual": "Offline synthetic change handler only. Runtime browser-required sites remain BLOCKED_EXTERNAL_BROWSER_DEPENDENCY.",
+  "baseline_status": "GAP"
  },
  {
   "id": "D05.1",
@@ -1805,7 +1917,8 @@
   "integration_test": "Host, 44 dispatches, 24 cookies, 55 bindings and 26 pages",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Limits explicit per contract inside finite code ceilings, no unbounded mode."
+  "residual": "Limits explicit per contract inside finite code ceilings, no unbounded mode.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E01.1",
@@ -1821,7 +1934,8 @@
   "integration_test": "Host, two POSTs, captured internal field, receipt redaction",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Child-only XPath, CSS tag with class or id, selected JSON MIME part, CBOR record and static embedded JSON. No script evaluation."
+  "residual": "Child-only XPath, CSS tag with class or id, selected JSON MIME part, CBOR record and static embedded JSON. No script evaluation.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E01.2",
@@ -1837,7 +1951,8 @@
   "integration_test": "GraphQL AST and Host single hit or separately granted fallback, batch correlation at protocol layer",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Fallback only for unambiguous persisted-query miss, identical endpoint and variables. Conditional branch is specific to APQ."
+  "residual": "Fallback only for unambiguous persisted-query miss, identical endpoint and variables. Conditional branch is specific to APQ.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E01.3",
@@ -1853,7 +1968,8 @@
   "integration_test": "ThreadPoolExecutor barrier within one Host, two approved reads and shared accounting",
   "status": "PASS_NEW",
   "coverage": "DIRECT_REUSE",
-  "residual": "Independent approved operations only. No DAG or automatic fan-out."
+  "residual": "Independent approved operations only. No DAG or automatic fan-out.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E01.4",
@@ -1869,7 +1985,8 @@
   "integration_test": "GET HEAD OPTIONS POST via real Host",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact-domain or host-only; no parent domain propagation"
+  "residual": "Exact-domain or host-only; no parent domain propagation",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "E01.5",
@@ -1885,7 +2002,8 @@
   "integration_test": "GET HEAD OPTIONS POST via real Host",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact-domain or host-only; no parent domain propagation"
+  "residual": "Exact-domain or host-only; no parent domain propagation",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "E02.1",
@@ -1901,7 +2019,8 @@
   "integration_test": "Host, two POSTs, captured internal field, receipt redaction",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Child-only XPath, CSS tag with class or id, selected JSON MIME part, CBOR record and static embedded JSON. No script evaluation."
+  "residual": "Child-only XPath, CSS tag with class or id, selected JSON MIME part, CBOR record and static embedded JSON. No script evaluation.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E02.2",
@@ -1917,7 +2036,8 @@
   "integration_test": "Host, two POSTs, captured internal field, receipt redaction",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Child-only XPath, CSS tag with class or id, selected JSON MIME part, CBOR record and static embedded JSON. No script evaluation."
+  "residual": "Child-only XPath, CSS tag with class or id, selected JSON MIME part, CBOR record and static embedded JSON. No script evaluation.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E02.3",
@@ -1933,7 +2053,8 @@
   "integration_test": "Host, two POSTs, captured internal field, receipt redaction",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Child-only XPath, CSS tag with class or id, selected JSON MIME part, CBOR record and static embedded JSON. No script evaluation."
+  "residual": "Child-only XPath, CSS tag with class or id, selected JSON MIME part, CBOR record and static embedded JSON. No script evaluation.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E02.4",
@@ -1949,7 +2070,8 @@
   "integration_test": "test_read_stdio + test_unified_stdio",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact bounded raw token, declared fields, data-row cards and contract cursor. No arbitrary page discovery."
+  "residual": "Exact bounded raw token, declared fields, data-row cards and contract cursor. No arbitrary page discovery.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E02.5",
@@ -1965,7 +2087,8 @@
   "integration_test": "TLS HTTP/1.1 100 Continue, two chunked directions, single approved X-Cursor trailer, quality weights",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Bounded pre-encoded request. One allowed trailer promoted for existing header extraction. Quality on pinned response type."
+  "residual": "Bounded pre-encoded request. One allowed trailer promoted for existing header extraction. Quality on pinned response type.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E02.6",
@@ -1981,7 +2104,8 @@
   "integration_test": "Host, two POSTs, captured internal field, receipt redaction",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Child-only XPath, CSS tag with class or id, selected JSON MIME part, CBOR record and static embedded JSON. No script evaluation."
+  "residual": "Child-only XPath, CSS tag with class or id, selected JSON MIME part, CBOR record and static embedded JSON. No script evaluation.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E02.7",
@@ -1997,7 +2121,8 @@
   "integration_test": "Host, two POSTs, captured internal field, receipt redaction",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Child-only XPath, CSS tag with class or id, selected JSON MIME part, CBOR record and static embedded JSON. No script evaluation."
+  "residual": "Child-only XPath, CSS tag with class or id, selected JSON MIME part, CBOR record and static embedded JSON. No script evaluation.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E02.8",
@@ -2013,7 +2138,8 @@
   "integration_test": "Host, two POSTs, captured internal field, receipt redaction",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Child-only XPath, CSS tag with class or id, selected JSON MIME part, CBOR record and static embedded JSON. No script evaluation."
+  "residual": "Child-only XPath, CSS tag with class or id, selected JSON MIME part, CBOR record and static embedded JSON. No script evaluation.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E03.1",
@@ -2029,7 +2155,8 @@
   "integration_test": "test_r01.test_isolated_banks_and_sessions and Host HTTPX jar",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Partition key is the approved first host. One isolated jar per contract. No shared cross-run browser state."
+  "residual": "Partition key is the approved first host. One isolated jar per contract. No shared cross-run browser state.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E03.2",
@@ -2045,7 +2172,8 @@
   "integration_test": "test_r01.test_isolated_banks_and_sessions and Host HTTPX jar",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Partition key is the approved first host. One isolated jar per contract. No shared cross-run browser state."
+  "residual": "Partition key is the approved first host. One isolated jar per contract. No shared cross-run browser state.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E03.3",
@@ -2061,7 +2189,8 @@
   "integration_test": "test_r01.test_isolated_banks_and_sessions and Host HTTPX jar",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Partition key is the approved first host. One isolated jar per contract. No shared cross-run browser state."
+  "residual": "Partition key is the approved first host. One isolated jar per contract. No shared cross-run browser state.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E04.1",
@@ -2077,7 +2206,8 @@
   "integration_test": "test_read_stdio + test_unified_stdio",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact bounded raw token, declared fields, data-row cards and contract cursor. No arbitrary page discovery."
+  "residual": "Exact bounded raw token, declared fields, data-row cards and contract cursor. No arbitrary page discovery.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E04.2",
@@ -2093,7 +2223,8 @@
   "integration_test": "Host/Provider",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Injection interface only using synthetic provider and missing-provider denial. No real credentials or signature service. Owner runner rejects these steps."
+  "residual": "Injection interface only using synthetic provider and missing-provider denial. No real credentials or signature service. Owner runner rejects these steps.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E04.3",
@@ -2109,7 +2240,8 @@
   "integration_test": "Host/Provider",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Injection interface only using synthetic provider and missing-provider denial. No real credentials or signature service. Owner runner rejects these steps."
+  "residual": "Injection interface only using synthetic provider and missing-provider denial. No real credentials or signature service. Owner runner rejects these steps.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E05.1",
@@ -2125,7 +2257,8 @@
   "integration_test": "Host and SDK mapping, salted seed receipt, internal one-character overlap",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact selector provenance. No inference of aliases between arbitrary selectors."
+  "residual": "Exact selector provenance. No inference of aliases between arbitrary selectors.",
+  "baseline_status": "GAP"
  },
  {
   "id": "E05.2",
@@ -2141,7 +2274,8 @@
   "integration_test": "Host and SDK mapping, salted seed receipt, internal one-character overlap",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact selector provenance. No inference of aliases between arbitrary selectors."
+  "residual": "Exact selector provenance. No inference of aliases between arbitrary selectors.",
+  "baseline_status": "GAP"
  },
  {
   "id": "F01.1",
@@ -2157,7 +2291,8 @@
   "integration_test": "test_r01.test_outcomes_and_progress, test_v2_transport.ReadErrors",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "BOM and meta handling for explicit text payload decoder. No executable page logic or semantic interpretation."
+  "residual": "BOM and meta handling for explicit text payload decoder. No executable page logic or semantic interpretation.",
+  "baseline_status": "GAP"
  },
  {
   "id": "F01.2",
@@ -2173,7 +2308,8 @@
   "integration_test": "test_r01.test_outcomes_and_progress, test_v2_transport.ReadErrors",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "BOM and meta handling for explicit text payload decoder. No executable page logic or semantic interpretation."
+  "residual": "BOM and meta handling for explicit text payload decoder. No executable page logic or semantic interpretation.",
+  "baseline_status": "GAP"
  },
  {
   "id": "F02.1",
@@ -2189,7 +2325,8 @@
   "integration_test": "test_unified.Host",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Declared scalar fields only"
+  "residual": "Declared scalar fields only",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "F02.2",
@@ -2205,7 +2342,8 @@
   "integration_test": "test_unified.Host",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Declared scalar fields only"
+  "residual": "Declared scalar fields only",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "F02.3",
@@ -2221,7 +2359,8 @@
   "integration_test": "test_read_stdio + test_unified_stdio",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact bounded raw token, declared fields, data-row cards and contract cursor. No arbitrary page discovery."
+  "residual": "Exact bounded raw token, declared fields, data-row cards and contract cursor. No arbitrary page discovery.",
+  "baseline_status": "GAP"
  },
  {
   "id": "F03.1",
@@ -2237,7 +2376,8 @@
   "integration_test": "test_read_stdio + test_unified_stdio",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact bounded raw token, declared fields, data-row cards and contract cursor. No arbitrary page discovery."
+  "residual": "Exact bounded raw token, declared fields, data-row cards and contract cursor. No arbitrary page discovery.",
+  "baseline_status": "GAP"
  },
  {
   "id": "F03.2",
@@ -2253,7 +2393,8 @@
   "integration_test": "Host / Link, @odata.nextLink with repeated Unicode query",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact public URL sequence only; no unapproved derived destinations."
+  "residual": "Exact public URL sequence only; no unapproved derived destinations.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "F03.3",
@@ -2269,7 +2410,8 @@
   "integration_test": "Host asc/desc two requests with approved nonzero start",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Public numeric keys only, independently approved start. No persistence of secret cursor across runs."
+  "residual": "Public numeric keys only, independently approved start. No persistence of secret cursor across runs.",
+  "baseline_status": "GAP"
  },
  {
   "id": "F03.4",
@@ -2285,7 +2427,8 @@
   "integration_test": "Host asc/desc two requests with approved nonzero start",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Public numeric keys only, independently approved start. No persistence of secret cursor across runs."
+  "residual": "Public numeric keys only, independently approved start. No persistence of secret cursor across runs.",
+  "baseline_status": "GAP"
  },
  {
   "id": "F03.5",
@@ -2301,7 +2444,8 @@
   "integration_test": "Host / Link, @odata.nextLink with repeated Unicode query",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact public URL sequence only; no unapproved derived destinations."
+  "residual": "Exact public URL sequence only; no unapproved derived destinations.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "F04.1",
@@ -2317,7 +2461,8 @@
   "integration_test": "All 15 registered tools on source with synthetic Host contracts",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Registry dispatch and schema verification only. No live route evidence."
+  "residual": "Registry dispatch and schema verification only. No live route evidence.",
+  "baseline_status": "GAP"
  },
  {
   "id": "G01.1",
@@ -2333,7 +2478,8 @@
   "integration_test": "catalogue.json",
   "status": "PASS_EXISTING",
   "coverage": "DIRECT_REUSE",
-  "residual": "No token equality inferred"
+  "residual": "No token equality inferred",
+  "baseline_status": "PASS_EXISTING"
  },
  {
   "id": "G02.1",
@@ -2349,7 +2495,8 @@
   "integration_test": "test_unified_stdio.UnifiedStdio.test_sdk",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Synthetic values and 20 sample records only. No live pagination claim."
+  "residual": "Synthetic values and 20 sample records only. No live pagination claim.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "G03.1",
@@ -2365,7 +2512,8 @@
   "integration_test": "test_unified_stdio.UnifiedStdio.test_sdk",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Synthetic values and 20 sample records only. No live pagination claim."
+  "residual": "Synthetic values and 20 sample records only. No live pagination claim.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "G04.1",
@@ -2381,7 +2529,8 @@
   "integration_test": "test_owner → runner.inputs → Host.validate",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Owner-only observations and approval required. No live claim."
+  "residual": "Owner-only observations and approval required. No live claim.",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "G05.1",
@@ -2397,7 +2546,8 @@
   "integration_test": "test_unified_stdio.UnifiedStdio.test_sdk",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "150 multilingual fields in addition to observed fields"
+  "residual": "150 multilingual fields in addition to observed fields",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "G05.2",
@@ -2413,7 +2563,8 @@
   "integration_test": "GET GET HTTP/2 gzip GraphQL + JSON-RPC batch with rotated cookies and header",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Synthetic only"
+  "residual": "Synthetic only",
+  "baseline_status": "PASS_NEW"
  },
  {
   "id": "G05.3",
@@ -2429,7 +2580,8 @@
   "integration_test": "test_unified_stdio.test_rpc_sdk + test_rpc_stream.test_native TLS grpcio and test_web_connect",
   "status": "PASS_NEW",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Approved finite stream, gRPC-Web binary and text, Connect frames and error termination. Pull-level cancellation tracked at C09."
+  "residual": "Approved finite stream, gRPC-Web binary and text, Connect frames and error termination. Pull-level cancellation tracked at C09.",
+  "baseline_status": "GAP"
  },
  {
   "id": "G06.1",
@@ -2445,6 +2597,7 @@
   "integration_test": "test_owner → runner.inputs → Host.validate",
   "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Owner-only observations and approval required. No live claim."
+  "residual": "Owner-only observations and approval required. No live claim.",
+  "baseline_status": "PASS_NEW"
  }
 ]

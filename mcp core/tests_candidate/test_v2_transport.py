@@ -151,7 +151,7 @@ def local_peer(protocol,observed):
             def handle(self):
                 sock=self.request
                 sock.settimeout(4)
-                with sock.makefile("rb",buffering=0) as f:
+                with sock.makefile("rb") as f:
                     if protocol=="http":
                         observed.append(f.readline(256))
                         http.client.parse_headers(f)
@@ -160,7 +160,7 @@ def local_peer(protocol,observed):
                         intro=f.read(2)
                         f.read(intro[1])
                         sock.sendall(b"\x05\x00")
-                        observed.append(sock.recv(10,socket.MSG_WAITALL))
+                        observed.append(f.read(10))
                         sock.sendall(b"\x05\x00\x00\x01\x7f\x00\x00\x01\x01\xbb")
                 with ctx.wrap_socket(sock,server_side=True) as tls,tls.makefile("rb") as f:
                     observed.append(bool(tls.getpeercert()))
