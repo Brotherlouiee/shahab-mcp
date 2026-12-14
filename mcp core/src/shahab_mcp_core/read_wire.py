@@ -1,5 +1,6 @@
 """Optional, exact-version public HTTPS via libcurl under SourceClient's existing reservation."""
 import gzip
+import re
 import socket
 import zlib
 from email.parser import BytesParser
@@ -11,8 +12,14 @@ CODES={"gzip","deflate","raw-deflate","br","zstd"}
 
 
 def validate(wire):
-    check(set(wire)-{"chunked","continue","trailer"}=={"version","request","response","ratio","raw_limit"})
+    check(set(wire)-{"chunked","continue","trailer","network"}=={"version","request","response","ratio","raw_limit"})
     check(wire["version"] in ("1.0","1.1","2","3"))
+    if "network" in wire:
+        profile=wire["network"]
+        check(set(profile)=={"reference","proxy","mtls"} and
+              re.fullmatch(r"[a-zA-Z0-9_-]{1,64}",profile["reference"])
+              and profile["proxy"] in (None,"http","socks5") and type(profile["mtls"]) is bool
+              and (profile["mtls"] or profile["proxy"]) and wire["version"]=="1.1")
     for flag in ("chunked","continue"):
         if flag in wire:
             check(wire[flag] is True and wire["version"]=="1.1")
@@ -68,6 +75,34 @@ def decode(raw,codes,limit,ratio):
     return raw
 
 
+def provider_options(authority,profile,host):
+    """Only trusted host code sees local TLS paths or chooses the proxy peer."""
+    import ipaddress
+    from pathlib import Path
+    from curl_cffi import CurlOpt as O
+    callback=getattr(authority,"local_transport_settings",None)
+    if not callable(callback):
+        raise SourceError("transport_profile_unavailable")
+    supplied=callback(reference=profile["reference"],host=host)
+    opts={}
+    if profile["mtls"]:
+        for name,option in (("certificate",O.SSLCERT),("private_key",O.SSLKEY)):
+            file=Path(supplied[name])
+            check(file.is_absolute() and file.is_file())
+            opts[option]=str(file).encode()
+    if profile["proxy"]:
+        addr=ipaddress.ip_address(supplied["address"])
+        port=supplied["port"]
+        check(type(port) is int and 0<port<=65535)
+        literal="["+str(addr)+"]" if addr.version==6 else str(addr)
+        opts[O.PROXY]=f'{profile["proxy"]}://{literal}:{port}'.encode()
+        opts[O.NOPROXY]=b""
+        if profile["proxy"]=="http":
+            opts[O.HTTPPROXYTUNNEL]=1
+            opts[O.SUPPRESS_CONNECT_HEADERS]=1
+    return opts
+
+
 def resolve(host):
     addresses=[row[4][0] for row in socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)]
     if not addresses or not all(_PublicAddressBackend._is_public(a) for a in addresses):
@@ -98,7 +133,19 @@ def perform(request,address,port,ca):
             buf.extend(chunk)
             return len(chunk)
         return append
-    curl=Curl()
+    profile=wire.get("network")
+    local=request.extensions.get("local_transport_settings")
+    check(bool(profile)==bool(local))
+    proxy=bool(profile and profile["proxy"])
+    errors=(CurlError,)
+    if proxy:
+        # curl_cffi cannot set a CONNECT_TO slist. PycURL exposes the same
+        # libcurl controls and pins the destination IP even inside CONNECT.
+        import pycurl
+        errors=(pycurl.error,)
+        curl=pycurl.Curl()
+    else:
+        curl=Curl()
     try:
         # The non-default port and CA are only supplied by the loopback test transport.
         url=str(request.url.copy_with(port=port))
@@ -108,6 +155,10 @@ def perform(request,address,port,ca):
               O.HTTP_CONTENT_DECODING:0,O.HTTP_VERSION:{"2":V.V2_PRIOR_KNOWLEDGE,"3":V.V3ONLY}.get(version,expected),
               O.TIMEOUT_MS:max(1,int(1000*request.extensions["timeout"]["read"])),
               O.HEADERFUNCTION:writer(headers,65536),O.WRITEFUNCTION:writer(raw,wire["raw_limit"])}
+        if local:
+            opts.update(local)
+        if proxy:
+            opts[O.CONNECT_TO]=[f"{host}:{port}:{literal}:{port}".encode()]
         if ca:
             opts[O.CAINFO]=str(ca).encode()
         if request.method=="POST":
@@ -125,11 +176,11 @@ def perform(request,address,port,ca):
             lines.append(b"Content-Type:")
         opts[O.HTTPHEADER]=lines
         for key,value in opts.items():
-            curl.setopt(key,value)
+            curl.setopt(int(key) if proxy else key,value)
         curl.perform()
-        if curl.getinfo(I.HTTP_VERSION)!=expected:
+        if curl.getinfo(int(I.HTTP_VERSION) if proxy else I.HTTP_VERSION)!=expected:
             raise SourceError("protocol_version_mismatch")
-        status=curl.getinfo(I.RESPONSE_CODE)
+        status=curl.getinfo(int(I.RESPONSE_CODE) if proxy else I.RESPONSE_CODE)
         sections=[s for s in bytes(headers).split(b"\r\n\r\n") if s.startswith(b"HTTP/")]
         parsed=BytesParser().parsebytes(sections[-1].split(b"\r\n",1)[1])
         check(not parsed.defects)
@@ -144,8 +195,8 @@ def perform(request,address,port,ca):
                 raise SourceError("grpc_status_error")
         return httpx.Response(status,headers=list(parsed.raw_items()),stream=httpx.ByteStream(bytes(raw)),
                               extensions={"http_version":("HTTP/"+version).encode()})
-    except CurlError as error:
+    except errors as error:
         raise SourceError({6:"dns_error",28:"timeout",35:"tls_error",60:"tls_error",
-                           23:"response_too_large"}.get(error.code,"transport_error")) from None
+                           23:"response_too_large"}.get(error.args[0] if proxy else error.code,"transport_error")) from None
     finally:
         curl.close()

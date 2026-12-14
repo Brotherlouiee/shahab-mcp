@@ -593,6 +593,10 @@ class SourceClient:
         wire = options.get("wire")
         if wire:
             request.extensions["approved_wire"]=wire
+            if "network" in wire:
+                from .read_wire import provider_options
+                request.extensions["local_transport_settings"]=provider_options(
+                    self.budget_authority,wire["network"],request.url.host)
             allowed.update({"Accept-Encoding","Content-Encoding","TE","grpc-encoding","grpc-accept-encoding"})
         planned = planned or extended
         if planned:

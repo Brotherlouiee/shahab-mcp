@@ -87,6 +87,7 @@ def inputs(folder, policy, wheel):
             require(md.version(key)==version)
         require(not plan.get("unresolved"))
         require(not any("provider" in step for step in rule["steps"]), "credential provider unavailable")
+        require(not any("network" in step.get("wire",{}) for step in rule["steps"]), "network profile unavailable")
         require(sum(step.get("wire",{}).get("raw_limit",0) for step in rule["steps"])*rule["pages"]
                 <= policy["total_bytes"])
     require(plan.get("authorization_ref")==policy["approval_ref"] and plan["read_only_ref"]==rule["evidence"]

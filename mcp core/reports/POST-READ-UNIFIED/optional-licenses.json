@@ -286,5 +286,12 @@
     "origin": "https://pypi.org/project/sortedcontainers/2.4.0/",
     "purpose": "Seeded property checking and its container dependency",
     "fixture": "test_composition"
+  },
+  "pycurl": {
+    "version": "7.49.1",
+    "license": "LGPL-2.1-only OR MIT",
+    "origin": "https://pypi.org/project/pycurl/7.49.1/",
+    "purpose": "Expose libcurl CONNECT_TO list unavailable via curl_cffi to pin target before proxy routing. Windows binary resolution and Linux local peer tested.",
+    "fixture": "test_v2_transport.NetworkProfile"
   }
 }

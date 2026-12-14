@@ -3,6 +3,7 @@ from contextlib import contextmanager
 import http.server
 from pathlib import Path
 import ssl
+import socket
 import tempfile
 import threading
 import unittest
@@ -134,3 +135,75 @@ class Status(unittest.TestCase):
                         self.assertEqual(result.status,"ok")
                         self.assertEqual(result.sources[0]["status_code"],code)
                     self.assertEqual(h.requests,1 if bad else 2)
+
+
+@contextmanager
+def local_peer(protocol,observed):
+    """Fixed synthetic peer. No outbound socket or forwarding."""
+    import socketserver
+    with tempfile.TemporaryDirectory() as td:
+        ca,key=certificate(Path(td))
+        ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        ctx.load_cert_chain(ca,key)
+        ctx.load_verify_locations(cafile=ca)
+        ctx.verify_mode=ssl.CERT_REQUIRED
+        class Peer(socketserver.BaseRequestHandler):
+            def handle(self):
+                sock=self.request
+                sock.settimeout(4)
+                with sock.makefile("rb",buffering=0) as f:
+                    if protocol=="http":
+                        observed.append(f.readline(256))
+                        http.client.parse_headers(f)
+                        sock.sendall(b"HTTP/1.1 200 Connection established\r\n\r\n")
+                    elif protocol=="socks5":
+                        intro=f.read(2)
+                        f.read(intro[1])
+                        sock.sendall(b"\x05\x00")
+                        observed.append(sock.recv(10,socket.MSG_WAITALL))
+                        sock.sendall(b"\x05\x00\x00\x01\x7f\x00\x00\x01\x01\xbb")
+                with ctx.wrap_socket(sock,server_side=True) as tls,tls.makefile("rb") as f:
+                    observed.append(bool(tls.getpeercert()))
+                    observed.append(f.readline(256))
+                    headers=http.client.parse_headers(f)
+                    observed.append(f.read(int(headers["Content-Length"])))
+                    tls.sendall(b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: "+
+                                str(len(DATA)).encode()+b"\r\n\r\n"+DATA)
+        with socketserver.TCPServer(("127.0.0.1",0),Peer) as srv:
+            t=threading.Thread(target=srv.serve_forever,daemon=True)
+            t.start()
+            try:
+                yield srv.server_address[1],ca,key
+            finally:
+                srv.shutdown()
+                t.join()
+
+
+class NetworkProfile(unittest.TestCase):
+    def test_settings(self):
+        import socket
+        from unittest.mock import patch
+        from test_read_flow import host
+        for protocol in (None,"http","socks5"):
+            observed=[]
+            def change(p):
+                step=configure(p)
+                step["wire"]=dict(version="1.1",raw_limit=4096,ratio=10,request=[],response=[],
+                                  network=dict(reference="local",proxy=protocol,mtls=True))
+            with self.subTest(protocol=protocol),local_peer(protocol,observed) as (port,ca,key):
+                def trusted(provider,*,host,reference):
+                    self.assertEqual((host,reference),("alpha.example.test","local"))
+                    return dict(address="127.0.0.1",port=port,certificate=ca,private_key=key)
+                with exercise(lambda req:w.perform(req,"127.0.0.1",443 if protocol else port,ca),change=change) as (a,h,sent),patch.object(
+                        host.Provider,"local_transport_settings",trusted,create=True):
+                    self.assertEqual(search(a).status,"ok")
+                    self.assertEqual(observed[-3:],[True,b"POST /search HTTP/1.1\r\n",'{"q":"سلام"}'.encode()])
+                    if protocol=="http":
+                        self.assertEqual(observed[0],b"CONNECT 127.0.0.1:443 HTTP/1.1\r\n")
+                    if protocol=="socks5":
+                        self.assertEqual(observed[0],bytes.fromhex("050100017f00000101bb"))
+                    self.assertNotIn(str(key),h.audit.read_text())
+                with exercise(lambda req:self.fail(),change=change) as (a,h,sent):
+                    with self.assertRaises(SourceError):
+                        search(a)
+                    self.assertEqual(h.requests,0)
