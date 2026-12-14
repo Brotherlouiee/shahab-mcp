@@ -69,3 +69,4 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 - 17:36:52 UTC · parent eb3f664 · verify dependent browser controls and concurrent reads sharing one Host · Independent Chromium synthetic form and shared Host two-contract budget passed. Audit dispositions before freeze.
 - 17:39:56 UTC · parent 5a42555 · verify six axes across 252 Host scenarios · Corrected incomplete version rotation after initial assertion. test_v2_pairs 1131/1131 modeled pairs. Next review optional dependencies and freeze.
 - 17:40:28 UTC · parent c362c47 · trace 106 gaps and five blockers to baseline · Reviewed codec prerequisites. Portable buffered SOCKS handshake, seven transport tests passed. Development complete for scoped profiles.
+- 17:40:49 UTC · dev5 two identical builds after development, installed and checked. Final offline regression starting.

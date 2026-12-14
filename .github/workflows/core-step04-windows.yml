@@ -9,7 +9,7 @@ on:
       - "mcp core/src/**"
       - "mcp core/tests/**"
       - "mcp core/tests_candidate/**"
-      - "mcp core/requirements-0.2.7.dev4.lock"
+      - "mcp core/requirements-0.2.7.dev5.lock"
       - "mcp core/reports/G05-POST-READ-P01/**"
       - "mcp core/scripts/**"
       - "mcp core/pyproject.toml"
@@ -25,7 +25,7 @@ on:
       - "mcp core/src/**"
       - "mcp core/tests/**"
       - "mcp core/tests_candidate/**"
-      - "mcp core/requirements-0.2.7.dev4.lock"
+      - "mcp core/requirements-0.2.7.dev5.lock"
       - "mcp core/reports/G05-POST-READ-P01/**"
       - "mcp core/scripts/**"
       - "mcp core/pyproject.toml"
@@ -156,10 +156,10 @@ jobs:
           python -m venv ../.candidate
           py=../.candidate/bin/python
           if [[ "$RUNNER_OS" == "Windows" ]]; then py=../.candidate/Scripts/python.exe; fi
-          "$py" -I -m pip install -r requirements-0.2.7.dev4.lock -r scripts/requirements-post-optional.lock setuptools==84.2.1
-          "$py" -I -m pip install --no-index --no-deps dist/shahab_mcp_core-0.2.7.dev4-py3-none-any.whl
+          "$py" -I -m pip install -r requirements-0.2.7.dev5.lock -r scripts/requirements-post-optional-v2.lock setuptools==84.2.1
+          "$py" -I -m pip install --no-index --no-deps dist/shahab_mcp_core-0.2.7.dev5-py3-none-any.whl
           "$py" -I -m pip check
-          "$py" -I -c 'from pathlib import Path; import sys,shahab_mcp_core as c; assert c.__version__=="0.2.7.dev4" and Path(c.__file__).resolve().is_relative_to(Path(sys.prefix).resolve()); print(c.__file__)'
+          "$py" -I -c 'from pathlib import Path; import sys,shahab_mcp_core as c; assert c.__version__=="0.2.7.dev5" and Path(c.__file__).resolve().is_relative_to(Path(sys.prefix).resolve()); print(c.__file__)'
       - name: Exercise candidate over isolated MCP STDIO
         run: |
           set -eu
@@ -174,4 +174,4 @@ jobs:
           set -eu
           py=../.candidate/bin/python
           if [[ "$RUNNER_OS" == "Windows" ]]; then py=../.candidate/Scripts/python.exe; fi
-          SHAHAB_TEST_POST_WHEEL=0.2.7.dev4 SHAHAB_PACKAGE3_REPORT_DIR="$RUNNER_TEMP/candidate-reuse" "$py" -B -m unittest discover -s tests -v
+          SHAHAB_TEST_POST_WHEEL=0.2.7.dev5 SHAHAB_PACKAGE3_REPORT_DIR="$RUNNER_TEMP/candidate-reuse" "$py" -B -m unittest discover -s tests -v

@@ -81,7 +81,7 @@ class UnifiedStdio(unittest.IsolatedAsyncioTestCase):
                     count=2 if scenario=="rpc2" else 1
                 plan["bank_sha256"]=p["bank_sha256"]=host.digest(runner.HERE)
                 plan.update(authorization_ref=p["approval_ref"],read_only_ref=r["evidence"],
-                    optional_lock_sha256=host.digest(runner.HERE.parent/"requirements-post-optional.lock"))
+                    optional_lock_sha256=host.digest(runner.HERE.parent/"requirements-post-optional-v2.lock"))
                 p["plan_sha256"]=host.digest(write(path,plan))
                 write(root/"policy.json",p)
                 evidence=await runner.run(root,root,p,dict(wheel=pin),scenario=scenario,expected_rows=count)

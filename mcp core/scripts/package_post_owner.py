@@ -8,7 +8,7 @@ import post_candidate as c
 
 root = c.ROOT
 files = [*c.inputs(), c.WHEEL, c.LOCK, c.MANIFEST, root/"requirements-0.2.6.lock",
-         root/"scripts/requirements-post-optional.lock"]
+         root/"scripts/requirements-post-optional-v2.lock"]
 files.extend(root/"scripts"/(name+".py") for name in
              "post_candidate post_owner run_post_candidate test_host_authority current_wheel_manifest run_20q_acceptance".split())
 files.extend(root/"tests_candidate"/(name+".py") for name in

@@ -4,14 +4,14 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path "$PSScriptRoot\..\..\..").Path
-$HomeDir = 'E:\SHAHAB-MCP\G05-POST-LIVE-dev4'
+$HomeDir = 'E:\SHAHAB-MCP\G05-POST-LIVE-dev5'
 $Python = "$HomeDir\Scripts\python.exe"
-$Wheel = 'cccc63c876e97724e102cba378736f065489c5f2896c48a2bbd950b97c699da6'
-$Lock = '714274d7de3774119d5aa8f5a23325ec6469bad8f60dad0b08afd81e61556226'
-$Manifest = 'c0729a2d20cdec7a32b4dbc12be31453a66c92e8e710f191c00b6b8cbeb77fee'
-$Whl = "$Root\dist\shahab_mcp_core-0.2.7.dev4-py3-none-any.whl"
-$Base = "$Root\requirements-0.2.7.dev4.lock"
-$Extra = "$Root\scripts\requirements-post-optional.lock"
+$Wheel = 'a5e978832fc6b4419c52ac0c9ae8af7a8429334d5976cb779c942fb34f472f53'
+$Lock = 'a064679455071b331dc01a00c306f66d0aa0c9b42b120480527d438ed391482e'
+$Manifest = 'c98cbca09e0eae9604368b52bf3e3d7ed719d8e04be8dcffdb3470c898cf7748'
+$Whl = "$Root\dist\shahab_mcp_core-0.2.7.dev5-py3-none-any.whl"
+$Base = "$Root\requirements-0.2.7.dev5.lock"
+$Extra = "$Root\scripts\requirements-post-optional-v2.lock"
 function Assert-Digest($File,$Pin) {
  if ((Get-FileHash -LiteralPath $File -Algorithm SHA256).Hash -ne $Pin) { throw 'Identity mismatch' }
 }
@@ -21,8 +21,8 @@ function Invoke-Isolated {
 }
 Assert-Digest $Whl $Wheel
 Assert-Digest $Base $Lock
-Assert-Digest $Extra 'ac6bcd0f320b201cb1640d114e04afce7de1f72d95b8091ccdbc85fd9561b76f'
-Assert-Digest "$PSScriptRoot\..\wheel-0.2.7.dev4-manifest.json" $Manifest
+Assert-Digest $Extra '3e4a11e35201f67d5867c695f2c68e3a44727bec5d69fc157bf86684e4b250e1'
+Assert-Digest "$PSScriptRoot\..\wheel-0.2.7.dev5-manifest.json" $Manifest
 if ($Action -eq 'install') {
  New-Item -ItemType Directory -Path $HomeDir | Out-Null
  & py -3.12 -m venv $HomeDir
@@ -37,7 +37,7 @@ if ($Action -in 'draft','inspect','stage','check') {
  if ($Action -in 'stage','draft') { $Params += @('--out',$OutDir) }
  Invoke-Isolated "$Root\scripts\post_owner.py" @Params
 } else {
- $Params = @($Action,'--version','0.2.7.dev4','--wheel',$Wheel,'--manifest',$Manifest,'--lock',$Lock)
+ $Params = @($Action,'--version','0.2.7.dev5','--wheel',$Wheel,'--manifest',$Manifest,'--lock',$Lock)
  if ($Action -ne 'preflight') {
   if (!$Source -or $Approval -cnotmatch '^[0-9a-f]{64}$') { throw 'Reviewed approval hash required' }
   if ($Action -eq 'live' -and !$SendOnce) { throw 'Separate consent required' }

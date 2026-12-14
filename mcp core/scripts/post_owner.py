@@ -34,7 +34,7 @@ def pins(folder,artifact):
     del config["status"]
     doc["bank_sha256"]=p["bank_sha256"]=digest(runner.HERE)
     doc["core_wheel"]={"sha256":artifact["wheel"]}
-    doc["optional_lock_sha256"]=digest(HERE/"requirements-post-optional.lock")
+    doc["optional_lock_sha256"]=digest(HERE/"requirements-post-optional-v2.lock")
     p.update(core_sha256=artifact["wheel"],launcher_sha256=digest(runner.host.__file__))
     return config,doc,p
 

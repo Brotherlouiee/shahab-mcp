@@ -81,8 +81,8 @@ def inputs(folder, policy, wheel):
     rule = policy["reads"][0]
     selection(rule)
     if policy["version"]==4:
-        require(plan.get("optional_lock_sha256")==digest(HERE.parent/"requirements-post-optional.lock"))
-        for line in (HERE.parent/"requirements-post-optional.lock").read_text().splitlines():
+        require(plan.get("optional_lock_sha256")==digest(HERE.parent/"requirements-post-optional-v2.lock"))
+        for line in (HERE.parent/"requirements-post-optional-v2.lock").read_text().splitlines():
             key,version=line.split("==")
             require(md.version(key)==version)
         require(not plan.get("unresolved"))
@@ -167,7 +167,7 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
     pins = {f:digest(f) for f in (profile,folder/"policy.json",folder/"plan.json",HERE,
         Path(host.__file__),candidate.WHEEL,candidate.LOCK,candidate.MANIFEST)}
     if policy["version"]==4:
-        lock=HERE.parent/"requirements-post-optional.lock"
+        lock=HERE.parent/"requirements-post-optional-v2.lock"
         pins[lock]=digest(lock)
     require(strict_loads((folder/"policy.json").read_bytes()) == policy
             and pins[profile] == policy["profile_sha256"] and pins[folder/"plan.json"] == policy["plan_sha256"]
