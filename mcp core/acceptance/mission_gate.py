@@ -133,7 +133,7 @@ def inventory(rows, where):
 
 def contract(candidate, rel, pin):
     doc = pinned(candidate.read(rel), pin, "contract")
-    fields(doc, "schema_version mission_id revision approval_ref frozen_files artifact_ids requirements tests",
+    fields(doc, "schema_version mission_id revision approval_ref frozen_files runner_files artifact_ids requirements tests",
            "contract")
     require(type(doc["schema_version"]) is int and doc["schema_version"] == 1
             and all(nonempty(doc[k]) for k in ("mission_id", "revision", "approval_ref")),
@@ -141,16 +141,23 @@ def contract(candidate, rel, pin):
     require(type(doc["frozen_files"]) is dict and bool(doc["frozen_files"]), "missing_frozen_files")
     for file, expected in doc["frozen_files"].items():
         require(sha(expected) and digest(candidate.read(file)) == expected, "frozen_file_changed:" + file)
+    require(unique(doc["runner_files"], "runner_files", empty=True) <= doc["frozen_files"].keys(),
+            "runner_file_not_frozen")
     unique(doc["artifact_ids"], "artifact_ids", empty=True)
     tests = inventory(doc["tests"], "tests")
     lanes = {}
     for tid, test in tests.items():
-        fields(test, "id file assertion expected oracle_files lanes", "test:" + tid)
+        fields(test, "id file assertion expected oracle_files lanes required_subtests", "test:" + tid)
         require(test["file"] in doc["frozen_files"] and nonempty(test["assertion"])
                 and nonempty(test["expected"]), "test_not_frozen_or_undefined:" + tid)
         require(unique(test["oracle_files"], tid + ":oracles") <= doc["frozen_files"].keys(),
                 "oracle_not_frozen:" + tid)
-        for lane in unique(test["lanes"], tid + ":lanes"):
+        test_lanes = unique(test["lanes"], tid + ":lanes")
+        required_subtests = test["required_subtests"]
+        require(type(required_subtests) is dict and set(required_subtests) == test_lanes,
+                "subtest_lane_inventory:" + tid)
+        for lane in test_lanes:
+            unique(required_subtests[lane], tid + ":subtests:" + lane, empty=True)
             lanes.setdefault(lane, set()).add(tid)
     reqs = inventory(doc["requirements"], "requirements")
     require(bool(reqs), "empty_requirement_inventory")
@@ -191,6 +198,7 @@ def verified_execution(candidate, pin, doc, lanes, raw, expected, evidence_root)
             "artifact_inventory_mismatch")
     for ref in artifacts.values():
         evidence_bytes(evidence_root, ref)
+    tests = {t["id"]: t for t in doc["tests"]}
     runs = inventory(execution["runs"], "runs")
     require(set(runs) == set(lanes), "required_lane_inventory_mismatch")
     results = {}
@@ -208,6 +216,9 @@ def verified_execution(candidate, pin, doc, lanes, raw, expected, evidence_root)
             for subrow in sub.values():
                 fields(subrow, "id status", "subtest")
                 require(nonempty(subrow["status"]), "invalid_subtest")
+            if tid in lanes[lane]:
+                require(set(tests[tid]["required_subtests"][lane]) <= sub.keys(),
+                        "missing_required_subtest:" + tid)
             passed = row["started"] is True and row["status"] in ("PASS", "OK") and all(
                 subrow["status"] in ("PASS", "OK") for subrow in sub.values())
             results[lane, tid] = passed
@@ -220,6 +231,11 @@ def verified_execution(candidate, pin, doc, lanes, raw, expected, evidence_root)
 
 
 def locator(candidate, ref):
+    require(type(ref) is dict, "invalid_source_locator")
+    if set(ref) == {"path", "sha256"}:
+        require(sha(ref["sha256"]) and digest(candidate.read(ref["path"])) == ref["sha256"],
+                "locator_blob_mismatch:" + ref["path"])
+        return
     fields(ref, "path start_line end_line", "source_locator")
     raw = candidate.read(ref["path"])
     try:
