@@ -4,8 +4,8 @@ from pathlib import Path
 import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.2.7.dev2"
-MANIFEST = ROOT / "reports/G05-POST-READ-P01" / f"wheel-{VERSION}-manifest.json"
+VERSION = "0.2.7.dev3"
+MANIFEST = ROOT / "reports/POST-READ-UNIFIED" / f"wheel-{VERSION}-manifest.json"
 WHEEL = ROOT / "dist" / f"shahab_mcp_core-{VERSION}-py3-none-any.whl"
 LOCK = ROOT / f"requirements-{VERSION}.lock"
 
@@ -32,7 +32,7 @@ def manifest():
             LOCK.read_bytes().splitlines()[2:] != (ROOT / "requirements-0.2.6.lock").read_bytes().splitlines()[2:]):
         raise ValueError("unexpected candidate build inputs")
     return dict(distribution=project["project"]["name"], version=VERSION,
-                status="CANDIDATE_PENDING_OWNER", wheel=describe(WHEEL), lock=describe(LOCK),
+                status="CANDIDATE_PENDING_OWNER", optional_lock=describe(ROOT / "scripts/requirements-post-optional.lock"), wheel=describe(WHEEL), lock=describe(LOCK),
                 dependencies=project["project"]["dependencies"],
                 build=dict(python="3.12", backend=project["build-system"], source_date_epoch=0,
                            inputs=[describe(p) for p in inputs()]))

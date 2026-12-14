@@ -17,7 +17,7 @@ from shahab_mcp_core.source import SourceClient
 CORE_ROOT = Path(__file__).resolve().parents[1]
 expected_version = "0.2.6"
 # Test-only opt-in for the same replay scenarios under the isolated candidate gate.
-if os.environ.get("SHAHAB_TEST_POST_WHEEL") == "0.2.7.dev2":
+if os.environ.get("SHAHAB_TEST_POST_WHEEL") == "0.2.7.dev3":
     from scripts.post_candidate import MANIFEST, WHEEL, VERSION
     assert hashlib.sha256(WHEEL.read_bytes()).hexdigest() == json.loads(MANIFEST.read_bytes())["wheel"]["sha256"]
     expected_version = VERSION
