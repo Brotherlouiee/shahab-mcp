@@ -63,3 +63,4 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 - 17:31:38 UTC · parent dba14f8 · parse response chunks under budget and enforce GraphQL stream completion · 8 focused tests passed including 3-byte boundaries and early termination. Next cancellation and resume.
 - 17:32:49 UTC · parent d27c532 · stop cancelled HTTP and native gRPC reads and check SSE resume progress · 7 targeted plus real gRPC cancellation OK, zero unsettled reservation. Next charset and endpoint cases.
 - 17:33:37 UTC · parent 89ac596 · verify IDNA wire paths, charset precedence and technical login denials · 6 tests passed covering Unicode URL, corrupt escapes, metadata, login and HTTP conditions. Next batch envelopes.
+- 17:34:35 UTC · parent 5a0cdf1 · bind vendor framing manifest to transport request validation and projection · 4 tests passed including independent reference bytes and wrong tag. Next batch parsing.

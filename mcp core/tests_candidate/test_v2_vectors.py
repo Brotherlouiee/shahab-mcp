@@ -206,3 +206,52 @@ class Encoding(unittest.TestCase):
         for tail in ("#a","%0a","%","%XZ","\\x","\r"):
             with self.assertRaises(ValueError):
                 endpoint(url+tail,[host])
+
+
+class Extension(unittest.TestCase):
+    def test_tlv(self):
+        for tag,typ,value,wire in [(3,"integer",128,b"\x83\x02\x00\x80"),(7,"utf8","A",b"\x87\x01A")]:
+            opts=dict(tag=tag,type=typ)
+            self.assertEqual(pack("tlv",value,opts),wire)
+            self.assertEqual(unpack("tlv",wire,opts),value)
+            for bad in (wire+b"!",wire[:-1],b"\x82"+wire[1:]):
+                with self.assertRaises(Exception):
+                    unpack("tlv",bad,opts)
+
+    def test_extension(self):
+        import httpx
+        from test_payload import payload_plan
+        from test_read_flow import exercise, search, SourceError
+        def schema(key,value):
+            return dict(type="object",properties={key:dict(const=value)},required=[key],additionalProperties=False)
+        media="application/vnd.synthetic.catalogue"
+        cfg=dict(version=2,frame="u16le",mime=media,payload="json",transport="default",max_frames=1,
+                 request=schema("read","catalog"),response=schema("public_label","ok"),projection={"public_label":"name"})
+        opts=dict(manifest=cfg,sha256=sha256(compact(cfg).encode()).hexdigest())
+        def change(p):
+            r=payload_plan(p,"framed",media,[dict(read="catalog")],opts,dict(format="framed",media=media,options=opts))
+            r["result"]["fields"]=cfg["projection"]
+            return r
+        for bad in (False,True):
+            def answer(req):
+                self.assertEqual(req.content,b'\x12\x00{"read":"catalog"}')
+                data=b'{"public_label":"no"}' if bad else b'{"public_label":"ok"}'
+                return httpx.Response(200,headers={"content-type":media},content=len(data).to_bytes(2,"little")+data)
+            with exercise(answer,change=change) as (a,h,sent):
+                if bad:
+                    with self.assertRaises(SourceError):
+                        search(a)
+                else:
+                    self.assertEqual(search(a).data["items"],[dict(name="ok")])
+        for bad in ("write","pin","projection"):
+            def invalid(p):
+                r=change(p)
+                codec=r["steps"][0]["codec"]
+                if bad=="write":
+                    codec["template"]=[dict(read="write")]
+                elif bad=="pin":
+                    codec["options"]=dict(opts,sha256="0"*64)
+                else:
+                    r["result"]["fields"]={"other":"name"}
+            with self.assertRaises(ValueError),exercise(answer,change=invalid):
+                self.fail()

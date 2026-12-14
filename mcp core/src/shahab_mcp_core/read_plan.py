@@ -340,6 +340,13 @@ def validate_plan(r, domains, limit):
                     _validate(spec, r["filters"][key], codec["kind"], [1024], 1)
                 if key == "sort":
                     check("enum" in spec)
+            if codec.get("format")=="framed":
+                from .read_payload import manifest
+                cfg=manifest(codec["options"])
+                if cfg["version"]==2:
+                    check(i==len(steps)-1 and decoder and decoder["format"]=="framed"
+                          and decoder["options"]==codec["options"] and result["fields"]==cfg["projection"]
+                          and cfg["transport"]==step.get("wire",{}).get("version","default"))
             if codec.get("protocol",{}).get("subscription") is True:
                 check(codec["protocol"]["kind"]=="graphql" and i==len(steps)-1 and not r["paging"]
                       and decoder==dict(format="sse",media="text/event-stream",options={"subscription":True}))
@@ -599,7 +606,7 @@ def run_plan(client, session, run, rule, expires, limit):
                 from bs4 import BeautifulSoup
                 dom=BeautifulSoup(doc,"html.parser")
                 check(not dom.select_one('form,script,input[type="password" i],[role="alert"],[id*="captcha" i]'))
-            if not protocol and decoder["format"] in ("text","html","xhtml","decimal","hex","base64","base64url"):
+            if not protocol and decoder["format"] in ("text","html","xhtml","decimal","hex","base64","base64url","tlv"):
                 doc=[{"text":doc}]
             if decoder["format"] in ("bytes","opaque"):
                 from .read_payload import attachment

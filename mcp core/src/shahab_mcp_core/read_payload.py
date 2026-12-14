@@ -20,7 +20,7 @@ from . import read_binary
 TOKEN = r"[A-Za-z0-9!#$&^_.+-]+"
 TEXT = {"text","html","xhtml","graphql","sql","sparql"}
 FORMATS = read_binary.FORMATS | FRAMED | TEXT | set("rdf empty absent opaque bytes json decimal json-seq ndjson sse csv tsv toml ini yaml "
-                     "xml multipart cbor cbor-seq msgpack bson protobuf der ber avro arrow fixed "
+                     "xml multipart cbor cbor-seq msgpack bson protobuf der ber tlv avro arrow fixed "
                      "framed base64 base64url hex".split())
 
 
@@ -49,10 +49,45 @@ def compact(value):
 def manifest(options):
     cfg = options["manifest"]
     check(hashlib.sha256(compact(cfg).encode()).hexdigest()==options["sha256"]
-          and set(cfg)=={"version","mime","frame","payload"} and cfg["version"]==1
+          and type(cfg["version"]) is int and cfg["version"] in (1,2)
           and cfg["frame"] in ("u32be","u16le","lf") and cfg["payload"] in ("json","text"))
     media(cfg["mime"])
+    fields={"version","mime","frame","payload"}
+    if cfg["version"]==2:
+        from .read_fields import validate_schema
+        fields.update(("request","response","transport","projection","max_frames"))
+        check(cfg["transport"] in ("default","1.1","2","3") and cfg["payload"]=="json"
+              and type(cfg["max_frames"]) is int and 0<cfg["max_frames"]<=4096)
+        for key in ("request","response"):
+            check(cfg[key]["type"]=="object" and cfg[key]["additionalProperties"] is False)
+            validate_schema(cfg[key],12)
+        check(isinstance(cfg["projection"],dict) and set(cfg["projection"])<=set(cfg["response"]["properties"]))
+    check(set(cfg)==fields)
     return cfg
+
+
+def frame_rows(cfg,rows,direction):
+    if cfg["version"]==2:
+        from jsonschema import Draft202012Validator
+        check(type(rows) is list and 0<len(rows)<=cfg["max_frames"])
+        validator=Draft202012Validator(cfg[direction])
+        check(all(validator.is_valid(row) for row in rows))
+    return rows
+
+
+def tlv(value,opts,decode=False):
+    """Pinned context-specific primitive TLV, via pyasn1 DER."""
+    from pyasn1.codec.der import decoder,encoder
+    from pyasn1.type import char,univ,tag
+    check(set(opts)=={"tag","type"} and type(opts["tag"]) is int and 0<=opts["tag"]<=65535)
+    typ={"integer":univ.Integer,"utf8":char.UTF8String}[opts["type"]]
+    spec=typ().subtype(implicitTag=tag.Tag(tag.tagClassContext,tag.tagFormatSimple,opts["tag"]))
+    if decode:
+        obj,rest=decoder.decode(value,asn1Spec=spec)
+        check(not rest and encoder.encode(obj)==value)
+        value=int(obj) if typ is univ.Integer else str(obj)
+    check(type(value) is str if typ is char.UTF8String else type(value) is int and -(2**63)<=value<2**63)
+    return value if decode else encoder.encode(spec.clone(value))
 
 
 def mime(spec):
@@ -208,7 +243,7 @@ def pack(kind,value,opts):
     if kind=="framed":
         cfg=manifest(opts)
         parts=[]
-        for row in value:
+        for row in frame_rows(cfg,value,"request"):
             raw=pack(cfg["payload"],row,{})
             if cfg["frame"]=="lf":
                 check(b"\n" not in raw)
@@ -234,6 +269,8 @@ def pack(kind,value,opts):
     if kind=="protobuf":
         from google.protobuf.json_format import ParseDict
         return ParseDict(value,protobuf(opts)()).SerializeToString(deterministic=True)
+    if kind=="tlv":
+        return tlv(value,opts)
     if kind in ("der","ber"):
         from pyasn1.codec.der.encoder import encode
         from pyasn1.type.char import UTF8String
@@ -308,7 +345,7 @@ def unpack(kind,raw,opts):
         cfg=manifest(opts)
         if cfg["frame"]=="lf":
             check(raw.endswith(b"\n"))
-            return [unpack(cfg["payload"],v,{}) for v in raw[:-1].split(b"\n")]
+            return frame_rows(cfg,[unpack(cfg["payload"],v,{}) for v in raw[:-1].split(b"\n")],"response")
         fmt=struct.Struct(">I" if cfg["frame"]=="u32be" else "<H")
         data=io.BytesIO(raw)
         out=[]
@@ -316,7 +353,8 @@ def unpack(kind,raw,opts):
             size,=fmt.unpack(data.read(fmt.size))
             check(0<size<=len(raw)-data.tell())
             out.append(unpack(cfg["payload"],data.read(size),{}))
-        return out
+            check(len(out)<=cfg.get("max_frames",65536))
+        return frame_rows(cfg,out,"response")
     if kind=="fixed":
         return list(map(list,fixed_format(opts).iter_unpack(raw)))
     if kind in ("base64","base64url","hex"):
@@ -348,6 +386,8 @@ def unpack(kind,raw,opts):
         msg.DiscardUnknownFields()
         check(size==msg.ByteSize() and msg.IsInitialized())
         return MessageToDict(msg,preserving_proto_field_name=True)
+    if kind=="tlv":
+        return tlv(raw,opts,True)
     if kind in ("der","ber"):
         from pyasn1.codec.der.decoder import decode as der
         from pyasn1.codec.ber.decoder import decode as ber
