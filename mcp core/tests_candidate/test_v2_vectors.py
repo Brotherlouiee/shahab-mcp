@@ -83,3 +83,54 @@ class Vectors(unittest.TestCase):
         for value in ("text/plain; charset=utf-8x","text/plain; charset=utf-8; CHARSET=ascii","text/plain\r\nX: y"):
             with self.assertRaises((LookupError,ValueError)):
                 mime(dict(format="text",media=value,options=dict(charset="utf-8")))
+
+
+class Attachments(unittest.TestCase):
+    def test_wire(self):
+        import httpx
+        from test_payload import payload_plan
+        from test_read_flow import exercise, search, SourceError
+        from shahab_mcp_core.read_fields import encode, DEFAULT
+        for kind,body,media in (("absent",b"",None),("empty",b"","application/octet-stream"),
+                                ("bytes",b"\x00\xff","application/octet-stream")):
+            value="AP8=" if kind=="bytes" else None
+            self.assertEqual(encode(dict(schema={},kind="payload",format=kind,template=value,
+                                         options={},media=media),{},DEFAULT),(body,media,{}))
+        for media in ("application/pdf","application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                      "image/png","application/octet-stream","application/vnd.example.public"):
+            data=b"\x00\xffbinary fixture\r\n"
+            pin=sha256(data).hexdigest()
+            def configure(p):
+                decoder=dict(format="opaque",media=media,options=dict(disposition="attachment",sha256=pin))
+                rule=payload_plan(p,"json","application/vnd.example+json",{"q":{"$field":"q"}},decoder=decoder)
+                rule["steps"][0]["codec"]["document_schema"]=dict(type="object",required=["q"],
+                    additionalProperties=False,properties=dict(q=dict(type="string",minLength=1)))
+                props={k:dict(type="integer" if k=="size" else "string") for k in ("media","size","sha256","disposition")}
+                rule["result"].update(version=1,fields={k:k for k in props},
+                    schema=dict(type="object",properties=props,required=list(props),additionalProperties=False))
+            for variant in ("ok","tampered","mime","inline"):
+                def respond(req):
+                    self.assertEqual(req.headers["content-type"],"application/vnd.example+json")
+                    self.assertEqual(req.content,'{"q":"سلام"}'.encode())
+                    return httpx.Response(200,headers={"Content-Type":"text/plain" if variant=="mime" else media,
+                        "Content-Disposition":"inline" if variant=="inline" else 'attachment; filename="untrusted.bin"'},
+                        content=data[:-1] if variant=="tampered" else data)
+                with self.subTest(media=media,variant=variant),exercise(respond,change=configure) as (a,h,sent):
+                    if variant=="ok":
+                        result=search(a)
+                        self.assertEqual(result.data["items"],[dict(size=len(data),sha256=pin,media=media,disposition="attachment")])
+                        self.assertNotIn("untrusted.bin",str(result))
+                    else:
+                        with self.assertRaises(SourceError):
+                            search(a)
+                    self.assertEqual(len(sent),1)
+                    self.assertEqual(h.used,len(data)-(variant=="tampered"))
+
+    def test_denied_template(self):
+        from test_payload import payload_plan
+        from test_read_flow import exercise
+        def configure(p):
+            rule=payload_plan(p,"json","application/json",{"unapproved":True})
+            rule["steps"][0]["codec"]["document_schema"]=dict(type="object",additionalProperties=False)
+        with self.assertRaises(ValueError),exercise(lambda req:self.fail("unexpected send"),change=configure):
+            self.fail("invalid template accepted")

@@ -72,8 +72,11 @@ def validate_schema(schema, depth):
 def validate_fields(codec, fields, cap):
     if codec["kind"]=="payload":
         from .read_payload import mime
-        check(set(codec)-{"protocol"}=={"kind","schema","format","media","options","template"})
+        check(set(codec)-{"protocol","document_schema"}=={"kind","schema","format","media","options","template"})
         mime(codec)
+        if "document_schema" in codec:
+            check(codec["format"]=="json" and isinstance(codec["document_schema"],dict))
+            validate_schema(codec["document_schema"],cap["depth"])
         return
     check(set(codec)=={"kind","schema","pairs","charset"})
     charset(codec["charset"])
@@ -101,6 +104,8 @@ def encode(codec, values, cap):
         return ordered(codec,values,cap), "application/x-www-form-urlencoded", {}
     from .read_payload import pack, mime, template
     value=template(codec["template"],values)
+    if "document_schema" in codec:
+        check(Draft202012Validator(codec["document_schema"]).is_valid(value))
     if codec["format"]=="multipart" and any(part.get("media")=="application/http" for part in value):
         from .read_payload import http_batch
         http_batch(value,codec["options"]["targets"])

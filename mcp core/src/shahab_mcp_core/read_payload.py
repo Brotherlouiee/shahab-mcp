@@ -64,6 +64,12 @@ def mime(spec):
         return None
     typ=media(value)
     opts=spec["options"]
+    if kind in ("bytes","opaque"):
+        check(set(opts)<={"sha256","disposition"})
+        if "sha256" in opts:
+            check(re.fullmatch("[a-f0-9]{64}",opts["sha256"]))
+        if "disposition" in opts:
+            check(opts["disposition"] in ("attachment","inline"))
     if kind=="framed":
         check(value==manifest(opts)["mime"])
     if kind=="multipart":
@@ -452,3 +458,22 @@ def http_batch(parts,targets):
               [dict(event.headers)[b"host"].decode(),event.target.decode()] in targets)
         check(set(dict(event.headers))=={b"host"} and isinstance(parser.next_event(),h11.EndOfMessage)
               and not parser.trailing_data[0])
+
+
+def attachment(summary,headers,decoder):
+    """Expose approved metadata only. Never open, persist or follow the supplied filename."""
+    from email.parser import Parser
+    opts=decoder["options"]
+    if "sha256" in opts:
+        check(summary["sha256"]==opts["sha256"])
+    values=headers.get_list("content-disposition")
+    check(len(values)<=1)
+    disposition=None
+    if values:
+        check(values[0].isprintable())
+        message=Parser(policy=policy.strict).parsestr("Content-Disposition: "+values[0]+"\n\n")
+        disposition=message.get_content_disposition()
+        check(not message["Content-Disposition"].defects and disposition in ("attachment","inline"))
+    if "disposition" in opts:
+        check(disposition==opts["disposition"])
+    return dict(summary,media=media(decoder["media"]),disposition=disposition)

@@ -467,10 +467,11 @@ def run_plan(client, session, run, rule, expires, limit):
         if decoder:
             from .read_payload import unpack
             doc = unpack(decoder["format"],result.body,decoder["options"])
-            if not protocol and decoder["format"] in ("text","decimal","hex","base64","base64url"):
+            if not protocol and decoder["format"] in ("text","html","xhtml","decimal","hex","base64","base64url"):
                 doc=[{"text":doc}]
             if decoder["format"] in ("bytes","opaque"):
-                doc=[doc]
+                from .read_payload import attachment
+                doc=[attachment(doc,headers,decoder)]
         elif protocol and protocol["kind"] in ("rpc1","graphql") and result.content_type=="application/json":
             from .read_codec import strict_loads
             doc = strict_loads(result.body)
