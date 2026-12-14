@@ -22,3 +22,4 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 - 14:29:36 UTC · parent 65420a3 · typed public output, merged table headers and policy resource ceilings · test_unified projection, extraction, expanded limits passed. Next transport integrity and client scope.
 - 14:31:02 UTC · parent 4c6e085 · validate bounded gRPC, gRPC-Web and Connect envelopes · test_rpc_stream 2 pass TLS bidi and web fixtures. Optional wheels resolved win_amd64 and installed Linux. Next codecs and composition.
 - 14:31:56 UTC · parent 734e6c1 · use optional Thrift, FlatBuffers and Capn Proto record codecs · BinarySchemas five formats roundtrip pass. Next typed form handling and owner kit.
+- 14:33:27 UTC · parent 5f6d321 · offline owner draft generator and HAR structure inspector · test_owner 3 pass, generic GraphQL RPC staging, redaction and approval denial. Next cross-language forms and security.
