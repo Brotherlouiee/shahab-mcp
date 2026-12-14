@@ -122,3 +122,22 @@ class ReadAuthorizationProvider:
         """Independently authorize consumption of one disk replay artifact."""
         return False
 
+
+
+def wire_digest(method, url, mime, accept, body_hash, headers, scope):
+    """Versioned wire identity. Never persist cookie values or transient fields."""
+    parts = [2, method, url, mime, accept, body_hash, sorted(headers.items()), scope]
+    return sha256(json.dumps(parts, separators=(",", ":"), sort_keys=True).encode()).hexdigest()
+
+
+class ReadFlowProvider(ReadAuthorizationProvider):
+    """Trusted extension for host-bound read steps."""
+
+    def open_flow(self, **selection):
+        raise NotImplementedError
+
+    def bind_step(self, **identity):
+        raise NotImplementedError
+
+    def close_flow(self, **selection):
+        raise NotImplementedError

@@ -40,6 +40,10 @@ class AdapterBase:
             return response("error",warnings=["invalid_source_or_argument",type(exc).__name__],error={"code":"invalid_source_or_argument","message":"Source data or arguments could not be validated"})
         except Exception as exc:
             return response("error",warnings=["adapter_unexpected_error",type(exc).__name__],error={"code":"adapter_unexpected_error","message":"Adapter could not safely process the public source"})
+    def _read_contract(self, operation, filters):
+        from .read_flow import execute
+        return execute(self.client, self.session_id, operation, filters)
+
     def _urls(self, route: str) -> list[str]:return list(self.bank.source_routes.get(route,[]))
     def _fetch(self,url: str,*,operation="read_source",redirect_authorizer=None,**kwargs):
         # Core routes fail closed on redirects unless a trusted caller supplies

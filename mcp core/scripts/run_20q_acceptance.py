@@ -136,6 +136,8 @@ async def capture(plan, path, output, *, policy=None, policy_sha256=None, prefli
  started=time.monotonic()
  if read(path)!=p:raise ValueError('plan changed')
  plan_hash=digest(path)
+ if p['mode']=='live' and p.get('core_version')!=CURRENT_VERSION:
+  raise ValueError('live capture requires approved current Core')
  hosted=p['core_version']==CURRENT_VERSION and (p['mode']=='live' or policy is not None or preflight)
  if policy is not None and not hosted:raise ValueError('host requires current Core')
  if hosted and not preflight and policy is None:raise ValueError('host policy required')
@@ -156,7 +158,10 @@ async def capture(plan, path, output, *, policy=None, policy_sha256=None, prefli
   if loaded.project_root!=project:raise ValueError('profile project mismatch')
   if policy is not None:
    if not policy_sha256 or digest(policy)!=policy_sha256.lower():raise ValueError('policy pin mismatch')
-   rules=read(policy)
+   def unique_policy(pairs):
+    if len(dict(pairs))!=len(pairs):raise ValueError("duplicate policy key")
+    return dict(pairs)
+   rules=json.loads(Path(policy).read_text(encoding="utf-8-sig"),object_pairs_hook=unique_policy)
    authority.validate(rules,p,loaded.profile,path,profile)
    if (plan_hash,profile_hash,policy_sha256.lower())!=(digest(path),digest(profile),digest(policy)):
     raise ValueError('approved input changed')

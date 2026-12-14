@@ -8,6 +8,9 @@ on:
       - 'mcp core/requirements-0.2.5.lock'
       - "mcp core/src/**"
       - "mcp core/tests/**"
+      - "mcp core/tests_candidate/**"
+      - "mcp core/requirements-0.2.7.dev1.lock"
+      - "mcp core/reports/G05-POST-READ-P01/**"
       - "mcp core/scripts/**"
       - "mcp core/pyproject.toml"
       - "mcp core/requirements.lock"
@@ -15,12 +18,15 @@ on:
       - "mcp core/dist/**"
       - ".github/workflows/core-step04-windows.yml"
   pull_request:
-    branches: [main]
+    branches: [main, mission/task05a-tourism-independent]
     paths:
       - 'mcp core/reports/G05-CORE-026-STABILIZATION/wheel-0.2.6-manifest.json'
       - 'mcp core/requirements-0.2.5.lock'
       - "mcp core/src/**"
       - "mcp core/tests/**"
+      - "mcp core/tests_candidate/**"
+      - "mcp core/requirements-0.2.7.dev1.lock"
+      - "mcp core/reports/G05-POST-READ-P01/**"
       - "mcp core/scripts/**"
       - "mcp core/pyproject.toml"
       - "mcp core/requirements.lock"
@@ -122,3 +128,34 @@ jobs:
           path: ${{ runner.temp }}/shahab-package3-evidence
           if-no-files-found: warn
           retention-days: 30
+
+  candidate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify the explicit candidate before installation
+        run: python -B scripts/verify_wheel.py --candidate
+      - name: Install candidate in a fresh environment and run synthetic tests
+        run: |
+          set -eu
+          python -m venv ../.candidate
+          py=../.candidate/bin/python
+          if [[ "$RUNNER_OS" == "Windows" ]]; then py=../.candidate/Scripts/python.exe; fi
+          "$py" -I -m pip install -r requirements-0.2.7.dev1.lock setuptools==84.2.1
+          "$py" -I -m pip install --no-index --no-deps dist/shahab_mcp_core-0.2.7.dev1-py3-none-any.whl
+          "$py" -I -m pip check
+          "$py" -I -c 'from pathlib import Path; import sys,shahab_mcp_core as c; assert c.__version__=="0.2.7.dev1" and Path(c.__file__).resolve().is_relative_to(Path(sys.prefix).resolve()); print(c.__file__)'
+          "$py" -I -B -m unittest discover -s tests_candidate -v
+          SHAHAB_TEST_POST_WHEEL=0.2.7.dev1 SHAHAB_PACKAGE3_REPORT_DIR="$RUNNER_TEMP/candidate-reuse" "$py" -B -m unittest discover -s tests -v

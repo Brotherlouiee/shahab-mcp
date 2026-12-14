@@ -5,11 +5,12 @@ from email.parser import BytesParser
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-from current_wheel_manifest import verify_current_wheel, previous_wheel
+from current_wheel_manifest import verify_current_wheel, previous_wheel, CURRENT_VERSION
 PROJECT=tomllib.loads((ROOT/'pyproject.toml').read_text(encoding='utf-8'))['project']
-VERSION=PROJECT['version']
-if sys.argv[1:]:
-    raise SystemExit("Usage: verify_wheel.py")
+candidate = sys.argv[1:] == ["--candidate"]
+if sys.argv[1:] and not candidate:
+    raise SystemExit("Usage: verify_wheel.py [--candidate]")
+VERSION = CURRENT_VERSION
 wheel=ROOT/'dist'/f'shahab_mcp_core-{VERSION}-py3-none-any.whl'
 try:
     previous_wheel()
@@ -27,12 +28,20 @@ stable=ROOT/'dist'/'shahab_mcp_core-0.2.4-py3-none-any.whl'
 stable_hash='c26840023032216b48781f906870bda964d7379f400c2b98b2dcfa55160ce1db'
 if not stable.is_file() or hashlib.sha256(stable.read_bytes()).hexdigest()!=stable_hash:
     raise SystemExit('Stable 0.2.4 reference wheel missing or changed')
-source=ROOT/'src'/'shahab_mcp_core'
-expected={p.relative_to(source.parent).as_posix():p.read_bytes() for p in source.rglob('*')
-          if p.is_file() and p.suffix in {'.py','.json'} and '__pycache__' not in p.parts}
-with zipfile.ZipFile(ROOT/'dist'/'shahab_mcp_core-0.2.6.dev4-py3-none-any.whl') as dev:
-    if expected != {n:dev.read(n) for n in dev.namelist() if n.startswith('shahab_mcp_core/') and not n.endswith('/')}:
-        raise SystemExit("Runtime drift from accepted dev4")
+if candidate:
+    from post_candidate import MANIFEST, VERSION, WHEEL, manifest
+    wheel = WHEEL
+    data = manifest()
+    if data != json.loads(MANIFEST.read_bytes()):
+        raise SystemExit("Candidate manifest mismatch")
+    manifest_identity = dict(version=VERSION, status=data["status"], sha256=data["wheel"]["sha256"])
+    source=ROOT/'src'/'shahab_mcp_core'
+    expected={p.relative_to(source.parent).as_posix():p.read_bytes() for p in source.rglob('*')
+              if p.is_file() and p.suffix in {'.py','.json'} and '__pycache__' not in p.parts}
+else:
+    # Stable runtime must still equal its independently pinned accepted dev4.
+    with zipfile.ZipFile(ROOT/'dist'/'shahab_mcp_core-0.2.6.dev4-py3-none-any.whl') as dev:
+        expected = {n:dev.read(n) for n in dev.namelist() if n.startswith('shahab_mcp_core/') and not n.endswith('/')}
 with zipfile.ZipFile(wheel) as archive:
     if archive.testzip() is not None:raise SystemExit('Wheel CRC mismatch')
     actual={n:archive.read(n) for n in archive.namelist() if n.startswith('shahab_mcp_core/') and not n.endswith('/')}

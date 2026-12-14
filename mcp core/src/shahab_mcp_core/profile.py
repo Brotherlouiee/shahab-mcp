@@ -78,6 +78,7 @@ class BankProfile(BaseModel):
     base_url: str
     source_routes: dict[str, list[str]] = Field(default_factory=dict)
     category_routes: dict[str, list[str]] = Field(default_factory=dict)
+    read_contracts: dict[str, str] = Field(default_factory=dict)
     selectors: dict[str, str] = Field(default_factory=dict)
     content_extraction: ContentExtractionConfig = Field(default_factory=ContentExtractionConfig)
     # Optional additive banking-domain rules; old Profiles remain valid.

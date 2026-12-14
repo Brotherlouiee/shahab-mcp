@@ -1,4 +1,4 @@
-"""Ephemeral harness authority v1. Trusted local operator, one host per approved run."""
+"""Ephemeral harness authority v1/v2. Trusted local operator, one host per approved run."""
 from __future__ import annotations
 
 import hashlib
@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from uuid import uuid4
 
+from shahab_mcp_core import authorization
 from shahab_mcp_core.authorization import ReadAuthorization, ReadAuthorizationProvider
 from shahab_mcp_core.source import SourceClient
 
@@ -56,7 +57,7 @@ def read_grant(rule, bank, session):
 
 def validate(policy, plan, profile, plan_path, profile_path):
     p = policy
-    require(type(p["version"]) is int and p["version"] == VERSION)
+    require(type(p["version"]) is int and p["version"] in (VERSION, 2))
     for key in ("run_id", "mission_id", "approval_ref", "module", "bank_sha256", "mode"):
         require(isinstance(p[key], str) and p[key].strip() and p[key] == plan[key], key)
     require(p["status"] == plan["status"] == "APPROVED")
@@ -90,7 +91,18 @@ def validate(policy, plan, profile, plan_path, profile_path):
         url(u)
     require(not p["replay"] if p["mode"] == "live" else not p["cache"])
     destinations = set()
+    if p["version"] == 2:
+        require(p["mode"] == "live" and p["reads"] and not any(
+            p.get(k) for k in ("catalog_reads","redirects","cache","replay")))
     for r in p["reads"]:
+        if p["version"] == 2:
+            from shahab_mcp_core.read_flow import validate_rule
+            validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
+            require(r["contract"] not in destinations
+                    and profile.read_contracts.get(r["operation"]) == r["contract"]
+                    and expiry(r["expires"]) <= expiry(p["expires"]))
+            destinations.add(r["contract"])
+            continue
         url(r["url"])
         require(r["url"] not in destinations and r["parent"] in p["seeds"])
         destinations.add(r["url"])
@@ -137,11 +149,13 @@ def publish(path, data):
 class Host:
     """Single writer. Used bytes + outstanding unconsumed reservations <= total."""
     def __init__(self, policy, audit, seconds, *, loaded=None):
+        require(type(policy["version"]) is int and policy["version"] in (1,2))
         self.loaded = loaded
         self.p = policy
         self.audit = audit
         self.end = time.monotonic() + min(seconds, policy["seconds"], expiry(policy["expires"]) - time.time())
         self.active, self.pending, self.sessions = {}, {}, {}
+        self.flows = {}
         self.spent = set()
         self.requests = self.used = self.reserved = 0
         self.stopped = threading.Event()
@@ -234,7 +248,97 @@ class Host:
             return False
         return False
 
+    def _flow(self, owner, method, a):
+        from shahab_mcp_core.read_flow import (mapped, first_page, scope_for,
+                                               step_spec, validate_rule, wire_digest)
+        p = self.p
+        if p["mode"] != "live" or self.remaining() <= 0 or self.stopped.is_set():
+            return False
+        state = self.flows.get(owner)
+        if method == "open_flow":
+            if set(a) != {"bank_id","session_id","operation","contract","filters"}:
+                return False
+            session = a["session_id"]
+            if (not session or a["bank_id"] != p["bank_id"] or self.sessions.setdefault(owner, session) != session
+                    or state and state["phase"] in ("held","active")):
+                return False
+            for r in p["reads"]:
+                if (r["contract"] == a["contract"] and r["operation"] == a["operation"]
+                        and r["contract"] not in self.spent and expiry(r["expires"]) > time.time()
+                        and json.dumps(r["filters"], sort_keys=True) == json.dumps(a["filters"], sort_keys=True)):
+                    self.spent.add(r["contract"])
+                    self.flows[owner] = dict(rule=r, index=0, parent=None, phase="ready",
+                                             until=min(expiry(r["expires"]), time.time()+300))
+                    return dict(rule=r, run=p["run_id"])
+            return False
+        if method == "close_flow":
+            if (not state or state["phase"] == "active"
+                    or a != dict(session_id=self.sessions[owner], contract=state["rule"]["contract"])):
+                return False
+            del self.flows[owner]
+            self.pending.pop(owner, None)
+            return True
+        if not state or state["until"] <= time.time():
+            return False
+        rule, i = state["rule"], state["index"]
+        verb, url, accept = step_spec(rule, i)
+        if method == "bind_step":
+            if (state["phase"] != "ready" or i >= rule["pages"] + int(bool(rule["form"]))
+                    or set(a) != {"scope","size","mime","body_hash","headers","identity"}):
+                return False
+            scope = scope_for(p["bank_id"], self.sessions[owner], p["run_id"], rule, i, state["parent"])
+            if a["scope"] != scope or type(a["size"]) is not int:
+                return False
+            mime, extra = validate_rule(rule, p["domains"], p["response_bytes"])
+            expected = b""
+            if verb == "GET":
+                mime, extra = None, {}
+            else:
+                if not 0 < a["size"] <= rule["max_request_bytes"]:
+                    return False
+                # Dynamic bytes are validated in the trusted worker. Only their commitment
+                # crosses the mailbox. For static content independently recompute it here.
+                if rule["csrf"] or i > int(bool(rule["form"])):
+                    expected = None
+                else:
+                    expected = mapped(rule, page=first_page(rule))[0]
+            if expected is not None and (len(expected) != a["size"] or
+                    hashlib.sha256(expected).hexdigest() != a["body_hash"]):
+                return False
+            protected = {k:hashlib.sha256(v.encode()).hexdigest() for k,v in extra.items()}
+            if verb == "POST" and rule["cookie"]:
+                protected["Cookie"] = a["headers"].get("Cookie")
+            if (a["mime"] != mime or a["headers"] != protected
+                    or not all(isinstance(h,str) and re.fullmatch("[0-9a-f]{64}",h)
+                               for h in [a["body_hash"], *protected.values()])
+                    or a["identity"] != wire_digest(verb,url,mime,accept,a["body_hash"],protected,scope)):
+                return False
+            grant = uuid4().hex
+            state.update(phase="held", grant=grant, identity=a["identity"], size=a["size"])
+            return grant
+        if (method != "reserve" or state["phase"] != "held"
+                or set(a) != set("bank_id operation exact_url method request_bytes max_response_bytes deadline_seconds grant identity".split())
+                or (a["grant"],a["identity"],a["bank_id"],a["operation"],a["exact_url"],a["method"],
+                    a["request_bytes"],a["max_response_bytes"]) != (state["grant"],state["identity"],
+                    p["bank_id"],rule["operation"],url,verb,state["size"],rule["max_bytes"])
+                or not number(a["deadline_seconds"]) or a["deadline_seconds"] > self.remaining()):
+            return False
+        state["phase"] = "closed"
+        self.pending[owner] = (rule["operation"],url,verb,state["size"],rule["max_bytes"],state["until"])
+        return True
+
     def handle(self, owner, method, a):
+        with self.lock:
+            return self._handle(owner, method, a)
+
+    def _handle(self, owner, method, a):
+        v2 = self.p.get("version") == 2
+        if v2 and method not in ("record","settle"):
+            decision = self._flow(owner, method, a)
+            if method != "reserve" or not decision:
+                return decision
+            a = {k:v for k,v in a.items() if k not in ("grant","identity")}
+
         p = self.p
         if method in ("record", "settle"):
             token = a["token"]
@@ -256,6 +360,16 @@ class Host:
                     require(False, "ambiguous settlement")
                 require(a["outcome"] in ("response","transport_error","retry","redirect"))
                 self.reserved -= row["left"]
+                if v2:
+                    state = self.flows[owner]
+                    state["phase"] = "closed"
+                    if a["outcome"] == "response":
+                        require(re.fullmatch("[0-9a-f]{64}", a["response_sha256"]))
+                        if not state["index"] and state["rule"]["csrf"]:
+                            state["until"] = min(state["until"], time.time()+state["rule"]["csrf"]["ttl"])
+                        state.update(phase="ready", parent=a["response_sha256"], index=state["index"]+1)
+                        self.log("redacted_response", index=row["index"], sha256=a["response_sha256"],
+                                 request_sha256=state["identity"], redacted=True, replay=False)
                 del self.active[token]
                 self.log("settled", index=row["index"], count=n, outcome=a["outcome"])
             return True
@@ -273,14 +387,16 @@ class Host:
                     and number(timeout) and timeout <= self.remaining()
                     and self.requests < p["requests"] and self.used+self.reserved+limit <= p["total_bytes"]):
                 return False
-            if not (op == SEED and verb == "GET" and size == 0 and (url in p["seeds"] or self.catalog_allowed(url, limit, timeout))):
+            if v2 or not (op == SEED and verb == "GET" and size == 0 and (url in p["seeds"] or self.catalog_allowed(url, limit, timeout))):
                 expected = self.pending.pop(owner, None)
                 if not expected or expected[:4] != (op,url,verb,size) or limit > expected[4]:
                     return False
-                if time.time()+timeout > expected[5]:
+                if time.time() + (0 if v2 else timeout) > expected[5]:
                     return False
             self.pending.pop(owner, None)
             token = uuid4().hex
+            if v2:
+                self.flows[owner]["phase"] = "active"
             self.requests += 1
             self.reserved += limit
             self.active[token] = dict(owner=owner, index=self.requests, left=limit, limit=limit)
@@ -317,7 +433,7 @@ class Host:
         return False
 
 
-class Provider(ReadAuthorizationProvider):
+class Provider(getattr(authorization, "ReadFlowProvider", ReadAuthorizationProvider)):
     def __init__(self, path):
         self.path = Path(path)
         self.seq = 0
@@ -342,14 +458,23 @@ class Provider(ReadAuthorizationProvider):
                 time.sleep(.003)
             raise TimeoutError("host unavailable")
 
+    def open_flow(self, **selection):
+        return self.rpc("open_flow", **selection)
+
+    def close_flow(self, **selection):
+        return self.rpc("close_flow", **selection)
+
+    def bind_step(self, **identity):
+        return self.rpc("bind_step", **identity)
+
     def reserve_dispatch(self, **args):
         return self.rpc("reserve", **args) or None
 
     def record_response_bytes(self, reservation, count):
         return self.rpc("record", token=reservation, count=count) is True
 
-    def settle_dispatch(self, reservation, *, response_bytes, outcome):
-        if not self.rpc("settle", token=reservation, response_bytes=response_bytes, outcome=outcome):
+    def settle_dispatch(self, reservation, *, response_bytes, outcome, **evidence):
+        if not self.rpc("settle", token=reservation, response_bytes=response_bytes, outcome=outcome, **evidence):
             self.failed = True
             raise ValueError("invalid settlement")
 
