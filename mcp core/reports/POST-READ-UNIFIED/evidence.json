@@ -1064,18 +1064,18 @@
       "status": "completed"
     },
     {
-      "conclusion": null,
+      "conclusion": "success",
       "head_sha": "7c58de5b871dabb18ad78dd48bbc2cb9f8c8051a",
       "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49342384493/job/151840929082",
       "name": "candidate (windows-latest)",
-      "status": "in_progress"
+      "status": "completed"
     },
     {
-      "conclusion": null,
+      "conclusion": "success",
       "head_sha": "7c58de5b871dabb18ad78dd48bbc2cb9f8c8051a",
       "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49342384537/job/151840928987",
       "name": "harness (windows-latest)",
-      "status": "in_progress"
+      "status": "completed"
     },
     {
       "conclusion": "success",

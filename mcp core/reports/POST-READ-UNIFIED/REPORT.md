@@ -97,3 +97,5 @@ Get-FileHash "$dir\owner-result.json" -Algorithm SHA256
 محلی روی Python 3.12 لینوکس، ۸۰ از ۸۰ آزمون اختصاصی و ۱۴۷ از ۱۴۷ رگرسیون موفق شد. از ۱۵۳ ردیف، ۳۷ PASS_NEW و ۲ PASS_EXISTING در محدودهٔ شاهد، ۱۰۶ GAP، ۵ BLOCKED و ۳ خارج از معنای POST هستند. موفقیت آزمون‌ها وضعیت PARTIAL را تغییر نمی‌دهد.
 
 [اجرای ویندوز روی 2fc7290](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49341269961/job/151836896492) خطای PermissionError را هنگام بازکردن response.json در close_flow ثبت کرد. شمارهٔ تبادل ۶، زمان باقی‌مانده ۵۹٫۸۹ ثانیه و رزرو باز صفر بود. در 7c58de5 خواندن فایل نیز به همان کنترل محدود فایل اضافه شد. آزمون test_denied_mailbox_open_does_not_repeat_dispatch با خطای موقت در هر دو سمت، ثبت فقط یک ارسال را بررسی می‌کند. منشأ خطای سیستم‌عامل یا ارتباط آن با شکست قدیمی فرم هنوز اثبات نشده است.
+
+هر ۸ بررسی CI در Windows و Linux روی [کد 7c58de5](https://github.com/Brotherlouiee/shahab-mcp/commit/7c58de5b871dabb18ad78dd48bbc2cb9f8c8051a/checks) موفق شد. نتیجه و پیوند هر اجرا در evidence ثبت است. کامیت‌های بعدی صرفاً گزارش هستند و اجرای CI جداگانه ندارند.
