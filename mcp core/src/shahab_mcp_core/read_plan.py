@@ -1,6 +1,5 @@
 """Policy v3. A finite list of public reads followed by a bounded final page step."""
 from http.cookies import SimpleCookie
-import json
 import re
 from urllib.parse import parse_qs, urlsplit
 
@@ -12,8 +11,8 @@ from .read_result import document, locate, one, project, scalar, validate_profil
 
 TOKEN_HEADERS = {"X-CSRF-Token", "X-XSRF-Token", "X-Request-Token"}
 SOURCES = {"html": {"form", "name", "attr"}, "header": {"name"}, "cookie": {"name"},
-           "json": {"path"}, "xml": {"path"}, "text": set()}
-TYPES = {"html": {"text/html"}, "json": {"application/json"}, "text": {"text/plain"},
+           "json": {"path"}, "xml": {"path"}, "text": set(), "link": {"id", "url"}}
+TYPES = {"link": {"text/html"}, "html": {"text/html"}, "json": {"application/json"}, "text": {"text/plain"},
          "xml": {"application/xml", "application/soap+xml", "text/xml"}}
 
 
@@ -29,6 +28,8 @@ def at(rule, index):
 def validate_source(source, step):
     kind = source["kind"]
     check(set(source) == {"kind"} | SOURCES[kind] and step["accept"] in TYPES.get(kind, MEDIA))
+    if kind == "link":
+        check(ID.fullmatch(source["id"]) and source["url"] == step["url"])
     if kind == "html":
         check(0 < len(source["form"]) <= 128 and 0 < len(source["name"]) <= 128
               and source["attr"] in ("value", "label", "data-code", "submit"))
@@ -47,6 +48,14 @@ def metadata(step):
     if codec is None:
         return None, {}
     kind = codec["kind"]
+    keys = {"kind", "schema"}
+    if kind == "multipart":
+        keys.add("boundary")
+    if kind in ("xml","soap11","soap12"):
+        keys.update(("namespace","operation"))
+        if kind != "xml":
+            keys.add("action")
+    check(set(codec) == keys)
     if kind == "multipart":
         check(re.fullmatch(r"[A-Za-z0-9_-]{12,70}", codec["boundary"]))
         return "multipart/form-data; boundary=" + codec["boundary"], {}
@@ -64,11 +73,14 @@ def validate_plan(r, domains, limit):
                          ("max_request_bytes", 65536), ("pages", 20)):
         check(type(r[key]) is int and 1 <= r[key] <= maximum)
     steps, cookies = r["steps"], r["cookies"]
+    check(type(cookies) is dict and type(r["pairs"]) is list)
     check(type(steps) is list and 1 <= len(steps) <= 12 and len(cookies) <= 12
           and count(r) * r["max_bytes"] <= 20_000_000)
     origin = endpoint(steps[0]["url"], domains)
     for name, path in cookies.items():
         check(ID.fullmatch(name) and re.fullmatch(r"/[a-zA-Z0-9_/.-]{0,255}", path))
+    check(isinstance(r["filters"], dict) and len(r["filters"]) <= 128
+          and all(ID.fullmatch(k) for k in r["filters"]) and len(r["pairs"]) <= 32)
     for pair in r["pairs"]:
         check(set(pair) == {"parent", "child", "allowed"} and 0 < len(pair["allowed"]) <= 512
               and [r["filters"][pair["parent"]], r["filters"][pair["child"]]] in pair["allowed"])
@@ -78,11 +90,14 @@ def validate_plan(r, domains, limit):
         target = endpoint(step["url"], domains)
         check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.netloc == origin.netloc
               and step["accept"] in MEDIA and str(httpx.URL(step["url"])) == step["url"])
+        check(type(step["send"]) is list and type(step["set"]) is list
+              and all(len(set(step[k])) == len(step[k]) for k in ("set","send")))
         check(set(step["send"]) <= available and set(step["set"]) <= cookies.keys())
         for name in set(step["send"] + step["set"]):
             path = cookies[name]
             check(target.path == path or target.path.startswith(path.rstrip("/") + "/"))
-        check(len(step["bindings"]) <= 32)
+        check(type(step["bindings"]) is list and len(step["bindings"]) <= 32)
+        check(len({(b["to"], b["name"]) for b in step["bindings"]}) == len(step["bindings"]))
         for key, value in step["headers"].items():
             check(value.isascii() and value.isprintable() and (
                 key == "Origin" and value == "https://" + origin.netloc or
@@ -94,19 +109,21 @@ def validate_plan(r, domains, limit):
             check(set(binding) == set("from source to name ttl schema optional".split())
                   and type(binding["ttl"]) is int and 1 <= binding["ttl"] <= 120
                   and type(binding["optional"]) is bool)
+            check(binding["from"] in ids and binding["source"]["kind"] != "link")
             validate_source(binding["source"], steps[ids[binding["from"]]])
             _validate(binding["schema"], _MISSING, "json", [128])
             name = binding["name"]
             if binding["to"] == "body":
                 fields.append(name)
             elif binding["to"] == "header":
-                check(name in TOKEN_HEADERS and not binding["optional"]
-                      and sum(b["to"] == "header" and b["name"] == name for b in step["bindings"]) == 1)
+                check(name in TOKEN_HEADERS and not binding["optional"])
             else:
                 # A public, pre-approved exact query is the only allowed URL binding.
                 check(binding["to"] == "query" and binding["source"]["kind"] in ("json", "html", "xml")
                       and not binding["optional"] and binding["schema"].get("enum") ==
                       [one(parse_qs(target.query, strict_parsing=True)[name])])
+        if i == len(steps)-1:
+            check(step["mapping"].keys() == r["filters"].keys())
         if i == len(steps)-1 and r["paging"]:
             paging = r["paging"]
             check(set(paging) == {"kind", "field", "source"} and paging["kind"] in ("page", "offset", "cursor"))
@@ -128,7 +145,9 @@ def validate_plan(r, domains, limit):
             metadata(step)
         ids[step["id"]] = i
         available.update(step["set"])
-    check(steps[-1]["method"] == "POST" and (r["paging"] is not None or r["pages"] == 1))
+    check(steps[-1]["method"] == "POST")
+    if not r["paging"]:
+        check(r["paging"] is None and r["pages"] == 1)
     validate_profile(r["result"], steps[-1]["accept"])
 
 
@@ -147,13 +166,17 @@ def controls(doc, source):
         if kind in ("checkbox", "radio") and not tag.has_attr("checked"):
             continue
         if tag.name == "select":
-            choices = [o for o in tag.find_all("option") if not o.has_attr("disabled")
-                       and not o.find_parent("optgroup", disabled=True)]
+            choices = tag.find_all("option")
             selected = [o for o in choices if o.has_attr("selected")]
             if not tag.has_attr("multiple"):
                 check(len(selected) <= 1)
-                selected = selected or choices[:1]
+                if not selected and tag.get("size", "1") == "1":
+                    selected = [o for o in choices if not o.has_attr("disabled")
+                                and not o.find_parent("optgroup", disabled=True)][:1]
             for option in selected:
+                if option.has_attr("disabled") or option.find_parent("optgroup", disabled=True):
+                    continue
+                check(attr != "data-code" or option.has_attr(attr))
                 text = option.get_text(strip=True)
                 values.append(option.get("label", text) if attr == "label" else option.get(attr, text))
         elif attr == "data-code":
@@ -168,6 +191,13 @@ def controls(doc, source):
 
 def extract(source, doc, headers, changed):
     kind = source["kind"]
+    if kind == "link":
+        links = doc.find_all("a", id=source["id"])
+        if not links:
+            return []
+        link = one(links)
+        check(link.get("href") == source["url"] and link.has_attr("data-next"))
+        return [link["data-next"]]
     if kind == "html":
         return controls(doc, source)
     if kind == "cookie":
@@ -229,7 +259,9 @@ def request_parts(rule, step, stored, page, expires, jar):
     if step["method"] == "GET":
         return None, None, extra, expires
     if page is not None:
-        fields[rule["paging"]["field"]] = str(page)
+        key = rule["paging"]["field"]
+        spec = step["codec"]["schema"]["properties"][key]
+        fields[key] = page if spec["type"] == "integer" else str(page)
     body, mime, headers = encode_read(step["codec"], fields)
     check(len(body) <= rule["max_request_bytes"])
     return body, mime, extra | headers, expires
@@ -259,7 +291,9 @@ def run_plan(client, session, run, rule, expires, limit):
     from .models import response
 
     check(type(limit) is int and 1 <= limit <= 1024)
-    now = lambda: client._clock().timestamp()
+    def now():
+        return client._clock().timestamp()
+
     expires = min(expires, now() + rule["ttl"])
     stored, secrets, seen = {}, set(), set()
     rows, sources = [], []
@@ -273,7 +307,7 @@ def run_plan(client, session, run, rule, expires, limit):
         parts = request_parts(rule, step, stored, page, expires, jar)
         check(now() < parts[-1])
         result, headers = dispatch(client, session, run, rule, i, parent, *parts)
-        check(now() < expires)
+        check(now() < parts[-1])
         parent = result.sha256
         sources.append(result.source_ref())
         changed = receive_cookies(rule, step, jar, headers)
@@ -291,7 +325,7 @@ def run_plan(client, session, run, rule, expires, limit):
             values = extract(source, doc, headers, changed)
             if values:
                 next_value = one(values)
-            elif source["kind"] not in ("header", "html"):
+            elif source["kind"] not in ("header", "html", "link"):
                 status = "partial"
                 break
             if next_value == "":
@@ -317,6 +351,8 @@ def run_plan(client, session, run, rule, expires, limit):
             break
         seen.add(next_value)
         page = next_value
-    public = json.dumps(rows, ensure_ascii=False)
-    check(not any(v in public for v in secrets))
+    check(now() < expires)
+    for row in rows:
+        for value in row.values():
+            check(not any(v in str(value) for v in secrets))
     return response(status, {"items": rows[:limit]}, sources=sources, freshness="live")

@@ -272,7 +272,7 @@ class Host:
                         and json.dumps(r["filters"], sort_keys=True) == json.dumps(a["filters"], sort_keys=True)):
                     self.spent.add(r["contract"])
                     self.flows[owner] = dict(rule=r, index=0, parent=None, phase="ready",
-                                             until=min(expiry(r["expires"]), time.time()+r.get("ttl", 300),), times={})
+                                             until=min(expiry(r["expires"]), time.time()+r.get("ttl", 300)), times={})
                     return dict(rule=r, run=p["run_id"])
             return False
         if method == "close_flow":
@@ -337,7 +337,8 @@ class Host:
                     if binding["to"] == "header":
                         name = binding["name"]
                         protected[name] = a["headers"].get(name)
-            if step["send"] if v3 else verb == "POST" and rule["cookie"]:
+            use_cookie = step["send"] if v3 else verb == "POST" and rule["cookie"]
+            if use_cookie:
                 protected["Cookie"] = a["headers"].get("Cookie")
             if (a["mime"] != mime or a["headers"] != protected
                     or not all(isinstance(h,str) and re.fullmatch("[0-9a-f]{64}",h)

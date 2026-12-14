@@ -292,7 +292,7 @@ class ReadTests(unittest.TestCase):
             plan = dict(status="APPROVED",approval_ref="fixture",mode="live",deadline_seconds=10,
                         questions=[dict(id=i,text="fixture") for i in range(1,21)],
                         calls=[dict(key=k,tool=k,questions=list(range(1,21))) for k in runner.TOOLS])
-            for version in ("0.2.5","bad","0.2.7.dev1"):
+            for version in ("0.2.5","bad","0.2.7.dev1","0.2.7.dev2"):
                 plan.update(core_version=version)
                 write(path,plan)
                 with self.assertRaisesRegex(ValueError,"approved current"):

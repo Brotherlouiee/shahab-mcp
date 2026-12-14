@@ -151,7 +151,7 @@ def validate_profile(profile, mime):
     if (set(profile) != {"path", "fields", "empty"} or not fields or len(fields) > 32
             or len(set(fields.values())) != len(fields) or not set(fields.values()) <= _PUBLIC
             or any(not 0 < len(k) <= 128 or re.search(
-                r"token|cookie|secret|password|credential|authorization|session|account|card|iban|csrf|رمز|حساب|کارت",
+                r"token|cookie|secret|password|private|credential|authorization|session|account|card|iban|csrf|رمز|حساب|کارت",
                 k, re.I) for k in fields)):
         raise ValueError("invalid_projection")
     path = profile["path"]

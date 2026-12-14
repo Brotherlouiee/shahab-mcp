@@ -1,0 +1,216 @@
+"""One isolated candidate call per approval. The stable runner never imports this file."""
+import argparse
+import asyncio
+import importlib.metadata as md
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import zipfile
+
+HERE = Path(__file__).resolve()
+sys.path.insert(0, str(HERE.parent))
+import post_candidate as candidate
+import test_host_authority as host
+from test_host_authority import require, digest
+from shahab_mcp_core.profile import load_profile
+from shahab_mcp_core.read_codec import strict_loads
+
+ROOT = HERE.parents[1]
+KINDS = ("json", "form", "multipart", "xml")
+# A Latin square varies the output independently of the input codec.
+CASES = [(kind, fmt, ("multi","single","consecutive","form")[(i-j)%4])
+         for i,kind in enumerate(KINDS) for j,fmt in enumerate(KINDS)]
+
+
+def verify(version, wheel, manifest, lock):
+    import shahab_mcp_core as core
+    require(sys.flags.isolated and not sys.flags.optimize and sys.prefix != sys.base_prefix
+            and sys.version_info[:2] == (3,12) and not any(os.environ.get(k) for k in
+                ("PYTHONPATH","PYTHONHOME","PYTHONSTARTUP","PYTHONINSPECT","LD_PRELOAD")))
+    require(md.version("mcp") == "2.3.0" and md.version("setuptools") == "84.2.1")
+    require(version == candidate.VERSION == md.version("shahab-mcp-core") == core.__version__)
+    require((wheel,manifest,lock) == tuple(map(digest,(candidate.WHEEL,candidate.MANIFEST,candidate.LOCK))))
+    require(strict_loads(candidate.MANIFEST.read_bytes()) == candidate.manifest())
+    for line in candidate.LOCK.read_text().splitlines():
+        if line and not line.startswith("#") and (";" not in line or sys.platform == "win32"):
+            key, pin = line.split(";")[0].split("==")
+            require(md.version(key) == pin)
+    package = Path(core.__file__).resolve().parent
+    require(package.is_relative_to(Path(sys.prefix).resolve()))
+    with zipfile.ZipFile(candidate.WHEEL) as archive:
+        require({f.relative_to(package.parent).as_posix():f.read_bytes() for f in package.rglob("*")
+                 if f.is_file() and "__pycache__" not in f.parts} ==
+                {n:archive.read(n) for n in archive.namelist() if n.startswith("shahab_mcp_core/") and not n.endswith("/")})
+
+
+def approved(folder, pin, artifact):
+    """The owner supplies the digest independently of the approved files."""
+    path = folder/"approval.json"
+    require(pin and digest(path)==pin)
+    approval = strict_loads(path.read_bytes())
+    policy = strict_loads((folder/"policy.json").read_bytes())
+    require(approval == dict(status="APPROVED",purpose="candidate-public-read",artifact=artifact,
+        authorization_ref=policy["approval_ref"],policy_sha256=digest(folder/"policy.json"),
+        runner_sha256=digest(HERE)))
+    require(policy["approval_ref"].strip() and policy["approval_ref"] != "fixture-only")
+    return policy
+
+
+def inputs(folder, policy, wheel):
+    plan_path, profile = folder/"plan.json", folder/"bank.json"
+    plan = strict_loads(plan_path.read_bytes())
+    loaded = load_profile(profile)
+    require(policy["version"]==3 and policy["core_sha256"]==wheel and len(policy["reads"])==1
+            and policy["bank_sha256"]==digest(HERE) and not loaded.profile.runtime.replay_directory)
+    host.validate(policy,plan,loaded.profile,plan_path,profile)
+    rule = policy["reads"][0]
+    require(rule["operation"]=="branches" and set(rule["filters"])==
+            {"province","city","branch_code","query","sort"})
+    require(plan["authorization_ref"]==policy["approval_ref"] and plan["read_only_ref"]==rule["evidence"]
+            and plan["read_only_ref"].strip() and plan["deadline_seconds"] >= policy["seconds"]
+            and plan.get("budgets",{}).get("deadline_seconds",policy["seconds"]) >= policy["seconds"])
+    return loaded, profile, rule
+
+
+WORKER = r'''
+import sys, socket, hashlib, json
+from pathlib import Path
+scripts, mailbox, profile, pins, mode, order = sys.argv[1:]
+if mode=="fixture":
+    def offline(event,args):
+        if (event=="socket.connect" and args[1][0] in ("127.0.0.1","::1")
+                and sys._getframe(1).f_code is socket._fallback_socketpair.__code__):
+            return
+        if event in ("socket.connect","socket.getaddrinfo","socket.sendto"):
+            raise PermissionError("offline")
+    sys.addaudithook(offline)
+for path,pin in json.loads(pins).items():
+    if hashlib.sha256(Path(path).read_bytes()).hexdigest()!=pin:
+        raise ValueError("pin mismatch")
+sys.path.insert(0,scripts)
+from shahab_mcp_core.adapter import GenericBankAdapter
+from shahab_mcp_core.server import run_stdio
+from shahab_mcp_core.source import SourceClient
+from shahab_mcp_core.profile import load_profile
+from test_host_authority import Provider
+provider=Provider(mailbox)
+loaded=load_profile(profile)
+class Sample(GenericBankAdapter):
+    def _branches(self,province=None,city=None,branch_code=None,query=None,limit=50,page_token=None):
+        if page_token is not None:
+            raise ValueError("external cursor unavailable")
+        filters=dict(province=province,city=city,branch_code=branch_code,query=query,sort=json.loads(order))
+        return self._read_contract("branches",filters,limit=self._limit(limit,200))
+transport=None
+if mode=="fixture":
+    import httpx
+    sys.path.insert(0,str(Path(scripts).parent/"tests_candidate"))
+    from r01_fixture import reply
+    page=0
+    def observe(req):
+        global page
+        if req.url.path=="/search":
+            page+=1
+        return reply(req,page)
+    transport=httpx.MockTransport(observe)
+elif mode!="approved":
+    raise ValueError("mode")
+source=SourceClient(loaded,transport=transport)
+run_stdio(loaded,adapter=Sample(loaded,client=source,authorization_provider=provider),authorization_provider=provider)
+'''
+
+
+async def run(folder, work, policy, artifact, *, live=False, ready=False):
+    from mcp import Client
+    from mcp.client.stdio import StdioServerParameters
+    loaded, profile, rule = inputs(folder,policy,artifact["wheel"])
+    args = rule["filters"].copy()
+    order = args.pop("sort")
+    pins = {f:digest(f) for f in (profile,folder/"policy.json",folder/"plan.json",HERE,
+        Path(host.__file__),candidate.WHEEL,candidate.LOCK,candidate.MANIFEST)}
+    if live:
+        pins[folder/"approval.json"] = digest(folder/"approval.json")
+        require(rule["evidence"]!="synthetic-search-reviewed" and
+                all(not d.endswith(".test") for d in policy["domains"]))
+        if ready:
+            return dict(status="READY_FOR_APPROVED_LIVE")
+        # A reviewed plan cannot be silently retried by restarting this launcher.
+        with (folder/"dispatch.started").open("x") as marker:
+            marker.write(pins[folder/"approval.json"])
+    audit = work/"audit.jsonl"
+    h = host.Host(policy,audit,policy["seconds"],loaded=loaded)
+    h.pins = pins
+    try:
+        params = StdioServerParameters(command=sys.executable,cwd=str(work),args=["-I","-B","-c",WORKER,
+            str(HERE.parent),str(h.channel()),str(profile),json.dumps({str(k):v for k,v in pins.items()}),
+            "approved" if live else "fixture",json.dumps(order)])
+        async with asyncio.timeout(policy["seconds"]), Client(params,read_timeout_seconds=policy["seconds"]) as client:
+            require(len((await client.list_tools()).tools)==15)
+            result = (await client.call_tool(loaded.profile.tool_prefix+"_branches",args)).structured_content
+            require(result["status"] in ("ok","not_found"))
+    finally:
+        h.close()
+    require(not h.failure and not h.active and not h.flows and h.reserved==0 and h.requests==len(result["sources"])>0)
+    rows = result["data"]["items"]
+    if not live:
+        from r01_fixture import SECRETS
+        count = rule["pages"]
+        require(result["status"]=="ok" and len(rows)==count and h.requests==len(rule["steps"])+count-1)
+        for secret in (*SECRETS,"cursor_nonce"):
+            require(secret not in json.dumps(result) and not any(
+                secret.encode() in p.read_bytes() for p in work.rglob("*") if p.is_file()))
+    receipts = [json.loads(line) for line in audit.read_text().splitlines()]
+    pairs = [[r["request_sha256"],r["sha256"]] for r in receipts if r.get("redacted")]
+    require(len(pairs)==h.requests)
+    return dict(status="LIVE_PASS" if live else "PREFLIGHT_PASS",requests=h.requests,decoded_bytes=h.used,
+                records=len(rows),policy=pins[folder/"policy.json"],receipts=pairs)
+
+
+async def preflight(artifact):
+    sys.path.insert(0,str(ROOT/"tests_candidate"))
+    from test_read_flow import fixture, write
+    from r01_fixture import configure
+    evidence = []
+    for kind,fmt,mode in CASES:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            p,plan,_,path,_ = fixture(root,kind,core=artifact["wheel"])
+            rule = configure(p,kind,mode,fmt)
+            plan["bank_sha256"] = p["bank_sha256"] = digest(HERE)
+            plan.update(authorization_ref=p["approval_ref"],read_only_ref=rule["evidence"])
+            p["plan_sha256"] = digest(write(path,plan))
+            write(root/"policy.json",p)
+            row = await run(root,root,p,artifact)
+            evidence.append(dict(codec=kind,response=rule["steps"][-1]["accept"],mode=mode,**row))
+    return dict(status="PREFLIGHT_PASS",matrix=evidence)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("mode",choices=("preflight","ready","live"))
+    for name in ("version","wheel","manifest","lock"):
+        parser.add_argument("--"+name,required=True)
+    parser.add_argument("--bundle",type=Path)
+    parser.add_argument("--approval-sha256")
+    ns = parser.parse_args()
+    artifact = {k:getattr(ns,k) for k in ("version","wheel","manifest","lock")}
+    verify(**artifact)
+    if ns.mode=="preflight":
+        require(not ns.bundle and not ns.approval_sha256)
+        result = asyncio.run(preflight(artifact))
+    else:
+        folder = ns.bundle.resolve(strict=True)
+        policy = approved(folder,ns.approval_sha256,artifact)
+        with tempfile.TemporaryDirectory() as work:
+            result = asyncio.run(run(folder,Path(work),policy,artifact,live=True,ready=ns.mode=="ready"))
+    print(json.dumps(dict(artifact=artifact,**result)))
+
+
+if __name__=="__main__":
+    try:
+        main()
+    except Exception:
+        print('{"status":"BLOCKED"}')
+        sys.exit(1)

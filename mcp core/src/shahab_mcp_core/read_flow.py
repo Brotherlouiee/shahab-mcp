@@ -173,10 +173,11 @@ def _steps(client, session, run, rule, limit):
         try:
             return run_plan(client, session, run, rule, expires, limit)
         except SourceError as exc:
-            code = exc.code
+            failure = SourceError(exc.code, status_code=exc.status_code, network_attempts=exc.network_attempts,
+                                  response_body_bytes=exc.response_body_bytes)
         except Exception:
-            code = "invalid_read_flow"
-        raise SourceError(code)
+            failure = SourceError("invalid_read_flow")
+        raise failure
     token = cookie = parent = None
     page = first_page(rule)
     seen, rows, sources = set(), [], []

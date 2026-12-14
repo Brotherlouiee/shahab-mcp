@@ -29,14 +29,15 @@ def control(name, attr="value"):
     return dict(kind="html", form="catalog", name=name, attr=attr)
 
 
-def configure(policy, kind="json", mode="multi"):
+def configure(policy, kind="json", mode="multi", response_kind=None):
     policy["version"] = 3
     r = policy["reads"][0]
     codec, mapping, url = (r.pop(k) for k in ("codec", "mapping", "url"))
     for k in ("form", "csrf", "cookie", "accept"):
         del r[k]
     props = codec["schema"]["properties"]
-    fmt = MEDIA[kind]
+    response_kind = response_kind or kind
+    fmt = MEDIA[response_kind]
     steps = []
     r.update(steps=steps, cookies={}, ttl=120, pairs=[dict(parent="province", child="city", allowed=[["P","C"]])])
     def step(name, method, url, accept, codec=None, mapping=None, send=None, issued=None):
@@ -78,16 +79,16 @@ def configure(policy, kind="json", mode="multi"):
         "application/xml": (["{urn:x}catalog","{urn:x}rows","{urn:x}entry"], {"{urn:x}نام":"title"}),
         "text/plain": ([], {"text":"text"})}[fmt]
     r["result"] = dict(path=path,fields=fields,empty=True)
-    if mode == "multi" and kind in ("json", "form", "multipart"):
+    if mode == "multi" and response_kind in ("json", "form", "multipart"):
         paging, source = {"json":("cursor",dict(kind="json",path=["next"])),
                           "form":("page",dict(kind="header",name="X-Next-Page")),
-                          "multipart":("offset",dict(kind="xml",path=["{urn:x}next"]))}[kind]
+                          "multipart":("offset",dict(kind="xml",path=["{urn:x}next"]))}[response_kind]
         props["position"] = STRING
         r.update(pages=2,paging=dict(kind=paging,field="position",source=source))
     return r
 
 
-def reply(req):
+def reply(req, page=None):
     assert req.url.host == "alpha.example.test" and req.headers["Origin"] == BASE
     assert req.headers["X-Requested-With"] == "XMLHttpRequest" and req.headers["Referer"] == BASE+"/form"
     if req.url.path == "/form":
@@ -105,23 +106,23 @@ def reply(req):
         if b"plain_nonce" in req.content:
             assert req.headers["cookie"] == "sid=rotation_nonce; zone=zone_nonce"
     if req.headers["accept"] == "application/json":
-        second = b"cursor_nonce" in req.content
+        second = page == 2 or b"cursor_nonce" in req.content
         return httpx.Response(200,json={"data":{"فهرست":[{"کد":"02" if second else "01","private":TOKEN}]},
                                       "next":None if second or "cookie" not in req.headers else "cursor_nonce"})
     if req.headers["accept"] == "text/html":
-        values = parse_qs(req.content.decode(),keep_blank_values=True)
-        if "cookie" in req.headers:
+        values = parse_qs(req.content.decode(),keep_blank_values=True) if req.headers["content-type"] == "application/x-www-form-urlencoded" else {}
+        if values and "cookie" in req.headers:
             assert values["areas[]"] == ["east","west"] and values["labels"] == ["شرق","غرب"]
             assert values["blank"] == [""] and values["note"] == ["آزمایشی"] and values["flag"] == ["yes"]
-        second = values.get("position") == ["2"]
+        second = page == 2 or values.get("position") == ["2"]
         headers = {"Content-Type":"text/html"}
-        if not second and "position" in values:
+        if not second and ("position" in values or page==1 and "cookie" in req.headers):
             headers["X-Next-Page"] = "2"
         return httpx.Response(200,headers=headers,content=(
             '<section id="cards"><div data-row><span data-field="عنوان">'+
             ("دوم" if second else "اول")+'</span></div></section>').encode())
     if req.headers["accept"] == "application/xml":
-        second = b'name="position"\r\n\r\n1' in req.content
+        second = page == 2 or b'name="position"\r\n\r\n1' in req.content
         body = '<catalog xmlns="urn:x"><rows><entry><نام>'+("ب" if second else "الف")+'</نام></entry></rows>'
         return httpx.Response(200,headers={"Content-Type":"application/xml"},
                               content=(body+"<next>"+("" if second else "1")+"</next></catalog>").encode())

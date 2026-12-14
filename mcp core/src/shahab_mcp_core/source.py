@@ -573,7 +573,8 @@ class SourceClient:
                              request.headers["accept"], sha256(request.content).hexdigest(),
                              effective, scope)
         allowed = {"Cookie", "SOAPAction"}
-        if grant and isinstance(scope, list) and len(scope) == 10 and scope[8] == 3:
+        planned = grant and isinstance(scope, list) and len(scope) == 10 and scope[8] == 3
+        if planned:
             from .read_plan import TOKEN_HEADERS
             allowed.update(TOKEN_HEADERS | {"Origin", "Referer", "X-Requested-With"})
         if (identity != actual or set(headers) - allowed
@@ -600,6 +601,8 @@ class SourceClient:
                     raise SourceError("http_error",f"HTTP {response.status_code}",status_code=response.status_code)
                 if grant and len(response.headers.get_list("content-type")) != 1:
                     raise SourceError("unsupported_content_type")
+                if planned and response.encoding and response.encoding.lower() not in ("utf-8", "utf8"):
+                    raise SourceError("unsupported_charset")
                 if grant and response.headers.get("content-encoding","identity").lower() != "identity":
                     raise SourceError("unsupported_content_encoding")
                 chunks=[]
