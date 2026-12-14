@@ -467,7 +467,7 @@ def run_plan(client, session, run, rule, expires, limit):
         if decoder:
             from .read_payload import unpack
             doc = unpack(decoder["format"],result.body,decoder["options"])
-            if decoder["format"] in ("text","decimal","hex","base64","base64url"):
+            if not protocol and decoder["format"] in ("text","decimal","hex","base64","base64url"):
                 doc=[{"text":doc}]
             if decoder["format"] in ("bytes","opaque"):
                 doc=[doc]
