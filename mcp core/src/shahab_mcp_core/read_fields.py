@@ -101,6 +101,9 @@ def encode(codec, values, cap):
         return ordered(codec,values,cap), "application/x-www-form-urlencoded", {}
     from .read_payload import pack, mime, template
     value=template(codec["template"],values)
+    if codec["format"]=="multipart" and any(part.get("media")=="application/http" for part in value):
+        from .read_payload import http_batch
+        http_batch(value,codec["options"]["targets"])
     if "protocol" in codec:
         from .read_protocol import validate_request
         validate_request(value,codec["protocol"])

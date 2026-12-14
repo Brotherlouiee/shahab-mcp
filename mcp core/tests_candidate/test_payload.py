@@ -107,3 +107,44 @@ class BinarySchemas(unittest.TestCase):
                     pack(kind,ROW,opts)
                 with self.assertRaises(ValueError):
                     unpack(kind,wire[:2],opts)
+
+
+class Structured(unittest.TestCase):
+    def test_rdf(self):
+        for fmt,body in dict(nt='<urn:a> <urn:b> "x" .',turtle='<urn:a> <urn:b> "x".',
+                xml='<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:f="urn:"><rdf:Description rdf:about="urn:a"><f:b>x</f:b></rdf:Description></rdf:RDF>',
+                **{"json-ld":'{"@id":"urn:a","urn:b":"x"}'}).items():
+            opts={"syntax":fmt}
+            self.assertEqual(unpack("rdf",pack("rdf",body,opts),opts),[dict(subject="urn:a",predicate="urn:b",object="x")])
+        with self.assertRaises(ValueError):
+            unpack("rdf",b'{"@context":"https://external.invalid"}',dict(syntax="json-ld"))
+
+    def test_schema_xml(self):
+        opts={"canonical":True,"xsd":'<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"><xs:element name="v" type="xs:string"/></xs:schema>'}
+        self.assertEqual(pack("xml","<v><![CDATA[a&b]]></v>",opts),b"<v>a&amp;b</v>")
+        for bad in ("<x/>","<!DOCTYPE v><v/>"):
+            with self.assertRaises(ValueError):
+                pack("xml",bad,opts)
+
+    def test_parts(self):
+        data=b"\x00\xff\n\x01"
+        boundary="ReadBoundary_012"
+        for form in (True,False):
+            opts=dict(boundary=boundary,form_data=form)
+            value=[dict(name="record",filename="public.bin",media="application/octet-stream",
+                        format="bytes",value=base64.b64encode(data).decode())]
+            raw=pack("multipart",value,opts)
+            self.assertEqual(unpack("multipart",raw,opts)[0]["sha256"],hashlib.sha256(data).hexdigest())
+            value[0]["value"]=base64.b64encode(boundary.encode()).decode()
+            with self.assertRaises(ValueError):
+                pack("multipart",value,opts)
+
+    def test_http_parts(self):
+        from shahab_mcp_core.read_payload import http_batch
+        targets=[["alpha.example.test","/catalog"]]
+        part=dict(format="text",media="application/http",headers={"Content-ID":"1"},
+                  value="GET /catalog HTTP/1.1\r\nHost: alpha.example.test\r\n\r\n")
+        http_batch([part],targets)
+        for bad in (part["value"].replace("GET","PUT"),part["value"]*2):
+            with self.assertRaises(ValueError):
+                http_batch([part|dict(value=bad)],targets)

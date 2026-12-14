@@ -550,14 +550,14 @@
   "standard": "RFC 8259, 7464, 8949, 7578, MIME 2045/46, W3C XML",
   "requirement": "multipart/form-data، multipart/mixed، multipart/related، multipart/alternative، nested multipart و سایر subtypeهای معتبر از طریق codec عمومی MIME؛ boundary، نام و filename/filename* طبق استاندارد مرتبط، per-part headers، متن و فایل باینری مصوب، تکرار، ترتیب، UTF-8 و charset هر part، Content-ID، attachment و streaming. فایل صرفاً ورودی عمومی مجاز یک عملیات خواندنی (مثلاً سند آزمایشی عمومی برای query)؛ upload تغییردهنده، فایل شخصی و داده محرمانه ممنوع.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "multipart form files",
-  "implementation_path": "read_codec.py",
-  "positive_test": null,
-  "negative_test": null,
+  "gap": "compound integration and vendor variants",
+  "implementation_path": "read_payload.py",
+  "positive_test": "test_payload.Structured",
+  "negative_test": "DTD, external context, collision, second HTTP message and PUT",
   "integration_test": null,
   "status": "GAP",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "residual": "RDF uses local syntax only, remote contexts forbidden"
  },
  {
   "id": "B04.2",
@@ -566,14 +566,14 @@
   "standard": "RFC 8259, 7464, 8949, 7578, MIME 2045/46, W3C XML",
   "requirement": "multipart/form-data، multipart/mixed، multipart/related، multipart/alternative، nested multipart و سایر subtypeهای معتبر از طریق codec عمومی MIME؛ boundary، نام و filename/filename* طبق استاندارد مرتبط، per-part headers، متن و فایل باینری مصوب، تکرار، ترتیب، UTF-8 و charset هر part، Content-ID، attachment و streaming. فایل صرفاً ورودی عمومی مجاز یک عملیات خواندنی (مثلاً سند آزمایشی عمومی برای query)؛ upload تغییردهنده، فایل شخصی و داده محرمانه ممنوع.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "mixed related alternative nested",
-  "implementation_path": "read_codec.py",
-  "positive_test": null,
-  "negative_test": null,
+  "gap": "compound integration and vendor variants",
+  "implementation_path": "read_payload.py",
+  "positive_test": "test_payload.Structured",
+  "negative_test": "DTD, external context, collision, second HTTP message and PUT",
   "integration_test": null,
   "status": "GAP",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "residual": "RDF uses local syntax only, remote contexts forbidden"
  },
  {
   "id": "B04.3",
@@ -582,14 +582,14 @@
   "standard": "RFC 8259, 7464, 8949, 7578, MIME 2045/46, W3C XML",
   "requirement": "multipart/form-data، multipart/mixed، multipart/related، multipart/alternative، nested multipart و سایر subtypeهای معتبر از طریق codec عمومی MIME؛ boundary، نام و filename/filename* طبق استاندارد مرتبط، per-part headers، متن و فایل باینری مصوب، تکرار، ترتیب، UTF-8 و charset هر part، Content-ID، attachment و streaming. فایل صرفاً ورودی عمومی مجاز یک عملیات خواندنی (مثلاً سند آزمایشی عمومی برای query)؛ upload تغییردهنده، فایل شخصی و داده محرمانه ممنوع.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "attachments",
-  "implementation_path": "read_codec.py",
-  "positive_test": null,
-  "negative_test": null,
+  "gap": "compound integration and vendor variants",
+  "implementation_path": "read_payload.py",
+  "positive_test": "test_payload.Structured",
+  "negative_test": "DTD, external context, collision, second HTTP message and PUT",
   "integration_test": null,
   "status": "GAP",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "residual": "RDF uses local syntax only, remote contexts forbidden"
  },
  {
   "id": "B05.1",
@@ -614,14 +614,14 @@
   "standard": "RFC 8259, 7464, 8949, 7578, MIME 2045/46, W3C XML",
   "requirement": "XML و media typeهای آن: namespace، prefix، QName، attributes، text/mixed content، list، encoding، BOM، CDATA، schema، XSD، validation، canonicalization در صورت قرارداد، SOAP 1.1/1.2 envelope، Header/Body/Fault، SOAPAction/action، MTOM/XOP و attachment؛ XXE، external entity، DTD ناامن و expansion خطرناک رد شوند.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "XSD C14N",
-  "implementation_path": "read_codec.py",
-  "positive_test": null,
-  "negative_test": null,
+  "gap": "compound integration and vendor variants",
+  "implementation_path": "read_payload.py",
+  "positive_test": "test_payload.Structured",
+  "negative_test": "DTD, external context, collision, second HTTP message and PUT",
   "integration_test": null,
   "status": "GAP",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "residual": "RDF uses local syntax only, remote contexts forbidden"
  },
  {
   "id": "B05.3",
@@ -1462,14 +1462,14 @@
   "standard": "GraphQL HTTP, JSON-RPC, OData 4, gRPC, W3C SPARQL",
   "requirement": "SPARQL protocol query (SELECT/ASK/CONSTRUCT/DESCRIBE)، application/sparql-query و form encoding و پاسخ‌های استاندارد JSON/XML/RDF؛ رد UPDATE و دسترسی خارج از قرارداد. RDF Turtle/N-Triples/JSON-LD/RDF/XML و فرمت‌های پاسخ متداول.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "RDF",
-  "implementation_path": "read_plan.py",
-  "positive_test": null,
-  "negative_test": null,
+  "gap": "compound integration and vendor variants",
+  "implementation_path": "read_payload.py",
+  "positive_test": "test_payload.Structured",
+  "negative_test": "DTD, external context, collision, second HTTP message and PUT",
   "integration_test": null,
   "status": "GAP",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "residual": "RDF uses local syntax only, remote contexts forbidden"
  },
  {
   "id": "C07.1",
@@ -1542,14 +1542,14 @@
   "standard": "GraphQL HTTP, JSON-RPC, OData 4, gRPC, W3C SPARQL",
   "requirement": "Batch عمومی (JSON arrays/envelopes، multipart/mixed با application/http، NDJSON)، correlation، ترتیب/عدم ترتیب، چند status، خطای جزئی، کنترل تعداد dispatch و هزینه هر زیرعملیات؛ تمام اعضا مستقل مجاز و خواندنی باشند.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "application/http",
-  "implementation_path": "read_plan.py",
-  "positive_test": null,
-  "negative_test": null,
+  "gap": "compound integration and vendor variants",
+  "implementation_path": "read_payload.py",
+  "positive_test": "test_payload.Structured",
+  "negative_test": "DTD, external context, collision, second HTTP message and PUT",
   "integration_test": null,
   "status": "GAP",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "residual": "RDF uses local syntax only, remote contexts forbidden"
  },
  {
   "id": "C09.1",

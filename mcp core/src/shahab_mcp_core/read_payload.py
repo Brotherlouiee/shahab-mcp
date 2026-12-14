@@ -19,7 +19,7 @@ from . import read_binary
 
 TOKEN = r"[A-Za-z0-9!#$&^_.+-]+"
 TEXT = {"text","html","xhtml","graphql","sql","sparql"}
-FORMATS = read_binary.FORMATS | FRAMED | TEXT | set("empty absent opaque bytes json decimal json-seq ndjson sse csv tsv toml ini yaml "
+FORMATS = read_binary.FORMATS | FRAMED | TEXT | set("rdf empty absent opaque bytes json decimal json-seq ndjson sse csv tsv toml ini yaml "
                      "xml multipart cbor cbor-seq msgpack bson protobuf der ber avro arrow fixed "
                      "framed base64 base64url hex".split())
 
@@ -65,6 +65,7 @@ def mime(spec):
         check(value==manifest(opts)["mime"])
     if kind=="multipart":
         boundary=opts["boundary"]
+        check((typ=="multipart/form-data")==bool(opts.get("form_data")))
         check(typ.startswith("multipart/") and re.fullmatch(r"[a-zA-Z0-9_-]{12,70}",boundary)
               and value==typ+"; boundary="+boundary)
     if "charset" in opts:
@@ -123,7 +124,12 @@ def multipart(value,opts):
             part.add_header("Content-Disposition",spec["disposition"],**args)
         payload=pack(spec["format"],spec["value"],spec.get("options",{}))
         check(opts["boundary"].encode() not in payload)
-        part.set_payload(payload)
+        if spec["format"] in ("bytes","opaque"):
+            from email.encoders import encode_base64
+            part.set_payload(payload)
+            encode_base64(part)
+        else:
+            part.set_payload(payload)
         root.attach(part)
     return root.as_bytes().split(b"\r\n\r\n",1)[1]
 
@@ -146,11 +152,18 @@ def pack(kind,value,opts):
     if kind=="decimal":
         from decimal import Decimal
         import simplejson
+        check(Decimal(value).is_finite())
         return simplejson.dumps(Decimal(value),use_decimal=True,allow_nan=False).encode()
     if kind=="xml":
         return xml(value.encode(enc),opts)
     if kind=="multipart":
+        if opts.get("form_data"):
+            return form_parts(value,opts)
         return multipart(value,opts)
+    if kind=="rdf":
+        raw=value.encode("utf8")
+        rdf(raw,opts)
+        return raw
     if kind in ("csv","tsv","ini"):
         out=io.StringIO(newline="")
         if kind=="ini":
@@ -238,6 +251,8 @@ def unpack(kind,raw,opts):
         value=Decimal(raw.decode("ascii"))
         check(value.is_finite())
         return str(value)
+    if kind=="rdf":
+        return rdf(raw,opts)
     if kind=="xml":
         return xml(raw,opts).decode(enc)
     if kind=="multipart":
@@ -355,3 +370,61 @@ def records(kind,chunks,limit):
             yield strict_loads(line)
         del buf[:start]
     check(not buf and not event)
+
+
+def rdf(raw,opts):
+    """Parse only local syntax. Remote JSON-LD contexts, XML entities and imports are forbidden."""
+    from rdflib import Graph
+    fmt=opts["syntax"]
+    check(fmt in ("turtle","nt","json-ld","xml"))
+    if fmt=="xml":
+        safe_xml(raw)
+    if fmt=="json-ld":
+        def restrict(value):
+            if type(value) is dict:
+                check(not set(value) & {"@context","@import"})
+                for child in value.values():
+                    restrict(child)
+            elif type(value) is list:
+                for child in value:
+                    restrict(child)
+        restrict(strict_loads(raw))
+    graph=Graph()
+    graph.parse(data=raw,format=fmt,publicID="urn:offline:")
+    return [dict(subject=str(s),predicate=str(p),object=str(o)) for s,p,o in sorted(graph)]
+
+
+def form_parts(value,opts):
+    from httpx._multipart import MultipartStream
+    fields=[]
+    for part in value:
+        check(part.keys() <= {"name","media","format","value","filename","options","headers"})
+        name=part["name"]
+        filename=part.get("filename")
+        check(name.isprintable() and (not filename or filename.isprintable() and not re.search(r"[/\\:]",filename)))
+        media(part["media"])
+        payload=pack(part["format"],part["value"],part.get("options",{}))
+        headers=part.get("headers",{})
+        check(all(k.lower() in ("content-id","content-language") and v.isprintable() for k,v in headers.items()))
+        check(opts["boundary"].encode() not in payload and opts["boundary"] not in name
+              and opts["boundary"] not in (filename or ""))
+        fields.append((name,(filename,payload,part["media"],headers)))
+    return b"".join(MultipartStream(data={},files=fields,boundary=opts["boundary"].encode()))
+
+
+def http_batch(parts,targets):
+    """Validate embedded HTTP/1 reads before MIME construction. Never execute inner requests."""
+    import h11
+    ids=set()
+    for part in parts:
+        check(part["format"]=="text" and part["media"]=="application/http")
+        key=part["headers"]["Content-ID"]
+        check(key and key not in ids)
+        ids.add(key)
+        parser=h11.Connection(h11.SERVER)
+        parser.receive_data(part["value"].encode("ascii"))
+        event=parser.next_event()
+        check(isinstance(event,h11.Request) and event.method==b"GET" and
+              [dict(event.headers)[b"host"].decode(),event.target.decode()] in targets)
+        check(set(dict(event.headers))=={b"host"} and isinstance(parser.next_event(),h11.EndOfMessage)
+              and not parser.trailing_data[0])
