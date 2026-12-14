@@ -442,10 +442,10 @@
   "implementation_path": "read_codec.py",
   "positive_test": null,
   "negative_test": null,
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B01.2",
@@ -458,10 +458,10 @@
   "implementation_path": "read_codec.py",
   "positive_test": null,
   "negative_test": null,
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B01.3",
@@ -490,10 +490,10 @@
   "implementation_path": "read_codec.py",
   "positive_test": null,
   "negative_test": null,
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B02.2",
@@ -698,10 +698,10 @@
   "implementation_path": "read_payload.py",
   "positive_test": "test_payload.PayloadTests.test_roundtrip",
   "negative_test": "test_vectors / test_roundtrip (subset)",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B06.3",
@@ -714,10 +714,10 @@
   "implementation_path": "read_payload.py",
   "positive_test": "test_payload.PayloadTests.test_roundtrip",
   "negative_test": "test_vectors / test_roundtrip (subset)",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B06.4",
@@ -730,10 +730,10 @@
   "implementation_path": "read_payload.py",
   "positive_test": "test_payload.PayloadTests.test_roundtrip",
   "negative_test": "test_vectors / test_roundtrip (subset)",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B06.5",
@@ -746,10 +746,10 @@
   "implementation_path": "read_payload.py",
   "positive_test": "test_payload.PayloadTests.test_roundtrip",
   "negative_test": "test_vectors / test_roundtrip (subset)",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B06.6",
@@ -794,10 +794,10 @@
   "implementation_path": "read_payload.py",
   "positive_test": "test_payload.PayloadTests.test_roundtrip",
   "negative_test": "test_vectors / test_roundtrip (subset)",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B06.9",
@@ -810,10 +810,10 @@
   "implementation_path": "read_payload.py",
   "positive_test": "test_payload.PayloadTests.test_roundtrip",
   "negative_test": "test_vectors / test_roundtrip (subset)",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B06.10",
@@ -826,10 +826,10 @@
   "implementation_path": "read_payload.py",
   "positive_test": "test_payload.PayloadTests.test_roundtrip",
   "negative_test": "test_vectors / test_roundtrip (subset)",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B06.11",
@@ -858,10 +858,10 @@
   "implementation_path": "read_payload.py",
   "positive_test": "test_payload.PayloadTests.test_roundtrip",
   "negative_test": "test_vectors / test_roundtrip (subset)",
-  "integration_test": "test_payload.Integrated.test_binary",
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Static framing manifest, tested in worker. SDK test pending."
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B07.2",
@@ -874,10 +874,10 @@
   "implementation_path": "read_payload.py",
   "positive_test": "test_payload.PayloadTests.test_roundtrip",
   "negative_test": "test_vectors / test_roundtrip (subset)",
-  "integration_test": "test_payload.Integrated.test_binary",
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "Static framing manifest, tested in worker. SDK test pending."
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B07.3",
@@ -890,10 +890,10 @@
   "implementation_path": "read_payload.py",
   "positive_test": "test_payload.PayloadTests.test_roundtrip",
   "negative_test": "test_vectors / test_roundtrip (subset)",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B07.4",
@@ -906,10 +906,10 @@
   "implementation_path": "read_payload.py",
   "positive_test": "test_payload.PayloadTests.test_roundtrip",
   "negative_test": "test_vectors / test_roundtrip (subset)",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B07.5",
@@ -922,10 +922,10 @@
   "implementation_path": "read_payload.py",
   "positive_test": "test_payload.PayloadTests.test_roundtrip",
   "negative_test": "test_vectors / test_roundtrip (subset)",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B07.6",
@@ -938,10 +938,10 @@
   "implementation_path": "read_payload.py",
   "positive_test": "test_payload.PayloadTests.test_roundtrip",
   "negative_test": "test_vectors / test_roundtrip (subset)",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B07.7",
@@ -954,10 +954,10 @@
   "implementation_path": "read_binary.record",
   "positive_test": "test_payload.BinarySchemas.test_typed_records",
   "negative_test": "missing field and truncated record",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "String record schema subset. No vendor IDL execution."
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B07.8",
@@ -970,10 +970,10 @@
   "implementation_path": "read_binary.record",
   "positive_test": "test_payload.BinarySchemas.test_typed_records",
   "negative_test": "missing field and truncated record",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "String record schema subset. No vendor IDL execution."
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B07.9",
@@ -986,10 +986,10 @@
   "implementation_path": "read_binary.record",
   "positive_test": "test_payload.BinarySchemas.test_typed_records",
   "negative_test": "missing field and truncated record",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "String record schema subset. No vendor IDL execution."
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B07.10",
@@ -1002,10 +1002,10 @@
   "implementation_path": "read_payload.py",
   "positive_test": "test_payload.PayloadTests.test_roundtrip",
   "negative_test": "test_vectors / test_roundtrip (subset)",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B07.11",
@@ -1018,10 +1018,10 @@
   "implementation_path": "read_payload.py",
   "positive_test": "test_payload.PayloadTests.test_roundtrip",
   "negative_test": "test_vectors / test_roundtrip (subset)",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B07.12",
@@ -1034,10 +1034,10 @@
   "implementation_path": "read_payload.py",
   "positive_test": "test_payload.PayloadTests.test_roundtrip",
   "negative_test": "test_vectors / test_roundtrip (subset)",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B07.13",
@@ -1050,10 +1050,10 @@
   "implementation_path": "read_payload.py",
   "positive_test": "test_payload.PayloadTests.test_roundtrip",
   "negative_test": "test_vectors / test_roundtrip (subset)",
-  "integration_test": null,
+  "integration_test": "test_composition.test_pairs / Host / synthetic",
   "status": "GAP",
   "coverage": "OPTIONAL_EXTENSION",
-  "residual": "No unified proof"
+  "residual": "36 formats × four response families × three flow modes, pairwise subset. Detailed variants require individual proof."
  },
  {
   "id": "B08.1",
