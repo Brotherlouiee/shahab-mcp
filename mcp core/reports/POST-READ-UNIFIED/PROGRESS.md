@@ -46,3 +46,4 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 ## Continuation from 5bc3a063edbfd1176ae05db59dff851faa7bdb76
 17:14 UTC. Local and remote equal. Same closed matrix and estimates above. Scope 106 GAP + 5 BLOCKED. Targeted source tests only until development ends. No owner live or wheel build. Baseline evidence.json describes 7c58de5 only. Use git log -1 -- reports/POST-READ-UNIFIED/PROGRESS.md for recovery.
 - 17:15:47 UTC · parent 5bc3a06 · compare form controls and overrides to offline Chromium and document five blockers · D03.1 and D03.2 test_submitter passed, C07.1–3 remain blocked. Next wire and payload vectors.
+- 17:17:03 UTC · parent 3c3ab83 · harden numeric, YAML, charset and binary codecs and verify golden vectors · 14 targeted tests OK including incremental record boundaries. Next protocol and file projections.

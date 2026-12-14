@@ -26,7 +26,10 @@ FORMATS = read_binary.FORMATS | FRAMED | TEXT | set("rdf empty absent opaque byt
 
 def media(value):
     check(re.fullmatch(TOKEN+"/"+TOKEN+r'(?:; *'+TOKEN+r'=(?:'+TOKEN+r'|"[a-zA-Z0-9:/._+-]+"))*',value))
-    return value.split(";")[0].lower()
+    parts=value.split(";")
+    names=[item.partition("=")[0].strip().lower() for item in parts[1:]]
+    check(len(names)==len(set(names)))
+    return parts[0].lower()
 
 
 def template(node, fields):
@@ -70,7 +73,10 @@ def mime(spec):
               and value==typ+"; boundary="+boundary)
     if "charset" in opts:
         charset(opts["charset"])
-        check("charset="+opts["charset"].lower() in value.lower())
+        from email.message import Message
+        declared=Message()
+        declared["Content-Type"]=value
+        check(charset(declared.get_param("charset",""))==charset(opts["charset"]))
     return value
 
 
@@ -134,6 +140,15 @@ def multipart(value,opts):
     return root.as_bytes().split(b"\r\n\r\n",1)[1]
 
 
+def decimal_text(text):
+    check(isinstance(text,str) and len(text)<=4096 and
+          re.fullmatch(r"-?(?:0|[1-9][0-9]*)(?:[.][0-9]+)?(?:[eE][+-]?[0-9]+)?",text))
+    from decimal import Decimal
+    number=Decimal(text)
+    check(number.is_finite())
+    return number
+
+
 def pack(kind,value,opts):
     if kind in read_binary.FORMATS:
         return read_binary.record(kind,opts,value=value)
@@ -150,10 +165,8 @@ def pack(kind,value,opts):
     if kind=="json":
         return compact(value).encode(enc)
     if kind=="decimal":
-        from decimal import Decimal
         import simplejson
-        check(Decimal(value).is_finite())
-        return simplejson.dumps(Decimal(value),use_decimal=True,allow_nan=False).encode()
+        return simplejson.dumps(decimal_text(value),use_decimal=True,allow_nan=False).encode()
     if kind=="xml":
         return xml(value.encode(enc),opts)
     if kind=="multipart":
@@ -247,10 +260,7 @@ def unpack(kind,raw,opts):
     if kind=="json":
         return strict_loads(raw.decode(enc).encode())
     if kind=="decimal":
-        from decimal import Decimal
-        value=Decimal(raw.decode("ascii"))
-        check(value.is_finite())
-        return str(value)
+        return str(decimal_text(raw.decode("ascii")))
     if kind=="rdf":
         return rdf(raw,opts)
     if kind=="xml":
@@ -276,8 +286,18 @@ def unpack(kind,raw,opts):
         return tomllib.loads(raw.decode())
     if kind=="yaml":
         import yaml
-        check(not any(isinstance(ev,yaml.events.AliasEvent) for ev in yaml.parse(raw.decode(enc),Loader=yaml.SafeLoader)))
-        return yaml.safe_load(raw.decode(enc))
+        class UniqueLoader(yaml.SafeLoader):
+            def construct_mapping(self,node,deep=False):
+                result=super().construct_mapping(node,deep)
+                check(len(result)==len(node.value))
+                return result
+        text=raw.decode(enc)
+        depth=0
+        for event in yaml.parse(text,Loader=UniqueLoader):
+            check(not isinstance(event,yaml.events.AliasEvent))
+            depth+=int(isinstance(event,yaml.events.CollectionStartEvent))-int(isinstance(event,yaml.events.CollectionEndEvent))
+            check(depth<=48)
+        return yaml.load(text,Loader=UniqueLoader)
     if kind in ("ndjson","json-seq","sse"):
         return list(records(kind,[raw],len(raw)))
     if kind=="framed":
@@ -298,7 +318,9 @@ def unpack(kind,raw,opts):
     if kind in ("base64","base64url","hex"):
         data=bytes.fromhex(raw.decode()) if kind=="hex" else base64.b64decode(
             raw,altchars=b"-_" if kind=="base64url" else None,validate=True)
-        return data.decode(enc)
+        decoded=data.decode(enc)
+        check(pack(kind,decoded,opts)==raw)
+        return decoded
     if kind in ("cbor","cbor-seq"):
         import cbor2
         data=io.BytesIO(raw)
@@ -328,6 +350,8 @@ def unpack(kind,raw,opts):
         from pyasn1.type.char import UTF8String
         value,rest=(der if kind=="der" else ber)(raw,asn1Spec=UTF8String())
         check(not rest)
+        if kind=="der":
+            check(pack(kind,str(value),opts)==raw)
         return str(value)
     if kind=="avro":
         import fastavro
