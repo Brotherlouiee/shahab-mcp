@@ -98,6 +98,12 @@ def representation(step):
 
 def metadata(step):
     mime,extra=representation(step)
+    if "precondition" in step:
+        spec=step["precondition"]
+        if spec["status"]==304:
+            extra["If-None-Match"]=spec["etag"]
+        if spec["status"]==206:
+            extra["Range"]=f'bytes={spec["start"]}-{spec["end"]}'
     codec=step["codec"] or {}
     if codec.get("format")=="grpc":
         check(step["wire"]["version"]=="2" and mime=="application/grpc")
@@ -166,6 +172,22 @@ def validate_plan(r, domains, limit):
         if "on_status" in step:
             check("resources" in r)
             validate_transition(steps,i)
+        if "precondition" in step:
+            spec=step["precondition"]
+            status=spec["status"]
+            check("resources" in r and i<len(steps)-1 and step["method"]=="GET"
+                  and not step["set"] and not step["bindings"] and type(status) is int
+                  and not step.keys() & {"decode","on_status","provider"})
+            if status==304:
+                check(set(spec)=={"status","etag"} and re.fullmatch(r'"[a-zA-Z0-9._-]{1,128}"',spec["etag"]))
+            elif status==206:
+                check(set(spec)=={"status","start","end","size","sha256"}
+                      and all(type(spec[k]) is int for k in ("start","end","size"))
+                      and 0<=spec["start"]<=spec["end"]<spec["size"]<=2**63-1
+                      and spec["end"]-spec["start"]<r["max_bytes"]
+                      and re.fullmatch("[0-9a-f]{64}",spec["sha256"]))
+            else:
+                check(status in (204,205) and set(spec)=={"status"})
         if "apq_fallback" in step:
             check("resources" in r and i==len(steps)-2 and step["apq_fallback"] is True
                   and not r["paging"] and not decoder and step["accept"]=="application/json"
@@ -188,7 +210,7 @@ def validate_plan(r, domains, limit):
         if "quality" in step:
             check("resources" in r and re.fullmatch(r"0[.]\d{1,3}|1(?:[.]0{1,3})?",step["quality"],re.ASCII)
                   and float(step["quality"])>0)
-        check(set(step)-{"wire","form_check","on_status","provider","decode","apq_fallback","quality"} == set("id method url accept codec mapping headers bindings send set".split()))
+        check(set(step)-{"wire","form_check","on_status","provider","decode","apq_fallback","quality","precondition"} == set("id method url accept codec mapping headers bindings send set".split()))
         target = endpoint(step["url"], domains)
         check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.hostname in origins
               and (step["accept"] in MEDIA or "decode" in step or decoder and i==len(steps)-1) and str(httpx.URL(step["url"])) == step["url"])
@@ -225,6 +247,7 @@ def validate_plan(r, domains, limit):
             check(binding["from"] in ids and binding["source"]["kind"] != "link")
             source_step=steps[ids[binding["from"]]]
             check(urlsplit(source_step["url"]).hostname==target.hostname or binding.get("class")=="PUBLIC")
+            check("precondition" not in source_step)
             validate_source(binding["source"], source_step)
             _validate(binding["schema"], _MISSING, "json", [128])
             name = binding["name"]
@@ -417,7 +440,7 @@ def request_parts(rule, step, stored, page, expires, jar):
     if step["send"]:
         extra["Cookie"],expires=read_cookies.outgoing(rule,step,jar,expires)
     if step["method"] in ("GET","HEAD","OPTIONS"):
-        return None, None, extra, expires
+        return None, None, extra | metadata(step)[1], expires
     if page is not None and rule["paging"]["kind"]!="next_url":
         key = rule["paging"]["field"]
         spec = step["codec"]["schema"]["properties"][key]
@@ -498,6 +521,15 @@ def run_plan(client, session, run, rule, expires, limit):
         changed = read_cookies.receive(rule, step, jar, headers)
         if "on_status" in step:
             follow(step,at(rule,i+1),headers,expires-now())
+            continue
+        if "precondition" in step:
+            spec=step["precondition"]
+            if spec["status"]==304:
+                check(one(headers.get_list("ETag"))==spec["etag"])
+            elif spec["status"]==206:
+                check(one(headers.get_list("Content-Range"))==
+                      f'bytes {spec["start"]}-{spec["end"]}/{spec["size"]}')
+                check(len(result.body)==spec["end"]-spec["start"]+1 and result.sha256==spec["sha256"])
             continue
         if step["method"] in ("HEAD","OPTIONS"):
             continue

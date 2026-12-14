@@ -51,3 +51,4 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 - 17:19:33 UTC · parent 92ab245 · bind ordered image coordinates and typed fields and extract approved intermediate values · 17 tests OK including six seed formats, malformed stops and session composition. Next GraphQL and status handling.
 - 17:20:33 UTC · parent 708abd3 · authorize exact APQ fallback and reject ambiguous partial search results · 6 protocol tests OK including single and double dispatch. Next transport.
 - 17:21:44 UTC · parent 97751c4 · verify TLS rejection and negotiated chunking, continue and response trailers · 3 TLS tests OK. HTTP server logged a peer disconnect during untrusted TLS. Next conditional responses and keyset.
+- 17:22:31 UTC · parent 42bfbba · gate planned GET conditions by status range digest and entity tag · 8 status variants passed. Invalid prerequisites stop before POST. Next keyset and cursor.

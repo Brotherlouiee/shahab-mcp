@@ -95,3 +95,42 @@ class Transport(unittest.TestCase):
                 search(a)
             self.assertEqual(events,[])
             self.assertEqual((h.requests,h.reserved),(1,0))
+
+
+class Status(unittest.TestCase):
+    def test_preconditions(self):
+        import httpx
+        from hashlib import sha256
+        from copy import deepcopy
+        for code in (204,205,206,304):
+            for bad in (False,True):
+                def change(p):
+                    r=payload_plan(p,"json","application/json",{})
+                    first=deepcopy(r["steps"][0])
+                    condition=dict(status=code)
+                    if code==206:
+                        condition.update(start=1,end=2,size=5,sha256=sha256(b"ab").hexdigest())
+                    if code==304:
+                        condition.update(etag='"v1"')
+                    first.update(id="probe",method="GET",codec=None,mapping={},precondition=condition)
+                    r["steps"].insert(0,first)
+                def respond(req):
+                    if req.method=="POST":
+                        return httpx.Response(200,content=DATA,headers={"content-type":"application/json"})
+                    if code==206:
+                        self.assertEqual(req.headers["range"],"bytes=1-2")
+                        return httpx.Response(code,headers={"content-type":"application/json","Content-Range":"bytes 1-2/5"},
+                                              content=b"aa" if bad else b"ab")
+                    if code==304:
+                        self.assertEqual(req.headers["if-none-match"],'"v1"')
+                        return httpx.Response(code,headers={"ETag":'"v2"' if bad else '"v1"'})
+                    return httpx.Response(code,content=b"?" if bad else b"")
+                with self.subTest(code=code,bad=bad),exercise(respond,change=change) as (a,h,sent):
+                    if bad:
+                        with self.assertRaises(SourceError):
+                            search(a)
+                    else:
+                        result=search(a)
+                        self.assertEqual(result.status,"ok")
+                        self.assertEqual(result.sources[0]["status_code"],code)
+                    self.assertEqual(h.requests,1 if bad else 2)

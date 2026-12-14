@@ -278,14 +278,14 @@
   "standard": "RFC 9110/11xx, 9112–14, 9000",
   "requirement": "ارسال و دریافت طول معلوم و نامعلوم، Content-Length، chunked transfer در HTTP/1.1، trailer در نسخه‌های پشتیبان، frame/stream در H2/H3، Expect: 100-continue در صورت نیاز، 1xx، 2xx، 3xx، 4xx، 5xx، 204/205، 206، 304 فقط در قرارداد مربوط. Redirect 301/302/303/307/308 با قواعد استاندارد تغییر روش، مقصد مجاز و کنترل نشت اطلاعات؛ هیچ دنبال‌کردن خودکار مقصد نامصوب.",
   "existing_evidence": "No full dev2 proof credited",
-  "gap": "Incomplete HTTP status, sniffing and error variants",
-  "implementation_path": "source.py / read_result.py",
-  "positive_test": "test_read_result.test_text_mime_and_http",
-  "negative_test": "test_r01.test_outcomes_and_progress",
-  "integration_test": "test_read_flow.test_transport_response_profiles",
-  "status": "GAP",
+  "gap": "",
+  "implementation_path": "read_plan.metadata + source._send_read",
+  "positive_test": "test_v2_transport.Status.test_preconditions",
+  "negative_test": "same, wrong bytes, body, ETag / test_r01.test_no_post",
+  "integration_test": "Host GET gate then POST, status provenance",
+  "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Missing independent end-to-end verification for status"
+  "residual": "204/205/206/304 scoped to explicit intermediate GET. No cache substitution or implicit absence."
  },
  {
   "id": "A04.5",

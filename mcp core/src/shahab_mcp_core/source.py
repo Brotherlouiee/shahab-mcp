@@ -587,6 +587,9 @@ class SourceClient:
         if "provider" in options:
             from .authorization import provider_headers
             allowed.update(provider_headers(options["provider"]))
+        condition=options.get("precondition")
+        if condition:
+            allowed.update({"If-None-Match","Range"})
         wire = options.get("wire")
         if wire:
             request.extensions["approved_wire"]=wire
@@ -619,10 +622,13 @@ class SourceClient:
                         "status_code":response.status_code,"method":method,"decision":"denied",
                         "reason":"post_redirect_requires_separate_authorization"})
                     raise SourceError("redirect_unauthorized",redirect_chain=chain)
+                if condition and response.status_code!=condition["status"]:
+                    raise SourceError("unexpected_http_status",status_code=response.status_code)
                 handshake=extended and method in ("HEAD","OPTIONS")
-                if not transition and response.status_code!=200 and not (handshake and response.status_code==204):
+                no_body=bool(condition and condition["status"]!=206)
+                if not transition and not condition and response.status_code!=200 and not (handshake and response.status_code==204):
                     raise SourceError("http_error",f"HTTP {response.status_code}",status_code=response.status_code)
-                if grant and not transition and not handshake and len(response.headers.get_list("content-type")) != 1:
+                if grant and not transition and not handshake and not no_body and len(response.headers.get_list("content-type")) != 1:
                     raise SourceError("unsupported_content_type")
                 if planned:
                     from .read_fields import charset
@@ -661,10 +667,11 @@ class SourceClient:
                     chunks.append(chunk)
                 if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
                 body=b"".join(chunks)
-                if not body and not handshake and not transition:raise SourceError("empty_response")
+                if no_body and body:raise SourceError("unexpected_body")
+                if not body and not handshake and not transition and not no_body:raise SourceError("empty_response")
                 ctype=response.headers.get("content-type","").split(";",1)[0].strip().lower()
                 accepted={x.split(";",1)[0].strip().lower() for x in accept.split(",")}
-                if not transition and not (handshake and not body) and (not ctype or ("*/*" not in accepted and ctype not in accepted)):raise SourceError("unsupported_content_type")
+                if not transition and not no_body and not (handshake and not body) and (not ctype or ("*/*" not in accepted and ctype not in accepted)):raise SourceError("unsupported_content_type")
                 now=self._clock().isoformat()
                 result=FetchResult(url,str(response.url),response.status_code,ctype,response.headers.get("content-encoding"),
                     body,sha256((os.urandom(32) if options.get("sensitive") else b"")+body).hexdigest(),
