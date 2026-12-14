@@ -35,3 +35,4 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 - 16:47:18 UTC · parent be3e541 · exercise 36 wire formats through SDK and sanitize CI diagnostics · 36 SDK cases passed on source, next build dev3
 - 16:47:47 UTC · parent abadfde · freeze reproducible dev3 candidate and optional CI dependencies · verify_wheel and pip check passed, installed suite running
 - 16:49:55 UTC · parent 6374e44 · dev3 regression 147 OK, 2/78 XML-RPC errors. Reviewed isolation lesson 199 and traced premature text projection. Fixed protocol ordering, 6 focused tests OK. Added missing current_wheel_manifest to standalone kit and observed offline preflight. Preserved immutable dev3 and verified two builds of dev4. Next installed gates and CI.
+- 16:53:45 UTC · code 8ff23cdb083e28b7b0ca28958bdd1ade803ccfe6 · dev4 78/78 + 147/147 local. Extracted owner preflight 16/35. Windows test_pairs failed in close_flow. See job 151831944221. Next inspect Host timing and IPC.
