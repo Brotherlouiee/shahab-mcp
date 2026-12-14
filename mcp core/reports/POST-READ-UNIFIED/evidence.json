@@ -1042,11 +1042,11 @@
       "status": "completed"
     },
     {
-      "conclusion": null,
+      "conclusion": "success",
       "head_sha": "8ff23cdb083e28b7b0ca28958bdd1ade803ccfe6",
       "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49339897277/job/151831944316",
       "name": "harness (ubuntu-latest)",
-      "status": "in_progress"
+      "status": "completed"
     },
     {
       "conclusion": "failure",
@@ -1056,11 +1056,11 @@
       "status": "completed"
     },
     {
-      "conclusion": null,
+      "conclusion": "success",
       "head_sha": "8ff23cdb083e28b7b0ca28958bdd1ade803ccfe6",
       "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49339897242/job/151831944114",
       "name": "candidate (ubuntu-latest)",
-      "status": "in_progress"
+      "status": "completed"
     },
     {
       "conclusion": "success",
@@ -1084,11 +1084,11 @@
       "status": "completed"
     },
     {
-      "conclusion": null,
+      "conclusion": "failure",
       "head_sha": "8ff23cdb083e28b7b0ca28958bdd1ade803ccfe6",
       "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49339897242/job/151831943468",
       "name": "windows-python312",
-      "status": "in_progress"
+      "status": "completed"
     }
   ],
   "matrix": {

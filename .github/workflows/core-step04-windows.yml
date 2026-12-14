@@ -76,6 +76,9 @@ jobs:
           $code = $LASTEXITCODE
           if ($code -ne 0) {
             foreach ($line in $regression) {
+              if ($line -match '^E\s+([A-Za-z.]+(?:Error|Exception))[: ]') {
+                Write-Output "::error::$($Matches[1])"
+              }
               if ($line -match '^(FAILED|ERROR) (tests[\\/][A-Za-z0-9_./\\:]+)') {
                 Write-Output "::error::$($Matches[2])"
               }

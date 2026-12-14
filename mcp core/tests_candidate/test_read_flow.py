@@ -110,6 +110,9 @@ def exercise(respond, *, change=None, **options):
             yield adapter, h, sent
         finally:
             h.close()
+            if h.failure or provider.failed or h.active or h.reserved:
+                print("IPC_STATE", h.failure, h.ipc_state, provider.seq, provider.failed,
+                      len(h.active), h.reserved, round(h.remaining(), 3), file=sys.stderr)
             assert not h.active and h.reserved == 0 and h.failure is None
             for file in root.rglob("*"):
                 if file.is_file():
@@ -424,3 +427,21 @@ class ReadTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"fresh run directory"):
                 capture(host.digest(pinned))
             launch.assert_not_called()
+
+class MailboxTests(unittest.TestCase):
+    def test_windows_sharing_and_timeout(self):
+        from unittest.mock import Mock
+        error = PermissionError()
+        error.winerror = 32
+        op = Mock(side_effect=[error, True])
+        self.assertTrue(host.mailbox_io(op, host.time.monotonic()+3))
+        self.assertEqual(op.call_count, 2)
+        for cause, end in [(error, 0), (PermissionError(), host.time.monotonic()+3)]:
+            op = Mock(side_effect=cause)
+            with self.assertRaises(PermissionError):
+                host.mailbox_io(op, end)
+            self.assertEqual(op.call_count, 1)
+        op = Mock(side_effect=error)
+        with self.assertRaises(PermissionError):
+            host.mailbox_io(op, host.time.monotonic()+3)
+        self.assertLessEqual(op.call_count, 6)

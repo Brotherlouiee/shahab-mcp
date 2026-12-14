@@ -16,3 +16,6 @@ for line in lines:
     if reason:
         print("::error::"+reason[1]+" "+",".join(frames[-6:]))
         frames.clear()
+    state=re.search(r'IPC_STATE [A-Za-z]+ [A-Za-z0-9., ()-]{1,140}$',line)
+    if state:
+        print("::error::"+state[0])

@@ -145,10 +145,25 @@ def validate(policy, plan, profile, plan_path, profile_path):
                 and re.fullmatch("[a-f0-9]{64}", r["request_sha256"]))
 
 
-def publish(path, data):
+def mailbox_io(operation, until):
+    """Retry only a failed filesystem primitive, never a message or a dispatch."""
+    stop = min(until, time.monotonic() + 0.15)
+    for attempt in range(6):
+        try:
+            return operation()
+        except OSError as exc:
+            if (getattr(exc, "winerror", None) not in (5, 32, 33)
+                    or attempt == 5 or time.monotonic() + .01 >= stop):
+                raise
+            time.sleep(.01)
+            if time.monotonic() >= stop:
+                raise
+
+
+def publish(path, data, until):
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, allow_nan=False), encoding="utf8")
-    tmp.replace(path)
+    mailbox_io(lambda: tmp.replace(path), until)
 
 
 class Host:
@@ -168,6 +183,7 @@ class Host:
         self.pins = {}
         self.workers = []
         self.failure = None
+        self.ipc_state = None
 
     def log(self, event, **info):
         with self.audit.open("a", encoding="utf8") as f:
@@ -204,7 +220,7 @@ class Host:
                 if not request.exists():
                     continue
                 message = json.loads(request.read_bytes())
-                request.unlink()
+                mailbox_io(request.unlink, message["until"])
                 seq += 1
                 require(message["seq"] == seq and time.monotonic() < message["until"])
                 with self.lock:
@@ -214,9 +230,11 @@ class Host:
                     value = self.handle(owner, message["method"], message["args"])
                     self.log(message["method"] if value else "denied", action=message["method"],
                              worker=owner, sequence=seq)
-                    publish(path/"response.json", dict(seq=seq, value=value))
+                    publish(path/"response.json", dict(seq=seq, value=value), message["until"])
         except Exception as e:
             self.failure = type(e).__name__
+            self.ipc_state = (seq, e.__traceback__.tb_lineno, getattr(e, "winerror", None),
+                              round(self.remaining(), 3))
             self.stopped.set()
             self.log("ipc_error_or_expiry", reason=self.failure)
 
@@ -504,12 +522,12 @@ class Provider(getattr(authorization, "ReadFlowProvider", ReadAuthorizationProvi
             self.failed = True
             self.seq += 1
             end = time.monotonic()+3
-            publish(self.path/"request.json", dict(seq=self.seq, until=end, method=action, args=args))
+            publish(self.path/"request.json", dict(seq=self.seq, until=end, method=action, args=args), end)
             reply = self.path/"response.json"
             while time.monotonic() < end:
                 if reply.exists():
                     result = json.loads(reply.read_bytes())
-                    reply.unlink()
+                    mailbox_io(reply.unlink, end)
                     require(result["seq"] == self.seq)
                     self.failed = False
                     return result["value"]

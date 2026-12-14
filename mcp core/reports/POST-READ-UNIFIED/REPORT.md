@@ -39,7 +39,7 @@
 [owner-dev4.zip](owner-dev4.zip) شامل ورودی‌های تطبیق manifest، Wheel، قفل‌ها، runner، fixture و چهار مجموعهٔ DRAFT است. بازتولید از پوشهٔ mcp core با `python -I scripts/package_post_owner.py owner-dev4.zip` به فایل جدید. مسیر قبلی dev2 را دست نزنید. Windows x64، Python 3.12 و دسترسی نصب بسته‌های قفل‌شده لازم است. در پوشهٔ حاوی ZIP و در یک نشست PowerShell اجرا کنید. در صورت وجود مسیر مقصد یا محیط قبلی dev4 توقف کنید. این فرمان‌ها برای اجرا توسط مالک هستند.
 
 ```powershell
-if ((Get-FileHash .\owner-dev4.zip -Algorithm SHA256).Hash -ne 'e7648e0ee1051e35afcd914fd81ce57b172fc72a59699a94e3296074b05500dc') { throw 'kit hash mismatch' }
+if ((Get-FileHash .\owner-dev4.zip -Algorithm SHA256).Hash -ne '45302810ae73f9c363e938d1c747b8513e051d0cd15444764a31db3530c6ccde') { throw 'kit hash mismatch' }
 $dir = 'E:\SHAHAB-MCP\POST-KIT-dev4'; if (Test-Path $dir) { throw 'directory exists' }; Expand-Archive -LiteralPath .\owner-dev4.zip -DestinationPath $dir
 $owner = Join-Path $dir 'mcp core\reports\POST-READ-UNIFIED\owner'; $run = Join-Path $owner 'Owner.ps1'
 & $run install
