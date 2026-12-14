@@ -106,3 +106,34 @@ class Bindings(unittest.TestCase):
                         result=search(a)
                         self.assertEqual([x["code"] for x in result.data["items"]],[str(first),str(last)])
                     self.assertEqual(len(sent),1 if bad in ("missing","mismatch") else 2)
+
+    def test_partition(self):
+        for bad in (None,"flag","site","duplicate","value"):
+            def change(p):
+                r=configure(p,"json","consecutive")
+                p["version"]=4
+                top="alpha.example.test"
+                r.update(resources=DEFAULT.copy(),cookies=dict(slot=dict(name="sid",path="/",origin=top,
+                         partition=top,domain=None,http_only=True,same_site="Strict")))
+                r["steps"][0]["set"]=["slot"]
+                r["steps"][1]["send"]=["slot"]
+                return r
+            def answer(req):
+                if req.url.path=="/prepare":
+                    raw="sid=value12; Path=/; Secure; HttpOnly; SameSite=Strict; Partitioned"
+                    raw={None:raw,"flag":raw.removesuffix("; Partitioned"),"site":raw.replace("Strict","None"),
+                         "duplicate":raw+"; Partitioned","value":raw+"=yes"}[bad]
+                    return httpx.Response(200,headers={"Set-Cookie":raw},json={"key":"seed_nonce"})
+                self.assertEqual(req.headers["cookie"],"sid=value12")
+                return httpx.Response(200,json={"data":{"فهرست":[{"کد":"safe"}]}})
+            with self.subTest(bad=bad),exercise(answer,change=change) as (a,h,sent):
+                if bad:
+                    with self.assertRaises(SourceError):
+                        search(a)
+                else:
+                    self.assertEqual(search(a).status,"ok")
+                self.assertEqual(len(sent),1 if bad else 2)
+        def wrong(p):
+            change(p)["cookies"]["slot"]["partition"]="other.invalid"
+        with self.assertRaises(ValueError),exercise(answer,change=wrong):
+            self.fail()

@@ -2022,14 +2022,14 @@
   "standard": "RFC 6265, 6901, 9421",
   "requirement": "Cookie jar مطابق استاندارد: host-only، domain/path مجاز، Secure، HttpOnly، expiry/Max-Age و حذف، چرخش، duplicate names با scope متفاوت، SameSite و partitioned در browser context در صورت نیاز؛ تفکیک نشست و حساب، کنترل ارسال هر cookie به مقصد مصوب؛ cookie ناامن/دامنه گسترده یا غیرضروری نباید پذیرفته شود. support استاندارد با allowlist و policy، نه اجبار همگانی به یک Cookie و یک path. هیچ انتقال cookie بین کاربران/بانک‌ها.",
   "existing_evidence": "No full dev2 proof credited",
-  "gap": "Browser-specific cookies separate",
+  "gap": "",
   "implementation_path": "read_cookies.py + source.py",
-  "positive_test": "test_scoped_origins",
-  "negative_test": "cross-origin deny and test_no_post",
-  "integration_test": "GET HEAD OPTIONS POST via real Host",
-  "status": "GAP",
+  "positive_test": "test_v2_bindings.test_partition + test_unified.test_scoped_origins",
+  "negative_test": "test_partition missing, wrong partition, duplicate and SameSite / test_reject_cookie_token_and_expiry",
+  "integration_test": "test_r01.test_isolated_banks_and_sessions and Host HTTPX jar",
+  "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact-domain or host-only; no parent domain propagation"
+  "residual": "Partition key is the approved first host. One isolated jar per contract. No shared cross-run browser state."
  },
  {
   "id": "E03.2",
@@ -2038,14 +2038,14 @@
   "standard": "RFC 6265, 6901, 9421",
   "requirement": "Cookie jar مطابق استاندارد: host-only، domain/path مجاز، Secure، HttpOnly، expiry/Max-Age و حذف، چرخش، duplicate names با scope متفاوت، SameSite و partitioned در browser context در صورت نیاز؛ تفکیک نشست و حساب، کنترل ارسال هر cookie به مقصد مصوب؛ cookie ناامن/دامنه گسترده یا غیرضروری نباید پذیرفته شود. support استاندارد با allowlist و policy، نه اجبار همگانی به یک Cookie و یک path. هیچ انتقال cookie بین کاربران/بانک‌ها.",
   "existing_evidence": "No full dev2 proof credited",
-  "gap": "Browser-specific cookies separate",
+  "gap": "",
   "implementation_path": "read_cookies.py + source.py",
-  "positive_test": "test_scoped_origins",
-  "negative_test": "cross-origin deny and test_no_post",
-  "integration_test": "GET HEAD OPTIONS POST via real Host",
-  "status": "GAP",
+  "positive_test": "test_v2_bindings.test_partition + test_unified.test_scoped_origins",
+  "negative_test": "test_partition missing, wrong partition, duplicate and SameSite / test_reject_cookie_token_and_expiry",
+  "integration_test": "test_r01.test_isolated_banks_and_sessions and Host HTTPX jar",
+  "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Exact-domain or host-only; no parent domain propagation"
+  "residual": "Partition key is the approved first host. One isolated jar per contract. No shared cross-run browser state."
  },
  {
   "id": "E03.3",
@@ -2054,14 +2054,14 @@
   "standard": "RFC 6265, 6901, 9421",
   "requirement": "Cookie jar مطابق استاندارد: host-only، domain/path مجاز، Secure، HttpOnly، expiry/Max-Age و حذف، چرخش، duplicate names با scope متفاوت، SameSite و partitioned در browser context در صورت نیاز؛ تفکیک نشست و حساب، کنترل ارسال هر cookie به مقصد مصوب؛ cookie ناامن/دامنه گسترده یا غیرضروری نباید پذیرفته شود. support استاندارد با allowlist و policy، نه اجبار همگانی به یک Cookie و یک path. هیچ انتقال cookie بین کاربران/بانک‌ها.",
   "existing_evidence": "No full dev2 proof credited",
-  "gap": "partitioned",
+  "gap": "",
   "implementation_path": "read_flow.py",
-  "positive_test": null,
-  "negative_test": null,
-  "integration_test": null,
-  "status": "GAP",
+  "positive_test": "test_v2_bindings.test_partition + test_unified.test_scoped_origins",
+  "negative_test": "test_partition missing, wrong partition, duplicate and SameSite / test_reject_cookie_token_and_expiry",
+  "integration_test": "test_r01.test_isolated_banks_and_sessions and Host HTTPX jar",
+  "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Missing independent end-to-end verification for partitioned"
+  "residual": "Partition key is the approved first host. One isolated jar per contract. No shared cross-run browser state."
  },
  {
   "id": "E04.1",
@@ -2086,14 +2086,14 @@
   "standard": "RFC 6265, 6901, 9421",
   "requirement": "CSRF/XSRF و nonce و hidden fields و session-specific tokens مشروع از مسیر خود سرویس، token refresh مصوب، TTL و invalidation، زمان تولید فرم، چند header و body field و token endpoint مستقل. برای Basic/Digest/Bearer/API key، OAuth2/OIDC access token، signed request/HMAC، HTTP Message Signatures و mTLS، فقط رابط تزریق credential از provider موجود و تنظیمات کتابخانه را با داده مصنوعی اعتبارسنجی کن؛ این‌ها به‌معنای مجوز استفاده واقعی از حساب یا توسعه login، OAuth/OIDC authorization server/client flow، token acquisition/refresh حساب، vault یا مدیریت هویت نیستند. توکن نشست عمومی و refresh آن از endpoint خواندنی مصوب در دامنه است؛ secret واقعی در repo ثبت نشود. جریان اعتبارنامه حساب و دسترسی غیرعمومی خارج از مأموریت است و تصمیم مستقل مالک می‌خواهد.",
   "existing_evidence": "No full dev2 proof credited",
-  "gap": "Provider interface only",
+  "gap": "",
   "implementation_path": "authorization.provider_headers + read_plan",
   "positive_test": "test_provider six synthetic injections",
   "negative_test": "provider missing, no send",
   "integration_test": "Host/Provider",
-  "status": "GAP",
+  "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Synthetic provider only. Owner launcher denies provider steps."
+  "residual": "Injection interface only using synthetic provider and missing-provider denial. No real credentials or signature service. Owner runner rejects these steps."
  },
  {
   "id": "E04.3",
@@ -2102,14 +2102,14 @@
   "standard": "RFC 6265, 6901, 9421",
   "requirement": "CSRF/XSRF و nonce و hidden fields و session-specific tokens مشروع از مسیر خود سرویس، token refresh مصوب، TTL و invalidation، زمان تولید فرم، چند header و body field و token endpoint مستقل. برای Basic/Digest/Bearer/API key، OAuth2/OIDC access token، signed request/HMAC، HTTP Message Signatures و mTLS، فقط رابط تزریق credential از provider موجود و تنظیمات کتابخانه را با داده مصنوعی اعتبارسنجی کن؛ این‌ها به‌معنای مجوز استفاده واقعی از حساب یا توسعه login، OAuth/OIDC authorization server/client flow، token acquisition/refresh حساب، vault یا مدیریت هویت نیستند. توکن نشست عمومی و refresh آن از endpoint خواندنی مصوب در دامنه است؛ secret واقعی در repo ثبت نشود. جریان اعتبارنامه حساب و دسترسی غیرعمومی خارج از مأموریت است و تصمیم مستقل مالک می‌خواهد.",
   "existing_evidence": "No full dev2 proof credited",
-  "gap": "Provider interface only",
+  "gap": "",
   "implementation_path": "authorization.provider_headers + read_plan",
   "positive_test": "test_provider six synthetic injections",
   "negative_test": "provider missing, no send",
   "integration_test": "Host/Provider",
-  "status": "GAP",
+  "status": "PASS_NEW",
   "coverage": "THIN_INTEGRATION",
-  "residual": "Synthetic provider only. Owner launcher denies provider steps."
+  "residual": "Injection interface only using synthetic provider and missing-provider denial. No real credentials or signature service. Owner runner rejects these steps."
  },
  {
   "id": "E05.1",

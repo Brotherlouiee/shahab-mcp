@@ -55,3 +55,4 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 - 17:23:04 UTC · parent f335fa5 · resume from approved numeric keysets and verify monotonic progress · 6 targeted tests OK including both directions, forged cursor and no leakage of paging into seed steps.
 - 17:23:50 UTC · parent 8e0419d · verify nested MIME and SOAP XOP attachment references in both directions · 7 tests OK including CID substitution, duplicate and truncation. Next pinned SOAP contracts.
 - 17:24:46 UTC · parent d300b25 · pin WSDL binding action and address before serializing WS-Addressing · 6 tests OK. Initial duplicate check in run_plan caused NameError, traced then removed after isolation review. Next cookie policy.
+- 17:25:26 UTC · parent 9e3612f · pin cookie partition to the first approved host and validate SameSite attributes · 4 focused tests OK including origin scope, expiry and isolation. Next approved transport settings.

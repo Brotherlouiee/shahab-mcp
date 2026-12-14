@@ -17,11 +17,19 @@ def slot(rule,key):
 def validate(rule,key,origins):
     import re
     spec=slot(rule,key)
-    check(ID.fullmatch(key) and set(spec)=={"name","path","domain","origin","http_only"}
+    check(ID.fullmatch(key) and set(spec)-{"partition","same_site"}=={"name","path","domain","origin","http_only"}
           and ID.fullmatch(spec["name"]) and spec["origin"] in origins
           and spec["domain"] in (None,spec["origin"]) and type(spec["http_only"]) is bool
           and re.fullmatch(r"/[a-zA-Z0-9_/.-]{0,255}",spec["path"]))
     check("resources" in rule or type(rule["cookies"][key]) is str)
+    top=urlsplit(rule["steps"][0]["url"]).hostname
+    if "partition" in spec:
+        check(spec["partition"]==top)
+    if "same_site" in spec:
+        check(spec["same_site"] in ("Strict","Lax","None"))
+        check(spec["origin"]==top or spec["same_site"]=="None")
+    if spec["name"].startswith("__Host-"):
+        check(spec["path"]=="/" and spec["domain"] is None)
 
 
 def matches(spec,item):
@@ -36,7 +44,15 @@ def receive(rule,step,jar,headers):
     changed={}
     for raw in headers.get_list("set-cookie"):
         check(len(raw)<=4096)
-        parsed=SimpleCookie(raw)
+        # SimpleCookie in 3.12 does not recognize the flag. Only the exact bare
+        # attribute is removed for parsing. The HTTPX jar remains per-flow.
+        value,*attrs=raw.split(";")
+        flags=[field.strip().lower() for field in attrs]
+        names=[field.partition("=")[0].strip() for field in flags if field]
+        check(len(names)==len(set(names)))
+        partitioned="partitioned" in flags
+        check("partitioned" not in names or partitioned)
+        parsed=SimpleCookie(";".join([value]+[a for a in attrs if a.strip().lower()!="partitioned"]))
         check(len(parsed)==1)
         name,m=next(iter(parsed.items()))
         keys=[key for key in step["set"] if slot(rule,key)["name"]==name
@@ -44,6 +60,12 @@ def receive(rule,step,jar,headers):
         check(len(keys)==1 and keys[0] not in changed)
         key=keys[0]
         spec=slot(rule,key)
+        check(partitioned==("partition" in spec))
+        if "same_site" in spec:
+            check(m["samesite"].lower()==spec["same_site"].lower())
+        if m["samesite"]:
+            check(m["samesite"].lower() in ("lax","strict","none"))
+            check(m["samesite"].lower()=="none" or spec["origin"]==urlsplit(rule["steps"][0]["url"]).hostname)
         check(m["secure"] and (m["domain"].lower().lstrip(".") or None)==spec["domain"]
               and (not spec["http_only"] or m["httponly"]))
         if m["max-age"]=="0" and "resources" in rule:
