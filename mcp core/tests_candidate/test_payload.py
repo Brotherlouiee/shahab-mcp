@@ -92,3 +92,18 @@ class Integrated(unittest.TestCase):
                     else:
                         self.assertEqual(search(a).data["items"],[ROW])
                     self.assertEqual(len(sent),1)
+
+
+class BinarySchemas(unittest.TestCase):
+    def test_typed_records(self):
+        from shahab_mcp_core.read_binary import FORMATS
+        for kind in sorted(FORMATS):
+            with self.subTest(kind=kind):
+                opts={"fields":["name","code"]}
+                obj=ROW|dict(code="01")
+                wire=pack(kind,obj,opts)
+                self.assertEqual(unpack(kind,wire,opts),obj)
+                with self.assertRaises(ValueError):
+                    pack(kind,ROW,opts)
+                with self.assertRaises(ValueError):
+                    unpack(kind,wire[:2],opts)

@@ -950,14 +950,14 @@
   "standard": "RFC 8259, 7464, 8949, 7578, MIME 2045/46, W3C XML",
   "requirement": "CBOR (RFC 8949، tags و canonical form، CBOR sequence)، MessagePack، BSON، Protocol Buffers (schema و descriptor پین‌شده، packed/repeated/map/oneof/unknown fields policy)، ASN.1 BER/DER و TLV، Avro، Apache Thrift (binary/compact/JSON)، FlatBuffers، Cap'n Proto، Apache Arrow IPC/Flight payload، binary fixed-record، custom length-prefix/delimiter، Base64/base64url و hex در فیلد یا envelope؛ codec واقعی با کتابخانه معتبر یا implementation استاندارد و fixture مرجع، نه صرفاً عبور bytes و اعلام پوشش معنایی.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "Thrift",
-  "implementation_path": "read_codec.py",
-  "positive_test": null,
-  "negative_test": null,
+  "gap": "integration with installed SDK",
+  "implementation_path": "read_binary.record",
+  "positive_test": "test_payload.BinarySchemas.test_typed_records",
+  "negative_test": "missing field and truncated record",
   "integration_test": null,
   "status": "GAP",
-  "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "coverage": "OPTIONAL_EXTENSION",
+  "residual": "String record schema subset. No vendor IDL execution."
  },
  {
   "id": "B07.8",
@@ -966,14 +966,14 @@
   "standard": "RFC 8259, 7464, 8949, 7578, MIME 2045/46, W3C XML",
   "requirement": "CBOR (RFC 8949، tags و canonical form، CBOR sequence)، MessagePack، BSON، Protocol Buffers (schema و descriptor پین‌شده، packed/repeated/map/oneof/unknown fields policy)، ASN.1 BER/DER و TLV، Avro، Apache Thrift (binary/compact/JSON)، FlatBuffers، Cap'n Proto، Apache Arrow IPC/Flight payload، binary fixed-record، custom length-prefix/delimiter، Base64/base64url و hex در فیلد یا envelope؛ codec واقعی با کتابخانه معتبر یا implementation استاندارد و fixture مرجع، نه صرفاً عبور bytes و اعلام پوشش معنایی.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "FlatBuffers",
-  "implementation_path": "read_codec.py",
-  "positive_test": null,
-  "negative_test": null,
+  "gap": "integration with installed SDK",
+  "implementation_path": "read_binary.record",
+  "positive_test": "test_payload.BinarySchemas.test_typed_records",
+  "negative_test": "missing field and truncated record",
   "integration_test": null,
   "status": "GAP",
-  "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "coverage": "OPTIONAL_EXTENSION",
+  "residual": "String record schema subset. No vendor IDL execution."
  },
  {
   "id": "B07.9",
@@ -982,14 +982,14 @@
   "standard": "RFC 8259, 7464, 8949, 7578, MIME 2045/46, W3C XML",
   "requirement": "CBOR (RFC 8949، tags و canonical form، CBOR sequence)، MessagePack، BSON، Protocol Buffers (schema و descriptor پین‌شده، packed/repeated/map/oneof/unknown fields policy)، ASN.1 BER/DER و TLV، Avro، Apache Thrift (binary/compact/JSON)، FlatBuffers، Cap'n Proto، Apache Arrow IPC/Flight payload، binary fixed-record، custom length-prefix/delimiter، Base64/base64url و hex در فیلد یا envelope؛ codec واقعی با کتابخانه معتبر یا implementation استاندارد و fixture مرجع، نه صرفاً عبور bytes و اعلام پوشش معنایی.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "CapnProto",
-  "implementation_path": "read_codec.py",
-  "positive_test": null,
-  "negative_test": null,
+  "gap": "integration with installed SDK",
+  "implementation_path": "read_binary.record",
+  "positive_test": "test_payload.BinarySchemas.test_typed_records",
+  "negative_test": "missing field and truncated record",
   "integration_test": null,
   "status": "GAP",
-  "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "coverage": "OPTIONAL_EXTENSION",
+  "residual": "String record schema subset. No vendor IDL execution."
  },
  {
   "id": "B07.10",

@@ -35,3 +35,6 @@ grpcio==1.86.0
 thriftpy2==0.7.3
 ijson==3.6.0
 ply==3.11
+pycapnp==2.3.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4

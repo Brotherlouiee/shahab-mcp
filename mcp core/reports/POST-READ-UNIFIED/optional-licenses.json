@@ -150,5 +150,21 @@
     [
       "BSD"
     ]
+  ],
+  "pycapnp": [
+    "2.3.0",
+    [
+      "BSD-2-Clause"
+    ]
+  ],
+  "Jinja2": [
+    "3.1.6",
+    [
+      "License :: OSI Approved :: BSD License"
+    ]
+  ],
+  "MarkupSafe": [
+    "3.0.4",
+    "BSD-3-Clause"
   ]
 }
