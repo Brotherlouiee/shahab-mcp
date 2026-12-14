@@ -59,3 +59,4 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 - 17:27:05 UTC · parent 656dd74 · pin HTTP CONNECT and SOCKS destinations and inject local mTLS settings · Local TLS and both proxy handshakes passed. PycURL optional v2 lock, Linux installed, Windows wheel resolved. Next projection safety.
 - 17:28:24 UTC · parent c830dfe · normalize approved headers and distinguish transport failures and secret provenance · 8 focused plus 4 classification and legacy cases OK. Next SDK and typed payload support.
 - 17:29:26 UTC · parent 33c9aa5 · exercise all fifteen registered tools and four framed protocols over SDK · 19 source SDK scenarios passed on synthetic transport. Next Flight DoGet loopback.
+- 17:30:06 UTC · parent c824257 · decode pinned Flight DoGet through the existing gRPC Host path · TLS PyArrow reference returned two records, DoPut and ticket change blocked. Next streaming response controls.

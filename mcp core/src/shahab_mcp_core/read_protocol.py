@@ -53,6 +53,12 @@ def query(kind,text):
 
 def validate_request(value, spec):
     kind=spec["kind"]
+    if kind=="flight-get":
+        import base64
+        check(type(value) is list and len(value)==1 and set(value[0])=={"ticket"})
+        ticket=base64.b64decode(value[0]["ticket"],validate=True)
+        check(ticket and hashlib.sha256(ticket).hexdigest()==spec["ticket_sha256"])
+        return
     if kind in ("sql","sparql"):
         check(value==spec["document"])
         query(kind,value)
@@ -212,3 +218,34 @@ def address_soap(raw,step):
     ET.SubElement(header,addr+"To").text=step["url"]
     root.insert(0,header)
     return ET.tostring(root,encoding="utf-8")
+
+
+def flight_rows(messages,max_rows):
+    """Read Arrow IPC metadata and bodies delivered by Flight DoGet, never open a channel."""
+    import base64
+    import pyarrow as pa
+    import struct
+    schema=None
+    rows=[]
+    for msg in messages:
+        check(set(msg)<={"data_header","data_body","app_metadata"})
+        header=base64.b64decode(msg["data_header"],validate=True)
+        body=base64.b64decode(msg.get("data_body",""),validate=True)
+        check(header and len(header)%8==0)
+        source=pa.BufferReader(struct.pack("<II",0xffffffff,len(header))+header+body)
+        item=pa.ipc.read_message(source)
+        check(source.tell()==8+len(header)+len(body))
+        if schema is None:
+            check(item.type=="schema" and not body)
+            schema=pa.ipc.read_schema(item)
+            check(len(schema.names)==len(set(schema.names)) and all(
+                pa.types.is_string(f.type) or pa.types.is_integer(f.type) or pa.types.is_boolean(f.type)
+                for f in schema))
+        else:
+            check(item.type=="record batch")
+            batch=pa.ipc.read_record_batch(item,schema)
+            check(batch.num_rows<=max_rows-len(rows))
+            batch.validate(full=True)
+            rows.extend(batch.to_pylist())
+    check(schema is not None)
+    return rows

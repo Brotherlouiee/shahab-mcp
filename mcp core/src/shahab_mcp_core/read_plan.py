@@ -334,6 +334,11 @@ def validate_plan(r, domains, limit):
                     _validate(spec, r["filters"][key], codec["kind"], [1024], 1)
                 if key == "sort":
                     check("enum" in spec)
+            if codec.get("protocol",{}).get("kind")=="flight-get":
+                check(i==len(steps)-1 and codec["format"]=="grpc" and decoder["format"]=="grpc"
+                      and codec["options"]["message"]==decoder["options"]["message"]=="protobuf"
+                      and step["accept"]=="application/grpc" and
+                      urlsplit(step["url"]).path=="/arrow.flight.protocol.FlightService/DoGet")
             metadata(step)
             if extended and not step["bindings"] and not (i==len(steps)-1 and r["paging"]):
                 encoded = encode_step(r,step,{v:r["filters"][k] for k,v in step["mapping"].items()})
@@ -602,7 +607,11 @@ def run_plan(client, session, run, rule, expires, limit):
                 from .read_wire import decode
                 request_body=decode(request_body,step["wire"]["request"],rule["max_request_bytes"],step["wire"]["ratio"])
             request = unpack(step["codec"]["format"],request_body,step["codec"]["options"])
-            doc,partial = reply(protocol["kind"],doc,request)
+            if protocol["kind"]=="flight-get":
+                from .read_protocol import flight_rows
+                doc=flight_rows(doc,rule["resources"]["records"])
+            else:
+                doc,partial = reply(protocol["kind"],doc,request)
         if i < len(rule["steps"]) - 1 and not step.get("apq_fallback"):
             check(not partial)
             capture(rule, step, doc, headers, changed, stored, secrets, now())
