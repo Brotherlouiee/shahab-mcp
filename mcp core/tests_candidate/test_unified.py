@@ -197,6 +197,12 @@ class Unified(unittest.TestCase):
             values=controls(doc,dict(form="q",name=name,attr="submit" if name=="submit" else "value"))
             actual.extend([name,v] for v in values)
         self.assertEqual(actual,expected)
+        import hashlib, json
+        root = Path(__file__).parent
+        oracle = json.loads((root/"form_oracle.json").read_bytes())
+        self.assertEqual(oracle["sha256"],hashlib.sha256((root/"form_reference.html").read_bytes()).hexdigest())
+        self.assertEqual(oracle["observed"],[dst["url"],dst["method"].lower(),
+                         "application/x-www-form-urlencoded",actual])
         doc.button["formaction"]="https://elsewhere.invalid/"
         with self.assertRaises(ValueError):
             verify_form(doc,"https://alpha.example.test/start",dst,spec)

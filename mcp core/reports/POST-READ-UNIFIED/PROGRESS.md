@@ -42,3 +42,7 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 - 17:01:35 UTC · job 151836896492 on 2fc7290 diagnosed PermissionError at reply.read_bytes in close_flow, seq 6, 59.89 seconds left, no unsettled reservations. Second IPC correction covers transient Windows open failures, bounded by deadline. Injected failures on both opens and verified one dispatch. MailboxTests 2 + test_wire 4 OK. Next final gates.
 - 17:06:12 UTC · code 7c58de5b871dabb18ad78dd48bbc2cb9f8c8051a · installed 80/80 + 147/147, preflight and Git/ZIP comparison OK. CI 6/8 succeeded on code, waiting Windows candidate and harness.
 - 17:10:49 UTC · parent acc6f7b · 8/8 checks confirmed by check-runs on 7c58de5b871dabb18ad78dd48bbc2cb9f8c8051a. 61 archived files and full changed paths verified. PARTIAL / PENDING_OWNER_LIVE. Open work in COVERAGE_MATRIX, no dispatch, publication or merge.
+
+## Continuation from 5bc3a063edbfd1176ae05db59dff851faa7bdb76
+17:14 UTC. Local and remote equal. Same closed matrix and estimates above. Scope 106 GAP + 5 BLOCKED. Targeted source tests only until development ends. No owner live or wheel build. Baseline evidence.json describes 7c58de5 only. Use git log -1 -- reports/POST-READ-UNIFIED/PROGRESS.md for recovery.
+- 17:15:47 UTC · parent 5bc3a06 · compare form controls and overrides to offline Chromium and document five blockers · D03.1 and D03.2 test_submitter passed, C07.1–3 remain blocked. Next wire and payload vectors.
