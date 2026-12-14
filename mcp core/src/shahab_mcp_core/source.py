@@ -126,6 +126,12 @@ class _PublicHTTPSHTTPTransport(httpx.HTTPTransport):
         # certificate validation remain owned by the locked HTTPX transport.
         pool._network_backend = _PublicAddressBackend(backend)
 
+    def handle_request(self,request):
+        if request.extensions.get("approved_wire"):
+            from .read_wire import send
+            return send(request)
+        return super().handle_request(request)
+
 @dataclass(frozen=True)
 class FetchResult:
     requested_url: str
@@ -574,7 +580,11 @@ class SourceClient:
                              effective, scope)
         allowed = {"Cookie", "SOAPAction"}
         planned = grant and isinstance(scope, list) and len(scope) == 10 and scope[8] == 3
-        extended = grant and isinstance(scope, list) and len(scope)==11 and scope[8]==4
+        extended = grant and isinstance(scope, list) and len(scope)==12 and scope[8]==4
+        wire = scope[11] if extended else None
+        if wire:
+            request.extensions["approved_wire"]=wire
+            allowed.update({"Accept-Encoding","Content-Encoding"})
         planned = planned or extended
         if planned:
             from .read_plan import TOKEN_HEADERS
@@ -605,10 +615,23 @@ class SourceClient:
                     raise SourceError("unsupported_content_type")
                 if planned and response.encoding and response.encoding.lower() not in ("utf-8", "utf8"):
                     raise SourceError("unsupported_charset")
-                if grant and response.headers.get("content-encoding","identity").lower() != "identity":
+                if grant and not wire and response.headers.get("content-encoding","identity").lower() != "identity":
                     raise SourceError("unsupported_content_encoding")
                 chunks=[]
-                for chunk in response.iter_bytes(64*1024):
+                stream=response.iter_bytes(64*1024)
+                if wire:
+                    from .read_wire import decode,coding
+                    if response.http_version!="HTTP/"+wire["version"]:
+                        raise SourceError("protocol_version_mismatch")
+                    if response.headers.get("content-encoding","identity").lower()!=coding(wire["response"]):
+                        raise SourceError("unsupported_content_encoding")
+                    packed=bytearray()
+                    for piece in response.iter_raw():
+                        if len(packed)+len(piece)>wire["raw_limit"]:
+                            raise SourceError("response_too_large")
+                        packed.extend(piece)
+                    stream=[decode(bytes(packed),wire["response"],limit,wire["ratio"])]
+                for chunk in stream:
                     if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
                     charged = min(len(chunk), limit - consumed)
                     if charged:

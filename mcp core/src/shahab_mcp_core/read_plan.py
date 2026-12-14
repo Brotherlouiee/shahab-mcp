@@ -46,7 +46,7 @@ def validate_source(source, step):
             isinstance(k, str) and 0 < len(k) <= 256 or type(k) is int and 0 <= k < 1024 for k in path))
 
 
-def metadata(step):
+def representation(step):
     codec = step["codec"]
     if codec is None:
         return None, {}
@@ -70,6 +70,17 @@ def metadata(step):
     if kind in ("xml", "soap11", "soap12"):
         return _xml(codec, [])[1:]
     return {"json": "application/json", "form": "application/x-www-form-urlencoded"}[kind], {}
+
+
+def metadata(step):
+    mime,extra=representation(step)
+    if "wire" in step:
+        from .read_wire import coding
+        wire=step["wire"]
+        extra["Accept-Encoding"]=coding(wire["response"])
+        if wire["request"]:
+            extra["Content-Encoding"]=coding(wire["request"])
+    return mime,extra
 
 
 def validate_plan(r, domains, limit):
@@ -101,7 +112,11 @@ def validate_plan(r, domains, limit):
         check("resources" in r and set(decoder)=={"format","media","options"}
               and media(mime(decoder))==steps[-1]["accept"])
     for i, step in enumerate(steps):
-        check(set(step) == set("id method url accept codec mapping headers bindings send set".split()))
+        if "wire" in step:
+            from .read_wire import validate
+            check("resources" in r and step["method"]=="POST")
+            validate(step["wire"])
+        check(set(step)-{"wire"} == set("id method url accept codec mapping headers bindings send set".split()))
         target = endpoint(step["url"], domains)
         check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.netloc == origin.netloc
               and (step["accept"] in MEDIA or decoder and i==len(steps)-1) and str(httpx.URL(step["url"])) == step["url"])
@@ -274,10 +289,20 @@ def receive_cookies(rule, step, jar, headers):
     return changed
 
 
-def encode_step(rule, step, fields):
+def representation_bytes(rule, step, fields):
     if step["codec"]["kind"] in ("ordered","payload"):
         return read_fields.encode(step["codec"], fields, read_fields.limits(rule))
     return encode_read(step["codec"], fields)
+
+
+def encode_step(rule,step,fields):
+    body,mime,extra=representation_bytes(rule,step,fields)
+    if "wire" in step:
+        from .read_wire import encode
+        check(len(body)<=rule["max_request_bytes"])
+        body=encode(body,step["wire"]["request"])
+        mime,extra=metadata(step)
+    return body,mime,extra
 
 
 def request_parts(rule, step, stored, page, expires, jar):
@@ -376,7 +401,11 @@ def run_plan(client, session, run, rule, expires, limit):
         if protocol:
             from .read_payload import unpack
             from .read_protocol import reply
-            request = unpack(step["codec"]["format"],parts[0],step["codec"]["options"])
+            request_body = parts[0]
+            if "wire" in step:
+                from .read_wire import decode
+                request_body=decode(request_body,step["wire"]["request"],rule["max_request_bytes"],step["wire"]["ratio"])
+            request = unpack(step["codec"]["format"],request_body,step["codec"]["options"])
             doc,partial = reply(protocol["kind"],doc,request)
         if i < len(rule["steps"]) - 1:
             check(not partial)
