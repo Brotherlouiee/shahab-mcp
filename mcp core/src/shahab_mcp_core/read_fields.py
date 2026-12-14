@@ -72,7 +72,7 @@ def validate_schema(schema, depth):
 def validate_fields(codec, fields, cap):
     if codec["kind"]=="payload":
         from .read_payload import mime
-        check(set(codec)=={"kind","schema","format","media","options","template"})
+        check(set(codec)-{"protocol"}=={"kind","schema","format","media","options","template"})
         mime(codec)
         return
     check(set(codec)=={"kind","schema","pairs","charset"})
@@ -101,6 +101,11 @@ def encode(codec, values, cap):
         return ordered(codec,values,cap), "application/x-www-form-urlencoded", {}
     from .read_payload import pack, mime, template
     value=template(codec["template"],values)
+    if "protocol" in codec:
+        from .read_protocol import validate_request
+        validate_request(value,codec["protocol"])
+    else:
+        check(codec["format"] not in ("graphql","sql","sparql"))
     raw=pack(codec["format"],value,codec["options"])
     check(len(raw)<=cap["request"])
     return raw,mime(codec),{}

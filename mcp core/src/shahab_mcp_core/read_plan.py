@@ -171,6 +171,9 @@ def validate_plan(r, domains, limit):
                 if key == "sort":
                     check("enum" in spec)
             metadata(step)
+            if extended and not step["bindings"] and not (i==len(steps)-1 and r["paging"]):
+                encoded = encode_step(r,step,{v:r["filters"][k] for k,v in step["mapping"].items()})
+                check(len(encoded[0]) <= r["max_request_bytes"])
         ids[step["id"]] = i
         available.update(step["set"])
     check(steps[-1]["method"] == "POST")
@@ -360,16 +363,31 @@ def run_plan(client, session, run, rule, expires, limit):
         changed = receive_cookies(rule, step, jar, headers)
         secrets.update(changed.values())
         decoder = rule["result"].get("decoder") if i>=len(rule["steps"])-1 else None
+        protocol = (step["codec"] or {}).get("protocol")
         if decoder:
             from .read_payload import unpack
             doc = unpack(decoder["format"],result.body,decoder["options"])
+        elif protocol and protocol["kind"] in ("rpc1","graphql") and result.content_type=="application/json":
+            from .read_codec import strict_loads
+            doc = strict_loads(result.body)
         else:
             doc = document(result)
+        partial = False
+        if protocol:
+            from .read_payload import unpack
+            from .read_protocol import reply
+            request = unpack(step["codec"]["format"],parts[0],step["codec"]["options"])
+            doc,partial = reply(protocol["kind"],doc,request)
         if i < len(rule["steps"]) - 1:
+            check(not partial)
             capture(rule, step, doc, headers, changed, stored, secrets, now())
             continue
         status, items = project(doc, rule["result"], "application/json" if decoder else step["accept"])
         if status not in ("ok", "not_found"):
+            break
+        if partial:
+            rows.extend(items)
+            status = "partial"
             break
         next_value = None
         if paging:
