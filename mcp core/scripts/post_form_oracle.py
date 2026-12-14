@@ -5,7 +5,8 @@ from pathlib import Path
 import sys
 from playwright.sync_api import sync_playwright
 
-raw = (Path(__file__).resolve().parents[1]/"tests_candidate/form_reference.html").read_bytes()
+name="form_dependent.html" if sys.argv[2:]==["dependent"] else "form_reference.html"
+raw = (Path(__file__).resolve().parents[1] / "tests_candidate" / name).read_bytes()
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=sys.argv[1], headless=True, timeout=10000)
     context = browser.new_context(offline=True, service_workers="block")

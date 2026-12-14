@@ -175,3 +175,63 @@ class Bindings(unittest.TestCase):
             step["codec"]["schema"]["properties"]["another"]=dict(type="string")
         with self.assertRaises(ValueError),exercise(answer,change=conflict):
             self.fail()
+
+    def test_browser_dependent(self):
+        from pathlib import Path
+        from hashlib import sha256
+        from shahab_mcp_core.read_plan import extract
+        root=Path(__file__).parent
+        raw=(root/"form_dependent.html").read_bytes()
+        ref=json.loads((root/"dependent_oracle.json").read_bytes())
+        self.assertEqual(ref["sha256"],sha256(raw).hexdigest())
+        dom=BeautifulSoup(raw.decode(),"html.parser")
+        source=dict(kind="state",id="catalog",path=["P",0,"code"])
+        codec=dict(kind="ordered",schema={},charset="utf-8",pairs=[
+            dict(name="province",field="province"),dict(name="city",field="city"),
+            dict(name="pair",join=["province","city"],separator="_")])
+        values=dict(province="P",city=extract(source,dom,{},{} )[0])
+        from urllib.parse import parse_qsl
+        self.assertEqual([list(x) for x in parse_qsl(ordered(codec,values,DEFAULT).decode())],ref["observed"][3])
+        dom.find("script",id="catalog").decompose()
+        with self.assertRaises(ValueError):
+            extract(source,dom,{},{})
+
+    def test_parallel_grants(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        from copy import deepcopy
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from test_read_flow import fixture,host,write,load_profile,SourceClient,GenericBankAdapter,FILTERS
+        from test_payload import payload_plan
+        with TemporaryDirectory() as td:
+            root=Path(td)
+            p,plan,_,path,profile=fixture(root)
+            r=payload_plan(p,"json","application/json",{"q":{"$field":"q"}})
+            other=deepcopy(r)
+            other.update(operation="search",contract="second")
+            other["steps"][0]["url"]="https://alpha.example.test/second"
+            p["reads"].append(other)
+            config=json.loads(profile.read_bytes())
+            config["read_contracts"]["search"]="second"
+            p["profile_sha256"]=host.digest(write(profile,config))
+            loaded=load_profile(profile)
+            p["requests"]=2
+            host.validate(p,plan,loaded.profile,path,profile)
+            h=host.Host(p,root/"audit.jsonl",60,loaded=loaded)
+            barrier=Barrier(2,timeout=3)
+            def run(operation):
+                def respond(req):
+                    barrier.wait()
+                    return httpx.Response(200,json={"data":{"فهرست":[{"کد":req.url.path}]}})
+                client=SourceClient(loaded,transport=httpx.MockTransport(respond))
+                adapter=GenericBankAdapter(loaded,client=client,authorization_provider=host.Provider(h.channel()))
+                return adapter._read_contract(operation,FILTERS).data["items"][0]["code"]
+            try:
+                with ThreadPoolExecutor(2) as pool:
+                    self.assertEqual(list(pool.map(run,["branches","search"])),["/search","/second"])
+                with self.assertRaises(SourceError):
+                    run("search")
+            finally:
+                h.close()
+            self.assertEqual((h.requests,h.reserved,h.failure),(2,0,None))
