@@ -334,6 +334,9 @@ def validate_plan(r, domains, limit):
                     _validate(spec, r["filters"][key], codec["kind"], [1024], 1)
                 if key == "sort":
                     check("enum" in spec)
+            if codec.get("protocol",{}).get("subscription") is True:
+                check(codec["protocol"]["kind"]=="graphql" and i==len(steps)-1 and not r["paging"]
+                      and decoder==dict(format="sse",media="text/event-stream",options={"subscription":True}))
             if codec.get("protocol",{}).get("kind")=="flight-get":
                 check(i==len(steps)-1 and codec["format"]=="grpc" and decoder["format"]=="grpc"
                       and codec["options"]["message"]==decoder["options"]["message"]=="protobuf"
@@ -548,7 +551,8 @@ def run_plan(client, session, run, rule, expires, limit):
                 secrets.add(value)
                 secrets.add(value.split(" ")[-1])
             parts=body,mime,extra|supplied,until
-        result, headers = dispatch(client, session, run, rule, i, parent, *parts)
+        streamed=[]
+        result, headers = dispatch(client, session, run, rule, i, parent, *parts,stream_output=streamed)
         check(now() < parts[-1])
         parent = result.sha256
         ref=result.source_ref()
@@ -582,7 +586,7 @@ def run_plan(client, session, run, rule, expires, limit):
                 message=Message()
                 message["Content-Type"]=headers["content-type"]
                 check([v for k,v in message.get_params() if k=="boundary"]==[decoder["options"]["boundary"]])
-            doc = unpack(decoder["format"],result.body,decoder["options"])
+            doc = streamed[0] if streamed else unpack(decoder["format"],result.body,decoder["options"])
             if not protocol and decoder["format"] in ("text","html","xhtml","decimal","hex","base64","base64url"):
                 doc=[{"text":doc}]
             if decoder["format"] in ("bytes","opaque"):
@@ -611,6 +615,13 @@ def run_plan(client, session, run, rule, expires, limit):
                 from .read_protocol import flight_rows
                 doc=flight_rows(doc,rule["resources"]["records"])
             else:
+                if protocol["kind"]=="graphql" and decoder:
+                    if decoder["options"].get("incremental"):
+                        from .read_protocol import incremental_graphql
+                        doc=incremental_graphql(doc)
+                    if protocol.get("subscription") is True:
+                        check(doc and isinstance(request,dict))
+                        request=[request]*len(doc)
                 doc,partial = reply(protocol["kind"],doc,request)
         if i < len(rule["steps"]) - 1 and not step.get("apq_fallback"):
             check(not partial)

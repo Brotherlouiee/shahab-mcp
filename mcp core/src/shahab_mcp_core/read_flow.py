@@ -240,7 +240,7 @@ def _steps(client, session, run, rule, limit):
     return response(status, {"items": rows}, sources=sources, freshness="live")
 
 
-def dispatch(client, session, run, rule, index, parent, body, mime, extra, expires):
+def dispatch(client, session, run, rule, index, parent, body, mime, extra, expires, *, stream_output=None):
     bank = client.profile.profile
     method, url, accept = step_spec(rule, index)
     scope = scope_for(bank.bank_id, session, run, rule, index, parent)
@@ -251,5 +251,10 @@ def dispatch(client, session, run, rule, index, parent, body, mime, extra, expir
         size=len(body or b""), mime=mime, headers=protected, identity=identity)
     if not grant:
         raise SourceError("blocked")
+    streaming={}
+    if stream_output is not None and index>=len(rule["steps"])-1:
+        decoder=rule["result"].get("decoder")
+        if decoder and decoder["format"] in ("sse","json-seq","ndjson","multipart"):
+            streaming["stream_sink"]=(decoder,rule["resources"]["records"],stream_output)
     return client._send_read(url, rule["operation"], method, body, mime, accept,
-        extra, rule["max_bytes"], identity, grant=grant, expires=expires, scope=scope)
+        extra, rule["max_bytes"], identity, grant=grant, expires=expires, scope=scope, **streaming)

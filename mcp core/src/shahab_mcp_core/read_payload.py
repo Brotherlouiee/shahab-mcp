@@ -277,21 +277,7 @@ def unpack(kind,raw,opts):
     if kind=="multipart":
         boundary=opts["boundary"]
         check(re.fullmatch(r"[a-zA-Z0-9_-]{12,70}",boundary))
-        msg=BytesParser(policy=policy.strict).parsebytes(
-            b"Content-Type: multipart/mixed; boundary="+boundary.encode()+b"\r\n\r\n"+raw)
-        check(msg.is_multipart() and not msg.defects)
-        leaves=[p for p in msg.walk() if not p.is_multipart()]
-        check(0<len(leaves)<=4096 and all(not p.defects and len(p.get_all("Content-Type",[]))<=1
-              and len(p.get_all("Content-ID",[]))<=1 for p in leaves))
-        verify_xop([(p.get_content_type(),p.get("Content-ID"),p.get_payload(decode=True)) for p in leaves])
-        if "part_id" in opts:
-            parts=[p for p in msg.walk() if not p.is_multipart() and p.get("Content-ID")==opts["part_id"]]
-            check(len(parts)==1 and len(parts[0].get_all("Content-ID"))==1
-                  and parts[0].get_content_type()=="application/json")
-            return strict_loads(parts[0].get_payload(decode=True))
-        return [dict(media=p.get_content_type(),id=p.get("Content-ID"),
-                     sha256=hashlib.sha256(p.get_payload(decode=True)).hexdigest())
-                for p in msg.walk() if not p.is_multipart()]
+        return stream_parts([raw],opts,4096)
     if kind in ("csv","tsv","ini"):
         buf=io.StringIO(raw.decode(enc),newline="")
         if kind=="ini":
@@ -384,10 +370,12 @@ def unpack(kind,raw,opts):
     raise ValueError("unapproved_payload")
 
 
-def records(kind,chunks,limit):
+def records(kind,chunks,limit,subscription=False):
     """Bounded pull parser. A final unterminated record is not a successful EOF."""
     buf=bytearray()
     event=[]
+    event_type=None
+    ended=False
     total=0
     for chunk in chunks:
         total+=len(chunk)
@@ -398,9 +386,21 @@ def records(kind,chunks,limit):
             line=bytes(buf[start:end]).removesuffix(b"\r")
             start=end+1
             if kind=="sse":
-                if line.startswith(b"data:"):
+                check(not ended)
+                if subscription and line.startswith(b"event:"):
+                    check(event_type is None)
+                    event_type=line[6:].strip()
+                    check(event_type in (b"next",b"complete"))
+                elif subscription and not line and event_type==b"complete":
+                    check(event in ([],[b"{}"],[b""]))
+                    event.clear()
+                    event_type=None
+                    ended=True
+                elif line.startswith(b"data:"):
                     event.append(line[5:].removeprefix(b" "))
                 elif not line and event:
+                    check(not subscription or event_type==b"next")
+                    event_type=None
                     yield strict_loads(b"\n".join(event))
                     event.clear()
                 else:
@@ -411,7 +411,7 @@ def records(kind,chunks,limit):
                 line=line[1:]
             yield strict_loads(line)
         del buf[:start]
-    check(not buf and not event)
+    check(not buf and not event and (not subscription or ended))
 
 
 def rdf(raw,opts):
@@ -513,3 +513,30 @@ def verify_xop(parts):
         check(href.startswith("cid:") and not len(item))
         used.add("<"+href[4:]+">")
     check(used and used=={key for typ,key,_ in parts if typ!="application/xop+xml"})
+
+
+def stream_parts(chunks,opts,maximum):
+    from email.feedparser import BytesFeedParser
+    boundary=opts["boundary"]
+    check(re.fullmatch(r"[a-zA-Z0-9_-]{12,70}",boundary))
+    parser=BytesFeedParser(policy=policy.strict)
+    parser.feed(b"Content-Type: multipart/mixed; boundary="+boundary.encode()+b"\r\n\r\n")
+    for chunk in chunks:
+        parser.feed(chunk)
+    msg=parser.close()
+    check(msg.is_multipart() and not msg.defects)
+    leaves=[p for p in msg.walk() if not p.is_multipart()]
+    check(0<len(leaves)<=min(maximum,4096) and all(not p.defects and len(p.get_all("Content-Type",[]))<=1
+          and len(p.get_all("Content-ID",[]))<=1 for p in leaves))
+    verify_xop([(p.get_content_type(),p.get("Content-ID"),p.get_payload(decode=True)) for p in leaves])
+    if opts.get("incremental"):
+        check(all(p.get_content_type()=="application/json" for p in leaves))
+        return [strict_loads(p.get_payload(decode=True)) for p in leaves]
+    if "part_id" in opts:
+        parts=[p for p in msg.walk() if not p.is_multipart() and p.get("Content-ID")==opts["part_id"]]
+        check(len(parts)==1 and len(parts[0].get_all("Content-ID"))==1
+              and parts[0].get_content_type()=="application/json")
+        return strict_loads(parts[0].get_payload(decode=True))
+    return [dict(media=p.get_content_type(),id=p.get("Content-ID"),
+                 sha256=hashlib.sha256(p.get_payload(decode=True)).hexdigest())
+            for p in msg.walk() if not p.is_multipart()]

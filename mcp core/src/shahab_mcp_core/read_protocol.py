@@ -14,8 +14,9 @@ def graphql(request, approval):
     check(query==approval["document"] and isinstance(request.get("variables",{}),dict))
     ast=parse(query,max_tokens=8192)
     op=get_operation_ast(ast,request.get("operationName"))
-    check(op is not None and op.operation==OperationType.QUERY)
-    check(all(getattr(d,"operation",None) in (None,OperationType.QUERY) for d in ast.definitions))
+    expected=OperationType.SUBSCRIPTION if approval.get("subscription") is True else OperationType.QUERY
+    check(op is not None and op.operation==expected)
+    check(all(getattr(d,"operation",None) in (None,expected) for d in ast.definitions))
     name=op.name.value if op.name else None
     check(name==approval["name"])
     ext=request.get("extensions",{})
@@ -249,3 +250,25 @@ def flight_rows(messages,max_rows):
             rows.extend(batch.to_pylist())
     check(schema is not None)
     return rows
+
+
+def incremental_graphql(parts):
+    """Bounded @stream append profile. An explicit final hasNext=false is required."""
+    from .read_result import locate
+    check(type(parts) is list and parts and set(parts[0])=={"data","hasNext"})
+    data=parts[0]["data"]
+    check(isinstance(data,dict))
+    for i,part in enumerate(parts):
+        check(part["hasNext"] is (i<len(parts)-1))
+        if not i:
+            continue
+        check(set(part)=={"hasNext","incremental"} and type(part["incremental"]) is list)
+        for patch in part["incremental"]:
+            check(set(patch)=={"path","items"} and isinstance(patch["items"],list))
+            path=patch["path"]
+            check(type(path) is list and 1<len(path)<=32 and type(path[-1]) is int
+                  and all(type(k) is str or type(k) is int and k>=0 for k in path[:-1]))
+            array=locate(data,path[:-1])
+            check(isinstance(array,list) and len(array)==path[-1])
+            array.extend(patch["items"])
+    return {"data":data}

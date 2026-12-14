@@ -549,7 +549,7 @@ class SourceClient:
                                {}, limit, identity)
 
     def _send_read(self, url, operation, method, payload, mime, accept, headers, limit,
-                   identity, *, grant=None, expires=None, scope=None):
+                   identity, *, grant=None, expires=None, scope=None, stream_sink=None):
         """One dispatch for both legacy grants and host-bound v2 steps."""
         self.validate_url(url)
         if self.budget_authority is None or not 0 < limit <= 20_000_000:
@@ -646,7 +646,7 @@ class SourceClient:
                 if grant and not wire and response.headers.get("content-encoding","identity").lower() != "identity":
                     raise SourceError("unsupported_content_encoding")
                 chunks=[]
-                stream=response.iter_bytes(64*1024)
+                stream=response.iter_bytes(None if stream_sink else 64*1024)
                 if wire:
                     from .read_wire import decode,coding
                     if response.http_version!="HTTP/"+wire["version"]:
@@ -660,15 +660,34 @@ class SourceClient:
                             raise SourceError("response_too_large")
                         packed.extend(piece)
                     stream=[decode(bytes(packed),wire["response"],limit,wire["ratio"])]
-                for chunk in stream:
-                    if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
-                    charged = min(len(chunk), limit - consumed)
-                    if charged:
-                        self._account_dispatch_bytes(reservation, charged)
-                        consumed += charged
-                    if charged < len(chunk):
-                        raise SourceError("response_too_large")
-                    chunks.append(chunk)
+                def accounted():
+                    nonlocal consumed
+                    for chunk in stream:
+                        if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
+                        charged = min(len(chunk), limit - consumed)
+                        if charged:
+                            self._account_dispatch_bytes(reservation, charged)
+                            consumed += charged
+                        if charged < len(chunk):
+                            raise SourceError("response_too_large")
+                        chunks.append(chunk)
+                        yield chunk
+                if stream_sink:
+                    from .read_payload import records,stream_parts
+                    decoder,maximum,output=stream_sink
+                    fmt=decoder["format"]
+                    if fmt=="multipart":
+                        output.append(stream_parts(accounted(),decoder["options"],maximum))
+                    else:
+                        rows=[]
+                        for item in records(fmt,accounted(),limit,decoder["options"].get("subscription",False)):
+                            if len(rows)>=maximum:
+                                raise SourceError("record_limit")
+                            rows.append(item)
+                        output.append(rows)
+                else:
+                    for _ in accounted():
+                        pass
                 if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
                 body=b"".join(chunks)
                 if no_body and body:raise SourceError("unexpected_body")
