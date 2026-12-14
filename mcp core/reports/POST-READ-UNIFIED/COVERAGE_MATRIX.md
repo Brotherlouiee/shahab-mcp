@@ -116,20 +116,20 @@ D03.2|D|submit overrides|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_co
 D03.3|D|image coordinates|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|image coordinates|read_plan.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 D04.1|D|hydration|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|hydration|read_plan.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 D04.2|D|browser dependent|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|browser dependent|read_plan.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
-D05.1|D|resource ceilings|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|resource ceilings|read_plan.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
+D05.1|D|resource ceilings|WHATWG HTML/URL|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|depth limits of historical codecs still distinct|read_fields.limits / read_plan|test_expanded_limits|five over-policy cases and test_denial|Host, 44 dispatches, 24 cookies, 55 bindings and 26 pages|GAP|THIN_INTEGRATION|Per-process ceilings remain enforced
 E01.1|E|sequence|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|sequence|read_flow.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 E01.2|E|branch|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|branch|read_flow.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 E01.3|E|parallel|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|parallel|read_flow.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 E01.4|E|HEAD OPTIONS|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|HEAD OPTIONS|read_flow.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 E01.5|E|origins|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|origins|read_flow.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
-E02.1|E|JSON Pointer|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|JSON Pointer|read_flow.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
+E02.1|E|JSON Pointer|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|Additional selector variants|read_plan.extract|test_state, test_expanded_limits|test_state external script / test_denial invalid raw|test_unified|GAP|THIN_INTEGRATION|No unified proof
 E02.2|E|XPath|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|XPath|read_flow.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
-E02.3|E|CSS meta|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|CSS meta|read_flow.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
-E02.4|E|raw HTML token|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|raw HTML token|read_flow.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
+E02.3|E|CSS meta|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|Additional selector variants|read_plan.extract|test_state, test_expanded_limits|test_state external script / test_denial invalid raw|test_unified|GAP|THIN_INTEGRATION|No unified proof
+E02.4|E|raw HTML token|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|Additional selector variants|read_plan.extract|test_state, test_expanded_limits|test_state external script / test_denial invalid raw|test_unified|GAP|THIN_INTEGRATION|No unified proof
 E02.5|E|trailers|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|trailers|read_flow.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 E02.6|E|multipart|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|multipart|read_flow.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 E02.7|E|binary|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|binary|read_flow.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
-E02.8|E|embedded state|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|embedded state|read_flow.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
+E02.8|E|embedded state|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|Additional selector variants|read_plan.extract|test_state, test_expanded_limits|test_state external script / test_denial invalid raw|test_unified|GAP|THIN_INTEGRATION|No unified proof
 E03.1|E|scoped cookies|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|scoped cookies|read_flow.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 E03.2|E|rotation|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|rotation|read_flow.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 E03.3|E|partitioned|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|partitioned|read_flow.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
@@ -140,8 +140,8 @@ E05.1|E|classification|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read
 E05.2|E|redaction|RFC 6265, 6901, 9421|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|redaction|read_flow.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 F01.1|F|MIME|RFC 8288, MCP 2.3|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|MIME|read_result.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 F01.2|F|technical failure|RFC 8288, MCP 2.3|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|technical failure|read_result.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
-F02.1|F|public schema|RFC 8288, MCP 2.3|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|public schema|read_result.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
-F02.2|F|table spans|RFC 8288, MCP 2.3|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|table spans|read_result.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
+F02.1|F|public schema|RFC 8288, MCP 2.3|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|—|read_result.py / parsers._table_rows|test_scoped_projection|password and CAPTCHA pages|test_unified.Host|PASS_NEW|THIN_INTEGRATION|Declared scalar fields only
+F02.2|F|table spans|RFC 8288, MCP 2.3|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|—|read_result.py / parsers._table_rows|test_scoped_projection|password and CAPTCHA pages|test_unified.Host|PASS_NEW|THIN_INTEGRATION|Declared scalar fields only
 F02.3|F|cards|RFC 8288, MCP 2.3|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|cards|read_result.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 F03.1|F|cursor|RFC 8288, MCP 2.3|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|cursor|read_result.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof
 F03.2|F|link|RFC 8288, MCP 2.3|dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)|link|read_result.py|—|—|—|GAP|THIN_INTEGRATION|No unified proof

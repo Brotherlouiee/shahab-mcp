@@ -581,6 +581,8 @@ class SourceClient:
         allowed = {"Cookie", "SOAPAction"}
         planned = grant and isinstance(scope, list) and len(scope) == 10 and scope[8] == 3
         extended = grant and isinstance(scope, list) and len(scope)==12 and scope[8]==4
+        if extended:
+            allowed.update({"Accept-Language","Accept-Charset","X-API-Version"})
         wire = scope[11] if extended else None
         if wire:
             request.extensions["approved_wire"]=wire

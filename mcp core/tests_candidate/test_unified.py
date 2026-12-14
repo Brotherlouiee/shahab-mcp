@@ -103,3 +103,82 @@ class Unified(unittest.TestCase):
                     search(a)
                 finally:
                     self.assertEqual([r.method for r in sent],["GET","GET"])
+
+    def test_scoped_projection(self):
+        def change(p):
+            r=ordered(p)
+            r["result"]=dict(path=["table","results"],empty=False,version=1,
+                fields={"منطقه":"district_name","نشانی":"street_name"},
+                schema=dict(type="object",additionalProperties=False,required=["district_name","street_name"],
+                            properties=dict(district_name=STR,street_name=STR)))
+        body="""<form></form><table id="results"><tr><th rowspan="2">منطقه</th><th colspan="2">مکان</th></tr>
+          <tr><th>نشانی</th><th>سایر</th></tr><tr><td rowspan="2">شرق</td><td>الف</td><td>غیرضروری</td></tr>
+          <tr><td>ب</td><td>x</td></tr></table>"""
+        for prefix in ("",'<input type="password">','<div id="captcha"></div>'):
+            def answer(req):
+                if req.method=="GET":
+                    return respond(req)
+                return httpx.Response(200,headers={"Content-Type":"text/html"},content=(prefix+body).encode())
+            with exercise(answer,kind="form",change=change) as (a,h,sent):
+                result=search(a)
+                if prefix:
+                    self.assertEqual((result.status,result.data["items"]),("error",[]))
+                else:
+                    self.assertEqual(result.data["items"],[dict(district_name="شرق",street_name=x) for x in ("الف","ب")])
+
+    def test_expanded_limits(self):
+        names=[f"c{i}" for i in range(24)]
+        def change(p):
+            from copy import deepcopy
+            r=ordered(p)
+            p.update(requests=60,total_bytes=400000)
+            first,nonce,last=r["steps"]
+            first["set"]=names
+            r["cookies"]=dict.fromkeys(names,"/")
+            nonce.update(send=names,set=[])
+            last.update(send=names,headers={"Accept-Language":"fa-IR, en;q=0.3"})
+            r["steps"]=[first]+[dict(deepcopy(nonce),id=f"fetch{i}") for i in range(16)]+[nonce,last]
+            for i in range(50):
+                key=f"bind{i}"
+                last["bindings"].append(binding("form",{"kind":"meta","name":"code"},key))
+                last["codec"]["schema"]["properties"][key]=STR
+                last["codec"]["pairs"].append({"field":key,"name":key})
+            last.update(accept="application/json")
+            last["codec"]["schema"]["properties"]["page"]=STR
+            last["codec"]["pairs"].append(dict(name="page",field="page"))
+            r.update(pages=26,paging=dict(kind="page",field="page",source=dict(kind="pointer",pointer="/next")),
+                     result=dict(fields={"name":"name"},path=["items"],empty=True))
+        def answer(req):
+            if req.url.path=="/form":
+                return httpx.Response(200,headers=[("Content-Type","text/html")]+[
+                    ("Set-Cookie",f"{name}=value{name}; Path=/; Secure") for name in names],
+                    content=b'<meta name="code" content="marker">'+respond(req).content)
+            if req.url.path=="/nonce":
+                return httpx.Response(200,headers={"Content-Type":"text/html"},content=b"N"*128)
+            self.assertEqual(len(req.headers["cookie"].split(";")),24)
+            args=dict(parse_qsl(req.content.decode()))
+            self.assertEqual(args["bind49"],"marker")
+            page=int(args["page"])
+            return httpx.Response(200,json=dict(items=[dict(name=str(page))],next=page+1 if page<26 else None))
+        with exercise(answer,kind="form",change=change) as (a,h,sent):
+            result=search(a)
+            self.assertEqual(result.status,"ok")
+            self.assertEqual((len(result.data["items"]),len(sent)),(26,44))
+        for key in ("cookies","bindings","steps","pages","fields"):
+            def denied(p):
+                change(p)
+                p["reads"][0]["resources"][key]=3
+            with self.subTest(key=key),self.assertRaises(ValueError):
+                with exercise(answer,kind="form",change=denied):
+                    self.fail("over budget")
+
+    def test_state(self):
+        from bs4 import BeautifulSoup
+        from shahab_mcp_core.read_plan import extract
+        dom=BeautifulSoup('<script id="catalog" type="application/json">{"items":[42]}</script>'
+                          '<div id="code" data-id="۱۲"></div>',"html.parser")
+        self.assertEqual(extract(dict(kind="state",id="catalog",path=["items",0]),dom,{},{}),[42])
+        self.assertEqual(extract(dict(kind="attribute",id="code",name="data-id"),dom,{},{}),["۱۲"])
+        dom.script["src"]="external"
+        with self.assertRaises(ValueError):
+            extract(dict(kind="state",id="catalog",path=[]),dom,{},{})

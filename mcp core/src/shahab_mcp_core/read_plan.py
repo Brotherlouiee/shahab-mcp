@@ -11,9 +11,11 @@ from .read_flow import MEDIA, ID, VALUE, check, endpoint
 from .read_result import document, locate, one, project, scalar, validate_profile
 
 TOKEN_HEADERS = {"X-CSRF-Token", "X-XSRF-Token", "X-Request-Token"}
-SOURCES = {"plain_html": {"length"}, "html": {"form", "name", "attr"}, "header": {"name"}, "cookie": {"name"},
+SOURCES = {"pointer":{"pointer"}, "meta":{"name"}, "state":{"id","path"}, "attribute":{"id","name"},
+           "plain_html": {"length"}, "html": {"form", "name", "attr"}, "header": {"name"}, "cookie": {"name"},
            "json": {"path"}, "xml": {"path"}, "text": set(), "link": {"id", "url"}}
-TYPES = {"plain_html": {"text/html"}, "link": {"text/html"}, "html": {"text/html"}, "json": {"application/json"}, "text": {"text/plain"},
+TYPES = {"pointer":{"application/json"},"meta":{"text/html"},"state":{"text/html"},"attribute":{"text/html"},
+         "plain_html": {"text/html"}, "link": {"text/html"}, "html": {"text/html"}, "json": {"application/json"}, "text": {"text/plain"},
          "xml": {"application/xml", "application/soap+xml", "text/xml"}}
 
 
@@ -29,6 +31,15 @@ def at(rule, index):
 def validate_source(source, step):
     kind = source["kind"]
     check(set(source) == {"kind"} | SOURCES[kind] and step["accept"] in TYPES.get(kind, MEDIA))
+    if kind=="pointer":
+        from jsonpointer import JsonPointer
+        check(len(JsonPointer(source["pointer"]).parts)<=48)
+    if kind in ("state","attribute"):
+        check(ID.fullmatch(source["id"]))
+    if kind=="meta":
+        check(ID.fullmatch(source["name"]))
+    if kind=="attribute":
+        check(re.fullmatch(r"data-[a-zA-Z0-9_-]+",source["name"]))
     if kind == "plain_html":
         check(type(source["length"]) is int and 0 < source["length"] <= 4096)
     if kind == "link":
@@ -130,6 +141,8 @@ def validate_plan(r, domains, limit):
         check(len({(b["to"], b["name"]) for b in step["bindings"]}) == len(step["bindings"]))
         for key, value in step["headers"].items():
             check(value.isascii() and value.isprintable() and (
+                "resources" in r and key in ("Accept-Language","Accept-Charset","X-API-Version") and
+                0 < len(value) <= 512 or
                 key == "Origin" and value == "https://" + origin.netloc or
                 key == "Referer" and endpoint(value, domains).netloc == origin.netloc or
                 key == "X-Requested-With" and value == "XMLHttpRequest"))
@@ -195,7 +208,7 @@ def validate_plan(r, domains, limit):
     if not r["paging"]:
         check(r["paging"] is None and r["pages"] == 1)
     validate_profile({k:v for k,v in result.items() if k!="decoder"},
-                     "application/json" if decoder else steps[-1]["accept"])
+                     "application/json" if decoder else steps[-1]["accept"],r.get("resources"))
 
 
 def controls(doc, source):
@@ -245,6 +258,18 @@ def controls(doc, source):
 
 def extract(source, doc, headers, changed):
     kind = source["kind"]
+    if kind=="pointer":
+        from jsonpointer import resolve_pointer
+        return [resolve_pointer(doc,source["pointer"])]
+    if kind=="state":
+        from .read_codec import strict_loads
+        tag=one(doc.find_all("script",id=source["id"],type="application/json"))
+        check(not tag.has_attr("src"))
+        return [locate(strict_loads(tag.get_text().encode()),source["path"])]
+    if kind=="attribute":
+        return [one(doc.find_all(id=source["id"]))[source["name"]]]
+    if kind=="meta":
+        return [one(doc.find_all("meta",attrs={"name":source["name"]}))["content"]]
     if kind == "plain_html":
         value = doc._read_exact
         check(len(value)==source["length"] and re.fullmatch(r"[a-zA-Z0-9._~+/=-]+",value))
@@ -372,6 +397,7 @@ def run_plan(client, session, run, rule, expires, limit):
     expires = min(expires, now() + rule["ttl"])
     stored, secrets, seen = {}, set(), set()
     rows, sources = [], []
+    known=set()
     paging = rule["paging"]
     page = {"offset": 0, "page": 1, "cursor": None}[paging["kind"]] if paging else None
     parent = None
@@ -411,7 +437,7 @@ def run_plan(client, session, run, rule, expires, limit):
             check(not partial)
             capture(rule, step, doc, headers, changed, stored, secrets, now())
             continue
-        status, items = project(doc, rule["result"], "application/json" if decoder else step["accept"])
+        status, items = project(doc, rule["result"], "application/json" if decoder else step["accept"],rule.get("resources"))
         if status not in ("ok", "not_found"):
             break
         if partial:
@@ -432,10 +458,16 @@ def run_plan(client, session, run, rule, expires, limit):
             if next_value is not None and paging["kind"] == "cursor":
                 check(type(next_value) is str and VALUE.fullmatch(next_value))
                 secrets.add(next_value)
-        if rows and (not items or all(item in rows for item in items)):
+        fresh=[]
+        for item in items:
+            key=tuple(sorted(item.items()))
+            if key not in known:
+                known.add(key)
+                fresh.append(item)
+        if rows and not fresh:
             status = "partial"
             break
-        rows.extend(items)
+        rows.extend(fresh if paging else items)
         if len(rows) > limit or len(rows) == limit and next_value is not None:
             status = "partial"
             break
@@ -454,4 +486,5 @@ def run_plan(client, session, run, rule, expires, limit):
     for row in rows:
         for value in row.values():
             check(not any(v == str(value) or (len(v) >= 4 and v in str(value)) for v in secrets))
-    return response(status, {"items": rows[:limit]}, sources=sources, freshness="live")
+    warnings=["incomplete_read"] if status=="partial" else []
+    return response(status, {"items": rows[:limit]}, sources=sources, freshness="live",warnings=warnings)

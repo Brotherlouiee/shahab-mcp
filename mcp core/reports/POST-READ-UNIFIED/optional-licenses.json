@@ -126,5 +126,9 @@
   "service-identity": [
     "26.1.0",
     "MIT"
+  ],
+  "jsonpointer": [
+    "3.0.0",
+    "Modified BSD License"
   ]
 }

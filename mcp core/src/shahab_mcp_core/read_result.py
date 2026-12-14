@@ -148,17 +148,27 @@ def scalar(node):
     return node
 
 
-def validate_profile(profile, mime):
+def validate_profile(profile, mime, caps=None):
     import re
     fields = profile["fields"]
-    if (set(profile) != {"path", "fields", "empty"} or not fields or len(fields) > 32
-            or len(set(fields.values())) != len(fields) or not set(fields.values()) <= _PUBLIC
+    public = _PUBLIC
+    if "schema" in profile:
+        from .read_fields import validate_schema,check
+        check(caps and profile.get("version")==1)
+        schema=profile["schema"]
+        check(schema["type"]=="object" and schema["additionalProperties"] is False
+              and set(fields.values())==set(schema["properties"])==set(schema["required"]))
+        validate_schema(schema,caps["depth"])
+        public=set(schema["properties"])
+    if (set(profile)-({"schema","version"} if "schema" in profile else set()) != {"path", "fields", "empty"}
+            or not fields or len(fields) > (caps["fields"] if caps else 32)
+            or len(set(fields.values())) != len(fields) or not set(fields.values()) <= public
             or any(not 0 < len(k) <= 128 or re.search(
                 r"token|cookie|secret|password|private|credential|authorization|session|account|card|iban|csrf|رمز|حساب|کارت",
-                k, re.I) for k in fields)):
+                k, re.I) for k in [*fields,*fields.values()])):
         raise ValueError("invalid_projection")
     path = profile["path"]
-    if not isinstance(path, list) or len(path) > 12 or not all(
+    if not isinstance(path, list) or len(path) > (caps["depth"] if caps else 12) or not all(
             isinstance(k, str) and 0 < len(k) <= 256 or type(k) is int and 0 <= k < 1024 for k in path):
         raise ValueError("invalid_path")
     if mime == "text/html":
@@ -173,7 +183,7 @@ def validate_profile(profile, mime):
         raise ValueError("invalid_empty_rule")
 
 
-def project(doc, profile, mime):
+def project(doc, profile, mime, caps=None):
     """An empty result needs a positively identified collection."""
     path, fields = profile["path"], profile["fields"]
     rows = []
@@ -182,23 +192,13 @@ def project(doc, profile, mime):
     elif mime == "text/plain":
         rows = [{"text": doc}] if doc else []
     elif mime == "text/html":
-        if doc.find("form") or doc.find(role="alert"):
+        if doc.find(role="alert") or doc.select_one('input[type="password" i], [id*="captcha" i], [name*="captcha" i]'):
+            return "error", []
+        if doc.find("form") and (not caps or not doc.find(path[0],id=path[1])):
             return "partial", []
         container = one(doc.find_all(path[0], id=path[1]))
         if path[0] == "table":
-            header = None
-            for tr in container.find_all("tr"):
-                cells = [c.get_text(strip=True) for c in tr.find_all(["td", "th"], recursive=False)]
-                if header is None:
-                    if not tr.th or not fields.keys() <= set(cells) or len(cells) != len(set(cells)):
-                        return "partial", []
-                    header = cells
-                elif len(cells) != len(header) or tr.th:
-                    return "partial", []
-                else:
-                    rows.append(dict(zip(header, cells)))
-            if not header:
-                return "partial", []
+            rows=table_records(container,fields,caps["records"] if caps else 1024)
         else:
             for entry in container.find_all(recursive=False):
                 if not entry.has_attr("data-row"):
@@ -215,11 +215,51 @@ def project(doc, profile, mime):
             rows.append({k: scalar(locate(child, [k])) for k in fields})
         if not rows and (container.text or "").strip():
             return "partial", []
-    if not isinstance(rows, list) or len(rows) > 1024:
+    if not isinstance(rows, list) or len(rows) > (caps["records"] if caps else 1024):
         return "error", []
     if not rows and not profile["empty"]:
         return "partial", []
     if any(not isinstance(row, dict) or not fields.keys() <= row.keys() for row in rows):
         return "partial", []
     mapped = [{dest: row[src] for src, dest in fields.items()} for row in rows]
+    if "schema" in profile:
+        from jsonschema import Draft202012Validator
+        validator=Draft202012Validator(profile["schema"])
+        if any(not validator.is_valid(row) or any(
+                type(v) not in (str,int,float,bool,type(None)) for v in row.values()) for row in mapped):
+            return "error", []
+        return ("ok" if mapped else "not_found"),mapped
     return _records(mapped)[:2]
+
+
+def table_records(table,fields,max_rows):
+    """Reuse the parser's sparse layout without normalizing the projected text."""
+    from .parsers import _table_rows
+    headers={}
+    active={}
+    rows=[]
+    for y,(row,nodes) in enumerate(_table_rows(table)):
+        if y>max_rows+64:
+            raise ValueError("table_limit")
+        active={x:v for x,v in active.items() if v[0]>y}
+        for i,node in enumerate(nodes):
+            layout=row["layout"][i] if "layout" in row else dict(column=i,colspan=1,rowspan=1)
+            for x in range(layout["column"],layout["column"]+layout["colspan"]):
+                if x in active or x>=4096:
+                    raise ValueError("ambiguous_table")
+                active[x]=(y+layout["rowspan"],node.get_text(" ",strip=True))
+        if row["header"]:
+            if rows:
+                raise ValueError("unexpected_header")
+            for x,(_,value) in active.items():
+                if value:
+                    headers[x]=value
+        else:
+            if active.keys()!=headers.keys() or not fields.keys()<=set(headers.values()):
+                raise ValueError("table_drift")
+            if len(set(headers.values()))!=len(headers):
+                raise ValueError("ambiguous_header")
+            rows.append({headers[x]:v for x,(_,v) in active.items()})
+    if not headers or not fields.keys()<=set(headers.values()):
+        raise ValueError("unknown_header")
+    return rows
