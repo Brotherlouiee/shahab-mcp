@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from mission_gate import Candidate, GateError, assess, digest
+from mission_gate import Candidate, GateError, L3_CHECKS, assess, digest
 
 
 def encoded(value):
@@ -33,7 +33,7 @@ class MissionGateTests(unittest.TestCase):
         self.write("runner.json", b'{"mode":"strict"}\n')
         self.write("src.py", b"def sample():\n    return 1\n")
         self.doc = {
-            "schema_version": 1, "mission_id": "SYNTHETIC-ONLY", "revision": "1",
+            "schema_version": 2, "mission_id": "SYNTHETIC-ONLY", "revision": "1",
             "approval_ref": "fixture-only-not-owner-approval",
             "frozen_files": {name: digest((self.repo / name).read_bytes())
                              for name in ("test.py", "oracle.bin", "runner.json")},
@@ -41,8 +41,12 @@ class MissionGateTests(unittest.TestCase):
             "requirements": [
                 {"id": "R1", "applicability": "REQUIRED", "description": "Two required behaviors",
                  "reason": None, "behaviors": [
-                     {"id": "B1", "description": "First behavior", "tests": ["T1"]},
-                     {"id": "B2", "description": "Second behavior", "tests": ["T2"]}]},
+                     {"id": "B1", "description": "First behavior", "tests": ["T1"],
+                      "effectiveness": {"method": "INDEPENDENT_ALTERNATIVE",
+                                        "rationale": "Synthetic independent comparison", "cases": []}},
+                     {"id": "B2", "description": "Second behavior", "tests": ["T2"],
+                      "effectiveness": {"method": "INDEPENDENT_ALTERNATIVE",
+                                        "rationale": "Synthetic independent comparison", "cases": []}}]},
                 {"id": "R2", "applicability": "NOT_APPLICABLE", "description": "Excluded by fixture",
                  "reason": "Explicit synthetic scope exclusion", "behaviors": []}],
             "tests": [
@@ -63,14 +67,17 @@ class MissionGateTests(unittest.TestCase):
                  "test_rows": [{"id": tid, "status": "PASS", "started": True,
                                 "subtests": [{"id": "unicode", "status": "PASS"}] if tid == "T1" else []}
                                for tid in ids]}
-                for lane, ids in (("linux", ["T1", "T2"]), ("windows", ["T1"]))]}
+                for lane, ids in (("linux", ["T1", "T2"]), ("windows", ["T1"]))], "faults": []}
         self.review = {"identity": self.identity.copy(), "execution_sha256": digest(encoded(self.execution)),
                        "reviewer_ref": "synthetic reviewer only",
                        "behaviors": [{"id": bid, "L1": "PASS", "L3": "PASS",
                                       "implementation_refs": [{"path": "src.py", "start_line": 1, "end_line": 2}],
                                       "assessment_refs": [{"path": "test.py", "start_line": 1, "end_line": 1},
                                                           {"path": "oracle.bin", "sha256": self.doc["frozen_files"]["oracle.bin"]}],
-                                      "rationale": "Synthetic fixture, not a real review"}
+                                      "rationale": "Synthetic fixture, not a real review",
+                                      "checks": {name: {"status": "PASS", "rationale": "Synthetic review only"}
+                                                 for name in L3_CHECKS},
+                                      "effectiveness_evidence": [self.ev(bid + ".txt", b"synthetic evidence")]} 
                                      for bid in ("B1", "B2")]}
 
     def git(self, *args):
@@ -115,6 +122,111 @@ class MissionGateTests(unittest.TestCase):
                          "owner_ref": "synthetic decision only"} if decision is None else decision
             opts.update(decision=encoded(owner_doc), decision_pin=digest(encoded(owner_doc)))
         return assess(self.candidate, "approval.json", self.pin, **opts)
+
+    def bind(self):
+        self.pin = self.save_contract()
+        self.candidate = self.commit()
+        self.identity = {"mission_id": self.doc["mission_id"], "contract_sha256": self.pin,
+                         "candidate_commit": self.candidate.commit}
+        self.execution["identity"] = self.identity.copy()
+        self.review["identity"] = self.identity.copy()
+
+    def install_fault_case(self, weak=False):
+        # Real isolated Python assertion: valid implementation returns 1; mutant returns 2.
+        # The weak variant proves that a green baseline alone cannot establish effectiveness.
+        test = ("from src import sample\n"
+                "assert sample() == 1\n" if not weak else
+                "from src import sample\nsample()\nassert True\n")
+        self.write("test.py", test.encode())
+        self.write("fault.txt", b"Replace return value 1 with 2; T2 must fail its value assertion.\n")
+        self.doc["frozen_files"]["test.py"] = digest((self.repo / "test.py").read_bytes())
+        self.doc["frozen_files"]["fault.txt"] = digest((self.repo / "fault.txt").read_bytes())
+        self.doc["requirements"][0]["behaviors"][1]["effectiveness"] = {
+            "method": "FAULT_CASES", "rationale": "Detect incorrect value with independent expected value",
+            "cases": [{"id": "F1", "description": "Wrong result", "lane": "linux",
+                       "tests": ["T2"], "changed_paths": ["src.py"], "specification": "fault.txt"}]}
+        self.bind()
+        base = subprocess.run([sys.executable, "-B", "test.py"], cwd=self.repo, capture_output=True)
+        self.assertEqual(base.returncode, 0, base.stderr)
+        # Record the actual test output alongside the other synthetic fixture rows.
+        self.execution["runs"][0]["raw_log"] = self.ev("linux.log",
+            b"Baseline test.py return code 0\n" + base.stdout + base.stderr)
+        self.write("src.py", b"def sample():\n    return 2\n")
+        mutant = self.commit()
+        result = subprocess.run([sys.executable, "-B", "test.py"], cwd=self.repo, capture_output=True)
+        status = "PASS" if result.returncode == 0 else (
+            "FAIL" if b"AssertionError" in result.stderr else "ERROR")
+        delta = self.candidate.git("diff", "--no-ext-diff", "--no-textconv", "--no-renames",
+                                   "--binary", "--full-index", self.candidate.commit, mutant.commit, "--")
+        self.execution["faults"] = [{
+            "id": "F1", "mutant_commit": mutant.commit, "diff_sha256": digest(delta),
+            "return_code": result.returncode,
+            "raw_log": self.ev("fault.log", b"Mutant execution\n" + result.stdout + result.stderr),
+            "test_rows": [{"id": "T2", "status": status, "started": True, "subtests": []}]}]
+        self.assertEqual(status, "PASS" if weak else "FAIL")
+        return mutant
+
+    def test_actual_mutant_detected_by_real_assertion(self):
+        self.install_fault_case()
+        result = self.full()
+        self.assertEqual(result["status"], "READY_FOR_OWNER_REVIEW")
+        self.assertEqual(result["rows"][1]["effectiveness"], "PASS")
+
+    def test_actual_surviving_mutant_blocks_green_baseline(self):
+        self.install_fault_case(weak=True)
+        result = self.full()
+        self.assertEqual(result["status"], "NOT_ACCEPTABLE")
+        self.assertEqual(result["rows"][1]["L2"], "PASS")
+        self.assertEqual(result["rows"][1]["L3"], "FAIL")
+        with self.assertRaisesRegex(GateError, "cannot_approve"):
+            self.full(owner=True)
+
+    def test_missing_fault_or_fake_crash_or_diff_rejected(self):
+        self.install_fault_case()
+        evidence = copy.deepcopy(self.execution)
+        evidence["faults"] = []
+        with self.assertRaisesRegex(GateError, "fault_inventory_mismatch"):
+            self.full(execution=evidence)
+        evidence = copy.deepcopy(self.execution)
+        evidence["faults"][0]["test_rows"][0]["status"] = "ERROR"
+        self.assertEqual(self.full(execution=evidence)["status"], "NOT_ACCEPTABLE")
+        evidence = copy.deepcopy(self.execution)
+        evidence["faults"][0]["diff_sha256"] = "0" * 64
+        with self.assertRaisesRegex(GateError, "fault_diff_mismatch"):
+            self.full(execution=evidence)
+
+    def test_fault_cannot_modify_frozen_assertions(self):
+        self.install_fault_case()
+        self.write("test.py", b"assert False\n")
+        mutant = self.commit()
+        self.execution["faults"][0]["mutant_commit"] = mutant.commit
+        with self.assertRaisesRegex(GateError, "fault_changed_paths_mismatch"):
+            self.full()
+
+    def test_l3_cannot_omit_dimensions_or_approve_failed_dimension(self):
+        review = copy.deepcopy(self.review)
+        review["behaviors"][0]["checks"].pop("oracle")
+        with self.assertRaisesRegex(GateError, "l3_check_inventory"):
+            self.full(review=review)
+        review = copy.deepcopy(self.review)
+        review["behaviors"][0]["checks"]["oracle"]["status"] = "UNVERIFIED"
+        with self.assertRaisesRegex(GateError, "l3_check_not_passed"):
+            self.full(review=review)
+
+    def test_alternative_requires_independent_evidence(self):
+        review = copy.deepcopy(self.review)
+        review["behaviors"][0]["effectiveness_evidence"] = []
+        with self.assertRaisesRegex(GateError, "alternative_evidence_missing"):
+            self.full(review=review)
+
+    def test_legacy_contract_read_only_not_accepted(self):
+        self.doc["schema_version"] = 1
+        for behavior in self.doc["requirements"][0]["behaviors"]:
+            behavior.pop("effectiveness")
+        self.bind()
+        self.assertEqual(self.preflight()["acceptance"], "NOT_ASSESSED")
+        with self.assertRaisesRegex(GateError, "legacy_contract_requires_approved_v2"):
+            self.full()
 
     def test_preflight_is_not_acceptance(self):
         result = self.preflight()
