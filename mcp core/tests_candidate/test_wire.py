@@ -36,7 +36,7 @@ def certificate(root):
 
 
 @contextmanager
-def server(version,received):
+def server(version,received,oracle=None):
     from hypercorn.config import Config
     from hypercorn.asyncio import serve
     from hypercorn.asyncio.run import worker_serve
@@ -45,7 +45,7 @@ def server(version,received):
         ca,key=certificate(Path(td))
         def payload(v,body):
             received.append((v,w.decode(body,["gzip"],4096,100)))
-            return w.encode(DATA,["deflate","gzip"])
+            return w.encode(oracle(received[-1][1]) if oracle else DATA,["deflate","gzip"])
         if version=="1.0":
             class Handler(http.server.BaseHTTPRequestHandler):
                 def log_message(self,*a):
