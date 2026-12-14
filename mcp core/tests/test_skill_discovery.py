@@ -62,7 +62,7 @@ class SkillDiscoveryPreflightTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
             self.assertEqual(report["status"], "PASS")
             self.assertEqual(report["skill_copy_count"], 1)
-            self.assertEqual(report["revision"], 14)
+            self.assertEqual(report["revision"], 15)
             self.assertEqual(report["r4_manifest_payloads_verified"], 36)
 
     def test_missing_skill_is_rejected(self) -> None:
@@ -96,10 +96,10 @@ class SkillDiscoveryPreflightTests(unittest.TestCase):
         temp, root = self._fixture()
         with temp:
             path = root / ".agents/skills/bank-mcp-builder/SKILL.md"
-            path.write_text(path.read_text(encoding="utf-8").replace("بازنگری ۱۴", "بازنگری ۱۳", 1), encoding="utf-8")
+            path.write_text(path.read_text(encoding="utf-8").replace("بازنگری ۱۵", "بازنگری ۱۴", 1), encoding="utf-8")
             result, report = self._run(root)
             self.assertNotEqual(result.returncode, 0)
-            self.assertEqual(report["reason"], "skill_revision_14_not_detected")
+            self.assertEqual(report["reason"], "skill_revision_15_not_detected")
         temp, root = self._fixture()
         with temp:
             path = root / ".agents/skills/bank-mcp-builder/SKILL.md"
