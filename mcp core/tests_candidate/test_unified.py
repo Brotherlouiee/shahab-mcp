@@ -314,3 +314,33 @@ class Unified(unittest.TestCase):
                 return httpx.Response(200,headers={"Content-Type":mime},content=value.encode(name))
             with exercise(answer,change=change) as (a,h,sent):
                 self.assertEqual(search(a).data["items"],[{"text":value}])
+
+    def test_pinned_page_urls(self):
+        from test_payload import payload_plan
+        url="https://alpha.example.test/search"
+        query="?a=1&a=2&region=%D8%A2"
+        for source in (dict(kind="http_link"),dict(kind="json",path=["@odata.nextLink"])):
+            for bad in (False,True):
+                def change(p):
+                    r=payload_plan(p,"json","application/json",{"q":{"$field":"q"}})
+                    r.update(pages=2,paging=dict(kind="next_url",key="code",source=source,
+                             approved=[url,url+query]))
+                def answer(req):
+                    page=len(sent)
+                    data={"data":{"فهرست":[{"کد":str(i+1)} for i in range(page)]}}
+                    headers={}
+                    if page==1:
+                        link=query if not bad else "?a=2"
+                        if source["kind"]=="http_link":
+                            headers["Link"]=f'<{link}>; rel="next"'
+                        else:
+                            data["@odata.nextLink"]=link
+                    return httpx.Response(200,headers=headers,json=data)
+                with exercise(answer,change=change) as (a,h,sent):
+                    if bad:
+                        with self.assertRaises(SourceError):
+                            search(a)
+                        self.assertEqual(len(sent),1)
+                    else:
+                        self.assertEqual(search(a).data["items"],[{"code":"1"},{"code":"2"}])
+                        self.assertEqual(str(sent[1].url),url+query)

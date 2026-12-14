@@ -26,7 +26,10 @@ def count(rule):
 
 def at(rule, index):
     check(0 <= index < count(rule))
-    return rule["steps"][min(index, len(rule["steps"]) - 1)]
+    step=rule["steps"][min(index,len(rule["steps"])-1)]
+    if index>=len(rule["steps"]) and rule["paging"]["kind"]=="next_url":
+        return dict(step,url=rule["paging"]["approved"][index-len(rule["steps"])+1])
+    return step
 
 
 def validate_source(source, step):
@@ -199,9 +202,21 @@ def validate_plan(r, domains, limit):
             check(step["mapping"].keys() == r["filters"].keys())
         if i == len(steps)-1 and r["paging"]:
             paging = r["paging"]
-            check(set(paging) == {"kind", "field", "source"} and paging["kind"] in ("page", "offset", "cursor"))
-            validate_source(paging["source"], step)
-            fields.append(paging["field"])
+            if paging["kind"]=="next_url":
+                check("resources" in r and set(paging)=={"kind","approved","source","key"}
+                      and paging["key"] in result["fields"].values())
+                urls=paging["approved"]
+                check(type(urls) is list and len(set(urls))==len(urls)==r["pages"] and urls[0]==step["url"])
+                for url in urls:
+                    dest=endpoint(url,domains)
+                    check((dest.netloc,dest.path)==(target.netloc,target.path))
+                if paging["source"]!={"kind":"http_link"}:
+                    validate_source(paging["source"],step)
+                check(not any(b["to"]=="query" for b in step["bindings"]))
+            else:
+                check(set(paging) == {"kind", "field", "source"} and paging["kind"] in ("page", "offset", "cursor"))
+                validate_source(paging["source"], step)
+                fields.append(paging["field"])
         codec = step["codec"]
         if step["method"] in ("HEAD","OPTIONS"):
             check("resources" in r and codec is None and not fields and not step["bindings"]
@@ -358,7 +373,7 @@ def request_parts(rule, step, stored, page, expires, jar):
         extra["Cookie"],expires=read_cookies.outgoing(rule,step,jar,expires)
     if step["method"] in ("GET","HEAD","OPTIONS"):
         return None, None, extra, expires
-    if page is not None:
+    if page is not None and rule["paging"]["kind"]!="next_url":
         key = rule["paging"]["field"]
         spec = step["codec"]["schema"]["properties"][key]
         fields[key] = page if spec["type"] == "integer" else str(page)
@@ -402,7 +417,7 @@ def run_plan(client, session, run, rule, expires, limit):
     rows, sources = [], []
     known=set()
     paging = rule["paging"]
-    page = {"offset": 0, "page": 1, "cursor": None}[paging["kind"]] if paging else None
+    page = {"offset": 0, "page": 1, "cursor": None, "next_url":None}[paging["kind"]] if paging else None
     parent = None
     jar = client._http().cookies
     status = "partial"
@@ -480,10 +495,21 @@ def run_plan(client, session, run, rule, expires, limit):
         next_value = None
         if paging:
             source = paging["source"]
-            values = extract(source, doc, headers, changed)
+            if source["kind"]=="http_link":
+                links=headers.get_list("link")
+                check(len(links)<=1)
+                if links:
+                    check(links[0].count("<")==1 and links[0].count(">")==1)
+                    next_link=httpx.Response(200,headers=headers).links.get("next")
+                    check(next_link and "url" in next_link)
+                    values=[next_link["url"]]
+                else:
+                    values=[]
+            else:
+                values = extract(source, doc, headers, changed)
             if values:
                 next_value = one(values)
-            elif source["kind"] not in ("header", "html", "link"):
+            elif paging["kind"]!="next_url" and source["kind"] not in ("header", "html", "link"):
                 status = "partial"
                 break
             if next_value == "":
@@ -493,7 +519,7 @@ def run_plan(client, session, run, rule, expires, limit):
                 secrets.add(next_value)
         fresh=[]
         for item in items:
-            key=tuple(sorted(item.items()))
+            key=item[paging["key"]] if paging and paging["kind"]=="next_url" else tuple(sorted(item.items()))
             if key not in known:
                 known.add(key)
                 fresh.append(item)
@@ -506,7 +532,14 @@ def run_plan(client, session, run, rule, expires, limit):
             break
         if next_value is None:
             break
-        if paging["kind"] != "cursor":
+        if paging["kind"]=="next_url":
+            from urllib.parse import urljoin
+            if i+1==count(rule):
+                status="partial"
+                break
+            check(isinstance(next_value,str) and "#" not in next_value and
+                  SourceClient.canonical_url(urljoin(step["url"],next_value))==at(rule,i+1)["url"])
+        elif paging["kind"] != "cursor":
             if isinstance(next_value, str) and re.fullmatch("[0-9]{1,15}", next_value):
                 next_value = int(next_value)
             check(type(next_value) is int and next_value == page + (1 if paging["kind"] == "page" else len(items)))

@@ -30,3 +30,4 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 - 14:40:37 UTC · parent b546ec6 · validate local RDF, typed XML and binary MIME parts · test_payload.Structured 4 pass. Next security and charset integration.
 - 14:41:37 UTC · parent c6f10e0 · scope local provider injection, charset declarations and private response commitments · test_encoding 7 round trips and test_provider 6 synthetic interface cases passed. Next composition and receipt budget checks.
 - 14:42:21 UTC · parent 90be91c · exercise rotated session GraphQL and JSON-RPC over local TLS HTTP2 · test_compound 2 pass including MIME related XOP. Next endpoint and page validation.
+- 14:43:17 UTC · parent f49e40e · pin page URLs and deduplicate by approved record key · Four Link and OData scenarios passed, including denial before page 2. Next byte budgets and streaming.
