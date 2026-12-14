@@ -2,7 +2,7 @@
   "status": "PARTIAL",
   "live": "PENDING_OWNER_LIVE",
   "base": "6049610a75f0a25f1de26aba26a8300e61dd5cfc",
-  "code": "8ff23cdb083e28b7b0ca28958bdd1ade803ccfe6",
+  "code": "2fc729062dd7c8851875e2d08e61a35114805850",
   "changed_files": [
     ".github/workflows/core-step04-windows.yml",
     "mcp core/dist/shahab_mcp_core-0.2.7.dev3-py3-none-any.whl",
@@ -83,8 +83,8 @@
     "mcp core/scripts/requirements-post-optional.lock": "ac6bcd0f320b201cb1640d114e04afce7de1f72d95b8091ccdbc85fd9561b76f",
     "mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev4-manifest.json": "c0729a2d20cdec7a32b4dbc12be31453a66c92e8e710f191c00b6b8cbeb77fee",
     "mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev3-manifest.json": "ba6591af640cda08047e1c80833806f010b630f7c65aeff37b2237c2f40c9c6d",
-    "mcp core/reports/POST-READ-UNIFIED/owner-dev4.zip": "e7648e0ee1051e35afcd914fd81ce57b172fc72a59699a94e3296074b05500dc",
-    "mcp core/reports/POST-READ-UNIFIED/COVERAGE_MATRIX.json": "8ce058d4f7d3292442b1efe43982966504a1fa91192863f11d24888d9a5a7c72",
+    "mcp core/reports/POST-READ-UNIFIED/owner-dev4.zip": "88847fe61717392f727e9ea3e18f4704608bf0bd8ec30661b5952967e3e934ca",
+    "mcp core/reports/POST-READ-UNIFIED/COVERAGE_MATRIX.json": "8101edf44cbddf571b8ab961041999d5184a15c22db15d3e4e7b7c150313d0e2",
     "mcp core/reports/G05-POST-READ-P01/wheel-0.2.7.dev2-manifest.json": "83635df44ed2e83d0e5ad9d67370ee294457b09c6d415b9388e01576fdf7c9cb",
     "tourism-mcp-g05/dist/bank_tourism_mcp-0.1.2-py3-none-any.whl": "3e770716af0aa159251b6d1936c84859809bff50e5090e9c6367a13de0cb5b98"
   },
@@ -110,8 +110,8 @@
   "pip_check": "OK",
   "platform": "Linux 3.12.14",
   "local": {
-    "ucand4": {
-      "count": 78,
+    "ucand4c": {
+      "count": 79,
       "result": "OK",
       "tests": [
         [
@@ -271,6 +271,10 @@
           "test_read_codec.ReadCodecTests.test_xml_wire_and_soap"
         ],
         [
+          "test_windows_sharing_and_timeout",
+          "test_read_flow.MailboxTests.test_windows_sharing_and_timeout"
+        ],
+        [
           "test_errors_accounted_once",
           "test_read_flow.ReadTests.test_errors_accounted_once"
         ],
@@ -428,7 +432,7 @@
         ]
       ]
     },
-    "ureg4": {
+    "ureg4c": {
       "count": 147,
       "result": "OK",
       "tests": [
@@ -1022,12 +1026,12 @@
         ]
       ]
     },
-    "ustdio4": {
+    "ustdio4c": {
       "cases": 16,
       "requests": 35,
       "result": "PREFLIGHT_PASS"
     },
-    "kcheck4": {
+    "kcheck4c": {
       "cases": 16,
       "requests": 35,
       "result": "PREFLIGHT_PASS"
@@ -1036,67 +1040,67 @@
   "ci": [
     {
       "conclusion": "success",
-      "head_sha": "8ff23cdb083e28b7b0ca28958bdd1ade803ccfe6",
-      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49339897242/job/151831944492",
+      "head_sha": "2fc729062dd7c8851875e2d08e61a35114805850",
+      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49341269939/job/151836896954",
+      "name": "package3 (windows-latest)",
+      "status": "completed"
+    },
+    {
+      "conclusion": null,
+      "head_sha": "2fc729062dd7c8851875e2d08e61a35114805850",
+      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49341269961/job/151836896732",
+      "name": "windows-python312",
+      "status": "in_progress"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "2fc729062dd7c8851875e2d08e61a35114805850",
+      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49341269967/job/151836896578",
+      "name": "harness (ubuntu-latest)",
+      "status": "completed"
+    },
+    {
+      "conclusion": null,
+      "head_sha": "2fc729062dd7c8851875e2d08e61a35114805850",
+      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49341269961/job/151836896492",
+      "name": "candidate (windows-latest)",
+      "status": "in_progress"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "2fc729062dd7c8851875e2d08e61a35114805850",
+      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49341269961/job/151836896441",
       "name": "linux-python312",
       "status": "completed"
     },
     {
       "conclusion": "success",
-      "head_sha": "8ff23cdb083e28b7b0ca28958bdd1ade803ccfe6",
-      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49339897277/job/151831944316",
-      "name": "harness (ubuntu-latest)",
-      "status": "completed"
-    },
-    {
-      "conclusion": "failure",
-      "head_sha": "8ff23cdb083e28b7b0ca28958bdd1ade803ccfe6",
-      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49339897242/job/151831944221",
-      "name": "candidate (windows-latest)",
-      "status": "completed"
-    },
-    {
-      "conclusion": "success",
-      "head_sha": "8ff23cdb083e28b7b0ca28958bdd1ade803ccfe6",
-      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49339897242/job/151831944114",
-      "name": "candidate (ubuntu-latest)",
-      "status": "completed"
-    },
-    {
-      "conclusion": "success",
-      "head_sha": "8ff23cdb083e28b7b0ca28958bdd1ade803ccfe6",
-      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49339897300/job/151831944096",
+      "head_sha": "2fc729062dd7c8851875e2d08e61a35114805850",
+      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49341269939/job/151836896307",
       "name": "package3 (ubuntu-latest)",
       "status": "completed"
     },
     {
       "conclusion": null,
-      "head_sha": "8ff23cdb083e28b7b0ca28958bdd1ade803ccfe6",
-      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49339897277/job/151831943667",
+      "head_sha": "2fc729062dd7c8851875e2d08e61a35114805850",
+      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49341269967/job/151836896049",
       "name": "harness (windows-latest)",
       "status": "in_progress"
     },
     {
-      "conclusion": "success",
-      "head_sha": "8ff23cdb083e28b7b0ca28958bdd1ade803ccfe6",
-      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49339897300/job/151831943503",
-      "name": "package3 (windows-latest)",
-      "status": "completed"
-    },
-    {
-      "conclusion": "failure",
-      "head_sha": "8ff23cdb083e28b7b0ca28958bdd1ade803ccfe6",
-      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49339897242/job/151831943468",
-      "name": "windows-python312",
-      "status": "completed"
+      "conclusion": null,
+      "head_sha": "2fc729062dd7c8851875e2d08e61a35114805850",
+      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49341269961/job/151836895986",
+      "name": "candidate (ubuntu-latest)",
+      "status": "in_progress"
     }
   ],
   "matrix": {
     "PASS_NEW": 37,
-    "GAP": 109,
+    "GAP": 106,
     "PASS_EXISTING": 2,
-    "NOT_APPLICABLE_BY_SEMANTICS": 3,
-    "BLOCKED": 2
+    "BLOCKED": 5,
+    "NOT_APPLICABLE_BY_SEMANTICS": 3
   },
   "transport": [
     "TLS loopback HTTP/1.0",
