@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import re
 import tempfile
 import threading
@@ -152,8 +153,10 @@ def mailbox_io(operation, until):
         try:
             return operation()
         except OSError as exc:
-            if (getattr(exc, "winerror", None) not in (5, 32, 33)
-                    or attempt == 5 or time.monotonic() + .01 >= stop):
+            # Windows CRT open() can expose EACCES without a winerror.
+            sharing = getattr(exc, "winerror", None) in (5, 32, 33) or (
+                os.name == "nt" and isinstance(exc, PermissionError) and exc.errno == 13)
+            if not sharing or attempt == 5 or time.monotonic() + .01 >= stop:
                 raise
             time.sleep(.01)
             if time.monotonic() >= stop:
@@ -219,7 +222,7 @@ class Host:
                 request = path/"request.json"
                 if not request.exists():
                     continue
-                message = json.loads(request.read_bytes())
+                message = json.loads(mailbox_io(request.read_bytes, self.end))
                 mailbox_io(request.unlink, message["until"])
                 seq += 1
                 require(message["seq"] == seq and time.monotonic() < message["until"])
@@ -526,9 +529,9 @@ class Provider(getattr(authorization, "ReadFlowProvider", ReadAuthorizationProvi
             reply = self.path/"response.json"
             while time.monotonic() < end:
                 if reply.exists():
-                    result = json.loads(reply.read_bytes())
+                    result = json.loads(mailbox_io(reply.read_bytes, end))
                     mailbox_io(reply.unlink, end)
-                    require(result["seq"] == self.seq)
+                    require(result["seq"] == self.seq and time.monotonic() < end)
                     self.failed = False
                     return result["value"]
                 time.sleep(.003)

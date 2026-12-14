@@ -445,3 +445,19 @@ class MailboxTests(unittest.TestCase):
         with self.assertRaises(PermissionError):
             host.mailbox_io(op, host.time.monotonic()+3)
         self.assertLessEqual(op.call_count, 6)
+
+    def test_denied_mailbox_open_does_not_repeat_dispatch(self):
+        read = Path.read_bytes
+        denied = set()
+        def transient(path):
+            if path.name in ("request.json", "response.json") and path.name not in denied:
+                denied.add(path.name)
+                error = PermissionError(13, "sharing")
+                error.winerror = 5
+                raise error
+            return read(path)
+        with exercise(lambda req: records()) as (adapter, authority, sent):
+            with patch.object(Path, "read_bytes", transient):
+                self.assertEqual(search(adapter).status, "ok")
+            self.assertEqual(denied, {"request.json", "response.json"})
+            self.assertEqual((len(sent), authority.requests, authority.reserved), (1, 1, 0))

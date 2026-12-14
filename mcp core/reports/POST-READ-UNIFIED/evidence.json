@@ -1060,11 +1060,11 @@
       "status": "completed"
     },
     {
-      "conclusion": null,
+      "conclusion": "failure",
       "head_sha": "2fc729062dd7c8851875e2d08e61a35114805850",
       "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49341269961/job/151836896492",
       "name": "candidate (windows-latest)",
-      "status": "in_progress"
+      "status": "completed"
     },
     {
       "conclusion": "success",
@@ -1088,11 +1088,11 @@
       "status": "in_progress"
     },
     {
-      "conclusion": null,
+      "conclusion": "success",
       "head_sha": "2fc729062dd7c8851875e2d08e61a35114805850",
       "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49341269961/job/151836895986",
       "name": "candidate (ubuntu-latest)",
-      "status": "in_progress"
+      "status": "completed"
     }
   ],
   "matrix": {
