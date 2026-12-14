@@ -237,3 +237,40 @@ class Unified(unittest.TestCase):
         with self.assertRaises(ValueError):
             with exercise(answer,change=leak,extra_domains=[beta]):
                 self.fail("leaked scope")
+
+    def test_explicit_transition(self):
+        from copy import deepcopy
+        from test_payload import payload_plan
+        for code in (301,302,303,307,308,429,503):
+            retry=code in (429,503)
+            for bad in (False,True):
+                def change(p):
+                    r=payload_plan(p,"json","application/json",{"q":{"$field":"q"}})
+                    first=deepcopy(r["steps"][0])
+                    first.update(id="start",on_status=dict(code=code))
+                    if retry:
+                        first["on_status"].update(repeat_safe=True,max_wait=1)
+                    else:
+                        first["url"]="https://alpha.example.test/start"
+                    if code in (301,302,303):
+                        first.update(method="GET",codec=None,mapping={})
+                        second=deepcopy(first)
+                        second.pop("on_status")
+                        second.update(id="confirm",url="https://alpha.example.test/search")
+                        r["steps"].insert(0,second)
+                    r["steps"].insert(0,first)
+                def answer(req):
+                    if len(sent)==1:
+                        headers={"Retry-After":"120" if bad else "0"} if retry else {
+                            "Location":"https://other.invalid/search" if bad else "/search"}
+                        return httpx.Response(code,headers=headers)
+                    return httpx.Response(200,json={"data":{"فهرست":[{"کد":"safe"}]}})
+                with self.subTest(code=code,bad=bad),exercise(answer,change=change) as (a,h,sent):
+                    if bad:
+                        with self.assertRaises(SourceError):
+                            search(a)
+                        self.assertEqual(len(sent),1)
+                    else:
+                        self.assertEqual(search(a).status,"ok")
+                        self.assertEqual(len(sent),3 if code in (301,302,303) else 2)
+                        self.assertEqual(h.requests,len(sent))

@@ -294,14 +294,14 @@
   "standard": "RFC 9110/11xx, 9112–14, 9000",
   "requirement": "ارسال و دریافت طول معلوم و نامعلوم، Content-Length، chunked transfer در HTTP/1.1، trailer در نسخه‌های پشتیبان، frame/stream در H2/H3، Expect: 100-continue در صورت نیاز، 1xx، 2xx، 3xx، 4xx، 5xx، 204/205، 206، 304 فقط در قرارداد مربوط. Redirect 301/302/303/307/308 با قواعد استاندارد تغییر روش، مقصد مجاز و کنترل نشت اطلاعات؛ هیچ دنبال‌کردن خودکار مقصد نامصوب.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "redirect",
-  "implementation_path": "source.py",
-  "positive_test": null,
-  "negative_test": null,
-  "integration_test": null,
+  "gap": "conditional success without declared transition unsupported",
+  "implementation_path": "read_plan.validate_transition + follow",
+  "positive_test": "test_explicit_transition: 301,302,303,307,308,429,503",
+  "negative_test": "changed destination or excessive Retry-After",
+  "integration_test": "Host per hop, 14 combinations",
   "status": "GAP",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "residual": "Explicit finite status path. No automatic follow or retry."
  },
  {
   "id": "A05.1",
@@ -422,14 +422,14 @@
   "standard": "RFC 9110/11xx, 9112–14, 9000",
   "requirement": "تفاوت error شبکه، TLS، DNS، timeout، protocol error، response parsing، 401/403/429 و 503؛ رعایت Retry-After، backoff و jitter محدود؛ retry فقط برای عملیات تأییدشده repeat-safe و بدون تغییر وضعیت و با همان سیاست. هیچ خطا یا پاسخ ناقص به معنی نبود داده نیست.",
   "existing_evidence": "dev2 R01, test_read_flow + test_read_codec + test_r01 (subset)",
-  "gap": "repeat safe retry",
-  "implementation_path": "source.py",
-  "positive_test": null,
-  "negative_test": null,
-  "integration_test": null,
+  "gap": "conditional success without declared transition unsupported",
+  "implementation_path": "read_plan.validate_transition + follow",
+  "positive_test": "test_explicit_transition: 301,302,303,307,308,429,503",
+  "negative_test": "changed destination or excessive Retry-After",
+  "integration_test": "Host per hop, 14 combinations",
   "status": "GAP",
   "coverage": "THIN_INTEGRATION",
-  "residual": "No unified proof"
+  "residual": "Explicit finite status path. No automatic follow or retry."
  },
  {
   "id": "B01.1",

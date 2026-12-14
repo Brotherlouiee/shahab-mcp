@@ -108,7 +108,7 @@ def scope_for(bank, session, run, rule, index, parent):
         from .read_plan import at
         if "resources" in rule:
             step = at(rule,index)
-            scope += [4, step["id"], rule["max_request_bytes"],step.get("wire")]
+            scope += [4, step["id"], rule["max_request_bytes"],step.get("wire"),step.get("on_status")]
         else:
             scope += [3, at(rule, index)["id"]]
     return scope

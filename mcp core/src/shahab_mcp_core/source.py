@@ -580,7 +580,7 @@ class SourceClient:
                              effective, scope)
         allowed = {"Cookie", "SOAPAction"}
         planned = grant and isinstance(scope, list) and len(scope) == 10 and scope[8] == 3
-        extended = grant and isinstance(scope, list) and len(scope)==12 and scope[8]==4
+        extended = grant and isinstance(scope, list) and len(scope)==13 and scope[8]==4
         if extended:
             allowed.update({"Accept-Language","Accept-Charset","X-API-Version"})
         wire = scope[11] if extended else None
@@ -605,16 +605,19 @@ class SourceClient:
             if remaining <= 0 or (expires and self._clock().timestamp() >= expires):
                 raise SourceError("deadline_exceeded")
             with closing(client.send(request,stream=True,follow_redirects=False)) as response, _close_at_deadline(response,remaining) as deadline_expired:
-                if response.status_code in (301,302,303,307,308):
+                transition=scope[12] if extended else None
+                if transition and response.status_code!=transition["code"]:
+                    raise SourceError("unexpected_http_status",status_code=response.status_code)
+                if not transition and response.status_code in (301,302,303,307,308):
                     location=None if grant else response.headers.get("location")
                     chain.append({"from_url":_redact_url(url),"to_url":_redact_url(urljoin(url,location)) if location else None,
                         "status_code":response.status_code,"method":method,"decision":"denied",
                         "reason":"post_redirect_requires_separate_authorization"})
                     raise SourceError("redirect_unauthorized",redirect_chain=chain)
                 handshake=extended and method in ("HEAD","OPTIONS")
-                if response.status_code!=200 and not (handshake and response.status_code==204):
+                if not transition and response.status_code!=200 and not (handshake and response.status_code==204):
                     raise SourceError("http_error",f"HTTP {response.status_code}",status_code=response.status_code)
-                if grant and not handshake and len(response.headers.get_list("content-type")) != 1:
+                if grant and not transition and not handshake and len(response.headers.get_list("content-type")) != 1:
                     raise SourceError("unsupported_content_type")
                 if planned and response.encoding and response.encoding.lower() not in ("utf-8", "utf8"):
                     raise SourceError("unsupported_charset")
@@ -645,10 +648,10 @@ class SourceClient:
                     chunks.append(chunk)
                 if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
                 body=b"".join(chunks)
-                if not body and not handshake:raise SourceError("empty_response")
+                if not body and not handshake and not transition:raise SourceError("empty_response")
                 ctype=response.headers.get("content-type","").split(";",1)[0].strip().lower()
                 accepted={x.split(";",1)[0].strip().lower() for x in accept.split(",")}
-                if not (handshake and not body) and (not ctype or ("*/*" not in accepted and ctype not in accepted)):raise SourceError("unsupported_content_type")
+                if not transition and not (handshake and not body) and (not ctype or ("*/*" not in accepted and ctype not in accepted)):raise SourceError("unsupported_content_type")
                 now=self._clock().isoformat()
                 result=FetchResult(url,str(response.url),response.status_code,ctype,response.headers.get("content-encoding"),
                     body,sha256(body).hexdigest(),now,"live",len(body),round((self._monotonic()-started)*1000,3),

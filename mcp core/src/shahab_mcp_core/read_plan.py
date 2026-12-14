@@ -143,7 +143,10 @@ def validate_plan(r, domains, limit):
         if "form_check" in step:
             check("resources" in r and step["form_check"]["from"] in ids
                   and steps[ids[step["form_check"]["from"]]]["accept"]=="text/html")
-        check(set(step)-{"wire","form_check"} == set("id method url accept codec mapping headers bindings send set".split()))
+        if "on_status" in step:
+            check("resources" in r)
+            validate_transition(steps,i)
+        check(set(step)-{"wire","form_check","on_status"} == set("id method url accept codec mapping headers bindings send set".split()))
         target = endpoint(step["url"], domains)
         check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.hostname in origins
               and (step["accept"] in MEDIA or decoder and i==len(steps)-1) and str(httpx.URL(step["url"])) == step["url"])
@@ -409,6 +412,9 @@ def run_plan(client, session, run, rule, expires, limit):
         parent = result.sha256
         sources.append(result.source_ref())
         changed = read_cookies.receive(rule, step, jar, headers)
+        if "on_status" in step:
+            follow(step,at(rule,i+1),headers,expires-now())
+            continue
         if step["method"] in ("HEAD","OPTIONS"):
             continue
         secrets.update(changed.values())
@@ -508,3 +514,45 @@ def verify_form(doc,origin,destination,spec):
     check(SourceClient.canonical_url(target)==destination["url"] and method==destination["method"])
     if method=="POST":
         check(encoding==metadata(destination)[0].split(";")[0])
+
+
+def validate_transition(steps,index):
+    """The next grant is always for an independently declared step."""
+    check(index+1<len(steps))
+    step,dest=steps[index:index+2]
+    transition=step["on_status"]
+    code=transition["code"]
+    check(not step["set"] and step["method"] in ("GET","POST") and type(code) is int)
+    if code in (429,503):
+        check(set(transition)=={"code","repeat_safe","max_wait"} and transition["repeat_safe"] is True
+              and type(transition["max_wait"]) is int and 0<transition["max_wait"]<=60)
+        check(step["url"]==dest["url"] and step["method"]==dest["method"])
+    else:
+        check(set(transition)=={"code"} and code in (301,302,303,307,308))
+        method="GET" if code in (301,302,303) else step["method"]
+        check(dest["method"]==method)
+        if urlsplit(step["url"]).hostname!=urlsplit(dest["url"]).hostname:
+            check(method=="GET" and not dest["send"] and not dest["bindings"] and not dest["headers"])
+    if code in (307,308,429,503):
+        for key in ("codec","mapping","bindings","send","headers","wire"):
+            check(step.get(key)==dest.get(key))
+
+
+def follow(step,dest,headers,remaining):
+    from urllib.parse import urljoin
+    transition=step["on_status"]
+    if transition["code"] not in (429,503):
+        target=urljoin(step["url"],one(headers.get_list("location")))
+        check("#" not in target and SourceClient.canonical_url(target)==dest["url"])
+        return
+    from email.utils import parsedate_to_datetime
+    import random
+    import time
+    values=headers.get_list("retry-after")
+    delay=0.1
+    if values:
+        value=one(values)
+        delay=float(value) if re.fullmatch(r"[0-9]+",value) else max(0,parsedate_to_datetime(value).timestamp()-time.time())
+    delay+=random.uniform(.01,.08)
+    check(delay<=transition["max_wait"] and delay<remaining)
+    time.sleep(delay)
