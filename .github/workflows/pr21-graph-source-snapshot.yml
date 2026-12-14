@@ -1,14 +1,15 @@
 name: PR21 private graph source snapshot
 on:
-  push:
+  pull_request:
     branches:
-      - docs/mission-quality-governance-q01-q09
+      - main
     paths:
       - '.github/workflows/pr21-graph-source-snapshot.yml'
 permissions:
   contents: read
 jobs:
   snapshot:
+    if: github.head_ref == 'docs/mission-quality-governance-q01-q09'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
