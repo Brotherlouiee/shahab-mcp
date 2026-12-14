@@ -274,3 +274,43 @@ class Unified(unittest.TestCase):
                         self.assertEqual(search(a).status,"ok")
                         self.assertEqual(len(sent),3 if code in (301,302,303) else 2)
                         self.assertEqual(h.requests,len(sent))
+
+    def test_provider(self):
+        from unittest.mock import patch
+        from test_read_flow import host
+        from test_payload import payload_plan
+        from shahab_mcp_core.authorization import provider_headers
+        for kind in ("Basic","Bearer","Digest","API-Key","HMAC","Message-Signature"):
+            def change(p):
+                r=payload_plan(p,"json","application/json",{"q":{"$field":"q"}})
+                r["steps"][0]["provider"]=kind
+            def inject(self,**scope):
+                return {k:kind+" synthetic_marker" for k in provider_headers(kind)}
+            def answer(req):
+                for key in provider_headers(kind):
+                    self.assertIn("synthetic_marker",req.headers[key])
+                return httpx.Response(200,json={"data":{"فهرست":[{"کد":"safe"}]}})
+            with exercise(answer,change=change) as (a,h,sent),patch.object(
+                    host.Provider,"local_read_headers",inject,create=True):
+                result=search(a)
+                self.assertEqual(result.status,"ok")
+                self.assertNotIn("synthetic_marker",str(result)+h.audit.read_text())
+            with exercise(answer,change=change) as (a,h,sent),self.assertRaises(SourceError):
+                try:
+                    search(a)
+                finally:
+                    self.assertEqual(sent,[])
+
+    def test_encoding(self):
+        from test_payload import payload_plan
+        for name,value in (("utf-16","آب"),("utf-32","🌍"),("windows-1256","تهران"),("iso-8859-1","café"),
+                           ("ascii","sample"),("shift_jis","日本"),("euc_jp","日本")):
+            mime="text/plain; charset="+name
+            def change(p):
+                r=payload_plan(p,"text",mime,value,dict(charset=name),dict(format="text",media=mime,options=dict(charset=name)))
+                r["result"]["fields"]={"text":"text"}
+            def answer(req):
+                self.assertEqual(req.content,value.encode(name))
+                return httpx.Response(200,headers={"Content-Type":mime},content=value.encode(name))
+            with exercise(answer,change=change) as (a,h,sent):
+                self.assertEqual(search(a).data["items"],[{"text":value}])

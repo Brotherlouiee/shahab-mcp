@@ -580,10 +580,14 @@ class SourceClient:
                              effective, scope)
         allowed = {"Cookie", "SOAPAction"}
         planned = grant and isinstance(scope, list) and len(scope) == 10 and scope[8] == 3
-        extended = grant and isinstance(scope, list) and len(scope)==13 and scope[8]==4
+        extended = grant and isinstance(scope, list) and len(scope)==12 and scope[8]==4
         if extended:
             allowed.update({"Accept-Language","Accept-Charset","X-API-Version"})
-        wire = scope[11] if extended else None
+        options=scope[11] if extended else {}
+        if "provider" in options:
+            from .authorization import provider_headers
+            allowed.update(provider_headers(options["provider"]))
+        wire = options.get("wire")
         if wire:
             request.extensions["approved_wire"]=wire
             allowed.update({"Accept-Encoding","Content-Encoding","TE","grpc-encoding","grpc-accept-encoding"})
@@ -592,7 +596,7 @@ class SourceClient:
             from .read_plan import TOKEN_HEADERS
             allowed.update(TOKEN_HEADERS | {"Origin", "Referer", "X-Requested-With"})
         if (identity != actual or set(headers) - allowed
-                or "authorization" in request.headers or len(request.content) > (scope[10] if extended else 65536)
+                or ("authorization" in request.headers and "Authorization" not in allowed) or len(request.content) > (scope[10] if extended else 65536)
                 or (grant is not None and not scope)):
             raise SourceError("read_wire_mismatch")
         binding = {} if grant is None else dict(grant=grant, identity=identity)
@@ -605,7 +609,7 @@ class SourceClient:
             if remaining <= 0 or (expires and self._clock().timestamp() >= expires):
                 raise SourceError("deadline_exceeded")
             with closing(client.send(request,stream=True,follow_redirects=False)) as response, _close_at_deadline(response,remaining) as deadline_expired:
-                transition=scope[12] if extended else None
+                transition=options.get("on_status")
                 if transition and response.status_code!=transition["code"]:
                     raise SourceError("unexpected_http_status",status_code=response.status_code)
                 if not transition and response.status_code in (301,302,303,307,308):
@@ -619,8 +623,15 @@ class SourceClient:
                     raise SourceError("http_error",f"HTTP {response.status_code}",status_code=response.status_code)
                 if grant and not transition and not handshake and len(response.headers.get_list("content-type")) != 1:
                     raise SourceError("unsupported_content_type")
-                if planned and response.encoding and response.encoding.lower() not in ("utf-8", "utf8"):
-                    raise SourceError("unsupported_charset")
+                if planned:
+                    from .read_fields import charset
+                    from email.message import Message
+                    declared=Message()
+                    declared["Content-Type"]=response.headers.get("content-type","")
+                    actual_charset=declared.get_param("charset")
+                    expected_charset=options.get("charset","utf-8")
+                    if actual_charset and charset(actual_charset)!=charset(expected_charset):
+                        raise SourceError("unsupported_charset")
                 if grant and not wire and response.headers.get("content-encoding","identity").lower() != "identity":
                     raise SourceError("unsupported_content_encoding")
                 chunks=[]
@@ -654,7 +665,8 @@ class SourceClient:
                 if not transition and not (handshake and not body) and (not ctype or ("*/*" not in accepted and ctype not in accepted)):raise SourceError("unsupported_content_type")
                 now=self._clock().isoformat()
                 result=FetchResult(url,str(response.url),response.status_code,ctype,response.headers.get("content-encoding"),
-                    body,sha256(body).hexdigest(),now,"live",len(body),round((self._monotonic()-started)*1000,3),
+                    body,sha256((os.urandom(32) if options.get("sensitive") else b"")+body).hexdigest(),
+                    now,"live",len(body),round((self._monotonic()-started)*1000,3),
                     served_at=now,cache_origin="network",ttl_seconds=0,redirect_chain=tuple(chain),
                     network_attempts=1,total_response_body_bytes=consumed,method=method,operation=operation,
                     request_sha256=identity)

@@ -141,3 +141,10 @@ class ReadFlowProvider(ReadAuthorizationProvider):
 
     def close_flow(self, **selection):
         raise NotImplementedError
+
+
+def provider_headers(kind):
+    """Names only. The optional trusted provider never obtains credentials from MCP."""
+    return {"Basic":("Authorization",),"Digest":("Authorization",),"Bearer":("Authorization",),
+            "API-Key":("X-API-Key",),"HMAC":("Authorization",),
+            "Message-Signature":("Signature-Input","Signature")}[kind]

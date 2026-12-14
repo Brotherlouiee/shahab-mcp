@@ -140,13 +140,16 @@ def validate_plan(r, domains, limit):
             from .read_wire import validate
             check("resources" in r and step["method"]=="POST")
             validate(step["wire"])
+        if "provider" in step:
+            from .authorization import provider_headers
+            check("resources" in r and provider_headers(step["provider"]) and "on_status" not in step)
         if "form_check" in step:
             check("resources" in r and step["form_check"]["from"] in ids
                   and steps[ids[step["form_check"]["from"]]]["accept"]=="text/html")
         if "on_status" in step:
             check("resources" in r)
             validate_transition(steps,i)
-        check(set(step)-{"wire","form_check","on_status"} == set("id method url accept codec mapping headers bindings send set".split()))
+        check(set(step)-{"wire","form_check","on_status","provider"} == set("id method url accept codec mapping headers bindings send set".split()))
         target = endpoint(step["url"], domains)
         check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.hostname in origins
               and (step["accept"] in MEDIA or decoder and i==len(steps)-1) and str(httpx.URL(step["url"])) == step["url"])
@@ -407,10 +410,31 @@ def run_plan(client, session, run, rule, expires, limit):
         step = at(rule, i)
         parts = request_parts(rule, step, stored, page, expires, jar)
         check(now() < parts[-1])
+        if "provider" in step:
+            from .authorization import provider_headers
+            body,mime,extra,until=parts
+            kind=step["provider"]
+            inject=getattr(client.budget_authority,"local_read_headers",None)
+            check(callable(inject))
+            supplied=inject(kind=kind,session=session,run=run,method=step["method"],
+                            url=step["url"],body=body,mime=mime,step_id=step["id"])
+            check(set(supplied)==set(provider_headers(kind)))
+            for key,value in supplied.items():
+                check(value.isascii() and value.isprintable() and 0<len(value)<=4096)
+                if key=="Authorization":
+                    check(value.startswith(kind+" "))
+                secrets.add(value)
+                secrets.add(value.split(" ")[-1])
+            parts=body,mime,extra|supplied,until
         result, headers = dispatch(client, session, run, rule, i, parent, *parts)
         check(now() < parts[-1])
         parent = result.sha256
-        sources.append(result.source_ref())
+        ref=result.source_ref()
+        if "resources" in rule and any(
+                b["from"]==step["id"] and b.get("class")!="PUBLIC"
+                for dest in rule["steps"] for b in dest["bindings"]):
+            ref["digest_mode"]="ephemeral_salted_commitment"
+        sources.append(ref)
         changed = read_cookies.receive(rule, step, jar, headers)
         if "on_status" in step:
             follow(step,at(rule,i+1),headers,expires-now())
@@ -423,6 +447,10 @@ def run_plan(client, session, run, rule, expires, limit):
         if decoder:
             from .read_payload import unpack
             doc = unpack(decoder["format"],result.body,decoder["options"])
+            if decoder["format"] in ("text","decimal","hex","base64","base64url"):
+                doc=[{"text":doc}]
+            if decoder["format"] in ("bytes","opaque"):
+                doc=[doc]
         elif protocol and protocol["kind"] in ("rpc1","graphql") and result.content_type=="application/json":
             from .read_codec import strict_loads
             doc = strict_loads(result.body)

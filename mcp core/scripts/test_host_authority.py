@@ -335,6 +335,10 @@ class Host:
                 return False
             protected = {k:hashlib.sha256(v.encode()).hexdigest() for k,v in extra.items()}
             if v3:
+                if "provider" in step:
+                    from shahab_mcp_core.authorization import provider_headers
+                    for key in provider_headers(step["provider"]):
+                        protected[key]=a["headers"].get(key)
                 for binding in step["bindings"]:
                     if binding["to"] == "header":
                         name = binding["name"]

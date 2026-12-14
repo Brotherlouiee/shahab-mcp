@@ -108,7 +108,12 @@ def scope_for(bank, session, run, rule, index, parent):
         from .read_plan import at
         if "resources" in rule:
             step = at(rule,index)
-            scope += [4, step["id"], rule["max_request_bytes"],step.get("wire"),step.get("on_status")]
+            options={key:step[key] for key in ("wire","on_status","provider") if key in step}
+            if index>=len(rule["steps"])-1 and "decoder" in rule["result"]:
+                options["charset"]=rule["result"]["decoder"]["options"].get("charset","utf-8")
+            options["sensitive"]=any(b["from"]==step["id"] and b.get("class")!="PUBLIC"
+                                      for dest in rule["steps"] for b in dest["bindings"])
+            scope += [4,step["id"],rule["max_request_bytes"],options]
         else:
             scope += [3, at(rule, index)["id"]]
     return scope
