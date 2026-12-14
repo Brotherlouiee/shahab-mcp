@@ -207,3 +207,43 @@ class NetworkProfile(unittest.TestCase):
                     with self.assertRaises(SourceError):
                         search(a)
                     self.assertEqual(h.requests,0)
+
+
+class ReadErrors(unittest.TestCase):
+    def test_negotiation(self):
+        import httpx
+        def change(p):
+            step=payload_plan(p,"json","application/json",{})["steps"][0]
+            step["headers"].update({"accept-language":["fa","en;q=0.2"],"x-API-version":"2"})
+            return step
+        def answer(req):
+            self.assertEqual(req.headers["Accept-Language"],"fa, en;q=0.2")
+            self.assertEqual(req.headers["x-api-version"],"2")
+            return httpx.Response(200,headers={"content-type":"application/json"},content=DATA)
+        with exercise(answer,change=change) as (a,h,sent):
+            self.assertEqual(search(a).status,"ok")
+        for key,value in (("X-Api-Version","1"),("a\rb","bad"),("Cookie","secret"),("accept-language",["ok","en\n"])):
+            with self.assertRaises(ValueError),exercise(answer,change=lambda p:change(p)["headers"].update({key:value})):
+                self.fail()
+
+    def test_errors(self):
+        import httpx
+        def change(p):
+            payload_plan(p,"json","application/json",{})
+        for code,cause in (("dns_error",socket.gaierror()),("tls_error",ssl.SSLError()),
+                           ("protocol_error",httpx.RemoteProtocolError("sample")),("timeout",httpx.ReadTimeout("sample"))):
+            def answer(req):
+                if isinstance(cause,httpx.TransportError):
+                    raise cause
+                raise httpx.ConnectError("sample") from cause
+            with exercise(answer,change=change) as (a,h,sent):
+                with self.assertRaises(SourceError) as caught:
+                    search(a)
+                self.assertEqual(caught.exception.code,code)
+                self.assertEqual((h.requests,h.reserved),(1,0))
+        for status in (401,403,429,503):
+            with exercise(lambda req:httpx.Response(status),change=change) as (a,h,sent):
+                with self.assertRaises(SourceError) as caught:
+                    search(a)
+                self.assertEqual(caught.exception.status_code,status)
+                self.assertEqual(len(sent),1)

@@ -137,3 +137,41 @@ class Bindings(unittest.TestCase):
             change(p)["cookies"]["slot"]["partition"]="other.invalid"
         with self.assertRaises(ValueError),exercise(answer,change=wrong):
             self.fail()
+
+    def test_classification(self):
+        for label,output,denied in (("PUBLIC","7",False),("SECRET","7",True),
+                                    ("INTERNAL","B7",False),(None,"7",True)):
+            def change(p):
+                r=configure(p,"json","consecutive")
+                p["version"]=4
+                r["resources"]=DEFAULT.copy()
+                b=r["steps"][-1]["bindings"][0]
+                if label:
+                    b["class"]=label
+                if label=="PUBLIC":
+                    b["schema"]=dict(type="string",enum=["7"])
+            def answer(req):
+                if req.url.path=="/prepare":
+                    return httpx.Response(200,json={"key":"7"})
+                return httpx.Response(200,json={"data":{"فهرست":[{"کد":output}]}})
+            with self.subTest(label=label),exercise(answer,change=change) as (a,h,sent):
+                if denied:
+                    with self.assertRaises(SourceError):
+                        search(a)
+                else:
+                    result=search(a)
+                    self.assertEqual(result.data["items"],[dict(code=output)])
+                    if label=="INTERNAL":
+                        from hashlib import sha256
+                        self.assertNotEqual(result.sources[0]["sha256"],sha256(b'{"key":"7"}').hexdigest())
+                        self.assertEqual(result.sources[0]["digest_mode"],"ephemeral_salted_commitment")
+        def conflict(p):
+            change(p)
+            from copy import deepcopy
+            step=p["reads"][0]["steps"][-1]
+            b=deepcopy(step["bindings"][0])
+            b.update(name="another",schema=dict(type="string",enum=["7"]),**{"class":"PUBLIC"})
+            step["bindings"].append(b)
+            step["codec"]["schema"]["properties"]["another"]=dict(type="string")
+        with self.assertRaises(ValueError),exercise(answer,change=conflict):
+            self.fail()

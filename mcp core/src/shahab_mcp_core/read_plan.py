@@ -120,6 +120,22 @@ def metadata(step):
     return mime,extra
 
 
+def application_headers(step):
+    names=("Origin","Referer","X-Requested-With","Accept-Language","Accept-Charset","X-API-Version")
+    allowed={name.lower():name for name in names}
+    approved={}
+    for raw,value in step["headers"].items():
+        name=allowed.get(raw.lower())
+        check(name and raw.isascii() and name not in approved)
+        if isinstance(value,list):
+            check(name in ("Accept-Language","Accept-Charset") and 0<len(value)<=16
+                  and all(isinstance(item,str) and item.strip() for item in value))
+            value=", ".join(value)
+        check(isinstance(value,str) and value==value.strip())
+        approved[name]=value
+    return approved
+
+
 def validate_plan(r, domains, limit):
     cap = read_fields.limits(r)
     check(set(r)-{"resources","origins","quota"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
@@ -152,6 +168,7 @@ def validate_plan(r, domains, limit):
         check(set(pair) == {"parent", "child", "allowed"} and 0 < len(pair["allowed"]) <= 512
               and [r["filters"][pair["parent"]], r["filters"][pair["child"]]] in pair["allowed"])
     ids, available = {}, set()
+    classifications={}
     result = r["result"]
     decoder = result.get("decoder")
     if decoder:
@@ -228,7 +245,7 @@ def validate_plan(r, domains, limit):
             check(target.path == path or target.path.startswith(path.rstrip("/") + "/"))
         check(type(step["bindings"]) is list and len(step["bindings"]) <= cap["bindings"])
         check(len({(b["to"], b["name"]) for b in step["bindings"]}) == len(step["bindings"]))
-        for key, value in step["headers"].items():
+        for key, value in (application_headers(step) if "resources" in r else step["headers"]).items():
             if key in ("Accept-Language","Accept-Charset"):
                 for item in value.split(","):
                     check(re.fullmatch(r"(?:[a-zA-Z0-9_-]+|[*])(?:; *q=(?:0(?:[.]\d{1,3})?|1(?:[.]0{1,3})?))?",item.strip(),re.ASCII))
@@ -244,11 +261,15 @@ def validate_plan(r, domains, limit):
             if "class" in binding:
                 check("resources" in r and binding["class"] in ("PUBLIC","SECRET","INTERNAL"))
                 if binding["class"] == "PUBLIC":
-                    check(binding["source"]["kind"] in ("json","html","xml") and binding["schema"].get("enum"))
+                    check(binding["source"]["kind"] in ("json","html","xml") and binding["schema"].get("enum")
+                          and binding["to"]!="header")
             check(set(binding)-{"class"} == set("from source to name ttl schema optional".split())
                   and type(binding["ttl"]) is int and 1 <= binding["ttl"] <= 120
                   and type(binding["optional"]) is bool)
             check(binding["from"] in ids and binding["source"]["kind"] != "link")
+            identity=(binding["from"],repr(sorted(binding["source"].items())))
+            classification=binding.get("class","SECRET")
+            check(classifications.setdefault(identity,classification)==classification)
             source_step=steps[ids[binding["from"]]]
             check(urlsplit(source_step["url"]).hostname==target.hostname or binding.get("class")=="PUBLIC")
             check("precondition" not in source_step)
@@ -437,7 +458,7 @@ def encode_step(rule,step,fields):
 
 def request_parts(rule, step, stored, page, expires, jar):
     fields = {v: rule["filters"][k] for k, v in step["mapping"].items()}
-    extra = step["headers"].copy()
+    extra = application_headers(step) if "resources" in rule else step["headers"].copy()
     for b in step["bindings"]:
         key = (step["id"], b["to"], b["name"])
         if b["optional"] and key not in stored:

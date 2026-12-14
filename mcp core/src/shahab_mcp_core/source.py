@@ -691,7 +691,24 @@ class SourceClient:
             exc.network_attempts=1;exc.response_body_bytes=consumed
             raise
         except httpx.TimeoutException as exc:raise SourceError("timeout",network_attempts=1,response_body_bytes=consumed) from exc
-        except httpx.TransportError as exc:raise SourceError("transport_error",type(exc).__name__,network_attempts=1,response_body_bytes=consumed) from exc
+        except httpx.TransportError as exc:
+            code="transport_error"
+            if extended:
+                cause=exc
+                for _ in range(8):
+                    if isinstance(cause,ssl.SSLError):
+                        code="tls_error"
+                        break
+                    if isinstance(cause,socket.gaierror):
+                        code="dns_error"
+                        break
+                    if isinstance(cause,httpx.ProtocolError):
+                        code="protocol_error"
+                        break
+                    cause=cause.__cause__
+                    if cause is None:
+                        break
+            raise SourceError(code,network_attempts=1,response_body_bytes=consumed) from None
         except OSError as exc:raise SourceError("evidence_write_failed",type(exc).__name__,network_attempts=1,response_body_bytes=consumed) from exc
         finally:
             if grant:

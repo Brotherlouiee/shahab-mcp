@@ -326,7 +326,11 @@ class Host:
                 return False
             if v3:
                 mime, extra = metadata(step)
-                extra.update(step["headers"])
+                if p["version"]==4:
+                    from shahab_mcp_core.read_plan import application_headers
+                    extra.update(application_headers(step))
+                else:
+                    extra.update(step["headers"])
                 expected = b""
                 if verb == "POST":
                     minimum = 0 if step["codec"].get("format") in ("absent","empty") else 1
