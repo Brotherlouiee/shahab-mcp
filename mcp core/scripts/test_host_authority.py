@@ -519,6 +519,7 @@ class Host:
 class Provider(getattr(authorization, "ReadFlowProvider", ReadAuthorizationProvider)):
     def __init__(self, path):
         self.path = Path(path)
+        self.read_cancel_event = threading.Event()
         self.seq = 0
         self.lock = threading.Lock()
         self.failed = False

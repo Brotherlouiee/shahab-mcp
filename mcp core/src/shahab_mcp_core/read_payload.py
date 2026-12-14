@@ -370,11 +370,12 @@ def unpack(kind,raw,opts):
     raise ValueError("unapproved_payload")
 
 
-def records(kind,chunks,limit,subscription=False):
+def records(kind,chunks,limit,subscription=False,resume_after=None):
     """Bounded pull parser. A final unterminated record is not a successful EOF."""
     buf=bytearray()
     event=[]
     event_type=None
+    next_id=None
     ended=False
     total=0
     for chunk in chunks:
@@ -387,7 +388,12 @@ def records(kind,chunks,limit,subscription=False):
             start=end+1
             if kind=="sse":
                 check(not ended)
-                if subscription and line.startswith(b"event:"):
+                if resume_after is not None and line.startswith(b"id:"):
+                    value=line[3:].strip()
+                    check(next_id is None and re.fullmatch(rb"0|[1-9][0-9]{0,17}",value)
+                          and int(value)>resume_after)
+                    next_id=int(value)
+                elif subscription and line.startswith(b"event:"):
                     check(event_type is None)
                     event_type=line[6:].strip()
                     check(event_type in (b"next",b"complete"))
@@ -399,6 +405,9 @@ def records(kind,chunks,limit,subscription=False):
                 elif line.startswith(b"data:"):
                     event.append(line[5:].removeprefix(b" "))
                 elif not line and event:
+                    if resume_after is not None:
+                        check(next_id is not None)
+                        resume_after,next_id=next_id,None
                     check(not subscription or event_type==b"next")
                     event_type=None
                     yield strict_loads(b"\n".join(event))
@@ -411,7 +420,7 @@ def records(kind,chunks,limit,subscription=False):
                 line=line[1:]
             yield strict_loads(line)
         del buf[:start]
-    check(not buf and not event and (not subscription or ended))
+    check(not buf and not event and next_id is None and (not subscription or ended))
 
 
 def rdf(raw,opts):

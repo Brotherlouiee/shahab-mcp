@@ -124,8 +124,11 @@ def perform(request,address,port,ca):
     host=request.url.host
     raw=bytearray()
     headers=bytearray()
+    cancel=request.extensions.get("read_cancel_event")
     def writer(buf,size):
         def append(chunk):
+            if cancel is not None and cancel.is_set():
+                return 0xFFFFFFFF
             if buf is raw:
                 request.extensions["encoded_count"]=min(len(buf)+len(chunk),size)
             if len(buf)+len(chunk)>size:
@@ -196,6 +199,8 @@ def perform(request,address,port,ca):
         return httpx.Response(status,headers=list(parsed.raw_items()),stream=httpx.ByteStream(bytes(raw)),
                               extensions={"http_version":("HTTP/"+version).encode()})
     except errors as error:
+        if cancel is not None and cancel.is_set():
+            raise SourceError("cancelled") from None
         raise SourceError({6:"dns_error",28:"timeout",35:"tls_error",60:"tls_error",
                            23:"response_too_large"}.get(error.args[0] if proxy else error.code,"transport_error")) from None
     finally:

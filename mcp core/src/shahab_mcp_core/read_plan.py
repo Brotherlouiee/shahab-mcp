@@ -121,7 +121,7 @@ def metadata(step):
 
 
 def application_headers(step):
-    names=("Origin","Referer","X-Requested-With","Accept-Language","Accept-Charset","X-API-Version")
+    names=("Last-Event-ID","Origin","Referer","X-Requested-With","Accept-Language","Accept-Charset","X-API-Version")
     allowed={name.lower():name for name in names}
     approved={}
     for raw,value in step["headers"].items():
@@ -246,6 +246,12 @@ def validate_plan(r, domains, limit):
         check(type(step["bindings"]) is list and len(step["bindings"]) <= cap["bindings"])
         check(len({(b["to"], b["name"]) for b in step["bindings"]}) == len(step["bindings"]))
         for key, value in (application_headers(step) if "resources" in r else step["headers"]).items():
+            if key=="Last-Event-ID":
+                check("resources" in r and i==len(steps)-1 and decoder and decoder["format"]=="sse"
+                      and re.fullmatch(r"0|[1-9][0-9]{0,17}",value)
+                      and type(decoder["options"].get("resume_after")) is int
+                      and decoder["options"]["resume_after"]==int(value))
+                continue
             if key in ("Accept-Language","Accept-Charset"):
                 for item in value.split(","):
                     check(re.fullmatch(r"(?:[a-zA-Z0-9_-]+|[*])(?:; *q=(?:0(?:[.]\d{1,3})?|1(?:[.]0{1,3})?))?",item.strip(),re.ASCII))
@@ -349,6 +355,8 @@ def validate_plan(r, domains, limit):
         ids[step["id"]] = i
         available.update(step["set"])
     check(steps[-1]["method"] == "POST")
+    if decoder and "resume_after" in decoder["options"]:
+        check("Last-Event-ID" in application_headers(steps[-1]) and not r["paging"])
     if not r["paging"]:
         check(r["paging"] is None and r["pages"] == 1)
     validate_profile({k:v for k,v in result.items() if k!="decoder"},

@@ -582,7 +582,12 @@ class SourceClient:
         planned = grant and isinstance(scope, list) and len(scope) == 10 and scope[8] == 3
         extended = grant and isinstance(scope, list) and len(scope)==12 and scope[8]==4
         if extended:
-            allowed.update({"Accept-Language","Accept-Charset","X-API-Version"})
+            allowed.update({"Accept-Language","Accept-Charset","X-API-Version","Last-Event-ID"})
+        cancel=getattr(self.budget_authority,"read_cancel_event",None) if extended else None
+        if cancel is not None:
+            if cancel.is_set():
+                raise SourceError("cancelled")
+            request.extensions["read_cancel_event"]=cancel
         options=scope[11] if extended else {}
         if "provider" in options:
             from .authorization import provider_headers
@@ -663,6 +668,8 @@ class SourceClient:
                 def accounted():
                     nonlocal consumed
                     for chunk in stream:
+                        if cancel is not None and cancel.is_set():
+                            raise SourceError("cancelled")
                         if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
                         charged = min(len(chunk), limit - consumed)
                         if charged:
@@ -680,7 +687,7 @@ class SourceClient:
                         output.append(stream_parts(accounted(),decoder["options"],maximum))
                     else:
                         rows=[]
-                        for item in records(fmt,accounted(),limit,decoder["options"].get("subscription",False)):
+                        for item in records(fmt,accounted(),limit,decoder["options"].get("subscription",False),decoder["options"].get("resume_after")):
                             if len(rows)>=maximum:
                                 raise SourceError("record_limit")
                             rows.append(item)
@@ -688,6 +695,8 @@ class SourceClient:
                 else:
                     for _ in accounted():
                         pass
+                if cancel is not None and cancel.is_set():
+                    raise SourceError("cancelled")
                 if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
                 body=b"".join(chunks)
                 if no_body and body:raise SourceError("unexpected_body")
