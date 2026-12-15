@@ -210,3 +210,52 @@ class HeaderDomain(unittest.TestCase):
         step=dict(url=url,headers={"X-Public":""},
                   public_headers={"X-Public":dict(type="field-value",url=url)})
         self.assertEqual(application_headers(step),{"X-Public":""})
+
+
+class RelationshipBudget(unittest.TestCase):
+    def tables(self):
+        # Distinct tables of explicitly authorized alternatives. The valid
+        # active filters occur once in each table, after other alternatives.
+        return [dict(parent="province",child="city",
+                     allowed=[["P",f"unused-{i}-{j}"] for j in range(512)]+[["P","C"]])
+                for i in range(33)]
+
+    def budget(self, tables):
+        raw=json.dumps(tables,ensure_ascii=False,separators=(",",":"),allow_nan=False).encode("utf-8")
+        return dict(rules=len(tables),entries=sum(len(t["allowed"]) for t in tables),bytes=len(raw))
+
+    def test_explicit_relationship_budget_boundaries(self):
+        from shahab_mcp_core.read_plan import validate_relationships
+        tables=self.tables()
+        budget=self.budget(tables)
+        rule=dict(pairs=tables,filters=dict(province="P",city="C"),resources=DEFAULT.copy(),
+                  relationship_budget=budget)
+        validate_relationships(rule)
+        for key in budget:
+            with self.subTest(key=key),self.assertRaises(ValueError):
+                validate_relationships(dict(rule,relationship_budget=dict(budget,**{key:budget[key]-1})))
+        with self.assertRaises(ValueError):
+            validate_relationships(dict(rule,filters=dict(province="P",city="absent")))
+        old=dict(rule)
+        old.pop("relationship_budget")
+        with self.assertRaises(ValueError):
+            validate_relationships(old)
+        old=dict(rule)
+        old.pop("resources")
+        with self.assertRaises(ValueError):
+            validate_relationships(old)
+
+    def test_host_accepts_larger_approved_relationship_table(self):
+        # One large table and >32 relations, with a precise independent
+        # serialized metadata budget, not an outbound HTTP budget increase.
+        tables=self.tables()
+        def setup(p):
+            rule=payload_plan(p,"json","application/json",{})
+            rule.update(pairs=tables,relationship_budget=self.budget(tables))
+        def respond(req):
+            self.assertEqual(req.content,b"{}")
+            return httpx.Response(200,headers={"Content-Type":"application/json"},content=DATA)
+        with exercise(respond,change=setup) as (app,host,sent):
+            self.assertEqual(search(app).status,"ok")
+            self.assertEqual(len(sent),1)
+            self.assertEqual(host.reserved,0)
