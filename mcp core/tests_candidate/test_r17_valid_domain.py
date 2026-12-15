@@ -164,3 +164,89 @@ class HarPresence(unittest.TestCase):
         for raw in ("missing-equals-secret-marker", "x=%ZZ", "x=%FF"):
             with self.subTest(raw=raw), self.assertRaisesRegex(ValueError,"^HAR_ENCODING$"):
                 owner_branches.har_pairs({"text":raw})
+
+
+class SelectorDomain(unittest.TestCase):
+    def html(self, raw):
+        from types import SimpleNamespace
+        from shahab_mcp_core.read_result import document
+        return document(SimpleNamespace(content_type="text/html", body=raw))
+
+    def test_css_real_selectors_multiple_values_and_raw_attribute(self):
+        from shahab_mcp_core.read_plan import validate_source, extract, capture
+        doc = self.html(b'<main class="panel"><div><input data-code="a" class="one  two">'
+                        b'<input data-code="b" class="one"></div></main>')
+        source = dict(kind="css", version=2, selector="main.panel div > input[data-code]", attr="data-code")
+        step = dict(id="source", accept="text/html")
+        validate_source(source,step)
+        self.assertEqual(extract(source,doc,httpx.Headers(),{}),["a","b"])
+        self.assertEqual(extract(dict(source,selector="input[data-code=a]",attr="class"),doc,httpx.Headers(),{}),
+                         ["one  two"])
+        dest = dict(id="dest", bindings=[dict(source=source, **{"from":"source"}, to="body",
+                    name="codes", ttl=30, optional=False, schema=dict(type="array",items=dict(type="string"),
+                    minItems=2,maxItems=2))])
+        stored, secrets = {}, set()
+        capture(dict(steps=[step,dest]),step,doc,httpx.Headers(),{},stored,secrets,100)
+        self.assertEqual(stored[("dest","body","codes")],(["a","b"],130))
+        dest["bindings"][0]["schema"] = dict(type="string")
+        with self.assertRaises(ValueError) as ctx:
+            capture(dict(steps=[step,dest]),step,doc,httpx.Headers(),{},{},set(),100)
+        self.assertEqual(getattr(ctx.exception,"control",None),"FIELD_AMBIGUOUS")
+
+    def test_namespace_aware_xpath_text_attribute_and_cardinality(self):
+        from shahab_mcp_core.read_plan import validate_source, extract
+        doc = safe_xml(b'<r xmlns:a="urn:a" xmlns:b="urn:b"><a:item id="first">x</a:item>'
+                       b'<b:item id="second">y</b:item></r>')
+        source = dict(kind="xpath",version=2,namespaces={"a":"urn:a","b":"urn:b"},
+                      selector="//a:item/@id | //b:item/@id")
+        validate_source(source,dict(accept="application/xml"))
+        self.assertEqual(extract(source,doc,httpx.Headers(),{}),["first","second"])
+        self.assertEqual(extract(dict(source,selector="//b:item/text()"),doc,httpx.Headers(),{}),["y"])
+        for selector in ("//unknown:item", 'document("file:///never-read")'):
+            with self.subTest(selector=selector), self.assertRaises(ValueError):
+                extract(dict(source,selector=selector),doc,httpx.Headers(),{})
+
+    def test_invalid_selector_and_missing_attribute_not_silent(self):
+        from shahab_mcp_core.read_plan import validate_source, extract
+        source = dict(kind="css",version=2,selector="div[",attr="value")
+        with self.assertRaises(ValueError):
+            validate_source(source,dict(accept="text/html"))
+        doc = self.html(b"<input id='v'>")
+        source["selector"] = "input#v"
+        with self.assertRaises(ValueError) as ctx:
+            extract(source,doc,httpx.Headers(),{})
+        self.assertEqual(getattr(ctx.exception,"control",None),"FIELD_MISSING")
+        # Previous profile schema is still the previous schema.
+        with self.assertRaises(ValueError):
+            validate_source(dict(kind="css",selector="div *",attr="value"),dict(accept="text/html"))
+
+
+class JsonSequenceDomain(unittest.TestCase):
+    def test_multiline_utf8_and_typed_scalar_records(self):
+        from shahab_mcp_core.read_payload import records
+        raw = ('\x1e{\n  "name": "تهران",\n  "values": [\n1,2\n]\n}\n'
+               '\x1e42\n\x1etrue\n\x1enull\n').encode("utf-8")
+        result = list(records("json-seq",(bytes([b]) for b in raw),len(raw)))
+        self.assertEqual(result,[{"name":"تهران","values":[1,2]},42,True,None])
+        self.assertEqual([type(v) for v in result],[dict,int,bool,type(None)])
+
+    def test_boundaries_budget_and_partial_invalid_record(self):
+        from shahab_mcp_core.read_payload import records
+        first = b'\x1e{\n"x":1\n}\n'
+        broken = b'\x1e{"x":\n'
+        used = []
+        def chunks():
+            used.append(1)
+            yield first
+            used.append(2)
+            yield broken
+            used.append(3)
+        seq = records("json-seq",chunks(),len(first)+len(broken))
+        self.assertEqual(next(seq),{"x":1})
+        self.assertEqual(used,[1,2])
+        with self.assertRaises(ValueError):
+            next(seq)
+        for raw, limit in ((b'{}\n',100),(b'\x1e42',100),(first,len(first)-1),
+                           (b'\x1e42\njunk\n',100)):
+            with self.subTest(raw=raw,limit=limit),self.assertRaises(ValueError):
+                list(records("json-seq",[raw],limit))
