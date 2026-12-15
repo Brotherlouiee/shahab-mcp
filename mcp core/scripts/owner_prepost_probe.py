@@ -19,6 +19,46 @@ sys.path[:0]=[str(ROOT/"src"),str(ROOT/"scripts")]
 def emit(**data):
     print(json.dumps(data,ensure_ascii=True),flush=True)
 
+def cookie_metadata(rule,step,headers,jar):
+    """Only reviewed names and structural metadata; no header/secret values."""
+    known_attributes={"secure","httponly","partitioned","domain","path","max-age","expires","samesite"}
+    approved=rule["cookies"]
+    host=urlsplit(step["url"]).hostname
+    default_path=urlsplit(step["url"]).path.rpartition("/")[0] or "/"
+    paths={"/","/fa","/fa/page","/fa/index.php",default_path}|{v["path"] for v in approved.values()}
+    observed=[]
+    for i,raw in enumerate(headers.get_list("set-cookie"),1):
+        pair,*attrs=raw.split(";")
+        name,eq,value=pair.strip(" \t").partition("=")
+        keys=[k for k,v in approved.items() if v["name"]==name]
+        entries={}
+        unknown=0
+        for attr in attrs:
+            key,sep,val=attr.strip(" \t").partition("=")
+            key=key.strip(" \t").lower()
+            val=val.strip(" \t")
+            if not key:
+                continue
+            if key not in known_attributes:
+                unknown+=1
+                continue
+            entries.setdefault(key,[]).append((bool(sep),val.lower() if key in ("domain","samesite") else val))
+        repeats={k:{"count":len(v),"identical":len(set(v))==1} for k,v in entries.items() if len(v)>1}
+        path=entries.get("path",[(False,default_path)])[-1][1] or default_path
+        domain=entries.get("domain",[(False,"")])[-1][1]
+        same=entries.get("samesite",[(False,"")])[-1][1]
+        observed.append(dict(index=i,known_slots=keys,allowed_at_step=[k for k in keys if k in step["set"]],
+            valid_pair=bool(eq),value_length=len(value),attributes=sorted(entries),unknown_attribute_count=unknown,
+            repeated_attributes=repeats,path=path if path in paths else "OTHER",explicit_path="path" in entries,
+            domain="host_only" if "domain" not in entries else "same_host" if domain.lstrip(".")==host else "OTHER",
+            same_site=same if same in ("","strict","lax","none") else "OTHER",
+            jar=[dict(path=c.path if c.path in paths else "OTHER",
+                      domain="host_only" if not c.domain_specified else "same_host" if c.domain.lstrip(".")==host else "OTHER",
+                      secure=c.secure,persistent=c.expires is not None,expired=c.is_expired())
+                 for c in jar.jar if c.name==name]))
+    return observed
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--har",type=Path,required=True)
@@ -95,6 +135,7 @@ def main():
                     emit(stage=stage,status="PASS",http_status=200,response_bytes=len(payload))
                     stage=step["id"]+"_cookie"
                     detail={}
+                    emit(stage=step["id"]+"_cookie_metadata",allowed_slots=step["set"],cookies=cookie_metadata(rule,step,headers,client.cookies))
                     changed=cookies.receive(rule,step,client.cookies,headers,detail)
                     secrets.update(v for v in changed.values() if v)
                     emit(stage=stage,status="PASS",**detail)
