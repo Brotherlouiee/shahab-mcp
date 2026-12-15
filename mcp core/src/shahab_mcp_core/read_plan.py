@@ -323,7 +323,8 @@ def validate_plan(r, domains, limit):
     if result.get("version")==2:
         # Explicit error evidence applies to original documents, not already
         # interpreted protocol envelopes or decoded application responses.
-        check(not decoder and not (steps[-1]["codec"] or {}).get("protocol"))
+        check(not decoder and not (steps[-1]["codec"] or {}).get("protocol")
+              and (not r["paging"] or r["paging"].get("version")==2))
     if decoder:
         from .read_payload import media, mime
         check("resources" in r and set(decoder)=={"format","media","options"}
@@ -1238,11 +1239,12 @@ def run_plan(client, session, run, rule, expires, limit, detail):
             if next_value is not None:
                 check(items and type(next_value) is int and next_value==previous)
         fresh=[]
-        for item in items:
-            key=item[paging["key"]] if paging and paging["kind"]=="next_url" else tuple(sorted(item.items()))
-            if key not in known:
-                known.add(key)
-                fresh.append(item)
+        if paging:
+            for item in items:
+                key=item[paging["key"]] if paging["kind"]=="next_url" else tuple(sorted(item.items()))
+                if key not in known:
+                    known.add(key)
+                    fresh.append(item)
         if paging and rows and items and not fresh:
             status = "partial"
             break
