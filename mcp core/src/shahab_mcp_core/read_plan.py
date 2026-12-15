@@ -1115,7 +1115,7 @@ def run_plan(client, session, run, rule, expires, limit, detail):
                 if protocol["kind"]=="graphql" and decoder:
                     if decoder["options"].get("incremental"):
                         from .read_protocol import incremental_graphql
-                        doc=incremental_graphql(doc)
+                        doc=incremental_graphql(doc,decoder["options"]["incremental"])
                     if protocol.get("subscription") is True:
                         check(doc and isinstance(request,dict))
                         request=[request]*len(doc)
@@ -1125,7 +1125,7 @@ def run_plan(client, session, run, rule, expires, limit, detail):
                     graphql_errors(doc["errors"])
                     status = "partial"
                     break
-                doc,partial = reply(protocol["kind"],doc,request)
+                doc,partial = reply(protocol["kind"],doc,request,protocol)
         if step["id"] in requested:
             check(not headers.get_list("vary") and "no-store" not in headers.get("cache-control","").lower())
             reusable[step["id"]] = one(headers.get_list("ETag")), doc
