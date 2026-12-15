@@ -1,0 +1,206 @@
+test_access_denied_is_a_blocked_result (test_adapter_e2e.AdapterE2ETests.test_access_denied_is_a_blocked_result) ... ok
+test_contact_tool_returns_phone_text_and_tel_with_provenance (test_adapter_e2e.AdapterE2ETests.test_contact_tool_returns_phone_text_and_tel_with_provenance) ... ok
+test_digital_links_are_not_reported_as_verified_systems (test_adapter_e2e.AdapterE2ETests.test_digital_links_are_not_reported_as_verified_systems) ... ok
+test_discovery_services_details_and_evidence (test_adapter_e2e.AdapterE2ETests.test_discovery_services_details_and_evidence) ... ok
+test_news_only_returns_articles_and_applies_dates_honestly (test_adapter_e2e.AdapterE2ETests.test_news_only_returns_articles_and_applies_dates_honestly) ... ok
+test_read_document_content_is_searchable_after_registration (test_adapter_e2e.AdapterE2ETests.test_read_document_content_is_searchable_after_registration) ... ok
+test_bank_profile_without_rules_remains_valid_and_rejects_bad_rule_targets (test_banking_domain.BankingDomainTests.test_bank_profile_without_rules_remains_valid_and_rejects_bad_rule_targets) ... ok
+test_category_deletion_scrubs_references_and_retracts_relations (test_banking_domain.BankingDomainTests.test_category_deletion_scrubs_references_and_retracts_relations) ... ok
+test_category_identity_is_semantic_stable_and_keeps_multiple_sources (test_banking_domain.BankingDomainTests.test_category_identity_is_semantic_stable_and_keeps_multiple_sources) ... ok
+test_classification_is_rule_based_multi_category_unknown_and_conflict_safe (test_banking_domain.BankingDomainTests.test_classification_is_rule_based_multi_category_unknown_and_conflict_safe) ... ok
+test_end_to_end_categories_services_pages_and_search_use_real_ids_and_relations (test_banking_domain.BankingDomainTests.test_end_to_end_categories_services_pages_and_search_use_real_ids_and_relations) ... ok
+test_generic_digital_system_candidate_is_conservative_and_unicode_safe (test_banking_domain.BankingDomainTests.test_generic_digital_system_candidate_is_conservative_and_unicode_safe) ... ok
+test_mcp_sdk_python_fields_and_unicode_payload_roundtrip (test_banking_domain.BankingDomainTests.test_mcp_sdk_python_fields_and_unicode_payload_roundtrip) ... ok
+test_registry_instance_refresh_detects_timestamp_collision (test_banking_domain.BankingDomainTests.test_registry_instance_refresh_detects_timestamp_collision) ... ok
+test_relation_witness_updates_from_registry_instances_are_not_lost_in_process (test_banking_domain.BankingDomainTests.test_relation_witness_updates_from_registry_instances_are_not_lost_in_process) ... ok
+test_reserved_document_and_system_relation_types_are_ready (test_banking_domain.BankingDomainTests.test_reserved_document_and_system_relation_types_are_ready) ... ok
+test_typed_relations_validate_evidence_are_idempotent_and_retract_on_delete (test_banking_domain.BankingDomainTests.test_typed_relations_validate_evidence_are_idempotent_and_retract_on_delete) ... ok
+test_v1_migration_preserves_ambiguous_legacy_ids_without_fake_mapping (test_banking_domain.BankingDomainTests.test_v1_migration_preserves_ambiguous_legacy_ids_without_fake_mapping) ... ok
+test_real_sdk_categories_services_and_page_filter_survive_restart (test_banking_domain.BankingStdioTests.test_real_sdk_categories_services_and_page_filter_survive_restart) ... ok
+test_01_exactly_fifteen_unique_tools (test_core.CoreTests.test_01_exactly_fifteen_unique_tools) ... ok
+test_02_profile_rejects_non_https_and_parent_paths (test_core.CoreTests.test_02_profile_rejects_non_https_and_parent_paths) ... ok
+test_03_url_allowlist_and_no_non_get (test_core.CoreTests.test_03_url_allowlist_and_no_non_get) ... ok
+test_04_redirect_to_unlisted_host_blocked (test_core.CoreTests.test_04_redirect_to_unlisted_host_blocked) ... ok
+test_05_evidence_hash_matches_saved_body_and_cache (test_core.CoreTests.test_05_evidence_hash_matches_saved_body_and_cache) ... ok
+test_06_registry_survives_restart_and_isolates_bank (test_core.CoreTests.test_06_registry_survives_restart_and_isolates_bank) ... ok
+test_07_structured_html_and_sitemap_filters_hosts (test_core.CoreTests.test_07_structured_html_and_sitemap_filters_hosts) ... ok
+test_08_xlsx_is_not_guessed_for_arbitrary_zip (test_core.CoreTests.test_08_xlsx_is_not_guessed_for_arbitrary_zip) ... ok
+test_09_fixture_service_card_selector (test_core.CoreTests.test_09_fixture_service_card_selector) ... ok
+test_10_json_and_jsonld_structured_extract_and_secret_filter (test_core.CoreTests.test_10_json_and_jsonld_structured_extract_and_secret_filter) ... ok
+test_11_external_links_with_credentials_are_not_emitted (test_core.CoreTests.test_11_external_links_with_credentials_are_not_emitted) ... ok
+test_12_positive_document_rss_and_faq_parsers (test_core.CoreTests.test_12_positive_document_rss_and_faq_parsers) ... ok
+test_13_persian_arabic_letters_and_digits_normalize (test_core.CoreTests.test_13_persian_arabic_letters_and_digits_normalize) ... ok
+test_14_contact_numbers_extract_from_text_and_tel_links (test_core.CoreTests.test_14_contact_numbers_extract_from_text_and_tel_links) ... ok
+test_15_news_sort_shared_core_newest_first (test_core.CoreTests.test_15_news_sort_shared_core_newest_first) ... ok
+test_evidence_keeps_same_body_origins_and_replays_each (test_core.CoreTests.test_evidence_keeps_same_body_origins_and_replays_each) ... ok
+test_public_date_parser_handles_gregorian_and_jalali_dates (test_core.CoreTests.test_public_date_parser_handles_gregorian_and_jalali_dates) ... ok
+test_registry_instances_merge_concurrent_updates_and_refresh_reads (test_core.CoreTests.test_registry_instances_merge_concurrent_updates_and_refresh_reads) ... ok
+test_source_rejects_unrequested_content_type (test_core.CoreTests.test_source_rejects_unrequested_content_type) ... ok
+test_only_content_matches (test_core_r02.CoreTests.test_only_content_matches) ... ok
+test_pdf_identity_glyph_requires_exact_outline (test_core_r02.CoreTests.test_pdf_identity_glyph_requires_exact_outline) ... ok
+test_pdf_mapping_and_limits (test_core_r02.CoreTests.test_pdf_mapping_and_limits) ... EOF marker not found
+ok
+test_pdf_numbered_glyphs_require_matching_metrics (test_core_r02.CoreTests.test_pdf_numbered_glyphs_require_matching_metrics) ... ok
+test_pdf_rtl_ligature_and_unmapped_font (test_core_r02.CoreTests.test_pdf_rtl_ligature_and_unmapped_font) ... ok
+test_table_coordinates (test_core_r02.CoreTests.test_table_coordinates) ... ok
+test_source_error_stdio (test_core_r02.ErrorTests.test_source_error_stdio) ... ok
+test_generated_profile_and_plan_are_unconfigured_and_draft (test_generator.GeneratorTests.test_generated_profile_and_plan_are_unconfigured_and_draft) ... ok
+test_generated_project_is_independent_and_runs_stdio (test_generator.GeneratorTests.test_generated_project_is_independent_and_runs_stdio) ... ok
+test_generator_refuses_core_directory (test_generator.GeneratorTests.test_generator_refuses_core_directory) ... ok
+test_generator_refuses_existing_nonempty_destination (test_generator.GeneratorTests.test_generator_refuses_existing_nonempty_destination) ... ok
+test_generator_rejects_wrong_artifact_instead_of_downgrading (test_generator.GeneratorTests.test_generator_rejects_wrong_artifact_instead_of_downgrading) ... ok
+test_template_uses_current_core_version_and_preserves_bank_name (test_generator.GeneratorTests.test_template_uses_current_core_version_and_preserves_bank_name) ... ok
+test_bad_policy (test_harness_host.Contract.test_bad_policy) ... ok
+test_bad_settlement (test_harness_host.Contract.test_bad_settlement) ... ok
+test_cancel_and_crash (test_harness_host.Contract.test_cancel_and_crash) ... ok
+test_catalog_scope (test_harness_host.Contract.test_catalog_scope) ... ok
+test_corrupt (test_harness_host.Contract.test_corrupt) ... ok
+test_grants (test_harness_host.Contract.test_grants) ... ok
+test_local (test_harness_host.Contract.test_local) ... ok
+test_lost_host (test_harness_host.Contract.test_lost_host) ... ok
+test_oracle (test_harness_host.Contract.test_oracle) ... ok
+test_reservations (test_harness_host.Contract.test_reservations) ... ok
+test_restart_and_race (test_harness_host.Contract.test_restart_and_race) ... ok
+test_alpha (test_harness_host.Installed.test_alpha) ... alpha POST synthetic 9 raw 87ca740495eae7d8266c00483f052976d8b524ff6b99f39d8e106136e22b5b5d audit bf789e3d52d85dcb19668c90eeb0311a5851716405b3cd3ac3b6cc1a76422cd0 observer e399252c16b5b1eb391cce9769e0c040400fdac7fa6983b145ff4b344034cdf5
+ok
+test_beta (test_harness_host.Installed.test_beta) ... beta GET synthetic 9 raw e60e51653eb1fb5d0bcf9acf77b112c38b142ca6fc016f649ce090a4f531bd78 audit e8bbcff657030110cbd5b8ba33dae46c17a1a21ae9a2848b87d6525642f2c8d2 observer fa1f42a60333105a17903aac170da6f52bb82ad81cdd51766730462d873fdeb7
+ok
+test_authorized_replay_has_zero_transport_dispatches (test_independent_transport_observer.IndependentTransportObserverTests.test_authorized_replay_has_zero_transport_dispatches) ... ok
+test_exact_authorization_and_loop_stops_before_an_unapproved_next_request (test_independent_transport_observer.IndependentTransportObserverTests.test_exact_authorization_and_loop_stops_before_an_unapproved_next_request) ... ok
+test_redirect_hops_and_denied_destination_are_observed (test_independent_transport_observer.IndependentTransportObserverTests.test_redirect_hops_and_denied_destination_are_observed) ... ok
+test_replay_denial_does_not_fall_back_to_network (test_independent_transport_observer.IndependentTransportObserverTests.test_replay_denial_does_not_fall_back_to_network) ... ok
+test_retry_bytes_share_one_response_budget_and_deadline_stops_next_attempt (test_independent_transport_observer.IndependentTransportObserverTests.test_retry_bytes_share_one_response_budget_and_deadline_stops_next_attempt) ... ok
+test_retry_cache_and_pre_send_denial_are_counted_at_transport (test_independent_transport_observer.IndependentTransportObserverTests.test_retry_cache_and_pre_send_denial_are_counted_at_transport) ... ok
+test_package2_freeze_runner_and_locks_retain_frozen_hashes (test_package3_invariants.Package3InvariantTests.test_package2_freeze_runner_and_locks_retain_frozen_hashes) ... ok
+test_stable_wheel_024_is_unchanged (test_package3_invariants.Package3InvariantTests.test_stable_wheel_024_is_unchanged) ... ok
+test_two_independent_installed_generated_projects_reuse_all_15_core_tools (test_package3_template_reuse.Package3TemplateReuseTests.test_two_independent_installed_generated_projects_reuse_all_15_core_tools) ... Executing <Task pending name='Task-45' coro=<Package3TemplateReuseTests.test_two_independent_installed_generated_projects_reuse_all_15_core_tools() running at CORE/tests/test_package3_template_reuse.py:172> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 20.874 seconds
+Executing <Task pending name='Task-45' coro=<Package3TemplateReuseTests.test_two_independent_installed_generated_projects_reuse_all_15_core_tools() running at CORE/tests/test_package3_template_reuse.py:172> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 14.233 seconds
+Executing <Task finished name='Task-45' coro=<Package3TemplateReuseTests.test_two_independent_installed_generated_projects_reuse_all_15_core_tools() done, defined at CORE/tests/test_package3_template_reuse.py:94> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.129 seconds
+ok
+test_configured_categories_keep_stable_ids_without_discovery (test_restart_stdio.RestartStdioTests.test_configured_categories_keep_stable_ids_without_discovery) ... ok
+test_copied_runner_with_independent_raw_replay (test_runner_replay.AcceptanceRunnerTests.test_copied_runner_with_independent_raw_replay) ... ok
+test_generic_source_blocks_unlisted_redirect (test_site_profile.GenericSiteProfileTests.test_generic_source_blocks_unlisted_redirect) ... ok
+test_generic_source_records_verified_public_get (test_site_profile.GenericSiteProfileTests.test_generic_source_records_verified_public_get) ... ok
+test_profile_has_no_bank_identity_and_rejects_extra_bank_fields (test_site_profile.GenericSiteProfileTests.test_profile_has_no_bank_identity_and_rejects_extra_bank_fields) ... ok
+test_clean_checkout_detects_one_v13_skill_and_valid_r4 (test_skill_discovery.SkillDiscoveryPreflightTests.test_clean_checkout_detects_one_v13_skill_and_valid_r4) ... ok
+test_duplicate_skill_is_rejected (test_skill_discovery.SkillDiscoveryPreflightTests.test_duplicate_skill_is_rejected) ... ok
+test_missing_lf_checkout_policy_is_rejected (test_skill_discovery.SkillDiscoveryPreflightTests.test_missing_lf_checkout_policy_is_rejected) ... ok
+test_missing_skill_is_rejected (test_skill_discovery.SkillDiscoveryPreflightTests.test_missing_skill_is_rejected) ... ok
+test_old_path_machine_path_and_missing_r4_are_rejected (test_skill_discovery.SkillDiscoveryPreflightTests.test_old_path_machine_path_and_missing_r4_are_rejected) ... ok
+test_v14_read_only_post_exception_has_no_blanket_bank_post_ban (test_skill_discovery.SkillDiscoveryPreflightTests.test_v14_read_only_post_exception_has_no_blanket_bank_post_ban) ... ok
+test_wrong_revision_and_hash_are_rejected (test_skill_discovery.SkillDiscoveryPreflightTests.test_wrong_revision_and_hash_are_rejected) ... ok
+test_current_stable_wheel_defaults_to_manifest (test_skill_workflow.WorkflowTests.test_current_stable_wheel_defaults_to_manifest) ... ok
+test_current_stable_wheel_fails_closed_for_missing_malformed_and_wrong_artifacts (test_skill_workflow.WorkflowTests.test_current_stable_wheel_fails_closed_for_missing_malformed_and_wrong_artifacts) ... ok
+test_current_stable_wheel_rejects_manifest_digest_drift (test_skill_workflow.WorkflowTests.test_current_stable_wheel_rejects_manifest_digest_drift) ... ok
+test_dynamic_reference_and_date (test_skill_workflow.WorkflowTests.test_dynamic_reference_and_date) ... ok
+test_fixed_plan_dependencies (test_skill_workflow.WorkflowTests.test_fixed_plan_dependencies) ... ok
+test_import_origin_check_accepts_resolved_venv_paths (test_skill_workflow.WorkflowTests.test_import_origin_check_accepts_resolved_venv_paths) ... ok
+test_lookup_valid_stale_and_missing (test_skill_workflow.WorkflowTests.test_lookup_valid_stale_and_missing) ... ok
+test_manifest_paths_and_lock_fail_closed (test_skill_workflow.WorkflowTests.test_manifest_paths_and_lock_fail_closed) ... ok
+test_missing_current_artifact_and_lock_drift (test_skill_workflow.WorkflowTests.test_missing_current_artifact_and_lock_drift) ... ok
+test_missing_tool_and_bad_question_rejected (test_skill_workflow.WorkflowTests.test_missing_tool_and_bad_question_rejected) ... ok
+test_news_last_30_days_page_2_keeps_dates (test_skill_workflow.WorkflowTests.test_news_last_30_days_page_2_keeps_dates) ... ok
+test_news_page_contract (test_skill_workflow.WorkflowTests.test_news_page_contract) ... ok
+test_non_current_versions_require_explicit_valid_pins (test_skill_workflow.WorkflowTests.test_non_current_versions_require_explicit_valid_pins) ... ok
+test_previous_stable_requires_exact_explicit_pin (test_skill_workflow.WorkflowTests.test_previous_stable_requires_exact_explicit_pin) ... ok
+test_real_stdio_capture_with_persian_replay (test_skill_workflow.WorkflowTests.test_real_stdio_capture_with_persian_replay) ... ok
+test_reference_core_wheel_defaults_to_immutable_stable_wheel (test_skill_workflow.WorkflowTests.test_reference_core_wheel_defaults_to_immutable_stable_wheel) ... ok
+test_reference_core_wheel_is_explicitly_hash_pinned (test_skill_workflow.WorkflowTests.test_reference_core_wheel_is_explicitly_hash_pinned) ... ok
+test_scores_hash_and_loss_reconciliation (test_skill_workflow.WorkflowTests.test_scores_hash_and_loss_reconciliation) ... ok
+test_timer_resume_and_no_core_write (test_skill_workflow.WorkflowTests.test_timer_resume_and_no_core_write) ... ok
+test_valid_plan_and_draft_rejected (test_skill_workflow.WorkflowTests.test_valid_plan_and_draft_rejected) ... ok
+test_actual_sdk_registration_and_stdio_roundtrip (test_stdio.StdioTests.test_actual_sdk_registration_and_stdio_roundtrip) ... execute program '/tmp/post6/bin/python': <_UnixSubprocessTransport pid=6916 running stdin=<_UnixWritePipeTransport fd=10 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=11 polling>>
+Tool 'sample_sitemap' rejected arguments: ['limit']
+<_UnixReadPipeTransport fd=11 polling> was closed by peer
+<_UnixSubprocessTransport pid=6916 running stdin=<_UnixWritePipeTransport closed fd=10 closed> stdout=<_UnixReadPipeTransport closed fd=11 closed>> exited with return code 0
+ok
+test_neutral_contract_is_injected_without_changing_bank_contract (test_stdio.StdioTests.test_neutral_contract_is_injected_without_changing_bank_contract) ... ok
+test_sdk_service_document_chain_uses_real_ids_and_semantic_payload (test_step02_content_documents_systems.Step02SDKTests.test_sdk_service_document_chain_uses_real_ids_and_semantic_payload) ... HTTP Request: GET https://bank.example.test/services "HTTP/1.1 200 OK"
+HTTP Request: GET https://bank.example.test/loan "HTTP/1.1 200 OK"
+HTTP Request: GET https://bank.example.test/files/terms/ "HTTP/1.1 200 OK"
+ok
+test_conflicting_digital_system_rules_do_not_create_named_system (test_step02_content_documents_systems.Step02Tests.test_conflicting_digital_system_rules_do_not_create_named_system) ... HTTP Request: GET https://bank.example.test/digital "HTTP/1.1 200 OK"
+ok
+test_content_extraction_is_applied_and_raw_evidence_kept (test_step02_content_documents_systems.Step02Tests.test_content_extraction_is_applied_and_raw_evidence_kept) ... HTTP Request: GET https://bank.example.test/ "HTTP/1.1 200 OK"
+ok
+test_extensionless_document_rule_and_observed_service_relation (test_step02_content_documents_systems.Step02Tests.test_extensionless_document_rule_and_observed_service_relation) ... HTTP Request: GET https://bank.example.test/services "HTTP/1.1 200 OK"
+HTTP Request: GET https://bank.example.test/loan "HTTP/1.1 200 OK"
+HTTP Request: GET https://bank.example.test/files/loan-terms/ "HTTP/1.1 200 OK"
+ok
+test_extraction_operation_overrides_route_and_unmatched_root_is_partial (test_step02_content_documents_systems.Step02Tests.test_extraction_operation_overrides_route_and_unmatched_root_is_partial) ... ok
+test_generic_candidate_rule_reuses_across_three_isolated_synthetic_banks (test_step02_content_documents_systems.Step02Tests.test_generic_candidate_rule_reuses_across_three_isolated_synthetic_banks) ... HTTP Request: GET https://alpha.example.test/digital "HTTP/1.1 200 OK"
+HTTP Request: GET https://beta.example.test/digital "HTTP/1.1 200 OK"
+HTTP Request: GET https://gamma.example.test/digital "HTTP/1.1 200 OK"
+ok
+test_invalid_claim_and_text_encoding_rejected (test_step02_content_documents_systems.Step02Tests.test_invalid_claim_and_text_encoding_rejected) ... ok
+test_minimal_profile_adds_candidate_annotation_without_identity_or_destination_fetch (test_step02_content_documents_systems.Step02Tests.test_minimal_profile_adds_candidate_annotation_without_identity_or_destination_fetch) ... HTTP Request: GET https://bank.example.test/digital "HTTP/1.1 200 OK"
+ok
+test_profile_named_system_stays_unverified_and_destination_is_never_fetched (test_step02_content_documents_systems.Step02Tests.test_profile_named_system_stays_unverified_and_destination_is_never_fetched) ... HTTP Request: GET https://bank.example.test/digital "HTTP/1.1 200 OK"
+ok
+test_service_system_relation_stays_absent_without_exact_profile_url (test_step02_content_documents_systems.Step02Tests.test_service_system_relation_stays_absent_without_exact_profile_url) ... HTTP Request: GET https://bank.example.test/services "HTTP/1.1 200 OK"
+HTTP Request: GET https://bank.example.test/digital "HTTP/1.1 200 OK"
+ok
+test_source_response_size_guard_remains_active_for_documents (test_step02_content_documents_systems.Step02Tests.test_source_response_size_guard_remains_active_for_documents) ... HTTP Request: GET https://bank.example.test/large.pdf "HTTP/1.1 200 OK"
+ok
+test_system_service_relation_requires_exact_profile_url_and_source_terms (test_step02_content_documents_systems.Step02Tests.test_system_service_relation_requires_exact_profile_url_and_source_terms) ... HTTP Request: GET https://bank.example.test/services "HTTP/1.1 200 OK"
+HTTP Request: GET https://bank.example.test/digital "HTTP/1.1 200 OK"
+ok
+test_live_cache_and_replay_provenance_keep_source_time (test_step03_search_freshness.Step03FreshnessTests.test_live_cache_and_replay_provenance_keep_source_time) ... HTTP Request: GET https://bank.example.test/x "HTTP/1.1 200 OK"
+HTTP Request: GET https://bank.example.test/x "HTTP/1.1 200 OK"
+ok
+test_multi_source_keeps_success_and_error_separate (test_step03_search_freshness.Step03FreshnessTests.test_multi_source_keeps_success_and_error_separate) ... HTTP Request: GET https://bank.example.test/good "HTTP/1.1 200 OK"
+HTTP Request: GET https://bank.example.test/bad "HTTP/1.1 404 Not Found"
+ok
+test_rss_empty_is_success_and_unconfigured_does_not_fetch (test_step03_search_freshness.Step03FreshnessTests.test_rss_empty_is_success_and_unconfigured_does_not_fetch) ... HTTP Request: GET https://bank.example.test/news.xml "HTTP/1.1 200 OK"
+ok
+test_normalization_handles_arabic_letters_marks_and_zwnj (test_step03_search_freshness.Step03SearchTests.test_normalization_handles_arabic_letters_marks_and_zwnj) ... ok
+test_persian_arabic_phrase_ranking_provenance_and_no_fetch (test_step03_search_freshness.Step03SearchTests.test_persian_arabic_phrase_ranking_provenance_and_no_fetch) ... ok
+test_unread_candidate_body_does_not_match_and_search_is_deterministic (test_step03_search_freshness.Step03SearchTests.test_unread_candidate_body_does_not_match_and_search_is_deterministic) ... ok
+test_all_fifteen_tools_with_replay_across_two_server_starts (test_step04_all_tools_stdio.AllToolsStdioTests.test_all_fifteen_tools_with_replay_across_two_server_starts) ... execute program '/tmp/post6/bin/python': <_UnixSubprocessTransport pid=7019 running stdin=<_UnixWritePipeTransport fd=10 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=11 polling>>
+<_UnixReadPipeTransport fd=11 polling> was closed by peer
+<_UnixSubprocessTransport pid=7019 running stdin=<_UnixWritePipeTransport closed fd=10 closed> stdout=<_UnixReadPipeTransport closed fd=11 closed>> exited with return code 0
+execute program '/tmp/post6/bin/python': <_UnixSubprocessTransport pid=7069 running stdin=<_UnixWritePipeTransport fd=10 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=11 polling>>
+<_UnixReadPipeTransport fd=11 polling> was closed by peer
+<_UnixSubprocessTransport pid=7069 running stdin=<_UnixWritePipeTransport closed fd=10 closed> stdout=<_UnixReadPipeTransport closed fd=11 closed>> exited with return code 0
+ok
+test_bad_reference_grants_are_blocked_before_transport (test_task041_authorization_errors.Task041AuthorizationAndErrorsTests.test_bad_reference_grants_are_blocked_before_transport) ... ok
+test_network_causes_and_http_status_remain_distinct (test_task041_authorization_errors.Task041AuthorizationAndErrorsTests.test_network_causes_and_http_status_remain_distinct) ... HTTP Request: GET https://bank.example.test/item "HTTP/1.1 404 Not Found"
+ok
+test_deadline_closes_a_blocked_response_without_delivering_partial_body (test_task041_budget_contract.Task041BudgetContractTests.test_deadline_closes_a_blocked_response_without_delivering_partial_body) ... HTTP Request: GET https://bank.example.test/slow "HTTP/1.1 200 OK"
+ok
+test_post_schema_and_payload_hash_fail_before_transport (test_task041_budget_contract.Task041BudgetContractTests.test_post_schema_and_payload_hash_fail_before_transport) ... ok
+test_retry_is_a_new_host_dispatch_and_is_denied_before_transport (test_task041_budget_contract.Task041BudgetContractTests.test_retry_is_a_new_host_dispatch_and_is_denied_before_transport) ... HTTP Request: GET https://bank.example.test/retry "HTTP/1.1 503 Service Unavailable"
+ok
+test_shared_atomic_request_quota_spans_clients_and_sessions (test_task041_budget_contract.Task041BudgetContractTests.test_shared_atomic_request_quota_spans_clients_and_sessions) ... HTTP Request: GET https://bank.example.test/same "HTTP/1.1 200 OK"
+ok
+test_nav_and_section_context_are_dom_local_and_provenanced (test_task041_context_structure.Task041StructuralContextTests.test_nav_and_section_context_are_dom_local_and_provenanced) ... ok
+test_nested_navigation_uses_parent_list_label_not_page_text (test_task041_context_structure.Task041StructuralContextTests.test_nested_navigation_uses_parent_list_label_not_page_text) ... ok
+test_host_process_budget_survives_clients_and_caller_restart (test_task041_cross_process_budget.Task041CrossProcessBudgetTests.test_host_process_budget_survives_clients_and_caller_restart) ... ok
+test_host_authorized_synthetic_post_uses_real_mcp_stdio_and_shared_budget (test_task041_host_budget_post.Task041HostBudgetPostStdioTests.test_host_authorized_synthetic_post_uses_real_mcp_stdio_and_shared_budget) ... execute program '/tmp/post6/bin/python': <_UnixSubprocessTransport pid=7290 running stdin=<_UnixWritePipeTransport fd=10 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=11 polling>>
+HTTP Request: GET https://bank.example.test/services "HTTP/1.1 200 OK"
+HTTP Request: POST https://bank.example.test/api/catalog-read "HTTP/1.1 200 OK"
+<_UnixReadPipeTransport fd=11 polling> was closed by peer
+<_UnixSubprocessTransport pid=7290 running stdin=<_UnixWritePipeTransport closed fd=10 closed> stdout=<_UnixReadPipeTransport closed fd=11 closed>> exited with return code 0
+ok
+test_occurrences_keep_scope_context_and_explicit_exclusions (test_task041_provenance.Task041LinkProvenanceTests.test_occurrences_keep_scope_context_and_explicit_exclusions) ... ok
+test_unmatched_content_root_keeps_link_inventory_but_returns_no_page_text (test_task041_provenance.Task041LinkProvenanceTests.test_unmatched_content_root_keeps_link_inventory_but_returns_no_page_text) ... ok
+test_dns_change_between_requests_cannot_reuse_the_prior_public_grant (test_task041_public_dns_pinning.PublicDNSPinningTests.test_dns_change_between_requests_cannot_reuse_the_prior_public_grant) ... ok
+test_peer_mismatch_closes_stream_and_fails_closed (test_task041_public_dns_pinning.PublicDNSPinningTests.test_peer_mismatch_closes_stream_and_fails_closed) ... ok
+test_private_and_mixed_public_private_answers_are_rejected_before_dial (test_task041_public_dns_pinning.PublicDNSPinningTests.test_private_and_mixed_public_private_answers_are_rejected_before_dial) ... ok
+test_public_address_is_pinned_as_literal_and_peer_is_checked (test_task041_public_dns_pinning.PublicDNSPinningTests.test_public_address_is_pinned_as_literal_and_peer_is_checked) ... ok
+test_real_sourceclient_transport_blocks_private_dns_before_socket_dispatch (test_task041_public_dns_pinning.PublicDNSPinningTests.test_real_sourceclient_transport_blocks_private_dns_before_socket_dispatch) ... ok
+test_context_stays_with_its_list_item_under_reorder_and_label_change (test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_context_stays_with_its_list_item_under_reorder_and_label_change) ... ok
+test_controls_are_preserved_without_semantic_promotion (test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_controls_are_preserved_without_semantic_promotion) ... ok
+test_six_frozen_positive_occurrences_are_source_backed (test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_six_frozen_positive_occurrences_are_source_backed) ... ok
+test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio (test_task041_selected_destination_stdio.Task041SelectedDestinationStdioTests.test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio) ... execute program '/tmp/post6/bin/python': <_UnixSubprocessTransport pid=7420 running stdin=<_UnixWritePipeTransport fd=10 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=11 polling>>
+<_UnixReadPipeTransport fd=11 polling> was closed by peer
+<_UnixSubprocessTransport pid=7420 running stdin=<_UnixWritePipeTransport closed fd=10 closed> stdout=<_UnixReadPipeTransport closed fd=11 closed>> exited with return code 0
+execute program '/tmp/post6/bin/python': <_UnixSubprocessTransport pid=7449 running stdin=<_UnixWritePipeTransport fd=10 idle bufsize=0> stdout=<_UnixReadPipeTransport fd=11 polling>>
+<_UnixReadPipeTransport fd=11 polling> was closed by peer
+<_UnixSubprocessTransport pid=7449 running stdin=<_UnixWritePipeTransport closed fd=10 closed> stdout=<_UnixReadPipeTransport closed fd=11 closed>> exited with return code 0
+ok
+
+----------------------------------------------------------------------
+Ran 147 tests in 132.850s
+
+OK
