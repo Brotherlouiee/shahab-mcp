@@ -17,6 +17,8 @@ def typed(value, kind):
     match=re.fullmatch(r"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)(?:\.(\d+))?(Z|[+-]\d\d:\d\d)",value,re.ASCII)
     check(match is not None)
     base,fraction,zone=match.groups()
+    if zone!="Z":
+        check(int(zone[1:3])<=23 and int(zone[4:6])<=59)
     stamp=datetime.fromisoformat(base+("+00:00" if zone=="Z" else zone))
     delta=stamp-datetime.fromisoformat("1970-01-01T00:00:00+00:00")
     # Tuple avoids Decimal context rounding even for a long fraction.
