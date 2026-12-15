@@ -130,11 +130,12 @@ def _document_text(result):
                       result.body, {"charset": encoding})
 
 
-def document(result):
+def document(result, profile=None):
+    explicit = bool(profile and profile.get("version")==2)
     mime = result.content_type
     if mime == "application/json":
         data = strict_loads(result.body)
-        if isinstance(data, dict) and ("error" in data or "errors" in data or data.get("ok") is False):
+        if not explicit and isinstance(data, dict) and ("error" in data or "errors" in data or data.get("ok") is False):
             raise ValueError("application_error")
         return data
     if mime == "text/html":
@@ -146,7 +147,7 @@ def document(result):
     if mime == "text/plain":
         return _document_text(result).strip()
     root = safe_xml(result.body)
-    if any(n.tag.rsplit("}", 1)[-1].lower() in ("fault", "error", "errors") for n in root.iter()):
+    if not explicit and any(n.tag.rsplit("}", 1)[-1].lower() in ("fault", "error", "errors") for n in root.iter()):
         raise ValueError("application_error")
     return root
 
@@ -160,6 +161,9 @@ def scalar(node):
 
 
 def validate_profile(profile, mime, caps=None):
+    if profile.get("version")==2:
+        from .read_projection import validate
+        return validate(profile,mime,caps)
     import re
     fields = profile["fields"]
     public = _PUBLIC
@@ -209,6 +213,9 @@ def validate_profile(profile, mime, caps=None):
 
 def project(doc, profile, mime, caps=None):
     """An empty result needs a positively identified collection."""
+    if profile.get("version")==2:
+        from .read_projection import project as explicit_project
+        return explicit_project(doc,profile,mime,caps)
     path, fields = profile["path"], profile["fields"]
     rows = []
     if mime == "application/json":
