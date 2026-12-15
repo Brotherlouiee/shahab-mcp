@@ -2,7 +2,6 @@
 import unittest
 import httpx
 import owner_branches as owner
-from owner_prepost_probe import apply_observed_nonce_slots
 from shahab_mcp_core.read_cookies import receive,outgoing
 from shahab_mcp_core.read_plan import validate_plan
 import time
@@ -10,9 +9,8 @@ import time
 class NonceScope(unittest.TestCase):
     def fixture(self):
         docs=owner.build(owner.PAGE,owner.PAGE,["جستجو","جستجو"],"123","fixture public branches","fixture-nonce")
-        owner.configure_session(docs,"selective")
+        owner.configure_session(docs,"observed-v1")
         rule=docs[2]["reads"][0]
-        apply_observed_nonce_slots(rule)
         validate_plan(rule,{"www.tourismbank.ir"},1000000)
         return rule
 
