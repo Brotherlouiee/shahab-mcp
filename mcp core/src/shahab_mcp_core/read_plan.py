@@ -54,8 +54,9 @@ def at(rule, index):
 
 def validate_source(source, step):
     kind = source["kind"]
-    extended_selector = source.get("version") == 2 and kind in ("css", "xpath", "header")
-    extra = ({"version", "namespaces"} if kind == "xpath" else {"version"}) if extended_selector else set()
+    extended_selector = source.get("version") == 2 and kind in ("css", "xpath", "header", "html", "plain_html")
+    extra = ({"version", "namespaces"} if kind == "xpath" else
+             {"version", "submitter"} if kind == "html" else {"version"}) if extended_selector else set()
     check(set(source) == {"kind"} | SOURCES[kind] | extra)
     if kind=="decoded":
         check("decode" in step)
@@ -95,8 +96,15 @@ def validate_source(source, step):
     if kind == "link":
         check(ID.fullmatch(source["id"]) and source["url"] == step["url"])
     if kind == "html":
-        check(0 < len(source["form"]) <= 128 and 0 < len(source["name"]) <= 128
-              and source["attr"] in ("value", "label", "data-code", "submit"))
+        check(source["attr"] in ("value", "label", "data-code", "submit"))
+        if extended_selector:
+            check(all(isinstance(source[k], str) and source[k] and "\0" not in source[k]
+                      for k in ("form", "name")))
+            check(source["submitter"] is None or
+                  isinstance(source["submitter"],str) and source["submitter"] and "\0" not in source["submitter"])
+            check(source["attr"]!="submit" or source["submitter"] is not None)
+        else:
+            check(0 < len(source["form"]) <= 128 and 0 < len(source["name"]) <= 128)
     if kind == "header":
         if extended_selector:
             from .read_wire import trailer_fields
@@ -379,9 +387,11 @@ def validate_plan(r, domains, limit):
                 if binding["class"] == "PUBLIC":
                     check(binding["source"]["kind"] in ("json","html","xml") and binding["schema"].get("enum")
                           and binding["to"]!="header")
-            check(set(binding)-{"class"} == set("from source to name ttl schema optional".split())
+            check(set(binding)-{"class","header_format"} == set("from source to name ttl schema optional".split())
                   and type(binding["ttl"]) is int and 1 <= binding["ttl"] <= 120
                   and type(binding["optional"]) is bool)
+            check("header_format" not in binding or
+                  "resources" in r and binding["to"]=="header" and binding["header_format"]=="field-value")
             check(binding["from"] in ids and binding["source"]["kind"] != "link")
             identity=(binding["from"],repr(sorted(binding["source"].items())))
             classification=binding.get("class","SECRET")
@@ -392,6 +402,14 @@ def validate_plan(r, domains, limit):
                 check("reuse" in source_step["precondition"] and binding["source"]["kind"] in
                       ("json","pointer","jsonpath","xml","text"))
             validate_source(binding["source"], source_step)
+            if binding["source"]["kind"]=="html" and binding["source"].get("version")==2:
+                check("resources" in r)
+                submitter = binding["source"]["submitter"]
+                if submitter is not None:
+                    check(step.get("form_check")==dict(form=binding["source"]["form"],
+                          submitter=submitter, **{"from":binding["from"]}))
+            if binding["source"]["kind"]=="plain_html" and binding["source"].get("version")==2:
+                check("resources" in r and binding["schema"]["type"]=="string")
             _validate(binding["schema"], _MISSING, "json", [128])
             name = binding["name"]
             if binding["to"] == "body":
@@ -504,11 +522,114 @@ def validate_plan(r, domains, limit):
                      "application/json" if decoder else steps[-1]["accept"],r.get("resources"))
 
 
+def _associated(tag, form):
+    if tag.has_attr("form"):
+        return bool(form.get("id")) and tag["form"] == form["id"]
+    return tag.find_parent("form") is form
+
+
+def _disabled(tag):
+    return tag.has_attr("disabled") or any(
+        not any(legend is parent for parent in tag.parents)
+        for fs in tag.find_parents("fieldset", disabled=True)
+        for legend in [fs.find("legend", recursive=False)])
+
+
+def _static_controls(doc, source, form):
+    """Extract observed static control values, not a simulated browser.
+
+    The caller selects the exact submitter; verify_form separately authorizes
+    its method/action/encoding. File/password controls and browser-calculated
+    values without an observed value are not acquired.
+    """
+    values = []
+    attr = source["attr"]
+    submitter = source["submitter"]
+    if submitter is not None:
+        selected = one(doc.find_all(["input","button"], id=submitter))
+        check(_associated(selected,form) and not _disabled(selected)
+              and selected.get("type","submit" if selected.name=="button" else "text").lower()
+                  in ("submit","image"))
+    else:
+        selected = None
+
+    for tag in doc.find_all(["input","select","textarea","button"], attrs={"name":source["name"]}):
+        if not _associated(tag,form) or _disabled(tag) or tag.find_parent("datalist") is not None:
+            continue
+        if tag.name == "select":
+            choices = tag.find_all("option")
+            selected_options = [o for o in choices if o.has_attr("selected")]
+            if not tag.has_attr("multiple"):
+                # The last explicitly selected option wins in a single select.
+                selected_options = selected_options[-1:]
+                try:
+                    size = int(tag.get("size","1"))
+                except ValueError:
+                    size = 1
+                if not selected_options and size <= 1:
+                    selected_options = [o for o in choices if not o.has_attr("disabled")
+                                        and not o.find_parent("optgroup",disabled=True)][:1]
+            if attr=="submit":
+                continue
+            for option in selected_options:
+                if option.has_attr("disabled") or option.find_parent("optgroup",disabled=True):
+                    continue
+                text = re.sub(r"[\t\n\f\r ]+", " ", option.get_text()).strip(" ")
+                if attr=="data-code":
+                    check(option.has_attr(attr))
+                values.append(option.get("label",text) if attr=="label" else option.get(attr,text))
+            continue
+        if tag.name=="textarea":
+            if attr=="submit":
+                continue
+            if attr=="data-code":
+                check(tag.has_attr(attr))
+                values.append(tag[attr])
+            else:
+                value=tag.get_text()
+                # HTML tokenizer ignores the first LF directly after textarea.
+                values.append(value[1:] if value.startswith("\n") else value)
+            continue
+        kind=tag.get("type","submit" if tag.name=="button" else "text").lower()
+        if tag.name=="button":
+            if kind not in ("submit","reset","button"):
+                kind="submit"
+        else:
+            known={"hidden","text","search","tel","url","email","password","date","month",
+                   "week","time","datetime-local","number","range","color","checkbox","radio",
+                   "file","submit","image","reset","button"}
+            if kind not in known:
+                kind="text"
+        if kind in ("button","reset","image"):
+            # Image coordinates use the already approved coordinate mapping,
+            # never an invented value here.
+            continue
+        if kind=="submit" and (tag is not selected or attr!="submit"):
+            continue
+        if kind!="submit" and attr=="submit":
+            continue
+        if kind in ("password","file"):
+            raise ControlFailure("FIELD_INVALID")
+        if kind in ("checkbox","radio") and not tag.has_attr("checked"):
+            continue
+        if attr=="data-code":
+            check(tag.has_attr(attr))
+            values.append(tag[attr])
+        else:
+            # Range and color have browser-computed defaults; do not guess.
+            if kind in ("range","color") and not tag.has_attr("value"):
+                raise ControlFailure("FIELD_MISSING")
+            values.append(tag.get("value","on" if kind in ("checkbox","radio") else ""))
+    return values
+
+
 def controls(doc, source):
     forms = [f for f in doc.find_all("form") if source["form"] in (f.get("id"), f.get("name"))]
     if len(forms) != 1:
         raise ControlFailure("FORM_AMBIGUOUS" if forms else "FORM_NOT_FOUND")
     form = forms[0]
+    if source.get("version")==2:
+        return _static_controls(doc,source,form)
     values = []
     attr = source["attr"]
     for tag in doc.find_all(["input", "select", "textarea", "button"], attrs={"name": source["name"]}):
@@ -624,6 +745,10 @@ def extract(source, doc, headers, changed):
         value = doc._read_exact
         if len(value) != source["length"]:
             raise ControlFailure("TOKEN_LENGTH")
+        if source.get("version")==2:
+            # Exact observed text and approved schema determine the body
+            # value; header wire syntax is checked separately.
+            return [value]
         if not re.fullmatch(r"[a-zA-Z0-9._~+/=-]+",value):
             raise ControlFailure("TOKEN_FORMAT")
         return [value]
@@ -681,7 +806,11 @@ def request_parts(rule, step, stored, page, expires, jar):
         if b["to"] == "body":
             fields[b["name"]] = value
         elif b["to"] == "header":
-            check(isinstance(value, str) and VALUE.fullmatch(value))
+            if b.get("header_format")=="field-value":
+                check(isinstance(value,str) and bool(value) and value==value.strip(" \t")
+                      and all(ch=="\t" or "\x20"<=ch<="\x7e" for ch in value))
+            else:
+                check(isinstance(value, str) and VALUE.fullmatch(value))
             extra[b["name"]] = value
     if step["send"]:
         cookie,expires=read_cookies.outgoing(rule,step,jar,expires)
@@ -1050,7 +1179,7 @@ def verify_form(doc,origin,destination,spec):
     submit=one(doc.find_all(["input","button"],id=spec["submitter"]))
     check((submit.get("form")==form.get("id") if submit.has_attr("form") else
            submit.find_parent("form") is form) and not submit.has_attr("disabled")
-          and not submit.find_parent("fieldset",disabled=True)
+          and not _disabled(submit)
           and submit.get("type","submit" if submit.name=="button" else "text").lower() in ("submit","image"))
     base=doc.find("base",href=True)
     root=urljoin(origin,base["href"]) if base else origin
