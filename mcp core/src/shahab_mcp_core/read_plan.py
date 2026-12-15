@@ -190,12 +190,25 @@ def public_schema(step):
               and key not in _RESERVED and key not in result
               and not key.startswith(("proxy-", "sec-", "x-forwarded-", "grpc-"))
               and set(spec) == {"type", "url"} and spec["url"] == step["url"]
-              and spec["type"] in ("string", "integer", "boolean", "list"))
+              and spec["type"] in ("string", "integer", "boolean", "list", "field-value"))
         result[key] = (name, spec["type"])
     return result
 
 
+def field_value(value):
+    """ASCII HTTP field-value, with HTAB/SP only internally.
+
+    HTTPX's string header transport is ASCII. The Host still binds the exact
+    approved header name, bytes, endpoint and digest. No obs-fold or controls.
+    """
+    check(isinstance(value,str) and value==value.strip(" \t")
+          and all(ch=="\t" or "\x20"<=ch<="\x7e" for ch in value))
+    return value
+
+
 def public_value(value, kind):
+    if kind == "field-value":
+        return field_value(value)
     if kind == "integer":
         check(type(value) is int)
         return str(value)
@@ -387,9 +400,11 @@ def validate_plan(r, domains, limit):
                 if binding["class"] == "PUBLIC":
                     check(binding["source"]["kind"] in ("json","html","xml") and binding["schema"].get("enum")
                           and binding["to"]!="header")
-            check(set(binding)-{"class","header_format"} == set("from source to name ttl schema optional".split())
-                  and type(binding["ttl"]) is int and 1 <= binding["ttl"] <= 120
+            check(set(binding)-{"class","header_format","lifetime"} == set("from source to name ttl schema optional".split())
+                  and type(binding["ttl"]) is int and 1 <= binding["ttl"] <=
+                  (r["ttl"] if binding.get("lifetime")=="flow" else 120)
                   and type(binding["optional"]) is bool)
+            check("lifetime" not in binding or "resources" in r and binding["lifetime"]=="flow")
             check("header_format" not in binding or
                   "resources" in r and binding["to"]=="header" and binding["header_format"]=="field-value")
             check(binding["from"] in ids and binding["source"]["kind"] != "link")
@@ -807,8 +822,7 @@ def request_parts(rule, step, stored, page, expires, jar):
             fields[b["name"]] = value
         elif b["to"] == "header":
             if b.get("header_format")=="field-value":
-                check(isinstance(value,str) and bool(value) and value==value.strip(" \t")
-                      and all(ch=="\t" or "\x20"<=ch<="\x7e" for ch in value))
+                check(bool(field_value(value)))
             else:
                 check(isinstance(value, str) and VALUE.fullmatch(value))
             extra[b["name"]] = value
