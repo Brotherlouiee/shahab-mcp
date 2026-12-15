@@ -23,7 +23,7 @@ def json_profile():
                          "error":"fixture public diagnostic category, not error envelope"},
         error_policy={"success":{"path":["status"],"equals":"success"},
                       "failures":[{"path":["status"],"equals":"failed"}],
-                      "data_paths":[["errors"]]},
+                      "data_paths":[{"path":["errors"],"schema":{"type":"array","items":{"type":"string","enum":["public category definitions"]}},"evidence":"fixture category list"}]},
         empty=True)
 
 def json_data():
@@ -61,12 +61,13 @@ class Projection(unittest.TestCase):
             self.assertEqual(host.reserved,0)
 
     def test_schema_and_negative_error_cases(self):
-        for problem in ("failed","false","unknown_error","extra_nested","missing","wrong_type"):
+        for problem in ("failed","false","unknown_error","changed_error_shape","extra_nested","missing","wrong_type"):
             profile=json_profile()
             data=json_data()
             if problem=="failed": data["status"]="failed"
             if problem=="false": data["ok"]=False
             if problem=="unknown_error": data["error"]={"message":"real failure"}
+            if problem=="changed_error_shape": data["errors"]=[{"message":"real failure"}]
             if problem=="extra_nested": data["items"][0]["product"]["credential"]="secret"
             if problem=="missing": del data["items"][0]["product"]
             if problem=="wrong_type": data["items"][0]["product"]["fees"]=["1"]
@@ -137,7 +138,7 @@ class Projection(unittest.TestCase):
             public_evidence={"error":"public fixture error category","name":"public fixture name"},
             error_policy={"success":{"path":["status"],"equals":"OK"},
                           "failures":[{"path":["status"],"equals":"FAIL"}],
-                          "data_paths":[["items","entry","error"]]},empty=True)
+                          "data_paths":[{"path":["items","entry","error"],"schema":{"type":"string","enum":["none"]},"evidence":"fixture public code"}]},empty=True)
         body=b"<root><status>OK</status><items><entry><error>none</error><name>Item</name></entry></items></root>"
         validate_profile(profile,"application/xml",DEFAULT)
         doc=document(SimpleNamespace(content_type="application/xml",body=body),profile)
