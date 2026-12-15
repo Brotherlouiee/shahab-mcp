@@ -699,7 +699,7 @@ class SourceClient:
                         output.append(stream_parts(accounted(),decoder["options"],maximum))
                     else:
                         rows=[]
-                        for item in records(fmt,accounted(),limit,decoder["options"].get("subscription",False),decoder["options"].get("resume_after")):
+                        for item in records(fmt,accounted(),limit,decoder["options"].get("subscription",False),decoder["options"].get("resume_after"),decoder["options"].get("sse_mode")):
                             if len(rows)>=maximum:
                                 raise SourceError("record_limit")
                             rows.append(item)
