@@ -11,6 +11,57 @@ from .source import _PublicAddressBackend, SourceError
 CODES={"gzip","deflate","raw-deflate","br","zstd"}
 
 
+_HTTP_TOKEN = re.compile(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+", re.ASCII)
+# Trailer fields must not change routing, authentication, framing, caching,
+# payload interpretation, or connection state after the headers are processed.
+_FORBIDDEN_TRAILERS = frozenset("""
+    host connection keep-alive proxy-connection transfer-encoding te trailer upgrade
+    authorization www-authenticate proxy-authenticate proxy-authorization
+    authentication-info proxy-authentication-info cookie set-cookie set-cookie2
+    location retry-after vary cache-control age date expires etag last-modified
+    accept-ranges range if-match if-none-match if-modified-since if-unmodified-since
+    if-range strict-transport-security alt-svc
+""".split())
+
+
+def trailer_fields(wire):
+    """Legacy one-value name, or explicit field/cardinality mapping."""
+    spec = wire.get("trailer")
+    if spec is None:
+        return {}
+    if isinstance(spec, str):
+        check(spec in ("X-Next-Page","X-Cursor","X-Request-Token"))
+        return {spec: "single"}
+    check(type(spec) is dict and bool(spec))
+    seen = set()
+    for name, cardinality in spec.items():
+        check(isinstance(name, str) and _HTTP_TOKEN.fullmatch(name))
+        key = name.lower()
+        check(key not in seen and key not in _FORBIDDEN_TRAILERS
+              and not key.startswith(("content-", "proxy-", "sec-", "x-forwarded-", "grpc-"))
+              and cardinality in ("single", "multiple"))
+        seen.add(key)
+    return spec
+
+
+def merge_approved_trailers(parsed, trailers, wire):
+    """Expose only independently declared trailer fields; preserve value order."""
+    fields = trailer_fields(wire)
+    if not fields:
+        return
+    check(not trailers.defects)
+    connection_fields = {value.strip().lower()
+                         for line in parsed.get_all("Connection", [])
+                         for value in line.split(",")}
+    for name, cardinality in fields.items():
+        values = trailers.get_all(name, [])
+        check(name.lower() not in connection_fields and not parsed.get_all(name)
+              and bool(values) and (cardinality == "multiple" or len(values) == 1))
+        for value in values:
+            check(isinstance(value, str) and all(ch == "\t" or "\x20" <= ch <= "\x7e" for ch in value))
+            parsed[name] = value
+
+
 def validate(wire):
     check(set(wire)-{"chunked","continue","trailer","network","reuse"}=={"version","request","response","ratio","raw_limit"})
     check(wire["version"] in ("1.0","1.1","2","3"))
@@ -26,7 +77,7 @@ def validate(wire):
         if flag in wire:
             check(wire[flag] is True and wire["version"]=="1.1")
     if "trailer" in wire:
-        check(wire["version"]!="1.0" and wire["trailer"] in ("X-Next-Page","X-Cursor","X-Request-Token"))
+        check(wire["version"]!="1.0" and bool(trailer_fields(wire)))
     for k in ("request","response"):
         check(isinstance(wire[k],list) and len(wire[k])<=4 and set(wire[k])<=CODES)
     for k,n in (("ratio",1000),("raw_limit",20_000_000)):
@@ -292,10 +343,7 @@ def perform(request,address,port,ca):
         check(not parsed.defects)
         end=bytes(headers).split(b"\r\n\r\n")[-1]
         trailers=BytesParser().parsebytes(end)
-        if "trailer" in wire:
-            key=wire["trailer"]
-            check(not trailers.defects and not parsed.get_all(key) and len(trailers.get_all(key,[]))==1)
-            parsed[key]=trailers[key]
+        merge_approved_trailers(parsed, trailers, wire)
         if request.headers.get("content-type")=="application/grpc":
             if (parsed.get_all("grpc-status",[])+trailers.get_all("grpc-status",[]))!=["0"]:
                 raise SourceError("grpc_status_error")
