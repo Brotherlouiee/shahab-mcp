@@ -1,0 +1,193 @@
+{
+  "origin": "https://branches.fixture.invalid",
+  "other_origin": "https://other.fixture.invalid",
+  "form_path": "/fa/page/100550.html",
+  "nonce_path": "/fa/index.php",
+  "fixed_clock": "2030-01-01T00:00:00Z",
+  "approval_ttl_seconds": 60,
+  "cookie_ttl_seconds": 120,
+  "binding_ttl_seconds": 30,
+  "cookie_headers": [
+    "SAMANPORTALSID=<S1>; Path=/; Secure; HttpOnly; SameSite=Strict",
+    "www_tourismbank_ir_analytic_key=<S2>; Secure; HttpOnly; SameSite=Strict",
+    "cookiesession1=<S3>; Path=/; HttpOnly; Max-Age=120",
+    "TO01fe85e3=<S4>; Domain=.branches.fixture.invalid; Path=/"
+  ],
+  "cookie_slots": {
+    "SAMANPORTALSID": {
+      "path": "/",
+      "host_only": true,
+      "secure": true,
+      "http_only": true,
+      "same_site": "Strict",
+      "persistent": false
+    },
+    "www_tourismbank_ir_analytic_key": {
+      "path": "/fa/page",
+      "host_only": true,
+      "secure": true,
+      "http_only": true,
+      "same_site": "Strict",
+      "persistent": false
+    },
+    "cookiesession1": {
+      "path": "/",
+      "host_only": true,
+      "secure": false,
+      "http_only": true,
+      "persistent": true
+    },
+    "TO01fe85e3": {
+      "path": "/",
+      "host_only": false,
+      "secure": false,
+      "http_only": false,
+      "persistent": false
+    }
+  },
+  "flow": {
+    "form": "content_search_form_210660",
+    "dynamic_fields": {
+      "50": "formCSRFToken[content_search_form_210660]",
+      "51": "formGenerateTime",
+      "52": "activeFormName",
+      "53": "secToken",
+      "54": "32e883e0a7ffb7ac02c7d5071f345a4a_validations"
+    },
+    "f50": "empty string",
+    "f51": "fresh 10 ASCII chars",
+    "f52": "fresh 26 ASCII chars",
+    "f53": "fresh 128 ASCII chars from [A-Za-z0-9._~+/=-]",
+    "f54": "fresh 296 ASCII chars",
+    "peer_rule": "Unique synthetic values per run/session, independent peer stores expected values; compare exact field values and Cookie name/value multiset in memory; no value emitted. Canonical observed pairs replace f51/f52/f53/f54 with slot marker ONLY after exact comparison succeeds; f50 remains empty."
+  },
+  "profiles": {
+    "I01": {
+      "accept": [
+        "SAMANPORTALSID",
+        "www_tourismbank_ir_analytic_key"
+      ],
+      "ignore": [
+        "cookiesession1",
+        "TO01fe85e3"
+      ],
+      "nonce_cookie_names": [
+        "SAMANPORTALSID"
+      ],
+      "post_cookie_names": [
+        "SAMANPORTALSID",
+        "www_tourismbank_ir_analytic_key"
+      ]
+    },
+    "I02": {
+      "accept": [
+        "SAMANPORTALSID",
+        "www_tourismbank_ir_analytic_key",
+        "cookiesession1",
+        "TO01fe85e3"
+      ],
+      "ignore": [],
+      "nonce_cookie_names": [
+        "SAMANPORTALSID",
+        "cookiesession1",
+        "TO01fe85e3"
+      ],
+      "post_cookie_names": [
+        "SAMANPORTALSID",
+        "www_tourismbank_ir_analytic_key",
+        "cookiesession1",
+        "TO01fe85e3"
+      ]
+    }
+  },
+  "P02": {
+    "origin": "https://catalog.fixture.invalid",
+    "paths": [
+      "/start",
+      "/auth/fresh",
+      "/query/items"
+    ],
+    "form": "catalog_lookup",
+    "dynamic_fields": [
+      "stamp",
+      "challenge"
+    ],
+    "nonce_pattern": "[0-9a-f]{24}",
+    "cookie_headers": [
+      "route=<R>; Domain=.catalog.fixture.invalid; Path=/; Max-Age=120",
+      "noise=<N>; Path=/; Secure"
+    ],
+    "accept": [
+      "route"
+    ],
+    "ignore": [
+      "noise"
+    ],
+    "body_pairs": [
+      [
+        "kind",
+        "کتاب + ابزار"
+      ],
+      [
+        "stamp",
+        "@stamp"
+      ],
+      [
+        "challenge",
+        "@challenge"
+      ],
+      [
+        "tag",
+        "a"
+      ],
+      [
+        "tag",
+        "b"
+      ],
+      [
+        "empty",
+        ""
+      ]
+    ],
+    "expected_rows": [
+      {
+        "number": "101",
+        "title": "کتاب"
+      },
+      {
+        "number": "102",
+        "title": "ابزار"
+      }
+    ]
+  },
+  "P03": {
+    "origin": "https://rotation.fixture.invalid",
+    "paths": [
+      "/session/start",
+      "/session/renew",
+      "/session/query"
+    ],
+    "form": "search_v2",
+    "cookie_headers": [
+      "sid=<R1>; Path=/session; HttpOnly",
+      "optional=<O1>; Path=/session; Secure; Max-Age=20"
+    ],
+    "renew_success": [
+      "sid=<R2>; Path=/session; HttpOnly",
+      "optional=; Path=/session; Secure; Max-Age=0",
+      "noise=<N>; Path=/session"
+    ],
+    "renew_failure": [
+      "sid=; Path=/session; HttpOnly; Max-Age=0"
+    ],
+    "accept": [
+      "sid",
+      "optional"
+    ],
+    "ignore": [
+      "noise"
+    ],
+    "expected_success": "POST once with R2 only, no R1/O1/noise; fresh nonce bound to R2",
+    "expected_failure": "No POST; required cookie missing; precise error and cleanup"
+  }
+}

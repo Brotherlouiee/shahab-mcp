@@ -1,0 +1,14 @@
+{
+  "id": "M19",
+  "original_group": "M19",
+  "prompt_requirement": "باقی‌ماندن هدر Cookie خودکار خارج از سیاست علی‌رغم Jar ظاهراً صحیح",
+  "changed_paths": [
+    "mcp core/src/shahab_mcp_core/source.py"
+  ],
+  "mutation": "Reintroduce automatically generated Cookie header after final policy check; independent peer detects unintended send.",
+  "baseline_test": "B12",
+  "lane": "linux-installed-wheel",
+  "expected_baseline": "PASS all required subtests",
+  "expected_mutant": "nonzero exit, same test started and FAIL specifically at relevant assertion; not crash/ERROR/SKIP/xfail; all required subtests reported",
+  "capture": "exact Git commit/diff bytes SHA256, raw sanitized test log and per-test/subtest results; restore unmodified baseline; if mutation cannot reach actual control because source path moved, STOP for independent contract revision; no dummy mutation."
+}

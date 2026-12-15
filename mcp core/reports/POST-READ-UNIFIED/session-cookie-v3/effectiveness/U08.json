@@ -1,0 +1,8 @@
+{
+  "requirement": "U08",
+  "method": "Independent egress blocking and observer, boundary comparisons at budget and budget+1 and forbidden redirect; no actual external requests.",
+  "tests": [
+    "K06"
+  ],
+  "expected": "All named baseline and negative controls pass; independently observed contrast changes result as predicted. Missing evidence, circular oracle, skip, crash or unsupported assertion => NOT ACCEPTABLE."
+}

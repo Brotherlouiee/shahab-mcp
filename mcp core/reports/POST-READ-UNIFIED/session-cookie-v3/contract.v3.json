@@ -1,0 +1,4077 @@
+{
+  "schema_version": 3,
+  "mission_id": "POST-SESSION-COOKIE-PR20",
+  "revision": "3.0",
+  "approval_ref": "PROPOSED-OWNER-APPROVAL-REQUIRED-POST-SESSION-COOKIE-3.0",
+  "frozen_files": {
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md": "2ea68320388bf16056716d4eefb2c87fe3777d1e64e0a2bf64f9821a01efcfa5",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/D01.1.json": "0f2dd0c7f8ead0fc5623ab1fb99da3e0fa0a5e336d9d2543a2de38bf39239705",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/E01.1.json": "cfccd635e11e7aaf397b616f542a85e5a48adf0e0dc5c54b0ac7a6959a27b0e6",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/F04.1.json": "a346be23fe4f6da743d14c1b793ce1e2029facfa9a42120c6e40eed40495c646",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/G03.1.json": "84f1293f470f5ace3302f9c817fd00ed3fd3f0a3bf6aac0d7972e2957a554739",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/G06.1.json": "2bf3748cbeec401207b589115bbbc3b35fd7195da734ecad6e299c8314d56e7d",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/U01.json": "ece3d0b153550d9623795913dc4e637754bd3093d66eadffa7976bb7e1c715a3",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/U06.json": "0f8dfeafcd82f2299ae8df566f41583d93c2f27c7f7dfe06f20bc505e60cdabc",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/U08.json": "e6a33d4137ba8898685b40ff41d328480abab4b3c600f9725fe767ad371bdf2c",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/U13.json": "30fe175de1f0c040857d8671a9bf1ec4212b66fa9d027bbac3ede9e3e1ee481b",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/U14.json": "8cb6384ef1e1bcc8a88a77ea8ee4b0385c9d59d68afa218a797c610c131e5710",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/U15.json": "35848b3ec7841d9d6938fd0b1a49d746178e06d644e80128ca14069933a44fa9",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M01.json": "82e9902d9f67ed7982536006864588aed4da6d874a521f2a709d69573f6fb257",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M02.json": "e8098ae3f83ab5cbc83524a497f4771a5274b2c3a6cae126694627c1ec04d6e4",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M03.json": "63c3f7bf5dca4ac02cd036f41408a1ec70b2bbc10b94dded934e5f7462743425",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M04.json": "092f98e28557c028218294bbdb41e8820056e6d0a50c760fff5cd1bcf7b1af69",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M05.json": "fa32b4bee662b3184d36fa3d0b7778926acaf2d3318a14214bd6d5678bf15f0a",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M06.json": "5a0d655e31592935268e79e71b2841caa1570461f624716d9bbea2526eae525e",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M07a.json": "7e4a230f691d8354124a8ec26259411feba0870abf8898a10dfb1af144928164",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M07b.json": "3fe22bcdace8fffb03bc72a6a12e649d64504a541eacd26220a112baa1e0df97",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M08a.json": "0ff713a5eaf3d9d88b38d729ec3bea30259e38d2e6dc8466b6a958122285b6e0",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M08b.json": "0c9599b2de0686bd3dba03e4c94d904f0fa27d9083f56ca5a7bbbbba1b214e1a",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M09.json": "0b31ccd5c338bca8613eb0819a11c447743a36e35efc7db86734032caadb95a7",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M10a.json": "a0b910e7a3e5821c4dc399caccbcec8f6e91fd7a43bce383376bcae6775d333f",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M10b.json": "984bb7098449fe4f2ed463e7fda4f01d2945b1bd658e42ee406bbbd683e49ec8",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M10c.json": "f7ca29f325f93e8c9e4aff513a9a9f8169fc95ef26d2f99434104e4d60f52a7c",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M11a.json": "4222599faca78b1ddf439cf9f36fa058ee05eef536bacb6016f94ae7a7301ca8",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M11b.json": "da51c34c882682c95fe72961153b053e8c115824c9f366d3bb1e734b390794e4",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M12.json": "a6859c874b5eeeb41c5eb15510173e9f8169ea23ab61ffb15b0eeb77700791d5",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M13a.json": "15d13fb9dbb0fcc0a2568a3be301ce9206e5aaf64bcc02a17460479e766e3a68",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M13b.json": "56065f694eb73cd109deb1e629cbb28b790e9e6650edde704f31dddae6a53057",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M14a.json": "d1d060cbf646558a6b18f2730c33b9d9c1cc525f86dc52db961efb10c2ed75b7",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M14b.json": "1d6d9065df4654fe0bc725b7bab6c87ea7d7644a140fa49faf87b191239796c1",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M15.json": "05603af3ee4a159a4346e9e8458c0dafc4e365b18833452aa62f2ef0f579606f",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M16.json": "80dbca67ab4778c9673312a66dbeda90645ed62d4e07dd64d3297581ef162ef0",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M17.json": "16e8246570ce49797eb23198ef94fd3d2b3247df29ea69c6953306d57115cd4f",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M18.json": "e2b56ca5a5ed3830a3f593bb1a8a417871a0a2d9c1de2ff4324370cb0c24c542",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M19.json": "b1180e6c51c1b0a6560314638ba56a8a7170a35b0d3e6926e0647555250ff367",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M20.json": "b6bb6ff5d15cc8bb9fdf3dc33a4229f81e15ac1cffb9e26d0b3b0c40d145680a",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/I01-trace.json": "3ea855b6bac3aff40d9ee982fe7a3cb4f109b71c1ed148b730c0a1ca9971fa5f",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/I02-trace.json": "310945081ec061fe2d71b1538774f16fe59b414958ee71b7e92e616c0284c1ce",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/baseline_reference.json": "4a30bb71669d58e74e9330de8b7d5919c54d46feb74e74b1823e8b508d4809e5",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md": "c87a9eb4d2ec0be6b74366f4508038f8ba95b6200bfa357bd575e00b2c3ac330",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json": "5d25785f8c505d67d3c0a9a6a949ca27ad7f7f0680868381196a243efc7f6615",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json": "05e5d2fdd1ec74435cda4bcf641c5b459504727485b30a7b66503840a23fd755",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json": "9653e467707eb66fb56011b8777bd1287da7b528f6999a6404c6520940e8fced",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_body.form": "66a4baaa41260eec41329236337095948cedcd9aa96bcce798cbb665522cbde8",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json": "1a267075d46f8ea8fbaa998d9c8f82b49e82874ce63adce0f5c3a32afcf273a3",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/rows.canonical.json": "4459cb7aa53876317d11ac01d96a266241dc5dc6c480af3297bed09d176b2052",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json": "d8adffdc8ff82ef345d2cf1317a588eb614629722c021c3adb3861526967080f",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/scope.json": "06e1c24fe6e2c2969566988b10bfb43a8cfd3180b643d997dd305860913f4c75",
+    "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/traceability.json": "ba621fe209ef87bb2e3f22cd823d69a4dd06a62c159d0e28f9694a5cac640f2d"
+  },
+  "runner_files": [
+    "mcp core/scripts/run_session_cookie_acceptance.py",
+    "mcp core/tests_candidate/session_cookie_peer.py"
+  ],
+  "artifact_ids": [
+    "candidate_wheel",
+    "candidate_lock",
+    "candidate_manifest",
+    "owner_zip",
+    "raw_offline_evidence_bundle",
+    "ci_evidence",
+    "coverage_matrix_after"
+  ],
+  "requirements": [
+    {
+      "id": "E03.1",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: دریافت، طبقه‌بندی، ارسال و محدوده کوکی؛ اصلاحیه opt-in برای تصویب مالک",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "E03.1-SESSION-COOKIE-V3",
+          "description": "دریافت، طبقه‌بندی، ارسال و محدوده کوکی؛ اصلاحیه opt-in برای تصویب مالک",
+          "tests": [
+            "A01",
+            "A02",
+            "A03",
+            "A04",
+            "A05",
+            "A06",
+            "A07",
+            "A08",
+            "A09",
+            "A10",
+            "A11",
+            "A12",
+            "A13",
+            "L01",
+            "L02",
+            "L06",
+            "L07",
+            "L08",
+            "L09",
+            "L10",
+            "L11",
+            "L12",
+            "L13",
+            "L14",
+            "L21",
+            "L24",
+            "L25",
+            "L26",
+            "L27",
+            "B01",
+            "B02",
+            "B03",
+            "B04",
+            "B05",
+            "B06",
+            "B07",
+            "B09",
+            "B11",
+            "B12"
+          ],
+          "effectiveness": {
+            "method": "FAULT_CASES",
+            "rationale": "Mandatory independent assertion effectiveness on named controls; all other assigned tests and subcases remain mandatory and are reviewed against their own frozen oracle.",
+            "specification": null,
+            "cases": [
+              {
+                "id": "M01",
+                "description": "Remove the origin/domain authorization check so an unapproved parent or foreign domain is accepted; peer must detect unauthorized acceptance/send.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "L11"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_cookies.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M01.json"
+              },
+              {
+                "id": "M02",
+                "description": "Replace path segment matching with naive prefix matching; /fa/pagex must not receive /fa/page cookie.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "L13"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_cookies.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M02.json"
+              },
+              {
+                "id": "M03",
+                "description": "Allow explicitly ignored cookie to be emitted on the next authorized request; independent peer assertion fails.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "L25"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_cookies.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M03.json"
+              },
+              {
+                "id": "M04",
+                "description": "Do not evict ignored cookie from automatically populated jar; assert jar identity AND peer leakage.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "B05"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_cookies.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M04.json"
+              },
+              {
+                "id": "M05",
+                "description": "Accept non-Secure slot without explicit opt-in; four rejected variants must no longer all pass.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "L06"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_cookies.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M05.json"
+              },
+              {
+                "id": "M06",
+                "description": "Remove HTTPS-only constraint in outgoing cookie policy. Exercise real outgoing policy for HTTP in isolated fixture; no real secret; assertion detects authorization even if independent higher gate blocks network.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "L09"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_cookies.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M06.json"
+              },
+              {
+                "id": "M07a",
+                "description": "Make old legacy_tls_session opt-in authorize persistent cookies without new scope.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "L24"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_cookies.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M07a.json"
+              },
+              {
+                "id": "M07b",
+                "description": "Make old legacy_tls_session authorize explicit Domain without new scope.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "L24"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_cookies.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M07b.json"
+              },
+              {
+                "id": "M19",
+                "description": "Reintroduce automatically generated Cookie header after final policy check; independent peer detects unintended send.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "B12"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/source.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M19.json"
+              },
+              {
+                "id": "M20",
+                "description": "Select first cookie with same name irrespective of path; independent peer checks exact value identity.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "B06"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_cookies.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M20.json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E03.2",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: چرخه عمر، جایگزینی و جداسازی نشست",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "E03.2-SESSION-COOKIE-V3",
+          "description": "چرخه عمر، جایگزینی و جداسازی نشست",
+          "tests": [
+            "L03",
+            "L04",
+            "L05",
+            "L18",
+            "L19",
+            "L20",
+            "L22",
+            "L23",
+            "B08",
+            "B10",
+            "C01",
+            "C02",
+            "C03",
+            "C04",
+            "C05",
+            "C06",
+            "C07",
+            "C08",
+            "C09"
+          ],
+          "effectiveness": {
+            "method": "FAULT_CASES",
+            "rationale": "Mandatory independent assertion effectiveness on named controls; all other assigned tests and subcases remain mandatory and are reviewed against their own frozen oracle.",
+            "specification": null,
+            "cases": [
+              {
+                "id": "M08a",
+                "description": "Ignore Max-Age precedence over Expires.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "L18"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_cookies.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M08a.json"
+              },
+              {
+                "id": "M08b",
+                "description": "Do not cap effective cookie lifetime by approval deadline at cookie policy layer; assert effective deadline independently of later guard.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "L23"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_cookies.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M08b.json"
+              },
+              {
+                "id": "M09",
+                "description": "Reuse previous run cookie jar at next run initialization; independent next-run cookie observation fails.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "L22"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/source.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M09.json"
+              },
+              {
+                "id": "M16",
+                "description": "Share jar between interleaved runs; observer detects session cross-contamination.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "C07"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/source.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M16.json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E03.3",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: حفظ کنترل Partitioned/SameSite و رد ناسازگاری در محدوده فعلی",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "E03.3-SESSION-COOKIE-V3",
+          "description": "حفظ کنترل Partitioned/SameSite و رد ناسازگاری در محدوده فعلی",
+          "tests": [
+            "L15",
+            "L16",
+            "L17"
+          ],
+          "effectiveness": {
+            "method": "FAULT_CASES",
+            "rationale": "Mandatory independent assertion effectiveness on named controls; all other assigned tests and subcases remain mandatory and are reviewed against their own frozen oracle.",
+            "specification": null,
+            "cases": [
+              {
+                "id": "M10a",
+                "description": "Permit SameSite=None without Secure.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "L16"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_cookies.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M10a.json"
+              },
+              {
+                "id": "M10b",
+                "description": "Permit Partitioned without Secure.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "L16"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_cookies.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M10b.json"
+              },
+              {
+                "id": "M10c",
+                "description": "Permit security prefix inconsistent with declared attributes.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "L17"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_cookies.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M10c.json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E04.1",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: فرم و توکن عمومی تازه، وابستگی و انقضا",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "E04.1-SESSION-COOKIE-V3",
+          "description": "فرم و توکن عمومی تازه، وابستگی و انقضا",
+          "tests": [
+            "D01",
+            "D02",
+            "D03",
+            "D04",
+            "D05",
+            "D06",
+            "D07",
+            "D08",
+            "D09",
+            "D10",
+            "D11",
+            "D12"
+          ],
+          "effectiveness": {
+            "method": "FAULT_CASES",
+            "rationale": "Mandatory independent assertion effectiveness on named controls; all other assigned tests and subcases remain mandatory and are reviewed against their own frozen oracle.",
+            "specification": null,
+            "cases": [
+              {
+                "id": "M11a",
+                "description": "Use stale historical token instead of fresh value in POST binding (synthetic stale value only).",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "D10"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_plan.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M11a.json"
+              },
+              {
+                "id": "M11b",
+                "description": "Use token binding from other synthetic session in POST; independent peer rejects, test assertion detects mismatch.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "D08"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_plan.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M11b.json"
+              },
+              {
+                "id": "M12",
+                "description": "Remove binding TTL check before dependent POST.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "D07"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_plan.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M12.json"
+              },
+              {
+                "id": "M15",
+                "description": "Allow POST construction/dispatch after failed nonce prerequisite using synthetic placeholder; peer/observer detects unauthorized downstream attempt.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "D09"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_plan.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M15.json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G04.1",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: بررسی HAR محلی بدون بازپخش یا افشای راز",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "G04.1-SESSION-COOKIE-V3",
+          "description": "بررسی HAR محلی بدون بازپخش یا افشای راز",
+          "tests": [
+            "E01",
+            "E02",
+            "E03",
+            "E04",
+            "E05",
+            "E06",
+            "E09",
+            "E10",
+            "E11",
+            "E12",
+            "E13",
+            "E16",
+            "E17"
+          ],
+          "effectiveness": {
+            "method": "FAULT_CASES",
+            "rationale": "Mandatory independent assertion effectiveness on named controls; all other assigned tests and subcases remain mandatory and are reviewed against their own frozen oracle.",
+            "specification": null,
+            "cases": [
+              {
+                "id": "M14a",
+                "description": "Accept conflicting city in params versus text.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "E09"
+                ],
+                "changed_paths": [
+                  "mcp core/scripts/owner_branches.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M14a.json"
+              },
+              {
+                "id": "M14b",
+                "description": "Accept ambiguous multi-decoded equivalence.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "E17"
+                ],
+                "changed_paths": [
+                  "mcp core/scripts/owner_branches.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M14b.json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "F01.2",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: گزارش شکست فنی دقیق و عدم موفقیت کاذب",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "F01.2-SESSION-COOKIE-V3",
+          "description": "گزارش شکست فنی دقیق و عدم موفقیت کاذب",
+          "tests": [
+            "F01",
+            "F02",
+            "F03",
+            "F04",
+            "F05",
+            "F07"
+          ],
+          "effectiveness": {
+            "method": "FAULT_CASES",
+            "rationale": "Mandatory independent assertion effectiveness on named controls; all other assigned tests and subcases remain mandatory and are reviewed against their own frozen oracle.",
+            "specification": null,
+            "cases": [
+              {
+                "id": "M18",
+                "description": "Collapse distinct cookie policy failure to generic invalid_read_flow; expected specific diagnostic assertion fails.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "F01"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_flow.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M18.json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E05.2",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: عدم نشت اطلاعات نشست در تمام کانال‌ها",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "E05.2-SESSION-COOKIE-V3",
+          "description": "عدم نشت اطلاعات نشست در تمام کانال‌ها",
+          "tests": [
+            "L28",
+            "F06"
+          ],
+          "effectiveness": {
+            "method": "FAULT_CASES",
+            "rationale": "Mandatory independent assertion effectiveness on named controls; all other assigned tests and subcases remain mandatory and are reviewed against their own frozen oracle.",
+            "specification": null,
+            "cases": [
+              {
+                "id": "M17",
+                "description": "Inject synthetic cookie/token canary into structured failure output or stderr; canary search assertion fails.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "F06"
+                ],
+                "changed_paths": [
+                  "mcp core/scripts/owner_branches.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M17.json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "E01.1",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: زنجیره ترتیبی GET/GET/POST و کنترل توقف وابسته",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "E01.1-SESSION-COOKIE-V3",
+          "description": "زنجیره ترتیبی GET/GET/POST و کنترل توقف وابسته",
+          "tests": [
+            "I01",
+            "I02"
+          ],
+          "effectiveness": {
+            "method": "INDEPENDENT_ALTERNATIVE",
+            "rationale": "Independent contrast/inspection is the direct effectiveness check for this scoped behavior; no arbitrary source mutation required in this behavior.",
+            "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/E01.1.json",
+            "cases": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "G02.1",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: بازسازی نمونه ۵۷ زوج به‌صورت دقیق و مستقل",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "G02.1-SESSION-COOKIE-V3",
+          "description": "بازسازی نمونه ۵۷ زوج به‌صورت دقیق و مستقل",
+          "tests": [
+            "E14",
+            "K11"
+          ],
+          "effectiveness": {
+            "method": "FAULT_CASES",
+            "rationale": "Mandatory independent assertion effectiveness on named controls; all other assigned tests and subcases remain mandatory and are reviewed against their own frozen oracle.",
+            "specification": null,
+            "cases": [
+              {
+                "id": "M13a",
+                "description": "Swap two adjacent distinct ordered pairs at encode step.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "K11"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_fields.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M13a.json"
+              },
+              {
+                "id": "M13b",
+                "description": "Deduplicate repeated field names in ordered form encoding.",
+                "lane": "linux-installed-wheel",
+                "tests": [
+                  "K11"
+                ],
+                "changed_paths": [
+                  "mcp core/src/shahab_mcp_core/read_fields.py"
+                ],
+                "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/faults/M13b.json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G03.1",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: استخراج مستقل همه ۱۲۰ سلول نمونه",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "G03.1-SESSION-COOKIE-V3",
+          "description": "استخراج مستقل همه ۱۲۰ سلول نمونه",
+          "tests": [
+            "K10"
+          ],
+          "effectiveness": {
+            "method": "INDEPENDENT_ALTERNATIVE",
+            "rationale": "Independent contrast/inspection is the direct effectiveness check for this scoped behavior; no arbitrary source mutation required in this behavior.",
+            "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/G03.1.json",
+            "cases": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "G06.1",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: بسته مالک، آماده‌سازی و مجوز یک‌بارمصرف",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "G06.1-SESSION-COOKIE-V3",
+          "description": "بسته مالک، آماده‌سازی و مجوز یک‌بارمصرف",
+          "tests": [
+            "K04",
+            "K05"
+          ],
+          "effectiveness": {
+            "method": "INDEPENDENT_ALTERNATIVE",
+            "rationale": "Independent contrast/inspection is the direct effectiveness check for this scoped behavior; no arbitrary source mutation required in this behavior.",
+            "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/G06.1.json",
+            "cases": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "U13",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: رگرسیون تاریخی و حفظ قراردادهای قبلی",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "U13-SESSION-COOKIE-V3",
+          "description": "رگرسیون تاریخی و حفظ قراردادهای قبلی",
+          "tests": [
+            "E15",
+            "K01"
+          ],
+          "effectiveness": {
+            "method": "INDEPENDENT_ALTERNATIVE",
+            "rationale": "Independent contrast/inspection is the direct effectiveness check for this scoped behavior; no arbitrary source mutation required in this behavior.",
+            "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/U13.json",
+            "cases": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "U14",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: هویت ساخت و بسته و CI نهایی",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "U14-SESSION-COOKIE-V3",
+          "description": "هویت ساخت و بسته و CI نهایی",
+          "tests": [
+            "K03",
+            "K07"
+          ],
+          "effectiveness": {
+            "method": "INDEPENDENT_ALTERNATIVE",
+            "rationale": "Independent contrast/inspection is the direct effectiveness check for this scoped behavior; no arbitrary source mutation required in this behavior.",
+            "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/U14.json",
+            "cases": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "U01",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: حفظ دامنه و ماتریس و شواهد",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "U01-SESSION-COOKIE-V3",
+          "description": "حفظ دامنه و ماتریس و شواهد",
+          "tests": [
+            "K08"
+          ],
+          "effectiveness": {
+            "method": "INDEPENDENT_ALTERNATIVE",
+            "rationale": "Independent contrast/inspection is the direct effectiveness check for this scoped behavior; no arbitrary source mutation required in this behavior.",
+            "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/U01.json",
+            "cases": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "U06",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: عمومی‌بودن جریان و نشست، در محدوده این مأموریت",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "U06-SESSION-COOKIE-V3",
+          "description": "عمومی‌بودن جریان و نشست، در محدوده این مأموریت",
+          "tests": [
+            "P02",
+            "P03"
+          ],
+          "effectiveness": {
+            "method": "INDEPENDENT_ALTERNATIVE",
+            "rationale": "Independent contrast/inspection is the direct effectiveness check for this scoped behavior; no arbitrary source mutation required in this behavior.",
+            "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/U06.json",
+            "cases": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "U08",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: بودجه و منع ارتباط غیرمجاز، در محدوده این مأموریت",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "U08-SESSION-COOKIE-V3",
+          "description": "بودجه و منع ارتباط غیرمجاز، در محدوده این مأموریت",
+          "tests": [
+            "K06"
+          ],
+          "effectiveness": {
+            "method": "INDEPENDENT_ALTERNATIVE",
+            "rationale": "Independent contrast/inspection is the direct effectiveness check for this scoped behavior; no arbitrary source mutation required in this behavior.",
+            "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/U08.json",
+            "cases": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "U15",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: تفکیک وظایف و عدم پیاده‌سازی اختصاصی",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "U15-SESSION-COOKIE-V3",
+          "description": "تفکیک وظایف و عدم پیاده‌سازی اختصاصی",
+          "tests": [
+            "K09"
+          ],
+          "effectiveness": {
+            "method": "INDEPENDENT_ALTERNATIVE",
+            "rationale": "Independent contrast/inspection is the direct effectiveness check for this scoped behavior; no arbitrary source mutation required in this behavior.",
+            "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/U15.json",
+            "cases": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "D01.1",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: ترتیب، تکرار و مقادیر خالی فرم در این زیرمأموریت",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "D01.1-SESSION-COOKIE-V3",
+          "description": "ترتیب، تکرار و مقادیر خالی فرم در این زیرمأموریت",
+          "tests": [
+            "E07",
+            "E08"
+          ],
+          "effectiveness": {
+            "method": "INDEPENDENT_ALTERNATIVE",
+            "rationale": "Independent contrast/inspection is the direct effectiveness check for this scoped behavior; no arbitrary source mutation required in this behavior.",
+            "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/D01.1.json",
+            "cases": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "F04.1",
+      "applicability": "REQUIRED",
+      "description": "زیرمحدوده نشست و کوکی، نه پذیرش کل الزام اصلی: مسیر واقعی SDK و STDIO و registry",
+      "reason": null,
+      "behaviors": [
+        {
+          "id": "F04.1-SESSION-COOKIE-V3",
+          "description": "مسیر واقعی SDK و STDIO و registry",
+          "tests": [
+            "K02"
+          ],
+          "effectiveness": {
+            "method": "INDEPENDENT_ALTERNATIVE",
+            "rationale": "Independent contrast/inspection is the direct effectiveness check for this scoped behavior; no arbitrary source mutation required in this behavior.",
+            "specification": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/effectiveness/F04.1.json",
+            "cases": []
+          }
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "A01",
+      "file": "mcp core/tests_candidate/test_session_cookie_policy.py",
+      "assertion": "کوکی امن نشست؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "پذیرش مطابق سیاست و تطبیق Jar",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "secure_session_host_only",
+          "secure_session_domain",
+          "secure_persistent_host_only_expires",
+          "secure_persistent_host_only_max_age",
+          "secure_persistent_domain_expires",
+          "secure_persistent_domain_max_age"
+        ],
+        "windows-installed-wheel": [
+          "secure_session_host_only",
+          "secure_session_domain",
+          "secure_persistent_host_only_expires",
+          "secure_persistent_host_only_max_age",
+          "secure_persistent_domain_expires",
+          "secure_persistent_domain_max_age"
+        ]
+      }
+    },
+    {
+      "id": "A02",
+      "file": "mcp core/tests_candidate/test_session_cookie_policy.py",
+      "assertion": "کوکی امن بدون Path صریح؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "محاسبه دقیق Default Path مطابق URL",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "missing_path_page",
+          "missing_path_root"
+        ],
+        "windows-installed-wheel": [
+          "missing_path_page",
+          "missing_path_root"
+        ]
+      }
+    },
+    {
+      "id": "A03",
+      "file": "mcp core/tests_candidate/test_session_cookie_policy.py",
+      "assertion": "کوکی مشخص‌شده برای نادیده‌گیری؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "حذف از Jar و ادامه؛ عدم ارسال بعدی",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "A04",
+      "file": "mcp core/tests_candidate/test_session_cookie_policy.py",
+      "assertion": "کوکی ناشناخته تحت سیاست سخت‌گیرانه؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "توقف امن با کد مشخص، بدون ارسال وابسته",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "A05",
+      "file": "mcp core/tests_candidate/test_session_cookie_policy.py",
+      "assertion": "ترکیب کوکی مجاز و قابل نادیده‌گیری؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "نگهداری دقیق کوکی‌های مجاز",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "A06",
+      "file": "mcp core/tests_candidate/test_session_cookie_policy.py",
+      "assertion": "چهار کوکی مشابه شاهد گردشگری، سیاست انتخابی؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "پذیرش دو کوکی امن و حذف دو کوکی فاقد Secure",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "four_received_two_accepted"
+        ],
+        "windows-installed-wheel": [
+          "four_received_two_accepted"
+        ]
+      }
+    },
+    {
+      "id": "A07",
+      "file": "mcp core/tests_candidate/test_session_cookie_policy.py",
+      "assertion": "Domain بیگانه یا خارج از محدوده مصوب؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "عدم پذیرش و ارسال",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "foreign_domain",
+          "parent_domain",
+          "other_subdomain",
+          "public_suffix"
+        ],
+        "windows-installed-wheel": [
+          "foreign_domain",
+          "parent_domain",
+          "other_subdomain",
+          "public_suffix"
+        ]
+      }
+    },
+    {
+      "id": "A08",
+      "file": "mcp core/tests_candidate/test_session_cookie_policy.py",
+      "assertion": "Path ناسازگار با اسلات مصوب؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رد یا حذف طبق سیاست، بدون ارسال",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "slot_path_mismatch"
+        ],
+        "windows-installed-wheel": [
+          "slot_path_mismatch"
+        ]
+      }
+    },
+    {
+      "id": "A09",
+      "file": "mcp core/tests_candidate/test_session_cookie_policy.py",
+      "assertion": "ناسازگاری ویژگی امنیتی با سیاست؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رد کنترل‌شده",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "secure_required_missing",
+          "httponly_required_missing"
+        ],
+        "windows-installed-wheel": [
+          "secure_required_missing",
+          "httponly_required_missing"
+        ]
+      }
+    },
+    {
+      "id": "A10",
+      "file": "mcp core/tests_candidate/test_session_cookie_policy.py",
+      "assertion": "کوکی بدشکل و ویژگی تکراری یا مبهم؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رد بدون نشت داده",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "malformed",
+          "duplicate_attribute"
+        ],
+        "windows-installed-wheel": [
+          "malformed",
+          "duplicate_attribute"
+        ]
+      }
+    },
+    {
+      "id": "A11",
+      "file": "mcp core/tests_candidate/test_session_cookie_policy.py",
+      "assertion": "غیبت کوکی ضروری؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "توقف پیش از درخواست وابسته",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "required_absent"
+        ],
+        "windows-installed-wheel": [
+          "required_absent"
+        ]
+      }
+    },
+    {
+      "id": "A12",
+      "file": "mcp core/tests_candidate/test_session_cookie_policy.py",
+      "assertion": "غیبت کوکی اختیاری؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "ادامه بدون تزریق کوکی",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "optional_absent"
+        ],
+        "windows-installed-wheel": [
+          "optional_absent"
+        ]
+      }
+    },
+    {
+      "id": "A13",
+      "file": "mcp core/tests_candidate/test_session_cookie_policy.py",
+      "assertion": "چهار کوکی مشابه شاهد گردشگری، سیاست کامل؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "پذیرش هر چهار کوکی در اسلات‌های صریح، حفظ دقیق ویژگی‌ها و محدودیت‌ها",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "four_received_four_accepted"
+        ],
+        "windows-installed-wheel": [
+          "four_received_four_accepted"
+        ]
+      }
+    },
+    {
+      "id": "L01",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "Session، Host-only، فاقد Secure، مجوز صریح؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "پذیرش و ارسال فقط روی HTTPS به میزبان و مسیر مجاز",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "L02",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "Session، Domain صریح، فاقد Secure، مجوز صریح؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "پذیرش با حفظ Domain صریح و ارسال فقط در محدوده مجاز",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "L03",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "Persistent، Host-only، فاقد Secure، Expires معتبر؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "پذیرش و ارسال تا مهلت مؤثر، سپس عدم ارسال",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "before_expires",
+          "at_expires",
+          "after_expires"
+        ],
+        "windows-installed-wheel": [
+          "before_expires",
+          "at_expires",
+          "after_expires"
+        ]
+      }
+    },
+    {
+      "id": "L04",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "Persistent، Host-only، فاقد Secure، Max-Age معتبر؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "پذیرش، ارسال و انقضای دقیق با ساعت آزمون کنترل‌شده",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "before_max_age",
+          "at_max_age",
+          "after_max_age"
+        ],
+        "windows-installed-wheel": [
+          "before_max_age",
+          "at_max_age",
+          "after_max_age"
+        ]
+      }
+    },
+    {
+      "id": "L05",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "Persistent، Domain صریح، فاقد Secure؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "پذیرش هر دو نوع Expires و Max-Age در زیرسناریوهای مستقل؛ ارسال محدود",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "expires",
+          "max_age"
+        ],
+        "windows-installed-wheel": [
+          "expires",
+          "max_age"
+        ]
+      }
+    },
+    {
+      "id": "L06",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "چهار ترکیب فوق بدون opt-in صریح؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رد هر چهار ترکیب؛ رفتار قبلی حفظ شود",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "session_host_only",
+          "session_domain",
+          "persistent_host_only",
+          "persistent_domain"
+        ],
+        "windows-installed-wheel": [
+          "session_host_only",
+          "session_domain",
+          "persistent_host_only",
+          "persistent_domain"
+        ]
+      }
+    },
+    {
+      "id": "L07",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "ویژگی Secure الزامی در پروفایل اما غایب در پاسخ؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رد؛ opt-in اسلات دیگر مجوز این اسلات نیست",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "L08",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "کوکی فاقد Secure در HTTPS با گواهی نامعتبر؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "عدم پذیرش/ارسال؛ اعتبارسنجی TLS غیرفعال نشود",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "untrusted_ca",
+          "hostname_mismatch",
+          "expired_certificate"
+        ],
+        "windows-installed-wheel": [
+          "untrusted_ca",
+          "hostname_mismatch",
+          "expired_certificate"
+        ]
+      }
+    },
+    {
+      "id": "L09",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "تلاش برای HTTP یا downgrade؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "هیچ کوکی و درخواست غیرمجاز ارسال نشود",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "http",
+          "https_to_http_redirect"
+        ],
+        "windows-installed-wheel": [
+          "http",
+          "https_to_http_redirect"
+        ]
+      }
+    },
+    {
+      "id": "L10",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "Domain با نقطه ابتدایی و بدون نقطه؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "نرمال‌سازی صحیح همراه با حفظ صریح بودن Domain",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "leading_dot",
+          "no_leading_dot"
+        ],
+        "windows-installed-wheel": [
+          "leading_dot",
+          "no_leading_dot"
+        ]
+      }
+    },
+    {
+      "id": "L11",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "Domain والد/زیردامنه/بیگانه/public suffix خارج از مجوز؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رد و عدم نشت حتی اگر CookieJar استاندارد آن را قبول کند",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "parent",
+          "subdomain",
+          "foreign",
+          "public_suffix"
+        ],
+        "windows-installed-wheel": [
+          "parent",
+          "subdomain",
+          "foreign",
+          "public_suffix"
+        ]
+      }
+    },
+    {
+      "id": "L12",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "کوکی Host-only و مقصد زیردامنه دیگر؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "عدم ارسال",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "L13",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "Path پیش‌فرض، Path صریح و مسیر با پیشوند مشابه اما مرز متفاوت؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "ارسال صرفاً در مسیر معتبر",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "default_path",
+          "explicit_path",
+          "prefix_not_segment"
+        ],
+        "windows-installed-wheel": [
+          "default_path",
+          "explicit_path",
+          "prefix_not_segment"
+        ]
+      }
+    },
+    {
+      "id": "L14",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "کوکی HttpOnly و غیر HttpOnly، با سیاست‌های مجزا؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "پذیرش فقط نوع مجاز؛ هیچ مقدار خام در خروجی نباشد",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "httponly_required",
+          "non_httponly_explicit",
+          "httponly_missing_denied"
+        ],
+        "windows-installed-wheel": [
+          "httponly_required",
+          "non_httponly_explicit",
+          "httponly_missing_denied"
+        ]
+      }
+    },
+    {
+      "id": "L15",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "SameSite غایب/Strict/Lax در محدوده مصوب؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رفتار مطابق قرارداد مستند؛ موارد غیرمجاز رد شوند",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "absent",
+          "strict_same_origin",
+          "lax_same_origin",
+          "unknown_context_denied"
+        ],
+        "windows-installed-wheel": [
+          "absent",
+          "strict_same_origin",
+          "lax_same_origin",
+          "unknown_context_denied"
+        ]
+      }
+    },
+    {
+      "id": "L16",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "SameSite=None بدون Secure و Partitioned بدون Secure؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رد؛ حفظ الزامات استاندارد و امنیت",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "none_without_secure",
+          "partitioned_without_secure"
+        ],
+        "windows-installed-wheel": [
+          "none_without_secure",
+          "partitioned_without_secure"
+        ]
+      }
+    },
+    {
+      "id": "L17",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "پیشوند امنیتی ناسازگار با نبود Secure یا Domain؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رد؛ حفظ کنترل‌های تاریخی و استاندارد",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "secure_prefix",
+          "host_prefix",
+          "http_prefix"
+        ],
+        "windows-installed-wheel": [
+          "secure_prefix",
+          "host_prefix",
+          "http_prefix"
+        ]
+      }
+    },
+    {
+      "id": "L18",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "Expires و Max-Age با زمان متعارض؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "اولویت صحیح Max-Age؛ عدم تمدید فراتر از مجوز اجرا",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "max_age_wins_over_past_expires",
+          "max_age_zero_over_future_expires",
+          "approval_ttl_cap"
+        ],
+        "windows-installed-wheel": [
+          "max_age_wins_over_past_expires",
+          "max_age_zero_over_future_expires",
+          "approval_ttl_cap"
+        ]
+      }
+    },
+    {
+      "id": "L19",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "Max-Age=0، Expires گذشته و کوکی منقضی؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "حذف یا عدم ارسال؛ توقف در صورت غیبت کوکی ضروری",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "max_age_zero",
+          "past_expires",
+          "expiry_boundary",
+          "required_missing"
+        ],
+        "windows-installed-wheel": [
+          "max_age_zero",
+          "past_expires",
+          "expiry_boundary",
+          "required_missing"
+        ]
+      }
+    },
+    {
+      "id": "L20",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "جایگزینی یا تمدید کوکی ماندگار در مرحله دوم؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "اعمال مجدد سیاست و مهلت معتبر؛ عدم استفاده از مقدار قبلی",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "replacement",
+          "renewal"
+        ],
+        "windows-installed-wheel": [
+          "replacement",
+          "renewal"
+        ]
+      }
+    },
+    {
+      "id": "L21",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "کوکی همنام با Path یا Domain متفاوت؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "تشخیص اسلات و ارسال دقیق مصوب؛ عدم حذف اشتباهی اسلات مجاز",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "same_name_different_path",
+          "same_name_different_domain"
+        ],
+        "windows-installed-wheel": [
+          "same_name_different_path",
+          "same_name_different_domain"
+        ]
+      }
+    },
+    {
+      "id": "L22",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "اجرای دوم پس از پایان اجرای اول با کوکی ماندگار؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "Jar جدید، عدم بازپخش یا ذخیره دائمی روی دیسک",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "new_run_no_cookie",
+          "no_disk_persistence"
+        ],
+        "windows-installed-wheel": [
+          "new_run_no_cookie",
+          "no_disk_persistence"
+        ]
+      }
+    },
+    {
+      "id": "L23",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "پایان اعتبار مجوز پیش از انقضای کوکی؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "جلوگیری از درخواست بعدی؛ عدم گسترش مهلت مجوز",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "L24",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "تطبیق قرارداد `legacy_tls_session` قدیمی؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رفتار تاریخی unchanged؛ فیلد قدیمی پذیرش ماندگار/Domainدار جدید را ضمنی فعال نکند",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "old_session_allowed",
+          "old_persistent_denied",
+          "old_domain_denied"
+        ],
+        "windows-installed-wheel": [
+          "old_session_allowed",
+          "old_persistent_denied",
+          "old_domain_denied"
+        ]
+      }
+    },
+    {
+      "id": "L25",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "دو کوکی فاقد Secure در پروفایل حذف انتخابی؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "عدم ارسال واقعی هر دو در درخواست‌های بعدی، حتی پس از ذخیره خودکار Jar",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "L26",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "دو کوکی فاقد Secure در پروفایل پذیرش کامل؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "ارسال دقیق هر دو در مقصد و مسیر تصویب‌شده و عدم ارسال در مسیر/میزبان غیرمجاز",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "allowed_origin_path",
+          "wrong_path",
+          "wrong_origin"
+        ],
+        "windows-installed-wheel": [
+          "allowed_origin_path",
+          "wrong_path",
+          "wrong_origin"
+        ]
+      }
+    },
+    {
+      "id": "L27",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "کوکی اضافی ناشناخته در پروفایل پذیرش کامل؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رد طبق سیاست پیش‌فرض؛ پذیرش چهار اسلات مجوز کوکی پنجم نیست",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "L28",
+      "file": "mcp core/tests_candidate/test_session_cookie_legacy.py",
+      "assertion": "مقادیر شاهد مصنوعی حساس در مسیرهای موفق و ناموفق؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "صفر نشت در گزارش، MCP، stderr/stdout و فایل‌های خروجی",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "success",
+          "failure",
+          "encoded_canary"
+        ],
+        "windows-installed-wheel": [
+          "success",
+          "failure",
+          "encoded_canary"
+        ]
+      }
+    },
+    {
+      "id": "B01",
+      "file": "mcp core/tests_candidate/test_session_cookie_wire.py",
+      "assertion": "کوکی مجاز به مقصد مجاز؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "ارسال دقیق طبق اسلات",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "B02",
+      "file": "mcp core/tests_candidate/test_session_cookie_wire.py",
+      "assertion": "مسیر خارج از محدوده؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "عدم ارسال",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "B03",
+      "file": "mcp core/tests_candidate/test_session_cookie_wire.py",
+      "assertion": "میزبان خارج از محدوده؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "عدم ارسال",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "B04",
+      "file": "mcp core/tests_candidate/test_session_cookie_wire.py",
+      "assertion": "تلاش ارسال کوکی Secure روی HTTP؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "جلوگیری از ارسال",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "B05",
+      "file": "mcp core/tests_candidate/test_session_cookie_wire.py",
+      "assertion": "کوکی نادیده‌گرفته‌شده که موتور خودکار ذخیره کرده؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "حذف قطعی قبل از درخواست بعدی",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "B06",
+      "file": "mcp core/tests_candidate/test_session_cookie_wire.py",
+      "assertion": "کوکی همنام در مسیرهای متفاوت؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "انتخاب مطابق سیاست و محدوده",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "same_name_different_path"
+        ],
+        "windows-installed-wheel": [
+          "same_name_different_path"
+        ]
+      }
+    },
+    {
+      "id": "B07",
+      "file": "mcp core/tests_candidate/test_session_cookie_wire.py",
+      "assertion": "تزریق کوکی اضافی یا هدر دستی؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "جلوگیری از ارسال غیرمجاز",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "manual_cookie",
+          "unauthorized_injected_cookie"
+        ],
+        "windows-installed-wheel": [
+          "manual_cookie",
+          "unauthorized_injected_cookie"
+        ]
+      }
+    },
+    {
+      "id": "B08",
+      "file": "mcp core/tests_candidate/test_session_cookie_wire.py",
+      "assertion": "دریافت Set-Cookie جدید در مرحله دوم؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "اجرای دوباره سیاست پیش از مرحله سوم",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "new_allowed",
+          "new_ignored",
+          "new_unknown"
+        ],
+        "windows-installed-wheel": [
+          "new_allowed",
+          "new_ignored",
+          "new_unknown"
+        ]
+      }
+    },
+    {
+      "id": "B09",
+      "file": "mcp core/tests_candidate/test_session_cookie_wire.py",
+      "assertion": "بررسی درخواست واقعی دریافتی سرور آزمایشی؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "تطابق دقیق Cookie header؛ هیچ کوکی حذف‌شده یا غیرمجاز نباشد",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "B10",
+      "file": "mcp core/tests_candidate/test_session_cookie_wire.py",
+      "assertion": "پایان موفق یا ناموفق اجرا؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "عدم باقی‌ماندن نشست قابل استفاده در اجرای بعدی",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "success",
+          "failure"
+        ],
+        "windows-installed-wheel": [
+          "success",
+          "failure"
+        ]
+      }
+    },
+    {
+      "id": "B11",
+      "file": "mcp core/tests_candidate/test_session_cookie_wire.py",
+      "assertion": "تلاش ارسال کوکی فاقد Secure بدون مجوز همان مرحله؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "عدم ارسال حتی اگر در Jar مجاز نگهداری شده باشد",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "B12",
+      "file": "mcp core/tests_candidate/test_session_cookie_wire.py",
+      "assertion": "موتور HTTP با رفتار خودکار CookieJar؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "کنترل روی درخواست نهایی مستقل از رفتار خودکار موتور",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "auto_jar_ignored",
+          "auto_header_blocked"
+        ],
+        "windows-installed-wheel": [
+          "auto_jar_ignored",
+          "auto_header_blocked"
+        ]
+      }
+    },
+    {
+      "id": "C01",
+      "file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py",
+      "assertion": "کوکی منقضی؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "عدم ارسال",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "before_expiry",
+          "at_expiry",
+          "after_expiry"
+        ],
+        "windows-installed-wheel": [
+          "before_expiry",
+          "at_expiry",
+          "after_expiry"
+        ]
+      }
+    },
+    {
+      "id": "C02",
+      "file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py",
+      "assertion": "تغییر مقدار کوکی مجاز؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "جایگزینی کنترل‌شده",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "C03",
+      "file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py",
+      "assertion": "حذف با Max-Age=0؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "حذف قطعی",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "C04",
+      "file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py",
+      "assertion": "حذف کوکی ضروری در میانه عملیات؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "توقف مرحله وابسته",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "C05",
+      "file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py",
+      "assertion": "پایان اعتبار نشست یا مجوز؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "جلوگیری از ادامه نامعتبر",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "session_expires",
+          "approval_expires"
+        ],
+        "windows-installed-wheel": [
+          "session_expires",
+          "approval_expires"
+        ]
+      }
+    },
+    {
+      "id": "C06",
+      "file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py",
+      "assertion": "استفاده از نشست اجرای قبلی؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رد",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "C07",
+      "file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py",
+      "assertion": "اجرای هم‌زمان دو نشست؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "جداسازی کامل، عدم نشت",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "interleaved_two_sessions"
+        ],
+        "windows-installed-wheel": [
+          "interleaved_two_sessions"
+        ]
+      }
+    },
+    {
+      "id": "C08",
+      "file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py",
+      "assertion": "Timeout یا خطا در میانه جریان؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "پاک‌سازی منابع و نشست",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "timeout",
+          "cancel",
+          "error"
+        ],
+        "windows-installed-wheel": [
+          "timeout",
+          "cancel",
+          "error"
+        ]
+      }
+    },
+    {
+      "id": "C09",
+      "file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py",
+      "assertion": "مهلت کوکی بیش از مهلت اجرای شهاب؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "اعمال حد کوتاه‌تر و پاک‌سازی در پایان",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "D01",
+      "file": "mcp core/tests_candidate/test_session_cookie_bindings.py",
+      "assertion": "چهار فیلد پویای معتبر؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "استخراج دقیق هر چهار فیلد",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "D02",
+      "file": "mcp core/tests_candidate/test_session_cookie_bindings.py",
+      "assertion": "حذف فیلد ضروری؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "توقف پیش از درخواست وابسته",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "D03",
+      "file": "mcp core/tests_candidate/test_session_cookie_bindings.py",
+      "assertion": "دو فیلد ناسازگار با نام یکسان؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "تشخیص ابهام و توقف",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "duplicate_conflicting",
+          "missing_form"
+        ],
+        "windows-installed-wheel": [
+          "duplicate_conflicting",
+          "missing_form"
+        ]
+      }
+    },
+    {
+      "id": "D04",
+      "file": "mcp core/tests_candidate/test_session_cookie_bindings.py",
+      "assertion": "توکن معتبر ۱۲۸ کاراکتری مطابق پروفایل؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "استخراج و اتصال به اجرا",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "D05",
+      "file": "mcp core/tests_candidate/test_session_cookie_bindings.py",
+      "assertion": "طول توکن نامعتبر؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رد",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "length_127",
+          "length_129"
+        ],
+        "windows-installed-wheel": [
+          "length_127",
+          "length_129"
+        ]
+      }
+    },
+    {
+      "id": "D06",
+      "file": "mcp core/tests_candidate/test_session_cookie_bindings.py",
+      "assertion": "قالب توکن نامعتبر؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رد",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "space",
+          "illegal_char",
+          "non_ascii"
+        ],
+        "windows-installed-wheel": [
+          "space",
+          "illegal_char",
+          "non_ascii"
+        ]
+      }
+    },
+    {
+      "id": "D07",
+      "file": "mcp core/tests_candidate/test_session_cookie_bindings.py",
+      "assertion": "توکن منقضی؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "عدم ارسال POST",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "before_ttl",
+          "at_ttl",
+          "after_ttl"
+        ],
+        "windows-installed-wheel": [
+          "before_ttl",
+          "at_ttl",
+          "after_ttl"
+        ]
+      }
+    },
+    {
+      "id": "D08",
+      "file": "mcp core/tests_candidate/test_session_cookie_bindings.py",
+      "assertion": "توکن متعلق به نشست دیگر؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رد و عدم پذیرش نتیجه",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "stale_session",
+          "foreign_session"
+        ],
+        "windows-installed-wheel": [
+          "stale_session",
+          "foreign_session"
+        ]
+      }
+    },
+    {
+      "id": "D09",
+      "file": "mcp core/tests_candidate/test_session_cookie_bindings.py",
+      "assertion": "شکست دریافت توکن؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "عدم ارسال POST",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "http_failure",
+          "invalid_token"
+        ],
+        "windows-installed-wheel": [
+          "http_failure",
+          "invalid_token"
+        ]
+      }
+    },
+    {
+      "id": "D10",
+      "file": "mcp core/tests_candidate/test_session_cookie_bindings.py",
+      "assertion": "وجود توکن تاریخی در HAR؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "عدم بازپخش",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "D11",
+      "file": "mcp core/tests_candidate/test_session_cookie_bindings.py",
+      "assertion": "تغییر توکن و فیلدها بین اجراها؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "استفاده فقط از داده تازه همان اجرا",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "two_runs"
+        ],
+        "windows-installed-wheel": [
+          "two_runs"
+        ]
+      }
+    },
+    {
+      "id": "D12",
+      "file": "mcp core/tests_candidate/test_session_cookie_bindings.py",
+      "assertion": "فرم با نام و تعداد فیلد متفاوت و توکن با قالب دیگر؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "موفقیت از طریق همان قابلیت عمومی و پیکربندی متفاوت",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/cookie_binding_vectors.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "E01",
+      "file": "mcp core/tests_candidate/test_session_cookie_har.py",
+      "assertion": "مقادیر کاملاً رمزگشایی‌شده؛ Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "تطبیق موفق",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "vector01"
+        ],
+        "windows-installed-wheel": [
+          "vector01"
+        ]
+      }
+    },
+    {
+      "id": "E02",
+      "file": "mcp core/tests_candidate/test_session_cookie_har.py",
+      "assertion": "مقادیر فارسی Percent-encoded؛ Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "تطبیق موفق",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "vector01"
+        ],
+        "windows-installed-wheel": [
+          "vector01"
+        ]
+      }
+    },
+    {
+      "id": "E03",
+      "file": "mcp core/tests_candidate/test_session_cookie_har.py",
+      "assertion": "نمایش فاصله با `+`؛ Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "تطبیق مطابق قرارداد فرم",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "vector01"
+        ],
+        "windows-installed-wheel": [
+          "vector01"
+        ]
+      }
+    },
+    {
+      "id": "E04",
+      "file": "mcp core/tests_candidate/test_session_cookie_har.py",
+      "assertion": "نمایش فاصله با `%20`؛ Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "تطبیق موفق",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "vector01"
+        ],
+        "windows-installed-wheel": [
+          "vector01"
+        ]
+      }
+    },
+    {
+      "id": "E05",
+      "file": "mcp core/tests_candidate/test_session_cookie_har.py",
+      "assertion": "علامت مثبت واقعی `%2B`؛ Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "حفظ معنای مثبت واقعی و رد تبدیل نادرست به فاصله",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "vector01",
+          "vector02"
+        ],
+        "windows-installed-wheel": [
+          "vector01",
+          "vector02"
+        ]
+      }
+    },
+    {
+      "id": "E06",
+      "file": "mcp core/tests_candidate/test_session_cookie_har.py",
+      "assertion": "فارسی همراه فاصله و علامت مثبت؛ Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "حفظ دقیق معنا؛ نمونه‌ای که نقص نسخه d را آشکار کند",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "vector01",
+          "vector02"
+        ],
+        "windows-installed-wheel": [
+          "vector01",
+          "vector02"
+        ]
+      }
+    },
+    {
+      "id": "E07",
+      "file": "mcp core/tests_candidate/test_session_cookie_har.py",
+      "assertion": "پارامتر تکراری؛ Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "حفظ تعداد و ترتیب",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "vector01"
+        ],
+        "windows-installed-wheel": [
+          "vector01"
+        ]
+      }
+    },
+    {
+      "id": "E08",
+      "file": "mcp core/tests_candidate/test_session_cookie_har.py",
+      "assertion": "مقدار خالی؛ Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "حفظ دقیق",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "vector01"
+        ],
+        "windows-installed-wheel": [
+          "vector01"
+        ]
+      }
+    },
+    {
+      "id": "E09",
+      "file": "mcp core/tests_candidate/test_session_cookie_har.py",
+      "assertion": "اختلاف واقعی شهر؛ Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رد با HAR_CONFLICT",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "vector01"
+        ],
+        "windows-installed-wheel": [
+          "vector01"
+        ]
+      }
+    },
+    {
+      "id": "E10",
+      "file": "mcp core/tests_candidate/test_session_cookie_har.py",
+      "assertion": "جابه‌جایی ترتیب زوج‌ها؛ Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رد عدم تطابق",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "vector01"
+        ],
+        "windows-installed-wheel": [
+          "vector01"
+        ]
+      }
+    },
+    {
+      "id": "E11",
+      "file": "mcp core/tests_candidate/test_session_cookie_har.py",
+      "assertion": "رمزگذاری بدشکل، UTF-8 نامعتبر یا ابهام معنایی؛ Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رد",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "vector01",
+          "vector02",
+          "vector03"
+        ],
+        "windows-installed-wheel": [
+          "vector01",
+          "vector02",
+          "vector03"
+        ]
+      }
+    },
+    {
+      "id": "E12",
+      "file": "mcp core/tests_candidate/test_session_cookie_har.py",
+      "assertion": "فقط postData.text معتبر؛ Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "استخراج موفق",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "vector01"
+        ],
+        "windows-installed-wheel": [
+          "vector01"
+        ]
+      }
+    },
+    {
+      "id": "E13",
+      "file": "mcp core/tests_candidate/test_session_cookie_har.py",
+      "assertion": "فقط params معتبر؛ Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "پردازش طبق قرارداد مستند، رد ابهام",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "vector01",
+          "vector02"
+        ],
+        "windows-installed-wheel": [
+          "vector01",
+          "vector02"
+        ]
+      }
+    },
+    {
+      "id": "E14",
+      "file": "mcp core/tests_candidate/test_session_cookie_har.py",
+      "assertion": "پروفایل ALL و ۵۷ زوج مرتب؛ Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "تطبیق موفق، دو SearchBtn",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_body.form",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/rows.canonical.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "exact_57",
+          "missing_pair",
+          "extra_pair",
+          "reordered_pair"
+        ],
+        "windows-installed-wheel": [
+          "exact_57",
+          "missing_pair",
+          "extra_pair",
+          "reordered_pair"
+        ]
+      }
+    },
+    {
+      "id": "E15",
+      "file": "mcp core/tests_candidate/test_session_cookie_har.py",
+      "assertion": "مرجع تاریخی 100930؛ Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "بدون تغییر، موفق",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/baseline_reference.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "frozen_100930",
+          "unchanged_reference"
+        ],
+        "windows-installed-wheel": [
+          "frozen_100930",
+          "unchanged_reference"
+        ]
+      }
+    },
+    {
+      "id": "E16",
+      "file": "mcp core/tests_candidate/test_session_cookie_har.py",
+      "assertion": "فایل اصلی قبل و بعد؛ Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "SHA-256 یکسان",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "success",
+          "reject"
+        ],
+        "windows-installed-wheel": [
+          "success",
+          "reject"
+        ]
+      }
+    },
+    {
+      "id": "E17",
+      "file": "mcp core/tests_candidate/test_session_cookie_har.py",
+      "assertion": "اختلاف واقعی که پس از رمزگشایی چندباره ظاهراً برابر می‌شود؛ Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "رد؛ عدم پذیرش برابری مبهم",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/har_vectors.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "vector01",
+          "vector02"
+        ],
+        "windows-installed-wheel": [
+          "vector01",
+          "vector02"
+        ]
+      }
+    },
+    {
+      "id": "F01",
+      "file": "mcp core/tests_candidate/test_session_cookie_diagnostics.py",
+      "assertion": "رد کوکی در مرحله اول؛ Inject the named failure through actual runtime and inspect structured MCP and all output channels, zero downstream on prerequisite failure, independently observe failure cause and count.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "کد و مؤلفه دقیق؛ شمارش درخواست صحیح؛ عدم درخواست مرحله دوم",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "case"
+        ],
+        "windows-installed-wheel": [
+          "case"
+        ]
+      }
+    },
+    {
+      "id": "F02",
+      "file": "mcp core/tests_candidate/test_session_cookie_diagnostics.py",
+      "assertion": "فیلد فرم غایب/مبهم؛ Inject the named failure through actual runtime and inspect structured MCP and all output channels, zero downstream on prerequisite failure, independently observe failure cause and count.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "تفکیک خطاها و شناسه فیلد بدون مقدار",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "missing",
+          "ambiguous"
+        ],
+        "windows-installed-wheel": [
+          "missing",
+          "ambiguous"
+        ]
+      }
+    },
+    {
+      "id": "F03",
+      "file": "mcp core/tests_candidate/test_session_cookie_diagnostics.py",
+      "assertion": "خطای توکن یا انقضا؛ Inject the named failure through actual runtime and inspect structured MCP and all output channels, zero downstream on prerequisite failure, independently observe failure cause and count.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "کد دقیق و عدم POST",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "shape",
+          "expired"
+        ],
+        "windows-installed-wheel": [
+          "shape",
+          "expired"
+        ]
+      }
+    },
+    {
+      "id": "F04",
+      "file": "mcp core/tests_candidate/test_session_cookie_diagnostics.py",
+      "assertion": "شبکه، TLS، Timeout یا HTTP نامعتبر؛ Inject the named failure through actual runtime and inspect structured MCP and all output channels, zero downstream on prerequisite failure, independently observe failure cause and count.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "تفکیک علت، داده ناموجود مشخص، عدم نشت",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "network",
+          "dns",
+          "tls",
+          "timeout",
+          "http_403",
+          "http_503"
+        ],
+        "windows-installed-wheel": [
+          "network",
+          "dns",
+          "tls",
+          "timeout",
+          "http_403",
+          "http_503"
+        ]
+      }
+    },
+    {
+      "id": "F05",
+      "file": "mcp core/tests_candidate/test_session_cookie_diagnostics.py",
+      "assertion": "شکست استخراج نتیجه؛ Inject the named failure through actual runtime and inspect structured MCP and all output channels, zero downstream on prerequisite failure, independently observe failure cause and count.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "کد دقیق، عدم اعلام موفقیت",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "wrong_selector",
+          "wrong_schema",
+          "duplicate_key"
+        ],
+        "windows-installed-wheel": [
+          "wrong_selector",
+          "wrong_schema",
+          "duplicate_key"
+        ]
+      }
+    },
+    {
+      "id": "F06",
+      "file": "mcp core/tests_candidate/test_session_cookie_diagnostics.py",
+      "assertion": "مقادیر شاهد مصنوعی در همه کانال‌های گزارش؛ Inject the named failure through actual runtime and inspect structured MCP and all output channels, zero downstream on prerequisite failure, independently observe failure cause and count.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "عدم وجود مقادیر خام یا نمایش برگشت‌پذیر آن‌ها",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "stdout",
+          "stderr",
+          "mcp",
+          "receipt",
+          "file",
+          "raw_encoded"
+        ],
+        "windows-installed-wheel": [
+          "stdout",
+          "stderr",
+          "mcp",
+          "receipt",
+          "file",
+          "raw_encoded"
+        ]
+      }
+    },
+    {
+      "id": "F07",
+      "file": "mcp core/tests_candidate/test_session_cookie_diagnostics.py",
+      "assertion": "خطای مسیر قدیمی؛ Inject the named failure through actual runtime and inspect structured MCP and all output channels, zero downstream on prerequisite failure, independently observe failure cause and count.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "حفظ سازگاری قرارداد پاسخ و گزارش امن علت جزئی",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "legacy_response_shape",
+          "precise_safe_diagnostic"
+        ],
+        "windows-installed-wheel": [
+          "legacy_response_shape",
+          "precise_safe_diagnostic"
+        ]
+      }
+    },
+    {
+      "id": "I01",
+      "file": "mcp core/tests_candidate/test_session_cookie_integration.py",
+      "assertion": "جریان کامل حذف انتخابی؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "۳ درخواست مجاز، دو کوکی امن، حذف واقعی دو کوکی فاقد Secure، فرم و توکن تازه، ۵۷ زوج دقیق، ۲۰×۶ سلول و ۳ رسید، بدون نشت یا اتصال خارجی",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_body.form",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/rows.canonical.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/I01-trace.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "success"
+        ],
+        "windows-installed-wheel": [
+          "success"
+        ]
+      },
+      "comparisons": {
+        "linux-installed-wheel": [
+          {
+            "id": "ordered_pairs",
+            "expected_file": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json"
+          },
+          {
+            "id": "wire_template",
+            "expected_file": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_body.form"
+          },
+          {
+            "id": "rows_120_cells",
+            "expected_file": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/rows.canonical.json"
+          },
+          {
+            "id": "trace",
+            "expected_file": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/I01-trace.json"
+          }
+        ],
+        "windows-installed-wheel": [
+          {
+            "id": "ordered_pairs",
+            "expected_file": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json"
+          },
+          {
+            "id": "wire_template",
+            "expected_file": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_body.form"
+          },
+          {
+            "id": "rows_120_cells",
+            "expected_file": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/rows.canonical.json"
+          },
+          {
+            "id": "trace",
+            "expected_file": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/I01-trace.json"
+          }
+        ]
+      }
+    },
+    {
+      "id": "I02",
+      "file": "mcp core/tests_candidate/test_session_cookie_integration.py",
+      "assertion": "جریان کامل پذیرش چهار کوکی؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "همه چهار اسلات صریح؛ ۳ درخواست مجاز در مسیر موفق، ۵۷ زوج، ۲۰×۶ سلول، سه رسید؛ حذف کوکی ضروری توقف قبل POST؛ جایگزینی صحیح",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_body.form",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/rows.canonical.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/I02-trace.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "success",
+          "rotate",
+          "required_removed"
+        ],
+        "windows-installed-wheel": [
+          "success",
+          "rotate",
+          "required_removed"
+        ]
+      },
+      "comparisons": {
+        "linux-installed-wheel": [
+          {
+            "id": "ordered_pairs",
+            "expected_file": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json"
+          },
+          {
+            "id": "wire_template",
+            "expected_file": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_body.form"
+          },
+          {
+            "id": "rows_120_cells",
+            "expected_file": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/rows.canonical.json"
+          },
+          {
+            "id": "trace",
+            "expected_file": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/I02-trace.json"
+          }
+        ],
+        "windows-installed-wheel": [
+          {
+            "id": "ordered_pairs",
+            "expected_file": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json"
+          },
+          {
+            "id": "wire_template",
+            "expected_file": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_body.form"
+          },
+          {
+            "id": "rows_120_cells",
+            "expected_file": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/rows.canonical.json"
+          },
+          {
+            "id": "trace",
+            "expected_file": "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/I02-trace.json"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P02",
+      "file": "mcp core/tests_candidate/test_session_cookie_integration.py",
+      "assertion": "پروفایل مستقل دوم؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "مطابق fixture مستقل: نام‌ها و مسیرها و تعداد فیلد و توکن متفاوت، Cookie فاقد Secure دامنه‌دار ماندگار فقط در HTTPS، حذف noise و دو رکورد دقیق",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "success"
+        ],
+        "windows-installed-wheel": [
+          "success"
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "file": "mcp core/tests_candidate/test_session_cookie_integration.py",
+      "assertion": "پروفایل مستقل سوم؛ Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "مطابق fixture مستقل: تغییر sid، حذف optional، حذف noise، موفقیت با sid جدید؛ شکست با حذف sid ضروری؛ بدون نشت نشست",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "rotate_success",
+          "required_removed"
+        ],
+        "windows-installed-wheel": [
+          "rotate_success",
+          "required_removed"
+        ]
+      }
+    },
+    {
+      "id": "K01",
+      "file": "mcp core/tests_candidate/test_session_cookie_gates.py",
+      "assertion": "رگرسیون تاریخی؛ Execute the acceptance condition exactly as specified; independent Git/CI/peer/owner-package observation, no assertion on a self-reported summary alone.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "حفظ مجموعه شناسه‌ها و محتوای مرجع تاریخی 147/147 و همه آزمون‌های candidate موجود در HEAD؛ بدون skip/xfail یا تغییر معیار؛ حفظ آزمون‌های امنیتی و legacy_tls_session",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/scope.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/baseline_reference.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "historical",
+          "candidate",
+          "legacy_profiles"
+        ],
+        "windows-installed-wheel": [
+          "historical",
+          "candidate",
+          "legacy_profiles"
+        ]
+      }
+    },
+    {
+      "id": "K02",
+      "file": "mcp core/tests_candidate/test_session_cookie_gates.py",
+      "assertion": "رجیستری SDK و STDIO؛ Execute the acceptance condition exactly as specified; independent Git/CI/peer/owner-package observation, no assertion on a self-reported summary alone.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "Wheel نصب‌شده با import identity و ۱۵ ابزار/ToolSpec دقیق مطابق baseline؛ اجرای واقعی initialize/list_tools/call_tool و نتایج ساختاریافته؛ invalid input پیش از درخواست",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/scope.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/baseline_reference.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "registry",
+          "valid",
+          "invalid"
+        ],
+        "windows-installed-wheel": [
+          "registry",
+          "valid",
+          "invalid"
+        ]
+      }
+    },
+    {
+      "id": "K03",
+      "file": "mcp core/tests_candidate/test_session_cookie_gates.py",
+      "assertion": "هویت ساخت و بسته؛ Execute the acceptance condition exactly as specified; independent Git/CI/peer/owner-package observation, no assertion on a self-reported summary alone.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "نسخه توسعه‌ای تازه؛ Wheel، manifest، lock و ZIP hash و reproducibility مطابق سیاست؛ هویت Git/installed bytes و pin mismatch fail closed؛ عدم جایگزینی dev10",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/scope.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/baseline_reference.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "build",
+          "install",
+          "tamper"
+        ],
+        "windows-installed-wheel": [
+          "build",
+          "install",
+          "tamper"
+        ]
+      }
+    },
+    {
+      "id": "K04",
+      "file": "mcp core/tests_candidate/test_session_cookie_gates.py",
+      "assertion": "بسته آفلاین Windows PowerShell؛ Execute the acceptance condition exactly as specified; independent Git/CI/peer/owner-package observation, no assertion on a self-reported summary alone.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "از ZIP تازه، مسیر مستقیم HAR مصنوعی، بدون نرمال‌سازی دستی؛ اعتبارسنجی hash و خروجی آفلاین؛ روی Windows PowerShell 5.1 و 7",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/scope.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "windows-owner-powershell"
+      ],
+      "required_subtests": {
+        "windows-owner-powershell": [
+          "ps51",
+          "ps7",
+          "hash_tamper",
+          "har_original_unchanged"
+        ]
+      }
+    },
+    {
+      "id": "K05",
+      "file": "mcp core/tests_candidate/test_session_cookie_gates.py",
+      "assertion": "مجوز و دو سیاست؛ Execute the acceptance condition exactly as specified; independent Git/CI/peer/owner-package observation, no assertion on a self-reported summary alone.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "پیش‌نمایش اسلات‌ها/دامنه/مسیر/ویژگی‌ها و بودجه؛ هر دو سیاست با pin جدا؛ رد بدون رضایت، pin نادرست، انقضا، reuse، تغییر سیاست؛ هیچ fallback؛ در peer مصنوعی marker قبل dispatch",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/scope.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel",
+        "windows-owner-powershell"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "selective",
+          "full",
+          "decline",
+          "pin_mismatch",
+          "expired",
+          "reuse",
+          "policy_swap",
+          "marker"
+        ],
+        "windows-installed-wheel": [
+          "selective",
+          "full",
+          "decline",
+          "pin_mismatch",
+          "expired",
+          "reuse",
+          "policy_swap",
+          "marker"
+        ],
+        "windows-owner-powershell": [
+          "selective",
+          "full",
+          "decline",
+          "pin_mismatch",
+          "expired",
+          "reuse",
+          "policy_swap",
+          "marker"
+        ]
+      }
+    },
+    {
+      "id": "K06",
+      "file": "mcp core/tests_candidate/test_session_cookie_gates.py",
+      "assertion": "ایزوله‌سازی، بودجه و خطای وابسته؛ Execute the acceptance condition exactly as specified; independent Git/CI/peer/owner-package observation, no assertion on a self-reported summary alone.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "هیچ تماس خارجی؛ egress پیش‌فرض مسدود با observer مستقل؛ حداکثر سه درخواست و محدودیت bytes/time آزمون گردشگری؛ عبور از حد یا redirect نامصوب توقف؛ cleanup",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/scope.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "egress",
+          "request_limit",
+          "byte_limit",
+          "deadline",
+          "redirect"
+        ],
+        "windows-installed-wheel": [
+          "egress",
+          "request_limit",
+          "byte_limit",
+          "deadline",
+          "redirect"
+        ]
+      }
+    },
+    {
+      "id": "K07",
+      "file": "mcp core/tests_candidate/test_session_cookie_gates.py",
+      "assertion": "CI نهایی؛ Independent evidence inspection, exact Git objects, actual CI logs and independent inventory; no claim based solely on Codex status.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "Core شامل candidate، Acceptance Harness و Package 3 روی کامیت حاوی سورس و Wheel نهایی با Linux و Windows مورد نیاز؛ گام Windows واقعاً اجرا شده؛ NOT_RUN/BLOCKED هرگز PASS نیست",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/scope.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "independent-offline-audit"
+      ],
+      "required_subtests": {
+        "independent-offline-audit": [
+          "linux",
+          "windows",
+          "final_commit"
+        ]
+      }
+    },
+    {
+      "id": "K08",
+      "file": "mcp core/tests_candidate/test_session_cookie_gates.py",
+      "assertion": "مخرج و ردیابی؛ Independent evidence inspection, exact Git objects, actual CI logs and independent inventory; no claim based solely on Codex status.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "۱۵۳ تفصیلی و ۱۵ کلان، فقط سه NA تاریخی، ۱۶۵ REQUIRED؛ قبل/بعد و شواهد برای همه؛ هیچ PASS کلی از پذیرش این زیرمأموریت استنتاج نشود",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/scope.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/baseline_reference.json"
+      ],
+      "lanes": [
+        "independent-offline-audit"
+      ],
+      "required_subtests": {
+        "independent-offline-audit": [
+          "inventory",
+          "no_scope_reduction",
+          "trace"
+        ]
+      }
+    },
+    {
+      "id": "K09",
+      "file": "mcp core/tests_candidate/test_session_cookie_gates.py",
+      "assertion": "تفکیک مسئولیت و عمومیت؛ Independent evidence inspection, exact Git objects, actual CI logs and independent inventory; no claim based solely on Codex status.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "بازبینی diff و سورس: هیچ شرط بر نام بانک/کوکی/URL/۵۷/۱۲۸ در runtime، هیچ تغییر شاخه دیگر، هیچ merge/tag/release/live، criteria ثابت، دو چرخه سقف",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/scope.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "independent-offline-audit"
+      ],
+      "required_subtests": {
+        "independent-offline-audit": [
+          "source_audit",
+          "scope",
+          "no_live"
+        ]
+      }
+    },
+    {
+      "id": "K10",
+      "file": "mcp core/tests_candidate/test_session_cookie_gates.py",
+      "assertion": "کنترل مرز استخراج؛ Execute the acceptance condition exactly as specified; independent Git/CI/peer/owner-package observation, no assertion on a self-reported summary alone.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "جدول مستقل ۲۰ رکورد و ۶ فیلد، همه سلول‌ها، header/key خطادار یا duplicate و partial به عنوان ok ارائه نشود",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_body.form",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/rows.canonical.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/scope.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "exact_rows",
+          "wrong_selector",
+          "wrong_header",
+          "duplicate_key",
+          "partial"
+        ],
+        "windows-installed-wheel": [
+          "exact_rows",
+          "wrong_selector",
+          "wrong_header",
+          "duplicate_key",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "K11",
+      "file": "mcp core/tests_candidate/test_session_cookie_gates.py",
+      "assertion": "مرجع مستقل بدنه؛ Execute the acceptance condition exactly as specified; independent Git/CI/peer/owner-package observation, no assertion on a self-reported summary alone.؛ تمام زیرسناریوهای ثابت اجرا و شواهد خام قابل ممیزی ارائه شوند.",
+      "expected": "مقایسه مستقل raw wire و ordered pairs، دو SearchBtn و مقادیر خالی و فیلد تازه؛ کنترل خطای جابه‌جایی/حذف/اضافه",
+      "oracle_files": [
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/scenarios.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/fixture.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/MISSION.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_pairs.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/ordered_body.form",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/rows.canonical.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/scope.json",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/capture_protocol.md",
+        "mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/oracle/baseline_reference.json"
+      ],
+      "lanes": [
+        "linux-installed-wheel",
+        "windows-installed-wheel"
+      ],
+      "required_subtests": {
+        "linux-installed-wheel": [
+          "wire",
+          "reordered",
+          "missing",
+          "extra"
+        ],
+        "windows-installed-wheel": [
+          "wire",
+          "reordered",
+          "missing",
+          "extra"
+        ]
+      }
+    }
+  ]
+}

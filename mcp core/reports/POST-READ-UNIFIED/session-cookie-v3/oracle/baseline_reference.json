@@ -1,0 +1,18 @@
+{
+  "repo": "Brotherlouiee/shahab-mcp",
+  "baseline_commit": "512404b93c459833a890aa3009b604cfb86f6b46",
+  "historical_form": {
+    "path": "mcp core/tests_candidate/reference/catalogue.form",
+    "git_blob_sha1": "1dca88c395be4d910df7cc7a90c53ba970e13d51",
+    "category": "100930",
+    "pairs": 57
+  },
+  "historical_regression_inventory": {
+    "path": "mcp core/reports/POST-READ-UNIFIED/reference/historical-regression-ids.txt",
+    "sha256": "1ff4f07d1911aebb2d14907c27fbbb6256ef639bdd292fe3e56fe315701144a5",
+    "count": 147,
+    "note": "Source path from v3/inputs.json reference; if archive location differs, resolve against baseline evidence by exact SHA, do not invent new expected inventory."
+  },
+  "candidate_reported_count_at_dev10_d": 183,
+  "rule": "Check exact baseline tree and preserve historical test/fixture bytes and IDs; verify actual final test logs independently. Count alone is insufficient."
+}

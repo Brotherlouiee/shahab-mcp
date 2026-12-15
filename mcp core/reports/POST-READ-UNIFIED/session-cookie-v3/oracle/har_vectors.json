@@ -1,0 +1,337 @@
+{
+  "E01": [
+    {
+      "text": "x=abc",
+      "params": [
+        [
+          "x",
+          "abc"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          "abc"
+        ]
+      ]
+    }
+  ],
+  "E02": [
+    {
+      "text": "x=%D8%AC%D8%B3%D8%AA%D8%AC%D9%88",
+      "params": [
+        [
+          "x",
+          "%D8%AC%D8%B3%D8%AA%D8%AC%D9%88"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          "جستجو"
+        ]
+      ]
+    }
+  ],
+  "E03": [
+    {
+      "text": "x=a+b",
+      "params": [
+        [
+          "x",
+          "a+b"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          "a b"
+        ]
+      ],
+      "representation": "encoded_form"
+    }
+  ],
+  "E04": [
+    {
+      "text": "x=a%20b",
+      "params": [
+        [
+          "x",
+          "a%20b"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          "a b"
+        ]
+      ]
+    }
+  ],
+  "E05": [
+    {
+      "text": "x=a%2Bb",
+      "params": [
+        [
+          "x",
+          "a%2Bb"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          "a+b"
+        ]
+      ]
+    },
+    {
+      "text": "x=a%2Bb",
+      "params": [
+        [
+          "x",
+          "a b"
+        ]
+      ],
+      "expected": "REJECT"
+    }
+  ],
+  "E06": [
+    {
+      "text": "x=%D8%A2%D8%A8+%2B+%D9%86%D8%A7%D9%86",
+      "params": [
+        [
+          "x",
+          "%D8%A2%D8%A8+%2B+%D9%86%D8%A7%D9%86"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          "آب + نان"
+        ]
+      ]
+    },
+    {
+      "text": "x=%D8%A2%D8%A8+%2B+%D9%86%D8%A7%D9%86",
+      "params": [
+        [
+          "x",
+          "آب + نان"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          "آب + نان"
+        ]
+      ]
+    }
+  ],
+  "E07": [
+    {
+      "text": "x=a&x=b&x=a",
+      "params": [
+        [
+          "x",
+          "a"
+        ],
+        [
+          "x",
+          "b"
+        ],
+        [
+          "x",
+          "a"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          "a"
+        ],
+        [
+          "x",
+          "b"
+        ],
+        [
+          "x",
+          "a"
+        ]
+      ]
+    }
+  ],
+  "E08": [
+    {
+      "text": "x=&y=b",
+      "params": [
+        [
+          "x",
+          ""
+        ],
+        [
+          "y",
+          "b"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          ""
+        ],
+        [
+          "y",
+          "b"
+        ]
+      ]
+    }
+  ],
+  "E09": [
+    {
+      "text": "city=1110",
+      "params": [
+        [
+          "city",
+          "1111"
+        ]
+      ],
+      "expected": "HAR_CONFLICT"
+    }
+  ],
+  "E10": [
+    {
+      "text": "x=a&y=b",
+      "params": [
+        [
+          "y",
+          "b"
+        ],
+        [
+          "x",
+          "a"
+        ]
+      ],
+      "expected": "REJECT"
+    }
+  ],
+  "E11": [
+    {
+      "text": "x=%ZZ",
+      "params": [
+        [
+          "x",
+          "%ZZ"
+        ]
+      ],
+      "expected": "REJECT"
+    },
+    {
+      "text": "x=%FF",
+      "params": [
+        [
+          "x",
+          "%FF"
+        ]
+      ],
+      "expected": "REJECT"
+    },
+    {
+      "text": "x=a+b&y=a%2Bb",
+      "params": [
+        [
+          "x",
+          "a+b"
+        ],
+        [
+          "y",
+          "a+b"
+        ]
+      ],
+      "expected": "REJECT_MIXED_REPRESENTATION"
+    }
+  ],
+  "E12": [
+    {
+      "text": "x=a&x=b&z=",
+      "params": null,
+      "expected": [
+        [
+          "x",
+          "a"
+        ],
+        [
+          "x",
+          "b"
+        ],
+        [
+          "z",
+          ""
+        ]
+      ]
+    }
+  ],
+  "E13": [
+    {
+      "text": null,
+      "params": [
+        [
+          "x",
+          "abc"
+        ],
+        [
+          "x",
+          ""
+        ],
+        [
+          "y",
+          "جستجو"
+        ]
+      ],
+      "expected": [
+        [
+          "x",
+          "abc"
+        ],
+        [
+          "x",
+          ""
+        ],
+        [
+          "y",
+          "جستجو"
+        ]
+      ]
+    },
+    {
+      "text": null,
+      "params": [
+        [
+          "x",
+          "a+b"
+        ]
+      ],
+      "expected": "REJECT_UNLESS_EXPLICIT_REPRESENTATION"
+    }
+  ],
+  "E17": [
+    {
+      "text": "x=%252B",
+      "params": [
+        [
+          "x",
+          "+"
+        ]
+      ],
+      "expected": "REJECT"
+    },
+    {
+      "text": "x=a+b",
+      "params": [
+        [
+          "x",
+          "a%2520b"
+        ]
+      ],
+      "expected": "REJECT"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "M06",
+  "original_group": "M06",
+  "prompt_requirement": "اجازه ارسال کوکی فاقد Secure روی HTTP یا downgrade",
+  "changed_paths": [
+    "mcp core/src/shahab_mcp_core/read_cookies.py"
+  ],
+  "mutation": "Remove HTTPS-only constraint in outgoing cookie policy. Exercise real outgoing policy for HTTP in isolated fixture; no real secret; assertion detects authorization even if independent higher gate blocks network.",
+  "baseline_test": "L09",
+  "lane": "linux-installed-wheel",
+  "expected_baseline": "PASS all required subtests",
+  "expected_mutant": "nonzero exit, same test started and FAIL specifically at relevant assertion; not crash/ERROR/SKIP/xfail; all required subtests reported",
+  "capture": "exact Git commit/diff bytes SHA256, raw sanitized test log and per-test/subtest results; restore unmodified baseline; if mutation cannot reach actual control because source path moved, STOP for independent contract revision; no dummy mutation."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "M09",
+  "original_group": "M09",
+  "prompt_requirement": "نشت کوکی ماندگار به اجرای بعدی",
+  "changed_paths": [
+    "mcp core/src/shahab_mcp_core/source.py"
+  ],
+  "mutation": "Reuse previous run cookie jar at next run initialization; independent next-run cookie observation fails.",
+  "baseline_test": "L22",
+  "lane": "linux-installed-wheel",
+  "expected_baseline": "PASS all required subtests",
+  "expected_mutant": "nonzero exit, same test started and FAIL specifically at relevant assertion; not crash/ERROR/SKIP/xfail; all required subtests reported",
+  "capture": "exact Git commit/diff bytes SHA256, raw sanitized test log and per-test/subtest results; restore unmodified baseline; if mutation cannot reach actual control because source path moved, STOP for independent contract revision; no dummy mutation."
+}

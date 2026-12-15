@@ -1,0 +1,9 @@
+{
+  "requirement": "U14",
+  "method": "Independent SHA-256 recalculation, exact Git/installed bytes, actual CI logs and deliberate corrupt package/identity rejection; no simulated green CI.",
+  "tests": [
+    "K03",
+    "K07"
+  ],
+  "expected": "All named baseline and negative controls pass; independently observed contrast changes result as predicted. Missing evidence, circular oracle, skip, crash or unsupported assertion => NOT ACCEPTABLE."
+}

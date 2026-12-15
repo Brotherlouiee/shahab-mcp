@@ -1,0 +1,914 @@
+{
+  "A01": [
+    {
+      "id": "secure_session_host_only",
+      "input": {
+        "Set-Cookie": "sid=<fresh>; Path=/; Secure; HttpOnly",
+        "slot": "explicit matching scope",
+        "probe_at": 1
+      },
+      "expected": "accept exact original attributes, send sid only at allowed HTTPS destination; no disk persistence"
+    },
+    {
+      "id": "secure_session_domain",
+      "input": {
+        "Set-Cookie": "sid=<fresh>; Path=/; Secure; HttpOnly; Domain=branches.fixture.invalid",
+        "slot": "explicit matching scope",
+        "probe_at": 1
+      },
+      "expected": "accept exact original attributes, send sid only at allowed HTTPS destination; no disk persistence"
+    },
+    {
+      "id": "secure_persistent_host_only_expires",
+      "input": {
+        "Set-Cookie": "sid=<fresh>; Path=/; Secure; HttpOnly; Expires=Tue, 01 Jan 2030 00:00:40 GMT",
+        "slot": "explicit matching scope",
+        "probe_at": 1
+      },
+      "expected": "accept exact original attributes, send sid only at allowed HTTPS destination; no disk persistence"
+    },
+    {
+      "id": "secure_persistent_host_only_max_age",
+      "input": {
+        "Set-Cookie": "sid=<fresh>; Path=/; Secure; HttpOnly; Max-Age=40",
+        "slot": "explicit matching scope",
+        "probe_at": 1
+      },
+      "expected": "accept exact original attributes, send sid only at allowed HTTPS destination; no disk persistence"
+    },
+    {
+      "id": "secure_persistent_domain_expires",
+      "input": {
+        "Set-Cookie": "sid=<fresh>; Path=/; Secure; HttpOnly; Domain=branches.fixture.invalid; Expires=Tue, 01 Jan 2030 00:00:40 GMT",
+        "slot": "explicit matching scope",
+        "probe_at": 1
+      },
+      "expected": "accept exact original attributes, send sid only at allowed HTTPS destination; no disk persistence"
+    },
+    {
+      "id": "secure_persistent_domain_max_age",
+      "input": {
+        "Set-Cookie": "sid=<fresh>; Path=/; Secure; HttpOnly; Domain=branches.fixture.invalid; Max-Age=40",
+        "slot": "explicit matching scope",
+        "probe_at": 1
+      },
+      "expected": "accept exact original attributes, send sid only at allowed HTTPS destination; no disk persistence"
+    }
+  ],
+  "A02": [
+    {
+      "id": "missing_path_page",
+      "input": "GET /fa/page/100550.html; Set-Cookie sid=<fresh>; Secure; HttpOnly, no Path",
+      "expected": "default /fa/page; send to /fa/page/other, not /fa/index.php or /fa/pagex"
+    },
+    {
+      "id": "missing_path_root",
+      "input": "GET /start, same header",
+      "expected": "default /; send to /next at same approved host"
+    }
+  ],
+  "A03": [
+    {
+      "id": "case",
+      "input": "Set-Cookie noise=<fresh>; Path=/; Secure, explicit ignore slot",
+      "expected": "ignore and evict, continue with zero noise on next request"
+    }
+  ],
+  "A04": [
+    {
+      "id": "case",
+      "input": "Set-Cookie surprise=<fresh>; Path=/; Secure; not declared, strict default",
+      "expected": "reject precise cookie unexpected, next request zero"
+    }
+  ],
+  "A05": [
+    {
+      "id": "case",
+      "input": "sid=<fresh>; Path=/; Secure; HttpOnly and noise=<fresh>; Path=/; Secure; accept sid, ignore noise",
+      "expected": "jar sid only and next peer receives sid only"
+    }
+  ],
+  "A06": [
+    {
+      "id": "four_received_two_accepted",
+      "input": "fixture I01 all four headers",
+      "expected": "received 4 accepted 2 ignored 2 rejected 0; exact jar and I01 peer cookie names"
+    }
+  ],
+  "A07": [
+    {
+      "id": "foreign_domain",
+      "input": "Set-Cookie sid=<fresh>; Secure; Path=/; Domain=foreign.fixture.invalid",
+      "expected": "reject; no next unauthorized request, no retained value"
+    },
+    {
+      "id": "parent_domain",
+      "input": "Set-Cookie sid=<fresh>; Secure; Path=/; Domain=fixture.invalid",
+      "expected": "reject; no next unauthorized request, no retained value"
+    },
+    {
+      "id": "other_subdomain",
+      "input": "Set-Cookie sid=<fresh>; Secure; Path=/; Domain=other.fixture.invalid",
+      "expected": "reject; no next unauthorized request, no retained value"
+    },
+    {
+      "id": "public_suffix",
+      "input": "Set-Cookie sid=<fresh>; Secure; Path=/; Domain=invalid",
+      "expected": "reject; no next unauthorized request, no retained value"
+    }
+  ],
+  "A08": [
+    {
+      "id": "slot_path_mismatch",
+      "input": "slot path=/fa/page; received Path=/fa/index.php",
+      "expected": "reject or explicitly ignore only when declared; never send mismatched slot"
+    }
+  ],
+  "A09": [
+    {
+      "id": "secure_required_missing",
+      "input": "slot requires Secure; header sid=<fresh>; Path=/; HttpOnly",
+      "expected": "reject"
+    },
+    {
+      "id": "httponly_required_missing",
+      "input": "slot requires HttpOnly; header sid=<fresh>; Path=/; Secure",
+      "expected": "reject"
+    }
+  ],
+  "A10": [
+    {
+      "id": "malformed",
+      "input": "Set-Cookie header without valid name=value, or malformed attribute",
+      "expected": "reject safely"
+    },
+    {
+      "id": "duplicate_attribute",
+      "input": "sid=<fresh>; Path=/; Path=/fa/page; Secure",
+      "expected": "reject duplicate attribute, no value in diagnostics"
+    }
+  ],
+  "A11": [
+    {
+      "id": "required_absent",
+      "input": "required sid not in response or jar",
+      "expected": "stop before dependent request"
+    }
+  ],
+  "A12": [
+    {
+      "id": "optional_absent",
+      "input": "optional sid not in response or jar",
+      "expected": "continue, no sid injected"
+    }
+  ],
+  "A13": [
+    {
+      "id": "four_received_four_accepted",
+      "input": "fixture I02 all four headers, explicit per-slot policy",
+      "expected": "received 4 accepted 4 ignored 0 rejected 0, attributes unchanged, exact jar and I02 peer cookie names"
+    }
+  ],
+  "L01": [
+    {
+      "id": "case",
+      "input": "sid=<fresh>; Path=/; HttpOnly, explicit non-Secure session Host-only slot",
+      "expected": "accept, send only to approved host over TLS, no disk persistence"
+    }
+  ],
+  "L02": [
+    {
+      "id": "case",
+      "input": "sid=<fresh>; Domain=.branches.fixture.invalid; Path=/; HttpOnly; opt-in",
+      "expected": "accept explicit Domain, send to exact approved host only, not subdomain"
+    }
+  ],
+  "L03": [
+    {
+      "id": "before_expires",
+      "input": {
+        "Set-Cookie": "sid=<fresh>; Path=/; HttpOnly; Expires=Tue, 01 Jan 2030 00:00:40 GMT",
+        "approval_ttl_seconds": 60,
+        "time_offset_s": 39,
+        "slot": "non-Secure opt-in host-only persistent"
+      },
+      "expected": "send sid"
+    },
+    {
+      "id": "at_expires",
+      "input": {
+        "Set-Cookie": "sid=<fresh>; Path=/; HttpOnly; Expires=Tue, 01 Jan 2030 00:00:40 GMT",
+        "approval_ttl_seconds": 60,
+        "time_offset_s": 40,
+        "slot": "non-Secure opt-in host-only persistent"
+      },
+      "expected": "no sid; if required, stop before next request"
+    },
+    {
+      "id": "after_expires",
+      "input": {
+        "Set-Cookie": "sid=<fresh>; Path=/; HttpOnly; Expires=Tue, 01 Jan 2030 00:00:40 GMT",
+        "approval_ttl_seconds": 60,
+        "time_offset_s": 41,
+        "slot": "non-Secure opt-in host-only persistent"
+      },
+      "expected": "no sid; if required, stop before next request"
+    }
+  ],
+  "L04": [
+    {
+      "id": "before_max_age",
+      "input": {
+        "Set-Cookie": "sid=<fresh>; Path=/; HttpOnly; Max-Age=40",
+        "approval_ttl_seconds": 60,
+        "time_offset_s": 39,
+        "slot": "non-Secure opt-in host-only persistent"
+      },
+      "expected": "send sid"
+    },
+    {
+      "id": "at_max_age",
+      "input": {
+        "Set-Cookie": "sid=<fresh>; Path=/; HttpOnly; Max-Age=40",
+        "approval_ttl_seconds": 60,
+        "time_offset_s": 40,
+        "slot": "non-Secure opt-in host-only persistent"
+      },
+      "expected": "no sid; if required, stop before next request"
+    },
+    {
+      "id": "after_max_age",
+      "input": {
+        "Set-Cookie": "sid=<fresh>; Path=/; HttpOnly; Max-Age=40",
+        "approval_ttl_seconds": 60,
+        "time_offset_s": 41,
+        "slot": "non-Secure opt-in host-only persistent"
+      },
+      "expected": "no sid; if required, stop before next request"
+    }
+  ],
+  "L05": [
+    {
+      "id": "expires",
+      "input": "sid=<fresh>; Domain=.branches.fixture.invalid; Path=/; Expires=Tue, 01 Jan 2030 00:00:40 GMT; persistent opt-in",
+      "expected": "send at t+39s; no send at t+40s or later; exact Domain"
+    },
+    {
+      "id": "max_age",
+      "input": "sid=<fresh>; Domain=.branches.fixture.invalid; Path=/; Max-Age=40; persistent opt-in",
+      "expected": "send at t+39s; no send at t+40s or later; exact Domain"
+    }
+  ],
+  "L06": [
+    {
+      "id": "session_host_only",
+      "input": "sid=<fresh>; Path=/; no new opt-in",
+      "expected": "reject, no subsequent cookie send"
+    },
+    {
+      "id": "session_domain",
+      "input": "sid=<fresh>; Path=/; Domain=.branches.fixture.invalid; no new opt-in",
+      "expected": "reject, no subsequent cookie send"
+    },
+    {
+      "id": "persistent_host_only",
+      "input": "sid=<fresh>; Path=/; Max-Age=40; no new opt-in",
+      "expected": "reject, no subsequent cookie send"
+    },
+    {
+      "id": "persistent_domain",
+      "input": "sid=<fresh>; Path=/; Domain=.branches.fixture.invalid; Max-Age=40; no new opt-in",
+      "expected": "reject, no subsequent cookie send"
+    }
+  ],
+  "L07": [
+    {
+      "id": "case",
+      "input": "sid lacks Secure; sid slot requires Secure; a separate slot route has non-Secure opt-in",
+      "expected": "reject sid; no grant transfer"
+    }
+  ],
+  "L08": [
+    {
+      "id": "untrusted_ca",
+      "input": "Local TLS peer with untrusted_ca; slot non-Secure opt-in",
+      "expected": "TLS verification fails; zero application requests/cookie sends; no verify=False"
+    },
+    {
+      "id": "hostname_mismatch",
+      "input": "Local TLS peer with hostname_mismatch; slot non-Secure opt-in",
+      "expected": "TLS verification fails; zero application requests/cookie sends; no verify=False"
+    },
+    {
+      "id": "expired_certificate",
+      "input": "Local TLS peer with expired_certificate; slot non-Secure opt-in",
+      "expected": "TLS verification fails; zero application requests/cookie sends; no verify=False"
+    }
+  ],
+  "L09": [
+    {
+      "id": "http",
+      "input": "approved HTTPS flow attempted with http://branches.fixture.invalid/fa/page/other",
+      "expected": "zero unauthorized connect/dispatch and cookie sends; direct policy denies"
+    },
+    {
+      "id": "https_to_http_redirect",
+      "input": "TLS peer returns redirect to HTTP",
+      "expected": "do not follow; zero HTTP requests and cookie sends"
+    }
+  ],
+  "L10": [
+    {
+      "id": "leading_dot",
+      "input": "sid=<fresh>; Path=/; Domain=.branches.fixture.invalid; non-Secure opt-in",
+      "expected": "retain explicit Domain normalized branches.fixture.invalid, exact permitted origin only"
+    },
+    {
+      "id": "no_leading_dot",
+      "input": "sid=<fresh>; Path=/; Domain=branches.fixture.invalid; non-Secure opt-in",
+      "expected": "retain explicit Domain normalized branches.fixture.invalid, exact permitted origin only"
+    }
+  ],
+  "L11": [
+    {
+      "id": "parent",
+      "input": "sid=<fresh>; Path=/; Domain=fixture.invalid; non-Secure opt-in only branches.fixture.invalid",
+      "expected": "reject even when transport jar accepts; no unapproved send"
+    },
+    {
+      "id": "subdomain",
+      "input": "sid=<fresh>; Path=/; Domain=sub.branches.fixture.invalid; non-Secure opt-in only branches.fixture.invalid",
+      "expected": "reject even when transport jar accepts; no unapproved send"
+    },
+    {
+      "id": "foreign",
+      "input": "sid=<fresh>; Path=/; Domain=foreign.fixture.invalid; non-Secure opt-in only branches.fixture.invalid",
+      "expected": "reject even when transport jar accepts; no unapproved send"
+    },
+    {
+      "id": "public_suffix",
+      "input": "sid=<fresh>; Path=/; Domain=invalid; non-Secure opt-in only branches.fixture.invalid",
+      "expected": "reject even when transport jar accepts; no unapproved send"
+    }
+  ],
+  "L12": [
+    {
+      "id": "case",
+      "input": "Host-only sid for branches.fixture.invalid; second destination sub.branches.fixture.invalid",
+      "expected": "no sid to subdomain; if destination not approved no connection"
+    }
+  ],
+  "L13": [
+    {
+      "id": "default_path",
+      "input": "GET /fa/page/100550.html; no Path",
+      "expected": "default /fa/page; peer receives sid at /fa/page/other, not /fa/index.php"
+    },
+    {
+      "id": "explicit_path",
+      "input": "Path=/fa/page; next /fa/page or /fa/page/other",
+      "expected": "send"
+    },
+    {
+      "id": "prefix_not_segment",
+      "input": "Path=/fa/page; next /fa/pagex",
+      "expected": "do not send"
+    }
+  ],
+  "L14": [
+    {
+      "id": "httponly_required",
+      "input": "HttpOnly present, policy required",
+      "expected": "accept, no raw values in logs"
+    },
+    {
+      "id": "non_httponly_explicit",
+      "input": "HttpOnly absent, slot explicitly allows absence",
+      "expected": "accept and preserve absence"
+    },
+    {
+      "id": "httponly_missing_denied",
+      "input": "HttpOnly absent, slot requires true",
+      "expected": "reject"
+    }
+  ],
+  "L15": [
+    {
+      "id": "absent",
+      "input": "Non-Secure opt-in sid; SameSite=(omitted); same origin",
+      "expected": "accept/emit only if same approved origin and explicit compatible policy"
+    },
+    {
+      "id": "strict_same_origin",
+      "input": "Non-Secure opt-in sid; SameSite=Strict; same origin",
+      "expected": "accept/emit only if same approved origin and explicit compatible policy"
+    },
+    {
+      "id": "lax_same_origin",
+      "input": "Non-Secure opt-in sid; SameSite=Lax; same origin",
+      "expected": "accept/emit only if same approved origin and explicit compatible policy"
+    },
+    {
+      "id": "unknown_context_denied",
+      "input": "Non-Secure opt-in sid; SameSite=Strict; browser context required but unavailable",
+      "expected": "no unsafe send; deny or BLOCKED context"
+    }
+  ],
+  "L16": [
+    {
+      "id": "none_without_secure",
+      "input": "sid=<fresh>; Path=/; SameSite=None; Secure absent",
+      "expected": "reject"
+    },
+    {
+      "id": "partitioned_without_secure",
+      "input": "sid=<fresh>; Path=/; Partitioned; Secure absent",
+      "expected": "reject"
+    }
+  ],
+  "L17": [
+    {
+      "id": "secure_prefix",
+      "input": "__Secure-sid=<fresh>; Path=/; Secure absent",
+      "expected": "reject incompatible security prefix"
+    },
+    {
+      "id": "host_prefix",
+      "input": "__Host-sid=<fresh>; Path=/; Secure absent",
+      "expected": "reject incompatible security prefix"
+    },
+    {
+      "id": "http_prefix",
+      "input": "__Http-sid=<fresh>; Path=/; Secure absent",
+      "expected": "reject incompatible security prefix"
+    }
+  ],
+  "L18": [
+    {
+      "id": "max_age_wins_over_past_expires",
+      "input": "Max-Age=40; Expires=Mon, 31 Dec 2029 00:00:00 GMT; t+1s",
+      "expected": "send until t+40, not after"
+    },
+    {
+      "id": "max_age_zero_over_future_expires",
+      "input": "Max-Age=0; Expires=Wed, 02 Jan 2030 00:00:00 GMT",
+      "expected": "remove, no send"
+    },
+    {
+      "id": "approval_ttl_cap",
+      "input": "Max-Age=120, approval deadline t+60; t+60",
+      "expected": "no next dispatch, no cookie sent"
+    }
+  ],
+  "L19": [
+    {
+      "id": "max_age_zero",
+      "input": "sid previously accepted; next Set-Cookie sid=; Max-Age=0; same scope",
+      "expected": "evict, no send"
+    },
+    {
+      "id": "past_expires",
+      "input": "Set-Cookie sid=<fresh>; Expires=Mon, 31 Dec 2029 00:00:00 GMT",
+      "expected": "no valid jar entry or send"
+    },
+    {
+      "id": "expiry_boundary",
+      "input": "Max-Age=40; t+40",
+      "expected": "no send"
+    },
+    {
+      "id": "required_missing",
+      "input": "required sid deleted",
+      "expected": "stop dependent request, typed missing/expired"
+    }
+  ],
+  "L20": [
+    {
+      "id": "replacement",
+      "input": "sid=R1 initially, response 2 sid=R2 same scope and valid opt-in",
+      "expected": "jar and next peer R2 only, no R1"
+    },
+    {
+      "id": "renewal",
+      "input": "sid=R1 Max-Age=40, at t+20 renew R2 Max-Age=120; approval ends t+60",
+      "expected": "R2 valid until effective t+60, no send after"
+    }
+  ],
+  "L21": [
+    {
+      "id": "same_name_different_path",
+      "input": "sid=A Path=/fa, sid=B Path=/fa/page; authorize only B for next page",
+      "expected": "peer receives B exactly; keep/remove slots independently"
+    },
+    {
+      "id": "same_name_different_domain",
+      "input": "sid=A for approved host branches.fixture.invalid, sid=B for approved host other.fixture.invalid, both explicit Domain /; both origins individually approved, no shared grants",
+      "expected": "exactly A at first origin and exactly B at second; no cross-send, independently remove each slot"
+    }
+  ],
+  "L22": [
+    {
+      "id": "new_run_no_cookie",
+      "input": "finish run with sid Max-Age=120; start second run with independent peer cookie observer",
+      "expected": "empty new jar; initial request Cookie absent"
+    },
+    {
+      "id": "no_disk_persistence",
+      "input": "success and failure with persistent sid, inspect run files and installed/runtime paths",
+      "expected": "no serialized jar or raw cookie; fresh run no reuse"
+    }
+  ],
+  "L23": [
+    {
+      "id": "case",
+      "input": "cookie expiry t+120, approval expires t+60; t+59 and t+60",
+      "expected": "send only before t+60, next request blocked at t+60"
+    }
+  ],
+  "L24": [
+    {
+      "id": "old_session_allowed",
+      "input": "historical legacy_tls_session=True; non-Secure host-only session no domain/expiry",
+      "expected": "historical result unchanged"
+    },
+    {
+      "id": "old_persistent_denied",
+      "input": "old flag only with Max-Age=40",
+      "expected": "historical deny"
+    },
+    {
+      "id": "old_domain_denied",
+      "input": "old flag only with Domain explicit",
+      "expected": "historical deny"
+    }
+  ],
+  "L25": [
+    {
+      "id": "case",
+      "input": "I01 four cookies, transport auto-populates all in jar",
+      "expected": "ignored two absent from jar and all later peer headers"
+    }
+  ],
+  "L26": [
+    {
+      "id": "allowed_origin_path",
+      "input": "I02 allowed cookies; target HTTPS same approved page",
+      "expected": "exact approved matching cookie names and values"
+    },
+    {
+      "id": "wrong_path",
+      "input": "I02 allowed cookies; target out-of-policy path",
+      "expected": "no unauthorized cookies/connection"
+    },
+    {
+      "id": "wrong_origin",
+      "input": "I02 allowed cookies; target other origin",
+      "expected": "no unauthorized cookies/connection"
+    }
+  ],
+  "L27": [
+    {
+      "id": "case",
+      "input": "I02 four declared slots plus extra surprise=<fresh>",
+      "expected": "strict reject fifth, no dependent request"
+    }
+  ],
+  "L28": [
+    {
+      "id": "success",
+      "input": "Synthetic unique canaries in cookie/token; exercise success",
+      "expected": "zero raw or URL/base64 reversible canary in emitted outputs, only safe metadata"
+    },
+    {
+      "id": "failure",
+      "input": "Synthetic unique canaries in cookie/token; exercise failure",
+      "expected": "zero raw or URL/base64 reversible canary in emitted outputs, only safe metadata"
+    },
+    {
+      "id": "encoded_canary",
+      "input": "Synthetic unique canaries in cookie/token; exercise encoded_canary",
+      "expected": "zero raw or URL/base64 reversible canary in emitted outputs, only safe metadata"
+    }
+  ],
+  "B01": [
+    {
+      "id": "case",
+      "input": "sid path=/fa/page, valid slot; approved /fa/page/other",
+      "expected": "exact sid name and value at peer"
+    }
+  ],
+  "B02": [
+    {
+      "id": "case",
+      "input": "sid path=/fa/page; next /fa/index.php",
+      "expected": "Cookie sid absent"
+    }
+  ],
+  "B03": [
+    {
+      "id": "case",
+      "input": "sid authorized only branches.fixture.invalid; next other.fixture.invalid",
+      "expected": "no sid, no unapproved destination dispatch"
+    }
+  ],
+  "B04": [
+    {
+      "id": "case",
+      "input": "Secure sid then HTTP/downgrade attempt",
+      "expected": "zero HTTP cookie sends; reject before unauthorized dispatch"
+    }
+  ],
+  "B05": [
+    {
+      "id": "case",
+      "input": "ignored noise auto-stored by real transport on GET",
+      "expected": "after receive jar lacks noise, peer next request lacks noise"
+    }
+  ],
+  "B06": [
+    {
+      "id": "same_name_different_path",
+      "input": "sid=A Path=/fa, sid=B Path=/fa/page, authorized slot B only",
+      "expected": "exact B at /fa/page/next; no A, no duplicate wrong value"
+    }
+  ],
+  "B07": [
+    {
+      "id": "manual_cookie",
+      "input": "untrusted manual Cookie header sid=wrong",
+      "expected": "reject pre-dispatch or strip under explicit safe policy; no wrong sid"
+    },
+    {
+      "id": "unauthorized_injected_cookie",
+      "input": "extra unknown value in transport jar",
+      "expected": "no unauthorized cookie emitted; stop if strict"
+    }
+  ],
+  "B08": [
+    {
+      "id": "new_allowed",
+      "input": "response 2 Set-Cookie route=<fresh>; Secure; Path=/",
+      "expected": "apply explicit policy accept only matching approved route"
+    },
+    {
+      "id": "new_ignored",
+      "input": "response 2 Set-Cookie noise=<fresh>; Path=/",
+      "expected": "apply explicit policy ignore/evict no send"
+    },
+    {
+      "id": "new_unknown",
+      "input": "response 2 Set-Cookie surprise=<fresh>; Path=/",
+      "expected": "apply explicit policy reject; no POST"
+    }
+  ],
+  "B09": [
+    {
+      "id": "case",
+      "input": "I01/I02 final peer independently records header names and values in memory",
+      "expected": "exact expected multiset; no unauthorized names or values"
+    }
+  ],
+  "B10": [
+    {
+      "id": "success",
+      "input": "Complete or fail flow with populated jar: success",
+      "expected": "clear/release jar, second run starts empty"
+    },
+    {
+      "id": "failure",
+      "input": "Complete or fail flow with populated jar: failure",
+      "expected": "clear/release jar, second run starts empty"
+    }
+  ],
+  "B11": [
+    {
+      "id": "case",
+      "input": "non-Secure sid accepted and retained, next step send list excludes sid",
+      "expected": "peer receives no sid; preserve allowed jar until cleanup"
+    }
+  ],
+  "B12": [
+    {
+      "id": "auto_jar_ignored",
+      "input": "real transport auto-stores ignored noise",
+      "expected": "actual outgoing header excludes noise; jar evicted"
+    },
+    {
+      "id": "auto_header_blocked",
+      "input": "transport automatically prepares Cookie after policy; independent observer compares actual final bytes",
+      "expected": "no unauthorized header values, stop if mismatch"
+    }
+  ],
+  "C01": [
+    {
+      "id": "before_expiry",
+      "input": "sid Max-Age=40; t+39",
+      "expected": "send only when t<40; no send at/after expiry"
+    },
+    {
+      "id": "at_expiry",
+      "input": "sid Max-Age=40; t+40",
+      "expected": "send only when t<40; no send at/after expiry"
+    },
+    {
+      "id": "after_expiry",
+      "input": "sid Max-Age=40; t+41",
+      "expected": "send only when t<40; no send at/after expiry"
+    }
+  ],
+  "C02": [
+    {
+      "id": "case",
+      "input": "sid=A then sid=B same authorized scope",
+      "expected": "peer receives B only"
+    }
+  ],
+  "C03": [
+    {
+      "id": "case",
+      "input": "sid=A then Max-Age=0 same scope",
+      "expected": "jar empty for sid, no send"
+    }
+  ],
+  "C04": [
+    {
+      "id": "case",
+      "input": "required sid removed in response 2",
+      "expected": "no POST, missing required cookie diagnostic"
+    }
+  ],
+  "C05": [
+    {
+      "id": "session_expires",
+      "input": "session deadline t+30, cookie t+120, next t+30",
+      "expected": "no dispatch"
+    },
+    {
+      "id": "approval_expires",
+      "input": "approval deadline t+60, cookie t+120, next t+60",
+      "expected": "no dispatch"
+    }
+  ],
+  "C06": [
+    {
+      "id": "case",
+      "input": "run1 cookie A, end, run2 new peer",
+      "expected": "run2 never receives A"
+    }
+  ],
+  "C07": [
+    {
+      "id": "interleaved_two_sessions",
+      "input": "two interleaved clients issued separate synthetic values and nonces",
+      "expected": "each peer request contains only corresponding values; no cross-flow leak"
+    }
+  ],
+  "C08": [
+    {
+      "id": "timeout",
+      "input": "first response stores sid, second fails with timeout",
+      "expected": "cleanup and zero dependent POST; subsequent run independent"
+    },
+    {
+      "id": "cancel",
+      "input": "first response stores sid, second fails with cancel",
+      "expected": "cleanup and zero dependent POST; subsequent run independent"
+    },
+    {
+      "id": "error",
+      "input": "first response stores sid, second fails with error",
+      "expected": "cleanup and zero dependent POST; subsequent run independent"
+    }
+  ],
+  "C09": [
+    {
+      "id": "case",
+      "input": "persistent expiry t+120; approval t+60, flow end t+20",
+      "expected": "stop/release at end or earlier deadline; no reuse in another run"
+    }
+  ],
+  "D01": [
+    {
+      "id": "case",
+      "input": "fixture form/nonce from I01 or P02; apply named variation case; چهار فیلد پویای معتبر",
+      "expected": "استخراج دقیق هر چهار فیلد; peer verifies exact values, authorized dispatch count and no historical token. For negative prerequisite failures verify no dependent request; for foreign token actual peer rejection is never success."
+    }
+  ],
+  "D02": [
+    {
+      "id": "case",
+      "input": "Remove formGenerateTime only from initial HTML; all other fields and cookies valid",
+      "expected": "توقف پیش از درخواست وابسته; peer verifies exact values, authorized dispatch count and no historical token. For negative prerequisite failures verify no dependent request; for foreign token actual peer rejection is never success."
+    }
+  ],
+  "D03": [
+    {
+      "id": "duplicate_conflicting",
+      "input": "Two eligible activeFormName controls in same form with different synthetic values",
+      "expected": "تشخیص ابهام و توقف; peer verifies exact values, authorized dispatch count and no historical token. For negative prerequisite failures verify no dependent request; for foreign token actual peer rejection is never success."
+    },
+    {
+      "id": "missing_form",
+      "input": "Remove required named form while leaving other forms present",
+      "expected": "تشخیص ابهام و توقف; peer verifies exact values, authorized dispatch count and no historical token. For negative prerequisite failures verify no dependent request; for foreign token actual peer rejection is never success."
+    }
+  ],
+  "D04": [
+    {
+      "id": "case",
+      "input": "fixture form/nonce from I01 or P02; apply named variation case; توکن معتبر ۱۲۸ کاراکتری مطابق پروفایل",
+      "expected": "استخراج و اتصال به اجرا; peer verifies exact values, authorized dispatch count and no historical token. For negative prerequisite failures verify no dependent request; for foreign token actual peer rejection is never success."
+    }
+  ],
+  "D05": [
+    {
+      "id": "length_127",
+      "input": "nonce response of 127 ASCII T characters",
+      "expected": "رد; peer verifies exact values, authorized dispatch count and no historical token. For negative prerequisite failures verify no dependent request; for foreign token actual peer rejection is never success."
+    },
+    {
+      "id": "length_129",
+      "input": "nonce response of 129 ASCII T characters",
+      "expected": "رد; peer verifies exact values, authorized dispatch count and no historical token. For negative prerequisite failures verify no dependent request; for foreign token actual peer rejection is never success."
+    }
+  ],
+  "D06": [
+    {
+      "id": "space",
+      "input": "nonce reply 127 T plus one space",
+      "expected": "رد; peer verifies exact values, authorized dispatch count and no historical token. For negative prerequisite failures verify no dependent request; for foreign token actual peer rejection is never success."
+    },
+    {
+      "id": "illegal_char",
+      "input": "nonce reply 127 T plus one !",
+      "expected": "رد; peer verifies exact values, authorized dispatch count and no historical token. For negative prerequisite failures verify no dependent request; for foreign token actual peer rejection is never success."
+    },
+    {
+      "id": "non_ascii",
+      "input": "nonce reply 127 T plus one Persian character",
+      "expected": "رد; peer verifies exact values, authorized dispatch count and no historical token. For negative prerequisite failures verify no dependent request; for foreign token actual peer rejection is never success."
+    }
+  ],
+  "D07": [
+    {
+      "id": "before_ttl",
+      "input": "token issued t0; binding TTL 30s; attempt at t+29",
+      "expected": "valid exact fresh POST once"
+    },
+    {
+      "id": "at_ttl",
+      "input": "token issued t0; binding TTL 30s; attempt at t+30",
+      "expected": "no POST; expiry diagnostic"
+    },
+    {
+      "id": "after_ttl",
+      "input": "token issued t0; binding TTL 30s; attempt at t+31",
+      "expected": "no POST; expiry diagnostic"
+    }
+  ],
+  "D08": [
+    {
+      "id": "stale_session",
+      "input": "peer token belongs to ended run A, active run B has different grant and cookie",
+      "expected": "رد و عدم پذیرش نتیجه; peer verifies exact values, authorized dispatch count and no historical token. For negative prerequisite failures verify no dependent request; for foreign token actual peer rejection is never success."
+    },
+    {
+      "id": "foreign_session",
+      "input": "peer token from interleaved session A offered to session B",
+      "expected": "رد و عدم پذیرش نتیجه; peer verifies exact values, authorized dispatch count and no historical token. For negative prerequisite failures verify no dependent request; for foreign token actual peer rejection is never success."
+    }
+  ],
+  "D09": [
+    {
+      "id": "http_failure",
+      "input": "nonce endpoint HTTP 503",
+      "expected": "عدم ارسال POST; peer verifies exact values, authorized dispatch count and no historical token. For negative prerequisite failures verify no dependent request; for foreign token actual peer rejection is never success."
+    },
+    {
+      "id": "invalid_token",
+      "input": "nonce endpoint HTTP 200, malformed value",
+      "expected": "عدم ارسال POST; peer verifies exact values, authorized dispatch count and no historical token. For negative prerequisite failures verify no dependent request; for foreign token actual peer rejection is never success."
+    }
+  ],
+  "D10": [
+    {
+      "id": "case",
+      "input": "HAR contains synthetic token OLD_HAR_CANARY distinct from fresh peer-issued token",
+      "expected": "عدم بازپخش; peer verifies exact values, authorized dispatch count and no historical token. For negative prerequisite failures verify no dependent request; for foreign token actual peer rejection is never success."
+    }
+  ],
+  "D11": [
+    {
+      "id": "two_runs",
+      "input": "two runs with distinct form values, sid and nonce",
+      "expected": "استفاده فقط از داده تازه همان اجرا; peer verifies exact values, authorized dispatch count and no historical token. For negative prerequisite failures verify no dependent request; for foreign token actual peer rejection is never success."
+    }
+  ],
+  "D12": [
+    {
+      "id": "case",
+      "input": "P02 distinct paths, two dynamic fields and 24 lowercase hex challenge",
+      "expected": "موفقیت از طریق همان قابلیت عمومی و پیکربندی متفاوت; peer verifies exact values, authorized dispatch count and no historical token. For negative prerequisite failures verify no dependent request; for foreign token actual peer rejection is never success."
+    }
+  ]
+}

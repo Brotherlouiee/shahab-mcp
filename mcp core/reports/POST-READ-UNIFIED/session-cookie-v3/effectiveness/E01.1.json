@@ -1,0 +1,9 @@
+{
+  "requirement": "E01.1",
+  "method": "Independent TLS server rejects wrong sequence/nonce/cookie/body and checks every field; paired positive and invalid dependency variants with exact downstream counts; direct pinned byte comparisons for both I01/I02.",
+  "tests": [
+    "I01",
+    "I02"
+  ],
+  "expected": "All named baseline and negative controls pass; independently observed contrast changes result as predicted. Missing evidence, circular oracle, skip, crash or unsupported assertion => NOT ACCEPTABLE."
+}

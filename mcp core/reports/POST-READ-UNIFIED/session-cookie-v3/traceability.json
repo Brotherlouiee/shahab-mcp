@@ -1,0 +1,1147 @@
+{
+  "mapping": {
+    "A01": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_policy.py"
+    },
+    "A02": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_policy.py"
+    },
+    "A03": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_policy.py"
+    },
+    "A04": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_policy.py"
+    },
+    "A05": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_policy.py"
+    },
+    "A06": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_policy.py"
+    },
+    "A07": {
+      "primary": "E03.1",
+      "related": [
+        "E01.5",
+        "E03.1",
+        "U06",
+        "U08"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_policy.py"
+    },
+    "A08": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_policy.py"
+    },
+    "A09": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_policy.py"
+    },
+    "A10": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_policy.py"
+    },
+    "A11": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_policy.py"
+    },
+    "A12": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_policy.py"
+    },
+    "A13": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_policy.py"
+    },
+    "L01": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L02": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L03": {
+      "primary": "E03.2",
+      "related": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L04": {
+      "primary": "E03.2",
+      "related": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L05": {
+      "primary": "E03.2",
+      "related": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L06": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L07": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L08": {
+      "primary": "E03.1",
+      "related": [
+        "A01.5",
+        "A04.5",
+        "E03.1",
+        "U06",
+        "U08"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L09": {
+      "primary": "E03.1",
+      "related": [
+        "A01.5",
+        "A04.5",
+        "E03.1",
+        "U06",
+        "U08"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L10": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L11": {
+      "primary": "E03.1",
+      "related": [
+        "E01.5",
+        "E03.1",
+        "U06",
+        "U08"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L12": {
+      "primary": "E03.1",
+      "related": [
+        "E01.5",
+        "E03.1",
+        "U06",
+        "U08"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L13": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L14": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L15": {
+      "primary": "E03.3",
+      "related": [
+        "E03.1",
+        "E03.3",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L16": {
+      "primary": "E03.3",
+      "related": [
+        "E03.1",
+        "E03.3",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L17": {
+      "primary": "E03.3",
+      "related": [
+        "E03.1",
+        "E03.3",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L18": {
+      "primary": "E03.2",
+      "related": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L19": {
+      "primary": "E03.2",
+      "related": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L20": {
+      "primary": "E03.2",
+      "related": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L21": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L22": {
+      "primary": "E03.2",
+      "related": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L23": {
+      "primary": "E03.2",
+      "related": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L24": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L25": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L26": {
+      "primary": "E03.1",
+      "related": [
+        "E01.5",
+        "E03.1",
+        "U06",
+        "U08"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L27": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "L28": {
+      "primary": "E05.2",
+      "related": [
+        "E03.1",
+        "E05.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_legacy.py"
+    },
+    "B01": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_wire.py"
+    },
+    "B02": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_wire.py"
+    },
+    "B03": {
+      "primary": "E03.1",
+      "related": [
+        "E01.5",
+        "E03.1",
+        "U06",
+        "U08"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_wire.py"
+    },
+    "B04": {
+      "primary": "E03.1",
+      "related": [
+        "A01.5",
+        "A04.5",
+        "E03.1",
+        "U06",
+        "U08"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_wire.py"
+    },
+    "B05": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_wire.py"
+    },
+    "B06": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_wire.py"
+    },
+    "B07": {
+      "primary": "E03.1",
+      "related": [
+        "A03.3",
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_wire.py"
+    },
+    "B08": {
+      "primary": "E03.2",
+      "related": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_wire.py"
+    },
+    "B09": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_wire.py"
+    },
+    "B10": {
+      "primary": "E03.2",
+      "related": [
+        "A01.8",
+        "E01.3",
+        "E03.1",
+        "E03.2",
+        "E05.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_wire.py"
+    },
+    "B11": {
+      "primary": "E03.1",
+      "related": [
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_wire.py"
+    },
+    "B12": {
+      "primary": "E03.1",
+      "related": [
+        "A03.3",
+        "E03.1",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_wire.py"
+    },
+    "C01": {
+      "primary": "E03.2",
+      "related": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py"
+    },
+    "C02": {
+      "primary": "E03.2",
+      "related": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py"
+    },
+    "C03": {
+      "primary": "E03.2",
+      "related": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py"
+    },
+    "C04": {
+      "primary": "E03.2",
+      "related": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py"
+    },
+    "C05": {
+      "primary": "E03.2",
+      "related": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py"
+    },
+    "C06": {
+      "primary": "E03.2",
+      "related": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py"
+    },
+    "C07": {
+      "primary": "E03.2",
+      "related": [
+        "A01.8",
+        "E01.3",
+        "E03.1",
+        "E03.2",
+        "E05.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py"
+    },
+    "C08": {
+      "primary": "E03.2",
+      "related": [
+        "A01.8",
+        "E01.3",
+        "E03.1",
+        "E03.2",
+        "E05.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py"
+    },
+    "C09": {
+      "primary": "E03.2",
+      "related": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_lifecycle.py"
+    },
+    "D01": {
+      "primary": "E04.1",
+      "related": [
+        "D03.1",
+        "D04.2",
+        "E01.1",
+        "E02.4",
+        "E04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_bindings.py"
+    },
+    "D02": {
+      "primary": "E04.1",
+      "related": [
+        "D03.1",
+        "D04.2",
+        "E01.1",
+        "E02.4",
+        "E04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_bindings.py"
+    },
+    "D03": {
+      "primary": "E04.1",
+      "related": [
+        "D03.1",
+        "D04.2",
+        "E01.1",
+        "E02.4",
+        "E04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_bindings.py"
+    },
+    "D04": {
+      "primary": "E04.1",
+      "related": [
+        "D03.1",
+        "D04.2",
+        "E01.1",
+        "E02.4",
+        "E04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_bindings.py"
+    },
+    "D05": {
+      "primary": "E04.1",
+      "related": [
+        "D03.1",
+        "D04.2",
+        "E01.1",
+        "E02.4",
+        "E04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_bindings.py"
+    },
+    "D06": {
+      "primary": "E04.1",
+      "related": [
+        "D03.1",
+        "D04.2",
+        "E01.1",
+        "E02.4",
+        "E04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_bindings.py"
+    },
+    "D07": {
+      "primary": "E04.1",
+      "related": [
+        "D03.1",
+        "D04.2",
+        "E01.1",
+        "E02.4",
+        "E04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_bindings.py"
+    },
+    "D08": {
+      "primary": "E04.1",
+      "related": [
+        "D03.1",
+        "D04.2",
+        "E01.1",
+        "E02.4",
+        "E04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_bindings.py"
+    },
+    "D09": {
+      "primary": "E04.1",
+      "related": [
+        "D03.1",
+        "D04.2",
+        "E01.1",
+        "E02.4",
+        "E04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_bindings.py"
+    },
+    "D10": {
+      "primary": "E04.1",
+      "related": [
+        "D03.1",
+        "D04.2",
+        "E01.1",
+        "E02.4",
+        "E04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_bindings.py"
+    },
+    "D11": {
+      "primary": "E04.1",
+      "related": [
+        "D03.1",
+        "D04.2",
+        "E01.1",
+        "E02.4",
+        "E04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_bindings.py"
+    },
+    "D12": {
+      "primary": "E04.1",
+      "related": [
+        "D03.1",
+        "D04.2",
+        "E01.1",
+        "E02.4",
+        "E04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_bindings.py"
+    },
+    "E01": {
+      "primary": "G04.1",
+      "related": [
+        "B03.1",
+        "D01.1",
+        "G04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_har.py"
+    },
+    "E02": {
+      "primary": "G04.1",
+      "related": [
+        "B03.1",
+        "D01.1",
+        "G04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_har.py"
+    },
+    "E03": {
+      "primary": "G04.1",
+      "related": [
+        "B03.1",
+        "D01.1",
+        "G04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_har.py"
+    },
+    "E04": {
+      "primary": "G04.1",
+      "related": [
+        "B03.1",
+        "D01.1",
+        "G04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_har.py"
+    },
+    "E05": {
+      "primary": "G04.1",
+      "related": [
+        "B03.1",
+        "D01.1",
+        "G04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_har.py"
+    },
+    "E06": {
+      "primary": "G04.1",
+      "related": [
+        "B03.1",
+        "D01.1",
+        "G04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_har.py"
+    },
+    "E07": {
+      "primary": "D01.1",
+      "related": [
+        "B03.1",
+        "D01.1",
+        "G04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_har.py"
+    },
+    "E08": {
+      "primary": "D01.1",
+      "related": [
+        "B03.1",
+        "D01.1",
+        "G04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_har.py"
+    },
+    "E09": {
+      "primary": "G04.1",
+      "related": [
+        "B03.1",
+        "D01.1",
+        "G04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_har.py"
+    },
+    "E10": {
+      "primary": "G04.1",
+      "related": [
+        "B03.1",
+        "D01.1",
+        "G04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_har.py"
+    },
+    "E11": {
+      "primary": "G04.1",
+      "related": [
+        "B03.1",
+        "D01.1",
+        "G04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_har.py"
+    },
+    "E12": {
+      "primary": "G04.1",
+      "related": [
+        "B03.1",
+        "D01.1",
+        "G04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_har.py"
+    },
+    "E13": {
+      "primary": "G04.1",
+      "related": [
+        "B03.1",
+        "D01.1",
+        "G04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_har.py"
+    },
+    "E14": {
+      "primary": "G02.1",
+      "related": [
+        "B03.1",
+        "D01.1",
+        "G02.1",
+        "G04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_har.py"
+    },
+    "E15": {
+      "primary": "U13",
+      "related": [
+        "B03.1",
+        "D01.1",
+        "G04.1",
+        "U13"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_har.py"
+    },
+    "E16": {
+      "primary": "G04.1",
+      "related": [
+        "B03.1",
+        "D01.1",
+        "G04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_har.py"
+    },
+    "E17": {
+      "primary": "G04.1",
+      "related": [
+        "B03.1",
+        "D01.1",
+        "G04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_har.py"
+    },
+    "F01": {
+      "primary": "F01.2",
+      "related": [
+        "A06.1",
+        "E05.2",
+        "F01.2"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_diagnostics.py"
+    },
+    "F02": {
+      "primary": "F01.2",
+      "related": [
+        "A06.1",
+        "E05.2",
+        "F01.2"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_diagnostics.py"
+    },
+    "F03": {
+      "primary": "F01.2",
+      "related": [
+        "A06.1",
+        "E05.2",
+        "F01.2"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_diagnostics.py"
+    },
+    "F04": {
+      "primary": "F01.2",
+      "related": [
+        "A06.1",
+        "E05.2",
+        "F01.2"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_diagnostics.py"
+    },
+    "F05": {
+      "primary": "F01.2",
+      "related": [
+        "A06.1",
+        "E05.2",
+        "F01.2"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_diagnostics.py"
+    },
+    "F06": {
+      "primary": "E05.2",
+      "related": [
+        "A06.1",
+        "E05.2",
+        "F01.2"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_diagnostics.py"
+    },
+    "F07": {
+      "primary": "F01.2",
+      "related": [
+        "A06.1",
+        "E05.2",
+        "F01.2"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_diagnostics.py"
+    },
+    "I01": {
+      "primary": "E01.1",
+      "related": [
+        "E01.1",
+        "F02.1",
+        "F04.1",
+        "G02.1",
+        "G03.1",
+        "U06",
+        "U10"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_integration.py"
+    },
+    "I02": {
+      "primary": "E01.1",
+      "related": [
+        "E01.1",
+        "F02.1",
+        "F04.1",
+        "G02.1",
+        "G03.1",
+        "U06",
+        "U10"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_integration.py"
+    },
+    "P02": {
+      "primary": "U06",
+      "related": [
+        "E01.1",
+        "G05.1",
+        "U06",
+        "U09"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_integration.py"
+    },
+    "P03": {
+      "primary": "U06",
+      "related": [
+        "E01.1",
+        "G05.1",
+        "U06",
+        "U09"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_integration.py"
+    },
+    "K01": {
+      "primary": "U13",
+      "related": [
+        "U13"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_gates.py"
+    },
+    "K02": {
+      "primary": "F04.1",
+      "related": [
+        "F04.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_gates.py"
+    },
+    "K03": {
+      "primary": "U14",
+      "related": [
+        "U14"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_gates.py"
+    },
+    "K04": {
+      "primary": "G06.1",
+      "related": [
+        "G06.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_gates.py"
+    },
+    "K05": {
+      "primary": "G06.1",
+      "related": [
+        "G06.1"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_gates.py"
+    },
+    "K06": {
+      "primary": "U08",
+      "related": [
+        "U08"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_gates.py"
+    },
+    "K07": {
+      "primary": "U14",
+      "related": [
+        "U14"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_gates.py"
+    },
+    "K08": {
+      "primary": "U01",
+      "related": [
+        "U01"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_gates.py"
+    },
+    "K09": {
+      "primary": "U15",
+      "related": [
+        "U15"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_gates.py"
+    },
+    "K10": {
+      "primary": "G03.1",
+      "related": [
+        "F02.1",
+        "F04.1",
+        "G02.1",
+        "G03.1",
+        "U06",
+        "U10"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_gates.py"
+    },
+    "K11": {
+      "primary": "G02.1",
+      "related": [
+        "F02.1",
+        "F04.1",
+        "G02.1",
+        "G03.1",
+        "U06",
+        "U10"
+      ],
+      "test_file": "mcp core/tests_candidate/test_session_cookie_gates.py"
+    }
+  },
+  "faults": {
+    "M01": {
+      "test": "L11",
+      "path": "mcp core/src/shahab_mcp_core/read_cookies.py"
+    },
+    "M02": {
+      "test": "L13",
+      "path": "mcp core/src/shahab_mcp_core/read_cookies.py"
+    },
+    "M03": {
+      "test": "L25",
+      "path": "mcp core/src/shahab_mcp_core/read_cookies.py"
+    },
+    "M04": {
+      "test": "B05",
+      "path": "mcp core/src/shahab_mcp_core/read_cookies.py"
+    },
+    "M05": {
+      "test": "L06",
+      "path": "mcp core/src/shahab_mcp_core/read_cookies.py"
+    },
+    "M06": {
+      "test": "L09",
+      "path": "mcp core/src/shahab_mcp_core/read_cookies.py"
+    },
+    "M07a": {
+      "test": "L24",
+      "path": "mcp core/src/shahab_mcp_core/read_cookies.py"
+    },
+    "M07b": {
+      "test": "L24",
+      "path": "mcp core/src/shahab_mcp_core/read_cookies.py"
+    },
+    "M08a": {
+      "test": "L18",
+      "path": "mcp core/src/shahab_mcp_core/read_cookies.py"
+    },
+    "M08b": {
+      "test": "L23",
+      "path": "mcp core/src/shahab_mcp_core/read_cookies.py"
+    },
+    "M09": {
+      "test": "L22",
+      "path": "mcp core/src/shahab_mcp_core/source.py"
+    },
+    "M10a": {
+      "test": "L16",
+      "path": "mcp core/src/shahab_mcp_core/read_cookies.py"
+    },
+    "M10b": {
+      "test": "L16",
+      "path": "mcp core/src/shahab_mcp_core/read_cookies.py"
+    },
+    "M10c": {
+      "test": "L17",
+      "path": "mcp core/src/shahab_mcp_core/read_cookies.py"
+    },
+    "M11a": {
+      "test": "D10",
+      "path": "mcp core/src/shahab_mcp_core/read_plan.py"
+    },
+    "M11b": {
+      "test": "D08",
+      "path": "mcp core/src/shahab_mcp_core/read_plan.py"
+    },
+    "M12": {
+      "test": "D07",
+      "path": "mcp core/src/shahab_mcp_core/read_plan.py"
+    },
+    "M13a": {
+      "test": "K11",
+      "path": "mcp core/src/shahab_mcp_core/read_fields.py"
+    },
+    "M13b": {
+      "test": "K11",
+      "path": "mcp core/src/shahab_mcp_core/read_fields.py"
+    },
+    "M14a": {
+      "test": "E09",
+      "path": "mcp core/scripts/owner_branches.py"
+    },
+    "M14b": {
+      "test": "E17",
+      "path": "mcp core/scripts/owner_branches.py"
+    },
+    "M15": {
+      "test": "D09",
+      "path": "mcp core/src/shahab_mcp_core/read_plan.py"
+    },
+    "M16": {
+      "test": "C07",
+      "path": "mcp core/src/shahab_mcp_core/source.py"
+    },
+    "M17": {
+      "test": "F06",
+      "path": "mcp core/scripts/owner_branches.py"
+    },
+    "M18": {
+      "test": "F01",
+      "path": "mcp core/src/shahab_mcp_core/read_flow.py"
+    },
+    "M19": {
+      "test": "B12",
+      "path": "mcp core/src/shahab_mcp_core/source.py"
+    },
+    "M20": {
+      "test": "B06",
+      "path": "mcp core/src/shahab_mcp_core/read_cookies.py"
+    }
+  },
+  "note": "Related IDs are trace references only; no full acceptance inference."
+}
