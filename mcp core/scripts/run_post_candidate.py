@@ -162,6 +162,9 @@ if mode=="fixture":
     page=0
     def observe(req):
         global page
+        if scenario=="owner-branches":
+            from owner_branch_peer import respond
+            return respond(req)
         if scenario.startswith("legacy-"):
             from legacy_peer import respond
             return respond(scenario[7:], req)
@@ -183,6 +186,15 @@ def mark_dispatch(folder, pin):
     """Create the one-use record atomically after all checks, before any dispatch."""
     with (folder/"dispatch.started").open("x", encoding="ascii") as marker:
         marker.write(pin)
+
+
+class OwnerReadFailure(Exception):
+    def __init__(self, requests, code):
+        self.requests = requests
+        self.code = code if code in {"tls_error","timeout","invalid_read_flow","invalid_read_response",
+            "network_error","response_too_large","read_denied","invalid_projection","invalid_content_type",
+            "http_error","invalid_response","invalid_read_result","access_denied"} else "read_rejected"
+        super().__init__(self.code)
 
 
 def owner_result(result, evidence):
@@ -234,6 +246,8 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
         async with asyncio.timeout(policy["seconds"]), Client(params,read_timeout_seconds=policy["seconds"]) as client:
             require(len((await client.list_tools()).tools)==15)
             result = (await client.call_tool(loaded.profile.tool_prefix+"_"+rule["operation"],args)).structured_content
+            if live and result["status"] not in ("ok","not_found","partial"):
+                raise OwnerReadFailure(h.requests,(result.get("error") or {}).get("code"))
             require(result["status"] in ("ok","not_found") or live and result["status"]=="partial")
     finally:
         h.close()
@@ -251,7 +265,7 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
     require(len(pairs)==h.requests)
     evidence=dict(status="PENDING_OWNER_REVIEW" if live else "PREFLIGHT_PASS",requests=h.requests,
                   decoded_bytes=h.used,records=len(rows),policy=pins[folder/"policy.json"],receipts=pairs)
-    if live:
+    if live or scenario=="owner-branches":
         return owner_result(result, evidence)
     return evidence
 
