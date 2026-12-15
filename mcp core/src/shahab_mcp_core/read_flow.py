@@ -101,24 +101,26 @@ def first_page(rule):
         return {"page":1, "offset":0, "cursor":None}[rule["paging"]["kind"]]
 
 
-def step_spec(rule, index):
+def step_spec(rule, index, destination=None):
     if "steps" in rule:
         from .read_plan import at
-        step = at(rule, index)
+        step = at(rule, index, destination)
         return step["method"], step["url"], step["accept"]+(";q="+step["quality"] if "quality" in step else "")
     if index == 0 and rule["form"]:
         return "GET", rule["form"], "text/html"
     return "POST", rule["url"], rule["accept"]
 
 
-def scope_for(bank, session, run, rule, index, parent):
+def scope_for(bank, session, run, rule, index, parent, destination=None):
     scope = [bank, session, run, rule["operation"], rule["contract"], index, parent,
             sha256(json.dumps(rule, separators=(",",":")).encode()).hexdigest()]
     if "steps" in rule:
         from .read_plan import at
         if "resources" in rule:
-            step = at(rule,index)
+            step = at(rule,index,destination)
             options={key:step[key] for key in ("wire","on_status","provider","precondition") if key in step}
+            if destination is not None:
+                options["destination_v1"] = step["url"]
             if step.get("public_headers"):
                 options["public_headers"] = list(step["public_headers"])
             if "response_charset" in step:
@@ -265,10 +267,10 @@ def _steps(client, session, run, rule, limit):
     return response(status, {"items": rows}, sources=sources, freshness="live")
 
 
-def dispatch(client, session, run, rule, index, parent, body, mime, extra, expires, *, stream_output=None):
+def dispatch(client, session, run, rule, index, parent, body, mime, extra, expires, *, stream_output=None, destination=None):
     bank = client.profile.profile
-    method, url, accept = step_spec(rule, index)
-    scope = scope_for(bank.bank_id, session, run, rule, index, parent)
+    method, url, accept = step_spec(rule, index, destination)
+    scope = scope_for(bank.bank_id, session, run, rule, index, parent, destination)
     body_hash = sha256(body or b"").hexdigest()
     protected = {k:sha256(v.encode()).hexdigest() for k,v in extra.items()}
     identity = wire_digest(method, url, mime, accept, body_hash, protected, scope)
