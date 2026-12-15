@@ -46,3 +46,5 @@ jobs:
             ${{ runner.temp }}/r17-source.log
             ${{ runner.temp }}/r17-historical.log
           if-no-files-found: warn
+
+# Correction: complete fixture step shape and cross-check partial HAR representation.
