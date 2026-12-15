@@ -119,6 +119,17 @@ def locate(node, path):
     return node
 
 
+def _document_text(result):
+    encoding = getattr(result, "response_charset", None)
+    if encoding is None:
+        return result.body.decode("utf8")
+    # The explicitly approved response encoding is carried from the same
+    # host-bound step; BOM and strict decoding use the existing text codec.
+    from .read_payload import text_value
+    return text_value("html" if result.content_type=="text/html" else "text",
+                      result.body, {"charset": encoding})
+
+
 def document(result):
     mime = result.content_type
     if mime == "application/json":
@@ -128,12 +139,12 @@ def document(result):
         return data
     if mime == "text/html":
         from bs4 import BeautifulSoup
-        raw = result.body.decode("utf8")
+        raw = _document_text(result)
         dom = BeautifulSoup(raw, "html.parser")
         dom._read_exact = raw
         return dom
     if mime == "text/plain":
-        return result.body.decode("utf8").strip()
+        return _document_text(result).strip()
     root = safe_xml(result.body)
     if any(n.tag.rsplit("}", 1)[-1].lower() in ("fault", "error", "errors") for n in root.iter()):
         raise ValueError("application_error")
