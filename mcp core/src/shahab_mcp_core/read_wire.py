@@ -71,6 +71,78 @@ def _gzip_members(raw, ceiling):
             return bytes(out)
 
 
+# Preserve the existing decoder's window memory bound (32 MiB). This is
+# distinct from the per-response decoded byte budget and expansion ratio.
+_ZSTD_WINDOW_KIB = 32768
+
+
+def _zstd_frames(raw, ceiling):
+    """RFC 8878 frame sequences; feed whole bounded blocks to native zstd.
+
+    The framing walk only determines byte boundaries. Native libzstd still
+    validates and decodes each block, dictionary requirement, and checksum.
+    No allocation based on unknown content size and no silent truncated EOF.
+    """
+    import zstandard as zstd
+
+    out = bytearray()
+    offset = 0
+
+    def append(decoded):
+        check(len(decoded) <= ceiling - len(out))
+        out.extend(decoded)
+
+    check(bool(raw))
+    try:
+        while offset < len(raw):
+            check(len(raw) - offset >= 4)
+            magic = int.from_bytes(raw[offset:offset + 4], "little")
+            if 0x184D2A50 <= magic <= 0x184D2A5F:
+                # The bytes in a skippable frame are not decoded content.
+                check(len(raw) - offset >= 8)
+                size = int.from_bytes(raw[offset + 4:offset + 8], "little")
+                check(size <= len(raw) - offset - 8)
+                offset += 8 + size
+                continue
+            check(magic == 0xFD2FB528)
+            head = raw[offset:offset + 18]  # maximum complete frame header, including magic
+            header_size = zstd.frame_header_size(head)
+            check(header_size <= len(raw) - offset)
+            params = zstd.get_frame_parameters(head)
+            check(params.window_size <= _ZSTD_WINDOW_KIB * 1024)
+            # Dictionary bytes are not supplied by this wire policy.
+            check(params.dict_id == 0)
+            if params.content_size != zstd.CONTENTSIZE_UNKNOWN:
+                check(0 <= params.content_size <= ceiling - len(out))
+            decoder = zstd.ZstdDecompressor(max_window_size=_ZSTD_WINDOW_KIB).decompressobj()
+            before = len(out)
+            append(decoder.decompress(raw[offset:offset + header_size]))
+            offset += header_size
+            while True:
+                check(len(raw) - offset >= 3 and not decoder.eof)
+                block = int.from_bytes(raw[offset:offset + 3], "little")
+                last, kind, size = bool(block & 1), (block >> 1) & 3, block >> 3
+                # RFC block maximum is 128 KiB, not a product-specific cap.
+                check(kind != 3 and size <= 128 * 1024)
+                end = offset + 3 + (1 if kind == 1 else size)
+                check(end <= len(raw))
+                append(decoder.decompress(raw[offset:end]))
+                offset = end
+                check(not decoder.unused_data)
+                if last:
+                    break
+            if params.has_checksum:
+                check(not decoder.eof and len(raw) - offset >= 4)
+                append(decoder.decompress(raw[offset:offset + 4]))
+                offset += 4
+            check(decoder.eof and not decoder.unused_data)
+            if params.content_size != zstd.CONTENTSIZE_UNKNOWN:
+                check(len(out) - before == params.content_size)
+    except zstd.ZstdError:
+        raise ValueError("invalid_read_contract") from None
+    return bytes(out)
+
+
 def decode(raw,codes,limit,ratio):
     ceiling=min(limit,ratio*len(raw))
     for code in reversed(codes):
@@ -86,10 +158,7 @@ def decode(raw,codes,limit,ratio):
             raw=decoder.process(raw,output_buffer_limit=ceiling+1)
             check(decoder.is_finished())
         elif code=="zstd":
-            import zstandard as zstd
-            check(zstd.frame_content_size(raw)<=ceiling)
-            raw=zstd.ZstdDecompressor(max_window_size=32768).decompress(
-                raw,max_output_size=ceiling+1,allow_extra_data=False)
+            raw=_zstd_frames(raw,ceiling)
         else:
             raise ValueError("invalid_encoding")
         check(len(raw)<=ceiling)
