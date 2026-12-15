@@ -203,7 +203,7 @@ def build(initial, target, labels, nonce_query, evidence, run_id, seconds=600):
 
 def configure_session(docs, strategy, modes=None):
     """Apply the exact reviewed slots to the existing generic step policy."""
-    require(strategy in ("selective","full","explicit"), "COOKIE_STRATEGY")
+    require(strategy in ("selective","full","explicit","observed-v1"), "COOKIE_STRATEGY")
     rule = docs[2]["reads"][0]
     host = urlsplit(rule["steps"][0]["url"]).hostname
     initial, nonce, post = rule["steps"]
@@ -228,7 +228,28 @@ def configure_session(docs, strategy, modes=None):
     initial["set"] = list(slots)
     post["send"] = [k for k,v in slots.items() if v["policy_v2"]["mode"]!="ignore"]
     nonce["send"] = [k for k in post["send"] if slots[k]["path"]=="/"]
+    if strategy=="observed-v1":
+        apply_observed_session(rule,host)
     return docs
+
+
+def apply_observed_session(rule,host):
+    """Load exact live-observed receipt/send policy; retain historical strategies."""
+    observed=template("session-observed-v1")
+    require(observed["version"]==1 and bool(observed["evidence"]), "COOKIE_PROFILE")
+    slots=rule["cookies"]
+    for key,attrs in observed["additional_slots"].items():
+        require(key not in slots and attrs["mode"]=="ignore", "COOKIE_PROFILE")
+        slots[key]=dict(name=attrs["name"],origin=host,domain=None if attrs["host_only"] else host,
+            path=attrs["path"],http_only=attrs["http_only"],same_site=attrs["same_site"],
+            policy_v2=dict(mode="ignore",secure=attrs["secure"],persistent=attrs["persistent"]))
+    require([s["id"] for s in rule["steps"]]==["initial","nonce","lookup"],"COOKIE_PROFILE")
+    for step in rule["steps"]:
+        name=step["id"]
+        step["set"]=observed["receive"][name]
+        step["send"]=observed["send"][name]
+        require(all(k in slots for k in step["set"]+step["send"]), "COOKIE_PROFILE")
+        require(all(slots[k]["policy_v2"]["mode"]!="ignore" for k in step["send"]), "COOKIE_PROFILE")
 
 
 def encoded(doc):
@@ -354,7 +375,8 @@ def main():
         print("selective = retain two Secure slots, drop two non-Secure slots")
         print("full = retain all four slots for this HTTPS run only")
         print("explicit = independently choose required, optional or ignore for every observed slot")
-        strategy=input("Type selective, full or explicit: ").strip()
+        print("observed-v1 = successful live selective policy, including exact nonce and lookup receipts; no new outbound cookies")
+        strategy=input("Type observed-v1, selective, full or explicit: ").strip()
         modes=None
         if strategy=="explicit":
             profiles=strict_loads((TEMPLATES/"tourism"/"session-slots.json").read_bytes())
