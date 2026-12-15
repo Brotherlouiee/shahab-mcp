@@ -56,3 +56,5 @@ jobs:
 # R17 fourth checkpoint correction: RPC fixture projection, bounded GraphQL queue and exact HTTP batch members.
 
 # R17 checkpoint 05: explicit public timestamp projection and offset validation.
+
+# R17 checkpoint 06: error-named data requires explicit independently approved shape.
