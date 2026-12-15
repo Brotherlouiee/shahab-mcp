@@ -143,6 +143,7 @@ def mime(spec):
         check(value==manifest(opts)["mime"])
     if kind=="multipart":
         boundary=opts["boundary"]
+        check(opts.get("boundary_mode","legacy") in ("legacy","rfc2046"))
         check((typ=="multipart/form-data")==bool(opts.get("form_data")))
         from email.message import Message
         mime_boundary(boundary)
@@ -902,6 +903,7 @@ def verify_xop(parts):
 def stream_parts(chunks,opts,maximum):
     from email.feedparser import BytesFeedParser
     boundary=opts["boundary"]
+    check(opts.get("boundary_mode","legacy") in ("legacy","rfc2046"))
     mime_boundary(boundary)
     parser=BytesFeedParser(policy=policy.strict)
     parser.feed(b"Content-Type: multipart/mixed; boundary="+boundary_parameter(boundary).encode()+b"\r\n\r\n")
