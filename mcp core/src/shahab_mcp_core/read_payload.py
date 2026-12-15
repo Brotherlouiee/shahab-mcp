@@ -41,7 +41,15 @@ def no_boundary_collision(payload,boundary):
     # arbitrary occurrence in content. Reject the entire delimiter prefix
     # at line start, including ambiguous suffixes.
     marker=b"--"+mime_boundary(boundary).encode("ascii")
-    check(not payload.startswith(marker) and b"\n"+marker not in payload)
+    check(not payload.startswith(marker) and b"\n"+marker not in payload and b"\r"+marker not in payload)
+
+
+def boundary_collision_policy(payload,opts):
+    check(opts.get("boundary_mode","legacy") in ("legacy","rfc2046"))
+    if opts.get("boundary_mode")=="rfc2046":
+        no_boundary_collision(payload,opts["boundary"])
+    else:
+        check(opts["boundary"].encode() not in payload)
 
 
 def media(value):
@@ -208,7 +216,7 @@ def multipart(value,opts):
             check(all(v.isprintable() for v in args.values()))
             part.add_header("Content-Disposition",spec["disposition"],**args)
         payload=pack(spec["format"],spec["value"],spec.get("options",{}))
-        no_boundary_collision(payload,opts["boundary"])
+        boundary_collision_policy(payload,opts)
         if spec["format"] in ("bytes","opaque"):
             from email.encoders import encode_base64
             part.set_payload(payload)
@@ -774,7 +782,9 @@ def form_parts(value,opts):
         payload=pack(part["format"],part["value"],part.get("options",{}))
         headers=part.get("headers",{})
         check(all(k.lower() in ("content-id","content-language") and v.isprintable() for k,v in headers.items()))
-        no_boundary_collision(payload,opts["boundary"])
+        boundary_collision_policy(payload,opts)
+        if opts.get("boundary_mode")!="rfc2046":
+            check(opts["boundary"] not in name and opts["boundary"] not in (filename or ""))
         fields.append((name,(filename,payload,part["media"],headers)))
     return b"".join(MultipartStream(data={},files=fields,boundary=opts["boundary"].encode()))
 
