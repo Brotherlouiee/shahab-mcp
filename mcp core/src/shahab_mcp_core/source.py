@@ -248,6 +248,7 @@ class SourceClient:
         self._clock = clock or (lambda: datetime.now(timezone.utc))
         self._monotonic = monotonic_clock or monotonic
         self._client: httpx.Client | None = None
+        self._read_handles = {}
         self._cache: OrderedDict[tuple[str, str, str], tuple[float, FetchResult]] = OrderedDict()
         self._cache_lock = RLock()
         self._capacity = 128
@@ -308,6 +309,9 @@ class SourceClient:
         return self._client
 
     def close(self) -> None:
+        for handle in self._read_handles.values():
+            handle.close()
+        self._read_handles.clear()
         if self._client is not None:
             self._client.close()
             self._client = None
@@ -599,6 +603,8 @@ class SourceClient:
         wire = options.get("wire")
         if wire:
             request.extensions["approved_wire"]=wire
+            if wire.get("reuse"):
+                request.extensions["read_handles"] = self._read_handles
             if "network" in wire:
                 from .read_wire import provider_options
                 request.extensions["local_transport_settings"]=provider_options(

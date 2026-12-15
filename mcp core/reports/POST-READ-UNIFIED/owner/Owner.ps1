@@ -4,13 +4,13 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path "$PSScriptRoot\..\..\..").Path
-$HomeDir = 'E:\SHAHAB-MCP\G05-POST-LIVE-dev7'
+$HomeDir = 'E:\SHAHAB-MCP\G05-POST-LIVE-dev8'
 $Python = "$HomeDir\Scripts\python.exe"
-$Wheel = 'd3684380d5d277fb5e5dab7d2e9855cbd5180fcb312123f33abedb157665f701'
-$Lock = 'f7e7f5b4aeb48cbbde9f69182b390130003e426462c3302adc5403fd522ed9a9'
-$Manifest = '5f89ebd9f3aa3ac73fece724609f3303d92884e2a7a31b64ea1d6a708d648d21'
-$Whl = "$Root\dist\shahab_mcp_core-0.2.7.dev7-py3-none-any.whl"
-$Base = "$Root\requirements-0.2.7.dev7.lock"
+$Wheel = '244535ad4c116ba06f9a489595e16d44c8a00f3cdbd19c842cc36d313a0a8b66'
+$Lock = '9b543fd01f2ab362fb7dd4ef7fba413b816e636dc4973cb20fe78412fbe7862c'
+$Manifest = '7db5825ca371b0b6a4566a24ae683c27afdb63399fb79d49c392cf5232bb1ccc'
+$Whl = "$Root\dist\shahab_mcp_core-0.2.7.dev8-py3-none-any.whl"
+$Base = "$Root\requirements-0.2.7.dev8.lock"
 $Extra = "$Root\scripts\requirements-post-optional-v2.lock"
 $Legacy = "$Root\scripts\requirements-post-legacy.lock"
 $Formats = "$Root\scripts\requirements-post-formats.lock"
@@ -26,7 +26,7 @@ Assert-Digest $Formats 'cc537c3f9a90ab296067c19a38646062dfc7b38ee13819ee4fd6d6bb
 Assert-Digest $Whl $Wheel
 Assert-Digest $Base $Lock
 Assert-Digest $Extra '3e4a11e35201f67d5867c695f2c68e3a44727bec5d69fc157bf86684e4b250e1'
-Assert-Digest "$PSScriptRoot\..\wheel-0.2.7.dev7-manifest.json" $Manifest
+Assert-Digest "$PSScriptRoot\..\wheel-0.2.7.dev8-manifest.json" $Manifest
 if ($Action -eq 'install') {
  New-Item -ItemType Directory -Path $HomeDir | Out-Null
  & py -3.12 -m venv $HomeDir
@@ -41,7 +41,7 @@ if ($Action -in 'draft','inspect','stage','check') {
  if ($Action -in 'stage','draft') { $Params += @('--out',$OutDir) }
  Invoke-Isolated "$Root\scripts\post_owner.py" @Params
 } else {
- $Params = @($Action,'--version','0.2.7.dev7','--wheel',$Wheel,'--manifest',$Manifest,'--lock',$Lock)
+ $Params = @($Action,'--version','0.2.7.dev8','--wheel',$Wheel,'--manifest',$Manifest,'--lock',$Lock)
  if ($Action -ne 'preflight') {
   if (!$Source -or $Approval -cnotmatch '^[0-9a-f]{64}$') { throw 'Reviewed approval hash required' }
   if ($Action -eq 'live' -and !$SendOnce) { throw 'Separate consent required' }

@@ -12,8 +12,10 @@ CODES={"gzip","deflate","raw-deflate","br","zstd"}
 
 
 def validate(wire):
-    check(set(wire)-{"chunked","continue","trailer","network"}=={"version","request","response","ratio","raw_limit"})
+    check(set(wire)-{"chunked","continue","trailer","network","reuse"}=={"version","request","response","ratio","raw_limit"})
     check(wire["version"] in ("1.0","1.1","2","3"))
+    if "reuse" in wire:
+        check(type(wire["reuse"]) is bool)
     if "network" in wire:
         profile=wire["network"]
         check(set(profile)=={"reference","proxy","mtls"} and
@@ -163,7 +165,13 @@ def perform(request,address,port,ca):
     # curl_cffi 0.17.1 does not wrap the CONNECT_TO slist in Curl.setopt.
     from curl_cffi import ffi, lib
     tunnel = ffi.NULL
-    curl = Curl()
+    # Handles live only inside the authorized flow. Never cache credentials.
+    pool = request.extensions.get("read_handles") if not profile and wire.get("reuse") else None
+    pool_key = (host, address, port, version, ca)
+    curl = pool.pop(pool_key, None) if pool is not None else None
+    if curl is None:
+        curl = Curl()
+    reusable = False
     try:
         # The non-default port and CA are only supplied by the loopback test transport.
         url=str(request.url.copy_with(port=port))
@@ -198,6 +206,14 @@ def perform(request,address,port,ca):
         opts[O.HTTPHEADER]=lines
         for key,value in opts.items():
             curl.setopt(key,value)
+        if cancel is not None:
+            # libcurl calls the progress hook even while no data is arriving.
+            @ffi.callback("int(void *, long long, long long, long long, long long)", error=1)
+            def progress(*_):
+                return int(cancel.is_set())
+            if lib._curl_easy_setopt(curl._curl, O.XFERINFOFUNCTION, progress):
+                raise SourceError("transport_error")
+            curl.setopt(O.NOPROGRESS, 0)
         curl.perform()
         if curl.getinfo(I.HTTP_VERSION)!=expected:
             raise SourceError("protocol_version_mismatch")
@@ -214,14 +230,20 @@ def perform(request,address,port,ca):
         if request.headers.get("content-type")=="application/grpc":
             if (parsed.get_all("grpc-status",[])+trailers.get_all("grpc-status",[]))!=["0"]:
                 raise SourceError("grpc_status_error")
-        return httpx.Response(status,headers=list(parsed.raw_items()),stream=httpx.ByteStream(bytes(raw)),
+        response = httpx.Response(status,headers=list(parsed.raw_items()),stream=httpx.ByteStream(bytes(raw)),
                               extensions={"http_version":("HTTP/"+version).encode()})
+        reusable = pool is not None and not (cancel and cancel.is_set())
+        return response
     except CurlError as error:
         if cancel is not None and cancel.is_set():
             raise SourceError("cancelled") from None
         raise SourceError({6:"dns_error",28:"timeout",35:"tls_error",60:"tls_error",
                            23:"response_too_large"}.get(error.code,"transport_error")) from None
     finally:
-        curl.close()
+        if reusable:
+            curl.reset()
+            pool[pool_key] = curl
+        else:
+            curl.close()
         if tunnel != ffi.NULL:
             lib.curl_slist_free_all(tunnel)

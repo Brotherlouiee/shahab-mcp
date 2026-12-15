@@ -160,7 +160,17 @@ def validate_profile(profile, mime, caps=None):
               and set(fields.values())==set(schema["properties"])==set(schema["required"]))
         validate_schema(schema,caps["depth"])
         public=set(schema["properties"])
-    if (set(profile)-({"schema","version"} if "schema" in profile else set()) != {"path", "fields", "empty"}
+    options = set()
+    if caps and "unique" in profile:
+        options.add("unique")
+        keys = profile["unique"]
+        if not isinstance(keys,list) or not keys or not set(keys) <= set(fields.values()):
+            raise ValueError("invalid_identity")
+    if caps and "selector" in profile:
+        options.add("selector")
+        if profile["selector"]!="css" or mime!="text/html":
+            raise ValueError("invalid_selector")
+    if (set(profile)-options-({"schema","version"} if "schema" in profile else set()) != {"path", "fields", "empty"}
             or not fields or len(fields) > (caps["fields"] if caps else 32)
             or len(set(fields.values())) != len(fields) or not set(fields.values()) <= public
             or any(not 0 < len(k) <= 128 or re.search(
@@ -174,6 +184,9 @@ def validate_profile(profile, mime, caps=None):
     if mime == "text/html":
         if len(path) != 2 or path[0] not in ("table", "div", "section", "ul"):
             raise ValueError("invalid_container")
+        if "selector" in profile:
+            import soupsieve
+            soupsieve.compile(path[1])
     elif mime == "text/plain":
         if path or fields != {"text": "text"}:
             raise ValueError("invalid_text")
@@ -194,9 +207,14 @@ def project(doc, profile, mime, caps=None):
     elif mime == "text/html":
         if doc.find(role="alert") or doc.select_one('input[type="password" i], [id*="captcha" i], [name*="captcha" i]'):
             return "error", []
-        if doc.find("form") and (not caps or not doc.find(path[0],id=path[1])):
-            return "partial", []
-        container = one(doc.find_all(path[0], id=path[1]))
+        if profile.get("selector")=="css":
+            container = one(doc.select(path[1]))
+            if container.name != path[0]:
+                raise ValueError("unexpected_container")
+        else:
+            if doc.find("form") and (not caps or not doc.find(path[0],id=path[1])):
+                return "partial", []
+            container = one(doc.find_all(path[0], id=path[1]))
         if path[0] == "table":
             rows=table_records(container,fields,caps["records"] if caps else 1024)
         else:
@@ -222,6 +240,10 @@ def project(doc, profile, mime, caps=None):
     if any(not isinstance(row, dict) or not fields.keys() <= row.keys() for row in rows):
         return "partial", []
     mapped = [{dest: row[src] for src, dest in fields.items()} for row in rows]
+    if "unique" in profile:
+        identities = {tuple((type(row[k]),row[k]) for k in profile["unique"]) for row in mapped}
+        if len(identities)!=len(mapped):
+            raise ValueError("duplicate_record")
     if "schema" in profile:
         from jsonschema import Draft202012Validator
         validator=Draft202012Validator(profile["schema"])

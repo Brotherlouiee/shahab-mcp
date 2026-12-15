@@ -179,6 +179,23 @@ run_stdio(loaded,adapter=Sample(loaded,client=source,authorization_provider=prov
 '''
 
 
+def mark_dispatch(folder, pin):
+    """Create the one-use record atomically after all checks, before any dispatch."""
+    with (folder/"dispatch.started").open("x", encoding="ascii") as marker:
+        marker.write(pin)
+
+
+def owner_result(result, evidence):
+    require(result["status"] in ("ok","not_found","partial"))
+    require(type(result["data"]["items"]) is list and
+            len(result["data"]["items"]) == evidence["records"])
+    require(len(result["sources"]) == len(evidence["receipts"]) == evidence["requests"] > 0)
+    evidence.update(items=result["data"]["items"], sources=result["sources"],
+                    freshness=result["freshness"], technical=result["status"],
+                    warnings=result.get("warnings", []), complete=result["status"]!="partial")
+    return evidence
+
+
 async def run(folder, work, policy, artifact, *, live=False, ready=False, approval_pin=None, scenario="", expected_rows=None):
     from mcp import Client
     from mcp.client.stdio import StdioServerParameters
@@ -206,8 +223,7 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
         if ready:
             return dict(status="READY_FOR_APPROVED_LIVE")
         # A reviewed plan cannot be silently retried by restarting this launcher.
-        with (folder/"dispatch.started").open("x") as marker:
-            marker.write(pins[folder/"approval.json"])
+        mark_dispatch(folder, pins[folder/"approval.json"])
     audit = work/"audit.jsonl"
     h = host.Host(policy,audit,policy["seconds"],loaded=loaded)
     h.pins = pins
@@ -218,7 +234,7 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
         async with asyncio.timeout(policy["seconds"]), Client(params,read_timeout_seconds=policy["seconds"]) as client:
             require(len((await client.list_tools()).tools)==15)
             result = (await client.call_tool(loaded.profile.tool_prefix+"_"+rule["operation"],args)).structured_content
-            require(result["status"] in ("ok","not_found"))
+            require(result["status"] in ("ok","not_found") or live and result["status"]=="partial")
     finally:
         h.close()
     require(not h.failure and not h.active and not h.flows and h.reserved==0 and h.requests==len(result["sources"])>0)
@@ -236,7 +252,7 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
     evidence=dict(status="PENDING_OWNER_REVIEW" if live else "PREFLIGHT_PASS",requests=h.requests,
                   decoded_bytes=h.used,records=len(rows),policy=pins[folder/"policy.json"],receipts=pairs)
     if live:
-        evidence.update(items=rows,sources=result["sources"],freshness=result["freshness"],technical=result["status"])
+        return owner_result(result, evidence)
     return evidence
 
 
