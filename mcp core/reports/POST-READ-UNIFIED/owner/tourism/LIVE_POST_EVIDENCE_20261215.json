@@ -1,0 +1,168 @@
+{
+  "status": "LIVE_POST_OK",
+  "evidence_kind": "owner-supplied source-only transcript",
+  "date": "2026-12-15",
+  "source_commit": "49ab4ae2201740379cafde41401d92937338ce77",
+  "transcript": {
+    "filename": "Pasted text(20261215-220704).txt",
+    "size_bytes": 21992,
+    "sha256": "a9f7e73b8e8ef88ecd409a37b45008485726bf41b3af9b85c803216da713cefa"
+  },
+  "scope": {
+    "bank": "tourism",
+    "province": "8",
+    "city": "1110",
+    "category": "ALL",
+    "pages": 1
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "stage": "initial",
+      "status": 200,
+      "bytes": 233173,
+      "cookies": {
+        "received": 4,
+        "accepted": 2,
+        "ignored": 2,
+        "rejected": 0
+      },
+      "bindings_ready": 4
+    },
+    {
+      "method": "GET",
+      "stage": "nonce",
+      "status": 200,
+      "bytes": 128,
+      "cookies": {
+        "received": 2,
+        "accepted": 0,
+        "ignored": 2,
+        "rejected": 0
+      },
+      "bindings_ready": 5
+    },
+    {
+      "method": "POST",
+      "stage": "lookup",
+      "status": 200,
+      "bytes": 287294,
+      "cookies": {
+        "received": 1,
+        "accepted": 0,
+        "ignored": 1,
+        "rejected": 0
+      }
+    }
+  ],
+  "form": {
+    "pairs": 57,
+    "bytes": 2791,
+    "cookie_header_present": true
+  },
+  "projection": {
+    "rows": 20,
+    "fields": [
+      "number",
+      "title",
+      "center_type",
+      "location",
+      "description",
+      "barcode"
+    ],
+    "unique_numbers": 20,
+    "unique_center_codes": 20,
+    "canonical_rows_sha256": "de81cf0f5d74f1a89c61ee18364d59fd691a47150632392cd19fae386676ca89",
+    "canonicalization": "JSON UTF-8 ensure_ascii=False sort_keys=True separators=(',',':') plus LF",
+    "names_and_codes": [
+      [
+        "مرکزی تهران",
+        "110"
+      ],
+      [
+        "ملاصدرا",
+        "152"
+      ],
+      [
+        "میرداماد",
+        "112"
+      ],
+      [
+        "آفریقا",
+        "113"
+      ],
+      [
+        "عمار",
+        "115"
+      ],
+      [
+        "قدس",
+        "116"
+      ],
+      [
+        "دولت",
+        "118"
+      ],
+      [
+        "توحید",
+        "129"
+      ],
+      [
+        "صادقیه",
+        "126"
+      ],
+      [
+        "سعادت آباد",
+        "132"
+      ],
+      [
+        "گلوبندک",
+        "123"
+      ],
+      [
+        "آپادانا",
+        "120"
+      ],
+      [
+        "میدان فردوسی",
+        "124"
+      ],
+      [
+        "امام حسین(ع)",
+        "128"
+      ],
+      [
+        "امیر آباد",
+        "122"
+      ],
+      [
+        "قائم مقام",
+        "114"
+      ],
+      [
+        "سهروردی",
+        "125"
+      ],
+      [
+        "قیطریه",
+        "133"
+      ],
+      [
+        "بنی هاشم(ظفر)",
+        "119"
+      ],
+      [
+        "بازار مبل",
+        "117"
+      ]
+    ]
+  },
+  "limitations": [
+    "Owner transcript, not independently captured raw HTTP",
+    "No installed Wheel or Host/STDIO in live diagnostic",
+    "No independent semantic freshness or completeness verification",
+    "One page only; barcode values empty",
+    "Cookie necessity not proven",
+    "No formal L1/L2/L3 or owner product acceptance"
+  ]
+}
