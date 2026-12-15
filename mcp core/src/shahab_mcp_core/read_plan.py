@@ -320,6 +320,10 @@ def validate_plan(r, domains, limit):
     classifications={}
     result = r["result"]
     decoder = result.get("decoder")
+    if result.get("version")==2:
+        # Explicit error evidence applies to original documents, not already
+        # interpreted protocol envelopes or decoded application responses.
+        check(not decoder and not (steps[-1]["codec"] or {}).get("protocol"))
     if decoder:
         from .read_payload import media, mime
         check("resources" in r and set(decoder)=={"format","media","options"}
@@ -1114,7 +1118,7 @@ def run_plan(client, session, run, rule, expires, limit, detail):
             from .read_codec import strict_loads
             doc = strict_loads(result.body)
         else:
-            doc = document(result)
+            doc = document(result,rule["result"] if i>=len(rule["steps"])-1 else None)
         if step.get("apq_fallback") and isinstance(doc,dict) and set(doc)=={"errors"}:
             error=one(doc["errors"])
             check(isinstance(error.get("message"),str) and
@@ -1267,9 +1271,13 @@ def run_plan(client, session, run, rule, expires, limit, detail):
         seen.add(next_value)
         page = next_value
     check(now() < expires)
-    for row in rows:
-        for value in row.values():
-            check(not any(v == str(value) or (len(v) >= 4 and v in str(value)) for v in secrets))
+    if rule["result"].get("version")==2:
+        from .read_projection import check_no_secrets
+        check_no_secrets(rows,secrets)
+    else:
+        for row in rows:
+            for value in row.values():
+                check(not any(v == str(value) or (len(v) >= 4 and v in str(value)) for v in secrets))
     warnings=["incomplete_read"] if status=="partial" else []
     return response(status, {"items": rows[:limit]}, sources=sources, freshness="live",warnings=warnings)
 
