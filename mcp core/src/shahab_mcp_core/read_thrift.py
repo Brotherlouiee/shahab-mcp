@@ -162,6 +162,11 @@ def message(kind, opts, *, value=None, raw=None):
     from .source import SourceError
 
     schema = opts["schema"]
+    if kind == "thrift-json" and raw is not None:
+        # TJSONProtocol can call ord(b"") on EOF inside a string. Check the
+        # complete UTF-8 JSON frame before decoding typed Thrift fields.
+        from .read_codec import strict_loads
+        check(isinstance(strict_loads(raw), list))
     stream = TMemoryBuffer(raw)
     settings = {"string_length_limit":len(raw)} if raw is not None else {}
     if kind != "thrift-json":

@@ -1,0 +1,210 @@
+{
+  "distribution": "shahab-mcp-core",
+  "version": "0.2.7.dev10",
+  "status": "CANDIDATE_PENDING_OWNER",
+  "legacy_lock": {
+    "path": "mcp core/scripts/requirements-post-legacy.lock",
+    "sha256": "2dbf671514cd9cca8bd1ad1a931fab6423cfb84d4cd8ff579e69ce548dde4556",
+    "size_bytes": 66
+  },
+  "format_lock": {
+    "path": "mcp core/scripts/requirements-post-formats.lock",
+    "sha256": "cc537c3f9a90ab296067c19a38646062dfc7b38ee13819ee4fd6d6bbd5287a8a",
+    "size_bytes": 57
+  },
+  "optional_lock": {
+    "path": "mcp core/scripts/requirements-post-optional-v2.lock",
+    "sha256": "3e4a11e35201f67d5867c695f2c68e3a44727bec5d69fc157bf86684e4b250e1",
+    "size_bytes": 669
+  },
+  "wheel": {
+    "path": "mcp core/dist/shahab_mcp_core-0.2.7.dev10-py3-none-any.whl",
+    "sha256": "4d28babf8b9357aadfae039010613a737c51d16e209cec1b3089805ba384aadd",
+    "size_bytes": 120916
+  },
+  "lock": {
+    "path": "mcp core/requirements-0.2.7.dev10.lock",
+    "sha256": "d7075b3f2887a05e07fa1d82151bb5674a5f1c7c0f823289736bee6b6b945bad",
+    "size_bytes": 858
+  },
+  "dependencies": [
+    "mcp==2.3.0",
+    "httpx==0.29.0",
+    "beautifulsoup4==4.15.0",
+    "pypdf==7.2.0",
+    "pypdfium2==5.15.2",
+    "openpyxl==3.1.5"
+  ],
+  "build": {
+    "python": "3.12",
+    "backend": {
+      "requires": [
+        "setuptools==84.2.1"
+      ],
+      "build-backend": "setuptools.build_meta"
+    },
+    "source_date_epoch": 0,
+    "inputs": [
+      {
+        "path": "mcp core/pyproject.toml",
+        "sha256": "8b28ec9c9c6810514f59aefb3c7ad7947aa6bab2b9e652917d1a47e15a99dd2a",
+        "size_bytes": 673
+      },
+      {
+        "path": "mcp core/LICENSE",
+        "sha256": "3dd8c37df1102a9d117f19d595e9a77350b88a0fbe11017351d4c6e43b5975b4",
+        "size_bytes": 771
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/__init__.py",
+        "sha256": "90b3258175f549b68187945c52abe4205dcdc89b50eb2ae3bfee6485fb428e42",
+        "size_bytes": 481
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/__main__.py",
+        "sha256": "bf79ba63e8550f78e1978076c7f872cc21961a7ffd3a34275fb45d5a0fb4e071",
+        "size_bytes": 33
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/adapter.py",
+        "sha256": "054d6ca78ad038332695131481cbeafc204c5ff343ce70e3a101884161fb61d1",
+        "size_bytes": 283
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/adapter_base.py",
+        "sha256": "c36d1a08f8daed445e69b4b8bc8fa2780ca155cc87696c936bc5e54603fc095d",
+        "size_bytes": 14443
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/authorization.py",
+        "sha256": "25b839ddb7e77c9ca1359993e80318c90946d3dd860baffd88019b5bffa28f60",
+        "size_bytes": 6648
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/banking.py",
+        "sha256": "53c66d1c0ea3b2d1d793479196ac225d218bbf2aefa35151d2d39e6f868ec552",
+        "size_bytes": 11032
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/catalog.py",
+        "sha256": "a8a7eb348103aff20703cce28f83dd47e958afdaf641467d564597c60e4ed40a",
+        "size_bytes": 25615
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/cli.py",
+        "sha256": "7610fc06b4eb71fb8d30ff3ec782cc90e2d09154e938ff2c0469a15eac0541f8",
+        "size_bytes": 495
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/content.py",
+        "sha256": "84a9509e4453f545a15d5b60d085070cd053ecc7cc0f83351ca542f2dd7c6bfc",
+        "size_bytes": 20802
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/contracts.py",
+        "sha256": "bfccbad6c94e89bd50288592d934bd59d731fc4e8ad9bc333b95eefb1a18bcca",
+        "size_bytes": 6319
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/data/bmitra-bold-201.json",
+        "sha256": "611d07b5c85f3027469649b9e11c34799c604b0194f105b9f7882301016117d2",
+        "size_bytes": 4347
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/models.py",
+        "sha256": "f48b557368808e3d43a04c7c76b5c0ad3d70ae1118ec2d7bae5805c21dba2df3",
+        "size_bytes": 1450
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/parsers.py",
+        "sha256": "83ad2fc3cb2bb7853854cc53efe6228bf8d378e142098a20baa85e6117dc5a28",
+        "size_bytes": 56289
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/profile.py",
+        "sha256": "a45b000082558e0a0b42b9159421b0440d955e83bbba5251585cd7a0bbfa67a9",
+        "size_bytes": 11952
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/read_binary.py",
+        "sha256": "714d7fd605f900462fe27ce9952627a9e16af81387f9f51678214bf6c90586a7",
+        "size_bytes": 3133
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/read_codec.py",
+        "sha256": "5a053dd2aadf81d477b325ebf397f1f9a5b87459769a5e83f7a288665e1cf49d",
+        "size_bytes": 8423
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/read_cookies.py",
+        "sha256": "6f2bab013d482462d0d7fbdc906c646f0639b5101179bc1734c695391cb817a3",
+        "size_bytes": 5479
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/read_fields.py",
+        "sha256": "a09b7e73f961060717712b63bf500a89bee1a0bc44aa6f6297cd3f26dd93f001",
+        "size_bytes": 5829
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/read_flow.py",
+        "sha256": "8cbfba7dace369662efd09c0003f87043dcd434d39abcad9e14ea02dcf5bb998",
+        "size_bytes": 12248
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/read_frames.py",
+        "sha256": "8df05f11aedaa06d25016fb477af78d8a301ae7e24dfae08120eecf6fdee277d",
+        "size_bytes": 2523
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/read_legacy.py",
+        "sha256": "b25bf08c7eee486457287787213b8637dbfa796ec6ae4584aec92638a1e9feda",
+        "size_bytes": 11552
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/read_payload.py",
+        "sha256": "37aa61423799bbca3f84770f5fcd8c80c78ee56c8f03871860f2d31748a86074",
+        "size_bytes": 31346
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/read_plan.py",
+        "sha256": "b80abe73afdf59e5e42505d999681fc6f7647d2e18329b7b6cfccb8b40d8240f",
+        "size_bytes": 51575
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/read_protocol.py",
+        "sha256": "c539b8ee6c2385e634f586d3b89d4c058a4a70f7d8e133dfcc004012e41860b6",
+        "size_bytes": 15141
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/read_result.py",
+        "sha256": "96bffbb943deb519207cf4292ef4d3e9c0a0381a6de8b11787f1f89c405f2e57",
+        "size_bytes": 12505
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/read_thrift.py",
+        "sha256": "fa548915c0947a5ab101ca828c37e413a3892471f5f610cf8acc6b0fff445fc0",
+        "size_bytes": 7667
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/read_wire.py",
+        "sha256": "272d6dc29ab665d8d0108f648d961ba9e336b406404d67a1dac2147c63d24ff8",
+        "size_bytes": 10920
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/registry.py",
+        "sha256": "ce1ff42d4ffb0e2dac103cb3d4fe2e7d19ae71a58dee1e80dedf3b68604651e5",
+        "size_bytes": 17793
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/server.py",
+        "sha256": "6c9e30572dfb6dc31b52f6d4b8900ac69995edef9ef794cd3e26faeac58d971d",
+        "size_bytes": 3230
+      },
+      {
+        "path": "mcp core/src/shahab_mcp_core/source.py",
+        "sha256": "b431f1343212a7def810d53c1238b99dfa58b8f8f721ba4ee65f69c56f48e331",
+        "size_bytes": 46916
+      }
+    ]
+  }
+}

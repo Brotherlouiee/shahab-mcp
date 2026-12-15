@@ -88,3 +88,11 @@ class Thrift(unittest.TestCase):
                 with self.subTest(protocol=protocol), self.assertRaises(ValueError), exercise(
                         lambda req:self.fail(),change=lambda p:plan(p,"thrift-"+protocol,opts,call)):
                     self.fail()
+
+    def test_proper_prefixes(self):
+        for protocol in PROTOCOLS:
+            data = GOLD[protocol+".reply"]
+            for i in range(len(data)):
+                with self.subTest(protocol=protocol,end=i), self.assertRaises(
+                        (ValueError,TProtocolException,TTransportException,EOFError)):
+                    unpack("thrift-"+protocol,data[:i],options())
