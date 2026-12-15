@@ -1,3 +1,7 @@
+# dev6 · PARTIAL · PENDING_INDEPENDENT_REVIEW
+
+See PROGRESS.md for v3 results. All text below describes historical runs. No v3 acceptance claim.
+
 # SHAHAB POST READ UNIFIED · PARTIAL · PENDING_OWNER_LIVE
 
 کد آزموده‌شده در Draft PR20 برابر `7c58de5b871dabb18ad78dd48bbc2cb9f8c8051a` است. مبنا `6049610a75f0a25f1de26aba26a8300e61dd5cfc` است. گزارش و بستهٔ استخراج‌شده از همین کد بعد از آن ثبت می‌شوند. برای SHA ثبت گزارش از `git log -1 --format=%H -- "mcp core/reports/POST-READ-UNIFIED/REPORT.md"` در ریشه استفاده کنید. فهرست کامل تغییرات، hashها، شمارش و لینک هر job در [evidence.json](evidence.json) است. [ماتریس](COVERAGE_MATRIX.md) و [نسخهٔ ماشینی](COVERAGE_MATRIX.json) جزئیات هر ردیف را می‌دهند. PASS ردیف به زیرمجموعهٔ صریح شاهد و ستون residual محدود است. خانهٔ خالی شاهد یعنی قابلیت اثبات نشده است.

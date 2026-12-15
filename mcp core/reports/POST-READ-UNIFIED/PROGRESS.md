@@ -70,3 +70,16 @@ No new spend authorized. Stop each row at verified evidence or explicit blocker,
 - 17:39:56 UTC · parent 5a42555 · verify six axes across 252 Host scenarios · Corrected incomplete version rotation after initial assertion. test_v2_pairs 1131/1131 modeled pairs. Next review optional dependencies and freeze.
 - 17:40:28 UTC · parent c362c47 · trace 106 gaps and five blockers to baseline · Reviewed codec prerequisites. Portable buffered SOCKS handshake, seven transport tests passed. Development complete for scoped profiles.
 - 17:40:49 UTC · dev5 two identical builds after development, installed and checked. Final offline regression starting.
+
+## SHAHAB-POST-READ-UNIFIED v3.0 · 2026-12-15T08:07:39Z
+BLOCKED_Q02 — APPROVED_EXECUTABLE_CONTRACT_MISSING
+
+- PR20 mission/g05-post-read-p01 dev5 5f31cc4aa647822921a97ddbd2ad1f981adce7b1 and PR21 07f109b3b94479182326d40d4b2ebf292a47bf30 matched remote refs in separate detached worktrees. Local objects initially absent, fetched both refs after checking repository KG and REA index.
+- PR21 mission_gate.py blob ac04860ccbac663b68c9e034f21949384aca732c SHA256 ace4507e421d078f1b65f7f01034c171e126cb7437ae6c01632b8dce127a230f matched. Q02 requires independently approved inputs.
+- No approved schema v2 contract path, owner pin or approval supplied. No frozen_files key found in PR20 tracked JSON. Missing scope, baseline and reference attachments. Exact 165 REQUIRED + 3 NA IDs unverified.
+- Preflight, development, tests, builds and live NOT_RUN. No acceptance claim. Resume only with approved contract commit/path, independent pin, approval, frozen suite and annexes.
+
+## v3 owner amendment · development authorized · PENDING_INDEPENDENT_REVIEW
+PR20 remote still 5f31cc4. Previous Q02 development stop superseded. Final independent checks outstanding. No owner time allocation supplied, requested with missing annexes. Preserve all historical IDs and results as baseline only. First inspect RFC 1952 A05.1 and A05.5 with independent member bytes, boundaries, malformed streams and Host path. Reserve regression and evidence before handoff. KG checked repository skill, REA index and local cache guidance. Windows run 49350722273 failed, log and artifact downloads forbidden. Local uv cache read-only, isolated temporary cache succeeded. dev5 wheel SHA matched.
+
+08:58:50 UTC · owner supplied scope, inventory, acceptance design and 20 minutes (deadline 09:18:50 UTC). Plan 3 min reconciliation, 11 min targeted gaps and 6 min verification/handoff overlapping full CI. Scope SHA and dev5 matrix blob match inventory. No scope reduction. A05.1/A05.5 baseline installed dev5 three errors, source four tests OK. A01.6 Windows annotations 151870944188 two TLS EOF, two SourceError. Changed tunnel to use the direct TLS backend with pinned CONNECT_TO. Seven source transport tests OK Linux. Mixed source/dev5 suite interrupted after failures, excluded. Both dev6 builds identical, fresh pip check clean, installed suites running. Historical environment switch remains dev5 solely to enter unchanged opt-in in test_task041_selected_destination_stdio which reads VERSION from scripts.post_candidate (now dev6). No Windows result yet.

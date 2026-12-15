@@ -52,11 +52,30 @@ def encode(raw,codes):
     return raw
 
 
+def _gzip_members(raw, ceiling):
+    # RFC 1952 members share one output budget. Limit the amount copied
+    # into zlib.unused_data for streams containing many small members.
+    out = bytearray()
+    offset = 0
+    while True:
+        decoder = zlib.decompressobj(31)
+        while not decoder.eof:
+            check(offset < len(raw))
+            chunk = raw[offset:offset + 16384]
+            out.extend(decoder.decompress(chunk, ceiling - len(out) + 1))
+            check(len(out) <= ceiling)
+            offset += len(chunk) - len(decoder.unused_data)
+        if offset == len(raw):
+            return bytes(out)
+
+
 def decode(raw,codes,limit,ratio):
     ceiling=min(limit,ratio*len(raw))
     for code in reversed(codes):
-        if code in ("gzip","deflate","raw-deflate"):
-            decoder=zlib.decompressobj({"gzip":31,"deflate":15,"raw-deflate":-15}[code])
+        if code=="gzip":
+            raw=_gzip_members(raw,ceiling)
+        elif code in ("deflate","raw-deflate"):
+            decoder=zlib.decompressobj({"deflate":15,"raw-deflate":-15}[code])
             raw=decoder.decompress(raw,ceiling+1)
             check(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail)
         elif code=="br":
@@ -140,15 +159,11 @@ def perform(request,address,port,ca):
     local=request.extensions.get("local_transport_settings")
     check(bool(profile)==bool(local))
     proxy=bool(profile and profile["proxy"])
-    errors=(CurlError,)
-    if proxy:
-        # curl_cffi cannot set a CONNECT_TO slist. PycURL exposes the same
-        # libcurl controls and pins the destination IP even inside CONNECT.
-        import pycurl
-        errors=(pycurl.error,)
-        curl=pycurl.Curl()
-    else:
-        curl=Curl()
+    # Keep TLS and PEM handling identical for direct and tunneled mTLS.
+    # curl_cffi 0.17.1 does not wrap the CONNECT_TO slist in Curl.setopt.
+    from curl_cffi import ffi, lib
+    tunnel = ffi.NULL
+    curl = Curl()
     try:
         # The non-default port and CA are only supplied by the loopback test transport.
         url=str(request.url.copy_with(port=port))
@@ -161,7 +176,10 @@ def perform(request,address,port,ca):
         if local:
             opts.update(local)
         if proxy:
-            opts[O.CONNECT_TO]=[f"{host}:{port}:{literal}:{port}".encode()]
+            target = f"{host}:{port}:{literal}:{port}".encode()
+            tunnel = lib.curl_slist_append(ffi.NULL, target)
+            if tunnel == ffi.NULL or lib._curl_easy_setopt(curl._curl, O.CONNECT_TO, tunnel):
+                raise SourceError("transport_error")
         if ca:
             opts[O.CAINFO]=str(ca).encode()
         if request.method=="POST":
@@ -179,11 +197,11 @@ def perform(request,address,port,ca):
             lines.append(b"Content-Type:")
         opts[O.HTTPHEADER]=lines
         for key,value in opts.items():
-            curl.setopt(int(key) if proxy else key,value)
+            curl.setopt(key,value)
         curl.perform()
-        if curl.getinfo(int(I.HTTP_VERSION) if proxy else I.HTTP_VERSION)!=expected:
+        if curl.getinfo(I.HTTP_VERSION)!=expected:
             raise SourceError("protocol_version_mismatch")
-        status=curl.getinfo(int(I.RESPONSE_CODE) if proxy else I.RESPONSE_CODE)
+        status=curl.getinfo(I.RESPONSE_CODE)
         sections=[s for s in bytes(headers).split(b"\r\n\r\n") if s.startswith(b"HTTP/")]
         parsed=BytesParser().parsebytes(sections[-1].split(b"\r\n",1)[1])
         check(not parsed.defects)
@@ -198,10 +216,12 @@ def perform(request,address,port,ca):
                 raise SourceError("grpc_status_error")
         return httpx.Response(status,headers=list(parsed.raw_items()),stream=httpx.ByteStream(bytes(raw)),
                               extensions={"http_version":("HTTP/"+version).encode()})
-    except errors as error:
+    except CurlError as error:
         if cancel is not None and cancel.is_set():
             raise SourceError("cancelled") from None
         raise SourceError({6:"dns_error",28:"timeout",35:"tls_error",60:"tls_error",
-                           23:"response_too_large"}.get(error.args[0] if proxy else error.code,"transport_error")) from None
+                           23:"response_too_large"}.get(error.code,"transport_error")) from None
     finally:
         curl.close()
+        if tunnel != ffi.NULL:
+            lib.curl_slist_free_all(tunnel)

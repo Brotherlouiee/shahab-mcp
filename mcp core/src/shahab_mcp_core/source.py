@@ -658,7 +658,9 @@ class SourceClient:
                     from .read_wire import decode,coding
                     if response.http_version!="HTTP/"+wire["version"]:
                         raise SourceError("protocol_version_mismatch")
-                    if response.headers.get("content-encoding","identity").lower()!=coding(wire["response"]):
+                    encodings = response.headers.get("content-encoding", "identity").lower()
+                    actual = [item.strip(" \t") for item in encodings.split(",")]
+                    if actual != coding(wire["response"]).split(", "):
                         raise SourceError("unsupported_content_encoding")
                     packed=bytearray()
                     for piece in response.iter_raw():
