@@ -37,13 +37,26 @@ class ZstdDomain(unittest.TestCase):
         self.assertEqual(w.decode(frame(b"",content_size=False),["zstd"],1,100),b"")
 
     def test_multi_block_compression_and_limits(self):
-        content = bytes(range(256))*2048
+        # Repeated high-entropy block: multi-block, with ratio inside the
+        # actual wire contract (rather than an invented unlimited ratio).
+        import random
+        content = random.Random(42).randbytes(262144)*2
         packed = frame(content,content_size=False)
-        self.assertEqual(w.decode(packed,["zstd"],len(content),100000),content)
+        self.assertEqual(w.decode(packed,["zstd"],len(content),1000),content)
         with self.assertRaises(ValueError):
-            w.decode(packed,["zstd"],len(content)-1,100000)
+            w.decode(packed,["zstd"],len(content)-1,1000)
         with self.assertRaises(ValueError):
-            w.decode(packed,["zstd"],len(content),2)
+            w.decode(packed,["zstd"],len(content),1)
+
+    def test_rfc_9659_window_exact_boundary(self):
+        # Independent literal frame: one raw byte, no content size/checksum.
+        # Window descriptor 0x68 = 2**23; 0x69 = 2**23 + 2**20.
+        valid = bytes.fromhex("28b52ffd0068090000") + b"x"
+        oversized = bytes.fromhex("28b52ffd0069090000") + b"x"
+        self.assertEqual(zstd.get_frame_parameters(valid).window_size, 8*1024*1024)
+        self.assertEqual(w.decode(valid,["zstd"],1,100),b"x")
+        with self.assertRaises(ValueError):
+            w.decode(oversized,["zstd"],1,100)
 
     def test_corruption_and_suffix_never_accepted(self):
         good = frame(DATA,content_size=False)
@@ -195,3 +208,47 @@ class LocalSchemaDomain(unittest.TestCase):
             self.assertEqual(search(app).status,"ok")
             self.assertEqual(len(sent),1)
             self.assertEqual(host.reserved,0)
+
+
+class CharsetDomain(unittest.TestCase):
+    def test_explicit_non_utf8_html_and_plain_response_binding(self):
+        from r01_fixture import configure
+        from shahab_mcp_core.read_fields import DEFAULT
+        for media, charset, nonce in (("text/html","cp1256","سلام"),
+                                     ("text/plain","iso-8859-1","café")):
+            for bad in (False,True):
+                def setup(p):
+                    rule=configure(p,"json","consecutive")
+                    p["version"]=4
+                    rule["resources"]=DEFAULT.copy()
+                    first,last=rule["steps"]
+                    first.update(accept=media,response_charset=charset)
+                    last["bindings"][0].update(source=(
+                        dict(kind="html",form="f",name="n",attr="value") if media=="text/html"
+                        else dict(kind="text")), **{"class":"INTERNAL"})
+                def respond(req):
+                    if req.url.path=="/prepare":
+                        body=(f'<form id="f"><input name="n" value="{nonce}"></form>'
+                              if media=="text/html" else nonce).encode(charset)
+                        return httpx.Response(200,headers={"Content-Type":media+"; charset="+
+                            ("utf-8" if bad else charset)},content=body)
+                    self.assertEqual(json.loads(req.content)["nonce"],nonce)
+                    return httpx.Response(200,headers={"Content-Type":"application/json"},content=DATA)
+                with self.subTest(media=media,bad=bad),exercise(respond,change=setup) as (app,host,sent):
+                    if bad:
+                        with self.assertRaises(SourceError):
+                            search(app)
+                    else:
+                        result=search(app)
+                        self.assertEqual(result.status,"ok")
+                        self.assertNotIn(nonce,str(result)+host.audit.read_text())
+                    self.assertEqual(len(sent),1 if bad else 2)
+                    self.assertEqual(host.reserved,0)
+
+    def test_invalid_byte_sequences_are_not_replaced(self):
+        from types import SimpleNamespace
+        from shahab_mcp_core.read_result import document
+        with self.assertRaises(UnicodeError):
+            document(SimpleNamespace(content_type="text/plain",body=b"\x81",response_charset="cp1252"))
+        self.assertEqual(document(SimpleNamespace(content_type="text/plain",
+            body="سلام".encode("utf-16"),response_charset="utf-16")),"سلام")
