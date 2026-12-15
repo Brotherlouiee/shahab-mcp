@@ -121,6 +121,7 @@ class RPC(unittest.TestCase):
         def setup(p):
             rule=payload_plan(p,"json","application/json",self.request)
             rule["steps"][0]["codec"]["protocol"]=self.spec.copy()
+            rule["result"]=dict(path=[],fields={"name":"name"},empty=True)
         def respond(req):
             self.assertEqual(json.loads(req.content),self.request)
             return httpx.Response(200,json=[dict(jsonrpc="2.0",id="1",result={"name":"second"}),
