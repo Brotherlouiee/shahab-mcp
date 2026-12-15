@@ -99,6 +99,8 @@ def mime(spec):
         return None
     typ=media(value)
     opts=spec["options"]
+    if kind=="sse":
+        sse_options(opts)
     if kind in ("bytes","opaque"):
         check(set(opts)<={"sha256","disposition"})
         if "sha256" in opts:
@@ -413,7 +415,8 @@ def unpack(kind,raw,opts):
             check(depth<=48)
         return yaml.load(text,Loader=UniqueLoader)
     if kind in ("ndjson","json-seq","sse"):
-        return list(records(kind,[raw],len(raw)))
+        return list(records(kind,[raw],len(raw),opts.get("subscription",False),
+                            opts.get("resume_after"),opts.get("sse_mode")))
     if kind=="framed":
         cfg=manifest(opts)
         if cfg["frame"]=="lf":
@@ -546,8 +549,104 @@ def _json_sequence(chunks, limit):
         yield strict_loads(bytes(buf))
 
 
-def records(kind,chunks,limit,subscription=False,resume_after=None):
+def sse_options(opts):
+    """Explicit event-data and opaque cursor policy. Legacy numeric resume stays intact."""
+    if "sse_mode" not in opts:
+        return
+    check(set(opts)<={"sse_mode","resume_after","subscription"}
+          and opts["sse_mode"] in ("text","json")
+          and type(opts.get("subscription",False)) is bool
+          and (not opts.get("subscription") or opts["sse_mode"]=="json"))
+    if "resume_after" in opts:
+        # The current ASCII header transport carries an exact, pinned cursor.
+        from .read_plan import field_value
+        check(isinstance(opts["resume_after"],str) and bool(field_value(opts["resume_after"])))
+
+
+def _sse_lines(chunks,limit):
+    """Strict UTF-8 SSE, CR/LF/CRLF across arbitrary transport chunks."""
+    import codecs
+    decoder=codecs.getincrementaldecoder("utf-8-sig")(errors="strict")
+    chars=[]
+    after_cr=False
+    total=0
+    for chunk in chunks:
+        total+=len(chunk)
+        check(total<=limit)
+        for ch in decoder.decode(chunk):
+            if after_cr:
+                after_cr=False
+                if ch=="\n":
+                    continue
+            if ch in "\r\n":
+                after_cr=ch=="\r"
+                line="".join(chars)
+                chars.clear()
+                yield line
+            else:
+                chars.append(ch)
+    check(not decoder.decode(b"",final=True) and not chars)
+
+
+def _sse_records(chunks,limit,mode,subscription,resume_after):
+    """SSE framing is independent of the approved data representation.
+
+    Without resume, IDs follow standard last-event-ID/reset semantics and are
+    not exposed as public data. A resume profile explicitly requires a fresh
+    ID per emitted record for bounded replay detection; opaque IDs have no
+    ordering assumption and are never automatically sent to a new endpoint.
+    """
+    sse_options(dict(sse_mode=mode,subscription=subscription,
+                     **({"resume_after":resume_after} if resume_after is not None else {})))
+    data=[]
+    event_type=""
+    cursor=None
+    explicit=False
+    seen={resume_after} if resume_after is not None else set()
+    ended=False
+    pending=False
+    for line in _sse_lines(chunks,limit):
+        if line.startswith(":"):
+            continue
+        if not line:
+            if ended:
+                continue
+            if subscription and event_type=="complete":
+                check(data in ([],[""],["{}"]))
+                ended=True
+            elif data:
+                if resume_after is not None:
+                    check(explicit and cursor and cursor not in seen)
+                    seen.add(cursor)
+                check(not subscription or event_type=="next")
+                value="\n".join(data)
+                yield {"data":value} if mode=="text" else strict_loads(value.encode("utf-8"))
+            data.clear()
+            event_type=""
+            explicit=False
+            pending=False
+            continue
+        check(not ended)
+        field,_,value=line.partition(":")
+        value=value.removeprefix(" ")
+        if field=="data":
+            data.append(value)
+            pending=True
+        elif field=="event":
+            event_type=value
+            pending=True
+        elif field=="id" and "\0" not in value:
+            cursor=value
+            explicit=True
+        # retry and unknown fields have no authorization over network timing.
+    check(not pending and (not subscription or ended))
+
+
+def records(kind,chunks,limit,subscription=False,resume_after=None,sse_mode=None):
     """Bounded pull parser. A final unterminated record is not a successful EOF."""
+    if kind=="sse" and sse_mode is not None:
+        yield from _sse_records(chunks,limit,sse_mode,subscription,resume_after)
+        return
     if kind == "json-seq":
         yield from _json_sequence(chunks, limit)
         return
