@@ -122,9 +122,11 @@ def _gzip_members(raw, ceiling):
             return bytes(out)
 
 
-# Preserve the existing decoder's window memory bound (32 MiB). This is
-# distinct from the per-response decoded byte budget and expansion ratio.
-_ZSTD_WINDOW_KIB = 32768
+# RFC 9659 section 3: zstd HTTP content coding uses windows up to 8 MiB.
+# python-zstandard 0.26.0 passes max_window_size directly to libzstd's
+# ZSTD_DCtx_setMaxWindowSize (bytes), despite documentation saying KiB.
+# Keep the independent decoded byte budget and expansion ratio as well.
+_ZSTD_WINDOW_BYTES = 8 * 1024 * 1024
 
 
 def _zstd_frames(raw, ceiling):
@@ -160,12 +162,12 @@ def _zstd_frames(raw, ceiling):
             header_size = zstd.frame_header_size(head)
             check(header_size <= len(raw) - offset)
             params = zstd.get_frame_parameters(head)
-            check(params.window_size <= _ZSTD_WINDOW_KIB * 1024)
+            check(params.window_size <= _ZSTD_WINDOW_BYTES)
             # Dictionary bytes are not supplied by this wire policy.
             check(params.dict_id == 0)
             if params.content_size != zstd.CONTENTSIZE_UNKNOWN:
                 check(0 <= params.content_size <= ceiling - len(out))
-            decoder = zstd.ZstdDecompressor(max_window_size=_ZSTD_WINDOW_KIB).decompressobj()
+            decoder = zstd.ZstdDecompressor(max_window_size=_ZSTD_WINDOW_BYTES).decompressobj()
             before = len(out)
             append(decoder.decompress(raw[offset:offset + header_size]))
             offset += header_size
