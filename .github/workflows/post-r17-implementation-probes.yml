@@ -36,7 +36,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python -B -c "import sys,unittest; sys.path[:0]=['src','scripts','tests_candidate']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_session_cookie_policy','test_session_cookie_legacy','test_session_cookie_har','test_post_v3_cookie_scope']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/r17-historical.log"
+          python -B -c "import sys,unittest; sys.path[:0]=['src','scripts','tests_candidate']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_session_cookie_policy','test_session_cookie_legacy','test_session_cookie_har','test_post_v3_cookie_scope','test_payload.PayloadTests','test_payload.Structured.test_schema_xml','test_v2_bindings.Bindings.test_limits','test_v2_bindings.Bindings.test_extraction']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/r17-historical.log"
       - name: Capture actual output
         if: always()
         uses: actions/upload-artifact@v4
