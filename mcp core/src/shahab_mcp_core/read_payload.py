@@ -24,8 +24,29 @@ FORMATS = read_binary.FORMATS | set(read_legacy.MEDIA) | FRAMED | TEXT | set("rd
                      "framed base64 base64url hex".split())
 
 
+def mime_boundary(value):
+    """RFC 2046 bchars, including quoted punctuation and interior spaces."""
+    check(type(value) is str and re.fullmatch(r"[0-9A-Za-z'()+_,./:=? -]{0,69}[0-9A-Za-z'()+_,./:=?-]",value))
+    return value
+
+
+def boundary_parameter(boundary):
+    boundary=mime_boundary(boundary)
+    # Quoting is required if the MIME token grammar is not satisfied.
+    return boundary if re.fullmatch(TOKEN,boundary) else '"'+boundary+'"'
+
+
+def no_boundary_collision(payload,boundary):
+    # A boundary is a delimiter at the beginning of a MIME line, not an
+    # arbitrary occurrence in content. Reject the entire delimiter prefix
+    # at line start, including ambiguous suffixes.
+    marker=b"--"+mime_boundary(boundary).encode("ascii")
+    check(not payload.startswith(marker) and b"\n"+marker not in payload)
+
+
 def media(value):
-    check(re.fullmatch(TOKEN+"/"+TOKEN+r'(?:; *'+TOKEN+r'=(?:'+TOKEN+r'|"[a-zA-Z0-9:/._+-]+"))*',value))
+    check(type(value) is str and re.fullmatch(TOKEN+"/"+TOKEN+
+          r"(?:; *"+TOKEN+r"=(?:"+TOKEN+r'|"[0-9A-Za-z:/._+(),=? -]+"))*',value))
     parts=value.split(";")
     names=[item.partition("=")[0].strip().lower() for item in parts[1:]]
     check(len(names)==len(set(names)))
@@ -112,8 +133,12 @@ def mime(spec):
     if kind=="multipart":
         boundary=opts["boundary"]
         check((typ=="multipart/form-data")==bool(opts.get("form_data")))
-        check(typ.startswith("multipart/") and re.fullmatch(r"[a-zA-Z0-9_-]{12,70}",boundary)
-              and value==typ+"; boundary="+boundary)
+        from email.message import Message
+        mime_boundary(boundary)
+        declared=Message()
+        declared["Content-Type"]=value
+        check(typ.startswith("multipart/") and
+              declared.get_params()==[(typ,""),("boundary",boundary)])
     if "charset" in opts:
         charset(opts["charset"])
         from email.message import Message
@@ -131,6 +156,7 @@ def fixed_format(options):
 
 def protobuf(opts):
     from google.protobuf import descriptor_pb2, descriptor_pool, message_factory
+    check(opts.get("unknown","reject") in ("reject","skip"))
     raw=base64.b64decode(opts["descriptor"],validate=True)
     check(hashlib.sha256(raw).hexdigest()==opts["sha256"])
     pool=descriptor_pool.DescriptorPool()
@@ -165,7 +191,7 @@ def multipart(value,opts):
     items=[]
     root=EmailMessage(policy=policy.SMTP)
     root.set_type("multipart/mixed")
-    root.set_boundary(opts["boundary"])
+    root.set_boundary(mime_boundary(opts["boundary"]))
     for spec in value:
         part=EmailMessage(policy=policy.SMTP)
         media(spec["media"])
@@ -179,7 +205,7 @@ def multipart(value,opts):
             check(all(v.isprintable() for v in args.values()))
             part.add_header("Content-Disposition",spec["disposition"],**args)
         payload=pack(spec["format"],spec["value"],spec.get("options",{}))
-        check(opts["boundary"].encode() not in payload)
+        no_boundary_collision(payload,opts["boundary"])
         if spec["format"] in ("bytes","opaque"):
             from email.encoders import encode_base64
             part.set_payload(payload)
@@ -388,7 +414,7 @@ def unpack(kind,raw,opts):
         return xml(raw, opts, as_text=True)
     if kind=="multipart":
         boundary=opts["boundary"]
-        check(re.fullmatch(r"[a-zA-Z0-9_-]{12,70}",boundary))
+        mime_boundary(boundary)
         return stream_parts([raw],opts,4096)
     if kind in ("csv","tsv","ini"):
         buf=io.StringIO(raw.decode(enc),newline="")
@@ -460,7 +486,7 @@ def unpack(kind,raw,opts):
         msg=protobuf(opts).FromString(raw)
         size=msg.ByteSize()
         msg.DiscardUnknownFields()
-        check(size==msg.ByteSize() and msg.IsInitialized())
+        check((opts.get("unknown","reject")=="skip" or size==msg.ByteSize()) and msg.IsInitialized())
         return MessageToDict(msg,preserving_proto_field_name=True)
     if kind=="tlv":
         return tlv(raw,opts,True)
@@ -739,8 +765,7 @@ def form_parts(value,opts):
         payload=pack(part["format"],part["value"],part.get("options",{}))
         headers=part.get("headers",{})
         check(all(k.lower() in ("content-id","content-language") and v.isprintable() for k,v in headers.items()))
-        check(opts["boundary"].encode() not in payload and opts["boundary"] not in name
-              and opts["boundary"] not in (filename or ""))
+        no_boundary_collision(payload,opts["boundary"])
         fields.append((name,(filename,payload,part["media"],headers)))
     return b"".join(MultipartStream(data={},files=fields,boundary=opts["boundary"].encode()))
 
@@ -858,9 +883,9 @@ def verify_xop(parts):
 def stream_parts(chunks,opts,maximum):
     from email.feedparser import BytesFeedParser
     boundary=opts["boundary"]
-    check(re.fullmatch(r"[a-zA-Z0-9_-]{12,70}",boundary))
+    mime_boundary(boundary)
     parser=BytesFeedParser(policy=policy.strict)
-    parser.feed(b"Content-Type: multipart/mixed; boundary="+boundary.encode()+b"\r\n\r\n")
+    parser.feed(b"Content-Type: multipart/mixed; boundary="+boundary_parameter(boundary).encode()+b"\r\n\r\n")
     for chunk in chunks:
         parser.feed(chunk)
     msg=parser.close()
