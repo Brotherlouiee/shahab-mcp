@@ -29,6 +29,8 @@
     "trusted_validator_commit": null,
     "candidate_commit": null,
     "test_implementation_status": "NOT_ASSESSED",
+    "validity_audit_status": "NOT_ASSESSED",
+    "unlisted_restrictions": [],
     "independent_execution_sha256": null,
     "independent_review_sha256": null,
     "owner_decision_sha256": null
