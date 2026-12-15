@@ -60,35 +60,6 @@ def cookie_metadata(rule,step,headers,jar):
     return observed
 
 
-def apply_observed_nonce_slots(rule):
-    """Diagnostic-only exact scopes observed in live runs 9c1a004 and 471d8bb.
-
-    Recognize the nonce response cookies and the terminal edge cookie
-    without expanding the outbound cookie list. Keep the /fa/page slot.
-    """
-    from copy import deepcopy
-    from shahab_mcp_core.read_flow import check
-    initial,nonce,post=rule["steps"]
-    original=rule["cookies"]["www_tourismbank_ir_analytic_key"]
-    edge=rule["cookies"]["TO01fe85e3"]
-    check(initial["id"]=="initial" and nonce["id"]=="nonce" and post["id"]=="lookup"
-          and urlsplit(nonce["url"]).hostname=="www.tourismbank.ir"
-          and urlsplit(nonce["url"]).path=="/fa/index.php"
-          and original["path"]=="/fa/page" and original["domain"] is None
-          and original["policy_v2"]["secure"] is True and original["http_only"] is True
-          and original["same_site"]=="Strict" and not original["policy_v2"]["persistent"]
-          and edge["path"]=="/" and edge["policy_v2"]["mode"]=="ignore"
-          and not nonce["set"] and not post["set"])
-    alias="analytics_nonce_fa"
-    check(alias not in rule["cookies"])
-    slot=deepcopy(original)
-    slot["path"]="/fa"
-    slot["policy_v2"]["mode"]="ignore"
-    rule["cookies"][alias]=slot
-    nonce["set"]=[alias,"TO01fe85e3"]
-    post["set"]=["TO01fe85e3"]
-
-
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--har",type=Path,required=True)
@@ -114,14 +85,13 @@ def main():
         stage="local_har"
         target,labels=owner.capture(args.har)
         docs=owner.build(target,target,labels,str(int(time.time()*1000)),"owner-local-public-read-probe",uuid4().hex)
-        owner.configure_session(docs,"selective")
+        owner.configure_session(docs,"observed-v1")
         rule=docs[2]["reads"][0]
         stage="plan"
-        apply_observed_nonce_slots(rule)
         validate_plan(rule,{"www.tourismbank.ir"},1000000)
         if [s["method"] for s in rule["steps"]]!=["GET","GET","POST"]:
             raise ValueError("wrong method sequence")
-        emit(stage=stage,status="PASS",strategy="selective",nonce_policy="observed_exact_scopes_ignore",lookup_policy="observed_edge_ignore",max_gets=2,post_dispatch=args.send_post_once,max_posts=int(args.send_post_once))
+        emit(stage=stage,status="PASS",strategy="observed-v1",nonce_policy="observed_exact_scopes_ignore",lookup_policy="observed_edge_ignore",max_gets=2,post_dispatch=args.send_post_once,max_posts=int(args.send_post_once))
         stored,secrets={},set()
         expires=min(time.time()+60,time.time()+rule["ttl"])
         with httpx.Client(verify=True,follow_redirects=False,trust_env=False,
