@@ -85,3 +85,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Publish validated R17 Graphify graph and retrieval evidence"
           git push origin HEAD:refs/heads/docs/quality-governance-r17-valid-domain
+
+# R17 correction: manifest CLI identity retained.
