@@ -1278,7 +1278,10 @@ def run_plan(client, session, run, rule, expires, limit, detail):
                 break
             if read_destination.enabled(rule):
                 next_value=read_destination.resolve(rule,next_value)
-                check(not any(secret and secret in next_value for secret in secrets))
+                from urllib.parse import parse_qsl
+                for name,value in parse_qsl(urlsplit(next_value).query,keep_blank_values=True):
+                    check(not any(secret and (secret==part or len(secret)>=4 and secret in part)
+                                  for secret in secrets for part in (name,value)))
             else:
                 check(isinstance(next_value,str) and "#" not in next_value and
                       SourceClient.canonical_url(urljoin(step["url"],next_value))==at(rule,i+1)["url"])
