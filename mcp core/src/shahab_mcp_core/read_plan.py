@@ -1,5 +1,5 @@
 """Policy v3. A finite list of public reads followed by a bounded final page step."""
-from . import read_cookies
+from . import read_cookies, read_paging
 import re
 from urllib.parse import parse_qs, urlsplit
 
@@ -482,7 +482,13 @@ def validate_plan(r, domains, limit):
             check(step["mapping"].keys() == r["filters"].keys())
         if i == len(steps)-1 and r["paging"]:
             paging = r["paging"]
-            if paging["kind"]=="next_url":
+            if paging.get("version")==2:
+                read_paging.validate(paging,r,result,step)
+                if paging["source"]["kind"]=="page_info":
+                    check(paging["kind"]=="cursor")
+                validate_source(paging["source"],step)
+                fields.append(paging["field"])
+            elif paging["kind"]=="next_url":
                 check("resources" in r and set(paging)=={"kind","approved","source","key"}
                       and paging["key"] in result["fields"].values())
                 urls=paging["approved"]
@@ -884,7 +890,12 @@ def request_parts(rule, step, stored, page, expires, jar):
             extra["Cookie"]=cookie
     if step["method"] in ("GET","HEAD","OPTIONS"):
         return None, None, extra | metadata(step)[1], expires
-    if (rule["paging"] and rule["paging"]["source"]["kind"]=="page_info"
+    if (rule["paging"] and rule["paging"].get("version")==2
+            and step["id"]==rule["steps"][-1]["id"]):
+        paging=rule["paging"]
+        if page is not None or paging["field"] in step["codec"]["schema"].get("required",[]):
+            fields[paging["field"]]=page
+    elif (rule["paging"] and rule["paging"]["source"]["kind"]=="page_info"
             and step["id"]==rule["steps"][-1]["id"]):
         fields[rule["paging"]["field"]] = page
     elif page is not None and rule["paging"]["kind"]!="next_url":
@@ -979,9 +990,16 @@ def run_plan(client, session, run, rule, expires, limit, detail):
     requested = {s["precondition"]["reuse"] for s in rule["steps"]
                  if "reuse" in s.get("precondition",{})}
     rows, sources = [], []
-    known=set()
     paging = rule["paging"]
+    modern_paging = bool(paging and paging.get("version")==2)
+    known={} if modern_paging else set()
     page = {"offset": 0, "page": 1, "cursor": None, "next_url":None,"keyset":paging.get("start")}[paging["kind"]] if paging else None
+    if modern_paging:
+        page=paging["start"]
+        if page is not None:
+            seen.add(read_paging.marker(paging,page))
+            if paging["kind"]=="cursor":
+                secrets.add(page)
     parent = None
     jar = client._http().cookies
     status = "partial"
@@ -1154,7 +1172,10 @@ def run_plan(client, session, run, rule, expires, limit, detail):
         if status not in ("ok", "not_found"):
             break
         if partial or partial_range:
-            rows.extend(items)
+            if modern_paging:
+                read_paging.merge(paging,rows,known,items)
+            else:
+                rows.extend(items)
             status = "partial"
             break
         next_value = None
@@ -1182,8 +1203,24 @@ def run_plan(client, session, run, rule, expires, limit, detail):
             if next_value == "":
                 next_value = None
             if next_value is not None and paging["kind"] == "cursor":
-                check(type(next_value) is str and (source["kind"]=="page_info" or VALUE.fullmatch(next_value)))
+                check(type(next_value) is str and (modern_paging or source["kind"]=="page_info" or VALUE.fullmatch(next_value)))
                 secrets.add(next_value)
+        if modern_paging:
+            next_value=read_paging.continuation(paging,page,items,next_value)
+            read_paging.merge(paging,rows,known,items)
+            if len(rows)>limit or len(rows)==limit and next_value is not None:
+                status="partial"
+                break
+            if next_value is None:
+                status="ok" if rows else status
+                break
+            marker=read_paging.marker(paging,next_value)
+            status="partial"
+            if marker in seen:
+                break
+            seen.add(marker)
+            page=next_value
+            continue
         if paging and paging["kind"]=="keyset":
             previous=page
             for item in items:
