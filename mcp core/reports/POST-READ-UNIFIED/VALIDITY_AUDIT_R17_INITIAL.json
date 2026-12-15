@@ -344,7 +344,7 @@
       ],
       "problem": "XPath فقط . / نام‌های محدود بدون namespace/attribute؛ CSS فقط tag.id/class و سه attr family، header extractor allowlist ثابت. معیار namespace و selector متنوع/multiple می‌خواهد.",
       "fix": "selector policy صریح و bounded بر library معتبر؛ allowlist per profile برای header، optional/cardinality typed.",
-      "valid": "XPath namespace و attribute/text، CSS descendant/data/หลาย values، header مصوب جدید.",
+      "valid": "XPath namespace و attribute/text، CSS descendant/data/multiple values، header مصوب جدید.",
       "invalid": "ambiguous required scalar، external XPath function، malformed selector و secret خارج scope.",
       "source_ref": {
         "path": "mcp core/src/shahab_mcp_core/read_plan.py",
