@@ -746,9 +746,29 @@ def form_parts(value,opts):
 
 
 def http_batch(parts,targets):
-    """Validate embedded HTTP/1 reads before MIME construction. Never execute inner requests."""
+    """Validate embedded HTTP/1 requests before MIME construction.
+
+    The legacy GET-only profile remains intact. A new exact member profile
+    pins each Content-ID, method, endpoint, ordered headers and body hash.
+    POST is allowed only with explicit public_read_only evidence; no method,
+    target, header or payload is inferred from the caller.
+    """
     import h11
     ids=set()
+    exact=bool(targets) and all(type(target) is dict for target in targets)
+    by_id={}
+    if exact:
+        for target in targets:
+            check(set(target)=={"id","method","host","target","headers","body_sha256","effect","evidence"}
+                  and isinstance(target["id"],str) and bool(target["id"]) and target["id"] not in by_id
+                  and target["method"] in ("GET","POST") and target["effect"]=="public_read_only"
+                  and isinstance(target["evidence"],str) and bool(target["evidence"].strip())
+                  and isinstance(target["host"],str) and isinstance(target["target"],str)
+                  and isinstance(target["body_sha256"],str) and re.fullmatch(r"[a-f0-9]{64}",target["body_sha256"])
+                  and type(target["headers"]) is list)
+            by_id[target["id"]]=target
+    else:
+        check(type(targets) is list and all(type(t) is list and len(t)==2 for t in targets))
     for part in parts:
         check(part["format"]=="text" and part["media"]=="application/http")
         key=part["headers"]["Content-ID"]
@@ -757,10 +777,39 @@ def http_batch(parts,targets):
         parser=h11.Connection(h11.SERVER)
         parser.receive_data(part["value"].encode("ascii"))
         event=parser.next_event()
-        check(isinstance(event,h11.Request) and event.method==b"GET" and
-              [dict(event.headers)[b"host"].decode(),event.target.decode()] in targets)
-        check(set(dict(event.headers))=={b"host"} and isinstance(parser.next_event(),h11.EndOfMessage)
-              and not parser.trailing_data[0])
+        check(isinstance(event,h11.Request))
+        headers=list(event.headers)
+        if not exact:
+            check(event.method==b"GET" and [dict(headers)[b"host"].decode(),event.target.decode()] in targets
+                  and set(dict(headers))=={b"host"} and isinstance(parser.next_event(),h11.EndOfMessage)
+                  and not parser.trailing_data[0])
+            continue
+        spec=by_id.get(key)
+        check(spec is not None and event.http_version==b"1.1" and event.method.decode()==spec["method"]
+              and event.target.decode()==spec["target"])
+        observed=[[name.decode("ascii"),value.decode("ascii")] for name,value in headers]
+        check(observed==spec["headers"] and [v for k,v in observed if k=="host"]==[spec["host"]])
+        # Do not let an inner message alter authority or framing, or introduce
+        # credentials. Content-Length is validated by h11 and the actual body.
+        allowed={"host","content-length","content-type","accept","accept-language"}
+        check(all(k in allowed for k,v in observed)
+              and len({k for k,v in observed})==len(observed))
+        body=bytearray()
+        while True:
+            item=parser.next_event()
+            if isinstance(item,h11.Data):
+                body.extend(item.data)
+            else:
+                check(isinstance(item,h11.EndOfMessage) and not item.headers)
+                break
+        check(not parser.trailing_data[0] and hashlib.sha256(body).hexdigest()==spec["body_sha256"])
+        if spec["method"]=="GET":
+            check(not body)
+        else:
+            check("content-type" in dict(observed) and "content-length" in dict(observed)
+                  and int(dict(observed)["content-length"])==len(body))
+    if exact:
+        check(ids==by_id.keys())
 
 
 def attachment(summary,headers,decoder):
