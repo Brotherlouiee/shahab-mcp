@@ -139,8 +139,8 @@ def representation(step):
             keys.add("action")
     check(set(codec) == keys)
     if kind == "multipart":
-        check(re.fullmatch(r"[A-Za-z0-9_-]{12,70}", codec["boundary"]))
-        return "multipart/form-data; boundary=" + codec["boundary"], {}
+        from .read_payload import boundary_parameter
+        return "multipart/form-data; boundary=" + boundary_parameter(codec["boundary"]), {}
     if kind in ("xml", "soap11", "soap12"):
         return _xml(codec, [])[1:]
     return {"json": "application/json", "form": "application/x-www-form-urlencoded"}[kind], {}
