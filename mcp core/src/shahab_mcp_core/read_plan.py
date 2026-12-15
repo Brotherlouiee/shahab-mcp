@@ -245,9 +245,48 @@ def application_headers(step):
     return approved
 
 
+def validate_relationships(rule):
+    """Bound trusted relationship tables by an explicit policy budget.
+
+    Historical descriptors retain their original per-table limits. Modern
+    tables can choose independent count/entry/serialized-byte budgets.
+    This is policy metadata, not request payload or response capacity.
+    """
+    import json
+    tables = rule["pairs"]
+    budget = rule.get("relationship_budget")
+    if budget is None:
+        check(len(tables)<=32)
+    else:
+        check("resources" in rule and type(budget) is dict
+              and set(budget)=={"rules","entries","bytes"}
+              and all(type(n) is int and n>0 for n in budget.values())
+              and len(tables)<=budget["rules"])
+    entries = 0
+    for pair in tables:
+        check(type(pair) is dict and set(pair)=={"parent","child","allowed"}
+              and type(pair["allowed"]) is list and bool(pair["allowed"]))
+        if budget is None:
+            check(len(pair["allowed"])<=512)
+        else:
+            entries += len(pair["allowed"])
+            check(entries<=budget["entries"])
+        check(pair["parent"] in rule["filters"] and pair["child"] in rule["filters"])
+    if budget is not None:
+        # Count the actual UTF-8 compact JSON representation without building
+        # a second full policy string. No automatic expansion of owner budget.
+        encoder=json.JSONEncoder(ensure_ascii=False,separators=(",",":"),allow_nan=False)
+        used=0
+        for chunk in encoder.iterencode(tables):
+            used += len(chunk.encode("utf-8"))
+            check(used<=budget["bytes"])
+    for pair in tables:
+        check([rule["filters"][pair["parent"]],rule["filters"][pair["child"]]] in pair["allowed"])
+
+
 def validate_plan(r, domains, limit):
     cap = read_fields.limits(r)
-    check(set(r)-{"resources","origins","quota"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
+    check(set(r)-{"resources","origins","quota","relationship_budget"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
                         "filters steps pages paging cookies ttl result pairs".split()))
     check(ID.fullmatch(r["operation"]) and ID.fullmatch(r["contract"])
           and r["effect"] == "public_read_only" and r["evidence"].strip())
@@ -274,10 +313,9 @@ def validate_plan(r, domains, limit):
     for name in cookies:
         read_cookies.validate(r,name,origins)
     check(isinstance(r["filters"], dict) and len(r["filters"]) <= cap["fields"]
-          and all(ID.fullmatch(k) for k in r["filters"]) and len(r["pairs"]) <= 32)
-    for pair in r["pairs"]:
-        check(set(pair) == {"parent", "child", "allowed"} and 0 < len(pair["allowed"]) <= 512
-              and [r["filters"][pair["parent"]], r["filters"][pair["child"]]] in pair["allowed"])
+          and all(ID.fullmatch(k) for k in r["filters"]))
+    check("relationship_budget" not in r or r["relationship_budget"] is not None)
+    validate_relationships(r)
     ids, available = {}, set()
     classifications={}
     result = r["result"]
