@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 from uuid import uuid4
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -19,6 +19,7 @@ from post_owner import TEMPLATES, runner, digest, require, put, strict_loads
 ROOT = "https://www.tourismbank.ir"
 PAGE = ROOT + "/fa/page/100550.html"
 FORM = "content_search_form_210660"
+LIVE_CATEGORY = "ALL"
 
 
 def template(name):
@@ -34,6 +35,22 @@ def page(url):
         require(len(params)==1 and params[0][0]=="utm_source" and "&" not in parts.query
                 and re.fullmatch(r"[\w .~-]+", params[0][1]), "PUBLIC_CAMPAIGN")
     return url
+
+
+def component_forms(value):
+    forms = {value}
+    for _ in range(2):
+        value = unquote(value, encoding="utf-8", errors="strict")
+        forms.add(value)
+    return forms
+
+
+def same_form_pairs(decoded, encoded):
+    if len(decoded) != len(encoded):
+        return False
+    return all(component_forms(a[0]) & component_forms(b[0])
+               and component_forms(a[1]) & component_forms(b[1])
+               for a, b in zip(decoded, encoded, strict=True))
 
 
 def submits(values):
@@ -78,15 +95,18 @@ def capture(path, checks=None):
         post=req.get("postData",{})
         if post.get("mimeType","").split(";")[0].lower()!="application/x-www-form-urlencoded":
             continue
-        values = [(x["name"], x["value"]) for x in post.get("params",[])]
-        if post.get("text"):
+        values = [(str(x["name"]), str(x.get("value", ""))) for x in post.get("params",[])]
+        if post.get("text") is not None:
             raw=parse_qsl(post["text"],keep_blank_values=True,strict_parsing=True,errors="strict")
-            require(not values or values==raw,"HAR_CONFLICT")
+            require(not values or same_form_pairs(values,raw),"HAR_CONFLICT")
+            # HAR postData.text contains the transmitted form representation.
+            # Its URL decoding is the authoritative value sent to the server.
             values=raw
         if [k for k,v in values]!=[x["name"] for x in pairs]:
             continue
-        if any(v!=spec.get("value",rule["filters"].get(spec.get("field")))
-               for i,(spec,(_,v)) in enumerate(zip(pairs,values))
+        if any(v!=(LIVE_CATEGORY if spec["name"]=="sisSearchParams[agn_category2]"
+                       else spec.get("value",rule["filters"].get(spec.get("field"))))
+               for i,(spec,(_,v)) in enumerate(zip(pairs,values,strict=True))
                if i not in (47,50,51,52,53,54,55,56)):
             continue
         require(values[47][1]==values[50][1]=="","EMPTY_FIELDS")
@@ -118,6 +138,9 @@ def build(initial, target, labels, nonce_query, evidence, run_id, seconds=600):
     lookup.update(url=target,headers={"Origin":ROOT,"Referer":initial})
     codec=lookup["codec"]
     pairs=codec["pairs"]
+    category=[pair for pair in pairs if pair["name"]=="sisSearchParams[agn_category2]"]
+    require(len(category)==1,"CATEGORY_FIELD")
+    category[0]["value"]=LIVE_CATEGORY
     for i,value in ((47,""),(55,labels[0]),(56,labels[1])):
         pairs[i]=dict(name=pairs[i]["name"],value=value)
     for i in range(50,55):
@@ -284,10 +307,10 @@ def main():
         if isinstance(error,runner.OwnerReadFailure):
             report.update(code=error.code,requests=error.requests,
                           last_attempt={0:"before_dispatch",1:"form",2:"nonce",3:"search"}.get(error.requests,"unknown"))
-        elif isinstance(error,ValueError) and str(error) in {
-                "PAGE","PUBLIC_CAMPAIGN","SUBMIT_VALUES","HAR_CONFLICT","EMPTY_FIELDS",
-                "HAR_NO_UNIQUE_MATCH","READ_ONLY_REFERENCE"}:
-            report["code"]=str(error)
+        elif isinstance(error,ValueError):
+            safe_codes={"PAGE","PUBLIC_CAMPAIGN","SUBMIT_VALUES","HAR_CONFLICT","EMPTY_FIELDS",
+                "HAR_NO_UNIQUE_MATCH","READ_ONLY_REFERENCE","CATEGORY_FIELD"}
+            report["code"]=str(error) if str(error) in safe_codes else "INVALID_READ_CONFIGURATION"
         if "root" in locals() and root.is_dir():
             report["marker"]=(root/"reviewed"/"dispatch.started").exists()
             put(root/"failure.json",report)

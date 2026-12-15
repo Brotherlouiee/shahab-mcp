@@ -15,6 +15,8 @@ from owner_branch_peer import TABLE
 from test_r01_launcher import artifact
 
 GOLD=(ROOT/"tests_candidate/reference/catalogue.form").read_text()
+GOLD=GOLD.replace("sisSearchParams%5Bagn_category2%5D=100930",
+                  "sisSearchParams%5Bagn_category2%5D=ALL")
 URL=b.PAGE+"?utm_source=public"
 
 
@@ -42,7 +44,13 @@ class BranchTests(unittest.IsolatedAsyncioTestCase):
             encoded=entry()
             encoded["response"]["content"].update(text=base64.b64encode(TABLE.encode()).decode(),encoding="base64")
             params=encoded["request"]["postData"]
-            params["params"]=[dict(name=k,value=v) for k,v in parse_qsl(params.pop("text"),keep_blank_values=True)]
+            params["params"]=[dict(name=k,value=v) for k,v in parse_qsl(params["text"],keep_blank_values=True)]
+            # HAR params carry percent-encoded names/values while text is
+            # application/x-www-form-urlencoded. They describe the same body.
+            from urllib.parse import quote
+            for param in encoded["request"]["postData"]["params"]:
+                param["name"]=quote(param["name"],safe="")
+                param["value"]=quote(param["value"],safe="")
             result,checks=read([entry(),encoded])
             self.assertEqual(result,(URL,("FST01","SND02")))
             self.assertEqual(checks,[dict(entry=i,projection=dict(status="ok",records=20,fields=6)) for i in range(2)])
@@ -55,8 +63,21 @@ class BranchTests(unittest.IsolatedAsyncioTestCase):
                     read([bad])
             bad=entry()
             bad["request"]["postData"]["text"]=GOLD.replace("SND02","OTHER")
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError,"HAR_NO_UNIQUE_MATCH"):
                 read([entry(),bad])
+            # Contradictory HAR representations are still rejected.
+            conflict=entry()
+            conflict["request"]["postData"]["params"]=[
+                dict(name=k,value=v) for k,v in parse_qsl(GOLD,keep_blank_values=True)]
+            conflict["request"]["postData"]["params"][23]["value"]="9999"
+            with self.assertRaisesRegex(ValueError,"HAR_CONFLICT"):
+                read([conflict])
+            wrong_category=entry()
+            wrong_category["request"]["postData"]["text"]=GOLD.replace(
+                "sisSearchParams%5Bagn_category2%5D=ALL",
+                "sisSearchParams%5Bagn_category2%5D=100930")
+            with self.assertRaisesRegex(ValueError,"HAR_NO_UNIQUE_MATCH"):
+                read([wrong_category])
             for target in [URL+"&redirect=x",URL+"#bad",URL.replace("https:","http:"),URL.replace(".ir/",".ir.invalid/")]:
                 bad=entry()
                 bad["request"]["url"]=target
@@ -113,6 +134,17 @@ class BranchTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual((await b.execute(folder,a,pin,True))["status"],"READY_FOR_APPROVED_LIVE")
             self.assertEqual(json.loads((folder/"policy.json").read_bytes())["domains"],["fixture.invalid"])
             self.assertFalse((folder/"dispatch.started").exists())
+
+    async def test_category_value(self):
+        live_template=b.template("policy")["reads"][0]["steps"][-1]["codec"]["pairs"]
+        self.assertEqual([x["value"] for x in live_template
+                          if x["name"]=="sisSearchParams[agn_category2]"],["ALL"])
+        docs=synthetic()
+        pairs=docs[2]["reads"][0]["steps"][-1]["codec"]["pairs"]
+        value=[item["value"] for item in pairs if item["name"]=="sisSearchParams[agn_category2]"]
+        self.assertEqual(value,["ALL"])
+        self.assertEqual([item["value"] for item in pairs if item["name"]=="agn_facilities0[ALL]"],[""])
+        self.assertNotEqual(value,["100930"])
 
     async def test_sdk(self):
         proof=await b.rehearsal(artifact())

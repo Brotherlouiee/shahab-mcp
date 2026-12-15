@@ -1,5 +1,6 @@
 """Offline branch fixture only. Compare to the independent Node wire vector."""
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode
 import httpx
 
 FORM = f"""<form name="content_search_form_210660">
@@ -15,6 +16,27 @@ TABLE = """<div id="no-more-tables"><table><tr>
     f"<td>شرح {n+10}</td><td>QR{n:04}</td></tr>" for n in range(1,21)) + "</table></div>"
 
 
+def independent_wire():
+    # Keep the frozen synthetic form as the oracle, with only the owner-approved
+    # live category and fixture's public submit labels substituted.
+    path=Path(__file__).resolve().parents[1]/"tests_candidate/reference/catalogue.form"
+    pairs=parse_qsl(path.read_text(encoding="ascii"),keep_blank_values=True,strict_parsing=True)
+    names=[name for name,value in pairs]
+    for key,value in (
+        ("sisSearchParams[agn_category2]", "ALL"),
+        ("agn_facilities0[ALL]", ""),
+    ):
+        positions=[i for i,name in enumerate(names) if name==key]
+        if key=="agn_facilities0[ALL]":
+            if len(positions)!=1: raise ValueError("fixture identity")
+            pairs[positions[0]]=(key,value)
+        elif len(positions)!=1:
+            raise ValueError("fixture category")
+        else:
+            pairs[positions[0]]=(key,value)
+    return urlencode(pairs).encode("ascii")
+
+
 def respond(req):
     if req.url.host!="fixture.invalid" or req.url.scheme!="https" or "cookie" in req.headers:
         raise ValueError("unexpected origin")
@@ -23,7 +45,7 @@ def respond(req):
     elif req.method=="GET" and req.url.path=="/fa/index.php" and req.headers["X-Requested-With"]=="XMLHttpRequest":
         text="T"*128
     elif req.method=="POST" and req.url.path=="/fa/page/100550.html":
-        if req.content!=(Path(__file__).resolve().parents[1]/"tests_candidate/reference/catalogue.form").read_bytes():
+        if req.content!=independent_wire():
             raise ValueError("unexpected wire")
         text=TABLE
     else:
