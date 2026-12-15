@@ -143,6 +143,10 @@ def mime(spec):
         check(value==manifest(opts)["mime"])
     if kind=="multipart":
         boundary=opts["boundary"]
+        if "stream_mode" in opts:
+            check(opts["stream_mode"]=="json-parts-v2" and opts.get("incremental")
+                  and not ("http_ids" in opts or "part_id" in opts or opts.get("form_data"))
+                  and type(opts.get("part_bytes")) is int and 0<opts["part_bytes"]<=20_000_000)
         check(opts.get("boundary_mode","legacy") in ("legacy","rfc2046"))
         check((typ=="multipart/form-data")==bool(opts.get("form_data")))
         from email.message import Message
@@ -900,7 +904,81 @@ def verify_xop(parts):
     check(used and used=={key for typ,key,_ in parts if typ!="application/xop+xml"})
 
 
+def iter_json_parts(chunks,opts,maximum):
+    """Flat JSON MIME profile: validate each part before requesting more bytes.
+
+    Input is the existing Host-accounted, deadline/cancellation-aware iterator.
+    Yield only a complete part separated by a valid CRLF delimiter; completion
+    of the envelope still requires a terminal boundary and end of transport.
+    No public partial success is committed if a later part is malformed.
+    """
+    check(opts.get("stream_mode")=="json-parts-v2" and opts.get("incremental")
+          and not ("http_ids" in opts or "part_id" in opts))
+    marker=b"--"+mime_boundary(opts["boundary"]).encode("ascii")
+    limit=opts["part_bytes"]
+    check(type(limit) is int and limit>0 and type(maximum) is int and maximum>0)
+    buffer=bytearray()
+    part=bytearray()
+    started=False
+    ended=False
+    count=0
+    def line_action(line):
+        nonlocal started,ended,count
+        delimiter=line.rstrip(b" \t")
+        if delimiter in (marker,marker+b"--"):
+            check(not ended)
+            closing=delimiter==marker+b"--"
+            if not started:
+                check(not closing and not part)
+                started=True
+                return None
+            check(part.endswith(b"\r\n") and count<maximum)
+            message=BytesParser(policy=policy.strict).parsebytes(bytes(part[:-2]))
+            check(not message.defects and not message.is_multipart()
+                  and len(message.get_all("Content-Type",[]))==1
+                  and message.get_content_type()=="application/json"
+                  and len(message.get_all("Content-ID",[]))<=1
+                  and len(message.get_all("Content-Transfer-Encoding",[]))<=1
+                  and message.get("Content-Transfer-Encoding","7bit").lower() in ("7bit","8bit","binary","base64","quoted-printable"))
+            value=strict_loads(message.get_payload(decode=True))
+            check(not message.defects)
+            part.clear()
+            count+=1
+            ended=closing
+            return [value]
+        check(not delimiter.startswith(marker))
+        if started and not ended:
+            check(len(part)+len(line)+2<=limit)
+            part.extend(line+b"\r\n")
+        else:
+            # This profile has no non-empty preamble or epilogue.
+            check(not line)
+        return None
+    for chunk in chunks:
+        buffer.extend(chunk)
+        consumed=0
+        while True:
+            end=buffer.find(b"\r\n",consumed)
+            if end<0: break
+            line=bytes(buffer[consumed:end])
+            consumed=end+2
+            result=line_action(line)
+            if result is not None: yield result[0]
+        if consumed:
+            del buffer[:consumed]
+        check(len(buffer)<=max(limit,len(marker)+4))
+    if buffer:
+        # A terminal delimiter without the optional final CRLF is legal.
+        check(bytes(buffer).rstrip(b" \t")==marker+b"--")
+        result=line_action(bytes(buffer))
+        if result is not None: yield result[0]
+    check(ended and count>0)
+
+
 def stream_parts(chunks,opts,maximum):
+    if opts.get("stream_mode")=="json-parts-v2":
+        return list(iter_json_parts(chunks,opts,maximum))
+    check("stream_mode" not in opts)
     from email.feedparser import BytesFeedParser
     boundary=opts["boundary"]
     check(opts.get("boundary_mode","legacy") in ("legacy","rfc2046"))
