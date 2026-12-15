@@ -1,5 +1,5 @@
 """Policy v3. A finite list of public reads followed by a bounded final page step."""
-from . import read_cookies, read_paging
+from . import read_cookies, read_paging, read_destination
 import re
 from urllib.parse import parse_qs, urlsplit
 
@@ -44,9 +44,12 @@ def wire_url(value):
         raise ValueError("invalid_read_flow") from exc
 
 
-def at(rule, index):
+def at(rule, index, destination=None):
     check(0 <= index < count(rule))
     step=rule["steps"][min(index,len(rule["steps"])-1)]
+    if read_destination.pending(rule,index):
+        return dict(step,url=read_destination.resolve(rule,destination))
+    check(destination is None)
     if index>=len(rule["steps"]) and rule["paging"]["kind"]=="next_url":
         return dict(step,url=rule["paging"]["approved"][index-len(rule["steps"])+1])
     return dict(step, url=wire_url(step["url"])) if "resources" in rule else step
@@ -493,6 +496,10 @@ def validate_plan(r, domains, limit):
                     check(paging["kind"]=="cursor")
                 validate_source(paging["source"],step)
                 fields.append(paging["field"])
+            elif read_destination.enabled(r):
+                read_destination.validate(r,step,domains)
+                if paging["source"]!={"kind":"http_link"}:
+                    validate_source(paging["source"],step)
             elif paging["kind"]=="next_url":
                 check("resources" in r and set(paging)=={"kind","approved","source","key"}
                       and paging["key"] in result["fields"].values())
@@ -1005,11 +1012,14 @@ def run_plan(client, session, run, rule, expires, limit, detail):
             seen.add(read_paging.marker(paging,page))
             if paging["kind"]=="cursor":
                 secrets.add(page)
+    if read_destination.enabled(rule):
+        seen.add(read_destination.resolve(rule,rule["steps"][-1]["url"]))
     parent = None
     jar = client._http().cookies
     status = "partial"
     for i in range(count(rule)):
-        step = at(rule, i)
+        destination=page if read_destination.pending(rule,i) else None
+        step = at(rule, i, destination)
         detail.update(component="binding", step=step["id"], http_status=None, response_type=None,
                       response_bytes=None, received=0, accepted=0, ignored=0, rejected=0)
         for binding in step["bindings"]:
@@ -1038,12 +1048,17 @@ def run_plan(client, session, run, rule, expires, limit, detail):
             parts=body,mime,extra|supplied,until
         streamed=[]
         detail.update(component="transport", attempts=i+1)
-        result, headers = dispatch(client, session, run, rule, i, parent, *parts,stream_output=streamed)
+        result, headers = dispatch(client, session, run, rule, i, parent, *parts,stream_output=streamed,destination=destination)
         detail.update(component="cookie", http_status=result.status_code, response_bytes=len(result.body),
                       response_type=result.content_type if result.content_type in MEDIA else None)
         check(now() < parts[-1])
         parent = result.sha256
         ref=result.source_ref()
+        if read_destination.enabled(rule):
+            # Keep the query out of public evidence, even when classified public.
+            for k in ("url","requested_url"):
+                ref[k]=ref[k].split("?",1)[0]
+            ref["destination_commitment"]=__import__("hashlib").sha256(step["url"].encode()).hexdigest()
         if "resources" in rule and any(
                 b["from"]==step["id"] and b.get("class")!="PUBLIC"
                 for dest in rule["steps"] for b in dest["bindings"]):
@@ -1261,8 +1276,12 @@ def run_plan(client, session, run, rule, expires, limit, detail):
             if i+1==count(rule):
                 status="partial"
                 break
-            check(isinstance(next_value,str) and "#" not in next_value and
-                  SourceClient.canonical_url(urljoin(step["url"],next_value))==at(rule,i+1)["url"])
+            if read_destination.enabled(rule):
+                next_value=read_destination.resolve(rule,next_value)
+                check(not any(secret and secret in next_value for secret in secrets))
+            else:
+                check(isinstance(next_value,str) and "#" not in next_value and
+                      SourceClient.canonical_url(urljoin(step["url"],next_value))==at(rule,i+1)["url"])
         elif paging["kind"] not in ("cursor","keyset"):
             if isinstance(next_value, str) and re.fullmatch("[0-9]{1,15}", next_value):
                 next_value = int(next_value)
