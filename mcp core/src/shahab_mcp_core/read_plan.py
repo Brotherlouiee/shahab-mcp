@@ -687,9 +687,18 @@ def run_plan(client, session, run, rule, expires, limit):
             doc = streamed[0] if streamed else unpack(decoder["format"],result.body,decoder["options"])
             if decoder["format"] in ("html","xhtml"):
                 from bs4 import BeautifulSoup
+                if decoder["format"] == "xhtml":
+                    from .read_payload import xml
+                    xml(result.body, {})
                 dom=BeautifulSoup(doc,"html.parser")
-                check(not dom.select_one('form,script,input[type="password" i],[role="alert"],[id*="captcha" i]'))
-            if not protocol and decoder["format"] in ("text","html","xhtml","decimal","hex","base64","base64url","tlv"):
+                check(not dom.select_one('input[type="password" i],[role="alert"],[id*="captcha" i]'))
+                if "selector" in decoder["options"]:
+                    for inert in dom.select("script,style,template"):
+                        inert.decompose()
+                    entries = dom.select(decoder["options"]["selector"])
+                    check(entries)
+                    doc = [{"text":entry.get_text()} for entry in entries]
+            if not protocol and isinstance(doc,str) and decoder["format"] in ("text","html","xhtml","decimal","hex","base64","base64url","tlv"):
                 doc=[{"text":doc}]
             if decoder["format"] in ("bytes","opaque"):
                 from .read_payload import attachment

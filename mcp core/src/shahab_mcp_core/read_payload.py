@@ -19,7 +19,7 @@ from . import read_binary, read_legacy
 
 TOKEN = r"[A-Za-z0-9!#$&^_.+-]+"
 TEXT = {"sparql-form","text","html","xhtml","graphql","sql","sparql"}
-FORMATS = read_binary.FORMATS | set(read_legacy.MEDIA) | FRAMED | TEXT | set("rdf empty absent opaque bytes json decimal json-seq ndjson sse csv tsv toml ini yaml "
+FORMATS = read_binary.FORMATS | set(read_legacy.MEDIA) | FRAMED | TEXT | set("rdf empty absent opaque bytes key-value json decimal json-seq ndjson sse csv tsv toml ini yaml "
                      "xml multipart cbor cbor-seq msgpack bson protobuf der ber tlv avro arrow fixed "
                      "framed base64 base64url hex".split())
 
@@ -137,7 +137,7 @@ def protobuf(opts):
     return message_factory.GetMessageClass(pool.FindMessageTypeByName(opts["message"]))
 
 
-def xml(raw,opts):
+def xml(raw,opts, *, as_text=False):
     from lxml import etree as et
     parser=et.XMLParser(resolve_entities=False,no_network=True,load_dtd=False,recover=False)
     root=et.fromstring(raw,parser)
@@ -150,7 +150,13 @@ def xml(raw,opts):
             el.get("schemaLocation") is not None or el.tag.rsplit("}",1)[-1] in ("include","import","redefine","override")
             for el in schema.iter() if isinstance(el.tag,str)))
         check(et.XMLSchema(schema).validate(root))
-    return et.tostring(root,method="c14n") if opts.get("canonical") else raw
+    if opts.get("canonical"):
+        data = et.tostring(root, method="c14n")
+        return data.decode("utf-8") if as_text else data
+    if as_text:
+        declared = root.getroottree().docinfo.encoding
+        return text_value("text", raw, {"charset":opts.get("charset", declared)})
+    return raw
 
 
 def multipart(value,opts):
@@ -193,6 +199,44 @@ def decimal_text(text):
     return number
 
 
+def _pairs_text(value, opts, *, encode):
+    """Explicit line dialect with an approved one-character escape table."""
+    escapes = opts["escapes"]
+    check(type(escapes) is dict and escapes.get("\\") == "\\"
+          and all(type(k) is str and len(k) == 1 and k not in "\r\n"
+                  and type(v) is str and len(v) == 1 for k,v in escapes.items())
+          and len(set(escapes.values())) == len(escapes))
+    if encode:
+        reverse = {v:k for k,v in escapes.items()}
+        check(type(value) is list)
+        result = []
+        for row in value:
+            check(set(row) == {"key","value"} and isinstance(row["value"], str))
+            key = row["key"]
+            check(isinstance(key, str) and key and not set(key).intersection("=\r\n\\"))
+            text = "".join("\\"+reverse[c] if c in reverse else c for c in row["value"])
+            check("\n" not in text and "\r" not in text)
+            result.append(key+"="+text+"\n")
+        return "".join(result)
+    lines = value.split("\n")
+    if not lines[-1]:
+        lines.pop()
+    rows = []
+    for line in lines:
+        key, sep, text = line.removesuffix("\r").partition("=")
+        check(key and sep and "\\" not in key and "\r" not in line.removesuffix("\r"))
+        chars = iter(text)
+        decoded = []
+        for ch in chars:
+            if ch == "\\":
+                code = next(chars, None)
+                check(code in escapes)
+                ch = escapes[code]
+            decoded.append(ch)
+        rows.append({"key":key, "value":"".join(decoded)})
+    return rows
+
+
 def pack(kind,value,opts):
     if kind in read_legacy.MEDIA:
         return read_legacy.encode(kind, value, opts)
@@ -211,7 +255,21 @@ def pack(kind,value,opts):
         return urlencode({"query":value}).encode("ascii")
     if kind in TEXT:
         return value.encode(enc)
+    if kind=="key-value":
+        return _pairs_text(value, opts, encode=True).encode(enc)
     if kind=="json":
+        if opts.get("exact_decimal"):
+            import simplejson
+            from decimal import Decimal
+            def finite(node):
+                if isinstance(node, Decimal):
+                    check(node.is_finite())
+                if isinstance(node, (list,tuple,dict)):
+                    for child in node.values() if isinstance(node,dict) else node:
+                        finite(child)
+            finite(value)
+            return simplejson.dumps(value, use_decimal=True, ensure_ascii=False,
+                                    allow_nan=False, separators=(",",":")).encode(enc)
         return compact(value).encode(enc)
     if kind=="decimal":
         import simplejson
@@ -316,14 +374,16 @@ def unpack(kind,raw,opts):
         return value
     if kind in TEXT:
         return text_value(kind,raw,opts)
+    if kind=="key-value":
+        return _pairs_text(raw.decode(enc), opts, encode=False)
     if kind=="json":
-        return strict_loads(raw.decode(enc).encode())
+        return strict_loads(raw.decode(enc).encode(), exact_decimal=opts.get("exact_decimal", False))
     if kind=="decimal":
         return str(decimal_text(raw.decode("ascii")))
     if kind=="rdf":
         return rdf(raw,opts)
     if kind=="xml":
-        return xml(raw,opts).decode(enc)
+        return xml(raw, opts, as_text=True)
     if kind=="multipart":
         boundary=opts["boundary"]
         check(re.fullmatch(r"[a-zA-Z0-9_-]{12,70}",boundary))

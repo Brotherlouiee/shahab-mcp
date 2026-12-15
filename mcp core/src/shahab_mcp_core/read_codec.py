@@ -23,7 +23,7 @@ def _number(v):
     return type(v) is int and -(2**63) <= v < 2**63 or type(v) is float and math.isfinite(v)
 
 
-def strict_loads(data: bytes):
+def strict_loads(data: bytes, *, exact_decimal=False):
     """Parse UTF-8 only, without silently collapsing duplicates or non-finite numbers."""
     def unique(pairs):
         obj = dict(pairs)
@@ -31,6 +31,11 @@ def strict_loads(data: bytes):
         return obj
 
     def finite(text):
+        if exact_decimal:
+            from decimal import Decimal
+            number = Decimal(text)
+            _require(number.is_finite())
+            return number
         value = float(text)
         _require(math.isfinite(value))
         return value
