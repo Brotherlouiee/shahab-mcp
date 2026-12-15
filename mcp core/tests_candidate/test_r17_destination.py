@@ -126,7 +126,8 @@ class DynamicDestination(unittest.TestCase):
             self.fail("unexpected authorization")
 
     def test_host_denies_forged_scope_body_or_reserve(self):
-        for bad in ("origin","parent","version","body","reserve","missing"):
+        for bad in ("origin","parent","version","body","reserve","missing","session","run","index"):
+            observed=[]
             def forged(client,session,run,rule,index,parent,body,mime,extra,expires,**kw):
                 if index==0:
                     return dispatch(client,session,run,rule,index,parent,body,mime,extra,expires,**kw)
@@ -146,19 +147,25 @@ class DynamicDestination(unittest.TestCase):
                     body_hash=hashlib.sha256(b"xx").hexdigest()
                 elif bad=="missing":
                     scope[11].pop("destination_v1")
+                elif bad=="session":
+                    scope[1]="different-session"
+                elif bad=="run":
+                    scope[2]="different-run"
+                elif bad=="index":
+                    scope[5]=0
                 identity=wire_digest(method,url,mime,accept,body_hash,protected,scope)
                 grant=client.budget_authority.bind_step(scope=scope,body_hash=body_hash,
                            size=len(body),mime=mime,headers=protected,identity=identity)
-                if bad=="reserve":
-                    self.assertTrue(grant)
-                    self.assertFalse(client.budget_authority.reserve_dispatch(bank_id="alpha",
+                observed.append(bool(grant))
+                if bad=="reserve" and grant:
+                    observed.append(bool(client.budget_authority.reserve_dispatch(bank_id="alpha",
                         operation=rule["operation"],exact_url=THIRD,method=method,request_bytes=len(body),
-                        max_response_bytes=rule["max_bytes"],deadline_seconds=1,grant=grant,identity=identity))
-                else:
-                    self.assertFalse(grant)
+                        max_response_bytes=rule["max_bytes"],deadline_seconds=1,grant=grant,identity=identity)))
                 raise SourceError("blocked")
             with self.subTest(bad=bad),patch("shahab_mcp_core.read_plan.dispatch",side_effect=forged),exercise(
                     lambda r:httpx.Response(200,json=data(1,SECOND)),change=config) as (app,host,sent):
                 with self.assertRaises(SourceError):search(app)
+                # Assert outside the worker exception boundary: a swallowed assertion is not evidence.
+                self.assertEqual(observed,[True,False] if bad=="reserve" else [False])
                 self.assertEqual(len(sent),1)
                 self.assertEqual(host.reserved,0)
