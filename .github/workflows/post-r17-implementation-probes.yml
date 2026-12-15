@@ -52,3 +52,5 @@ jobs:
 # Second checkpoint correction: native window byte unit and response charset contract.
 
 # R17 checkpoint 03: explicit relationship metadata budget.
+
+# R17 fourth checkpoint correction: RPC fixture projection, bounded GraphQL queue and exact HTTP batch members.
