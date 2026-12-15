@@ -725,6 +725,11 @@ class MissionGateTests(unittest.TestCase):
 
     def test_v3_preflight_only_requires_approved_specification(self):
         self.doc["schema_version"] = 3
+        # The independent effectiveness specification is design, not runner code.
+        self.write("effectiveness.txt", b"Compare independently specified reference and observed output.\n")
+        self.doc["frozen_files"]["effectiveness.txt"] = digest((self.repo / "effectiveness.txt").read_bytes())
+        for behavior in self.doc["requirements"][0]["behaviors"]:
+            behavior["effectiveness"]["specification"] = "effectiveness.txt"
         for path in ("test.py", "runner.json"):
             self.doc["frozen_files"].pop(path)
             (self.repo / path).unlink()
@@ -757,6 +762,9 @@ class MissionGateTests(unittest.TestCase):
             self.preflight(self.commit())
         # A new executable is not yet frozen but must not be a fault target.
         del self.doc["frozen_files"]["runner.json"]
+        self.write("effectiveness.txt", b"Compare independently specified reference and observed output.\n")
+        self.doc["frozen_files"]["effectiveness.txt"] = digest((self.repo / "effectiveness.txt").read_bytes())
+        self.doc["requirements"][0]["behaviors"][0]["effectiveness"]["specification"] = "effectiveness.txt"
         self.doc["frozen_files"]["test.py"] = digest(b"assert True\n")
         self.doc["requirements"][0]["behaviors"][1]["effectiveness"] = {
             "method": "FAULT_CASES", "rationale": "fixture",
