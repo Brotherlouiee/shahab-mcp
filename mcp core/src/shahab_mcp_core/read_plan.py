@@ -54,16 +54,30 @@ def at(rule, index):
 
 def validate_source(source, step):
     kind = source["kind"]
-    check(set(source) == {"kind"} | SOURCES[kind])
+    extended_selector = source.get("version") == 2 and kind in ("css", "xpath")
+    extra = ({"version", "namespaces"} if kind == "xpath" else {"version"}) if extended_selector else set()
+    check(set(source) == {"kind"} | SOURCES[kind] | extra)
     if kind=="decoded":
         check("decode" in step)
     else:
         check(step["accept"] in TYPES.get(kind, MEDIA))
     if kind=="xpath":
-        check(re.fullmatch(r"[.](?:/[a-zA-Z_][a-zA-Z0-9_.-]{0,63}){1,12}",source["selector"]))
+        if extended_selector:
+            _compiled_xpath(source)
+        else:
+            check(re.fullmatch(r"[.](?:/[a-zA-Z_][a-zA-Z0-9_.-]{0,63}){1,12}",source["selector"]))
     if kind=="css":
-        check(re.fullmatch(r"[a-zA-Z][a-zA-Z0-9-]{0,31}[.#][a-zA-Z_][a-zA-Z0-9_-]{0,63}",source["selector"])
-              and re.fullmatch(r"content|value|data-[a-zA-Z0-9_-]+",source["attr"]))
+        if extended_selector:
+            import soupsieve
+            check(isinstance(source["selector"], str) and isinstance(source["attr"], str)
+                  and re.fullmatch(r"""[^\x00-\x20\x7f"'<>/=]+""", source["attr"]))
+            try:
+                soupsieve.compile(source["selector"])
+            except (ValueError, soupsieve.SelectorSyntaxError):
+                raise ValueError("invalid_read_flow") from None
+        else:
+            check(re.fullmatch(r"[a-zA-Z][a-zA-Z0-9-]{0,31}[.#][a-zA-Z_][a-zA-Z0-9_-]{0,63}",source["selector"])
+                  and re.fullmatch(r"content|value|data-[a-zA-Z0-9_-]+",source["attr"]))
     if kind=="jsonpath":
         import jsonpath_rfc9535
         jsonpath_rfc9535.compile(source["query"])
@@ -528,11 +542,56 @@ def controls(doc, source):
     return values
 
 
+def _compiled_xpath(source):
+    """Pinned XPath 1.0, with namespace context but no custom extensions.
+
+    The parsed document has already passed the inert XML parser. XPath itself
+    cannot fetch external documents; EXSLT regex extensions are disabled.
+    """
+    from lxml import etree
+    check(isinstance(source["selector"], str) and isinstance(source["namespaces"], dict)
+          and all(isinstance(k, str) and k and isinstance(v, str) and v
+                  for k,v in source["namespaces"].items()))
+    try:
+        return etree.XPath(source["selector"], namespaces=source["namespaces"],
+                           smart_strings=False, regexp=False, extensions={})
+    except (etree.XPathError, ValueError, TypeError):
+        raise ValueError("invalid_read_flow") from None
+
+
 def extract(source, doc, headers, changed):
     kind = source["kind"]
     if kind=="xpath":
+        if source.get("version") == 2:
+            from lxml import etree
+            from xml.etree import ElementTree
+            # Reuse the already validated inert tree; no parse of a new source,
+            # no external resolver and no DTD expansion.
+            if not isinstance(doc, etree._Element):
+                doc = etree.fromstring(ElementTree.tostring(doc, encoding="utf-8"),
+                    parser=etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False))
+            try:
+                result = _compiled_xpath(source)(doc)
+            except etree.XPathError:
+                raise ValueError("invalid_read_flow") from None
+            return [scalar(node) for node in result] if isinstance(result, list) else [result]
         return [scalar(one(doc.findall(source["selector"])))]
     if kind=="css":
+        if source.get("version") == 2:
+            # BeautifulSoup normally tokenizes attributes such as class and rel.
+            # When the exact parsed HTML is available, retain the attribute's
+            # original string rather than guessing it from the token list.
+            from bs4 import BeautifulSoup
+            if isinstance(getattr(doc, "_read_exact", None), str):
+                doc = BeautifulSoup(doc._read_exact, "html.parser", multi_valued_attributes=None)
+            values = []
+            for node in doc.select(source["selector"]):
+                value = node.get(source["attr"].lower())
+                if value is None:
+                    raise ControlFailure("FIELD_MISSING")
+                check(isinstance(value, str))
+                values.append(value)
+            return values
         return [one(doc.select(source["selector"]))[source["attr"]]]
     if kind=="decoded":
         return [locate(doc,source["path"])]
@@ -648,7 +707,9 @@ def capture(rule, step, doc, headers, changed, stored, secrets, now):
             schema = b["schema"]
             if schema["type"] != "array" and len(values) != 1:
                 raise ControlFailure("FIELD_AMBIGUOUS" if values else "FIELD_MISSING", b["name"])
-            value = values if schema["type"] == "array" and b["source"]["kind"] in ("html","header","jsonpath") else one(values)
+            multivalue = (b["source"]["kind"] in ("html","header","jsonpath") or
+                          b["source"]["kind"] in ("css","xpath") and b["source"].get("version") == 2)
+            value = values if schema["type"] == "array" and multivalue else one(values)
             _validate(schema, value, "json", [128])
             if b["to"] != "query" and b.get("class") != "PUBLIC":
                 for v in value if isinstance(value, list) else [value]:
