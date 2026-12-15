@@ -12,10 +12,10 @@ from .read_result import document, locate, one, project, scalar, validate_profil
 from .source import SourceClient
 
 TOKEN_HEADERS = {"X-CSRF-Token", "X-XSRF-Token", "X-Request-Token"}
-SOURCES = {"xpath":{"selector"},"css":{"selector","attr"},"decoded":{"path"},"pointer":{"pointer"}, "meta":{"name"}, "state":{"id","path"}, "attribute":{"id","name"},
+SOURCES = {"jsonpath":{"query"}, "page_info":{"path"}, "xpath":{"selector"},"css":{"selector","attr"},"decoded":{"path"},"pointer":{"pointer"}, "meta":{"name"}, "state":{"id","path"}, "attribute":{"id","name"},
            "plain_html": {"length"}, "html": {"form", "name", "attr"}, "header": {"name"}, "cookie": {"name"},
            "json": {"path"}, "xml": {"path"}, "text": set(), "link": {"id", "url"}}
-TYPES = {"xpath":{"application/xml","text/xml","application/soap+xml"},"css":{"text/html"},"pointer":{"application/json"},"meta":{"text/html"},"state":{"text/html"},"attribute":{"text/html"},
+TYPES = {"jsonpath":{"application/json"}, "page_info":{"application/json"}, "xpath":{"application/xml","text/xml","application/soap+xml"},"css":{"text/html"},"pointer":{"application/json"},"meta":{"text/html"},"state":{"text/html"},"attribute":{"text/html"},
          "plain_html": {"text/html"}, "link": {"text/html"}, "html": {"text/html"}, "json": {"application/json"}, "text": {"text/plain"},
          "xml": {"application/xml", "application/soap+xml", "text/xml"}}
 
@@ -64,6 +64,9 @@ def validate_source(source, step):
     if kind=="css":
         check(re.fullmatch(r"[a-zA-Z][a-zA-Z0-9-]{0,31}[.#][a-zA-Z_][a-zA-Z0-9_-]{0,63}",source["selector"])
               and re.fullmatch(r"content|value|data-[a-zA-Z0-9_-]+",source["attr"]))
+    if kind=="jsonpath":
+        import jsonpath_rfc9535
+        jsonpath_rfc9535.compile(source["query"])
     if kind=="pointer":
         from jsonpointer import JsonPointer
         check(len(JsonPointer(source["pointer"]).parts)<=48)
@@ -264,12 +267,21 @@ def validate_plan(r, domains, limit):
         if "precondition" in step:
             spec=step["precondition"]
             status=spec["status"]
-            check("resources" in r and i<len(steps)-1 and step["method"]=="GET"
+            final_post = i==len(steps)-1 and step["method"]=="POST"
+            check("resources" in r and (final_post or i<len(steps)-1 and step["method"] in ("GET","HEAD"))
                   and not step["set"] and not step["bindings"] and type(status) is int
                   and not step.keys() & {"decode","on_status","provider"})
             if status==304:
-                check(set(spec)=={"status","etag"} and re.fullmatch(r'"[a-zA-Z0-9._-]{1,128}"',spec["etag"]))
+                check(not final_post and set(spec)-{"reuse"}=={"status","etag"} and re.fullmatch(r'"[a-zA-Z0-9._-]{1,128}"',spec["etag"]))
+                if "reuse" in spec:
+                    check(spec["reuse"] in ids and not step["send"])
+                    prior = steps[ids[spec["reuse"]]]
+                    check(prior["method"]=="GET" and not prior["send"] and not prior["set"]
+                          and not prior["bindings"] and not prior.keys() & {"precondition","provider","decode","on_status"}
+                          and all(prior.get(k)==step.get(k) for k in
+                                  ("url","accept","quality","headers","public_headers")))
             elif status==206:
+                check(step["method"] != "HEAD")
                 check(set(spec)=={"status","start","end","size","sha256"}
                       and all(type(spec[k]) is int for k in ("start","end","size"))
                       and 0<=spec["start"]<=spec["end"]<spec["size"]<=2**63-1
@@ -277,6 +289,9 @@ def validate_plan(r, domains, limit):
                       and re.fullmatch("[0-9a-f]{64}",spec["sha256"]))
             else:
                 check(status in (204,205) and set(spec)=={"status"})
+                if final_post:
+                    check(result["empty"] is True and not r["paging"] and not decoder
+                          and "protocol" not in step["codec"])
         if "apq_fallback" in step:
             check("resources" in r and i==len(steps)-2 and step["apq_fallback"] is True
                   and not r["paging"] and not decoder and step["accept"]=="application/json"
@@ -349,7 +364,9 @@ def validate_plan(r, domains, limit):
             check(classifications.setdefault(identity,classification)==classification)
             source_step=steps[ids[binding["from"]]]
             check(urlsplit(source_step["url"]).hostname==target.hostname or binding.get("class")=="PUBLIC")
-            check("precondition" not in source_step)
+            if "precondition" in source_step:
+                check("reuse" in source_step["precondition"] and binding["source"]["kind"] in
+                      ("json","pointer","jsonpath","xml","text"))
             validate_source(binding["source"], source_step)
             _validate(binding["schema"], _MISSING, "json", [128])
             name = binding["name"]
@@ -384,6 +401,9 @@ def validate_plan(r, domains, limit):
                           and type(paging["start"]) is int and 0<=paging["start"]<2**63)
                 else:
                     check(set(paging) == {"kind", "field", "source"} and paging["kind"] in ("page", "offset", "cursor"))
+                if paging["source"]["kind"]=="page_info":
+                    check(paging["kind"]=="cursor" and "resources" in r
+                          and step["codec"]["kind"]=="payload")
                 validate_source(paging["source"], step)
                 fields.append(paging["field"])
         codec = step["codec"]
@@ -513,6 +533,9 @@ def extract(source, doc, headers, changed):
         return [one(doc.select(source["selector"]))[source["attr"]]]
     if kind=="decoded":
         return [locate(doc,source["path"])]
+    if kind=="jsonpath":
+        import jsonpath_rfc9535
+        return [node.value for node in jsonpath_rfc9535.find(source["query"],doc)]
     if kind=="pointer":
         from jsonpointer import resolve_pointer
         return [resolve_pointer(doc,source["pointer"])]
@@ -561,6 +584,8 @@ def encode_step(rule,step,fields):
     if "wsdl" in step:
         from .read_protocol import address_soap
         body=address_soap(body,step)
+    if "precondition" in step:
+        extra.update(metadata(step)[1])
     if "wire" in step:
         from .read_wire import encode
         check(len(body)<=rule["max_request_bytes"])
@@ -587,7 +612,10 @@ def request_parts(rule, step, stored, page, expires, jar):
         extra["Cookie"],expires=read_cookies.outgoing(rule,step,jar,expires)
     if step["method"] in ("GET","HEAD","OPTIONS"):
         return None, None, extra | metadata(step)[1], expires
-    if page is not None and rule["paging"]["kind"]!="next_url":
+    if (rule["paging"] and rule["paging"]["source"]["kind"]=="page_info"
+            and step["id"]==rule["steps"][-1]["id"]):
+        fields[rule["paging"]["field"]] = page
+    elif page is not None and rule["paging"]["kind"]!="next_url":
         key = rule["paging"]["field"]
         spec = step["codec"]["schema"]["properties"][key]
         fields[key] = page if spec["type"] == "integer" else str(page)
@@ -607,7 +635,7 @@ def capture(rule, step, doc, headers, changed, stored, secrets, now):
             if not values and b["optional"]:
                 continue
             schema = b["schema"]
-            value = values if schema["type"] == "array" and b["source"]["kind"] == "html" else one(values)
+            value = values if schema["type"] == "array" and b["source"]["kind"] in ("html","header","jsonpath") else one(values)
             _validate(schema, value, "json", [128])
             if b["to"] != "query" and b.get("class") != "PUBLIC":
                 for v in value if isinstance(value, list) else [value]:
@@ -615,6 +643,46 @@ def capture(rule, step, doc, headers, changed, stored, secrets, now):
                     if v != "":
                         secrets.add(str(v))
             stored[dest["id"], b["to"], b["name"]] = value, now + b["ttl"]
+
+
+def next_links(lines):
+    """RFC 8288 link-values. Keep quoted separators and URI commas intact."""
+    from email.message import Message
+    links = []
+    for line in lines:
+        start = 0
+        inside = quote = escape = False
+        for i, ch in enumerate(line + ","):
+            if escape:
+                escape = False
+            elif quote:
+                if ch == "\\":
+                    escape = True
+                elif ch == '"':
+                    quote = False
+            elif inside:
+                check(ch != "<")
+                inside = ch != ">"
+            elif ch == '"':
+                quote = True
+            elif ch == "<":
+                inside = True
+            elif ch == ",":
+                part = line[start:i].strip()
+                start = i+1
+                target, end, params = part.partition(">")
+                check(end and target.startswith("<") and len(target)>1 and
+                      (not params.strip() or params.lstrip().startswith(";")))
+                message = Message()
+                message["Content-Type"] = "text/plain" + params
+                pairs = message.get_params()[1:]
+                rel = [v for k,v in pairs if k=="rel"]
+                check(len(rel)<=1)
+                if rel and "next" in rel[0].lower().split():
+                    check(not any(k=="anchor" for k,v in pairs))
+                    links.append(target[1:])
+        check(not (inside or quote or escape))
+    return links
 
 
 def run_plan(client, session, run, rule, expires, limit):
@@ -628,6 +696,9 @@ def run_plan(client, session, run, rule, expires, limit):
 
     expires = min(expires, now() + rule["ttl"])
     stored, secrets, seen = {}, set(), set()
+    reusable = {}
+    requested = {s["precondition"]["reuse"] for s in rule["steps"]
+                 if "reuse" in s.get("precondition",{})}
     rows, sources = [], []
     known=set()
     paging = rule["paging"]
@@ -670,15 +741,29 @@ def run_plan(client, session, run, rule, expires, limit):
         if "on_status" in step:
             follow(step,at(rule,i+1),headers,expires-now())
             continue
+        partial_range = False
         if "precondition" in step:
             spec=step["precondition"]
             if spec["status"]==304:
                 check(one(headers.get_list("ETag"))==spec["etag"])
+                if "reuse" in spec:
+                    tag, prior_doc = reusable[spec["reuse"]]
+                    check(tag == spec["etag"] and not headers.get_list("vary")
+                          and "no-store" not in headers.get("cache-control","").lower())
+                    capture(rule, step, prior_doc, headers, changed, stored, secrets, now())
+                continue
             elif spec["status"]==206:
                 check(one(headers.get_list("Content-Range"))==
                       f'bytes {spec["start"]}-{spec["end"]}/{spec["size"]}')
                 check(len(result.body)==spec["end"]-spec["start"]+1 and result.sha256==spec["sha256"])
-            continue
+                if step["method"]!="POST":
+                    continue
+                partial_range = True
+            elif step["method"]=="POST":
+                status = "not_found"
+                break
+            else:
+                continue
         if step["method"] in ("HEAD","OPTIONS"):
             continue
         secrets.update(changed.values())
@@ -750,7 +835,16 @@ def run_plan(client, session, run, rule, expires, limit):
                     if protocol.get("subscription") is True:
                         check(doc and isinstance(request,dict))
                         request=[request]*len(doc)
+                if (protocol["kind"] == "graphql" and rows and paging and
+                        isinstance(doc,dict) and doc.get("data") is None and doc.get("errors")):
+                    from .read_protocol import graphql_errors
+                    graphql_errors(doc["errors"])
+                    status = "partial"
+                    break
                 doc,partial = reply(protocol["kind"],doc,request)
+        if step["id"] in requested:
+            check(not headers.get_list("vary") and "no-store" not in headers.get("cache-control","").lower())
+            reusable[step["id"]] = one(headers.get_list("ETag")), doc
         if i < len(rule["steps"]) - 1 and not step.get("apq_fallback"):
             check(not partial)
             capture(rule, step, doc, headers, changed, stored, secrets, now())
@@ -758,7 +852,7 @@ def run_plan(client, session, run, rule, expires, limit):
         status, items = project(doc, rule["result"], "application/json" if decoder else step["accept"],rule.get("resources"))
         if status not in ("ok", "not_found"):
             break
-        if partial:
+        if partial or partial_range:
             rows.extend(items)
             status = "partial"
             break
@@ -766,15 +860,17 @@ def run_plan(client, session, run, rule, expires, limit):
         if paging:
             source = paging["source"]
             if source["kind"]=="http_link":
-                links=headers.get_list("link")
-                check(len(links)<=1)
-                if links:
-                    check(links[0].count("<")==1 and links[0].count(">")==1)
-                    next_link=httpx.Response(200,headers=headers).links.get("next")
-                    check(next_link and "url" in next_link)
-                    values=[next_link["url"]]
-                else:
-                    values=[]
+                values = next_links(headers.get_list("link"))
+            elif source["kind"]=="page_info":
+                info = locate(doc, source["path"])
+                if (not isinstance(info,dict) or type(info.get("hasNextPage")) is not bool
+                        or "endCursor" not in info or
+                        (info["hasNextPage"] and (not isinstance(info["endCursor"],str)
+                                                 or not info["endCursor"].isprintable()
+                                                 or not info["endCursor"]))):
+                    status = "partial"
+                    break
+                values = [info["endCursor"] if info["hasNextPage"] else None]
             else:
                 values = extract(source, doc, headers, changed)
             if values:
@@ -785,7 +881,7 @@ def run_plan(client, session, run, rule, expires, limit):
             if next_value == "":
                 next_value = None
             if next_value is not None and paging["kind"] == "cursor":
-                check(type(next_value) is str and VALUE.fullmatch(next_value))
+                check(type(next_value) is str and (source["kind"]=="page_info" or VALUE.fullmatch(next_value)))
                 secrets.add(next_value)
         if paging and paging["kind"]=="keyset":
             previous=page
@@ -805,7 +901,7 @@ def run_plan(client, session, run, rule, expires, limit):
             if key not in known:
                 known.add(key)
                 fresh.append(item)
-        if rows and not fresh:
+        if paging and rows and items and not fresh:
             status = "partial"
             break
         rows.extend(fresh if paging else items)
@@ -813,6 +909,8 @@ def run_plan(client, session, run, rule, expires, limit):
             status = "partial"
             break
         if next_value is None:
+            if rows and status == "not_found":
+                status = "ok"
             break
         if paging["kind"]=="next_url":
             from urllib.parse import urljoin
@@ -826,7 +924,7 @@ def run_plan(client, session, run, rule, expires, limit):
                 next_value = int(next_value)
             check(type(next_value) is int and next_value == page + (1 if paging["kind"] == "page" else len(items)))
         status = "partial"
-        if not items or next_value in seen:
+        if next_value in seen or (not items and paging["kind"]=="offset"):
             break
         seen.add(next_value)
         page = next_value

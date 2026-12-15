@@ -116,6 +116,21 @@ def validate_request(value, spec):
         seen.add(key)
 
 
+def graphql_errors(errors):
+    check(type(errors) is list and errors)
+    for error in errors:
+        check(isinstance(error,dict) and isinstance(error.get("message"),str))
+        if "path" in error:
+            check(type(error["path"]) is list and all(
+                type(key) is str or type(key) is int and key>=0 for key in error["path"]))
+        if "locations" in error:
+            check(type(error["locations"]) is list and all(
+                isinstance(point,dict) and all(type(point.get(k)) is int and point[k]>0
+                                               for k in ("line","column")) for point in error["locations"]))
+        if "extensions" in error:
+            check(isinstance(error["extensions"],dict))
+
+
 def reply(kind,doc,request):
     if kind=="xmlrpc":
         safe_xml(doc.encode())
@@ -131,9 +146,7 @@ def reply(kind,doc,request):
                   ("data" in x or x.get("errors")) for x in entries))
         for entry in entries:
             if "errors" in entry:
-                errors=entry["errors"]
-                check(isinstance(errors,list) and errors and all(
-                    isinstance(err,dict) and isinstance(err.get("message"),str) for err in errors))
+                graphql_errors(entry["errors"])
             if "extensions" in entry:
                 check(isinstance(entry["extensions"],dict))
             check(isinstance(entry.get("data"),dict) or
@@ -262,23 +275,37 @@ def flight_rows(messages,max_rows):
 def incremental_graphql(parts):
     """Bounded @stream append profile. An explicit final hasNext=false is required."""
     from .read_result import locate
-    check(type(parts) is list and parts and set(parts[0])=={"data","hasNext"})
-    data=parts[0]["data"]
+    from copy import deepcopy
+    check(type(parts) is list and parts and set(parts[0])-{"errors","extensions"}=={"data","hasNext"})
+    data=deepcopy(parts[0]["data"])
+    result={"data":data}
+    if "extensions" in parts[0]:
+        check(type(parts[0]["extensions"]) is dict)
+        result["extensions"]=deepcopy(parts[0]["extensions"])
+    errors=[]
+    if "errors" in parts[0]:
+        graphql_errors(parts[0]["errors"])
+        errors.extend(parts[0]["errors"])
     check(isinstance(data,dict))
     for i,part in enumerate(parts):
         check(part["hasNext"] is (i<len(parts)-1))
         if not i:
             continue
-        check(set(part)=={"hasNext","incremental"} and type(part["incremental"]) is list)
+        check(set(part)=={"hasNext","incremental"} and type(part["incremental"]) is list and part["incremental"])
         for patch in part["incremental"]:
-            check(set(patch)=={"path","items"} and isinstance(patch["items"],list))
+            check(set(patch)-{"errors"}=={"path","items"} and isinstance(patch["items"],list))
+            if "errors" in patch:
+                graphql_errors(patch["errors"])
+                errors.extend(patch["errors"])
             path=patch["path"]
             check(type(path) is list and 1<len(path)<=32 and type(path[-1]) is int
                   and all(type(k) is str or type(k) is int and k>=0 for k in path[:-1]))
             array=locate(data,path[:-1])
             check(isinstance(array,list) and len(array)==path[-1])
             array.extend(patch["items"])
-    return {"data":data}
+    if errors:
+        result["errors"]=deepcopy(errors)
+    return result
 
 
 def sparql_rows(body,media,request):
