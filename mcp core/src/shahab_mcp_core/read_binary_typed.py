@@ -35,9 +35,8 @@ def validate(opts):
                     visit(f["type"],depth+1)
             else:
                 check(set(desc)=={"kind","element"} and desc["kind"]=="vector"
-                      and not isinstance(desc["element"],dict) or
-                      type(desc) is dict and set(desc)=={"kind","element"} and desc["kind"]=="vector"
-                      and desc["element"].get("kind")=="record")
+                      and (type(desc["element"]) is str or type(desc["element"]) is dict
+                           and desc["element"].get("kind")=="record"))
                 visit(desc["element"],depth+1)
     check(type(schema) is dict and schema.get("kind")=="record")
     visit(schema,0)
@@ -163,6 +162,7 @@ def convert(kind,opts,*,value=None,raw=None):
     def parse(desc,pos,end=None,indirect=True):
         use()
         if isinstance(desc,str) and desc in flags:
+            if desc=="bool": check(get("B",pos,end) in (0,1))
             v=get(_TYPES[desc][0],pos,end)
             use(0,flags[desc].bytewidth)
             return scalar(desc,v)
