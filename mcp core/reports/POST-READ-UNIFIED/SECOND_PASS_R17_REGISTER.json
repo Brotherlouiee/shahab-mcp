@@ -1,0 +1,629 @@
+{
+  "status": "SECOND_PASS_REGISTER_NOT_ACCEPTANCE",
+  "baseline": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe",
+  "canonical_wheel": {
+    "version": "0.2.7.dev13",
+    "sha256": "12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+    "live_installed": "PENDING"
+  },
+  "original_denominator": {
+    "required": 165,
+    "na": 3,
+    "prior_linked_required": 73,
+    "prior_unlinked_required": 92
+  },
+  "method": "Reconcile 36 prior finding families against checkpoint reports and current source entry points. Anchors identify entry points, not proof of all behavior. No acceptance statuses changed.",
+  "findings": [
+    {
+      "id": "R01",
+      "requirement_ids": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_cookies.py",
+        "line": 174,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Live identical HttpOnly accepted; full conflict/lifecycle oracle and A10 revision open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R02",
+      "requirement_ids": [
+        "E03.1",
+        "U06"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_cookies.py",
+        "line": 91,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "RFC wire names supported in v2; all name/size and installed cross-feature cases open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R03",
+      "requirement_ids": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_cookies.py",
+        "line": 167,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Quoted/empty/long values under policy; lifecycle, secret redaction and budget boundaries open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R04",
+      "requirement_ids": [
+        "E03.1",
+        "A02.1",
+        "U06"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_cookies.py",
+        "line": 263,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Path grammar expanded; path-match/canonicalization/cross-feature evidence open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R05",
+      "requirement_ids": [
+        "E02.4",
+        "E04.1",
+        "F03.1",
+        "U06"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_plan.py",
+        "line": 778,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Versioned token extraction; byte/character semantics, richer placement and binding schemas open.",
+      "priority": "P1"
+    },
+    {
+      "id": "R06",
+      "requirement_ids": [
+        "B06.1",
+        "B05.1",
+        "B09.1",
+        "F01.1",
+        "U03"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_result.py",
+        "line": 133,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "XML bytes and explicit response charset; BOM/declaration and all path differential open.",
+      "priority": "P1"
+    },
+    {
+      "id": "R07",
+      "requirement_ids": [
+        "D03.1",
+        "D03.2",
+        "D03.3",
+        "G05.1",
+        "U05"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_plan.py",
+        "line": 623,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Static controls expanded; browser successful-controls/default/state/normalization differential open.",
+      "priority": "P1"
+    },
+    {
+      "id": "R08",
+      "requirement_ids": [
+        "D05.1",
+        "A05.6",
+        "U08"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_fields.py",
+        "line": 86,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Form expansion before limit check, global ceilings and cumulative allocation/work inventory open.",
+      "priority": "P0"
+    },
+    {
+      "id": "R09",
+      "requirement_ids": [
+        "E03.1",
+        "U06"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_cookies.py",
+        "line": 167,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Nonsemantic extensions handled; extension/partition/legacy attribute differential open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R10",
+      "requirement_ids": [
+        "E03.1",
+        "E03.2",
+        "G04.1",
+        "G06.1",
+        "U06",
+        "U12"
+      ],
+      "source": {
+        "path": "mcp core/scripts/owner_branches.py",
+        "line": 204,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Observed-v1 succeeds with explicit per-stage scope; necessity of retained cookies unproved.",
+      "priority": "P2"
+    },
+    {
+      "id": "R11",
+      "requirement_ids": [
+        "B01.1",
+        "B03.1",
+        "G01.1",
+        "G04.1",
+        "U10"
+      ],
+      "source": {
+        "path": "mcp core/scripts/owner_branches.py",
+        "line": 123,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "HAR raw/params reconciliation; partial-only/missing/empty representation and independent vectors open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R12",
+      "requirement_ids": [
+        "F01.2",
+        "F02.2",
+        "F02.3",
+        "U07"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_projection.py",
+        "line": 48,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Explicit notice/failure policy; real challenge/error variants and decoded paths open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R13",
+      "requirement_ids": [
+        "A04.2",
+        "E02.5",
+        "U02",
+        "U06"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_wire.py",
+        "line": 65,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Approved trailers; HTTP/2/3 and field classification matrix open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R14",
+      "requirement_ids": [
+        "A05.4",
+        "A05.6",
+        "U02",
+        "U08"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_wire.py",
+        "line": 132,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Concatenated Zstd frames; stress/cancellation/memory and streaming evidence open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R15",
+      "requirement_ids": [
+        "B02.1",
+        "D02.1",
+        "U03"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_fields.py",
+        "line": 92,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Local pointer/anchor references; regex, recursion, dynamic references, expanded evaluation-work bound open.",
+      "priority": "P0"
+    },
+    {
+      "id": "R16",
+      "requirement_ids": [
+        "E02.2",
+        "E02.3",
+        "E02.5",
+        "U06"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_plan.py",
+        "line": 58,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "CSS/XPath extended; complete namespace, selector, header/pointer and work bounds open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R17",
+      "requirement_ids": [
+        "A02.3",
+        "F03.2",
+        "U06",
+        "U07"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_destination.py",
+        "line": 52,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Trusted-worker same-endpoint bounded integer/enum; independent provenance, opaque cursor and production Host open.",
+      "priority": "P1"
+    },
+    {
+      "id": "R18",
+      "requirement_ids": [
+        "B06.8",
+        "C09.2",
+        "U03",
+        "U04"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_payload.py",
+        "line": 600,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Opaque SSE IDs/text; automatic reconnect, durable cursor, retry and protocol negotiation open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R19",
+      "requirement_ids": [
+        "B06.10",
+        "C09.1",
+        "U03"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_payload.py",
+        "line": 284,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "RS framing; recovery and installed streaming latency/cancellation open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R20",
+      "requirement_ids": [
+        "B06.11",
+        "C09.1",
+        "G05.3",
+        "U03"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_payload.py",
+        "line": 907,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Flat JSON part parsed before EOF; nested/attachment streaming and cumulative buffering open.",
+      "priority": "P1"
+    },
+    {
+      "id": "R21",
+      "requirement_ids": [
+        "B07.5",
+        "U03"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_asn1.py",
+        "line": 107,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Typed BER/DER/TLV subset; full tagging/choice/time and parser-time allocation/work open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R22",
+      "requirement_ids": [
+        "B07.8",
+        "B07.9",
+        "U03"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_binary_typed.py",
+        "line": 61,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Typed records/vectors; IDL defaults, enums, unions, optional/nested vector and verification open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R23",
+      "requirement_ids": [
+        "C02.4",
+        "U04",
+        "U06"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_protocol.py",
+        "line": 172,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Path-v2 incremental; pending/id/completed, null bubbling and deferred targets open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R24",
+      "requirement_ids": [
+        "C03.2",
+        "C08.1",
+        "U04"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_protocol.py",
+        "line": 96,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Mixed JSON-RPC notification/request; notification-only/no-content and null ID semantics open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R25",
+      "requirement_ids": [
+        "C08.2",
+        "C05.2",
+        "U04"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_payload.py",
+        "line": 797,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Exact GET/POST batch members; dynamic body, header coverage and full wire/authority proof open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R26",
+      "requirement_ids": [
+        "F02.1",
+        "F02.3",
+        "U07"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_projection.py",
+        "line": 162,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Explicit nested JSON/HTML selectors; nested XML/HTML and decoder/protocol combinations open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R27",
+      "requirement_ids": [
+        "F03.3",
+        "F03.5",
+        "U07"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_paging.py",
+        "line": 37,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Typed composite keyset and identity; collation/overlap/date grammar and full combination matrix open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R28",
+      "requirement_ids": [
+        "F03.1",
+        "F03.4",
+        "U07"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_paging.py",
+        "line": 94,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Pinned start, sparse pages, cycle checks; durable resume/recovery and cancellation open.",
+      "priority": "P1"
+    },
+    {
+      "id": "R29",
+      "requirement_ids": [
+        "A03.1",
+        "A03.2",
+        "A03.3",
+        "U02"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_plan.py",
+        "line": 228,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Approved field-value; repeated field lines, obs-text and protocol-specific joining open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R30",
+      "requirement_ids": [
+        "B07.4",
+        "U03"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_payload.py",
+        "line": 508,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Unknown reject/skip; preservation and schema evolution/oneof/map/extensions open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R31",
+      "requirement_ids": [
+        "E05.1",
+        "E05.2",
+        "F02.1",
+        "U07"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_projection.py",
+        "line": 48,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Explicit public evidence and closed schema; actual independent public provenance, encoded secret and output-channel audit open.",
+      "priority": "P0"
+    },
+    {
+      "id": "R32",
+      "requirement_ids": [
+        "B04.1",
+        "B04.2",
+        "B06.11",
+        "U03"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_payload.py",
+        "line": 47,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "RFC boundary grammar; nested MIME, formatting and ordered form wire matrix open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R33",
+      "requirement_ids": [
+        "B09.1",
+        "F01.1",
+        "U03"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_fields.py",
+        "line": 40,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Additional encodings; complete required repertoire and BOM/browser differential open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R34",
+      "requirement_ids": [
+        "B07.7",
+        "U03"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_thrift.py",
+        "line": 110,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Typed maps/sets; complex-key JSON interoperability and cumulative unknown-field work open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R35",
+      "requirement_ids": [
+        "B06.6",
+        "B06.7",
+        "C06.1",
+        "U04"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_protocol.py",
+        "line": 57,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Pinned query AST subset; server-side read effect, dialect coverage, grammar and result variants open.",
+      "priority": "P2"
+    },
+    {
+      "id": "R36",
+      "requirement_ids": [
+        "F01.2",
+        "B05.3",
+        "U07"
+      ],
+      "source": {
+        "path": "mcp core/src/shahab_mcp_core/read_projection.py",
+        "line": 48,
+        "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
+      },
+      "status": "OPEN_PENDING_DETAILED_REVIEW",
+      "residual": "Explicit error evidence; decoder/protocol combinations and independent source fault cases open.",
+      "priority": "P1"
+    }
+  ],
+  "requirement_ledger": "VALIDITY_AUDIT_R17_INITIAL.json; preserve all 168 original rows and criterion hashes unchanged.",
+  "confirmed_static_details": [
+    {
+      "id": "R08",
+      "source": "read_fields.py:51-89, read_plan.py:918",
+      "detail": "pairs builds all expanded pairs before ordered checks field count; urlencode builds body before outer max_request_bytes check. Existing request byte and field limits should be enforced during expansion, with no arbitrary new limits."
+    },
+    {
+      "id": "R15",
+      "source": "read_fields.py:127-128, 178-199",
+      "detail": "pattern/patternProperties and recursive/dynamic refs still denied; expanded_height bounds depth but not total repeated DAG evaluation or instance-dependent work. Do not simply remove regex or cycle restriction."
+    }
+  ],
+  "guards": [
+    "Keep canonical dev13 artifact immutable; next modified build requires new version.",
+    "Do not trigger historical workflow that builds dev13 from modified source.",
+    "Preserve live source witness and installed regression; no extra live bank dispatch.",
+    "Independent V4 pin and all 165 detailed behaviors remain pending."
+  ]
+}
