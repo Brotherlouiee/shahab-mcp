@@ -1,0 +1,3095 @@
+{
+  "audit_revision": "R17-INITIAL-01",
+  "status": "PARTIAL_STATIC_AUDIT_NOT_ACCEPTANCE",
+  "candidate_commit": "089b5edec1629e164c1e0578ada208007ae6b31e",
+  "governance_commit": "b3569bc645dfd8f3a83493f89c0a8825dfe9e3c7",
+  "design_reference": {
+    "name": "ACCEPTANCE-DESIGN-v3.0.md",
+    "sha256": "7143e9efc5e9f4c793e8313c6b2326f044c33810c754de179931eebcffb25cd2",
+    "origin": "owner supplied design, retrieved from file library"
+  },
+  "stats": {
+    "total": 168,
+    "required": 165,
+    "na": 3,
+    "linked_required": 73,
+    "unlinked_required": 92,
+    "findings": {
+      "LIVE_CONFIRMED": 1,
+      "STATIC_CONTRACT_CONFLICT": 23,
+      "NECESSITY_UNRESOLVED": 11,
+      "STATIC_DEFECT": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "R01",
+      "state": "LIVE_CONFIRMED",
+      "ids": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "problem": "منع همه ویژگی‌های تکراری؛ HttpOnly تکراری یکسان در GET واقعی dev12 موجب توقف شد؛ A10 نیز رد کلی را مقرر کرده است.",
+      "fix": "تحلیل و نرمال‌سازی ویژگی‌های هم‌معنا بدون دستکاری معنای کوکی و تطبیق jar؛ تعارض امنیتی رد؛ بازنگری A10 با Q07.",
+      "valid": "HttpOnly و Secure bare یکسان تکراری، ترتیب و case مجاز؛ خروجی هدر و jar دقیق.",
+      "invalid": "Domain/Path متناقض یا پرچم بدشکل؛ توقف و عدم ارسال وابسته.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_cookies.py",
+        "start_line": 95,
+        "end_line": 105,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "95:         check(len(raw)<=4096)\n96:         # SimpleCookie in 3.12 does not recognize the flag. Only the exact bare\n97:         # attribute is removed for parsing. The HTTPX jar remains per-flow.\n98:         value,*attrs=raw.split(\";\")\n99:         flags=[field.strip().lower() for field in attrs]\n100:         names=[field.partition(\"=\")[0].strip() for field in flags if field]\n101:         check(len(names)==len(set(names)))\n102:         partitioned=\"partitioned\" in flags\n103:         check(\"partitioned\" not in names or partitioned)\n104:         parsed=SimpleCookie(\";\".join([value]+[a for a in attrs if a.strip().lower()!=\"partitioned\"]))\n105:         check(len(parsed)==1)"
+    },
+    {
+      "id": "R02",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "E03.1",
+        "U06"
+      ],
+      "problem": "استفاده از ID داخلی برای نام واقعی کوکی؛ محدود به ۶۴ کاراکتر و حروف/اعداد/خط تیره/زیرخط. token معتبر RFC 6265 دامنه وسیع‌تری دارد.",
+      "fix": "جدا کردن شناسه داخلی از grammar نام روی wire؛ حد منابع مستند؛ نام دقیق مصوب.",
+      "valid": "نام foo.bar و نام دارای کاراکتر token مجاز؛ هدر دقیق.",
+      "invalid": "فاصله، delimiter غیرمجاز، CRLF، نام خارج سیاست.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_cookies.py",
+        "start_line": 20,
+        "end_line": 25,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "20: def validate(rule,key,origins):\n21:     spec=slot(rule,key)\n22:     check(ID.fullmatch(key) and set(spec)-{\"partition\",\"same_site\",\"legacy_tls_session\",\"policy_v2\"}=={\"name\",\"path\",\"domain\",\"origin\",\"http_only\"}\n23:           and ID.fullmatch(spec[\"name\"]) and spec[\"origin\"] in origins\n24:           and spec[\"domain\"] in (None,spec[\"origin\"]) and type(spec[\"http_only\"]) is bool\n25:           and re.fullmatch(r\"/[a-zA-Z0-9_/.-]{0,255}\",spec[\"path\"]))"
+    },
+    {
+      "id": "R03",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "E03.1",
+        "E03.2",
+        "U06"
+      ],
+      "problem": "VALUE مشترک کوکی را به ۱ تا ۵۱۲ و مجموعه محدود کاراکترها تقلیل می‌دهد؛ cookie-octet و empty value معتبر گسترده‌ترند.",
+      "fix": "validator اختصاصی cookie-octet و semantics quoted/empty با ظرفیت policy؛ عدم تبدیل empty به deletion.",
+      "valid": "مقدار خالی غیرحذفی، درصد، colon و مقدار بالاتر از ۵۱۲ زیر بودجه؛ مقایسه هدر واقعی.",
+      "invalid": "مقدار شامل CRLF/semicolon نامجاز، expiry/deletion و اندازه بالای بودجه.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_cookies.py",
+        "start_line": 144,
+        "end_line": 175,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "144:                 check(re.fullmatch(r\"-?[0-9]+\", m[\"max-age\"]))\n145:                 deleted = int(m[\"max-age\"]) <= 0\n146:             elif \"expires\" in names:\n147:                 expiry = parsedate_to_datetime(m[\"expires\"])\n148:                 check(expiry.tzinfo is not None)\n149:                 deleted = expiry.timestamp() <= time.time()\n150:             if deleted:\n151:                 check(not items)\n152:                 changed[key] = None\n153:                 detail[\"ignored\"] += 1\n154:                 continue\n155:             check(bool({\"max-age\", \"expires\"}.intersection(names)) == policy[\"persistent\"])\n156:             check(len(items) == 1 and items[0].value == m.value and VALUE.fullmatch(m.value))\n157:             if mode(spec) == \"ignore\":\n158:                 item = items[0]\n159:                 jar.jar.clear(item.domain, item.path, item.name)\n160:                 changed[key] = None\n161:                 detail[\"ignored\"] += 1\n162:                 continue\n163:         elif not m[\"secure\"]:\n164:             target = urlsplit(step[\"url\"])\n165:             check(spec.get(\"legacy_tls_session\") and target.scheme == \"https\"\n166:                   and target.hostname == spec[\"origin\"] and not partitioned\n167:                   and not {\"domain\", \"max-age\", \"expires\"}.intersection(names)\n168:                   and m[\"samesite\"].lower() != \"none\")\n169:         check((m[\"domain\"].lower().lstrip(\".\") or None)==spec[\"domain\"]\n170:               and (not spec[\"http_only\"] or m[\"httponly\"]))\n171:         if m[\"max-age\"]==\"0\" and \"resources\" in rule:\n172:             check(not any(matches(spec,c) for c in jar.jar))\n173:             changed[key]=None\n174:         else:\n175:             check(VALUE.fullmatch(m.value) and any(matches(spec,c) and c.value==m.value for c in jar.jar))"
+    },
+    {
+      "id": "R04",
+      "state": "NECESSITY_UNRESOLVED",
+      "ids": [
+        "E03.1",
+        "A02.1",
+        "U06"
+      ],
+      "problem": "مسیر فقط ASCII زیرمجموعه و ۲۵۶ طول؛ مبنای ضرورت عمومی احراز نشده.",
+      "fix": "مبنای grammar، canonical path و path-match دقیق استاندارد؛ سقف فقط سیاست مستند.",
+      "valid": "مسیر percent-encoded مجاز، طول بیشتر در ظرفیت؛ مقایسه scope.",
+      "invalid": "مسیر نامنطبق، delimiter/control و ارسال خارج origin.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_cookies.py",
+        "start_line": 20,
+        "end_line": 25,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "20: def validate(rule,key,origins):\n21:     spec=slot(rule,key)\n22:     check(ID.fullmatch(key) and set(spec)-{\"partition\",\"same_site\",\"legacy_tls_session\",\"policy_v2\"}=={\"name\",\"path\",\"domain\",\"origin\",\"http_only\"}\n23:           and ID.fullmatch(spec[\"name\"]) and spec[\"origin\"] in origins\n24:           and spec[\"domain\"] in (None,spec[\"origin\"]) and type(spec[\"http_only\"]) is bool\n25:           and re.fullmatch(r\"/[a-zA-Z0-9_/.-]{0,255}\",spec[\"path\"]))"
+    },
+    {
+      "id": "R05",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "E02.4",
+        "E04.1",
+        "F03.1",
+        "U06"
+      ],
+      "problem": "توکن raw HTML به alphabet ثابت محدود و binding header نیز VALUE عمومی دارد؛ معیار طول/charset را قراردادی می‌داند.",
+      "fix": "validator per-source/placement با semantics صحیح bytes؛ ممنوعیت injection و expiry مستقل.",
+      "valid": "توکن با punctuation مجاز قرارداد، طول/encoding متفاوت در دو profile.",
+      "invalid": "توکن malformed طبق schema، CRLF هدر، stale و cross-session.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_plan.py",
+        "start_line": 554,
+        "end_line": 560,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "554:     if kind == \"plain_html\":\n555:         value = doc._read_exact\n556:         if len(value) != source[\"length\"]:\n557:             raise ControlFailure(\"TOKEN_LENGTH\")\n558:         if not re.fullmatch(r\"[a-zA-Z0-9._~+/=-]+\",value):\n559:             raise ControlFailure(\"TOKEN_FORMAT\")\n560:         return [value]"
+    },
+    {
+      "id": "R06",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "B06.1",
+        "B05.1",
+        "B09.1",
+        "F01.1",
+        "U03"
+      ],
+      "problem": "مسیر document HTML/text همیشه UTF8 و XML به safe_xml محدود؛ مسیر decoder دارای پشتیبانی BOM/charset جداست؛ رفتار تمام مسیرها یکسان نیست.",
+      "fix": "یک مسیر مشترک تشخیص charset طبق نوع رسانه، precedence مصوب، decode strict و حفظ bytes؛ بدون اجرای محتوا.",
+      "valid": "HTML/text غیر UTF8 مصوب، XML UTF16 و BOM، فارسی و چند charset.",
+      "invalid": "تعارض declarations طبق policy، invalid byte، DTD/XXE و over budget.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_result.py",
+        "start_line": 122,
+        "end_line": 139,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "122: def document(result):\n123:     mime = result.content_type\n124:     if mime == \"application/json\":\n125:         data = strict_loads(result.body)\n126:         if isinstance(data, dict) and (\"error\" in data or \"errors\" in data or data.get(\"ok\") is False):\n127:             raise ValueError(\"application_error\")\n128:         return data\n129:     if mime == \"text/html\":\n130:         from bs4 import BeautifulSoup\n131:         raw = result.body.decode(\"utf8\")\n132:         dom = BeautifulSoup(raw, \"html.parser\")\n133:         dom._read_exact = raw\n134:         return dom\n135:     if mime == \"text/plain\":\n136:         return result.body.decode(\"utf8\").strip()\n137:     root = safe_xml(result.body)\n138:     if any(n.tag.rsplit(\"}\", 1)[-1].lower() in (\"fault\", \"error\", \"errors\") for n in root.iter()):\n139:         raise ValueError(\"application_error\")"
+    },
+    {
+      "id": "R07",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "D03.1",
+        "D03.2",
+        "D03.3",
+        "G05.1",
+        "U05"
+      ],
+      "problem": "فقط هفت نوع control، پیش از ارزیابی successful بودن؛ انواع HTML معتبر و skip کنترل غیرارسالی پوشش کامل ندارند.",
+      "fix": "successful controls طبق استاندارد و submitter مصوب، dynamic state فقط با شاهد مجاز؛ native browser oracle.",
+      "valid": "email/tel/url/date/range و textarea، control بیرون فرم و submitter معتبر؛ ترتیب دقیق.",
+      "invalid": "disabled/unchecked/submitter نامجاز، file بدون مجوز، override خارج scope.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_plan.py",
+        "start_line": 483,
+        "end_line": 527,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "483: def controls(doc, source):\n484:     forms = [f for f in doc.find_all(\"form\") if source[\"form\"] in (f.get(\"id\"), f.get(\"name\"))]\n485:     if len(forms) != 1:\n486:         raise ControlFailure(\"FORM_AMBIGUOUS\" if forms else \"FORM_NOT_FOUND\")\n487:     form = forms[0]\n488:     values = []\n489:     attr = source[\"attr\"]\n490:     for tag in doc.find_all([\"input\", \"select\", \"textarea\", \"button\"], attrs={\"name\": source[\"name\"]}):\n491:         if tag.has_attr(\"form\"):\n492:             if not form.get(\"id\") or tag[\"form\"] != form[\"id\"]:\n493:                 continue\n494:         elif tag.find_parent(\"form\") is not form:\n495:             continue\n496:         if tag.has_attr(\"disabled\") or any(\n497:                 not any(legend is parent for parent in tag.parents)\n498:                 for fs in tag.find_parents(\"fieldset\", disabled=True)\n499:                 for legend in [fs.find(\"legend\", recursive=False)]):\n500:             continue\n501:         kind = tag.get(\"type\", \"submit\" if tag.name == \"button\" else \"text\").lower()\n502:         check(kind in (\"text\", \"hidden\", \"checkbox\", \"radio\", \"submit\", \"number\", \"search\"))\n503:         if (kind == \"submit\") != (attr == \"submit\"):\n504:             continue\n505:         if kind in (\"checkbox\", \"radio\") and not tag.has_attr(\"checked\"):\n506:             continue\n507:         if tag.name == \"select\":\n508:             choices = tag.find_all(\"option\")\n509:             selected = [o for o in choices if o.has_attr(\"selected\")]\n510:             if not tag.has_attr(\"multiple\"):\n511:                 check(len(selected) <= 1)\n512:                 if not selected and tag.get(\"size\", \"1\") == \"1\":\n513:                     selected = [o for o in choices if not o.has_attr(\"disabled\")\n514:                                 and not o.find_parent(\"optgroup\", disabled=True)][:1]\n515:             for option in selected:\n516:                 if option.has_attr(\"disabled\") or option.find_parent(\"optgroup\", disabled=True):\n517:                     continue\n518:                 check(attr != \"data-code\" or option.has_attr(attr))\n519:                 text = option.get_text(strip=True)\n520:                 values.append(option.get(\"label\", text) if attr == \"label\" else option.get(attr, text))\n521:         elif attr == \"data-code\":\n522:             check(tag.has_attr(attr))\n523:             values.append(tag[attr])\n524:         elif tag.name == \"textarea\":\n525:             values.append(tag.get_text())\n526:         else:\n527:             values.append(tag.get(\"value\", \"on\" if kind in (\"checkbox\", \"radio\") else \"\"))"
+    },
+    {
+      "id": "R08",
+      "state": "NECESSITY_UNRESOLVED",
+      "ids": [
+        "D05.1",
+        "A05.6",
+        "U08"
+      ],
+      "problem": "سقف CAPACITY سراسری با default جدا هست ولی مبنای ظرفیت واقعی تمام مقادیر احراز نشده؛ سقف‌های موازی در read_plan و source نیز باقی‌اند.",
+      "fix": "اندازه‌گیری و inventory همه حدها؛ تفکیک hard safety bound، default و budget و امکان سیاست متناسب؛ حذف کور ممنوع.",
+      "valid": "همان داده زیر بودجه بزرگ‌تر، مرز دقیق، accounting تجمعی.",
+      "invalid": "فراتر از بودجه یا capacity ایمن، cancellation، cleanup و no extra send.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_fields.py",
+        "start_line": 10,
+        "end_line": 23,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "10: CAPACITY = dict(steps=256, cookies=256, bindings=4096, pages=2048, fields=8192,\n11:                 request=16_777_216, depth=48, records=100_000)\n12: DEFAULT = dict(steps=12, cookies=12, bindings=32, pages=20, fields=128,\n13:                request=65536, depth=12, records=1024)\n14: \n15: \n16: def limits(rule):\n17:     if \"resources\" not in rule:\n18:         return DEFAULT\n19:     caps = rule[\"resources\"]\n20:     check(isinstance(caps, dict) and caps.keys() == CAPACITY.keys())\n21:     for name,value in caps.items():\n22:         check(type(value) is int and 0 < value <= CAPACITY[name])\n23:     return caps"
+    },
+    {
+      "id": "R09",
+      "state": "NECESSITY_UNRESOLVED",
+      "ids": [
+        "E03.1",
+        "U06"
+      ],
+      "problem": "SimpleCookie و شرط دقیق یک morsel ممکن است extension attribute بی‌اثر را رد کند؛ رفتار برای هر نوع extension هنوز با آزمون واقعی احراز نشده.",
+      "fix": "جداسازی extension ناشناخته از کوکی جدید و ویژگی امنیتی؛ سیاست explicit ignore/reject و تطبیق jar.",
+      "valid": "extension بی‌اثر مجاز در policy با همان cookie semantics.",
+      "invalid": "ابهام parser، unknown security-affecting attribute، cookie نامصوب.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_cookies.py",
+        "start_line": 96,
+        "end_line": 119,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "96:         # SimpleCookie in 3.12 does not recognize the flag. Only the exact bare\n97:         # attribute is removed for parsing. The HTTPX jar remains per-flow.\n98:         value,*attrs=raw.split(\";\")\n99:         flags=[field.strip().lower() for field in attrs]\n100:         names=[field.partition(\"=\")[0].strip() for field in flags if field]\n101:         check(len(names)==len(set(names)))\n102:         partitioned=\"partitioned\" in flags\n103:         check(\"partitioned\" not in names or partitioned)\n104:         parsed=SimpleCookie(\";\".join([value]+[a for a in attrs if a.strip().lower()!=\"partitioned\"]))\n105:         check(len(parsed)==1)\n106:         name,m=next(iter(parsed.items()))\n107:         # RFC 6265 5.1.4 uses the request path, excluding the query.\n108:         path=m[\"path\"] or (urlsplit(step[\"url\"]).path.rpartition(\"/\")[0] or \"/\")\n109:         keys=[key for key in step[\"set\"] if slot(rule,key)[\"name\"]==name\n110:               and slot(rule,key)[\"path\"]==path\n111:               and slot(rule,key)[\"domain\"] == (m[\"domain\"].lower().lstrip(\".\") or None)]\n112:         if not keys:\n113:             named = [slot(rule,k) for k in step[\"set\"] if slot(rule,k)[\"name\"]==name]\n114:             if not named:\n115:                 raise ControlFailure(\"COOKIE_UNEXPECTED\")\n116:             if not any(spec[\"path\"] == path for spec in named):\n117:                 raise ControlFailure(\"COOKIE_PATH_MISMATCH\")\n118:             raise ControlFailure(\"COOKIE_DOMAIN_MISMATCH\")\n119:         check(len(keys)==1 and keys[0] not in changed)"
+    },
+    {
+      "id": "R10",
+      "state": "NECESSITY_UNRESOLVED",
+      "ids": [
+        "E03.1",
+        "E03.2",
+        "G04.1",
+        "G06.1",
+        "U06",
+        "U12"
+      ],
+      "problem": "تمام Secureها required و در full هر چهار required؛ ضرورت کاربردی همه از HAR پالایش‌شده ثابت نشده.",
+      "fix": "required/optional/ignore فقط از قرارداد و شاهد مستقل؛ پروفایل بانک را از رفتار عمومی جدا نگه دار.",
+      "valid": "optional absent بدون تغییر scope؛ required و optional present.",
+      "invalid": "required غایب یا expired، ارسال cookie ignore/نامصوب.",
+      "source_ref": {
+        "path": "mcp core/scripts/owner_branches.py",
+        "start_line": 184,
+        "end_line": 205,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "184: def configure_session(docs, strategy):\n185:     \"\"\"Apply the exact reviewed slots to the existing generic step policy.\"\"\"\n186:     require(strategy in (\"selective\",\"full\"), \"COOKIE_STRATEGY\")\n187:     rule = docs[2][\"reads\"][0]\n188:     host = urlsplit(rule[\"steps\"][0][\"url\"]).hostname\n189:     initial, nonce, post = rule[\"steps\"]\n190:     slots = {}\n191:     profiles = strict_loads((TEMPLATES/\"tourism\"/\"session-slots.json\").read_bytes())\n192:     for name,attrs in profiles.items():\n193:         path = attrs[\"path\"]\n194:         domain = None if attrs[\"host_only\"] else host\n195:         secure, http_only, persistent = attrs[\"secure\"], attrs[\"http_only\"], attrs[\"persistent\"]\n196:         mode = \"required\" if secure or strategy == \"full\" else \"ignore\"\n197:         spec = dict(name=name, origin=host, domain=domain, path=path, http_only=http_only,\n198:                     policy_v2=dict(mode=mode, secure=secure, persistent=persistent))\n199:         if \"same_site\" in attrs:\n200:             spec[\"same_site\"] = attrs[\"same_site\"]\n201:         slots[name] = spec\n202:     rule[\"cookies\"] = slots\n203:     initial[\"set\"] = list(slots)\n204:     post[\"send\"] = [k for k,v in slots.items() if v[\"policy_v2\"][\"mode\"]==\"required\"]\n205:     nonce[\"send\"] = [k for k in post[\"send\"] if slots[k][\"path\"]==\"/\"]"
+    },
+    {
+      "id": "R11",
+      "state": "STATIC_DEFECT",
+      "ids": [
+        "B01.1",
+        "B03.1",
+        "G01.1",
+        "G04.1",
+        "U10"
+      ],
+      "problem": "field.get(value, empty) فیلد غایب را با خالی برابر می‌کند؛ ValueError ناشی از syntax هم مسیر تشخیصی مشخص ندارد؛ ambiguity policy درباره params-only نیاز بازبینی مستقل.",
+      "fix": "نمایش canonical raw و params با presence صریح؛ decoding واحدِ معلوم، نه حدس و نه merge؛ error typed.",
+      "valid": "empty موجود، absent قابل تشخیص، literal plus و percent با representation مشخص.",
+      "invalid": "مغایرت واقعی، percent malformed، UTF8 invalid، redacted unknown.",
+      "source_ref": {
+        "path": "mcp core/scripts/owner_branches.py",
+        "start_line": 40,
+        "end_line": 74,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "40: def har_pairs(post):\n41:     \"\"\"Use one representation for the entire ordered form, never per field.\"\"\"\n42:     text = post.get(\"text\")\n43:     params = post.get(\"params\")\n44:     try:\n45:         if text is not None:\n46:             require(isinstance(text, str) and not re.search(r\"%(?![0-9a-fA-F]{2})\", text),\n47:                     \"HAR_ENCODING\")\n48:             text.encode(\"utf-8\")\n49:             raw = parse_qsl(text, keep_blank_values=True, strict_parsing=True, errors=\"strict\")\n50:             if params is None:\n51:                 return raw\n52:         require(isinstance(params, list), \"HAR_ENCODING\")\n53:         pairs = []\n54:         for field in params:\n55:             require(isinstance(field, dict), \"HAR_ENCODING\")\n56:             pair = (field.get(\"name\"), field.get(\"value\", \"\"))\n57:             for part in pair:\n58:                 require(isinstance(part, str), \"HAR_ENCODING\")\n59:                 part.encode(\"utf-8\")\n60:             pairs.append(pair)\n61:         if text is not None and pairs == raw:\n62:             return raw\n63:         for pair in pairs:\n64:             for part in pair:\n65:                 require(not re.search(r\"%(?![0-9a-fA-F]{2})\", part), \"HAR_ENCODING\")\n66:         decoded = [(unquote_plus(k, errors=\"strict\"), unquote_plus(v, errors=\"strict\"))\n67:                    for k, v in pairs]\n68:         if text is None:\n69:             require(decoded == pairs, \"HAR_AMBIGUOUS\")\n70:             return pairs\n71:         require(decoded == raw, \"HAR_CONFLICT\")\n72:         return raw\n73:     except UnicodeError:\n74:         raise ValueError(\"HAR_ENCODING\") from None"
+    },
+    {
+      "id": "R12",
+      "state": "NECESSITY_UNRESOLVED",
+      "ids": [
+        "F01.2",
+        "F02.2",
+        "F02.3",
+        "U07"
+      ],
+      "problem": "صرف role=alert یا نام captcha یا وجود input password رد کل صفحه را فعال می‌کند. F01.2 عمداً رد خطای واقعی حتی کنار جدول را لازم می‌داند؛ حذف کور detector نقض معیار است.",
+      "fix": "تشخیص app-error/blocked با شواهد قراردادی مثبت، تمایز هشدار بی‌اثر از مانع واقعی؛ هیچ دورزدن CAPTCHA یا login.",
+      "valid": "هشدار اطلاع‌رسانی بی‌اثر و جدول عمومی معتبر در fixture مستقل.",
+      "invalid": "صفحه challenge/login/maintenance واقعی با جدول ظاهراً معتبر؛ no further dispatch.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_result.py",
+        "start_line": 207,
+        "end_line": 217,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "207:     elif mime == \"text/html\":\n208:         if doc.find(role=\"alert\") or doc.select_one('input[type=\"password\" i], [id*=\"captcha\" i], [name*=\"captcha\" i]'):\n209:             return \"error\", []\n210:         if profile.get(\"selector\")==\"css\":\n211:             container = one(doc.select(path[1]))\n212:             if container.name != path[0]:\n213:                 raise ValueError(\"unexpected_container\")\n214:         else:\n215:             if doc.find(\"form\") and (not caps or not doc.find(path[0],id=path[1])):\n216:                 return \"partial\", []\n217:             container = one(doc.find_all(path[0], id=path[1]))"
+    },
+    {
+      "id": "R13",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "A04.2",
+        "E02.5",
+        "U02",
+        "U06"
+      ],
+      "problem": "trailer فقط سه نام ثابت، در حالی که معیار trailer نام اختصاصی مجاز و چندمقداری می‌خواهد.",
+      "fix": "header grammar و trailer policy نام‌دار مستقل از کد؛ forbid reserved و بودجه؛ preserve ordered values.",
+      "valid": "دو trailer اختصاصی متفاوت و تکرار مجاز در H1/H2/H3.",
+      "invalid": "trailer ممنوع/مفقود یا مبهم و قطع قبل terminal.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_wire.py",
+        "start_line": 27,
+        "end_line": 33,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "27:             check(wire[flag] is True and wire[\"version\"]==\"1.1\")\n28:     if \"trailer\" in wire:\n29:         check(wire[\"version\"]!=\"1.0\" and wire[\"trailer\"] in (\"X-Next-Page\",\"X-Cursor\",\"X-Request-Token\"))\n30:     for k in (\"request\",\"response\"):\n31:         check(isinstance(wire[k],list) and len(wire[k])<=4 and set(wire[k])<=CODES)\n32:     for k,n in ((\"ratio\",1000),(\"raw_limit\",20_000_000)):\n33:         check(type(wire[k]) is int and 0<wire[k]<=n)"
+    },
+    {
+      "id": "R14",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "A05.4",
+        "A05.6",
+        "U02",
+        "U08"
+      ],
+      "problem": "Zstd frame_content_size نامعلوم را به ceiling مقایسه و decode یک frame با no extra data؛ معیار frame بدون content-size و چند frame می‌خواهد.",
+      "fix": "decoder جریانی bounded با مدیریت frame sequence و window limit مستند طبق RFC 8878/9659، خروجی دقیق.",
+      "valid": "frame بدون size، چند frame معتبر و window مصوب.",
+      "invalid": "truncation، dictionary نامصوب، window/decoded over budget.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_wire.py",
+        "start_line": 89,
+        "end_line": 93,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "89:             import zstandard as zstd\n90:             check(zstd.frame_content_size(raw)<=ceiling)\n91:             raw=zstd.ZstdDecompressor(max_window_size=32768).decompress(\n92:                 raw,max_output_size=ceiling+1,allow_extra_data=False)\n93:         else:"
+    },
+    {
+      "id": "R15",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "B02.1",
+        "D02.1",
+        "U03"
+      ],
+      "problem": "همه $ref و pattern و patternProperties حتی refs محلی و schema مصوب ممنوع؛ B02.1 صریحاً pattern و local refs می‌خواهد.",
+      "fix": "JSON Schema validator موجود با registry local pinned و no external retrieval؛ regex/resource controls متناسب.",
+      "valid": "local $defs/$ref، pattern و composition معتبر draft مصوب.",
+      "invalid": "ref خارجی غیرمجاز، unsafe regex budget، invalid instance.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_fields.py",
+        "start_line": 74,
+        "end_line": 85,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "74: def validate_schema(schema, depth):\n75:     def local(value, level):\n76:         check(level <= depth)\n77:         if isinstance(value,dict):\n78:             check(not value.keys() & {\"$ref\",\"$dynamicRef\",\"$recursiveRef\",\"$id\",\"$schema\",\"pattern\",\"patternProperties\"})\n79:             for item in value.values():\n80:                 local(item,level+1)\n81:         elif isinstance(value,list):\n82:             for item in value:\n83:                 local(item,level+1)\n84:     local(schema,0)\n85:     Draft202012Validator.check_schema(schema)"
+    },
+    {
+      "id": "R16",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "E02.2",
+        "E02.3",
+        "E02.5",
+        "U06"
+      ],
+      "problem": "XPath فقط . / نام‌های محدود بدون namespace/attribute؛ CSS فقط tag.id/class و سه attr family، header extractor allowlist ثابت. معیار namespace و selector متنوع/multiple می‌خواهد.",
+      "fix": "selector policy صریح و bounded بر library معتبر؛ allowlist per profile برای header، optional/cardinality typed.",
+      "valid": "XPath namespace و attribute/text، CSS descendant/data/หลาย values، header مصوب جدید.",
+      "invalid": "ambiguous required scalar، external XPath function، malformed selector و secret خارج scope.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_plan.py",
+        "start_line": 55,
+        "end_line": 94,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "55: def validate_source(source, step):\n56:     kind = source[\"kind\"]\n57:     check(set(source) == {\"kind\"} | SOURCES[kind])\n58:     if kind==\"decoded\":\n59:         check(\"decode\" in step)\n60:     else:\n61:         check(step[\"accept\"] in TYPES.get(kind, MEDIA))\n62:     if kind==\"xpath\":\n63:         check(re.fullmatch(r\"[.](?:/[a-zA-Z_][a-zA-Z0-9_.-]{0,63}){1,12}\",source[\"selector\"]))\n64:     if kind==\"css\":\n65:         check(re.fullmatch(r\"[a-zA-Z][a-zA-Z0-9-]{0,31}[.#][a-zA-Z_][a-zA-Z0-9_-]{0,63}\",source[\"selector\"])\n66:               and re.fullmatch(r\"content|value|data-[a-zA-Z0-9_-]+\",source[\"attr\"]))\n67:     if kind==\"jsonpath\":\n68:         import jsonpath_rfc9535\n69:         jsonpath_rfc9535.compile(source[\"query\"])\n70:     if kind==\"pointer\":\n71:         from jsonpointer import JsonPointer\n72:         check(len(JsonPointer(source[\"pointer\"]).parts)<=48)\n73:     if kind in (\"state\",\"attribute\"):\n74:         check(ID.fullmatch(source[\"id\"]))\n75:     if kind==\"meta\":\n76:         check(ID.fullmatch(source[\"name\"]))\n77:     if kind==\"attribute\":\n78:         check(re.fullmatch(r\"data-[a-zA-Z0-9_-]+\",source[\"name\"]))\n79:     if kind == \"plain_html\":\n80:         check(type(source[\"length\"]) is int and 0 < source[\"length\"] <= 4096)\n81:     if kind == \"link\":\n82:         check(ID.fullmatch(source[\"id\"]) and source[\"url\"] == step[\"url\"])\n83:     if kind == \"html\":\n84:         check(0 < len(source[\"form\"]) <= 128 and 0 < len(source[\"name\"]) <= 128\n85:               and source[\"attr\"] in (\"value\", \"label\", \"data-code\", \"submit\"))\n86:     if kind == \"header\":\n87:         check(source[\"name\"] in TOKEN_HEADERS | {\"X-Next-Page\", \"X-Cursor\"})\n88:     if kind == \"cookie\":\n89:         check(source[\"name\"] in step[\"set\"])\n90:     if \"path\" in source:\n91:         path = source[\"path\"]\n92:         check(type(path) is list and len(path) <= 12 and all(\n93:             isinstance(k, str) and 0 < len(k) <= 256 or type(k) is int and 0 <= k < 1024 for k in path))\n94: "
+    },
+    {
+      "id": "R17",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "A02.3",
+        "F03.2",
+        "U06",
+        "U07"
+      ],
+      "problem": "مقدار dynamic query باید enum تک‌عضوی برابر URL ثابت باشد و next_url تمام آدرس‌ها را پیشاپیش enumerate کند؛ معیار schema-based runtime unknown values را مقرر کرده.",
+      "fix": "مجوز Host مقید origin/path/query schema و provenance؛ هر مقصد runtime مجدداً canonicalize و validate؛ exact mode حفظ.",
+      "valid": "دو nonce/query ناشناخته قبل approval اما valid، continuation مجاز غیر enumerate.",
+      "invalid": "origin/path/schema خارج grant، query اضافی، tamper، replay.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_plan.py",
+        "start_line": 375,
+        "end_line": 396,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "375:             elif binding[\"to\"] == \"header\":\n376:                 check(name in TOKEN_HEADERS and not binding[\"optional\"])\n377:             else:\n378:                 # A public, pre-approved exact query is the only allowed URL binding.\n379:                 check(binding[\"to\"] == \"query\" and binding[\"source\"][\"kind\"] in (\"json\", \"html\", \"xml\")\n380:                       and not binding[\"optional\"] and binding[\"schema\"].get(\"enum\") ==\n381:                       [one(parse_qs(target.query, strict_parsing=True)[name])])\n382:         if i == len(steps)-1:\n383:             check(step[\"mapping\"].keys() == r[\"filters\"].keys())\n384:         if i == len(steps)-1 and r[\"paging\"]:\n385:             paging = r[\"paging\"]\n386:             if paging[\"kind\"]==\"next_url\":\n387:                 check(\"resources\" in r and set(paging)=={\"kind\",\"approved\",\"source\",\"key\"}\n388:                       and paging[\"key\"] in result[\"fields\"].values())\n389:                 urls=paging[\"approved\"]\n390:                 check(type(urls) is list and len(set(urls))==len(urls)==r[\"pages\"] and urls[0]==step[\"url\"])\n391:                 for url in urls:\n392:                     dest=endpoint(url,domains)\n393:                     check((dest.netloc,dest.path)==(target.netloc,target.path))\n394:                 if paging[\"source\"]!={\"kind\":\"http_link\"}:\n395:                     validate_source(paging[\"source\"],step)\n396:                 check(not any(b[\"to\"]==\"query\" for b in step[\"bindings\"]))"
+    },
+    {
+      "id": "R18",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "B06.8",
+        "C09.2",
+        "U03",
+        "U04"
+      ],
+      "problem": "SSE در resume شناسه عددی صعودی و در تمام eventها strict_loads JSON؛ معیار opaque id و data text را می‌خواهد.",
+      "fix": "SSE framing مطابق قرارداد، opaque ID، text data و JSON فقط در protocol profile، replay/expiry policy مستقل.",
+      "valid": "id رشته‌ای و multiline text، empty id/reset و chunk split مجاز.",
+      "invalid": "malformed UTF8 طبق policy، expired cursor، قطع قبل terminal در subscription.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_payload.py",
+        "start_line": 519,
+        "end_line": 576,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "519: def records(kind,chunks,limit,subscription=False,resume_after=None):\n520:     \"\"\"Bounded pull parser. A final unterminated record is not a successful EOF.\"\"\"\n521:     if kind == \"cbor-seq\":\n522:         import cbor2\n523:         reader = _SequenceReader(chunks, limit)\n524:         decoder = cbor2.CBORDecoder(reader, allow_duplicate_keys=False, max_depth=48)\n525:         while reader.available():\n526:             yield decoder.decode()\n527:         return\n528:     buf=bytearray()\n529:     event=[]\n530:     event_type=None\n531:     next_id=None\n532:     ended=False\n533:     total=0\n534:     for chunk in chunks:\n535:         total+=len(chunk)\n536:         check(total<=limit)\n537:         buf.extend(chunk)\n538:         start=0\n539:         while (end:=buf.find(b\"\\n\",start))!=-1:\n540:             line=bytes(buf[start:end]).removesuffix(b\"\\r\")\n541:             start=end+1\n542:             if kind==\"sse\":\n543:                 check(not ended)\n544:                 if resume_after is not None and line.startswith(b\"id:\"):\n545:                     value=line[3:].strip()\n546:                     check(next_id is None and re.fullmatch(rb\"0|[1-9][0-9]{0,17}\",value)\n547:                           and int(value)>resume_after)\n548:                     next_id=int(value)\n549:                 elif subscription and line.startswith(b\"event:\"):\n550:                     check(event_type is None)\n551:                     event_type=line[6:].strip()\n552:                     check(event_type in (b\"next\",b\"complete\"))\n553:                 elif subscription and not line and event_type==b\"complete\":\n554:                     check(event in ([],[b\"{}\"],[b\"\"]))\n555:                     event.clear()\n556:                     event_type=None\n557:                     ended=True\n558:                 elif line.startswith(b\"data:\"):\n559:                     event.append(line[5:].removeprefix(b\" \"))\n560:                 elif not line and event:\n561:                     if resume_after is not None:\n562:                         check(next_id is not None)\n563:                         resume_after,next_id=next_id,None\n564:                     check(not subscription or event_type==b\"next\")\n565:                     event_type=None\n566:                     yield strict_loads(b\"\\n\".join(event))\n567:                     event.clear()\n568:                 else:\n569:                     check(not line or line.startswith((b\":\",b\"id:\",b\"retry:\",b\"event:\")))\n570:                 continue\n571:             if kind==\"json-seq\":\n572:                 check(line.startswith(b\"\\x1e\"))\n573:                 line=line[1:]\n574:             yield strict_loads(line)\n575:         del buf[:start]\n576:     check(not buf and not event and next_id is None and (not subscription or ended))"
+    },
+    {
+      "id": "R19",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "B06.10",
+        "C09.1",
+        "U03"
+      ],
+      "problem": "JSON-seq بر newline split و هر خط RS می‌خواهد؛ معیار RFC7464 pretty-printed multi-line را صریحاً مقرر کرده.",
+      "fix": "parser جریانی RS framing و JSON boundary درست با recovery مصوب؛ distinction NDJSON.",
+      "valid": "record چندخطی، scalar و split در codepoint/RS.",
+      "invalid": "missing RS، truncated final، malformed record و over budget.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_payload.py",
+        "start_line": 539,
+        "end_line": 576,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "539:         while (end:=buf.find(b\"\\n\",start))!=-1:\n540:             line=bytes(buf[start:end]).removesuffix(b\"\\r\")\n541:             start=end+1\n542:             if kind==\"sse\":\n543:                 check(not ended)\n544:                 if resume_after is not None and line.startswith(b\"id:\"):\n545:                     value=line[3:].strip()\n546:                     check(next_id is None and re.fullmatch(rb\"0|[1-9][0-9]{0,17}\",value)\n547:                           and int(value)>resume_after)\n548:                     next_id=int(value)\n549:                 elif subscription and line.startswith(b\"event:\"):\n550:                     check(event_type is None)\n551:                     event_type=line[6:].strip()\n552:                     check(event_type in (b\"next\",b\"complete\"))\n553:                 elif subscription and not line and event_type==b\"complete\":\n554:                     check(event in ([],[b\"{}\"],[b\"\"]))\n555:                     event.clear()\n556:                     event_type=None\n557:                     ended=True\n558:                 elif line.startswith(b\"data:\"):\n559:                     event.append(line[5:].removeprefix(b\" \"))\n560:                 elif not line and event:\n561:                     if resume_after is not None:\n562:                         check(next_id is not None)\n563:                         resume_after,next_id=next_id,None\n564:                     check(not subscription or event_type==b\"next\")\n565:                     event_type=None\n566:                     yield strict_loads(b\"\\n\".join(event))\n567:                     event.clear()\n568:                 else:\n569:                     check(not line or line.startswith((b\":\",b\"id:\",b\"retry:\",b\"event:\")))\n570:                 continue\n571:             if kind==\"json-seq\":\n572:                 check(line.startswith(b\"\\x1e\"))\n573:                 line=line[1:]\n574:             yield strict_loads(line)\n575:         del buf[:start]\n576:     check(not buf and not event and next_id is None and (not subscription or ended))"
+    },
+    {
+      "id": "R20",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "B06.11",
+        "C09.1",
+        "G05.3",
+        "U03"
+      ],
+      "problem": "stream_parts همه chunkها را feed و پس از EOF close و leaf استخراج می‌کند؛ consumer قبل EOF هیچ part نمی‌گیرد.",
+      "fix": "stream parser/consumer موجود با تحویل bounded part قبل EOF و cleanup؛ نه ساخت stack تازه.",
+      "valid": "part1 قبل تولید part2/EOF و cancel بعد part1.",
+      "invalid": "boundary ناقص، oversize، invalid MIME و no read after cancel.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_payload.py",
+        "start_line": 680,
+        "end_line": 707,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "680: def stream_parts(chunks,opts,maximum):\n681:     from email.feedparser import BytesFeedParser\n682:     boundary=opts[\"boundary\"]\n683:     check(re.fullmatch(r\"[a-zA-Z0-9_-]{12,70}\",boundary))\n684:     parser=BytesFeedParser(policy=policy.strict)\n685:     parser.feed(b\"Content-Type: multipart/mixed; boundary=\"+boundary.encode()+b\"\\r\\n\\r\\n\")\n686:     for chunk in chunks:\n687:         parser.feed(chunk)\n688:     msg=parser.close()\n689:     check(msg.is_multipart() and not msg.defects)\n690:     leaves=[p for p in msg.walk() if not p.is_multipart()]\n691:     check(0<len(leaves)<=min(maximum,4096) and all(not p.defects and len(p.get_all(\"Content-Type\",[]))<=1\n692:           and len(p.get_all(\"Content-ID\",[]))<=1 for p in leaves))\n693:     verify_xop([(p.get_content_type(),p.get(\"Content-ID\"),p.get_payload(decode=True)) for p in leaves])\n694:     if \"http_ids\" in opts:\n695:         return http_results(leaves,opts[\"http_ids\"])\n696:     if opts.get(\"incremental\"):\n697:         check(all(p.get_content_type()==\"application/json\" for p in leaves))\n698:         return [strict_loads(p.get_payload(decode=True)) for p in leaves]\n699:     if \"part_id\" in opts:\n700:         parts=[p for p in msg.walk() if not p.is_multipart() and p.get(\"Content-ID\")==opts[\"part_id\"]]\n701:         check(len(parts)==1 and len(parts[0].get_all(\"Content-ID\"))==1\n702:               and parts[0].get_content_type()==\"application/json\")\n703:         return strict_loads(parts[0].get_payload(decode=True))\n704:     return [dict(media=p.get_content_type(),id=p.get(\"Content-ID\"),\n705:                  sha256=hashlib.sha256(p.get_payload(decode=True)).hexdigest())\n706:             for p in msg.walk() if not p.is_multipart()]\n707: "
+    },
+    {
+      "id": "R21",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "B07.5",
+        "U03"
+      ],
+      "problem": "TLV فقط integer و UTF8String و int64؛ BER/DER decoder در lines 465+ نیز UTF8String. معیار Boolean/Octet/Bit/OID/Sequence/Set و schema می‌خواهد.",
+      "fix": "pyasn1 schema مصوب typed با bounds و BER/DER mode جدا؛ نه parser دستی جدید.",
+      "valid": "golden vectors انواع مذکور و nested/length variants.",
+      "invalid": "malformed tag/length، DER noncanonical، budget، schema mismatch.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_payload.py",
+        "start_line": 78,
+        "end_line": 90,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "78: def tlv(value,opts,decode=False):\n79:     \"\"\"Pinned context-specific primitive TLV, via pyasn1 DER.\"\"\"\n80:     from pyasn1.codec.der import decoder,encoder\n81:     from pyasn1.type import char,univ,tag\n82:     check(set(opts)=={\"tag\",\"type\"} and type(opts[\"tag\"]) is int and 0<=opts[\"tag\"]<=65535)\n83:     typ={\"integer\":univ.Integer,\"utf8\":char.UTF8String}[opts[\"type\"]]\n84:     spec=typ().subtype(implicitTag=tag.Tag(tag.tagClassContext,tag.tagFormatSimple,opts[\"tag\"]))\n85:     if decode:\n86:         obj,rest=decoder.decode(value,asn1Spec=spec)\n87:         check(not rest and encoder.encode(obj)==value)\n88:         value=int(obj) if typ is univ.Integer else str(obj)\n89:     check(type(value) is str if typ is char.UTF8String else type(value) is int and -(2**63)<=value<2**63)\n90:     return value if decode else encoder.encode(spec.clone(value))"
+    },
+    {
+      "id": "R22",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "B07.8",
+        "B07.9",
+        "U03"
+      ],
+      "problem": "FlatBuffers و CapnProto فقط string/Text و نام‌های ثابت؛ معیار schema واقعی typed, vector/nested و primitive را مقرر کرده.",
+      "fix": "schema/generated code یا library مرجع trusted/pinned بدون eval یا class lookup نامطمئن؛ حدود offset/traversal.",
+      "valid": "integer/bool/binary/vector/nested و non-text fields با golden independent.",
+      "invalid": "invalid offset/pointer، unknown schema، over traversal، no raw pass.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_binary.py",
+        "start_line": 15,
+        "end_line": 53,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "15:     names=opts[\"fields\"]\n16:     check(isinstance(names,list) and 1<=len(names)<=128 and len(set(names))==len(names)\n17:           and all(re.fullmatch(r\"[a-z][A-Za-z0-9]{0,62}\",n) for n in names))\n18:     if raw is None:\n19:         check(isinstance(value,dict) and set(names)==value.keys()\n20:               and all(type(v) is str for v in value.values()))\n21:     else:\n22:         check(len(raw)>2)\n23:     if kind==\"flatbuffers\":\n24:         import flatbuffers\n25:         from flatbuffers.table import Table\n26:         from flatbuffers import encode,packer\n27:         if raw is None:\n28:             builder=flatbuffers.Builder(0)\n29:             offsets=[builder.CreateString(value[n]) for n in names]\n30:             builder.StartObject(len(names))\n31:             for i,offset in enumerate(offsets):\n32:                 builder.PrependUOffsetTRelativeSlot(i,offset,0)\n33:             builder.Finish(builder.EndObject())\n34:             return bytes(builder.Output())\n35:         table=Table(raw,encode.Get(packer.uoffset,raw,0))\n36:         result={}\n37:         for i,k in enumerate(names):\n38:             offset=table.Offset(4+2*i)\n39:             check(offset and offset+table.Pos<len(raw))\n40:             result[k]=table.String(offset+table.Pos).decode()\n41:         return result\n42:     if kind==\"capnp\":\n43:         import capnp\n44:         parser=capnp.SchemaParser()\n45:         with tempfile.TemporaryDirectory() as td:\n46:             schema=Path(td)/\"record.capnp\"\n47:             schema.write_text(\"@0x9fe0c6a9ce4f9bd1; struct Row { \"+\n48:                 \" \".join(f\"{n} @{i} :Text;\" for i,n in enumerate(names))+\" }\",encoding=\"ascii\")\n49:             row=parser.load(str(schema)).Row\n50:             if raw is None:\n51:                 return row.new_message(**value).to_bytes()\n52:             with row.from_bytes(raw,traversal_limit_in_words=2**20,nesting_limit=16) as msg:\n53:                 return {k:getattr(msg,k) for k in names}"
+    },
+    {
+      "id": "R23",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "C02.4",
+        "U04",
+        "U06"
+      ],
+      "problem": "incremental GraphQL فقط path با index و items append؛ patch data و سایر موقعیت‌های مصوب پشتیبانی نشده‌اند.",
+      "fix": "پیاده‌سازی patch semantics نسخه مصوب با path/schema/ordering و error mapping مستقل.",
+      "valid": "defer data merge و stream items index معتبر، چند patch/partial errors.",
+      "invalid": "invalid path/index، duplicate ambiguity، missing terminal و cancel.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_protocol.py",
+        "start_line": 275,
+        "end_line": 307,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "275: def incremental_graphql(parts):\n276:     \"\"\"Bounded @stream append profile. An explicit final hasNext=false is required.\"\"\"\n277:     from .read_result import locate\n278:     from copy import deepcopy\n279:     check(type(parts) is list and parts and set(parts[0])-{\"errors\",\"extensions\"}=={\"data\",\"hasNext\"})\n280:     data=deepcopy(parts[0][\"data\"])\n281:     result={\"data\":data}\n282:     if \"extensions\" in parts[0]:\n283:         check(type(parts[0][\"extensions\"]) is dict)\n284:         result[\"extensions\"]=deepcopy(parts[0][\"extensions\"])\n285:     errors=[]\n286:     if \"errors\" in parts[0]:\n287:         graphql_errors(parts[0][\"errors\"])\n288:         errors.extend(parts[0][\"errors\"])\n289:     check(isinstance(data,dict))\n290:     for i,part in enumerate(parts):\n291:         check(part[\"hasNext\"] is (i<len(parts)-1))\n292:         if not i:\n293:             continue\n294:         check(set(part)=={\"hasNext\",\"incremental\"} and type(part[\"incremental\"]) is list and part[\"incremental\"])\n295:         for patch in part[\"incremental\"]:\n296:             check(set(patch)-{\"errors\"}=={\"path\",\"items\"} and isinstance(patch[\"items\"],list))\n297:             if \"errors\" in patch:\n298:                 graphql_errors(patch[\"errors\"])\n299:                 errors.extend(patch[\"errors\"])\n300:             path=patch[\"path\"]\n301:             check(type(path) is list and 1<len(path)<=32 and type(path[-1]) is int\n302:                   and all(type(k) is str or type(k) is int and k>=0 for k in path[:-1]))\n303:             array=locate(data,path[:-1])\n304:             check(isinstance(array,list) and len(array)==path[-1])\n305:             array.extend(patch[\"items\"])\n306:     if errors:\n307:         result[\"errors\"]=deepcopy(errors)"
+    },
+    {
+      "id": "R24",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "C03.2",
+        "C08.1",
+        "U04"
+      ],
+      "problem": "JSON-RPC 2 هر عضو را مجبور به id رشته/عدد می‌کند؛ notification بی id طبق معیار مجاز است.",
+      "fix": "notification و request جدا، correlation id typed، batch mixed write پیش از dispatch رد؛ no invented reply.",
+      "valid": "notification بدون id و batch request/notification read-only، پاسخ فقط request.",
+      "invalid": "write عضو batch، پاسخ غیرمنتظره notification، duplicate/unknown id.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_protocol.py",
+        "start_line": 108,
+        "end_line": 116,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "108:             check(kind in (\"rpc1\",\"rpc2\") and item[\"method\"] in spec[\"methods\"])\n109:             check(isinstance(item.get(\"params\",[]),(dict,list)))\n110:             if kind==\"rpc2\":\n111:                 check(item.keys() <= {\"id\",\"method\",\"params\",\"jsonrpc\"} and item[\"jsonrpc\"]==\"2.0\")\n112:             else:\n113:                 check(not batch and set(item)=={\"id\",\"method\",\"params\"} and isinstance(item[\"params\"],list))\n114:         key=item[\"id\"]\n115:         check(type(key) in (str,int) and key not in seen)\n116:         seen.add(key)"
+    },
+    {
+      "id": "R25",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "C08.2",
+        "C05.2",
+        "U04"
+      ],
+      "problem": "application/http عضو فقط GET و Host-only؛ معیار C08.2 صریحاً می‌گوید نه GET-only، روش POST خواندنی مجاز هم لازم است.",
+      "fix": "parser مستقل HTTP message + grant تک‌عضو و read-only proof و content/header policy؛ write ممنوع.",
+      "valid": "GET و POST read-only دقیق approved nested body/headers؛ correlation.",
+      "invalid": "write یا method/target خارج scope، framing ambiguous، mixed batch.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_payload.py",
+        "start_line": 619,
+        "end_line": 635,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "619: def http_batch(parts,targets):\n620:     \"\"\"Validate embedded HTTP/1 reads before MIME construction. Never execute inner requests.\"\"\"\n621:     import h11\n622:     ids=set()\n623:     for part in parts:\n624:         check(part[\"format\"]==\"text\" and part[\"media\"]==\"application/http\")\n625:         key=part[\"headers\"][\"Content-ID\"]\n626:         check(key and key not in ids)\n627:         ids.add(key)\n628:         parser=h11.Connection(h11.SERVER)\n629:         parser.receive_data(part[\"value\"].encode(\"ascii\"))\n630:         event=parser.next_event()\n631:         check(isinstance(event,h11.Request) and event.method==b\"GET\" and\n632:               [dict(event.headers)[b\"host\"].decode(),event.target.decode()] in targets)\n633:         check(set(dict(event.headers))=={b\"host\"} and isinstance(parser.next_event(),h11.EndOfMessage)\n634:               and not parser.trailing_data[0])\n635: "
+    },
+    {
+      "id": "R26",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "F02.1",
+        "F02.3",
+        "U07"
+      ],
+      "problem": "projection فقط scalar و الزام data-row/data-field مصنوعی برای card؛ schema عمومی nested و selector واقعی طبق معیار پشتیبانی نمی‌شود.",
+      "fix": "schema typed public projection nested و selector profile با class/provenance؛ no inference/secret leakage.",
+      "valid": "cards بدون marker، nested object/array و public fields نامتعارف.",
+      "invalid": "secret projection، selector ambiguous، missing required/schema mismatch.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_result.py",
+        "start_line": 199,
+        "end_line": 253,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "199: def project(doc, profile, mime, caps=None):\n200:     \"\"\"An empty result needs a positively identified collection.\"\"\"\n201:     path, fields = profile[\"path\"], profile[\"fields\"]\n202:     rows = []\n203:     if mime == \"application/json\":\n204:         rows = locate(doc, path)\n205:     elif mime == \"text/plain\":\n206:         rows = [{\"text\": doc}] if doc else []\n207:     elif mime == \"text/html\":\n208:         if doc.find(role=\"alert\") or doc.select_one('input[type=\"password\" i], [id*=\"captcha\" i], [name*=\"captcha\" i]'):\n209:             return \"error\", []\n210:         if profile.get(\"selector\")==\"css\":\n211:             container = one(doc.select(path[1]))\n212:             if container.name != path[0]:\n213:                 raise ValueError(\"unexpected_container\")\n214:         else:\n215:             if doc.find(\"form\") and (not caps or not doc.find(path[0],id=path[1])):\n216:                 return \"partial\", []\n217:             container = one(doc.find_all(path[0], id=path[1]))\n218:         if path[0] == \"table\":\n219:             rows=table_records(container,fields,caps[\"records\"] if caps else 1024)\n220:         else:\n221:             for entry in container.find_all(recursive=False):\n222:                 if not entry.has_attr(\"data-row\"):\n223:                     return \"partial\", []\n224:                 rows.append({k: one(entry.find_all(attrs={\"data-field\": k})).get_text(strip=True)\n225:                              for k in fields})\n226:     else:\n227:         if doc.tag != path[0]:\n228:             return \"partial\", []\n229:         container = locate(doc, path[1:-1])\n230:         for child in container:\n231:             if child.tag != path[-1]:\n232:                 return \"partial\", []\n233:             rows.append({k: scalar(locate(child, [k])) for k in fields})\n234:         if not rows and (container.text or \"\").strip():\n235:             return \"partial\", []\n236:     if not isinstance(rows, list) or len(rows) > (caps[\"records\"] if caps else 1024):\n237:         return \"error\", []\n238:     if not rows and not profile[\"empty\"]:\n239:         return \"partial\", []\n240:     if any(not isinstance(row, dict) or not fields.keys() <= row.keys() for row in rows):\n241:         return \"partial\", []\n242:     mapped = [{dest: row[src] for src, dest in fields.items()} for row in rows]\n243:     if \"unique\" in profile:\n244:         identities = {tuple((type(row[k]),row[k]) for k in profile[\"unique\"]) for row in mapped}\n245:         if len(identities)!=len(mapped):\n246:             raise ValueError(\"duplicate_record\")\n247:     if \"schema\" in profile:\n248:         from jsonschema import Draft202012Validator\n249:         validator=Draft202012Validator(profile[\"schema\"])\n250:         if any(not validator.is_valid(row) or any(\n251:                 type(v) not in (str,int,float,bool,type(None)) for v in row.values()) for row in mapped):\n252:             return \"error\", []\n253:         return (\"ok\" if mapped else \"not_found\"),mapped"
+    },
+    {
+      "id": "R27",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "F03.3",
+        "F03.5",
+        "U07"
+      ],
+      "problem": "keyset فقط عدد و dedup در غیر next_url بر tuple کل فیلدهاست؛ معیار string/time/composite و key-based winner را می‌خواهد.",
+      "fix": "key schema/comparator و stable dedup identity/winner policy مصوب در تمام modeها.",
+      "valid": "string/time/composite key و دو record با key یکسان metadata متفاوت.",
+      "invalid": "out-of-order/cycle، missing key، type mismatch و conflict طبق policy.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_plan.py",
+        "start_line": 917,
+        "end_line": 938,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "917:         if paging and paging[\"kind\"]==\"keyset\":\n918:             previous=page\n919:             for item in items:\n920:                 value=item[paging[\"key\"]]\n921:                 if isinstance(value,str):\n922:                     check(re.fullmatch(r\"0|[1-9][0-9]{0,18}\",value))\n923:                     value=int(value)\n924:                 check(type(value) is int and 0<=value<2**63)\n925:                 check(value>previous if paging[\"order\"]==\"asc\" else value<previous)\n926:                 previous=value\n927:             if next_value is not None:\n928:                 check(items and type(next_value) is int and next_value==previous)\n929:         fresh=[]\n930:         for item in items:\n931:             key=item[paging[\"key\"]] if paging and paging[\"kind\"]==\"next_url\" else tuple(sorted(item.items()))\n932:             if key not in known:\n933:                 known.add(key)\n934:                 fresh.append(item)\n935:         if paging and rows and items and not fresh:\n936:             status = \"partial\"\n937:             break\n938:         rows.extend(fresh if paging else items)"
+    },
+    {
+      "id": "R28",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "F03.1",
+        "F03.4",
+        "U07"
+      ],
+      "problem": "offset empty page با next_value متوقف می‌شود؛ معیار empty middle با continuation مجاز. resume state عمومی هنوز شاهد کافی ندارد.",
+      "fix": "continuation semantic per profile و safe cursor bound، حفظ partial؛ no implicit restart.",
+      "valid": "empty middle با continuation واقعی و resume مجاز same context.",
+      "invalid": "cursor expired/tampered، cycle/over budget و unauthorized next.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_plan.py",
+        "start_line": 939,
+        "end_line": 961,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "939:         if len(rows) > limit or len(rows) == limit and next_value is not None:\n940:             status = \"partial\"\n941:             break\n942:         if next_value is None:\n943:             if rows and status == \"not_found\":\n944:                 status = \"ok\"\n945:             break\n946:         if paging[\"kind\"]==\"next_url\":\n947:             from urllib.parse import urljoin\n948:             if i+1==count(rule):\n949:                 status=\"partial\"\n950:                 break\n951:             check(isinstance(next_value,str) and \"#\" not in next_value and\n952:                   SourceClient.canonical_url(urljoin(step[\"url\"],next_value))==at(rule,i+1)[\"url\"])\n953:         elif paging[\"kind\"] not in (\"cursor\",\"keyset\"):\n954:             if isinstance(next_value, str) and re.fullmatch(\"[0-9]{1,15}\", next_value):\n955:                 next_value = int(next_value)\n956:             check(type(next_value) is int and next_value == page + (1 if paging[\"kind\"] == \"page\" else len(items)))\n957:         status = \"partial\"\n958:         if next_value in seen or (not items and paging[\"kind\"]==\"offset\"):\n959:             break\n960:         seen.add(next_value)\n961:         page = next_value"
+    },
+    {
+      "id": "R29",
+      "state": "NECESSITY_UNRESOLVED",
+      "ids": [
+        "A03.1",
+        "A03.2",
+        "A03.3",
+        "U02"
+      ],
+      "problem": "application headers ساختار dict و joining list با comma، ASCII و trim؛ header grammar و تکرار هر header یکسان نیست، معیار تکرار طبق قرارداد و encoding مجاز را می‌خواهد.",
+      "fix": "typed per-header semantics و ordered multi-value فقط where legal؛ reserved/security headers همچنان تحت Host.",
+      "valid": "header اختصاصی با case و repeated valid، negotiation q list طبق policy.",
+      "invalid": "CRLF/NUL، forbidden header، ambiguous duplicates و secret cross-origin.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_plan.py",
+        "start_line": 156,
+        "end_line": 205,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "156: def public_schema(step):\n157:     schema = step.get(\"public_headers\", {})\n158:     check(type(schema) is dict)\n159:     result = {}\n160:     for name, spec in schema.items():\n161:         key = name.lower()\n162:         check(re.fullmatch(r\"[!#$%&'*+.^_`|~0-9A-Za-z-]+\", name)\n163:               and key not in _RESERVED and key not in result\n164:               and not key.startswith((\"proxy-\", \"sec-\", \"x-forwarded-\", \"grpc-\"))\n165:               and set(spec) == {\"type\", \"url\"} and spec[\"url\"] == step[\"url\"]\n166:               and spec[\"type\"] in (\"string\", \"integer\", \"boolean\", \"list\"))\n167:         result[key] = (name, spec[\"type\"])\n168:     return result\n169: \n170: \n171: def public_value(value, kind):\n172:     if kind == \"integer\":\n173:         check(type(value) is int)\n174:         return str(value)\n175:     if kind == \"boolean\":\n176:         check(type(value) is bool)\n177:         return \"true\" if value else \"false\"\n178:     if kind == \"list\":\n179:         check(type(value) is list and value)\n180:         return \", \".join(public_value(item, \"string\") for item in value)\n181:     check(type(value) is str and value.isascii() and value.isprintable() and value == value.strip())\n182:     return value\n183: \n184: \n185: def application_headers(step):\n186:     names=(\"Last-Event-ID\",\"Origin\",\"Referer\",\"X-Requested-With\",\"Accept-Language\",\"Accept-Charset\",\"X-API-Version\")\n187:     allowed={name.lower():name for name in names}\n188:     schema = public_schema(step)\n189:     check(not schema.keys() & allowed.keys())\n190:     approved={}\n191:     for raw,value in step[\"headers\"].items():\n192:         if raw.lower() in schema:\n193:             name, kind = schema[raw.lower()]\n194:             check(raw.isascii() and name not in approved)\n195:             approved[name] = public_value(value, kind)\n196:             continue\n197:         name=allowed.get(raw.lower())\n198:         check(name and raw.isascii() and name not in approved)\n199:         if isinstance(value,list):\n200:             check(name in (\"Accept-Language\",\"Accept-Charset\") and 0<len(value)<=16\n201:                   and all(isinstance(item,str) and item.strip() for item in value))\n202:             value=\", \".join(value)\n203:         check(isinstance(value,str) and value==value.strip())\n204:         approved[name]=value\n205:     return approved"
+    },
+    {
+      "id": "R30",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "B07.4",
+        "U03"
+      ],
+      "problem": "DiscardUnknownFields و الزام ByteSize ثابت همه unknown field را رد می‌کند؛ معیار unknown-field policy وابسته به descriptor می‌خواهد.",
+      "fix": "allow/preserve/skip/reject صریح طبق schema و reference parser، no unsafe interpretation.",
+      "valid": "بردار unknown field معتبر در profile skip/preserve و known types.",
+      "invalid": "unknown تحت reject، invalid wire type/truncation.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_payload.py",
+        "start_line": 457,
+        "end_line": 461,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "457:         msg=protobuf(opts).FromString(raw)\n458:         size=msg.ByteSize()\n459:         msg.DiscardUnknownFields()\n460:         check(size==msg.ByteSize() and msg.IsInitialized())\n461:         return MessageToDict(msg,preserving_proto_field_name=True)"
+    },
+    {
+      "id": "R31",
+      "state": "NECESSITY_UNRESOLVED",
+      "ids": [
+        "E05.1",
+        "E05.2",
+        "F02.1",
+        "U07"
+      ],
+      "problem": "رد همه نام‌های دارای substring card/account/session و نظایر فارسی حتی در schema public؛ ممکن است public product card یا account type را رد کند؛ امنیت افشا ضروری است.",
+      "fix": "classification مثبت صریح per field و provenance به جای نام تنها؛ redaction canary واقعی، no downgrade.",
+      "valid": "نام عمومی و مقدار غیرمحرمانه با substring مشابه راز، exact output.",
+      "invalid": "حساب/کارت واقعی خصوصی، secret alias و encoded leak.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_result.py",
+        "start_line": 170,
+        "end_line": 183,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "170:         options.add(\"selector\")\n171:         if profile[\"selector\"]!=\"css\" or mime!=\"text/html\":\n172:             raise ValueError(\"invalid_selector\")\n173:     if (set(profile)-options-({\"schema\",\"version\"} if \"schema\" in profile else set()) != {\"path\", \"fields\", \"empty\"}\n174:             or not fields or len(fields) > (caps[\"fields\"] if caps else 32)\n175:             or len(set(fields.values())) != len(fields) or not set(fields.values()) <= public\n176:             or any(not 0 < len(k) <= 128 or re.search(\n177:                 r\"token|cookie|secret|password|private|credential|authorization|session|account|card|iban|csrf|رمز|حساب|کارت\",\n178:                 k, re.I) for k in [*fields,*fields.values()])):\n179:         raise ValueError(\"invalid_projection\")\n180:     path = profile[\"path\"]\n181:     if not isinstance(path, list) or len(path) > (caps[\"depth\"] if caps else 12) or not all(\n182:             isinstance(k, str) and 0 < len(k) <= 256 or type(k) is int and 0 <= k < 1024 for k in path):\n183:         raise ValueError(\"invalid_path\")"
+    },
+    {
+      "id": "R32",
+      "state": "NECESSITY_UNRESOLVED",
+      "ids": [
+        "B04.1",
+        "B04.2",
+        "B06.11",
+        "U03"
+      ],
+      "problem": "boundary فقط [A-Za-z0-9_-] و طول ۱۲–۷۰؛ حداقل ۱۲ و مجموعه محدود از MIME مجازتر محدودتر است، ضرورت safety باید جدا اثبات شود.",
+      "fix": "grammar MIME و collision check معتبر با resource limit، header injection guard؛ no arbitrary lower bound.",
+      "valid": "boundary کوتاه و مجاز و quoted punctuation معتبر، nested MIME.",
+      "invalid": "CRLF، collision/ambiguous boundary، malformed و oversize.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_payload.py",
+        "start_line": 109,
+        "end_line": 120,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "109:         check(value==manifest(opts)[\"mime\"])\n110:     if kind==\"multipart\":\n111:         boundary=opts[\"boundary\"]\n112:         check((typ==\"multipart/form-data\")==bool(opts.get(\"form_data\")))\n113:         check(typ.startswith(\"multipart/\") and re.fullmatch(r\"[a-zA-Z0-9_-]{12,70}\",boundary)\n114:               and value==typ+\"; boundary=\"+boundary)\n115:     if \"charset\" in opts:\n116:         charset(opts[\"charset\"])\n117:         from email.message import Message\n118:         declared=Message()\n119:         declared[\"Content-Type\"]=value\n120:         check(charset(declared.get_param(\"charset\",\"\"))==charset(opts[\"charset\"]))"
+    },
+    {
+      "id": "R33",
+      "state": "NECESSITY_UNRESOLVED",
+      "ids": [
+        "B09.1",
+        "F01.1",
+        "U03"
+      ],
+      "problem": "فهرست ثابت خانواده charset؛ آیا همه codecهای متنی مقرر در دامنه و حدهای معتبر پوشش دارند باید احراز شود.",
+      "fix": "registry charset امن مصوب، فقط text codec و strict decode، no transform codec یا unsafe import.",
+      "valid": "charset استاندارد لازم خارج allowlist فعلی با golden bytes.",
+      "invalid": "unknown/non-text codec، malformed bytes و policy conflict.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_fields.py",
+        "start_line": 26,
+        "end_line": 30,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "26: def charset(name):\n27:     codec = codecs.lookup(name)\n28:     check(codec.name.startswith((\"utf-\", \"iso8859-\", \"cp125\", \"shift_jis\", \"euc_\"))\n29:           or codec.name in (\"ascii\", \"gb18030\", \"big5\", \"gbk\"))\n30:     return codec.name"
+    },
+    {
+      "id": "R34",
+      "state": "NECESSITY_UNRESOLVED",
+      "ids": [
+        "B07.7",
+        "U03"
+      ],
+      "problem": "map key فقط scalar و schema نام‌ها/ساختار محدود؛ پشتیبانی واقعی تمامی IDLهای مصوب هنوز احراز نشده.",
+      "fix": "تعیین دقیق دامنه IDL از compiler/reference SDK و typed keys؛ no arbitrary deserialization.",
+      "valid": "map/set/list nested مجاز با complex type مطابق IDL مصوب.",
+      "invalid": "unknown type، malicious length و wrong field.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_thrift.py",
+        "start_line": 36,
+        "end_line": 54,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "36:         check(depth <= limits[\"depth\"])\n37:         kind = _kind(desc)\n38:         if kind in _SCALARS:\n39:             check(isinstance(desc,str))\n40:         elif kind == \"struct\":\n41:             fields = desc[\"fields\"]\n42:             check(set(desc) == {\"kind\",\"fields\"} and type(fields) is list)\n43:             check(len(fields) == len({f[\"id\"] for f in fields}) == len({f[\"name\"] for f in fields}))\n44:             for field in fields:\n45:                 check(set(field) == {\"id\",\"name\",\"type\",\"required\"} and type(field[\"id\"]) is int\n46:                       and -32768 <= field[\"id\"] <= 32767 and type(field[\"required\"]) is bool\n47:                       and re.fullmatch(r\"[A-Za-z_][A-Za-z0-9_]*\", field[\"name\"]))\n48:                 inspect(field[\"type\"], depth+1)\n49:         elif kind == \"map\":\n50:             check(set(desc)=={\"kind\",\"key\",\"value\"} and desc[\"key\"] in _SCALARS)\n51:             inspect(desc[\"value\"], depth+1)\n52:         else:\n53:             check(kind in (\"set\",\"list\") and set(desc)=={\"kind\",\"element\"})\n54:             inspect(desc[\"element\"], depth+1)"
+    },
+    {
+      "id": "R35",
+      "state": "NECESSITY_UNRESOLVED",
+      "ids": [
+        "B06.6",
+        "B06.7",
+        "C06.1",
+        "U04"
+      ],
+      "problem": "SQL/SPARQL AST allowlist کوچک ممکن است query خواندنی مصوب معتبر را رد کند؛ قید منع write/remote SERVICE ضروری است.",
+      "fix": "grammar profile مستقل و read-only effect proof؛ گسترش صرفاً پس از تأیید semantics، بدون اجرای DB/query engine.",
+      "valid": "SELECT/ASK/CONSTRUCT/DESCRIBE و read-only variants مصوب با oracle مستقل.",
+      "invalid": "write/mixed/locking/unsafe function/SERVICE یا external dataset نامصوب.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_protocol.py",
+        "start_line": 29,
+        "end_line": 53,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "29: def query(kind,text):\n30:     if kind==\"sql\":\n31:         import sqlglot\n32:         from sqlglot import exp\n33:         stmt,=sqlglot.parse(text)\n34:         check(isinstance(stmt,exp.Select))\n35:         # Deliberately small SELECT subset. No functions, INTO, locking, CTEs or external tables.\n36:         check(all(isinstance(node,(exp.Select,exp.Column,exp.From,exp.Table,exp.Identifier,\n37:                     exp.Star,exp.Literal,exp.Where,exp.EQ,exp.Limit,exp.And,exp.Order,exp.Ordered))\n38:                   for node in stmt.walk()))\n39:     elif kind==\"sparql\":\n40:         from rdflib.plugins.sparql.parser import parseQuery\n41:         from pyparsing import ParseResults\n42:         def visit(obj):\n43:             if isinstance(obj,dict):\n44:                 check(getattr(obj,\"name\",None) not in (\"ServiceGraphPattern\",\"DatasetClause\"))\n45:                 for item in obj.values():\n46:                     visit(item)\n47:             elif isinstance(obj,(list,tuple,ParseResults)):\n48:                 for item in obj:\n49:                     visit(item)\n50:         tree=parseQuery(text)\n51:         check(tree[1].name in (\"SelectQuery\",\"AskQuery\",\"ConstructQuery\",\"DescribeQuery\"))\n52:         visit(tree)\n53: "
+    },
+    {
+      "id": "R36",
+      "state": "STATIC_CONTRACT_CONFLICT",
+      "ids": [
+        "F01.2",
+        "B05.3",
+        "U07"
+      ],
+      "problem": "هر key error/errors در JSON و هر element با نام محلی error/fault در XML مساوی app error است؛ می‌تواند داده معتبر در schema باشد. تشخیص fault واقعی ضروری است.",
+      "fix": "error semantics per protocol/schema و classification صریح؛ نه رد صرف نام در داده.",
+      "valid": "public record با property/element error در داده مشروع و status معتبر.",
+      "invalid": "SOAP Fault، app error واقعی حتی HTTP200 و table ظاهراً معتبر.",
+      "source_ref": {
+        "path": "mcp core/src/shahab_mcp_core/read_result.py",
+        "start_line": 122,
+        "end_line": 139,
+        "commit": "089b5edec1629e164c1e0578ada208007ae6b31e"
+      },
+      "source_excerpt": "122: def document(result):\n123:     mime = result.content_type\n124:     if mime == \"application/json\":\n125:         data = strict_loads(result.body)\n126:         if isinstance(data, dict) and (\"error\" in data or \"errors\" in data or data.get(\"ok\") is False):\n127:             raise ValueError(\"application_error\")\n128:         return data\n129:     if mime == \"text/html\":\n130:         from bs4 import BeautifulSoup\n131:         raw = result.body.decode(\"utf8\")\n132:         dom = BeautifulSoup(raw, \"html.parser\")\n133:         dom._read_exact = raw\n134:         return dom\n135:     if mime == \"text/plain\":\n136:         return result.body.decode(\"utf8\").strip()\n137:     root = safe_xml(result.body)\n138:     if any(n.tag.rsplit(\"}\", 1)[-1].lower() in (\"fault\", \"error\", \"errors\") for n in root.iter()):\n139:         raise ValueError(\"application_error\")"
+    }
+  ],
+  "rows": [
+    {
+      "id": "A01.1",
+      "capability": "HTTP/1.0",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "0518906e88779a239a71ce947d6539d14a3cedba13a5f96be13ca02c969b4a41",
+      "implementation_path": "source.py + read_wire.py",
+      "review_boundary": "**خطا و مرز:** در endpoint الزاماً 1.0، peer فقط نسخه نامصوب ارائه کند یا پاسخ ناقص قبل از طول اعلام‌شده قطع شود: شکست نوع‌دار، بدون downgrade یا success ناقص؛ حد درخواست و cleanup ثابت.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A01.2",
+      "capability": "HTTP/1.1",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "2ff128648c3f47afffa390d73064e8e6af3277eaceef40cc7765d109de0cf72a",
+      "implementation_path": "source.py + read_wire.py",
+      "review_boundary": "**خطا و مرز:** خطای framing و نسخه ناموافق: نتیجه خطای فنی نه not_found؛ اتصال معیوب reuse نشود.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A01.3",
+      "capability": "HTTP/2",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "b1c1bb3541a27be591b527eb4eba9b3604faa3e87e5fc67b47940c2d73b37d5d",
+      "implementation_path": "source.py + read_wire.py",
+      "review_boundary": "**خطا و مرز:** peer فقط h1 یا reset یک stream: downgrade نامصوب ممنوع، نتیجه stream سالم با stream خطادار مخلوط نشود.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A01.4",
+      "capability": "HTTP/3 QUIC",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "d9c907a5494e62eac621d839024e9cce3ef8bc9e346443a28e6a43d3c58d7b7a",
+      "implementation_path": "source.py + read_wire.py",
+      "review_boundary": "**خطا و مرز:** عدم مذاکره QUIC، reset/قطع یا CA نامعتبر: no success، بدون fallback ناخواسته؛ نسخه گزارش‌شده با wire مطابق.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A01.5",
+      "capability": "TLS ALPN CA",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "873880b23e0e195b0af6d10d2e199e48e9e2cdc81edee515f323fa148490e447",
+      "implementation_path": "read_wire.perform",
+      "review_boundary": "**خطا و مرز:** CA ناشناخته، گواهی منقضی، hostname غلط و ALPN نامجاز: عدم ارسال payload کاربردی و typed error، هیچ verify=False.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A01.6",
+      "capability": "proxy CONNECT SOCKS",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "b6bb77d79c84e04efa921bba076568fb58c0f5fada5989be9ee4ec94a0fb3bd6",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_wire.py",
+        "src/shahab_mcp_core/source.py"
+      ],
+      "review_boundary": "**خطا و مرز:** proxy نامصوب/قطع tunnel/TLS EOF یا گواهی غلط: fail، نه bypass مستقیم؛ علت شکست Windows dev5 تفکیک fixture/provider و تکرار هدفمند.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A01.7",
+      "capability": "mTLS",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "653ce3a3485618e2bf5e0a8fafcfc6c7f3d0ff517145274fa8c0f9c32e876dc4",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_wire.py",
+        "src/shahab_mcp_core/source.py"
+      ],
+      "review_boundary": "**خطا و مرز:** گواهی مشتری غایب/نادرست، credential خارج scope یا منقضی: peer احراز نمی‌کند و هیچ payload مجاز تلقی نمی‌شود؛ بدون صدور/مدیریت حساب.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A01.8",
+      "capability": "pool cancellation",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "25230c266366ad7f4ef931497d772a0a2322011f1f8816fce6fd3da767dbc6bb",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_wire.py",
+        "src/shahab_mcp_core/source.py"
+      ],
+      "review_boundary": "**خطا و مرز:** connection reset/timeout/cancel در حین انتظار، pool خراب reuse نشود، بودجه و علت درست، درخواست‌های دیگر مستقل؛ عدم ادعای pooling در مسیر بدون شاهد.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A02.1",
+      "capability": "URI IDNA path",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "b095644c240801fcee35b0e6b7bc9c0eb4238a25de01412ad966f4091df546aa",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_plan.py",
+        "src/shahab_mcp_core/source.py"
+      ],
+      "review_boundary": "**خطا و مرز:** userinfo، host شبیه‌سازی‌شده، path traversal/encoded delimiter در خارج policy، double encoding: reject پیش از اتصال؛ داده معتبر صرفاً به دلیل Unicode رد نشود.",
+      "linked_findings": [
+        "R04"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A02.2",
+      "capability": "query multimap",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "df9280a7ca6cced2bba2f932f83ba10a33613487ebab39e1ad5631b5c1730d8d",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_plan.py",
+        "src/shahab_mcp_core/source.py"
+      ],
+      "review_boundary": "**خطا و مرز:** از دست دادن duplicate یا empty، encoding نامعتبر و نام/مقدار خارج schema: no PASS؛ مقادیر قراردادی معادل با policy تطبیق داده شوند.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A02.3",
+      "capability": "dynamic query approval",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "f9796f7c2c83df6f7ba5321a5c4aac8e9577da9efa491169f2877be87560005d",
+      "implementation_path": "read_flow.endpoint and read_plan.validate_plan",
+      "review_boundary": "**خطا و مرز:** مقدار خارج type/range/schema، key اضافی، تغییر origin/path، nonce منقضی یا خارج مرحله: zero outbound برای مورد نامجاز؛ نه wildcard مجوز.",
+      "linked_findings": [
+        "R17"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A03.1",
+      "capability": "application headers",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "e93eae246a485c38033067a40ae7fea2ef34e62bfe2cec7c3894861bf55d79d3",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_plan.py",
+        "src/shahab_mcp_core/read_wire.py"
+      ],
+      "review_boundary": "**خطا و مرز:** نام خارج allowlist مصوب، CRLF و hop-by-hop/header رزروشده خلاف policy: رد قبل از ارسال؛ secret خارج origin ارسال نشود.",
+      "linked_findings": [
+        "R29"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A03.2",
+      "capability": "negotiation q",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "e2e09a2cf34d8e8d1665a7c90a9c96b6674163a6e5abb88f2a4737e441d5798d",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_plan.py",
+        "src/shahab_mcp_core/read_wire.py"
+      ],
+      "review_boundary": "**خطا و مرز:** response غیرمجاز/پارامتر مغایر و q نامعتبر: negotiation error و نه fallback ساکت؛ تفاوت server preference از client policy روشن باشد.",
+      "linked_findings": [
+        "R29"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A03.3",
+      "capability": "injection",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "b8ea9d5caf2ca98c008c1f423f7cc6ffd70cf40c7d84ea95eefe757a9d76e10d",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_plan.py",
+        "src/shahab_mcp_core/read_wire.py"
+      ],
+      "review_boundary": "**خطا و مرز:** CR/LF، نام نامعتبر، NUL و injection در header value و نام، هم ورودی مستقیم و هم استخراج‌شده: reject پیش از dispatch، log بدون secret.",
+      "linked_findings": [
+        "R29"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A04.1",
+      "capability": "chunked",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "b58d89a9e411da41e1784dade50e2c14731e9e611c8c4f8b796ad421e1ce6578",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_wire.py",
+        "src/shahab_mcp_core/source.py"
+      ],
+      "review_boundary": "**خطا و مرز:** قطع قبل از terminal، طول نامعتبر و framing مبهم طبق policy: typed truncation/framing error، بدون success؛ بودجه byte تجمعی.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A04.2",
+      "capability": "trailers",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "6ad98321c9c381f088f72a7d61fe015b4e33c89c6989334c0781693e517d9a3e",
+      "implementation_path": "read_wire.perform / read_plan.validate_plan / read_flow.step_spec",
+      "review_boundary": "**خطا و مرز:** نام ممنوع، trailer لازم مفقود/تکرار مبهم یا اعلان مغایر policy: خطا و توقف binding؛ هیچ header/secret غیرمجاز.",
+      "linked_findings": [
+        "R13"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A04.3",
+      "capability": "100 continue",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "04a864b834d97ee54f34c865b67cee73063fa0d75265ac0d6005cfdacf1553c5",
+      "implementation_path": "read_wire.perform / read_plan.validate_plan / read_flow.step_spec",
+      "review_boundary": "**خطا و مرز:** عدم دریافت 100/timeout و final error، رفتار fallback فقط مطابق policy مصوب، بدون retry خودکار نامجاز.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A04.4",
+      "capability": "status",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "621287e40520ab738611974c07b95c24883fa53d3fd9d90acf29e52fbe264c98",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_plan.py",
+        "src/shahab_mcp_core/source.py"
+      ],
+      "review_boundary": "**خطا و مرز:** 400/401/403/404/429/5xx و body خطادار: طبق قرارداد خطای نوع‌دار، نه success یا not_found بی‌دلیل؛ عدم تفسیر 1xx به final.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A04.5",
+      "capability": "redirect",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "a5bf431bbfcc8afc012c1fe2131ec2f519a1bf55b60ab0f67b8a3a17748a559f",
+      "implementation_path": "read_plan.validate_transition + follow",
+      "review_boundary": "**خطا و مرز:** loop، مقصد/redirect scheme نامصوب، cross-origin secret و downgrade: توقف قبل hop بعد، بدون leak؛ reject method change نامجاز.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A05.1",
+      "capability": "gzip",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "8b983051e8171e27ef545d7b9af87872f85969a02bd56b7ab48cdead51522aae",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_wire.py"
+      ],
+      "review_boundary": "**خطا و مرز:** truncated stream، CRC غلط، encoding نامنطبق و expansion over budget: خطای مشخص، بدون partial PASS.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A05.2",
+      "capability": "deflate",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "f2abb9012c90b58708fa156be2f878d0ece35bd70ad6e63676b5e22fcc3847f9",
+      "implementation_path": "read_wire.py",
+      "review_boundary": "**خطا و مرز:** wrapper غلط یا checksum/stream ناقص: reject بدون fallback silent؛ raw فقط وقتی صریحاً مجاز.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A05.3",
+      "capability": "br",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "58a5a3932baa10922610f6f7358106f3e5c2f95d61d54d6c159e07820b616cd7",
+      "implementation_path": "read_wire.py",
+      "review_boundary": "**خطا و مرز:** stream خراب/truncated، encoding مغایر و expansion budget: failure type؛ نه identity silent.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A05.4",
+      "capability": "zstd",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "e8693d56e2714f4764b7763a8d18a0aa36f4af56a4eee72fa658932a6fbc91f8",
+      "implementation_path": "read_wire.py",
+      "review_boundary": "**خطا و مرز:** truncated frame/unsupported dictionary خارج schema/window و expansion over budget: fail، نه reject هر frame بدون size.",
+      "linked_findings": [
+        "R14"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A05.5",
+      "capability": "stacked encoding",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "38d2e3bed834fd758ecbbcebffc553ac867d1b8959d95eec5614baef618e562a",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_wire.py"
+      ],
+      "review_boundary": "**خطا و مرز:** ترتیب غلط، layer ناشناخته/خراب، حد raw/intermediate/final: failure و no unsafe expansion؛ نه الزام تمام ترتیب‌های نامعتبر.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A05.6",
+      "capability": "expansion bounds",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "c719fa2b40e1b7cab299949feacfe0a4c5afce1f6d4356e6971fbf919702b77b",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_wire.py"
+      ],
+      "review_boundary": "**خطا و مرز:** fixture فشرده با ratio بزرگ و چند لایه، توقف پیش از تجاوز تعیین‌شده و cleanup؛ بودجه یک درخواست به سقف ثابت جعبه‌ابزار تبدیل نشود.",
+      "linked_findings": [
+        "R08",
+        "R14"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A06.1",
+      "capability": "typed errors",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "b30d37d084aae1b69946f8e458f7925ca8d4cef0562d14ae38aff6f19bbc1c27",
+      "implementation_path": "read_plan.application_headers / source._send_read",
+      "review_boundary": "**خطا و مرز:** خطا به ok/not_found یا error generic که تشخیص مورد مصوب را از بین می‌برد تبدیل نشود؛ عدم leak credential و no implicit retry.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "A06.2",
+      "capability": "repeat safe retry",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "b15006ed5e99b9109efc7ae49307c2fd1619b05c2dfebdfb367de3cd8bbc6183",
+      "implementation_path": "read_plan.validate_transition + follow",
+      "review_boundary": "**خطا و مرز:** عدم repeat-safe، expiry مجوز/token، cancellation و exhaustion: no retry اضافی؛ timeouts به موفقیت نینجامند.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B01.1",
+      "capability": "absent vs empty",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "f6afe706bd4fd1443bed9d8a03723426159dd6339d80665cec65e5cbef0988ca",
+      "implementation_path": "read_payload.attachment, mime / read_fields.encode / read_plan.run_plan",
+      "review_boundary": "**خطا و مرز:** required body مفقود یا تبدیل empty به default بدون اجازه: reject/typed error؛ نه merge حالت‌ها.",
+      "linked_findings": [
+        "R11"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B01.2",
+      "capability": "octets",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "e4f5bed056c734c5d948ba672f044b676b1dd001b05faf904a91d0bca3967364",
+      "implementation_path": "read_payload.attachment, mime / read_fields.encode / read_plan.run_plan",
+      "review_boundary": "**خطا و مرز:** length/size مغایر یا MIME خارج قرارداد: error؛ opaque transport ادعای decode نیست.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B01.3",
+      "capability": "vendor MIME",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "0c0353d9d4fdea737902322fcb67a858329d103efaee830adb9e41e7008d23ef",
+      "implementation_path": "read_payload.attachment, mime / read_fields.encode / read_plan.run_plan",
+      "review_boundary": "**خطا و مرز:** content-type/codec نامنطبق، suffix نامجاز یا malformed body: رد؛ raw success جای parsing نیست.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B02.1",
+      "capability": "JSON schema",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "adc16065cc0842d1fab6596fd272975ab009154c117fdfe187497f4187e7256f",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_codec.py",
+        "src/shahab_mcp_core/read_payload.py"
+      ],
+      "review_boundary": "**خطا و مرز:** type mismatch، missing required، ref خارجی نامصوب و malformed JSON: fail پیش dispatch/parse، نه silent ignore keyword؛ keyword پشتیبانی‌نشده در دامنه GAP بماند.",
+      "linked_findings": [
+        "R15"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B02.2",
+      "capability": "decimal",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "c26e1833d6112d7aaf5de12fbcd14aae02af62f4ddc3c8207a887bcf8eeaf008",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_codec.py",
+        "src/shahab_mcp_core/read_payload.py"
+      ],
+      "review_boundary": "**خطا و مرز:** overflow/NaN/Infinity نامعتبر یا scale خارج policy: reject یا نتیجه قرارداد، نه float loss؛ حفظ تفاوت string/number.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B02.3",
+      "capability": "duplicate keys",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "73b8d9070eabc89e93084c560205823f11371288a3663113090523d0e7c948c5",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_codec.py",
+        "src/shahab_mcp_core/read_payload.py"
+      ],
+      "review_boundary": "**خطا و مرز:** duplicate key متفاوت و حتی برابر در nested و top-level، یا collision پس از normalization غیرمجاز: reject؛ نه last wins خاموش.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B03.1",
+      "capability": "ordered form",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "900f50513a3258f906c9411dc6d94c908aa96aaa7a9f6824c4fe83205d656f89",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_plan.py",
+        "src/shahab_mcp_core/read_result.py",
+        "src/shahab_mcp_core/read_fields.py"
+      ],
+      "review_boundary": "**خطا و مرز:** unset، malformed percent/charset و field خارج schema: reject یا رفتار صریح قرارداد؛ تکرار valid حذف نشود.",
+      "linked_findings": [
+        "R11"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B04.1",
+      "capability": "multipart form files",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "148da745f9ce557c23363cadba9530c991ed3766ca875587c0bd945ccbc81d54",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** boundary خراب/filename traversal در مصرف‌کننده، part خارج schema و over budget: fail؛ بدون ذخیره مسیر نامصوب/نشت.؛ filename* در multipart/form-data معیار مثبت نیست (RFC 7578 §4.2).",
+      "linked_findings": [
+        "R32"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B04.2",
+      "capability": "mixed related alternative nested",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "5843538840ed6135e887bc5bb3a1485fdafe8f7615e9713c85dd9c4c562eca72",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** missing/duplicate CID مبهم، boundary تداخل/ناقص و subtype خارج contract: fail؛ flatten hierarchy بی‌اجازه ممنوع.",
+      "linked_findings": [
+        "R32"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B04.3",
+      "capability": "attachments",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "5d73dac7726ba30a56539c37ed990746da17d9de2120fc1712e11136656ebc8c",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** filename traversal، truncated/size mismatch، attachment اضافی یا مصرف‌کننده نامصوب: reject/partial طبق قرارداد و no file write ناخواسته.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B05.1",
+      "capability": "XML namespaces",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "3594e403a2a2dee3c40cdf088de074658d97bed060d20c816ee82ad443e1dea1",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_codec.py",
+        "src/shahab_mcp_core/read_payload.py"
+      ],
+      "review_boundary": "**خطا و مرز:** undeclared prefix، malformed XML و namespace خارج schema: error، نه حذف namespace؛ XXE جدا.",
+      "linked_findings": [
+        "R06"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B05.2",
+      "capability": "XSD C14N",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "fc48846c8fb863f4273d245c787c48a7eaac256260a32a64c218e28ebac7b9b6",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_codec.py",
+        "src/shahab_mcp_core/read_payload.py"
+      ],
+      "review_boundary": "**خطا و مرز:** wrong type/required attribute، import/include خارجی نامصوب، C14N mode نامنطبق: fail بدون external fetch.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B05.3",
+      "capability": "SOAP",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "80742361b033c941050161ae63cb97bf8693677d5a8bf1cca7da58cd864798da",
+      "implementation_path": "read_codec.py + read_result.py",
+      "review_boundary": "**خطا و مرز:** SOAP Fault با HTTP200/500، version/media/action mismatch، malformed XML: typed fault، نه JSON mock success.",
+      "linked_findings": [
+        "R36"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B05.4",
+      "capability": "MTOM XOP",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "63c7bdd648968d240fb05c18d1cc29aa252b5e99fc4f331027f0532269ce3030",
+      "implementation_path": "read_payload.multipart",
+      "review_boundary": "**خطا و مرز:** CID مفقود/duplicate، content-type غلط و truncated part: fail؛ عدم claim decode بر اساس CID metadata تنها.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B05.5",
+      "capability": "DTD guard",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "ad12cc4c8788aa2807c7f1f4e3dd17a7575b0763c5118b8d13341d9bff3bb435",
+      "implementation_path": "read_codec.py + read_result.py",
+      "review_boundary": "**خطا و مرز:** DTD/internal/external entity/XXE و nested expansion در قرارداد ممنوع: reject، zero external read/connect و عدم disclosure.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B06.1",
+      "capability": "text HTML XHTML",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "47c17df7401229049dfbf352a536e85437fff61d3487679230e32a6526a448f2",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_result.py",
+        "src/shahab_mcp_core/read_payload.py"
+      ],
+      "review_boundary": "**خطا و مرز:** malformed encoding/XML، MIME mismatch و page error: typed error؛ وجود script صرفاً در HTML عمومی موجب رد بی‌دلیل نشود؛ script اجرا نشود.",
+      "linked_findings": [
+        "R06"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B06.2",
+      "capability": "CSV TSV",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "d9b239bf95d88daaeacf77e342f500ceab7fecd25460dd400de36f206b5ac76c",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** malformed quote/column count خارج schema، encoding غلط: error/partial مصوب، نه split ساده؛ حد row bytes رعایت.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B06.3",
+      "capability": "YAML",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "5cd4b570dc0937f6a13e94d03f85cd321df40770c3ddbfdb2e8c6093e5857f2b",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** unsafe tag/object construction، duplicate policy، alias bomb/invalid syntax: reject؛ عدم الزام arbitrary execution یا کاهش syntax معتبر مصوب.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B06.4",
+      "capability": "TOML",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "15c430375bbe9e25b0b6b03b74752f9feb693f1a89fb6019d239fbc53f035d8c",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** duplicate key/table، malformed datetime/number و unsupported encoding: fail، نه flatten/silent coercion.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B06.5",
+      "capability": "INI",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "a2c738fe2be5c6761bf1bcfb335dd7f94b4ed5d8b483c31baa4b735aa29a8e9a",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_payload.py"
+      ],
+      "review_boundary": "**خطا و مرز:** duplicate/malformed section یا interpolation بیرونی/unsafe طبق policy: reject؛ dialect متفاوت باید صریح ثبت شود نه تفسیر ضمنی.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B06.6",
+      "capability": "SQL",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "fe05896eeec03c08d152768e51ad2f190720e48c5f280f3cdc4eba7d2e60b947",
+      "implementation_path": "read_protocol.py + read_plan.py",
+      "review_boundary": "**خطا و مرز:** write/mixed statement، INTO/locking/CTE/function اثرگذار یا خارج allowlist، injection: zero dispatch؛ نام SELECT به‌تنهایی مجوز نیست.",
+      "linked_findings": [
+        "R35"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B06.7",
+      "capability": "SPARQL",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "50692af3099b31215cb4917b3208c595fa5867bb41cbd4667441f1f4149b1e20",
+      "implementation_path": "read_protocol.py + read_plan.py",
+      "review_boundary": "**خطا و مرز:** UPDATE، SERVICE/dataset نامصوب، query ambiguous/outside contract: zero dispatch؛ no query engine.",
+      "linked_findings": [
+        "R35"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B06.8",
+      "capability": "SSE",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "e938cbfc361b65a3b83acade47cda5f220989fa0af7d300bd867ffa7926913e9",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** truncated UTF8/event طبق semantics، disallowed resume/expiry، malformed framing: status دقیق؛ بدون الزام id عددی یا data JSON همگانی.",
+      "linked_findings": [
+        "R18"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B06.9",
+      "capability": "NDJSON",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "1c87536a177e25fd903fe1703cf6dd148eef9f3a1fc915f382414e70e023b5fb",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** malformed line، oversized record، incomplete EOF و cancel: error/partial مصوب و stop reads؛ بدون skip خاموش.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B06.10",
+      "capability": "JSON-seq",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "e4eb0f8511e7d494c37d7f375e6f74d2b455a2104a969cf5bd8440be7ed956fa",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** missing RS/invalid record/truncated JSON: status طبق RFC/profile، نه split newline؛ حفظ previous valid partial.",
+      "linked_findings": [
+        "R19"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B06.11",
+      "capability": "multipart stream",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "e200be544d319a26a57ec034589972e3c92e8403cd38f86c6879ba5b2142082b",
+      "implementation_path": "source._send_read / read_payload.stream_parts and records / read_protocol.incremental_graphql",
+      "review_boundary": "**خطا و مرز:** boundary ناقص/part malformed، excessive headers/part limit: typed error و حفظ partial مصوب؛ عدم buffer کل MIME.",
+      "linked_findings": [
+        "R20",
+        "R32"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B07.1",
+      "capability": "CBOR",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "ff03a73fda6d734eb77495ff099d15328927ad39a0c29e95627de20d5c61796a",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_payload.py"
+      ],
+      "review_boundary": "**خطا و مرز:** malformed/truncated، duplicate keys طبق policy، forbidden tag/over depth: fail؛ تفاوت bytes/string حفظ.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B07.2",
+      "capability": "MessagePack",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "c8332e5a488cb66dad45d078d59a186ca2423bd6321199c35c98f47c119e58d7",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** unknown extension خارج schema، malformed/duplicate policy و truncated: reject؛ no raw-as-decoded.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B07.3",
+      "capability": "BSON",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "bd543d170e860d18a6cbe3778f273b877ace68198d548518dbf76be3e541ab8e",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** malformed length/type/duplicate keys طبق policy و invalid document: error؛ عدم precision loss.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B07.4",
+      "capability": "Protobuf",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "30a85f26322e049b6aaf7d348c8143dd6758f020fd887ecb89cb617bfe8d6732",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** wrong wire type/truncated/required missing/schema mismatch: reject یا رفتار استاندارد صریح؛ field order فقط اگر deterministic مصوب.",
+      "linked_findings": [
+        "R30"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B07.5",
+      "capability": "ASN.1 BER DER TLV",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "3e940cf62f9d65e7d9266838180dfbb807e735665b8cd34766bb134ef0bb15ea",
+      "implementation_path": "read_payload.tlv + pack + unpack",
+      "review_boundary": "**خطا و مرز:** truncated/invalid length/tag و DER noncanonical، recursion/over budget: reject؛ نه محدودیت به UTF8String یا اجرای schema نامطمئن.",
+      "linked_findings": [
+        "R21"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B07.6",
+      "capability": "Avro",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "2f516391d440a1cc3e53b7eb20d08d0e5b67283b625cf492401a198e6c921542",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** invalid union index/truncated/schema incompatibility و type mismatch: fail، نه flatten string یا فرض schema یکسان.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B07.7",
+      "capability": "Thrift",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "e545a459df0eb2f23a797249dd7d7ae1317355e06fa1dffffc7eb0c60ac7ad48",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_thrift.py",
+        "src/shahab_mcp_core/read_payload.py"
+      ],
+      "review_boundary": "**خطا و مرز:** wrong field type/truncated/missing required طبق IDL و schema hash نامنطبق: fail؛ optional absent نباید اجباری شود.",
+      "linked_findings": [
+        "R34"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B07.8",
+      "capability": "FlatBuffers",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "9a137d2658af814f469f1fa41b967bb5b3a2cbf10bd98542c5176b5f91f4c5f8",
+      "implementation_path": "read_binary.record",
+      "review_boundary": "**خطا و مرز:** bad offset/vector length/schema mismatch یا malformed buffer: reject، no unsafe memory access؛ نه support string table فقط.",
+      "linked_findings": [
+        "R22"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B07.9",
+      "capability": "CapnProto",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "826c28912dbf751b55adfdd8f57897f2a81b3b160dd18f2dba667484dd8034af",
+      "implementation_path": "read_binary.record",
+      "review_boundary": "**خطا و مرز:** malformed pointer/segment/truncation، unknown schema و traversal bound: reject؛ no Text-only fallback.",
+      "linked_findings": [
+        "R22"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B07.10",
+      "capability": "Arrow IPC",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "522bac4a8e5d753acaa4640dec9918a0aa2d8a296af20bd1d56c20600fc51305",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** wrong schema/truncated batch/dictionary mismatch و memory budget: typed failure/partial مقرر؛ بدون infer schema به جای مصوب.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B07.11",
+      "capability": "fixed record",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "2071d3a0b770b5d4b664d830a0a8d680581694b9f8d0315b5c2c3603bb85678d",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** short/long record، overflow و wrong endian/schema/encoding: error طبق contract؛ padding validation مصوب.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B07.12",
+      "capability": "length delimiter",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "b85cd59dbb411157272a4a3d842702b40c82bec5f69ae05cbb33ba6da16402bd",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** length overflow/truncated/ambiguous delimiter و max frame budget: error، نه buffer نامحدود؛ custom extensibility C10 جدا.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B07.13",
+      "capability": "base encodings",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "d890b8ebc5f8750dc5ba27a82443573763be3a9b517c4a4a8060287498b03b10",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** invalid alphabet/padding/noncanonical bits طبق profile و size limit: reject؛ نه UTF8-only output.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B08.1",
+      "capability": "PDF",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "514400b864ef14867add3f5261fc9364bc9d876d97962ea7315d08adc68511df",
+      "implementation_path": "read_payload.attachment, mime / read_fields.encode / read_plan.run_plan",
+      "review_boundary": "**خطا و مرز:** PDF خراب/غیرمجاز/over budget یا parser ناموجود برای رفتار مصوب: error/BLOCKED، نه metadata به عنوان parse PASS.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B08.2",
+      "capability": "OpenXML",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "31c51f634668c1868889691be808b9d585a922438bb5c8401dc6d2eedd6bedcc",
+      "implementation_path": "read_payload.attachment, mime / read_fields.encode / read_plan.run_plan",
+      "review_boundary": "**خطا و مرز:** ZIP خراب/expansion bomb/path traversal/macro execution یا format خارج contract: stop؛ نبود parser مصوب BLOCKED.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B08.3",
+      "capability": "image",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "5e9f4e52ad3a76eb5137ac53377b2ae0a30d2f3c913f0d42318f3894ff1c29a0",
+      "implementation_path": "read_payload.attachment, mime / read_fields.encode / read_plan.run_plan",
+      "review_boundary": "**خطا و مرز:** image خراب/size یا decoded dimension over budget/MIME mismatch: reject؛ نبود مصرف‌کننده موردنیاز BLOCKED نه PASS.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B08.4",
+      "capability": "opaque",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "8ced2b302904d88af9a40acdb69ce5f3f02ccf2ec04afb98b335b878fb54baa2",
+      "implementation_path": "read_payload.attachment, mime / read_fields.encode / read_plan.run_plan",
+      "review_boundary": "**خطا و مرز:** نام payload شناخته‌شده دارای parser مصوب نباید با opaque PASS شود؛ MIME نامصوب یا over budget: fail.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "B09.1",
+      "capability": "charset BOM meta",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "f7baf0bc66238bc218239161dfbb10c54f72fa5935b36c8cd4fe6e8a505d7cc1",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_payload.py",
+        "src/shahab_mcp_core/read_fields.py"
+      ],
+      "review_boundary": "**خطا و مرز:** invalid byte sequence، charset نامجاز و conflict خارج policy: error، نه replacement silent؛ نتیجه byte/char budgets مستقل.",
+      "linked_findings": [
+        "R06",
+        "R33"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C01.1",
+      "capability": "REST",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "126b0cf3861073f8d2671fcedfc049510cff39fc0cc586da919a2317b7d23a14",
+      "implementation_path": "read_plan.application_headers / source._send_read",
+      "review_boundary": "**خطا و مرز:** endpoint/method/schema خارج approval، 200 app error و content mismatch: fail/zero unauthorized dispatch؛ no semantic inference.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C01.2",
+      "capability": "custom RPC",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "d51586fdafdf063fe8d17a8fdd4d6a0b32dfd0044d881101d70f6b52a716df87",
+      "implementation_path": "read_payload.manifest + frame_rows / read_plan.validate_plan",
+      "review_boundary": "**خطا و مرز:** method اثرگذار یا نامصوب، wrong request/response shape و application fault: zero unauthorized dispatch و error؛ not only format label.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C02.1",
+      "capability": "GraphQL AST",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "5319b393c4e912f934ab58632e0ee346988e3d4e4470daedc8a9465120c5a05c",
+      "implementation_path": "read_protocol.graphql / read_plan.validate_plan, run_plan",
+      "review_boundary": "**خطا و مرز:** mutation، operation مبهم، invalid variable و fragment/schema نامصوب: zero dispatch؛ عدم رد query معتبر به دلیل متن مشابه mutation.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C02.2",
+      "capability": "persisted APQ",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "1ed8b528c20daff0f29791f179fc7d77fe691f9467ac21a2bd32df9511f08b03",
+      "implementation_path": "read_protocol.graphql / read_plan.validate_plan, run_plan",
+      "review_boundary": "**خطا و مرز:** unknown hash بدون approval، hash mismatch/mutation یا fallback نامجاز: stop؛ no extra request.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C02.3",
+      "capability": "batch",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "6cb2ba1a65a4158a042db435da5ad3fc479e1ec10205399aba895a90a6b50b8f",
+      "implementation_path": "read_protocol.graphql / read_plan.validate_plan, run_plan",
+      "review_boundary": "**خطا و مرز:** عضو mutation/نامصوب: قبل از dispatch کل mixed batch رد؛ malformed/missing response و partial errors به‌درستی نگاشت شوند.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C02.4",
+      "capability": "incremental",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "03bca0ee0785a0b491493b515ca23fb37c65045821aca80935b3d6bc88d5ae14",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_protocol.py"
+      ],
+      "review_boundary": "**خطا و مرز:** patch path نامعتبر، missing terminal/EOF، partial errors و cancellation: typed partial/error؛ نه append-only برای همه patchها.",
+      "linked_findings": [
+        "R23"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C02.5",
+      "capability": "subscription",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "fc2a280d074f252a2e20965e9c3adbe783ba2f9f4f24e76e2af6b2309ed8ff75",
+      "implementation_path": "source._send_read / read_payload.stream_parts and records / read_protocol.incremental_graphql",
+      "review_boundary": "**خطا و مرز:** mutation/operation نامصوب، قطع قبل complete، expired resume و event malformed: stop/error/partial، بدون WebSocket/سرویس دائم.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C03.1",
+      "capability": "JSON-RPC 1",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "22b8c40300ac22641de1bcbe268089282f69d73ecbcfa4c0124e2e87152e6bde",
+      "implementation_path": "read_protocol.py + read_plan.py",
+      "review_boundary": "**خطا و مرز:** wrong/missing response id، malformed error/result semantics و method نامصوب: error/no dispatch؛ version semantics حفظ.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C03.2",
+      "capability": "JSON-RPC 2",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "d201e3e0d2b085762fc197abc03558034fb813c621b3dc21c1648c421da88098",
+      "implementation_path": "read_protocol.py + read_plan.py",
+      "review_boundary": "**خطا و مرز:** write/mixed member، unknown/duplicate id، invalid jsonrpc/version و unexpected notification response: stop/error طبق قرارداد؛ no forced id.",
+      "linked_findings": [
+        "R24"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C03.3",
+      "capability": "XML-RPC",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "1bedbcd0afa95d91d597b02e1f22f76c01f3455fdc9d1c4731be2bd8174b2981",
+      "implementation_path": "read_protocol.py + read_plan.py",
+      "review_boundary": "**خطا و مرز:** XML-RPC Fault حتی status200، malformed XML/type/schema/method نامصوب: error/zero dispatch؛ no generic JSON substitute.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C03.4",
+      "capability": "SOAP WSDL WS-Addressing",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "9b37023a56a8fae1ccce8deb97aad9b392055efbc48e91543bafa871d00301c9",
+      "implementation_path": "read_protocol.soap_contract / address_soap",
+      "review_boundary": "**خطا و مرز:** نام operation/binding/endpoint نامصوب، WS-Addressing correlation غلط، SOAP Fault و external WSDL import نامصوب: reject/no fetch.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C04.1",
+      "capability": "gRPC native",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "c70ad3939e4bc2f46cfce2e84245fbc1dea732c29d846b9c594beb807c87b28b",
+      "implementation_path": "source._send_read, read_wire.perform, read_payload.records",
+      "review_boundary": "**خطا و مرز:** status nonzero حتی HTTP200، invalid frame/descriptor، mixed write message، cancel/deadline/reset: no success و no extra send؛ stop/cleanup.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C04.2",
+      "capability": "gRPC-Web",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "1ed90a9a721dc45e4143f6b62b838b1eb9b400a11a5a7dbc21ac148479dfab23",
+      "implementation_path": "read_frames.py + read_wire.py",
+      "review_boundary": "**خطا و مرز:** invalid base64/frame/trailer/status و truncation/cancel: fail/partial مصوب؛ no native gRPC assumption.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C04.3",
+      "capability": "Connect",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "e4cbaf0e7ff86b9b63c0eca6ca64aa3e5c66ada0773d21fdadb7d9713ac3f2cd",
+      "implementation_path": "read_frames.py + read_wire.py",
+      "review_boundary": "**خطا و مرز:** wrong unary envelope/stream frame/status یا mixed write/outbound: reject/no success؛ نه الزام framed برای unary.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C04.4",
+      "capability": "Flight",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "dcf9aacde03173806fa811489595be9e51f6cf7c3eda1cc90b1d535f1ae33cdf",
+      "implementation_path": "read_protocol.flight_rows + read_plan",
+      "review_boundary": "**خطا و مرز:** unauthorized ticket/operation/DoPut(write)، schema mismatch/status/truncation و budget: stop، no opaque PASS.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C05.1",
+      "capability": "OData query",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "5a26c5cdac2d0d7d9a10b4efe7b7cfd7e399b34ec0e160627e4c9677be0579e8",
+      "implementation_path": "read_payload.http_batch and http_results / read_protocol.reply",
+      "review_boundary": "**خطا و مرز:** write/unsupported query effect، filter injection/nextLink خارج policy و malformed response: reject/no unauthorized dispatch.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C05.2",
+      "capability": "OData batch",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "5ca219c6fb504fee462cd555169a14b958888b7bc52cb24dd582c2ee12b87742",
+      "implementation_path": "read_payload.http_batch and http_results / read_protocol.reply",
+      "review_boundary": "**خطا و مرز:** write member حتی داخل changeset، invalid boundary/duplicate id/unknown dependency: zero unauthorized dispatch؛ no batch truncation silent.",
+      "linked_findings": [
+        "R25"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C05.3",
+      "capability": "Elasticsearch OpenSearch",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "9ef67f7cc533a6254ad1ef5eb789293d774bbf601f4ccd9b5520bb43479e87b4",
+      "implementation_path": "read_protocol.py + read_plan.py",
+      "review_boundary": "**خطا و مرز:** index/operation/write نامصوب، malformed member، error in HTTP200 و unauthorized continuation: stop/error؛ ساده‌سازی hits=[row] جای shape واقعی نیست.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C05.4",
+      "capability": "Solr",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "fbd197faa050fcf77cd1b07ba34c13b882c420333bbf96bf5747860afd8acfa0",
+      "implementation_path": "read_protocol.py + read_plan.py",
+      "review_boundary": "**خطا و مرز:** error/status غیرصفر یا malformed docs، cursor نامعتبر/loop یا operation update: reject/partial؛ no fake response array.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C06.1",
+      "capability": "SPARQL",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "110a1f400ecf543e2deda0d4acb2eb3996d9a987183311ca5d96c398cfb7c073",
+      "implementation_path": "read_protocol.sparql_rows / read_payload.rdf",
+      "review_boundary": "**خطا و مرز:** UPDATE/SERVICE/dataset نامصوب، invalid query/format، response error: zero unauthorized dispatch، no execution engine.",
+      "linked_findings": [
+        "R35"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C06.2",
+      "capability": "RDF",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "c09c1efd297a5cb8a944f7c0a22ec0865a0c0e1afb8996980cfa34fd9c7848c9",
+      "implementation_path": "read_payload.py",
+      "review_boundary": "**خطا و مرز:** malformed RDF، remote context/resource fetch نامصوب یا XXE و invalid datatype policy: fail/no external fetch.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C07.1",
+      "capability": "AMF",
+      "applicability": "REQUIRED",
+      "baseline_status": "BLOCKED",
+      "criteria_sha256": "f0c0f692ffae55dff81de701cb3cce3bf992fba4ca349cb382ac57c04884499e",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_legacy.py",
+        "src/shahab_mcp_core/read_payload.py"
+      ],
+      "review_boundary": "**خطا و مرز:** malformed marker/ref/length، unsafe deserialization/unknown operation و budget: reject؛ تا مرجع اجرایی معتبر موجود نیست BLOCKED بماند.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C07.2",
+      "capability": "Hessian",
+      "applicability": "REQUIRED",
+      "baseline_status": "BLOCKED",
+      "criteria_sha256": "9f2cc74d0bfb22ec6274c95181990073ef2fce69351b963d905371223abdba77",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_legacy.py",
+        "src/shahab_mcp_core/read_payload.py"
+      ],
+      "review_boundary": "**خطا و مرز:** bad tag/ref/chunk، method نامصوب، unsafe construction: reject؛ نبود SDK معتبر BLOCKED، نه PASS.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C07.3",
+      "capability": "Burlap",
+      "applicability": "REQUIRED",
+      "baseline_status": "BLOCKED",
+      "criteria_sha256": "dcca0b0faf8b9914b49aa088a08e210669249fd20d476c9deb7d40b676879e38",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_legacy.py",
+        "src/shahab_mcp_core/read_payload.py"
+      ],
+      "review_boundary": "**خطا و مرز:** malformed XML/types/fault و write/DTD/XXE: error/no unauthorized dispatch؛ بدون مرجع معتبر BLOCKED.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C08.1",
+      "capability": "batch correlation",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "e9f1267c69a3970286acf4e240defd99acac8de6bde78c03d6adba292236b130",
+      "implementation_path": "read_payload.http_batch and http_results / read_protocol.reply",
+      "review_boundary": "**خطا و مرز:** write/mixed member، duplicate/missing/unknown id، budget مجموع و failure all: no unauthorized dispatch/typed result؛ not flatten errors.",
+      "linked_findings": [
+        "R24"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C08.2",
+      "capability": "application/http",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "df9f0d44c084bfd8e5651cff6f553100231a1530c9c6c8cdfdd6483ba4321baa",
+      "implementation_path": "read_payload.http_batch and http_results / read_protocol.reply",
+      "review_boundary": "**خطا و مرز:** write nested method، host/target خارج scope، ambiguous framing و malformed boundary: reject پیش dispatch؛ نه پشتیبانی GET-only.",
+      "linked_findings": [
+        "R25"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C09.1",
+      "capability": "backpressure",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "4f0f453be8e9d0c30e679d8df7f8215f9c595b4f3c78ee2f075c8d34e948ea50",
+      "implementation_path": "source._send_read / read_payload.stream_parts and records / read_protocol.incremental_graphql",
+      "review_boundary": "**خطا و مرز:** stalled socket/over-budget/truncated/reset: cleanup و partial/error درست، بدون buffer all یا ارسال ادامه پس cancel.",
+      "linked_findings": [
+        "R19",
+        "R20"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C09.2",
+      "capability": "resume",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "4206cd134de80ef9b80289a2e9ee81142b41cafc4ecb6ce14b3873dfb1db4290",
+      "implementation_path": "source._send_read, read_wire.perform, read_payload.records",
+      "review_boundary": "**خطا و مرز:** invalid/expired cursor، resume نامصوب/loop/budget exhaustion: stop/partial، نه restart خاموش یا numeric-only.",
+      "linked_findings": [
+        "R18"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C09.3",
+      "capability": "WebSocket",
+      "applicability": "NOT_APPLICABLE",
+      "baseline_status": "NA",
+      "criteria_sha256": "07eac3ca70147a95adf5692a90af110051df32fe404b661c6bac81942d20a13d",
+      "implementation_path": "read_plan.py",
+      "review_boundary": "Historical exclusion preserved.",
+      "linked_findings": [],
+      "audit_status": "HISTORICAL_NA_RETAINED_PENDING_SCOPE_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C09.4",
+      "capability": "WebTransport",
+      "applicability": "NOT_APPLICABLE",
+      "baseline_status": "NA",
+      "criteria_sha256": "65d5566ff63ca4a82cb6214e8c12fec1f86d9fbfc011f6147339d6f7c7671a14",
+      "implementation_path": "read_plan.py",
+      "review_boundary": "Historical exclusion preserved.",
+      "linked_findings": [],
+      "audit_status": "HISTORICAL_NA_RETAINED_PENDING_SCOPE_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C09.5",
+      "capability": "GET EventSource",
+      "applicability": "NOT_APPLICABLE",
+      "baseline_status": "NA",
+      "criteria_sha256": "7742720b066da6aaca18d3762f34f5b976604f0cdcd1b87c397ea761bcf5db3e",
+      "implementation_path": "read_plan.py",
+      "review_boundary": "Historical exclusion preserved.",
+      "linked_findings": [],
+      "audit_status": "HISTORICAL_NA_RETAINED_PENDING_SCOPE_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "C10.1",
+      "capability": "extension manifest",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "a51ddbb30b7958cfb0ec325bdd2ccc14743ec675d7e95887fc84cc23623e3efb",
+      "implementation_path": "read_payload.manifest + frame_rows / read_plan.validate_plan",
+      "review_boundary": "**خطا و مرز:** hash/signature/manifest ناسازگار، افزونه نامصوب، dispatch خارج Host یا malformed new format: fail closed؛ نه arbitrary eval یا platform تازه.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "D01.1",
+      "capability": "ordered fields",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "2e2059c313a2fa5d991c014513ec7c1affc446ce88a5147e24fffac8d765039d",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_plan.py",
+        "src/shahab_mcp_core/read_result.py",
+        "src/shahab_mcp_core/read_fields.py"
+      ],
+      "review_boundary": "**خطا و مرز:** نام/type خارج قرارداد یا malformed encoding: reject، بدون coerce/unset→empty؛ JSON object با قواعد مستقل.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "D02.1",
+      "capability": "typed transforms",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "aa0ccbe71037b7cecb0f8fdcb21a39fe0d6df0a384730c1f0dadb7b1ddb4cfdc",
+      "implementation_path": "read_fields.pairs + read_plan.verify_form",
+      "review_boundary": "**خطا و مرز:** نوع، required، dependency cycle، transform نامصوب و arbitrary code: reject/no dispatch؛ نه محدودیت ثابت سه تابع برای رفتار مصوب.",
+      "linked_findings": [
+        "R15"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "D02.2",
+      "capability": "lookup",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "a777393fa924e1208bffe9fd6aaae116f181b7ba96ff04b2ed039d80789a23db",
+      "implementation_path": "read_fields.pairs + read_plan.verify_form",
+      "review_boundary": "**خطا و مرز:** parent-child ناسازگار، stale/missing/ambiguous lookup و value خارج schema: fail قبل POST؛ نه enum ثابت جای dynamic values.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "D02.3",
+      "capability": "internal filters",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "078aec0dabb112035211207b6e7b44f7474bcf0d21395f81aa1712c3af1aacc8",
+      "implementation_path": "read_plan.capture and validate_plan / read_flow.scope_for",
+      "review_boundary": "**خطا و مرز:** filter نامصوب/نوع غلط، اشتباه ارسال internal filter به source، یا silently ignore filter: fail؛ عدم تحلیل معنایی.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "D03.1",
+      "capability": "successful controls",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "24a142a7d1b2f7c70e0d096ee59e0c0562533e2ad5df745a6d9abf083743be92",
+      "implementation_path": "read_plan.controls + verify_form",
+      "review_boundary": "**خطا و مرز:** invalid/disabled/unchecked/unselected/غیر successful ارسال نشوند؛ action نامصوب و submitter ambiguity: fail؛ حفظ controls معتبر بدون حد مصنوعی.",
+      "linked_findings": [
+        "R07"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "D03.2",
+      "capability": "submit overrides",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "0a854d9cdbda4f9eec61142b731ede858cc67fbed18bafe941a56a36bde57bb0",
+      "implementation_path": "read_plan.controls + verify_form",
+      "review_boundary": "**خطا و مرز:** override به origin/method/write نامصوب یا submitter نامعتبر: no unauthorized dispatch؛ default فقط طبق HTML.",
+      "linked_findings": [
+        "R07"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "D03.3",
+      "capability": "image coordinates",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "c429c8cb30d3325cf24b46c68559493de5a37cbec3b090d0504789ef1a4aac44",
+      "implementation_path": "read_fields.pairs + read_plan.verify_form",
+      "review_boundary": "**خطا و مرز:** coordinate خارج قرارداد/submitter نامعتبر یا تلاش automation واقعی بدون مجوز: reject؛ no clicking runtime.",
+      "linked_findings": [
+        "R07"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "D04.1",
+      "capability": "hydration",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "54823f2f88918d7faf48bc3c45066a7107d8458afbf3dfce1e2fb8074c30d504",
+      "implementation_path": "read_plan.validate_source + extract + read_payload.unpack",
+      "review_boundary": "**خطا و مرز:** malformed/ambiguous state، script-only غیرقابل استخراج یا field secret نامصوب: BLOCKED/error؛ no JS execution.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "D04.2",
+      "capability": "browser dependent",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "b291d39063eba3ab69a0006cc48ad55d5e28d6a3e74d5d9f395adbf255121828",
+      "implementation_path": "read_plan.extract + read_fields.ordered",
+      "review_boundary": "**خطا و مرز:** رفتار نیازمند browser واقعی بدون مسیر مجاز: BLOCKED_EXTERNAL_BROWSER_DEPENDENCY، no fabricated capture/automation bypass؛ ممانعت از CAPTCHA/login.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "D05.1",
+      "capability": "resource ceilings",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "da3cf53c79554dfa7e229a62f115b82de036db9b5ca238b2c6b08b4f0475f6b8",
+      "implementation_path": "read_fields.limits / read_plan",
+      "review_boundary": "**خطا و مرز:** همان ورودی بالاتر از حد مصوب کوچک‌تر، timeout/bytes/depth/resource exhaustion: fail closed با مصرف واقعی؛ نه unlimited و نه hardcode قدیمی.",
+      "linked_findings": [
+        "R08"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E01.1",
+      "capability": "sequence",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "447408cb6ec331b1e9da45504073229569a61d922292caa2f052b6bdd80783d0",
+      "implementation_path": "read_plan.validate_source + extract + read_payload.unpack",
+      "review_boundary": "**خطا و مرز:** مرحله لازم fail/expiry/ambiguous value: downstream dispatch=0؛ cleanup و partial طبق قرارداد؛ no arbitrary DAG.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E01.2",
+      "capability": "branch",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "0f6f5de0e8d4d1ac4f64676397650a76bc8ae562fc94001f22d653677e776b79",
+      "implementation_path": "read_protocol.graphql / read_plan.validate_plan, run_plan",
+      "review_boundary": "**خطا و مرز:** شرط/type نامعتبر، branch نامصوب و write: fail before dispatch؛ نه hardcode GraphQL یا general code execution.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E01.3",
+      "capability": "parallel",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "e8418b1f385864303e961c7421ab0e25424aec2a146729cea4d27cce87c7fe7d",
+      "implementation_path": "scripts/test_host_authority.py + read_flow.execute",
+      "review_boundary": "**خطا و مرز:** یک عضو fail/cancel/limit یا وابستگی واقعی: رفتار join/partial صریح، no dispatch خارج quota؛ no scheduler/DAG تازه.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E01.4",
+      "capability": "HEAD OPTIONS",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "3e26071dc89ecfbc294c36ed9dc01ced93437a495b54c44de723737419165324",
+      "implementation_path": "read_cookies.py + source.py",
+      "review_boundary": "**خطا و مرز:** method/endpoint خارج approval، redirect نامصوب و 405/error: stop/typed status؛ no automatic scan.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E01.5",
+      "capability": "origins",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "90f79c1b2b42cfd3fe880c0aa34803ceef8321be4fd0bf6c53ad35bef372c7a9",
+      "implementation_path": "read_cookies.py + source.py",
+      "review_boundary": "**خطا و مرز:** origin/path/port/scheme تغییرکرده نامصوب و SSRF/redirect، secret انتقال ممنوع: zero unauthorized connect/dispatch و no leak.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E02.1",
+      "capability": "JSON Pointer",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "97a8b19e4ce1ff0d4bf43158605922037d5b2db1fa899409ce3b250d4ff62ffd",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_plan.py"
+      ],
+      "review_boundary": "**خطا و مرز:** invalid escape/index/missing required/type و ambiguous selection: fail، optional missing متمایز؛ نه guessed value.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E02.2",
+      "capability": "XPath",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "2c848e63fac38d275cd6edde325c98110d51388afec69cb10655341503f64202",
+      "implementation_path": "read_plan.validate_source + extract + read_payload.unpack",
+      "review_boundary": "**خطا و مرز:** prefix نامعلوم، ambiguous/missing/invalid selector و XXE/external function ممنوع: fail/no external fetch.",
+      "linked_findings": [
+        "R16"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E02.3",
+      "capability": "CSS meta",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "855acb994977ed821c8369dec41e3f833b6dd2f0bdceab32beb56703e20ec494",
+      "implementation_path": "read_plan.validate_source + extract + read_payload.unpack",
+      "review_boundary": "**خطا و مرز:** selector نامعتبر/missing required/ambiguous یا external script: fail، no eval؛ نه hardcode یک id.",
+      "linked_findings": [
+        "R16"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E02.4",
+      "capability": "raw HTML token",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "cd555cbf110ab9da3f47a4207bbdfe188c8a03911063d354fbecf42f52e0ec3f",
+      "implementation_path": "read_plan.extract",
+      "review_boundary": "**خطا و مرز:** wrong token length/encoding، page error با HTML مشابه و expired/missing token: no subsequent POST؛ no secret leak.",
+      "linked_findings": [
+        "R05"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E02.5",
+      "capability": "trailers",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "51836c81597b30408f7096f5f40141246a923c9dc9cc986b0d6b535480cadab8",
+      "implementation_path": "read_wire.perform / read_plan.validate_plan / read_flow.step_spec",
+      "review_boundary": "**خطا و مرز:** missing/duplicate ambiguous/forbidden trailer و early EOF: no dependent dispatch؛ scope secret.",
+      "linked_findings": [
+        "R13",
+        "R16"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E02.6",
+      "capability": "multipart",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "eb31f6439d730cccdbe552294c9557f712d082dc4a731d4ed06ab51b0ae100f5",
+      "implementation_path": "read_plan.validate_source + extract + read_payload.unpack",
+      "review_boundary": "**خطا و مرز:** duplicate CID ambiguous/missing/boundary malformed و cross-scope secret: stop/typed error، no raw secret in result.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E02.7",
+      "capability": "binary",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "b20971faddec2c139ed96defa4bc222c2d624101ae8340442149bfa5daead86d",
+      "implementation_path": "read_plan.validate_source + extract + read_payload.unpack",
+      "review_boundary": "**خطا و مرز:** wrong schema/field type/required/expiry و malformed bytes: no dispatch، نه hardcode decoder subset یا raw pass.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E02.8",
+      "capability": "embedded state",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "91e41d697ea0a8a2372e265732b4d987303d4194fee7ed6c874fddd7f4dd9774",
+      "implementation_path": "read_plan.validate_source + extract + read_payload.unpack",
+      "review_boundary": "**خطا و مرز:** malformed/multiple ambiguous state، executable-only state یا secret outside scope: error/BLOCKED؛ no eval.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E03.1",
+      "capability": "scoped cookies",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "2cc0552c8ce9f2fe1efd2329016d7cd7455e27b9b99b48847887cf11efce1202",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_cookies.py",
+        "src/shahab_mcp_core/read_plan.py"
+      ],
+      "review_boundary": "**خطا و مرز:** HTTP downgrade، domain/path mismatch، public-suffix/نامصوب، ارسال cross-user/origin و cookie نامجاز: zero send/stop طبق policy؛ کنترل TLS و secrecy پابرجا.",
+      "linked_findings": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R09",
+        "R10"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E03.2",
+      "capability": "rotation",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "fdeeb393beb7bc51ca165d1dd8e20db512a6c6366111423fe5e380ef132cbaa6",
+      "implementation_path": "read_cookies.py + source.py",
+      "review_boundary": "**خطا و مرز:** expired/deleted/old value، scope mismatch یا token/session stale: no reuse؛ optional missing مجاز و required missing stop؛ no fixed set equality بدون contract.",
+      "linked_findings": [
+        "R01",
+        "R03",
+        "R10"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E03.3",
+      "capability": "partitioned",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "7a9405bec62c3a4f94e0549e5907bb7f1ef0bd2caeecc3418282acfe96dfff95",
+      "implementation_path": "read_flow.py",
+      "review_boundary": "**خطا و مرز:** partition leak، None بدون Secure در browser policy و context نامعلوم: no unsafe send، no claim simulated single host = browser semantics.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E04.1",
+      "capability": "public tokens",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "3685bf8e497dc69898aa802aa2e1ec4c770ad81d3e96b61e7fec9f57bfed2995",
+      "implementation_path": "read_plan.request_parts + capture / scripts/test_host_authority.py",
+      "review_boundary": "**خطا و مرز:** old/expired/missing/malformed/other-session token یا endpoint نامصوب: no POST، no guess/replay، no log secret.",
+      "linked_findings": [
+        "R05"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E04.2",
+      "capability": "credential provider",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "cfe3d5d844123960358aae9bec7b8ec7824a66270b8c9eed7221f7e3036b7bfb",
+      "implementation_path": "authorization.provider_headers + read_plan",
+      "review_boundary": "**خطا و مرز:** provider missing/expired/wrong origin/unauthorized operation: fail closed؛ نه login/acquisition/refresh حساب یا fallback راز ثابت.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E04.3",
+      "capability": "signatures",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "a6aa91ff4a047b89242f1e2a6d86a252a64be03257cfd35617490426fbe91d0f",
+      "implementation_path": "authorization.provider_headers + read_plan",
+      "review_boundary": "**خطا و مرز:** wrong signature/method/URL/body/expired key/scope: no unauthorized send/typed error؛ secret logs absent؛ no account signing infrastructure.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E05.1",
+      "capability": "classification",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "a900f242280139e850131c422642078177dab70ef1764011192629471438d562",
+      "implementation_path": "read_plan.capture and validate_plan / read_flow.scope_for",
+      "review_boundary": "**خطا و مرز:** implicit downgrade، secret→public alias بدون مصوبه و conflicting labels: reject/redact طبق policy؛ public معتبر بی‌دلیل حذف نشود.",
+      "linked_findings": [
+        "R31"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "E05.2",
+      "capability": "redaction",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "f6b489f0bbc42a8893f5ddbe9b584a5db9b60511dde8f8f2039e4838816656b6",
+      "implementation_path": "read_plan.capture and validate_plan / read_flow.scope_for",
+      "review_boundary": "**خطا و مرز:** خطای عمدی حاوی secret، short token collision، urlencoded/base64 representation و exception path: redacted/no leak، بدون حذف بی‌دلیل public؛ memory lifetime طبق contract و شاهد قابل سنجش.",
+      "linked_findings": [
+        "R31"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "F01.1",
+      "capability": "MIME",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "a722750da39fc1a88c590afda32b333c6def1e92302f8b567e2997569d2bf977",
+      "implementation_path": "read_payload.text_value / read_plan / source._send_read",
+      "review_boundary": "**خطا و مرز:** MIME mismatch/malformed body/unknown decoder در خانواده مصوب: technical error، نه opaque/HTTP200 PASS؛ opaque unknown فقط B08.4.",
+      "linked_findings": [
+        "R06",
+        "R33"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "F01.2",
+      "capability": "technical failure",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "8f9f4544a092f449fdce7760d05fd6b90019786abd5b6b63670fa13f124f60ce",
+      "implementation_path": "read_payload.text_value / read_plan / source._send_read",
+      "review_boundary": "**خطا و مرز:** هر error/blocked/timeout/partial نباید not_found یا ok شود؛ no bypass/login؛ unknown ambiguous status UNVERIFIED/error.",
+      "linked_findings": [
+        "R12",
+        "R36"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "F02.1",
+      "capability": "public schema",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "3ab150fe64f346048b3893aaf098493d48d939df254ad94092211600fb4e8784",
+      "implementation_path": "read_result.py / parsers._table_rows",
+      "review_boundary": "**خطا و مرز:** missing/type/cardinality/schema mismatch و secret field projection: fail/redact طبق contract، no inference؛ compatibility 15 tools حفظ.",
+      "linked_findings": [
+        "R26",
+        "R31"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "F02.2",
+      "capability": "table spans",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "d8915867056ca3c21973f51e8ba10bb89f9c532e49bcc5f47799ac6b2d6f4dd1",
+      "implementation_path": "read_result.py / parsers._table_rows",
+      "review_boundary": "**خطا و مرز:** malformed spans/header drift، ambiguous table/required field missing: error/partial مصوب؛ نه انتخاب جدول اول یا count-only.",
+      "linked_findings": [
+        "R12"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "F02.3",
+      "capability": "cards",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "43c80d16d18928de887ba54a26bc6d1681ca3727b130a128e94746c077448054",
+      "implementation_path": "read_result.py",
+      "review_boundary": "**خطا و مرز:** selector مبهم/نامعتبر و missing required/duplicate keys: error/partial طبق schema؛ no fixed marker restriction.",
+      "linked_findings": [
+        "R12",
+        "R26"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "F03.1",
+      "capability": "cursor",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "c24fdfe1e9d7d144403babf86683aa81ac7f7dc218427e6924f75ac48e1bca26",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_plan.py"
+      ],
+      "review_boundary": "**خطا و مرز:** cycle/expired cursor، count mismatch، budget/cancel: partial reason + safe continuation یا stop طبق semantics؛ no not_found false.",
+      "linked_findings": [
+        "R05",
+        "R28"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "F03.2",
+      "capability": "link",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "489700d423cd043a5c6960e33e6da85f83fccab267e47b55be866aabfd953dd1",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_plan.py"
+      ],
+      "review_boundary": "**خطا و مرز:** url from server outside approved origin/path/schema، malicious relative resolve/loop/downgrade: zero unauthorized next dispatch؛ نه trust همه URLها یا الزام list exact همه continuationها.",
+      "linked_findings": [
+        "R17"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "F03.3",
+      "capability": "keyset",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "0d7ea7e440067e0de8c9dbf5d74cc6db6d9f89bb9c565a3d06964697fe7ceeb6",
+      "implementation_path": "read_plan.run_plan + request_parts",
+      "review_boundary": "**خطا و مرز:** out-of-order/cycle/invalid key/expired continuation: typed stop/partial؛ نه numeric-only restriction یا unsafe coercion.",
+      "linked_findings": [
+        "R27"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "F03.4",
+      "capability": "resume",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "86a91ba6ca368f14234375cd41ae4c18da45fa1cfdaedd2338d0839bde9dd600",
+      "implementation_path": "read_plan.run_plan + request_parts",
+      "review_boundary": "**خطا و مرز:** resume expired/tampered/cross-user/contract mismatch یا no approval: fail before dispatch؛ no implicit restart.",
+      "linked_findings": [
+        "R28"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "F03.5",
+      "capability": "dedup",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "af6f2a8574ac1883060f4d0ba2cc663befdb9e5d5b0a4d896e0dc3c29aaf048b",
+      "implementation_path": "read_plan.at, run_plan",
+      "review_boundary": "**خطا و مرز:** key missing/ambiguous/composite mismatch و inconsistent record: status طبق policy، نه tuple کل فیلدها یا حذف دو رکورد متفاوت؛ partial حفظ.",
+      "linked_findings": [
+        "R27"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "F04.1",
+      "capability": "SDK registry",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "9db5d498fc4ff490ed5afde55c0d48cf5f7526be967342ac130a2be6f8ed2c04",
+      "implementation_path": "scripts/run_post_candidate.py",
+      "review_boundary": "**خطا و مرز:** unknown tool/invalid input/unauthorized operation، stale version و partial/error: MCP structured typed result بدون leak؛ no stdout noise/transport-only PASS.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "G01.1",
+      "capability": "observations",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "f160429ac8511ec57e73830fe9ce5e15839d5a5766e1583073dffcff97816f39",
+      "implementation_path": [
+        "scripts/post_owner.py"
+      ],
+      "review_boundary": "**خطا و مرز:** redacted==redacted دلیل برابری نیست، initial GET/cookie/page count مجهول را unresolved نگه دار؛ no fabricated live evidence.",
+      "linked_findings": [
+        "R11"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "G02.1",
+      "capability": "57 pairs",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "f78e872e169df37b2b50c57eaecc3fdb289f4db8b53cfb580a9e1f96c4fa30d3",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_plan.py",
+        "src/shahab_mcp_core/read_result.py",
+        "src/shahab_mcp_core/read_fields.py"
+      ],
+      "review_boundary": "**خطا و مرز:** missing/extra/reordered pair، synthetic fill به جای empty، token stale/wrong session و حدس redacted: fail fixture یا BLOCKED evidence؛ no live Codex.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "G03.1",
+      "capability": "20 records",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "4b2a90a7d95698a7fe7f8bbff6d6033f8c7472db9c9e395e915d505f217e5205",
+      "implementation_path": [
+        "src/shahab_mcp_core/read_plan.py",
+        "src/shahab_mcp_core/read_result.py",
+        "src/shahab_mcp_core/read_fields.py"
+      ],
+      "review_boundary": "**خطا و مرز:** wrong selector/header/record values، duplicate key و partial pagination: error/partial؛ count 20 یا last id alone PASS نیست.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "G04.1",
+      "capability": "local HAR",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "98e200863eec569483e6bb6b7cd68a7cdf535a198be3367adcf0bb126cb6dd3e",
+      "implementation_path": "scripts/post_owner.py + owner/",
+      "review_boundary": "**خطا و مرز:** HAR ناقص، different sessions، guessed secret/redacted equality یا انتشار raw/secret: fail/blocked؛ no live Codex.",
+      "linked_findings": [
+        "R10",
+        "R11"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "G05.1",
+      "capability": "large form",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "baa75d373ab146ee459d5ac72bec99cb60f9dace9446d2c107087fdd052c6eb1",
+      "implementation_path": "tests_candidate",
+      "review_boundary": "**خطا و مرز:** field حذف/ترتیب عوض/نوع اشتباه یا token session غلط: reject/detect؛ configured resource limit جدا D05.",
+      "linked_findings": [
+        "R07"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "G05.2",
+      "capability": "RPC session",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "6612f214c77125f2097a4ccd887c400dfc3046519c3427df97939f9fcbf6ccf0",
+      "implementation_path": "tests_candidate/test_compound.py",
+      "review_boundary": "**خطا و مرز:** rotation/CSRF غلط، mixed write member، failure partial و unauthorized origin: zero forbidden dispatch و exact status؛ no claim live.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "G05.3",
+      "capability": "binary stream",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": "11c6708855c1cffa17a90ade6d0010aa3a6d0805fbb29e8c1440cc20d3a12c60",
+      "implementation_path": "read_frames.py + read_wire.py",
+      "review_boundary": "**خطا و مرز:** truncated frame/status error/consumer cancel/size over budget: typed partial/error، no buffered success؛ no mock-only.",
+      "linked_findings": [
+        "R20"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "G06.1",
+      "capability": "owner drafts",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": "ac9c4731ce1d0d2a2fa6bdb9da677ed366a0ea73d4fd9fb8bcafd600392fb18c",
+      "implementation_path": [
+        "scripts/post_owner.py",
+        "scripts/run_post_candidate.py"
+      ],
+      "review_boundary": "**خطا و مرز:** no owner approval/hash mismatch/expiry/reuse/mixed write/unknown schema/unresolved fields: صفر اتصال قبل ready؛ no fake real approval/live Codex، partial result نابود نشود.",
+      "linked_findings": [
+        "R10"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "U01",
+      "capability": "Inventory integrity",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": null,
+      "implementation_path": "post_candidate.py",
+      "review_boundary": "Inventory and body digest checks in v3/inputs.json. Independent behavior and trace freeze open.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "U02",
+      "capability": "HTTP versions and TLS",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": null,
+      "implementation_path": "read_wire.py, source.py",
+      "review_boundary": "Loopback version tests plus direct/proxy fixtures. Independent per-version lane verification open.",
+      "linked_findings": [
+        "R13",
+        "R14",
+        "R29"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "U03",
+      "capability": "Codec evidence",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": null,
+      "implementation_path": "read_payload.py, read_binary.py, read_legacy.py, read_thrift.py",
+      "review_boundary": "Codec probes and Java vectors. Full independent property inventory unavailable.",
+      "linked_findings": [
+        "R06",
+        "R15",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R30",
+        "R32",
+        "R33",
+        "R34"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "U04",
+      "capability": "Read protocols",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": null,
+      "implementation_path": "read_protocol.py, read_plan.py, read_legacy.py",
+      "review_boundary": "Selected envelopes and transport. C07 and protocol coverage unresolved.",
+      "linked_findings": [
+        "R18",
+        "R23",
+        "R24",
+        "R25",
+        "R35"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "U05",
+      "capability": "Ordered controls",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": null,
+      "implementation_path": "read_fields.py, read_plan.py",
+      "review_boundary": "Exact synthetic multimap. Browser control matrix incomplete.",
+      "linked_findings": [
+        "R07"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "U06",
+      "capability": "Flow and session",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": null,
+      "implementation_path": "read_plan.py, read_cookies.py",
+      "review_boundary": "Typed binding and scoped sessions. Parallel and rotation evidence incomplete.",
+      "linked_findings": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R09",
+        "R10",
+        "R13",
+        "R16",
+        "R17",
+        "R23"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "U07",
+      "capability": "Projection and paging",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": null,
+      "implementation_path": "read_result.py, read_plan.py",
+      "review_boundary": "Six-field projection and paging. Nested continuation unverified.",
+      "linked_findings": [
+        "R12",
+        "R17",
+        "R26",
+        "R27",
+        "R28",
+        "R31",
+        "R36"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "U08",
+      "capability": "Budgets and denials",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": null,
+      "implementation_path": "source.py, read_wire.py, read_plan.py",
+      "review_boundary": "Resource limits and denials. Full cross-feature accounting and independent spies open.",
+      "linked_findings": [
+        "R08",
+        "R14"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "U09",
+      "capability": "Compatible interactions",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": null,
+      "implementation_path": "read_plan.py",
+      "review_boundary": "Historic pair runner has no independently approved compatibility denominator.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "U10",
+      "capability": "Sanitized catalogue",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": null,
+      "implementation_path": "read_fields.py, read_result.py, read_plan.py",
+      "review_boundary": "R16 synthetic comparison plus v3/compare10.json. Owner capture outstanding.",
+      "linked_findings": [
+        "R11"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "U11",
+      "capability": "Trusted extensions",
+      "applicability": "REQUIRED",
+      "baseline_status": "UNVERIFIED",
+      "criteria_sha256": null,
+      "implementation_path": "read_payload.py, read_frames.py",
+      "review_boundary": "Legacy extension test. Complete trusted extension modes unverified.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "U12",
+      "capability": "Owner launcher",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": null,
+      "implementation_path": "run_post_candidate.py, post_owner.py",
+      "review_boundary": "Draft and one-time marker, offline preflight and partial receipts. Windows kit and owner live outstanding.",
+      "linked_findings": [
+        "R10"
+      ],
+      "audit_status": "FINDINGS_LINKED_FULL_SEMANTIC_REVIEW_OPEN",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "U13",
+      "capability": "Historical regression",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": null,
+      "implementation_path": "post_candidate.py",
+      "review_boundary": "v3/compare10.json exact ID comparison. Source assertions unchanged. Q07 and independent platform review open.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "U14",
+      "capability": "Build identity",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": null,
+      "implementation_path": "build_core_wheel.py, verify_wheel.py",
+      "review_boundary": "v3/build10.txt, check10.txt, extracted kit. Independent identity verification open.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    },
+    {
+      "id": "U15",
+      "capability": "Layer ownership",
+      "applicability": "REQUIRED",
+      "baseline_status": "PARTIAL",
+      "criteria_sha256": null,
+      "implementation_path": "source.py, read_plan.py, test_host_authority.py",
+      "review_boundary": "v3/delta.txt and REPORT.md. Independent Host boundary and change review open.",
+      "linked_findings": [],
+      "audit_status": "PENDING_DETAILED_REVIEW",
+      "product_acceptance": "UNCHANGED"
+    }
+  ],
+  "limitations": [
+    "No product source changes; no new wheel, live dispatch or owner approval.",
+    "Row links are not completed L3 judgments; unlinked rows remain open.",
+    "Static conflicts are source-level conflicts with named design or normative grammar, not independently executed acceptance tests.",
+    "Historical NA and statuses unchanged; do not remove from inventory.",
+    "Exact v3 criteria and A10 remain frozen; revised design and independent owner pin required by Q07 before execution."
+  ],
+  "references": [
+    "https://www.rfc-editor.org/rfc/rfc6265.html",
+    "https://www.rfc-editor.org/rfc/rfc8878.html",
+    "https://www.rfc-editor.org/rfc/rfc9659.html",
+    "https://json-schema.org/draft/2020-12/json-schema-core"
+  ]
+}
