@@ -516,8 +516,41 @@ class _SequenceReader:
         return bytes(result)
 
 
+def _json_sequence(chunks, limit):
+    """RFC 7464 RS framing, with the existing strict LF completion policy.
+
+    LF inside pretty-printed JSON is not a record boundary. The next RS
+    delimits the previous record; the final record is checked at EOF.
+    Consecutive RS bytes do not create an empty JSON value. An invalid or
+    incomplete record fails rather than silently skipping it.
+    """
+    buf = bytearray()
+    started = False
+    total = 0
+    for chunk in chunks:
+        total += len(chunk)
+        check(total <= limit)
+        parts = chunk.split(b"\x1e")
+        for i, part in enumerate(parts):
+            if i:
+                if started and buf:
+                    check(buf.endswith(b"\n"))
+                    yield strict_loads(bytes(buf))
+                    buf.clear()
+                started = True
+            if part:
+                check(started)
+                buf.extend(part)
+    if started:
+        check(buf and buf.endswith(b"\n"))
+        yield strict_loads(bytes(buf))
+
+
 def records(kind,chunks,limit,subscription=False,resume_after=None):
     """Bounded pull parser. A final unterminated record is not a successful EOF."""
+    if kind == "json-seq":
+        yield from _json_sequence(chunks, limit)
+        return
     if kind == "cbor-seq":
         import cbor2
         reader = _SequenceReader(chunks, limit)
@@ -568,9 +601,6 @@ def records(kind,chunks,limit,subscription=False,resume_after=None):
                 else:
                     check(not line or line.startswith((b":",b"id:",b"retry:",b"event:")))
                 continue
-            if kind=="json-seq":
-                check(line.startswith(b"\x1e"))
-                line=line[1:]
             yield strict_loads(line)
         del buf[:start]
     check(not buf and not event and next_id is None and (not subscription or ended))
