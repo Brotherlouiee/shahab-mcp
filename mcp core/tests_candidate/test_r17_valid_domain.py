@@ -155,10 +155,17 @@ class HarPresence(unittest.TestCase):
     def test_present_empty_is_not_absent(self):
         self.assertEqual(owner_branches.har_pairs({"text":"x=","params":[{"name":"x","value":""}]}),
                          [("x","")])
-        for raw in ({"params":[{"name":"x"}]},
-                    {"text":"x=","params":[{"name":"x"}]}):
-            with self.subTest(raw=raw), self.assertRaisesRegex(ValueError,"^HAR_INCOMPLETE$"):
-                owner_branches.har_pairs(raw)
+        with self.assertRaisesRegex(ValueError,"^HAR_INCOMPLETE$"):
+            owner_branches.har_pairs({"params":[{"name":"x"}]})
+        for text, expected in (("x=", [("x","")]), ("x=observed", [("x","observed")])):
+            with self.subTest(text=text):
+                self.assertEqual(owner_branches.har_pairs({"text":text,"params":[{"name":"x"}]}),expected)
+        with self.assertRaisesRegex(ValueError,"^HAR_CONFLICT$"):
+            owner_branches.har_pairs({"text":"x=observed&y=actual",
+                                      "params":[{"name":"x"},{"name":"y","value":"different"}]})
+        self.assertEqual(owner_branches.har_pairs({"text":"x=observed&y=%2B",
+                         "params":[{"name":"x"},{"name":"y","value":"%2B"}]}),
+                         [("x","observed"),("y","+")])
 
     def test_malformed_raw_never_echoes_value(self):
         for raw in ("missing-equals-secret-marker", "x=%ZZ", "x=%FF"):
@@ -177,7 +184,7 @@ class SelectorDomain(unittest.TestCase):
         doc = self.html(b'<main class="panel"><div><input data-code="a" class="one  two">'
                         b'<input data-code="b" class="one"></div></main>')
         source = dict(kind="css", version=2, selector="main.panel div > input[data-code]", attr="data-code")
-        step = dict(id="source", accept="text/html")
+        step = dict(id="source", accept="text/html", bindings=[])
         validate_source(source,step)
         self.assertEqual(extract(source,doc,httpx.Headers(),{}),["a","b"])
         self.assertEqual(extract(dict(source,selector="input[data-code=a]",attr="class"),doc,httpx.Headers(),{}),
