@@ -53,6 +53,10 @@ class Paging(unittest.TestCase):
             self.assertEqual(len(sent),2)
         self.assertLess(typed(keys[0][0],"timestamp"),typed(keys[2][0],"timestamp"))
         self.assertEqual(typed(keys[0][0],"timestamp"),typed(keys[1][0],"timestamp"))
+        for bad in ("2026-01-01T00:00:00+00:60","2026-01-01T00:00:00+24:00",
+                    "2026-01-01T00:00:00","2026-02-30T00:00:00Z"):
+            with self.subTest(bad=bad),self.assertRaises(ValueError):
+                typed(bad,"timestamp")
     def test_keyset_rejects_bad_type_order_and_wrong_continuation(self):
         for bad in ("type","order","next"):
             def setup(p):
