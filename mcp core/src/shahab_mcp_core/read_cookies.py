@@ -2,6 +2,9 @@
 from http.cookies import SimpleCookie
 from urllib.parse import urlsplit
 import httpx
+import re
+from email.utils import parsedate_to_datetime
+import time
 
 from .read_flow import check,ID,VALUE
 
@@ -15,14 +18,25 @@ def slot(rule,key):
 
 
 def validate(rule,key,origins):
-    import re
     spec=slot(rule,key)
-    check(ID.fullmatch(key) and set(spec)-{"partition","same_site","legacy_tls_session"}=={"name","path","domain","origin","http_only"}
+    check(ID.fullmatch(key) and set(spec)-{"partition","same_site","legacy_tls_session","policy_v2"}=={"name","path","domain","origin","http_only"}
           and ID.fullmatch(spec["name"]) and spec["origin"] in origins
           and spec["domain"] in (None,spec["origin"]) and type(spec["http_only"]) is bool
           and re.fullmatch(r"/[a-zA-Z0-9_/.-]{0,255}",spec["path"]))
     check("resources" in rule or type(rule["cookies"][key]) is str)
     top=urlsplit(rule["steps"][0]["url"]).hostname
+    if "policy_v2" in spec:
+        policy = spec["policy_v2"]
+        check(type(policy) is dict and set(policy) == {"mode", "secure", "persistent"})
+        check("legacy_tls_session" not in spec and policy["mode"] in ("required", "optional", "ignore"))
+        check(type(policy["secure"]) is bool and type(policy["persistent"]) is bool)
+        if not policy["secure"]:
+            check("partition" not in spec and spec.get("same_site") != "None"
+                  and not spec["name"].lower().startswith(("__host-", "__secure-", "__http-")))
+        if spec["name"].lower().startswith("__host-"):
+            check(spec["path"] == "/" and spec["domain"] is None)
+        if spec["name"].lower().startswith(("__http-", "__host-http-")):
+            check(spec["http_only"])
     if "legacy_tls_session" in spec:
         check(spec["legacy_tls_session"] is True and spec["domain"] is None
               and "partition" not in spec and spec.get("same_site") != "None"
@@ -36,7 +50,23 @@ def validate(rule,key,origins):
         check(spec["path"]=="/" and spec["domain"] is None)
 
 
+def mode(spec):
+    return spec.get("policy_v2", {}).get("mode", "required")
+
+
+def identity(spec, item):
+    return (item.name == spec["name"] and item.path == spec["path"]
+            and item.domain.lstrip(".") == spec["origin"]
+            and item.domain_specified == (spec["domain"] is not None))
+
+
 def matches(spec,item):
+    if "policy_v2" in spec:
+        policy = spec["policy_v2"]
+        return (identity(spec, item) and mode(spec) != "ignore"
+                and item.secure == policy["secure"]
+                and (item.expires is not None) == policy["persistent"]
+                and not item.is_expired())
     return (item.name==spec["name"] and item.path==spec["path"]
             and item.domain.lstrip(".")==spec["origin"]
             and item.domain_specified==(spec["domain"] is not None)
@@ -47,6 +77,15 @@ def matches(spec,item):
 
 
 def receive(rule,step,jar,headers):
+    try:
+        return classify(rule, step, jar, headers)
+    except Exception:
+        # HTTPX has already extracted the response into this flow's private jar.
+        jar.clear()
+        raise
+
+
+def classify(rule, step, jar, headers):
     changed={}
     for raw in headers.get_list("set-cookie"):
         check(len(raw)<=4096)
@@ -64,7 +103,8 @@ def receive(rule,step,jar,headers):
         # RFC 6265 5.1.4 uses the request path, excluding the query.
         path=m["path"] or (urlsplit(step["url"]).path.rpartition("/")[0] or "/")
         keys=[key for key in step["set"] if slot(rule,key)["name"]==name
-              and slot(rule,key)["path"]==path]
+              and slot(rule,key)["path"]==path
+              and slot(rule,key)["domain"] == (m["domain"].lower().lstrip(".") or None)]
         check(len(keys)==1 and keys[0] not in changed)
         key=keys[0]
         spec=slot(rule,key)
@@ -74,7 +114,40 @@ def receive(rule,step,jar,headers):
         if m["samesite"]:
             check(m["samesite"].lower() in ("lax","strict","none"))
             check(m["samesite"].lower()=="none" or spec["origin"]==urlsplit(rule["steps"][0]["url"]).hostname)
-        if not m["secure"]:
+        if "policy_v2" in spec:
+            policy = spec["policy_v2"]
+            target = urlsplit(step["url"])
+            check(target.scheme == "https" and target.hostname == spec["origin"])
+            check(not m["domain"].startswith("..") and ("domain" not in names or m["domain"]))
+            check(all(flag in ("secure", "httponly", "partitioned") or
+                      flag.partition("=")[0] not in ("secure", "httponly", "partitioned")
+                      for flag in flags))
+            check(bool(m["secure"]) == policy["secure"]
+                  and bool(m["httponly"]) == spec["http_only"]
+                  and m["samesite"].lower() == spec.get("same_site", "").lower())
+            if name.lower().startswith("__host-"):
+                check(m["path"] == "/")
+            items = [c for c in jar.jar if identity(spec, c)]
+            deleted = False
+            if "max-age" in names:
+                check(re.fullmatch(r"-?[0-9]+", m["max-age"]))
+                deleted = int(m["max-age"]) <= 0
+            elif "expires" in names:
+                expiry = parsedate_to_datetime(m["expires"])
+                check(expiry.tzinfo is not None)
+                deleted = expiry.timestamp() <= time.time()
+            if deleted:
+                check(not items)
+                changed[key] = None
+                continue
+            check(bool({"max-age", "expires"}.intersection(names)) == policy["persistent"])
+            check(len(items) == 1 and items[0].value == m.value and VALUE.fullmatch(m.value))
+            if mode(spec) == "ignore":
+                item = items[0]
+                jar.jar.clear(item.domain, item.path, item.name)
+                changed[key] = None
+                continue
+        elif not m["secure"]:
             target = urlsplit(step["url"])
             check(spec.get("legacy_tls_session") and target.scheme == "https"
                   and target.hostname == spec["origin"] and not partitioned
@@ -88,7 +161,7 @@ def receive(rule,step,jar,headers):
         else:
             check(VALUE.fullmatch(m.value) and any(matches(spec,c) and c.value==m.value for c in jar.jar))
             changed[key]=m.value
-    check(changed.keys()==set(step["set"]))
+    check(all(k in changed or mode(slot(rule,k)) != "required" for k in step["set"]))
     for item in jar.jar:
         check(any(matches(slot(rule,k),item) for k in rule["cookies"]))
     return {k:v for k,v in changed.items() if v is not None}
@@ -103,6 +176,8 @@ def outgoing(rule,step,jar,expires):
         spec=slot(rule,key)
         check(req.url.scheme == "https" and spec["origin"]==req.url.host)
         candidates=[c for c in jar.jar if matches(spec,c)]
+        if not candidates and mode(spec) == "optional":
+            continue
         check(len(candidates)==1)
         cookie=candidates[0]
         # A different slot can contribute identical bytes to the jar header.

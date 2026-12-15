@@ -470,7 +470,7 @@ def validate_plan(r, domains, limit):
                 encoded = encode_step(r,step,{v:r["filters"][k] for k,v in step["mapping"].items()})
                 check(len(encoded[0]) <= r["max_request_bytes"])
         ids[step["id"]] = i
-        available.update(step["set"])
+        available.update(k for k in step["set"] if read_cookies.mode(read_cookies.slot(r,k)) != "ignore")
     check(steps[-1]["method"] == "POST")
     if decoder and "resume_after" in decoder["options"]:
         check("Last-Event-ID" in application_headers(steps[-1]) and not r["paging"])
@@ -609,7 +609,9 @@ def request_parts(rule, step, stored, page, expires, jar):
             check(isinstance(value, str) and VALUE.fullmatch(value))
             extra[b["name"]] = value
     if step["send"]:
-        extra["Cookie"],expires=read_cookies.outgoing(rule,step,jar,expires)
+        cookie,expires=read_cookies.outgoing(rule,step,jar,expires)
+        if cookie:
+            extra["Cookie"]=cookie
     if step["method"] in ("GET","HEAD","OPTIONS"):
         return None, None, extra | metadata(step)[1], expires
     if (rule["paging"] and rule["paging"]["source"]["kind"]=="page_info"

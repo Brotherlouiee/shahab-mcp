@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
-from urllib.parse import parse_qsl, unquote, urlsplit
+from urllib.parse import parse_qsl, unquote_plus, urlsplit
 from uuid import uuid4
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -37,20 +37,41 @@ def page(url):
     return url
 
 
-def component_forms(value):
-    forms = {value}
-    for _ in range(2):
-        value = unquote(value, encoding="utf-8", errors="strict")
-        forms.add(value)
-    return forms
-
-
-def same_form_pairs(decoded, encoded):
-    if len(decoded) != len(encoded):
-        return False
-    return all(component_forms(a[0]) & component_forms(b[0])
-               and component_forms(a[1]) & component_forms(b[1])
-               for a, b in zip(decoded, encoded, strict=True))
+def har_pairs(post):
+    """Use one representation for the entire ordered form, never per field."""
+    text = post.get("text")
+    params = post.get("params")
+    try:
+        if text is not None:
+            require(isinstance(text, str) and not re.search(r"%(?![0-9a-fA-F]{2})", text),
+                    "HAR_ENCODING")
+            text.encode("utf-8")
+            raw = parse_qsl(text, keep_blank_values=True, strict_parsing=True, errors="strict")
+            if params is None:
+                return raw
+        require(isinstance(params, list), "HAR_ENCODING")
+        pairs = []
+        for field in params:
+            require(isinstance(field, dict), "HAR_ENCODING")
+            pair = (field.get("name"), field.get("value", ""))
+            for part in pair:
+                require(isinstance(part, str), "HAR_ENCODING")
+                part.encode("utf-8")
+            pairs.append(pair)
+        if text is not None and pairs == raw:
+            return raw
+        for pair in pairs:
+            for part in pair:
+                require(not re.search(r"%(?![0-9a-fA-F]{2})", part), "HAR_ENCODING")
+        decoded = [(unquote_plus(k, errors="strict"), unquote_plus(v, errors="strict"))
+                   for k, v in pairs]
+        if text is None:
+            require(decoded == pairs, "HAR_AMBIGUOUS")
+            return pairs
+        require(decoded == raw, "HAR_CONFLICT")
+        return raw
+    except UnicodeError:
+        raise ValueError("HAR_ENCODING") from None
 
 
 def submits(values):
@@ -95,13 +116,7 @@ def capture(path, checks=None):
         post=req.get("postData",{})
         if post.get("mimeType","").split(";")[0].lower()!="application/x-www-form-urlencoded":
             continue
-        values = [(str(x["name"]), str(x.get("value", ""))) for x in post.get("params",[])]
-        if post.get("text") is not None:
-            raw=parse_qsl(post["text"],keep_blank_values=True,strict_parsing=True,errors="strict")
-            require(not values or same_form_pairs(values,raw),"HAR_CONFLICT")
-            # HAR postData.text contains the transmitted form representation.
-            # Its URL decoding is the authoritative value sent to the server.
-            values=raw
+        values = har_pairs(post)
         if [k for k,v in values]!=[x["name"] for x in pairs]:
             continue
         if any(v!=(LIVE_CATEGORY if spec["name"]=="sisSearchParams[agn_category2]"
@@ -308,7 +323,7 @@ def main():
             report.update(code=error.code,requests=error.requests,
                           last_attempt={0:"before_dispatch",1:"form",2:"nonce",3:"search"}.get(error.requests,"unknown"))
         elif isinstance(error,ValueError):
-            safe_codes={"PAGE","PUBLIC_CAMPAIGN","SUBMIT_VALUES","HAR_CONFLICT","EMPTY_FIELDS",
+            safe_codes={"PAGE","PUBLIC_CAMPAIGN","SUBMIT_VALUES","HAR_CONFLICT","HAR_ENCODING","HAR_AMBIGUOUS","EMPTY_FIELDS",
                 "HAR_NO_UNIQUE_MATCH","READ_ONLY_REFERENCE","CATEGORY_FIELD"}
             report["code"]=str(error) if str(error) in safe_codes else "INVALID_READ_CONFIGURATION"
         if "root" in locals() and root.is_dir():

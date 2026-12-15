@@ -119,3 +119,145 @@ PR20 remote still 5f31cc4. Previous Q02 development stop superseded. Final indep
 14:19 UTC · 887bede first branch checkpoint. Second kit supports offline HAR projection, exact public search matching, owner review and staged diagnostics. PowerShell 7.4.19 Linux installed from extracted kit with synthetic local HAR. Exact Node golden and six fields of 20 rows verified in SDK. Tampered policy rejected before setup. Interactive owner consent declined after 16 preflight cases without a marker. Five focused tests successful. No bank requests. See branches/README.md. CI for previous builds does not cover this change.
 
 14:35 UTC · Owner reported HAR_CONFLICT, HAR_NO_UNIQUE_MATCH and offline_branch_sdk. Read PR10, HAR evidence and related lessons. Semantic comparison accepts URL encoded HAR params beside decoded application/x-www-form-urlencoded text, keeps ordered duplicates and takes text as sent value source; contradictory city still raises HAR_CONFLICT. Updated owner tourism profile category to observed ALL and now rejects stale 100930 fixture assumption. Offline peer independently reuses golden request vector with ALL substituted. Six targeted tests passed after template update. Full Linux candidate suite 183/183. Two generated standalone bundles byte identical. Freshly extracted PowerShell 7.4 passed offline SDK rehearsal, HAR shape/projection (57 pairs; 20 records, six columns) and 16 case preflight. Interactive owner declined, no marker. No bank request. Full tests/cross-platform CI required on new commit.
+
+## Session and cookie priority — preflight checkpoint
+
+PR20 OPEN Draft, mission/g05-post-read-p01. Local and remote HEAD 512404b93c459833a890aa3009b604cfb86f6b46 match the supplied baseline. Clean before checkpoint. dev10-d SHA256 bfbdc7c1cb309d283f498092b9704b63c4af88d3ffcfbb8abe13355341e082b2 matches.
+COVERAGE_MATRIX.md lines 5–164 and 165 onward counted separately. Detail 34 PARTIAL, 113 UNVERIFIED, 3 BLOCKED, 3 NA. Macro 13 PARTIAL, 2 UNVERIFIED. Required 165, accepted 0. No status changes.
+PR21 ccc870273b038e719021d1c598e2353ddb3b86d6 skill revision 16 and acceptance/README.md lines 170–180. Existing verifier checkout 07f109b is older. Preflight NOT_RUN pending independent contract, approved pin, verifier confirmation and active budget. PENDING_INDEPENDENT_REVIEW. No correction cycles, live requests or candidate changes.
+KG cookie lookup FALLBACK_TO_TEXT. Candidate docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md lines 70–74 and docs/SHAHAB_MCP_ENGINEERING_LESSONS.md lines 68 and 143 distinguish historical evidence from execution. Owner mission sections 3.2–3.7. src/shahab_mcp_core/read_cookies.py lines 27–29, 43–44 and 77–83 exclude persistent or Domain legacy cookies. scripts/owner_branches.py lines 40–53 use intersecting decode variants. Review against E cases required.
+
+Preliminary routing only, subject to independent review. R01–R03 A/B/C/L → E03.1–3, E01.5, U06/U08. R04 D → D01.1, D03.1–2, E01.1, E02.3–4, E04.1, U05/U06. R05 E → G01.1, U03/U10/U12. R06 F → E05.1–2, F01.2, U08/U12. I01/I02 → U05–U09, F02.1, U12/U15. M cases are fault probes, not additional original requirements. U13/U14 remain regression and packaging obligations.
+
+Source inventory from SHAHAB_POST_SESSION_COOKIE_PRIORITY_MISSION.md, not an approved machine contract. All listed scenarios NOT_RUN.
+
+| Source line | Local ID | Scenario | Owner criterion where tabulated |
+|---|---|---|---|
+| 301 | A01 | کوکی امن نشست | پذیرش مطابق سیاست و تطبیق Jar |
+| 302 | A02 | کوکی امن بدون Path صریح | محاسبه دقیق Default Path مطابق URL |
+| 303 | A03 | کوکی مشخص‌شده برای نادیده‌گیری | حذف از Jar و ادامه؛ عدم ارسال بعدی |
+| 304 | A04 | کوکی ناشناخته تحت سیاست سخت‌گیرانه | توقف امن با کد مشخص، بدون ارسال وابسته |
+| 305 | A05 | ترکیب کوکی مجاز و قابل نادیده‌گیری | نگهداری دقیق کوکی‌های مجاز |
+| 306 | A06 | چهار کوکی مشابه شاهد گردشگری، سیاست انتخابی | پذیرش دو کوکی امن و حذف دو کوکی فاقد Secure |
+| 307 | A07 | Domain بیگانه یا خارج از محدوده مصوب | عدم پذیرش و ارسال |
+| 308 | A08 | Path ناسازگار با اسلات مصوب | رد یا حذف طبق سیاست، بدون ارسال |
+| 309 | A09 | ناسازگاری ویژگی امنیتی با سیاست | رد کنترل‌شده |
+| 310 | A10 | کوکی بدشکل و ویژگی تکراری یا مبهم | رد بدون نشت داده |
+| 311 | A11 | غیبت کوکی ضروری | توقف پیش از درخواست وابسته |
+| 312 | A12 | غیبت کوکی اختیاری | ادامه بدون تزریق کوکی |
+| 313 | A13 | چهار کوکی مشابه شاهد گردشگری، سیاست کامل | پذیرش هر چهار کوکی در اسلات‌های صریح، حفظ دقیق ویژگی‌ها و محدودیت‌ها |
+| 321 | L01 | Session، Host-only، فاقد Secure، مجوز صریح | پذیرش و ارسال فقط روی HTTPS به میزبان و مسیر مجاز |
+| 322 | L02 | Session، Domain صریح، فاقد Secure، مجوز صریح | پذیرش با حفظ Domain صریح و ارسال فقط در محدوده مجاز |
+| 323 | L03 | Persistent، Host-only، فاقد Secure، Expires معتبر | پذیرش و ارسال تا مهلت مؤثر، سپس عدم ارسال |
+| 324 | L04 | Persistent، Host-only، فاقد Secure، Max-Age معتبر | پذیرش، ارسال و انقضای دقیق با ساعت آزمون کنترل‌شده |
+| 325 | L05 | Persistent، Domain صریح، فاقد Secure | پذیرش هر دو نوع Expires و Max-Age در زیرسناریوهای مستقل؛ ارسال محدود |
+| 326 | L06 | چهار ترکیب فوق بدون opt-in صریح | رد هر چهار ترکیب؛ رفتار قبلی حفظ شود |
+| 327 | L07 | ویژگی Secure الزامی در پروفایل اما غایب در پاسخ | رد؛ opt-in اسلات دیگر مجوز این اسلات نیست |
+| 328 | L08 | کوکی فاقد Secure در HTTPS با گواهی نامعتبر | عدم پذیرش/ارسال؛ اعتبارسنجی TLS غیرفعال نشود |
+| 329 | L09 | تلاش برای HTTP یا downgrade | هیچ کوکی و درخواست غیرمجاز ارسال نشود |
+| 330 | L10 | Domain با نقطه ابتدایی و بدون نقطه | نرمال‌سازی صحیح همراه با حفظ صریح بودن Domain |
+| 331 | L11 | Domain والد/زیردامنه/بیگانه/public suffix خارج از مجوز | رد و عدم نشت حتی اگر CookieJar استاندارد آن را قبول کند |
+| 332 | L12 | کوکی Host-only و مقصد زیردامنه دیگر | عدم ارسال |
+| 333 | L13 | Path پیش‌فرض، Path صریح و مسیر با پیشوند مشابه اما مرز متفاوت | ارسال صرفاً در مسیر معتبر |
+| 334 | L14 | کوکی HttpOnly و غیر HttpOnly، با سیاست‌های مجزا | پذیرش فقط نوع مجاز؛ هیچ مقدار خام در خروجی نباشد |
+| 335 | L15 | SameSite غایب/Strict/Lax در محدوده مصوب | رفتار مطابق قرارداد مستند؛ موارد غیرمجاز رد شوند |
+| 336 | L16 | SameSite=None بدون Secure و Partitioned بدون Secure | رد؛ حفظ الزامات استاندارد و امنیت |
+| 337 | L17 | پیشوند امنیتی ناسازگار با نبود Secure یا Domain | رد؛ حفظ کنترل‌های تاریخی و استاندارد |
+| 338 | L18 | Expires و Max-Age با زمان متعارض | اولویت صحیح Max-Age؛ عدم تمدید فراتر از مجوز اجرا |
+| 339 | L19 | Max-Age=0، Expires گذشته و کوکی منقضی | حذف یا عدم ارسال؛ توقف در صورت غیبت کوکی ضروری |
+| 340 | L20 | جایگزینی یا تمدید کوکی ماندگار در مرحله دوم | اعمال مجدد سیاست و مهلت معتبر؛ عدم استفاده از مقدار قبلی |
+| 341 | L21 | کوکی همنام با Path یا Domain متفاوت | تشخیص اسلات و ارسال دقیق مصوب؛ عدم حذف اشتباهی اسلات مجاز |
+| 342 | L22 | اجرای دوم پس از پایان اجرای اول با کوکی ماندگار | Jar جدید، عدم بازپخش یا ذخیره دائمی روی دیسک |
+| 343 | L23 | پایان اعتبار مجوز پیش از انقضای کوکی | جلوگیری از درخواست بعدی؛ عدم گسترش مهلت مجوز |
+| 344 | L24 | تطبیق قرارداد `legacy_tls_session` قدیمی | رفتار تاریخی unchanged؛ فیلد قدیمی پذیرش ماندگار/Domainدار جدید را ضمنی فعال نکند |
+| 345 | L25 | دو کوکی فاقد Secure در پروفایل حذف انتخابی | عدم ارسال واقعی هر دو در درخواست‌های بعدی، حتی پس از ذخیره خودکار Jar |
+| 346 | L26 | دو کوکی فاقد Secure در پروفایل پذیرش کامل | ارسال دقیق هر دو در مقصد و مسیر تصویب‌شده و عدم ارسال در مسیر/میزبان غیرمجاز |
+| 347 | L27 | کوکی اضافی ناشناخته در پروفایل پذیرش کامل | رد طبق سیاست پیش‌فرض؛ پذیرش چهار اسلات مجوز کوکی پنجم نیست |
+| 348 | L28 | مقادیر شاهد مصنوعی حساس در مسیرهای موفق و ناموفق | صفر نشت در گزارش، MCP، stderr/stdout و فایل‌های خروجی |
+| 354 | B01 | کوکی مجاز به مقصد مجاز | ارسال دقیق طبق اسلات |
+| 355 | B02 | مسیر خارج از محدوده | عدم ارسال |
+| 356 | B03 | میزبان خارج از محدوده | عدم ارسال |
+| 357 | B04 | تلاش ارسال کوکی Secure روی HTTP | جلوگیری از ارسال |
+| 358 | B05 | کوکی نادیده‌گرفته‌شده که موتور خودکار ذخیره کرده | حذف قطعی قبل از درخواست بعدی |
+| 359 | B06 | کوکی همنام در مسیرهای متفاوت | انتخاب مطابق سیاست و محدوده |
+| 360 | B07 | تزریق کوکی اضافی یا هدر دستی | جلوگیری از ارسال غیرمجاز |
+| 361 | B08 | دریافت Set-Cookie جدید در مرحله دوم | اجرای دوباره سیاست پیش از مرحله سوم |
+| 362 | B09 | بررسی درخواست واقعی دریافتی سرور آزمایشی | تطابق دقیق Cookie header؛ هیچ کوکی حذف‌شده یا غیرمجاز نباشد |
+| 363 | B10 | پایان موفق یا ناموفق اجرا | عدم باقی‌ماندن نشست قابل استفاده در اجرای بعدی |
+| 364 | B11 | تلاش ارسال کوکی فاقد Secure بدون مجوز همان مرحله | عدم ارسال حتی اگر در Jar مجاز نگهداری شده باشد |
+| 365 | B12 | موتور HTTP با رفتار خودکار CookieJar | کنترل روی درخواست نهایی مستقل از رفتار خودکار موتور |
+| 373 | C01 | کوکی منقضی | عدم ارسال |
+| 374 | C02 | تغییر مقدار کوکی مجاز | جایگزینی کنترل‌شده |
+| 375 | C03 | حذف با Max-Age=0 | حذف قطعی |
+| 376 | C04 | حذف کوکی ضروری در میانه عملیات | توقف مرحله وابسته |
+| 377 | C05 | پایان اعتبار نشست یا مجوز | جلوگیری از ادامه نامعتبر |
+| 378 | C06 | استفاده از نشست اجرای قبلی | رد |
+| 379 | C07 | اجرای هم‌زمان دو نشست | جداسازی کامل، عدم نشت |
+| 380 | C08 | Timeout یا خطا در میانه جریان | پاک‌سازی منابع و نشست |
+| 381 | C09 | مهلت کوکی بیش از مهلت اجرای شهاب | اعمال حد کوتاه‌تر و پاک‌سازی در پایان |
+| 387 | D01 | چهار فیلد پویای معتبر | استخراج دقیق هر چهار فیلد |
+| 388 | D02 | حذف فیلد ضروری | توقف پیش از درخواست وابسته |
+| 389 | D03 | دو فیلد ناسازگار با نام یکسان | تشخیص ابهام و توقف |
+| 390 | D04 | توکن معتبر ۱۲۸ کاراکتری مطابق پروفایل | استخراج و اتصال به اجرا |
+| 391 | D05 | طول توکن نامعتبر | رد |
+| 392 | D06 | قالب توکن نامعتبر | رد |
+| 393 | D07 | توکن منقضی | عدم ارسال POST |
+| 394 | D08 | توکن متعلق به نشست دیگر | رد و عدم پذیرش نتیجه |
+| 395 | D09 | شکست دریافت توکن | عدم ارسال POST |
+| 396 | D10 | وجود توکن تاریخی در HAR | عدم بازپخش |
+| 397 | D11 | تغییر توکن و فیلدها بین اجراها | استفاده فقط از داده تازه همان اجرا |
+| 398 | D12 | فرم با نام و تعداد فیلد متفاوت و توکن با قالب دیگر | موفقیت از طریق همان قابلیت عمومی و پیکربندی متفاوت |
+| 404 | E01 | مقادیر کاملاً رمزگشایی‌شده | تطبیق موفق |
+| 405 | E02 | مقادیر فارسی Percent-encoded | تطبیق موفق |
+| 406 | E03 | نمایش فاصله با `+` | تطبیق مطابق قرارداد فرم |
+| 407 | E04 | نمایش فاصله با `%20` | تطبیق موفق |
+| 408 | E05 | علامت مثبت واقعی `%2B` | حفظ معنای مثبت واقعی و رد تبدیل نادرست به فاصله |
+| 409 | E06 | فارسی همراه فاصله و علامت مثبت | حفظ دقیق معنا؛ نمونه‌ای که نقص نسخه d را آشکار کند |
+| 410 | E07 | پارامتر تکراری | حفظ تعداد و ترتیب |
+| 411 | E08 | مقدار خالی | حفظ دقیق |
+| 412 | E09 | اختلاف واقعی شهر | رد با HAR_CONFLICT |
+| 413 | E10 | جابه‌جایی ترتیب زوج‌ها | رد عدم تطابق |
+| 414 | E11 | رمزگذاری بدشکل، UTF-8 نامعتبر یا ابهام معنایی | رد |
+| 415 | E12 | فقط postData.text معتبر | استخراج موفق |
+| 416 | E13 | فقط params معتبر | پردازش طبق قرارداد مستند، رد ابهام |
+| 417 | E14 | پروفایل ALL و ۵۷ زوج مرتب | تطبیق موفق، دو SearchBtn |
+| 418 | E15 | مرجع تاریخی 100930 | بدون تغییر، موفق |
+| 419 | E16 | فایل اصلی قبل و بعد | SHA-256 یکسان |
+| 420 | E17 | اختلاف واقعی که پس از رمزگشایی چندباره ظاهراً برابر می‌شود | رد؛ عدم پذیرش برابری مبهم |
+| 426 | F01 | رد کوکی در مرحله اول | کد و مؤلفه دقیق؛ شمارش درخواست صحیح؛ عدم درخواست مرحله دوم |
+| 427 | F02 | فیلد فرم غایب/مبهم | تفکیک خطاها و شناسه فیلد بدون مقدار |
+| 428 | F03 | خطای توکن یا انقضا | کد دقیق و عدم POST |
+| 429 | F04 | شبکه، TLS، Timeout یا HTTP نامعتبر | تفکیک علت، داده ناموجود مشخص، عدم نشت |
+| 430 | F05 | شکست استخراج نتیجه | کد دقیق، عدم اعلام موفقیت |
+| 431 | F06 | مقادیر شاهد مصنوعی در همه کانال‌های گزارش | عدم وجود مقادیر خام یا نمایش برگشت‌پذیر آن‌ها |
+| 432 | F07 | خطای مسیر قدیمی | حفظ سازگاری قرارداد پاسخ و گزارش امن علت جزئی |
+| 486 | M01 | حذف کنترل Domain/مبدأ | |
+| 487 | M02 | حذف کنترل Path یا مرز مسیر | |
+| 488 | M03 | ارسال کوکی نادیده‌گرفته‌شده | |
+| 489 | M04 | باقی‌ماندن کوکی غیرمجاز در Jar | |
+| 490 | M05 | قبول کوکی فاقد Secure بدون opt-in | |
+| 491 | M06 | اجازه ارسال کوکی فاقد Secure روی HTTP یا downgrade | |
+| 492 | M07 | پذیرش ضمنی Domain یا Persistent به‌واسطه legacy_tls_session قدیمی | |
+| 493 | M08 | نادیده‌گرفتن Max-Age/Expires یا تمدید فراتر از مهلت اجرا | |
+| 494 | M09 | نشت کوکی ماندگار به اجرای بعدی | |
+| 495 | M10 | نادیده‌گرفتن ویژگی امنیتی ناسازگار (SameSite/Partitioned/پیشوند) | |
+| 496 | M11 | بازپخش توکن قدیمی یا متعلق به نشست دیگر | |
+| 497 | M12 | حذف کنترل اعتبار زمانی توکن | |
+| 498 | M13 | جابه‌جایی زوج‌ها یا حذف پارامتر تکراری (زیرسناریوهای مستقل) | |
+| 499 | M14 | پذیرش اختلاف واقعی یا برابری مبهم HAR | |
+| 500 | M15 | ارسال POST پس از شکست توکن | |
+| 501 | M16 | نشت نشست میان اجراهای هم‌زمان | |
+| 502 | M17 | ثبت مقدار خام کوکی یا توکن در گزارش | |
+| 503 | M18 | تبدیل خطای دقیق به خطای عمومی فاقد علت | |
+| 504 | M19 | باقی‌ماندن هدر Cookie خودکار خارج از سیاست علی‌رغم Jar ظاهراً صحیح | |
+| 505 | M20 | انتخاب کوکی همنام اشتباه از مسیر یا دامنه دیگر | |
+
+Owner authorized 10 active minutes from 16:24:14 UTC, max two unsuccessful fixes per issue. PR21 ccc870273b038e719021d1c598e2353ddb3b86d6 preflight on 00fc463d5fa8021e9f44e4d69759263be363d662 succeeded (session-cookie-evidence/preflight.json). Contract 19 behaviors / 223 lane pairs. Contract mapping supersedes preliminary routing. Prior inventory was 98 cases plus 20 mutation groups. Acceptance NOT_ASSESSED.
+R05 controls before execution (MISSION.md 68–79, 262–265, 400–420). HAR_CONFLICT = ordered representation mismatch including mixed and repeated decoding. HAR_ENCODING = malformed form percent or UTF-8. HAR_AMBIGUOUS = params only with multiple interpretations. HAR_NO_UNIQUE_MATCH = wrong template shape. Params alone are literal Unicode strings only when form decoding cannot change meaning. HAR parsing is local with zero dispatch.
+
+### dev11 partial checkpoint
+
+R05 E01–E17 use tests_candidate/test_session_cookie_har.py and scripts/owner_branches.py. KG urlencode FALLBACK_TO_TEXT, playbook 70–74, Python 3.12 urllib/parse.py 999–1015. JSON list pairs failed in test encoder, converted to tuples with order and expected data intact. See har-linux*.txt. Historical reference verified by Git blob.
+KG wheel VERIFIED_FILES_LOOKUP, engineering lessons 243–246 and scripts/post_candidate.py 6–10. Initial wildcard selected two incompatible wheel versions. Exact 0.2.7.dev11 installed offline into isolated copy of local dependencies after verify_wheel --candidate checked RECORD. Both builds identical.
+R01–R03 src/shahab_mcp_core/read_cookies.py and read_plan.py. New optional policy_v2 per slot requires exact secure and persistent booleans, mode required/optional/ignore, exact HttpOnly and SameSite. secure=false explicitly permits that non-Secure slot at approved HTTPS host only. Domain must equal approved host. No persistent storage. Ignore evicts immediately, optional missing omits header, mandatory missing stops. No extension of legacy_tls_session.
+KG cookie fallback, MISSION 179–180 and oracle/capture_protocol line 4, stdlib http/cookiejar.py 1468,1605. A01 Max-Age probe inherited a one-second offset, reset per subcase to approved t0. Expected absolute expiry unchanged. Linux focused-3.txt 37 methods including tests_candidate/test_session_cookie_policy.py and test_session_cookie_legacy.py. A06/A13 local verified TLS tests exercise receive/outgoing with real HTTPX Jar and peer headers only. These are not full I01/I02 or equivalent to independent acceptance. Negative layer probes still lack full transport evidence and distinct R06 diagnostics. No live readiness or new owner kit. All 165 original statuses unchanged.

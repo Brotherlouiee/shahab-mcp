@@ -1,0 +1,16 @@
+{
+  "identity": {
+    "mission_id": "POST-SESSION-COOKIE-PR20",
+    "contract_sha256": "13e3b5ddfc494e382aa832a320b081cd70ef7806b6d26cfa798692636fd5a0c2",
+    "candidate_commit": "00fc463d5fa8021e9f44e4d69759263be363d662"
+  },
+  "status": "CONTRACT_INTEGRITY_OK",
+  "required_requirements": 19,
+  "not_applicable_requirements": 0,
+  "required_behaviors": 19,
+  "required_test_lane_pairs": 223,
+  "acceptance": "NOT_ASSESSED",
+  "contract_schema_version": 3,
+  "effectiveness_plan": "DECLARED",
+  "test_implementation": "DEFERRED_TO_EXECUTION_AND_REVIEW"
+}

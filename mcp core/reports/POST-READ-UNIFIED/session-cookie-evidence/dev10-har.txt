@@ -1,0 +1,17 @@
+E01 1 True
+E02 1 True
+E03 1 False
+E04 1 True
+E05 1 True
+E05 2 False
+E06 1 False
+E06 2 True
+E07 1 True
+E08 1 True
+E09 1 False
+E10 1 False
+E11 1 True
+E11 2 encoding
+E11 3 False
+E17 1 True
+E17 2 True
