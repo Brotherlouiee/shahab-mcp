@@ -147,7 +147,7 @@
 - [شاهد سورس](https://github.com/Brotherlouiee/shahab-mcp/blob/089b5edec1629e164c1e0578ada208007ae6b31e/mcp%20core/src/shahab_mcp_core/read_plan.py#L55-L94)
 - مسئله: XPath فقط . / نام‌های محدود بدون namespace/attribute؛ CSS فقط tag.id/class و سه attr family، header extractor allowlist ثابت. معیار namespace و selector متنوع/multiple می‌خواهد.
 - اصلاح عمومی پیشنهادی: selector policy صریح و bounded بر library معتبر؛ allowlist per profile برای header، optional/cardinality typed.
-- آزمون پذیرش معتبر: XPath namespace و attribute/text، CSS descendant/data/หลาย values، header مصوب جدید.
+- آزمون پذیرش معتبر: XPath namespace و attribute/text، CSS descendant/data/multiple values، header مصوب جدید.
 - آزمون رد نامعتبر: ambiguous required scalar، external XPath function، malformed selector و secret خارج scope.
 
 ### R17 — STATIC_CONTRACT_CONFLICT
