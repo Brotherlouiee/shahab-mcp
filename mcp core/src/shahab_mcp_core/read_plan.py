@@ -54,7 +54,7 @@ def at(rule, index):
 
 def validate_source(source, step):
     kind = source["kind"]
-    extended_selector = source.get("version") == 2 and kind in ("css", "xpath")
+    extended_selector = source.get("version") == 2 and kind in ("css", "xpath", "header")
     extra = ({"version", "namespaces"} if kind == "xpath" else {"version"}) if extended_selector else set()
     check(set(source) == {"kind"} | SOURCES[kind] | extra)
     if kind=="decoded":
@@ -98,7 +98,12 @@ def validate_source(source, step):
         check(0 < len(source["form"]) <= 128 and 0 < len(source["name"]) <= 128
               and source["attr"] in ("value", "label", "data-code", "submit"))
     if kind == "header":
-        check(source["name"] in TOKEN_HEADERS | {"X-Next-Page", "X-Cursor"})
+        if extended_selector:
+            from .read_wire import trailer_fields
+            check(isinstance(source["name"], str) and source["name"].lower() in
+                  {name.lower() for name in trailer_fields(step.get("wire", {}))})
+        else:
+            check(source["name"] in TOKEN_HEADERS | {"X-Next-Page", "X-Cursor"})
     if kind == "cookie":
         check(source["name"] in step["set"])
     if "path" in source:
