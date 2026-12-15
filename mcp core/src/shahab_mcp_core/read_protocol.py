@@ -337,6 +337,7 @@ def _incremental_path(parts):
     """
     from .read_result import locate
     from copy import deepcopy
+    from heapq import heappush, heappop
     check(type(parts) is list and bool(parts))
     first=parts[0]
     check(type(first) is dict and set(first)-{"errors","extensions"}=={"data","hasNext"}
@@ -344,7 +345,7 @@ def _incremental_path(parts):
     data=deepcopy(first["data"])
     result={"data":data}
     errors=[]
-    pending=[]
+    pending={}
     def add_errors(obj):
         if "errors" in obj:
             graphql_errors(obj["errors"])
@@ -365,9 +366,19 @@ def _incremental_path(parts):
         array=locate(data,path[:-1])
         index=path[-1]
         check(type(array) is list and index>=len(array))
-        if index>len(array):
-            return False
-        array.extend(deepcopy(patch["items"]))
+        # One min-heap per resolved array, not repeated scans of all pending
+        # patches. Every patch is queued and drained at most once.
+        key=tuple(path[:-1])
+        heap,queued=pending.setdefault(key,([],{}))
+        check(index not in queued)
+        queued[index]=patch["items"]
+        heappush(heap,index)
+        while heap and heap[0]<=len(array):
+            start=heappop(heap)
+            check(start==len(array))
+            array.extend(deepcopy(queued.pop(start)))
+        if not heap:
+            del pending[key]
         return True
 
     for i,part in enumerate(parts):
@@ -390,13 +401,7 @@ def _incremental_path(parts):
                 check(bool(path) and type(path[-1]) is int and type(patch["items"]) is list
                       and bool(patch["items"]))
             add_errors(patch)
-            if not apply(patch):
-                pending.append(patch)
-            while pending:
-                remaining=[p for p in pending if not apply(p)]
-                if len(remaining)==len(pending):
-                    break
-                pending=remaining
+            apply(patch)
     check(not pending)
     if errors:
         result["errors"]=errors
