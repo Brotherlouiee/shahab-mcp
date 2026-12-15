@@ -94,6 +94,7 @@ def validate_schema(schema, depth):
     nodes = {}
     edges = {}
     refs = {}
+    anchors = {}
     maps = ("$defs", "definitions", "properties", "dependentSchemas")
     arrays = ("allOf", "anyOf", "oneOf", "prefixItems")
     singles = ("items", "contains", "not", "if", "then", "else", "additionalProperties",
@@ -106,18 +107,26 @@ def validate_schema(schema, depth):
         if type(value) is bool:
             return
         check(not value.keys() & {"$dynamicRef", "$recursiveRef", "$dynamicAnchor",
-                                  "$recursiveAnchor", "$anchor", "$id", "pattern", "patternProperties"})
+                                  "$recursiveAnchor", "$id", "pattern", "patternProperties"})
+        if "$anchor" in value:
+            anchor=value["$anchor"]
+            check(isinstance(anchor,str) and re.fullmatch(r"[A-Za-z_][A-Za-z0-9._-]*",anchor)
+                  and anchor not in anchors)
+            anchors[anchor]=path
         if "$schema" in value:
             check(not path and value["$schema"] == "https://json-schema.org/draft/2020-12/schema")
         if "$ref" in value:
             ref = value["$ref"]
-            check(isinstance(ref, str) and (ref == "#" or ref.startswith("#/"))
-                  and not re.search(r"%(?![0-9a-fA-F]{2})", ref))
-            decoded = unquote(ref[1:], errors="strict")
-            check(not decoded or decoded.startswith("/"))
-            parts = decoded[1:].split("/") if decoded else []
-            check(all(not re.search(r"~(?![01])", p) for p in parts))
-            refs[path] = tuple(p.replace("~1", "/").replace("~0", "~") for p in parts)
+            check(isinstance(ref,str) and ref.startswith("#")
+                  and not re.search(r"%(?![0-9a-fA-F]{2})",ref))
+            decoded=unquote(ref[1:],errors="strict")
+            if decoded and not decoded.startswith("/"):
+                check(re.fullmatch(r"[A-Za-z_][A-Za-z0-9._-]*",decoded))
+                refs[path]=decoded
+            else:
+                parts=decoded[1:].split("/") if decoded else []
+                check(all(not re.search(r"~(?![01])",p) for p in parts))
+                refs[path]=tuple(p.replace("~1","/").replace("~0","~") for p in parts)
 
         def child(value, suffix):
             target = path + suffix
@@ -141,6 +150,9 @@ def validate_schema(schema, depth):
 
     walk(schema, ())
     for path, target in refs.items():
+        if isinstance(target,str):
+            check(target in anchors)
+            target=anchors[target]
         check(target in nodes)
         edges[path].append(target)
     active, heights = set(), {}
