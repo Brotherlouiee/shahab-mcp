@@ -1,5 +1,6 @@
-"""Owner-run diagnostic against the source tree only. Exactly two GETs max.
-No POST dispatch, no historical wheel verification, no grant or acceptance claim.
+"""Owner-run public branch diagnostic against source only. Two GETs max.
+Default: prepare only. --send-post-once explicitly allows one public lookup POST.
+No historical wheel verification, Host grant or acceptance claim.
 """
 import argparse
 import json
@@ -90,15 +91,18 @@ def apply_observed_nonce_slots(rule):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--har",type=Path,required=True)
+    parser.add_argument("--send-post-once",action="store_true",help="Send one public branch lookup after both GETs and local validation")
     args=parser.parse_args()
     stage="source_identity"
     attempts=0
+    post_attempts=0
+    post_sent=0
     detail={}
     try:
         import httpx
         import shahab_mcp_core.read_cookies as cookies
         from shahab_mcp_core.read_plan import at,request_parts,capture,validate_plan
-        from shahab_mcp_core.read_result import document
+        from shahab_mcp_core.read_result import document,project
         from shahab_mcp_core.read_flow import ControlFailure
         from shahab_mcp_core.read_fields import charset
         from shahab_mcp_core.source import _PublicHTTPSHTTPTransport, _close_at_deadline
@@ -116,7 +120,7 @@ def main():
         validate_plan(rule,{"www.tourismbank.ir"},1000000)
         if [s["method"] for s in rule["steps"]]!=["GET","GET","POST"]:
             raise ValueError("wrong method sequence")
-        emit(stage=stage,status="PASS",strategy="selective",nonce_policy="observed_exact_scopes_ignore",max_gets=2,post_dispatch=False)
+        emit(stage=stage,status="PASS",strategy="selective",nonce_policy="observed_exact_scopes_ignore",max_gets=2,post_dispatch=args.send_post_once,max_posts=int(args.send_post_once))
         stored,secrets={},set()
         expires=min(time.time()+60,time.time()+rule["ttl"])
         with httpx.Client(verify=True,follow_redirects=False,trust_env=False,
@@ -124,23 +128,47 @@ def main():
                           timeout=httpx.Timeout(10,connect=10),
                           headers={"User-Agent":"Shahab-MCP-Core/0.2.0 (public-read-only)"}) as client:
             try:
-                for index in (0,1):
+                for index in (0,1,2) if args.send_post_once else (0,1):
                     step=at(rule,index)
                     stage=step["id"]+"_prepare"
                     body,mime,extra,until=request_parts(rule,step,stored,None,expires,client.cookies)
-                    if step["method"]!="GET" or urlsplit(step["url"]).hostname!="www.tourismbank.ir" or body is not None or time.time()>=until:
-                        raise ValueError("GET guard")
+                    if urlsplit(step["url"]).hostname!="www.tourismbank.ir" or time.time()>=until:
+                        raise ValueError("destination or deadline guard")
                     fields={"Accept":step["accept"],"Accept-Encoding":"identity",**extra}
-                    req=client.build_request("GET",step["url"],headers=fields,
+                    if index<2:
+                        if step["method"]!="GET" or body is not None:
+                            raise ValueError("GET guard")
+                    else:
+                        stage="post_prepare_only"
+                        if (not args.send_post_once or attempts!=2 or post_attempts
+                                or step["method"]!="POST" or step["url"]!=target
+                                or rule["effect"]!="public_read_only" or rule["operation"]!="branches"
+                                or rule["filters"]!={"province":"8","city":"1110"}
+                                or not isinstance(body,bytes) or not 0<len(body)<=rule["max_request_bytes"]
+                                or mime!="application/x-www-form-urlencoded"):
+                            raise ValueError("POST guard")
+                        pairs=parse_qsl(body.decode("ascii"),keep_blank_values=True,strict_parsing=True)
+                        if len(pairs)!=57 or [k for k,v in pairs]!=[p["name"] for p in step["codec"]["pairs"]]:
+                            raise ValueError("ordered form mismatch")
+                        fields["Content-Type"]=mime
+                        emit(stage=stage,status="PASS",form_pairs=len(pairs),body_bytes=len(body),
+                             cookie_header_present=bool(extra.get("Cookie")),get_attempts=attempts,post_sent=0)
+                    req=client.build_request(step["method"],step["url"],headers=fields,content=body,
                                              timeout=httpx.Timeout(min(10,max(0.1,until-time.time()))))
                     if "Cookie" not in fields:
                         req.headers.pop("Cookie",None)
-                    if str(req.url)!=step["url"] or req.content or any(req.headers.get(k)!=v for k,v in fields.items()):
+                    if str(req.url)!=step["url"] or req.content!=(body or b"") or any(req.headers.get(k)!=v for k,v in fields.items()):
                         raise ValueError("wire mismatch")
                     stage=step["id"]+"_http"
-                    attempts+=1
                     detail={}
+                    if index<2:
+                        attempts+=1
+                    else:
+                        post_attempts=1
+                        post_sent=None  # delivery unknown until response headers
                     with closing(client.send(req,stream=True,follow_redirects=False)) as res, _close_at_deadline(res,max(0,until-time.time())) as deadline_expired:
+                        if index==2:
+                            post_sent=1
                         detail={"http_status":res.status_code}
                         if res.status_code!=200 or res.headers.get("content-encoding","identity").lower()!="identity":
                             raise ValueError("HTTP status or encoding")
@@ -171,6 +199,20 @@ def main():
                     stage=step["id"]+"_binding"
                     detail={}
                     doc=document(SimpleNamespace(content_type=step["accept"],body=bytes(payload)))
+                    if index==2:
+                        stage="post_projection"
+                        status,rows=project(doc,rule["result"],step["accept"],rule["resources"])
+                        from shahab_mcp_core.read_projection import check_no_secrets
+                        check_no_secrets(rows,secrets)
+                        if status!="ok" or not rows:
+                            emit(stage=stage,status="BLOCKED",projection_status=status,rows=len(rows),
+                                 get_attempts=attempts,post_attempts=post_attempts,post_sent=post_sent)
+                            return 2
+                        emit(stage=stage,status="PASS",rows=len(rows),fields=list(rule["result"]["fields"].values()),
+                             items=rows)
+                        emit(status="LIVE_POST_OK",get_attempts=attempts,post_attempts=post_attempts,post_sent=post_sent,
+                             rows=len(rows),scope="province_8_city_1110_one_page",mode="source_only")
+                        return 0
                     capture(rule,step,doc,headers,changed,stored,secrets,time.time())
                     emit(stage=stage,status="PASS",bindings_ready=len(stored))
                 stage="post_prepare_only"
@@ -188,7 +230,7 @@ def main():
                 client.cookies.clear()
     except Exception as exc:
         # Never output exception messages, headers, body, raw token or cookie.
-        out={"status":"BLOCKED","stage":stage,"error_type":type(exc).__name__,"get_attempts":attempts,"post_sent":0,**detail}
+        out={"status":"BLOCKED","stage":stage,"error_type":type(exc).__name__,"get_attempts":attempts,"post_attempts":post_attempts,"post_sent":post_sent,**detail}
         out["frames"]=[{"file":Path(f.filename).name,"line":f.lineno,"function":f.name}
                        for f in traceback.extract_tb(exc.__traceback__)[-8:]]
         control=getattr(exc,"control",None)
