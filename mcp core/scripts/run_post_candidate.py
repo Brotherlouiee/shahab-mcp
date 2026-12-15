@@ -193,7 +193,10 @@ class OwnerReadFailure(Exception):
         self.requests = requests
         self.code = code if code in {"tls_error","timeout","invalid_read_flow","invalid_read_response",
             "network_error","response_too_large","read_denied","invalid_projection","invalid_content_type",
-            "http_error","invalid_response","invalid_read_result","access_denied"} else "read_rejected"
+            "http_error","invalid_response","invalid_read_result","access_denied",
+            "unsupported_charset","unsupported_content_encoding","unsupported_content_type",
+            "empty_response","read_wire_mismatch","deadline_exceeded","redirect_unauthorized",
+            "unexpected_http_status","blocked","request_budget_authority_error","dns_error"} else "read_rejected"
         super().__init__(self.code)
 
 

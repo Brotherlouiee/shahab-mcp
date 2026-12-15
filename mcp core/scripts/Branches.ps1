@@ -37,5 +37,6 @@ if (!(Test-Path -LiteralPath $Marker) -or (Get-Content -Raw -LiteralPath $Marker
     Set-Content -LiteralPath $Marker -Value $IndexHash -Encoding ascii
 }
 $Options = @("$Root/scripts/owner_branches.py", '--out', $OutDir)
-if ($Offline) { $Options += '--offline' } else { $Options += @('--har', $Har) }
+if ($Offline) { $Options += '--offline' }
+if ($Har) { $Options += @('--har', $Har) }
 Invoke-CheckedPython @Options

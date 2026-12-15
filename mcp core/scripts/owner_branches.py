@@ -1,5 +1,7 @@
 """Owner-local, single-run public branch lookup. No HAR replay or credentials."""
 import argparse
+import base64
+from types import SimpleNamespace
 import asyncio
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
@@ -40,13 +42,33 @@ def submits(values):
     return tuple(values)
 
 
-def capture(path):
+def historical_projection(content, rule):
+    """Read public table structure locally. Never store a captured response or its values."""
+    from shahab_mcp_core.read_result import document, project
+    if not content.get("text"):
+        return dict(status="BODY_UNAVAILABLE")
+    if content.get("mimeType","").split(";")[0].lower()!="text/html":
+        return dict(status="UNEXPECTED_MEDIA")
+    try:
+        body=content["text"].encode("utf-8")
+        if content.get("encoding")=="base64":
+            body=base64.b64decode(body,validate=True)
+        if len(body)>rule["max_bytes"]:
+            return dict(status="EXCEEDS_RESPONSE_BUDGET")
+        doc=document(SimpleNamespace(content_type="text/html",body=body))
+        status,rows=project(doc,rule["result"],"text/html",rule["resources"])
+        return dict(status=status,records=len(rows),fields=len(rule["result"]["fields"]))
+    except (ValueError,KeyError,TypeError,IndexError):
+        return dict(status="TABLE_REJECTED")
+
+
+def capture(path, checks=None):
     # Only extract public label values for the exact witnessed search.
     entries = json.loads(path.read_text(encoding="utf-8-sig"))["log"]["entries"]
     rule = template("policy")["reads"][0]
     pairs = rule["steps"][-1]["codec"]["pairs"]
     matches = set()
-    for item in entries:
+    for index,item in enumerate(entries):
         req = item["request"]
         if req["method"]!="POST" or item["response"]["status"]!=200:
             continue
@@ -69,8 +91,16 @@ def capture(path):
             continue
         require(values[47][1]==values[50][1]=="","EMPTY_FIELDS")
         matches.add((page(url),submits([values[55][1],values[56][1]])))
+        if checks is not None:
+            result_profile(rule)
+            checks.append(dict(entry=index,projection=historical_projection(
+                item["response"].get("content",{}),rule)))
     require(len(matches)==1,"HAR_NO_UNIQUE_MATCH")
     return matches.pop()
+
+
+def result_profile(rule):
+    rule["result"].update(path=["table","div#no-more-tables > table"],selector="css",unique=["number"])
 
 
 def build(initial, target, labels, nonce_query, evidence, run_id, seconds=600):
@@ -100,7 +130,7 @@ def build(initial, target, labels, nonce_query, evidence, run_id, seconds=600):
             "source":source,"name":field,"to":"body","ttl":90,"optional":False,"schema":{"type":"string"}})
         codec["schema"]["properties"][field]={"type":"string"}
         codec["schema"]["required"].append(field)
-    rule["result"].update(path=["table","div#no-more-tables > table"],selector="css",unique=["number"])
+    result_profile(rule)
     expires=(datetime.now(timezone.utc)+timedelta(seconds=seconds)).isoformat()
     rule.update(evidence=evidence,expires=expires)
     policy.update(expires=expires)
@@ -180,7 +210,7 @@ def review(docs,artifact,root,ask=input):
     rule=docs[2]["reads"][0]
     for step in rule["steps"]:
         print(step["method"],step["url"])
-    print("Public submit labels:",json.dumps([p["value"] for p in rule["steps"][-1]["codec"]["pairs"][-2:]]))
+    print("Public submit labels:",json.dumps([p["value"] for p in rule["steps"][-1]["codec"]["pairs"][-2:]],ensure_ascii=False))
     print("Read-only evidence reference:",rule["evidence"],"Expires:",rule["expires"])
     print("Proposed one-time approval SHA256:",pin)
     if ask("Owner only. To authorize this exact read type APPROVE "+pin[:12]+" : ").strip()!="APPROVE "+pin[:12]:
@@ -207,15 +237,23 @@ def main():
         stage="offline_branch_sdk"
         result=asyncio.run(rehearsal(artifact))
         print(json.dumps(result))
-        if ns.offline:
+        if ns.offline and not ns.har:
             return
         stage="local_har"
         require(ns.har and ns.har.is_file())
-        target,labels=capture(ns.har)
+        checks=[]
+        target,labels=capture(ns.har,checks)
+        print("HISTORICAL HAR ONLY",json.dumps(checks))
+        if ns.offline:
+            if not any(c["projection"]["status"]=="ok" for c in checks):
+                raise SystemExit(4)
+            return
+        if not sys.stdin.isatty():
+            raise PermissionError("interactive owner required")
         print("Matched one distinct public search. Initial GET proposed from the POST page:", target)
         print("The original GET and cookie requirements are not established by the sanitized capture.")
         start=input("Initial public form URL (Enter to confirm the displayed URL): ").strip() or target
-        evidence=input("Owner read-only evidence reference (e.g. local HAR entry number, no secrets): ").strip()
+        evidence="local-public-branch-HAR-entry-"+str(checks[-1]["entry"])
         stage="offline_preflight"
         matrix=asyncio.run(runner.preflight(artifact))
         require(matrix["status"]=="PREFLIGHT_PASS")
@@ -226,6 +264,7 @@ def main():
         docs=build(start,target,labels,str(int(datetime.now(timezone.utc).timestamp()*1000)),evidence,run_id)
         stage="owner_review"
         folder,pin=review(docs,artifact,root)
+        put(root/"historical-check.json",checks)
         stage="ready"
         require(asyncio.run(execute(folder,artifact,pin,True))["status"]=="READY_FOR_APPROVED_LIVE")
         print("READY_FOR_APPROVED_LIVE. Output folder:",root)
@@ -240,8 +279,11 @@ def main():
             raise SystemExit(3)
     except (Exception,KeyboardInterrupt) as error:
         report=dict(status="BLOCKED",stage=stage)
+        while isinstance(error,BaseExceptionGroup) and len(error.exceptions)==1:
+            error=error.exceptions[0]
         if isinstance(error,runner.OwnerReadFailure):
-            report.update(code=error.code,requests=error.requests)
+            report.update(code=error.code,requests=error.requests,
+                          last_attempt={0:"before_dispatch",1:"form",2:"nonce",3:"search"}.get(error.requests,"unknown"))
         elif isinstance(error,ValueError) and str(error) in {
                 "PAGE","PUBLIC_CAMPAIGN","SUBMIT_VALUES","HAR_CONFLICT","EMPTY_FIELDS",
                 "HAR_NO_UNIQUE_MATCH","READ_ONLY_REFERENCE"}:

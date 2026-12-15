@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/tmp/branchrun.py", line 5, in <module>
+    print(b.asyncio.run(b.rehearsal(json.load(open('/tmp/preflight10'))['artifact'])))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "<REPO>/mcp core/scripts/owner_branches.py", line 158, in rehearsal
+    outcome=await runner.run(folder,folder,policy,artifact,scenario="owner-branches",expected_rows=20)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/mcp core/scripts/run_post_candidate.py", line 257, in run
+    from r01_fixture import SECRETS
+ModuleNotFoundError: No module named 'r01_fixture'
