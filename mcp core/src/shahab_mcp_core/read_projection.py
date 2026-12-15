@@ -88,9 +88,16 @@ def validate(profile,mime,caps):
         _predicate(error["success"],caps)
         for predicate in error["failures"]:
             _predicate(predicate,caps)
-        for path in error["data_paths"]:
+        paths=set()
+        for declaration in error["data_paths"]:
+            check(type(declaration) is dict and set(declaration)=={"path","schema","evidence"}
+                  and type(declaration["evidence"]) is str and bool(declaration["evidence"].strip()))
+            path=declaration["path"]
             _path(path,caps)
-            check(bool(path))
+            check(bool(path) and tuple(path) not in paths)
+            paths.add(tuple(path))
+            _closed(declaration["schema"])
+            validate_schema(declaration["schema"],caps["depth"])
         if mime in XML_MEDIA:
             check(len(profile["path"])>=2 and all(type(k) is str for k in profile["path"]))
             check(all(type(k) is str for p in ex.values() for k in p))
@@ -134,13 +141,14 @@ def _error_gate(doc,profile,mime):
         return
     matches=_xml_matches if mime in XML_MEDIA else _matches
     check(matches(doc,error["success"]) and not any(matches(doc,p) for p in error["failures"]))
-    data_paths={tuple(p) for p in error["data_paths"]}
+    from .read_fields import schema_validator
+    data_paths={tuple(p["path"]):schema_validator(p["schema"]) for p in error["data_paths"]}
     if mime=="application/json":
         if isinstance(doc,dict):
             check(doc.get("ok") is not False)
             for key in ("error","errors"):
                 if key in doc:
-                    check((key,) in data_paths)
+                    check((key,) in data_paths and data_paths[(key,)].is_valid(doc[key]))
     else:
         # SOAP Fault is a protocol failure regardless of the supplied policy.
         stack=[(doc,())]
@@ -148,7 +156,7 @@ def _error_gate(doc,profile,mime):
             node,path=stack.pop()
             check(node.tag not in {f"{{{ns}}}Fault" for ns in _SOAP})
             if node.tag.rsplit("}",1)[-1].lower() in ("fault","error","errors"):
-                check(bool(path) and path in data_paths)
+                check(bool(path) and path in data_paths and data_paths[path].is_valid(scalar(node)))
             stack.extend((child,path+(child.tag,)) for child in node)
 
 def project(doc,profile,mime,caps):
