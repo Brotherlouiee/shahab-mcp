@@ -417,9 +417,13 @@ def validate_plan(r, domains, limit):
                 continue
             if key=="Last-Event-ID":
                 check("resources" in r and i==len(steps)-1 and decoder and decoder["format"]=="sse"
-                      and re.fullmatch(r"0|[1-9][0-9]{0,17}",value)
-                      and type(decoder["options"].get("resume_after")) is int
-                      and decoder["options"]["resume_after"]==int(value))
+                      and "resume_after" in decoder["options"])
+                options=decoder["options"]
+                if "sse_mode" in options:
+                    check(bool(field_value(value)) and options["resume_after"]==value)
+                else:
+                    check(re.fullmatch(r"0|[1-9][0-9]{0,17}",value)
+                          and type(options["resume_after"]) is int and options["resume_after"]==int(value))
                 continue
             if key in ("Accept-Language","Accept-Charset"):
                 for item in value.split(","):
