@@ -27,8 +27,11 @@ class NonceScope(unittest.TestCase):
         cookies2=[
             "www_tourismbank_ir_analytic_key=fixture-second; Secure; HttpOnly; HttpOnly; SameSite=Strict",
             "TO01fe85e3=fixture-noise2; Domain=www.tourismbank.ir; Path=/"]
-        with httpx.Client(transport=httpx.MockTransport(lambda req:httpx.Response(200,headers=[
-                ("Set-Cookie",v) for v in (cookies2 if req.url.path=="/fa/index.php" else cookies1)]))) as client:
+        cookies3=["TO01fe85e3=fixture-noise3; Domain=www.tourismbank.ir; Path=/"]
+        def respond(req):
+            values=cookies3 if req.method=="POST" else cookies2 if req.url.path=="/fa/index.php" else cookies1
+            return httpx.Response(200,headers=[("Set-Cookie",v) for v in values])
+        with httpx.Client(transport=httpx.MockTransport(respond)) as client:
             response=client.get(first["url"])
             detail={}
             receive(rule,first,client.cookies,response.headers,detail)
@@ -43,3 +46,24 @@ class NonceScope(unittest.TestCase):
                              {("SAMANPORTALSID","/"),("www_tourismbank_ir_analytic_key","/fa/page")})
             header,_=outgoing(rule,post,client.cookies,time.time()+60)
             self.assertEqual(header,"SAMANPORTALSID=fixture-session; www_tourismbank_ir_analytic_key=fixture-initial")
+
+            response=client.post(post["url"],headers={"Cookie":header})
+            detail={}
+            receive(rule,post,client.cookies,response.headers,detail)
+            self.assertEqual(detail,dict(received=1,accepted=0,ignored=1,rejected=0))
+            self.assertEqual({(c.name,c.path) for c in client.cookies.jar},
+                             {("SAMANPORTALSID","/"),("www_tourismbank_ir_analytic_key","/fa/page")})
+
+    def test_terminal_unapproved_scope_fails_closed(self):
+        rule=self.fixture()
+        post=rule["steps"][2]
+        for cookie in ("TO01fe85e3=fixture-noise3; Domain=www.tourismbank.ir; Path=/fa",
+                       "unknown=fixture-noise3; Path=/"):
+            with self.subTest(cookie=cookie),httpx.Client(transport=httpx.MockTransport(
+                    lambda req:httpx.Response(200,headers={"Set-Cookie":cookie}))) as client:
+                response=client.post(post["url"])
+                detail={}
+                with self.assertRaises(ValueError):
+                    receive(rule,post,client.cookies,response.headers,detail)
+                self.assertEqual(detail,dict(received=1,accepted=0,ignored=0,rejected=1))
+                self.assertEqual(len(client.cookies.jar),0)
