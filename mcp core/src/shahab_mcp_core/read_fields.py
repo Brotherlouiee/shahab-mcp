@@ -72,17 +72,101 @@ def ordered(codec, values, cap):
 
 
 def validate_schema(schema, depth):
-    def local(value, level):
+    """Draft 2020-12 local, acyclic references; no dynamic retrieval.
+
+    Reference targets must be actual schema locations. This is deliberately
+    not yet full recursive/dynamic-reference or regex vocabulary support.
+    Retain the approved structural depth budget for the expanded schema.
+    """
+    import re
+    from urllib.parse import unquote
+
+    def structural_depth(value, level):
         check(level <= depth)
-        if isinstance(value,dict):
-            check(not value.keys() & {"$ref","$dynamicRef","$recursiveRef","$id","$schema","pattern","patternProperties"})
+        if isinstance(value, dict):
             for item in value.values():
-                local(item,level+1)
-        elif isinstance(value,list):
+                structural_depth(item, level+1)
+        elif isinstance(value, list):
             for item in value:
-                local(item,level+1)
-    local(schema,0)
+                structural_depth(item, level+1)
+
+    structural_depth(schema, 0)
+    nodes = {}
+    edges = {}
+    refs = {}
+    maps = ("$defs", "definitions", "properties", "dependentSchemas")
+    arrays = ("allOf", "anyOf", "oneOf", "prefixItems")
+    singles = ("items", "contains", "not", "if", "then", "else", "additionalProperties",
+               "propertyNames", "unevaluatedItems", "unevaluatedProperties", "contentSchema")
+
+    def walk(value, path):
+        check(type(value) in (dict, bool))
+        nodes[path] = value
+        edges[path] = []
+        if type(value) is bool:
+            return
+        check(not value.keys() & {"$dynamicRef", "$recursiveRef", "$dynamicAnchor",
+                                  "$recursiveAnchor", "$anchor", "$id", "pattern", "patternProperties"})
+        if "$schema" in value:
+            check(not path and value["$schema"] == "https://json-schema.org/draft/2020-12/schema")
+        if "$ref" in value:
+            ref = value["$ref"]
+            check(isinstance(ref, str) and (ref == "#" or ref.startswith("#/"))
+                  and not re.search(r"%(?![0-9a-fA-F]{2})", ref))
+            decoded = unquote(ref[1:], errors="strict")
+            check(not decoded or decoded.startswith("/"))
+            parts = decoded[1:].split("/") if decoded else []
+            check(all(not re.search(r"~(?![01])", p) for p in parts))
+            refs[path] = tuple(p.replace("~1", "/").replace("~0", "~") for p in parts)
+
+        def child(value, suffix):
+            target = path + suffix
+            edges[path].append(target)
+            walk(value, target)
+
+        for key in maps:
+            if key in value:
+                check(type(value[key]) is dict)
+                for name, subschema in value[key].items():
+                    check(isinstance(name, str))
+                    child(subschema, (key, name))
+        for key in arrays:
+            if key in value:
+                check(type(value[key]) is list)
+                for index, subschema in enumerate(value[key]):
+                    child(subschema, (key, str(index)))
+        for key in singles:
+            if key in value:
+                child(value[key], (key,))
+
+    walk(schema, ())
+    for path, target in refs.items():
+        check(target in nodes)
+        edges[path].append(target)
+    active, heights = set(), {}
+
+    def expanded_height(path):
+        check(path not in active)
+        if path in heights:
+            return heights[path]
+        active.add(path)
+        # Bound recursion before visiting the next graph edge.
+        check(len(active) <= depth+1)
+        height = 1 + max((expanded_height(child) for child in edges[path]), default=0)
+        check(height <= depth+1)
+        active.remove(path)
+        heights[path] = height
+        return height
+
+    expanded_height(())
     Draft202012Validator.check_schema(schema)
+
+
+def schema_validator(schema):
+    """Always use an offline registry; even a bad reference cannot fetch a URI."""
+    from referencing import Registry
+    validate_schema(schema, CAPACITY["depth"])
+    return Draft202012Validator(schema, registry=Registry())
 
 
 def validate_fields(codec, fields, cap):
@@ -125,13 +209,13 @@ def validate_fields(codec, fields, cap):
 
 
 def encode(codec, values, cap):
-    check(Draft202012Validator(codec["schema"]).is_valid(values))
+    check(schema_validator(codec["schema"]).is_valid(values))
     if codec["kind"]=="ordered":
         return ordered(codec,values,cap), "application/x-www-form-urlencoded", {}
     from .read_payload import pack, mime, template
     value=template(codec["template"],values)
     if "document_schema" in codec:
-        check(Draft202012Validator(codec["document_schema"]).is_valid(value))
+        check(schema_validator(codec["document_schema"]).is_valid(value))
     if codec["format"]=="multipart" and any(part.get("media")=="application/http" for part in value):
         from .read_payload import http_batch
         http_batch(value,codec["options"]["targets"])
