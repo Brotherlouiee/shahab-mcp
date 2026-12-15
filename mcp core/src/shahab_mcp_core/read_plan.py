@@ -415,6 +415,13 @@ def validate_plan(r, domains, limit):
                 check(decoder["format"]==codec["format"]=="multipart"
                       and all(x["media"]=="application/http" for x in codec["template"])
                       and decoder["options"]["http_ids"]==[x["headers"]["Content-ID"] for x in codec["template"]])
+            if codec.get("format","").startswith("thrift-") and "schema" in codec["options"]:
+                from .read_thrift import validate as validate_thrift
+                opts = codec["options"]
+                validate_thrift(opts, cap)
+                check(i==len(steps)-1 and codec["kind"]=="payload" and "protocol" not in codec
+                      and codec["template"]["method"]==opts["schema"]["method"]
+                      and decoder==dict(format=codec["format"],media=codec["media"],options=opts))
             from . import read_legacy
             if codec.get("format") in read_legacy.MEDIA:
                 check(i == len(steps)-1 and codec["kind"] == "payload"
@@ -685,6 +692,9 @@ def run_plan(client, session, run, rule, expires, limit):
                 message["Content-Type"]=headers["content-type"]
                 check([v for k,v in message.get_params() if k=="boundary"]==[decoder["options"]["boundary"]])
             doc = streamed[0] if streamed else unpack(decoder["format"],result.body,decoder["options"])
+            if decoder["format"].startswith("thrift-") and "schema" in decoder["options"]:
+                check(set(doc)=={"success"})
+                doc = doc["success"] if isinstance(doc["success"], list) else [doc["success"]]
             if decoder["format"] in ("html","xhtml"):
                 from bs4 import BeautifulSoup
                 if decoder["format"] == "xhtml":

@@ -97,6 +97,11 @@ def inputs(folder, policy, wheel):
             for line in legacy.read_text().splitlines():
                 key, version = line.split("==")
                 require(md.version(key) == version)
+        formats = HERE.parent/"requirements-post-formats.lock"
+        require(digest(formats) == strict_loads(candidate.MANIFEST.read_bytes())["format_lock"]["sha256"])
+        for line in formats.read_text().splitlines():
+            key, version = line.split("==")
+            require(md.version(key) == version)
         require(not plan.get("unresolved"))
         require(not any("provider" in step for step in rule["steps"]), "credential provider unavailable")
         require(not any("network" in step.get("wire",{}) for step in rule["steps"]), "network profile unavailable")
@@ -184,6 +189,8 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
     if policy["version"]==4:
         lock=HERE.parent/"requirements-post-optional-v2.lock"
         pins[lock]=digest(lock)
+        formats = HERE.parent/"requirements-post-formats.lock"
+        pins[formats] = digest(formats)
         legacy = legacy_lock(rule)
         if legacy:
             pins[legacy] = digest(legacy)

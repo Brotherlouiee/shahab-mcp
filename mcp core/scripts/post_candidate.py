@@ -33,6 +33,7 @@ def manifest():
         raise ValueError("unexpected candidate build inputs")
     return dict(distribution=project["project"]["name"], version=VERSION,
                 status="CANDIDATE_PENDING_OWNER", legacy_lock=describe(ROOT / "scripts/requirements-post-legacy.lock"),
+                format_lock=describe(ROOT / "scripts/requirements-post-formats.lock"),
                 optional_lock=describe(ROOT / "scripts/requirements-post-optional-v2.lock"), wheel=describe(WHEEL), lock=describe(LOCK),
                 dependencies=project["project"]["dependencies"],
                 build=dict(python="3.12", backend=project["build-system"], source_date_epoch=0,

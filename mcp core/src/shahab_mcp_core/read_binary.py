@@ -9,6 +9,9 @@ FORMATS={"flatbuffers","capnp","thrift-binary","thrift-compact","thrift-json"}
 
 
 def record(kind,opts,*,value=None,raw=None):
+    if kind.startswith("thrift-") and "schema" in opts:
+        from .read_thrift import message
+        return message(kind, opts, value=value, raw=raw)
     names=opts["fields"]
     check(isinstance(names,list) and 1<=len(names)<=128 and len(set(names))==len(names)
           and all(re.fullmatch(r"[a-z][A-Za-z0-9]{0,62}",n) for n in names))
