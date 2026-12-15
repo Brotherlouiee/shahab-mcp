@@ -445,7 +445,7 @@ def validate_plan(r, domains, limit):
             for key, name in step["mapping"].items():
                 spec = schema["properties"][name]
                 if extended:
-                    check(read_fields.Draft202012Validator(spec).is_valid(r["filters"][key]))
+                    check(read_fields.schema_validator(schema).evolve(schema=spec).is_valid(r["filters"][key]))
                 else:
                     _validate(spec, r["filters"][key], codec["kind"], [1024], 1)
                 if key == "sort":
