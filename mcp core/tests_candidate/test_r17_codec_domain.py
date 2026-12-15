@@ -23,14 +23,9 @@ class ProtobufDomain(unittest.TestCase):
             unpack("protobuf",raw,opts)
         with self.assertRaises(Exception):
             unpack("protobuf",raw[:-1],dict(opts,unknown="skip"))
-    def test_host_unknown_fields_never_projected(self):
+    def test_host_exact_protobuf_request(self):
         opts=dict(self.options(),unknown="skip")
-        def setup(p):
-            rule=payload_plan(p,"protobuf","application/x-protobuf",{"name":"A"},opts,
-                dict(format="protobuf",media="application/x-protobuf",options=opts))
-            rule["result"]["path"]=[]
-        # Exercise the actual request path; response projection uses a separate
-        # JSON response to avoid inventing a list-shaped protobuf descriptor.
+        # Exercise the actual request path with exact wire bytes.
         def request_setup(p):
             rule=payload_plan(p,"protobuf","application/x-protobuf",{"name":"A"},opts)
         def respond(req):
@@ -137,3 +132,48 @@ class ASN1Domain(unittest.TestCase):
         self.assertTrue(unpack("tlv",bytes.fromhex("8501ff"),opts))
         with self.assertRaises(ValueError):
             unpack("tlv",bytes.fromhex("8601ff"),opts)
+
+
+    def test_host_typed_asn1_response(self):
+        opts=dict(schema=dict(type="sequence-of",element=dict(type="sequence",fields=[
+            dict(name="name",schema={"type":"utf8"},optional=False),
+            dict(name="code",schema={"type":"integer"},optional=False)])),depth=8,items=32)
+        decoder=dict(format="der",media="application/asn1",options=opts)
+        raw=bytes.fromhex("300830060c0141020101")
+        def setup(p):
+            payload_plan(p,"json","application/json",{},decoder=decoder)
+        with exercise(lambda req:httpx.Response(200,headers={"Content-Type":"application/asn1"},content=raw),
+                      change=setup) as (app,host,sent):
+            self.assertEqual(search(app).data["items"],[{"name":"A"}])
+            self.assertEqual(len(sent),1)
+
+
+class ProtobufResponse(unittest.TestCase):
+    def test_actual_decoder_policy_and_nested_unknown_field(self):
+        from google.protobuf import descriptor_pb2 as pb
+        files=pb.FileDescriptorSet()
+        f=files.file.add(name="envelope.proto",syntax="proto3")
+        row=f.message_type.add(name="Row")
+        row.field.add(name="name",number=1,type=9,label=1)
+        env=f.message_type.add(name="Envelope")
+        env.field.add(name="items",number=1,type=11,type_name=".Row",label=3)
+        descriptor=files.SerializeToString()
+        opts=dict(descriptor=base64.b64encode(descriptor).decode(),sha256=hashlib.sha256(descriptor).hexdigest(),
+                  message="Envelope")
+        # Envelope.items contains a Row with one known string and unknown
+        # varint field. The envelope also contains a separate unknown field.
+        raw=bytes.fromhex("0a050a014110071009")
+        for policy in ("reject","skip"):
+            def setup(p):
+                decoder=dict(format="protobuf",media="application/x-protobuf",options=dict(opts,unknown=policy))
+                rule=payload_plan(p,"json","application/json",{},decoder=decoder)
+                rule["result"]["path"]=["items"]
+            with self.subTest(policy=policy),exercise(lambda req:httpx.Response(200,
+                    headers={"Content-Type":"application/x-protobuf"},content=raw),change=setup) as (app,host,sent):
+                if policy=="skip":
+                    self.assertEqual(search(app).data["items"],[{"name":"A"}])
+                else:
+                    with self.assertRaises(SourceError):
+                        search(app)
+                self.assertEqual(len(sent),1)
+                self.assertEqual(host.reserved,0)
