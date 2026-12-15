@@ -46,14 +46,20 @@ def har_pairs(post):
             require(isinstance(text, str) and not re.search(r"%(?![0-9a-fA-F]{2})", text),
                     "HAR_ENCODING")
             text.encode("utf-8")
-            raw = parse_qsl(text, keep_blank_values=True, strict_parsing=True, errors="strict")
+            try:
+                raw = parse_qsl(text, keep_blank_values=True, strict_parsing=True, errors="strict")
+            except (ValueError, UnicodeError):
+                raise ValueError("HAR_ENCODING") from None
             if params is None:
                 return raw
         require(isinstance(params, list), "HAR_ENCODING")
         pairs = []
         for field in params:
             require(isinstance(field, dict), "HAR_ENCODING")
-            pair = (field.get("name"), field.get("value", ""))
+            # HAR may omit value; that is incomplete evidence, not an observed
+            # empty value. Never silently synthesize a field from it.
+            require("name" in field and "value" in field, "HAR_INCOMPLETE")
+            pair = (field["name"], field["value"])
             for part in pair:
                 require(isinstance(part, str), "HAR_ENCODING")
                 part.encode("utf-8")
