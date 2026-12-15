@@ -201,19 +201,24 @@ def build(initial, target, labels, nonce_query, evidence, run_id, seconds=600):
     return bank,plan,policy
 
 
-def configure_session(docs, strategy):
+def configure_session(docs, strategy, modes=None):
     """Apply the exact reviewed slots to the existing generic step policy."""
-    require(strategy in ("selective","full"), "COOKIE_STRATEGY")
+    require(strategy in ("selective","full","explicit"), "COOKIE_STRATEGY")
     rule = docs[2]["reads"][0]
     host = urlsplit(rule["steps"][0]["url"]).hostname
     initial, nonce, post = rule["steps"]
     slots = {}
     profiles = strict_loads((TEMPLATES/"tourism"/"session-slots.json").read_bytes())
+    if strategy=="explicit":
+        require(type(modes) is dict and set(modes)==set(profiles) and
+                all(v in ("required","optional","ignore") for v in modes.values()),"COOKIE_MODES")
+    else:
+        require(modes is None,"COOKIE_MODES")
     for name,attrs in profiles.items():
         path = attrs["path"]
         domain = None if attrs["host_only"] else host
         secure, http_only, persistent = attrs["secure"], attrs["http_only"], attrs["persistent"]
-        mode = "required" if secure or strategy == "full" else "ignore"
+        mode = modes[name] if strategy=="explicit" else ("required" if secure or strategy == "full" else "ignore")
         spec = dict(name=name, origin=host, domain=domain, path=path, http_only=http_only,
                     policy_v2=dict(mode=mode, secure=secure, persistent=persistent))
         if "same_site" in attrs:
@@ -221,7 +226,7 @@ def configure_session(docs, strategy):
         slots[name] = spec
     rule["cookies"] = slots
     initial["set"] = list(slots)
-    post["send"] = [k for k,v in slots.items() if v["policy_v2"]["mode"]=="required"]
+    post["send"] = [k for k,v in slots.items() if v["policy_v2"]["mode"]!="ignore"]
     nonce["send"] = [k for k in post["send"] if slots[k]["path"]=="/"]
     return docs
 
@@ -348,8 +353,13 @@ def main():
         docs=build(start,target,labels,str(int(datetime.now(timezone.utc).timestamp()*1000)),evidence,run_id)
         print("selective = retain two Secure slots, drop two non-Secure slots")
         print("full = retain all four slots for this HTTPS run only")
-        strategy=input("Type selective or full: ").strip()
-        configure_session(docs,strategy)
+        print("explicit = independently choose required, optional or ignore for every observed slot")
+        strategy=input("Type selective, full or explicit: ").strip()
+        modes=None
+        if strategy=="explicit":
+            profiles=strict_loads((TEMPLATES/"tourism"/"session-slots.json").read_bytes())
+            modes={name:input(name+" (required/optional/ignore): ").strip() for name in profiles}
+        configure_session(docs,strategy,modes)
         stage="owner_review"
         folder,pin=review(docs,artifact,root)
         put(root/"historical-check.json",checks)
