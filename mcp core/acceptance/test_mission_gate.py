@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from mission_gate import Candidate, GateError, L3_CHECKS, assess, digest
+from mission_gate import Candidate, GateError, L3_CHECKS, L3_CHECKS_V4, assess, digest
 
 
 def encoded(value):
@@ -827,6 +827,223 @@ class MissionGateTests(unittest.TestCase):
                          (1, "PASS", "FAIL"))
         rc, result = self.real_control_cli(release=True, decision="complete")
         self.assertEqual((rc, result["reason"]), (1, "cannot_approve_incomplete_levels"))
+
+
+    def v4_contract(self):
+        """Independent design fixture; tests may be supplied by the executor later."""
+        self.doc["schema_version"] = 4
+        self.doc["validity_audit"] = {}
+        for bid, tid in (("B1", "T1"), ("B2", "T2")):
+            self.doc["validity_audit"][bid] = {
+                "basis_files": ["oracle.bin"],
+                "directions": {
+                    "ACCEPT_VALID": {"applicability": "REQUIRED", "reason": None,
+                        "tests": [tid], "fault_ids": [], "alternative_specification": "runner.json"},
+                    "REJECT_INVALID": {"applicability": "NOT_APPLICABLE",
+                        "reason": "Synthetic exact-output behavior has no separate rejected input class",
+                        "tests": [], "fault_ids": [], "alternative_specification": None}},
+                "restrictions": [{"id": "BOUNDARY", "description": "Fixture-only valid output",
+                    "scope": "Synthetic behavior only", "category": "STANDARD",
+                    "rationale": "Frozen independent value", "authority_files": ["oracle.bin"],
+                    "valid_tests": [tid], "invalid_tests": []}]}
+        return self.doc["validity_audit"]["B1"]
+
+    def test_v4_preflight_rejects_missing_valid_domain_and_unjustified_limits(self):
+        plan = self.v4_contract()
+        original = copy.deepcopy(self.doc)
+        for corruption, reason in (
+            ("missing_direction", "validity_direction_inventory"),
+            ("unmapped_positive", "direction_test_not_mapped"),
+            ("no_effectiveness", "direction_effectiveness_missing_or_ambiguous"),
+            ("na_no_reason", "direction_na_without_reason_or_with_tests"),
+            ("unfrozen_authority", "restriction_authority_not_frozen"),
+            ("unjustified", "restriction_justification_missing"),
+            ("no_boundary", "restriction_boundary_uncovered"),
+            ("missing_behavior", "validity_behavior_inventory")):
+            self.doc = copy.deepcopy(original)
+            plan = self.doc["validity_audit"]["B1"]
+            if corruption == "missing_direction":
+                del plan["directions"]["ACCEPT_VALID"]
+            elif corruption == "unmapped_positive":
+                plan["directions"]["ACCEPT_VALID"]["tests"] = ["T2"]
+            elif corruption == "no_effectiveness":
+                plan["directions"]["ACCEPT_VALID"]["alternative_specification"] = None
+            elif corruption == "na_no_reason":
+                plan["directions"]["REJECT_INVALID"]["reason"] = ""
+            elif corruption == "unfrozen_authority":
+                plan["restrictions"][0]["authority_files"] = ["src.py"]
+            elif corruption == "unjustified":
+                plan["restrictions"][0]["rationale"] = ""
+            elif corruption == "no_boundary":
+                plan["restrictions"][0]["valid_tests"] = []
+            else:
+                del self.doc["validity_audit"]["B2"]
+            self.pin = self.save_contract()
+            with self.assertRaisesRegex(GateError, reason, msg=corruption):
+                self.preflight(self.commit())
+        self.doc = original
+        self.pin = self.save_contract()
+        self.candidate = self.commit()
+        self.assertEqual(self.preflight()["validity_audit"], "DECLARED_NOT_SEMANTICALLY_VERIFIED")
+
+    def test_r17_explicit_v4_gate_does_not_silently_accept_old_contract(self):
+        historical = self.preflight()
+        self.assertEqual(historical["validity_audit"], "HISTORICAL_NO_V4_VALIDITY_AUDIT")
+        with self.assertRaisesRegex(GateError, "approved_v4_validity_audit_required"):
+            assess(self.candidate, "approval.json", self.pin, require_validity_audit=True)
+        self.v4_contract()
+        self.pin = self.save_contract()
+        self.candidate = self.commit()
+        self.assertEqual(assess(self.candidate, "approval.json", self.pin,
+                                require_validity_audit=True)["acceptance"], "NOT_ASSESSED")
+
+    def v4_real_two_directions(self, weak=False):
+        """Real baseline, a false acceptance mutant, and a false rejection mutant.
+
+        The weak test intentionally omits the valid variant's assertion; an actual
+        surviving mutant must block acceptance even when the baseline is green.
+        """
+        self.write("src.py", b"def sample(s):\n    return s in ('a', 'b')\n")
+        self.write("test.py", (
+            "from src import sample\nimport sys\n"
+            "which = sys.argv[1]\n"
+            "if which == 'valid':\n    assert sample('a')\n" +
+            ("" if weak else "    assert sample('b')\n") +
+            "else:\n    assert not sample('x')\n").encode())
+        self.write("basis.txt", b"Fixture domain: a and b are valid, x is invalid. No other claims.\n")
+        self.write("false-accept.txt", b"Accept x incorrectly. The invalid-input assertion must fail.\n")
+        self.write("false-reject.txt", b"Add an unjustified restriction rejecting b. The valid-input assertion must fail.\n")
+        frozen = {p: digest((self.repo / p).read_bytes()) for p in
+                  ("basis.txt", "false-accept.txt", "false-reject.txt")}
+        cases = [
+            {"id": "FA", "description": "Accept invalid x", "lane": "local", "tests": ["invalid"],
+             "changed_paths": ["src.py"], "specification": "false-accept.txt"},
+            {"id": "FR", "description": "Reject valid b", "lane": "local", "tests": ["valid"],
+             "changed_paths": ["src.py"], "specification": "false-reject.txt"}]
+        self.doc = {"schema_version": 4, "mission_id": "SYNTHETIC-V4-ONLY", "revision": "1",
+                    "approval_ref": "fixture-only", "frozen_files": frozen, "runner_files": ["test.py"],
+                    "artifact_ids": [], "requirements": [
+                        {"id": "R1", "applicability": "REQUIRED", "description": "Synthetic domain",
+                         "reason": None, "behaviors": [{"id": "B1", "description": "Accept a and b; reject x",
+                         "tests": ["valid", "invalid"], "effectiveness": {"method": "FAULT_CASES",
+                         "rationale": "Both error directions matter", "specification": None, "cases": cases}}]}],
+                    "tests": [{"id": tid, "file": "test.py", "assertion": "Assert domain behavior",
+                               "expected": "Independent basis.txt", "oracle_files": ["basis.txt"],
+                               "lanes": ["local"], "required_subtests": {"local": []}}
+                              for tid in ("valid", "invalid")],
+                    "validity_audit": {"B1": {"basis_files": ["basis.txt"], "directions": {
+                        "ACCEPT_VALID": {"applicability": "REQUIRED", "reason": None, "tests": ["valid"],
+                                         "fault_ids": ["FR"], "alternative_specification": None},
+                        "REJECT_INVALID": {"applicability": "REQUIRED", "reason": None, "tests": ["invalid"],
+                                           "fault_ids": ["FA"], "alternative_specification": None}},
+                        "restrictions": [{"id": "R-domain", "description": "Reject x", "scope": "Fixture",
+                            "category": "OWNER_SCOPE", "rationale": "Independent fixture domain",
+                            "authority_files": ["basis.txt"], "valid_tests": ["valid"], "invalid_tests": ["invalid"]}]}}}
+        self.pin = self.save_contract()
+        self.candidate = self.commit()
+        self.identity = {"mission_id": self.doc["mission_id"], "contract_sha256": self.pin,
+                         "candidate_commit": self.candidate.commit}
+
+        def run(tid):
+            p = subprocess.run([sys.executable, "-B", "test.py", tid], cwd=self.repo,
+                               capture_output=True, timeout=20)
+            status = "PASS" if p.returncode == 0 else ("FAIL" if b"AssertionError" in p.stderr else "ERROR")
+            return {"id": tid, "status": status, "started": True, "subtests": []}, p
+
+        baseline = [run(tid) for tid in ("valid", "invalid")]
+        self.assertTrue(all(p.returncode == 0 for _, p in baseline))
+        log = self.ev("v4-baseline.log", b"\n".join(
+            row["id"].encode() + b":" + str(p.returncode).encode() + b"\n" + p.stdout + p.stderr for row, p in baseline))
+        mutants = []
+        for fid, tid, code in (("FA", "invalid", b"def sample(s):\n    return True\n"),
+                               ("FR", "valid", b"def sample(s):\n    return s == 'a'\n")):
+            self.git("reset", "--hard", self.candidate.commit)
+            self.write("src.py", code)
+            mutant = self.commit()
+            row, p = run(tid)
+            self.assertEqual(row["status"], "PASS" if weak and fid == "FR" else "FAIL")
+            delta = self.candidate.git("diff", "--no-ext-diff", "--no-textconv", "--no-renames",
+                                       "--binary", "--full-index", self.candidate.commit, mutant.commit, "--")
+            mutants.append({"id": fid, "mutant_commit": mutant.commit, "diff_sha256": digest(delta),
+                            "return_code": p.returncode, "raw_log": self.ev(fid + ".log", row["id"].encode() +
+                            b"\n" + str(p.returncode).encode() + b"\n" + p.stdout + p.stderr),
+                            "test_rows": [row]})
+        manifest = {"test.py": digest(self.candidate.read("test.py"))}
+        self.execution = {"identity": self.identity.copy(), "artifacts": {}, "test_implementation": manifest,
+                          "runs": [{"id": "local", "return_code": 0, "raw_log": log,
+                                    "test_rows": [row for row, _ in baseline]}], "faults": mutants}
+        refs = [{"path": p, "sha256": digest(self.candidate.read(p))}
+                for p in ("approval.json", "src.py", "test.py", *frozen)]
+        all_logs = [log, *(m["raw_log"] for m in mutants)]
+        verdict = {"status": "PASS", "rationale": "Synthetic independent claim only",
+                   "source_refs": refs, "evidence_refs": all_logs}
+        row = {"id": "B1", "L1": "PASS", "L3": "PASS", "rationale": "Synthetic fixture",
+               "implementation_refs": [refs[1]], "assessment_refs": refs,
+               "checks": {axis: {"status": "PASS", "rationale": "Synthetic axis", "criterion":
+                   {"requirement": "R1", "behavior": "B1", "axis": axis, "contract_sha256": self.pin},
+                   "source_refs": refs, "evidence_refs": all_logs} for axis in L3_CHECKS_V4},
+               "effectiveness_evidence": [], "validity_review": {
+                   "directions": {d: copy.deepcopy(verdict) for d in ("ACCEPT_VALID", "REJECT_INVALID")},
+                   "restrictions": [{"id": "R-domain", **copy.deepcopy(verdict)}], "unlisted_restrictions": []}}
+        self.review = {"identity": self.identity.copy(), "execution_sha256": digest(encoded(self.execution)),
+                       "reviewer_ref": "synthetic independent fixture", "test_implementation": manifest,
+                       "behaviors": [row]}
+
+    def test_v4_two_real_opposite_faults_and_release(self):
+        self.v4_real_two_directions()
+        result = self.full()
+        self.assertEqual(result["status"], "OWNER_SEMANTIC_REVIEW_REQUIRED")
+        self.assertFalse(result["semantic_truth_verified_by_machine"])
+        eraw = encoded(self.execution)
+        self.review["execution_sha256"] = digest(eraw)
+        rpin = digest(encoded(self.review))
+        decision = {"identity": self.identity.copy(), "execution_sha256": digest(eraw),
+                    "independent_review_sha256": rpin, "decision": "APPROVED", "owner_ref": "synthetic fixture",
+                    "semantic_review": {"decision": "CONFIRMED_ALL_CLAIMS", "review_sha256": rpin,
+                                        "behavior_ids": ["B1"], "axes": list(L3_CHECKS_V4)}}
+        self.assertEqual(self.full(owner=True, decision=decision)["status"], "OWNER_DECISION_PIN_VERIFIED")
+        decision["semantic_review"]["axes"] = list(L3_CHECKS)
+        with self.assertRaisesRegex(GateError, "owner_semantic_review_mismatch"):
+            self.full(owner=True, decision=decision)
+
+    def test_v4_false_rejection_mutant_survives_weak_positive_test(self):
+        self.v4_real_two_directions(weak=True)
+        result = self.full()
+        self.assertEqual(result["status"], "NOT_ACCEPTABLE")
+        self.assertEqual((result["rows"][0]["L2"], result["rows"][0]["L3"]), ("PASS", "FAIL"))
+
+    def test_v4_unresolved_or_unreviewed_limits_and_missing_direction_evidence(self):
+        self.v4_real_two_directions()
+        original = copy.deepcopy(self.review)
+        for corruption, reason in (
+            ("unlisted", "unresolved_unlisted_restrictions"),
+            ("missing_restriction", "restriction_review_inventory"),
+            ("missing_direction", "validity_review_direction_inventory"),
+            ("no_fault_log", "validity_review_execution_coverage"),
+            ("no_authority", "validity_review_source_coverage"),
+            ("axis", "l3_check_inventory"),
+            ("failed_review", "validity_review_not_passed")):
+            self.review = copy.deepcopy(original)
+            row = self.review["behaviors"][0]
+            v = row["validity_review"]
+            if corruption == "unlisted":
+                v["unlisted_restrictions"] = ["A newly discovered unsupported length cap"]
+            elif corruption == "missing_restriction":
+                v["restrictions"] = []
+            elif corruption == "missing_direction":
+                v["directions"].pop("ACCEPT_VALID")
+            elif corruption == "no_fault_log":
+                v["directions"]["ACCEPT_VALID"]["evidence_refs"] = [self.execution["runs"][0]["raw_log"]]
+            elif corruption == "no_authority":
+                v["restrictions"][0]["source_refs"] = [r for r in v["restrictions"][0]["source_refs"]
+                                                        if r["path"] != "basis.txt"]
+            elif corruption == "axis":
+                row["checks"].pop("criterion_validity")
+            else:
+                v["directions"]["ACCEPT_VALID"]["status"] = "UNVERIFIED"
+            with self.assertRaisesRegex(GateError, reason, msg=corruption):
+                self.full()
+
 
 if __name__ == "__main__":
     unittest.main()
