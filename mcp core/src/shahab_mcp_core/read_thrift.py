@@ -47,7 +47,11 @@ def validate(opts, limits):
                       and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", field["name"]))
                 inspect(field["type"], depth+1)
         elif kind == "map":
-            check(set(desc)=={"kind","key","value"} and desc["key"] in _SCALARS)
+            check(set(desc) in ({"kind","key","value"},{"kind","key","value","representation"}))
+            if desc.get("representation")=="pairs":
+                inspect(desc["key"],depth+1)
+            else:
+                check("representation" not in desc and isinstance(desc["key"],str) and desc["key"] in _SCALARS)
             inspect(desc["value"], depth+1)
         else:
             check(kind in ("set","list") and set(desc)=={"kind","element"})
@@ -73,6 +77,36 @@ def _scalar(kind, value):
     return value
 
 
+def _identity(desc,value):
+    """Typed structural equality, including unordered map/set keys."""
+    kind=_kind(desc)
+    if kind in _SCALARS:
+        return (kind,_scalar(kind,value))
+    if kind=="struct":
+        check(type(value) is dict and value.keys()<={f["name"] for f in desc["fields"]})
+        return (kind,tuple((f["id"],_identity(f["type"],value[f["name"]]))
+                 for f in desc["fields"] if f["name"] in value))
+    if kind=="map":
+        pairs=_map_pairs(desc,value)
+        keys=[_identity(desc["key"],k) for k,v in pairs]
+        check(len(keys)==len(set(keys)))
+        return (kind,frozenset((k,_identity(desc["value"],v)) for k,(_,v) in zip(keys,pairs)))
+    check(kind in ("set","list") and type(value) is list)
+    items=tuple(_identity(desc["element"],v) for v in value)
+    if kind=="set":
+        check(len(items)==len(set(items)))
+        return (kind,frozenset(items))
+    return (kind,items)
+
+
+def _map_pairs(desc,value):
+    if desc.get("representation")=="pairs":
+        check(type(value) is list and all(type(pair) is list and len(pair)==2 for pair in value))
+        return value
+    check(type(value) is dict)
+    return list(value.items())
+
+
 def _write(p, desc, value, limit):
     kind = _kind(desc)
     if kind in _SCALARS:
@@ -91,16 +125,19 @@ def _write(p, desc, value, limit):
         p.writeFieldStop()
         p.writeStructEnd()
     elif kind=="map":
-        check(isinstance(value,dict) and len(value)<=limit)
-        p.writeMapBegin(_type(desc["key"]), _type(desc["value"]), len(value))
-        for k,v in value.items():
+        pairs=_map_pairs(desc,value)
+        check(len(pairs)<=limit)
+        keys=[_identity(desc["key"],k) for k,v in pairs]
+        check(len(set(keys))==len(keys))
+        p.writeMapBegin(_type(desc["key"]), _type(desc["value"]), len(pairs))
+        for k,v in pairs:
             _write(p,desc["key"],k,limit)
             _write(p,desc["value"],v,limit)
         p.writeMapEnd()
     else:
         check(type(value) is list and len(value)<=limit)
         if kind=="set":
-            check(len(set(value)) == len(value))
+            check(len({_identity(desc["element"],v) for v in value}) == len(value))
         getattr(p,"write"+kind.title()+"Begin")(_type(desc["element"]),len(value))
         for entry in value:
             _write(p,desc["element"],entry,limit)
@@ -139,19 +176,22 @@ def _read(p, desc, opts):
     if kind=="map":
         kt,vt,n = p.readMapBegin()
         check(0<=n<=opts["items"] and (not n or (kt,vt)==(_type(desc["key"]),_type(desc["value"]))))
-        result = {}
+        pairs=[]
+        seen=set()
         for _ in range(n):
-            key = _read(p,desc["key"],opts)
-            check(key not in result)
-            result[key] = _read(p,desc["value"],opts)
+            key=_read(p,desc["key"],opts)
+            marker=_identity(desc["key"],key)
+            check(marker not in seen)
+            seen.add(marker)
+            pairs.append([key,_read(p,desc["value"],opts)])
         p.readMapEnd()
-        return result
+        return pairs if desc.get("representation")=="pairs" else dict(pairs)
     typ,n = getattr(p,"read"+kind.title()+"Begin")()
     check(typ==_type(desc["element"]) and 0<=n<=opts["items"])
     values = [_read(p,desc["element"],opts) for _ in range(n)]
     getattr(p,"read"+kind.title()+"End")()
     if kind=="set":
-        check(len(set(values)) == n)
+        check(len({_identity(desc["element"],v) for v in values}) == n)
     return values
 
 
