@@ -1,0 +1,1567 @@
+{
+  "dev5": "5f31cc4aa647822921a97ddbd2ad1f981adce7b1",
+  "candidate": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+  "registry_source": "bfccbad6c94e89bd50288592d934bd59d731fc4e8ad9bc333b95eefb1a18bcca",
+  "historical_tool_specs": [
+    {
+      "name": "sitemap",
+      "description": "Return configured or previously registered public nodes; automatic link traversal is disabled.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "refresh": {
+            "type": "boolean",
+            "description": "Force a fresh GET.",
+            "default": false
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum returned nodes.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 100
+          },
+          "page_token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Opaque offset token."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Opaque offset token.",
+            "default": null
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "categories",
+      "description": "List configured or observed public categories.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional parent category."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional parent category.",
+            "default": null
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Filter category title."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Filter category title.",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_pages",
+      "description": "List pages in an observed category.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "category_id": {
+            "type": "string",
+            "description": "Category identifier."
+          },
+          "include_descendants": {
+            "type": "boolean",
+            "description": "Include descendants when known.",
+            "default": false
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50
+          },
+          "page_token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Opaque offset token."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Opaque offset token.",
+            "default": null
+          }
+        },
+        "required": [
+          "category_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "read_page",
+      "description": "Fetch a registered page, or read one explicit destination only by a reference_id issued during this session and separately authorized by the host.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "page_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Registered page identifier."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Registered page identifier.",
+            "default": null
+          },
+          "reference_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Opaque reference_id returned by digital_systems; requires separate host authorization."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Opaque reference_id returned by digital_systems; requires separate host authorization.",
+            "default": null
+          },
+          "max_chars": {
+            "type": "integer",
+            "description": "Maximum extracted characters.",
+            "minimum": 1,
+            "maximum": 40000,
+            "default": 12000
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "services",
+      "description": "List services from configured public service indexes.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional category identifier."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional category identifier.",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50
+          },
+          "page_token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Opaque offset token."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Opaque offset token.",
+            "default": null
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "service_details",
+      "description": "Read one observed public service page.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "service_id": {
+            "type": "string",
+            "description": "Service identifier from services."
+          }
+        },
+        "required": [
+          "service_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search",
+      "description": "Search observed public page titles and summaries.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search terms."
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional category filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional category filter.",
+            "default": null
+          },
+          "content_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional page content type."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional page content type.",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "documents",
+      "description": "List observed public document links.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional category identifier."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional category identifier.",
+            "default": null
+          },
+          "service_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional service identifier."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional service identifier.",
+            "default": null
+          },
+          "page_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional parent page identifier."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional parent page identifier.",
+            "default": null
+          },
+          "document_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional document type."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional document type.",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "read_document",
+      "description": "Fetch and extract a supported public document.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "description": "Document identifier from documents."
+          },
+          "page_range": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "PDF page range such as 1-2."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "PDF page range such as 1-2.",
+            "default": null
+          },
+          "sheet": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "XLSX sheet name."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "XLSX sheet name.",
+            "default": null
+          },
+          "max_rows": {
+            "type": "integer",
+            "description": "Maximum table rows.",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 100
+          },
+          "max_chars": {
+            "type": "integer",
+            "description": "Maximum text characters.",
+            "minimum": 1,
+            "maximum": 40000,
+            "default": 12000
+          }
+        },
+        "required": [
+          "document_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "digital_systems",
+      "description": "List published links to digital channels without asserting destination identity.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional platform filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional platform filter.",
+            "default": null
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional label filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional label filter.",
+            "default": null
+          },
+          "service_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional service identifier."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional service identifier.",
+            "default": null
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "contact",
+      "description": "Read public contact channels from configured pages.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "channel_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional channel type."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional channel type.",
+            "default": null
+          },
+          "department": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional department label."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional department label.",
+            "default": null
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "branches",
+      "description": "Read public branch tables from configured GET pages only.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "province": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional province filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional province filter.",
+            "default": null
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional city filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional city filter.",
+            "default": null
+          },
+          "branch_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Branch code as text."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Branch code as text.",
+            "default": null
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional text filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional text filter.",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50
+          },
+          "page_token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Opaque offset token."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Opaque offset token.",
+            "default": null
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "news",
+      "description": "Read public news links and metadata.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional title filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional title filter.",
+            "default": null
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional category filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional category filter.",
+            "default": null
+          },
+          "from_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Inclusive date filter when dates are parseable."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inclusive date filter when dates are parseable.",
+            "default": null
+          },
+          "to_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Inclusive date filter when dates are parseable."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inclusive date filter when dates are parseable.",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          },
+          "page_token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Opaque offset token."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Opaque offset token.",
+            "default": null
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "rss",
+      "description": "Discover public feeds or read one feed by feed_id.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "feed_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Feed identifier returned by discovery."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Feed identifier returned by discovery.",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum feed items.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "faq",
+      "description": "Read question-answer pairs from configured public FAQ pages.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional category identifier."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional category identifier.",
+            "default": null
+          },
+          "service_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional service identifier."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional service identifier.",
+            "default": null
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional text filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional text filter.",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "installed_tool_specs": [
+    {
+      "name": "sitemap",
+      "description": "Return configured or previously registered public nodes; automatic link traversal is disabled.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "refresh": {
+            "type": "boolean",
+            "description": "Force a fresh GET.",
+            "default": false
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum returned nodes.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 100
+          },
+          "page_token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Opaque offset token."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Opaque offset token.",
+            "default": null
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "categories",
+      "description": "List configured or observed public categories.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional parent category."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional parent category.",
+            "default": null
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Filter category title."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Filter category title.",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_pages",
+      "description": "List pages in an observed category.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "category_id": {
+            "type": "string",
+            "description": "Category identifier."
+          },
+          "include_descendants": {
+            "type": "boolean",
+            "description": "Include descendants when known.",
+            "default": false
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50
+          },
+          "page_token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Opaque offset token."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Opaque offset token.",
+            "default": null
+          }
+        },
+        "required": [
+          "category_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "read_page",
+      "description": "Fetch a registered page, or read one explicit destination only by a reference_id issued during this session and separately authorized by the host.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "page_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Registered page identifier."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Registered page identifier.",
+            "default": null
+          },
+          "reference_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Opaque reference_id returned by digital_systems; requires separate host authorization."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Opaque reference_id returned by digital_systems; requires separate host authorization.",
+            "default": null
+          },
+          "max_chars": {
+            "type": "integer",
+            "description": "Maximum extracted characters.",
+            "minimum": 1,
+            "maximum": 40000,
+            "default": 12000
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "services",
+      "description": "List services from configured public service indexes.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional category identifier."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional category identifier.",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50
+          },
+          "page_token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Opaque offset token."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Opaque offset token.",
+            "default": null
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "service_details",
+      "description": "Read one observed public service page.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "service_id": {
+            "type": "string",
+            "description": "Service identifier from services."
+          }
+        },
+        "required": [
+          "service_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search",
+      "description": "Search observed public page titles and summaries.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search terms."
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional category filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional category filter.",
+            "default": null
+          },
+          "content_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional page content type."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional page content type.",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "documents",
+      "description": "List observed public document links.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional category identifier."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional category identifier.",
+            "default": null
+          },
+          "service_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional service identifier."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional service identifier.",
+            "default": null
+          },
+          "page_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional parent page identifier."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional parent page identifier.",
+            "default": null
+          },
+          "document_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional document type."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional document type.",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "read_document",
+      "description": "Fetch and extract a supported public document.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "description": "Document identifier from documents."
+          },
+          "page_range": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "PDF page range such as 1-2."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "PDF page range such as 1-2.",
+            "default": null
+          },
+          "sheet": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "XLSX sheet name."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "XLSX sheet name.",
+            "default": null
+          },
+          "max_rows": {
+            "type": "integer",
+            "description": "Maximum table rows.",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 100
+          },
+          "max_chars": {
+            "type": "integer",
+            "description": "Maximum text characters.",
+            "minimum": 1,
+            "maximum": 40000,
+            "default": 12000
+          }
+        },
+        "required": [
+          "document_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "digital_systems",
+      "description": "List published links to digital channels without asserting destination identity.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional platform filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional platform filter.",
+            "default": null
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional label filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional label filter.",
+            "default": null
+          },
+          "service_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional service identifier."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional service identifier.",
+            "default": null
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "contact",
+      "description": "Read public contact channels from configured pages.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "channel_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional channel type."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional channel type.",
+            "default": null
+          },
+          "department": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional department label."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional department label.",
+            "default": null
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "branches",
+      "description": "Read public branch tables from configured GET pages only.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "province": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional province filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional province filter.",
+            "default": null
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional city filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional city filter.",
+            "default": null
+          },
+          "branch_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Branch code as text."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Branch code as text.",
+            "default": null
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional text filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional text filter.",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 50
+          },
+          "page_token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Opaque offset token."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Opaque offset token.",
+            "default": null
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "news",
+      "description": "Read public news links and metadata.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional title filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional title filter.",
+            "default": null
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional category filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional category filter.",
+            "default": null
+          },
+          "from_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Inclusive date filter when dates are parseable."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inclusive date filter when dates are parseable.",
+            "default": null
+          },
+          "to_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Inclusive date filter when dates are parseable."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inclusive date filter when dates are parseable.",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          },
+          "page_token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Opaque offset token."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Opaque offset token.",
+            "default": null
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "rss",
+      "description": "Discover public feeds or read one feed by feed_id.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "feed_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Feed identifier returned by discovery."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Feed identifier returned by discovery.",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum feed items.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "faq",
+      "description": "Read question-answer pairs from configured public FAQ pages.",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional category identifier."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional category identifier.",
+            "default": null
+          },
+          "service_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional service identifier."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional service identifier.",
+            "default": null
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Optional text filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional text filter.",
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum results.",
+            "minimum": 1,
+            "maximum": 200,
+            "default": 20
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "kit_rebuilt_sha256": "073483c599388dd3dfb22ec2bca130fda40bad155a3a9c030c601af50253dcb3",
+  "members": {
+    "mcp core/LICENSE": "3dd8c37df1102a9d117f19d595e9a77350b88a0fbe11017351d4c6e43b5975b4",
+    "mcp core/dist/shahab_mcp_core-0.2.7.dev10-py3-none-any.whl": "4d28babf8b9357aadfae039010613a737c51d16e209cec1b3089805ba384aadd",
+    "mcp core/pyproject.toml": "8b28ec9c9c6810514f59aefb3c7ad7947aa6bab2b9e652917d1a47e15a99dd2a",
+    "mcp core/reports/POST-READ-UNIFIED/owner/Owner.ps1": "3e68006802852b2e4f21f1c620fd9e7a25f26298b17930d0d73afdfef69135ca",
+    "mcp core/reports/POST-READ-UNIFIED/owner/generic/approval.json": "6b45dd786e5aae4138c9c05e8ef6243fa6fb6a718ac70e612f8c425b1fb91940",
+    "mcp core/reports/POST-READ-UNIFIED/owner/generic/bank.json": "36cc518975ac33bd16fc533783b78b02a31184b46526d6cbea4ae7d4df415e2b",
+    "mcp core/reports/POST-READ-UNIFIED/owner/generic/plan.json": "a1c75612a5acbab41e64ce0bd58da79bdf6796c7a4bd153ebaecb10ca736669e",
+    "mcp core/reports/POST-READ-UNIFIED/owner/generic/policy.json": "3844b4648ede477c2e1c1b8f35e99c5511c861c31526c9e0d9092516c7a3f14e",
+    "mcp core/reports/POST-READ-UNIFIED/owner/graphql/approval.json": "6b45dd786e5aae4138c9c05e8ef6243fa6fb6a718ac70e612f8c425b1fb91940",
+    "mcp core/reports/POST-READ-UNIFIED/owner/graphql/bank.json": "ca9d288e9060993df12b34616874419a6a8644681df77d4b810025f6fe389c23",
+    "mcp core/reports/POST-READ-UNIFIED/owner/graphql/plan.json": "a1c75612a5acbab41e64ce0bd58da79bdf6796c7a4bd153ebaecb10ca736669e",
+    "mcp core/reports/POST-READ-UNIFIED/owner/graphql/policy.json": "148e54549066d900e61a3c9a2d05222a1df1ee2582b67c05119437320ffc0913",
+    "mcp core/reports/POST-READ-UNIFIED/owner/rpc/approval.json": "6b45dd786e5aae4138c9c05e8ef6243fa6fb6a718ac70e612f8c425b1fb91940",
+    "mcp core/reports/POST-READ-UNIFIED/owner/rpc/bank.json": "658aea247c38755d45fe9c1ac25c13154bcbb33ad3bdce8b9c59ccb32647fe81",
+    "mcp core/reports/POST-READ-UNIFIED/owner/rpc/plan.json": "a1c75612a5acbab41e64ce0bd58da79bdf6796c7a4bd153ebaecb10ca736669e",
+    "mcp core/reports/POST-READ-UNIFIED/owner/rpc/policy.json": "b97c4dd25d2b7627aa08fbbe197f51ee4cb19fb2f40e013ed729a64fda81b456",
+    "mcp core/reports/POST-READ-UNIFIED/owner/tourism/approval.json": "6b45dd786e5aae4138c9c05e8ef6243fa6fb6a718ac70e612f8c425b1fb91940",
+    "mcp core/reports/POST-READ-UNIFIED/owner/tourism/bank.json": "c4eb5ccbb41a722c231bae045804de7be9dcf6bbc01c8259bb3932b3b445f6b9",
+    "mcp core/reports/POST-READ-UNIFIED/owner/tourism/plan.json": "0543b723c3b77e21b230af708a0bb500ff40b92a282cb4e9db606958cb9224d0",
+    "mcp core/reports/POST-READ-UNIFIED/owner/tourism/policy.json": "c6ce2bd31985935270d301506271204040f6f5badbbceaf31714a6e6681aae2f",
+    "mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev10-manifest.json": "8c77389b6daab857dab3b49d873bdf6dc01c63a3168795faa63102989b4b64e6",
+    "mcp core/requirements-0.2.6.lock": "b8f3ec9803a244e29698049b90a88b81fe13cd25062710c7e2734380350c42c0",
+    "mcp core/requirements-0.2.7.dev10.lock": "d7075b3f2887a05e07fa1d82151bb5674a5f1c7c0f823289736bee6b6b945bad",
+    "mcp core/scripts/current_wheel_manifest.py": "ef4b03e3acfa22784769a010e667d6336fe2ca644295fd513fbc613eb117cbe2",
+    "mcp core/scripts/post_candidate.py": "c52e90cf9f3705ba6d5280f983d41201ebb3adb7e7f436748d193ce6396d7054",
+    "mcp core/scripts/post_owner.py": "dad9176e3a694c9dd0663bc99f1ed39dc136126d5c1f6013ca10bd0a02189a42",
+    "mcp core/scripts/requirements-post-formats.lock": "cc537c3f9a90ab296067c19a38646062dfc7b38ee13819ee4fd6d6bbd5287a8a",
+    "mcp core/scripts/requirements-post-legacy.lock": "2dbf671514cd9cca8bd1ad1a931fab6423cfb84d4cd8ff579e69ce548dde4556",
+    "mcp core/scripts/requirements-post-optional-v2.lock": "3e4a11e35201f67d5867c695f2c68e3a44727bec5d69fc157bf86684e4b250e1",
+    "mcp core/scripts/run_20q_acceptance.py": "c772454d81de6a13f2ff13ceb0de2f791d22ececdb844a069da3600a6c758e31",
+    "mcp core/scripts/run_post_candidate.py": "31615c1dcceac11becbb506ce47c80c7452a2bf9b0e5280c5032dee269c8a442",
+    "mcp core/scripts/test_host_authority.py": "811068cc1b870cb3399b9449ccd56cb51ebd867b6032ca16cfd6c3e7f05a1006",
+    "mcp core/src/shahab_mcp_core/__init__.py": "90b3258175f549b68187945c52abe4205dcdc89b50eb2ae3bfee6485fb428e42",
+    "mcp core/src/shahab_mcp_core/__main__.py": "bf79ba63e8550f78e1978076c7f872cc21961a7ffd3a34275fb45d5a0fb4e071",
+    "mcp core/src/shahab_mcp_core/adapter.py": "054d6ca78ad038332695131481cbeafc204c5ff343ce70e3a101884161fb61d1",
+    "mcp core/src/shahab_mcp_core/adapter_base.py": "c36d1a08f8daed445e69b4b8bc8fa2780ca155cc87696c936bc5e54603fc095d",
+    "mcp core/src/shahab_mcp_core/authorization.py": "25b839ddb7e77c9ca1359993e80318c90946d3dd860baffd88019b5bffa28f60",
+    "mcp core/src/shahab_mcp_core/banking.py": "53c66d1c0ea3b2d1d793479196ac225d218bbf2aefa35151d2d39e6f868ec552",
+    "mcp core/src/shahab_mcp_core/catalog.py": "a8a7eb348103aff20703cce28f83dd47e958afdaf641467d564597c60e4ed40a",
+    "mcp core/src/shahab_mcp_core/cli.py": "7610fc06b4eb71fb8d30ff3ec782cc90e2d09154e938ff2c0469a15eac0541f8",
+    "mcp core/src/shahab_mcp_core/content.py": "84a9509e4453f545a15d5b60d085070cd053ecc7cc0f83351ca542f2dd7c6bfc",
+    "mcp core/src/shahab_mcp_core/contracts.py": "bfccbad6c94e89bd50288592d934bd59d731fc4e8ad9bc333b95eefb1a18bcca",
+    "mcp core/src/shahab_mcp_core/data/bmitra-bold-201.json": "611d07b5c85f3027469649b9e11c34799c604b0194f105b9f7882301016117d2",
+    "mcp core/src/shahab_mcp_core/models.py": "f48b557368808e3d43a04c7c76b5c0ad3d70ae1118ec2d7bae5805c21dba2df3",
+    "mcp core/src/shahab_mcp_core/parsers.py": "83ad2fc3cb2bb7853854cc53efe6228bf8d378e142098a20baa85e6117dc5a28",
+    "mcp core/src/shahab_mcp_core/profile.py": "a45b000082558e0a0b42b9159421b0440d955e83bbba5251585cd7a0bbfa67a9",
+    "mcp core/src/shahab_mcp_core/read_binary.py": "714d7fd605f900462fe27ce9952627a9e16af81387f9f51678214bf6c90586a7",
+    "mcp core/src/shahab_mcp_core/read_codec.py": "5a053dd2aadf81d477b325ebf397f1f9a5b87459769a5e83f7a288665e1cf49d",
+    "mcp core/src/shahab_mcp_core/read_cookies.py": "6f2bab013d482462d0d7fbdc906c646f0639b5101179bc1734c695391cb817a3",
+    "mcp core/src/shahab_mcp_core/read_fields.py": "a09b7e73f961060717712b63bf500a89bee1a0bc44aa6f6297cd3f26dd93f001",
+    "mcp core/src/shahab_mcp_core/read_flow.py": "8cbfba7dace369662efd09c0003f87043dcd434d39abcad9e14ea02dcf5bb998",
+    "mcp core/src/shahab_mcp_core/read_frames.py": "8df05f11aedaa06d25016fb477af78d8a301ae7e24dfae08120eecf6fdee277d",
+    "mcp core/src/shahab_mcp_core/read_legacy.py": "b25bf08c7eee486457287787213b8637dbfa796ec6ae4584aec92638a1e9feda",
+    "mcp core/src/shahab_mcp_core/read_payload.py": "37aa61423799bbca3f84770f5fcd8c80c78ee56c8f03871860f2d31748a86074",
+    "mcp core/src/shahab_mcp_core/read_plan.py": "b80abe73afdf59e5e42505d999681fc6f7647d2e18329b7b6cfccb8b40d8240f",
+    "mcp core/src/shahab_mcp_core/read_protocol.py": "c539b8ee6c2385e634f586d3b89d4c058a4a70f7d8e133dfcc004012e41860b6",
+    "mcp core/src/shahab_mcp_core/read_result.py": "96bffbb943deb519207cf4292ef4d3e9c0a0381a6de8b11787f1f89c405f2e57",
+    "mcp core/src/shahab_mcp_core/read_thrift.py": "fa548915c0947a5ab101ca828c37e413a3892471f5f610cf8acc6b0fff445fc0",
+    "mcp core/src/shahab_mcp_core/read_wire.py": "272d6dc29ab665d8d0108f648d961ba9e336b406404d67a1dac2147c63d24ff8",
+    "mcp core/src/shahab_mcp_core/registry.py": "ce1ff42d4ffb0e2dac103cb3d4fe2e7d19ae71a58dee1e80dedf3b68604651e5",
+    "mcp core/src/shahab_mcp_core/server.py": "6c9e30572dfb6dc31b52f6d4b8900ac69995edef9ef794cd3e26faeac58d971d",
+    "mcp core/src/shahab_mcp_core/source.py": "b431f1343212a7def810d53c1238b99dfa58b8f8f721ba4ee65f69c56f48e331",
+    "mcp core/tests_candidate/r01_fixture.py": "e852725457124d488d9f4aef18d3d51bb6a56478ec3f196b5e7a6358d2908528",
+    "mcp core/tests_candidate/test_read_codec.py": "d5d00a4b64f31221074dcb7c14acc7415d4673570b6fe4a1914b72c1d837ce27",
+    "mcp core/tests_candidate/test_read_flow.py": "824a4e7b69841e28024163fd7f79300124b3e25e2eb28717f9f95bf809ddb500"
+  }
+}

@@ -1,105 +1,76 @@
-# dev6 · PARTIAL · PENDING_INDEPENDENT_REVIEW
+# SHAHAB POST READ UNIFIED · 0.2.7.dev10
 
-See PROGRESS.md for v3 results. All text below describes historical runs. No v3 acceptance claim.
+**PARTIAL · PENDING_INDEPENDENT_REVIEW · PENDING_OWNER_LIVE**
 
-# SHAHAB POST READ UNIFIED · PARTIAL · PENDING_OWNER_LIVE
+PR20 started this revision at `5f31cc4aa647822921a97ddbd2ad1f981adce7b1`. Build commit `ded5be67d6afea7cc9e2d115ce4b75f0f70493d8` contains the product, wheel, owner ZIP and candidate tests. Subsequent report changes include supplementary Linux TLS and registry probes. See [CI for the build](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49551748843) and [job snapshot](v3/ci.json). CI on the later reporting commit is a separate run. The build job cannot certify additional probes under reports.
 
-کد آزموده‌شده در Draft PR20 برابر `7c58de5b871dabb18ad78dd48bbc2cb9f8c8051a` است. مبنا `6049610a75f0a25f1de26aba26a8300e61dd5cfc` است. گزارش و بستهٔ استخراج‌شده از همین کد بعد از آن ثبت می‌شوند. برای SHA ثبت گزارش از `git log -1 --format=%H -- "mcp core/reports/POST-READ-UNIFIED/REPORT.md"` در ریشه استفاده کنید. فهرست کامل تغییرات، hashها، شمارش و لینک هر job در [evidence.json](evidence.json) است. [ماتریس](COVERAGE_MATRIX.md) و [نسخهٔ ماشینی](COVERAGE_MATRIX.json) جزئیات هر ردیف را می‌دهند. PASS ردیف به زیرمجموعهٔ صریح شاهد و ستون residual محدود است. خانهٔ خالی شاهد یعنی قابلیت اثبات نشده است.
+The owner amendment authorizes development without a frozen executable contract. Q02 remains unassessed. There is no independent L1, L2 or L3 verdict, contract pin, PR21 release check or owner acceptance. PR21 stayed at `07f109b3b94479182326d40d4b2ebf292a47bf30`. The trusted validator SHA-256 was `ace4507e421d078f1b65f7f01034c171e126cb7437ae6c01632b8dce127a230f`. Nothing was merged, released, tagged, promoted to stable or sent to a bank.
 
-## پذیرش
+## Scope and evidence
 
-|شرط|نتیجه و محدوده|
-|---|---|
-|U01|PARTIAL · ۱۵۳ ردیف. برای بخشی از دامنه هنوز مسیر اجرایی یا آزمون مستقل وجود ندارد.|
-|U02|PASS محلی · test_wire با TLS روی loopback، HTTP/1.0، 1.1، 2 و 3 و رد نسخهٔ ناسازگار. proxy، mTLS و مدیریت کامل اتصال باز هستند.|
-|U03|PARTIAL · ۳۶ ورودی از SDK، بردار مرجع برای زیرمجموعه، قالب‌های رکورد محدود و پوشش ناکامل malformed.|
-|U04|PARTIAL · ۱۱ حالت test_protocol و gRPC محلی. Flight، AMF، Hessian، Burlap، APQ و WSDL کامل پیاده نشده‌اند.|
-|U05|PARTIAL · ترتیب و تکرار، submitter، ۲۰۷ زوج، بیش از ۶۴ KiB، ۵۵ binding. مقایسهٔ مستقل Chromium به علت مشکل اجرای مرورگر تأیید نشد.|
-|U06|PARTIAL · توالی، مقصد مصوب، چرخش و حذف، ۲۴ cookie. شاخه و اجرای موازی عمومی، partition و provider واقعی بازند.|
-|U07|PARTIAL · جدول، خطای محتوایی، استخراج و حذف تکرار، ۲۶ صفحه. resume عمومی، keyset و streaming تدریجی تکمیل نشده‌اند.|
-|U08|PARTIAL · سقف ورودی و خروجی خام و بازشده، رزرو، مقصد، انقضا و منع نشت در fixture. cancellation، trailers و backpressure کامل نیست.|
-|U09|PARTIAL · ۲۶۴ زوج از ۲۶۴ زوج فقط در سه محور ۳۶×۴×۳ با ۱۴۴ اجرا. test_compound بخشی از ترکیب‌های حساس را پوشش می‌دهد.|
-|U10|PARTIAL · دو GET و POST مصنوعی با ۵۷ زوج و ۵۶ نام، دو SearchBtn و ۲۰ ردیف. مقادیر حذف‌شده و ارتباط مراحل نیازمند شاهد محلی مالک است.|
-|U11|PARTIAL · manifest محدود framing با digest. پشتیبانی عمومی از افزونهٔ transport و protocol اثبات نشده است.|
-|U12|PARTIAL · انتخاب از registry و کنترل schema، preflight و بررسی مجوز و marker. آزمون همهٔ عملیات و گردش کامل ویندوز مالک باقی است.|
-|U13|PARTIAL · رگرسیون محلی و شناسه‌ها در evidence. علت شکست گذرای قدیمی ویندوز تعیین نشد. ابزار diagnostic نام خطا و محل را محدود می‌کند.|
-|U14|PARTIAL · دو ساخت یکسان، RECORD، نصب ایزوله و pip check. بستهٔ استخراج‌شده روی لینوکس preflight شد. اجرای PowerShell روی دستگاه مالک بررسی نشده است.|
-|U15|PARTIAL · مالکیت لایه‌ها حفظ شد. همهٔ وابستگی‌های اختیاری و هزینهٔ نگهداشت نیازمند بازبینی نهایی هستند.|
+|Population|PASS|FAIL|PARTIAL|BLOCKED|NA|NOT_RUN|UNVERIFIED|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|153 detailed|0|0|34|3|3|0|113|
+|15 macro|0|0|13|0|0|0|2|
 
-## معماری و هزینه
+All 168 design body hashes matched the supplied inventory. The required denominator stays 165. Only C09.3–5 retain their historical exclusion. PARTIAL denotes targeted implementation or evidence with outstanding behavior checks. UNVERIFIED includes inherited methods with insufficient current trace. A related passing method does not establish all assertions, combinations, lanes or detection effectiveness. Zero FAIL at row level conveys no accepted verdict on unsuccessful executions. The table does not count missing individual behavior runs. C07 remains required.
 
-|مالک|مسیر و استفادهٔ مجدد|دلیل و هزینهٔ افزوده|
+- [Detailed matrix](COVERAGE_MATRIX.json), [macro matrix](v3/macro.json) and [human view](COVERAGE_MATRIX.md) preserve IDs, design hashes, paths, actual method IDs, raw line numbers, open boundaries, historical links and related source controls. Some historical implementation locations are legacy shorthand. [Inputs](v3/inputs.json) record the owner files and all six reference hashes. The original dev5 matrix, report and evidence remain in the base Git tree.
+- [Linux candidate](v3/full10.txt) ran 177 methods in 201.516 s. [Historical](v3/reg10.txt) ran 147 in 124.255 s. Both exited 0 and all 324 method results were checked individually in [outcomes](v3/outcomes.json). [147 identities](v3/compare10.json) matched the historical list exactly, including order. [63 old test files](v3/historic-blobs.json) retained their Git blobs. Q07 still needs scope and runner review. The historic dev5 environment variable selects the existing test branch, which reads the current scripts/post_candidate.py. No stable selector changed.
+- [Tool registry and ZIP](v3/registry10.json) compares all 15 installed ToolSpec names, descriptions and field schemas against the original dev5 Git object and dev5 wheel. The comparison includes defaults, nullability, types and required fields. SDK calls are exercised separately by test_unified_stdio. The rebuilt ZIP matched byte for byte. Each of its 65 unique members matched the build commit.
+- The existing pair runner printed 1131 pairs and 252 cases. Its denominator has no independent approval for U09. This leaves the full compatibility matrix, high-risk interactions, seeded property inventory and platform evidence open.
+- [Source controls](v3/fault10.json) contain isolated detached commits based on the build SHA, full diffs, SHA-256, commands, exit codes, unchanged test IDs and both logs. All 13 controls produced an assertion failure after a successful baseline. They cover gzip, CBOR order, cursor continuation, GraphQL error retention, record ordering, Thrift sequence, cookie slot selection, Burlap arguments, decimals, cookie order, partial range, owner completeness and connection reuse. Mutant commits were local only. Reproduce by applying each stored diff separately at the build SHA with the recorded PYTHONPATH and a dev10 Python environment. The prior dev8 cookie-order control raised a wrapped exception and receives no detection credit in [fault8b](v3/fault8b.json). The later direct cookie test is separate. Independent frozen fault coverage remains outstanding.
+- [Supplementary codec probes](v3/probes10.txt) checked the RFC 8742 vector with system libcbor 0.10.2, every sequence prefix, ten canonical values, malformed data, 256 seeded exact decimals with 256 escaped duplicate keys, and all 696 proper prefixes of seven independent replies. [dev9](v3/probes9.txt) raised 35 unexpected TypeErrors inside Apache Thrift JSON. Dev10 checks complete JSON framing before typed decoding. The installed build passed the unchanged probes. [Java reference provenance](../../tests_candidate/reference/README.md) describes the SDK vectors.
+- [Cookie evidence](v3/tls10.txt) covers 12 TLS 1.3 cases with Host accounting, a local HTTPX GET routed by the fixture, and a real read_wire POST to the same listener. Six POSTs had the exact expected header and body. Six rejected configurations produced GET only. [Setup error](v3/tls10setup.txt) records an initial invalid GET wire profile. This probe uses a test routing callback. It does not establish production DNS or browser context. [dev8](v3/scope8.txt) missed four path denials and rejected both default paths. [dev9](v3/scope9.txt) corrected these. Missing Secure is allowed for explicitly approved TLS-only host/path session slots. Both Secure and permitted legacy cookies reject downgrade. Older fixed contracts still require Secure.
+- [Windows failure](v3/winfail8.txt) records two ConnectionAbortedError annotations during test_forward TLS handshakes. The dev9 fixture only recognizes new aborts in negative certificate cases. Success still requires fingerprint, tunnel, peer request bytes, no direct bypass and zero reservation. Negative cases require client rejection and no payload. Previous runs with stale intermediate build inputs are not final evidence. [Outstanding issues](BLOCKERS.md) remain.
+- R16 verified 111 entries, POST indices 2, 38 and 75, 57 ordered pairs with 56 names, all lengths and 49 visible values per request, form name with null id and 21 rows including six headers. Of eight redactions, two have length zero. Six nonempty values remain unknown. Synthetic wire bytes and all six fields of 20 synthetic records are tested separately. Raw token equivalence, cookie necessity, actual results and total branches remain unresolved.
+
+## Reproduction
+
+Use Python 3.12 in the Core directory. The installation used uv, the candidate lock and three supplemental locks. The build and installer logs, original and published hashes are under [v3](v3/logs.json). Published logs normalize trailing whitespace and replace private home and checkout prefixes. The candidate build tool itself performs two builds. [Identity](v3/identity.json) lists pins and Git blobs. The wheel SHA-256 is `4d28babf8b9357aadfae039010613a737c51d16e209cec1b3089805ba384aadd`. [RECORD and installed version](v3/build10.txt) and [pip check](v3/check10.txt) succeeded.
+
+```bash
+uv venv --python 3.12 /tmp/post10
+py=/tmp/post10/bin/python
+uv pip install --python "$py" -r requirements-0.2.7.dev10.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock pip setuptools==84.2.1 dist/*0.2.7.dev10*.whl
+"$py" -I -m pip check
+"$py" -I -B -m unittest discover -s tests_candidate -v
+SHAHAB_TEST_POST_WHEEL=0.2.7.dev5 SHAHAB_PACKAGE3_REPORT_DIR=/tmp/reuse10 "$py" -B -m unittest discover -s tests -v
+"$py" -I -B reports/POST-READ-UNIFIED/v3/probe_codecs.py
+"$py" -I -B reports/POST-READ-UNIFIED/v3/probe_session.py
+"$py" -I -B reports/POST-READ-UNIFIED/v3/verify_identity.py
+"$py" -I -B reports/POST-READ-UNIFIED/v3/compare_reference.py "$REFERENCE_DIR" reports/POST-READ-UNIFIED/v3/reg10.txt
+```
+
+REFERENCE_DIR is the extracted reference subfolder from the owner's archive. The additional libcbor probe requires the Linux 0.10 shared library. Use a fresh path when reproducing the environment.
+
+## U15 ownership and necessity
+
+|Rows|Layer and change|Reuse and evidence|
 |---|---|---|
-|Host|scripts/test_host_authority.py و authorization.py|تخصیص مجوز و رسید موجود برای چند مرحله و سقف‌های مستقل. بدون سرویس تازه.|
-|SourceClient|source.py، read_wire و read_cookies|مسیر عادی حفظ شده. curl_cffi برای انتخاب نسخه و QUIC، grpcio برای RPC و کتابخانه‌های فشرده‌سازی برای wire. Hypercorn و aioquic سرور مرجع محلی هستند.|
-|Adapter|read_flow، read_plan، read_fields و read_result|گسترش قرارداد v3 با v4 برای فیلدهای تکراری، حالت، صفحه و projection با parserهای فعلی.|
-|Codec|read_codec و read_payload، read_binary، read_frames و read_protocol|توصیف دقیق schema و بسته‌بندی با کتابخانه‌های موجود به جای ساخت stack. قفل اختیاری جداگانه با ۴۰ pin شامل وابستگی‌های گذرا و آزمون. [نسخه و مجوز](optional-licenses.json) از metadata بسته‌ها، نصب از index پایتون. این فهرست ممیزی حقوقی یا تضمین زنجیرهٔ تأمین نیست.|
-|Launcher|scripts/run_post_candidate.py و post_owner.py|همان ۱۵ ابزار و کانال Host. ساخت و بازرسی آفلاین جدا از ارسال. بدون تغییر انتخاب پایدار، بانک، Agent، RAG و runner بیست‌سؤالی.|
+|A01–05, E03|Toolkit source, read_wire and read_cookies enforce approved targets, lifecycle, compression and slots|Existing curl, TLS, httpx and cookie jar. Peer, policy, pool, tunnel and session tests|
+|B02, B05–07, B09, C07|Toolkit read_binary, read_codec, read_payload, read_legacy and read_thrift implement typed adapters and framing|Existing parsers and optional SDKs with pinned Java vectors and probe_codecs|
+|A02–04, C02, D01, E02, F02–03, G02–03|Toolkit read_flow, read_plan, read_protocol and read_result handle binding, continuation and projection|Existing plan and adapter entry points. Flow, status and catalogue tests. Source-specific selectors remain profile data|
+|B07.1, U08|Host test provider scripts/test_host_authority.py admits zero bytes for an explicitly selected CBOR sequence|RFC 8742 empty sequence. Existing authority still grants and charges requests. This one-line Host delta needs independent review|
+|G06, U12–14|Existing owner launcher, version pins, packaging, lock and workflow updates|No new production service. Reuse existing registry, approval and receipts|
 
-نسخهٔ dev3 در دو آزمون XML-RPC شکست خورد. متن پیش از تفسیر پروتکل به آرایه تبدیل شده بود. dev3 را نصب نکنید. dev4 این ترتیب را اصلاح کرد. زمان و شواهد مراحل در [PROGRESS.md](PROGRESS.md) است.
+[Delta](v3/delta.txt) records all paths changed through the build. No bank migration, skill, graph, reference validator or historical test file changed. Proposal only in [CHANGE_DELTA](CHANGE_DELTA.md).
 
-## بستهٔ ویندوز مالک
+## Owner kit
 
-[owner-dev4.zip](owner-dev4.zip) شامل ورودی‌های تطبیق manifest، Wheel، قفل‌ها، runner، fixture و چهار مجموعهٔ DRAFT است. بازتولید از پوشهٔ mcp core با `python -I scripts/package_post_owner.py owner-dev4.zip` به فایل جدید. مسیر قبلی dev2 را دست نزنید. Windows x64، Python 3.12 و دسترسی نصب بسته‌های قفل‌شده لازم است. در پوشهٔ حاوی ZIP و در یک نشست PowerShell اجرا کنید. در صورت وجود مسیر مقصد یا محیط قبلی dev4 توقف کنید. این فرمان‌ها برای اجرا توسط مالک هستند.
+[owner-dev10.zip](owner-dev10.zip) SHA-256 `073483c599388dd3dfb22ec2bca130fda40bad155a3a9c030c601af50253dcb3`. Extract to a fresh folder. Owner.ps1 pins the wheel, manifest and locks and installs into a fresh E:\SHAHAB-MCP\G05-POST-LIVE-dev10. Windows PowerShell invocation has not been verified here. Linux extracted Python preflight passed [16 offline cases](v3/preflight10.txt). All four [draft sets](v3/kitlog10.txt) remained DRAFT and failed check. [Nine denials](v3/extra10.txt) cover unresolved stage attempts, bad pins and a false approval. No real approval was created.
 
-```powershell
-if ((Get-FileHash .\owner-dev4.zip -Algorithm SHA256).Hash -ne '92078f849a5d4a82004e5c7cda707b2302bc3ac616838582127932342adf5aa9') { throw 'kit hash mismatch' }
-$dir = 'E:\SHAHAB-MCP\POST-KIT-dev4'; if (Test-Path $dir) { throw 'directory exists' }; Expand-Archive -LiteralPath .\owner-dev4.zip -DestinationPath $dir
-$owner = Join-Path $dir 'mcp core\reports\POST-READ-UNIFIED\owner'; $run = Join-Path $owner 'Owner.ps1'
-& $run install
-& $run preflight
-& $run draft -Source "$owner\tourism" -OutDir "$dir\review"
-& $run draft -Source "$owner\generic" -OutDir "$dir\generic-review"
-& $run draft -Source "$owner\graphql" -OutDir "$dir\graphql-review"
-& $run draft -Source "$owner\rpc" -OutDir "$dir\rpc-review"
-& $run inspect -Source (Read-Host 'Local HAR path')
-```
-
-inspect فقط شمارش ساختاری می‌دهد. HAR و اسرار روی دستگاه مالک بمانند. مالک باید منشأ GET، پارامترهای query، چرخهٔ cookie و token، دو مقدار submit، فیلترها، selector، ستون‌های عمومی و مرجع نتیجه را مستقل بررسی کند. مقدار ساختگی یا پنهان‌شده مجوز ارسال نیست. در پوشهٔ review فایل‌های bank، plan و policy را بازبینی کنید. زمان انقضا، سقف‌ها، شناسهٔ یکتای اجرا، دامنه‌ها و گام‌ها باید دقیق باشند. approval_ref مشترک در plan و policy برابر authorization_ref باشد. read_only_ref باید با evidence خواندن مصوب منطبق باشد. فقط پس از رفع همهٔ ابهامات unresolved را خالی کنید. وضعیت‌ها هنوز DRAFT بمانند.
+Run from the extracted root. The source paths below refer to local owner files. Stage requires a reviewed draft with all unresolved items addressed. Check and ready require the corresponding reviewed bundle and independently supplied approval digest. Only the owner can authorize a separate one-time live launch. No live command was executed.
 
 ```powershell
-& $run stage -Source "$dir\review" -OutDir "$dir\sealed"
-$sealed = "$dir\sealed"
+$Owner = '.\mcp core\reports\POST-READ-UNIFIED\owner\Owner.ps1'
+& $Owner -Action install
+& $Owner -Action preflight
+& $Owner -Action draft -Source '.\mcp core\reports\POST-READ-UNIFIED\owner\tourism' -OutDir '.\draft10'
+& $Owner -Action inspect -Source '.\local.har'
+& $Owner -Action stage -Source '.\draft10' -OutDir '.\stage10'
+& $Owner -Action check -Source '.\reviewed10'
+& $Owner -Action ready -Source '.\reviewed10' -Approval $ApprovedDigest
 ```
 
-مالک پس از بررسی مستقل plan در sealed آن را APPROVED کند. خروجی فرمان بعد را در plan_sha256 در policy بگذارد و تنها در صورت تصویب policy وضعیت آن را APPROVED کند.
-
-```powershell
-(Get-FileHash "$sealed\plan.json" -Algorithm SHA256).Hash.ToLowerInvariant()
-& $run check -Source $sealed
-(Get-FileHash "$sealed\policy.json" -Algorithm SHA256).Hash.ToLowerInvariant()
-```
-
-پس از check موفق و مجوز جداگانه، مالک hash آخر را در policy_sha256 فایل approval ثبت کرده و فقط در صورت تأیید نهایی approval را APPROVED کند. فایل‌ها UTF-8 بدون BOM باشند. هر تغییر bytes نیازمند بازبینی مجدد است. digest تصویب‌شده را از مرجع مستقل تطبیق دهید.
-
-```powershell
-(Get-FileHash "$sealed\approval.json" -Algorithm SHA256).Hash.ToLowerInvariant()
-$pin = Read-Host 'Independently reviewed lowercase SHA256'
-& $run ready -Source $sealed -Approval $pin
-```
-
-فقط پس از READY_FOR_APPROVED_LIVE با اجازهٔ مستقل مالک، فرمان زیر یک بار ارسال واقعی انجام می‌دهد. marker محلی dispatch.started را حذف نکنید. محافظت آن محدود به همان پوشه است. خطا نیز مجوز تکرار نیست.
-
-```powershell
-& $run live -Source $sealed -Approval $pin -SendOnce | Tee-Object -FilePath "$dir\owner-result.json"
-Get-FileHash "$dir\owner-result.json" -Algorithm SHA256
-```
-
-نتیجهٔ PENDING_OWNER_REVIEW را محلی حفظ کنید. برای LIVE_PASS باید تعداد، نمونهٔ چند شعبه و فیلترها با مرجع همان جست‌وجو، projection، همهٔ صفحات، receipt هر درخواست، عدم نشت و عدم ارسال اضافی تطبیق یابد. پاسخ ورود، خطا، HTTP 200 به‌تنهایی و not_found نادرست پذیرفته نیستند. تغییر یا عدم دسترسی مقصد BLOCKED_EXTERNAL و نقص قابل بازتولید محصول FAIL_TECHNICAL_LIVE است. هیچ ارسال واقعی در این مأموریت انجام نشد.
-
-## اعتبار شواهد
-
-کد Wheel از 8ff23cd ثابت ماند. در آن اجرا Windows در test_pairs و دو آزمون Host شکست خورد. خطای close_flow بعد از خرابی کانال رخ داد و دریافت لاگ اصلی ممکن نشد. در 835306b ثبت وضعیت زمان و IPC و تکرار محدود عملیات فایل برای winerrorهای ۵، ۳۲ و ۳۳ اضافه شد. علت قطعی رقابت روی فایل ثابت نشده است. ارسال پیام، dispatch و بودجه تکرار یا افزایش نیافت. در 2fc7290 سازگاری امضای قبلی publish برای test_corrupt برگشت. هیچ نتیجه‌ای از اجراهای میانی به کد نهایی نسبت داده نشده است.
-
-- برای بازبینی مستقل، فیلدهای ucand4d و ureg4d در evidence فهرست آزمون‌های اجراشده را از خروجی unittest می‌دهند. ustdio4d مربوط به آزمون SDK و kcheck4d مربوط به ZIP استخراج‌شده است. دو اجرای مشابه را با هم جمع نکنید.
-- در هر دو محیط نصب، معیار هویت verify_wheel.py --candidate، بررسی RECORD و مسیر import است. دستورهای CI در job نامزد در .github/workflows/core-step04-windows.yml ثبت شده‌اند. preflight مسیر v3 را می‌سنجد. آزمون‌های v4 در tests_candidate و کنترل‌های owner جدا هستند.
-- آزمون property با seed برابر ۶۰۴۹۶۱۰ و حداکثر ۶۴ مثال انجام شد. ۱۲۸ ورودی خراب به JSON با پیشوند UTF-8 نامعتبر محدود بودند. این شاهد fuzz جامع باینری نیست.
-- محدودیت‌های مفهومی در WebSocket، WebTransport و GET EventSource از نقص پیاده‌سازی جدا هستند. برای AMF، Hessian و Burlap انتخاب کتابخانهٔ نگهداری‌شده و بردارهای معتبر سازگار با هر دو سیستم‌عامل باز است. تأیید مرورگر برای دو ردیف فرم نیز باز است. اجرای proxy، mTLS، احراز هویت یا bypass روی مقصد واقعی انجام نشده است.
-
-## جمع‌بندی عددی
-
-محلی روی Python 3.12 لینوکس، ۸۰ از ۸۰ آزمون اختصاصی و ۱۴۷ از ۱۴۷ رگرسیون موفق شد. از ۱۵۳ ردیف، ۳۷ PASS_NEW و ۲ PASS_EXISTING در محدودهٔ شاهد، ۱۰۶ GAP، ۵ BLOCKED و ۳ خارج از معنای POST هستند. موفقیت آزمون‌ها وضعیت PARTIAL را تغییر نمی‌دهد.
-
-[اجرای ویندوز روی 2fc7290](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49341269961/job/151836896492) خطای PermissionError را هنگام بازکردن response.json در close_flow ثبت کرد. شمارهٔ تبادل ۶، زمان باقی‌مانده ۵۹٫۸۹ ثانیه و رزرو باز صفر بود. در 7c58de5 خواندن فایل نیز به همان کنترل محدود فایل اضافه شد. آزمون test_denied_mailbox_open_does_not_repeat_dispatch با خطای موقت در هر دو سمت، ثبت فقط یک ارسال را بررسی می‌کند. منشأ خطای سیستم‌عامل یا ارتباط آن با شکست قدیمی فرم هنوز اثبات نشده است.
-
-هر ۸ بررسی CI در Windows و Linux روی [کد 7c58de5](https://github.com/Brotherlouiee/shahab-mcp/commit/7c58de5b871dabb18ad78dd48bbc2cb9f8c8051a/checks) موفق شد. نتیجه و پیوند هر اجرا در evidence ثبت است. کامیت‌های بعدی صرفاً گزارش هستند و اجرای CI جداگانه ندارند.
+The other template directories are generic, graphql and rpc. A live call consumes the one-time marker. The launcher reports completeness and receipts for successful or partial results. There is no LIVE_PASS.

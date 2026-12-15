@@ -1,0 +1,394 @@
+{
+  "as_of": "2026-12-15T13:39:00.378890+00:00",
+  "runs": [
+    {
+      "conclusion": "",
+      "databaseId": 49551748843,
+      "headSha": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+      "name": "Core Step 04 Windows validation",
+      "status": "in_progress",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49551748843"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49551748707,
+      "headSha": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+      "name": "Package 3 bank template and reuse",
+      "status": "completed",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49551748707"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49551748604,
+      "headSha": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+      "name": "Bank MCP acceptance harness",
+      "status": "completed",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49551748604"
+    }
+  ],
+  "jobs": [
+    {
+      "completed_at": null,
+      "conclusion": null,
+      "head_sha": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49551748843/job/152567567891",
+      "id": 152567567891,
+      "name": "candidate (windows-latest)",
+      "started_at": "2026-12-15T13:31:25Z",
+      "status": "in_progress",
+      "steps": [
+        {
+          "completed_at": "2026-12-15T13:31:27Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "started_at": "2026-12-15T13:31:26Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:32Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "started_at": "2026-12-15T13:31:27Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:32Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@v5",
+          "started_at": "2026-12-15T13:31:32Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:40Z",
+          "conclusion": "success",
+          "name": "Verify the explicit candidate before installation",
+          "started_at": "2026-12-15T13:31:32Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:32:14Z",
+          "conclusion": "success",
+          "name": "Install candidate in a fresh environment and run synthetic tests",
+          "started_at": "2026-12-15T13:31:40Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:36:26Z",
+          "conclusion": "success",
+          "name": "Exercise candidate over isolated MCP STDIO",
+          "started_at": "2026-12-15T13:32:14Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "name": "Exercise historical suite with the pinned test candidate",
+          "started_at": "2026-12-15T13:36:26Z",
+          "status": "in_progress"
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "name": "Post Run actions/setup-python@v5",
+          "started_at": null,
+          "status": "pending"
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "name": "Post Run actions/checkout@v4",
+          "started_at": null,
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-12-15T13:33:10Z",
+      "conclusion": "success",
+      "head_sha": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49551748843/job/152567568273",
+      "id": 152567568273,
+      "name": "linux-python312",
+      "started_at": "2026-12-15T13:31:26Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-15T13:31:28Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "started_at": "2026-12-15T13:31:27Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:30Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "started_at": "2026-12-15T13:31:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:30Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@v5",
+          "started_at": "2026-12-15T13:31:30Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:33Z",
+          "conclusion": "success",
+          "name": "Create isolated virtual environment",
+          "started_at": "2026-12-15T13:31:30Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:40Z",
+          "conclusion": "success",
+          "name": "Install exact Core lock and verify dependencies",
+          "started_at": "2026-12-15T13:31:33Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:42Z",
+          "conclusion": "success",
+          "name": "Install the verified stabilization candidate",
+          "started_at": "2026-12-15T13:31:40Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:42Z",
+          "conclusion": "success",
+          "name": "Check installed dependencies",
+          "started_at": "2026-12-15T13:31:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:45Z",
+          "conclusion": "success",
+          "name": "Verify stable and candidate wheels",
+          "started_at": "2026-12-15T13:31:42Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:33:07Z",
+          "conclusion": "success",
+          "name": "Run complete Core regression",
+          "started_at": "2026-12-15T13:31:45Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:33:08Z",
+          "conclusion": "success",
+          "name": "Upload Package 3 synthetic reuse evidence",
+          "started_at": "2026-12-15T13:33:07Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:33:08Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@v5",
+          "started_at": "2026-12-15T13:33:08Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:33:08Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "started_at": "2026-12-15T13:33:08Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:33:08Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "started_at": "2026-12-15T13:33:08Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-12-15T13:37:10Z",
+      "conclusion": "success",
+      "head_sha": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49551748843/job/152567568380",
+      "id": 152567568380,
+      "name": "candidate (ubuntu-latest)",
+      "started_at": "2026-12-15T13:31:26Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-15T13:31:27Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "started_at": "2026-12-15T13:31:26Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:29Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "started_at": "2026-12-15T13:31:27Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:29Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@v5",
+          "started_at": "2026-12-15T13:31:29Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:33Z",
+          "conclusion": "success",
+          "name": "Verify the explicit candidate before installation",
+          "started_at": "2026-12-15T13:31:29Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:57Z",
+          "conclusion": "success",
+          "name": "Install candidate in a fresh environment and run synthetic tests",
+          "started_at": "2026-12-15T13:31:33Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:35:13Z",
+          "conclusion": "success",
+          "name": "Exercise candidate over isolated MCP STDIO",
+          "started_at": "2026-12-15T13:31:57Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:37:08Z",
+          "conclusion": "success",
+          "name": "Exercise historical suite with the pinned test candidate",
+          "started_at": "2026-12-15T13:35:13Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:37:08Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@v5",
+          "started_at": "2026-12-15T13:37:08Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:37:08Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "started_at": "2026-12-15T13:37:08Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:37:08Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "started_at": "2026-12-15T13:37:08Z",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-12-15T13:35:03Z",
+      "conclusion": "success",
+      "head_sha": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+      "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49551748843/job/152567568466",
+      "id": 152567568466,
+      "name": "windows-python312",
+      "started_at": "2026-12-15T13:31:26Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completed_at": "2026-12-15T13:31:28Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "started_at": "2026-12-15T13:31:27Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:34Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "started_at": "2026-12-15T13:31:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:34Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@v5",
+          "started_at": "2026-12-15T13:31:34Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:41Z",
+          "conclusion": "success",
+          "name": "Create isolated virtual environment",
+          "started_at": "2026-12-15T13:31:34Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:31:58Z",
+          "conclusion": "success",
+          "name": "Install exact Core lock and test runner",
+          "started_at": "2026-12-15T13:31:41Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:32:07Z",
+          "conclusion": "success",
+          "name": "Install the verified stabilization candidate",
+          "started_at": "2026-12-15T13:31:58Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:32:08Z",
+          "conclusion": "success",
+          "name": "Check installed dependencies",
+          "started_at": "2026-12-15T13:32:07Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:32:15Z",
+          "conclusion": "success",
+          "name": "Verify stable and candidate wheels",
+          "started_at": "2026-12-15T13:32:08Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:34:58Z",
+          "conclusion": "success",
+          "name": "Run complete Core regression",
+          "started_at": "2026-12-15T13:32:15Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:34:59Z",
+          "conclusion": "success",
+          "name": "Upload Package 3 synthetic reuse evidence",
+          "started_at": "2026-12-15T13:34:58Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:34:59Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@v5",
+          "started_at": "2026-12-15T13:34:59Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:35:02Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "started_at": "2026-12-15T13:34:59Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:35:02Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "started_at": "2026-12-15T13:35:02Z",
+          "status": "completed"
+        }
+      ]
+    }
+  ]
+}
