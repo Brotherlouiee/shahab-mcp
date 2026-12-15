@@ -1,0 +1,52 @@
+{
+  "reference": "204eb1b8da69931ae3c030d5787f0c831fc199b5dd13c53036024cfe6572beee",
+  "synthetic": "2db57c44611d696be69313e066babc929d335739a26d704d23c9020e6e61399d",
+  "pairs": 57,
+  "entries": [
+    {
+      "index": 2,
+      "count": 57,
+      "redacted": [
+        47,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "differences": []
+    },
+    {
+      "index": 38,
+      "count": 57,
+      "redacted": [
+        47,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "differences": []
+    },
+    {
+      "index": 75,
+      "count": 57,
+      "redacted": [
+        47,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "differences": []
+    }
+  ]
+}

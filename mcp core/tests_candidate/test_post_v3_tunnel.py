@@ -79,7 +79,9 @@ class TunnelTests(unittest.TestCase):
                         tls.sendall(b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n"
                                     b"Connection: close\r\nContent-Length: " +
                                     str(len(DATA)).encode() + b"\r\n\r\n" + DATA)
-                except (ssl.SSLError, ConnectionResetError, BrokenPipeError) as error:
+                except (ssl.SSLError, ConnectionResetError, BrokenPipeError, ConnectionAbortedError) as error:
+                    if fault not in ("wrong-client", "untrusted") or payloads:
+                        raise
                     failures.append(type(error).__name__)
 
             origin = stack.enter_context(listener(peer))
@@ -119,7 +121,9 @@ class TunnelTests(unittest.TestCase):
                                 if not block:
                                     return
                                 partners[source].sendall(block)
-                            except (ConnectionResetError, BrokenPipeError):
+                            except (ConnectionResetError, BrokenPipeError, ConnectionAbortedError) as error:
+                                if isinstance(error, ConnectionAbortedError) and fault not in ("wrong-client", "untrusted"):
+                                    raise
                                 return
 
             proxy = stack.enter_context(listener(forward))

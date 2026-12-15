@@ -61,8 +61,10 @@ def receive(rule,step,jar,headers):
         parsed=SimpleCookie(";".join([value]+[a for a in attrs if a.strip().lower()!="partitioned"]))
         check(len(parsed)==1)
         name,m=next(iter(parsed.items()))
+        # RFC 6265 5.1.4 uses the request path, excluding the query.
+        path=m["path"] or (urlsplit(step["url"]).path.rpartition("/")[0] or "/")
         keys=[key for key in step["set"] if slot(rule,key)["name"]==name
-              and slot(rule,key)["path"]==m["path"]]
+              and slot(rule,key)["path"]==path]
         check(len(keys)==1 and keys[0] not in changed)
         key=keys[0]
         spec=slot(rule,key)
@@ -103,6 +105,10 @@ def outgoing(rule,step,jar,expires):
         candidates=[c for c in jar.jar if matches(spec,c)]
         check(len(candidates)==1)
         cookie=candidates[0]
+        # A different slot can contribute identical bytes to the jar header.
+        path=req.url.raw_path.partition(b"?")[0].decode("ascii")
+        scope=cookie.path
+        check(path==scope or path.startswith(scope if scope.endswith("/") else scope+"/"))
         pair=cookie.name+"="+cookie.value
         check(pair in sent)
         parts.append(pair)
