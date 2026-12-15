@@ -64,3 +64,5 @@ jobs:
 # R17 checkpoint 07: verify native typed ASN.1 and Protobuf response path.
 
 # R17 checkpoint 09: assert authority denial outside worker exception handler.
+
+# R17 checkpoint 09: patch actual locally imported dispatch callable.
