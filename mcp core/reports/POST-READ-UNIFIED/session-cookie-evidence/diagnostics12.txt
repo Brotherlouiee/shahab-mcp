@@ -1,0 +1,8 @@
+test_F01 (test_session_cookie_diagnostics.Diagnostics.test_F01) ... ok
+test_F02 (test_session_cookie_diagnostics.Diagnostics.test_F02) ... ok
+test_F05 (test_session_cookie_diagnostics.Diagnostics.test_F05) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 9.526s
+
+OK

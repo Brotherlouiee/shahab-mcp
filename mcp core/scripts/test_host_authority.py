@@ -369,7 +369,11 @@ class Host:
                         name = binding["name"]
                         protected[name] = a["headers"].get(name)
             use_cookie = step["send"] if v3 else verb == "POST" and rule["cookie"]
-            if use_cookie:
+            if v3 and use_cookie and "Cookie" not in a["headers"]:
+                from shahab_mcp_core.read_cookies import mode, slot
+                if not all(mode(slot(rule,k))=="optional" for k in use_cookie):
+                    return False
+            elif use_cookie:
                 protected["Cookie"] = a["headers"].get("Cookie")
             if (a["mime"] != mime or a["headers"] != protected
                     or not all(isinstance(h,str) and re.fullmatch("[0-9a-f]{64}",h)

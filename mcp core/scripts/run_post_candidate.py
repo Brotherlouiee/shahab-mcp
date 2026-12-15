@@ -153,7 +153,7 @@ class Sample(GenericBankAdapter):
         try:
             return self._read_contract(tool_name,rule["filters"],limit=arguments.get("limit",1024))
         except SourceError as exc:
-            return response("blocked",error={"code":exc.code,"message":"read rejected"})
+            return response("blocked",error={"code":exc.code,"message":"read rejected","diagnostic_json":json.dumps(getattr(exc,"diagnostic",{}))})
 transport=None
 if mode=="fixture":
     import httpx
@@ -189,7 +189,8 @@ def mark_dispatch(folder, pin):
 
 
 class OwnerReadFailure(Exception):
-    def __init__(self, requests, code):
+    def __init__(self, requests, code, diagnostic=None):
+        self.diagnostic = diagnostic
         self.requests = requests
         self.code = code if code in {"tls_error","timeout","invalid_read_flow","invalid_read_response",
             "network_error","response_too_large","read_denied","invalid_projection","invalid_content_type",
@@ -250,7 +251,8 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
             require(len((await client.list_tools()).tools)==15)
             result = (await client.call_tool(loaded.profile.tool_prefix+"_"+rule["operation"],args)).structured_content
             if live and result["status"] not in ("ok","not_found","partial"):
-                raise OwnerReadFailure(h.requests,(result.get("error") or {}).get("code"))
+                error = result.get("error") or {}
+                raise OwnerReadFailure(h.requests,error.get("code"),json.loads(error.get("diagnostic_json","{}")))
             require(result["status"] in ("ok","not_found") or live and result["status"]=="partial")
     finally:
         h.close()

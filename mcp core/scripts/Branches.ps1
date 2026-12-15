@@ -31,8 +31,8 @@ if (!(Test-Path -LiteralPath $Exe)) {
 $Marker = Join-Path $EnvDir 'installed.sha256'
 $IndexHash = (Get-FileHash -LiteralPath $Index -Algorithm SHA256).Hash
 if (!(Test-Path -LiteralPath $Marker) -or (Get-Content -Raw -LiteralPath $Marker).Trim() -ne $IndexHash) {
-    Invoke-CheckedPython -m pip install -r "$Root/requirements-0.2.7.dev11.lock" -r "$Root/scripts/requirements-post-optional-v2.lock" -r "$Root/scripts/requirements-post-legacy.lock" -r "$Root/scripts/requirements-post-formats.lock" setuptools==84.2.1
-    Invoke-CheckedPython -m pip install --force-reinstall --no-index --no-deps "$Root/dist/shahab_mcp_core-0.2.7.dev11-py3-none-any.whl"
+    Invoke-CheckedPython -m pip install -r "$Root/requirements-0.2.7.dev12.lock" -r "$Root/scripts/requirements-post-optional-v2.lock" -r "$Root/scripts/requirements-post-legacy.lock" -r "$Root/scripts/requirements-post-formats.lock" setuptools==84.2.1
+    Invoke-CheckedPython -m pip install --force-reinstall --no-index --no-deps "$Root/dist/shahab_mcp_core-0.2.7.dev12-py3-none-any.whl"
     Invoke-CheckedPython -m pip check
     Set-Content -LiteralPath $Marker -Value $IndexHash -Encoding ascii
 }

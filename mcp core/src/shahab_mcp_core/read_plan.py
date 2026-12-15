@@ -7,7 +7,7 @@ import httpx
 
 from .read_codec import _validate, _MISSING, _xml, encode_read
 from . import read_fields
-from .read_flow import MEDIA, ID, VALUE, check, endpoint
+from .read_flow import MEDIA, ID, VALUE, check, endpoint, ControlFailure
 from .read_result import document, locate, one, project, scalar, validate_profile
 from .source import SourceClient
 
@@ -481,7 +481,10 @@ def validate_plan(r, domains, limit):
 
 
 def controls(doc, source):
-    form = one([f for f in doc.find_all("form") if source["form"] in (f.get("id"), f.get("name"))])
+    forms = [f for f in doc.find_all("form") if source["form"] in (f.get("id"), f.get("name"))]
+    if len(forms) != 1:
+        raise ControlFailure("FORM_AMBIGUOUS" if forms else "FORM_NOT_FOUND")
+    form = forms[0]
     values = []
     attr = source["attr"]
     for tag in doc.find_all(["input", "select", "textarea", "button"], attrs={"name": source["name"]}):
@@ -550,7 +553,10 @@ def extract(source, doc, headers, changed):
         return [one(doc.find_all("meta",attrs={"name":source["name"]}))["content"]]
     if kind == "plain_html":
         value = doc._read_exact
-        check(len(value)==source["length"] and re.fullmatch(r"[a-zA-Z0-9._~+/=-]+",value))
+        if len(value) != source["length"]:
+            raise ControlFailure("TOKEN_LENGTH")
+        if not re.fullmatch(r"[a-zA-Z0-9._~+/=-]+",value):
+            raise ControlFailure("TOKEN_FORMAT")
         return [value]
     if kind == "link":
         links = doc.find_all("a", id=source["id"])
@@ -633,10 +639,15 @@ def capture(rule, step, doc, headers, changed, stored, secrets, now):
         for b in dest["bindings"]:
             if b["from"] != step["id"]:
                 continue
-            values = extract(b["source"], doc, headers, changed)
+            try:
+                values = extract(b["source"], doc, headers, changed)
+            except ControlFailure as exc:
+                raise ControlFailure(exc.control,b["name"]) from None
             if not values and b["optional"]:
                 continue
             schema = b["schema"]
+            if schema["type"] != "array" and len(values) != 1:
+                raise ControlFailure("FIELD_AMBIGUOUS" if values else "FIELD_MISSING", b["name"])
             value = values if schema["type"] == "array" and b["source"]["kind"] in ("html","header","jsonpath") else one(values)
             _validate(schema, value, "json", [128])
             if b["to"] != "query" and b.get("class") != "PUBLIC":
@@ -687,7 +698,7 @@ def next_links(lines):
     return links
 
 
-def run_plan(client, session, run, rule, expires, limit):
+def run_plan(client, session, run, rule, expires, limit, detail):
     from .read_flow import dispatch
     from .models import response
 
@@ -710,6 +721,13 @@ def run_plan(client, session, run, rule, expires, limit):
     status = "partial"
     for i in range(count(rule)):
         step = at(rule, i)
+        detail.update(component="binding", step=step["id"], http_status=None, response_type=None,
+                      response_bytes=None, received=0, accepted=0, ignored=0, rejected=0)
+        for binding in step["bindings"]:
+            key = (step["id"],binding["to"],binding["name"])
+            if key in stored and now() >= stored[key][1]:
+                raise ControlFailure("BINDING_EXPIRED",binding["name"])
+        detail["component"] = "cookie" if step["send"] else "request"
         position=page if i>=len(rule["steps"])-1 else None
         parts = request_parts(rule, step, stored, position, expires, jar)
         check(now() < parts[-1])
@@ -730,7 +748,10 @@ def run_plan(client, session, run, rule, expires, limit):
                 secrets.add(value.split(" ")[-1])
             parts=body,mime,extra|supplied,until
         streamed=[]
+        detail.update(component="transport", attempts=i+1)
         result, headers = dispatch(client, session, run, rule, i, parent, *parts,stream_output=streamed)
+        detail.update(component="cookie", http_status=result.status_code, response_bytes=len(result.body),
+                      response_type=result.content_type if result.content_type in MEDIA else None)
         check(now() < parts[-1])
         parent = result.sha256
         ref=result.source_ref()
@@ -739,7 +760,8 @@ def run_plan(client, session, run, rule, expires, limit):
                 for dest in rule["steps"] for b in dest["bindings"]):
             ref["digest_mode"]="ephemeral_salted_commitment"
         sources.append(ref)
-        changed = read_cookies.receive(rule, step, jar, headers)
+        changed = read_cookies.receive(rule, step, jar, headers, detail)
+        detail["component"] = "binding"
         if "on_status" in step:
             follow(step,at(rule,i+1),headers,expires-now())
             continue
@@ -851,7 +873,14 @@ def run_plan(client, session, run, rule, expires, limit):
             check(not partial)
             capture(rule, step, doc, headers, changed, stored, secrets, now())
             continue
-        status, items = project(doc, rule["result"], "application/json" if decoder else step["accept"],rule.get("resources"))
+        detail["component"] = "projection"
+        try:
+            status, items = project(doc, rule["result"], "application/json" if decoder else step["accept"],rule.get("resources"))
+        except ValueError as exc:
+            raise ControlFailure({"duplicate_record":"RESULT_DUPLICATE",
+                                  "ambiguous_read_path":"RESULT_SELECTOR"}.get(str(exc),"RESULT_SCHEMA")) from None
+        if status == "error" and any("policy_v2" in spec for spec in rule["cookies"].values()):
+            raise ControlFailure("RESULT_SCHEMA")
         if status not in ("ok", "not_found"):
             break
         if partial or partial_range:

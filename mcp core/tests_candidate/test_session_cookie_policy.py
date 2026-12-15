@@ -99,6 +99,45 @@ class Policy(Probe):
             self.assertEqual(self.send("sid"),("",T0+60))
 
 
+
+from contextlib import contextmanager
+
+
+@contextmanager
+def local_peer(Peer):
+    import datetime
+    import http.server
+    import ssl
+    import tempfile
+    import threading
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    key = rsa.generate_private_key(public_exponent=65537,key_size=2048)
+    name = x509.Name([x509.NameAttribute(x509.NameOID.COMMON_NAME,HOST)])
+    now = datetime.datetime.now(datetime.timezone.utc)
+    cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(key.public_key())
+            .serial_number(x509.random_serial_number()).not_valid_before(now-datetime.timedelta(minutes=1))
+            .not_valid_after(now+datetime.timedelta(hours=1)).add_extension(
+                x509.SubjectAlternativeName([x509.DNSName(HOST)]),critical=False).sign(key,hashes.SHA256()))
+    with tempfile.TemporaryDirectory() as td, http.server.HTTPServer(("127.0.0.1",0),Peer) as server:
+        ca = Path(td)/"ca.pem"
+        private = Path(td)/"key.pem"
+        ca.write_bytes(cert.public_bytes(serialization.Encoding.PEM))
+        private.write_bytes(key.private_bytes(serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,
+                                               serialization.NoEncryption()))
+        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        ctx.load_cert_chain(ca,private)
+        server.socket = ctx.wrap_socket(server.socket,server_side=True)
+        worker = threading.Thread(target=server.serve_forever,args=(.02,),daemon=True)
+        worker.start()
+        try:
+            yield server, ca, now
+        finally:
+            server.shutdown()
+            worker.join()
+
+
 class FourCookiePeer(unittest.TestCase):
     def exercise(self, profile):
         import datetime
@@ -146,46 +185,25 @@ class FourCookiePeer(unittest.TestCase):
 
             do_POST = do_GET
 
-        key = rsa.generate_private_key(public_exponent=65537,key_size=2048)
-        name = x509.Name([x509.NameAttribute(x509.NameOID.COMMON_NAME,HOST)])
-        now = datetime.datetime.now(datetime.timezone.utc)
-        cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(key.public_key())
-                .serial_number(x509.random_serial_number()).not_valid_before(now-datetime.timedelta(minutes=1))
-                .not_valid_after(now+datetime.timedelta(hours=1)).add_extension(
-                    x509.SubjectAlternativeName([x509.DNSName(HOST)]),critical=False).sign(key,hashes.SHA256()))
-        with tempfile.TemporaryDirectory() as td, http.server.HTTPServer(("127.0.0.1",0),Peer) as server:
-            ca = Path(td)/"ca.pem"
-            private = Path(td)/"key.pem"
-            ca.write_bytes(cert.public_bytes(serialization.Encoding.PEM))
-            private.write_bytes(key.private_bytes(serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,
-                                                   serialization.NoEncryption()))
-            ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-            ctx.load_cert_chain(ca,private)
-            server.socket = ctx.wrap_socket(server.socket,server_side=True)
-            worker = threading.Thread(target=server.serve_forever,args=(.02,),daemon=True)
-            worker.start()
+        with local_peer(Peer) as (server, ca, now):
             resolve = socket.getaddrinfo
 
             def local(host,port,*args,**kwargs):
                 self.assertEqual((host,port),(HOST,443))
                 return resolve("127.0.0.1",server.server_port,*args,**kwargs)
 
-            try:
-                with patch("socket.getaddrinfo",local), httpx.Client(
-                        verify=ssl.create_default_context(cafile=str(ca)),trust_env=False) as client:
-                    response = client.get(START)
-                    self.assertEqual(len(client.cookies.jar),4)
-                    changed = receive(rule,dict(url=START,set=list(slots)),client.cookies,response.headers)
-                    self.assertEqual(sorted(changed), sorted(policy["accept"]))
-                    self.assertEqual(sorted(c.name for c in client.cookies.jar), sorted(policy["accept"]))
-                    for method,path in (("GET",fixture["nonce_path"]),("POST",fixture["form_path"])):
-                        keys = [k for k in slots if k in changed and path.startswith(slots[k]["path"])]
-                        step = dict(url=BASE+path,method=method,send=keys)
-                        header,_ = outgoing(rule,step,client.cookies,now.timestamp()+60)
-                        client.send(httpx.Request(method,BASE+path,headers={"Cookie":header}))
-            finally:
-                server.shutdown()
-                worker.join()
+            with patch("socket.getaddrinfo",local), httpx.Client(
+                    verify=ssl.create_default_context(cafile=str(ca)),trust_env=False) as client:
+                response = client.get(START)
+                self.assertEqual(len(client.cookies.jar),4)
+                changed = receive(rule,dict(url=START,set=list(slots)),client.cookies,response.headers)
+                self.assertEqual(sorted(changed), sorted(policy["accept"]))
+                self.assertEqual(sorted(c.name for c in client.cookies.jar), sorted(policy["accept"]))
+                for method,path in (("GET",fixture["nonce_path"]),("POST",fixture["form_path"])):
+                    keys = [k for k in slots if k in changed and path.startswith(slots[k]["path"])]
+                    step = dict(url=BASE+path,method=method,send=keys)
+                    header,_ = outgoing(rule,step,client.cookies,now.timestamp()+60)
+                    client.send(httpx.Request(method,BASE+path,headers={"Cookie":header}))
         self.assertEqual(len(events),3)
         for event, target in zip(events,expected,strict=True):
             self.assertEqual(event[:2],(target["method"],target["path"]))

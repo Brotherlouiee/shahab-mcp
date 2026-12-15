@@ -6,7 +6,7 @@ import re
 from email.utils import parsedate_to_datetime
 import time
 
-from .read_flow import check,ID,VALUE
+from .read_flow import check,ID,VALUE,ControlFailure
 
 
 def slot(rule,key):
@@ -76,16 +76,20 @@ def matches(spec,item):
             and (not spec["http_only"] or item.has_nonstandard_attr("HttpOnly")))
 
 
-def receive(rule,step,jar,headers):
+def receive(rule,step,jar,headers,detail=None):
+    if detail is None:
+        detail = {}
+    detail.update(received=len(headers.get_list("set-cookie")), accepted=0, ignored=0, rejected=0)
     try:
-        return classify(rule, step, jar, headers)
+        return classify(rule, step, jar, headers, detail)
     except Exception:
         # HTTPX has already extracted the response into this flow's private jar.
+        detail["rejected"] = detail["received"] - detail["accepted"] - detail["ignored"]
         jar.clear()
         raise
 
 
-def classify(rule, step, jar, headers):
+def classify(rule, step, jar, headers, detail):
     changed={}
     for raw in headers.get_list("set-cookie"):
         check(len(raw)<=4096)
@@ -105,6 +109,13 @@ def classify(rule, step, jar, headers):
         keys=[key for key in step["set"] if slot(rule,key)["name"]==name
               and slot(rule,key)["path"]==path
               and slot(rule,key)["domain"] == (m["domain"].lower().lstrip(".") or None)]
+        if not keys:
+            named = [slot(rule,k) for k in step["set"] if slot(rule,k)["name"]==name]
+            if not named:
+                raise ControlFailure("COOKIE_UNEXPECTED")
+            if not any(spec["path"] == path for spec in named):
+                raise ControlFailure("COOKIE_PATH_MISMATCH")
+            raise ControlFailure("COOKIE_DOMAIN_MISMATCH")
         check(len(keys)==1 and keys[0] not in changed)
         key=keys[0]
         spec=slot(rule,key)
@@ -122,9 +133,9 @@ def classify(rule, step, jar, headers):
             check(all(flag in ("secure", "httponly", "partitioned") or
                       flag.partition("=")[0] not in ("secure", "httponly", "partitioned")
                       for flag in flags))
-            check(bool(m["secure"]) == policy["secure"]
-                  and bool(m["httponly"]) == spec["http_only"]
-                  and m["samesite"].lower() == spec.get("same_site", "").lower())
+            if (bool(m["secure"]) != policy["secure"] or bool(m["httponly"]) != spec["http_only"]
+                    or m["samesite"].lower() != spec.get("same_site", "").lower()):
+                raise ControlFailure("COOKIE_SECURITY_ATTRIBUTE_MISMATCH",key)
             if name.lower().startswith("__host-"):
                 check(m["path"] == "/")
             items = [c for c in jar.jar if identity(spec, c)]
@@ -139,6 +150,7 @@ def classify(rule, step, jar, headers):
             if deleted:
                 check(not items)
                 changed[key] = None
+                detail["ignored"] += 1
                 continue
             check(bool({"max-age", "expires"}.intersection(names)) == policy["persistent"])
             check(len(items) == 1 and items[0].value == m.value and VALUE.fullmatch(m.value))
@@ -146,6 +158,7 @@ def classify(rule, step, jar, headers):
                 item = items[0]
                 jar.jar.clear(item.domain, item.path, item.name)
                 changed[key] = None
+                detail["ignored"] += 1
                 continue
         elif not m["secure"]:
             target = urlsplit(step["url"])
@@ -161,7 +174,10 @@ def classify(rule, step, jar, headers):
         else:
             check(VALUE.fullmatch(m.value) and any(matches(spec,c) and c.value==m.value for c in jar.jar))
             changed[key]=m.value
-    check(all(k in changed or mode(slot(rule,k)) != "required" for k in step["set"]))
+            detail["accepted"] += 1
+    for key in step["set"]:
+        if key not in changed and mode(slot(rule,key)) == "required":
+            raise ControlFailure("COOKIE_REQUIRED_MISSING",key)
     for item in jar.jar:
         check(any(matches(slot(rule,k),item) for k in rule["cookies"]))
     return {k:v for k,v in changed.items() if v is not None}
@@ -169,6 +185,8 @@ def classify(rule, step, jar, headers):
 
 def outgoing(rule,step,jar,expires):
     req=httpx.Request(step["method"],step["url"])
+    expired = {key for key in step["send"] if any(
+        identity(slot(rule,key),item) and item.is_expired() for item in jar.jar)}
     jar.set_cookie_header(req)
     sent=req.headers.get("cookie","").split("; ")
     parts=[]
@@ -178,6 +196,8 @@ def outgoing(rule,step,jar,expires):
         candidates=[c for c in jar.jar if matches(spec,c)]
         if not candidates and mode(spec) == "optional":
             continue
+        if not candidates:
+            raise ControlFailure("COOKIE_EXPIRED" if key in expired else "COOKIE_REQUIRED_MISSING",key)
         check(len(candidates)==1)
         cookie=candidates[0]
         # A different slot can contribute identical bytes to the jar header.

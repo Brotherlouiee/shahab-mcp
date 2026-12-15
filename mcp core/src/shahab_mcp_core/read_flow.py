@@ -21,6 +21,14 @@ ID = re.compile(r"[a-zA-Z_][a-zA-Z0-9_-]{0,63}")
 VALUE = re.compile(r"[a-zA-Z0-9_.~+=/-]{1,512}")
 
 
+class ControlFailure(ValueError):
+    """Only policy identifiers and fixed error codes may cross the flow boundary."""
+    def __init__(self, code, field=None):
+        super().__init__("invalid_read_flow")
+        self.control = code
+        self.field = field if isinstance(field,str) and ID.fullmatch(field) else None
+
+
 def check(ok):
     if not ok:
         raise ValueError("invalid_read_flow")
@@ -185,14 +193,25 @@ def _steps(client, session, run, rule, limit):
                   client._clock().timestamp() + 300)
     if "steps" in rule:
         from .read_plan import run_plan
+        detail = dict(component="plan", step=None, attempts=0, http_status=None,
+                      response_type=None, response_bytes=None, stopped=True,
+                      received=0, accepted=0, ignored=0, rejected=0)
         try:
-            return run_plan(client, session, run, rule, expires, limit)
+            return run_plan(client, session, run, rule, expires, limit, detail)
         except SourceError as exc:
             failure = SourceError(exc.code, status_code=exc.status_code, network_attempts=exc.network_attempts,
                                   response_body_bytes=exc.response_body_bytes)
-        except Exception:
+            detail.update(control=exc.code, http_status=exc.status_code,
+                          response_bytes=exc.response_body_bytes or None)
+        except ControlFailure as exc:
+            detail.update(control=exc.control, field=exc.field)
             failure = SourceError("invalid_read_flow")
-        raise failure
+        except Exception:
+            detail.update(control={"cookie":"COOKIE_POLICY_DENIED", "projection":"RESULT_SCHEMA",
+                                   "binding":"FIELD_INVALID"}.get(detail["component"],"FLOW_INVALID"))
+            failure = SourceError("invalid_read_flow")
+        failure.diagnostic = detail
+        raise failure from None
     token = cookie = parent = None
     page = first_page(rule)
     seen, rows, sources = set(), [], []

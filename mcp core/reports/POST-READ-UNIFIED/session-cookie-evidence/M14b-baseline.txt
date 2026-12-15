@@ -1,0 +1,8 @@
+test_E17 (test_session_cookie_har.Har.test_E17) ... test_E17 (test_session_cookie_har.Har.test_E17) (id='vector01') PASS
+test_E17 (test_session_cookie_har.Har.test_E17) (id='vector02') PASS
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

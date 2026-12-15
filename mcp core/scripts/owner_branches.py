@@ -181,6 +181,31 @@ def build(initial, target, labels, nonce_query, evidence, run_id, seconds=600):
     return bank,plan,policy
 
 
+def configure_session(docs, strategy):
+    """Apply the exact reviewed slots to the existing generic step policy."""
+    require(strategy in ("selective","full"), "COOKIE_STRATEGY")
+    rule = docs[2]["reads"][0]
+    host = urlsplit(rule["steps"][0]["url"]).hostname
+    initial, nonce, post = rule["steps"]
+    slots = {}
+    profiles = strict_loads((TEMPLATES/"tourism"/"session-slots.json").read_bytes())
+    for name,attrs in profiles.items():
+        path = attrs["path"]
+        domain = None if attrs["host_only"] else host
+        secure, http_only, persistent = attrs["secure"], attrs["http_only"], attrs["persistent"]
+        mode = "required" if secure or strategy == "full" else "ignore"
+        spec = dict(name=name, origin=host, domain=domain, path=path, http_only=http_only,
+                    policy_v2=dict(mode=mode, secure=secure, persistent=persistent))
+        if "same_site" in attrs:
+            spec["same_site"] = attrs["same_site"]
+        slots[name] = spec
+    rule["cookies"] = slots
+    initial["set"] = list(slots)
+    post["send"] = [k for k,v in slots.items() if v["policy_v2"]["mode"]=="required"]
+    nonce["send"] = [k for k in post["send"] if slots[k]["path"]=="/"]
+    return docs
+
+
 def encoded(doc):
     return (json.dumps(doc,ensure_ascii=False,indent=2,allow_nan=False)+"\n").encode()
 
@@ -246,8 +271,9 @@ def review(docs,artifact,root,ask=input):
     print("Read-only public branch search. Province 8, city 1110. One response page only.")
     print("No redirects, login, captured cookies or HAR token replay. 3 requests, 3000000 bytes, 60 s.")
     rule=docs[2]["reads"][0]
+    print("Approved slot constraints:",json.dumps(rule["cookies"],sort_keys=True))
     for step in rule["steps"]:
-        print(step["method"],step["url"])
+        print(step["method"],step["url"],"receive",step["set"],"send",step["send"])
     print("Public submit labels:",json.dumps([p["value"] for p in rule["steps"][-1]["codec"]["pairs"][-2:]],ensure_ascii=False))
     print("Read-only evidence reference:",rule["evidence"],"Expires:",rule["expires"])
     print("Proposed one-time approval SHA256:",pin)
@@ -300,6 +326,10 @@ def main():
         run_id=uuid4().hex
         root=ns.out.resolve()/run_id
         docs=build(start,target,labels,str(int(datetime.now(timezone.utc).timestamp()*1000)),evidence,run_id)
+        print("selective = retain two Secure slots, drop two non-Secure slots")
+        print("full = retain all four slots for this HTTPS run only")
+        strategy=input("Type selective or full: ").strip()
+        configure_session(docs,strategy)
         stage="owner_review"
         folder,pin=review(docs,artifact,root)
         put(root/"historical-check.json",checks)
@@ -320,7 +350,7 @@ def main():
         while isinstance(error,BaseExceptionGroup) and len(error.exceptions)==1:
             error=error.exceptions[0]
         if isinstance(error,runner.OwnerReadFailure):
-            report.update(code=error.code,requests=error.requests,
+            report.update(code=error.code,requests=error.requests,diagnostic=error.diagnostic,run_id=run_id,
                           last_attempt={0:"before_dispatch",1:"form",2:"nonce",3:"search"}.get(error.requests,"unknown"))
         elif isinstance(error,ValueError):
             safe_codes={"PAGE","PUBLIC_CAMPAIGN","SUBMIT_VALUES","HAR_CONFLICT","HAR_ENCODING","HAR_AMBIGUOUS","EMPTY_FIELDS",
