@@ -16,7 +16,7 @@ Candidate under test: 8a2a21679b71e51dcdf85900c76bc097184211ae. Historical wheel
 ## Executed evidence
 - [49645829015](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49645829015): final checkpoint 06 confirmed both Linux and Windows 68 source + 71 historical tests PASS (139 each), 252 scenarios/1131 pairs.
 - [49647976813](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49647976813) at d41ae3d: Linux and Windows each 78 cumulative developer tests + 75 unchanged historical tests PASS (153 per OS), 252 scenarios/1131 pairs per OS. Both completed successfully. Native ASN.1 literal golden bytes, MIME delimiter collision, text charset vectors, unknown Protobuf policy.
-- [49648332083](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49648332083) at 8a2a216: additional actual source/Host ASN.1 response and nested unknown Protobuf response tests; validate MIME policy on decode. Final evidence pending at initial observation. Historical suite expanded to full test_payload.Structured and test_payload.BinarySchemas without rewriting those files.
+- [49648332083](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49648332083) at 8a2a216: additional actual source/Host ASN.1 response and nested unknown Protobuf response tests; validate MIME policy on decode. Linux 80 cumulative source tests + 75 unchanged historical tests PASS (155), 252 scenarios/1131 pairs. Windows final evidence pending at last observation. Historical suite expanded to full test_payload.Structured and test_payload.BinarySchemas without rewriting those files.
 - Tests: tests_candidate/test_r17_codec_domain.py. Developer source evidence only, not formal V4 evidence, installed candidate wheel, independent review or all 165 requirements.
 
 ## Continuation
