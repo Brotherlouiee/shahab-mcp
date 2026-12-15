@@ -122,6 +122,9 @@ def mime(spec):
     opts=spec["options"]
     if kind=="sse":
         sse_options(opts)
+    if kind in ("der","ber","tlv") and "schema" in opts:
+        from .read_asn1 import validate
+        validate(kind,opts)
     if kind in ("bytes","opaque"):
         check(set(opts)<={"sha256","disposition"})
         if "sha256" in opts:
@@ -361,6 +364,9 @@ def pack(kind,value,opts):
     if kind=="protobuf":
         from google.protobuf.json_format import ParseDict
         return ParseDict(value,protobuf(opts)()).SerializeToString(deterministic=True)
+    if kind in ("der","ber","tlv") and "schema" in opts:
+        from .read_asn1 import convert
+        return convert(kind,value,opts)
     if kind=="tlv":
         return tlv(value,opts)
     if kind in ("der","ber"):
@@ -488,6 +494,9 @@ def unpack(kind,raw,opts):
         msg.DiscardUnknownFields()
         check((opts.get("unknown","reject")=="skip" or size==msg.ByteSize()) and msg.IsInitialized())
         return MessageToDict(msg,preserving_proto_field_name=True)
+    if kind in ("der","ber","tlv") and "schema" in opts:
+        from .read_asn1 import convert
+        return convert(kind,raw,opts,True)
     if kind=="tlv":
         return tlv(raw,opts,True)
     if kind in ("der","ber"):
