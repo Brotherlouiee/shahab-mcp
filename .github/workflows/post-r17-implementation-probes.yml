@@ -48,3 +48,5 @@ jobs:
           if-no-files-found: warn
 
 # Correction: complete fixture step shape and cross-check partial HAR representation.
+
+# Second checkpoint correction: native window byte unit and response charset contract.
