@@ -15,7 +15,7 @@ Sixteen of 36 identified restriction families have received source changes cumul
 
 ## Executed evidence
 - [49638857324](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49638857324) at a6a63ef: Linux and Windows each 39 new cumulative source probes + 59 unchanged historical tests PASS (98 each); 252 synthetic pairwise scenarios covering 1131 cross-axis pairs. Includes full historical test_v2_bindings suite.
-- [49639218429](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49639218429) at 9aac476: Linux 41 new cumulative + 59 historical tests PASS (100), 252/1131 pairwise. Check linked Windows job for final state. Adds independent exact relationship-budget boundary vectors and Host-mediated flow with 33 relations and 513 entries per relation. New test file tests_candidate/test_r17_form_headers.py.
+- [49639218429](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49639218429) at 9aac476: Linux and Windows each 41 new cumulative + 59 historical tests PASS (100 per OS), 252/1131 pairwise per OS. Linux job 152881204613; Windows job 152881203834. Both jobs completed successfully. Adds independent exact relationship-budget boundary vectors and Host-mediated flow with 33 relations and 513 entries per relation. New test file tests_candidate/test_r17_form_headers.py.
 - Source/Host tests are developer evidence and use synthetic policies. No installed candidate wheel, formal V4 contract, mutation effectiveness for all new behavior, or independent semantic review. Existing 165 statuses remain unchanged. No old criteria or oracle files rewritten.
 
 ## Next bounded development scope
