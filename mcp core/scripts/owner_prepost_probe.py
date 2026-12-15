@@ -61,10 +61,10 @@ def cookie_metadata(rule,step,headers,jar):
 
 
 def apply_observed_nonce_slots(rule):
-    """Diagnostic-only exact scope observed in live run 9c1a004.
+    """Diagnostic-only exact scopes observed in live runs 9c1a004 and 471d8bb.
 
-    Recognize the two response cookies without making either required or
-    expanding the outbound cookie list. Keep the original /fa/page slot.
+    Recognize the nonce response cookies and the terminal edge cookie
+    without expanding the outbound cookie list. Keep the /fa/page slot.
     """
     from copy import deepcopy
     from shahab_mcp_core.read_flow import check
@@ -78,7 +78,7 @@ def apply_observed_nonce_slots(rule):
           and original["policy_v2"]["secure"] is True and original["http_only"] is True
           and original["same_site"]=="Strict" and not original["policy_v2"]["persistent"]
           and edge["path"]=="/" and edge["policy_v2"]["mode"]=="ignore"
-          and not nonce["set"])
+          and not nonce["set"] and not post["set"])
     alias="analytics_nonce_fa"
     check(alias not in rule["cookies"])
     slot=deepcopy(original)
@@ -86,6 +86,7 @@ def apply_observed_nonce_slots(rule):
     slot["policy_v2"]["mode"]="ignore"
     rule["cookies"][alias]=slot
     nonce["set"]=[alias,"TO01fe85e3"]
+    post["set"]=["TO01fe85e3"]
 
 
 def main():
@@ -120,7 +121,7 @@ def main():
         validate_plan(rule,{"www.tourismbank.ir"},1000000)
         if [s["method"] for s in rule["steps"]]!=["GET","GET","POST"]:
             raise ValueError("wrong method sequence")
-        emit(stage=stage,status="PASS",strategy="selective",nonce_policy="observed_exact_scopes_ignore",max_gets=2,post_dispatch=args.send_post_once,max_posts=int(args.send_post_once))
+        emit(stage=stage,status="PASS",strategy="selective",nonce_policy="observed_exact_scopes_ignore",lookup_policy="observed_edge_ignore",max_gets=2,post_dispatch=args.send_post_once,max_posts=int(args.send_post_once))
         stored,secrets={},set()
         expires=min(time.time()+60,time.time()+rule["ttl"])
         with httpx.Client(verify=True,follow_redirects=False,trust_env=False,
