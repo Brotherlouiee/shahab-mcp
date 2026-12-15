@@ -1,0 +1,1626 @@
+{
+ "candidate": {
+  "test_composition.Composition.test_malformed": {
+   "log": "v3/full10.txt",
+   "line": 1,
+   "result": "OK"
+  },
+  "test_composition.Composition.test_pairs": {
+   "log": "v3/full10.txt",
+   "line": 2,
+   "result": "OK"
+  },
+  "test_composition.Composition.test_roundtrip": {
+   "log": "v3/full10.txt",
+   "line": 3,
+   "result": "OK"
+  },
+  "test_compound.Compound.test_graphql_and_batch": {
+   "log": "v3/full10.txt",
+   "line": 4,
+   "result": "OK"
+  },
+  "test_compound.Compound.test_soap_related": {
+   "log": "v3/full10.txt",
+   "line": 5,
+   "result": "OK"
+  },
+  "test_owner.Drafts.test_capture": {
+   "log": "v3/full10.txt",
+   "line": 6,
+   "result": "OK"
+  },
+  "test_owner.Drafts.test_incomplete": {
+   "log": "v3/full10.txt",
+   "line": 7,
+   "result": "OK"
+  },
+  "test_owner.Drafts.test_review": {
+   "log": "v3/full10.txt",
+   "line": 8,
+   "result": "OK"
+  },
+  "test_payload.BinarySchemas.test_typed_records": {
+   "log": "v3/full10.txt",
+   "line": 9,
+   "result": "OK"
+  },
+  "test_payload.Integrated.test_binary": {
+   "log": "v3/full10.txt",
+   "line": 10,
+   "result": "OK"
+  },
+  "test_payload.PayloadTests.test_roundtrip": {
+   "log": "v3/full10.txt",
+   "line": 11,
+   "result": "OK"
+  },
+  "test_payload.PayloadTests.test_vectors": {
+   "log": "v3/full10.txt",
+   "line": 12,
+   "result": "OK"
+  },
+  "test_payload.Structured.test_http_parts": {
+   "log": "v3/full10.txt",
+   "line": 13,
+   "result": "OK"
+  },
+  "test_payload.Structured.test_parts": {
+   "log": "v3/full10.txt",
+   "line": 14,
+   "result": "OK"
+  },
+  "test_payload.Structured.test_rdf": {
+   "log": "v3/full10.txt",
+   "line": 15,
+   "result": "OK"
+  },
+  "test_payload.Structured.test_schema_xml": {
+   "log": "v3/full10.txt",
+   "line": 18,
+   "result": "OK"
+  },
+  "test_post_v3_catalogue.Catalogue.test_all_fields": {
+   "log": "v3/full10.txt",
+   "line": 19,
+   "result": "OK"
+  },
+  "test_post_v3_cbor.SequenceTests.test_backpressure": {
+   "log": "v3/full10.txt",
+   "line": 20,
+   "result": "OK"
+  },
+  "test_post_v3_cbor.SequenceTests.test_golden": {
+   "log": "v3/full10.txt",
+   "line": 21,
+   "result": "OK"
+  },
+  "test_post_v3_cbor.SequenceTests.test_host": {
+   "log": "v3/full10.txt",
+   "line": 22,
+   "result": "OK"
+  },
+  "test_post_v3_cbor.SequenceTests.test_incomplete_fourth": {
+   "log": "v3/full10.txt",
+   "line": 23,
+   "result": "OK"
+  },
+  "test_post_v3_cbor.SequenceTests.test_split_and_budget": {
+   "log": "v3/full10.txt",
+   "line": 24,
+   "result": "OK"
+  },
+  "test_post_v3_cookie_scope.SlotTests.test_default_path": {
+   "log": "v3/full10.txt",
+   "line": 25,
+   "result": "OK"
+  },
+  "test_post_v3_cookie_scope.SlotTests.test_equal_values": {
+   "log": "v3/full10.txt",
+   "line": 26,
+   "result": "OK"
+  },
+  "test_post_v3_flow.Flow.test_binding": {
+   "log": "v3/full10.txt",
+   "line": 27,
+   "result": "OK"
+  },
+  "test_post_v3_flow.Flow.test_extraction": {
+   "log": "v3/full10.txt",
+   "line": 28,
+   "result": "OK"
+  },
+  "test_post_v3_flow.Flow.test_links": {
+   "log": "v3/full10.txt",
+   "line": 29,
+   "result": "OK"
+  },
+  "test_post_v3_flow.Flow.test_opaque": {
+   "log": "v3/full10.txt",
+   "line": 30,
+   "result": "OK"
+  },
+  "test_post_v3_flow.Flow.test_patches": {
+   "log": "v3/full10.txt",
+   "line": 31,
+   "result": "OK"
+  },
+  "test_post_v3_legacy.Legacy.test_denials": {
+   "log": "v3/full10.txt",
+   "line": 32,
+   "result": "OK"
+  },
+  "test_post_v3_legacy.Legacy.test_independent": {
+   "log": "v3/full10.txt",
+   "line": 33,
+   "result": "OK"
+  },
+  "test_post_v3_legacy.Legacy.test_no_class_lookup": {
+   "log": "v3/full10.txt",
+   "line": 36,
+   "result": "OK"
+  },
+  "test_post_v3_legacy.Legacy.test_reject_invalid": {
+   "log": "v3/full10.txt",
+   "line": 37,
+   "result": "OK"
+  },
+  "test_post_v3_legacy.Legacy.test_wire": {
+   "log": "v3/full10.txt",
+   "line": 38,
+   "result": "OK"
+  },
+  "test_post_v3_legacy.LegacySDK.test_stdio": {
+   "log": "v3/full10.txt",
+   "line": 39,
+   "result": "OK"
+  },
+  "test_post_v3_owner.OwnerTests.test_partial": {
+   "log": "v3/full10.txt",
+   "line": 40,
+   "result": "OK"
+  },
+  "test_post_v3_owner.OwnerTests.test_ready_offline": {
+   "log": "v3/full10.txt",
+   "line": 41,
+   "result": "OK"
+  },
+  "test_post_v3_policy.Policy.test_cookie_downgrade": {
+   "log": "v3/full10.txt",
+   "line": 42,
+   "result": "OK"
+  },
+  "test_post_v3_policy.Policy.test_denied": {
+   "log": "v3/full10.txt",
+   "line": 43,
+   "result": "OK"
+  },
+  "test_post_v3_policy.Policy.test_host_tamper": {
+   "log": "v3/full10.txt",
+   "line": 44,
+   "result": "OK"
+  },
+  "test_post_v3_policy.Policy.test_legacy": {
+   "log": "v3/full10.txt",
+   "line": 45,
+   "result": "OK"
+  },
+  "test_post_v3_policy.Policy.test_peer": {
+   "log": "v3/full10.txt",
+   "line": 46,
+   "result": "OK"
+  },
+  "test_post_v3_policy.Policy.test_unicode": {
+   "log": "v3/full10.txt",
+   "line": 47,
+   "result": "OK"
+  },
+  "test_post_v3_policy.Policy.test_unsafe_target": {
+   "log": "v3/full10.txt",
+   "line": 48,
+   "result": "OK"
+  },
+  "test_post_v3_pool.Pool.test_idle_cancel": {
+   "log": "v3/full10.txt",
+   "line": 49,
+   "result": "OK"
+  },
+  "test_post_v3_pool.Pool.test_malformed": {
+   "log": "v3/full10.txt",
+   "line": 50,
+   "result": "OK"
+  },
+  "test_post_v3_pool.Pool.test_pool": {
+   "log": "v3/full10.txt",
+   "line": 51,
+   "result": "OK"
+  },
+  "test_post_v3_status.Status.test_no_content": {
+   "log": "v3/full10.txt",
+   "line": 52,
+   "result": "OK"
+  },
+  "test_post_v3_status.Status.test_range": {
+   "log": "v3/full10.txt",
+   "line": 53,
+   "result": "OK"
+  },
+  "test_post_v3_status.Status.test_revalidate": {
+   "log": "v3/full10.txt",
+   "line": 54,
+   "result": "OK"
+  },
+  "test_post_v3_text.TextTests.test_bad_encoding": {
+   "log": "v3/full10.txt",
+   "line": 55,
+   "result": "OK"
+  },
+  "test_post_v3_text.TextTests.test_encodings": {
+   "log": "v3/full10.txt",
+   "line": 56,
+   "result": "OK"
+  },
+  "test_post_v3_text.TextTests.test_html_inert": {
+   "log": "v3/full10.txt",
+   "line": 57,
+   "result": "OK"
+  },
+  "test_post_v3_text.TextTests.test_vendor": {
+   "log": "v3/full10.txt",
+   "line": 58,
+   "result": "OK"
+  },
+  "test_post_v3_text.TextTests.test_xml": {
+   "log": "v3/full10.txt",
+   "line": 59,
+   "result": "OK"
+  },
+  "test_post_v3_text.TypedJSON.test_exact": {
+   "log": "v3/full10.txt",
+   "line": 60,
+   "result": "OK"
+  },
+  "test_post_v3_text.TypedJSON.test_schema": {
+   "log": "v3/full10.txt",
+   "line": 61,
+   "result": "OK"
+  },
+  "test_post_v3_thrift.Thrift.test_before_dispatch": {
+   "log": "v3/full10.txt",
+   "line": 62,
+   "result": "OK"
+  },
+  "test_post_v3_thrift.Thrift.test_host": {
+   "log": "v3/full10.txt",
+   "line": 63,
+   "result": "OK"
+  },
+  "test_post_v3_thrift.Thrift.test_independent": {
+   "log": "v3/full10.txt",
+   "line": 64,
+   "result": "OK"
+  },
+  "test_post_v3_thrift.Thrift.test_negative": {
+   "log": "v3/full10.txt",
+   "line": 65,
+   "result": "OK"
+  },
+  "test_post_v3_thrift.Thrift.test_proper_prefixes": {
+   "log": "v3/full10.txt",
+   "line": 66,
+   "result": "OK"
+  },
+  "test_post_v3_tunnel.TunnelTests.test_forward": {
+   "log": "v3/full10.txt",
+   "line": 67,
+   "result": "OK"
+  },
+  "test_post_v3_wire.MemberTests.test_cumulative_ratio": {
+   "log": "v3/full10.txt",
+   "line": 68,
+   "result": "OK"
+  },
+  "test_post_v3_wire.MemberTests.test_exact_limit": {
+   "log": "v3/full10.txt",
+   "line": 69,
+   "result": "OK"
+  },
+  "test_post_v3_wire.MemberTests.test_host_stack": {
+   "log": "v3/full10.txt",
+   "line": 70,
+   "result": "OK"
+  },
+  "test_post_v3_wire.MemberTests.test_invalid_suffix": {
+   "log": "v3/full10.txt",
+   "line": 71,
+   "result": "OK"
+  },
+  "test_protocol.Protocol.test_correlation": {
+   "log": "v3/full10.txt",
+   "line": 72,
+   "result": "OK"
+  },
+  "test_protocol.Protocol.test_reads": {
+   "log": "v3/full10.txt",
+   "line": 73,
+   "result": "OK"
+  },
+  "test_protocol.Protocol.test_reject_effect": {
+   "log": "v3/full10.txt",
+   "line": 74,
+   "result": "OK"
+  },
+  "test_r01.PlanTests.test_actual_binding_expiry_optional_and_budget": {
+   "log": "v3/full10.txt",
+   "line": 75,
+   "result": "OK"
+  },
+  "test_r01.PlanTests.test_bad_contract_before_dispatch": {
+   "log": "v3/full10.txt",
+   "line": 76,
+   "result": "OK"
+  },
+  "test_r01.PlanTests.test_cleanup_and_charging": {
+   "log": "v3/full10.txt",
+   "line": 77,
+   "result": "OK"
+  },
+  "test_r01.PlanTests.test_combinations": {
+   "log": "v3/full10.txt",
+   "line": 78,
+   "result": "OK"
+  },
+  "test_r01.PlanTests.test_form_only_and_html_table": {
+   "log": "v3/full10.txt",
+   "line": 79,
+   "result": "OK"
+  },
+  "test_r01.PlanTests.test_isolated_banks_and_sessions": {
+   "log": "v3/full10.txt",
+   "line": 80,
+   "result": "OK"
+  },
+  "test_r01.PlanTests.test_link_and_fault": {
+   "log": "v3/full10.txt",
+   "line": 81,
+   "result": "OK"
+  },
+  "test_r01.PlanTests.test_no_post": {
+   "log": "v3/full10.txt",
+   "line": 82,
+   "result": "OK"
+  },
+  "test_r01.PlanTests.test_outcomes_and_progress": {
+   "log": "v3/full10.txt",
+   "line": 83,
+   "result": "OK"
+  },
+  "test_r01.PlanTests.test_scope_and_race": {
+   "log": "v3/full10.txt",
+   "line": 84,
+   "result": "OK"
+  },
+  "test_r01.PlanTests.test_xml_source_and_exact_public_query": {
+   "log": "v3/full10.txt",
+   "line": 85,
+   "result": "OK"
+  },
+  "test_r01_launcher.LauncherTests.test_approval_and_input_identity": {
+   "log": "v3/full10.txt",
+   "line": 86,
+   "result": "OK"
+  },
+  "test_r01_launcher.LauncherTests.test_artifact_and_contamination": {
+   "log": "v3/full10.txt",
+   "line": 87,
+   "result": "OK"
+  },
+  "test_r01_launcher.LauncherTests.test_offline_cli": {
+   "log": "v3/full10.txt",
+   "line": 88,
+   "result": "OK"
+  },
+  "test_read_codec.ReadCodecTests.test_closed_schema_and_bounds": {
+   "log": "v3/full10.txt",
+   "line": 89,
+   "result": "OK"
+  },
+  "test_read_codec.ReadCodecTests.test_form_wire": {
+   "log": "v3/full10.txt",
+   "line": 90,
+   "result": "OK"
+  },
+  "test_read_codec.ReadCodecTests.test_json_nested": {
+   "log": "v3/full10.txt",
+   "line": 91,
+   "result": "OK"
+  },
+  "test_read_codec.ReadCodecTests.test_multipart_wire": {
+   "log": "v3/full10.txt",
+   "line": 92,
+   "result": "OK"
+  },
+  "test_read_codec.ReadCodecTests.test_xml_rejections": {
+   "log": "v3/full10.txt",
+   "line": 93,
+   "result": "OK"
+  },
+  "test_read_codec.ReadCodecTests.test_xml_wire_and_soap": {
+   "log": "v3/full10.txt",
+   "line": 94,
+   "result": "OK"
+  },
+  "test_read_flow.MailboxTests.test_denied_mailbox_open_does_not_repeat_dispatch": {
+   "log": "v3/full10.txt",
+   "line": 95,
+   "result": "OK"
+  },
+  "test_read_flow.MailboxTests.test_windows_sharing_and_timeout": {
+   "log": "v3/full10.txt",
+   "line": 96,
+   "result": "OK"
+  },
+  "test_read_flow.ReadTests.test_errors_accounted_once": {
+   "log": "v3/full10.txt",
+   "line": 97,
+   "result": "OK"
+  },
+  "test_read_flow.ReadTests.test_exact_grant_atomicity_and_parent": {
+   "log": "v3/full10.txt",
+   "line": 98,
+   "result": "OK"
+  },
+  "test_read_flow.ReadTests.test_expired_unknown_or_extended_policy": {
+   "log": "v3/full10.txt",
+   "line": 99,
+   "result": "OK"
+  },
+  "test_read_flow.ReadTests.test_isolation_policy_pin_and_fresh_state_before_launch": {
+   "log": "v3/full10.txt",
+   "line": 100,
+   "result": "OK"
+  },
+  "test_read_flow.ReadTests.test_live_historical_denied_before_process": {
+   "log": "v3/full10.txt",
+   "line": 101,
+   "result": "OK"
+  },
+  "test_read_flow.ReadTests.test_missing_and_reflected_secret": {
+   "log": "v3/full10.txt",
+   "line": 102,
+   "result": "OK"
+  },
+  "test_read_flow.ReadTests.test_query_page_and_budget_stops": {
+   "log": "v3/full10.txt",
+   "line": 103,
+   "result": "OK"
+  },
+  "test_read_flow.ReadTests.test_racing_same_contract_and_worker_reuse": {
+   "log": "v3/full10.txt",
+   "line": 104,
+   "result": "OK"
+  },
+  "test_read_flow.ReadTests.test_reject_cookie_token_and_expiry": {
+   "log": "v3/full10.txt",
+   "line": 105,
+   "result": "OK"
+  },
+  "test_read_flow.ReadTests.test_reject_modified_dynamic_wire_and_wrong_parent": {
+   "log": "v3/full10.txt",
+   "line": 106,
+   "result": "OK"
+  },
+  "test_read_flow.ReadTests.test_scoped_form_and_pages": {
+   "log": "v3/full10.txt",
+   "line": 107,
+   "result": "OK"
+  },
+  "test_read_flow.ReadTests.test_transport_response_profiles": {
+   "log": "v3/full10.txt",
+   "line": 108,
+   "result": "OK"
+  },
+  "test_read_flow.ReadTests.test_v1_real_accept_and_oversize": {
+   "log": "v3/full10.txt",
+   "line": 109,
+   "result": "OK"
+  },
+  "test_read_flow.ReadTests.test_wire_and_receipt": {
+   "log": "v3/full10.txt",
+   "line": 110,
+   "result": "OK"
+  },
+  "test_read_result.ReadResultTests.test_json": {
+   "log": "v3/full10.txt",
+   "line": 111,
+   "result": "OK"
+  },
+  "test_read_result.ReadResultTests.test_table_and_form": {
+   "log": "v3/full10.txt",
+   "line": 112,
+   "result": "OK"
+  },
+  "test_read_result.ReadResultTests.test_text_mime_and_http": {
+   "log": "v3/full10.txt",
+   "line": 113,
+   "result": "OK"
+  },
+  "test_read_result.ReadResultTests.test_xml_and_soap": {
+   "log": "v3/full10.txt",
+   "line": 114,
+   "result": "OK"
+  },
+  "test_read_stdio.InstalledRead.test_candidate_stdio": {
+   "log": "v3/full10.txt",
+   "line": 115,
+   "result": "OK"
+  },
+  "test_rpc_stream.Streaming.test_native": {
+   "log": "v3/full10.txt",
+   "line": 148,
+   "result": "OK"
+  },
+  "test_rpc_stream.Streaming.test_web_connect": {
+   "log": "v3/full10.txt",
+   "line": 149,
+   "result": "OK"
+  },
+  "test_unified.Unified.test_denial": {
+   "log": "v3/full10.txt",
+   "line": 150,
+   "result": "OK"
+  },
+  "test_unified.Unified.test_encoding": {
+   "log": "v3/full10.txt",
+   "line": 151,
+   "result": "OK"
+  },
+  "test_unified.Unified.test_expanded_limits": {
+   "log": "v3/full10.txt",
+   "line": 152,
+   "result": "OK"
+  },
+  "test_unified.Unified.test_explicit_transition": {
+   "log": "v3/full10.txt",
+   "line": 153,
+   "result": "OK"
+  },
+  "test_unified.Unified.test_observed": {
+   "log": "v3/full10.txt",
+   "line": 154,
+   "result": "OK"
+  },
+  "test_unified.Unified.test_pinned_page_urls": {
+   "log": "v3/full10.txt",
+   "line": 155,
+   "result": "OK"
+  },
+  "test_unified.Unified.test_provider": {
+   "log": "v3/full10.txt",
+   "line": 156,
+   "result": "OK"
+  },
+  "test_unified.Unified.test_scoped_origins": {
+   "log": "v3/full10.txt",
+   "line": 157,
+   "result": "OK"
+  },
+  "test_unified.Unified.test_scoped_projection": {
+   "log": "v3/full10.txt",
+   "line": 158,
+   "result": "OK"
+  },
+  "test_unified.Unified.test_state": {
+   "log": "v3/full10.txt",
+   "line": 159,
+   "result": "OK"
+  },
+  "test_unified.Unified.test_submitter": {
+   "log": "v3/full10.txt",
+   "line": 160,
+   "result": "OK"
+  },
+  "test_unified.Unified.test_wire_quotas": {
+   "log": "v3/full10.txt",
+   "line": 161,
+   "result": "OK"
+  },
+  "test_unified_stdio.UnifiedStdio.test_codec_sdk": {
+   "log": "v3/full10.txt",
+   "line": 162,
+   "result": "OK"
+  },
+  "test_unified_stdio.UnifiedStdio.test_rpc_sdk": {
+   "log": "v3/full10.txt",
+   "line": 165,
+   "result": "OK"
+  },
+  "test_unified_stdio.UnifiedStdio.test_sdk": {
+   "log": "v3/full10.txt",
+   "line": 166,
+   "result": "OK"
+  },
+  "test_unified_stdio.UnifiedStdio.test_tool_registry": {
+   "log": "v3/full10.txt",
+   "line": 167,
+   "result": "OK"
+  },
+  "test_v2_bindings.Bindings.test_browser_dependent": {
+   "log": "v3/full10.txt",
+   "line": 168,
+   "result": "OK"
+  },
+  "test_v2_bindings.Bindings.test_classification": {
+   "log": "v3/full10.txt",
+   "line": 169,
+   "result": "OK"
+  },
+  "test_v2_bindings.Bindings.test_controls": {
+   "log": "v3/full10.txt",
+   "line": 170,
+   "result": "OK"
+  },
+  "test_v2_bindings.Bindings.test_extraction": {
+   "log": "v3/full10.txt",
+   "line": 171,
+   "result": "OK"
+  },
+  "test_v2_bindings.Bindings.test_keyset": {
+   "log": "v3/full10.txt",
+   "line": 172,
+   "result": "OK"
+  },
+  "test_v2_bindings.Bindings.test_limits": {
+   "log": "v3/full10.txt",
+   "line": 173,
+   "result": "OK"
+  },
+  "test_v2_bindings.Bindings.test_parallel_grants": {
+   "log": "v3/full10.txt",
+   "line": 174,
+   "result": "OK"
+  },
+  "test_v2_bindings.Bindings.test_partition": {
+   "log": "v3/full10.txt",
+   "line": 175,
+   "result": "OK"
+  },
+  "test_v2_flight.Flight.test_reference": {
+   "log": "v3/full10.txt",
+   "line": 176,
+   "result": "OK"
+  },
+  "test_v2_pairs.Coverage.test_combinations": {
+   "log": "v3/full10.txt",
+   "line": 177,
+   "result": "OK"
+  },
+  "test_v2_protocol.ProtocolV2.test_batch": {
+   "log": "v3/full10.txt",
+   "line": 178,
+   "result": "OK"
+  },
+  "test_v2_protocol.ProtocolV2.test_http_batch": {
+   "log": "v3/full10.txt",
+   "line": 179,
+   "result": "OK"
+  },
+  "test_v2_protocol.ProtocolV2.test_odata": {
+   "log": "v3/full10.txt",
+   "line": 180,
+   "result": "OK"
+  },
+  "test_v2_protocol.ProtocolV2.test_partial_search": {
+   "log": "v3/full10.txt",
+   "line": 181,
+   "result": "OK"
+  },
+  "test_v2_protocol.ProtocolV2.test_persisted": {
+   "log": "v3/full10.txt",
+   "line": 182,
+   "result": "OK"
+  },
+  "test_v2_protocol.ProtocolV2.test_sparql": {
+   "log": "v3/full10.txt",
+   "line": 183,
+   "result": "OK"
+  },
+  "test_v2_protocol.ProtocolV2.test_wsdl": {
+   "log": "v3/full10.txt",
+   "line": 184,
+   "result": "OK"
+  },
+  "test_v2_stream.Streaming.test_cancel": {
+   "log": "v3/full10.txt",
+   "line": 185,
+   "result": "OK"
+  },
+  "test_v2_stream.Streaming.test_graphql": {
+   "log": "v3/full10.txt",
+   "line": 186,
+   "result": "OK"
+  },
+  "test_v2_stream.Streaming.test_limit": {
+   "log": "v3/full10.txt",
+   "line": 187,
+   "result": "OK"
+  },
+  "test_v2_stream.Streaming.test_native_cancel": {
+   "log": "v3/full10.txt",
+   "line": 188,
+   "result": "OK"
+  },
+  "test_v2_stream.Streaming.test_resume": {
+   "log": "v3/full10.txt",
+   "line": 189,
+   "result": "OK"
+  },
+  "test_v2_transport.NetworkProfile.test_settings": {
+   "log": "v3/full10.txt",
+   "line": 190,
+   "result": "OK"
+  },
+  "test_v2_transport.ReadErrors.test_errors": {
+   "log": "v3/full10.txt",
+   "line": 191,
+   "result": "OK"
+  },
+  "test_v2_transport.ReadErrors.test_negotiation": {
+   "log": "v3/full10.txt",
+   "line": 192,
+   "result": "OK"
+  },
+  "test_v2_transport.Status.test_preconditions": {
+   "log": "v3/full10.txt",
+   "line": 193,
+   "result": "OK"
+  },
+  "test_v2_transport.Transport.test_contract": {
+   "log": "v3/full10.txt",
+   "line": 194,
+   "result": "OK"
+  },
+  "test_v2_transport.Transport.test_untrusted_ca": {
+   "log": "v3/full10.txt",
+   "line": 195,
+   "result": "OK"
+  },
+  "test_v2_transport.Transport.test_wire": {
+   "log": "v3/full10.txt",
+   "line": 223,
+   "result": "OK"
+  },
+  "test_v2_vectors.Attachments.test_denied_template": {
+   "log": "v3/full10.txt",
+   "line": 224,
+   "result": "OK"
+  },
+  "test_v2_vectors.Attachments.test_wire": {
+   "log": "v3/full10.txt",
+   "line": 225,
+   "result": "OK"
+  },
+  "test_v2_vectors.Encoding.test_login": {
+   "log": "v3/full10.txt",
+   "line": 226,
+   "result": "OK"
+  },
+  "test_v2_vectors.Encoding.test_meta": {
+   "log": "v3/full10.txt",
+   "line": 227,
+   "result": "OK"
+  },
+  "test_v2_vectors.Encoding.test_url": {
+   "log": "v3/full10.txt",
+   "line": 228,
+   "result": "OK"
+  },
+  "test_v2_vectors.Extension.test_extension": {
+   "log": "v3/full10.txt",
+   "line": 229,
+   "result": "OK"
+  },
+  "test_v2_vectors.Extension.test_tlv": {
+   "log": "v3/full10.txt",
+   "line": 230,
+   "result": "OK"
+  },
+  "test_v2_vectors.Related.test_graph": {
+   "log": "v3/full10.txt",
+   "line": 231,
+   "result": "OK"
+  },
+  "test_v2_vectors.Related.test_nested": {
+   "log": "v3/full10.txt",
+   "line": 232,
+   "result": "OK"
+  },
+  "test_v2_vectors.Vectors.test_deflate": {
+   "log": "v3/full10.txt",
+   "line": 233,
+   "result": "OK"
+  },
+  "test_v2_vectors.Vectors.test_formats": {
+   "log": "v3/full10.txt",
+   "line": 234,
+   "result": "OK"
+  },
+  "test_v2_vectors.Vectors.test_framing": {
+   "log": "v3/full10.txt",
+   "line": 235,
+   "result": "OK"
+  },
+  "test_v2_vectors.Vectors.test_media": {
+   "log": "v3/full10.txt",
+   "line": 236,
+   "result": "OK"
+  },
+  "test_v2_vectors.Vectors.test_pull": {
+   "log": "v3/full10.txt",
+   "line": 237,
+   "result": "OK"
+  },
+  "test_v2_vectors.Vectors.test_union": {
+   "log": "v3/full10.txt",
+   "line": 238,
+   "result": "OK"
+  },
+  "test_wire.WireTests.test_compression": {
+   "log": "v3/full10.txt",
+   "line": 239,
+   "result": "OK"
+  },
+  "test_wire.WireTests.test_loopback": {
+   "log": "v3/full10.txt",
+   "line": 240,
+   "result": "OK"
+  },
+  "test_wire.WireTests.test_private_before_connect": {
+   "log": "v3/full10.txt",
+   "line": 241,
+   "result": "OK"
+  },
+  "test_wire.WireTests.test_version_denial": {
+   "log": "v3/full10.txt",
+   "line": 242,
+   "result": "OK"
+  }
+ },
+ "historical": {
+  "test_adapter_e2e.AdapterE2ETests.test_access_denied_is_a_blocked_result": {
+   "log": "v3/reg10.txt",
+   "line": 1,
+   "result": "OK"
+  },
+  "test_adapter_e2e.AdapterE2ETests.test_contact_tool_returns_phone_text_and_tel_with_provenance": {
+   "log": "v3/reg10.txt",
+   "line": 2,
+   "result": "OK"
+  },
+  "test_adapter_e2e.AdapterE2ETests.test_digital_links_are_not_reported_as_verified_systems": {
+   "log": "v3/reg10.txt",
+   "line": 3,
+   "result": "OK"
+  },
+  "test_adapter_e2e.AdapterE2ETests.test_discovery_services_details_and_evidence": {
+   "log": "v3/reg10.txt",
+   "line": 4,
+   "result": "OK"
+  },
+  "test_adapter_e2e.AdapterE2ETests.test_news_only_returns_articles_and_applies_dates_honestly": {
+   "log": "v3/reg10.txt",
+   "line": 5,
+   "result": "OK"
+  },
+  "test_adapter_e2e.AdapterE2ETests.test_read_document_content_is_searchable_after_registration": {
+   "log": "v3/reg10.txt",
+   "line": 6,
+   "result": "OK"
+  },
+  "test_banking_domain.BankingDomainTests.test_bank_profile_without_rules_remains_valid_and_rejects_bad_rule_targets": {
+   "log": "v3/reg10.txt",
+   "line": 7,
+   "result": "OK"
+  },
+  "test_banking_domain.BankingDomainTests.test_category_deletion_scrubs_references_and_retracts_relations": {
+   "log": "v3/reg10.txt",
+   "line": 8,
+   "result": "OK"
+  },
+  "test_banking_domain.BankingDomainTests.test_category_identity_is_semantic_stable_and_keeps_multiple_sources": {
+   "log": "v3/reg10.txt",
+   "line": 9,
+   "result": "OK"
+  },
+  "test_banking_domain.BankingDomainTests.test_classification_is_rule_based_multi_category_unknown_and_conflict_safe": {
+   "log": "v3/reg10.txt",
+   "line": 10,
+   "result": "OK"
+  },
+  "test_banking_domain.BankingDomainTests.test_end_to_end_categories_services_pages_and_search_use_real_ids_and_relations": {
+   "log": "v3/reg10.txt",
+   "line": 11,
+   "result": "OK"
+  },
+  "test_banking_domain.BankingDomainTests.test_generic_digital_system_candidate_is_conservative_and_unicode_safe": {
+   "log": "v3/reg10.txt",
+   "line": 12,
+   "result": "OK"
+  },
+  "test_banking_domain.BankingDomainTests.test_mcp_sdk_python_fields_and_unicode_payload_roundtrip": {
+   "log": "v3/reg10.txt",
+   "line": 13,
+   "result": "OK"
+  },
+  "test_banking_domain.BankingDomainTests.test_registry_instance_refresh_detects_timestamp_collision": {
+   "log": "v3/reg10.txt",
+   "line": 14,
+   "result": "OK"
+  },
+  "test_banking_domain.BankingDomainTests.test_relation_witness_updates_from_registry_instances_are_not_lost_in_process": {
+   "log": "v3/reg10.txt",
+   "line": 15,
+   "result": "OK"
+  },
+  "test_banking_domain.BankingDomainTests.test_reserved_document_and_system_relation_types_are_ready": {
+   "log": "v3/reg10.txt",
+   "line": 16,
+   "result": "OK"
+  },
+  "test_banking_domain.BankingDomainTests.test_typed_relations_validate_evidence_are_idempotent_and_retract_on_delete": {
+   "log": "v3/reg10.txt",
+   "line": 17,
+   "result": "OK"
+  },
+  "test_banking_domain.BankingDomainTests.test_v1_migration_preserves_ambiguous_legacy_ids_without_fake_mapping": {
+   "log": "v3/reg10.txt",
+   "line": 18,
+   "result": "OK"
+  },
+  "test_banking_domain.BankingStdioTests.test_real_sdk_categories_services_and_page_filter_survive_restart": {
+   "log": "v3/reg10.txt",
+   "line": 19,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_01_exactly_fifteen_unique_tools": {
+   "log": "v3/reg10.txt",
+   "line": 20,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_02_profile_rejects_non_https_and_parent_paths": {
+   "log": "v3/reg10.txt",
+   "line": 21,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_03_url_allowlist_and_no_non_get": {
+   "log": "v3/reg10.txt",
+   "line": 22,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_04_redirect_to_unlisted_host_blocked": {
+   "log": "v3/reg10.txt",
+   "line": 23,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_05_evidence_hash_matches_saved_body_and_cache": {
+   "log": "v3/reg10.txt",
+   "line": 24,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_06_registry_survives_restart_and_isolates_bank": {
+   "log": "v3/reg10.txt",
+   "line": 25,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_07_structured_html_and_sitemap_filters_hosts": {
+   "log": "v3/reg10.txt",
+   "line": 26,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_08_xlsx_is_not_guessed_for_arbitrary_zip": {
+   "log": "v3/reg10.txt",
+   "line": 27,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_09_fixture_service_card_selector": {
+   "log": "v3/reg10.txt",
+   "line": 28,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_10_json_and_jsonld_structured_extract_and_secret_filter": {
+   "log": "v3/reg10.txt",
+   "line": 29,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_11_external_links_with_credentials_are_not_emitted": {
+   "log": "v3/reg10.txt",
+   "line": 30,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_12_positive_document_rss_and_faq_parsers": {
+   "log": "v3/reg10.txt",
+   "line": 31,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_13_persian_arabic_letters_and_digits_normalize": {
+   "log": "v3/reg10.txt",
+   "line": 32,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_14_contact_numbers_extract_from_text_and_tel_links": {
+   "log": "v3/reg10.txt",
+   "line": 33,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_15_news_sort_shared_core_newest_first": {
+   "log": "v3/reg10.txt",
+   "line": 34,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_evidence_keeps_same_body_origins_and_replays_each": {
+   "log": "v3/reg10.txt",
+   "line": 35,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_public_date_parser_handles_gregorian_and_jalali_dates": {
+   "log": "v3/reg10.txt",
+   "line": 36,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_registry_instances_merge_concurrent_updates_and_refresh_reads": {
+   "log": "v3/reg10.txt",
+   "line": 37,
+   "result": "OK"
+  },
+  "test_core.CoreTests.test_source_rejects_unrequested_content_type": {
+   "log": "v3/reg10.txt",
+   "line": 38,
+   "result": "OK"
+  },
+  "test_core_r02.CoreTests.test_only_content_matches": {
+   "log": "v3/reg10.txt",
+   "line": 39,
+   "result": "OK"
+  },
+  "test_core_r02.CoreTests.test_pdf_identity_glyph_requires_exact_outline": {
+   "log": "v3/reg10.txt",
+   "line": 40,
+   "result": "OK"
+  },
+  "test_core_r02.CoreTests.test_pdf_mapping_and_limits": {
+   "log": "v3/reg10.txt",
+   "line": 41,
+   "result": "OK"
+  },
+  "test_core_r02.CoreTests.test_pdf_numbered_glyphs_require_matching_metrics": {
+   "log": "v3/reg10.txt",
+   "line": 43,
+   "result": "OK"
+  },
+  "test_core_r02.CoreTests.test_pdf_rtl_ligature_and_unmapped_font": {
+   "log": "v3/reg10.txt",
+   "line": 44,
+   "result": "OK"
+  },
+  "test_core_r02.CoreTests.test_table_coordinates": {
+   "log": "v3/reg10.txt",
+   "line": 45,
+   "result": "OK"
+  },
+  "test_core_r02.ErrorTests.test_source_error_stdio": {
+   "log": "v3/reg10.txt",
+   "line": 46,
+   "result": "OK"
+  },
+  "test_generator.GeneratorTests.test_generated_profile_and_plan_are_unconfigured_and_draft": {
+   "log": "v3/reg10.txt",
+   "line": 47,
+   "result": "OK"
+  },
+  "test_generator.GeneratorTests.test_generated_project_is_independent_and_runs_stdio": {
+   "log": "v3/reg10.txt",
+   "line": 48,
+   "result": "OK"
+  },
+  "test_generator.GeneratorTests.test_generator_refuses_core_directory": {
+   "log": "v3/reg10.txt",
+   "line": 49,
+   "result": "OK"
+  },
+  "test_generator.GeneratorTests.test_generator_refuses_existing_nonempty_destination": {
+   "log": "v3/reg10.txt",
+   "line": 50,
+   "result": "OK"
+  },
+  "test_generator.GeneratorTests.test_generator_rejects_wrong_artifact_instead_of_downgrading": {
+   "log": "v3/reg10.txt",
+   "line": 51,
+   "result": "OK"
+  },
+  "test_generator.GeneratorTests.test_template_uses_current_core_version_and_preserves_bank_name": {
+   "log": "v3/reg10.txt",
+   "line": 52,
+   "result": "OK"
+  },
+  "test_harness_host.Contract.test_bad_policy": {
+   "log": "v3/reg10.txt",
+   "line": 53,
+   "result": "OK"
+  },
+  "test_harness_host.Contract.test_bad_settlement": {
+   "log": "v3/reg10.txt",
+   "line": 54,
+   "result": "OK"
+  },
+  "test_harness_host.Contract.test_cancel_and_crash": {
+   "log": "v3/reg10.txt",
+   "line": 55,
+   "result": "OK"
+  },
+  "test_harness_host.Contract.test_catalog_scope": {
+   "log": "v3/reg10.txt",
+   "line": 56,
+   "result": "OK"
+  },
+  "test_harness_host.Contract.test_corrupt": {
+   "log": "v3/reg10.txt",
+   "line": 57,
+   "result": "OK"
+  },
+  "test_harness_host.Contract.test_grants": {
+   "log": "v3/reg10.txt",
+   "line": 58,
+   "result": "OK"
+  },
+  "test_harness_host.Contract.test_local": {
+   "log": "v3/reg10.txt",
+   "line": 59,
+   "result": "OK"
+  },
+  "test_harness_host.Contract.test_lost_host": {
+   "log": "v3/reg10.txt",
+   "line": 60,
+   "result": "OK"
+  },
+  "test_harness_host.Contract.test_oracle": {
+   "log": "v3/reg10.txt",
+   "line": 61,
+   "result": "OK"
+  },
+  "test_harness_host.Contract.test_reservations": {
+   "log": "v3/reg10.txt",
+   "line": 62,
+   "result": "OK"
+  },
+  "test_harness_host.Contract.test_restart_and_race": {
+   "log": "v3/reg10.txt",
+   "line": 63,
+   "result": "OK"
+  },
+  "test_harness_host.Installed.test_alpha": {
+   "log": "v3/reg10.txt",
+   "line": 64,
+   "result": "OK"
+  },
+  "test_harness_host.Installed.test_beta": {
+   "log": "v3/reg10.txt",
+   "line": 66,
+   "result": "OK"
+  },
+  "test_independent_transport_observer.IndependentTransportObserverTests.test_authorized_replay_has_zero_transport_dispatches": {
+   "log": "v3/reg10.txt",
+   "line": 68,
+   "result": "OK"
+  },
+  "test_independent_transport_observer.IndependentTransportObserverTests.test_exact_authorization_and_loop_stops_before_an_unapproved_next_request": {
+   "log": "v3/reg10.txt",
+   "line": 69,
+   "result": "OK"
+  },
+  "test_independent_transport_observer.IndependentTransportObserverTests.test_redirect_hops_and_denied_destination_are_observed": {
+   "log": "v3/reg10.txt",
+   "line": 70,
+   "result": "OK"
+  },
+  "test_independent_transport_observer.IndependentTransportObserverTests.test_replay_denial_does_not_fall_back_to_network": {
+   "log": "v3/reg10.txt",
+   "line": 71,
+   "result": "OK"
+  },
+  "test_independent_transport_observer.IndependentTransportObserverTests.test_retry_bytes_share_one_response_budget_and_deadline_stops_next_attempt": {
+   "log": "v3/reg10.txt",
+   "line": 72,
+   "result": "OK"
+  },
+  "test_independent_transport_observer.IndependentTransportObserverTests.test_retry_cache_and_pre_send_denial_are_counted_at_transport": {
+   "log": "v3/reg10.txt",
+   "line": 73,
+   "result": "OK"
+  },
+  "test_package3_invariants.Package3InvariantTests.test_package2_freeze_runner_and_locks_retain_frozen_hashes": {
+   "log": "v3/reg10.txt",
+   "line": 74,
+   "result": "OK"
+  },
+  "test_package3_invariants.Package3InvariantTests.test_stable_wheel_024_is_unchanged": {
+   "log": "v3/reg10.txt",
+   "line": 75,
+   "result": "OK"
+  },
+  "test_package3_template_reuse.Package3TemplateReuseTests.test_two_independent_installed_generated_projects_reuse_all_15_core_tools": {
+   "log": "v3/reg10.txt",
+   "line": 76,
+   "result": "OK"
+  },
+  "test_restart_stdio.RestartStdioTests.test_configured_categories_keep_stable_ids_without_discovery": {
+   "log": "v3/reg10.txt",
+   "line": 80,
+   "result": "OK"
+  },
+  "test_runner_replay.AcceptanceRunnerTests.test_copied_runner_with_independent_raw_replay": {
+   "log": "v3/reg10.txt",
+   "line": 81,
+   "result": "OK"
+  },
+  "test_site_profile.GenericSiteProfileTests.test_generic_source_blocks_unlisted_redirect": {
+   "log": "v3/reg10.txt",
+   "line": 82,
+   "result": "OK"
+  },
+  "test_site_profile.GenericSiteProfileTests.test_generic_source_records_verified_public_get": {
+   "log": "v3/reg10.txt",
+   "line": 83,
+   "result": "OK"
+  },
+  "test_site_profile.GenericSiteProfileTests.test_profile_has_no_bank_identity_and_rejects_extra_bank_fields": {
+   "log": "v3/reg10.txt",
+   "line": 84,
+   "result": "OK"
+  },
+  "test_skill_discovery.SkillDiscoveryPreflightTests.test_clean_checkout_detects_one_v13_skill_and_valid_r4": {
+   "log": "v3/reg10.txt",
+   "line": 85,
+   "result": "OK"
+  },
+  "test_skill_discovery.SkillDiscoveryPreflightTests.test_duplicate_skill_is_rejected": {
+   "log": "v3/reg10.txt",
+   "line": 86,
+   "result": "OK"
+  },
+  "test_skill_discovery.SkillDiscoveryPreflightTests.test_missing_lf_checkout_policy_is_rejected": {
+   "log": "v3/reg10.txt",
+   "line": 87,
+   "result": "OK"
+  },
+  "test_skill_discovery.SkillDiscoveryPreflightTests.test_missing_skill_is_rejected": {
+   "log": "v3/reg10.txt",
+   "line": 88,
+   "result": "OK"
+  },
+  "test_skill_discovery.SkillDiscoveryPreflightTests.test_old_path_machine_path_and_missing_r4_are_rejected": {
+   "log": "v3/reg10.txt",
+   "line": 89,
+   "result": "OK"
+  },
+  "test_skill_discovery.SkillDiscoveryPreflightTests.test_v14_read_only_post_exception_has_no_blanket_bank_post_ban": {
+   "log": "v3/reg10.txt",
+   "line": 90,
+   "result": "OK"
+  },
+  "test_skill_discovery.SkillDiscoveryPreflightTests.test_wrong_revision_and_hash_are_rejected": {
+   "log": "v3/reg10.txt",
+   "line": 91,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_current_stable_wheel_defaults_to_manifest": {
+   "log": "v3/reg10.txt",
+   "line": 92,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_current_stable_wheel_fails_closed_for_missing_malformed_and_wrong_artifacts": {
+   "log": "v3/reg10.txt",
+   "line": 93,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_current_stable_wheel_rejects_manifest_digest_drift": {
+   "log": "v3/reg10.txt",
+   "line": 94,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_dynamic_reference_and_date": {
+   "log": "v3/reg10.txt",
+   "line": 95,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_fixed_plan_dependencies": {
+   "log": "v3/reg10.txt",
+   "line": 96,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_import_origin_check_accepts_resolved_venv_paths": {
+   "log": "v3/reg10.txt",
+   "line": 97,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_lookup_valid_stale_and_missing": {
+   "log": "v3/reg10.txt",
+   "line": 98,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_manifest_paths_and_lock_fail_closed": {
+   "log": "v3/reg10.txt",
+   "line": 99,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_missing_current_artifact_and_lock_drift": {
+   "log": "v3/reg10.txt",
+   "line": 100,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_missing_tool_and_bad_question_rejected": {
+   "log": "v3/reg10.txt",
+   "line": 101,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_news_last_30_days_page_2_keeps_dates": {
+   "log": "v3/reg10.txt",
+   "line": 102,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_news_page_contract": {
+   "log": "v3/reg10.txt",
+   "line": 103,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_non_current_versions_require_explicit_valid_pins": {
+   "log": "v3/reg10.txt",
+   "line": 104,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_previous_stable_requires_exact_explicit_pin": {
+   "log": "v3/reg10.txt",
+   "line": 105,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_real_stdio_capture_with_persian_replay": {
+   "log": "v3/reg10.txt",
+   "line": 106,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_reference_core_wheel_defaults_to_immutable_stable_wheel": {
+   "log": "v3/reg10.txt",
+   "line": 107,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_reference_core_wheel_is_explicitly_hash_pinned": {
+   "log": "v3/reg10.txt",
+   "line": 108,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_scores_hash_and_loss_reconciliation": {
+   "log": "v3/reg10.txt",
+   "line": 109,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_timer_resume_and_no_core_write": {
+   "log": "v3/reg10.txt",
+   "line": 110,
+   "result": "OK"
+  },
+  "test_skill_workflow.WorkflowTests.test_valid_plan_and_draft_rejected": {
+   "log": "v3/reg10.txt",
+   "line": 111,
+   "result": "OK"
+  },
+  "test_stdio.StdioTests.test_actual_sdk_registration_and_stdio_roundtrip": {
+   "log": "v3/reg10.txt",
+   "line": 112,
+   "result": "OK"
+  },
+  "test_stdio.StdioTests.test_neutral_contract_is_injected_without_changing_bank_contract": {
+   "log": "v3/reg10.txt",
+   "line": 117,
+   "result": "OK"
+  },
+  "test_step02_content_documents_systems.Step02SDKTests.test_sdk_service_document_chain_uses_real_ids_and_semantic_payload": {
+   "log": "v3/reg10.txt",
+   "line": 118,
+   "result": "OK"
+  },
+  "test_step02_content_documents_systems.Step02Tests.test_conflicting_digital_system_rules_do_not_create_named_system": {
+   "log": "v3/reg10.txt",
+   "line": 122,
+   "result": "OK"
+  },
+  "test_step02_content_documents_systems.Step02Tests.test_content_extraction_is_applied_and_raw_evidence_kept": {
+   "log": "v3/reg10.txt",
+   "line": 124,
+   "result": "OK"
+  },
+  "test_step02_content_documents_systems.Step02Tests.test_extensionless_document_rule_and_observed_service_relation": {
+   "log": "v3/reg10.txt",
+   "line": 126,
+   "result": "OK"
+  },
+  "test_step02_content_documents_systems.Step02Tests.test_extraction_operation_overrides_route_and_unmatched_root_is_partial": {
+   "log": "v3/reg10.txt",
+   "line": 130,
+   "result": "OK"
+  },
+  "test_step02_content_documents_systems.Step02Tests.test_generic_candidate_rule_reuses_across_three_isolated_synthetic_banks": {
+   "log": "v3/reg10.txt",
+   "line": 131,
+   "result": "OK"
+  },
+  "test_step02_content_documents_systems.Step02Tests.test_invalid_claim_and_text_encoding_rejected": {
+   "log": "v3/reg10.txt",
+   "line": 135,
+   "result": "OK"
+  },
+  "test_step02_content_documents_systems.Step02Tests.test_minimal_profile_adds_candidate_annotation_without_identity_or_destination_fetch": {
+   "log": "v3/reg10.txt",
+   "line": 136,
+   "result": "OK"
+  },
+  "test_step02_content_documents_systems.Step02Tests.test_profile_named_system_stays_unverified_and_destination_is_never_fetched": {
+   "log": "v3/reg10.txt",
+   "line": 138,
+   "result": "OK"
+  },
+  "test_step02_content_documents_systems.Step02Tests.test_service_system_relation_stays_absent_without_exact_profile_url": {
+   "log": "v3/reg10.txt",
+   "line": 140,
+   "result": "OK"
+  },
+  "test_step02_content_documents_systems.Step02Tests.test_source_response_size_guard_remains_active_for_documents": {
+   "log": "v3/reg10.txt",
+   "line": 143,
+   "result": "OK"
+  },
+  "test_step02_content_documents_systems.Step02Tests.test_system_service_relation_requires_exact_profile_url_and_source_terms": {
+   "log": "v3/reg10.txt",
+   "line": 145,
+   "result": "OK"
+  },
+  "test_step03_search_freshness.Step03FreshnessTests.test_live_cache_and_replay_provenance_keep_source_time": {
+   "log": "v3/reg10.txt",
+   "line": 148,
+   "result": "OK"
+  },
+  "test_step03_search_freshness.Step03FreshnessTests.test_multi_source_keeps_success_and_error_separate": {
+   "log": "v3/reg10.txt",
+   "line": 151,
+   "result": "OK"
+  },
+  "test_step03_search_freshness.Step03FreshnessTests.test_rss_empty_is_success_and_unconfigured_does_not_fetch": {
+   "log": "v3/reg10.txt",
+   "line": 154,
+   "result": "OK"
+  },
+  "test_step03_search_freshness.Step03SearchTests.test_normalization_handles_arabic_letters_marks_and_zwnj": {
+   "log": "v3/reg10.txt",
+   "line": 156,
+   "result": "OK"
+  },
+  "test_step03_search_freshness.Step03SearchTests.test_persian_arabic_phrase_ranking_provenance_and_no_fetch": {
+   "log": "v3/reg10.txt",
+   "line": 157,
+   "result": "OK"
+  },
+  "test_step03_search_freshness.Step03SearchTests.test_unread_candidate_body_does_not_match_and_search_is_deterministic": {
+   "log": "v3/reg10.txt",
+   "line": 158,
+   "result": "OK"
+  },
+  "test_step04_all_tools_stdio.AllToolsStdioTests.test_all_fifteen_tools_with_replay_across_two_server_starts": {
+   "log": "v3/reg10.txt",
+   "line": 159,
+   "result": "OK"
+  },
+  "test_task041_authorization_errors.Task041AuthorizationAndErrorsTests.test_bad_reference_grants_are_blocked_before_transport": {
+   "log": "v3/reg10.txt",
+   "line": 166,
+   "result": "OK"
+  },
+  "test_task041_authorization_errors.Task041AuthorizationAndErrorsTests.test_network_causes_and_http_status_remain_distinct": {
+   "log": "v3/reg10.txt",
+   "line": 167,
+   "result": "OK"
+  },
+  "test_task041_budget_contract.Task041BudgetContractTests.test_deadline_closes_a_blocked_response_without_delivering_partial_body": {
+   "log": "v3/reg10.txt",
+   "line": 169,
+   "result": "OK"
+  },
+  "test_task041_budget_contract.Task041BudgetContractTests.test_post_schema_and_payload_hash_fail_before_transport": {
+   "log": "v3/reg10.txt",
+   "line": 171,
+   "result": "OK"
+  },
+  "test_task041_budget_contract.Task041BudgetContractTests.test_retry_is_a_new_host_dispatch_and_is_denied_before_transport": {
+   "log": "v3/reg10.txt",
+   "line": 172,
+   "result": "OK"
+  },
+  "test_task041_budget_contract.Task041BudgetContractTests.test_shared_atomic_request_quota_spans_clients_and_sessions": {
+   "log": "v3/reg10.txt",
+   "line": 174,
+   "result": "OK"
+  },
+  "test_task041_context_structure.Task041StructuralContextTests.test_nav_and_section_context_are_dom_local_and_provenanced": {
+   "log": "v3/reg10.txt",
+   "line": 176,
+   "result": "OK"
+  },
+  "test_task041_context_structure.Task041StructuralContextTests.test_nested_navigation_uses_parent_list_label_not_page_text": {
+   "log": "v3/reg10.txt",
+   "line": 177,
+   "result": "OK"
+  },
+  "test_task041_cross_process_budget.Task041CrossProcessBudgetTests.test_host_process_budget_survives_clients_and_caller_restart": {
+   "log": "v3/reg10.txt",
+   "line": 178,
+   "result": "OK"
+  },
+  "test_task041_host_budget_post.Task041HostBudgetPostStdioTests.test_host_authorized_synthetic_post_uses_real_mcp_stdio_and_shared_budget": {
+   "log": "v3/reg10.txt",
+   "line": 179,
+   "result": "OK"
+  },
+  "test_task041_provenance.Task041LinkProvenanceTests.test_occurrences_keep_scope_context_and_explicit_exclusions": {
+   "log": "v3/reg10.txt",
+   "line": 185,
+   "result": "OK"
+  },
+  "test_task041_provenance.Task041LinkProvenanceTests.test_unmatched_content_root_keeps_link_inventory_but_returns_no_page_text": {
+   "log": "v3/reg10.txt",
+   "line": 186,
+   "result": "OK"
+  },
+  "test_task041_public_dns_pinning.PublicDNSPinningTests.test_dns_change_between_requests_cannot_reuse_the_prior_public_grant": {
+   "log": "v3/reg10.txt",
+   "line": 187,
+   "result": "OK"
+  },
+  "test_task041_public_dns_pinning.PublicDNSPinningTests.test_peer_mismatch_closes_stream_and_fails_closed": {
+   "log": "v3/reg10.txt",
+   "line": 188,
+   "result": "OK"
+  },
+  "test_task041_public_dns_pinning.PublicDNSPinningTests.test_private_and_mixed_public_private_answers_are_rejected_before_dial": {
+   "log": "v3/reg10.txt",
+   "line": 189,
+   "result": "OK"
+  },
+  "test_task041_public_dns_pinning.PublicDNSPinningTests.test_public_address_is_pinned_as_literal_and_peer_is_checked": {
+   "log": "v3/reg10.txt",
+   "line": 190,
+   "result": "OK"
+  },
+  "test_task041_public_dns_pinning.PublicDNSPinningTests.test_real_sourceclient_transport_blocks_private_dns_before_socket_dispatch": {
+   "log": "v3/reg10.txt",
+   "line": 191,
+   "result": "OK"
+  },
+  "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_context_stays_with_its_list_item_under_reorder_and_label_change": {
+   "log": "v3/reg10.txt",
+   "line": 192,
+   "result": "OK"
+  },
+  "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_controls_are_preserved_without_semantic_promotion": {
+   "log": "v3/reg10.txt",
+   "line": 193,
+   "result": "OK"
+  },
+  "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_six_frozen_positive_occurrences_are_source_backed": {
+   "log": "v3/reg10.txt",
+   "line": 194,
+   "result": "OK"
+  },
+  "test_task041_selected_destination_stdio.Task041SelectedDestinationStdioTests.test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio": {
+   "log": "v3/reg10.txt",
+   "line": 195,
+   "result": "OK"
+  }
+ }
+}

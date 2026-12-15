@@ -1,0 +1,318 @@
+test_tls (__main__.Sessions.test_tls) ...
+  test_tls (__main__.Sessions.test_tls) (secure=False, approved=False, path='') ... ERROR
+  test_tls (__main__.Sessions.test_tls) (secure=False, approved=False, path='; Path=/public') ... ERROR
+  test_tls (__main__.Sessions.test_tls) (secure=False, approved=False, path='; Path=/elsewhere') ... ERROR
+  test_tls (__main__.Sessions.test_tls) (secure=False, approved=True, path='') ... ERROR
+  test_tls (__main__.Sessions.test_tls) (secure=False, approved=True, path='; Path=/public') ... ERROR
+  test_tls (__main__.Sessions.test_tls) (secure=False, approved=True, path='; Path=/elsewhere') ... ERROR
+  test_tls (__main__.Sessions.test_tls) (secure=True, approved=False, path='') ... ERROR
+  test_tls (__main__.Sessions.test_tls) (secure=True, approved=False, path='; Path=/public') ... ERROR
+  test_tls (__main__.Sessions.test_tls) (secure=True, approved=False, path='; Path=/elsewhere') ... ERROR
+  test_tls (__main__.Sessions.test_tls) (secure=True, approved=True, path='') ... ERROR
+  test_tls (__main__.Sessions.test_tls) (secure=True, approved=True, path='; Path=/public') ... ERROR
+  test_tls (__main__.Sessions.test_tls) (secure=True, approved=True, path='; Path=/elsewhere') ... ERROR
+
+======================================================================
+ERROR: test_tls (__main__.Sessions.test_tls) (secure=False, approved=False, path='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 25, in test_tls
+    self.exchange(ctx,ca,secure,approved,path)
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 67, in exchange
+    with exercise(lambda req:w.perform(req,"127.0.0.1",server.server_port,ca),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<REPO>/mcp core/tests_candidate/test_read_flow.py", line 99, in exercise
+    host.validate(p,plan,loaded.profile,path,profile)
+  File "<REPO>/mcp core/scripts/test_host_authority.py", line 103, in validate
+    validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 50, in validate_rule
+    return validate_plan(r, domains, limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_plan.py", line 252, in validate_plan
+    check("resources" in r and step["method"]=="POST")
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 26, in check
+    raise ValueError("invalid_read_flow")
+ValueError: invalid_read_flow
+
+======================================================================
+ERROR: test_tls (__main__.Sessions.test_tls) (secure=False, approved=False, path='; Path=/public')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 25, in test_tls
+    self.exchange(ctx,ca,secure,approved,path)
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 67, in exchange
+    with exercise(lambda req:w.perform(req,"127.0.0.1",server.server_port,ca),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<REPO>/mcp core/tests_candidate/test_read_flow.py", line 99, in exercise
+    host.validate(p,plan,loaded.profile,path,profile)
+  File "<REPO>/mcp core/scripts/test_host_authority.py", line 103, in validate
+    validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 50, in validate_rule
+    return validate_plan(r, domains, limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_plan.py", line 252, in validate_plan
+    check("resources" in r and step["method"]=="POST")
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 26, in check
+    raise ValueError("invalid_read_flow")
+ValueError: invalid_read_flow
+
+======================================================================
+ERROR: test_tls (__main__.Sessions.test_tls) (secure=False, approved=False, path='; Path=/elsewhere')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 25, in test_tls
+    self.exchange(ctx,ca,secure,approved,path)
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 67, in exchange
+    with exercise(lambda req:w.perform(req,"127.0.0.1",server.server_port,ca),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<REPO>/mcp core/tests_candidate/test_read_flow.py", line 99, in exercise
+    host.validate(p,plan,loaded.profile,path,profile)
+  File "<REPO>/mcp core/scripts/test_host_authority.py", line 103, in validate
+    validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 50, in validate_rule
+    return validate_plan(r, domains, limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_plan.py", line 252, in validate_plan
+    check("resources" in r and step["method"]=="POST")
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 26, in check
+    raise ValueError("invalid_read_flow")
+ValueError: invalid_read_flow
+
+======================================================================
+ERROR: test_tls (__main__.Sessions.test_tls) (secure=False, approved=True, path='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 25, in test_tls
+    self.exchange(ctx,ca,secure,approved,path)
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 67, in exchange
+    with exercise(lambda req:w.perform(req,"127.0.0.1",server.server_port,ca),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<REPO>/mcp core/tests_candidate/test_read_flow.py", line 99, in exercise
+    host.validate(p,plan,loaded.profile,path,profile)
+  File "<REPO>/mcp core/scripts/test_host_authority.py", line 103, in validate
+    validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 50, in validate_rule
+    return validate_plan(r, domains, limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_plan.py", line 252, in validate_plan
+    check("resources" in r and step["method"]=="POST")
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 26, in check
+    raise ValueError("invalid_read_flow")
+ValueError: invalid_read_flow
+
+======================================================================
+ERROR: test_tls (__main__.Sessions.test_tls) (secure=False, approved=True, path='; Path=/public')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 25, in test_tls
+    self.exchange(ctx,ca,secure,approved,path)
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 67, in exchange
+    with exercise(lambda req:w.perform(req,"127.0.0.1",server.server_port,ca),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<REPO>/mcp core/tests_candidate/test_read_flow.py", line 99, in exercise
+    host.validate(p,plan,loaded.profile,path,profile)
+  File "<REPO>/mcp core/scripts/test_host_authority.py", line 103, in validate
+    validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 50, in validate_rule
+    return validate_plan(r, domains, limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_plan.py", line 252, in validate_plan
+    check("resources" in r and step["method"]=="POST")
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 26, in check
+    raise ValueError("invalid_read_flow")
+ValueError: invalid_read_flow
+
+======================================================================
+ERROR: test_tls (__main__.Sessions.test_tls) (secure=False, approved=True, path='; Path=/elsewhere')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 25, in test_tls
+    self.exchange(ctx,ca,secure,approved,path)
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 67, in exchange
+    with exercise(lambda req:w.perform(req,"127.0.0.1",server.server_port,ca),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<REPO>/mcp core/tests_candidate/test_read_flow.py", line 99, in exercise
+    host.validate(p,plan,loaded.profile,path,profile)
+  File "<REPO>/mcp core/scripts/test_host_authority.py", line 103, in validate
+    validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 50, in validate_rule
+    return validate_plan(r, domains, limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_plan.py", line 252, in validate_plan
+    check("resources" in r and step["method"]=="POST")
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 26, in check
+    raise ValueError("invalid_read_flow")
+ValueError: invalid_read_flow
+
+======================================================================
+ERROR: test_tls (__main__.Sessions.test_tls) (secure=True, approved=False, path='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 25, in test_tls
+    self.exchange(ctx,ca,secure,approved,path)
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 67, in exchange
+    with exercise(lambda req:w.perform(req,"127.0.0.1",server.server_port,ca),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<REPO>/mcp core/tests_candidate/test_read_flow.py", line 99, in exercise
+    host.validate(p,plan,loaded.profile,path,profile)
+  File "<REPO>/mcp core/scripts/test_host_authority.py", line 103, in validate
+    validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 50, in validate_rule
+    return validate_plan(r, domains, limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_plan.py", line 252, in validate_plan
+    check("resources" in r and step["method"]=="POST")
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 26, in check
+    raise ValueError("invalid_read_flow")
+ValueError: invalid_read_flow
+
+======================================================================
+ERROR: test_tls (__main__.Sessions.test_tls) (secure=True, approved=False, path='; Path=/public')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 25, in test_tls
+    self.exchange(ctx,ca,secure,approved,path)
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 67, in exchange
+    with exercise(lambda req:w.perform(req,"127.0.0.1",server.server_port,ca),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<REPO>/mcp core/tests_candidate/test_read_flow.py", line 99, in exercise
+    host.validate(p,plan,loaded.profile,path,profile)
+  File "<REPO>/mcp core/scripts/test_host_authority.py", line 103, in validate
+    validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 50, in validate_rule
+    return validate_plan(r, domains, limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_plan.py", line 252, in validate_plan
+    check("resources" in r and step["method"]=="POST")
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 26, in check
+    raise ValueError("invalid_read_flow")
+ValueError: invalid_read_flow
+
+======================================================================
+ERROR: test_tls (__main__.Sessions.test_tls) (secure=True, approved=False, path='; Path=/elsewhere')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 25, in test_tls
+    self.exchange(ctx,ca,secure,approved,path)
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 67, in exchange
+    with exercise(lambda req:w.perform(req,"127.0.0.1",server.server_port,ca),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<REPO>/mcp core/tests_candidate/test_read_flow.py", line 99, in exercise
+    host.validate(p,plan,loaded.profile,path,profile)
+  File "<REPO>/mcp core/scripts/test_host_authority.py", line 103, in validate
+    validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 50, in validate_rule
+    return validate_plan(r, domains, limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_plan.py", line 252, in validate_plan
+    check("resources" in r and step["method"]=="POST")
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 26, in check
+    raise ValueError("invalid_read_flow")
+ValueError: invalid_read_flow
+
+======================================================================
+ERROR: test_tls (__main__.Sessions.test_tls) (secure=True, approved=True, path='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 25, in test_tls
+    self.exchange(ctx,ca,secure,approved,path)
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 67, in exchange
+    with exercise(lambda req:w.perform(req,"127.0.0.1",server.server_port,ca),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<REPO>/mcp core/tests_candidate/test_read_flow.py", line 99, in exercise
+    host.validate(p,plan,loaded.profile,path,profile)
+  File "<REPO>/mcp core/scripts/test_host_authority.py", line 103, in validate
+    validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 50, in validate_rule
+    return validate_plan(r, domains, limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_plan.py", line 252, in validate_plan
+    check("resources" in r and step["method"]=="POST")
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 26, in check
+    raise ValueError("invalid_read_flow")
+ValueError: invalid_read_flow
+
+======================================================================
+ERROR: test_tls (__main__.Sessions.test_tls) (secure=True, approved=True, path='; Path=/public')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 25, in test_tls
+    self.exchange(ctx,ca,secure,approved,path)
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 67, in exchange
+    with exercise(lambda req:w.perform(req,"127.0.0.1",server.server_port,ca),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<REPO>/mcp core/tests_candidate/test_read_flow.py", line 99, in exercise
+    host.validate(p,plan,loaded.profile,path,profile)
+  File "<REPO>/mcp core/scripts/test_host_authority.py", line 103, in validate
+    validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 50, in validate_rule
+    return validate_plan(r, domains, limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_plan.py", line 252, in validate_plan
+    check("resources" in r and step["method"]=="POST")
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 26, in check
+    raise ValueError("invalid_read_flow")
+ValueError: invalid_read_flow
+
+======================================================================
+ERROR: test_tls (__main__.Sessions.test_tls) (secure=True, approved=True, path='; Path=/elsewhere')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 25, in test_tls
+    self.exchange(ctx,ca,secure,approved,path)
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_session.py", line 67, in exchange
+    with exercise(lambda req:w.perform(req,"127.0.0.1",server.server_port,ca),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<REPO>/mcp core/tests_candidate/test_read_flow.py", line 99, in exercise
+    host.validate(p,plan,loaded.profile,path,profile)
+  File "<REPO>/mcp core/scripts/test_host_authority.py", line 103, in validate
+    validate_rule(r, p["domains"], profile.runtime.max_response_bytes)
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 50, in validate_rule
+    return validate_plan(r, domains, limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_plan.py", line 252, in validate_plan
+    check("resources" in r and step["method"]=="POST")
+  File "/tmp/post10/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 26, in check
+    raise ValueError("invalid_read_flow")
+ValueError: invalid_read_flow
+
+----------------------------------------------------------------------
+Ran 1 test in 0.393s
+
+FAILED (errors=12)

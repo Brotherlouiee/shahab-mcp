@@ -1,0 +1,18 @@
+test_tls (__main__.Sessions.test_tls) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.437s
+
+OK
+False False '' [['GET /public/form HTTP/1.1', None, b'', 'TLSv1.3']]
+False False '; Path=/public' [['GET /public/form HTTP/1.1', None, b'', 'TLSv1.3']]
+False False '; Path=/elsewhere' [['GET /public/form HTTP/1.1', None, b'', 'TLSv1.3']]
+False True '' [['GET /public/form HTTP/1.1', None, b'', 'TLSv1.3'], ['POST /public/lookup HTTP/1.1', ['sid=session; zone=local'], b'{}', 'TLSv1.3']]
+False True '; Path=/public' [['GET /public/form HTTP/1.1', None, b'', 'TLSv1.3'], ['POST /public/lookup HTTP/1.1', ['sid=session; zone=local'], b'{}', 'TLSv1.3']]
+False True '; Path=/elsewhere' [['GET /public/form HTTP/1.1', None, b'', 'TLSv1.3']]
+True False '' [['GET /public/form HTTP/1.1', None, b'', 'TLSv1.3'], ['POST /public/lookup HTTP/1.1', ['sid=session; zone=local'], b'{}', 'TLSv1.3']]
+True False '; Path=/public' [['GET /public/form HTTP/1.1', None, b'', 'TLSv1.3'], ['POST /public/lookup HTTP/1.1', ['sid=session; zone=local'], b'{}', 'TLSv1.3']]
+True False '; Path=/elsewhere' [['GET /public/form HTTP/1.1', None, b'', 'TLSv1.3']]
+True True '' [['GET /public/form HTTP/1.1', None, b'', 'TLSv1.3'], ['POST /public/lookup HTTP/1.1', ['sid=session; zone=local'], b'{}', 'TLSv1.3']]
+True True '; Path=/public' [['GET /public/form HTTP/1.1', None, b'', 'TLSv1.3'], ['POST /public/lookup HTTP/1.1', ['sid=session; zone=local'], b'{}', 'TLSv1.3']]
+True True '; Path=/elsewhere' [['GET /public/form HTTP/1.1', None, b'', 'TLSv1.3']]

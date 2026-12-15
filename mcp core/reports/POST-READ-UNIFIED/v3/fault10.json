@@ -1,0 +1,379 @@
+[
+  {
+    "base": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+    "path": "src/shahab_mcp_core/read_wire.py",
+    "argv": [
+      "/tmp/post10/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_post_v3_wire.MemberTests.test_exact_limit"
+    ],
+    "PYTHONPATH": "src:tests_candidate",
+    "control": {
+      "code": 0,
+      "log": "test_exact_limit (test_post_v3_wire.MemberTests.test_exact_limit) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+      "sha256": "3eade4a467ffa54bb66b4d457564e5bf3f4549ba24bd37a5015a5d463229ba32",
+      "blob": "272d6dc29ab665d8d0108f648d961ba9e336b406404d67a1dac2147c63d24ff8"
+    },
+    "diff": "diff --git a/mcp core/src/shahab_mcp_core/read_wire.py b/mcp core/src/shahab_mcp_core/read_wire.py\nindex 99d6780..44600ec 100644\n--- a/mcp core/src/shahab_mcp_core/read_wire.py\t\n+++ b/mcp core/src/shahab_mcp_core/read_wire.py\t\n@@ -67,7 +67,7 @@ def _gzip_members(raw, ceiling):\n             out.extend(decoder.decompress(chunk, ceiling - len(out) + 1))\n             check(len(out) <= ceiling)\n             offset += len(chunk) - len(decoder.unused_data)\n-        if offset == len(raw):\n+        if decoder.eof:\n             return bytes(out)\n \n \n",
+    "diff_sha256": "32a058a8eb168534d5f81dd6b6e9c66584e0b6806933605994e25f9403b46023",
+    "mutant_sha": "f2e76130d0beba0bdc75aea5dea3f9bfa7ff4b85",
+    "mutant": {
+      "code": 1,
+      "log": "test_exact_limit (test_post_v3_wire.MemberTests.test_exact_limit) ... FAIL\n\n======================================================================\nFAIL: test_exact_limit (test_post_v3_wire.MemberTests.test_exact_limit)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_wire.py\", line 19, in test_exact_limit\n    self.assertEqual(decode(packed, [\"gzip\"], len(DATA), 100), DATA)\nAssertionError: b'' != b'{\"data\":{\"\\xd9\\x81\\xd9\\x87\\xd8\\xb1\\xd8\\xb[36 chars]}]}}'\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "sha256": "712a9cc6d7d421cd9efc9615261330526218fc130b07fb4dec549bde51ea4f77",
+      "blob": "a6721102d36bdff5aee9a7ba0259cc58fa495672a28d1ad2aa553dc715784936"
+    },
+    "detected": true
+  },
+  {
+    "base": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+    "path": "src/shahab_mcp_core/read_payload.py",
+    "argv": [
+      "/tmp/post10/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_post_v3_cbor.SequenceTests.test_golden"
+    ],
+    "PYTHONPATH": "src:tests_candidate",
+    "control": {
+      "code": 0,
+      "log": "test_golden (test_post_v3_cbor.SequenceTests.test_golden) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK\n",
+      "sha256": "0edad84225f594eded91a5ac3c577240d753b39e43ea4fa38aad39e9475103db",
+      "blob": "37aa61423799bbca3f84770f5fcd8c80c78ee56c8f03871860f2d31748a86074"
+    },
+    "diff": "diff --git a/mcp core/src/shahab_mcp_core/read_payload.py b/mcp core/src/shahab_mcp_core/read_payload.py\nindex 92a3ab4..074f59c 100644\n--- a/mcp core/src/shahab_mcp_core/read_payload.py\t\n+++ b/mcp core/src/shahab_mcp_core/read_payload.py\t\n@@ -444,7 +444,7 @@ def unpack(kind,raw,opts):\n         while data.tell()<len(raw):\n             out.append(decoder.decode())\n         check(len(out)==1 or kind==\"cbor-seq\")\n-        return out if kind==\"cbor-seq\" else out[0]\n+        return out[::-1] if kind==\"cbor-seq\" else out[0]\n     if kind==\"msgpack\":\n         import msgpack\n         return msgpack.unpackb(raw,raw=False)\n",
+    "diff_sha256": "6a5c72fd020dba1428788b5fae9e5c3521395c61c496093e081bda96472b5e04",
+    "mutant_sha": "d1746407704f96ebe895a1158ff2e76f47fdd38b",
+    "mutant": {
+      "code": 1,
+      "log": "test_golden (test_post_v3_cbor.SequenceTests.test_golden) ... FAIL\n\n======================================================================\nFAIL: test_golden (test_post_v3_cbor.SequenceTests.test_golden)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_cbor.py\", line 27, in test_golden\n    self.assert_items(unpack(\"cbor-seq\", VECTOR, {}))\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_cbor.py\", line 19, in assert_items\n    self.assertEqual(items, TYPED)\nAssertionError: Lists differ: [b'\\x00\\xff', [False, None], 'hi', 1] != [1, 'hi', [False, None], b'\\x00\\xff']\n\nFirst differing element 0:\nb'\\x00\\xff'\n1\n\n- [b'\\x00\\xff', [False, None], 'hi', 1]\n+ [1, 'hi', [False, None], b'\\x00\\xff']\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "sha256": "1548e1a32ebb5096637edea7a58267efdb3297b8a02b4cefe681675899dcbb5a",
+      "blob": "ae7ac4fcbef8afa4956f276ecac7350dcc0e6a06fdd6741287622bae1ca812f4"
+    },
+    "detected": true
+  },
+  {
+    "base": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+    "path": "src/shahab_mcp_core/read_plan.py",
+    "argv": [
+      "/tmp/post10/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_post_v3_flow.Flow.test_opaque"
+    ],
+    "PYTHONPATH": "src:tests_candidate",
+    "control": {
+      "code": 0,
+      "log": "test_opaque (test_post_v3_flow.Flow.test_opaque) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.799s\n\nOK\n",
+      "sha256": "b2c86c7d80bc21ff1922d1a15d10675bb4f3ecd708114f4e5478cc2c6b4d7a9d",
+      "blob": "b80abe73afdf59e5e42505d999681fc6f7647d2e18329b7b6cfccb8b40d8240f"
+    },
+    "diff": "diff --git a/mcp core/src/shahab_mcp_core/read_plan.py b/mcp core/src/shahab_mcp_core/read_plan.py\nindex dde448b..5fdfccf 100644\n--- a/mcp core/src/shahab_mcp_core/read_plan.py\t\n+++ b/mcp core/src/shahab_mcp_core/read_plan.py\t\n@@ -924,7 +924,7 @@ def run_plan(client, session, run, rule, expires, limit):\n                 next_value = int(next_value)\n             check(type(next_value) is int and next_value == page + (1 if paging[\"kind\"] == \"page\" else len(items)))\n         status = \"partial\"\n-        if next_value in seen or (not items and paging[\"kind\"]==\"offset\"):\n+        if next_value in seen or not items:\n             break\n         seen.add(next_value)\n         page = next_value\n",
+    "diff_sha256": "0ec1f914247acf79161bea3b91e2e6e85c7392232362dda9cfe03b4e69527ee7",
+    "mutant_sha": "466ace8b3b8c38cc089c00e261b42df36141eb70",
+    "mutant": {
+      "code": 1,
+      "log": "test_opaque (test_post_v3_flow.Flow.test_opaque) ... \n  test_opaque (test_post_v3_flow.Flow.test_opaque) (mode='complete') ... FAIL\n  test_opaque (test_post_v3_flow.Flow.test_opaque) (mode='empty-last') ... FAIL\n\n======================================================================\nFAIL: test_opaque (test_post_v3_flow.Flow.test_opaque) (mode='complete')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_flow.py\", line 58, in test_opaque\n    self.assertEqual(result.status,\"ok\" if mode in (\"complete\",\"empty-last\") else \"partial\")\nAssertionError: 'partial' != 'ok'\n- partial\n+ ok\n\n\n======================================================================\nFAIL: test_opaque (test_post_v3_flow.Flow.test_opaque) (mode='empty-last')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_flow.py\", line 58, in test_opaque\n    self.assertEqual(result.status,\"ok\" if mode in (\"complete\",\"empty-last\") else \"partial\")\nAssertionError: 'partial' != 'ok'\n- partial\n+ ok\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.720s\n\nFAILED (failures=2)\n",
+      "sha256": "d63c562f7c22b6f0e10198dcf26897841f8cbf635eaa5f563502a9fc2a8b78dd",
+      "blob": "f20ede1d35f5549994be744db44517206e437ed01426079fee34d7b6d43969b4"
+    },
+    "detected": true
+  },
+  {
+    "base": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+    "path": "src/shahab_mcp_core/read_protocol.py",
+    "argv": [
+      "/tmp/post10/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_post_v3_flow.Flow.test_patches"
+    ],
+    "PYTHONPATH": "src:tests_candidate",
+    "control": {
+      "code": 0,
+      "log": "test_patches (test_post_v3_flow.Flow.test_patches) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+      "sha256": "72ebfd694efb26a3f1a331116b9b3f84569895b9f5e644130f83969093c939a8",
+      "blob": "c539b8ee6c2385e634f586d3b89d4c058a4a70f7d8e133dfcc004012e41860b6"
+    },
+    "diff": "diff --git a/mcp core/src/shahab_mcp_core/read_protocol.py b/mcp core/src/shahab_mcp_core/read_protocol.py\nindex b7795a1..7d0c22a 100644\n--- a/mcp core/src/shahab_mcp_core/read_protocol.py\t\n+++ b/mcp core/src/shahab_mcp_core/read_protocol.py\t\n@@ -304,7 +304,7 @@ def incremental_graphql(parts):\n             check(isinstance(array,list) and len(array)==path[-1])\n             array.extend(patch[\"items\"])\n     if errors:\n-        result[\"errors\"]=deepcopy(errors)\n+        result[\"errors\"]=[]\n     return result\n \n \n",
+    "diff_sha256": "e3969bee4665cc751862b70410c26d5dfe43c5cc0eb3fd121c5c9a63c2a1089d",
+    "mutant_sha": "150f1f951175bed505690cffd7dccf6a71dc0ab1",
+    "mutant": {
+      "code": 1,
+      "log": "test_patches (test_post_v3_flow.Flow.test_patches) ... FAIL\n\n======================================================================\nFAIL: test_patches (test_post_v3_flow.Flow.test_patches)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_flow.py\", line 130, in test_patches\n    self.assertEqual(envelope,dict(data={\"catalog\":[{\"name\":\"a\"},{\"name\":None}]},\nAssertionError: {'dat[85 chars]s': []} != {'dat[85 chars]s': [{'message': 'unavailable', 'path': ['cata[90 chars]'}}]}\n  {'data': {'catalog': [{'name': 'a'}, {'name': None}]},\n-  'errors': [],\n+  'errors': [{'extensions': {'code': 'MISSING'},\n+              'locations': [{'column': 4, 'line': 1}],\n+              'message': 'unavailable',\n+              'path': ['catalog', 1, 'name']}],\n   'extensions': {'budget': 1}}\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n",
+      "sha256": "5eecc481cc89f1ef687981823a6dbf205550decf68c71cec9983440adc34eb25",
+      "blob": "418811ef5501c1c2afb57af1adc9944a76cfa5b3dea6b10cb067dbbbcf69180c"
+    },
+    "detected": true
+  },
+  {
+    "base": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+    "path": "src/shahab_mcp_core/read_result.py",
+    "argv": [
+      "/tmp/post10/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_post_v3_catalogue.Catalogue.test_all_fields"
+    ],
+    "PYTHONPATH": "src:tests_candidate",
+    "control": {
+      "code": 0,
+      "log": "test_all_fields (test_post_v3_catalogue.Catalogue.test_all_fields) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.614s\n\nOK\n",
+      "sha256": "bcc4fe79c7243a1fc5211fb91790194a2585a1cf19d46ec1bc0e975535b69936",
+      "blob": "96bffbb943deb519207cf4292ef4d3e9c0a0381a6de8b11787f1f89c405f2e57"
+    },
+    "diff": "diff --git a/mcp core/src/shahab_mcp_core/read_result.py b/mcp core/src/shahab_mcp_core/read_result.py\nindex c61298c..d2d4f70 100644\n--- a/mcp core/src/shahab_mcp_core/read_result.py\t\n+++ b/mcp core/src/shahab_mcp_core/read_result.py\t\n@@ -241,6 +241,7 @@ def project(doc, profile, mime, caps=None):\n         return \"partial\", []\n     mapped = [{dest: row[src] for src, dest in fields.items()} for row in rows]\n     if \"unique\" in profile:\n+        mapped.reverse()\n         identities = {tuple((type(row[k]),row[k]) for k in profile[\"unique\"]) for row in mapped}\n         if len(identities)!=len(mapped):\n             raise ValueError(\"duplicate_record\")\n",
+    "diff_sha256": "4e91aa6c7fb0c1e692e3ce159e081014ccc9aff3b390b084feae04dc6c57f379",
+    "mutant_sha": "e636d9ed02497eb77563e1d4d00a86c48b66555e",
+    "mutant": {
+      "code": 1,
+      "log": "test_all_fields (test_post_v3_catalogue.Catalogue.test_all_fields) ... \n  test_all_fields (test_post_v3_catalogue.Catalogue.test_all_fields) (mode='ok') ... FAIL\n\n======================================================================\nFAIL: test_all_fields (test_post_v3_catalogue.Catalogue.test_all_fields) (mode='ok')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_catalogue.py\", line 64, in test_all_fields\n    self.assertEqual(result.data[\"items\"],expected)\nAssertionError: Lists differ: [{'id': '20', 'title': '\u0645\u0631\u06a9\u0632 20', 'name': '\u0646\u0648\u0639 2',[2067 chars]01'}] != [{'id': '1', 'title': '\u0645\u0631\u06a9\u0632 01', 'name': '\u0646\u0648\u0639 1', [2067 chars]20'}]\n\nFirst differing element 0:\n{'id': '20', 'title': '\u0645\u0631\u06a9\u0632 20', 'name': '\u0646\u0648\u0639 2',[51 chars]020'}\n{'id': '1', 'title': '\u0645\u0631\u06a9\u0632 01', 'name': '\u0646\u0648\u0639 1', [49 chars]001'}\n\nDiff is 5384 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 1 test in 0.599s\n\nFAILED (failures=1)\n",
+      "sha256": "883192da9b2c573f7a90b90338c0b8730998a8bfdf87ba4a519d9db5fbe39ab9",
+      "blob": "4a34b688dc6e7eb90df062c0b34400b46a8ffd57ea905e69dd7faa200a71238c"
+    },
+    "detected": true
+  },
+  {
+    "base": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+    "path": "src/shahab_mcp_core/read_thrift.py",
+    "argv": [
+      "/tmp/post10/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_post_v3_thrift.Thrift.test_negative"
+    ],
+    "PYTHONPATH": "src:tests_candidate",
+    "control": {
+      "code": 0,
+      "log": "test_negative (test_post_v3_thrift.Thrift.test_negative) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.014s\n\nOK\n",
+      "sha256": "43f9e22f0251b036644ee86be15053bb711b5e9918d59b97f9355f3828cdb636",
+      "blob": "fa548915c0947a5ab101ca828c37e413a3892471f5f610cf8acc6b0fff445fc0"
+    },
+    "diff": "diff --git a/mcp core/src/shahab_mcp_core/read_thrift.py b/mcp core/src/shahab_mcp_core/read_thrift.py\nindex d39cfd3..910ba14 100644\n--- a/mcp core/src/shahab_mcp_core/read_thrift.py\t\n+++ b/mcp core/src/shahab_mcp_core/read_thrift.py\t\n@@ -182,7 +182,7 @@ def message(kind, opts, *, value=None, raw=None):\n         p.writeMessageEnd()\n         return stream.getvalue()\n     method, typ, seq = p.readMessageBegin()\n-    check(method==schema[\"method\"] and seq==opts[\"sequence\"])\n+    check(method==schema[\"method\"])\n     if typ==TMessageType.EXCEPTION:\n         raise SourceError(\"rpc_fault\")\n     check(typ==TMessageType.REPLY)\n",
+    "diff_sha256": "a99d43f2b53a4539e139c6a49f6bfa94650a48ea4b34653848fa716c0d09aa44",
+    "mutant_sha": "30558a7a4afbf1abe97aeffc006035ea9a785c3f",
+    "mutant": {
+      "code": 1,
+      "log": "test_negative (test_post_v3_thrift.Thrift.test_negative) ... \n  test_negative (test_post_v3_thrift.Thrift.test_negative) (protocol='binary', key='sequence') ... FAIL\n  test_negative (test_post_v3_thrift.Thrift.test_negative) (protocol='compact', key='sequence') ... FAIL\n  test_negative (test_post_v3_thrift.Thrift.test_negative) (protocol='json', key='sequence') ... FAIL\n\n======================================================================\nFAIL: test_negative (test_post_v3_thrift.Thrift.test_negative) (protocol='binary', key='sequence')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_thrift.py\", line 62, in test_negative\n    with self.subTest(protocol=protocol,key=key), self.assertRaises(\n                                                  ^^^^^^^^^^^^^^^^^^\nAssertionError: (<class 'ValueError'>, <class 'thrift.protocol.TProtocol.TProtocolException'>, <class 'thrift.transport.TTransport.TTransportException'>, <class 'EOFError'>) not raised\n\n======================================================================\nFAIL: test_negative (test_post_v3_thrift.Thrift.test_negative) (protocol='compact', key='sequence')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_thrift.py\", line 62, in test_negative\n    with self.subTest(protocol=protocol,key=key), self.assertRaises(\n                                                  ^^^^^^^^^^^^^^^^^^\nAssertionError: (<class 'ValueError'>, <class 'thrift.protocol.TProtocol.TProtocolException'>, <class 'thrift.transport.TTransport.TTransportException'>, <class 'EOFError'>) not raised\n\n======================================================================\nFAIL: test_negative (test_post_v3_thrift.Thrift.test_negative) (protocol='json', key='sequence')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_thrift.py\", line 62, in test_negative\n    with self.subTest(protocol=protocol,key=key), self.assertRaises(\n                                                  ^^^^^^^^^^^^^^^^^^\nAssertionError: (<class 'ValueError'>, <class 'thrift.protocol.TProtocol.TProtocolException'>, <class 'thrift.transport.TTransport.TTransportException'>, <class 'EOFError'>) not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.015s\n\nFAILED (failures=3)\n",
+      "sha256": "64be711563e7dc565aaf0915c687ae00840d61265ac557ce5592921c612786ac",
+      "blob": "13bcbebfcc5e40418379b8f728369c5e0e883679bb7ef7a1205dde8a8c0cf585"
+    },
+    "detected": true
+  },
+  {
+    "base": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+    "path": "src/shahab_mcp_core/read_cookies.py",
+    "argv": [
+      "/tmp/post10/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_post_v3_cookie_scope.SlotTests.test_equal_values"
+    ],
+    "PYTHONPATH": "src:tests_candidate",
+    "control": {
+      "code": 0,
+      "log": "test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK\n",
+      "sha256": "01e8cf1974363a89cd4511106966c6eda2b05609bad810bb2384f1e6a5f2ab7b",
+      "blob": "6f2bab013d482462d0d7fbdc906c646f0639b5101179bc1734c695391cb817a3"
+    },
+    "diff": "diff --git a/mcp core/src/shahab_mcp_core/read_cookies.py b/mcp core/src/shahab_mcp_core/read_cookies.py\nindex 01cd4e3..99d9eff 100644\n--- a/mcp core/src/shahab_mcp_core/read_cookies.py\t\n+++ b/mcp core/src/shahab_mcp_core/read_cookies.py\t\n@@ -108,7 +108,7 @@ def outgoing(rule,step,jar,expires):\n         # A different slot can contribute identical bytes to the jar header.\n         path=req.url.raw_path.partition(b\"?\")[0].decode(\"ascii\")\n         scope=cookie.path\n-        check(path==scope or path.startswith(scope if scope.endswith(\"/\") else scope+\"/\"))\n+        check(bool(scope))\n         pair=cookie.name+\"=\"+cookie.value\n         check(pair in sent)\n         parts.append(pair)\n",
+    "diff_sha256": "2560854c6c415b0964e4aa545c60f18c31efd63f7485f2447bc29fb1576f12ea",
+    "mutant_sha": "12ba255f34251b91d4a2596d6a99a29a6343d57e",
+    "mutant": {
+      "code": 1,
+      "log": "test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) ... \n  test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) (path='/publicity') ... FAIL\n  test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) (path='/') ... FAIL\n  test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) (path='/public%2Fx') ... FAIL\n  test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) (path='/other?path=/public') ... FAIL\n\n======================================================================\nFAIL: test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) (path='/publicity')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_cookie_scope.py\", line 43, in test_equal_values\n    with self.subTest(path=path), self.assertRaises(ValueError):\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) (path='/')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_cookie_scope.py\", line 43, in test_equal_values\n    with self.subTest(path=path), self.assertRaises(ValueError):\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) (path='/public%2Fx')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_cookie_scope.py\", line 43, in test_equal_values\n    with self.subTest(path=path), self.assertRaises(ValueError):\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n======================================================================\nFAIL: test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) (path='/other?path=/public')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_cookie_scope.py\", line 43, in test_equal_values\n    with self.subTest(path=path), self.assertRaises(ValueError):\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nFAILED (failures=4)\n",
+      "sha256": "af07c6ee0b3d5c602a058727ea4def7580694a8882c973e11014200aa8ea9959",
+      "blob": "16e11b9c0dd75aac24a4d3ce839320cfefb280a78f2f3da361ee7459c51addc8"
+    },
+    "detected": true
+  },
+  {
+    "base": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+    "path": "src/shahab_mcp_core/read_legacy.py",
+    "argv": [
+      "/tmp/post10/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_post_v3_legacy.Legacy.test_independent"
+    ],
+    "PYTHONPATH": "src:tests_candidate",
+    "control": {
+      "code": 0,
+      "log": "test_independent (test_post_v3_legacy.Legacy.test_independent) ... /tmp/post10/lib/python3.12/site-packages/pyamf/util/__init__.py:217: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).\n  datetime.datetime.utcfromtimestamp(-31536000.0)\nok\n\n----------------------------------------------------------------------\nRan 1 test in 0.044s\n\nOK\n",
+      "sha256": "a1acffa3ae8c04be7e2e40f0e70d94e56484ab69d62f3bd8fac10c144afbd356",
+      "blob": "b25bf08c7eee486457287787213b8637dbfa796ec6ae4584aec92638a1e9feda"
+    },
+    "diff": "diff --git a/mcp core/src/shahab_mcp_core/read_legacy.py b/mcp core/src/shahab_mcp_core/read_legacy.py\nindex 0ee9d02..9c582ea 100644\n--- a/mcp core/src/shahab_mcp_core/read_legacy.py\t\n+++ b/mcp core/src/shahab_mcp_core/read_legacy.py\t\n@@ -61,7 +61,7 @@ def encode(kind, value, spec):\n     if kind == \"burlap\":\n         root = ET.Element(\"burlap:call\")\n         ET.SubElement(root, \"method\").text = method\n-        for arg in args:\n+        for arg in reversed(args):\n             tag = {str:\"string\", int:\"int\", bool:\"boolean\", float:\"double\", type(None):\"null\"}[type(arg)]\n             if tag == \"int\":\n                 check(-(2**31) <= arg < 2**31)\n",
+    "diff_sha256": "ae01fd0fee60bd0cf0a2ec5b9b933095e74dadde838d3d3488aa597f689ca191",
+    "mutant_sha": "9a249feea0ec58dbdc40a11ccc9311e6b21cf25c",
+    "mutant": {
+      "code": 1,
+      "log": "test_independent (test_post_v3_legacy.Legacy.test_independent) ... /tmp/post10/lib/python3.12/site-packages/pyamf/util/__init__.py:217: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).\n  datetime.datetime.utcfromtimestamp(-31536000.0)\n\n  test_independent (test_post_v3_legacy.Legacy.test_independent) (kind='burlap') ... FAIL\n\n======================================================================\nFAIL: test_independent (test_post_v3_legacy.Legacy.test_independent) (kind='burlap')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_legacy.py\", line 38, in test_independent\n    self.assertEqual(pack(kind, CALL, options(kind)), VECTORS[kind+\".call\"])\nAssertionError: b'<bu[35 chars]hod><null></null><boolean>0</boolean><int>42</[47 chars]all>' != b'<bu[35 chars]hod><string>\\xd8\\xa2\\xd8\\xa8</string><int>42</[47 chars]all>'\n\n----------------------------------------------------------------------\nRan 1 test in 0.041s\n\nFAILED (failures=1)\n",
+      "sha256": "fecf0962be72c1bc55d2d5c9ab5cabaaf6a1cbca4d68110fc3b5106aa328dc05",
+      "blob": "9df85bce1f33bf7783ac332106f8870afe701bac9c8230854c1d8df9b9eb0ad6"
+    },
+    "detected": true
+  },
+  {
+    "base": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+    "path": "src/shahab_mcp_core/read_payload.py",
+    "argv": [
+      "/tmp/post10/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_post_v3_text.TypedJSON.test_exact"
+    ],
+    "PYTHONPATH": "src:tests_candidate",
+    "control": {
+      "code": 0,
+      "log": "test_exact (test_post_v3_text.TypedJSON.test_exact) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.014s\n\nOK\n",
+      "sha256": "67a14ed09dde1d944ba173d2b23630f791f2055e2d78dad87082df3784197320",
+      "blob": "37aa61423799bbca3f84770f5fcd8c80c78ee56c8f03871860f2d31748a86074"
+    },
+    "diff": "diff --git a/mcp core/src/shahab_mcp_core/read_payload.py b/mcp core/src/shahab_mcp_core/read_payload.py\nindex 92a3ab4..4d2d69c 100644\n--- a/mcp core/src/shahab_mcp_core/read_payload.py\t\n+++ b/mcp core/src/shahab_mcp_core/read_payload.py\t\n@@ -377,7 +377,7 @@ def unpack(kind,raw,opts):\n     if kind==\"key-value\":\n         return _pairs_text(raw.decode(enc), opts, encode=False)\n     if kind==\"json\":\n-        return strict_loads(raw.decode(enc).encode(), exact_decimal=opts.get(\"exact_decimal\", False))\n+        return strict_loads(raw.decode(enc).encode(), exact_decimal=False)\n     if kind==\"decimal\":\n         return str(decimal_text(raw.decode(\"ascii\")))\n     if kind==\"rdf\":\n",
+    "diff_sha256": "36531bdeb6b5fcc9552e7e5baeea68ff90fefa61b03a2864164732aaf610e269",
+    "mutant_sha": "31c0d245d355c170b3cd0d3c9dbc0121e07b6a61",
+    "mutant": {
+      "code": 1,
+      "log": "test_exact (test_post_v3_text.TypedJSON.test_exact) ... \n  test_exact (test_post_v3_text.TypedJSON.test_exact) (wire=b'11111111111111111.11') ... FAIL\n\n======================================================================\nFAIL: test_exact (test_post_v3_text.TypedJSON.test_exact) (wire=b'11111111111111111.11')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_text.py\", line 105, in test_exact\n    self.assertIs(type(value),type(expected))\nAssertionError: <class 'float'> is not <class 'decimal.Decimal'>\n\n----------------------------------------------------------------------\nRan 1 test in 0.011s\n\nFAILED (failures=1)\n",
+      "sha256": "98dda00943379c0909906d51904121cca6ca52cbe574dca46f94c5f309857b49",
+      "blob": "5026a44c06e74efce56f10bc9e0c3c2437638b8bc3a0a4102a2873b04059d53c"
+    },
+    "detected": true
+  },
+  {
+    "base": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+    "path": "src/shahab_mcp_core/read_cookies.py",
+    "argv": [
+      "/tmp/post10/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_post_v3_cookie_scope.SlotTests.test_default_path"
+    ],
+    "PYTHONPATH": "src:tests_candidate",
+    "control": {
+      "code": 0,
+      "log": "test_default_path (test_post_v3_cookie_scope.SlotTests.test_default_path) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nOK\n",
+      "sha256": "8271db8cbe9296733cb4a5e47b67ab6c0e1a137cbd3a95fa41c7b35c11f4b6fb",
+      "blob": "6f2bab013d482462d0d7fbdc906c646f0639b5101179bc1734c695391cb817a3"
+    },
+    "diff": "diff --git a/mcp core/src/shahab_mcp_core/read_cookies.py b/mcp core/src/shahab_mcp_core/read_cookies.py\nindex 01cd4e3..1ce2662 100644\n--- a/mcp core/src/shahab_mcp_core/read_cookies.py\t\n+++ b/mcp core/src/shahab_mcp_core/read_cookies.py\t\n@@ -113,4 +113,4 @@ def outgoing(rule,step,jar,expires):\n         check(pair in sent)\n         parts.append(pair)\n         expires=min(expires,cookie.expires or expires)\n-    return \"; \".join(parts),expires\n+    return \"; \".join(parts[::-1]),expires\n",
+    "diff_sha256": "6a8b2e01b6d22a489e9014fbbdf37bcb2db0ae2349de3112c131d7600d9b0415",
+    "mutant_sha": "e0e9af191f5fb4d0e2416b3c2ac8a1bab05c8555",
+    "mutant": {
+      "code": 1,
+      "log": "test_default_path (test_post_v3_cookie_scope.SlotTests.test_default_path) ... \n  test_default_path (test_post_v3_cookie_scope.SlotTests.test_default_path) (flag='') ... FAIL\n  test_default_path (test_post_v3_cookie_scope.SlotTests.test_default_path) (flag='; Secure') ... FAIL\n\n======================================================================\nFAIL: test_default_path (test_post_v3_cookie_scope.SlotTests.test_default_path) (flag='')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_cookie_scope.py\", line 36, in test_default_path\n    self.assertEqual(self.header(jar,path,\"scoped\",\"root\"),\"sid=local; sid=wide\")\nAssertionError: 'sid=wide; sid=local' != 'sid=local; sid=wide'\n- sid=wide; sid=local\n+ sid=local; sid=wide\n\n\n======================================================================\nFAIL: test_default_path (test_post_v3_cookie_scope.SlotTests.test_default_path) (flag='; Secure')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_cookie_scope.py\", line 36, in test_default_path\n    self.assertEqual(self.header(jar,path,\"scoped\",\"root\"),\"sid=local; sid=wide\")\nAssertionError: 'sid=wide; sid=local' != 'sid=local; sid=wide'\n- sid=wide; sid=local\n+ sid=local; sid=wide\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nFAILED (failures=2)\n",
+      "sha256": "353e3120cda136723913fe5bc9d8e4b7a1b7d7d6b87a655d6affc1c75bd09a38",
+      "blob": "1537d377b951e1e2eb71bb98c95078fd7a0500f7e8c2c6b4757aacb0dcf7a80c"
+    },
+    "detected": true
+  },
+  {
+    "base": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+    "path": "src/shahab_mcp_core/read_plan.py",
+    "argv": [
+      "/tmp/post10/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_post_v3_status.Status.test_range"
+    ],
+    "PYTHONPATH": "src:tests_candidate",
+    "control": {
+      "code": 0,
+      "log": "test_range (test_post_v3_status.Status.test_range) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.136s\n\nOK\n",
+      "sha256": "fc2ece5f506d9e68f2c8e6f481caae53a99fe7a6cd9bd992c8c91842daa605d4",
+      "blob": "b80abe73afdf59e5e42505d999681fc6f7647d2e18329b7b6cfccb8b40d8240f"
+    },
+    "diff": "diff --git a/mcp core/src/shahab_mcp_core/read_plan.py b/mcp core/src/shahab_mcp_core/read_plan.py\nindex dde448b..d8b3447 100644\n--- a/mcp core/src/shahab_mcp_core/read_plan.py\t\n+++ b/mcp core/src/shahab_mcp_core/read_plan.py\t\n@@ -758,7 +758,7 @@ def run_plan(client, session, run, rule, expires, limit):\n                 check(len(result.body)==spec[\"end\"]-spec[\"start\"]+1 and result.sha256==spec[\"sha256\"])\n                 if step[\"method\"]!=\"POST\":\n                     continue\n-                partial_range = True\n+                partial_range = False\n             elif step[\"method\"]==\"POST\":\n                 status = \"not_found\"\n                 break\n",
+    "diff_sha256": "40e8d0f41bf1954dabde23e765b48b8d22bb8b5429a093bf565d7283cd63b6cb",
+    "mutant_sha": "01df40f7f8d3f1c77dfe85b1b10e3a55fd5252a5",
+    "mutant": {
+      "code": 1,
+      "log": "test_range (test_post_v3_status.Status.test_range) ... \n  test_range (test_post_v3_status.Status.test_range) (mode='ok') ... FAIL\n\n======================================================================\nFAIL: test_range (test_post_v3_status.Status.test_range) (mode='ok')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_status.py\", line 50, in test_range\n    self.assertEqual((result.status,result.data[\"items\"]),(\"partial\",[{\"code\":\"01\"}]))\nAssertionError: Tuples differ: ('ok', [{'code': '01'}]) != ('partial', [{'code': '01'}])\n\nFirst differing element 0:\n'ok'\n'partial'\n\n- ('ok', [{'code': '01'}])\n?   ^^\n\n+ ('partial', [{'code': '01'}])\n?   ^^^^^^^\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.117s\n\nFAILED (failures=1)\n",
+      "sha256": "b0097510527796b3a603829fda83b9626ce15d5d50fe7a561a85ad5a10ea1880",
+      "blob": "fa5532e74df453d8a46b64d88f6db75b1fa08da404246c3cab69309f5c9f9223"
+    },
+    "detected": true
+  },
+  {
+    "base": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+    "path": "scripts/run_post_candidate.py",
+    "argv": [
+      "/tmp/post10/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_post_v3_owner.OwnerTests.test_partial"
+    ],
+    "PYTHONPATH": "src:tests_candidate",
+    "control": {
+      "code": 0,
+      "log": "test_partial (test_post_v3_owner.OwnerTests.test_partial) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nOK\n",
+      "sha256": "d15582f6edf75eb262fd80eaae061ddd9018201493253d2b7e9638033c5fbfbe",
+      "blob": "31615c1dcceac11becbb506ce47c80c7452a2bf9b0e5280c5032dee269c8a442"
+    },
+    "diff": "diff --git a/mcp core/scripts/run_post_candidate.py b/mcp core/scripts/run_post_candidate.py\nindex 9b60cac..d218eee 100644\n--- a/mcp core/scripts/run_post_candidate.py\t\n+++ b/mcp core/scripts/run_post_candidate.py\t\n@@ -192,7 +192,7 @@ def owner_result(result, evidence):\n     require(len(result[\"sources\"]) == len(evidence[\"receipts\"]) == evidence[\"requests\"] > 0)\n     evidence.update(items=result[\"data\"][\"items\"], sources=result[\"sources\"],\n                     freshness=result[\"freshness\"], technical=result[\"status\"],\n-                    warnings=result.get(\"warnings\", []), complete=result[\"status\"]!=\"partial\")\n+                    warnings=result.get(\"warnings\", []), complete=True)\n     return evidence\n \n \n",
+    "diff_sha256": "e4a6f3f72965a758ed79356a5fdba17448dcfa0ee0a5718a76fda6952c45910a",
+    "mutant_sha": "10299bf7da0dc7c0015682685ae75328570d85cb",
+    "mutant": {
+      "code": 1,
+      "log": "test_partial (test_post_v3_owner.OwnerTests.test_partial) ... \n  test_partial (test_post_v3_owner.OwnerTests.test_partial) (status='partial') ... FAIL\n\n======================================================================\nFAIL: test_partial (test_post_v3_owner.OwnerTests.test_partial) (status='partial')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_owner.py\", line 64, in test_partial\n    self.assertEqual((result[\"technical\"],result[\"complete\"]),(status,status!=\"partial\"))\nAssertionError: Tuples differ: ('partial', True) != ('partial', False)\n\nFirst differing element 1:\nTrue\nFalse\n\n- ('partial', True)\n?             ^^^\n\n+ ('partial', False)\n?             ^^^^\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nFAILED (failures=1)\n",
+      "sha256": "1fc5533f334bb1cfc52e1cb0917214bb28ecabecf2078eea6951f6312841425b",
+      "blob": "3ec3d6f6f4876d0a8a2fa2c51ee36902fa3de1fa45da76201297b4bb63d42289"
+    },
+    "detected": true
+  },
+  {
+    "base": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+    "path": "src/shahab_mcp_core/read_wire.py",
+    "argv": [
+      "/tmp/post10/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_post_v3_pool.Pool.test_pool"
+    ],
+    "PYTHONPATH": "src:tests_candidate",
+    "control": {
+      "code": 0,
+      "log": "test_pool (test_post_v3_pool.Pool.test_pool) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 1.011s\n\nOK\nA01.8 reuse True connections 1 wire/encoded/decoded 71 60 39\nA01.8 reuse False connections 2 wire/encoded/decoded 71 60 39\n",
+      "sha256": "18dfcf9f999843dd1f2a4095a10cb234758466b6b3262a1763538ce8ae180834",
+      "blob": "272d6dc29ab665d8d0108f648d961ba9e336b406404d67a1dac2147c63d24ff8"
+    },
+    "diff": "diff --git a/mcp core/src/shahab_mcp_core/read_wire.py b/mcp core/src/shahab_mcp_core/read_wire.py\nindex 99d6780..f50d42a 100644\n--- a/mcp core/src/shahab_mcp_core/read_wire.py\t\n+++ b/mcp core/src/shahab_mcp_core/read_wire.py\t\n@@ -166,7 +166,7 @@ def perform(request,address,port,ca):\n     from curl_cffi import ffi, lib\n     tunnel = ffi.NULL\n     # Handles live only inside the authorized flow. Never cache credentials.\n-    pool = request.extensions.get(\"read_handles\") if not profile and wire.get(\"reuse\") else None\n+    pool = request.extensions.get(\"read_handles\") if False else None\n     pool_key = (host, address, port, version, ca)\n     curl = pool.pop(pool_key, None) if pool is not None else None\n     if curl is None:\n",
+    "diff_sha256": "91b11c5393f2fef126621bb8e0038c6f89747a1cdb74da7d6947376bb84aebae",
+    "mutant_sha": "ff00a8d33a723a45a47e313a3cd5bd9438c40edc",
+    "mutant": {
+      "code": 1,
+      "log": "test_pool (test_post_v3_pool.Pool.test_pool) ... \n  test_pool (test_post_v3_pool.Pool.test_pool) (reuse=True) ... FAIL\n\n======================================================================\nFAIL: test_pool (test_post_v3_pool.Pool.test_pool) (reuse=True)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/post-mutant/mcp core/tests_candidate/test_post_v3_pool.py\", line 95, in test_pool\n    self.assertEqual(first[2][0][0]==first[2][1][0],reuse)\nAssertionError: False != True\n\n----------------------------------------------------------------------\nRan 1 test in 0.941s\n\nFAILED (failures=1)\nA01.8 reuse False connections 2 wire/encoded/decoded 71 60 39\n",
+      "sha256": "e49de948d0c4c940186c88aa258d22f87e30decc5ff28d9b4a4c10f48df7a81f",
+      "blob": "4619e4e4ab854585e0089b6b960e4bc162f6e2e710ae4cca7b7f0dd46b0c7511"
+    },
+    "detected": true
+  }
+]

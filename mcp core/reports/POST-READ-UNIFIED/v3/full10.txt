@@ -1,0 +1,248 @@
+test_malformed (test_composition.Composition.test_malformed) ... ok
+test_pairs (test_composition.Composition.test_pairs) ... ok
+test_roundtrip (test_composition.Composition.test_roundtrip) ... ok
+test_graphql_and_batch (test_compound.Compound.test_graphql_and_batch) ... ok
+test_soap_related (test_compound.Compound.test_soap_related) ... ok
+test_capture (test_owner.Drafts.test_capture) ... ok
+test_incomplete (test_owner.Drafts.test_incomplete) ... ok
+test_review (test_owner.Drafts.test_review) ... ok
+test_typed_records (test_payload.BinarySchemas.test_typed_records) ... ok
+test_binary (test_payload.Integrated.test_binary) ... ok
+test_roundtrip (test_payload.PayloadTests.test_roundtrip) ... ok
+test_vectors (test_payload.PayloadTests.test_vectors) ... ok
+test_http_parts (test_payload.Structured.test_http_parts) ... ok
+test_parts (test_payload.Structured.test_parts) ... ok
+test_rdf (test_payload.Structured.test_rdf) ... /tmp/post10/lib/python3.12/site-packages/rdflib/plugins/parsers/jsonld.py:159: DeprecationWarning: ConjunctiveGraph is deprecated, use Dataset instead.
+  conj_sink = ConjunctiveGraph(store=sink.store, identifier=sink.identifier)
+ok
+test_schema_xml (test_payload.Structured.test_schema_xml) ... ok
+test_all_fields (test_post_v3_catalogue.Catalogue.test_all_fields) ... ok
+test_backpressure (test_post_v3_cbor.SequenceTests.test_backpressure) ... ok
+test_golden (test_post_v3_cbor.SequenceTests.test_golden) ... ok
+test_host (test_post_v3_cbor.SequenceTests.test_host) ... ok
+test_incomplete_fourth (test_post_v3_cbor.SequenceTests.test_incomplete_fourth) ... ok
+test_split_and_budget (test_post_v3_cbor.SequenceTests.test_split_and_budget) ... ok
+test_default_path (test_post_v3_cookie_scope.SlotTests.test_default_path) ... ok
+test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) ... ok
+test_binding (test_post_v3_flow.Flow.test_binding) ... ok
+test_extraction (test_post_v3_flow.Flow.test_extraction) ... ok
+test_links (test_post_v3_flow.Flow.test_links) ... ok
+test_opaque (test_post_v3_flow.Flow.test_opaque) ... ok
+test_patches (test_post_v3_flow.Flow.test_patches) ... ok
+test_denials (test_post_v3_legacy.Legacy.test_denials) ... ok
+test_independent (test_post_v3_legacy.Legacy.test_independent) ... /tmp/post10/lib/python3.12/site-packages/pyamf/util/__init__.py:217: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  datetime.datetime.utcfromtimestamp(-31536000.0)
+ok
+test_no_class_lookup (test_post_v3_legacy.Legacy.test_no_class_lookup) ... ok
+test_reject_invalid (test_post_v3_legacy.Legacy.test_reject_invalid) ... ok
+test_wire (test_post_v3_legacy.Legacy.test_wire) ... ok
+test_stdio (test_post_v3_legacy.LegacySDK.test_stdio) ... ok
+test_partial (test_post_v3_owner.OwnerTests.test_partial) ... ok
+test_ready_offline (test_post_v3_owner.OwnerTests.test_ready_offline) ... ok
+test_cookie_downgrade (test_post_v3_policy.Policy.test_cookie_downgrade) ... ok
+test_denied (test_post_v3_policy.Policy.test_denied) ... ok
+test_host_tamper (test_post_v3_policy.Policy.test_host_tamper) ... ok
+test_legacy (test_post_v3_policy.Policy.test_legacy) ... ok
+test_peer (test_post_v3_policy.Policy.test_peer) ... ok
+test_unicode (test_post_v3_policy.Policy.test_unicode) ... ok
+test_unsafe_target (test_post_v3_policy.Policy.test_unsafe_target) ... ok
+test_idle_cancel (test_post_v3_pool.Pool.test_idle_cancel) ... ok
+test_malformed (test_post_v3_pool.Pool.test_malformed) ... ok
+test_pool (test_post_v3_pool.Pool.test_pool) ... ok
+test_no_content (test_post_v3_status.Status.test_no_content) ... ok
+test_range (test_post_v3_status.Status.test_range) ... ok
+test_revalidate (test_post_v3_status.Status.test_revalidate) ... ok
+test_bad_encoding (test_post_v3_text.TextTests.test_bad_encoding) ... ok
+test_encodings (test_post_v3_text.TextTests.test_encodings) ... ok
+test_html_inert (test_post_v3_text.TextTests.test_html_inert) ... ok
+test_vendor (test_post_v3_text.TextTests.test_vendor) ... ok
+test_xml (test_post_v3_text.TextTests.test_xml) ... ok
+test_exact (test_post_v3_text.TypedJSON.test_exact) ... ok
+test_schema (test_post_v3_text.TypedJSON.test_schema) ... ok
+test_before_dispatch (test_post_v3_thrift.Thrift.test_before_dispatch) ... ok
+test_host (test_post_v3_thrift.Thrift.test_host) ... ok
+test_independent (test_post_v3_thrift.Thrift.test_independent) ... ok
+test_negative (test_post_v3_thrift.Thrift.test_negative) ... ok
+test_proper_prefixes (test_post_v3_thrift.Thrift.test_proper_prefixes) ... ok
+test_forward (test_post_v3_tunnel.TunnelTests.test_forward) ... ok
+test_cumulative_ratio (test_post_v3_wire.MemberTests.test_cumulative_ratio) ... ok
+test_exact_limit (test_post_v3_wire.MemberTests.test_exact_limit) ... ok
+test_host_stack (test_post_v3_wire.MemberTests.test_host_stack) ... ok
+test_invalid_suffix (test_post_v3_wire.MemberTests.test_invalid_suffix) ... ok
+test_correlation (test_protocol.Protocol.test_correlation) ... ok
+test_reads (test_protocol.Protocol.test_reads) ... ok
+test_reject_effect (test_protocol.Protocol.test_reject_effect) ... ok
+test_actual_binding_expiry_optional_and_budget (test_r01.PlanTests.test_actual_binding_expiry_optional_and_budget) ... ok
+test_bad_contract_before_dispatch (test_r01.PlanTests.test_bad_contract_before_dispatch) ... ok
+test_cleanup_and_charging (test_r01.PlanTests.test_cleanup_and_charging) ... ok
+test_combinations (test_r01.PlanTests.test_combinations) ... ok
+test_form_only_and_html_table (test_r01.PlanTests.test_form_only_and_html_table) ... ok
+test_isolated_banks_and_sessions (test_r01.PlanTests.test_isolated_banks_and_sessions) ... ok
+test_link_and_fault (test_r01.PlanTests.test_link_and_fault) ... ok
+test_no_post (test_r01.PlanTests.test_no_post) ... ok
+test_outcomes_and_progress (test_r01.PlanTests.test_outcomes_and_progress) ... ok
+test_scope_and_race (test_r01.PlanTests.test_scope_and_race) ... ok
+test_xml_source_and_exact_public_query (test_r01.PlanTests.test_xml_source_and_exact_public_query) ... ok
+test_approval_and_input_identity (test_r01_launcher.LauncherTests.test_approval_and_input_identity) ... ok
+test_artifact_and_contamination (test_r01_launcher.LauncherTests.test_artifact_and_contamination) ... ok
+test_offline_cli (test_r01_launcher.LauncherTests.test_offline_cli) ... ok
+test_closed_schema_and_bounds (test_read_codec.ReadCodecTests.test_closed_schema_and_bounds) ... ok
+test_form_wire (test_read_codec.ReadCodecTests.test_form_wire) ... ok
+test_json_nested (test_read_codec.ReadCodecTests.test_json_nested) ... ok
+test_multipart_wire (test_read_codec.ReadCodecTests.test_multipart_wire) ... ok
+test_xml_rejections (test_read_codec.ReadCodecTests.test_xml_rejections) ... ok
+test_xml_wire_and_soap (test_read_codec.ReadCodecTests.test_xml_wire_and_soap) ... ok
+test_denied_mailbox_open_does_not_repeat_dispatch (test_read_flow.MailboxTests.test_denied_mailbox_open_does_not_repeat_dispatch) ... ok
+test_windows_sharing_and_timeout (test_read_flow.MailboxTests.test_windows_sharing_and_timeout) ... ok
+test_errors_accounted_once (test_read_flow.ReadTests.test_errors_accounted_once) ... ok
+test_exact_grant_atomicity_and_parent (test_read_flow.ReadTests.test_exact_grant_atomicity_and_parent) ... ok
+test_expired_unknown_or_extended_policy (test_read_flow.ReadTests.test_expired_unknown_or_extended_policy) ... ok
+test_isolation_policy_pin_and_fresh_state_before_launch (test_read_flow.ReadTests.test_isolation_policy_pin_and_fresh_state_before_launch) ... ok
+test_live_historical_denied_before_process (test_read_flow.ReadTests.test_live_historical_denied_before_process) ... ok
+test_missing_and_reflected_secret (test_read_flow.ReadTests.test_missing_and_reflected_secret) ... ok
+test_query_page_and_budget_stops (test_read_flow.ReadTests.test_query_page_and_budget_stops) ... ok
+test_racing_same_contract_and_worker_reuse (test_read_flow.ReadTests.test_racing_same_contract_and_worker_reuse) ... ok
+test_reject_cookie_token_and_expiry (test_read_flow.ReadTests.test_reject_cookie_token_and_expiry) ... ok
+test_reject_modified_dynamic_wire_and_wrong_parent (test_read_flow.ReadTests.test_reject_modified_dynamic_wire_and_wrong_parent) ... ok
+test_scoped_form_and_pages (test_read_flow.ReadTests.test_scoped_form_and_pages) ... ok
+test_transport_response_profiles (test_read_flow.ReadTests.test_transport_response_profiles) ... ok
+test_v1_real_accept_and_oversize (test_read_flow.ReadTests.test_v1_real_accept_and_oversize) ... ok
+test_wire_and_receipt (test_read_flow.ReadTests.test_wire_and_receipt) ... ok
+test_json (test_read_result.ReadResultTests.test_json) ... ok
+test_table_and_form (test_read_result.ReadResultTests.test_table_and_form) ... ok
+test_text_mime_and_http (test_read_result.ReadResultTests.test_text_mime_and_http) ... ok
+test_xml_and_soap (test_read_result.ReadResultTests.test_xml_and_soap) ... ok
+test_candidate_stdio (test_read_stdio.InstalledRead.test_candidate_stdio) ... HTTP Request: POST https://alpha.example.test/search "HTTP/1.1 200 OK"
+UNIFIED PAIRS 264 CASES 144
+C07 amf0 2 [['76c2d68cb9321c3516a34381594c4d3ad741d85a1ee55ccc0d5789ceea14df2b', '222291e13a6f2c425f08fe0e13fa6cd18263ea32278370837bb4948d567f31b4']]
+C07 amf3 2 [['4fc0e2ac2cb0fd8b610d7c648c2a5a548c307b8d4cebd5a89b2b082c46b34388', '898d3e907010be2096f22e61b75c22b760d1fa5e04594ca931fdcf4ffe70014e']]
+C07 hessian1 2 [['41d3e6077375ea8c4f49b9b999eba5b61041d9c7085c223c943103adfcde4ebb', '0a761e79a457f4111e0f8a7a76737992dcfe57bf997ed4fca14686ef4eeaab74']]
+C07 burlap 2 [['2e6248346d66c8276ca896f7f8122e2d55112ee9ff64c039d4f8270dfb6c6bbe', '0c20ae672e51b9d3514236806323f7937286b47a2231116c4eda39b2a0c4348e']]
+R01/R02 peer b'POST /a%2Fb?q=a%26b&x=1&x=&q=2 HTTP/1.1\r\n' [('Host', 'alpha.example.test:32807'), ('User-Agent', 'Shahab-MCP-Core/0.2.0 (public-read-only)'), ('Accept', 'application/json'), ('Accept-Encoding', 'identity'), ('Origin', 'https://alpha.example.test'), ('X-Requested-With', 'XMLHttpRequest'), ('Referer', 'https://alpha.example.test/form'), ('X-Approved-Region', 'IR'), ('X-Order', '0'), ('Public-Flags', 'A, B'), ('Accept-Language', 'fa;q=1,en;q=0.5'), ('Accept-Charset', 'utf-8'), ('Content-Type', 'application/json'), ('Content-Length', '16')] 7b2271223a22d8b3d984d8a7d985227d
+A01.8 client closed after cancel 0.04970427299849689
+A01.8 reuse True connections 1 wire/encoded/decoded 71 60 39
+A01.8 reuse False connections 2 wire/encoded/decoded 71 60 39
+A01.6/7 http none tunnel 1 direct-bypass 0 TLS 1 peer-errors [] payloads 1
+A01.6/7 http cut tunnel 1 direct-bypass 0 TLS 0 peer-errors [] payloads 0
+A01.6/7 http untrusted tunnel 1 direct-bypass 0 TLS 1 peer-errors ['BrokenPipeError'] payloads 0
+A01.6/7 http wrong-client tunnel 1 direct-bypass 0 TLS 1 peer-errors ['SSLCertVerificationError'] payloads 0
+A01.6/7 http absent tunnel 0 direct-bypass 0 TLS 0 peer-errors [] payloads 0
+A01.6/7 socks5 none tunnel 1 direct-bypass 0 TLS 1 peer-errors [] payloads 1
+A01.6/7 socks5 cut tunnel 1 direct-bypass 0 TLS 0 peer-errors [] payloads 0
+A01.6/7 socks5 untrusted tunnel 1 direct-bypass 0 TLS 1 peer-errors ['BrokenPipeError'] payloads 0
+A01.6/7 socks5 wrong-client tunnel 1 direct-bypass 0 TLS 1 peer-errors ['SSLCertVerificationError'] payloads 0
+A01.6/7 socks5 absent tunnel 0 direct-bypass 0 TLS 0 peer-errors [] payloads 0
+A01.6/7 None none tunnel 0 direct-bypass 0 TLS 1 peer-errors [] payloads 1
+A01.6/7 None wrong-client tunnel 0 direct-bypass 0 TLS 1 peer-errors ['SSLCertVerificationError'] payloads 0
+A01.6/7 None absent tunnel 0 direct-bypass 0 TLS 0 peer-errors [] payloads 0
+AC15 json [['POST', 'application/json', 'application/json', '872bb057dff5dfb0cc1823464f534681bc7ee8b67234b084604d6b9f3708060a']]
+HTTP Request: GET https://alpha.example.test/form "HTTP/1.1 200 OK"
+HTTP Request: POST https://alpha.example.test/search "HTTP/1.1 200 OK"
+HTTP Request: POST https://alpha.example.test/search "HTTP/1.1 200 OK"
+AC15 form [['GET', None, 'text/html', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'], ['POST', 'application/x-www-form-urlencoded', 'application/json', '314d305686a982e19c64042efbd10ddbe16d58786bcefceef3a7d1b7ca9aac9b'], ['POST', 'application/x-www-form-urlencoded', 'application/json', 'e9a8e91f58b60f61da11e6c546561daa4425ca40baa13e91c8532019fa0d6834']]
+HTTP Request: POST https://alpha.example.test/search "HTTP/1.1 200 OK"
+AC15 multipart [['POST', 'multipart/form-data; boundary=ReadBoundary_012', 'application/json', 'e7d87c22a6f87ab27b7c4ecbcedd32a7047ef66274f8eb217fc148a73708e095']]
+HTTP Request: POST https://alpha.example.test/search "HTTP/1.1 200 OK"
+AC15 xml [['POST', 'application/xml; charset=utf-8', 'application/json', 'a8af16bd70f4751248e804b932099c0adae771a45621d54418ba844274638b9e']]
+ok
+test_native (test_rpc_stream.Streaming.test_native) ... ok
+test_web_connect (test_rpc_stream.Streaming.test_web_connect) ... ok
+test_denial (test_unified.Unified.test_denial) ... ok
+test_encoding (test_unified.Unified.test_encoding) ... ok
+test_expanded_limits (test_unified.Unified.test_expanded_limits) ... ok
+test_explicit_transition (test_unified.Unified.test_explicit_transition) ... ok
+test_observed (test_unified.Unified.test_observed) ... ok
+test_pinned_page_urls (test_unified.Unified.test_pinned_page_urls) ... ok
+test_provider (test_unified.Unified.test_provider) ... ok
+test_scoped_origins (test_unified.Unified.test_scoped_origins) ... ok
+test_scoped_projection (test_unified.Unified.test_scoped_projection) ... ok
+test_state (test_unified.Unified.test_state) ... ok
+test_submitter (test_unified.Unified.test_submitter) ... ok
+test_wire_quotas (test_unified.Unified.test_wire_quotas) ... ok
+test_codec_sdk (test_unified_stdio.UnifiedStdio.test_codec_sdk) ... Executing <Task pending name='mcp.client.stdio.stdio_client.<locals>.stdout_reader' coro=<TaskHandle._run_coro() running at /tmp/post10/lib/python3.12/site-packages/anyio/_core/_tasks.py:327> cb=[TaskGroup._spawn.<locals>.task_done() at /tmp/post10/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:894] created at /tmp/post10/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:968> took 0.293 seconds
+Executing <Task pending name='Task-93' coro=<UnifiedStdio.test_codec_sdk() running at <REPO>/mcp core/tests_candidate/test_unified_stdio.py:27> cb=[_run_until_complete_cb() at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py:181] created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.107 seconds
+ok
+test_rpc_sdk (test_unified_stdio.UnifiedStdio.test_rpc_sdk) ... ok
+test_sdk (test_unified_stdio.UnifiedStdio.test_sdk) ... ok
+test_tool_registry (test_unified_stdio.UnifiedStdio.test_tool_registry) ... ok
+test_browser_dependent (test_v2_bindings.Bindings.test_browser_dependent) ... ok
+test_classification (test_v2_bindings.Bindings.test_classification) ... ok
+test_controls (test_v2_bindings.Bindings.test_controls) ... ok
+test_extraction (test_v2_bindings.Bindings.test_extraction) ... ok
+test_keyset (test_v2_bindings.Bindings.test_keyset) ... ok
+test_limits (test_v2_bindings.Bindings.test_limits) ... ok
+test_parallel_grants (test_v2_bindings.Bindings.test_parallel_grants) ... ok
+test_partition (test_v2_bindings.Bindings.test_partition) ... ok
+test_reference (test_v2_flight.Flight.test_reference) ... ok
+test_combinations (test_v2_pairs.Coverage.test_combinations) ... ok
+test_batch (test_v2_protocol.ProtocolV2.test_batch) ... ok
+test_http_batch (test_v2_protocol.ProtocolV2.test_http_batch) ... ok
+test_odata (test_v2_protocol.ProtocolV2.test_odata) ... ok
+test_partial_search (test_v2_protocol.ProtocolV2.test_partial_search) ... ok
+test_persisted (test_v2_protocol.ProtocolV2.test_persisted) ... ok
+test_sparql (test_v2_protocol.ProtocolV2.test_sparql) ... ok
+test_wsdl (test_v2_protocol.ProtocolV2.test_wsdl) ... ok
+test_cancel (test_v2_stream.Streaming.test_cancel) ... ok
+test_graphql (test_v2_stream.Streaming.test_graphql) ... ok
+test_limit (test_v2_stream.Streaming.test_limit) ... ok
+test_native_cancel (test_v2_stream.Streaming.test_native_cancel) ... ok
+test_resume (test_v2_stream.Streaming.test_resume) ... ok
+test_settings (test_v2_transport.NetworkProfile.test_settings) ... ok
+test_errors (test_v2_transport.ReadErrors.test_errors) ... ok
+test_negotiation (test_v2_transport.ReadErrors.test_negotiation) ... ok
+test_preconditions (test_v2_transport.Status.test_preconditions) ... ok
+test_contract (test_v2_transport.Transport.test_contract) ... ok
+test_untrusted_ca (test_v2_transport.Transport.test_untrusted_ca) ... ----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 41094)
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 408, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/ssl.py", line 1267, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/ssl.py", line 1119, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+ok
+test_wire (test_v2_transport.Transport.test_wire) ... ok
+test_denied_template (test_v2_vectors.Attachments.test_denied_template) ... ok
+test_wire (test_v2_vectors.Attachments.test_wire) ... ok
+test_login (test_v2_vectors.Encoding.test_login) ... ok
+test_meta (test_v2_vectors.Encoding.test_meta) ... ok
+test_url (test_v2_vectors.Encoding.test_url) ... ok
+test_extension (test_v2_vectors.Extension.test_extension) ... ok
+test_tlv (test_v2_vectors.Extension.test_tlv) ... ok
+test_graph (test_v2_vectors.Related.test_graph) ... ok
+test_nested (test_v2_vectors.Related.test_nested) ... ok
+test_deflate (test_v2_vectors.Vectors.test_deflate) ... ok
+test_formats (test_v2_vectors.Vectors.test_formats) ... ok
+test_framing (test_v2_vectors.Vectors.test_framing) ... ok
+test_media (test_v2_vectors.Vectors.test_media) ... ok
+test_pull (test_v2_vectors.Vectors.test_pull) ... ok
+test_union (test_v2_vectors.Vectors.test_union) ... ok
+test_compression (test_wire.WireTests.test_compression) ... ok
+test_loopback (test_wire.WireTests.test_loopback) ... ok
+test_private_before_connect (test_wire.WireTests.test_private_before_connect) ... ok
+test_version_denial (test_wire.WireTests.test_version_denial) ... ok
+
+----------------------------------------------------------------------
+Ran 177 tests in 201.516s
+
+OK
+V2 PAIRS 1131 CASES 252

@@ -1,0 +1,20 @@
+{
+ "detailed": {
+  "PASS": 0,
+  "FAIL": 0,
+  "PARTIAL": 34,
+  "BLOCKED": 3,
+  "NA": 3,
+  "NOT_RUN": 0,
+  "UNVERIFIED": 113
+ },
+ "macro": {
+  "PASS": 0,
+  "FAIL": 0,
+  "PARTIAL": 13,
+  "BLOCKED": 0,
+  "NA": 0,
+  "NOT_RUN": 0,
+  "UNVERIFIED": 2
+ }
+}
