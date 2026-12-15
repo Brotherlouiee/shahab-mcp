@@ -59,6 +59,34 @@ def cookie_metadata(rule,step,headers,jar):
     return observed
 
 
+def apply_observed_nonce_slots(rule):
+    """Diagnostic-only exact scope observed in live run 9c1a004.
+
+    Recognize the two response cookies without making either required or
+    expanding the outbound cookie list. Keep the original /fa/page slot.
+    """
+    from copy import deepcopy
+    from shahab_mcp_core.read_flow import check
+    initial,nonce,post=rule["steps"]
+    original=rule["cookies"]["www_tourismbank_ir_analytic_key"]
+    edge=rule["cookies"]["TO01fe85e3"]
+    check(initial["id"]=="initial" and nonce["id"]=="nonce" and post["id"]=="lookup"
+          and urlsplit(nonce["url"]).hostname=="www.tourismbank.ir"
+          and urlsplit(nonce["url"]).path=="/fa/index.php"
+          and original["path"]=="/fa/page" and original["domain"] is None
+          and original["policy_v2"]["secure"] is True and original["http_only"] is True
+          and original["same_site"]=="Strict" and not original["policy_v2"]["persistent"]
+          and edge["path"]=="/" and edge["policy_v2"]["mode"]=="ignore"
+          and not nonce["set"])
+    alias="analytics_nonce_fa"
+    check(alias not in rule["cookies"])
+    slot=deepcopy(original)
+    slot["path"]="/fa"
+    slot["policy_v2"]["mode"]="ignore"
+    rule["cookies"][alias]=slot
+    nonce["set"]=[alias,"TO01fe85e3"]
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--har",type=Path,required=True)
@@ -84,10 +112,11 @@ def main():
         owner.configure_session(docs,"selective")
         rule=docs[2]["reads"][0]
         stage="plan"
+        apply_observed_nonce_slots(rule)
         validate_plan(rule,{"www.tourismbank.ir"},1000000)
         if [s["method"] for s in rule["steps"]]!=["GET","GET","POST"]:
             raise ValueError("wrong method sequence")
-        emit(stage=stage,status="PASS",strategy="selective",max_gets=2,post_dispatch=False)
+        emit(stage=stage,status="PASS",strategy="selective",nonce_policy="observed_exact_scopes_ignore",max_gets=2,post_dispatch=False)
         stored,secrets={},set()
         expires=min(time.time()+60,time.time()+rule["ttl"])
         with httpx.Client(verify=True,follow_redirects=False,trust_env=False,
