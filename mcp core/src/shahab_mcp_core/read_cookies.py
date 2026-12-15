@@ -17,12 +17,16 @@ def slot(rule,key):
 def validate(rule,key,origins):
     import re
     spec=slot(rule,key)
-    check(ID.fullmatch(key) and set(spec)-{"partition","same_site"}=={"name","path","domain","origin","http_only"}
+    check(ID.fullmatch(key) and set(spec)-{"partition","same_site","legacy_tls_session"}=={"name","path","domain","origin","http_only"}
           and ID.fullmatch(spec["name"]) and spec["origin"] in origins
           and spec["domain"] in (None,spec["origin"]) and type(spec["http_only"]) is bool
           and re.fullmatch(r"/[a-zA-Z0-9_/.-]{0,255}",spec["path"]))
     check("resources" in rule or type(rule["cookies"][key]) is str)
     top=urlsplit(rule["steps"][0]["url"]).hostname
+    if "legacy_tls_session" in spec:
+        check(spec["legacy_tls_session"] is True and spec["domain"] is None
+              and "partition" not in spec and spec.get("same_site") != "None"
+              and not spec["name"].lower().startswith(("__host-", "__secure-", "__http-")))
     if "partition" in spec:
         check(spec["partition"]==top)
     if "same_site" in spec:
@@ -36,7 +40,9 @@ def matches(spec,item):
     return (item.name==spec["name"] and item.path==spec["path"]
             and item.domain.lstrip(".")==spec["origin"]
             and item.domain_specified==(spec["domain"] is not None)
-            and item.secure and not item.is_expired()
+            and (item.secure or (spec.get("legacy_tls_session") and item.discard
+                                 and item.expires is None and not item.domain_specified))
+            and not item.is_expired()
             and (not spec["http_only"] or item.has_nonstandard_attr("HttpOnly")))
 
 
@@ -66,7 +72,13 @@ def receive(rule,step,jar,headers):
         if m["samesite"]:
             check(m["samesite"].lower() in ("lax","strict","none"))
             check(m["samesite"].lower()=="none" or spec["origin"]==urlsplit(rule["steps"][0]["url"]).hostname)
-        check(m["secure"] and (m["domain"].lower().lstrip(".") or None)==spec["domain"]
+        if not m["secure"]:
+            target = urlsplit(step["url"])
+            check(spec.get("legacy_tls_session") and target.scheme == "https"
+                  and target.hostname == spec["origin"] and not partitioned
+                  and not {"domain", "max-age", "expires"}.intersection(names)
+                  and m["samesite"].lower() != "none")
+        check((m["domain"].lower().lstrip(".") or None)==spec["domain"]
               and (not spec["http_only"] or m["httponly"]))
         if m["max-age"]=="0" and "resources" in rule:
             check(not any(matches(spec,c) for c in jar.jar))
@@ -87,7 +99,7 @@ def outgoing(rule,step,jar,expires):
     parts=[]
     for key in step["send"]:
         spec=slot(rule,key)
-        check(spec["origin"]==req.url.host)
+        check(req.url.scheme == "https" and spec["origin"]==req.url.host)
         candidates=[c for c in jar.jar if matches(spec,c)]
         check(len(candidates)==1)
         cookie=candidates[0]

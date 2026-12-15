@@ -589,6 +589,7 @@ class SourceClient:
                 raise SourceError("cancelled")
             request.extensions["read_cancel_event"]=cancel
         options=scope[11] if extended else {}
+        allowed.update(options.get("public_headers", ()))
         if "provider" in options:
             from .authorization import provider_headers
             allowed.update(provider_headers(options["provider"]))

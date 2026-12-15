@@ -24,12 +24,32 @@ def count(rule):
     return len(rule["steps"]) - 1 + rule["pages"]
 
 
+def wire_url(value):
+    """Canonicalize approved v4 URI references without decoding delimiters."""
+    from urllib.parse import unquote
+    check(isinstance(value, str) and value.isprintable() and "\\" not in value)
+    value = value.partition("#")[0]
+    parsed = urlsplit(value)
+    check(value.startswith("https://") and parsed.hostname and parsed.username is None
+          and "%" not in parsed.netloc and not re.search(r"%(?![a-fA-F0-9]{2})", value))
+    for component in (parsed.path, parsed.query):
+        check(not re.search(r"%(?:25)*(?:0[ad]|00|5c)", component, re.I))
+    for segment in parsed.path.split("/"):
+        decoded = unquote(segment)
+        check(not any(piece in (".", "..") for piece in decoded.split("/")))
+        check(not re.search(r"%(?:25)*(?:2e|2f)", decoded, re.I))
+    try:
+        return str(httpx.URL(value))
+    except httpx.InvalidURL as exc:
+        raise ValueError("invalid_read_flow") from exc
+
+
 def at(rule, index):
     check(0 <= index < count(rule))
     step=rule["steps"][min(index,len(rule["steps"])-1)]
     if index>=len(rule["steps"]) and rule["paging"]["kind"]=="next_url":
         return dict(step,url=rule["paging"]["approved"][index-len(rule["steps"])+1])
-    return step
+    return dict(step, url=wire_url(step["url"])) if "resources" in rule else step
 
 
 def validate_source(source, step):
@@ -120,11 +140,57 @@ def metadata(step):
     return mime,extra
 
 
+_RESERVED = set("""
+    host content-length transfer-encoding connection keep-alive upgrade trailer te
+    authorization cookie set-cookie signature signature-input x-api-key api-key
+    x-csrf-token x-xsrf-token x-request-token content-type content-encoding
+    accept accept-encoding user-agent soapaction range if-none-match expect
+    origin referer forwarded via x-http-method-override x-http-method x-method-override
+    x-original-url x-rewrite-url x-real-ip date digest content-digest
+""".split())
+
+
+def public_schema(step):
+    schema = step.get("public_headers", {})
+    check(type(schema) is dict)
+    result = {}
+    for name, spec in schema.items():
+        key = name.lower()
+        check(re.fullmatch(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+", name)
+              and key not in _RESERVED and key not in result
+              and not key.startswith(("proxy-", "sec-", "x-forwarded-", "grpc-"))
+              and set(spec) == {"type", "url"} and spec["url"] == step["url"]
+              and spec["type"] in ("string", "integer", "boolean", "list"))
+        result[key] = (name, spec["type"])
+    return result
+
+
+def public_value(value, kind):
+    if kind == "integer":
+        check(type(value) is int)
+        return str(value)
+    if kind == "boolean":
+        check(type(value) is bool)
+        return "true" if value else "false"
+    if kind == "list":
+        check(type(value) is list and value)
+        return ", ".join(public_value(item, "string") for item in value)
+    check(type(value) is str and value.isascii() and value.isprintable() and value == value.strip())
+    return value
+
+
 def application_headers(step):
     names=("Last-Event-ID","Origin","Referer","X-Requested-With","Accept-Language","Accept-Charset","X-API-Version")
     allowed={name.lower():name for name in names}
+    schema = public_schema(step)
+    check(not schema.keys() & allowed.keys())
     approved={}
     for raw,value in step["headers"].items():
+        if raw.lower() in schema:
+            name, kind = schema[raw.lower()]
+            check(raw.isascii() and name not in approved)
+            approved[name] = public_value(value, kind)
+            continue
         name=allowed.get(raw.lower())
         check(name and raw.isascii() and name not in approved)
         if isinstance(value,list):
@@ -154,6 +220,8 @@ def validate_plan(r, domains, limit):
     check(type(cookies) is dict and type(r["pairs"]) is list)
     check(type(steps) is list and 1 <= len(steps) <= cap["steps"] and len(cookies) <= cap["cookies"]
           and count(r) * r["max_bytes"] <= 20_000_000)
+    if "resources" in r:
+        steps = [at(r, index) for index in range(len(steps))]
     origin = endpoint(steps[0]["url"], domains)
     origins={origin.hostname}
     if "origins" in r:
@@ -231,7 +299,8 @@ def validate_plan(r, domains, limit):
         if "quality" in step:
             check("resources" in r and re.fullmatch(r"0[.]\d{1,3}|1(?:[.]0{1,3})?",step["quality"],re.ASCII)
                   and float(step["quality"])>0)
-        check(set(step)-{"wire","form_check","on_status","provider","decode","apq_fallback","quality","precondition","wsdl"} == set("id method url accept codec mapping headers bindings send set".split()))
+        check("public_headers" not in step or "resources" in r)
+        check(set(step)-{"public_headers","wire","form_check","on_status","provider","decode","apq_fallback","quality","precondition","wsdl"} == set("id method url accept codec mapping headers bindings send set".split()))
         target = endpoint(step["url"], domains)
         check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.hostname in origins
               and (step["accept"] in MEDIA or "decode" in step or decoder and i==len(steps)-1) and str(httpx.URL(step["url"])) == step["url"])
@@ -246,6 +315,8 @@ def validate_plan(r, domains, limit):
         check(type(step["bindings"]) is list and len(step["bindings"]) <= cap["bindings"])
         check(len({(b["to"], b["name"]) for b in step["bindings"]}) == len(step["bindings"]))
         for key, value in (application_headers(step) if "resources" in r else step["headers"]).items():
+            if key in step.get("public_headers", {}):
+                continue
             if key=="Last-Event-ID":
                 check("resources" in r and i==len(steps)-1 and decoder and decoder["format"]=="sse"
                       and re.fullmatch(r"0|[1-9][0-9]{0,17}",value)

@@ -111,6 +111,8 @@ def scope_for(bank, session, run, rule, index, parent):
         if "resources" in rule:
             step = at(rule,index)
             options={key:step[key] for key in ("wire","on_status","provider","precondition") if key in step}
+            if step.get("public_headers"):
+                options["public_headers"] = list(step["public_headers"])
             if "decode" in step:
                 options["charset"]=step["decode"]["options"].get("charset","utf-8")
             if index>=len(rule["steps"])-1 and "decoder" in rule["result"]:
