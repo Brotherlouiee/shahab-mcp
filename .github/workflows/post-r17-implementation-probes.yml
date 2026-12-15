@@ -60,3 +60,5 @@ jobs:
 # R17 checkpoint 06: error-named data requires explicit independently approved shape.
 
 # R17 checkpoint 06: avoid legacy scalar hashing in non-paged structured results.
+
+# R17 checkpoint 07: verify native typed ASN.1 and Protobuf response path.
