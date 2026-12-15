@@ -25,7 +25,7 @@ jobs:
       - name: Install existing pinned dependencies; do not install historical wheel as new candidate
         run: |
           set -euo pipefail
-          python -m pip install -r requirements-0.2.7.dev12.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
           python -m pip check
       - name: Verify source provenance and run new R17 controls
         run: |
@@ -45,6 +45,48 @@ jobs:
           path: |
             ${{ runner.temp }}/r17-source.log
             ${{ runner.temp }}/r17-historical.log
+          if-no-files-found: warn
+
+  installed-candidate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build candidate twice in isolated pinned environment
+        run: |
+          set -euo pipefail
+          python -m venv .r17-wheel-venv
+          if [[ -f .r17-wheel-venv/Scripts/python.exe ]]; then PY=.r17-wheel-venv/Scripts/python.exe; else PY=.r17-wheel-venv/bin/python; fi
+          "$PY" -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -I -B scripts/build_core_wheel.py --candidate
+          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev13-py3-none-any.whl
+          "$PY" -m pip check
+          "$PY" -I -B -c "import sys; sys.path[:0]=['scripts','tests_candidate']; from test_r01_launcher import artifact; from run_post_candidate import verify; verify(**artifact()); print(artifact())"
+      - name: Run installed SDK, STDIO and loopback TLS regression
+        run: |
+          set -euo pipefail
+          if [[ -f .r17-wheel-venv/Scripts/python.exe ]]; then PY=.r17-wheel-venv/Scripts/python.exe; else PY=.r17-wheel-venv/bin/python; fi
+          "$PY" -I -B -c "import sys,unittest; sys.path[:0]=['scripts','tests_candidate']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_r17_live_observed_stdio','test_session_cookie_integration.Integration','test_r01_launcher.LauncherTests','test_owner_prepost_nonce_scope']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/r17-installed.log"
+      - name: Upload candidate and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r17-dev13-wheel-${{ runner.os }}
+          path: |
+            mcp core/dist/shahab_mcp_core-0.2.7.dev13-py3-none-any.whl
+            mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev13-manifest.json
+            ${{ runner.temp }}/r17-installed.log
           if-no-files-found: warn
 
 # Correction: complete fixture step shape and cross-check partial HAR representation.
