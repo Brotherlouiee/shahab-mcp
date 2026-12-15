@@ -46,7 +46,7 @@ def no_boundary_collision(payload,boundary):
 
 def media(value):
     check(type(value) is str and re.fullmatch(TOKEN+"/"+TOKEN+
-          r"(?:; *"+TOKEN+r"=(?:"+TOKEN+r'|"[0-9A-Za-z:/._+(),=? -]+"))*',value))
+          r"(?:; *"+TOKEN+r"=(?:"+TOKEN+r'|"[0-9A-Za-z\x27:/._+(),=? -]+"))*',value))
     parts=value.split(";")
     names=[item.partition("=")[0].strip().lower() for item in parts[1:]]
     check(len(names)==len(set(names)))
