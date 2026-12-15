@@ -110,3 +110,5 @@ jobs:
 # R17 checkpoint 09: patch actual locally imported dispatch callable.
 
 # Observed terminal lookup edge cookie: exact ignore policy and negative scope regression.
+
+# Stabilization: isolated build imports the exact sibling candidate helper.
