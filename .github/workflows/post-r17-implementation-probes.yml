@@ -58,3 +58,5 @@ jobs:
 # R17 checkpoint 05: explicit public timestamp projection and offset validation.
 
 # R17 checkpoint 06: error-named data requires explicit independently approved shape.
+
+# R17 checkpoint 06: avoid legacy scalar hashing in non-paged structured results.
