@@ -68,9 +68,9 @@ def manifest(options):
 
 def frame_rows(cfg,rows,direction):
     if cfg["version"]==2:
-        from jsonschema import Draft202012Validator
+        from .read_fields import schema_validator
         check(type(rows) is list and 0<len(rows)<=cfg["max_frames"])
-        validator=Draft202012Validator(cfg[direction])
+        validator=schema_validator(cfg[direction])
         check(all(validator.is_valid(row) for row in rows))
     return rows
 
