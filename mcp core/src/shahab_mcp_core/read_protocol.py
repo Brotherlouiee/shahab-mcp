@@ -92,6 +92,15 @@ def validate_request(value, spec):
     items=value if batch else [value]
     check(type(spec["max_items"]) is int and 0<len(items)<=spec["max_items"])
     seen=set()
+    notifications = spec.get("notifications",[])
+    if "notifications" in spec:
+        check(kind=="rpc2" and type(notifications) is list and
+              all(type(m) is str and m in spec["methods"] for m in notifications)
+              and len(notifications)==len(set(notifications)))
+        # Public read flows must return an actual response to at least one
+        # request. A standalone notification-only flow needs a separate
+        # no-content contract, never a fabricated result.
+        check(any(isinstance(x,dict) and "id" in x for x in items))
     for item in items:
         if kind=="graphql":
             graphql({"query":item} if isinstance(item,str) else item,spec)
@@ -109,6 +118,9 @@ def validate_request(value, spec):
             check(isinstance(item.get("params",[]),(dict,list)))
             if kind=="rpc2":
                 check(item.keys() <= {"id","method","params","jsonrpc"} and item["jsonrpc"]=="2.0")
+                if "id" not in item:
+                    check(item["method"] in notifications)
+                    continue
             else:
                 check(not batch and set(item)=={"id","method","params"} and isinstance(item["params"],list))
         key=item["id"]
@@ -131,7 +143,7 @@ def graphql_errors(errors):
             check(isinstance(error["extensions"],dict))
 
 
-def reply(kind,doc,request):
+def reply(kind,doc,request,spec=None):
     if kind=="xmlrpc":
         safe_xml(doc.encode())
         args,method=xmlrpc.client.loads(doc)
@@ -161,7 +173,11 @@ def reply(kind,doc,request):
         batch=isinstance(request,list)
         check(isinstance(doc,list)==batch)
         values=doc if batch else [doc]
-        order=[x["id"] for x in (request if batch else [request])]
+        entries=request if batch else [request]
+        if kind=="rpc2" and spec is not None and "notifications" in spec:
+            validate_request(request,spec)
+            entries=[x for x in entries if "id" in x]
+        order=[x["id"] for x in entries]
         check(len(values)==len(order))
         found={}
         for obj in values:
@@ -272,8 +288,12 @@ def flight_rows(messages,max_rows):
     return rows
 
 
-def incremental_graphql(parts):
-    """Bounded @stream append profile. An explicit final hasNext=false is required."""
+def incremental_graphql(parts, profile=True):
+    """Legacy append profile or explicitly selected path-based defer/stream."""
+    if profile=="path-v2":
+        return _incremental_path(parts)
+    check(profile is True)
+    # Legacy @stream append profile. An explicit final hasNext=false is required.
     from .read_result import locate
     from copy import deepcopy
     check(type(parts) is list and parts and set(parts[0])-{"errors","extensions"}=={"data","hasNext"})
@@ -305,6 +325,81 @@ def incremental_graphql(parts):
             array.extend(patch["items"])
     if errors:
         result["errors"]=deepcopy(errors)
+    return result
+
+
+def _incremental_path(parts):
+    """Explicit path-based incremental response format, no version guessing.
+
+    Merge deferred object fields at an existing object path; stream items
+    may arrive out of index order but must eventually form a contiguous,
+    non-overlapping sequence. Unresolved paths/gaps or conflicts fail closed.
+    """
+    from .read_result import locate
+    from copy import deepcopy
+    check(type(parts) is list and bool(parts))
+    first=parts[0]
+    check(type(first) is dict and set(first)-{"errors","extensions"}=={"data","hasNext"}
+          and type(first["data"]) is dict)
+    data=deepcopy(first["data"])
+    result={"data":data}
+    errors=[]
+    pending=[]
+    def add_errors(obj):
+        if "errors" in obj:
+            graphql_errors(obj["errors"])
+            errors.extend(deepcopy(obj["errors"]))
+    add_errors(first)
+    if "extensions" in first:
+        check(type(first["extensions"]) is dict)
+        result["extensions"]=deepcopy(first["extensions"])
+
+    def apply(patch):
+        path=patch["path"]
+        if "data" in patch:
+            obj=locate(data,path) if path else data
+            check(type(obj) is dict and type(patch["data"]) is dict
+                  and not (obj.keys() & patch["data"].keys()))
+            obj.update(deepcopy(patch["data"]))
+            return True
+        array=locate(data,path[:-1])
+        index=path[-1]
+        check(type(array) is list and index>=len(array))
+        if index>len(array):
+            return False
+        array.extend(deepcopy(patch["items"]))
+        return True
+
+    for i,part in enumerate(parts):
+        check(type(part) is dict and part.get("hasNext") is (i<len(parts)-1))
+        if i==0:
+            continue
+        check(set(part)<={"hasNext","incremental","errors"} and
+              ("incremental" in part or part["hasNext"] is False))
+        add_errors(part)
+        patches=part.get("incremental",[])
+        check(type(patches) is list and (patches or not part["hasNext"]))
+        for patch in patches:
+            check(type(patch) is dict and set(patch)<={"path","data","items","errors","label"}
+                  and "path" in patch and ("data" in patch)!=("items" in patch))
+            if "label" in patch:
+                check(type(patch["label"]) is str)
+            path=patch["path"]
+            check(type(path) is list and all(type(k) is str or type(k) is int and k>=0 for k in path))
+            if "items" in patch:
+                check(bool(path) and type(path[-1]) is int and type(patch["items"]) is list
+                      and bool(patch["items"]))
+            add_errors(patch)
+            if not apply(patch):
+                pending.append(patch)
+            while pending:
+                remaining=[p for p in pending if not apply(p)]
+                if len(remaining)==len(pending):
+                    break
+                pending=remaining
+    check(not pending)
+    if errors:
+        result["errors"]=errors
     return result
 
 
