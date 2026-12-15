@@ -38,9 +38,15 @@ def page(url):
 
 
 def har_pairs(post):
-    """Use one representation for the entire ordered form, never per field."""
+    """Use one representation for the entire ordered form, never per field.
+
+    A missing param value is unknown, not empty. When canonical raw text is
+    present it can establish that value, but all observed param names, values
+    and order must agree under one coherent representation.
+    """
     text = post.get("text")
     params = post.get("params")
+    missing = object()
     try:
         if text is not None:
             require(isinstance(text, str) and not re.search(r"%(?![0-9a-fA-F]{2})", text),
@@ -55,26 +61,34 @@ def har_pairs(post):
         require(isinstance(params, list), "HAR_ENCODING")
         pairs = []
         for field in params:
-            require(isinstance(field, dict), "HAR_ENCODING")
-            # HAR may omit value; that is incomplete evidence, not an observed
-            # empty value. Never silently synthesize a field from it.
-            require("name" in field and "value" in field, "HAR_INCOMPLETE")
-            pair = (field["name"], field["value"])
+            require(isinstance(field, dict) and "name" in field, "HAR_ENCODING")
+            pair = (field["name"], field.get("value", missing))
             for part in pair:
+                if part is missing:
+                    continue
                 require(isinstance(part, str), "HAR_ENCODING")
                 part.encode("utf-8")
             pairs.append(pair)
-        if text is not None and pairs == raw:
+
+        def consistent(observed):
+            return len(observed) == len(raw) and all(
+                k == rk and (v is missing or v == rv)
+                for (k,v),(rk,rv) in zip(observed,raw))
+
+        if text is not None and consistent(pairs):
             return raw
+        if text is None:
+            require(all(v is not missing for _,v in pairs), "HAR_INCOMPLETE")
         for pair in pairs:
             for part in pair:
-                require(not re.search(r"%(?![0-9a-fA-F]{2})", part), "HAR_ENCODING")
-        decoded = [(unquote_plus(k, errors="strict"), unquote_plus(v, errors="strict"))
-                   for k, v in pairs]
+                if part is not missing:
+                    require(not re.search(r"%(?![0-9a-fA-F]{2})", part), "HAR_ENCODING")
+        decoded = [(unquote_plus(k, errors="strict"),
+                    v if v is missing else unquote_plus(v, errors="strict")) for k,v in pairs]
         if text is None:
             require(decoded == pairs, "HAR_AMBIGUOUS")
             return pairs
-        require(decoded == raw, "HAR_CONFLICT")
+        require(consistent(decoded), "HAR_CONFLICT")
         return raw
     except UnicodeError:
         raise ValueError("HAR_ENCODING") from None
