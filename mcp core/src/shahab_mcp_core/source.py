@@ -157,6 +157,7 @@ class FetchResult:
     operation: str = "read_source"
     request_sha256: str = ""
     replay_metadata: dict | None = None
+    response_charset: str | None = None
 
     def source_ref(self) -> dict:
         served=self.served_at or datetime.now(timezone.utc).isoformat()
@@ -723,7 +724,7 @@ class SourceClient:
                     now,"live",len(body),round((self._monotonic()-started)*1000,3),
                     served_at=now,cache_origin="network",ttl_seconds=0,redirect_chain=tuple(chain),
                     network_attempts=1,total_response_body_bytes=consumed,method=method,operation=operation,
-                    request_sha256=identity)
+                    request_sha256=identity,response_charset=options.get("charset") if extended else None)
                 if grant:
                     outcome = "response"
                     return result, response.headers
