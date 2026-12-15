@@ -162,7 +162,7 @@ class DynamicDestination(unittest.TestCase):
                         operation=rule["operation"],exact_url=THIRD,method=method,request_bytes=len(body),
                         max_response_bytes=rule["max_bytes"],deadline_seconds=1,grant=grant,identity=identity)))
                 raise SourceError("blocked")
-            with self.subTest(bad=bad),patch("shahab_mcp_core.read_plan.dispatch",side_effect=forged),exercise(
+            with self.subTest(bad=bad),patch("shahab_mcp_core.read_flow.dispatch",side_effect=forged),exercise(
                     lambda r:httpx.Response(200,json=data(1,SECOND)),change=config) as (app,host,sent):
                 with self.assertRaises(SourceError):search(app)
                 # Assert outside the worker exception boundary: a swallowed assertion is not evidence.
