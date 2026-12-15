@@ -26,7 +26,9 @@ def graphql(request, approval):
         check(ext=={"persistedQuery":{"version":1,"sha256Hash":hashlib.sha256(query.encode()).hexdigest()}})
 
 
-def query(kind,text):
+def query(kind,text,profile=None):
+    if profile is not None:
+        return _read_query_profile(kind,text,profile)
     if kind=="sql":
         import sqlglot
         from sqlglot import exp
@@ -52,6 +54,45 @@ def query(kind,text):
         visit(tree)
 
 
+def _read_query_profile(kind,text,profile):
+    """Pinned read-only expression profile, not a database execution sandbox."""
+    if kind=="sql":
+        import sqlglot
+        from sqlglot import exp
+        check(set(profile)=={"dialect","tables","evidence"} and profile["dialect"] in ("postgres","sqlite")
+              and type(profile["tables"]) is list and all(type(t) is str and t for t in profile["tables"])
+              and type(profile["evidence"]) is str and bool(profile["evidence"].strip()))
+        parsed=sqlglot.parse(text,read=profile["dialect"])
+        check(len(parsed)==1 and isinstance(parsed[0],(exp.Select,exp.Union,exp.Intersect,exp.Except)))
+        allowed=set("""Select Union Intersect Except Column From Table Identifier Star Literal Null Boolean
+            Where EQ NEQ GT GTE LT LTE And Or Not Is In Between Like ILike Limit Offset Order Ordered
+            Alias TableAlias Join Group Having Distinct Paren Subquery With CTE
+            Add Sub Mul Div Mod Neg Case If Count Sum Avg Min Max Coalesce Lower Upper Length""".split())
+        for node in parsed[0].walk():
+            check(type(node).__name__ in allowed)
+            if isinstance(node,exp.Table):
+                check(isinstance(node.this,exp.Identifier) and not node.db and not node.catalog
+                      and node.name in profile["tables"])
+            # No SELECT INTO, locks, hints, external functions, DML CTEs,
+            # or unsupported dialect options can hide in node arguments.
+            if isinstance(node,exp.Select):
+                check(not any(node.args.get(key) for key in ("into","locks","hint","operation_modifiers")))
+        return
+    check(kind=="sparql" and set(profile)=={"evidence"}
+          and type(profile["evidence"]) is str and bool(profile["evidence"].strip()))
+    from rdflib.plugins.sparql.parser import parseQuery
+    from pyparsing import ParseResults
+    tree=parseQuery(text)
+    check(tree[1].name in ("SelectQuery","AskQuery","ConstructQuery","DescribeQuery"))
+    def visit(obj):
+        if isinstance(obj,dict):
+            check(getattr(obj,"name",None) not in ("ServiceGraphPattern","DatasetClause","Function"))
+            for val in obj.values(): visit(val)
+        elif isinstance(obj,(list,tuple,ParseResults)):
+            for val in obj: visit(val)
+    visit(tree)
+
+
 def validate_request(value, spec):
     kind=spec["kind"]
     if kind=="flight-get":
@@ -62,7 +103,7 @@ def validate_request(value, spec):
         return
     if kind in ("sql","sparql"):
         check(value==spec["document"])
-        query(kind,value)
+        query(kind,value,spec.get("query_profile"))
         return
     if kind=="xmlrpc":
         safe_xml(value.encode())
