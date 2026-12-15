@@ -31,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           python -B -c "import sys; from pathlib import Path; sys.path[:0]=['src']; import shahab_mcp_core.read_cookies as c; assert Path(c.__file__).resolve().is_relative_to(Path('src').resolve()); print(c.__file__)"
-          python -B -c "import sys,unittest; sys.path[:0]=['src','scripts','tests_candidate']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_r17_valid_domain','test_r17_transport_schema','test_r17_form_headers','test_r17_protocol_stream','test_r17_paging','test_r17_projection','test_r17_codec_domain','test_r17_binary_stream_query']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/r17-source.log"
+          python -B -c "import sys,unittest; sys.path[:0]=['src','scripts','tests_candidate']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_r17_valid_domain','test_r17_transport_schema','test_r17_form_headers','test_r17_protocol_stream','test_r17_paging','test_r17_projection','test_r17_codec_domain','test_r17_binary_stream_query','test_r17_destination']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/r17-source.log"
       - name: Run existing policy, HAR and cookie scope probes without rewriting tests
         if: always()
         run: |
