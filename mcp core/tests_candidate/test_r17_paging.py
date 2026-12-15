@@ -36,6 +36,9 @@ class Paging(unittest.TestCase):
         def setup(p):
             r=self.config(p,"keyset",keys[0],key=["date","rank"],key_types=["timestamp","integer"],order="asc")
             r["result"]["fields"].update(date="date",rank="rank")
+            # Non-legacy public field names use an explicit typed projection.
+            props={k:dict(type="integer" if k=="rank" else "string") for k in r["result"]["fields"].values()}
+            r["result"].update(version=1,schema=dict(type="object",properties=props,required=list(props),additionalProperties=False))
             r["steps"][0]["codec"]["schema"]["properties"]["position"]=dict(
                 type="array",prefixItems=[dict(type="string"),dict(type="integer")],minItems=2,maxItems=2)
         def respond(req):
