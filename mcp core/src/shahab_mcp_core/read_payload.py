@@ -15,11 +15,11 @@ import tomllib
 from .read_codec import _require as check, strict_loads, safe_xml
 from .read_fields import charset
 from .read_frames import FRAMED,frame,unframe
-from . import read_binary
+from . import read_binary, read_legacy
 
 TOKEN = r"[A-Za-z0-9!#$&^_.+-]+"
 TEXT = {"sparql-form","text","html","xhtml","graphql","sql","sparql"}
-FORMATS = read_binary.FORMATS | FRAMED | TEXT | set("rdf empty absent opaque bytes json decimal json-seq ndjson sse csv tsv toml ini yaml "
+FORMATS = read_binary.FORMATS | set(read_legacy.MEDIA) | FRAMED | TEXT | set("rdf empty absent opaque bytes json decimal json-seq ndjson sse csv tsv toml ini yaml "
                      "xml multipart cbor cbor-seq msgpack bson protobuf der ber tlv avro arrow fixed "
                      "framed base64 base64url hex".split())
 
@@ -194,6 +194,8 @@ def decimal_text(text):
 
 
 def pack(kind,value,opts):
+    if kind in read_legacy.MEDIA:
+        return read_legacy.encode(kind, value, opts)
     if kind in read_binary.FORMATS:
         return read_binary.record(kind,opts,value=value)
     enc=charset(opts.get("charset","utf-8"))
@@ -295,6 +297,8 @@ def pack(kind,value,opts):
 
 
 def unpack(kind,raw,opts):
+    if kind in read_legacy.MEDIA:
+        return read_legacy.decode(kind, raw, opts)
     if kind in read_binary.FORMATS:
         return read_binary.record(kind,opts,raw=raw)
     enc=charset(opts.get("charset","utf-8"))

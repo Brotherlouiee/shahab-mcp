@@ -291,7 +291,35 @@
     "version": "7.49.1",
     "license": "LGPL-2.1-only OR MIT",
     "origin": "https://pypi.org/project/pycurl/7.49.1/",
-    "purpose": "Expose libcurl CONNECT_TO list unavailable via curl_cffi to pin target before proxy routing. Windows binary resolution and Linux local peer tested.",
+    "purpose": "Historical dev5 transport dependency retained in the historical v2 lock. No longer used by dev6+.",
     "fixture": "test_v2_transport.NetworkProfile"
+  },
+  "Py3AMF": {
+    "version": "0.9.1",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/Py3AMF/0.9.1/",
+    "purpose": "Optional data-only RPC adapter and its dependencies",
+    "fixture": "test_post_v3_legacy"
+  },
+  "defusedxml": {
+    "version": "0.7.1",
+    "license": "PSF-2.0",
+    "origin": "https://pypi.org/project/defusedxml/0.7.1/",
+    "purpose": "Optional data-only RPC adapter and its dependencies",
+    "fixture": "test_post_v3_legacy"
+  },
+  "python-hessian": {
+    "version": "1.2.0",
+    "license": "BSD",
+    "origin": "https://pypi.org/project/python-hessian/1.2.0/",
+    "purpose": "Optional data-only RPC adapter and its dependencies",
+    "fixture": "test_post_v3_legacy"
+  },
+  "six": {
+    "version": "1.17.0",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/six/1.17.0/",
+    "purpose": "Optional data-only RPC adapter and its dependencies",
+    "fixture": "test_post_v3_legacy"
   }
 }

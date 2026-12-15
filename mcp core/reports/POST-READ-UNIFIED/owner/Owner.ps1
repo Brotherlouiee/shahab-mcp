@@ -4,14 +4,15 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path "$PSScriptRoot\..\..\..").Path
-$HomeDir = 'E:\SHAHAB-MCP\G05-POST-LIVE-dev6'
+$HomeDir = 'E:\SHAHAB-MCP\G05-POST-LIVE-dev7'
 $Python = "$HomeDir\Scripts\python.exe"
-$Wheel = 'fab9abc71e7ff51a7523aa42f5e4ef118b5903deecfff37a6b541a64a96217b6'
-$Lock = 'ed54949e3019543048df3558f350b262948c1af7a7da38a0e06ef553bc5a6185'
-$Manifest = '35e1324eb2686e38396dd49ab9687a0354a3f7c7e8d3e54e1c6637f96fd313a3'
-$Whl = "$Root\dist\shahab_mcp_core-0.2.7.dev6-py3-none-any.whl"
-$Base = "$Root\requirements-0.2.7.dev6.lock"
+$Wheel = 'd3684380d5d277fb5e5dab7d2e9855cbd5180fcb312123f33abedb157665f701'
+$Lock = 'f7e7f5b4aeb48cbbde9f69182b390130003e426462c3302adc5403fd522ed9a9'
+$Manifest = '5f89ebd9f3aa3ac73fece724609f3303d92884e2a7a31b64ea1d6a708d648d21'
+$Whl = "$Root\dist\shahab_mcp_core-0.2.7.dev7-py3-none-any.whl"
+$Base = "$Root\requirements-0.2.7.dev7.lock"
 $Extra = "$Root\scripts\requirements-post-optional-v2.lock"
+$Legacy = "$Root\scripts\requirements-post-legacy.lock"
 function Assert-Digest($File,$Pin) {
  if ((Get-FileHash -LiteralPath $File -Algorithm SHA256).Hash -ne $Pin) { throw 'Identity mismatch' }
 }
@@ -19,15 +20,16 @@ function Invoke-Isolated {
  & $Python -I -B @args
  if ($LASTEXITCODE -ne 0) { throw 'Candidate blocked' }
 }
+Assert-Digest $Legacy '2dbf671514cd9cca8bd1ad1a931fab6423cfb84d4cd8ff579e69ce548dde4556'
 Assert-Digest $Whl $Wheel
 Assert-Digest $Base $Lock
 Assert-Digest $Extra '3e4a11e35201f67d5867c695f2c68e3a44727bec5d69fc157bf86684e4b250e1'
-Assert-Digest "$PSScriptRoot\..\wheel-0.2.7.dev6-manifest.json" $Manifest
+Assert-Digest "$PSScriptRoot\..\wheel-0.2.7.dev7-manifest.json" $Manifest
 if ($Action -eq 'install') {
  New-Item -ItemType Directory -Path $HomeDir | Out-Null
  & py -3.12 -m venv $HomeDir
  if ($LASTEXITCODE -ne 0) { throw 'venv failed' }
- Invoke-Isolated -m pip install -r $Base -r $Extra setuptools==84.2.1
+ Invoke-Isolated -m pip install -r $Base -r $Extra -r $Legacy setuptools==84.2.1
  Invoke-Isolated -m pip install --no-index --no-deps $Whl
  Invoke-Isolated -m pip check
  $Action = 'preflight'
@@ -37,7 +39,7 @@ if ($Action -in 'draft','inspect','stage','check') {
  if ($Action -in 'stage','draft') { $Params += @('--out',$OutDir) }
  Invoke-Isolated "$Root\scripts\post_owner.py" @Params
 } else {
- $Params = @($Action,'--version','0.2.7.dev6','--wheel',$Wheel,'--manifest',$Manifest,'--lock',$Lock)
+ $Params = @($Action,'--version','0.2.7.dev7','--wheel',$Wheel,'--manifest',$Manifest,'--lock',$Lock)
  if ($Action -ne 'preflight') {
   if (!$Source -or $Approval -cnotmatch '^[0-9a-f]{64}$') { throw 'Reviewed approval hash required' }
   if ($Action -eq 'live' -and !$SendOnce) { throw 'Separate consent required' }

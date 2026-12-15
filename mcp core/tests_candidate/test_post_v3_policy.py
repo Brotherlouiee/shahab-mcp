@@ -146,3 +146,26 @@ class Policy(unittest.TestCase):
                         search(app)
                     self.assertEqual(len(sent),1)
                 self.assertEqual(authority.reserved,0)
+
+    def test_cookie_downgrade(self):
+        from shahab_mcp_core.read_cookies import outgoing, receive, validate
+        for secure in (True,False):
+            with self.subTest(secure=secure):
+                rule = dict(resources={},steps=[dict(url=BASE+"/public/start")],
+                            cookies=dict(sid=dict(name="sid",path="/public",domain=None,
+                                origin="alpha.example.test",http_only=True,legacy_tls_session=True)))
+                validate(rule, "sid", {"alpha.example.test"})
+                jar = httpx.Cookies()
+                headers = httpx.Headers({"Set-Cookie":"sid=local; Path=/public; HttpOnly"+
+                                         ("; Secure" if secure else "")})
+                req = httpx.Request("GET",BASE+"/public/start")
+                jar.extract_cookies(httpx.Response(200,headers=headers,request=req))
+                receive(rule,dict(url=str(req.url),set=["sid"]),jar,headers)
+                step = dict(url=BASE+"/public/read",method="POST",send=["sid"])
+                self.assertEqual(outgoing(rule,step,jar,100)[0],"sid=local")
+                for target in ("http://alpha.example.test/public/read",BASE+"/publicity",
+                               "https://beta.example.test/public/read"):
+                    with self.assertRaises(ValueError):
+                        outgoing(rule,dict(step,url=target),jar,100)
+                with self.assertRaises(ValueError):
+                    outgoing(rule,step,httpx.Cookies(),100)

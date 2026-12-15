@@ -415,6 +415,14 @@ def validate_plan(r, domains, limit):
                 check(decoder["format"]==codec["format"]=="multipart"
                       and all(x["media"]=="application/http" for x in codec["template"])
                       and decoder["options"]["http_ids"]==[x["headers"]["Content-ID"] for x in codec["template"]])
+            from . import read_legacy
+            if codec.get("format") in read_legacy.MEDIA:
+                check(i == len(steps)-1 and codec["kind"] == "payload"
+                      and "protocol" not in codec and decoder
+                      and codec["template"]["method"] == codec["options"]["method"])
+                read_legacy.validate(codec, decoder, cap)
+            elif decoder and i == len(steps)-1:
+                check(decoder["format"] not in read_legacy.MEDIA)
             if codec.get("format")=="framed":
                 from .read_payload import manifest
                 cfg=manifest(codec["options"])

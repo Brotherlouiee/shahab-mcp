@@ -71,6 +71,12 @@ def selection(rule):
     return supplied
 
 
+def legacy_lock(rule):
+    from shahab_mcp_core.read_legacy import MEDIA
+    if any((step.get("codec") or {}).get("format") in MEDIA for step in rule["steps"]):
+        return HERE.parent/"requirements-post-legacy.lock"
+
+
 def inputs(folder, policy, wheel):
     plan_path, profile = folder/"plan.json", folder/"bank.json"
     plan = strict_loads(plan_path.read_bytes())
@@ -85,6 +91,12 @@ def inputs(folder, policy, wheel):
         for line in (HERE.parent/"requirements-post-optional-v2.lock").read_text().splitlines():
             key,version=line.split("==")
             require(md.version(key)==version)
+        legacy = legacy_lock(rule)
+        if legacy:
+            require(plan.get("legacy_lock_sha256") == digest(legacy))
+            for line in legacy.read_text().splitlines():
+                key, version = line.split("==")
+                require(md.version(key) == version)
         require(not plan.get("unresolved"))
         require(not any("provider" in step for step in rule["steps"]), "credential provider unavailable")
         require(not any("network" in step.get("wire",{}) for step in rule["steps"]), "network profile unavailable")
@@ -145,6 +157,9 @@ if mode=="fixture":
     page=0
     def observe(req):
         global page
+        if scenario.startswith("legacy-"):
+            from legacy_peer import respond
+            return respond(scenario[7:], req)
         if scenario:
             from unified_stdio import observe_case
             return observe_case(scenario,req)
@@ -169,6 +184,9 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
     if policy["version"]==4:
         lock=HERE.parent/"requirements-post-optional-v2.lock"
         pins[lock]=digest(lock)
+        legacy = legacy_lock(rule)
+        if legacy:
+            pins[legacy] = digest(legacy)
     require(strict_loads((folder/"policy.json").read_bytes()) == policy
             and pins[profile] == policy["profile_sha256"] and pins[folder/"plan.json"] == policy["plan_sha256"]
             and pins[HERE] == policy["bank_sha256"] and pins[Path(host.__file__)] == policy["launcher_sha256"])
