@@ -530,6 +530,16 @@ def validate_plan(r, domains, limit):
                     _validate(spec, r["filters"][key], codec["kind"], [1024], 1)
                 if key == "sort":
                     check("enum" in spec)
+            if codec.get("format")=="multipart" and any(
+                    isinstance(member,dict) for member in codec.get("options",{}).get("targets",[])):
+                # Inner request host and canonical origin-form path must be
+                # inside the same approved origin, not a tunnel to another host.
+                check("resources" in r)
+                for member in codec["options"]["targets"]:
+                    check(type(member) is dict and member["host"]==target.netloc
+                          and member["target"].startswith("/") and not member["target"].startswith("//"))
+                    inner=endpoint("https://"+member["host"]+member["target"],domains)
+                    check(inner.netloc==target.netloc)
             if decoder and "http_ids" in decoder["options"] and i==len(steps)-1:
                 check(decoder["format"]==codec["format"]=="multipart"
                       and all(x["media"]=="application/http" for x in codec["template"])
