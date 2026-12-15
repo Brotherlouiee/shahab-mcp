@@ -55,14 +55,14 @@ class SkillDiscoveryPreflightTests(unittest.TestCase):
         self.assertIn("POST برای ورود، عملیات بانکی یا تغییر وضعیت ممنوع است", network_observation)
         self.assertNotIn("HTTPS GET، allowlist و TLS معتبر، بدون login، POST", network_observation)
 
-    def test_clean_checkout_detects_one_v13_skill_and_valid_r4(self) -> None:
+    def test_clean_checkout_detects_one_v16_skill_and_valid_r4(self) -> None:
         temp, root = self._fixture()
         with temp:
             result, report = self._run(root)
             self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
             self.assertEqual(report["status"], "PASS")
             self.assertEqual(report["skill_copy_count"], 1)
-            self.assertEqual(report["revision"], 15)
+            self.assertEqual(report["revision"], 16)
             self.assertEqual(report["r4_manifest_payloads_verified"], 36)
 
     def test_missing_skill_is_rejected(self) -> None:
@@ -96,10 +96,10 @@ class SkillDiscoveryPreflightTests(unittest.TestCase):
         temp, root = self._fixture()
         with temp:
             path = root / ".agents/skills/bank-mcp-builder/SKILL.md"
-            path.write_text(path.read_text(encoding="utf-8").replace("بازنگری ۱۵", "بازنگری ۱۴", 1), encoding="utf-8")
+            path.write_text(path.read_text(encoding="utf-8").replace("بازنگری ۱۶", "بازنگری ۱۵", 1), encoding="utf-8")
             result, report = self._run(root)
             self.assertNotEqual(result.returncode, 0)
-            self.assertEqual(report["reason"], "skill_revision_15_not_detected")
+            self.assertEqual(report["reason"], "skill_revision_16_not_detected")
         temp, root = self._fixture()
         with temp:
             path = root / ".agents/skills/bank-mcp-builder/SKILL.md"

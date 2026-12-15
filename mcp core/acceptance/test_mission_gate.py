@@ -513,7 +513,7 @@ class MissionGateTests(unittest.TestCase):
         self.assertEqual(json.loads(bad.stdout)["status"], "REJECTED")
 
 
-    def real_control_fixture(self, variant="correct"):
+    def real_control_fixture(self, variant="correct", *, deferred=False):
         """One independent, offline miniature mission; actual subprocess outputs, no product code."""
         good = b"def sample(n):\n    return 1 if n > 0 else 0\n"
         wrong = b"def sample(n):\n    return 1\n"
@@ -544,8 +544,27 @@ class MissionGateTests(unittest.TestCase):
                         "expected": "Exact oracle bytes", "oracle_files": [name + ".bin"], "lanes": ["local"],
                         "required_subtests": {"local": []}, "comparisons": {"local": [{"id": "value",
                             "expected_file": name + ".bin"}]}} for name, _ in cases]}
-        self.pin = self.save_contract()
-        self.candidate = self.commit()
+        if deferred:
+            # Design/approval precedes executable creation, not merely execution.
+            self.doc["schema_version"] = 3
+            test_bytes = (self.repo / "test.py").read_bytes()
+            del self.doc["frozen_files"]["test.py"]
+            (self.repo / "test.py").unlink()
+            self.pin = self.save_contract()
+            design = self.commit()
+            with self.assertRaisesRegex(GateError, "missing_or_ambiguous_git_file:test.py"):
+                design.read("test.py")
+            preflight = self.preflight(design)
+            self.assertEqual(preflight["status"], "CONTRACT_INTEGRITY_OK")
+            self.assertEqual(preflight["acceptance"], "NOT_ASSESSED")
+            self.assertEqual(preflight["test_implementation"], "DEFERRED_TO_EXECUTION_AND_REVIEW")
+            # Executor supplies code against the unchanged design, with no new approval pin.
+            self.write("test.py", test_bytes)
+            self.candidate = self.commit()
+            self.assertEqual(digest(self.candidate.read("approval.json")), self.pin)
+        else:
+            self.pin = self.save_contract()
+            self.candidate = self.commit()
         self.identity = {"mission_id": self.doc["mission_id"], "contract_sha256": self.pin,
                          "candidate_commit": self.candidate.commit}
 
@@ -594,6 +613,11 @@ class MissionGateTests(unittest.TestCase):
                 "rationale": "Synthetic adversarial claim" if complete_claim else "Implementation file absent in exact Git commit",
                 "checks": {axis: {"status": "PASS" if complete_claim else "FAIL", "rationale": "Fixture-only assessment"}
                            for axis in L3_CHECKS}, "effectiveness_evidence": []}]}
+        if deferred:
+            manifest = {"test.py": digest(self.candidate.read("test.py"))}
+            self.execution["test_implementation"] = manifest.copy()
+            self.review["test_implementation"] = manifest.copy()
+            self.review["behaviors"][0]["assessment_refs"].append({"path": "test.py", "sha256": manifest["test.py"]})
         self.bind_review_axes()
         self.assertEqual([x[0]["status"] for x in baseline],
                          ["ERROR"] * len(cases) if variant == "missing" else
@@ -698,6 +722,103 @@ class MissionGateTests(unittest.TestCase):
         self.assertEqual((rc, result["status"], result["rows"][0]["L3"]),
                          (0, "OWNER_DECISION_PIN_VERIFIED", "PASS"))
         self.assertFalse(result["semantic_truth_verified_by_machine"])
+
+    def test_v3_preflight_only_requires_approved_specification(self):
+        self.doc["schema_version"] = 3
+        for path in ("test.py", "runner.json"):
+            self.doc["frozen_files"].pop(path)
+            (self.repo / path).unlink()
+        self.pin = self.save_contract()
+        self.candidate = self.commit()
+        result = self.preflight()
+        self.assertEqual((result["status"], result["acceptance"]),
+                         ("CONTRACT_INTEGRITY_OK", "NOT_ASSESSED"))
+        self.assertEqual(result["test_implementation"], "DEFERRED_TO_EXECUTION_AND_REVIEW")
+        self.doc["tests"][0]["expected"] = "weakened expected result"
+        self.save_contract()
+        with self.assertRaisesRegex(GateError, "hash_mismatch:contract"):
+            self.preflight(self.commit())
+
+    def test_v3_preflight_still_requires_frozen_oracle(self):
+        self.doc["schema_version"] = 3
+        del self.doc["frozen_files"]["test.py"]
+        (self.repo / "test.py").unlink()
+        self.pin = self.save_contract()
+        self.write("oracle.bin", b"tampered reference")
+        with self.assertRaisesRegex(GateError, "frozen_file_changed:oracle.bin"):
+            self.preflight(self.commit())
+
+    def test_v3_preflight_protects_historical_test_and_planned_runner(self):
+        self.doc["schema_version"] = 3
+        # Existing approved executable remains frozen in V3.
+        self.pin = self.save_contract()
+        self.write("test.py", b"assert True\n")
+        with self.assertRaisesRegex(GateError, "frozen_file_changed:test.py"):
+            self.preflight(self.commit())
+        # A new executable is not yet frozen but must not be a fault target.
+        del self.doc["frozen_files"]["runner.json"]
+        self.doc["frozen_files"]["test.py"] = digest(b"assert True\n")
+        self.doc["requirements"][0]["behaviors"][1]["effectiveness"] = {
+            "method": "FAULT_CASES", "rationale": "fixture",
+            "specification": None,
+            "cases": [{"id": "F", "description": "alter planned runner", "lane": "linux",
+                       "tests": ["T2"], "changed_paths": ["runner.json"], "specification": "oracle.bin"}]}
+        self.pin = self.save_contract()
+        with self.assertRaisesRegex(GateError, "fault_changes_frozen_file:F"):
+            self.preflight(self.commit())
+
+    def test_v3_real_deferred_tests_complete_three_levels(self):
+        self.real_control_fixture(deferred=True)
+        rc, result = self.real_control_cli()
+        self.assertEqual((rc, result["status"], result["acceptance"], result["rows"][0]["L3"]),
+                         (2, "OWNER_SEMANTIC_REVIEW_REQUIRED", "NOT_ACCEPTED", "UNVERIFIED"))
+        self.assertEqual(result["test_implementation"], "FINAL_GIT_BYTES_VERIFIED")
+        rc, result = self.real_control_cli(release=True, decision="complete")
+        self.assertEqual((rc, result["status"], result["rows"][0]["L3"]),
+                         (0, "OWNER_DECISION_PIN_VERIFIED", "PASS"))
+        self.assertFalse(result["semantic_truth_verified_by_machine"])
+
+    def test_v3_missing_or_mismatched_test_bytes_and_review_are_rejected(self):
+        self.real_control_fixture(deferred=True)
+        original = copy.deepcopy(self.execution)
+        for corruption, reason in (
+            ("missing", "test_implementation_inventory_mismatch"),
+            ("bad_hash", "test_implementation_hash_mismatch:test.py"),
+            ("missing_helper", "missing_or_ambiguous_git_file:helper.py"),
+        ):
+            self.execution = copy.deepcopy(original)
+            if corruption == "missing":
+                self.execution["test_implementation"] = {}
+            elif corruption == "bad_hash":
+                self.execution["test_implementation"]["test.py"] = "0" * 64
+            else:
+                self.execution["test_implementation"]["helper.py"] = "0" * 64
+            rc, result = self.real_control_cli()
+            self.assertEqual((rc, result["status"], result["reason"]), (1, "REJECTED", reason))
+        self.execution = original
+        self.review["test_implementation"] = {}
+        rc, result = self.real_control_cli()
+        self.assertEqual((rc, result["status"], result["reason"]),
+                         (1, "REJECTED", "independent_test_implementation_mismatch"))
+        self.review["test_implementation"] = original["test_implementation"].copy()
+        # Even a claimed manifest cannot satisfy final review if the file is absent in Git.
+        self.git("reset", "--hard", self.candidate.commit)
+        (self.repo / "test.py").unlink()
+        self.candidate = self.commit()
+        self.identity["candidate_commit"] = self.candidate.commit
+        self.execution["identity"] = self.identity.copy()
+        self.review["identity"] = self.identity.copy()
+        rc, result = self.real_control_cli()
+        self.assertEqual((rc, result["status"], result["reason"]),
+                         (1, "REJECTED", "missing_or_ambiguous_git_file:test.py"))
+
+    def test_v3_weak_executor_tests_and_real_false_pass_still_rejected(self):
+        self.real_control_fixture("weak", deferred=True)
+        rc, result = self.real_control_cli()
+        self.assertEqual((rc, result["rows"][0]["L2"], result["rows"][0]["L3"]),
+                         (1, "PASS", "FAIL"))
+        rc, result = self.real_control_cli(release=True, decision="complete")
+        self.assertEqual((rc, result["reason"]), (1, "cannot_approve_incomplete_levels"))
 
 if __name__ == "__main__":
     unittest.main()

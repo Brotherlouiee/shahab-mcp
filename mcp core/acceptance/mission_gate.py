@@ -140,26 +140,58 @@ def inventory(rows, where):
     return {row["id"]: row for row in rows}
 
 
+def implementation_paths(doc):
+    """Declared executable delivery paths; criteria/oracles are frozen separately."""
+    return set(doc["runner_files"]) | {test["file"] for test in doc["tests"]}
+
+
+def protected_paths(doc):
+    # Never allow a fault injection to alter the tests or the runner that judges it.
+    return set(doc["frozen_files"]) | implementation_paths(doc)
+
+
+def verify_test_implementation(candidate, doc, manifest):
+    """V3: seal the executor-authored tests against the exact final Git object."""
+    require(type(manifest) is dict and implementation_paths(doc) <= manifest.keys(),
+            "test_implementation_inventory_mismatch")
+    for path, expected in manifest.items():
+        path_name(path)
+        require(sha(expected), "test_implementation_hash_invalid:" + path)
+        raw = candidate.read(path)
+        require(bool(raw) and digest(raw) == expected,
+                "test_implementation_hash_mismatch:" + path)
+
+
 def contract(candidate, rel, pin):
     doc = pinned(candidate.read(rel), pin, "contract")
     fields(doc, "schema_version mission_id revision approval_ref frozen_files runner_files artifact_ids requirements tests",
            "contract")
-    require(type(doc["schema_version"]) is int and doc["schema_version"] in (1, 2)
+    require(type(doc["schema_version"]) is int and doc["schema_version"] in (1, 2, 3)
             and all(nonempty(doc[k]) for k in ("mission_id", "revision", "approval_ref")),
             "contract_identity")
     require(type(doc["frozen_files"]) is dict and bool(doc["frozen_files"]), "missing_frozen_files")
     for file, expected in doc["frozen_files"].items():
         require(sha(expected) and digest(candidate.read(file)) == expected, "frozen_file_changed:" + file)
-    require(unique(doc["runner_files"], "runner_files", empty=True) <= doc["frozen_files"].keys(),
-            "runner_file_not_frozen")
+    runner_paths = unique(doc["runner_files"], "runner_files", empty=True)
+    if doc["schema_version"] == 3:
+        for path in runner_paths:
+            path_name(path)
+            require(path != rel, "contract_is_runner_file")
+    else:
+        require(runner_paths <= doc["frozen_files"].keys(), "runner_file_not_frozen")
     unique(doc["artifact_ids"], "artifact_ids", empty=True)
     tests = inventory(doc["tests"], "tests")
     lanes = {}
     for tid, test in tests.items():
         fields(test, "id file assertion expected oracle_files lanes required_subtests"
                + (" comparisons" if "comparisons" in test else ""), "test:" + tid)
-        require(test["file"] in doc["frozen_files"] and nonempty(test["assertion"])
-                and nonempty(test["expected"]), "test_not_frozen_or_undefined:" + tid)
+        if doc["schema_version"] == 3:
+            path_name(test["file"])
+            require(test["file"] != rel and nonempty(test["assertion"]) and nonempty(test["expected"]),
+                    "test_specification_undefined:" + tid)
+        else:
+            require(test["file"] in doc["frozen_files"] and nonempty(test["assertion"])
+                    and nonempty(test["expected"]), "test_not_frozen_or_undefined:" + tid)
         require(unique(test["oracle_files"], tid + ":oracles") <= doc["frozen_files"].keys(),
                 "oracle_not_frozen:" + tid)
         test_lanes = unique(test["lanes"], tid + ":lanes")
@@ -194,7 +226,7 @@ def contract(candidate, rel, pin):
         members = inventory(req["behaviors"], "behaviors:" + rid)
         require(bool(members), "uncovered_requirement:" + rid)
         for bid, behavior in members.items():
-            fields(behavior, "id description tests effectiveness" if doc["schema_version"] == 2 else
+            fields(behavior, "id description tests effectiveness" if doc["schema_version"] in (2, 3) else
                    "id description tests", "behavior:" + bid)
             require(bid not in behaviors and nonempty(behavior["description"]),
                     "duplicate_or_undefined_behavior:" + bid)
@@ -203,7 +235,7 @@ def contract(candidate, rel, pin):
             used |= assigned
             behaviors[bid] = (rid, assigned)
     require(bool(behaviors) and used == tests.keys(), "missing_or_unmapped_tests")
-    if doc["schema_version"] == 2:
+    if doc["schema_version"] in (2, 3):
         effectiveness_plan(doc, behaviors, lanes)
     return doc, behaviors, lanes
 
@@ -236,7 +268,7 @@ def effectiveness_plan(doc, behaviors, lanes):
                 changed = unique(fault["changed_paths"], fid + ":paths")
                 for file in changed:
                     path_name(file)
-                require(not (changed & doc["frozen_files"].keys()), "fault_changes_frozen_file:" + fid)
+                require(not (changed & protected_paths(doc)), "fault_changes_frozen_file:" + fid)
                 require(fault["specification"] in doc["frozen_files"], "fault_specification_not_frozen:" + fid)
                 cases[fid] = (bid, fault)
     return cases, plans
@@ -248,9 +280,11 @@ def identity(candidate, pin, doc):
 
 def verified_execution(candidate, pin, doc, lanes, raw, expected, evidence_root):
     execution = pinned(raw, expected, "execution")
-    fields(execution, "identity artifacts runs faults" if doc["schema_version"] == 2 else
-           "identity artifacts runs", "execution")
+    fields(execution, "identity artifacts runs faults test_implementation" if doc["schema_version"] == 3 else
+           "identity artifacts runs faults" if doc["schema_version"] == 2 else "identity artifacts runs", "execution")
     require(execution["identity"] == identity(candidate, pin, doc), "execution_identity_mismatch")
+    if doc["schema_version"] == 3:
+        verify_test_implementation(candidate, doc, execution["test_implementation"])
     artifacts = execution["artifacts"]
     require(type(artifacts) is dict and set(artifacts) == set(doc["artifact_ids"]),
             "artifact_inventory_mismatch")
@@ -333,7 +367,8 @@ def verify_faults(candidate, contract_path, doc, behaviors, lanes, execution, ba
                                 "--name-only", "-z", candidate.commit, mutant.commit, "--")
         paths = {p.decode("utf-8") for p in changed.split(b"\x00") if p}
         require(paths == set(fault["changed_paths"]) and contract_path not in paths
-                and not paths & doc["frozen_files"].keys(), "fault_changed_paths_mismatch:" + fid)
+                and not paths & (protected_paths(doc) | set(execution.get("test_implementation", {}))),
+                "fault_changed_paths_mismatch:" + fid)
         delta = candidate.git("diff", "--no-ext-diff", "--no-textconv", "--no-renames",
                               "--binary", "--full-index", candidate.commit, mutant.commit, "--")
         require(bool(delta) and sha(row["diff_sha256"]) and digest(delta) == row["diff_sha256"],
@@ -380,10 +415,14 @@ def locator(candidate, ref):
 def verified_review(candidate, contract_path, pin, doc, behaviors, execution_pin, raw, expected,
                     evidence_root, execution):
     review = pinned(raw, expected, "independent_review")
-    fields(review, "identity execution_sha256 reviewer_ref behaviors", "review")
+    fields(review, "identity execution_sha256 reviewer_ref behaviors test_implementation"
+           if doc["schema_version"] == 3 else "identity execution_sha256 reviewer_ref behaviors", "review")
     require(review["identity"] == identity(candidate, pin, doc) and
             review["execution_sha256"] == execution_pin and nonempty(review["reviewer_ref"]),
             "review_identity_mismatch")
+    if doc["schema_version"] == 3:
+        require(review["test_implementation"] == execution["test_implementation"],
+                "independent_test_implementation_mismatch")
     rows = inventory(review["behaviors"], "review_behaviors")
     require(set(rows) == set(behaviors), "review_behavior_inventory_mismatch")
     tests = {t["id"]: t for t in doc["tests"]}
@@ -391,7 +430,7 @@ def verified_review(candidate, contract_path, pin, doc, behaviors, execution_pin
     fault_cases = {r["id"]: r for r in execution["faults"]}
     for bid, row in rows.items():
         fields(row, "id L1 L3 implementation_refs assessment_refs rationale checks effectiveness_evidence"
-               if doc["schema_version"] == 2 else "id L1 L3 implementation_refs assessment_refs rationale",
+               if doc["schema_version"] in (2, 3) else "id L1 L3 implementation_refs assessment_refs rationale",
                "review:" + bid)
         for level in ("L1", "L3"):
             require(row[level] in ("PASS", "FAIL", "PARTIAL", "BLOCKED", "UNVERIFIED", "NOT_RUN"),
@@ -402,7 +441,7 @@ def verified_review(candidate, contract_path, pin, doc, behaviors, execution_pin
                     "missing_review_evidence:" + bid)
             for ref in row[key]:
                 locator(candidate, ref)
-        if doc["schema_version"] == 2:
+        if doc["schema_version"] in (2, 3):
             checks = row["checks"]
             require(type(checks) is dict and set(checks) == set(L3_CHECKS), "l3_check_inventory:" + bid)
             for name, check in checks.items():
@@ -458,7 +497,7 @@ def verified_review(candidate, contract_path, pin, doc, behaviors, execution_pin
             relevant = [t for t in doc["tests"] if t["id"] in assigned]
             required_paths = {t["file"] for t in relevant}
             required_paths.update(p for t in relevant for p in t["oracle_files"])
-            if doc["schema_version"] == 2:
+            if doc["schema_version"] in (2, 3):
                 if method == "INDEPENDENT_ALTERNATIVE":
                     required_paths.add(plan["specification"])
                 else:
@@ -476,16 +515,20 @@ def assess(candidate, contract_path, contract_pin, *, execution=None, execution_
            "not_applicable_requirements": sum(r["applicability"] == "NOT_APPLICABLE" for r in doc["requirements"]),
            "required_behaviors": len(behaviors), "required_test_lane_pairs": sum(map(len, lanes.values())),
            "acceptance": "NOT_ASSESSED", "contract_schema_version": doc["schema_version"],
-           "effectiveness_plan": "DECLARED" if doc["schema_version"] == 2 else "LEGACY_INSPECTION_ONLY"}
+           "effectiveness_plan": "DECLARED" if doc["schema_version"] in (2, 3) else "LEGACY_INSPECTION_ONLY"}
     if execution is None:
         require(all(v is None for v in (execution_pin, evidence_root, review, review_pin, decision, decision_pin)),
                 "incomplete_review_inputs")
+        if doc["schema_version"] == 3:
+            out["test_implementation"] = "DEFERRED_TO_EXECUTION_AND_REVIEW"
         return out
     require(all(v is not None for v in (execution_pin, evidence_root, review, review_pin)),
             "independent_execution_and_review_required")
-    require(doc["schema_version"] == 2, "legacy_contract_requires_approved_v2_for_acceptance")
+    require(doc["schema_version"] in (2, 3), "legacy_contract_requires_approved_v2_for_acceptance")
     results, observed, outcomes, suite_gates = verified_execution(
         candidate, contract_pin, doc, lanes, execution, execution_pin, evidence_root)
+    if doc["schema_version"] == 3:
+        out["test_implementation"] = "FINAL_GIT_BYTES_VERIFIED"
     fault_outcome, plans = verify_faults(candidate, contract_path, doc, behaviors, lanes, observed, results, evidence_root)
     assessed = verified_review(candidate, contract_path, contract_pin, doc, behaviors, execution_pin,
                                review, review_pin, evidence_root, observed)
