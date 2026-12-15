@@ -23,10 +23,28 @@ def limits(rule):
     return caps
 
 
+# Additional standard-library character encodings, selected by canonical
+# identity rather than arbitrary transforms registered with codecs.lookup.
+# Keep the historical families and exclude escape/binary/ROT13 transforms.
+_TEXT_ENCODINGS = frozenset("""
+    koi8-r koi8-u koi8-t cp437 cp720 cp737 cp775 cp850 cp852 cp855 cp856 cp857
+    cp858 cp860 cp861 cp862 cp863 cp864 cp865 cp866 cp869 cp874 cp875
+    cp932 cp949 cp950 cp1026 cp1125 cp1140 cp037 cp273 cp424 cp500
+    mac-roman mac-arabic mac-croatian mac-cyrillic mac-farsi mac-greek
+    mac-iceland mac-latin2 mac-romanian mac-turkish
+    iso2022_jp iso2022_jp_1 iso2022_jp_2 iso2022_jp_2004 iso2022_jp_3
+    iso2022_jp_ext iso2022_kr johab hz big5hkscs gb2312 ptcp154 tis-620
+""".split())
+
+
 def charset(name):
-    codec = codecs.lookup(name)
+    check(type(name) is str and bool(name))
+    try:
+        codec = codecs.lookup(name)
+    except LookupError:
+        raise ValueError("invalid_read_charset") from None
     check(codec.name.startswith(("utf-", "iso8859-", "cp125", "shift_jis", "euc_"))
-          or codec.name in ("ascii", "gb18030", "big5", "gbk"))
+          or codec.name in ({"ascii", "gb18030", "big5", "gbk"} | _TEXT_ENCODINGS))
     return codec.name
 
 
