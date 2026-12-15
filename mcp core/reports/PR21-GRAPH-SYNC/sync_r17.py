@@ -283,7 +283,9 @@ def main():
         req(label in response, "native query did not retrieve new claim: " + key)
     manifest_path = out / "Graphify_MCP_Documents_Graph.manifest.json"
     manifest = {"manifest_version": 4, "status": "NATIVE_BUILD_AND_NEW_RETRIEVAL_PASS; OWNER_REVIEW_PENDING",
-        "graphify_version": "0.9.124", "source_commit": subprocess.check_output(
+        "graphify_version": "0.9.124", "graphify_executable": "graphify",
+        "graphify_command": "graphify diagnose multigraph --graph Graphify_MCP_Documents_Graph.json --json --directed",
+        "source_commit": subprocess.check_output(
             ["git","-C",str(repo),"rev-parse","HEAD"]).decode().strip(),
         "generation_method": "Independently authored source delta; revalidated prior semantic extraction; actual native Graphify build and CLI",
         "inputs": {n: sha(base/n) for n in DOCS}, "outputs": {p.name: sha(p) for p in (graph_path, md)},
@@ -319,6 +321,7 @@ def main():
         expected = {tuple(x) for x in previous_rows[c["id"]]["expected_anchors"]}
         essential = set(c["essential_node_ids"])
         answer = lookup.lookup(corpus,c["question"])
+        req(answer.get("status") == "VERIFIED_FILES_LOOKUP", "historical lookup fallback: " + str(answer.get("reason")))
         anchors, hits = set(), set()
         for match in answer.get("matches", []):
             for m in [match, *match.get("related",[])]:
@@ -336,6 +339,8 @@ def main():
                             [out/"semantic-extraction.json", out/"source-delta-audit.json", *sorted(logs.iterdir())]}
     manifest["status"] = "NATIVE_BUILD_AND_RETRIEVAL_PASS; OWNER_REVIEW_PENDING" if passed == len(results) else "HISTORICAL_RETRIEVAL_REGRESSION"
     dump(manifest_path, manifest)
+    if passed != len(results):
+        print(json.dumps({"historical_gaps": [r for r in results if not r["pass"]]}, ensure_ascii=False))
     req(passed == len(results), "historical retrieval regression: " + str(passed) + "/" + str(len(results)))
     print(json.dumps({"status": manifest["status"], "counts": manifest["graph_counts"],
                       "acceptance": manifest["acceptance"]}, ensure_ascii=False))
