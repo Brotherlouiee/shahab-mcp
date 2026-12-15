@@ -2,7 +2,7 @@
 
 **PARTIAL · PENDING_INDEPENDENT_REVIEW · PENDING_OWNER_LIVE**
 
-PR20 started this revision at `5f31cc4aa647822921a97ddbd2ad1f981adce7b1`. Build commit `ded5be67d6afea7cc9e2d115ce4b75f0f70493d8` contains the product, wheel, owner ZIP and candidate tests. Subsequent report changes include supplementary Linux TLS and registry probes. See [CI for the build](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49551748843) and [job snapshot](v3/ci.json). CI on the later reporting commit is a separate run. The build job cannot certify additional probes under reports.
+PR20 started this revision at `5f31cc4aa647822921a97ddbd2ad1f981adce7b1`. Build commit `ded5be67d6afea7cc9e2d115ce4b75f0f70493d8` contains the product, wheel, owner ZIP and candidate tests. Subsequent report changes include supplementary Linux TLS and registry probes. See [CI for the build](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49551748843) and [job snapshot](v3/ci.json). All three workflows at ded5be6 succeeded. All four Core jobs passed, including both candidate SDK and historical steps on Windows and Ubuntu. Subsequent reporting commits have separate CI runs and no product, wheel or candidate suite changes. The build job cannot certify additional probes under reports.
 
 The owner amendment authorizes development without a frozen executable contract. Q02 remains unassessed. There is no independent L1, L2 or L3 verdict, contract pin, PR21 release check or owner acceptance. PR21 stayed at `07f109b3b94479182326d40d4b2ebf292a47bf30`. The trusted validator SHA-256 was `ace4507e421d078f1b65f7f01034c171e126cb7437ae6c01632b8dce127a230f`. Nothing was merged, released, tagged, promoted to stable or sent to a bank.
 

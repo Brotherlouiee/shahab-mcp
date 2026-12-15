@@ -1,14 +1,6 @@
 {
-  "as_of": "2026-12-15T13:39:00.378890+00:00",
+  "as_of": "2026-12-15T13:39:32.331135+00:00",
   "runs": [
-    {
-      "conclusion": "",
-      "databaseId": 49551748843,
-      "headSha": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
-      "name": "Core Step 04 Windows validation",
-      "status": "in_progress",
-      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49551748843"
-    },
     {
       "conclusion": "success",
       "databaseId": 49551748707,
@@ -24,18 +16,26 @@
       "name": "Bank MCP acceptance harness",
       "status": "completed",
       "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49551748604"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49551748843,
+      "headSha": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
+      "name": "Core Step 04 Windows validation",
+      "status": "completed",
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49551748843"
     }
   ],
   "jobs": [
     {
-      "completed_at": null,
-      "conclusion": null,
+      "completed_at": "2026-12-15T13:39:03Z",
+      "conclusion": "success",
       "head_sha": "ded5be67d6afea7cc9e2d115ce4b75f0f70493d8",
       "html_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49551748843/job/152567567891",
       "id": 152567567891,
       "name": "candidate (windows-latest)",
       "started_at": "2026-12-15T13:31:25Z",
-      "status": "in_progress",
+      "status": "completed",
       "steps": [
         {
           "completed_at": "2026-12-15T13:31:27Z",
@@ -80,25 +80,32 @@
           "status": "completed"
         },
         {
-          "completed_at": null,
-          "conclusion": null,
+          "completed_at": "2026-12-15T13:38:58Z",
+          "conclusion": "success",
           "name": "Exercise historical suite with the pinned test candidate",
           "started_at": "2026-12-15T13:36:26Z",
-          "status": "in_progress"
+          "status": "completed"
         },
         {
-          "completed_at": null,
-          "conclusion": null,
+          "completed_at": "2026-12-15T13:38:58Z",
+          "conclusion": "success",
           "name": "Post Run actions/setup-python@v5",
-          "started_at": null,
-          "status": "pending"
+          "started_at": "2026-12-15T13:38:58Z",
+          "status": "completed"
         },
         {
-          "completed_at": null,
-          "conclusion": null,
+          "completed_at": "2026-12-15T13:39:01Z",
+          "conclusion": "success",
           "name": "Post Run actions/checkout@v4",
-          "started_at": null,
-          "status": "pending"
+          "started_at": "2026-12-15T13:38:58Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-15T13:39:01Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "started_at": "2026-12-15T13:39:01Z",
+          "status": "completed"
         }
       ]
     },

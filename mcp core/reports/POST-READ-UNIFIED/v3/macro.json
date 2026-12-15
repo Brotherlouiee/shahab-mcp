@@ -22,7 +22,8 @@
   "review_boundary": null,
   "baseline_status": null,
   "historical_implementation": null,
-  "historical_residual": null
+  "historical_residual": null,
+  "navigation_label": "Inventory integrity"
  },
  {
   "id": "U02",
@@ -102,7 +103,8 @@
   "review_boundary": null,
   "baseline_status": null,
   "historical_implementation": null,
-  "historical_residual": null
+  "historical_residual": null,
+  "navigation_label": "HTTP versions and TLS"
  },
  {
   "id": "U03",
@@ -280,7 +282,8 @@
   "review_boundary": null,
   "baseline_status": null,
   "historical_implementation": null,
-  "historical_residual": null
+  "historical_residual": null,
+  "navigation_label": "Codec evidence"
  },
  {
   "id": "U04",
@@ -390,7 +393,8 @@
   "review_boundary": null,
   "baseline_status": null,
   "historical_implementation": null,
-  "historical_residual": null
+  "historical_residual": null,
+  "navigation_label": "Read protocols"
  },
  {
   "id": "U05",
@@ -433,7 +437,8 @@
   "review_boundary": null,
   "baseline_status": null,
   "historical_implementation": null,
-  "historical_residual": null
+  "historical_residual": null,
+  "navigation_label": "Ordered controls"
  },
  {
   "id": "U06",
@@ -490,7 +495,8 @@
   "review_boundary": null,
   "baseline_status": null,
   "historical_implementation": null,
-  "historical_residual": null
+  "historical_residual": null,
+  "navigation_label": "Flow and session"
  },
  {
   "id": "U07",
@@ -547,7 +553,8 @@
   "review_boundary": null,
   "baseline_status": null,
   "historical_implementation": null,
-  "historical_residual": null
+  "historical_residual": null,
+  "navigation_label": "Projection and paging"
  },
  {
   "id": "U08",
@@ -667,7 +674,8 @@
   "review_boundary": null,
   "baseline_status": null,
   "historical_implementation": null,
-  "historical_residual": null
+  "historical_residual": null,
+  "navigation_label": "Budgets and denials"
  },
  {
   "id": "U09",
@@ -703,7 +711,8 @@
   "review_boundary": null,
   "baseline_status": null,
   "historical_implementation": null,
-  "historical_residual": null
+  "historical_residual": null,
+  "navigation_label": "Compatible interactions"
  },
  {
   "id": "U10",
@@ -742,7 +751,8 @@
   "review_boundary": null,
   "baseline_status": null,
   "historical_implementation": null,
-  "historical_residual": null
+  "historical_residual": null,
+  "navigation_label": "Sanitized catalogue"
  },
  {
   "id": "U11",
@@ -776,7 +786,8 @@
   "review_boundary": null,
   "baseline_status": null,
   "historical_implementation": null,
-  "historical_residual": null
+  "historical_residual": null,
+  "navigation_label": "Trusted extensions"
  },
  {
   "id": "U12",
@@ -837,7 +848,8 @@
   "review_boundary": null,
   "baseline_status": null,
   "historical_implementation": null,
-  "historical_residual": null
+  "historical_residual": null,
+  "navigation_label": "Owner launcher"
  },
  {
   "id": "U13",
@@ -873,7 +885,12 @@
   "review_boundary": null,
   "baseline_status": null,
   "historical_implementation": null,
-  "historical_residual": null
+  "historical_residual": null,
+  "navigation_label": "Historical regression",
+  "supplementary": {
+   "registry": "v3/registry10.json",
+   "source": "v3/verify_identity.py"
+  }
  },
  {
   "id": "U14",
@@ -909,7 +926,12 @@
   "review_boundary": null,
   "baseline_status": null,
   "historical_implementation": null,
-  "historical_residual": null
+  "historical_residual": null,
+  "navigation_label": "Build identity",
+  "supplementary": {
+   "members": "v3/registry10.json",
+   "source": "v3/verify_identity.py"
+  }
  },
  {
   "id": "U15",
@@ -936,6 +958,7 @@
   "review_boundary": null,
   "baseline_status": null,
   "historical_implementation": null,
-  "historical_residual": null
+  "historical_residual": null,
+  "navigation_label": "Layer ownership"
  }
 ]
