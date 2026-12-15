@@ -50,3 +50,5 @@ jobs:
 # Correction: complete fixture step shape and cross-check partial HAR representation.
 
 # Second checkpoint correction: native window byte unit and response charset contract.
+
+# R17 checkpoint 03: explicit relationship metadata budget.
