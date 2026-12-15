@@ -245,8 +245,8 @@ def project(doc, profile, mime, caps=None):
         if len(identities)!=len(mapped):
             raise ValueError("duplicate_record")
     if "schema" in profile:
-        from jsonschema import Draft202012Validator
-        validator=Draft202012Validator(profile["schema"])
+        from .read_fields import schema_validator
+        validator=schema_validator(profile["schema"])
         if any(not validator.is_valid(row) or any(
                 type(v) not in (str,int,float,bool,type(None)) for v in row.values()) for row in mapped):
             return "error", []
