@@ -308,20 +308,42 @@ class Host:
             return False
         rule, i = state["rule"], state["index"]
         v3 = p["version"] in (3, 4)
+        destination=None
+        dynamic=False
         if v3:
             from shahab_mcp_core.read_plan import count, at, metadata
             if i >= count(rule):
                 return False
-            step = at(rule, i)
+            from shahab_mcp_core import read_destination
+            dynamic=read_destination.pending(rule,i)
+            if dynamic:
+                if method=="bind_step":
+                    if state["phase"]!="ready" or not state["parent"]:
+                        return False
+                    scope=a.get("scope")
+                    if not (type(scope) is list and len(scope)==12 and type(scope[11]) is dict):
+                        return False
+                    candidate=scope[11].get("destination_v1")
+                    try:
+                        destination=read_destination.resolve(rule,candidate)
+                    except (ValueError,TypeError,KeyError,OverflowError):
+                        return False
+                    if candidate!=destination or destination in state.get("destinations",set()) or destination==rule["steps"][-1]["url"]:
+                        return False
+                else:
+                    destination=state.get("resolved_destination")
+                    if destination is None:
+                        return False
+            step = at(rule, i, destination)
             for b in step["bindings"]:
                 if time.time() >= state["times"][b["from"]] + b["ttl"]:
                     return False
-        verb, url, accept = step_spec(rule, i)
+        verb, url, accept = step_spec(rule, i, destination)
         if method == "bind_step":
             if (state["phase"] != "ready" or (not v3 and i >= rule["pages"] + int(bool(rule["form"])))
                     or set(a) != {"scope","size","mime","body_hash","headers","identity"}):
                 return False
-            scope = scope_for(p["bank_id"], self.sessions[owner], p["run_id"], rule, i, state["parent"])
+            scope = scope_for(p["bank_id"], self.sessions[owner], p["run_id"], rule, i, state["parent"],destination)
             if a["scope"] != scope or type(a["size"]) is not int:
                 return False
             if v3:
@@ -337,7 +359,7 @@ class Host:
                     if not minimum <= a["size"] <= rule["max_request_bytes"]:
                         return False
                     expected = None
-                    if not step["bindings"] and not (i >= len(rule["steps"])-1 and rule["paging"]):
+                    if not step["bindings"] and (dynamic or not (i >= len(rule["steps"])-1 and rule["paging"])):
                         from shahab_mcp_core.read_plan import encode_step
                         expected = encode_step(rule, step, {
                             v:rule["filters"][k] for k,v in step["mapping"].items()})[0]
@@ -382,6 +404,9 @@ class Host:
                 return False
             grant = uuid4().hex
             state.update(phase="held", grant=grant, identity=a["identity"], size=a["size"])
+            if dynamic:
+                state["resolved_destination"]=destination
+                state.setdefault("destinations",set()).add(destination)
             return grant
         if (method != "reserve" or state["phase"] != "held"
                 or set(a) != set("bank_id operation exact_url method request_bytes max_response_bytes deadline_seconds grant identity".split())
@@ -447,7 +472,8 @@ class Host:
                         require(re.fullmatch("[0-9a-f]{64}", a["response_sha256"]))
                         if self.p["version"] in (3, 4):
                             from shahab_mcp_core.read_plan import at
-                            state["times"][at(state["rule"], state["index"])["id"]] = time.time()
+                            state["times"][at(state["rule"], state["index"], state.get("resolved_destination"))["id"]] = time.time()
+                            state.pop("resolved_destination",None)
                         elif not state["index"] and state["rule"]["csrf"]:
                             state["until"] = min(state["until"], time.time()+state["rule"]["csrf"]["ttl"])
                         state.update(phase="ready", parent=a["response_sha256"], index=state["index"]+1)
