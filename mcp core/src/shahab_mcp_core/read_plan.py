@@ -790,7 +790,11 @@ def run_plan(client, session, run, rule, expires, limit, detail):
                 continue
         if step["method"] in ("HEAD","OPTIONS"):
             continue
-        secrets.update(changed.values())
+        # An empty cookie value is a valid wire value, not secret material.
+        # It must not cause unrelated empty public fields to be rejected.
+        secrets.update(v for v in changed.values() if v)
+        secrets.update(v[1:-1] for v in changed.values()
+                       if len(v) > 2 and v.startswith('"') and v.endswith('"'))
         decoder = rule["result"].get("decoder") if i>=len(rule["steps"])-1 else step.get("decode")
         protocol = (step["codec"] or {}).get("protocol")
         if decoder:
