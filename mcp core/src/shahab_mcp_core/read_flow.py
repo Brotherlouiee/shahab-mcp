@@ -256,7 +256,7 @@ def dispatch(client, session, run, rule, index, parent, body, mime, extra, expir
     streaming={}
     if stream_output is not None and index>=len(rule["steps"])-1:
         decoder=rule["result"].get("decoder")
-        if decoder and decoder["format"] in ("sse","json-seq","ndjson","multipart"):
+        if decoder and decoder["format"] in ("sse","json-seq","ndjson","multipart","cbor-seq"):
             streaming["stream_sink"]=(decoder,rule["resources"]["records"],stream_output)
     return client._send_read(url, rule["operation"], method, body, mime, accept,
         extra, rule["max_bytes"], identity, grant=grant, expires=expires, scope=scope, **streaming)

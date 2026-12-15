@@ -262,6 +262,7 @@ def pack(kind,value,opts):
         return {"base64":base64.b64encode,"base64url":base64.urlsafe_b64encode,"hex":lambda b:b.hex().encode()}[kind](data)
     if kind in ("cbor","cbor-seq"):
         import cbor2
+        check(kind != "cbor-seq" or isinstance(value, list))
         return b"".join(cbor2.dumps(x,canonical=True) for x in (value if kind=="cbor-seq" else [value]))
     if kind=="msgpack":
         import msgpack
@@ -378,7 +379,7 @@ def unpack(kind,raw,opts):
         out=[]
         while data.tell()<len(raw):
             out.append(decoder.decode())
-        check(out and (len(out)==1 or kind=="cbor-seq"))
+        check(len(out)==1 or kind=="cbor-seq")
         return out if kind=="cbor-seq" else out[0]
     if kind=="msgpack":
         import msgpack
@@ -418,8 +419,48 @@ def unpack(kind,raw,opts):
     raise ValueError("unapproved_payload")
 
 
+class _SequenceReader:
+    """Non-seekable CBOR reader. Distinguish EOF between items from truncation."""
+    def __init__(self, chunks, limit):
+        self.chunks = iter(chunks)
+        self.remaining = limit
+        self.pending = memoryview(b"")
+
+    def readable(self):
+        return True
+
+    def seekable(self):
+        return False
+
+    def available(self):
+        while not self.pending:
+            chunk = next(self.chunks, None)
+            if chunk is None:
+                return False
+            self.remaining -= len(chunk)
+            check(self.remaining >= 0)
+            self.pending = memoryview(chunk)
+        return True
+
+    def read(self, size):
+        check(size >= 0)
+        result = bytearray()
+        while len(result) < size and self.available():
+            n = min(size - len(result), len(self.pending))
+            result.extend(self.pending[:n])
+            self.pending = self.pending[n:]
+        return bytes(result)
+
+
 def records(kind,chunks,limit,subscription=False,resume_after=None):
     """Bounded pull parser. A final unterminated record is not a successful EOF."""
+    if kind == "cbor-seq":
+        import cbor2
+        reader = _SequenceReader(chunks, limit)
+        decoder = cbor2.CBORDecoder(reader, allow_duplicate_keys=False, max_depth=48)
+        while reader.available():
+            yield decoder.decode()
+        return
     buf=bytearray()
     event=[]
     event_type=None

@@ -333,7 +333,7 @@ class Host:
                     extra.update(step["headers"])
                 expected = b""
                 if verb == "POST":
-                    minimum = 0 if step["codec"].get("format") in ("absent","empty") else 1
+                    minimum = 0 if step["codec"].get("format") in ("absent","empty","cbor-seq") else 1
                     if not minimum <= a["size"] <= rule["max_request_bytes"]:
                         return False
                     expected = None

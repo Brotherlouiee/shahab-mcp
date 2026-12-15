@@ -704,7 +704,9 @@ class SourceClient:
                 if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
                 body=b"".join(chunks)
                 if no_body and body:raise SourceError("unexpected_body")
-                if not body and not handshake and not transition and not no_body:raise SourceError("empty_response")
+                empty_sequence = stream_sink and stream_sink[0]["format"] == "cbor-seq"
+                if not body and not handshake and not transition and not no_body and not empty_sequence:
+                    raise SourceError("empty_response")
                 ctype=response.headers.get("content-type","").split(";",1)[0].strip().lower()
                 accepted={x.split(";",1)[0].strip().lower() for x in accept.split(",")}
                 if not transition and not no_body and not (handshake and not body) and (not ctype or ("*/*" not in accepted and ctype not in accepted)):raise SourceError("unsupported_content_type")
