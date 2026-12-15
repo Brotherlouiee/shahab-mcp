@@ -1,0 +1,31 @@
+# R17 POST source implementation — checkpoint 01
+Date: 2026-12-15. Owner authorized ChatGPT to act as executor; independent L3 review by a different agent remains required.
+Base dev12: 089b5edec1629e164c1e0578ada208007ae6b31e. Audit: ba7ba90e9822e56a231bf465e04c1c1872a91359. Governance PR21: b3569bc645dfd8f3a83493f89c0a8825dfe9e3c7 (draft). Implementation PR22 targets PR20, not main.
+Tested source candidate: 570c12484a3d940574132de48a008da32808b9f6. This is a source-only development checkpoint, not a new dev12 wheel or a release. All original 165 REQUIRED / 3 NA statuses remain unchanged. No real bank network, no published artifact, no merge.
+
+## Scope of implementation
+| Finding | Implemented delta | Remaining proof / limitation |
+|---|---|---|
+| R01 | Explicit policy_v2 Set-Cookie grammar; identical known attributes accepted, conflicts/malformed denied | A10 old frozen expectation conflicts; Q07 revision/pin and installed MCP integration open |
+| R02 | Separate RFC wire token name from internal ID | Legacy parser remains as historical policy; end-to-end Host/SDK coverage open |
+| R03 | RFC cookie-octet, quoted wire value, empty and >512-byte values under existing header bound; empty value not secret marker, quoted inner secret tracked | Full lifecycle/leakage and Host tests, capacity review open |
+| R04 | RFC-compatible cookie path grammar instead of fixed 256-character ASCII subset in policy_v2; exact library jar/path scope | Cross-feature canonicalization and resource audit open |
+| R06 | Inert XML parser interprets original byte encoding and BOM, DTD/XInclude/depth safeguards maintained | HTML/text transport charset paths and full B09.1 matrix open |
+| R09 | Ignore non-semantic extension attributes; explicitly reject legacy attributes that the library could interpret as transport controls; reconcile actual jar | Partition and extensions compatibility matrix and independent security review open |
+| R11 | Canonical raw form body establishes actual values, partial param representation compared in one coherent encoding without filling missing values as empty; incomplete-only rejected; sanitized error | Remaining HAR/browser capture semantics and independent vectors open |
+| R16 | Version 2 source descriptor uses native CSS selector and namespace-aware XPath 1.0, text/attribute/node-set results, multiple values with explicit array schema; preserve historical descriptors | Full end-to-end authorizations, namespace/function/security/resource matrix, header/pointer selector portion open |
+| R19 | RS-based JSON-seq framing preserves pretty-printed multi-line JSON and typed scalars; strict LF completion and existing byte budget | Other recovery profiles, first-event latency and full installed streaming tests open |
+
+Nine of 36 identified families touched; 27 not yet modified. A touched finding is not equivalent to an accepted requirement or proven complete removal. Do not equate this with the remaining 92 unlinked requirements audit being complete. No new limits beyond explicit scope/syntax and existing resource checks are introduced by intent; review actual constraints independently.
+
+## Tests and fault history
+- Run [49633593426](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49633593426) at e11f087: 11 new source probes and 39 unchanged historical probes passed on Linux and Windows. Includes actual loopback TLS peer with exact Cookie header comparison and drop policy.
+- Run [49634347647](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49634347647) at 403e556: one new CSS capture probe errored because the synthetic initial step lacked the mandatory bindings list; 44 historical probes passed on Linux. Fix fixture step shape, no changed expected selector output; additionally refine HAR partial representation handling. Do not count the failed run as PASS.
+- Run [49634673643](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/49634673643) at 570c124: Linux 16 new + 44 historical tests PASS. Check the linked Windows job for final state. Existing frozen test files and old wheels were not rewritten.
+- Test paths: tests_candidate/test_r17_valid_domain.py and unchanged tests test_session_cookie_policy, test_session_cookie_legacy, test_session_cookie_har, test_post_v3_cookie_scope, test_payload.PayloadTests, test_payload.Structured.test_schema_xml, test_v2_bindings.Bindings.test_limits and test_extraction. These are source-level developer evidence, not a formal version 4 contract review, full installed candidate suite, or proof of all security properties.
+
+## Q07 design proposal — not an amended contract
+A10 must distinguish the server-side generation recommendation from safe receiver behavior. Proposed positive domain: repeated bare Secure/HttpOnly flags and identical known attributes under the explicitly approved cookie slot, RFC grammar name/value/path, jar independent agreement, correct outbound header; unknown non-semantic extension does not alter authorization. Proposed negative: conflicting known attributes, malformed flags or fields, unapproved name/origin/path, expiry, prohibited legacy transport controls, duplicate Set-Cookie slot ambiguity, leakage and excessive resource use under approved budget. Observe actual jar and TLS peer; unauthorized/dependent dispatch count zero on failure; cleanup. Apply false-rejection and false-acceptance fault tests to same independent oracle. Preserve the old A10 source and evidence; revise its expectation only through Q07 and a new approved independent contract hash. This proposal does not authorize live tests.
+
+## Continuation
+Audit all remaining rows/behavior variants and revise acceptance contract to v4 before formal execution. Remaining groups: transport/compression and resource policy (R08,R13,R14,R29), body/schema/charset/codecs (R05–R07 unfinished portions,R15,R18,R20–R22,R30,R32–R34), protocol/read-only authorizations (R17,R23–R25,R35), selectors/projection/paging (R12,R16 unfinished portion,R26–R28,R31,R36), session profile necessity R10 and all unresolved coverage. Work in same draft PR and preserve role split for independent review. Build a new versioned wheel only after source, frozen criteria, regression and independent review are ready; never overwrite dev12. No live authorization granted here.
