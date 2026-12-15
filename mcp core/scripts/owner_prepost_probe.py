@@ -10,6 +10,8 @@ from types import SimpleNamespace
 from uuid import uuid4
 from urllib.parse import urlsplit, parse_qsl
 from email.message import Message
+from contextlib import closing
+import traceback
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/"src"),str(ROOT/"scripts")]
@@ -31,7 +33,7 @@ def main():
         from shahab_mcp_core.read_result import document
         from shahab_mcp_core.read_flow import ControlFailure
         from shahab_mcp_core.read_fields import charset
-        from shahab_mcp_core.source import _PublicHTTPSHTTPTransport
+        from shahab_mcp_core.source import _PublicHTTPSHTTPTransport, _close_at_deadline
         import owner_branches as owner
         if not Path(cookies.__file__).resolve().is_relative_to((ROOT/"src").resolve()):
             raise ValueError("wrong source")
@@ -69,7 +71,7 @@ def main():
                     stage=step["id"]+"_http"
                     attempts+=1
                     detail={}
-                    with client.send(req,stream=True,follow_redirects=False) as res:
+                    with closing(client.send(req,stream=True,follow_redirects=False)) as res, _close_at_deadline(res,max(0,until-time.time())) as deadline_expired:
                         detail={"http_status":res.status_code}
                         if res.status_code!=200 or res.headers.get("content-encoding","identity").lower()!="identity":
                             raise ValueError("HTTP status or encoding")
@@ -84,9 +86,11 @@ def main():
                             raise ValueError("charset")
                         payload=bytearray()
                         for chunk in res.iter_bytes():
-                            if time.time()>=until or len(payload)+len(chunk)>rule["max_bytes"]:
+                            if deadline_expired.is_set() or time.time()>=until or len(payload)+len(chunk)>rule["max_bytes"]:
                                 raise ValueError("budget")
                             payload.extend(chunk)
+                        if deadline_expired.is_set() or time.time()>=until:
+                            raise ValueError("deadline")
                         headers=res.headers
                     emit(stage=stage,status="PASS",http_status=200,response_bytes=len(payload))
                     stage=step["id"]+"_cookie"
@@ -115,6 +119,8 @@ def main():
     except Exception as exc:
         # Never output exception messages, headers, body, raw token or cookie.
         out={"status":"BLOCKED","stage":stage,"error_type":type(exc).__name__,"get_attempts":attempts,"post_sent":0,**detail}
+        out["frames"]=[{"file":Path(f.filename).name,"line":f.lineno,"function":f.name}
+                       for f in traceback.extract_tb(exc.__traceback__)[-8:]]
         control=getattr(exc,"control",None)
         if isinstance(control,str) and control.isascii() and control.replace("_","").isalnum():
             out["control"]=control
