@@ -1,0 +1,6 @@
+Exception: /tmp/branch-tamper/Branches.ps1:8
+Line |
+   8 |  … orithm SHA256).Hash -ne $Entry.sha256) { throw "Kit mismatch $Path" }
+     |                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Kit mismatch /tmp/branch-tamper/mcp
+     | core/reports/POST-READ-UNIFIED/owner/tourism/policy.json

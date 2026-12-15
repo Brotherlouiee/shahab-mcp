@@ -1,0 +1,8 @@
+{
+  "requirement": "F04.1",
+  "method": "Independent MCP SDK client obtains list_tools and real structured response; baseline exact ToolSpecs; invalid input and unknown tool with zero dispatch.",
+  "tests": [
+    "K02"
+  ],
+  "expected": "All named baseline and negative controls pass; independently observed contrast changes result as predicted. Missing evidence, circular oracle, skip, crash or unsupported assertion => NOT ACCEPTABLE."
+}

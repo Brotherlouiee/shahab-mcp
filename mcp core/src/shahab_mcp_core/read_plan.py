@@ -1,0 +1,1033 @@
+"""Policy v3. A finite list of public reads followed by a bounded final page step."""
+from . import read_cookies
+import re
+from urllib.parse import parse_qs, urlsplit
+
+import httpx
+
+from .read_codec import _validate, _MISSING, _xml, encode_read
+from . import read_fields
+from .read_flow import MEDIA, ID, VALUE, check, endpoint, ControlFailure
+from .read_result import document, locate, one, project, scalar, validate_profile
+from .source import SourceClient
+
+TOKEN_HEADERS = {"X-CSRF-Token", "X-XSRF-Token", "X-Request-Token"}
+SOURCES = {"jsonpath":{"query"}, "page_info":{"path"}, "xpath":{"selector"},"css":{"selector","attr"},"decoded":{"path"},"pointer":{"pointer"}, "meta":{"name"}, "state":{"id","path"}, "attribute":{"id","name"},
+           "plain_html": {"length"}, "html": {"form", "name", "attr"}, "header": {"name"}, "cookie": {"name"},
+           "json": {"path"}, "xml": {"path"}, "text": set(), "link": {"id", "url"}}
+TYPES = {"jsonpath":{"application/json"}, "page_info":{"application/json"}, "xpath":{"application/xml","text/xml","application/soap+xml"},"css":{"text/html"},"pointer":{"application/json"},"meta":{"text/html"},"state":{"text/html"},"attribute":{"text/html"},
+         "plain_html": {"text/html"}, "link": {"text/html"}, "html": {"text/html"}, "json": {"application/json"}, "text": {"text/plain"},
+         "xml": {"application/xml", "application/soap+xml", "text/xml"}}
+
+
+def count(rule):
+    return len(rule["steps"]) - 1 + rule["pages"]
+
+
+def wire_url(value):
+    """Canonicalize approved v4 URI references without decoding delimiters."""
+    from urllib.parse import unquote
+    check(isinstance(value, str) and value.isprintable() and "\\" not in value)
+    value = value.partition("#")[0]
+    parsed = urlsplit(value)
+    check(value.startswith("https://") and parsed.hostname and parsed.username is None
+          and "%" not in parsed.netloc and not re.search(r"%(?![a-fA-F0-9]{2})", value))
+    for component in (parsed.path, parsed.query):
+        check(not re.search(r"%(?:25)*(?:0[ad]|00|5c)", component, re.I))
+    for segment in parsed.path.split("/"):
+        decoded = unquote(segment)
+        check(not any(piece in (".", "..") for piece in decoded.split("/")))
+        check(not re.search(r"%(?:25)*(?:2e|2f)", decoded, re.I))
+    try:
+        return str(httpx.URL(value))
+    except httpx.InvalidURL as exc:
+        raise ValueError("invalid_read_flow") from exc
+
+
+def at(rule, index):
+    check(0 <= index < count(rule))
+    step=rule["steps"][min(index,len(rule["steps"])-1)]
+    if index>=len(rule["steps"]) and rule["paging"]["kind"]=="next_url":
+        return dict(step,url=rule["paging"]["approved"][index-len(rule["steps"])+1])
+    return dict(step, url=wire_url(step["url"])) if "resources" in rule else step
+
+
+def validate_source(source, step):
+    kind = source["kind"]
+    check(set(source) == {"kind"} | SOURCES[kind])
+    if kind=="decoded":
+        check("decode" in step)
+    else:
+        check(step["accept"] in TYPES.get(kind, MEDIA))
+    if kind=="xpath":
+        check(re.fullmatch(r"[.](?:/[a-zA-Z_][a-zA-Z0-9_.-]{0,63}){1,12}",source["selector"]))
+    if kind=="css":
+        check(re.fullmatch(r"[a-zA-Z][a-zA-Z0-9-]{0,31}[.#][a-zA-Z_][a-zA-Z0-9_-]{0,63}",source["selector"])
+              and re.fullmatch(r"content|value|data-[a-zA-Z0-9_-]+",source["attr"]))
+    if kind=="jsonpath":
+        import jsonpath_rfc9535
+        jsonpath_rfc9535.compile(source["query"])
+    if kind=="pointer":
+        from jsonpointer import JsonPointer
+        check(len(JsonPointer(source["pointer"]).parts)<=48)
+    if kind in ("state","attribute"):
+        check(ID.fullmatch(source["id"]))
+    if kind=="meta":
+        check(ID.fullmatch(source["name"]))
+    if kind=="attribute":
+        check(re.fullmatch(r"data-[a-zA-Z0-9_-]+",source["name"]))
+    if kind == "plain_html":
+        check(type(source["length"]) is int and 0 < source["length"] <= 4096)
+    if kind == "link":
+        check(ID.fullmatch(source["id"]) and source["url"] == step["url"])
+    if kind == "html":
+        check(0 < len(source["form"]) <= 128 and 0 < len(source["name"]) <= 128
+              and source["attr"] in ("value", "label", "data-code", "submit"))
+    if kind == "header":
+        check(source["name"] in TOKEN_HEADERS | {"X-Next-Page", "X-Cursor"})
+    if kind == "cookie":
+        check(source["name"] in step["set"])
+    if "path" in source:
+        path = source["path"]
+        check(type(path) is list and len(path) <= 12 and all(
+            isinstance(k, str) and 0 < len(k) <= 256 or type(k) is int and 0 <= k < 1024 for k in path))
+
+
+def representation(step):
+    codec = step["codec"]
+    if codec is None:
+        return None, {}
+    kind = codec["kind"]
+    if kind == "payload":
+        from .read_payload import mime
+        return mime(codec), {}
+    if kind == "ordered":
+        return "application/x-www-form-urlencoded", {}
+    keys = {"kind", "schema"}
+    if kind == "multipart":
+        keys.add("boundary")
+    if kind in ("xml","soap11","soap12"):
+        keys.update(("namespace","operation"))
+        if kind != "xml":
+            keys.add("action")
+    check(set(codec) == keys)
+    if kind == "multipart":
+        check(re.fullmatch(r"[A-Za-z0-9_-]{12,70}", codec["boundary"]))
+        return "multipart/form-data; boundary=" + codec["boundary"], {}
+    if kind in ("xml", "soap11", "soap12"):
+        return _xml(codec, [])[1:]
+    return {"json": "application/json", "form": "application/x-www-form-urlencoded"}[kind], {}
+
+
+def metadata(step):
+    mime,extra=representation(step)
+    if "precondition" in step:
+        spec=step["precondition"]
+        if spec["status"]==304:
+            extra["If-None-Match"]=spec["etag"]
+        if spec["status"]==206:
+            extra["Range"]=f'bytes={spec["start"]}-{spec["end"]}'
+    codec=step["codec"] or {}
+    if codec.get("format")=="grpc":
+        check(step["wire"]["version"]=="2" and mime=="application/grpc")
+        extra["TE"]="trailers"
+        if codec["options"]["gzip"]:
+            extra["grpc-encoding"]="gzip"
+            extra["grpc-accept-encoding"]="gzip"
+    if "wire" in step:
+        from .read_wire import coding
+        wire=step["wire"]
+        extra["Accept-Encoding"]=coding(wire["response"])
+        if wire["request"]:
+            extra["Content-Encoding"]=coding(wire["request"])
+    return mime,extra
+
+
+_RESERVED = set("""
+    host content-length transfer-encoding connection keep-alive upgrade trailer te
+    authorization cookie set-cookie signature signature-input x-api-key api-key
+    x-csrf-token x-xsrf-token x-request-token content-type content-encoding
+    accept accept-encoding user-agent soapaction range if-none-match expect
+    origin referer forwarded via x-http-method-override x-http-method x-method-override
+    x-original-url x-rewrite-url x-real-ip date digest content-digest
+""".split())
+
+
+def public_schema(step):
+    schema = step.get("public_headers", {})
+    check(type(schema) is dict)
+    result = {}
+    for name, spec in schema.items():
+        key = name.lower()
+        check(re.fullmatch(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+", name)
+              and key not in _RESERVED and key not in result
+              and not key.startswith(("proxy-", "sec-", "x-forwarded-", "grpc-"))
+              and set(spec) == {"type", "url"} and spec["url"] == step["url"]
+              and spec["type"] in ("string", "integer", "boolean", "list"))
+        result[key] = (name, spec["type"])
+    return result
+
+
+def public_value(value, kind):
+    if kind == "integer":
+        check(type(value) is int)
+        return str(value)
+    if kind == "boolean":
+        check(type(value) is bool)
+        return "true" if value else "false"
+    if kind == "list":
+        check(type(value) is list and value)
+        return ", ".join(public_value(item, "string") for item in value)
+    check(type(value) is str and value.isascii() and value.isprintable() and value == value.strip())
+    return value
+
+
+def application_headers(step):
+    names=("Last-Event-ID","Origin","Referer","X-Requested-With","Accept-Language","Accept-Charset","X-API-Version")
+    allowed={name.lower():name for name in names}
+    schema = public_schema(step)
+    check(not schema.keys() & allowed.keys())
+    approved={}
+    for raw,value in step["headers"].items():
+        if raw.lower() in schema:
+            name, kind = schema[raw.lower()]
+            check(raw.isascii() and name not in approved)
+            approved[name] = public_value(value, kind)
+            continue
+        name=allowed.get(raw.lower())
+        check(name and raw.isascii() and name not in approved)
+        if isinstance(value,list):
+            check(name in ("Accept-Language","Accept-Charset") and 0<len(value)<=16
+                  and all(isinstance(item,str) and item.strip() for item in value))
+            value=", ".join(value)
+        check(isinstance(value,str) and value==value.strip())
+        approved[name]=value
+    return approved
+
+
+def validate_plan(r, domains, limit):
+    cap = read_fields.limits(r)
+    check(set(r)-{"resources","origins","quota"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
+                        "filters steps pages paging cookies ttl result pairs".split()))
+    check(ID.fullmatch(r["operation"]) and ID.fullmatch(r["contract"])
+          and r["effect"] == "public_read_only" and r["evidence"].strip())
+    for key, maximum in (("ttl", 300), ("max_bytes", min(20_000_000, limit)),
+                         ("max_request_bytes", cap["request"]), ("pages", cap["pages"])):
+        check(type(r[key]) is int and 1 <= r[key] <= maximum)
+    if "quota" in r:
+        quota=r["quota"]
+        check("resources" in r and set(quota)=={"outbound","raw","streams"})
+        for key,maximum in (("outbound",100_000_000),("raw",100_000_000),("streams",4096)):
+            check(type(quota[key]) is int and 0<quota[key]<=maximum)
+    steps, cookies = r["steps"], r["cookies"]
+    check(type(cookies) is dict and type(r["pairs"]) is list)
+    check(type(steps) is list and 1 <= len(steps) <= cap["steps"] and len(cookies) <= cap["cookies"]
+          and count(r) * r["max_bytes"] <= 20_000_000)
+    if "resources" in r:
+        steps = [at(r, index) for index in range(len(steps))]
+    origin = endpoint(steps[0]["url"], domains)
+    origins={origin.hostname}
+    if "origins" in r:
+        check("resources" in r and type(r["origins"]) is list)
+        origins=set(r["origins"])
+        check(origins=={endpoint(s["url"],domains).hostname for s in steps})
+    for name in cookies:
+        read_cookies.validate(r,name,origins)
+    check(isinstance(r["filters"], dict) and len(r["filters"]) <= cap["fields"]
+          and all(ID.fullmatch(k) for k in r["filters"]) and len(r["pairs"]) <= 32)
+    for pair in r["pairs"]:
+        check(set(pair) == {"parent", "child", "allowed"} and 0 < len(pair["allowed"]) <= 512
+              and [r["filters"][pair["parent"]], r["filters"][pair["child"]]] in pair["allowed"])
+    ids, available = {}, set()
+    classifications={}
+    result = r["result"]
+    decoder = result.get("decoder")
+    if decoder:
+        from .read_payload import media, mime
+        check("resources" in r and set(decoder)=={"format","media","options"}
+              and media(mime(decoder))==steps[-1]["accept"])
+    for i, step in enumerate(steps):
+        if "wire" in step:
+            from .read_wire import validate
+            check("resources" in r and step["method"]=="POST")
+            validate(step["wire"])
+        if "provider" in step:
+            from .authorization import provider_headers
+            check("resources" in r and provider_headers(step["provider"]) and "on_status" not in step)
+        if "form_check" in step:
+            check("resources" in r and step["form_check"]["from"] in ids
+                  and steps[ids[step["form_check"]["from"]]]["accept"]=="text/html")
+        if "on_status" in step:
+            check("resources" in r)
+            validate_transition(steps,i)
+        if "wsdl" in step:
+            from .read_protocol import soap_contract
+            check("resources" in r and step["method"]=="POST")
+            soap_contract(step)
+        if "precondition" in step:
+            spec=step["precondition"]
+            status=spec["status"]
+            final_post = i==len(steps)-1 and step["method"]=="POST"
+            check("resources" in r and (final_post or i<len(steps)-1 and step["method"] in ("GET","HEAD"))
+                  and not step["set"] and not step["bindings"] and type(status) is int
+                  and not step.keys() & {"decode","on_status","provider"})
+            if status==304:
+                check(not final_post and set(spec)-{"reuse"}=={"status","etag"} and re.fullmatch(r'"[a-zA-Z0-9._-]{1,128}"',spec["etag"]))
+                if "reuse" in spec:
+                    check(spec["reuse"] in ids and not step["send"])
+                    prior = steps[ids[spec["reuse"]]]
+                    check(prior["method"]=="GET" and not prior["send"] and not prior["set"]
+                          and not prior["bindings"] and not prior.keys() & {"precondition","provider","decode","on_status"}
+                          and all(prior.get(k)==step.get(k) for k in
+                                  ("url","accept","quality","headers","public_headers")))
+            elif status==206:
+                check(step["method"] != "HEAD")
+                check(set(spec)=={"status","start","end","size","sha256"}
+                      and all(type(spec[k]) is int for k in ("start","end","size"))
+                      and 0<=spec["start"]<=spec["end"]<spec["size"]<=2**63-1
+                      and spec["end"]-spec["start"]<r["max_bytes"]
+                      and re.fullmatch("[0-9a-f]{64}",spec["sha256"]))
+            else:
+                check(status in (204,205) and set(spec)=={"status"})
+                if final_post:
+                    check(result["empty"] is True and not r["paging"] and not decoder
+                          and "protocol" not in step["codec"])
+        if "apq_fallback" in step:
+            check("resources" in r and i==len(steps)-2 and step["apq_fallback"] is True
+                  and not r["paging"] and not decoder and step["accept"]=="application/json"
+                  and not step["set"] and "provider" not in step and "on_status" not in step)
+            dest=steps[i+1]
+            codec=step["codec"]
+            spec=codec["protocol"]
+            template=codec["template"]
+            check(step["method"]=="POST" and codec["format"]=="json" and spec["kind"]=="graphql"
+                  and isinstance(template,dict) and "query" not in template and "extensions" in template)
+            check(dest==dict({k:v for k,v in step.items() if k!="apq_fallback"},
+                            id=dest["id"],codec=dict(codec,template=dict(template,query=spec["document"]))))
+        if "decode" in step:
+            from .read_payload import media, mime
+            spec=step["decode"]
+            check("resources" in r and i<len(steps)-1 and step["method"] in ("GET","POST")
+                  and "on_status" not in step and set(spec)=={"format","media","options"}
+                  and spec["format"] in ("cbor","msgpack","protobuf","multipart","bson","json")
+                  and media(mime(spec))==step["accept"])
+        if "quality" in step:
+            check("resources" in r and re.fullmatch(r"0[.]\d{1,3}|1(?:[.]0{1,3})?",step["quality"],re.ASCII)
+                  and float(step["quality"])>0)
+        check("public_headers" not in step or "resources" in r)
+        check(set(step)-{"public_headers","wire","form_check","on_status","provider","decode","apq_fallback","quality","precondition","wsdl"} == set("id method url accept codec mapping headers bindings send set".split()))
+        target = endpoint(step["url"], domains)
+        check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.hostname in origins
+              and (step["accept"] in MEDIA or "decode" in step or decoder and i==len(steps)-1) and str(httpx.URL(step["url"])) == step["url"])
+        check(type(step["send"]) is list and type(step["set"]) is list
+              and all(len(set(step[k])) == len(step[k]) for k in ("set","send")))
+        check(set(step["send"]) <= available and set(step["set"]) <= cookies.keys())
+        for name in set(step["send"] + step["set"]):
+            slot=read_cookies.slot(r,name)
+            check(slot["origin"]==target.hostname)
+            path=slot["path"]
+            check(target.path == path or target.path.startswith(path.rstrip("/") + "/"))
+        check(type(step["bindings"]) is list and len(step["bindings"]) <= cap["bindings"])
+        check(len({(b["to"], b["name"]) for b in step["bindings"]}) == len(step["bindings"]))
+        for key, value in (application_headers(step) if "resources" in r else step["headers"]).items():
+            if key in step.get("public_headers", {}):
+                continue
+            if key=="Last-Event-ID":
+                check("resources" in r and i==len(steps)-1 and decoder and decoder["format"]=="sse"
+                      and re.fullmatch(r"0|[1-9][0-9]{0,17}",value)
+                      and type(decoder["options"].get("resume_after")) is int
+                      and decoder["options"]["resume_after"]==int(value))
+                continue
+            if key in ("Accept-Language","Accept-Charset"):
+                for item in value.split(","):
+                    check(re.fullmatch(r"(?:[a-zA-Z0-9_-]+|[*])(?:; *q=(?:0(?:[.]\d{1,3})?|1(?:[.]0{1,3})?))?",item.strip(),re.ASCII))
+            check(value.isascii() and value.isprintable() and (
+                "resources" in r and key in ("Accept-Language","Accept-Charset","X-API-Version") and
+                0 < len(value) <= 512 or
+                key == "Origin" and value == "https://" + target.netloc or
+                key == "Referer" and endpoint(value, domains).netloc == target.netloc or
+                key == "X-Requested-With" and value == "XMLHttpRequest"))
+        fields = list(step["mapping"].values())
+        check(step["mapping"].keys() <= r["filters"].keys())
+        for binding in step["bindings"]:
+            if "class" in binding:
+                check("resources" in r and binding["class"] in ("PUBLIC","SECRET","INTERNAL"))
+                if binding["class"] == "PUBLIC":
+                    check(binding["source"]["kind"] in ("json","html","xml") and binding["schema"].get("enum")
+                          and binding["to"]!="header")
+            check(set(binding)-{"class"} == set("from source to name ttl schema optional".split())
+                  and type(binding["ttl"]) is int and 1 <= binding["ttl"] <= 120
+                  and type(binding["optional"]) is bool)
+            check(binding["from"] in ids and binding["source"]["kind"] != "link")
+            identity=(binding["from"],repr(sorted(binding["source"].items())))
+            classification=binding.get("class","SECRET")
+            check(classifications.setdefault(identity,classification)==classification)
+            source_step=steps[ids[binding["from"]]]
+            check(urlsplit(source_step["url"]).hostname==target.hostname or binding.get("class")=="PUBLIC")
+            if "precondition" in source_step:
+                check("reuse" in source_step["precondition"] and binding["source"]["kind"] in
+                      ("json","pointer","jsonpath","xml","text"))
+            validate_source(binding["source"], source_step)
+            _validate(binding["schema"], _MISSING, "json", [128])
+            name = binding["name"]
+            if binding["to"] == "body":
+                fields.append(name)
+            elif binding["to"] == "header":
+                check(name in TOKEN_HEADERS and not binding["optional"])
+            else:
+                # A public, pre-approved exact query is the only allowed URL binding.
+                check(binding["to"] == "query" and binding["source"]["kind"] in ("json", "html", "xml")
+                      and not binding["optional"] and binding["schema"].get("enum") ==
+                      [one(parse_qs(target.query, strict_parsing=True)[name])])
+        if i == len(steps)-1:
+            check(step["mapping"].keys() == r["filters"].keys())
+        if i == len(steps)-1 and r["paging"]:
+            paging = r["paging"]
+            if paging["kind"]=="next_url":
+                check("resources" in r and set(paging)=={"kind","approved","source","key"}
+                      and paging["key"] in result["fields"].values())
+                urls=paging["approved"]
+                check(type(urls) is list and len(set(urls))==len(urls)==r["pages"] and urls[0]==step["url"])
+                for url in urls:
+                    dest=endpoint(url,domains)
+                    check((dest.netloc,dest.path)==(target.netloc,target.path))
+                if paging["source"]!={"kind":"http_link"}:
+                    validate_source(paging["source"],step)
+                check(not any(b["to"]=="query" for b in step["bindings"]))
+            else:
+                if paging["kind"]=="keyset":
+                    check("resources" in r and set(paging)=={"kind","field","key","source","start","order"}
+                          and paging["key"] in result["fields"].values() and paging["order"] in ("asc","desc")
+                          and type(paging["start"]) is int and 0<=paging["start"]<2**63)
+                else:
+                    check(set(paging) == {"kind", "field", "source"} and paging["kind"] in ("page", "offset", "cursor"))
+                if paging["source"]["kind"]=="page_info":
+                    check(paging["kind"]=="cursor" and "resources" in r
+                          and step["codec"]["kind"]=="payload")
+                validate_source(paging["source"], step)
+                fields.append(paging["field"])
+        codec = step["codec"]
+        if step["method"] in ("HEAD","OPTIONS"):
+            check("resources" in r and codec is None and not fields and not step["bindings"]
+                  and not step["set"] and not step["send"])
+        elif step["method"] == "GET":
+            check(codec is None and not fields)
+        else:
+            check(step["method"] == "POST" and codec and len(set(fields)) == len(fields))
+            schema = codec["schema"]
+            check(schema["type"] == "object" and set(fields) == schema["properties"].keys())
+            extended = codec["kind"] in ("ordered","payload")
+            if extended:
+                check("resources" in r and schema["additionalProperties"] is False)
+                read_fields.validate_schema(schema,cap["depth"])
+                read_fields.validate_fields(codec,fields,cap)
+            else:
+                _validate(schema, _MISSING, codec["kind"], [1024])
+            for key, name in step["mapping"].items():
+                spec = schema["properties"][name]
+                if extended:
+                    check(read_fields.Draft202012Validator(spec).is_valid(r["filters"][key]))
+                else:
+                    _validate(spec, r["filters"][key], codec["kind"], [1024], 1)
+                if key == "sort":
+                    check("enum" in spec)
+            if decoder and "http_ids" in decoder["options"] and i==len(steps)-1:
+                check(decoder["format"]==codec["format"]=="multipart"
+                      and all(x["media"]=="application/http" for x in codec["template"])
+                      and decoder["options"]["http_ids"]==[x["headers"]["Content-ID"] for x in codec["template"]])
+            if codec.get("format","").startswith("thrift-") and "schema" in codec["options"]:
+                from .read_thrift import validate as validate_thrift
+                opts = codec["options"]
+                validate_thrift(opts, cap)
+                check(i==len(steps)-1 and codec["kind"]=="payload" and "protocol" not in codec
+                      and codec["template"]["method"]==opts["schema"]["method"]
+                      and decoder==dict(format=codec["format"],media=codec["media"],options=opts))
+            from . import read_legacy
+            if codec.get("format") in read_legacy.MEDIA:
+                check(i == len(steps)-1 and codec["kind"] == "payload"
+                      and "protocol" not in codec and decoder
+                      and codec["template"]["method"] == codec["options"]["method"])
+                read_legacy.validate(codec, decoder, cap)
+            elif decoder and i == len(steps)-1:
+                check(decoder["format"] not in read_legacy.MEDIA)
+            if codec.get("format")=="framed":
+                from .read_payload import manifest
+                cfg=manifest(codec["options"])
+                if cfg["version"]==2:
+                    check(i==len(steps)-1 and decoder and decoder["format"]=="framed"
+                          and decoder["options"]==codec["options"] and result["fields"]==cfg["projection"]
+                          and cfg["transport"]==step.get("wire",{}).get("version","default"))
+            if codec.get("protocol",{}).get("subscription") is True:
+                check(codec["protocol"]["kind"]=="graphql" and i==len(steps)-1 and not r["paging"]
+                      and decoder==dict(format="sse",media="text/event-stream",options={"subscription":True}))
+            if codec.get("protocol",{}).get("kind")=="flight-get":
+                check(i==len(steps)-1 and codec["format"]=="grpc" and decoder["format"]=="grpc"
+                      and codec["options"]["message"]==decoder["options"]["message"]=="protobuf"
+                      and step["accept"]=="application/grpc" and
+                      urlsplit(step["url"]).path=="/arrow.flight.protocol.FlightService/DoGet")
+            metadata(step)
+            if extended and not step["bindings"] and not (i==len(steps)-1 and r["paging"]):
+                encoded = encode_step(r,step,{v:r["filters"][k] for k,v in step["mapping"].items()})
+                check(len(encoded[0]) <= r["max_request_bytes"])
+        ids[step["id"]] = i
+        available.update(k for k in step["set"] if read_cookies.mode(read_cookies.slot(r,k)) != "ignore")
+    check(steps[-1]["method"] == "POST")
+    if decoder and "resume_after" in decoder["options"]:
+        check("Last-Event-ID" in application_headers(steps[-1]) and not r["paging"])
+    if not r["paging"]:
+        check(r["paging"] is None and r["pages"] == 1)
+    validate_profile({k:v for k,v in result.items() if k!="decoder"},
+                     "application/json" if decoder else steps[-1]["accept"],r.get("resources"))
+
+
+def controls(doc, source):
+    forms = [f for f in doc.find_all("form") if source["form"] in (f.get("id"), f.get("name"))]
+    if len(forms) != 1:
+        raise ControlFailure("FORM_AMBIGUOUS" if forms else "FORM_NOT_FOUND")
+    form = forms[0]
+    values = []
+    attr = source["attr"]
+    for tag in doc.find_all(["input", "select", "textarea", "button"], attrs={"name": source["name"]}):
+        if tag.has_attr("form"):
+            if not form.get("id") or tag["form"] != form["id"]:
+                continue
+        elif tag.find_parent("form") is not form:
+            continue
+        if tag.has_attr("disabled") or any(
+                not any(legend is parent for parent in tag.parents)
+                for fs in tag.find_parents("fieldset", disabled=True)
+                for legend in [fs.find("legend", recursive=False)]):
+            continue
+        kind = tag.get("type", "submit" if tag.name == "button" else "text").lower()
+        check(kind in ("text", "hidden", "checkbox", "radio", "submit", "number", "search"))
+        if (kind == "submit") != (attr == "submit"):
+            continue
+        if kind in ("checkbox", "radio") and not tag.has_attr("checked"):
+            continue
+        if tag.name == "select":
+            choices = tag.find_all("option")
+            selected = [o for o in choices if o.has_attr("selected")]
+            if not tag.has_attr("multiple"):
+                check(len(selected) <= 1)
+                if not selected and tag.get("size", "1") == "1":
+                    selected = [o for o in choices if not o.has_attr("disabled")
+                                and not o.find_parent("optgroup", disabled=True)][:1]
+            for option in selected:
+                if option.has_attr("disabled") or option.find_parent("optgroup", disabled=True):
+                    continue
+                check(attr != "data-code" or option.has_attr(attr))
+                text = option.get_text(strip=True)
+                values.append(option.get("label", text) if attr == "label" else option.get(attr, text))
+        elif attr == "data-code":
+            check(tag.has_attr(attr))
+            values.append(tag[attr])
+        elif tag.name == "textarea":
+            values.append(tag.get_text())
+        else:
+            values.append(tag.get("value", "on" if kind in ("checkbox", "radio") else ""))
+    return values
+
+
+def extract(source, doc, headers, changed):
+    kind = source["kind"]
+    if kind=="xpath":
+        return [scalar(one(doc.findall(source["selector"])))]
+    if kind=="css":
+        return [one(doc.select(source["selector"]))[source["attr"]]]
+    if kind=="decoded":
+        return [locate(doc,source["path"])]
+    if kind=="jsonpath":
+        import jsonpath_rfc9535
+        return [node.value for node in jsonpath_rfc9535.find(source["query"],doc)]
+    if kind=="pointer":
+        from jsonpointer import resolve_pointer
+        return [resolve_pointer(doc,source["pointer"])]
+    if kind=="state":
+        from .read_codec import strict_loads
+        tag=one(doc.find_all("script",id=source["id"],type="application/json"))
+        check(not tag.has_attr("src"))
+        return [locate(strict_loads(tag.get_text().encode()),source["path"])]
+    if kind=="attribute":
+        return [one(doc.find_all(id=source["id"]))[source["name"]]]
+    if kind=="meta":
+        return [one(doc.find_all("meta",attrs={"name":source["name"]}))["content"]]
+    if kind == "plain_html":
+        value = doc._read_exact
+        if len(value) != source["length"]:
+            raise ControlFailure("TOKEN_LENGTH")
+        if not re.fullmatch(r"[a-zA-Z0-9._~+/=-]+",value):
+            raise ControlFailure("TOKEN_FORMAT")
+        return [value]
+    if kind == "link":
+        links = doc.find_all("a", id=source["id"])
+        if not links:
+            return []
+        link = one(links)
+        check(link.get("href") == source["url"] and link.has_attr("data-next"))
+        return [link["data-next"]]
+    if kind == "html":
+        return controls(doc, source)
+    if kind == "cookie":
+        return [changed[source["name"]]]
+    if kind == "header":
+        return headers.get_list(source["name"])
+    if kind == "text":
+        return [doc]
+    path = source["path"]
+    if kind == "json" and path and isinstance(parent := locate(doc, path[:-1]), dict) and path[-1] not in parent:
+        return []
+    return [scalar(locate(doc, path))]
+
+
+def representation_bytes(rule, step, fields):
+    if step["codec"]["kind"] in ("ordered","payload"):
+        return read_fields.encode(step["codec"], fields, read_fields.limits(rule))
+    return encode_read(step["codec"], fields)
+
+
+def encode_step(rule,step,fields):
+    body,mime,extra=representation_bytes(rule,step,fields)
+    if "wsdl" in step:
+        from .read_protocol import address_soap
+        body=address_soap(body,step)
+    if "precondition" in step:
+        extra.update(metadata(step)[1])
+    if "wire" in step:
+        from .read_wire import encode
+        check(len(body)<=rule["max_request_bytes"])
+        body=encode(body,step["wire"]["request"])
+        mime,extra=metadata(step)
+    return body,mime,extra
+
+
+def request_parts(rule, step, stored, page, expires, jar):
+    fields = {v: rule["filters"][k] for k, v in step["mapping"].items()}
+    extra = application_headers(step) if "resources" in rule else step["headers"].copy()
+    for b in step["bindings"]:
+        key = (step["id"], b["to"], b["name"])
+        if b["optional"] and key not in stored:
+            continue
+        value, until = stored[key]
+        expires = min(expires, until)
+        if b["to"] == "body":
+            fields[b["name"]] = value
+        elif b["to"] == "header":
+            check(isinstance(value, str) and VALUE.fullmatch(value))
+            extra[b["name"]] = value
+    if step["send"]:
+        cookie,expires=read_cookies.outgoing(rule,step,jar,expires)
+        if cookie:
+            extra["Cookie"]=cookie
+    if step["method"] in ("GET","HEAD","OPTIONS"):
+        return None, None, extra | metadata(step)[1], expires
+    if (rule["paging"] and rule["paging"]["source"]["kind"]=="page_info"
+            and step["id"]==rule["steps"][-1]["id"]):
+        fields[rule["paging"]["field"]] = page
+    elif page is not None and rule["paging"]["kind"]!="next_url":
+        key = rule["paging"]["field"]
+        spec = step["codec"]["schema"]["properties"][key]
+        fields[key] = page if spec["type"] == "integer" else str(page)
+    body, mime, headers = encode_step(rule, step, fields)
+    check(len(body) <= rule["max_request_bytes"])
+    return body, mime, extra | headers, expires
+
+
+def capture(rule, step, doc, headers, changed, stored, secrets, now):
+    for dest in rule["steps"]:
+        if dest.get("form_check",{}).get("from")==step["id"]:
+            verify_form(doc,step["url"],dest,dest["form_check"])
+        for b in dest["bindings"]:
+            if b["from"] != step["id"]:
+                continue
+            try:
+                values = extract(b["source"], doc, headers, changed)
+            except ControlFailure as exc:
+                raise ControlFailure(exc.control,b["name"]) from None
+            if not values and b["optional"]:
+                continue
+            schema = b["schema"]
+            if schema["type"] != "array" and len(values) != 1:
+                raise ControlFailure("FIELD_AMBIGUOUS" if values else "FIELD_MISSING", b["name"])
+            value = values if schema["type"] == "array" and b["source"]["kind"] in ("html","header","jsonpath") else one(values)
+            _validate(schema, value, "json", [128])
+            if b["to"] != "query" and b.get("class") != "PUBLIC":
+                for v in value if isinstance(value, list) else [value]:
+                    check(isinstance(v, (str, int, float, bool)))
+                    if v != "":
+                        secrets.add(str(v))
+            stored[dest["id"], b["to"], b["name"]] = value, now + b["ttl"]
+
+
+def next_links(lines):
+    """RFC 8288 link-values. Keep quoted separators and URI commas intact."""
+    from email.message import Message
+    links = []
+    for line in lines:
+        start = 0
+        inside = quote = escape = False
+        for i, ch in enumerate(line + ","):
+            if escape:
+                escape = False
+            elif quote:
+                if ch == "\\":
+                    escape = True
+                elif ch == '"':
+                    quote = False
+            elif inside:
+                check(ch != "<")
+                inside = ch != ">"
+            elif ch == '"':
+                quote = True
+            elif ch == "<":
+                inside = True
+            elif ch == ",":
+                part = line[start:i].strip()
+                start = i+1
+                target, end, params = part.partition(">")
+                check(end and target.startswith("<") and len(target)>1 and
+                      (not params.strip() or params.lstrip().startswith(";")))
+                message = Message()
+                message["Content-Type"] = "text/plain" + params
+                pairs = message.get_params()[1:]
+                rel = [v for k,v in pairs if k=="rel"]
+                check(len(rel)<=1)
+                if rel and "next" in rel[0].lower().split():
+                    check(not any(k=="anchor" for k,v in pairs))
+                    links.append(target[1:])
+        check(not (inside or quote or escape))
+    return links
+
+
+def run_plan(client, session, run, rule, expires, limit, detail):
+    from .read_flow import dispatch
+    from .models import response
+
+    check(type(limit) is int and limit > 0)
+    limit = min(limit, read_fields.limits(rule)["records"])
+    def now():
+        return client._clock().timestamp()
+
+    expires = min(expires, now() + rule["ttl"])
+    stored, secrets, seen = {}, set(), set()
+    reusable = {}
+    requested = {s["precondition"]["reuse"] for s in rule["steps"]
+                 if "reuse" in s.get("precondition",{})}
+    rows, sources = [], []
+    known=set()
+    paging = rule["paging"]
+    page = {"offset": 0, "page": 1, "cursor": None, "next_url":None,"keyset":paging.get("start")}[paging["kind"]] if paging else None
+    parent = None
+    jar = client._http().cookies
+    status = "partial"
+    for i in range(count(rule)):
+        step = at(rule, i)
+        detail.update(component="binding", step=step["id"], http_status=None, response_type=None,
+                      response_bytes=None, received=0, accepted=0, ignored=0, rejected=0)
+        for binding in step["bindings"]:
+            key = (step["id"],binding["to"],binding["name"])
+            if key in stored and now() >= stored[key][1]:
+                raise ControlFailure("BINDING_EXPIRED",binding["name"])
+        detail["component"] = "cookie" if step["send"] else "request"
+        position=page if i>=len(rule["steps"])-1 else None
+        parts = request_parts(rule, step, stored, position, expires, jar)
+        check(now() < parts[-1])
+        if "provider" in step:
+            from .authorization import provider_headers
+            body,mime,extra,until=parts
+            kind=step["provider"]
+            inject=getattr(client.budget_authority,"local_read_headers",None)
+            check(callable(inject))
+            supplied=inject(kind=kind,session=session,run=run,method=step["method"],
+                            url=step["url"],body=body,mime=mime,step_id=step["id"])
+            check(set(supplied)==set(provider_headers(kind)))
+            for key,value in supplied.items():
+                check(value.isascii() and value.isprintable() and 0<len(value)<=4096)
+                if key=="Authorization":
+                    check(value.startswith(kind+" "))
+                secrets.add(value)
+                secrets.add(value.split(" ")[-1])
+            parts=body,mime,extra|supplied,until
+        streamed=[]
+        detail.update(component="transport", attempts=i+1)
+        result, headers = dispatch(client, session, run, rule, i, parent, *parts,stream_output=streamed)
+        detail.update(component="cookie", http_status=result.status_code, response_bytes=len(result.body),
+                      response_type=result.content_type if result.content_type in MEDIA else None)
+        check(now() < parts[-1])
+        parent = result.sha256
+        ref=result.source_ref()
+        if "resources" in rule and any(
+                b["from"]==step["id"] and b.get("class")!="PUBLIC"
+                for dest in rule["steps"] for b in dest["bindings"]):
+            ref["digest_mode"]="ephemeral_salted_commitment"
+        sources.append(ref)
+        changed = read_cookies.receive(rule, step, jar, headers, detail)
+        detail["component"] = "binding"
+        if "on_status" in step:
+            follow(step,at(rule,i+1),headers,expires-now())
+            continue
+        partial_range = False
+        if "precondition" in step:
+            spec=step["precondition"]
+            if spec["status"]==304:
+                check(one(headers.get_list("ETag"))==spec["etag"])
+                if "reuse" in spec:
+                    tag, prior_doc = reusable[spec["reuse"]]
+                    check(tag == spec["etag"] and not headers.get_list("vary")
+                          and "no-store" not in headers.get("cache-control","").lower())
+                    capture(rule, step, prior_doc, headers, changed, stored, secrets, now())
+                continue
+            elif spec["status"]==206:
+                check(one(headers.get_list("Content-Range"))==
+                      f'bytes {spec["start"]}-{spec["end"]}/{spec["size"]}')
+                check(len(result.body)==spec["end"]-spec["start"]+1 and result.sha256==spec["sha256"])
+                if step["method"]!="POST":
+                    continue
+                partial_range = True
+            elif step["method"]=="POST":
+                status = "not_found"
+                break
+            else:
+                continue
+        if step["method"] in ("HEAD","OPTIONS"):
+            continue
+        secrets.update(changed.values())
+        decoder = rule["result"].get("decoder") if i>=len(rule["steps"])-1 else step.get("decode")
+        protocol = (step["codec"] or {}).get("protocol")
+        if decoder:
+            from .read_payload import unpack
+            if decoder["format"]=="multipart":
+                from email.message import Message
+                message=Message()
+                message["Content-Type"]=headers["content-type"]
+                check([v for k,v in message.get_params() if k=="boundary"]==[decoder["options"]["boundary"]])
+            doc = streamed[0] if streamed else unpack(decoder["format"],result.body,decoder["options"])
+            if decoder["format"].startswith("thrift-") and "schema" in decoder["options"]:
+                check(set(doc)=={"success"})
+                doc = doc["success"] if isinstance(doc["success"], list) else [doc["success"]]
+            if decoder["format"] in ("html","xhtml"):
+                from bs4 import BeautifulSoup
+                if decoder["format"] == "xhtml":
+                    from .read_payload import xml
+                    xml(result.body, {})
+                dom=BeautifulSoup(doc,"html.parser")
+                check(not dom.select_one('input[type="password" i],[role="alert"],[id*="captcha" i]'))
+                if "selector" in decoder["options"]:
+                    for inert in dom.select("script,style,template"):
+                        inert.decompose()
+                    entries = dom.select(decoder["options"]["selector"])
+                    check(entries)
+                    doc = [{"text":entry.get_text()} for entry in entries]
+            if not protocol and isinstance(doc,str) and decoder["format"] in ("text","html","xhtml","decimal","hex","base64","base64url","tlv"):
+                doc=[{"text":doc}]
+            if decoder["format"] in ("bytes","opaque"):
+                from .read_payload import attachment
+                doc=[attachment(doc,headers,decoder)]
+        elif protocol and protocol["kind"] in ("rpc1","graphql") and result.content_type=="application/json":
+            from .read_codec import strict_loads
+            doc = strict_loads(result.body)
+        else:
+            doc = document(result)
+        if step.get("apq_fallback") and isinstance(doc,dict) and set(doc)=={"errors"}:
+            error=one(doc["errors"])
+            check(isinstance(error.get("message"),str) and
+                  error["extensions"]["code"]=="PERSISTED_QUERY_NOT_FOUND")
+            continue
+        partial = False
+        if protocol:
+            from .read_payload import unpack
+            from .read_protocol import reply
+            request_body = parts[0]
+            if "wire" in step:
+                from .read_wire import decode
+                request_body=decode(request_body,step["wire"]["request"],rule["max_request_bytes"],step["wire"]["ratio"])
+            request = unpack(step["codec"]["format"],request_body,step["codec"]["options"])
+            if protocol["kind"]=="sparql" and result.content_type in (
+                    "application/sparql-results+xml","application/sparql-results+json"):
+                from .read_protocol import sparql_rows
+                doc=sparql_rows(result.body,result.content_type,request)
+            elif protocol["kind"]=="sparql" and decoder and decoder["format"]=="rdf":
+                from rdflib.plugins.sparql.parser import parseQuery
+                check(parseQuery(request)[1].name in ("ConstructQuery","DescribeQuery"))
+            elif protocol["kind"]=="flight-get":
+                from .read_protocol import flight_rows
+                doc=flight_rows(doc,rule["resources"]["records"])
+            else:
+                if protocol["kind"]=="graphql" and decoder:
+                    if decoder["options"].get("incremental"):
+                        from .read_protocol import incremental_graphql
+                        doc=incremental_graphql(doc)
+                    if protocol.get("subscription") is True:
+                        check(doc and isinstance(request,dict))
+                        request=[request]*len(doc)
+                if (protocol["kind"] == "graphql" and rows and paging and
+                        isinstance(doc,dict) and doc.get("data") is None and doc.get("errors")):
+                    from .read_protocol import graphql_errors
+                    graphql_errors(doc["errors"])
+                    status = "partial"
+                    break
+                doc,partial = reply(protocol["kind"],doc,request)
+        if step["id"] in requested:
+            check(not headers.get_list("vary") and "no-store" not in headers.get("cache-control","").lower())
+            reusable[step["id"]] = one(headers.get_list("ETag")), doc
+        if i < len(rule["steps"]) - 1 and not step.get("apq_fallback"):
+            check(not partial)
+            capture(rule, step, doc, headers, changed, stored, secrets, now())
+            continue
+        detail["component"] = "projection"
+        try:
+            status, items = project(doc, rule["result"], "application/json" if decoder else step["accept"],rule.get("resources"))
+        except ValueError as exc:
+            raise ControlFailure({"duplicate_record":"RESULT_DUPLICATE",
+                                  "ambiguous_read_path":"RESULT_SELECTOR"}.get(str(exc),"RESULT_SCHEMA")) from None
+        if status == "error" and any("policy_v2" in spec for spec in rule["cookies"].values()):
+            raise ControlFailure("RESULT_SCHEMA")
+        if status not in ("ok", "not_found"):
+            break
+        if partial or partial_range:
+            rows.extend(items)
+            status = "partial"
+            break
+        next_value = None
+        if paging:
+            source = paging["source"]
+            if source["kind"]=="http_link":
+                values = next_links(headers.get_list("link"))
+            elif source["kind"]=="page_info":
+                info = locate(doc, source["path"])
+                if (not isinstance(info,dict) or type(info.get("hasNextPage")) is not bool
+                        or "endCursor" not in info or
+                        (info["hasNextPage"] and (not isinstance(info["endCursor"],str)
+                                                 or not info["endCursor"].isprintable()
+                                                 or not info["endCursor"]))):
+                    status = "partial"
+                    break
+                values = [info["endCursor"] if info["hasNextPage"] else None]
+            else:
+                values = extract(source, doc, headers, changed)
+            if values:
+                next_value = one(values)
+            elif paging["kind"]!="next_url" and source["kind"] not in ("header", "html", "link"):
+                status = "partial"
+                break
+            if next_value == "":
+                next_value = None
+            if next_value is not None and paging["kind"] == "cursor":
+                check(type(next_value) is str and (source["kind"]=="page_info" or VALUE.fullmatch(next_value)))
+                secrets.add(next_value)
+        if paging and paging["kind"]=="keyset":
+            previous=page
+            for item in items:
+                value=item[paging["key"]]
+                if isinstance(value,str):
+                    check(re.fullmatch(r"0|[1-9][0-9]{0,18}",value))
+                    value=int(value)
+                check(type(value) is int and 0<=value<2**63)
+                check(value>previous if paging["order"]=="asc" else value<previous)
+                previous=value
+            if next_value is not None:
+                check(items and type(next_value) is int and next_value==previous)
+        fresh=[]
+        for item in items:
+            key=item[paging["key"]] if paging and paging["kind"]=="next_url" else tuple(sorted(item.items()))
+            if key not in known:
+                known.add(key)
+                fresh.append(item)
+        if paging and rows and items and not fresh:
+            status = "partial"
+            break
+        rows.extend(fresh if paging else items)
+        if len(rows) > limit or len(rows) == limit and next_value is not None:
+            status = "partial"
+            break
+        if next_value is None:
+            if rows and status == "not_found":
+                status = "ok"
+            break
+        if paging["kind"]=="next_url":
+            from urllib.parse import urljoin
+            if i+1==count(rule):
+                status="partial"
+                break
+            check(isinstance(next_value,str) and "#" not in next_value and
+                  SourceClient.canonical_url(urljoin(step["url"],next_value))==at(rule,i+1)["url"])
+        elif paging["kind"] not in ("cursor","keyset"):
+            if isinstance(next_value, str) and re.fullmatch("[0-9]{1,15}", next_value):
+                next_value = int(next_value)
+            check(type(next_value) is int and next_value == page + (1 if paging["kind"] == "page" else len(items)))
+        status = "partial"
+        if next_value in seen or (not items and paging["kind"]=="offset"):
+            break
+        seen.add(next_value)
+        page = next_value
+    check(now() < expires)
+    for row in rows:
+        for value in row.values():
+            check(not any(v == str(value) or (len(v) >= 4 and v in str(value)) for v in secrets))
+    warnings=["incomplete_read"] if status=="partial" else []
+    return response(status, {"items": rows[:limit]}, sources=sources, freshness="live",warnings=warnings)
+
+
+def verify_form(doc,origin,destination,spec):
+    """Check selected submitter overrides against the already approved step."""
+    from urllib.parse import urljoin
+    check(set(spec)=={"form","submitter","from"})
+    form=one([f for f in doc.find_all("form") if spec["form"] in (f.get("id"),f.get("name"))])
+    submit=one(doc.find_all(["input","button"],id=spec["submitter"]))
+    check((submit.get("form")==form.get("id") if submit.has_attr("form") else
+           submit.find_parent("form") is form) and not submit.has_attr("disabled")
+          and not submit.find_parent("fieldset",disabled=True)
+          and submit.get("type","submit" if submit.name=="button" else "text").lower() in ("submit","image"))
+    base=doc.find("base",href=True)
+    root=urljoin(origin,base["href"]) if base else origin
+    action=submit.get("formaction",form.get("action"))
+    target=urljoin(root,action) if action else origin
+    method=submit.get("formmethod",form.get("method","get")).upper()
+    encoding=submit.get("formenctype",form.get("enctype","application/x-www-form-urlencoded")).lower()
+    check(SourceClient.canonical_url(target)==destination["url"] and method==destination["method"])
+    if method=="POST":
+        check(encoding==metadata(destination)[0].split(";")[0])
+        if submit.get("type","").lower()=="image":
+            coord=one([spec for spec in destination["codec"]["pairs"] if "coordinates" in spec])
+            check(coord["name"]==submit.get("name",""))
+
+
+def validate_transition(steps,index):
+    """The next grant is always for an independently declared step."""
+    check(index+1<len(steps))
+    step,dest=steps[index:index+2]
+    transition=step["on_status"]
+    code=transition["code"]
+    check(not step["set"] and step["method"] in ("GET","POST") and type(code) is int)
+    if code in (429,503):
+        check(set(transition)=={"code","repeat_safe","max_wait"} and transition["repeat_safe"] is True
+              and type(transition["max_wait"]) is int and 0<transition["max_wait"]<=60)
+        check(step["url"]==dest["url"] and step["method"]==dest["method"])
+    else:
+        check(set(transition)=={"code"} and code in (301,302,303,307,308))
+        method="GET" if code in (301,302,303) else step["method"]
+        check(dest["method"]==method)
+        if urlsplit(step["url"]).hostname!=urlsplit(dest["url"]).hostname:
+            check(method=="GET" and not dest["send"] and not dest["bindings"] and not dest["headers"])
+    if code in (307,308,429,503):
+        for key in ("codec","mapping","bindings","send","headers","wire","quality","wsdl"):
+            check(step.get(key)==dest.get(key))
+
+
+def follow(step,dest,headers,remaining):
+    from urllib.parse import urljoin
+    transition=step["on_status"]
+    if transition["code"] not in (429,503):
+        target=urljoin(step["url"],one(headers.get_list("location")))
+        check("#" not in target and SourceClient.canonical_url(target)==dest["url"])
+        return
+    from email.utils import parsedate_to_datetime
+    import random
+    import time
+    values=headers.get_list("retry-after")
+    delay=0.1
+    if values:
+        value=one(values)
+        delay=float(value) if re.fullmatch(r"[0-9]+",value) else max(0,parsedate_to_datetime(value).timestamp()-time.time())
+    delay+=random.uniform(.01,.08)
+    check(delay<=transition["max_wait"] and delay<remaining)
+    time.sleep(delay)

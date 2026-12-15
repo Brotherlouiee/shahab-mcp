@@ -1,0 +1,37 @@
+WARNING: The directory '<HOME>/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: shahab-mcp-core
+  Building wheel for shahab-mcp-core (pyproject.toml): started
+  Building wheel for shahab-mcp-core (pyproject.toml): finished with status 'done'
+  Created wheel for shahab-mcp-core: filename=shahab_mcp_core-0.2.7.dev8-py3-none-any.whl size=120620 sha256=244535ad4c116ba06f9a489595e16d44c8a00f3cdbd19c842cc36d313a0a8b66
+  Stored in directory: /tmp/pip-ephem-wheel-cache-4vvul1dd/wheels/59/19/fa/b28409b1dcc7830b8d93db2108e6bdabfe412abe05408dc42f
+Successfully built shahab-mcp-core
+WARNING: The directory '<HOME>/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: shahab-mcp-core
+  Building wheel for shahab-mcp-core (pyproject.toml): started
+  Building wheel for shahab-mcp-core (pyproject.toml): finished with status 'done'
+  Created wheel for shahab-mcp-core: filename=shahab_mcp_core-0.2.7.dev8-py3-none-any.whl size=120620 sha256=244535ad4c116ba06f9a489595e16d44c8a00f3cdbd19c842cc36d313a0a8b66
+  Stored in directory: /tmp/pip-ephem-wheel-cache-eishg5sb/wheels/aa/77/ee/d7de2833df6557fbe6fdfd9722de790a08f0c1d3d71b6feb5e
+Successfully built shahab-mcp-core
+build 1 244535ad4c116ba06f9a489595e16d44c8a00f3cdbd19c842cc36d313a0a8b66
+build 2 244535ad4c116ba06f9a489595e16d44c8a00f3cdbd19c842cc36d313a0a8b66
+{
+  "status": "PASS",
+  "wheel": "shahab_mcp_core-0.2.7.dev8-py3-none-any.whl",
+  "sha256": "244535ad4c116ba06f9a489595e16d44c8a00f3cdbd19c842cc36d313a0a8b66",
+  "source_files": 30,
+  "metadata": "0.2.7.dev8",
+  "manifest": {
+    "version": "0.2.7.dev8",
+    "status": "CANDIDATE_PENDING_OWNER",
+    "sha256": "244535ad4c116ba06f9a489595e16d44c8a00f3cdbd19c842cc36d313a0a8b66"
+  },
+  "installed_runtime": "0.2.7.dev8",
+  "isolated_import": true,
+  "record_verified": true
+}

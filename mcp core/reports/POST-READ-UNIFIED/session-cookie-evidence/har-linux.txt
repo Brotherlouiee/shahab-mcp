@@ -1,0 +1,148 @@
+test_E01 (test_session_cookie_har.Har.test_E01) ... ok
+test_E02 (test_session_cookie_har.Har.test_E02) ... ok
+test_E03 (test_session_cookie_har.Har.test_E03) ... ok
+test_E04 (test_session_cookie_har.Har.test_E04) ... ok
+test_E05 (test_session_cookie_har.Har.test_E05) ... ok
+test_E06 (test_session_cookie_har.Har.test_E06) ... ok
+test_E07 (test_session_cookie_har.Har.test_E07) ... ok
+test_E08 (test_session_cookie_har.Har.test_E08) ... ok
+test_E09 (test_session_cookie_har.Har.test_E09) ... ok
+test_E10 (test_session_cookie_har.Har.test_E10) ... ok
+test_E11 (test_session_cookie_har.Har.test_E11) ... ok
+test_E12 (test_session_cookie_har.Har.test_E12) ... ok
+test_E13 (test_session_cookie_har.Har.test_E13) ... ok
+test_E14 (test_session_cookie_har.Har.test_E14) ... 
+  test_E14 (test_session_cookie_har.Har.test_E14) (id='exact_57') ... ERROR
+  test_E14 (test_session_cookie_har.Har.test_E14) (id='missing_pair') ... ERROR
+  test_E14 (test_session_cookie_har.Har.test_E14) (id='extra_pair') ... ERROR
+  test_E14 (test_session_cookie_har.Har.test_E14) (id='reordered_pair') ... ERROR
+test_E15 (test_session_cookie_har.Har.test_E15) ... ok
+test_E16 (test_session_cookie_har.Har.test_E16) ... 
+  test_E16 (test_session_cookie_har.Har.test_E16) (id='success') ... ERROR
+  test_E16 (test_session_cookie_har.Har.test_E16) (id='reject') ... ERROR
+test_E17 (test_session_cookie_har.Har.test_E17) ... ok
+
+======================================================================
+ERROR: test_E14 (test_session_cookie_har.Har.test_E14) (id='exact_57')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/parse.py", line 1004, in urlencode
+    raise TypeError
+TypeError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/q02-candidate/mcp core/tests_candidate/test_session_cookie_har.py", line 69, in test_E14
+    self.capture(pairs, label != "exact_57")
+  File "/workspace/q02-candidate/mcp core/tests_candidate/test_session_cookie_har.py", line 47, in capture
+    text = urlencode(pairs)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/parse.py", line 1010, in urlencode
+    raise TypeError("not a valid non-string sequence "
+TypeError: not a valid non-string sequence or mapping object
+
+======================================================================
+ERROR: test_E14 (test_session_cookie_har.Har.test_E14) (id='missing_pair')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/parse.py", line 1004, in urlencode
+    raise TypeError
+TypeError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/q02-candidate/mcp core/tests_candidate/test_session_cookie_har.py", line 69, in test_E14
+    self.capture(pairs, label != "exact_57")
+  File "/workspace/q02-candidate/mcp core/tests_candidate/test_session_cookie_har.py", line 47, in capture
+    text = urlencode(pairs)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/parse.py", line 1010, in urlencode
+    raise TypeError("not a valid non-string sequence "
+TypeError: not a valid non-string sequence or mapping object
+
+======================================================================
+ERROR: test_E14 (test_session_cookie_har.Har.test_E14) (id='extra_pair')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/parse.py", line 1004, in urlencode
+    raise TypeError
+TypeError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/q02-candidate/mcp core/tests_candidate/test_session_cookie_har.py", line 69, in test_E14
+    self.capture(pairs, label != "exact_57")
+  File "/workspace/q02-candidate/mcp core/tests_candidate/test_session_cookie_har.py", line 47, in capture
+    text = urlencode(pairs)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/parse.py", line 1010, in urlencode
+    raise TypeError("not a valid non-string sequence "
+TypeError: not a valid non-string sequence or mapping object
+
+======================================================================
+ERROR: test_E14 (test_session_cookie_har.Har.test_E14) (id='reordered_pair')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/parse.py", line 1004, in urlencode
+    raise TypeError
+TypeError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/q02-candidate/mcp core/tests_candidate/test_session_cookie_har.py", line 69, in test_E14
+    self.capture(pairs, label != "exact_57")
+  File "/workspace/q02-candidate/mcp core/tests_candidate/test_session_cookie_har.py", line 47, in capture
+    text = urlencode(pairs)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/parse.py", line 1010, in urlencode
+    raise TypeError("not a valid non-string sequence "
+TypeError: not a valid non-string sequence or mapping object
+
+======================================================================
+ERROR: test_E16 (test_session_cookie_har.Har.test_E16) (id='success')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/parse.py", line 1004, in urlencode
+    raise TypeError
+TypeError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/q02-candidate/mcp core/tests_candidate/test_session_cookie_har.py", line 84, in test_E16
+    self.capture(PAIRS)
+  File "/workspace/q02-candidate/mcp core/tests_candidate/test_session_cookie_har.py", line 47, in capture
+    text = urlencode(pairs)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/parse.py", line 1010, in urlencode
+    raise TypeError("not a valid non-string sequence "
+TypeError: not a valid non-string sequence or mapping object
+
+======================================================================
+ERROR: test_E16 (test_session_cookie_har.Har.test_E16) (id='reject')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/parse.py", line 1004, in urlencode
+    raise TypeError
+TypeError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/q02-candidate/mcp core/tests_candidate/test_session_cookie_har.py", line 86, in test_E16
+    self.capture(PAIRS[:-1], True)
+  File "/workspace/q02-candidate/mcp core/tests_candidate/test_session_cookie_har.py", line 47, in capture
+    text = urlencode(pairs)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/parse.py", line 1010, in urlencode
+    raise TypeError("not a valid non-string sequence "
+TypeError: not a valid non-string sequence or mapping object
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.008s
+
+FAILED (errors=6)

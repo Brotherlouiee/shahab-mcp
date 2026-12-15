@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8">
+<script type="application/json" id="catalog">{"P":[{"code":"C","label":"شهر"}]}</script>
+<form id="search" method="post" action="https://alpha.example.test/search">
+<select name="province"><option value="P" selected>استان</option></select>
+<select name="city"></select><input name="pair" type="hidden">
+</form><pre id="result"></pre>
+<script>
+const form = document.forms.search;
+form.elements.province.addEventListener("change", () => {
+    const value = form.elements.province.value;
+    const records = JSON.parse(document.getElementById("catalog").textContent)[value];
+    form.elements.city.replaceChildren(...records.map(r => new Option(r.label,r.code)));
+    form.elements.pair.value = value + "_" + form.elements.city.value;
+    document.getElementById("result").textContent = JSON.stringify([form.action,form.method,form.enctype,Array.from(new FormData(form))]);
+});
+form.elements.province.dispatchEvent(new Event("change"));
+</script>

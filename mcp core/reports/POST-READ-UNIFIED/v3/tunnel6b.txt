@@ -1,0 +1,19 @@
+test_forward (test_post_v3_tunnel.TunnelTests.test_forward) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.455s
+
+OK
+A01.6/7 http none tunnel 1 direct-bypass 0 TLS 1 peer-errors [] payloads 1
+A01.6/7 http cut tunnel 1 direct-bypass 0 TLS 0 peer-errors [] payloads 0
+A01.6/7 http untrusted tunnel 1 direct-bypass 0 TLS 1 peer-errors ['BrokenPipeError'] payloads 0
+A01.6/7 http wrong-client tunnel 1 direct-bypass 0 TLS 1 peer-errors ['SSLCertVerificationError'] payloads 0
+A01.6/7 http absent tunnel 0 direct-bypass 0 TLS 0 peer-errors [] payloads 0
+A01.6/7 socks5 none tunnel 1 direct-bypass 0 TLS 1 peer-errors [] payloads 1
+A01.6/7 socks5 cut tunnel 1 direct-bypass 0 TLS 0 peer-errors [] payloads 0
+A01.6/7 socks5 untrusted tunnel 1 direct-bypass 0 TLS 1 peer-errors ['BrokenPipeError'] payloads 0
+A01.6/7 socks5 wrong-client tunnel 1 direct-bypass 0 TLS 1 peer-errors ['SSLCertVerificationError'] payloads 0
+A01.6/7 socks5 absent tunnel 0 direct-bypass 0 TLS 0 peer-errors [] payloads 0
+A01.6/7 None none tunnel 0 direct-bypass 0 TLS 1 peer-errors [] payloads 1
+A01.6/7 None wrong-client tunnel 0 direct-bypass 0 TLS 1 peer-errors ['SSLCertVerificationError'] payloads 0
+A01.6/7 None absent tunnel 0 direct-bypass 0 TLS 0 peer-errors [] payloads 0

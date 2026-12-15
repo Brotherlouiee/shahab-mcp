@@ -1,0 +1,8 @@
+{
+  "requirement": "U01",
+  "method": "Independent inventory difference against original 168 IDs and statuses; remove one required ID or change a NA in a local copy and require checker reject; real matrix unmodified.",
+  "tests": [
+    "K08"
+  ],
+  "expected": "All named baseline and negative controls pass; independently observed contrast changes result as predicted. Missing evidence, circular oracle, skip, crash or unsupported assertion => NOT ACCEPTABLE."
+}

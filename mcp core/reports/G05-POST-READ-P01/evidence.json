@@ -1,0 +1,143 @@
+{
+  "stable": {
+    "log_sha256": "433da691c148f96b24d7be81062462cdf2172aade6b09e6baf14f4bdb3f5a745",
+    "exit_code": 0,
+    "count": 147,
+    "seconds": 115.007,
+    "summary": "OK"
+  },
+  "regression": {
+    "log_sha256": "72411c23987dc8dc4999ef6ad341a2f4f6fe5980da24bd349b72bc19d729d7a9",
+    "exit_code": 0,
+    "count": 147,
+    "seconds": 155.965,
+    "summary": "OK"
+  },
+  "gate": {
+    "log_sha256": "33cf1906b406ff49a860e600e6ef2987118caa4643af303cb73228857922eea2",
+    "exit_code": 0,
+    "count": 25,
+    "seconds": 7.175,
+    "summary": "OK",
+    "tests": [
+      "test_closed_schema_and_bounds",
+      "test_form_wire",
+      "test_json_nested",
+      "test_multipart_wire",
+      "test_xml_rejections",
+      "test_xml_wire_and_soap",
+      "test_errors_accounted_once",
+      "test_exact_grant_atomicity_and_parent",
+      "test_expired_unknown_or_extended_policy",
+      "test_isolation_policy_pin_and_fresh_state_before_launch",
+      "test_live_historical_denied_before_process",
+      "test_missing_and_reflected_secret",
+      "test_query_page_and_budget_stops",
+      "test_racing_same_contract_and_worker_reuse",
+      "test_reject_cookie_token_and_expiry",
+      "test_reject_modified_dynamic_wire_and_wrong_parent",
+      "test_scoped_form_and_pages",
+      "test_transport_response_profiles",
+      "test_v1_real_accept_and_oversize",
+      "test_wire_and_receipt",
+      "test_json",
+      "test_table_and_form",
+      "test_text_mime_and_http",
+      "test_xml_and_soap",
+      "test_candidate_stdio"
+    ],
+    "wire": {
+      "json": [
+        [
+          "POST",
+          "application/json",
+          "application/json",
+          "872bb057dff5dfb0cc1823464f534681bc7ee8b67234b084604d6b9f3708060a"
+        ]
+      ],
+      "form": [
+        [
+          "GET",
+          null,
+          "text/html",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "POST",
+          "application/x-www-form-urlencoded",
+          "application/json",
+          "314d305686a982e19c64042efbd10ddbe16d58786bcefceef3a7d1b7ca9aac9b"
+        ],
+        [
+          "POST",
+          "application/x-www-form-urlencoded",
+          "application/json",
+          "e9a8e91f58b60f61da11e6c546561daa4425ca40baa13e91c8532019fa0d6834"
+        ]
+      ],
+      "multipart": [
+        [
+          "POST",
+          "multipart/form-data; boundary=ReadBoundary_012",
+          "application/json",
+          "e7d87c22a6f87ab27b7c4ecbcedd32a7047ef66274f8eb217fc148a73708e095"
+        ]
+      ],
+      "xml": [
+        [
+          "POST",
+          "application/xml; charset=utf-8",
+          "application/json",
+          "a8af16bd70f4751248e804b932099c0adae771a45621d54418ba844274638b9e"
+        ]
+      ]
+    }
+  },
+  "history": {
+    "log_sha256": "6f5e02c196ab0aa6e8bd84f8c19ceccc9302e6a6a639074850f07ea1d8edb8b1",
+    "exit_code": 0,
+    "output": "CAPTURE_COMPLETE {'called': 15, 'not_needed': 0, 'unresolved': 0, 'failed': 0} c134bc694d65f7fe653bb1d8f94f9af2d5511c30243d1a55542b2dcaee9e33c9"
+  },
+  "accept": {
+    "log_sha256": "cb92fc4be426720445a946ff505faef8c76a4c776cb42f776f839cc233f44eb5",
+    "exit_code": 1,
+    "count": 145,
+    "seconds": 109.194,
+    "summary": "FAILED (failures=1)",
+    "only_failure": "dev13 expected its own Wheel. See devtest for isolated retest."
+  },
+  "devtest": {
+    "log_sha256": "7059bb7c7a3184f160360c159c59f06b81d7fe34cece013c04cb8bc9515e0dc1",
+    "exit_code": 0,
+    "count": 1,
+    "seconds": 2.307,
+    "summary": "OK"
+  },
+  "verified": {
+    "log_sha256": "cacacb760797b8dd9031ea4589c6102c69b66e39fd33a42fcb029452a26d07fe",
+    "exit_code": 0,
+    "output": {
+      "status": "PASS",
+      "wheel": "shahab_mcp_core-0.2.7.dev1-py3-none-any.whl",
+      "sha256": "b32cc701197e7076c131e6214875fe74c86855c743af639837c54f03719ca6b0",
+      "source_files": 20,
+      "metadata": "0.2.7.dev1",
+      "manifest": {
+        "version": "0.2.7.dev1",
+        "status": "CANDIDATE_PENDING_OWNER",
+        "sha256": "b32cc701197e7076c131e6214875fe74c86855c743af639837c54f03719ca6b0"
+      },
+      "installed_runtime": "0.2.7.dev1",
+      "isolated_import": true,
+      "record_verified": true
+    }
+  },
+  "build": {
+    "log_sha256": "2cb205f779bda7aadfa0df7f5c3d2fc61e254301cb246dd78b63ca10becf81c9",
+    "exit_code": 0,
+    "output": [
+      "build 1 b32cc701197e7076c131e6214875fe74c86855c743af639837c54f03719ca6b0",
+      "build 2 b32cc701197e7076c131e6214875fe74c86855c743af639837c54f03719ca6b0"
+    ]
+  }
+}

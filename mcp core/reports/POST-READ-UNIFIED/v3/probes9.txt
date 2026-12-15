@@ -1,0 +1,1043 @@
+test_canonical (__main__.Probe.test_canonical) ... ok
+test_decimal (__main__.Probe.test_decimal) ... ok
+test_prefixes (__main__.Probe.test_prefixes) ... /tmp/post9/lib/python3.12/site-packages/pyamf/util/__init__.py:217: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  datetime.datetime.utcfromtimestamp(-31536000.0)
+
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=4) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=5) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=6) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=7) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=8) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=9) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=10) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=24) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=25) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=26) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=27) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=36) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=37) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=38) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=39) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=51) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=52) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=53) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=54) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=58) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=59) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=60) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=61) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=88) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=89) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=90) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=102) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=103) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=104) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=105) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=108) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=109) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=110) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=111) ... ERROR
+  test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=112) ... ERROR
+test_sequence (__main__.Probe.test_sequence) ... ok
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 179, in message
+    method, typ, seq = p.readMessageBegin()
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 432, in readMessageBegin
+    name = self.readJSONString(False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 291, in readJSONString
+    if ord(character) == ESCSEQ0:
+       ^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 179, in message
+    method, typ, seq = p.readMessageBegin()
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 432, in readMessageBegin
+    name = self.readJSONString(False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 179, in message
+    method, typ, seq = p.readMessageBegin()
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 432, in readMessageBegin
+    name = self.readJSONString(False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 179, in message
+    method, typ, seq = p.readMessageBegin()
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 432, in readMessageBegin
+    name = self.readJSONString(False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 179, in message
+    method, typ, seq = p.readMessageBegin()
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 432, in readMessageBegin
+    name = self.readJSONString(False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=9)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 179, in message
+    method, typ, seq = p.readMessageBegin()
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 432, in readMessageBegin
+    name = self.readJSONString(False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 179, in message
+    method, typ, seq = p.readMessageBegin()
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 432, in readMessageBegin
+    name = self.readJSONString(False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=24)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 291, in readJSONString
+    if ord(character) == ESCSEQ0:
+       ^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=25)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=26)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=27)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=36)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 291, in readJSONString
+    if ord(character) == ESCSEQ0:
+       ^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=37)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=38)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=39)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=51)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 291, in readJSONString
+    if ord(character) == ESCSEQ0:
+       ^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=52)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=53)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=54)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=58)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 149, in _read
+    typ,n = getattr(p,"read"+kind.title()+"Begin")()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 475, in readCollectionBegin
+    elemType = JTYPES[self.readJSONString(False)]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 291, in readJSONString
+    if ord(character) == ESCSEQ0:
+       ^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=59)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 149, in _read
+    typ,n = getattr(p,"read"+kind.title()+"Begin")()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 475, in readCollectionBegin
+    elemType = JTYPES[self.readJSONString(False)]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=60)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 149, in _read
+    typ,n = getattr(p,"read"+kind.title()+"Begin")()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 475, in readCollectionBegin
+    elemType = JTYPES[self.readJSONString(False)]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=61)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 149, in _read
+    typ,n = getattr(p,"read"+kind.title()+"Begin")()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 475, in readCollectionBegin
+    elemType = JTYPES[self.readJSONString(False)]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=88)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 291, in readJSONString
+    if ord(character) == ESCSEQ0:
+       ^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=89)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=90)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=102)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 291, in readJSONString
+    if ord(character) == ESCSEQ0:
+       ^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=103)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=104)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=105)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 123, in _read
+    _, typ, fid = p.readFieldBegin()
+                  ^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 455, in readFieldBegin
+    ttype = JTYPES[self.readJSONString(False)]
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=108)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 114, in _read
+    value = getattr(p,"read"+_SCALARS[kind])()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 500, in readString
+    return self.readJSONString(False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 291, in readJSONString
+    if ord(character) == ESCSEQ0:
+       ^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=109)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 114, in _read
+    value = getattr(p,"read"+_SCALARS[kind])()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 500, in readString
+    return self.readJSONString(False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=110)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 114, in _read
+    value = getattr(p,"read"+_SCALARS[kind])()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 500, in readString
+    return self.readJSONString(False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=111)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 114, in _read
+    value = getattr(p,"read"+_SCALARS[kind])()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 500, in readString
+    return self.readJSONString(False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+======================================================================
+ERROR: test_prefixes (__main__.Probe.test_prefixes) (kind='json', end=112)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/reports/POST-READ-UNIFIED/v3/probe_codecs.py", line 114, in test_prefixes
+    unpack(codec,data[:i],opts)
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_payload.py", line 361, in unpack
+    return read_binary.record(kind,opts,raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_binary.py", line 14, in record
+    return message(kind, opts, value=value, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 184, in message
+    result = _read(p,schema["result"],opts)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 134, in _read
+    result[field["name"]] = _read(p,field["type"],opts)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/shahab_mcp_core/read_thrift.py", line 114, in _read
+    value = getattr(p,"read"+_SCALARS[kind])()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 500, in readString
+    return self.readJSONString(False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post9/lib/python3.12/site-packages/thrift/protocol/TJSONProtocol.py", line 325, in readJSONString
+    while ord(self.reader.peek()) >= 0x80:
+          ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ord() expected a character, but string of length 0 found
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.179s
+
+FAILED (errors=35)
+RFC8259 seed=8259 positive=256 escaped-duplicate=256
+amf0 222291e13a6f2c425f08fe0e13fa6cd18263ea32278370837bb4948d567f31b4 78 proper prefixes
+amf3 898d3e907010be2096f22e61b75c22b760d1fa5e04594ca931fdcf4ffe70014e 63 proper prefixes
+hessian1 0a761e79a457f4111e0f8a7a76737992dcfe57bf997ed4fca14686ef4eeaab74 89 proper prefixes
+burlap 0c20ae672e51b9d3514236806323f7937286b47a2231116c4eda39b2a0c4348e 257 proper prefixes
+thrift-binary 636617c0f61d849c231f2da6428028dae9b7ebbfa167c9f889cea651d92e2ea1 59 proper prefixes
+thrift-compact dcdad55ba5d1573db0a8c141e9ce089abe29004d314ee01da4f0f4f5b1d29176 32 proper prefixes
+thrift-json 60b5453d73d93240c0fe818b1277166889f94d1d19a88aaf94131df8d3da0598 118 proper prefixes
+libcbor 0162686982f4f64200ff [(0, 1, b'\x01'), (3, 3, b'bhi'), (4, 3, b'\x82\xf4\xf6'), (2, 3, b'B\x00\xff')]

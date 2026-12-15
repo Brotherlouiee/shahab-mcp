@@ -1,0 +1,8 @@
+{
+  "requirement": "U15",
+  "method": "Independent Git source inspection and explicit negative pattern/unauthorized diff detection on temporary copy; source review of general capability and all governance restrictions.",
+  "tests": [
+    "K09"
+  ],
+  "expected": "All named baseline and negative controls pass; independently observed contrast changes result as predicted. Missing evidence, circular oracle, skip, crash or unsupported assertion => NOT ACCEPTABLE."
+}

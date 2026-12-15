@@ -1,0 +1,346 @@
+{
+  "Hypercorn": {
+    "version": "0.18.0",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/Hypercorn/0.18.0/",
+    "purpose": "Reference TLS HTTP servers, ALPN and QUIC dependencies absent from stable fixtures",
+    "fixture": "test_wire"
+  },
+  "aioquic": {
+    "version": "1.9.3",
+    "license": "BSD-3-Clause",
+    "origin": "https://pypi.org/project/aioquic/1.9.3/",
+    "purpose": "Reference TLS HTTP servers, ALPN and QUIC dependencies absent from stable fixtures",
+    "fixture": "test_wire"
+  },
+  "pylsqpack": {
+    "version": "1.1.3",
+    "license": "BSD-3-Clause",
+    "origin": "https://pypi.org/project/pylsqpack/1.1.3/",
+    "purpose": "Reference TLS HTTP servers, ALPN and QUIC dependencies absent from stable fixtures",
+    "fixture": "test_wire"
+  },
+  "h2": {
+    "version": "4.4.1",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/h2/4.4.1/",
+    "purpose": "Reference TLS HTTP servers, ALPN and QUIC dependencies absent from stable fixtures",
+    "fixture": "test_wire"
+  },
+  "hpack": {
+    "version": "4.2.0",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/hpack/4.2.0/",
+    "purpose": "Reference TLS HTTP servers, ALPN and QUIC dependencies absent from stable fixtures",
+    "fixture": "test_wire"
+  },
+  "hyperframe": {
+    "version": "6.1.0",
+    "license": "The MIT License (MIT)",
+    "origin": "https://pypi.org/project/hyperframe/6.1.0/",
+    "purpose": "Reference TLS HTTP servers, ALPN and QUIC dependencies absent from stable fixtures",
+    "fixture": "test_wire"
+  },
+  "priority": {
+    "version": "2.0.0",
+    "license": "MIT License",
+    "origin": "https://pypi.org/project/priority/2.0.0/",
+    "purpose": "Reference TLS HTTP servers, ALPN and QUIC dependencies absent from stable fixtures",
+    "fixture": "test_wire"
+  },
+  "wsproto": {
+    "version": "1.3.2",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/wsproto/1.3.2/",
+    "purpose": "Reference TLS HTTP servers, ALPN and QUIC dependencies absent from stable fixtures",
+    "fixture": "test_wire"
+  },
+  "pyOpenSSL": {
+    "version": "26.5.1",
+    "license": "Apache-2.0",
+    "origin": "https://pypi.org/project/pyOpenSSL/26.5.1/",
+    "purpose": "Reference TLS HTTP servers, ALPN and QUIC dependencies absent from stable fixtures",
+    "fixture": "test_wire"
+  },
+  "service-identity": {
+    "version": "26.1.0",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/service-identity/26.1.0/",
+    "purpose": "Reference TLS HTTP servers, ALPN and QUIC dependencies absent from stable fixtures",
+    "fixture": "test_wire"
+  },
+  "grpcio": {
+    "version": "1.86.0",
+    "license": "Apache-2.0",
+    "origin": "https://pypi.org/project/grpcio/1.86.0/",
+    "purpose": "Reference TLS bidi service to verify status and message ordering",
+    "fixture": "test_rpc_stream"
+  },
+  "curl_cffi": {
+    "version": "0.17.1",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/curl_cffi/0.17.1/",
+    "purpose": "Optional negotiated HTTP versions and content codings outside baseline transport",
+    "fixture": "test_wire"
+  },
+  "brotli": {
+    "version": "1.2.1",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/brotli/1.2.1/",
+    "purpose": "Optional negotiated HTTP versions and content codings outside baseline transport",
+    "fixture": "test_wire"
+  },
+  "zstandard": {
+    "version": "0.26.0",
+    "license": "BSD-3-Clause",
+    "origin": "https://pypi.org/project/zstandard/0.26.0/",
+    "purpose": "Optional negotiated HTTP versions and content codings outside baseline transport",
+    "fixture": "test_wire"
+  },
+  "PyYAML": {
+    "version": "6.0.4",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/PyYAML/6.0.4/",
+    "purpose": "Serialization of non-baseline document, binary or exact numeric types and BSON dependencies",
+    "fixture": "test_payload + test_composition"
+  },
+  "cbor2": {
+    "version": "6.3.0",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/cbor2/6.3.0/",
+    "purpose": "Serialization of non-baseline document, binary or exact numeric types and BSON dependencies",
+    "fixture": "test_payload + test_composition"
+  },
+  "fastavro": {
+    "version": "1.14.0",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/fastavro/1.14.0/",
+    "purpose": "Serialization of non-baseline document, binary or exact numeric types and BSON dependencies",
+    "fixture": "test_payload + test_composition"
+  },
+  "msgpack": {
+    "version": "1.2.4",
+    "license": "Apache-2.0",
+    "origin": "https://pypi.org/project/msgpack/1.2.4/",
+    "purpose": "Serialization of non-baseline document, binary or exact numeric types and BSON dependencies",
+    "fixture": "test_payload + test_composition"
+  },
+  "protobuf": {
+    "version": "7.37.0",
+    "license": "BSD-3-Clause",
+    "origin": "https://pypi.org/project/protobuf/7.37.0/",
+    "purpose": "Serialization of non-baseline document, binary or exact numeric types and BSON dependencies",
+    "fixture": "test_payload + test_composition"
+  },
+  "pyarrow": {
+    "version": "26.0.1",
+    "license": "Apache-2.0",
+    "origin": "https://pypi.org/project/pyarrow/26.0.1/",
+    "purpose": "Serialization of non-baseline document, binary or exact numeric types and BSON dependencies",
+    "fixture": "test_payload + test_composition"
+  },
+  "pyasn1": {
+    "version": "0.6.5",
+    "license": "BSD-2-Clause",
+    "origin": "https://pypi.org/project/pyasn1/0.6.5/",
+    "purpose": "Serialization of non-baseline document, binary or exact numeric types and BSON dependencies",
+    "fixture": "test_payload + test_composition"
+  },
+  "pymongo": {
+    "version": "4.20.3",
+    "license": "Apache-2.0",
+    "origin": "https://pypi.org/project/pymongo/4.20.3/",
+    "purpose": "Serialization of non-baseline document, binary or exact numeric types and BSON dependencies",
+    "fixture": "test_payload + test_composition"
+  },
+  "dnspython": {
+    "version": "2.9.2",
+    "license": "ISC",
+    "origin": "https://pypi.org/project/dnspython/2.9.2/",
+    "purpose": "Serialization of non-baseline document, binary or exact numeric types and BSON dependencies",
+    "fixture": "test_payload + test_composition"
+  },
+  "simplejson": {
+    "version": "4.3.0",
+    "license": "MIT OR AFL-2.1",
+    "origin": "https://pypi.org/project/simplejson/4.3.0/",
+    "purpose": "Serialization of non-baseline document, binary or exact numeric types and BSON dependencies",
+    "fixture": "test_payload + test_composition"
+  },
+  "tomli_w": {
+    "version": "1.2.0",
+    "license": "License :: OSI Approved :: MIT License",
+    "origin": "https://pypi.org/project/tomli_w/1.2.0/",
+    "purpose": "Serialization of non-baseline document, binary or exact numeric types and BSON dependencies",
+    "fixture": "test_payload + test_composition"
+  },
+  "flatbuffers": {
+    "version": "26.12.11",
+    "license": "Apache 2.0",
+    "origin": "https://pypi.org/project/flatbuffers/26.12.11/",
+    "purpose": "Typed binary records and library runtime dependencies without generated vendor code",
+    "fixture": "test_payload.BinarySchemas"
+  },
+  "thriftpy2": {
+    "version": "0.7.3",
+    "license": [
+      "The MIT License (MIT)"
+    ],
+    "origin": "https://pypi.org/project/thriftpy2/0.7.3/",
+    "purpose": "Typed binary records and library runtime dependencies without generated vendor code",
+    "fixture": "test_payload.BinarySchemas"
+  },
+  "ijson": {
+    "version": "3.6.0",
+    "license": "BSD-3-Clause AND ISC",
+    "origin": "https://pypi.org/project/ijson/3.6.0/",
+    "purpose": "Typed binary records and library runtime dependencies without generated vendor code",
+    "fixture": "test_payload.BinarySchemas"
+  },
+  "ply": {
+    "version": "3.11",
+    "license": [
+      "BSD"
+    ],
+    "origin": "https://pypi.org/project/ply/3.11/",
+    "purpose": "Typed binary records and library runtime dependencies without generated vendor code",
+    "fixture": "test_payload.BinarySchemas"
+  },
+  "pycapnp": {
+    "version": "2.3.0",
+    "license": [
+      "BSD-2-Clause"
+    ],
+    "origin": "https://pypi.org/project/pycapnp/2.3.0/",
+    "purpose": "Typed binary records and library runtime dependencies without generated vendor code",
+    "fixture": "test_payload.BinarySchemas"
+  },
+  "Jinja2": {
+    "version": "3.1.6",
+    "license": [
+      "License :: OSI Approved :: BSD License"
+    ],
+    "origin": "https://pypi.org/project/Jinja2/3.1.6/",
+    "purpose": "Typed binary records and library runtime dependencies without generated vendor code",
+    "fixture": "test_payload.BinarySchemas"
+  },
+  "MarkupSafe": {
+    "version": "3.0.4",
+    "license": "BSD-3-Clause",
+    "origin": "https://pypi.org/project/MarkupSafe/3.0.4/",
+    "purpose": "Typed binary records and library runtime dependencies without generated vendor code",
+    "fixture": "test_payload.BinarySchemas"
+  },
+  "graphql-core": {
+    "version": "3.3.2",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/graphql-core/3.3.2/",
+    "purpose": "Read-only syntax validation and RDF parsing beyond JSON syntax",
+    "fixture": "test_protocol + test_payload"
+  },
+  "sqlglot": {
+    "version": "30.40.0",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/sqlglot/30.40.0/",
+    "purpose": "Read-only syntax validation and RDF parsing beyond JSON syntax",
+    "fixture": "test_protocol + test_payload"
+  },
+  "rdflib": {
+    "version": "7.6.0",
+    "license": "BSD-3-Clause",
+    "origin": "https://pypi.org/project/rdflib/7.6.0/",
+    "purpose": "Read-only syntax validation and RDF parsing beyond JSON syntax",
+    "fixture": "test_protocol + test_payload"
+  },
+  "pyparsing": {
+    "version": "3.3.3",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/pyparsing/3.3.3/",
+    "purpose": "Read-only syntax validation and RDF parsing beyond JSON syntax",
+    "fixture": "test_protocol + test_payload"
+  },
+  "jsonpointer": {
+    "version": "3.0.0",
+    "license": "Modified BSD License",
+    "origin": "https://pypi.org/project/jsonpointer/3.0.0/",
+    "purpose": "Pointer extraction and local XML schema checks beyond base XML projection",
+    "fixture": "test_unified + test_payload"
+  },
+  "lxml": {
+    "version": "6.2.1",
+    "license": "BSD-3-Clause",
+    "origin": "https://pypi.org/project/lxml/6.2.1/",
+    "purpose": "Pointer extraction and local XML schema checks beyond base XML projection",
+    "fixture": "test_unified + test_payload"
+  },
+  "hypothesis": {
+    "version": "6.173.3",
+    "license": "MPL-2.0",
+    "origin": "https://pypi.org/project/hypothesis/6.173.3/",
+    "purpose": "Seeded property checking and its container dependency",
+    "fixture": "test_composition"
+  },
+  "sortedcontainers": {
+    "version": "2.4.0",
+    "license": "Apache 2.0",
+    "origin": "https://pypi.org/project/sortedcontainers/2.4.0/",
+    "purpose": "Seeded property checking and its container dependency",
+    "fixture": "test_composition"
+  },
+  "pycurl": {
+    "version": "7.49.1",
+    "license": "LGPL-2.1-only OR MIT",
+    "origin": "https://pypi.org/project/pycurl/7.49.1/",
+    "purpose": "Historical dev5 transport dependency retained in the historical v2 lock. No longer used by dev6+.",
+    "fixture": "test_v2_transport.NetworkProfile"
+  },
+  "Py3AMF": {
+    "version": "0.9.1",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/Py3AMF/0.9.1/",
+    "purpose": "Optional data-only RPC adapter and its dependencies",
+    "fixture": "test_post_v3_legacy"
+  },
+  "defusedxml": {
+    "version": "0.7.1",
+    "license": "PSF-2.0",
+    "origin": "https://pypi.org/project/defusedxml/0.7.1/",
+    "purpose": "Optional data-only RPC adapter and its dependencies",
+    "fixture": "test_post_v3_legacy"
+  },
+  "python-hessian": {
+    "version": "1.2.0",
+    "license": "BSD",
+    "origin": "https://pypi.org/project/python-hessian/1.2.0/",
+    "purpose": "Optional data-only RPC adapter and its dependencies",
+    "fixture": "test_post_v3_legacy"
+  },
+  "six": {
+    "version": "1.17.0",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/six/1.17.0/",
+    "purpose": "Optional data-only RPC adapter and its dependencies",
+    "fixture": "test_post_v3_legacy"
+  },
+  "thrift": {
+    "version": "0.25.0",
+    "license": "Apache-2.0",
+    "origin": "https://pypi.org/project/thrift/0.25.0/",
+    "purpose": "Typed Thrift messages and JSONPath extraction in v4 profiles",
+    "fixture": "test_post_v3_thrift"
+  },
+  "jsonpath-rfc9535": {
+    "version": "2.2.0",
+    "license": "MIT",
+    "origin": "https://pypi.org/project/jsonpath-rfc9535/2.2.0/",
+    "purpose": "Typed Thrift messages and JSONPath extraction in v4 profiles",
+    "fixture": "test_post_v3_flow"
+  },
+  "regex": {
+    "version": "2026.12.10",
+    "license": "Apache-2.0 AND CNRI-Python",
+    "origin": "https://pypi.org/project/regex/2026.12.10/",
+    "purpose": "Typed Thrift messages and JSONPath extraction in v4 profiles",
+    "fixture": "test_post_v3_flow"
+  }
+}

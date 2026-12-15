@@ -1,0 +1,222 @@
+{
+  "ascii": {
+    "hex": "410a7e",
+    "text": "A\n~",
+    "reference": "ascii"
+  },
+  "cp1250": {
+    "hex": "a3",
+    "text": "Ł",
+    "reference": "cp1250"
+  },
+  "cp1251": {
+    "hex": "c6",
+    "text": "Ж",
+    "reference": "cp1251"
+  },
+  "cp1252": {
+    "hex": "80",
+    "text": "€",
+    "reference": "cp1252"
+  },
+  "cp1253": {
+    "hex": "d9",
+    "text": "Ω",
+    "reference": "cp1253"
+  },
+  "cp1254": {
+    "hex": "f0",
+    "text": "ğ",
+    "reference": "cp1254"
+  },
+  "cp1255": {
+    "hex": "e0",
+    "text": "א",
+    "reference": "cp1255"
+  },
+  "cp1256": {
+    "hex": "81",
+    "text": "پ",
+    "reference": "cp1256"
+  },
+  "cp1257": {
+    "hex": "c2",
+    "text": "Ā",
+    "reference": "cp1257"
+  },
+  "cp1258": {
+    "hex": "f0",
+    "text": "đ",
+    "reference": "cp1258"
+  },
+  "iso8859-1": {
+    "hex": "e9",
+    "text": "é",
+    "reference": "iso8859-1"
+  },
+  "iso8859-2": {
+    "hex": "a3",
+    "text": "Ł",
+    "reference": "iso8859-2"
+  },
+  "iso8859-3": {
+    "hex": "a1",
+    "text": "Ħ",
+    "reference": "iso8859-3"
+  },
+  "iso8859-4": {
+    "hex": "c0",
+    "text": "Ā",
+    "reference": "iso8859-4"
+  },
+  "iso8859-5": {
+    "hex": "cf",
+    "text": "Я",
+    "reference": "iso8859-5"
+  },
+  "iso8859-6": {
+    "hex": "d9",
+    "text": "ع",
+    "reference": "iso8859-6"
+  },
+  "iso8859-7": {
+    "hex": "d9",
+    "text": "Ω",
+    "reference": "iso8859-7"
+  },
+  "iso8859-8": {
+    "hex": "e0",
+    "text": "א",
+    "reference": "iso8859-8"
+  },
+  "iso8859-9": {
+    "hex": "f0",
+    "text": "ğ",
+    "reference": "iso8859-9"
+  },
+  "iso8859-10": {
+    "hex": "af",
+    "text": "Ŋ",
+    "reference": "iso8859-10"
+  },
+  "iso8859-11": {
+    "hex": "a1",
+    "text": "ก",
+    "reference": "iso8859-11"
+  },
+  "iso8859-13": {
+    "hex": "c2",
+    "text": "Ā",
+    "reference": "iso8859-13"
+  },
+  "iso8859-14": {
+    "hex": "d0",
+    "text": "Ŵ",
+    "reference": "iso8859-14"
+  },
+  "iso8859-15": {
+    "hex": "a4",
+    "text": "€",
+    "reference": "iso8859-15"
+  },
+  "iso8859-16": {
+    "hex": "aa",
+    "text": "Ș",
+    "reference": "iso8859-16"
+  },
+  "big5": {
+    "hex": "ba7e",
+    "text": "漢",
+    "reference": "big5"
+  },
+  "gb18030": {
+    "hex": "9d68",
+    "text": "漢",
+    "reference": "gb18030"
+  },
+  "gbk": {
+    "hex": "9d68",
+    "text": "漢",
+    "reference": "gbk"
+  },
+  "euc_kr": {
+    "hex": "c7d1",
+    "text": "한",
+    "reference": "EUC-KR"
+  },
+  "shift_jis": {
+    "hex": "9085",
+    "text": "水",
+    "reference": "SHIFT_JIS"
+  },
+  "euc_jp": {
+    "hex": "bfe5",
+    "text": "水",
+    "reference": "EUC-JP"
+  },
+  "shift_jis_2004": {
+    "hex": "9085",
+    "text": "水",
+    "reference": "SHIFT_JISX0213"
+  },
+  "euc_jis_2004": {
+    "hex": "bfe5",
+    "text": "水",
+    "reference": "EUC-JISX0213"
+  },
+  "shift_jisx0213": {
+    "hex": "9085",
+    "text": "水",
+    "reference": "SHIFT_JISX0213"
+  },
+  "euc_jisx0213": {
+    "hex": "bfe5",
+    "text": "水",
+    "reference": "EUC-JISX0213"
+  },
+  "utf-8": {
+    "hex": "d8a2d8a8e2808fe6b0b465cc81f09f8c90",
+    "text": "آب‏水é🌐",
+    "reference": "utf-8"
+  },
+  "utf-7": {
+    "hex": "2b426949474b4341506244512d652b41774859504e38512d",
+    "text": "آب‏水é🌐",
+    "reference": "utf-7"
+  },
+  "utf-16": {
+    "hex": "fffe220628060f20346c650001033cd810df",
+    "text": "آب‏水é🌐",
+    "reference": "utf-16"
+  },
+  "utf-32": {
+    "hex": "fffe000022060000280600000f200000346c0000650000000103000010f30100",
+    "text": "آب‏水é🌐",
+    "reference": "utf-32"
+  },
+  "utf-16-le": {
+    "hex": "220628060f20346c650001033cd810df",
+    "text": "آب‏水é🌐",
+    "reference": "utf-16LE"
+  },
+  "utf-16-be": {
+    "hex": "06220628200f6c3400650301d83cdf10",
+    "text": "آب‏水é🌐",
+    "reference": "utf-16BE"
+  },
+  "utf-32-le": {
+    "hex": "22060000280600000f200000346c0000650000000103000010f30100",
+    "text": "آب‏水é🌐",
+    "reference": "utf-32LE"
+  },
+  "utf-32-be": {
+    "hex": "00000622000006280000200f00006c3400000065000003010001f310",
+    "text": "آب‏水é🌐",
+    "reference": "utf-32BE"
+  },
+  "utf-8-sig": {
+    "hex": "efbbbfd8a2d8a8e2808fe6b0b465cc81f09f8c90",
+    "text": "آب‏水é🌐",
+    "reference": "UTF-8 + BOM"
+  }
+}

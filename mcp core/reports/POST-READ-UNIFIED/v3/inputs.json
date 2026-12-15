@@ -1,0 +1,46 @@
+{
+ "attachments": {
+  "REQUIREMENT-INVENTORY.json": "55e7e4adca76d9c3d71b930977a82afc6c508830185df8291bae7ab7d12cbf80",
+  "ACCEPTANCE-DESIGN-v3.0.md": "7143e9efc5e9f4c793e8313c6b2326f044c33810c754de179931eebcffb25cd2",
+  "APPROVED-SCOPE-v2.0.md": "f8c7985fc16d608586cf79b43cc84997de97233f676952a29725f6eef767a082",
+  "SHAHAB-POST-READ-UNIFIED-v3.0-CODEX-MISSION.md": "0eecd6317a2a61843e890f5a218c8cc269554ae5e623fb058f61bcfb985e907e"
+ },
+ "reference": {
+  "source_archive": "SHAHAB-POST-READ-UNIFIED-v3.0-CODEX-MISSION.zip",
+  "source_commit": "5f31cc4aa647822921a97ddbd2ad1f981adce7b1",
+  "status": "ORIGINAL_MISSION_APPENDICES_EXTRACTED_WITHOUT_CHANGES",
+  "files": [
+   {
+    "path": "baseline/COVERAGE_MATRIX-dev5.json",
+    "size_bytes": 195847,
+    "sha256": "12dd118025850a0e0ea94aca2145b7d32d0df58a31f74af99a4e6c1d66fa3895"
+   },
+   {
+    "path": "baseline/HISTORICAL-GAPS-v2.3.md",
+    "size_bytes": 44361,
+    "sha256": "6e95ce8324e7f885f41b3f3e60309b0520d4275257b09c2c58b921294269ab83"
+   },
+   {
+    "path": "baseline/PR20-BASELINE.md",
+    "size_bytes": 6018,
+    "sha256": "d18f2709d8169a8ac0c510bf1554b7cce9dd1277a7258120bf62c9e6c5e85d94"
+   },
+   {
+    "path": "reference/HISTORICAL-REGRESSION-PROVENANCE.json",
+    "size_bytes": 919,
+    "sha256": "e6f5f9546aa7e06c3ee6320f15090da26c7c32d4b6be9ba5d2ca23e444313891"
+   },
+   {
+    "path": "reference/POST-CONTRACT-EVIDENCE.json",
+    "size_bytes": 168802,
+    "sha256": "204eb1b8da69931ae3c030d5787f0c831fc199b5dd13c53036024cfe6572beee"
+   },
+   {
+    "path": "reference/historical-regression-ids.txt",
+    "size_bytes": 13448,
+    "sha256": "1ff4f07d1911aebb2d14907c27fbbb6256ef639bdd292fe3e56fe315701144a5"
+   }
+  ]
+ },
+ "verified_design_bodies": 168
+}

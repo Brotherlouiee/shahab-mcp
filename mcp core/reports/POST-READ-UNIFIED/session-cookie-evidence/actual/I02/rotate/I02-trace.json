@@ -1,0 +1,36 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/fa/page/100550.html",
+      "cookie_names": []
+    },
+    {
+      "method": "GET",
+      "path": "/fa/index.php",
+      "cookie_names": [
+        "SAMANPORTALSID",
+        "TO01fe85e3",
+        "cookiesession1"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/fa/page/100550.html",
+      "cookie_names": [
+        "SAMANPORTALSID",
+        "TO01fe85e3",
+        "cookiesession1",
+        "www_tourismbank_ir_analytic_key"
+      ]
+    }
+  ],
+  "requests_count": 3,
+  "receipts_count": 3,
+  "records": 20,
+  "fields": 6,
+  "technical": "ok",
+  "complete_one_page": true,
+  "foreign_requests": 0,
+  "raw_secret_leaks": 0
+}

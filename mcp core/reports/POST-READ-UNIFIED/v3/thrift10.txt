@@ -1,0 +1,10 @@
+test_before_dispatch (test_post_v3_thrift.Thrift.test_before_dispatch) ... ok
+test_host (test_post_v3_thrift.Thrift.test_host) ... ok
+test_independent (test_post_v3_thrift.Thrift.test_independent) ... ok
+test_negative (test_post_v3_thrift.Thrift.test_negative) ... ok
+test_proper_prefixes (test_post_v3_thrift.Thrift.test_proper_prefixes) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.736s
+
+OK

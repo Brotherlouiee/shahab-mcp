@@ -1,0 +1,64 @@
+test_cumulative_ratio (test_post_v3_wire.MemberTests.test_cumulative_ratio) ... ok
+test_exact_limit (test_post_v3_wire.MemberTests.test_exact_limit) ... ERROR
+test_host_stack (test_post_v3_wire.MemberTests.test_host_stack) ... 
+  test_host_stack (test_post_v3_wire.MemberTests.test_host_stack) (encoding='deflate, gzip', valid=True) ... ERROR
+  test_host_stack (test_post_v3_wire.MemberTests.test_host_stack) (encoding='Deflate,\tGZIP', valid=True) ... ERROR
+test_invalid_suffix (test_post_v3_wire.MemberTests.test_invalid_suffix) ... ok
+
+======================================================================
+ERROR: test_exact_limit (test_post_v3_wire.MemberTests.test_exact_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "CORE/tests_candidate/test_post_v3_wire.py", line 19, in test_exact_limit
+    self.assertEqual(decode(packed, ["gzip"], len(DATA), 100), DATA)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post3/lib/python3.12/site-packages/shahab_mcp_core/read_wire.py", line 61, in decode
+    check(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail)
+  File "/tmp/post3/lib/python3.12/site-packages/shahab_mcp_core/read_codec.py", line 19, in _require
+    raise ValueError("invalid_read_contract")
+ValueError: invalid_read_contract
+
+======================================================================
+ERROR: test_host_stack (test_post_v3_wire.MemberTests.test_host_stack) (encoding='deflate, gzip', valid=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "CORE/tests_candidate/test_post_v3_wire.py", line 57, in test_host_stack
+    self.assertEqual(search(app).status, "ok")
+                     ^^^^^^^^^^^
+  File "CORE/tests_candidate/test_read_flow.py", line 124, in search
+    return adapter._read_contract("branches",FILTERS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post3/lib/python3.12/site-packages/shahab_mcp_core/adapter_base.py", line 45, in _read_contract
+    return execute(self.client, self.session_id, operation, filters, limit=limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post3/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 171, in execute
+    return _steps(scoped, session, run, rule, limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post3/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 193, in _steps
+    raise failure
+shahab_mcp_core.source.SourceError: invalid_read_flow
+
+======================================================================
+ERROR: test_host_stack (test_post_v3_wire.MemberTests.test_host_stack) (encoding='Deflate,\tGZIP', valid=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "CORE/tests_candidate/test_post_v3_wire.py", line 57, in test_host_stack
+    self.assertEqual(search(app).status, "ok")
+                     ^^^^^^^^^^^
+  File "CORE/tests_candidate/test_read_flow.py", line 124, in search
+    return adapter._read_contract("branches",FILTERS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post3/lib/python3.12/site-packages/shahab_mcp_core/adapter_base.py", line 45, in _read_contract
+    return execute(self.client, self.session_id, operation, filters, limit=limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post3/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 171, in execute
+    return _steps(scoped, session, run, rule, limit)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/post3/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 193, in _steps
+    raise failure
+shahab_mcp_core.source.SourceError: unsupported_content_encoding
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.145s
+
+FAILED (errors=3)

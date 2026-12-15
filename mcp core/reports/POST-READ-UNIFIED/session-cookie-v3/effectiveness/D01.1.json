@@ -1,0 +1,9 @@
+{
+  "requirement": "D01.1",
+  "method": "Frozen ordered multimap vectors compare exact order, empties and repeats; compare with deliberately reordered/deduplicated observed output to show oracle distinguishes.",
+  "tests": [
+    "E07",
+    "E08"
+  ],
+  "expected": "All named baseline and negative controls pass; independently observed contrast changes result as predicted. Missing evidence, circular oracle, skip, crash or unsupported assertion => NOT ACCEPTABLE."
+}

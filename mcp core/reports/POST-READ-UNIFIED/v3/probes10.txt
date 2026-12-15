@@ -1,0 +1,20 @@
+test_canonical (__main__.Probe.test_canonical) ... ok
+test_decimal (__main__.Probe.test_decimal) ... ok
+test_prefixes (__main__.Probe.test_prefixes) ... /tmp/post10/lib/python3.12/site-packages/pyamf/util/__init__.py:217: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  datetime.datetime.utcfromtimestamp(-31536000.0)
+ok
+test_sequence (__main__.Probe.test_sequence) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.143s
+
+OK
+RFC8259 seed=8259 positive=256 escaped-duplicate=256
+amf0 222291e13a6f2c425f08fe0e13fa6cd18263ea32278370837bb4948d567f31b4 78 proper prefixes
+amf3 898d3e907010be2096f22e61b75c22b760d1fa5e04594ca931fdcf4ffe70014e 63 proper prefixes
+hessian1 0a761e79a457f4111e0f8a7a76737992dcfe57bf997ed4fca14686ef4eeaab74 89 proper prefixes
+burlap 0c20ae672e51b9d3514236806323f7937286b47a2231116c4eda39b2a0c4348e 257 proper prefixes
+thrift-binary 636617c0f61d849c231f2da6428028dae9b7ebbfa167c9f889cea651d92e2ea1 59 proper prefixes
+thrift-compact dcdad55ba5d1573db0a8c141e9ce089abe29004d314ee01da4f0f4f5b1d29176 32 proper prefixes
+thrift-json 60b5453d73d93240c0fe818b1277166889f94d1d19a88aaf94131df8d3da0598 118 proper prefixes
+libcbor 0162686982f4f64200ff [(0, 1, b'\x01'), (3, 3, b'bhi'), (4, 3, b'\x82\xf4\xf6'), (2, 3, b'B\x00\xff')]

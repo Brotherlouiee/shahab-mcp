@@ -34,12 +34,18 @@ class AdapterBase:
             blocked=exc.code in {"blocked","blocked_destination","deadline_exceeded","timeout","network_unavailable","transport_error","dns_error","tls_error","redirect_limit","redirect_loop","redirect_invalid","redirect_unauthorized","redirect_authorization_error","request_budget_exhausted","request_budget_authority_unavailable","request_budget_authority_error"} or exc.status_code in {401,403,429}
             details={"code":exc.code,"message":"Public source could not be read or validated",
                 "network_attempts":str(exc.network_attempts),"response_body_bytes":str(exc.response_body_bytes)}
+            if hasattr(exc,"diagnostic"):
+                details["diagnostic_json"] = json.dumps(exc.diagnostic,separators=(",",":"))
             if exc.redirect_chain:details["redirect_chain_json"]=json.dumps(exc.redirect_chain,ensure_ascii=False,separators=(",",":"))
             return response("blocked" if blocked else "error",freshness="offline",warnings=[exc.code],error=details)
         except (ValueError,KeyError,TypeError) as exc:
             return response("error",warnings=["invalid_source_or_argument",type(exc).__name__],error={"code":"invalid_source_or_argument","message":"Source data or arguments could not be validated"})
         except Exception as exc:
             return response("error",warnings=["adapter_unexpected_error",type(exc).__name__],error={"code":"adapter_unexpected_error","message":"Adapter could not safely process the public source"})
+    def _read_contract(self, operation, filters, *, limit=1024):
+        from .read_flow import execute
+        return execute(self.client, self.session_id, operation, filters, limit=limit)
+
     def _urls(self, route: str) -> list[str]:return list(self.bank.source_routes.get(route,[]))
     def _fetch(self,url: str,*,operation="read_source",redirect_authorizer=None,**kwargs):
         # Core routes fail closed on redirects unless a trusted caller supplies

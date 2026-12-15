@@ -1,0 +1,964 @@
+[
+ {
+  "id": "U01",
+  "capability": "Global acceptance gate",
+  "applicability": "REQUIRED",
+  "status": "PARTIAL",
+  "criteria_sha256": "36e92d3f0228296d319e80bcb56f35610aa22dc251b100001dd53909e5f32c2a",
+  "design_heading": "## U01",
+  "amendments": [
+   "R17"
+  ],
+  "implementation_path": [
+   "scripts/post_candidate.py"
+  ],
+  "coverage": "No new direct credit",
+  "tests": [],
+  "historical_test_links": [],
+  "actual": {},
+  "test_paths": [],
+  "related_fault_runs": [],
+  "residual": "Inventory and body digest checks in v3/inputs.json. Independent behavior and trace freeze open.",
+  "review_boundary": null,
+  "baseline_status": null,
+  "historical_implementation": null,
+  "historical_residual": null,
+  "navigation_label": "Inventory integrity"
+ },
+ {
+  "id": "U02",
+  "capability": "Global acceptance gate",
+  "applicability": "REQUIRED",
+  "status": "PARTIAL",
+  "criteria_sha256": "78b8af667b5d3d15599622a28875aef2a31704e8224110b00ff8ffbf3c65a282",
+  "design_heading": "## U02",
+  "amendments": [],
+  "implementation_path": [
+   "src/shahab_mcp_core/read_wire.py",
+   "src/shahab_mcp_core/source.py"
+  ],
+  "coverage": "Developer evidence only",
+  "tests": [
+   "test_post_v3_pool.Pool.test_idle_cancel",
+   "test_post_v3_pool.Pool.test_malformed",
+   "test_post_v3_pool.Pool.test_pool",
+   "test_post_v3_tunnel.TunnelTests.test_forward",
+   "test_wire.WireTests.test_compression",
+   "test_wire.WireTests.test_loopback",
+   "test_wire.WireTests.test_private_before_connect",
+   "test_wire.WireTests.test_version_denial"
+  ],
+  "historical_test_links": [],
+  "actual": {
+   "test_post_v3_pool.Pool.test_idle_cancel": {
+    "log": "v3/full10.txt",
+    "line": 49,
+    "result": "OK"
+   },
+   "test_post_v3_pool.Pool.test_malformed": {
+    "log": "v3/full10.txt",
+    "line": 50,
+    "result": "OK"
+   },
+   "test_post_v3_pool.Pool.test_pool": {
+    "log": "v3/full10.txt",
+    "line": 51,
+    "result": "OK"
+   },
+   "test_post_v3_tunnel.TunnelTests.test_forward": {
+    "log": "v3/full10.txt",
+    "line": 67,
+    "result": "OK"
+   },
+   "test_wire.WireTests.test_compression": {
+    "log": "v3/full10.txt",
+    "line": 239,
+    "result": "OK"
+   },
+   "test_wire.WireTests.test_loopback": {
+    "log": "v3/full10.txt",
+    "line": 240,
+    "result": "OK"
+   },
+   "test_wire.WireTests.test_private_before_connect": {
+    "log": "v3/full10.txt",
+    "line": 241,
+    "result": "OK"
+   },
+   "test_wire.WireTests.test_version_denial": {
+    "log": "v3/full10.txt",
+    "line": 242,
+    "result": "OK"
+   }
+  },
+  "test_paths": [
+   "tests_candidate/test_post_v3_pool.py",
+   "tests_candidate/test_post_v3_tunnel.py",
+   "tests_candidate/test_wire.py"
+  ],
+  "related_fault_runs": [
+   12
+  ],
+  "residual": "Loopback version tests plus direct/proxy fixtures. Independent per-version lane verification open.",
+  "review_boundary": null,
+  "baseline_status": null,
+  "historical_implementation": null,
+  "historical_residual": null,
+  "navigation_label": "HTTP versions and TLS"
+ },
+ {
+  "id": "U03",
+  "capability": "Global acceptance gate",
+  "applicability": "REQUIRED",
+  "status": "PARTIAL",
+  "criteria_sha256": "a49c0a74ce30212ef6749457b663f4dc813b4368911b93892c3f46f91861584e",
+  "design_heading": "## U03",
+  "amendments": [
+   "R14"
+  ],
+  "implementation_path": [
+   "src/shahab_mcp_core/read_payload.py",
+   "src/shahab_mcp_core/read_binary.py",
+   "src/shahab_mcp_core/read_legacy.py",
+   "src/shahab_mcp_core/read_thrift.py"
+  ],
+  "coverage": "Developer evidence only",
+  "tests": [
+   "test_post_v3_cbor.SequenceTests.test_backpressure",
+   "test_post_v3_cbor.SequenceTests.test_golden",
+   "test_post_v3_cbor.SequenceTests.test_host",
+   "test_post_v3_cbor.SequenceTests.test_incomplete_fourth",
+   "test_post_v3_cbor.SequenceTests.test_split_and_budget",
+   "test_post_v3_legacy.Legacy.test_denials",
+   "test_post_v3_legacy.Legacy.test_independent",
+   "test_post_v3_legacy.Legacy.test_no_class_lookup",
+   "test_post_v3_legacy.Legacy.test_reject_invalid",
+   "test_post_v3_legacy.Legacy.test_wire",
+   "test_post_v3_legacy.LegacySDK.test_stdio",
+   "test_post_v3_text.TextTests.test_bad_encoding",
+   "test_post_v3_text.TextTests.test_encodings",
+   "test_post_v3_text.TextTests.test_html_inert",
+   "test_post_v3_text.TextTests.test_vendor",
+   "test_post_v3_text.TextTests.test_xml",
+   "test_post_v3_text.TypedJSON.test_exact",
+   "test_post_v3_text.TypedJSON.test_schema",
+   "test_post_v3_thrift.Thrift.test_before_dispatch",
+   "test_post_v3_thrift.Thrift.test_host",
+   "test_post_v3_thrift.Thrift.test_independent",
+   "test_post_v3_thrift.Thrift.test_negative",
+   "test_post_v3_thrift.Thrift.test_proper_prefixes"
+  ],
+  "historical_test_links": [],
+  "actual": {
+   "test_post_v3_cbor.SequenceTests.test_backpressure": {
+    "log": "v3/full10.txt",
+    "line": 20,
+    "result": "OK"
+   },
+   "test_post_v3_cbor.SequenceTests.test_golden": {
+    "log": "v3/full10.txt",
+    "line": 21,
+    "result": "OK"
+   },
+   "test_post_v3_cbor.SequenceTests.test_host": {
+    "log": "v3/full10.txt",
+    "line": 22,
+    "result": "OK"
+   },
+   "test_post_v3_cbor.SequenceTests.test_incomplete_fourth": {
+    "log": "v3/full10.txt",
+    "line": 23,
+    "result": "OK"
+   },
+   "test_post_v3_cbor.SequenceTests.test_split_and_budget": {
+    "log": "v3/full10.txt",
+    "line": 24,
+    "result": "OK"
+   },
+   "test_post_v3_legacy.Legacy.test_denials": {
+    "log": "v3/full10.txt",
+    "line": 32,
+    "result": "OK"
+   },
+   "test_post_v3_legacy.Legacy.test_independent": {
+    "log": "v3/full10.txt",
+    "line": 33,
+    "result": "OK"
+   },
+   "test_post_v3_legacy.Legacy.test_no_class_lookup": {
+    "log": "v3/full10.txt",
+    "line": 36,
+    "result": "OK"
+   },
+   "test_post_v3_legacy.Legacy.test_reject_invalid": {
+    "log": "v3/full10.txt",
+    "line": 37,
+    "result": "OK"
+   },
+   "test_post_v3_legacy.Legacy.test_wire": {
+    "log": "v3/full10.txt",
+    "line": 38,
+    "result": "OK"
+   },
+   "test_post_v3_legacy.LegacySDK.test_stdio": {
+    "log": "v3/full10.txt",
+    "line": 39,
+    "result": "OK"
+   },
+   "test_post_v3_text.TextTests.test_bad_encoding": {
+    "log": "v3/full10.txt",
+    "line": 55,
+    "result": "OK"
+   },
+   "test_post_v3_text.TextTests.test_encodings": {
+    "log": "v3/full10.txt",
+    "line": 56,
+    "result": "OK"
+   },
+   "test_post_v3_text.TextTests.test_html_inert": {
+    "log": "v3/full10.txt",
+    "line": 57,
+    "result": "OK"
+   },
+   "test_post_v3_text.TextTests.test_vendor": {
+    "log": "v3/full10.txt",
+    "line": 58,
+    "result": "OK"
+   },
+   "test_post_v3_text.TextTests.test_xml": {
+    "log": "v3/full10.txt",
+    "line": 59,
+    "result": "OK"
+   },
+   "test_post_v3_text.TypedJSON.test_exact": {
+    "log": "v3/full10.txt",
+    "line": 60,
+    "result": "OK"
+   },
+   "test_post_v3_text.TypedJSON.test_schema": {
+    "log": "v3/full10.txt",
+    "line": 61,
+    "result": "OK"
+   },
+   "test_post_v3_thrift.Thrift.test_before_dispatch": {
+    "log": "v3/full10.txt",
+    "line": 62,
+    "result": "OK"
+   },
+   "test_post_v3_thrift.Thrift.test_host": {
+    "log": "v3/full10.txt",
+    "line": 63,
+    "result": "OK"
+   },
+   "test_post_v3_thrift.Thrift.test_independent": {
+    "log": "v3/full10.txt",
+    "line": 64,
+    "result": "OK"
+   },
+   "test_post_v3_thrift.Thrift.test_negative": {
+    "log": "v3/full10.txt",
+    "line": 65,
+    "result": "OK"
+   },
+   "test_post_v3_thrift.Thrift.test_proper_prefixes": {
+    "log": "v3/full10.txt",
+    "line": 66,
+    "result": "OK"
+   }
+  },
+  "test_paths": [
+   "tests_candidate/test_post_v3_cbor.py",
+   "tests_candidate/test_post_v3_legacy.py",
+   "tests_candidate/test_post_v3_text.py",
+   "tests_candidate/test_post_v3_thrift.py"
+  ],
+  "related_fault_runs": [
+   1,
+   5,
+   7,
+   8
+  ],
+  "residual": "Codec probes and Java vectors. Full independent property inventory unavailable.",
+  "review_boundary": null,
+  "baseline_status": null,
+  "historical_implementation": null,
+  "historical_residual": null,
+  "navigation_label": "Codec evidence"
+ },
+ {
+  "id": "U04",
+  "capability": "Global acceptance gate",
+  "applicability": "REQUIRED",
+  "status": "PARTIAL",
+  "criteria_sha256": "3e148b11da91bb8d1193d40067e064b8ee21818ce398d2c91a85c5c8d00a06e2",
+  "design_heading": "## U04",
+  "amendments": [],
+  "implementation_path": [
+   "src/shahab_mcp_core/read_protocol.py",
+   "src/shahab_mcp_core/read_plan.py",
+   "src/shahab_mcp_core/read_legacy.py"
+  ],
+  "coverage": "Developer evidence only",
+  "tests": [
+   "test_post_v3_legacy.Legacy.test_denials",
+   "test_post_v3_legacy.Legacy.test_independent",
+   "test_post_v3_legacy.Legacy.test_no_class_lookup",
+   "test_post_v3_legacy.Legacy.test_reject_invalid",
+   "test_post_v3_legacy.Legacy.test_wire",
+   "test_post_v3_legacy.LegacySDK.test_stdio",
+   "test_v2_protocol.ProtocolV2.test_batch",
+   "test_v2_protocol.ProtocolV2.test_http_batch",
+   "test_v2_protocol.ProtocolV2.test_odata",
+   "test_v2_protocol.ProtocolV2.test_partial_search",
+   "test_v2_protocol.ProtocolV2.test_persisted",
+   "test_v2_protocol.ProtocolV2.test_sparql",
+   "test_v2_protocol.ProtocolV2.test_wsdl"
+  ],
+  "historical_test_links": [],
+  "actual": {
+   "test_post_v3_legacy.Legacy.test_denials": {
+    "log": "v3/full10.txt",
+    "line": 32,
+    "result": "OK"
+   },
+   "test_post_v3_legacy.Legacy.test_independent": {
+    "log": "v3/full10.txt",
+    "line": 33,
+    "result": "OK"
+   },
+   "test_post_v3_legacy.Legacy.test_no_class_lookup": {
+    "log": "v3/full10.txt",
+    "line": 36,
+    "result": "OK"
+   },
+   "test_post_v3_legacy.Legacy.test_reject_invalid": {
+    "log": "v3/full10.txt",
+    "line": 37,
+    "result": "OK"
+   },
+   "test_post_v3_legacy.Legacy.test_wire": {
+    "log": "v3/full10.txt",
+    "line": 38,
+    "result": "OK"
+   },
+   "test_post_v3_legacy.LegacySDK.test_stdio": {
+    "log": "v3/full10.txt",
+    "line": 39,
+    "result": "OK"
+   },
+   "test_v2_protocol.ProtocolV2.test_batch": {
+    "log": "v3/full10.txt",
+    "line": 178,
+    "result": "OK"
+   },
+   "test_v2_protocol.ProtocolV2.test_http_batch": {
+    "log": "v3/full10.txt",
+    "line": 179,
+    "result": "OK"
+   },
+   "test_v2_protocol.ProtocolV2.test_odata": {
+    "log": "v3/full10.txt",
+    "line": 180,
+    "result": "OK"
+   },
+   "test_v2_protocol.ProtocolV2.test_partial_search": {
+    "log": "v3/full10.txt",
+    "line": 181,
+    "result": "OK"
+   },
+   "test_v2_protocol.ProtocolV2.test_persisted": {
+    "log": "v3/full10.txt",
+    "line": 182,
+    "result": "OK"
+   },
+   "test_v2_protocol.ProtocolV2.test_sparql": {
+    "log": "v3/full10.txt",
+    "line": 183,
+    "result": "OK"
+   },
+   "test_v2_protocol.ProtocolV2.test_wsdl": {
+    "log": "v3/full10.txt",
+    "line": 184,
+    "result": "OK"
+   }
+  },
+  "test_paths": [
+   "tests_candidate/test_post_v3_legacy.py",
+   "tests_candidate/test_v2_protocol.py"
+  ],
+  "related_fault_runs": [
+   7
+  ],
+  "residual": "Selected envelopes and transport. C07 and protocol coverage unresolved.",
+  "review_boundary": null,
+  "baseline_status": null,
+  "historical_implementation": null,
+  "historical_residual": null,
+  "navigation_label": "Read protocols"
+ },
+ {
+  "id": "U05",
+  "capability": "Global acceptance gate",
+  "applicability": "REQUIRED",
+  "status": "PARTIAL",
+  "criteria_sha256": "fcac7d3bfdeb1143b440025db20e98cae3c1e606170a6d62228ff579b9601b57",
+  "design_heading": "## U05",
+  "amendments": [],
+  "implementation_path": [
+   "src/shahab_mcp_core/read_fields.py",
+   "src/shahab_mcp_core/read_plan.py"
+  ],
+  "coverage": "Developer evidence only",
+  "tests": [
+   "test_post_v3_catalogue.Catalogue.test_all_fields",
+   "test_v2_bindings.Bindings.test_controls"
+  ],
+  "historical_test_links": [],
+  "actual": {
+   "test_post_v3_catalogue.Catalogue.test_all_fields": {
+    "log": "v3/full10.txt",
+    "line": 19,
+    "result": "OK"
+   },
+   "test_v2_bindings.Bindings.test_controls": {
+    "log": "v3/full10.txt",
+    "line": 170,
+    "result": "OK"
+   }
+  },
+  "test_paths": [
+   "tests_candidate/test_post_v3_catalogue.py",
+   "tests_candidate/test_v2_bindings.py"
+  ],
+  "related_fault_runs": [
+   4
+  ],
+  "residual": "Exact synthetic multimap. Browser control matrix incomplete.",
+  "review_boundary": null,
+  "baseline_status": null,
+  "historical_implementation": null,
+  "historical_residual": null,
+  "navigation_label": "Ordered controls"
+ },
+ {
+  "id": "U06",
+  "capability": "Global acceptance gate",
+  "applicability": "REQUIRED",
+  "status": "PARTIAL",
+  "criteria_sha256": "d566bbe89250c8b14bea61e1d0b98b2fcd5a8066b256260d1fa7d18bb6ed1d90",
+  "design_heading": "## U06",
+  "amendments": [],
+  "implementation_path": [
+   "src/shahab_mcp_core/read_plan.py",
+   "src/shahab_mcp_core/read_cookies.py"
+  ],
+  "coverage": "Developer evidence only",
+  "tests": [
+   "test_post_v3_cookie_scope.SlotTests.test_default_path",
+   "test_post_v3_cookie_scope.SlotTests.test_equal_values",
+   "test_post_v3_flow.Flow.test_binding",
+   "test_v2_bindings.Bindings.test_parallel_grants"
+  ],
+  "historical_test_links": [],
+  "actual": {
+   "test_post_v3_cookie_scope.SlotTests.test_default_path": {
+    "log": "v3/full10.txt",
+    "line": 25,
+    "result": "OK"
+   },
+   "test_post_v3_cookie_scope.SlotTests.test_equal_values": {
+    "log": "v3/full10.txt",
+    "line": 26,
+    "result": "OK"
+   },
+   "test_post_v3_flow.Flow.test_binding": {
+    "log": "v3/full10.txt",
+    "line": 27,
+    "result": "OK"
+   },
+   "test_v2_bindings.Bindings.test_parallel_grants": {
+    "log": "v3/full10.txt",
+    "line": 174,
+    "result": "OK"
+   }
+  },
+  "test_paths": [
+   "tests_candidate/test_post_v3_cookie_scope.py",
+   "tests_candidate/test_post_v3_flow.py",
+   "tests_candidate/test_v2_bindings.py"
+  ],
+  "related_fault_runs": [
+   6,
+   9
+  ],
+  "residual": "Typed binding and scoped sessions. Parallel and rotation evidence incomplete.",
+  "review_boundary": null,
+  "baseline_status": null,
+  "historical_implementation": null,
+  "historical_residual": null,
+  "navigation_label": "Flow and session"
+ },
+ {
+  "id": "U07",
+  "capability": "Global acceptance gate",
+  "applicability": "REQUIRED",
+  "status": "PARTIAL",
+  "criteria_sha256": "b37d20c62ea3c87e4f8a045fae4b1c7c74414bc033fc162f295ecf44fde5946c",
+  "design_heading": "## U07",
+  "amendments": [],
+  "implementation_path": [
+   "src/shahab_mcp_core/read_result.py",
+   "src/shahab_mcp_core/read_plan.py"
+  ],
+  "coverage": "Developer evidence only",
+  "tests": [
+   "test_post_v3_catalogue.Catalogue.test_all_fields",
+   "test_post_v3_flow.Flow.test_links",
+   "test_post_v3_flow.Flow.test_opaque",
+   "test_unified_stdio.UnifiedStdio.test_tool_registry"
+  ],
+  "historical_test_links": [],
+  "actual": {
+   "test_post_v3_catalogue.Catalogue.test_all_fields": {
+    "log": "v3/full10.txt",
+    "line": 19,
+    "result": "OK"
+   },
+   "test_post_v3_flow.Flow.test_links": {
+    "log": "v3/full10.txt",
+    "line": 29,
+    "result": "OK"
+   },
+   "test_post_v3_flow.Flow.test_opaque": {
+    "log": "v3/full10.txt",
+    "line": 30,
+    "result": "OK"
+   },
+   "test_unified_stdio.UnifiedStdio.test_tool_registry": {
+    "log": "v3/full10.txt",
+    "line": 167,
+    "result": "OK"
+   }
+  },
+  "test_paths": [
+   "tests_candidate/test_post_v3_catalogue.py",
+   "tests_candidate/test_post_v3_flow.py",
+   "tests_candidate/test_unified_stdio.py"
+  ],
+  "related_fault_runs": [
+   2,
+   4
+  ],
+  "residual": "Six-field projection and paging. Nested continuation unverified.",
+  "review_boundary": null,
+  "baseline_status": null,
+  "historical_implementation": null,
+  "historical_residual": null,
+  "navigation_label": "Projection and paging"
+ },
+ {
+  "id": "U08",
+  "capability": "Global acceptance gate",
+  "applicability": "REQUIRED",
+  "status": "PARTIAL",
+  "criteria_sha256": "24ba682693b9ca9c412fd933e7058bbcbac8db0b3da4c375e3a3c32008d96354",
+  "design_heading": "## U08",
+  "amendments": [
+   "R14"
+  ],
+  "implementation_path": [
+   "src/shahab_mcp_core/source.py",
+   "src/shahab_mcp_core/read_wire.py",
+   "src/shahab_mcp_core/read_plan.py"
+  ],
+  "coverage": "Developer evidence only",
+  "tests": [
+   "test_post_v3_policy.Policy.test_cookie_downgrade",
+   "test_post_v3_policy.Policy.test_denied",
+   "test_post_v3_policy.Policy.test_host_tamper",
+   "test_post_v3_policy.Policy.test_legacy",
+   "test_post_v3_policy.Policy.test_peer",
+   "test_post_v3_policy.Policy.test_unicode",
+   "test_post_v3_policy.Policy.test_unsafe_target",
+   "test_post_v3_pool.Pool.test_idle_cancel",
+   "test_post_v3_pool.Pool.test_malformed",
+   "test_post_v3_pool.Pool.test_pool",
+   "test_post_v3_wire.MemberTests.test_cumulative_ratio",
+   "test_post_v3_wire.MemberTests.test_exact_limit",
+   "test_post_v3_wire.MemberTests.test_host_stack",
+   "test_post_v3_wire.MemberTests.test_invalid_suffix"
+  ],
+  "historical_test_links": [],
+  "actual": {
+   "test_post_v3_policy.Policy.test_cookie_downgrade": {
+    "log": "v3/full10.txt",
+    "line": 42,
+    "result": "OK"
+   },
+   "test_post_v3_policy.Policy.test_denied": {
+    "log": "v3/full10.txt",
+    "line": 43,
+    "result": "OK"
+   },
+   "test_post_v3_policy.Policy.test_host_tamper": {
+    "log": "v3/full10.txt",
+    "line": 44,
+    "result": "OK"
+   },
+   "test_post_v3_policy.Policy.test_legacy": {
+    "log": "v3/full10.txt",
+    "line": 45,
+    "result": "OK"
+   },
+   "test_post_v3_policy.Policy.test_peer": {
+    "log": "v3/full10.txt",
+    "line": 46,
+    "result": "OK"
+   },
+   "test_post_v3_policy.Policy.test_unicode": {
+    "log": "v3/full10.txt",
+    "line": 47,
+    "result": "OK"
+   },
+   "test_post_v3_policy.Policy.test_unsafe_target": {
+    "log": "v3/full10.txt",
+    "line": 48,
+    "result": "OK"
+   },
+   "test_post_v3_pool.Pool.test_idle_cancel": {
+    "log": "v3/full10.txt",
+    "line": 49,
+    "result": "OK"
+   },
+   "test_post_v3_pool.Pool.test_malformed": {
+    "log": "v3/full10.txt",
+    "line": 50,
+    "result": "OK"
+   },
+   "test_post_v3_pool.Pool.test_pool": {
+    "log": "v3/full10.txt",
+    "line": 51,
+    "result": "OK"
+   },
+   "test_post_v3_wire.MemberTests.test_cumulative_ratio": {
+    "log": "v3/full10.txt",
+    "line": 68,
+    "result": "OK"
+   },
+   "test_post_v3_wire.MemberTests.test_exact_limit": {
+    "log": "v3/full10.txt",
+    "line": 69,
+    "result": "OK"
+   },
+   "test_post_v3_wire.MemberTests.test_host_stack": {
+    "log": "v3/full10.txt",
+    "line": 70,
+    "result": "OK"
+   },
+   "test_post_v3_wire.MemberTests.test_invalid_suffix": {
+    "log": "v3/full10.txt",
+    "line": 71,
+    "result": "OK"
+   }
+  },
+  "test_paths": [
+   "tests_candidate/test_post_v3_policy.py",
+   "tests_candidate/test_post_v3_pool.py",
+   "tests_candidate/test_post_v3_wire.py"
+  ],
+  "related_fault_runs": [
+   0,
+   12
+  ],
+  "residual": "Resource limits and denials. Full cross-feature accounting and independent spies open.",
+  "review_boundary": null,
+  "baseline_status": null,
+  "historical_implementation": null,
+  "historical_residual": null,
+  "navigation_label": "Budgets and denials"
+ },
+ {
+  "id": "U09",
+  "capability": "Global acceptance gate",
+  "applicability": "REQUIRED",
+  "status": "UNVERIFIED",
+  "criteria_sha256": "cd89e97e509c5445ade6767db8d9fade9e1f0b76f8b554fcbe2a509bdf285a93",
+  "design_heading": "## U09",
+  "amendments": [
+   "R14",
+   "R17"
+  ],
+  "implementation_path": [
+   "src/shahab_mcp_core/read_plan.py"
+  ],
+  "coverage": "Developer evidence only",
+  "tests": [
+   "test_v2_pairs.Coverage.test_combinations"
+  ],
+  "historical_test_links": [],
+  "actual": {
+   "test_v2_pairs.Coverage.test_combinations": {
+    "log": "v3/full10.txt",
+    "line": 177,
+    "result": "OK"
+   }
+  },
+  "test_paths": [
+   "tests_candidate/test_v2_pairs.py"
+  ],
+  "related_fault_runs": [],
+  "residual": "Historic pair runner has no independently approved compatibility denominator.",
+  "review_boundary": null,
+  "baseline_status": null,
+  "historical_implementation": null,
+  "historical_residual": null,
+  "navigation_label": "Compatible interactions"
+ },
+ {
+  "id": "U10",
+  "capability": "Global acceptance gate",
+  "applicability": "REQUIRED",
+  "status": "PARTIAL",
+  "criteria_sha256": "d4a3ae565b1c69f16d998083cae8a4f64995e89f1cb53030e30dee44e26935a7",
+  "design_heading": "## U10",
+  "amendments": [
+   "R16"
+  ],
+  "implementation_path": [
+   "src/shahab_mcp_core/read_fields.py",
+   "src/shahab_mcp_core/read_result.py",
+   "src/shahab_mcp_core/read_plan.py"
+  ],
+  "coverage": "Developer evidence only",
+  "tests": [
+   "test_post_v3_catalogue.Catalogue.test_all_fields"
+  ],
+  "historical_test_links": [],
+  "actual": {
+   "test_post_v3_catalogue.Catalogue.test_all_fields": {
+    "log": "v3/full10.txt",
+    "line": 19,
+    "result": "OK"
+   }
+  },
+  "test_paths": [
+   "tests_candidate/test_post_v3_catalogue.py"
+  ],
+  "related_fault_runs": [
+   4
+  ],
+  "residual": "R16 synthetic comparison plus v3/compare10.json. Owner capture outstanding.",
+  "review_boundary": null,
+  "baseline_status": null,
+  "historical_implementation": null,
+  "historical_residual": null,
+  "navigation_label": "Sanitized catalogue"
+ },
+ {
+  "id": "U11",
+  "capability": "Global acceptance gate",
+  "applicability": "REQUIRED",
+  "status": "UNVERIFIED",
+  "criteria_sha256": "6e23d0758d7e3465677713abc487961f9b1008a6d4f79c72345c17c891ab2a22",
+  "design_heading": "## U11",
+  "amendments": [],
+  "implementation_path": [
+   "src/shahab_mcp_core/read_payload.py",
+   "src/shahab_mcp_core/read_frames.py"
+  ],
+  "coverage": "Developer evidence only",
+  "tests": [
+   "test_v2_vectors.Extension.test_extension"
+  ],
+  "historical_test_links": [],
+  "actual": {
+   "test_v2_vectors.Extension.test_extension": {
+    "log": "v3/full10.txt",
+    "line": 229,
+    "result": "OK"
+   }
+  },
+  "test_paths": [
+   "tests_candidate/test_v2_vectors.py"
+  ],
+  "related_fault_runs": [],
+  "residual": "Legacy extension test. Complete trusted extension modes unverified.",
+  "review_boundary": null,
+  "baseline_status": null,
+  "historical_implementation": null,
+  "historical_residual": null,
+  "navigation_label": "Trusted extensions"
+ },
+ {
+  "id": "U12",
+  "capability": "Global acceptance gate",
+  "applicability": "REQUIRED",
+  "status": "PARTIAL",
+  "criteria_sha256": "2abec90065192aa623bd8de7db9b8be1ac9779576a47fd87ca048afbc29a0872",
+  "design_heading": "## U12",
+  "amendments": [],
+  "implementation_path": [
+   "scripts/run_post_candidate.py",
+   "scripts/post_owner.py"
+  ],
+  "coverage": "Developer evidence only",
+  "tests": [
+   "test_owner.Drafts.test_capture",
+   "test_owner.Drafts.test_incomplete",
+   "test_owner.Drafts.test_review",
+   "test_post_v3_owner.OwnerTests.test_partial",
+   "test_post_v3_owner.OwnerTests.test_ready_offline"
+  ],
+  "historical_test_links": [],
+  "actual": {
+   "test_owner.Drafts.test_capture": {
+    "log": "v3/full10.txt",
+    "line": 6,
+    "result": "OK"
+   },
+   "test_owner.Drafts.test_incomplete": {
+    "log": "v3/full10.txt",
+    "line": 7,
+    "result": "OK"
+   },
+   "test_owner.Drafts.test_review": {
+    "log": "v3/full10.txt",
+    "line": 8,
+    "result": "OK"
+   },
+   "test_post_v3_owner.OwnerTests.test_partial": {
+    "log": "v3/full10.txt",
+    "line": 40,
+    "result": "OK"
+   },
+   "test_post_v3_owner.OwnerTests.test_ready_offline": {
+    "log": "v3/full10.txt",
+    "line": 41,
+    "result": "OK"
+   }
+  },
+  "test_paths": [
+   "tests_candidate/test_owner.py",
+   "tests_candidate/test_post_v3_owner.py"
+  ],
+  "related_fault_runs": [
+   11
+  ],
+  "residual": "Draft and one-time marker, offline preflight and partial receipts. Windows kit and owner live outstanding.",
+  "review_boundary": null,
+  "baseline_status": null,
+  "historical_implementation": null,
+  "historical_residual": null,
+  "navigation_label": "Owner launcher"
+ },
+ {
+  "id": "U13",
+  "capability": "Global acceptance gate",
+  "applicability": "REQUIRED",
+  "status": "PARTIAL",
+  "criteria_sha256": "1b0011c9ac673b69aeb1a20b74b84c0f1db65516453f830e36d89e4bfb56a8c7",
+  "design_heading": "## U13",
+  "amendments": [
+   "R14",
+   "R17"
+  ],
+  "implementation_path": [
+   "scripts/post_candidate.py"
+  ],
+  "coverage": "Developer evidence only",
+  "tests": [
+   "test_unified_stdio.UnifiedStdio.test_tool_registry"
+  ],
+  "historical_test_links": [],
+  "actual": {
+   "test_unified_stdio.UnifiedStdio.test_tool_registry": {
+    "log": "v3/full10.txt",
+    "line": 167,
+    "result": "OK"
+   }
+  },
+  "test_paths": [
+   "tests_candidate/test_unified_stdio.py"
+  ],
+  "related_fault_runs": [],
+  "residual": "v3/compare10.json exact ID comparison. Source assertions unchanged. Q07 and independent platform review open.",
+  "review_boundary": null,
+  "baseline_status": null,
+  "historical_implementation": null,
+  "historical_residual": null,
+  "navigation_label": "Historical regression",
+  "supplementary": {
+   "registry": "v3/registry10.json",
+   "source": "v3/verify_identity.py"
+  }
+ },
+ {
+  "id": "U14",
+  "capability": "Global acceptance gate",
+  "applicability": "REQUIRED",
+  "status": "PARTIAL",
+  "criteria_sha256": "f0159d559688fda8baf6a591ed10164deef2b05597d5fcb1d27d7483a0212f62",
+  "design_heading": "## U14",
+  "amendments": [
+   "R17"
+  ],
+  "implementation_path": [
+   "scripts/build_core_wheel.py",
+   "scripts/verify_wheel.py"
+  ],
+  "coverage": "Developer evidence only",
+  "tests": [
+   "test_r01_launcher.LauncherTests.test_artifact_and_contamination"
+  ],
+  "historical_test_links": [],
+  "actual": {
+   "test_r01_launcher.LauncherTests.test_artifact_and_contamination": {
+    "log": "v3/full10.txt",
+    "line": 87,
+    "result": "OK"
+   }
+  },
+  "test_paths": [
+   "tests_candidate/test_r01_launcher.py"
+  ],
+  "related_fault_runs": [],
+  "residual": "v3/build10.txt, check10.txt, extracted kit. Independent identity verification open.",
+  "review_boundary": null,
+  "baseline_status": null,
+  "historical_implementation": null,
+  "historical_residual": null,
+  "navigation_label": "Build identity",
+  "supplementary": {
+   "members": "v3/registry10.json",
+   "source": "v3/verify_identity.py"
+  }
+ },
+ {
+  "id": "U15",
+  "capability": "Global acceptance gate",
+  "applicability": "REQUIRED",
+  "status": "PARTIAL",
+  "criteria_sha256": "10825d5899680a8c295ce36bce71d6eef34814979e5017f77e67bcf1d07e2e09",
+  "design_heading": "## U15",
+  "amendments": [
+   "R17"
+  ],
+  "implementation_path": [
+   "src/shahab_mcp_core/source.py",
+   "src/shahab_mcp_core/read_plan.py",
+   "scripts/test_host_authority.py"
+  ],
+  "coverage": "No new direct credit",
+  "tests": [],
+  "historical_test_links": [],
+  "actual": {},
+  "test_paths": [],
+  "related_fault_runs": [],
+  "residual": "v3/delta.txt and REPORT.md. Independent Host boundary and change review open.",
+  "review_boundary": null,
+  "baseline_status": null,
+  "historical_implementation": null,
+  "historical_residual": null,
+  "navigation_label": "Layer ownership"
+ }
+]

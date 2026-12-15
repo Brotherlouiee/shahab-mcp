@@ -1,0 +1,38 @@
+test_grant_chain (test_owner_branch_launch.BranchTests.test_grant_chain) ... Executing <Task finished name='Task-2' coro=<BranchTests.test_grant_chain() done, defined at <REPO>/mcp core/tests_candidate/test_owner_branch_launch.py:74> result=None created at /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py:100> took 0.965 seconds
+ok
+test_har (test_owner_branch_launch.BranchTests.test_har) ... ok
+test_review_byte_identity (test_owner_branch_launch.BranchTests.test_review_byte_identity) ... ok
+test_sdk (test_owner_branch_launch.BranchTests.test_sdk) ... ok
+test_table_rejection (test_owner_branch_launch.BranchTests.test_table_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.852s
+
+OK
+Review local draft: /tmp/tmpmlsuys90/denied/draft
+Read-only public branch search. Province 8, city 1110. One response page only.
+No redirects, login, captured cookies or HAR token replay. 3 requests, 3000000 bytes, 60 s.
+GET https://fixture.invalid/fa/page/100550.html
+GET https://fixture.invalid/fa/index.php?module=cdk&func=loadmodule&system=cdk&sismodule=user%2Fcall_function.php&ctp_name=sis_security_center&func_name=getToken&_=1234567890123
+POST https://fixture.invalid/fa/page/100550.html?utm_source=public
+Public submit labels: ["FST01", "SND02"]
+Read-only evidence reference: offline-only Expires: 2026-12-15T14:28:03.955482+00:00
+Proposed one-time approval SHA256: 280d884dcd339011199967fd8b985e7b194218cdf7bd6e5ba76f435449afa701
+Review local draft: /tmp/tmpj_mpcwww/edited/draft
+Read-only public branch search. Province 8, city 1110. One response page only.
+No redirects, login, captured cookies or HAR token replay. 3 requests, 3000000 bytes, 60 s.
+GET https://fixture.invalid/fa/page/100550.html
+GET https://fixture.invalid/fa/index.php?module=cdk&func=loadmodule&system=cdk&sismodule=user%2Fcall_function.php&ctp_name=sis_security_center&func_name=getToken&_=1234567890123
+POST https://fixture.invalid/fa/page/100550.html?utm_source=public
+Public submit labels: ["FST01", "SND02"]
+Read-only evidence reference: offline-only Expires: 2026-12-15T14:28:04.962823+00:00
+Proposed one-time approval SHA256: bc1af5bbe81a4b5700ac0a36600b5cb6b1262483e53cd4e75e59888e2940f9aa
+Review local draft: /tmp/tmpj_mpcwww/synthetic/draft
+Read-only public branch search. Province 8, city 1110. One response page only.
+No redirects, login, captured cookies or HAR token replay. 3 requests, 3000000 bytes, 60 s.
+GET https://fixture.invalid/fa/page/100550.html
+GET https://fixture.invalid/fa/index.php?module=cdk&func=loadmodule&system=cdk&sismodule=user%2Fcall_function.php&ctp_name=sis_security_center&func_name=getToken&_=1234567890123
+POST https://fixture.invalid/fa/page/100550.html?utm_source=public
+Public submit labels: ["FST01", "SND02"]
+Read-only evidence reference: offline-only Expires: 2026-12-15T14:28:04.962823+00:00
+Proposed one-time approval SHA256: bc1af5bbe81a4b5700ac0a36600b5cb6b1262483e53cd4e75e59888e2940f9aa

@@ -1,0 +1,18 @@
+{
+  "status": "DRAFT",
+  "mission_id": "SHAHAB-POST-READ-UNIFIED",
+  "mode": "live",
+  "module": "sample",
+  "run_id": null,
+  "bank_sha256": null,
+  "approval_ref": null,
+  "deadline_seconds": 60,
+  "authorization_ref": null,
+  "read_only_ref": null,
+  "core_wheel": null,
+  "optional_lock_sha256": null,
+  "unresolved": [
+    "owner scope, read-only evidence, expiry, run_id, budgets and artifact pins",
+    "replace synthetic routes and mappings with approved observations"
+  ]
+}

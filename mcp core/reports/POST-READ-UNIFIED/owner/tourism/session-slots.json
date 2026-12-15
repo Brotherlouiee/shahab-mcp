@@ -1,0 +1,32 @@
+{
+  "SAMANPORTALSID": {
+    "path": "/",
+    "host_only": true,
+    "secure": true,
+    "http_only": true,
+    "persistent": false,
+    "same_site": "Strict"
+  },
+  "www_tourismbank_ir_analytic_key": {
+    "path": "/fa/page",
+    "host_only": true,
+    "secure": true,
+    "http_only": true,
+    "persistent": false,
+    "same_site": "Strict"
+  },
+  "cookiesession1": {
+    "path": "/",
+    "host_only": true,
+    "secure": false,
+    "http_only": true,
+    "persistent": true
+  },
+  "TO01fe85e3": {
+    "path": "/",
+    "host_only": false,
+    "secure": false,
+    "http_only": false,
+    "persistent": false
+  }
+}

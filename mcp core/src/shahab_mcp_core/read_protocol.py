@@ -1,0 +1,331 @@
+"""Validate the approved operation before encoding. A library parses each query language."""
+import hashlib
+import json
+import re
+import xmlrpc.client
+
+from .read_codec import _require as check, safe_xml, strict_loads
+
+
+def graphql(request, approval):
+    from graphql import parse, get_operation_ast, OperationType
+    check(request.keys() <= {"query","variables","operationName","extensions"})
+    query=request.get("query",approval["document"])
+    check(query==approval["document"] and isinstance(request.get("variables",{}),dict))
+    ast=parse(query,max_tokens=8192)
+    op=get_operation_ast(ast,request.get("operationName"))
+    expected=OperationType.SUBSCRIPTION if approval.get("subscription") is True else OperationType.QUERY
+    check(op is not None and op.operation==expected)
+    check(all(getattr(d,"operation",None) in (None,expected) for d in ast.definitions))
+    name=op.name.value if op.name else None
+    check(name==approval["name"])
+    ext=request.get("extensions",{})
+    check(set(ext)<= {"persistedQuery"})
+    if ext or "query" not in request:
+        check(type(ext.get("persistedQuery",{}).get("version")) is int)
+        check(ext=={"persistedQuery":{"version":1,"sha256Hash":hashlib.sha256(query.encode()).hexdigest()}})
+
+
+def query(kind,text):
+    if kind=="sql":
+        import sqlglot
+        from sqlglot import exp
+        stmt,=sqlglot.parse(text)
+        check(isinstance(stmt,exp.Select))
+        # Deliberately small SELECT subset. No functions, INTO, locking, CTEs or external tables.
+        check(all(isinstance(node,(exp.Select,exp.Column,exp.From,exp.Table,exp.Identifier,
+                    exp.Star,exp.Literal,exp.Where,exp.EQ,exp.Limit,exp.And,exp.Order,exp.Ordered))
+                  for node in stmt.walk()))
+    elif kind=="sparql":
+        from rdflib.plugins.sparql.parser import parseQuery
+        from pyparsing import ParseResults
+        def visit(obj):
+            if isinstance(obj,dict):
+                check(getattr(obj,"name",None) not in ("ServiceGraphPattern","DatasetClause"))
+                for item in obj.values():
+                    visit(item)
+            elif isinstance(obj,(list,tuple,ParseResults)):
+                for item in obj:
+                    visit(item)
+        tree=parseQuery(text)
+        check(tree[1].name in ("SelectQuery","AskQuery","ConstructQuery","DescribeQuery"))
+        visit(tree)
+
+
+def validate_request(value, spec):
+    kind=spec["kind"]
+    if kind=="flight-get":
+        import base64
+        check(type(value) is list and len(value)==1 and set(value[0])=={"ticket"})
+        ticket=base64.b64decode(value[0]["ticket"],validate=True)
+        check(ticket and hashlib.sha256(ticket).hexdigest()==spec["ticket_sha256"])
+        return
+    if kind in ("sql","sparql"):
+        check(value==spec["document"])
+        query(kind,value)
+        return
+    if kind=="xmlrpc":
+        safe_xml(value.encode())
+        params,method=xmlrpc.client.loads(value)
+        check(method in spec["methods"] and len(params)<=spec["max_items"])
+        return
+    if kind=="odata-query":
+        from urllib.parse import parse_qsl
+        check(value==spec["document"])
+        params=parse_qsl(value,strict_parsing=True)
+        check(len({k for k,_ in params})==len(params))
+        for key,val in params:
+            check(val and val.isprintable())
+            if key in ("$top","$skip"):
+                check(re.fullmatch(r"[0-9]{1,9}",val))
+        check(params and all(k in ("$filter","$orderby","$select","$expand","$top","$skip") for k,v in params))
+        return
+    if kind=="odata-batch":
+        check(set(value)=={"requests"})
+        value=value["requests"]
+    batch=isinstance(value,list)
+    if kind=="msearch":
+        check(batch and len(value)%2==0 and len(value)>0)
+        for header in value[::2]:
+            check(header.keys()=={"index"} and header["index"] in spec["indexes"])
+        value=value[1::2]
+    items=value if batch else [value]
+    check(type(spec["max_items"]) is int and 0<len(items)<=spec["max_items"])
+    seen=set()
+    for item in items:
+        if kind=="graphql":
+            graphql({"query":item} if isinstance(item,str) else item,spec)
+            continue
+        if kind in ("search","msearch","solr"):
+            allowed={"query","limit","offset","fields","sort","filter"} if kind=="solr" else {
+                "query","from","size","sort","_source","search_after"}
+            check(isinstance(item,dict) and item.keys()<=allowed and "query" in item)
+            check(item["query"] in spec["queries"])
+            continue
+        if kind=="odata-batch":
+            check(item.keys()=={"id","method","url"} and item["method"]=="GET" and item["url"] in spec["targets"])
+        else:
+            check(kind in ("rpc1","rpc2") and item["method"] in spec["methods"])
+            check(isinstance(item.get("params",[]),(dict,list)))
+            if kind=="rpc2":
+                check(item.keys() <= {"id","method","params","jsonrpc"} and item["jsonrpc"]=="2.0")
+            else:
+                check(not batch and set(item)=={"id","method","params"} and isinstance(item["params"],list))
+        key=item["id"]
+        check(type(key) in (str,int) and key not in seen)
+        seen.add(key)
+
+
+def graphql_errors(errors):
+    check(type(errors) is list and errors)
+    for error in errors:
+        check(isinstance(error,dict) and isinstance(error.get("message"),str))
+        if "path" in error:
+            check(type(error["path"]) is list and all(
+                type(key) is str or type(key) is int and key>=0 for key in error["path"]))
+        if "locations" in error:
+            check(type(error["locations"]) is list and all(
+                isinstance(point,dict) and all(type(point.get(k)) is int and point[k]>0
+                                               for k in ("line","column")) for point in error["locations"]))
+        if "extensions" in error:
+            check(isinstance(error["extensions"],dict))
+
+
+def reply(kind,doc,request):
+    if kind=="xmlrpc":
+        safe_xml(doc.encode())
+        args,method=xmlrpc.client.loads(doc)
+        check(method is None and len(args)==1)
+        return args[0],False
+    if kind=="graphql":
+        batch=isinstance(request,list)
+        check(isinstance(doc,list)==batch)
+        entries=doc if batch else [doc]
+        check(len(entries)==(len(request) if batch else 1))
+        check(all(isinstance(x,dict) and x.keys() <= {"data","errors","extensions"} and
+                  ("data" in x or x.get("errors")) for x in entries))
+        for entry in entries:
+            if "errors" in entry:
+                graphql_errors(entry["errors"])
+            if "extensions" in entry:
+                check(isinstance(entry["extensions"],dict))
+            check(isinstance(entry.get("data"),dict) or
+                  entry.get("data") is None and bool(entry.get("errors")))
+        successes=[x["data"] for x in entries if isinstance(x.get("data"),dict)]
+        check(successes)
+        return (successes if batch else successes[0]),any("errors" in x for x in entries)
+    if kind in ("rpc1","rpc2","odata-batch"):
+        if kind=="odata-batch":
+            request=request["requests"]
+            doc=doc["responses"]
+        batch=isinstance(request,list)
+        check(isinstance(doc,list)==batch)
+        values=doc if batch else [doc]
+        order=[x["id"] for x in (request if batch else [request])]
+        check(len(values)==len(order))
+        found={}
+        for obj in values:
+            key=obj["id"]
+            check(type(key) in (int,str) and key in order and key not in found)
+            if kind=="odata-batch":
+                check(type(obj["status"]) is int and 100<=obj["status"]<=599)
+                body=obj.get("body")
+                found[key]=(obj["status"]==200 and isinstance(body,dict) and "error" not in body,body)
+            elif kind=="rpc2":
+                check(obj["jsonrpc"]=="2.0" and ("result" in obj)!=("error" in obj))
+                if "error" in obj:
+                    check(type(obj["error"]["code"]) is int and isinstance(obj["error"]["message"],str))
+                found[key]=("result" in obj,obj.get("result"))
+            else:
+                check(obj["error"] is None or obj["result"] is None)
+                found[key]=(obj["error"] is None,obj["result"])
+        out=[found[k][1] for k in order if found[k][0]]
+        check(out)
+        return (out if batch else out[0]),len(out)!=len(values)
+    if kind=="msearch":
+        entries=doc["responses"]
+        check(len(entries)==len(request)//2)
+        out=[x["hits"] for x in entries if "error" not in x and not x.get("timed_out")
+             and x.get("_shards",{}).get("failed",0)==0]
+        check(out)
+        return out,len(out)!=len(entries)
+    if kind=="search":
+        check("hits" in doc and not doc.get("timed_out") and not doc.get("error")
+              and doc.get("_shards",{}).get("failed",0)==0)
+    elif kind=="solr":
+        header=doc["responseHeader"]
+        check(type(header["status"]) is int and header["status"]==0 and not header.get("partialResults")
+              and "response" in doc and "error" not in doc)
+    elif kind=="odata-query":
+        check(isinstance(doc["value"],list))
+    elif kind=="sparql":
+        check("results" in doc or "boolean" in doc)
+    else:
+        check(kind=="sql")
+    return doc,False
+
+
+def soap_contract(step):
+    """Match one pinned local WSDL 1.1 binding. Never resolve imports or follow service addresses."""
+    from .read_result import one
+    from lxml import etree
+    spec,codec=step["wsdl"],step["codec"]
+    check(codec["kind"] in ("soap11","soap12") and set(spec)=={"document","sha256","port"})
+    raw=spec["document"].encode()
+    check(len(raw)<=262144 and hashlib.sha256(raw).hexdigest()==spec["sha256"])
+    safe_xml(raw)
+    root=etree.fromstring(raw,etree.XMLParser(load_dtd=False,no_network=True,resolve_entities=False))
+    w="{http://schemas.xmlsoap.org/wsdl/}"
+    soap="{http://schemas.xmlsoap.org/wsdl/"+("soap12" if codec["kind"]=="soap12" else "soap")+"/}"
+    check(root.tag==w+"definitions" and root.get("targetNamespace")==codec["namespace"])
+    check(all(etree.QName(node).localname not in ("import","include","redefine","override")
+              for node in root.iter() if isinstance(node.tag,str)))
+    port=one([node for node in root.findall(w+"service/"+w+"port") if node.get("name")==spec["port"]])
+    check(one(port.findall(soap+"address")).get("location")==step["url"])
+    prefix,local=port.get("binding").split(":")
+    check(port.nsmap.get(prefix)==codec["namespace"])
+    binding=one([node for node in root.findall(w+"binding") if node.get("name")==local])
+    op=one([node for node in binding.findall(w+"operation") if node.get("name")==codec["operation"]])
+    check(one(op.findall(soap+"operation")).get("soapAction")==codec["action"])
+
+
+def address_soap(raw,step):
+    import xml.etree.ElementTree as ET
+    root=safe_xml(raw)
+    ns=root.tag.removesuffix("Envelope")
+    addr="{http://www.w3.org/2005/08/addressing}"
+    header=ET.Element(ns+"Header")
+    ET.SubElement(header,addr+"Action").text=step["codec"]["action"]
+    ET.SubElement(header,addr+"To").text=step["url"]
+    root.insert(0,header)
+    return ET.tostring(root,encoding="utf-8")
+
+
+def flight_rows(messages,max_rows):
+    """Read Arrow IPC metadata and bodies delivered by Flight DoGet, never open a channel."""
+    import base64
+    import pyarrow as pa
+    import struct
+    schema=None
+    rows=[]
+    for msg in messages:
+        check(set(msg)<={"data_header","data_body","app_metadata"})
+        header=base64.b64decode(msg["data_header"],validate=True)
+        body=base64.b64decode(msg.get("data_body",""),validate=True)
+        check(header and len(header)%8==0)
+        source=pa.BufferReader(struct.pack("<II",0xffffffff,len(header))+header+body)
+        item=pa.ipc.read_message(source)
+        check(source.tell()==8+len(header)+len(body))
+        if schema is None:
+            check(item.type=="schema" and not body)
+            schema=pa.ipc.read_schema(item)
+            check(len(schema.names)==len(set(schema.names)) and all(
+                pa.types.is_string(f.type) or pa.types.is_integer(f.type) or pa.types.is_boolean(f.type)
+                for f in schema))
+        else:
+            check(item.type=="record batch")
+            batch=pa.ipc.read_record_batch(item,schema)
+            check(batch.num_rows<=max_rows-len(rows))
+            batch.validate(full=True)
+            rows.extend(batch.to_pylist())
+    check(schema is not None)
+    return rows
+
+
+def incremental_graphql(parts):
+    """Bounded @stream append profile. An explicit final hasNext=false is required."""
+    from .read_result import locate
+    from copy import deepcopy
+    check(type(parts) is list and parts and set(parts[0])-{"errors","extensions"}=={"data","hasNext"})
+    data=deepcopy(parts[0]["data"])
+    result={"data":data}
+    if "extensions" in parts[0]:
+        check(type(parts[0]["extensions"]) is dict)
+        result["extensions"]=deepcopy(parts[0]["extensions"])
+    errors=[]
+    if "errors" in parts[0]:
+        graphql_errors(parts[0]["errors"])
+        errors.extend(parts[0]["errors"])
+    check(isinstance(data,dict))
+    for i,part in enumerate(parts):
+        check(part["hasNext"] is (i<len(parts)-1))
+        if not i:
+            continue
+        check(set(part)=={"hasNext","incremental"} and type(part["incremental"]) is list and part["incremental"])
+        for patch in part["incremental"]:
+            check(set(patch)-{"errors"}=={"path","items"} and isinstance(patch["items"],list))
+            if "errors" in patch:
+                graphql_errors(patch["errors"])
+                errors.extend(patch["errors"])
+            path=patch["path"]
+            check(type(path) is list and 1<len(path)<=32 and type(path[-1]) is int
+                  and all(type(k) is str or type(k) is int and k>=0 for k in path[:-1]))
+            array=locate(data,path[:-1])
+            check(isinstance(array,list) and len(array)==path[-1])
+            array.extend(patch["items"])
+    if errors:
+        result["errors"]=deepcopy(errors)
+    return result
+
+
+def sparql_rows(body,media,request):
+    """Standard SPARQL Results only. RDF graphs remain with the local graph decoder."""
+    from io import BytesIO
+    from rdflib.query import Result
+    from rdflib.plugins.sparql.parser import parseQuery
+    expected=parseQuery(request)[1].name
+    if media=="application/sparql-results+xml":
+        safe_xml(body)
+        fmt="xml"
+    else:
+        check(media=="application/sparql-results+json")
+        obj=strict_loads(body)
+        check(isinstance(obj,dict) and ("boolean" in obj)!=("results" in obj))
+        if "boolean" in obj:
+            check(type(obj["boolean"]) is bool)
+        fmt="json"
+    result=Result.parse(source=BytesIO(body),format=fmt)
+    check({"SelectQuery":"SELECT","AskQuery":"ASK"}.get(expected)==result.type)
+    if result.type=="ASK":
+        return [{"value":str(result.askAnswer).lower()}]
+    return [{str(key):str(value) for key,value in row.items()} for row in result.bindings]

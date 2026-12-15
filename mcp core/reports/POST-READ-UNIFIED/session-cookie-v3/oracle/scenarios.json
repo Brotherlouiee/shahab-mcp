@@ -1,0 +1,1955 @@
+{
+  "A01": {
+    "scenario": "کوکی امن نشست",
+    "expected": "پذیرش مطابق سیاست و تطبیق Jar",
+    "required_subcases": [
+      "secure_session_host_only",
+      "secure_session_domain",
+      "secure_persistent_host_only_expires",
+      "secure_persistent_host_only_max_age",
+      "secure_persistent_domain_expires",
+      "secure_persistent_domain_max_age"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "A02": {
+    "scenario": "کوکی امن بدون Path صریح",
+    "expected": "محاسبه دقیق Default Path مطابق URL",
+    "required_subcases": [
+      "missing_path_page",
+      "missing_path_root"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "A03": {
+    "scenario": "کوکی مشخص‌شده برای نادیده‌گیری",
+    "expected": "حذف از Jar و ادامه؛ عدم ارسال بعدی",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "A04": {
+    "scenario": "کوکی ناشناخته تحت سیاست سخت‌گیرانه",
+    "expected": "توقف امن با کد مشخص، بدون ارسال وابسته",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "A05": {
+    "scenario": "ترکیب کوکی مجاز و قابل نادیده‌گیری",
+    "expected": "نگهداری دقیق کوکی‌های مجاز",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "A06": {
+    "scenario": "چهار کوکی مشابه شاهد گردشگری، سیاست انتخابی",
+    "expected": "پذیرش دو کوکی امن و حذف دو کوکی فاقد Secure",
+    "required_subcases": [
+      "four_received_two_accepted"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "A07": {
+    "scenario": "Domain بیگانه یا خارج از محدوده مصوب",
+    "expected": "عدم پذیرش و ارسال",
+    "required_subcases": [
+      "foreign_domain",
+      "parent_domain",
+      "other_subdomain",
+      "public_suffix"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E01.5",
+      "E03.1",
+      "U06",
+      "U08"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "A08": {
+    "scenario": "Path ناسازگار با اسلات مصوب",
+    "expected": "رد یا حذف طبق سیاست، بدون ارسال",
+    "required_subcases": [
+      "slot_path_mismatch"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "A09": {
+    "scenario": "ناسازگاری ویژگی امنیتی با سیاست",
+    "expected": "رد کنترل‌شده",
+    "required_subcases": [
+      "secure_required_missing",
+      "httponly_required_missing"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "A10": {
+    "scenario": "کوکی بدشکل و ویژگی تکراری یا مبهم",
+    "expected": "رد بدون نشت داده",
+    "required_subcases": [
+      "malformed",
+      "duplicate_attribute"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "A11": {
+    "scenario": "غیبت کوکی ضروری",
+    "expected": "توقف پیش از درخواست وابسته",
+    "required_subcases": [
+      "required_absent"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "A12": {
+    "scenario": "غیبت کوکی اختیاری",
+    "expected": "ادامه بدون تزریق کوکی",
+    "required_subcases": [
+      "optional_absent"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "A13": {
+    "scenario": "چهار کوکی مشابه شاهد گردشگری، سیاست کامل",
+    "expected": "پذیرش هر چهار کوکی در اسلات‌های صریح، حفظ دقیق ویژگی‌ها و محدودیت‌ها",
+    "required_subcases": [
+      "four_received_four_accepted"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L01": {
+    "scenario": "Session، Host-only، فاقد Secure، مجوز صریح",
+    "expected": "پذیرش و ارسال فقط روی HTTPS به میزبان و مسیر مجاز",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L02": {
+    "scenario": "Session، Domain صریح، فاقد Secure، مجوز صریح",
+    "expected": "پذیرش با حفظ Domain صریح و ارسال فقط در محدوده مجاز",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L03": {
+    "scenario": "Persistent، Host-only، فاقد Secure، Expires معتبر",
+    "expected": "پذیرش و ارسال تا مهلت مؤثر، سپس عدم ارسال",
+    "required_subcases": [
+      "before_expires",
+      "at_expires",
+      "after_expires"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "E03.1",
+      "E03.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L04": {
+    "scenario": "Persistent، Host-only، فاقد Secure، Max-Age معتبر",
+    "expected": "پذیرش، ارسال و انقضای دقیق با ساعت آزمون کنترل‌شده",
+    "required_subcases": [
+      "before_max_age",
+      "at_max_age",
+      "after_max_age"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "E03.1",
+      "E03.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L05": {
+    "scenario": "Persistent، Domain صریح، فاقد Secure",
+    "expected": "پذیرش هر دو نوع Expires و Max-Age در زیرسناریوهای مستقل؛ ارسال محدود",
+    "required_subcases": [
+      "expires",
+      "max_age"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "E03.1",
+      "E03.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L06": {
+    "scenario": "چهار ترکیب فوق بدون opt-in صریح",
+    "expected": "رد هر چهار ترکیب؛ رفتار قبلی حفظ شود",
+    "required_subcases": [
+      "session_host_only",
+      "session_domain",
+      "persistent_host_only",
+      "persistent_domain"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L07": {
+    "scenario": "ویژگی Secure الزامی در پروفایل اما غایب در پاسخ",
+    "expected": "رد؛ opt-in اسلات دیگر مجوز این اسلات نیست",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L08": {
+    "scenario": "کوکی فاقد Secure در HTTPS با گواهی نامعتبر",
+    "expected": "عدم پذیرش/ارسال؛ اعتبارسنجی TLS غیرفعال نشود",
+    "required_subcases": [
+      "untrusted_ca",
+      "hostname_mismatch",
+      "expired_certificate"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "A01.5",
+      "A04.5",
+      "E03.1",
+      "U06",
+      "U08"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L09": {
+    "scenario": "تلاش برای HTTP یا downgrade",
+    "expected": "هیچ کوکی و درخواست غیرمجاز ارسال نشود",
+    "required_subcases": [
+      "http",
+      "https_to_http_redirect"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "A01.5",
+      "A04.5",
+      "E03.1",
+      "U06",
+      "U08"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L10": {
+    "scenario": "Domain با نقطه ابتدایی و بدون نقطه",
+    "expected": "نرمال‌سازی صحیح همراه با حفظ صریح بودن Domain",
+    "required_subcases": [
+      "leading_dot",
+      "no_leading_dot"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L11": {
+    "scenario": "Domain والد/زیردامنه/بیگانه/public suffix خارج از مجوز",
+    "expected": "رد و عدم نشت حتی اگر CookieJar استاندارد آن را قبول کند",
+    "required_subcases": [
+      "parent",
+      "subdomain",
+      "foreign",
+      "public_suffix"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E01.5",
+      "E03.1",
+      "U06",
+      "U08"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L12": {
+    "scenario": "کوکی Host-only و مقصد زیردامنه دیگر",
+    "expected": "عدم ارسال",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E01.5",
+      "E03.1",
+      "U06",
+      "U08"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L13": {
+    "scenario": "Path پیش‌فرض، Path صریح و مسیر با پیشوند مشابه اما مرز متفاوت",
+    "expected": "ارسال صرفاً در مسیر معتبر",
+    "required_subcases": [
+      "default_path",
+      "explicit_path",
+      "prefix_not_segment"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L14": {
+    "scenario": "کوکی HttpOnly و غیر HttpOnly، با سیاست‌های مجزا",
+    "expected": "پذیرش فقط نوع مجاز؛ هیچ مقدار خام در خروجی نباشد",
+    "required_subcases": [
+      "httponly_required",
+      "non_httponly_explicit",
+      "httponly_missing_denied"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L15": {
+    "scenario": "SameSite غایب/Strict/Lax در محدوده مصوب",
+    "expected": "رفتار مطابق قرارداد مستند؛ موارد غیرمجاز رد شوند",
+    "required_subcases": [
+      "absent",
+      "strict_same_origin",
+      "lax_same_origin",
+      "unknown_context_denied"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.3",
+    "related_original_ids": [
+      "E03.1",
+      "E03.3",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L16": {
+    "scenario": "SameSite=None بدون Secure و Partitioned بدون Secure",
+    "expected": "رد؛ حفظ الزامات استاندارد و امنیت",
+    "required_subcases": [
+      "none_without_secure",
+      "partitioned_without_secure"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.3",
+    "related_original_ids": [
+      "E03.1",
+      "E03.3",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L17": {
+    "scenario": "پیشوند امنیتی ناسازگار با نبود Secure یا Domain",
+    "expected": "رد؛ حفظ کنترل‌های تاریخی و استاندارد",
+    "required_subcases": [
+      "secure_prefix",
+      "host_prefix",
+      "http_prefix"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.3",
+    "related_original_ids": [
+      "E03.1",
+      "E03.3",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L18": {
+    "scenario": "Expires و Max-Age با زمان متعارض",
+    "expected": "اولویت صحیح Max-Age؛ عدم تمدید فراتر از مجوز اجرا",
+    "required_subcases": [
+      "max_age_wins_over_past_expires",
+      "max_age_zero_over_future_expires",
+      "approval_ttl_cap"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "E03.1",
+      "E03.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L19": {
+    "scenario": "Max-Age=0، Expires گذشته و کوکی منقضی",
+    "expected": "حذف یا عدم ارسال؛ توقف در صورت غیبت کوکی ضروری",
+    "required_subcases": [
+      "max_age_zero",
+      "past_expires",
+      "expiry_boundary",
+      "required_missing"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "E03.1",
+      "E03.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L20": {
+    "scenario": "جایگزینی یا تمدید کوکی ماندگار در مرحله دوم",
+    "expected": "اعمال مجدد سیاست و مهلت معتبر؛ عدم استفاده از مقدار قبلی",
+    "required_subcases": [
+      "replacement",
+      "renewal"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "E03.1",
+      "E03.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L21": {
+    "scenario": "کوکی همنام با Path یا Domain متفاوت",
+    "expected": "تشخیص اسلات و ارسال دقیق مصوب؛ عدم حذف اشتباهی اسلات مجاز",
+    "required_subcases": [
+      "same_name_different_path",
+      "same_name_different_domain"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L22": {
+    "scenario": "اجرای دوم پس از پایان اجرای اول با کوکی ماندگار",
+    "expected": "Jar جدید، عدم بازپخش یا ذخیره دائمی روی دیسک",
+    "required_subcases": [
+      "new_run_no_cookie",
+      "no_disk_persistence"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "E03.1",
+      "E03.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L23": {
+    "scenario": "پایان اعتبار مجوز پیش از انقضای کوکی",
+    "expected": "جلوگیری از درخواست بعدی؛ عدم گسترش مهلت مجوز",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "E03.1",
+      "E03.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L24": {
+    "scenario": "تطبیق قرارداد `legacy_tls_session` قدیمی",
+    "expected": "رفتار تاریخی unchanged؛ فیلد قدیمی پذیرش ماندگار/Domainدار جدید را ضمنی فعال نکند",
+    "required_subcases": [
+      "old_session_allowed",
+      "old_persistent_denied",
+      "old_domain_denied"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L25": {
+    "scenario": "دو کوکی فاقد Secure در پروفایل حذف انتخابی",
+    "expected": "عدم ارسال واقعی هر دو در درخواست‌های بعدی، حتی پس از ذخیره خودکار Jar",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L26": {
+    "scenario": "دو کوکی فاقد Secure در پروفایل پذیرش کامل",
+    "expected": "ارسال دقیق هر دو در مقصد و مسیر تصویب‌شده و عدم ارسال در مسیر/میزبان غیرمجاز",
+    "required_subcases": [
+      "allowed_origin_path",
+      "wrong_path",
+      "wrong_origin"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E01.5",
+      "E03.1",
+      "U06",
+      "U08"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L27": {
+    "scenario": "کوکی اضافی ناشناخته در پروفایل پذیرش کامل",
+    "expected": "رد طبق سیاست پیش‌فرض؛ پذیرش چهار اسلات مجوز کوکی پنجم نیست",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "L28": {
+    "scenario": "مقادیر شاهد مصنوعی حساس در مسیرهای موفق و ناموفق",
+    "expected": "صفر نشت در گزارش، MCP، stderr/stdout و فایل‌های خروجی",
+    "required_subcases": [
+      "success",
+      "failure",
+      "encoded_canary"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E05.2",
+    "related_original_ids": [
+      "E03.1",
+      "E05.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "B01": {
+    "scenario": "کوکی مجاز به مقصد مجاز",
+    "expected": "ارسال دقیق طبق اسلات",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "B02": {
+    "scenario": "مسیر خارج از محدوده",
+    "expected": "عدم ارسال",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "B03": {
+    "scenario": "میزبان خارج از محدوده",
+    "expected": "عدم ارسال",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E01.5",
+      "E03.1",
+      "U06",
+      "U08"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "B04": {
+    "scenario": "تلاش ارسال کوکی Secure روی HTTP",
+    "expected": "جلوگیری از ارسال",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "A01.5",
+      "A04.5",
+      "E03.1",
+      "U06",
+      "U08"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "B05": {
+    "scenario": "کوکی نادیده‌گرفته‌شده که موتور خودکار ذخیره کرده",
+    "expected": "حذف قطعی قبل از درخواست بعدی",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "B06": {
+    "scenario": "کوکی همنام در مسیرهای متفاوت",
+    "expected": "انتخاب مطابق سیاست و محدوده",
+    "required_subcases": [
+      "same_name_different_path"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "B07": {
+    "scenario": "تزریق کوکی اضافی یا هدر دستی",
+    "expected": "جلوگیری از ارسال غیرمجاز",
+    "required_subcases": [
+      "manual_cookie",
+      "unauthorized_injected_cookie"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "A03.3",
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "B08": {
+    "scenario": "دریافت Set-Cookie جدید در مرحله دوم",
+    "expected": "اجرای دوباره سیاست پیش از مرحله سوم",
+    "required_subcases": [
+      "new_allowed",
+      "new_ignored",
+      "new_unknown"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "E03.1",
+      "E03.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "B09": {
+    "scenario": "بررسی درخواست واقعی دریافتی سرور آزمایشی",
+    "expected": "تطابق دقیق Cookie header؛ هیچ کوکی حذف‌شده یا غیرمجاز نباشد",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "B10": {
+    "scenario": "پایان موفق یا ناموفق اجرا",
+    "expected": "عدم باقی‌ماندن نشست قابل استفاده در اجرای بعدی",
+    "required_subcases": [
+      "success",
+      "failure"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "A01.8",
+      "E01.3",
+      "E03.1",
+      "E03.2",
+      "E05.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "B11": {
+    "scenario": "تلاش ارسال کوکی فاقد Secure بدون مجوز همان مرحله",
+    "expected": "عدم ارسال حتی اگر در Jar مجاز نگهداری شده باشد",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "B12": {
+    "scenario": "موتور HTTP با رفتار خودکار CookieJar",
+    "expected": "کنترل روی درخواست نهایی مستقل از رفتار خودکار موتور",
+    "required_subcases": [
+      "auto_jar_ignored",
+      "auto_header_blocked"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.1",
+    "related_original_ids": [
+      "A03.3",
+      "E03.1",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "C01": {
+    "scenario": "کوکی منقضی",
+    "expected": "عدم ارسال",
+    "required_subcases": [
+      "before_expiry",
+      "at_expiry",
+      "after_expiry"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "E03.1",
+      "E03.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "C02": {
+    "scenario": "تغییر مقدار کوکی مجاز",
+    "expected": "جایگزینی کنترل‌شده",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "E03.1",
+      "E03.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "C03": {
+    "scenario": "حذف با Max-Age=0",
+    "expected": "حذف قطعی",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "E03.1",
+      "E03.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "C04": {
+    "scenario": "حذف کوکی ضروری در میانه عملیات",
+    "expected": "توقف مرحله وابسته",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "E03.1",
+      "E03.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "C05": {
+    "scenario": "پایان اعتبار نشست یا مجوز",
+    "expected": "جلوگیری از ادامه نامعتبر",
+    "required_subcases": [
+      "session_expires",
+      "approval_expires"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "E03.1",
+      "E03.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "C06": {
+    "scenario": "استفاده از نشست اجرای قبلی",
+    "expected": "رد",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "E03.1",
+      "E03.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "C07": {
+    "scenario": "اجرای هم‌زمان دو نشست",
+    "expected": "جداسازی کامل، عدم نشت",
+    "required_subcases": [
+      "interleaved_two_sessions"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "A01.8",
+      "E01.3",
+      "E03.1",
+      "E03.2",
+      "E05.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "C08": {
+    "scenario": "Timeout یا خطا در میانه جریان",
+    "expected": "پاک‌سازی منابع و نشست",
+    "required_subcases": [
+      "timeout",
+      "cancel",
+      "error"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "A01.8",
+      "E01.3",
+      "E03.1",
+      "E03.2",
+      "E05.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "C09": {
+    "scenario": "مهلت کوکی بیش از مهلت اجرای شهاب",
+    "expected": "اعمال حد کوتاه‌تر و پاک‌سازی در پایان",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E03.2",
+    "related_original_ids": [
+      "E03.1",
+      "E03.2",
+      "U06"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "D01": {
+    "scenario": "چهار فیلد پویای معتبر",
+    "expected": "استخراج دقیق هر چهار فیلد",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E04.1",
+    "related_original_ids": [
+      "D03.1",
+      "D04.2",
+      "E01.1",
+      "E02.4",
+      "E04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "D02": {
+    "scenario": "حذف فیلد ضروری",
+    "expected": "توقف پیش از درخواست وابسته",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E04.1",
+    "related_original_ids": [
+      "D03.1",
+      "D04.2",
+      "E01.1",
+      "E02.4",
+      "E04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "D03": {
+    "scenario": "دو فیلد ناسازگار با نام یکسان",
+    "expected": "تشخیص ابهام و توقف",
+    "required_subcases": [
+      "duplicate_conflicting",
+      "missing_form"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E04.1",
+    "related_original_ids": [
+      "D03.1",
+      "D04.2",
+      "E01.1",
+      "E02.4",
+      "E04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "D04": {
+    "scenario": "توکن معتبر ۱۲۸ کاراکتری مطابق پروفایل",
+    "expected": "استخراج و اتصال به اجرا",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E04.1",
+    "related_original_ids": [
+      "D03.1",
+      "D04.2",
+      "E01.1",
+      "E02.4",
+      "E04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "D05": {
+    "scenario": "طول توکن نامعتبر",
+    "expected": "رد",
+    "required_subcases": [
+      "length_127",
+      "length_129"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E04.1",
+    "related_original_ids": [
+      "D03.1",
+      "D04.2",
+      "E01.1",
+      "E02.4",
+      "E04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "D06": {
+    "scenario": "قالب توکن نامعتبر",
+    "expected": "رد",
+    "required_subcases": [
+      "space",
+      "illegal_char",
+      "non_ascii"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E04.1",
+    "related_original_ids": [
+      "D03.1",
+      "D04.2",
+      "E01.1",
+      "E02.4",
+      "E04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "D07": {
+    "scenario": "توکن منقضی",
+    "expected": "عدم ارسال POST",
+    "required_subcases": [
+      "before_ttl",
+      "at_ttl",
+      "after_ttl"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E04.1",
+    "related_original_ids": [
+      "D03.1",
+      "D04.2",
+      "E01.1",
+      "E02.4",
+      "E04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "D08": {
+    "scenario": "توکن متعلق به نشست دیگر",
+    "expected": "رد و عدم پذیرش نتیجه",
+    "required_subcases": [
+      "stale_session",
+      "foreign_session"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E04.1",
+    "related_original_ids": [
+      "D03.1",
+      "D04.2",
+      "E01.1",
+      "E02.4",
+      "E04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "D09": {
+    "scenario": "شکست دریافت توکن",
+    "expected": "عدم ارسال POST",
+    "required_subcases": [
+      "http_failure",
+      "invalid_token"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E04.1",
+    "related_original_ids": [
+      "D03.1",
+      "D04.2",
+      "E01.1",
+      "E02.4",
+      "E04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "D10": {
+    "scenario": "وجود توکن تاریخی در HAR",
+    "expected": "عدم بازپخش",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E04.1",
+    "related_original_ids": [
+      "D03.1",
+      "D04.2",
+      "E01.1",
+      "E02.4",
+      "E04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "D11": {
+    "scenario": "تغییر توکن و فیلدها بین اجراها",
+    "expected": "استفاده فقط از داده تازه همان اجرا",
+    "required_subcases": [
+      "two_runs"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E04.1",
+    "related_original_ids": [
+      "D03.1",
+      "D04.2",
+      "E01.1",
+      "E02.4",
+      "E04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "D12": {
+    "scenario": "فرم با نام و تعداد فیلد متفاوت و توکن با قالب دیگر",
+    "expected": "موفقیت از طریق همان قابلیت عمومی و پیکربندی متفاوت",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E04.1",
+    "related_original_ids": [
+      "D03.1",
+      "D04.2",
+      "E01.1",
+      "E02.4",
+      "E04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "E01": {
+    "scenario": "مقادیر کاملاً رمزگشایی‌شده",
+    "expected": "تطبیق موفق",
+    "required_subcases": [
+      "vector01"
+    ],
+    "input_rule": "Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G04.1",
+    "related_original_ids": [
+      "B03.1",
+      "D01.1",
+      "G04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "E02": {
+    "scenario": "مقادیر فارسی Percent-encoded",
+    "expected": "تطبیق موفق",
+    "required_subcases": [
+      "vector01"
+    ],
+    "input_rule": "Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G04.1",
+    "related_original_ids": [
+      "B03.1",
+      "D01.1",
+      "G04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "E03": {
+    "scenario": "نمایش فاصله با `+`",
+    "expected": "تطبیق مطابق قرارداد فرم",
+    "required_subcases": [
+      "vector01"
+    ],
+    "input_rule": "Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G04.1",
+    "related_original_ids": [
+      "B03.1",
+      "D01.1",
+      "G04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "E04": {
+    "scenario": "نمایش فاصله با `%20`",
+    "expected": "تطبیق موفق",
+    "required_subcases": [
+      "vector01"
+    ],
+    "input_rule": "Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G04.1",
+    "related_original_ids": [
+      "B03.1",
+      "D01.1",
+      "G04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "E05": {
+    "scenario": "علامت مثبت واقعی `%2B`",
+    "expected": "حفظ معنای مثبت واقعی و رد تبدیل نادرست به فاصله",
+    "required_subcases": [
+      "vector01",
+      "vector02"
+    ],
+    "input_rule": "Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G04.1",
+    "related_original_ids": [
+      "B03.1",
+      "D01.1",
+      "G04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "E06": {
+    "scenario": "فارسی همراه فاصله و علامت مثبت",
+    "expected": "حفظ دقیق معنا؛ نمونه‌ای که نقص نسخه d را آشکار کند",
+    "required_subcases": [
+      "vector01",
+      "vector02"
+    ],
+    "input_rule": "Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G04.1",
+    "related_original_ids": [
+      "B03.1",
+      "D01.1",
+      "G04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "E07": {
+    "scenario": "پارامتر تکراری",
+    "expected": "حفظ تعداد و ترتیب",
+    "required_subcases": [
+      "vector01"
+    ],
+    "input_rule": "Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "D01.1",
+    "related_original_ids": [
+      "B03.1",
+      "D01.1",
+      "G04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "E08": {
+    "scenario": "مقدار خالی",
+    "expected": "حفظ دقیق",
+    "required_subcases": [
+      "vector01"
+    ],
+    "input_rule": "Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "D01.1",
+    "related_original_ids": [
+      "B03.1",
+      "D01.1",
+      "G04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "E09": {
+    "scenario": "اختلاف واقعی شهر",
+    "expected": "رد با HAR_CONFLICT",
+    "required_subcases": [
+      "vector01"
+    ],
+    "input_rule": "Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G04.1",
+    "related_original_ids": [
+      "B03.1",
+      "D01.1",
+      "G04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "E10": {
+    "scenario": "جابه‌جایی ترتیب زوج‌ها",
+    "expected": "رد عدم تطابق",
+    "required_subcases": [
+      "vector01"
+    ],
+    "input_rule": "Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G04.1",
+    "related_original_ids": [
+      "B03.1",
+      "D01.1",
+      "G04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "E11": {
+    "scenario": "رمزگذاری بدشکل، UTF-8 نامعتبر یا ابهام معنایی",
+    "expected": "رد",
+    "required_subcases": [
+      "vector01",
+      "vector02",
+      "vector03"
+    ],
+    "input_rule": "Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G04.1",
+    "related_original_ids": [
+      "B03.1",
+      "D01.1",
+      "G04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "E12": {
+    "scenario": "فقط postData.text معتبر",
+    "expected": "استخراج موفق",
+    "required_subcases": [
+      "vector01"
+    ],
+    "input_rule": "Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G04.1",
+    "related_original_ids": [
+      "B03.1",
+      "D01.1",
+      "G04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "E13": {
+    "scenario": "فقط params معتبر",
+    "expected": "پردازش طبق قرارداد مستند، رد ابهام",
+    "required_subcases": [
+      "vector01",
+      "vector02"
+    ],
+    "input_rule": "Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G04.1",
+    "related_original_ids": [
+      "B03.1",
+      "D01.1",
+      "G04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "E14": {
+    "scenario": "پروفایل ALL و ۵۷ زوج مرتب",
+    "expected": "تطبیق موفق، دو SearchBtn",
+    "required_subcases": [
+      "exact_57",
+      "missing_pair",
+      "extra_pair",
+      "reordered_pair"
+    ],
+    "input_rule": "Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G02.1",
+    "related_original_ids": [
+      "B03.1",
+      "D01.1",
+      "G02.1",
+      "G04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "E15": {
+    "scenario": "مرجع تاریخی 100930",
+    "expected": "بدون تغییر، موفق",
+    "required_subcases": [
+      "frozen_100930",
+      "unchanged_reference"
+    ],
+    "input_rule": "Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "U13",
+    "related_original_ids": [
+      "B03.1",
+      "D01.1",
+      "G04.1",
+      "U13"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "E16": {
+    "scenario": "فایل اصلی قبل و بعد",
+    "expected": "SHA-256 یکسان",
+    "required_subcases": [
+      "success",
+      "reject"
+    ],
+    "input_rule": "Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G04.1",
+    "related_original_ids": [
+      "B03.1",
+      "D01.1",
+      "G04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "E17": {
+    "scenario": "اختلاف واقعی که پس از رمزگشایی چندباره ظاهراً برابر می‌شود",
+    "expected": "رد؛ عدم پذیرش برابری مبهم",
+    "required_subcases": [
+      "vector01",
+      "vector02"
+    ],
+    "input_rule": "Run actual HAR owner parser on frozen vectors or synthetic full-form fixture; compare ordered values/expected rejection and original byte hash; no external I/O.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G04.1",
+    "related_original_ids": [
+      "B03.1",
+      "D01.1",
+      "G04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "F01": {
+    "scenario": "رد کوکی در مرحله اول",
+    "expected": "کد و مؤلفه دقیق؛ شمارش درخواست صحیح؛ عدم درخواست مرحله دوم",
+    "required_subcases": [
+      "case"
+    ],
+    "input_rule": "Inject the named failure through actual runtime and inspect structured MCP and all output channels, zero downstream on prerequisite failure, independently observe failure cause and count.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "F01.2",
+    "related_original_ids": [
+      "A06.1",
+      "E05.2",
+      "F01.2"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "F02": {
+    "scenario": "فیلد فرم غایب/مبهم",
+    "expected": "تفکیک خطاها و شناسه فیلد بدون مقدار",
+    "required_subcases": [
+      "missing",
+      "ambiguous"
+    ],
+    "input_rule": "Inject the named failure through actual runtime and inspect structured MCP and all output channels, zero downstream on prerequisite failure, independently observe failure cause and count.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "F01.2",
+    "related_original_ids": [
+      "A06.1",
+      "E05.2",
+      "F01.2"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "F03": {
+    "scenario": "خطای توکن یا انقضا",
+    "expected": "کد دقیق و عدم POST",
+    "required_subcases": [
+      "shape",
+      "expired"
+    ],
+    "input_rule": "Inject the named failure through actual runtime and inspect structured MCP and all output channels, zero downstream on prerequisite failure, independently observe failure cause and count.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "F01.2",
+    "related_original_ids": [
+      "A06.1",
+      "E05.2",
+      "F01.2"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "F04": {
+    "scenario": "شبکه، TLS، Timeout یا HTTP نامعتبر",
+    "expected": "تفکیک علت، داده ناموجود مشخص، عدم نشت",
+    "required_subcases": [
+      "network",
+      "dns",
+      "tls",
+      "timeout",
+      "http_403",
+      "http_503"
+    ],
+    "input_rule": "Inject the named failure through actual runtime and inspect structured MCP and all output channels, zero downstream on prerequisite failure, independently observe failure cause and count.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "F01.2",
+    "related_original_ids": [
+      "A06.1",
+      "E05.2",
+      "F01.2"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "F05": {
+    "scenario": "شکست استخراج نتیجه",
+    "expected": "کد دقیق، عدم اعلام موفقیت",
+    "required_subcases": [
+      "wrong_selector",
+      "wrong_schema",
+      "duplicate_key"
+    ],
+    "input_rule": "Inject the named failure through actual runtime and inspect structured MCP and all output channels, zero downstream on prerequisite failure, independently observe failure cause and count.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "F01.2",
+    "related_original_ids": [
+      "A06.1",
+      "E05.2",
+      "F01.2"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "F06": {
+    "scenario": "مقادیر شاهد مصنوعی در همه کانال‌های گزارش",
+    "expected": "عدم وجود مقادیر خام یا نمایش برگشت‌پذیر آن‌ها",
+    "required_subcases": [
+      "stdout",
+      "stderr",
+      "mcp",
+      "receipt",
+      "file",
+      "raw_encoded"
+    ],
+    "input_rule": "Inject the named failure through actual runtime and inspect structured MCP and all output channels, zero downstream on prerequisite failure, independently observe failure cause and count.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E05.2",
+    "related_original_ids": [
+      "A06.1",
+      "E05.2",
+      "F01.2"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "F07": {
+    "scenario": "خطای مسیر قدیمی",
+    "expected": "حفظ سازگاری قرارداد پاسخ و گزارش امن علت جزئی",
+    "required_subcases": [
+      "legacy_response_shape",
+      "precise_safe_diagnostic"
+    ],
+    "input_rule": "Inject the named failure through actual runtime and inspect structured MCP and all output channels, zero downstream on prerequisite failure, independently observe failure cause and count.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "F01.2",
+    "related_original_ids": [
+      "A06.1",
+      "E05.2",
+      "F01.2"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "I01": {
+    "scenario": "جریان کامل حذف انتخابی",
+    "expected": "۳ درخواست مجاز، دو کوکی امن، حذف واقعی دو کوکی فاقد Secure، فرم و توکن تازه، ۵۷ زوج دقیق، ۲۰×۶ سلول و ۳ رسید، بدون نشت یا اتصال خارجی",
+    "required_subcases": [
+      "success"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E01.1",
+    "related_original_ids": [
+      "E01.1",
+      "F02.1",
+      "F04.1",
+      "G02.1",
+      "G03.1",
+      "U06",
+      "U10"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "I02": {
+    "scenario": "جریان کامل پذیرش چهار کوکی",
+    "expected": "همه چهار اسلات صریح؛ ۳ درخواست مجاز در مسیر موفق، ۵۷ زوج، ۲۰×۶ سلول، سه رسید؛ حذف کوکی ضروری توقف قبل POST؛ جایگزینی صحیح",
+    "required_subcases": [
+      "success",
+      "rotate",
+      "required_removed"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "E01.1",
+    "related_original_ids": [
+      "E01.1",
+      "F02.1",
+      "F04.1",
+      "G02.1",
+      "G03.1",
+      "U06",
+      "U10"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "P02": {
+    "scenario": "پروفایل مستقل دوم",
+    "expected": "مطابق fixture مستقل: نام‌ها و مسیرها و تعداد فیلد و توکن متفاوت، Cookie فاقد Secure دامنه‌دار ماندگار فقط در HTTPS، حذف noise و دو رکورد دقیق",
+    "required_subcases": [
+      "success"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "U06",
+    "related_original_ids": [
+      "E01.1",
+      "G05.1",
+      "U06",
+      "U09"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "P03": {
+    "scenario": "پروفایل مستقل سوم",
+    "expected": "مطابق fixture مستقل: تغییر sid، حذف optional، حذف noise، موفقیت با sid جدید؛ شکست با حذف sid ضروری؛ بدون نشت نشست",
+    "required_subcases": [
+      "rotate_success",
+      "required_removed"
+    ],
+    "input_rule": "Use independent synthetic peer over local TLS with actual installed wheel and real SDK/STDIO; observe final request, independently compare policy outcome, status, downstream count and cleanup.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "U06",
+    "related_original_ids": [
+      "E01.1",
+      "G05.1",
+      "U06",
+      "U09"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "K01": {
+    "scenario": "رگرسیون تاریخی",
+    "expected": "حفظ مجموعه شناسه‌ها و محتوای مرجع تاریخی 147/147 و همه آزمون‌های candidate موجود در HEAD؛ بدون skip/xfail یا تغییر معیار؛ حفظ آزمون‌های امنیتی و legacy_tls_session",
+    "required_subcases": [
+      "historical",
+      "candidate",
+      "legacy_profiles"
+    ],
+    "input_rule": "Execute the acceptance condition exactly as specified; independent Git/CI/peer/owner-package observation, no assertion on a self-reported summary alone.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "U13",
+    "related_original_ids": [
+      "U13"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "K02": {
+    "scenario": "رجیستری SDK و STDIO",
+    "expected": "Wheel نصب‌شده با import identity و ۱۵ ابزار/ToolSpec دقیق مطابق baseline؛ اجرای واقعی initialize/list_tools/call_tool و نتایج ساختاریافته؛ invalid input پیش از درخواست",
+    "required_subcases": [
+      "registry",
+      "valid",
+      "invalid"
+    ],
+    "input_rule": "Execute the acceptance condition exactly as specified; independent Git/CI/peer/owner-package observation, no assertion on a self-reported summary alone.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "F04.1",
+    "related_original_ids": [
+      "F04.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "K03": {
+    "scenario": "هویت ساخت و بسته",
+    "expected": "نسخه توسعه‌ای تازه؛ Wheel، manifest، lock و ZIP hash و reproducibility مطابق سیاست؛ هویت Git/installed bytes و pin mismatch fail closed؛ عدم جایگزینی dev10",
+    "required_subcases": [
+      "build",
+      "install",
+      "tamper"
+    ],
+    "input_rule": "Execute the acceptance condition exactly as specified; independent Git/CI/peer/owner-package observation, no assertion on a self-reported summary alone.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "U14",
+    "related_original_ids": [
+      "U14"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "K04": {
+    "scenario": "بسته آفلاین Windows PowerShell",
+    "expected": "از ZIP تازه، مسیر مستقیم HAR مصنوعی، بدون نرمال‌سازی دستی؛ اعتبارسنجی hash و خروجی آفلاین؛ روی Windows PowerShell 5.1 و 7",
+    "required_subcases": [
+      "ps51",
+      "ps7",
+      "hash_tamper",
+      "har_original_unchanged"
+    ],
+    "input_rule": "Execute the acceptance condition exactly as specified; independent Git/CI/peer/owner-package observation, no assertion on a self-reported summary alone.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G06.1",
+    "related_original_ids": [
+      "G06.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "K05": {
+    "scenario": "مجوز و دو سیاست",
+    "expected": "پیش‌نمایش اسلات‌ها/دامنه/مسیر/ویژگی‌ها و بودجه؛ هر دو سیاست با pin جدا؛ رد بدون رضایت، pin نادرست، انقضا، reuse، تغییر سیاست؛ هیچ fallback؛ در peer مصنوعی marker قبل dispatch",
+    "required_subcases": [
+      "selective",
+      "full",
+      "decline",
+      "pin_mismatch",
+      "expired",
+      "reuse",
+      "policy_swap",
+      "marker"
+    ],
+    "input_rule": "Execute the acceptance condition exactly as specified; independent Git/CI/peer/owner-package observation, no assertion on a self-reported summary alone.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G06.1",
+    "related_original_ids": [
+      "G06.1"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "K06": {
+    "scenario": "ایزوله‌سازی، بودجه و خطای وابسته",
+    "expected": "هیچ تماس خارجی؛ egress پیش‌فرض مسدود با observer مستقل؛ حداکثر سه درخواست و محدودیت bytes/time آزمون گردشگری؛ عبور از حد یا redirect نامصوب توقف؛ cleanup",
+    "required_subcases": [
+      "egress",
+      "request_limit",
+      "byte_limit",
+      "deadline",
+      "redirect"
+    ],
+    "input_rule": "Execute the acceptance condition exactly as specified; independent Git/CI/peer/owner-package observation, no assertion on a self-reported summary alone.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "U08",
+    "related_original_ids": [
+      "U08"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "K07": {
+    "scenario": "CI نهایی",
+    "expected": "Core شامل candidate، Acceptance Harness و Package 3 روی کامیت حاوی سورس و Wheel نهایی با Linux و Windows مورد نیاز؛ گام Windows واقعاً اجرا شده؛ NOT_RUN/BLOCKED هرگز PASS نیست",
+    "required_subcases": [
+      "linux",
+      "windows",
+      "final_commit"
+    ],
+    "input_rule": "Independent evidence inspection, exact Git objects, actual CI logs and independent inventory; no claim based solely on Codex status.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "U14",
+    "related_original_ids": [
+      "U14"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "K08": {
+    "scenario": "مخرج و ردیابی",
+    "expected": "۱۵۳ تفصیلی و ۱۵ کلان، فقط سه NA تاریخی، ۱۶۵ REQUIRED؛ قبل/بعد و شواهد برای همه؛ هیچ PASS کلی از پذیرش این زیرمأموریت استنتاج نشود",
+    "required_subcases": [
+      "inventory",
+      "no_scope_reduction",
+      "trace"
+    ],
+    "input_rule": "Independent evidence inspection, exact Git objects, actual CI logs and independent inventory; no claim based solely on Codex status.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "U01",
+    "related_original_ids": [
+      "U01"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "K09": {
+    "scenario": "تفکیک مسئولیت و عمومیت",
+    "expected": "بازبینی diff و سورس: هیچ شرط بر نام بانک/کوکی/URL/۵۷/۱۲۸ در runtime، هیچ تغییر شاخه دیگر، هیچ merge/tag/release/live، criteria ثابت، دو چرخه سقف",
+    "required_subcases": [
+      "source_audit",
+      "scope",
+      "no_live"
+    ],
+    "input_rule": "Independent evidence inspection, exact Git objects, actual CI logs and independent inventory; no claim based solely on Codex status.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "U15",
+    "related_original_ids": [
+      "U15"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "K10": {
+    "scenario": "کنترل مرز استخراج",
+    "expected": "جدول مستقل ۲۰ رکورد و ۶ فیلد، همه سلول‌ها، header/key خطادار یا duplicate و partial به عنوان ok ارائه نشود",
+    "required_subcases": [
+      "exact_rows",
+      "wrong_selector",
+      "wrong_header",
+      "duplicate_key",
+      "partial"
+    ],
+    "input_rule": "Execute the acceptance condition exactly as specified; independent Git/CI/peer/owner-package observation, no assertion on a self-reported summary alone.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G03.1",
+    "related_original_ids": [
+      "F02.1",
+      "F04.1",
+      "G02.1",
+      "G03.1",
+      "U06",
+      "U10"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  },
+  "K11": {
+    "scenario": "مرجع مستقل بدنه",
+    "expected": "مقایسه مستقل raw wire و ordered pairs، دو SearchBtn و مقادیر خالی و فیلد تازه؛ کنترل خطای جابه‌جایی/حذف/اضافه",
+    "required_subcases": [
+      "wire",
+      "reordered",
+      "missing",
+      "extra"
+    ],
+    "input_rule": "Execute the acceptance condition exactly as specified; independent Git/CI/peer/owner-package observation, no assertion on a self-reported summary alone.",
+    "source": "MISSION.md sections 4–12",
+    "primary_original_id": "G02.1",
+    "related_original_ids": [
+      "F02.1",
+      "F04.1",
+      "G02.1",
+      "G03.1",
+      "U06",
+      "U10"
+    ],
+    "oracle_rules": "Each named subcase is mandatory; compare with the frozen criteria and fixture/vector. Negative case: verify exact denied condition, no unauthorized or dependent dispatch, no leak; positive: assert actual result AND independent peer observations. Any FAIL/ERROR/SKIP/missing is non-pass. Use independent expected values, not DUT-produced values."
+  }
+}

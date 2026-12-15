@@ -1,0 +1,4 @@
+Py3AMF==0.9.1
+defusedxml==0.7.1
+python-hessian==1.2.0
+six==1.17.0

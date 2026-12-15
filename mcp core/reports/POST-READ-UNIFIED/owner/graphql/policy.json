@@ -1,0 +1,115 @@
+{
+  "status": "DRAFT",
+  "mission_id": "SHAHAB-POST-READ-UNIFIED",
+  "mode": "live",
+  "module": "sample",
+  "run_id": null,
+  "bank_sha256": null,
+  "approval_ref": null,
+  "version": 4,
+  "bank_id": "graphql",
+  "profile_sha256": null,
+  "launcher_sha256": null,
+  "plan_sha256": null,
+  "core_sha256": null,
+  "units": "dispatch/decoded_bytes/seconds",
+  "domains": [
+    "catalog.example.test"
+  ],
+  "requests": 1,
+  "total_bytes": 1000000,
+  "response_bytes": 1000000,
+  "seconds": 60,
+  "expires": null,
+  "seeds": [
+    "https://catalog.example.test/search"
+  ],
+  "reads": [
+    {
+      "operation": "search",
+      "contract": "public_search",
+      "effect": "public_read_only",
+      "evidence": null,
+      "expires": null,
+      "max_bytes": 1000000,
+      "max_request_bytes": 150000,
+      "filters": {
+        "query": "نمونه"
+      },
+      "steps": [
+        {
+          "id": "lookup",
+          "method": "POST",
+          "url": "https://catalog.example.test/search",
+          "accept": "application/json",
+          "headers": {},
+          "mapping": {
+            "query": "query"
+          },
+          "codec": {
+            "kind": "payload",
+            "format": "json",
+            "media": "application/json",
+            "options": {},
+            "schema": {
+              "type": "object",
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "additionalProperties": false
+            },
+            "template": {
+              "query": "query List($q: String!) { items(q: $q) { name } }",
+              "variables": {
+                "q": {
+                  "$field": "query"
+                }
+              }
+            },
+            "protocol": {
+              "kind": "graphql",
+              "name": "List",
+              "document": "query List($q: String!) { items(q: $q) { name } }",
+              "max_items": 1
+            }
+          },
+          "bindings": [],
+          "send": [],
+          "set": []
+        }
+      ],
+      "pages": 1,
+      "paging": null,
+      "cookies": {},
+      "ttl": 120,
+      "result": {
+        "path": [
+          "items"
+        ],
+        "fields": {
+          "name": "name"
+        },
+        "empty": false
+      },
+      "pairs": [],
+      "resources": {
+        "steps": 12,
+        "cookies": 12,
+        "bindings": 32,
+        "pages": 20,
+        "fields": 256,
+        "request": 150000,
+        "depth": 12,
+        "records": 1024
+      }
+    }
+  ],
+  "redirects": [],
+  "cache": [],
+  "replay": []
+}

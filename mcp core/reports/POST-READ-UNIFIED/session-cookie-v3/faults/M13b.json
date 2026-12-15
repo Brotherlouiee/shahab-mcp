@@ -1,0 +1,14 @@
+{
+  "id": "M13b",
+  "original_group": "M13",
+  "prompt_requirement": "جابه‌جایی زوج‌ها یا حذف پارامتر تکراری (زیرسناریوهای مستقل)",
+  "changed_paths": [
+    "mcp core/src/shahab_mcp_core/read_fields.py"
+  ],
+  "mutation": "Deduplicate repeated field names in ordered form encoding.",
+  "baseline_test": "K11",
+  "lane": "linux-installed-wheel",
+  "expected_baseline": "PASS all required subtests",
+  "expected_mutant": "nonzero exit, same test started and FAIL specifically at relevant assertion; not crash/ERROR/SKIP/xfail; all required subtests reported",
+  "capture": "exact Git commit/diff bytes SHA256, raw sanitized test log and per-test/subtest results; restore unmodified baseline; if mutation cannot reach actual control because source path moved, STOP for independent contract revision; no dummy mutation."
+}

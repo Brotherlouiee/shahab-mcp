@@ -2,7 +2,7 @@ name: Package 3 bank template and reuse
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, mission/task05a-tourism-independent]
     paths:
       - 'mcp core/reports/G05-CORE-026-STABILIZATION/wheel-0.2.6-manifest.json'
       - 'mcp core/requirements-0.2.6.lock'

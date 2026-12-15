@@ -1,0 +1,19 @@
+test_E09 (test_session_cookie_har.Har.test_E09) ... test_E09 (test_session_cookie_har.Har.test_E09) (id='vector01') FAIL
+
+  test_E09 (test_session_cookie_har.Har.test_E09) (id='vector01') ... FAIL
+
+======================================================================
+FAIL: test_E09 (test_session_cookie_har.Har.test_E09) (id='vector01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "mcp core/tests_candidate/test_session_cookie_har.py", line 93, in run
+    check_vector(self, index, vector)
+  File "mcp core/tests_candidate/test_session_cookie_har.py", line 34, in check_vector
+    with case.assertRaisesRegex(ValueError, "^" + code + "$"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

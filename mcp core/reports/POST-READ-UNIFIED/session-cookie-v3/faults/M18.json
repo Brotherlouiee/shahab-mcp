@@ -1,0 +1,14 @@
+{
+  "id": "M18",
+  "original_group": "M18",
+  "prompt_requirement": "تبدیل خطای دقیق به خطای عمومی فاقد علت",
+  "changed_paths": [
+    "mcp core/src/shahab_mcp_core/read_flow.py"
+  ],
+  "mutation": "Collapse distinct cookie policy failure to generic invalid_read_flow; expected specific diagnostic assertion fails.",
+  "baseline_test": "F01",
+  "lane": "linux-installed-wheel",
+  "expected_baseline": "PASS all required subtests",
+  "expected_mutant": "nonzero exit, same test started and FAIL specifically at relevant assertion; not crash/ERROR/SKIP/xfail; all required subtests reported",
+  "capture": "exact Git commit/diff bytes SHA256, raw sanitized test log and per-test/subtest results; restore unmodified baseline; if mutation cannot reach actual control because source path moved, STOP for independent contract revision; no dummy mutation."
+}

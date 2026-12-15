@@ -8,6 +8,11 @@ on:
       - 'mcp core/requirements-0.2.5.lock'
       - "mcp core/src/**"
       - "mcp core/tests/**"
+      - "mcp core/tests_candidate/**"
+      - "mcp core/requirements-0.2.7.dev10.lock"
+      - "mcp core/requirements-0.2.7.dev11.lock"
+      - "mcp core/requirements-0.2.7.dev12.lock"
+      - "mcp core/reports/G05-POST-READ-P01/**"
       - "mcp core/scripts/**"
       - "mcp core/pyproject.toml"
       - "mcp core/requirements.lock"
@@ -15,12 +20,17 @@ on:
       - "mcp core/dist/**"
       - ".github/workflows/core-step04-windows.yml"
   pull_request:
-    branches: [main]
+    branches: [main, mission/task05a-tourism-independent]
     paths:
       - 'mcp core/reports/G05-CORE-026-STABILIZATION/wheel-0.2.6-manifest.json'
       - 'mcp core/requirements-0.2.5.lock'
       - "mcp core/src/**"
       - "mcp core/tests/**"
+      - "mcp core/tests_candidate/**"
+      - "mcp core/requirements-0.2.7.dev10.lock"
+      - "mcp core/requirements-0.2.7.dev11.lock"
+      - "mcp core/requirements-0.2.7.dev12.lock"
+      - "mcp core/reports/G05-POST-READ-P01/**"
       - "mcp core/scripts/**"
       - "mcp core/pyproject.toml"
       - "mcp core/requirements.lock"
@@ -70,6 +80,9 @@ jobs:
           $code = $LASTEXITCODE
           if ($code -ne 0) {
             foreach ($line in $regression) {
+              if ($line -match '^E\s+([A-Za-z.]+(?:Error|Exception))[: ]') {
+                Write-Output "::error::$($Matches[1])"
+              }
               if ($line -match '^(FAILED|ERROR) (tests[\\/][A-Za-z0-9_./\\:]+)') {
                 Write-Output "::error::$($Matches[2])"
               }
@@ -122,3 +135,68 @@ jobs:
           path: ${{ runner.temp }}/shahab-package3-evidence
           if-no-files-found: warn
           retention-days: 30
+
+  candidate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify the explicit candidate before installation
+        run: python -B scripts/verify_wheel.py --candidate
+      - name: Install candidate in a fresh environment and run synthetic tests
+        run: |
+          set -eu
+          python -m venv ../.candidate
+          py=../.candidate/bin/python
+          if [[ "$RUNNER_OS" == "Windows" ]]; then py=../.candidate/Scripts/python.exe; fi
+          "$py" -I -m pip install -r requirements-0.2.7.dev12.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$py" -I -m pip install --no-index --no-deps dist/shahab_mcp_core-0.2.7.dev12-py3-none-any.whl
+          "$py" -I -m pip check
+          "$py" -I -c 'from pathlib import Path; import sys,shahab_mcp_core as c; assert c.__version__=="0.2.7.dev12" and Path(c.__file__).resolve().is_relative_to(Path(sys.prefix).resolve()); print(c.__file__)'
+      - name: Exercise candidate over isolated MCP STDIO
+        run: |
+          set -eu
+          py=../.candidate/bin/python
+          if [[ "$RUNNER_OS" == "Windows" ]]; then py=../.candidate/Scripts/python.exe; fi
+          "$py" -I -B -m unittest discover -s tests_candidate -v 2>&1 | tee "$RUNNER_TEMP/candidate.log" || {
+            "$py" -I scripts/post_ci_diagnostic.py "$RUNNER_TEMP/candidate.log"
+            exit 1
+          }
+      - name: Verify the owner archive in Windows PowerShell with a synthetic HAR
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = 'reports/POST-READ-UNIFIED/branches-dev12-partial.zip'
+          if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne '31217ffdd65ba12e2b64a763ee489974f441cbf0cf2babca0e2b589058fe3683') { throw 'Unexpected owner archive' }
+          $dir = Join-Path $env:RUNNER_TEMP 'branch12'
+          Expand-Archive -LiteralPath $zip -DestinationPath $dir
+          $har = Join-Path $dir 'test.har'
+          $env:PYTHONUTF8 = '1'
+          @'
+          import json, sys
+          from pathlib import Path
+          sys.path.insert(0,'tests_candidate')
+          from test_owner_branch_launch import entry
+          Path(sys.argv[1]).write_text(json.dumps(dict(log=dict(entries=[entry()]))),encoding='utf-8')
+          '@ | & ..\.candidate\Scripts\python.exe -I -B - $har
+          if ($LASTEXITCODE -ne 0) { throw 'Fixture setup failed' }
+          & (Join-Path $dir 'Branches.ps1') -Offline -Har $har
+          if ($LASTEXITCODE -ne 0) { throw 'Offline launcher failed' }
+      - name: Exercise historical suite with the pinned test candidate
+        run: |
+          set -eu
+          py=../.candidate/bin/python
+          if [[ "$RUNNER_OS" == "Windows" ]]; then py=../.candidate/Scripts/python.exe; fi
+          SHAHAB_TEST_POST_WHEEL=0.2.7.dev5 SHAHAB_PACKAGE3_REPORT_DIR="$RUNNER_TEMP/candidate-reuse" "$py" -B -m unittest discover -s tests -v

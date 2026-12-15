@@ -1,0 +1,880 @@
+{
+  "baseline_commit": "512404b93c459833a890aa3009b604cfb86f6b46",
+  "verifier_commit": "ccc870273b038e719021d1c598e2353ddb3b86d6",
+  "source_matrix": "mcp core/reports/POST-READ-UNIFIED/COVERAGE_MATRIX.json and v3/macro.json",
+  "source_mission_sha256": "2ea68320388bf16056716d4eefb2c87fe3777d1e64e0a2bf64f9821a01efcfa5",
+  "detailed_required": 150,
+  "macro_required": 15,
+  "required_denominator": 165,
+  "historical_na": [
+    "C09.3",
+    "C09.4",
+    "C09.5"
+  ],
+  "scope_note": "Only 19 original IDs have direct scoped behaviors in this sub-contract; related IDs retain full original criteria; all other original requirements remain open. No new NA, no overall PASS by sub-contract alone. E03.1 original security wording is amended only for explicit owner-approved non-Secure cookie slots over validated HTTPS; historical defaults remain unchanged. No general HTTP or cross-origin expansion. Approval is pending.",
+  "inventory": [
+    {
+      "id": "A01.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A01.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A01.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A01.4",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A01.5",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "RELATED_PARTIAL"
+    },
+    {
+      "id": "A01.6",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A01.7",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A01.8",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "RELATED_PARTIAL"
+    },
+    {
+      "id": "A02.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A02.2",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A02.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A03.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A03.2",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A03.3",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "RELATED_PARTIAL"
+    },
+    {
+      "id": "A04.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A04.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A04.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A04.4",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A04.5",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "RELATED_PARTIAL"
+    },
+    {
+      "id": "A05.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A05.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A05.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A05.4",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A05.5",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A05.6",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "A06.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "RELATED_PARTIAL"
+    },
+    {
+      "id": "A06.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B01.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B01.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B01.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B02.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B02.2",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B02.3",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B03.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "RELATED_PARTIAL"
+    },
+    {
+      "id": "B04.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B04.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B04.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B05.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B05.2",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B05.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B05.4",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B05.5",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B06.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B06.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B06.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B06.4",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B06.5",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B06.6",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B06.7",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B06.8",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B06.9",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B06.10",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B06.11",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B07.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B07.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B07.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B07.4",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B07.5",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B07.6",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B07.7",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B07.8",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B07.9",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B07.10",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B07.11",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B07.12",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B07.13",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B08.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B08.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B08.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B08.4",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "B09.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C01.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C01.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C02.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C02.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C02.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C02.4",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C02.5",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C03.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C03.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C03.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C03.4",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C04.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C04.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C04.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C04.4",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C05.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C05.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C05.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C05.4",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C06.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C06.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C07.1",
+      "original_status": "BLOCKED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C07.2",
+      "original_status": "BLOCKED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C07.3",
+      "original_status": "BLOCKED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C08.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C08.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C09.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C09.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "C09.3",
+      "original_status": "NA",
+      "subcontract_relation": "HISTORICAL_NA"
+    },
+    {
+      "id": "C09.4",
+      "original_status": "NA",
+      "subcontract_relation": "HISTORICAL_NA"
+    },
+    {
+      "id": "C09.5",
+      "original_status": "NA",
+      "subcontract_relation": "HISTORICAL_NA"
+    },
+    {
+      "id": "C10.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "D01.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "D02.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "D02.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "D02.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "D03.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "RELATED_PARTIAL"
+    },
+    {
+      "id": "D03.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "D03.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "D04.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "D04.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "RELATED_PARTIAL"
+    },
+    {
+      "id": "D05.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "E01.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "E01.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "E01.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "RELATED_PARTIAL"
+    },
+    {
+      "id": "E01.4",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "E01.5",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "RELATED_PARTIAL"
+    },
+    {
+      "id": "E02.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "E02.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "E02.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "E02.4",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "RELATED_PARTIAL"
+    },
+    {
+      "id": "E02.5",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "E02.6",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "E02.7",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "E02.8",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "E03.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "E03.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "E03.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "E04.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "E04.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "E04.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "E05.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "E05.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "F01.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "F01.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "F02.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "RELATED_PARTIAL"
+    },
+    {
+      "id": "F02.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "F02.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "F03.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "F03.2",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "F03.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "F03.4",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "F03.5",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "F04.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "G01.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "G02.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "G03.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "G04.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "G05.1",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "RELATED_PARTIAL"
+    },
+    {
+      "id": "G05.2",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "G05.3",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "G06.1",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "U01",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "U02",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "U03",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "U04",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "U05",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "U06",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "U07",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "U08",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "U09",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "RELATED_PARTIAL"
+    },
+    {
+      "id": "U10",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "RELATED_PARTIAL"
+    },
+    {
+      "id": "U11",
+      "original_status": "UNVERIFIED",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "U12",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "OUTSIDE_SUBMISSION_STILL_REQUIRED"
+    },
+    {
+      "id": "U13",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "U14",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "DIRECT_SCOPED"
+    },
+    {
+      "id": "U15",
+      "original_status": "PARTIAL",
+      "subcontract_relation": "DIRECT_SCOPED"
+    }
+  ],
+  "budget_proposal": {
+    "active_codex_minutes": 90,
+    "max_unsuccessful_correction_cycles_per_issue": 2,
+    "external_requests_during_tests": 0,
+    "live_bank_requests_by_codex": 0,
+    "owner_live": "not authorized by this contract; fresh separate consent after offline acceptance review",
+    "if_budget_exhausted": "stop and preserve evidence; report PARTIAL/BLOCKED, no automatic extension",
+    "owner_live_sample_budget": {
+      "max_requests": 3,
+      "max_response_bytes": 3000000,
+      "max_seconds": 60,
+      "approval_ttl_seconds": 600,
+      "note": "Historical owner run bounds; future owner live requires separate explicit consent and exact candidate pin."
+    }
+  },
+  "counts": {
+    "table_scenarios": 98,
+    "mutation_groups": 20,
+    "mutation_cases": 27,
+    "integration_profiles": 4,
+    "additional_delivery_gates": 11
+  },
+  "approval_status": "PROPOSED_NOT_APPROVED"
+}

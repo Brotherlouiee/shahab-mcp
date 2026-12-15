@@ -1,0 +1,79 @@
+test_default_path (test_post_v3_cookie_scope.SlotTests.test_default_path) ...
+  test_default_path (test_post_v3_cookie_scope.SlotTests.test_default_path) (flag='') ... ERROR
+  test_default_path (test_post_v3_cookie_scope.SlotTests.test_default_path) (flag='; Secure') ... ERROR
+test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) ...
+  test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) (path='/publicity') ... FAIL
+  test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) (path='/') ... FAIL
+  test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) (path='/public%2Fx') ... FAIL
+  test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) (path='/other?path=/public') ... FAIL
+
+======================================================================
+ERROR: test_default_path (test_post_v3_cookie_scope.SlotTests.test_default_path) (flag='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/tests_candidate/test_post_v3_cookie_scope.py", line 34, in test_default_path
+    jar = self.accept("sid=wide; Path=/; Secure; HttpOnly", "sid=local; HttpOnly"+flag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/mcp core/tests_candidate/test_post_v3_cookie_scope.py", line 24, in accept
+    receive(self.rule,dict(url=self.start,set=["root","scoped"]),jar,response.headers)
+  File "/tmp/post8/lib/python3.12/site-packages/shahab_mcp_core/read_cookies.py", line 66, in receive
+    check(len(keys)==1 and keys[0] not in changed)
+  File "/tmp/post8/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 26, in check
+    raise ValueError("invalid_read_flow")
+ValueError: invalid_read_flow
+
+======================================================================
+ERROR: test_default_path (test_post_v3_cookie_scope.SlotTests.test_default_path) (flag='; Secure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/tests_candidate/test_post_v3_cookie_scope.py", line 34, in test_default_path
+    jar = self.accept("sid=wide; Path=/; Secure; HttpOnly", "sid=local; HttpOnly"+flag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/mcp core/tests_candidate/test_post_v3_cookie_scope.py", line 24, in accept
+    receive(self.rule,dict(url=self.start,set=["root","scoped"]),jar,response.headers)
+  File "/tmp/post8/lib/python3.12/site-packages/shahab_mcp_core/read_cookies.py", line 66, in receive
+    check(len(keys)==1 and keys[0] not in changed)
+  File "/tmp/post8/lib/python3.12/site-packages/shahab_mcp_core/read_flow.py", line 26, in check
+    raise ValueError("invalid_read_flow")
+ValueError: invalid_read_flow
+
+======================================================================
+FAIL: test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) (path='/publicity')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/tests_candidate/test_post_v3_cookie_scope.py", line 43, in test_equal_values
+    with self.subTest(path=path), self.assertRaises(ValueError):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) (path='/')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/tests_candidate/test_post_v3_cookie_scope.py", line 43, in test_equal_values
+    with self.subTest(path=path), self.assertRaises(ValueError):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) (path='/public%2Fx')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/tests_candidate/test_post_v3_cookie_scope.py", line 43, in test_equal_values
+    with self.subTest(path=path), self.assertRaises(ValueError):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) (path='/other?path=/public')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<REPO>/mcp core/tests_candidate/test_post_v3_cookie_scope.py", line 43, in test_equal_values
+    with self.subTest(path=path), self.assertRaises(ValueError):
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+FAILED (failures=4, errors=2)

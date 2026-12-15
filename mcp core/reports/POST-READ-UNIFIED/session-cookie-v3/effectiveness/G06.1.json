@@ -1,0 +1,9 @@
+{
+  "requirement": "G06.1",
+  "method": "Independent ZIP extraction on Windows and real no-consent/pin/expiry/reuse negative executions; peer dispatch counter and marker.",
+  "tests": [
+    "K04",
+    "K05"
+  ],
+  "expected": "All named baseline and negative controls pass; independently observed contrast changes result as predicted. Missing evidence, circular oracle, skip, crash or unsupported assertion => NOT ACCEPTABLE."
+}

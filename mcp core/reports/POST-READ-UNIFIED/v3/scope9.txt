@@ -1,0 +1,29 @@
+test_default_path (test_post_v3_cookie_scope.SlotTests.test_default_path) ... ok
+test_equal_values (test_post_v3_cookie_scope.SlotTests.test_equal_values) ... ok
+test_forward (test_post_v3_tunnel.TunnelTests.test_forward) ... ok
+test_cookie_downgrade (test_post_v3_policy.Policy.test_cookie_downgrade) ... ok
+test_denied (test_post_v3_policy.Policy.test_denied) ... ok
+test_host_tamper (test_post_v3_policy.Policy.test_host_tamper) ... ok
+test_legacy (test_post_v3_policy.Policy.test_legacy) ... ok
+test_peer (test_post_v3_policy.Policy.test_peer) ... ok
+test_unicode (test_post_v3_policy.Policy.test_unicode) ... ok
+test_unsafe_target (test_post_v3_policy.Policy.test_unsafe_target) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.203s
+
+OK
+A01.6/7 http none tunnel 1 direct-bypass 0 TLS 1 peer-errors [] payloads 1
+A01.6/7 http cut tunnel 1 direct-bypass 0 TLS 0 peer-errors [] payloads 0
+A01.6/7 http untrusted tunnel 1 direct-bypass 0 TLS 1 peer-errors ['BrokenPipeError'] payloads 0
+A01.6/7 http wrong-client tunnel 1 direct-bypass 0 TLS 1 peer-errors ['SSLCertVerificationError'] payloads 0
+A01.6/7 http absent tunnel 0 direct-bypass 0 TLS 0 peer-errors [] payloads 0
+A01.6/7 socks5 none tunnel 1 direct-bypass 0 TLS 1 peer-errors [] payloads 1
+A01.6/7 socks5 cut tunnel 1 direct-bypass 0 TLS 0 peer-errors [] payloads 0
+A01.6/7 socks5 untrusted tunnel 1 direct-bypass 0 TLS 1 peer-errors ['BrokenPipeError'] payloads 0
+A01.6/7 socks5 wrong-client tunnel 1 direct-bypass 0 TLS 1 peer-errors ['SSLCertVerificationError'] payloads 0
+A01.6/7 socks5 absent tunnel 0 direct-bypass 0 TLS 0 peer-errors [] payloads 0
+A01.6/7 None none tunnel 0 direct-bypass 0 TLS 1 peer-errors [] payloads 1
+A01.6/7 None wrong-client tunnel 0 direct-bypass 0 TLS 1 peer-errors ['SSLCertVerificationError'] payloads 0
+A01.6/7 None absent tunnel 0 direct-bypass 0 TLS 0 peer-errors [] payloads 0
+R01/R02 peer b'POST /a%2Fb?q=a%26b&x=1&x=&q=2 HTTP/1.1\r\n' [('Host', 'alpha.example.test:44797'), ('User-Agent', 'Shahab-MCP-Core/0.2.0 (public-read-only)'), ('Accept', 'application/json'), ('Accept-Encoding', 'identity'), ('Origin', 'https://alpha.example.test'), ('X-Requested-With', 'XMLHttpRequest'), ('Referer', 'https://alpha.example.test/form'), ('X-Approved-Region', 'IR'), ('X-Order', '0'), ('Public-Flags', 'A, B'), ('Accept-Language', 'fa;q=1,en;q=0.5'), ('Accept-Charset', 'utf-8'), ('Content-Type', 'application/json'), ('Content-Length', '16')] 7b2271223a22d8b3d984d8a7d985227d

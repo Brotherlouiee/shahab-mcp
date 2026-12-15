@@ -1,0 +1,8 @@
+{
+  "requirement": "G03.1",
+  "method": "Independent canonical expected 120 cells and wrong selector/header/duplicate/partial controls; prove semantic difference not just count.",
+  "tests": [
+    "K10"
+  ],
+  "expected": "All named baseline and negative controls pass; independently observed contrast changes result as predicted. Missing evidence, circular oracle, skip, crash or unsupported assertion => NOT ACCEPTABLE."
+}

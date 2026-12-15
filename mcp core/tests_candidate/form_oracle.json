@@ -1,0 +1,51 @@
+{
+  "sha256": "46677d2da926a9caa3c71093f7a69aab5e39524a8b66593353d322fe2e4e1c7d",
+  "chromium": "156.0.8078.79",
+  "observed": [
+    "https://alpha.example.test/search",
+    "post",
+    "application/x-www-form-urlencoded",
+    [
+      [
+        "\u0627\u0647\u0648\u0627\u0632",
+        "\u0622\u0628"
+      ],
+      [
+        "legend",
+        "ok"
+      ],
+      [
+        "meta[]",
+        "1"
+      ],
+      [
+        "meta[]",
+        "2"
+      ],
+      [
+        "areas",
+        "\u6771"
+      ],
+      [
+        "areas",
+        "\u063a\u0631\u0628"
+      ],
+      [
+        "x",
+        "on"
+      ],
+      [
+        "radio",
+        "b"
+      ],
+      [
+        "note",
+        "\u0633\u0644\u0627\u0645 \ud83c\udf0d"
+      ],
+      [
+        "submit",
+        "yes"
+      ]
+    ]
+  ]
+}
