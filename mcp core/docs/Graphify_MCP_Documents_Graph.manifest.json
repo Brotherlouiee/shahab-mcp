@@ -1,100 +1,57 @@
 {
   "manifest_version": 4,
-  "status": "NATIVE_BUILD_PASS; SOURCE_DELTA_REVIEW_COMPLETE; OWNER_REVIEW_PENDING",
+  "status": "NATIVE_BUILD_AND_RETRIEVAL_PASS; OWNER_REVIEW_PENDING",
   "graphify_version": "0.9.124",
   "graphify_executable": "graphify",
   "graphify_command": "graphify diagnose multigraph --graph Graphify_MCP_Documents_Graph.json --json --directed",
-  "generation_method": "Host-agent semantic extraction of revised propositions; prior audited source propositions revalidated against exact current source text, unchanged evidence reused; native Graphify build_from_json/cluster/to_json; prior graph used only for comparison.",
-  "source_commit": "4a5dedfb5a7bbd33d22e288c6385f5bdddee552c",
+  "source_commit": "7105e882e6127802f1c0766b9a7cae7e9ad8170c",
+  "generation_method": "Independently authored source delta; revalidated prior semantic extraction; actual native Graphify build and CLI",
   "inputs": {
-    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "84724d17359015fb57891e97ae1adb8a3928e6ccda02712cf1336f2f00e434e8",
-    "SHAHAB_MCP_ENGINEERING_LESSONS.md": "43705d224e56a3b81190160a33a29fef6498e8c7ec8076aeef29bdf3a5fac073"
+    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "d1a54973b3ea180ecbe6cebafbb651ea5a4b4e31bff44558c2df8e4595822356",
+    "SHAHAB_MCP_ENGINEERING_LESSONS.md": "9cba16a2370217accb97e1c10d260dd1e3b466ca81b4c9afee990939cde6c016"
   },
   "outputs": {
-    "Graphify_MCP_Documents_Graph.json": "7282eaa96f9e77ad5be050efa029cd4ff1928482130e9c4979f281020bcc3ddf",
-    "Graphify_MCP_Documents_Graph.md": "fd0c478ebc925b74f2ac603b21e3b8d5dfeda1ad7ec57924835f1807dceea9b0"
+    "Graphify_MCP_Documents_Graph.json": "112587ec07a2374481761e6f3463b87a398ec95ed8544742ee997c5ace3dad37",
+    "Graphify_MCP_Documents_Graph.md": "7d63873093204f1e0c4752062507569475b61ff0c2b8805d005d4a5710f213ef"
+  },
+  "source_metadata": {
+    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": {
+      "sha256": "d1a54973b3ea180ecbe6cebafbb651ea5a4b4e31bff44558c2df8e4595822356",
+      "lines": 302,
+      "size_bytes": 95099
+    },
+    "SHAHAB_MCP_ENGINEERING_LESSONS.md": {
+      "sha256": "9cba16a2370217accb97e1c10d260dd1e3b466ca81b4c9afee990939cde6c016",
+      "lines": 295,
+      "size_bytes": 84963
+    }
   },
   "graph_counts": {
-    "nodes": 221,
-    "directed_edges": 284,
+    "nodes": 238,
+    "directed_edges": 310,
     "hyperedges": 3,
-    "directed_unique_endpoint_pairs": 279,
+    "directed_unique_endpoint_pairs": 305,
     "unassigned_nodes": 0,
     "assigned_communities": 20
-  },
-  "baseline_graph": {
-    "sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
-    "nodes": 170,
-    "directed_edges": 200,
-    "hyperedges": 3
   },
   "preservation": {
     "all_previous_node_ids": true,
     "all_previous_directed_relation_signatures": true,
     "all_previous_hyperedge_members": true,
-    "prior_graph_used_as_extraction_input": false,
-    "historical_evidence_unmodified": true
-  },
-  "source_metadata": {
-    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": {
-      "sha256": "84724d17359015fb57891e97ae1adb8a3928e6ccda02712cf1336f2f00e434e8",
-      "lines": 280,
-      "size_bytes": 80956
-    },
-    "SHAHAB_MCP_ENGINEERING_LESSONS.md": {
-      "sha256": "43705d224e56a3b81190160a33a29fef6498e8c7ec8076aeef29bdf3a5fac073",
-      "lines": 285,
-      "size_bytes": 81062
-    }
-  },
-  "extraction": {
-    "new_nodes": 51,
-    "new_relations": 84,
-    "source_lines": 565,
-    "changed_old_lines": 16,
-    "new_lines": 61,
-    "old_semantic_items_revalidated": 373,
-    "changed_anchor_items": 53,
-    "source_line_audit": "source-line-audit.json",
-    "semantic_item_audit": "semantic-item-audit.json",
-    "extraction_sha256": "325ac74dc43ab352a196e71ba7c1fdb2cd349bdb88fbb555bc33fd594df92e13"
-  },
-  "acceptance": {
-    "native_build": "PASS",
-    "owner_review": "PENDING",
-    "cli_retrieval": "PASS: actual diagnose, query, explain, path and export",
-    "historical_retrieval_regression": {
-      "Q": [
-        46,
-        46
-      ],
-      "A": [
-        40,
-        40
-      ],
-      "N": [
-        52,
-        52
-      ],
-      "note": "Same questions and essential IDs; original anchors mapped to current source by exact line identity or explicitly reviewed replacement; historic oracle unchanged."
-    },
-    "new_governance_retrieval": {
-      "pass": 14,
-      "total": 14,
-      "note": "Targeted diagnostic queries, not independent frozen acceptance."
-    }
+    "all_previous_labels": true,
+    "prior_graph_used_as_extraction_input": false
   },
   "cohesion": {
     "0": 0.11088709677419355,
-    "1": 0.07692307692307693,
-    "2": 0.12105263157894737,
-    "3": 0.13157894736842105,
-    "4": 0.1111111111111111,
-    "5": 0.12418300653594772,
-    "6": 0.15384615384615385,
-    "7": 0.21212121212121213,
+    "1": 0.09782608695652174,
+    "2": 0.09881422924901186,
+    "3": 0.11688311688311688,
+    "4": 0.12105263157894737,
+    "5": 0.11578947368421053,
+    "6": 0.1111111111111111,
+    "7": 0.125,
     "8": 0.16666666666666666,
-    "9": 0.18181818181818182,
+    "9": 0.15384615384615385,
     "10": 0.2,
     "11": 0.2857142857142857,
     "12": 0.5,
@@ -106,22 +63,41 @@
     "18": 1.0,
     "19": 1.0
   },
-  "evidence": {
-    "logs/historical-retrieval.json": "b3cc90f378ed42e93ea5f01535967942d62e1a7e0aa3504362ffd1deb96e75dd",
-    "logs/explain-q09.txt": "fccf8c46541d52e82a06703655263080c0a62ad38539994ce6c516a19aa661ce",
-    "logs/query-q06.txt": "f475827a4a6852a58291afae1525077e96c2499e897d9b8fbef6f4f41fcc3fa1",
-    "logs/path.txt": "193fc878ce5fdd0f1f2d67e9928527a81c6776f51f580eab7f8c8f2f839687fa",
-    "logs/graphify-version.txt": "d9651fc40e9bf7817e4cff6f2c9c3171ff085603e04b714f7a7fc73882c17357",
-    "logs/export-html.txt": "63928072c07493a2ea5b8caea30d0d4c0d76166813dc3f44626b1428d083bf77",
-    "logs/diagnose.json": "49947b1367bab09f20ee231d1826f6bbc869c579f6d4861720ffaabd5f0b088c",
-    "logs/new-governance-retrieval.json": "8ffad9b7a92ab1ea62c308797143c3089029ee4bc34cb1d3b8ef80c379ae6c76",
-    "source-line-audit.json": "7913ecb74db2da7c978e127950c67319bd94118ed583d451c2412d560651252f",
-    "semantic-item-audit.json": "13e1d32cab22e85dcef3c4979b0925ea5b121b63f670124a3ab6deff09cad81d",
-    "semantic-extraction.json": "325ac74dc43ab352a196e71ba7c1fdb2cd349bdb88fbb555bc33fd594df92e13",
-    "graph.html": "2ba373a7d6c39374c1b0655e7ba2bb28ab2245ac3657cabac4efeb1b3342530a",
-    "baseline-graph.json": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
-    "sync_graph.py": "d65f53c109b7a13c31374b441d2c3224c5edab2af9c5de1fb2c7f73b02fca85b",
-    "verify_graph.py": "1f8d09a3d750241625f00bc0463892c54bfee203fc53ad94d97ce5f4a4a61487"
+  "acceptance": {
+    "native_build": "PASS",
+    "cli_new_claim_queries": [
+      17,
+      17
+    ],
+    "historical_retrieval_regression": [
+      46,
+      46
+    ],
+    "owner_review": "PENDING"
   },
-  "evidence_root": "reports/PR21-GRAPH-SYNC"
+  "evidence_root": "reports/PR21-GRAPH-SYNC/R17",
+  "evidence": {
+    "semantic-extraction.json": "0126972e3a737dbcdec6ef0132c308bc487b208957d40930c440936215ca2997",
+    "source-delta-audit.json": "7edb72f25935c995c8b998e416e60cfe57b6a3afff67d00749a007363183c68b",
+    "logs/diagnose.json": "907239ee2b88de02d39a2909d8fda9454f188f9910f9a62f19e563f4ddc3510b",
+    "logs/historical-retrieval.json": "ad171b983fa97507291ee7e319064199af24514d9c3174330a0ef2a7018eb10e",
+    "logs/query-r17_bilateral_governance.txt": "9217b965d4ed9a6a61f3cae6f110221e2b9c26a024e85f9effe917681dadd2d0",
+    "logs/query-r17_budget_capacity.txt": "a317ff810a450a747386fa0237412a9a5dd286048a4d8e713ef554d9876d02b1",
+    "logs/query-r17_cookie_example.txt": "7b7a0e269519f8b646193569bbe5fdcb3382baea1945be424db868a0a29dc3aa",
+    "logs/query-r17_criterion_validity.txt": "1d5885fd641794b3263dab106909fd0b908410ed476524979bf0350cd263e67d",
+    "logs/query-r17_dev12_evidence.txt": "a73c5c55f31e9b45934716d423908370e11b3af9e3c5942dd8cba9698d3abcbe",
+    "logs/query-r17_equivalence.txt": "606f5642882f197ef959e253ecabf13f4f32d3afbfde9fabe53bfd11ebd8f276",
+    "logs/query-r17_fixture_fidelity.txt": "abab2ff635f2984c525568eaa92cb02b5b7fdb015eb2a6313637c8daee29f2be",
+    "logs/query-r17_frozen_wrong_criterion.txt": "44f5098a96f5bffaa052243b25eeecaf773ccc51884f518c9f09999df6355e9e",
+    "logs/query-r17_general_lesson.txt": "fbeb7e821296b58dd9b2631926c694bb4030026c76da4737e5ce90edc0e978b2",
+    "logs/query-r17_holistic_correction.txt": "4619c7768809a4e646a39acb3b7586451e699a0106b12a741284bf38eb980a12",
+    "logs/query-r17_invalid_direction.txt": "dbd9ec99ea77b4e25b642cb23e10e1d73e8636831829fd95448001e45e031f68",
+    "logs/query-r17_l3_axes.txt": "00dc6271d3c21abeb44c471e00b5900036ad862e32b30141fb54863597a9bd4f",
+    "logs/query-r17_lesson_boundary.txt": "8b32f23d95b8f1a2c7710e4fc030838cd973cc56a8a236cf7d4138b2efadeb5c",
+    "logs/query-r17_mutation_both_directions.txt": "5eb905d3843a1572ae5dbd06e6c3819364489a52760d8945de2de6437bfdb3c1",
+    "logs/query-r17_restriction_inventory.txt": "f9b00ebe29387d4916cedb3974469753660e76ccd288353cd40003695a6d2720",
+    "logs/query-r17_v4_gate.txt": "4956c12734bed095e1eb0137ac2d3cacd1dd96522d3b07da720bceb0d269cc06",
+    "logs/query-r17_valid_direction.txt": "a41319ba1567f581fc0a026c30f38c6d1b4dfc19e9c5841b54c45335c6933e84",
+    "logs/version.txt": "f7a93d3bcea1e83ca42be91dad443be1b88a7e596d0f65910a628f4b2f5c72f8"
+  }
 }
