@@ -129,3 +129,73 @@ class RPC(unittest.TestCase):
         with exercise(respond,change=setup) as (app,host,sent):
             self.assertEqual(search(app).data["items"],[{"name":"first"},{"name":"second"}])
             self.assertEqual(len(sent),1)
+
+
+class HttpMembers(unittest.TestCase):
+    host="alpha.example.test"
+    mime="multipart/mixed; boundary=BatchBoundary"
+    body='{"q":"public"}'
+    def part(self,key,wire):
+        return dict(media="application/http",format="text",headers={"Content-ID":key},value=wire)
+    def fixture(self):
+        from hashlib import sha256
+        req=[self.part("get","GET /Items HTTP/1.1\r\nHost: "+self.host+"\r\n\r\n"),
+             self.part("post","POST /Search HTTP/1.1\r\nHost: "+self.host+
+                       "\r\nContent-Type: application/json\r\nContent-Length: "+str(len(self.body))+"\r\n\r\n"+self.body)]
+        specs=[dict(id="get",method="GET",host=self.host,target="/Items",
+                    headers=[["host",self.host]],body_sha256=sha256(b"").hexdigest(),
+                    effect="public_read_only",evidence="fixture independently specified public collection"),
+               dict(id="post",method="POST",host=self.host,target="/Search",
+                    headers=[["host",self.host],["content-type","application/json"],
+                             ["content-length",str(len(self.body))]],
+                    body_sha256=sha256(self.body.encode()).hexdigest(),
+                    effect="public_read_only",evidence="fixture independently specified read-only search")]
+        return req,specs
+    def test_exact_members_and_denied_variants(self):
+        from shahab_mcp_core.read_payload import http_batch
+        req,specs=self.fixture()
+        http_batch(req,specs)
+        for bad in ("method","body","trailing","header","missing","effect","id","target"):
+            req,specs=self.fixture()
+            if bad=="method":
+                req[1]["value"]=req[1]["value"].replace("POST ","PUT ",1)
+            elif bad=="body":
+                req[1]["value"]=req[1]["value"].replace("public","privat")
+            elif bad=="trailing":
+                req[1]["value"]+="x"
+            elif bad=="header":
+                req[1]["value"]=req[1]["value"].replace("Content-Type:","Cookie: bad=x\r\nContent-Type:")
+            elif bad=="missing":
+                req.pop()
+            elif bad=="effect":
+                specs[1]["effect"]="write"
+            elif bad=="id":
+                req[1]["headers"]["Content-ID"]="get"
+            else:
+                req[1]["value"]=req[1]["value"].replace("/Search","/Other")
+            with self.subTest(bad=bad),self.assertRaises(ValueError):
+                http_batch(req,specs)
+    def test_host_batch_and_foreign_inner_denial(self):
+        req,specs=self.fixture()
+        opts=dict(boundary="BatchBoundary",targets=specs)
+        decoder=dict(format="multipart",media=self.mime,options=dict(boundary="BatchBoundary",http_ids=["get","post"]))
+        def setup(p):
+            rule=payload_plan(p,"multipart",self.mime,req,opts,decoder)
+            rule["steps"][0]["url"]="https://"+self.host+"/$batch"
+        def respond(request):
+            self.assertEqual(request.content.count(b"POST /Search HTTP/1.1"),1)
+            self.assertEqual(request.content.count(b"GET /Items HTTP/1.1"),1)
+            parts=[]
+            for key in ("post","get"):
+                body=json.dumps({"name":key})
+                parts.append(self.part(key,"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: "+
+                                       str(len(body))+"\r\n\r\n"+body))
+            return httpx.Response(200,headers={"Content-Type":self.mime},content=pack("multipart",parts,opts))
+        with exercise(respond,change=setup) as (app,host,sent):
+            self.assertEqual(search(app).data["items"],[{"name":"get"},{"name":"post"}])
+            self.assertEqual(len(sent),1)
+        specs[1]["host"]="outside.invalid"
+        specs[1]["headers"][0][1]="outside.invalid"
+        req[1]["value"]=req[1]["value"].replace(self.host,"outside.invalid")
+        with self.assertRaises(ValueError),exercise(lambda r:self.fail("unexpected dispatch"),change=setup):
+            self.fail("unexpected grant")
