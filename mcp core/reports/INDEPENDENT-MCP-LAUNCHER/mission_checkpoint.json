@@ -1,6 +1,6 @@
 {
   "mission_id": "G05-INDEPENDENT-LAUNCHER-P01",
-  "status": "STAGE5_CROSS_PLATFORM_PASS_LOCAL_APPROVED_ENTRYPOINT_CI_PENDING",
+  "status": "STAGE6_LINUX_PASS_WINDOWS_RACE_CORRECTION_AND_ACCOUNTING_CI_PENDING",
   "authorization": "Owner approved independent launcher mission and new PR; no merge until launcher tests succeed AND PRs 20,21,22 are closed with dependencies resolved; owner final approval required.",
   "base": {
     "branch": "mission/post-r17-valid-domain-implementation",
@@ -113,21 +113,21 @@
       "criterion": "No host/invalid or changed approval/pin/profile/plan, unauthorized operation/arguments/destination, expiry, quota exhaustion and replay all fail closed; denied cases cause zero unauthorized HTTP dispatch.",
       "status": "PARTIAL",
       "implemented_test": "wrong artifact, existing work directory, unauthorized operation/arguments, repeat; remaining negatives pending",
-      "evidence": "Stage5 independent preflight and atomic marker passed both OS. Local execution-specific approval, path binding and crash-after-marker test pending."
+      "evidence": "Stage6 execution purpose, path binding and crash-after-marker negative test passed both OS; no real network dispatch."
     },
     {
       "id": "IL04",
       "criterion": "Protocol framing, bounded timeout, disconnect, cancellation, child failure/restart and IPC loss; no leaked resources, consumed approvals not reusable, audit and reservations reconcile.",
       "status": "PARTIAL",
       "implemented_test": "normal SDK disconnect and audit settlement; fault-injection remaining",
-      "evidence": "Corrected stage5: direct worker termination after actual supervisor hard-kill passed both OS; normal disconnect, idle deadline, worker crash, IPC failure and no restart passed. In-flight cancellation, unsettled audit handling and descendant cleanup after hard-kill remain limited."
+      "evidence": "Stage5 direct-worker containment passed both OS. Stage6 intermittent Windows assignment failure blocks final acceptance. Direct interpreter correction and in-flight reservation accounting test await CI; hard supervisor death during active network dispatch not yet proven."
     },
     {
       "id": "IL05",
       "criterion": "Relevant existing regression suite passes on pinned artifact, preserving all historical assertions; identify affected tests and record independent evidence; no new parallel quality gate.",
       "status": "TARGETED_REGRESSIONS_PASS_ON_STAGE5_COMMIT",
       "implemented_test": "two existing targeted candidate launcher regressions scheduled; full impact suite pending",
-      "evidence": "22/22 per OS in corrected stage5 includes 11 unchanged existing regression methods. Final-candidate retest pending."
+      "evidence": "Stage6 existing targeted regressions passed; one launcher lifecycle failure on Windows. Final candidate suite pending."
     },
     {
       "id": "IL06",
@@ -149,7 +149,7 @@
     "dependency_reconciliation": "Rebase or retarget only after upstream integration strategy is reviewed; rerun affected tests against exact final merge candidate."
   },
   "implementation": {
-    "stage": "Stage5 corrected Windows and Linux containment passed. Shared Lifecycle extracted for a trusted local operator's one-use approved read; execution-entrypoint negative tests committed, not yet verified.",
+    "stage": "Stage6 approved execution entrypoint test passed both OS. Windows existing Worker crash test failed at AssignProcessToJobObject with winerror=5. Direct verified venv interpreter launch correction and in-flight reservation interruption test committed.",
     "files": [
       {
         "path": "mcp core/scripts/independent_mcp_launcher.py",
@@ -230,6 +230,16 @@
         "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
         "commit": "54dc6aefd1af4c9d080d8454d1e09c939e0c2aa2",
         "scope": "Preserve all stage4 approval assertions; new test checks preflight-only approval rejection, copied execution bundle rejection, invalid pin, marker-before-worker, failure-after-consumption and no restart. Mock only at supervisor boundary; no real DNS, HTTP, Host or Worker in this execution-entrypoint test. Existing fixture exercises common supervisor."
+      },
+      {
+        "path": "mcp core/scripts/independent_mcp_launcher.py",
+        "commit": "e9fe9d3b012999f555463afaa3418310eb29b197",
+        "scope": "Follow CPython multiprocessing Windows venv launch: direct base interpreter with parent-derived __PYVENV_LAUNCHER__, verify venv prefix, isolated Python 3.12 and direct PID/parent before gate; assign once and recheck same job membership. No bypass of outer Job, no privilege elevation."
+      },
+      {
+        "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
+        "commit": "93d575c2333096288f86a99d3aaa22479c1b951c",
+        "scope": "Use existing real SDK/STDIO and Host/Provider; test-only fixture transport stall after actual reservation, terminate actual Worker, require preserved outstanding ceiling, one unsettled request, no fabricated settlement, no retry. Offline only."
       }
     ],
     "limitations": [
@@ -243,12 +253,12 @@
   "timer": "NOT_MEASURED; existing timer not initialized before connector-only implementation; no fabricated elapsed time.",
   "execution": {
     "workflow": {
-      "id": 49921166772,
+      "id": 49922223623,
       "event": "push",
-      "tested_commit": "54dc6aefd1af4c9d080d8454d1e09c939e0c2aa2",
-      "status": "queued",
+      "tested_commit": "93d575c2333096288f86a99d3aaa22479c1b951c",
+      "status": "in_progress",
       "conclusion": null,
-      "checks": "Stage5 22 methods plus execution-purpose approval/consumption method (23 expected per OS, unverified)."
+      "checks": "Stage6 23 methods plus one in-flight reservation accounting method, 24 expected per OS; no verified result yet."
     },
     "local_execution": "NOT_RUN",
     "bank_dispatch": "NONE",
@@ -419,9 +429,35 @@
         }
       ],
       "evidence": "Read real logs: actual worker/supervisor forced-exit and atomic marker methods passed both OS; Windows 41.104s; Ubuntu 31.748s."
+    },
+    "sixth_workflow": {
+      "id": 49921166772,
+      "event": "push",
+      "tested_commit": "54dc6aefd1af4c9d080d8454d1e09c939e0c2aa2",
+      "status": "completed",
+      "conclusion": "failure",
+      "checks": "Stage5 22 methods plus execution-purpose approval/consumption method (23 expected per OS, unverified).",
+      "jobs": [
+        {
+          "os": "Ubuntu",
+          "id": 153859910724,
+          "tests_passed": 23,
+          "tests_total": 23,
+          "conclusion": "success",
+          "evidence": "Actual job log: Ran 23 tests in 37.790s, OK."
+        },
+        {
+          "os": "Windows",
+          "id": 153859911646,
+          "tests_passed": 22,
+          "tests_total": 23,
+          "conclusion": "failure",
+          "evidence": "Execution approval test passed. test_worker_crash_after_handshake_is_not_restarted errored: Independent launcher stopped: error at assign_job_process:113 winerror=5. Ran 23 tests, FAILED(errors=1)."
+        }
+      ]
     }
   },
-  "next": "Read CI 49921166772 for local execution entrypoint and shared lifecycle. Verify remaining in-flight failure accounting with synthetic transport if needed, review approved local execution evidence requirements. Separate owner approval required for any real live run. Keep PR23 Draft and do not merge until all gates including upstream PR20–22 closure and reconciliation.",
+  "next": "Read CI 49922223623; verify actual Worker interpreter, zero unintended traffic, in-flight reservation accounting, and complete current acceptance scope before additional changes. No bank traffic or remote connector activation, no merge.",
   "live_design_review": {
     "status": "LOCAL_APPROVED_ENTRYPOINT_IMPLEMENTED_CI_PENDING",
     "scope": "A one-use, precisely approved public read PoC may reuse runner.approved, inputs, verify, WORKER and mark_dispatch. The existing Worker intentionally permits exactly one operation and matching arguments even though all 15 tools appear in tools/list. Do not remove this restriction or call it full dynamic multi-tool authorization.",
@@ -471,5 +507,54 @@
     "action": "Minimal constructor correction and safe diagnostic; strengthen private gate membership checks and reuse existing tests. No permission changes, no retry of bank operations.",
     "graph": "Previous CI lookup returned FALLBACK_TO_TEXT; direct relevant sections read, no new local Graphify execution.",
     "validation": "Corrected CI 49920360468 passed all 22 per OS, including actual interpreter termination. Multiple constructor/identity corrections in candidate, so exact prior TypeError throw site still not independently isolated."
+  },
+  "knowledge_failure_review_stage6": {
+    "query": "WinError 5 AssignProcessToJobObject nested job venv redirector race",
+    "internal_sources": [
+      {
+        "path": "mcp core/docs/rea-audit/REA_ANDROID_INSTALLATION_LESSONS_AND_RUNBOOK.md",
+        "lines": "70-83",
+        "finding": "Actual process and precise startup step; no blanket privilege changes."
+      },
+      {
+        "path": "mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "lines": "70-95",
+        "finding": "Knowledge gate/source text fallback before retry."
+      },
+      {
+        "path": "mcp core/scripts/independent_mcp_launcher.py",
+        "lines": "104-144 at fb5378b1",
+        "finding": "Exact failing line 113 assignment; old path can assign redirector and real child at different times."
+      },
+      {
+        "path": "mcp core/scripts/test_host_authority.py",
+        "lines": "370-550",
+        "finding": "Unsettled reservation remains charged after Worker loss; no invented settlement."
+      }
+    ],
+    "external_sources": [
+      {
+        "url": "https://learn.microsoft.com/windows/win32/procthread/nested-jobs",
+        "finding": "Nested Job order and parent-chain inheritance."
+      },
+      {
+        "url": "https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-assignprocesstojobobject",
+        "finding": "Existing job membership constrains assignment."
+      },
+      {
+        "url": "https://github.com/python/cpython/blob/main/PC/venvlauncher.c",
+        "finding": "CPython current redirector uses its own job; exact 3.12.10 source retrieval unsuccessful."
+      },
+      {
+        "url": "https://github.com/python/cpython/issues/98360",
+        "finding": "CPython multiprocessing uses base executable with __PYVENV_LAUNCHER__ to retain venv identity."
+      },
+      {
+        "url": "https://docs.python.org/3.12/c-api/init_config.html",
+        "finding": "CPython initialization configuration documents __PYVENV_LAUNCHER__."
+      }
+    ],
+    "diagnosis": "Failure site verified; race with redirector job hierarchy is a supported hypothesis, not isolated definitive cause. Remove intervening redirector using CPython standard library pattern and validate effective venv; do not broaden permissions. Exact pinned platform result pending.",
+    "graph": "Previous CI lookup FALLBACK_TO_TEXT; relevant direct sources read. No new local Graphify run."
   }
 }
