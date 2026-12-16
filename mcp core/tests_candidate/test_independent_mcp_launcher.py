@@ -161,6 +161,7 @@ class IndependentLauncherTests(unittest.TestCase):
 
     def test_policy_mutation_before_dispatch_fails_closed(self):
         async def exercise(work):
+            call_attempted = False
             try:
                 async with Client(
                     StdioServerParameters(command=sys.executable, args=command(work)),
@@ -173,12 +174,17 @@ class IndependentLauncherTests(unittest.TestCase):
                     spec, = [t for t in TOOLS if t.name == "branches"]
                     args = {k: v for k, v in FILTERS.items()
                             if k in spec.json_schema()["properties"]}
+                    call_attempted = True
                     result = await client.call_tool("alpha_branches", args)
                     self.assertNotEqual((result.structured_content or {}).get("status"), "ok")
+            except AssertionError:
+                raise
             except Exception:
                 # The host can terminate the child before an MCP error reaches
                 # the caller. The required proof is independent audit evidence.
-                pass
+                if not call_attempted:
+                    raise
+            self.assertTrue(call_attempted)
 
         with tempfile.TemporaryDirectory() as td:
             work = Path(td) / "changed"
@@ -193,6 +199,7 @@ class IndependentLauncherTests(unittest.TestCase):
             rows = [json.loads(line) for line in
                     (work / "audit.jsonl").read_text(encoding="utf-8").splitlines()]
             self.assertFalse(any(row.get("event") == "reserved" for row in rows))
+            self.assertTrue(any(row.get("event") == "ipc_error_or_expiry" for row in rows))
 
 
 if __name__ == "__main__":
