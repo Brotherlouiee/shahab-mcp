@@ -1,6 +1,8 @@
 """External SDK client tests for the independent offline Launcher."""
 import asyncio
 import json
+import os
+import signal
 from pathlib import Path
 import subprocess
 import sys
@@ -200,6 +202,120 @@ class IndependentLauncherTests(unittest.TestCase):
                     (work / "audit.jsonl").read_text(encoding="utf-8").splitlines()]
             self.assertFalse(any(row.get("event") == "reserved" for row in rows))
             self.assertTrue(any(row.get("event") == "ipc_error_or_expiry" for row in rows))
+
+
+    def test_worker_crash_after_handshake_is_not_restarted(self):
+        # Test-only instrumentation exposes the PID of the real worker to
+        # this local test process. No fault injection option in the launcher.
+        fault_driver = """
+import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv.pop(1))
+pid_file = Path(sys.argv.pop(1))
+import independent_mcp_launcher as launcher
+real_popen = launcher.subprocess.Popen
+def observe(*args, **kwargs):
+    child = real_popen(*args, **kwargs)
+    pid_file.write_text(str(child.pid), encoding="ascii")
+    return child
+launcher.subprocess.Popen = observe
+raise SystemExit(launcher.main())
+"""
+        async def exercise(work, pid_file):
+            args = ["-I", "-B", "-c", fault_driver, str(LAUNCHER.parent),
+                    str(pid_file), *command(work)[3:]]
+            reached = False
+            try:
+                async with Client(
+                    StdioServerParameters(command=sys.executable, args=args),
+                    read_timeout_seconds=15,
+                ) as client:
+                    self.assertEqual(len((await client.list_tools()).tools), 15)
+                    pid = int(pid_file.read_text(encoding="ascii"))
+                    os.kill(pid, signal.SIGTERM)
+                    reached = True
+                    # Keep the caller alive while the supervisor records exit.
+                    deadline = time.monotonic() + 5
+                    while not (work / "launcher-summary.json").exists() and time.monotonic() < deadline:
+                        await asyncio.sleep(0.02)
+            except Exception:
+                if not reached:
+                    raise
+            self.assertTrue(reached)
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            work = root / "crash"
+            asyncio.run(exercise(work, root / "worker.pid"))
+            summary = read_summary(work)
+            self.assertEqual(summary["status"], "BLOCKED")
+            self.assertEqual(summary["stop_reason"], "worker_failed")
+            self.assertEqual(summary["requests"], 0)
+            self.assertEqual(summary["outstanding"], 0)
+            audit = work / "audit.jsonl"
+            previous = audit.read_bytes()
+            rows = [json.loads(line) for line in previous.splitlines()]
+            self.assertEqual(sum(r.get("event") == "closed" for r in rows), 1)
+            retry = subprocess.run(
+                [sys.executable, *command(work)],
+                input=b"", capture_output=True, timeout=15,
+            )
+            self.assertEqual(retry.returncode, 2)
+            self.assertEqual(retry.stdout, b"")
+            self.assertEqual(audit.read_bytes(), previous)
+
+    def test_ipc_fault_before_reservation_denies_dispatch(self):
+        # Inject a failure into the actual Host thread, not into MCP or the
+        # fixture result. The SDK still launches the real offline Worker.
+        fault_driver = """
+import sys
+sys.path.insert(0, sys.argv.pop(1))
+import independent_mcp_launcher as launcher
+def fault(self, owner, method, args):
+    raise OSError("synthetic host IPC failure")
+launcher.authority.Host.handle = fault
+raise SystemExit(launcher.main())
+"""
+        async def exercise(work):
+            args = ["-I", "-B", "-c", fault_driver, str(LAUNCHER.parent),
+                    *command(work)[3:]]
+            attempted = False
+            try:
+                async with Client(
+                    StdioServerParameters(command=sys.executable, args=args),
+                    read_timeout_seconds=15,
+                ) as client:
+                    self.assertEqual(len((await client.list_tools()).tools), 15)
+                    spec, = [t for t in TOOLS if t.name == "branches"]
+                    values = {k: v for k, v in FILTERS.items()
+                              if k in spec.json_schema()["properties"]}
+                    attempted = True
+                    result = await client.call_tool("alpha_branches", values)
+                    self.assertNotEqual((result.structured_content or {}).get("status"), "ok")
+            except AssertionError:
+                raise
+            except Exception:
+                if not attempted:
+                    raise
+            self.assertTrue(attempted)
+
+        with tempfile.TemporaryDirectory() as td:
+            work = Path(td) / "ipc-fault"
+            asyncio.run(exercise(work))
+            deadline = time.monotonic() + 5
+            while not (work / "launcher-summary.json").exists() and time.monotonic() < deadline:
+                time.sleep(0.02)
+            summary = read_summary(work)
+            self.assertEqual(summary["status"], "BLOCKED")
+            self.assertEqual(summary["host_failure"], "OSError")
+            self.assertEqual(summary["requests"], 0)
+            self.assertEqual(summary["outstanding"], 0)
+            rows = [json.loads(line) for line in
+                    (work / "audit.jsonl").read_text(encoding="utf-8").splitlines()]
+            self.assertTrue(any(r.get("event") == "ipc_error_or_expiry" and
+                                r.get("reason") == "OSError" for r in rows))
+            self.assertFalse(any(r.get("event") == "reserved" for r in rows))
+            self.assertEqual(sum(r.get("event") == "closed" for r in rows), 1)
 
 
 if __name__ == "__main__":
