@@ -1,6 +1,6 @@
 {
   "mission_id": "G05-INDEPENDENT-LAUNCHER-P01",
-  "status": "STAGE4_CROSS_PLATFORM_PASS_STAGE5_CONTAINMENT_CI_PENDING",
+  "status": "STAGE5_LINUX_PASS_WINDOWS_FAILURE_CORRECTION_CI_PENDING",
   "authorization": "Owner approved independent launcher mission and new PR; no merge until launcher tests succeed AND PRs 20,21,22 are closed with dependencies resolved; owner final approval required.",
   "base": {
     "branch": "mission/post-r17-valid-domain-implementation",
@@ -113,21 +113,21 @@
       "criterion": "No host/invalid or changed approval/pin/profile/plan, unauthorized operation/arguments/destination, expiry, quota exhaustion and replay all fail closed; denied cases cause zero unauthorized HTTP dispatch.",
       "status": "PARTIAL",
       "implemented_test": "wrong artifact, existing work directory, unauthorized operation/arguments, repeat; remaining negatives pending",
-      "evidence": "Stage4 live preflight integrity/negative tests passed both OS; atomic single-use marker race test added, pending CI. No execution authorization exposed."
+      "evidence": "Stage4 preflight passed both OS. Stage5 atomic dispatch marker race passed both OS; Windows startup errors block final credit. No live dispatch."
     },
     {
       "id": "IL04",
       "criterion": "Protocol framing, bounded timeout, disconnect, cancellation, child failure/restart and IPC loss; no leaked resources, consumed approvals not reusable, audit and reservations reconcile.",
       "status": "PARTIAL",
       "implemented_test": "normal SDK disconnect and audit settlement; fault-injection remaining",
-      "evidence": "Stage3/4 normal close, idle deadline, worker crash, IPC failure and no restart passed both OS. OS-specific direct-worker containment implemented, forced-supervisor-death test pending. This does not yet prove descendant cleanup on Linux, cancellation of an already-dispatched HTTP request, or removal of private mailbox after forced kill."
+      "evidence": "Stage5 actual supervisor forced exit passed Linux; Windows startup errors blocked containment test. Corrected constructor and actual interpreter PID containment; awaiting corrected CI. Hard kill during an active dispatch and Linux descendant cleanup remain unverified."
     },
     {
       "id": "IL05",
       "criterion": "Relevant existing regression suite passes on pinned artifact, preserving all historical assertions; identify affected tests and record independent evidence; no new parallel quality gate.",
       "status": "TARGETED_REGRESSIONS_PASS_ON_STAGE4_COMMIT",
       "implemented_test": "two existing targeted candidate launcher regressions scheduled; full impact suite pending",
-      "evidence": "20/20 per OS in 49914893193 including 11 unchanged existing candidate/flow/mailbox methods; final-candidate retest pending."
+      "evidence": "Stage5 all eleven existing targeted regression methods passed both OS. Final candidate full suite pending due Windows launcher failure."
     },
     {
       "id": "IL06",
@@ -149,7 +149,7 @@
     "dependency_reconciliation": "Rebase or retarget only after upstream integration strategy is reviewed; rerun affected tests against exact final merge candidate."
   },
   "implementation": {
-    "stage": "Live preflight and all stage4 tests passed both OS. Synthetic worker containment and independent forced-supervisor-exit test committed.",
+    "stage": "Stage5 Linux 22/22; Windows 16/22, six startup-related errors. Corrected Windows Job constructor and added explicit verification of actual Python interpreter job membership before opening the startup gate.",
     "files": [
       {
         "path": "mcp core/scripts/independent_mcp_launcher.py",
@@ -205,6 +205,21 @@
         "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
         "commit": "1ae8fa6ed521b27824bf0444e639e5f7f6e82841",
         "scope": "Raw STDIO initialize then kill supervisor while caller remains connected; observe real direct worker exit independently of SDK process cleanup. Reuse actual atomic dispatch marker in four concurrent synthetic attempts; no live dispatch."
+      },
+      {
+        "path": "mcp core/scripts/independent_mcp_launcher.py",
+        "commit": "3a9113fbce94d259079f70ae9d2d24c9b03abe04",
+        "scope": "Replace None Job name with empty string per pywin32 contract; add sanitized function/line and numeric winerror diagnostics."
+      },
+      {
+        "path": "mcp core/scripts/independent_mcp_launcher.py",
+        "commit": "2d12ca96b688c09298e1cddd611ea0d9c4924950",
+        "scope": "Private startup identity marker written by real interpreter; assign and verify redirector and worker in job before gate; bound startup by Host deadline."
+      },
+      {
+        "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
+        "commit": "0823efa13ad5b688fff499f70ba9f83a1cfd6071",
+        "scope": "Strengthen existing crash tests to kill actual interpreter, not merely venv redirector; no new test count or weakened criteria."
       }
     ],
     "limitations": [
@@ -217,26 +232,12 @@
   "timer": "NOT_MEASURED; existing timer not initialized before connector-only implementation; no fabricated elapsed time.",
   "execution": {
     "workflow": {
+      "id": 49920360468,
       "event": "push",
-      "tested_commit": "1ae8fa6ed521b27824bf0444e639e5f7f6e82841",
-      "status": "in_progress",
+      "tested_commit": "0823efa13ad5b688fff499f70ba9f83a1cfd6071",
+      "status": "queued",
       "conclusion": null,
-      "checks": "Stage4 twenty methods plus forced supervisor exit and atomic marker methods (22 expected per OS, not verified).",
-      "id": 49919341294,
-      "jobs": [
-        {
-          "id": 153853472640,
-          "name": "launcher (ubuntu-latest)",
-          "status": "in_progress",
-          "conclusion": null
-        },
-        {
-          "id": 153853473963,
-          "name": "launcher (windows-latest)",
-          "status": "in_progress",
-          "conclusion": null
-        }
-      ]
+      "checks": "Same 22 methods per OS with strengthened process identity assertions; no live dispatch."
     },
     "local_execution": "NOT_RUN",
     "bank_dispatch": "NONE",
@@ -357,9 +358,36 @@
         }
       ],
       "evidence": "Read real logs: 20 tests per OS passed including live preflight integrity; zero live calls."
+    },
+    "fifth_workflow": {
+      "event": "push",
+      "tested_commit": "1ae8fa6ed521b27824bf0444e639e5f7f6e82841",
+      "status": "completed",
+      "conclusion": "failure",
+      "checks": "Stage4 twenty methods plus forced supervisor exit and atomic marker methods (22 expected per OS, not verified).",
+      "id": 49919341294,
+      "jobs": [
+        {
+          "os": "Ubuntu",
+          "id": 153853472640,
+          "tests_passed": 22,
+          "tests_total": 22,
+          "conclusion": "success",
+          "evidence": "Actual log: Ran 22 tests in 26.153s; OK"
+        },
+        {
+          "os": "Windows",
+          "id": 153853473963,
+          "tests_passed": 16,
+          "tests_total": 22,
+          "errors": 6,
+          "conclusion": "failure",
+          "evidence": "Actual log: Ran 22 tests in 36.499s; FAILED (errors=6); Independent launcher stopped: TypeError. Atomic marker and all existing regressions passed."
+        }
+      ]
     }
   },
-  "next": "Read final CI 49919341294 and resolve evidenced failures under existing knowledge gate. Review remaining cancellation/cleanup gaps separately. No live dispatch or remote connector activation, no merge.",
+  "next": "Read corrected CI 49920360468. If green, close the demonstrated offline containment scope and assess remaining in-flight cancellation/live approval execution without inventing success. No bank traffic or remote connector activation; no merge.",
   "live_design_review": {
     "status": "PREFLIGHT_VERIFIED_DISPATCH_DISABLED",
     "scope": "A one-use, precisely approved public read PoC may reuse runner.approved, inputs, verify, WORKER and mark_dispatch. The existing Worker intentionally permits exactly one operation and matching arguments even though all 15 tools appear in tools/list. Do not remove this restriction or call it full dynamic multi-tool authorization.",
@@ -371,5 +399,41 @@
       "Preflight uses a separate launcher approval with purpose independent-mcp-public-read-preflight; cannot authorize any dispatch. Owner supplies independent digests in a trusted local operator context. No claim of live mode or authenticated remote identity.",
       "Direct-worker containment stage added. Windows Job Object must be successfully assigned before opening the private startup gate; Linux parent death signal applies to direct child only. No claims of cancellation or audit settlement after hard-kill of Host; consumed state retained. Any future live mode requires valid authorization and permitted execution environment."
     ]
+  },
+  "knowledge_failure_review": {
+    "query": "Windows pywin32 CreateJobObject TypeError; venv redirector vs actual worker PID",
+    "internal_sources": [
+      {
+        "path": "mcp core/docs/rea-audit/REA_ANDROID_INSTALLATION_LESSONS_AND_RUNBOOK.md",
+        "lines": "70-83",
+        "finding": "Identify startup step/actual process; do not broaden timeout or permissions by guess."
+      },
+      {
+        "path": "mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "lines": "70-95",
+        "finding": "Use existing knowledge and real API contract before retry; graph fallback to source text."
+      }
+    ],
+    "external_sources": [
+      {
+        "url": "https://github.com/mhammond/pywin32/blob/b312/win32/src/win32job.i",
+        "finding": "Pinned b312 declares CreateJobObject name as WCHAR*."
+      },
+      {
+        "url": "https://stackoverflow.com/questions/46800142/in-python-with-pywin32-win32job-the-createjobobject-function-how-do-i-pass-nu",
+        "finding": "Same None TypeError reported, empty string workaround."
+      },
+      {
+        "url": "https://bugs.python.org/issue38905",
+        "finding": "Popen.pid can refer to Windows venv redirector rather than actual interpreter."
+      },
+      {
+        "url": "https://github.com/python/cpython/blob/main/PC/venvlauncher.c",
+        "finding": "Windows venv redirector launches interpreter child."
+      }
+    ],
+    "diagnosis": "Likely constructor mismatch based on TypeError and actual pinned API; exact throw site absent from old sanitized log. Not claimed proven until corrected CI passes. Actual interpreter identity gap independently confirmed by upstream Python documentation.",
+    "action": "Minimal constructor correction and safe diagnostic; strengthen private gate membership checks and reuse existing tests. No permission changes, no retry of bank operations.",
+    "graph": "Previous CI lookup returned FALLBACK_TO_TEXT; direct relevant sections read, no new local Graphify execution."
   }
 }
