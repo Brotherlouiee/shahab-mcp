@@ -219,9 +219,24 @@
     "workflow": {
       "event": "push",
       "tested_commit": "1ae8fa6ed521b27824bf0444e639e5f7f6e82841",
-      "status": "not_yet_visible",
+      "status": "in_progress",
       "conclusion": null,
-      "checks": "Stage4 twenty methods plus forced supervisor exit and atomic marker methods (22 expected per OS, not verified)."
+      "checks": "Stage4 twenty methods plus forced supervisor exit and atomic marker methods (22 expected per OS, not verified).",
+      "id": 49919341294,
+      "jobs": [
+        {
+          "id": 153853472640,
+          "name": "launcher (ubuntu-latest)",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 153853473963,
+          "name": "launcher (windows-latest)",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
     },
     "local_execution": "NOT_RUN",
     "bank_dispatch": "NONE",
@@ -344,7 +359,7 @@
       "evidence": "Read real logs: 20 tests per OS passed including live preflight integrity; zero live calls."
     }
   },
-  "next": "Read final CI for 1ae8fa6ed521b27824bf0444e639e5f7f6e82841. Resolve evidenced failures under existing knowledge gate; review any remaining cancellation/cleanup gaps separately. No live dispatch or remote connector activation, no merge.",
+  "next": "Read final CI 49919341294 and resolve evidenced failures under existing knowledge gate. Review remaining cancellation/cleanup gaps separately. No live dispatch or remote connector activation, no merge.",
   "live_design_review": {
     "status": "PREFLIGHT_VERIFIED_DISPATCH_DISABLED",
     "scope": "A one-use, precisely approved public read PoC may reuse runner.approved, inputs, verify, WORKER and mark_dispatch. The existing Worker intentionally permits exactly one operation and matching arguments even though all 15 tools appear in tools/list. Do not remove this restriction or call it full dynamic multi-tool authorization.",
