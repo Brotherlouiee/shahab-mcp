@@ -32,6 +32,20 @@ def worker_environment():
     return {k: v for k, v in os.environ.items() if k.upper() in ENV_KEYS}
 
 
+def worker_program():
+    env = worker_environment()
+    executable = sys.executable
+    if sys.platform == "win32":
+        # Same interpreter launch mechanism as CPython multiprocessing
+        # on Windows: no intervening venv redirector creating its own job.
+        # Derive the venv exclusively from the verified parent runtime.
+        executable = sys._base_executable
+        authority.require(Path(executable).is_file() and
+                          sys.prefix != sys.base_prefix)
+        env["__PYVENV_LAUNCHER__"] = sys.executable
+    return executable, env
+
+
 def stop_child(child):
     if child.poll() is not None:
         return
@@ -53,6 +67,11 @@ import os, sys, time
 from pathlib import Path
 parent = int(sys.argv.pop(1))
 gate = Path(sys.argv.pop(1))
+expected_venv = Path(sys.argv.pop(1)).resolve()
+if (Path(sys.prefix).resolve() != expected_venv or sys.prefix == sys.base_prefix
+        or not sys.flags.isolated or sys.flags.optimize
+        or sys.version_info[:2] != (3, 12)):
+    raise SystemExit(125)
 if sys.platform == "linux":
     import ctypes, signal
     libc = ctypes.CDLL(None, use_errno=True)
@@ -62,8 +81,7 @@ if sys.platform == "linux":
         raise SystemExit(125)
 elif sys.platform != "win32":
     raise SystemExit(125)
-# A Windows venv may start a redirector before the actual interpreter.
-# Report the actual Python PID before any MCP or network code can run.
+# Report the direct interpreter PID before any MCP or network code can run.
 identity = gate.with_name("worker-identity")
 temporary = gate.with_name("worker-identity.tmp")
 with temporary.open("x", encoding="ascii") as f:
@@ -120,9 +138,8 @@ def assign_job_process(job, pid):
 def release_worker(job, child, gate, deadline):
     if job is not None:
         assign_job_process(job, child.pid)
-    # Popen.pid can identify the Windows virtualenv redirector instead of
-    # the Python interpreter executing the MCP Worker. Require its own
-    # identity and verify that both processes are in the private job.
+    # Require the actual interpreter to be our direct child. Do not assign
+    # a second process into a potentially incompatible nested job hierarchy.
     identity = gate.with_name("worker-identity")
     until = min(deadline, time.monotonic() + 5)
     while not identity.is_file():
@@ -130,14 +147,22 @@ def release_worker(job, child, gate, deadline):
                           "worker identity unavailable")
         time.sleep(0.01)
     pid, parent = map(int, identity.read_text(encoding="ascii").split())
-    authority.require(pid > 0 and parent in (os.getpid(), child.pid) and
+    authority.require(pid == child.pid and parent == os.getpid() and
                       child.poll() is None and time.monotonic() < until,
                       "worker identity invalid or late")
     if job is not None:
-        assign_job_process(job, pid)
-    else:
-        authority.require(pid == child.pid and parent == os.getpid(),
-                          "unexpected Linux worker identity")
+        # Membership was assigned before the gate; check again without
+        # performing a second job assignment.
+        import win32api
+        import win32con
+        import win32job
+        process = win32api.OpenProcess(win32con.PROCESS_QUERY_INFORMATION,
+                                       False, pid)
+        try:
+            authority.require(win32job.IsProcessInJob(process, job),
+                              "worker outside containment job")
+        finally:
+            process.Close()
     # Gate cannot be reused, and is never created until containment is set.
     with gate.open("x", encoding="ascii") as f:
         f.write("ready")
@@ -202,15 +227,17 @@ def supervise(work, artifact, policy, loaded, pins, *, fixture):
         job = containment_job()
         # Reuse the existing worker. Synthetic mode retains its network-
         # denying audit hook and MockTransport; no test-only override here.
+        executable, env = worker_program()
         args = [
-            sys.executable, "-I", "-B", "-c", WORKER_BOOTSTRAP + runner.WORKER,
-            str(os.getpid()), str(gate), str(HERE.parent), str(mailbox), str(profile),
+            executable, "-I", "-B", "-c", WORKER_BOOTSTRAP + runner.WORKER,
+            str(os.getpid()), str(gate), str(Path(sys.prefix).resolve()),
+            str(HERE.parent), str(mailbox), str(profile),
             json.dumps({str(k): v for k, v in pins.items()}),
             "fixture" if fixture else "approved", "",
         ]
         # Inherit the external MCP client's pipe handles. Do not initialize,
         # list, call, parse, or write any protocol messages in this launcher.
-        child = subprocess.Popen(args, cwd=work, env=worker_environment(),
+        child = subprocess.Popen(args, cwd=work, env=env,
                                  shell=False)
         release_worker(job, child, gate, host.end)
         while child.poll() is None:
