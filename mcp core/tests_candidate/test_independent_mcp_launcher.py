@@ -213,12 +213,15 @@ from pathlib import Path
 sys.path.insert(0, sys.argv.pop(1))
 pid_file = Path(sys.argv.pop(1))
 import independent_mcp_launcher as launcher
-real_popen = launcher.subprocess.Popen
+# Record the real interpreter PID, not the Windows venv redirector.
+import os
+pid_file.with_name("supervisor.pid").write_text(str(os.getpid()), encoding="ascii")
+real_release = launcher.release_worker
 def observe(*args, **kwargs):
-    child = real_popen(*args, **kwargs)
-    pid_file.write_text(str(child.pid), encoding="ascii")
-    return child
-launcher.subprocess.Popen = observe
+    pid = real_release(*args, **kwargs)
+    pid_file.write_text(str(pid), encoding="ascii")
+    return pid
+launcher.release_worker = observe
 raise SystemExit(launcher.main())
 """
         async def exercise(work, pid_file):
@@ -423,12 +426,15 @@ from pathlib import Path
 sys.path.insert(0, sys.argv.pop(1))
 pid_file = Path(sys.argv.pop(1))
 import independent_mcp_launcher as launcher
-real_popen = launcher.subprocess.Popen
+# Record the real interpreter PID, not the Windows venv redirector.
+import os
+pid_file.with_name("supervisor.pid").write_text(str(os.getpid()), encoding="ascii")
+real_release = launcher.release_worker
 def observe(*args, **kwargs):
-    child = real_popen(*args, **kwargs)
-    pid_file.write_text(str(child.pid), encoding="ascii")
-    return child
-launcher.subprocess.Popen = observe
+    pid = real_release(*args, **kwargs)
+    pid_file.write_text(str(pid), encoding="ascii")
+    return pid
+launcher.release_worker = observe
 raise SystemExit(launcher.main())
 """
         with tempfile.TemporaryDirectory() as td:
@@ -468,8 +474,21 @@ raise SystemExit(launcher.main())
                 else:
                     self.assertEqual(sys.platform, "linux")
                     self.assertTrue(Path(f"/proc/{worker_pid}/stat").is_file())
-                # Kill only the supervisor, while STDIO is still open.
-                proc.kill()
+                # Kill the actual supervisor interpreter, not merely its
+                # Windows venv redirector, while STDIO is still open.
+                supervisor_pid = int(pid_file.with_name("supervisor.pid").read_text(
+                    encoding="ascii"))
+                if sys.platform == "win32":
+                    supervisor_handle = win32api.OpenProcess(0x00100001, False, supervisor_pid)
+                    try:
+                        win32api.TerminateProcess(supervisor_handle, 125)
+                        self.assertEqual(win32event.WaitForSingleObject(
+                            supervisor_handle, 5000), 0)
+                    finally:
+                        supervisor_handle.Close()
+                else:
+                    self.assertEqual(supervisor_pid, proc.pid)
+                    proc.kill()
                 proc.wait(timeout=5)
                 if handle is not None:
                     observed_exit = win32event.WaitForSingleObject(handle, 5000) == 0
