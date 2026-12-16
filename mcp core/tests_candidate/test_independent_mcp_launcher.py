@@ -318,5 +318,97 @@ raise SystemExit(launcher.main())
             self.assertEqual(sum(r.get("event") == "closed" for r in rows), 1)
 
 
+    def test_live_preflight_only_and_reviewed_bundle_integrity(self):
+        # Synthetic metadata exercises the real approval verifier.  No network
+        # operation is permitted, and no server/worker should be started.
+        from test_read_flow import fixture, write, host
+        from r01_fixture import configure
+        import run_post_candidate as runner
+        import independent_mcp_launcher as launcher
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as td:
+            folder = Path(td) / "reviewed"
+            folder.mkdir()
+            pins = artifact()
+            policy, plan, _, plan_path, profile = fixture(
+                folder, core=pins["wheel"])
+            rule = configure(policy, "json", "single", "json")
+            # Public-looking name is metadata only; no DNS or HTTP call.
+            def replace_domain(value):
+                return json.loads(json.dumps(value).replace(
+                    "alpha.example.test", "alpha.example.org"))
+            policy = replace_domain(policy)
+            bank = replace_domain(json.loads(profile.read_bytes()))
+            rule = policy["reads"][0]
+            rule["evidence"] = "test-read-review-reference"
+            plan.update(approval_ref="test-review-only",
+                        authorization_ref="test-review-only",
+                        read_only_ref=rule["evidence"],
+                        bank_sha256=host.digest(runner.HERE))
+            policy.update(approval_ref=plan["approval_ref"],
+                          bank_sha256=plan["bank_sha256"],
+                          profile_sha256=host.digest(write(profile, bank)),
+                          plan_sha256=host.digest(write(plan_path, plan)))
+            policy_path = write(folder / "policy.json", policy)
+            approval = write(folder / "approval.json", dict(
+                status="APPROVED", purpose="candidate-public-read",
+                artifact=pins, authorization_ref=policy["approval_ref"],
+                policy_sha256=host.digest(policy_path),
+                runner_sha256=host.digest(runner.HERE)))
+            pin = host.digest(approval)
+            extra = write(folder / "launcher-approval.json", dict(
+                status="APPROVED", purpose="independent-mcp-public-read-preflight",
+                candidate_approval_sha256=pin,
+                launcher_sha256=host.digest(LAUNCHER),
+                artifact=pins, authorization_ref=policy["approval_ref"]))
+            launcher_pin = host.digest(extra)
+            def check(first=pin, second=launcher_pin):
+                return launcher.live_preflight(folder, pins, first, second)
+            with patch.object(launcher.authority, "Host") as start_host, \\
+                 patch.object(launcher.subprocess, "Popen") as start_worker, \\
+                 patch.object(runner, "mark_dispatch") as consume, \\
+                 patch("socket.getaddrinfo", side_effect=AssertionError("network forbidden")):
+                self.assertEqual(check()["status"], "PREFLIGHT_ONLY")
+                self.assertFalse(check()["live_dispatch_enabled"])
+                for first, second in ((None, launcher_pin), (pin, None),
+                                      ("0"*64, launcher_pin), (pin, "0"*64)):
+                    with self.subTest(first=first, second=second), self.assertRaises(ValueError):
+                        check(first, second)
+                for file in (profile, plan_path, policy_path, approval, extra):
+                    original = file.read_bytes()
+                    file.write_bytes(original + b" ")
+                    try:
+                        with self.subTest(file=file.name), self.assertRaises(ValueError):
+                            check()
+                    finally:
+                        file.write_bytes(original)
+                original = extra.read_bytes()
+                bad = json.loads(original)
+                bad["launcher_sha256"] = "0"*64
+                write(extra, bad)
+                try:
+                    with self.assertRaises(ValueError):
+                        check(pin, host.digest(extra))
+                finally:
+                    extra.write_bytes(original)
+                # Reuse of a spent bundle or stale runtime is blocked.
+                for name in ("dispatch.started", "state"):
+                    marker = folder / name
+                    marker.write_text("test-only")
+                    try:
+                        with self.assertRaises(ValueError):
+                            check()
+                    finally:
+                        marker.unlink()
+                start_host.assert_not_called()
+                start_worker.assert_not_called()
+                consume.assert_not_called()
+            self.assertEqual({p.name for p in folder.iterdir()},
+                             {"bank.json", "plan.json", "policy.json",
+                              "approval.json", "launcher-approval.json"})
+
+
+
 if __name__ == "__main__":
     unittest.main()
