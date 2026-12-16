@@ -78,7 +78,9 @@ def containment_job():
         return None
     authority.require(sys.platform == "win32", "unsupported containment platform")
     import win32job
-    job = win32job.CreateJobObject(None, None)
+    # pywin32 b312 declares the name as WCHAR*: use an empty string
+    # for an unnamed job, not Python None.
+    job = win32job.CreateJobObject(None, "")
     try:
         info = win32job.QueryInformationJobObject(
             job, win32job.JobObjectExtendedLimitInformation)
@@ -313,7 +315,16 @@ def main():
         return serve_offline(ns.work, artifact, seconds=ns.seconds)
     except (Exception, KeyboardInterrupt) as exc:
         # Keep raw paths, credentials and policy values out of the protocol.
-        print("Independent launcher stopped: " + type(exc).__name__, file=sys.stderr)
+        # Report only the local code location and numeric OS error, not
+        # exception arguments, paths, policy contents or credentials.
+        tb = exc.__traceback__
+        while tb and tb.tb_next:
+            tb = tb.tb_next
+        location = (f"{tb.tb_frame.f_code.co_name}:{tb.tb_lineno}"
+                    if tb else "unknown")
+        print(f"Independent launcher stopped: {type(exc).__name__} "
+              f"at {location} winerror={getattr(exc, 'winerror', None)}",
+              file=sys.stderr)
         return 2
 
 
