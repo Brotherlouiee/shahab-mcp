@@ -1,6 +1,6 @@
 {
   "mission_id": "G05-INDEPENDENT-LAUNCHER-P01",
-  "status": "STAGE3_CROSS_PLATFORM_PASS_STAGE4_PREFLIGHT_CI_PENDING",
+  "status": "STAGE4_CROSS_PLATFORM_PASS_STAGE5_CONTAINMENT_CI_PENDING",
   "authorization": "Owner approved independent launcher mission and new PR; no merge until launcher tests succeed AND PRs 20,21,22 are closed with dependencies resolved; owner final approval required.",
   "base": {
     "branch": "mission/post-r17-valid-domain-implementation",
@@ -51,7 +51,7 @@
     ],
     "rea_index": "mcp core/docs/rea-audit/README.md",
     "policy": "mcp core/docs/CONTROLLED_SOURCE_DISCOVERY_POLICY.md",
-    "knowledge_lookup_cli": "Executed in CI 49909510283 and 49910510376 on both Windows and Ubuntu, returned FALLBACK_TO_TEXT. Direct text sections already reviewed; graph not used as evidence.",
+    "knowledge_lookup_cli": "Stage4 workflow 49914893193 both OS returned FALLBACK_TO_TEXT; relevant direct source previously read; no graph claim.",
     "direct_text": [
       {
         "path": "mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
@@ -97,37 +97,37 @@
     {
       "id": "IL01",
       "criterion": "External standard MCP SDK client initializes and lists expected 15 tools via launcher; compare exact inventory/schema against pinned baseline.",
-      "status": "PASS_ON_STAGE3_COMMIT",
+      "status": "PASS_ON_STAGE4_COMMIT",
       "implemented_test": "test_external_client_owns_tool_calls checks 15 names; exact schema comparison still pending",
-      "evidence": "Exact SDK tool models incl schema and annotations passed both OS in stage3."
+      "evidence": "Exact 15 SDK tool models passed on both OS through stage4."
     },
     {
       "id": "IL02",
       "criterion": "External client selects and calls approved synthetic public read; structured result and source receipts match independent fixture oracle; launcher makes no tool call itself.",
-      "status": "PASS_ON_STAGE3_COMMIT",
+      "status": "PASS_ON_STAGE4_COMMIT",
       "implemented_test": "test_external_client_owns_tool_calls asserts fixture data, one reservation and receipt hashes",
-      "evidence": "Independent SDK fixture call and receipts passed both OS in stage3."
+      "evidence": "Independent SDK fixture call and receipts passed on both OS through stage4."
     },
     {
       "id": "IL03",
       "criterion": "No host/invalid or changed approval/pin/profile/plan, unauthorized operation/arguments/destination, expiry, quota exhaustion and replay all fail closed; denied cases cause zero unauthorized HTTP dispatch.",
       "status": "PARTIAL",
       "implemented_test": "wrong artifact, existing work directory, unauthorized operation/arguments, repeat; remaining negatives pending",
-      "evidence": "Stage3 negative controls and existing flow/grant/expiry/mailbox regressions passed both OS. Independent live-preflight tests awaiting CI."
+      "evidence": "Stage4 live preflight integrity/negative tests passed both OS; atomic single-use marker race test added, pending CI. No execution authorization exposed."
     },
     {
       "id": "IL04",
       "criterion": "Protocol framing, bounded timeout, disconnect, cancellation, child failure/restart and IPC loss; no leaked resources, consumed approvals not reusable, audit and reservations reconcile.",
       "status": "PARTIAL",
       "implemented_test": "normal SDK disconnect and audit settlement; fault-injection remaining",
-      "evidence": "Stage3 disconnect, idle deadline, worker crash, IPC failure and no restart passed both OS. Abrupt supervisor/Host kill and process-tree containment remain unverified."
+      "evidence": "Stage3/4 normal close, idle deadline, worker crash, IPC failure and no restart passed both OS. OS-specific direct-worker containment implemented, forced-supervisor-death test pending. This does not yet prove descendant cleanup on Linux, cancellation of an already-dispatched HTTP request, or removal of private mailbox after forced kill."
     },
     {
       "id": "IL05",
       "criterion": "Relevant existing regression suite passes on pinned artifact, preserving all historical assertions; identify affected tests and record independent evidence; no new parallel quality gate.",
-      "status": "TARGETED_REGRESSIONS_PASS_ON_STAGE3_COMMIT",
+      "status": "TARGETED_REGRESSIONS_PASS_ON_STAGE4_COMMIT",
       "implemented_test": "two existing targeted candidate launcher regressions scheduled; full impact suite pending",
-      "evidence": "19/19 per OS, includes eleven unchanged existing regression methods; final candidate retest required."
+      "evidence": "20/20 per OS in 49914893193 including 11 unchanged existing candidate/flow/mailbox methods; final-candidate retest pending."
     },
     {
       "id": "IL06",
@@ -149,7 +149,7 @@
     "dependency_reconciliation": "Rebase or retarget only after upstream integration strategy is reviewed; rerun affected tests against exact final merge candidate."
   },
   "implementation": {
-    "stage": "Stage3 offline lifecycle/fault/regression passed Windows and Linux; stage4 network-free live preflight implemented, corrected test syntax, awaiting CI.",
+    "stage": "Live preflight and all stage4 tests passed both OS. Synthetic worker containment and independent forced-supervisor-exit test committed.",
     "files": [
       {
         "path": "mcp core/scripts/independent_mcp_launcher.py",
@@ -195,6 +195,16 @@
         "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
         "commit": "43dca1b9bf1314a9cb11d51f785f804209cc575f",
         "scope": "Preflight test for independent approval, mutated inputs and stale state, no Host/Worker/dispatch/DNS; syntax corrected."
+      },
+      {
+        "path": "mcp core/scripts/independent_mcp_launcher.py",
+        "commit": "bb42f64db46a61ca21054f4028fc4c14c5a0f68c",
+        "scope": "Windows kill-on-close Job Object (existing locked pywin32); Linux parent-death signal; private start gate; unsupported platform denied. Synthetic only, existing Worker reused."
+      },
+      {
+        "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
+        "commit": "1ae8fa6ed521b27824bf0444e639e5f7f6e82841",
+        "scope": "Raw STDIO initialize then kill supervisor while caller remains connected; observe real direct worker exit independently of SDK process cleanup. Reuse actual atomic dispatch marker in four concurrent synthetic attempts; no live dispatch."
       }
     ],
     "limitations": [
@@ -207,12 +217,11 @@
   "timer": "NOT_MEASURED; existing timer not initialized before connector-only implementation; no fabricated elapsed time.",
   "execution": {
     "workflow": {
-      "id": 49914893193,
       "event": "push",
-      "tested_commit": "43dca1b9bf1314a9cb11d51f785f804209cc575f",
-      "status": "in_progress",
+      "tested_commit": "1ae8fa6ed521b27824bf0444e639e5f7f6e82841",
+      "status": "not_yet_visible",
       "conclusion": null,
-      "checks": "Stage3 nineteen methods plus one preflight integrity method (20 expected per OS, not verified)."
+      "checks": "Stage4 twenty methods plus forced supervisor exit and atomic marker methods (22 expected per OS, not verified)."
     },
     "local_execution": "NOT_RUN",
     "bank_dispatch": "NONE",
@@ -310,18 +319,42 @@
       "correction_commit": "43dca1b9bf1314a9cb11d51f785f804209cc575f",
       "attempt_count": 2,
       "validation": "Corrected CI pending; do not count failed or superseded runs as pass."
+    },
+    "fourth_workflow": {
+      "id": 49914893193,
+      "event": "push",
+      "tested_commit": "43dca1b9bf1314a9cb11d51f785f804209cc575f",
+      "status": "completed",
+      "conclusion": "success",
+      "checks": "Stage3 nineteen methods plus one preflight integrity method (20 expected per OS, not verified).",
+      "jobs": [
+        {
+          "os": "Ubuntu",
+          "id": 153837809284,
+          "tests_passed": 20,
+          "tests_total": 20
+        },
+        {
+          "os": "Windows",
+          "id": 153837809798,
+          "tests_passed": 20,
+          "tests_total": 20
+        }
+      ],
+      "evidence": "Read real logs: 20 tests per OS passed including live preflight integrity; zero live calls."
     }
   },
-  "next": "Inspect corrected CI 49914893193 once completed. If successful, review one-use execution design and abrupt supervisor containment before adding any live dispatch. No bank traffic or tunnel activation performed. PR23 remains Draft.",
+  "next": "Read final CI for 1ae8fa6ed521b27824bf0444e639e5f7f6e82841. Resolve evidenced failures under existing knowledge gate; review any remaining cancellation/cleanup gaps separately. No live dispatch or remote connector activation, no merge.",
   "live_design_review": {
-    "status": "PREFLIGHT_IMPLEMENTED_DISPATCH_DISABLED",
+    "status": "PREFLIGHT_VERIFIED_DISPATCH_DISABLED",
     "scope": "A one-use, precisely approved public read PoC may reuse runner.approved, inputs, verify, WORKER and mark_dispatch. The existing Worker intentionally permits exactly one operation and matching arguments even though all 15 tools appear in tools/list. Do not remove this restriction or call it full dynamic multi-tool authorization.",
     "requirements": [
       "Fresh owner-reviewed scope for the independent launcher; previous consumed bundle cannot be reused. Bind the exact launcher revision and artifact and approval digest independently; do not derive trust from MCP caller.",
       "Validate installed identity, complete bundle/plan/profile/policy and optional/legacy lock pins; maintain private state/audit, atomic single-use marker before dispatch, no automatic restart/reapproval. Preserve no-login, public read-only scope and exact method/destination/arguments.",
       "Separate permitted local execution/remote transport verification from live content acceptance; no provider-specific tunnel dependency. No live traffic in CI; tests of all rejected paths precede any live run.",
       "No claim of production lifecycle or fully dynamic multi-tool runtime until general policy and process-tree cleanup are separately proven.",
-      "Preflight uses a separate launcher approval with purpose independent-mcp-public-read-preflight; cannot authorize any dispatch. Owner supplies independent digests in a trusted local operator context. No claim of live mode or authenticated remote identity."
+      "Preflight uses a separate launcher approval with purpose independent-mcp-public-read-preflight; cannot authorize any dispatch. Owner supplies independent digests in a trusted local operator context. No claim of live mode or authenticated remote identity.",
+      "Direct-worker containment stage added. Windows Job Object must be successfully assigned before opening the private startup gate; Linux parent death signal applies to direct child only. No claims of cancellation or audit settlement after hard-kill of Host; consumed state retained. Any future live mode requires valid authorization and permitted execution environment."
     ]
   }
 }
