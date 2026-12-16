@@ -1,6 +1,6 @@
 {
   "mission_id": "G05-INDEPENDENT-LAUNCHER-P01",
-  "status": "STAGE8_INTEGRATED_OFFLINE_PASS_OWNER_PREPARATION_CI_PENDING",
+  "status": "READY_FOR_OWNER_REVIEWED_LOCAL_LIVE_ACCEPTANCE",
   "authorization": "Owner approved independent launcher mission and new PR; no merge until launcher tests succeed AND PRs 20,21,22 are closed with dependencies resolved; owner final approval required.",
   "base": {
     "branch": "mission/post-r17-valid-domain-implementation",
@@ -97,23 +97,23 @@
     {
       "id": "IL01",
       "criterion": "External standard MCP SDK client initializes and lists expected 15 tools via launcher; compare exact inventory/schema against pinned baseline.",
-      "status": "PASS_ON_STAGE8_COMMIT",
+      "status": "PASS_ON_FINAL_OFFLINE_CANDIDATE",
       "implemented_test": "test_external_client_owns_tool_calls checks 15 names; exact schema comparison still pending",
       "evidence": "Exact 15 SDK models passed both OS in stage8."
     },
     {
       "id": "IL02",
       "criterion": "External client selects and calls approved synthetic public read; structured result and source receipts match independent fixture oracle; launcher makes no tool call itself.",
-      "status": "PASS_ON_STAGE8_COMMIT",
+      "status": "PASS_ON_FINAL_OFFLINE_CANDIDATE",
       "implemented_test": "test_external_client_owns_tool_calls asserts fixture data, one reservation and receipt hashes",
       "evidence": "Real local approved entrypoint, external MCP Client, synthetic response and receipts passed on both OS; no network."
     },
     {
       "id": "IL03",
       "criterion": "No host/invalid or changed approval/pin/profile/plan, unauthorized operation/arguments/destination, expiry, quota exhaustion and replay all fail closed; denied cases cause zero unauthorized HTTP dispatch.",
-      "status": "SYNTHETIC_EXECUTION_CONTROLS_PASS_OWNER_PREPARATION_PENDING",
+      "status": "BOUNDED_OFFLINE_PASS",
       "implemented_test": "wrong artifact, existing work directory, unauthorized operation/arguments, repeat; remaining negatives pending",
-      "evidence": "Distinct path-bound execution approval, marker before worker, unauthorized tool and repeat denial, budget and actual synthetic approval-to-result passed both OS. Owner review-only preparation test pending."
+      "evidence": "Integrated approved read and owner-only preparation passed 26/26 per OS, including declined approval, modified input, repeat denial and no dispatch during preparation. Real live scope requires fresh owner consent."
     },
     {
       "id": "IL04",
@@ -125,9 +125,9 @@
     {
       "id": "IL05",
       "criterion": "Relevant existing regression suite passes on pinned artifact, preserving all historical assertions; identify affected tests and record independent evidence; no new parallel quality gate.",
-      "status": "TARGETED_REGRESSIONS_PASS_ON_STAGE8_COMMIT",
+      "status": "TARGETED_REGRESSIONS_PASS_FINAL_OFFLINE_CANDIDATE",
       "implemented_test": "two existing targeted candidate launcher regressions scheduled; full impact suite pending",
-      "evidence": "25/25 per OS includes 11 unchanged regression methods; final upstream reconciliation retest required."
+      "evidence": "26/26 per OS on eaabc62f, includes 11 unchanged regression methods; upstream reconciled candidate retest required."
     },
     {
       "id": "IL06",
@@ -149,7 +149,7 @@
     "dependency_reconciliation": "Rebase or retarget only after upstream integration strategy is reviewed; rerun affected tests against exact final merge candidate."
   },
   "implementation": {
-    "stage": "Freeze bounded offline acceptance: 25/25 Windows and Linux including actual approved entrypoint with network-denied transport. Owner-only preparation branch and one targeted test committed; local acceptance runbook ready. No further broad test expansion.",
+    "stage": "Bounded offline acceptance frozen: 26/26 per OS including owner preparation. No new code or tests proposed before live local acceptance.",
     "files": [
       {
         "path": "mcp core/scripts/independent_mcp_launcher.py",
@@ -276,9 +276,25 @@
       "id": 49924013480,
       "event": "push",
       "tested_commit": "eaabc62f2de61f0b383bcd3441db470228093810",
-      "status": "in_progress",
-      "conclusion": null,
-      "checks": "Stage8 25 methods plus targeted owner preparation method (26 expected per OS, not verified)."
+      "status": "completed",
+      "conclusion": "success",
+      "checks": "Stage8 25 methods plus targeted owner preparation method (26 expected per OS, not verified).",
+      "jobs": [
+        {
+          "os": "Windows",
+          "id": 153869903502,
+          "tests_passed": 26,
+          "tests_total": 26,
+          "evidence": "Actual job log: Ran 26 tests in 42.929s; OK"
+        },
+        {
+          "os": "Ubuntu",
+          "id": 153869904155,
+          "tests_passed": 26,
+          "tests_total": 26,
+          "evidence": "Actual job log: Ran 26 tests in 44.493s; OK"
+        }
+      ]
     },
     "local_execution": "NOT_RUN",
     "bank_dispatch": "NONE",
@@ -523,9 +539,9 @@
       "evidence": "Actual job logs: integrated approved entrypoint with real MCP and installed Core, network denied, one synthetic result and receipt; 25 tests passed on each OS. Linux 31.654s, Windows 43.173s."
     }
   },
-  "next": "Check actual CI 49924013480 and fix only any demonstrated failure. Once green, no additional offline expansion: use LOCAL_LIVE_ACCEPTANCE.md in a permitted local environment with fresh owner-reviewed bundle and exact artifact; retain distinction between local live and IL06. No connector/tunnel activation or live traffic in CI. Keep PR23 Draft pending IL06, upstream PR20–22 closure, reconciliation and owner final approval.",
+  "next": "Proceed with permitted owner-reviewed local live acceptance using LOCAL_LIVE_ACCEPTANCE.md and exact tested candidate. Current chat lacks a connected bank MCP or local execution environment. No live dispatch or remote activation has occurred. IL06 remains open; PR23 remains Draft, no merge until upstream PR20–22 closure, reconciliation and final owner approval.",
   "live_design_review": {
-    "status": "INTEGRATED_OFFLINE_PASS_LOCAL_OWNER_PREPARATION_PENDING",
+    "status": "LOCAL_ACCEPTANCE_READY_NO_LIVE_RESULT",
     "scope": "A one-use, precisely approved public read PoC may reuse runner.approved, inputs, verify, WORKER and mark_dispatch. The existing Worker intentionally permits exactly one operation and matching arguments even though all 15 tools appear in tools/list. Do not remove this restriction or call it full dynamic multi-tool authorization.",
     "requirements": [
       "Fresh owner-reviewed scope for the independent launcher; previous consumed bundle cannot be reused. Bind the exact launcher revision and artifact and approval digest independently; do not derive trust from MCP caller.",
