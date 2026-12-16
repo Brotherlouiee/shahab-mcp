@@ -11,7 +11,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        # Targeted recovery only: Linux 104/104 and artifact 17002180142 in run 49801146766 remain valid.
+        # Restore the normal two-OS matrix when the next affected candidate is tested.
+        os: [windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     defaults:
@@ -21,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -38,7 +40,8 @@ jobs:
           python -B -c "from pathlib import Path; import os,hashlib,shutil; root=Path(os.environ['RUNNER_TEMP'])/'canonical-dev13'; w,=root.rglob('shahab_mcp_core-0.2.7.dev13-py3-none-any.whl'); m,=root.rglob('wheel-0.2.7.dev13-manifest.json'); assert hashlib.sha256(w.read_bytes()).hexdigest()=='12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13'; assert hashlib.sha256(m.read_bytes()).hexdigest()=='7934df643dc16719335eb758658ca6e63e3b69be0f30080115178147819a4099'; shutil.copyfile(w,Path('dist')/w.name); shutil.copyfile(m,Path('reports/POST-READ-UNIFIED')/m.name)"
           python -m venv .r17-canonical-venv
           if [[ -f .r17-canonical-venv/Scripts/python.exe ]]; then PY=.r17-canonical-venv/Scripts/python.exe; else PY=.r17-canonical-venv/bin/python; fi
-          test "$(git rev-parse HEAD^)" = "b10a291168afc481257dd569fa8634912aa539b4"
+          test "$(git rev-parse HEAD^)" = "b2df2a91cc5bbb4c57bbe43dfd86f743787f8079"
+          test "$(git diff --name-only b10a291168afc481257dd569fa8634912aa539b4 HEAD)" = ".github/workflows/post-r17-canonical-wheel.yml"
           test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/post-r17-canonical-wheel.yml"
           # Dependency provisioning is outside the offline test window. No source or candidate wheel build.
           "$PY" -m pip download --only-binary=:all: --dest "$RUNNER_TEMP/p03-wheelhouse" -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
@@ -284,17 +287,53 @@ jobs:
             $process.Refresh()
             if ($process.ExitCode -ne 0) { throw "P03 exit $($process.ExitCode)" }
           } finally {
-            Remove-NetFirewallRule -Name $rule -ErrorAction SilentlyContinue
-            foreach ($profile in $profiles) { Set-NetFirewallProfile -Profile $profile.Name -Enabled $profile.Enabled }
+            if (Get-NetFirewallRule -Name $rule -ErrorAction SilentlyContinue) { Remove-NetFirewallRule -Name $rule -ErrorAction Stop }
+            foreach ($profile in $profiles) { Set-NetFirewallProfile -Profile $profile.Name -Enabled $profile.Enabled -ErrorAction Stop }
+            if (Get-NetFirewallRule -Name $rule -PolicyStore ActiveStore -ErrorAction SilentlyContinue) { throw 'temporary outbound block remains active' }
+            # Clear negative DNS cache entries created while the runner was deliberately offline.
+            Clear-DnsClientCache -ErrorAction Stop
             if (Test-Path $stdout) { Get-Content $stdout }
             if (Test-Path $stderr) { Get-Content $stderr }
+            $result = Join-Path $env:RUNNER_TEMP 'p03-result.json'
+            if (Test-Path $result) { Write-Output 'P03_RAW_RESULT_JSON'; Get-Content $result -Raw }
           }
+      - name: Verify Windows DNS recovery after offline window
+        if: always() && runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $rule = 'SHAHAB-P03-Offline-' + $env:GITHUB_RUN_ID
+          if (Get-NetFirewallRule -Name $rule -PolicyStore ActiveStore -ErrorAction SilentlyContinue) { throw 'offline rule remains active' }
+          $hostsToCheck = @('github.com')
+          if ($env:ACTIONS_RESULTS_URL) { $hostsToCheck += ([uri]$env:ACTIONS_RESULTS_URL).DnsSafeHost }
+          if ($env:ACTIONS_RUNTIME_URL) { $hostsToCheck += ([uri]$env:ACTIONS_RUNTIME_URL).DnsSafeHost }
+          foreach ($hostname in ($hostsToCheck | Select-Object -Unique)) {
+            $resolved = $false
+            for ($attempt=0; $attempt -lt 6; $attempt++) {
+              Clear-DnsClientCache -ErrorAction Stop
+              try { Resolve-DnsName -Name $hostname -DnsOnly -ErrorAction Stop | Out-Null; $resolved = $true; break }
+              catch { if ($attempt -lt 5) { Start-Sleep -Seconds 2 } }
+            }
+            if (-not $resolved) { throw "DNS recovery failed: $hostname" }
+          }
+          Write-Output 'P03_NETWORK_RESTORED'
       - name: Preserve P03 evidence
+        id: p03_upload
         if: always()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: r17-dev13-p03-installed-${{ runner.os }}
           path: |
             ${{ runner.temp }}/p03-*.log
             ${{ runner.temp }}/p03-*.json
-          if-no-files-found: warn
+          if-no-files-found: error
+      - name: Retry artifact upload after transient network failure
+        if: always() && steps.p03_upload.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: r17-dev13-p03-installed-${{ runner.os }}-retry
+          path: |
+            ${{ runner.temp }}/p03-*.log
+            ${{ runner.temp }}/p03-*.json
+          if-no-files-found: error
