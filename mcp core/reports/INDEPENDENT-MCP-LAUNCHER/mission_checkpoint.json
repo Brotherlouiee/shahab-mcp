@@ -1,6 +1,6 @@
 {
   "mission_id": "G05-INDEPENDENT-LAUNCHER-P01",
-  "status": "OFFLINE_EXTERNAL_CLIENT_PROVEN_EXTENDED_CI_PENDING",
+  "status": "OFFLINE_SCHEMA_AND_DEADLINE_PASS_FAULT_REGRESSION_CI_PENDING",
   "authorization": "Owner approved independent launcher mission and new PR; no merge until launcher tests succeed AND PRs 20,21,22 are closed with dependencies resolved; owner final approval required.",
   "base": {
     "branch": "mission/post-r17-valid-domain-implementation",
@@ -51,7 +51,7 @@
     ],
     "rea_index": "mcp core/docs/rea-audit/README.md",
     "policy": "mcp core/docs/CONTROLLED_SOURCE_DISCOVERY_POLICY.md",
-    "knowledge_lookup_cli": "Executed in CI 49909510283 on both Windows and Ubuntu, returned FALLBACK_TO_TEXT. Direct text sections already reviewed; graph was not used as evidence.",
+    "knowledge_lookup_cli": "Executed in CI 49909510283 and 49910510376 on both Windows and Ubuntu, returned FALLBACK_TO_TEXT. Direct text sections already reviewed; graph not used as evidence.",
     "direct_text": [
       {
         "path": "mcp core/docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
@@ -66,6 +66,21 @@
       {
         "path": "mcp core/tests_candidate/test_r01_launcher.py",
         "finding": "Existing artifact and approval identity tests reused in CI."
+      },
+      {
+        "path": "mcp core/scripts/HOST_AUTHORITY.md",
+        "lines": "1-13,85-109",
+        "finding": "Run marker is single-use; process loss does not preserve Host state; IPC uncertainty invalidates worker, no automatic recovery."
+      },
+      {
+        "path": "mcp core/scripts/test_host_authority.py",
+        "lines": "172-246,549-607",
+        "finding": "Host exceptions stop IPC loop and audit reason; Provider fails closed on uncertain RPC; existing tests exercise mailbox failure."
+      },
+      {
+        "path": "mcp core/tests_candidate/test_read_flow.py",
+        "lines": "407-464",
+        "finding": "Existing mailbox sharing/retry tests retained, reused without edits."
       }
     ]
   },
@@ -82,37 +97,37 @@
     {
       "id": "IL01",
       "criterion": "External standard MCP SDK client initializes and lists expected 15 tools via launcher; compare exact inventory/schema against pinned baseline.",
-      "status": "PARTIAL",
+      "status": "PASS_ON_STAGE2_COMMIT",
       "implemented_test": "test_external_client_owns_tool_calls checks 15 names; exact schema comparison still pending",
-      "evidence": "15 names passed on both OS; exact schema comparison committed, pending CI"
+      "evidence": "15 exact SDK tool models incl input/output schema and annotations matched installed baseline in 49910510376 on both OS."
     },
     {
       "id": "IL02",
       "criterion": "External client selects and calls approved synthetic public read; structured result and source receipts match independent fixture oracle; launcher makes no tool call itself.",
-      "status": "PASS_ON_INITIAL_COMMIT_PENDING_UPDATED_CI",
+      "status": "PASS_ON_STAGE2_COMMIT",
       "implemented_test": "test_external_client_owns_tool_calls asserts fixture data, one reservation and receipt hashes",
-      "evidence": "Independent SDK call, fixture result, one HTTP reservation and source receipts matched on both OS in 49909510283."
+      "evidence": "Independent SDK call, fixture result, one reservation and source receipts matched on both OS in 49910510376."
     },
     {
       "id": "IL03",
       "criterion": "No host/invalid or changed approval/pin/profile/plan, unauthorized operation/arguments/destination, expiry, quota exhaustion and replay all fail closed; denied cases cause zero unauthorized HTTP dispatch.",
       "status": "PARTIAL",
       "implemented_test": "wrong artifact, existing work directory, unauthorized operation/arguments, repeat; remaining negatives pending",
-      "evidence": "Initial invalid artifact/workdir, unauthorized tool and arguments, repeated grant rejected. Changed policy/invalid deadline new tests pending; other controls still open."
+      "evidence": "Stage2 invalid artifact/workdir/deadline, unauthorized tool and arguments, repeated grant, policy mutation rejected. Additional existing Host controls scheduled; no live approval validation through independent launcher yet."
     },
     {
       "id": "IL04",
       "criterion": "Protocol framing, bounded timeout, disconnect, cancellation, child failure/restart and IPC loss; no leaked resources, consumed approvals not reusable, audit and reservations reconcile.",
       "status": "PARTIAL",
       "implemented_test": "normal SDK disconnect and audit settlement; fault-injection remaining",
-      "evidence": "Normal disconnect and zero outstanding reservation passed; idle deadline test pending; forced process termination and IPC failure not yet covered."
+      "evidence": "Stage2 normal disconnect and idle expiry passed; worker kill and IPC-fault tests committed, not yet verified. Abrupt supervisor/Host kill and platform process-tree containment remain unverified."
     },
     {
       "id": "IL05",
       "criterion": "Relevant existing regression suite passes on pinned artifact, preserving all historical assertions; identify affected tests and record independent evidence; no new parallel quality gate.",
       "status": "PARTIAL",
       "implemented_test": "two existing targeted candidate launcher regressions scheduled; full impact suite pending",
-      "evidence": "Two targeted existing identity tests passed on both OS; complete affected regression set still pending."
+      "evidence": "Two targeted identity regressions passed; broader candidate, flow and mailbox suite queued."
     },
     {
       "id": "IL06",
@@ -134,7 +149,7 @@
     "dependency_reconciliation": "Rebase or retarget only after upstream integration strategy is reviewed; rerun affected tests against exact final merge candidate."
   },
   "implementation": {
-    "stage": "Offline external STDIO lifecycle proved; extended negative tests and exact schema comparison committed.",
+    "stage": "Offline external STDIO lifecycle and exact SDK schema parity passed on both OS; worker crash and IPC failure tests committed.",
     "files": [
       {
         "path": "mcp core/scripts/independent_mcp_launcher.py",
@@ -160,6 +175,16 @@
         "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
         "commit": "75e1756da2d5a27b4bc7ebf3cdc216019e37135e",
         "scope": "Compare exact SDK schemas; add idle deadline, invalid deadline, changed-policy denial with attempted call and host audit evidence. Six new tests total."
+      },
+      {
+        "path": "mcp core/tests_candidate/test_independent_mcp_launcher.py",
+        "commit": "638e600d5779b5e5c05a852d6334f8c9addae177",
+        "scope": "Two new cases: terminate actual child after MCP tools/list, ensure no automatic restart or consumed-directory reuse; inject Host.handle failure during first RPC, require zero reservations and closed audit."
+      },
+      {
+        "path": ".github/workflows/independent-mcp-launcher.yml",
+        "commit": "f0bbbdf5d06912b67bca5e0e179d2ee46aa674eb",
+        "scope": "Reuse unchanged candidate launcher and eight host/flow/mailbox regression methods; no selector override, no core change."
       }
     ],
     "limitations": [
@@ -172,12 +197,12 @@
   "timer": "NOT_MEASURED; existing timer not initialized before connector-only implementation; no fabricated elapsed time.",
   "execution": {
     "workflow": {
-      "id": 49910510376,
+      "id": 49913845218,
       "event": "push",
-      "tested_commit": "75e1756da2d5a27b4bc7ebf3cdc216019e37135e",
-      "status": "queued",
+      "tested_commit": "f0bbbdf5d06912b67bca5e0e179d2ee46aa674eb",
+      "status": "in_progress",
       "conclusion": null,
-      "checks": "Six launcher tests plus two existing identity regressions per OS; result not yet verified."
+      "checks": "8 independent launcher cases + 3 existing candidate launcher cases + 8 selected existing read-flow/mailbox cases per OS (19 expected, not yet verified)."
     },
     "local_execution": "NOT_RUN",
     "bank_dispatch": "NONE",
@@ -210,7 +235,45 @@
       "id": 49910383394,
       "tested_commit": "645c9bbc757e66699cdd51831b29f5c52f24b282",
       "status": "in_progress at last observation; superseded by stronger mutation assertion; no final acceptance credit"
+    },
+    "second_workflow": {
+      "id": 49910510376,
+      "event": "push",
+      "tested_commit": "75e1756da2d5a27b4bc7ebf3cdc216019e37135e",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "os": "Windows",
+          "id": 153822123411,
+          "tests_passed": 8,
+          "tests_total": 8
+        },
+        {
+          "os": "Ubuntu",
+          "id": 153822124098,
+          "tests_passed": 8,
+          "tests_total": 8
+        }
+      ],
+      "evidence": "Read real logs; exact inventory incl schemas/annotations, zero-dispatch discovery, fixture response+receipt, invalid artifact/workdir/deadline, idle expiration, policy mutation and two identity regressions passed."
+    },
+    "stage3_intermediate": {
+      "id": 49913813522,
+      "tested_commit": "638e600d5779b5e5c05a852d6334f8c9addae177",
+      "status": "in_progress at last observation",
+      "note": "Superseded by broader regression workflow; do not aggregate counts."
     }
   },
-  "next": "Read final 49910510376 job logs and resolve evidenced failures, complete affected regression and remaining lifecycle/security checks; review live launcher design with one-use approved policy and fail-closed restart. No live dispatch or merge before gates."
+  "next": "Read final 49913845218 job logs. If pass, review the small approved-bundle live-launch path and remaining forced supervisor loss containment. Reuse existing controls; do not introduce a new policy engine or repeat unrelated historic regression. No live dispatch or merge before gates.",
+  "live_design_review": {
+    "status": "DESIGN_ONLY_NO_LIVE_MODE_IMPLEMENTED",
+    "scope": "A one-use, precisely approved public read PoC may reuse runner.approved, inputs, verify, WORKER and mark_dispatch. The existing Worker intentionally permits exactly one operation and matching arguments even though all 15 tools appear in tools/list. Do not remove this restriction or call it full dynamic multi-tool authorization.",
+    "requirements": [
+      "Fresh owner-reviewed scope for the independent launcher; previous consumed bundle cannot be reused. Bind the exact launcher revision and artifact and approval digest independently; do not derive trust from MCP caller.",
+      "Validate installed identity, complete bundle/plan/profile/policy and optional/legacy lock pins; maintain private state/audit, atomic single-use marker before dispatch, no automatic restart/reapproval. Preserve no-login, public read-only scope and exact method/destination/arguments.",
+      "Separate permitted local execution/remote transport verification from live content acceptance; no provider-specific tunnel dependency. No live traffic in CI; tests of all rejected paths precede any live run.",
+      "No claim of production lifecycle or fully dynamic multi-tool runtime until general policy and process-tree cleanup are separately proven."
+    ]
+  }
 }
