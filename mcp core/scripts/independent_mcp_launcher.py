@@ -43,6 +43,72 @@ def stop_child(child):
         child.wait(timeout=2)
 
 
+
+# The worker waits for the private start gate before importing MCP or
+# entering the existing fixture Worker. On Linux the kernel delivers
+# SIGKILL when its parent dies; on Windows the parent's non-inherited
+# Job handle owns the worker's lifetime. Fail closed on other platforms.
+WORKER_BOOTSTRAP = r'''
+import os, sys, time
+from pathlib import Path
+parent = int(sys.argv.pop(1))
+gate = Path(sys.argv.pop(1))
+if sys.platform == "linux":
+    import ctypes, signal
+    libc = ctypes.CDLL(None, use_errno=True)
+    if libc.prctl(1, int(signal.SIGKILL), 0, 0, 0) != 0:
+        raise OSError(ctypes.get_errno(), "parent-death registration failed")
+    if os.getppid() != parent:
+        raise SystemExit(125)
+elif sys.platform != "win32":
+    raise SystemExit(125)
+until = time.monotonic() + 5
+while not gate.is_file():
+    if time.monotonic() >= until:
+        raise SystemExit(125)
+    time.sleep(0.01)
+if sys.platform == "linux" and os.getppid() != parent:
+    raise SystemExit(125)
+'''
+
+
+def containment_job():
+    """Create a Windows kill-on-close Job; Linux uses the child bootstrap."""
+    if sys.platform == "linux":
+        return None
+    authority.require(sys.platform == "win32", "unsupported containment platform")
+    import win32job
+    job = win32job.CreateJobObject(None, None)
+    try:
+        info = win32job.QueryInformationJobObject(
+            job, win32job.JobObjectExtendedLimitInformation)
+        info["BasicLimitInformation"]["LimitFlags"] |= (
+            win32job.JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE)
+        win32job.SetInformationJobObject(
+            job, win32job.JobObjectExtendedLimitInformation, info)
+        return job
+    except BaseException:
+        job.Close()
+        raise
+
+
+def release_worker(job, child, gate):
+    if job is not None:
+        import win32api
+        import win32con
+        import win32job
+        process = win32api.OpenProcess(
+            win32con.PROCESS_SET_QUOTA | win32con.PROCESS_TERMINATE,
+            False, child.pid)
+        try:
+            win32job.AssignProcessToJobObject(job, process)
+        finally:
+            process.Close()
+    # Gate cannot be reused, and is never created until containment is set.
+    with gate.open("x", encoding="ascii") as f:
+        f.write("ready")
+
+
 def serve_offline(work, artifact, *, seconds=60):
     """Own only the Host and worker lifecycle, with inherited STDIO.
 
@@ -84,21 +150,25 @@ def serve_offline(work, artifact, *, seconds=60):
     host = authority.Host(policy, audit, policy["seconds"], loaded=loaded)
     host.pins = pins
     child = None
+    job = None
     outcome = "BLOCKED"
     stop_reason = "worker_exit"
     try:
         mailbox = host.channel()
+        gate = mailbox / "launcher-ready"
+        job = containment_job()
         # This is the existing offline Worker, including its network-denying
         # audit hook and MockTransport. Never start it in approved/live mode.
         args = [
-            sys.executable, "-I", "-B", "-c", runner.WORKER,
-            str(HERE.parent), str(mailbox), str(profile),
+            sys.executable, "-I", "-B", "-c", WORKER_BOOTSTRAP + runner.WORKER,
+            str(os.getpid()), str(gate), str(HERE.parent), str(mailbox), str(profile),
             json.dumps({str(k): v for k, v in pins.items()}), "fixture", "",
         ]
         # Inherit the external MCP client's pipe handles. Do not initialize,
         # list, call, parse, or write any protocol messages in this launcher.
         child = subprocess.Popen(args, cwd=work, env=worker_environment(),
                                  shell=False)
+        release_worker(job, child, gate)
         while child.poll() is None:
             if host.remaining() <= 0:
                 stop_reason = "deadline"
@@ -116,7 +186,11 @@ def serve_offline(work, artifact, *, seconds=60):
             if child is not None:
                 stop_child(child)
         finally:
-            host.close()
+            try:
+                if job is not None:
+                    job.Close()
+            finally:
+                host.close()
     if (host.failure or host.active or host.flows or host.reserved
             or any(authority.digest(p) != pin for p, pin in pins.items())):
         outcome = "BLOCKED"
