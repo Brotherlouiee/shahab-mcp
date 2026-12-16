@@ -1,4 +1,4 @@
-name: POST R17 canonical wheel cross-platform verification (P03)
+name: POST R17 canonical wheel cross-platform verification (P03 remaining selector)
 on:
   push:
     branches: [mission/post-r17-valid-domain-implementation]
@@ -11,9 +11,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Targeted recovery only: Linux 104/104 and artifact 17002180142 in run 49801146766 remain valid.
-        # Restore the normal two-OS matrix when the next affected candidate is tested.
-        os: [windows-latest]
+        # Reuse completed 104-test evidence: Linux 49801146766; Windows 49865112245.
+        # Only the remaining historical selector test is executed in this mission.
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     defaults:
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -40,7 +40,7 @@ jobs:
           python -B -c "from pathlib import Path; import os,hashlib,shutil; root=Path(os.environ['RUNNER_TEMP'])/'canonical-dev13'; w,=root.rglob('shahab_mcp_core-0.2.7.dev13-py3-none-any.whl'); m,=root.rglob('wheel-0.2.7.dev13-manifest.json'); assert hashlib.sha256(w.read_bytes()).hexdigest()=='12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13'; assert hashlib.sha256(m.read_bytes()).hexdigest()=='7934df643dc16719335eb758658ca6e63e3b69be0f30080115178147819a4099'; shutil.copyfile(w,Path('dist')/w.name); shutil.copyfile(m,Path('reports/POST-READ-UNIFIED')/m.name)"
           python -m venv .r17-canonical-venv
           if [[ -f .r17-canonical-venv/Scripts/python.exe ]]; then PY=.r17-canonical-venv/Scripts/python.exe; else PY=.r17-canonical-venv/bin/python; fi
-          test "$(git rev-parse HEAD^)" = "b2df2a91cc5bbb4c57bbe43dfd86f743787f8079"
+          test "$(git rev-parse HEAD^)" = "d60bd452b3081fbc6d2d98be917a7ed15a7b317a"
           test "$(git diff --name-only b10a291168afc481257dd569fa8634912aa539b4 HEAD)" = ".github/workflows/post-r17-canonical-wheel.yml"
           test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/post-r17-canonical-wheel.yml"
           # Dependency provisioning is outside the offline test window. No source or candidate wheel build.
@@ -49,185 +49,59 @@ jobs:
           "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev13-py3-none-any.whl
           "$PY" -m pip check
           "$PY" -I -B -c "import sys; sys.path[:0]=['scripts','tests_candidate']; from test_r01_launcher import artifact; from run_post_candidate import verify; verify(**artifact()); print(artifact())"
-      - name: Prepare exact P03 inventory (no test or product changes)
+      - name: Prepare row 147 temporary selector adaptation (no product changes)
         run: |
           set -euo pipefail
           cat > "$RUNNER_TEMP/p03-run.py" <<'PY'
-          import hashlib, importlib.metadata as md, json, os, shutil, socket, sys, unittest, zipfile
+          import hashlib, importlib.metadata as md, json, os, shutil, socket, subprocess, sys, tempfile, unittest, zipfile
           from pathlib import Path
-          IDS = [
-              "test_adapter_e2e.AdapterE2ETests.test_access_denied_is_a_blocked_result",
-              "test_adapter_e2e.AdapterE2ETests.test_contact_tool_returns_phone_text_and_tel_with_provenance",
-              "test_adapter_e2e.AdapterE2ETests.test_digital_links_are_not_reported_as_verified_systems",
-              "test_adapter_e2e.AdapterE2ETests.test_discovery_services_details_and_evidence",
-              "test_adapter_e2e.AdapterE2ETests.test_news_only_returns_articles_and_applies_dates_honestly",
-              "test_adapter_e2e.AdapterE2ETests.test_read_document_content_is_searchable_after_registration",
-              "test_banking_domain.BankingDomainTests.test_bank_profile_without_rules_remains_valid_and_rejects_bad_rule_targets",
-              "test_banking_domain.BankingDomainTests.test_category_deletion_scrubs_references_and_retracts_relations",
-              "test_banking_domain.BankingDomainTests.test_category_identity_is_semantic_stable_and_keeps_multiple_sources",
-              "test_banking_domain.BankingDomainTests.test_classification_is_rule_based_multi_category_unknown_and_conflict_safe",
-              "test_banking_domain.BankingDomainTests.test_end_to_end_categories_services_pages_and_search_use_real_ids_and_relations",
-              "test_banking_domain.BankingDomainTests.test_generic_digital_system_candidate_is_conservative_and_unicode_safe",
-              "test_banking_domain.BankingDomainTests.test_registry_instance_refresh_detects_timestamp_collision",
-              "test_banking_domain.BankingDomainTests.test_relation_witness_updates_from_registry_instances_are_not_lost_in_process",
-              "test_banking_domain.BankingDomainTests.test_reserved_document_and_system_relation_types_are_ready",
-              "test_banking_domain.BankingDomainTests.test_typed_relations_validate_evidence_are_idempotent_and_retract_on_delete",
-              "test_banking_domain.BankingDomainTests.test_v1_migration_preserves_ambiguous_legacy_ids_without_fake_mapping",
-              "test_banking_domain.BankingStdioTests.test_real_sdk_categories_services_and_page_filter_survive_restart",
-              "test_core.CoreTests.test_01_exactly_fifteen_unique_tools",
-              "test_core.CoreTests.test_02_profile_rejects_non_https_and_parent_paths",
-              "test_core.CoreTests.test_03_url_allowlist_and_no_non_get",
-              "test_core.CoreTests.test_04_redirect_to_unlisted_host_blocked",
-              "test_core.CoreTests.test_05_evidence_hash_matches_saved_body_and_cache",
-              "test_core.CoreTests.test_06_registry_survives_restart_and_isolates_bank",
-              "test_core.CoreTests.test_07_structured_html_and_sitemap_filters_hosts",
-              "test_core.CoreTests.test_08_xlsx_is_not_guessed_for_arbitrary_zip",
-              "test_core.CoreTests.test_09_fixture_service_card_selector",
-              "test_core.CoreTests.test_10_json_and_jsonld_structured_extract_and_secret_filter",
-              "test_core.CoreTests.test_11_external_links_with_credentials_are_not_emitted",
-              "test_core.CoreTests.test_12_positive_document_rss_and_faq_parsers",
-              "test_core.CoreTests.test_13_persian_arabic_letters_and_digits_normalize",
-              "test_core.CoreTests.test_14_contact_numbers_extract_from_text_and_tel_links",
-              "test_core.CoreTests.test_15_news_sort_shared_core_newest_first",
-              "test_core.CoreTests.test_evidence_keeps_same_body_origins_and_replays_each",
-              "test_core.CoreTests.test_public_date_parser_handles_gregorian_and_jalali_dates",
-              "test_core.CoreTests.test_registry_instances_merge_concurrent_updates_and_refresh_reads",
-              "test_core.CoreTests.test_source_rejects_unrequested_content_type",
-              "test_core_r02.CoreTests.test_only_content_matches",
-              "test_core_r02.CoreTests.test_pdf_identity_glyph_requires_exact_outline",
-              "test_core_r02.CoreTests.test_pdf_mapping_and_limits",
-              "test_core_r02.CoreTests.test_pdf_numbered_glyphs_require_matching_metrics",
-              "test_core_r02.CoreTests.test_pdf_rtl_ligature_and_unmapped_font",
-              "test_core_r02.CoreTests.test_table_coordinates",
-              "test_core_r02.ErrorTests.test_source_error_stdio",
-              "test_generator.GeneratorTests.test_generated_project_is_independent_and_runs_stdio",
-              "test_harness_host.Contract.test_bad_policy",
-              "test_harness_host.Contract.test_catalog_scope",
-              "test_harness_host.Contract.test_grants",
-              "test_harness_host.Contract.test_local",
-              "test_harness_host.Contract.test_oracle",
-              "test_harness_host.Contract.test_restart_and_race",
-              "test_independent_transport_observer.IndependentTransportObserverTests.test_authorized_replay_has_zero_transport_dispatches",
-              "test_independent_transport_observer.IndependentTransportObserverTests.test_exact_authorization_and_loop_stops_before_an_unapproved_next_request",
-              "test_independent_transport_observer.IndependentTransportObserverTests.test_redirect_hops_and_denied_destination_are_observed",
-              "test_independent_transport_observer.IndependentTransportObserverTests.test_replay_denial_does_not_fall_back_to_network",
-              "test_independent_transport_observer.IndependentTransportObserverTests.test_retry_bytes_share_one_response_budget_and_deadline_stops_next_attempt",
-              "test_independent_transport_observer.IndependentTransportObserverTests.test_retry_cache_and_pre_send_denial_are_counted_at_transport",
-              "test_restart_stdio.RestartStdioTests.test_configured_categories_keep_stable_ids_without_discovery",
-              "test_runner_replay.AcceptanceRunnerTests.test_copied_runner_with_independent_raw_replay",
-              "test_site_profile.GenericSiteProfileTests.test_generic_source_blocks_unlisted_redirect",
-              "test_site_profile.GenericSiteProfileTests.test_generic_source_records_verified_public_get",
-              "test_site_profile.GenericSiteProfileTests.test_profile_has_no_bank_identity_and_rejects_extra_bank_fields",
-              "test_skill_workflow.WorkflowTests.test_real_stdio_capture_with_persian_replay",
-              "test_stdio.StdioTests.test_actual_sdk_registration_and_stdio_roundtrip",
-              "test_stdio.StdioTests.test_neutral_contract_is_injected_without_changing_bank_contract",
-              "test_step02_content_documents_systems.Step02SDKTests.test_sdk_service_document_chain_uses_real_ids_and_semantic_payload",
-              "test_step02_content_documents_systems.Step02Tests.test_conflicting_digital_system_rules_do_not_create_named_system",
-              "test_step02_content_documents_systems.Step02Tests.test_content_extraction_is_applied_and_raw_evidence_kept",
-              "test_step02_content_documents_systems.Step02Tests.test_extensionless_document_rule_and_observed_service_relation",
-              "test_step02_content_documents_systems.Step02Tests.test_extraction_operation_overrides_route_and_unmatched_root_is_partial",
-              "test_step02_content_documents_systems.Step02Tests.test_generic_candidate_rule_reuses_across_three_isolated_synthetic_banks",
-              "test_step02_content_documents_systems.Step02Tests.test_invalid_claim_and_text_encoding_rejected",
-              "test_step02_content_documents_systems.Step02Tests.test_minimal_profile_adds_candidate_annotation_without_identity_or_destination_fetch",
-              "test_step02_content_documents_systems.Step02Tests.test_profile_named_system_stays_unverified_and_destination_is_never_fetched",
-              "test_step02_content_documents_systems.Step02Tests.test_service_system_relation_stays_absent_without_exact_profile_url",
-              "test_step02_content_documents_systems.Step02Tests.test_source_response_size_guard_remains_active_for_documents",
-              "test_step02_content_documents_systems.Step02Tests.test_system_service_relation_requires_exact_profile_url_and_source_terms",
-              "test_step03_search_freshness.Step03FreshnessTests.test_live_cache_and_replay_provenance_keep_source_time",
-              "test_step03_search_freshness.Step03FreshnessTests.test_multi_source_keeps_success_and_error_separate",
-              "test_step03_search_freshness.Step03FreshnessTests.test_rss_empty_is_success_and_unconfigured_does_not_fetch",
-              "test_step03_search_freshness.Step03SearchTests.test_normalization_handles_arabic_letters_marks_and_zwnj",
-              "test_step03_search_freshness.Step03SearchTests.test_persian_arabic_phrase_ranking_provenance_and_no_fetch",
-              "test_step03_search_freshness.Step03SearchTests.test_unread_candidate_body_does_not_match_and_search_is_deterministic",
-              "test_step04_all_tools_stdio.AllToolsStdioTests.test_all_fifteen_tools_with_replay_across_two_server_starts",
-              "test_task041_authorization_errors.Task041AuthorizationAndErrorsTests.test_bad_reference_grants_are_blocked_before_transport",
-              "test_task041_authorization_errors.Task041AuthorizationAndErrorsTests.test_network_causes_and_http_status_remain_distinct",
-              "test_task041_budget_contract.Task041BudgetContractTests.test_deadline_closes_a_blocked_response_without_delivering_partial_body",
-              "test_task041_budget_contract.Task041BudgetContractTests.test_post_schema_and_payload_hash_fail_before_transport",
-              "test_task041_budget_contract.Task041BudgetContractTests.test_retry_is_a_new_host_dispatch_and_is_denied_before_transport",
-              "test_task041_budget_contract.Task041BudgetContractTests.test_shared_atomic_request_quota_spans_clients_and_sessions",
-              "test_task041_context_structure.Task041StructuralContextTests.test_nav_and_section_context_are_dom_local_and_provenanced",
-              "test_task041_context_structure.Task041StructuralContextTests.test_nested_navigation_uses_parent_list_label_not_page_text",
-              "test_task041_cross_process_budget.Task041CrossProcessBudgetTests.test_host_process_budget_survives_clients_and_caller_restart",
-              "test_task041_host_budget_post.Task041HostBudgetPostStdioTests.test_host_authorized_synthetic_post_uses_real_mcp_stdio_and_shared_budget",
-              "test_task041_provenance.Task041LinkProvenanceTests.test_occurrences_keep_scope_context_and_explicit_exclusions",
-              "test_task041_provenance.Task041LinkProvenanceTests.test_unmatched_content_root_keeps_link_inventory_but_returns_no_page_text",
-              "test_task041_public_dns_pinning.PublicDNSPinningTests.test_dns_change_between_requests_cannot_reuse_the_prior_public_grant",
-              "test_task041_public_dns_pinning.PublicDNSPinningTests.test_peer_mismatch_closes_stream_and_fails_closed",
-              "test_task041_public_dns_pinning.PublicDNSPinningTests.test_private_and_mixed_public_private_answers_are_rejected_before_dial",
-              "test_task041_public_dns_pinning.PublicDNSPinningTests.test_public_address_is_pinned_as_literal_and_peer_is_checked",
-              "test_task041_public_dns_pinning.PublicDNSPinningTests.test_real_sourceclient_transport_blocks_private_dns_before_socket_dispatch",
-              "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_context_stays_with_its_list_item_under_reorder_and_label_change",
-              "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_controls_are_preserved_without_semantic_promotion",
-              "test_task041_raw_capture_oracle.Task041FrozenRawCaptureOracleTests.test_six_frozen_positive_occurrences_are_source_backed"
-          ]
-          PINS = {
-              "test_adapter_e2e": "690df51406b42cd60d76869fd84a79e03b384c8afafe5efd2d997310bf79cc2d",
-              "test_banking_domain": "6d8c7fde8439a75922dc89c4c795c7a984d796a1a389d6e0ee244fa68dd19ed8",
-              "test_core": "ad2bb2e2a6f2c3d8be11a05f962dc4ff2f1b5c9fe435ab4bab69bc63e8c26479",
-              "test_core_r02": "9b83bf42b3f98be6e54e9ebdfe596be9183c7c40322d9beb39ebace9f21422e6",
-              "test_generator": "4b10e889ec09ac85b417ecc7763ed835212608e7bdf3e26a4925aa05bc9a7cfd",
-              "test_harness_host": "f35fa82d4b5d4f4b343c9b9fa5b96f66fe7a60f0c9af86e50b55decfab8c7f36",
-              "test_independent_transport_observer": "c8b66b91298ae7c2b71e4c712d97cb85cb658e736ba26196650b19a72b2afde1",
-              "test_restart_stdio": "4f8d5db1d5b210d975e52c7edd60f14e662df7e4847c2c26d89b4761143e6d60",
-              "test_runner_replay": "dd14bc9468bc58ea4a70ed7d5a23835ce9143298e004393daab95c51fea27f6e",
-              "test_site_profile": "ae711fa5d6e2bccfa00c4383f1ce7eca5509b3a3ea6ea4fcd557ef65d865af33",
-              "test_skill_workflow": "468ebdde4dbfb36f5a04cb799e1aa5ff427f9c131d2ad089934eb27a3c23217e",
-              "test_stdio": "75ed00a97d876eefdbfffe5eae235e20d25cd645f6765e6269a2b5c33a6f6afe",
-              "test_step02_content_documents_systems": "f4ad1ee79521c47323535ccb6b5325e2f3d76493a8af838a985d545189e7dd74",
-              "test_step03_search_freshness": "871c48b409543f7e50fc1b5009cbf6b886d419a50333504ebc7343a457a8cb1e",
-              "test_step04_all_tools_stdio": "ed3d233795df091e3a13a0005f6fccb9e2b2a12c39b055d50efb511962cb6700",
-              "test_task041_authorization_errors": "3df0ff99adea3448fbdc80ab87fd06ae94f46eb89bf02894afc105c360d409c2",
-              "test_task041_budget_contract": "d2b43d135551cf635cf9f73002b6532d2101ca24127c33f81a7e470ed7efa5a7",
-              "test_task041_context_structure": "260efb026fe9eb321cc47b0c006f1518ef33aab47df8b9e3a443866eb7c9d184",
-              "test_task041_cross_process_budget": "b5e67cb1ae00d62b03f37496144837b62182cc99234f46bdee9c4907d21027e7",
-              "test_task041_host_budget_post": "ae05abcbe5e300b272569f72a825c9aec727fb3c90505801a4b42cd4cf49106e",
-              "test_task041_provenance": "b08e194e2e19efdffdd7c34b6022615e6352129121ae1bd034e7aa15bcc434c6",
-              "test_task041_public_dns_pinning": "8a971368a6f80ecfacfeb15cde0b84ed685313189733ee8208eea4ef0711aa8c",
-              "test_task041_raw_capture_oracle": "622ce6a090a0f1733ffabefc41494e88a11c2511c6febcbd43759a3462e92e67"
-          }
           ROOT = Path.cwd().resolve()
           OUT = Path(__file__).resolve().parent
           WHEEL = ROOT / "dist/shahab_mcp_core-0.2.7.dev13-py3-none-any.whl"
+          TEST = ROOT / "tests/test_task041_selected_destination_stdio.py"
+          ID = "test_task041_selected_destination_stdio.Task041SelectedDestinationStdioTests.test_real_capture_discovery_and_explicit_read_for_each_bank_over_stdio"
+          FIXTURES = {
+              "saman/seed.body":"2c6804bf092f15404fe6bfe6cdb2284f82a1343859b0ef4b49ce254df2ad9dae",
+              "saman/destination.body":"679eb59b31e616c4de79c904d4f6f6f81488bca5d0b7ae1e4e9c80f1a942b638",
+              "tourism/seed.body":"696b03d09143dd358ec78461f90a76b4988025f07d30e37471ecb0fd4a5504b7",
+          }
           def digest(p):
               return hashlib.sha256(p.read_bytes()).hexdigest()
-          def flatten(suite):
-              for test in suite:
-                  if isinstance(test, unittest.TestSuite):
-                      yield from flatten(test)
-                  else:
-                      yield test.id()
           def main():
               assert sys.flags.isolated and not sys.flags.optimize and sys.version_info[:2] == (3,12)
               assert sys.prefix != sys.base_prefix
               assert not any(os.environ.get(k) for k in ("PYTHONPATH","PYTHONHOME","LD_PRELOAD"))
-              assert hashlib.sha256(("\n".join(IDS)+"\n").encode()).hexdigest()=="c95e504925b319561538981e3903a01a1d54d14d061eefbce6e6868d0eb2d763"
-              assert len(IDS)==len(set(IDS))==104
-              for m,h in PINS.items():
-                  assert digest(ROOT/"tests"/(m+".py"))==h, m
               assert digest(WHEEL)=="12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13"
-              # Fail closed if loopback or the OS-level non-loopback network restriction is unavailable.
+              original=TEST.read_bytes()
+              assert hashlib.sha1(("blob "+str(len(original))+"\0").encode()+original).hexdigest()=="6e3e8efe0a32be6cebbbecf9150f03fd97fd1706"
+              for f,h in FIXTURES.items():
+                  assert digest(ROOT/"tests/fixtures/task041/real"/f)==h, f
+              old=b'if os.environ.get("SHAHAB_TEST_POST_WHEEL") == "0.2.7.dev5":'
+              new=b'if os.environ.get("SHAHAB_TEST_POST_WHEEL") == "0.2.7.dev13":'
+              assert original.count(old)==1 and new not in original
+              adapted=original.replace(old,new,1)
+              assert adapted.replace(new,old,1)==original
               with socket.socket() as listener:
-                  listener.bind(("127.0.0.1",0))
-                  listener.listen(1)
+                  listener.bind(("127.0.0.1",0)); listener.listen(1)
                   with socket.create_connection(listener.getsockname(),timeout=2):
-                      peer,_=listener.accept()
-                      peer.close()
-              with socket.socket() as s:
-                  s.settimeout(1)
+                      peer,_=listener.accept(); peer.close()
+              with socket.socket() as sock:
+                  sock.settimeout(1)
                   try:
-                      code=s.connect_ex(("192.0.2.1",443))
+                      code=sock.connect_ex(("192.0.2.1",443))
                   except OSError:
                       code=-1
                   assert code!=0, "external network reachable"
               print("P03_OFFLINE_PREFLIGHT_OK",flush=True)
-              # Quarantine only the disposable checkout's product source; no tracked source edit.
-              src=ROOT/"src"/"shahab_mcp_core"
+              src=ROOT/"src/shahab_mcp_core"
               stash=OUT/"p03-source-quarantine"
               assert src.is_dir() and not stash.exists()
               shutil.move(str(src),str(stash))
               try:
+                  # Temporary runner checkout only. Restore the original exact bytes in finally.
+                  TEST.write_bytes(adapted)
                   sys.path[:0]=[str(ROOT/"tests"),str(ROOT),str(ROOT/"scripts")]
+                  os.environ["SHAHAB_TEST_POST_WHEEL"]="0.2.7.dev13"
                   os.environ["SHAHAB_TEST_USE_INSTALLED_CORE"]="1"
                   os.environ["PYTHONNOUSERSITE"]="1"
                   os.environ["PIP_NO_INDEX"]="1"
@@ -239,19 +113,27 @@ jobs:
                       expected={n:z.read(n) for n in z.namelist() if n.startswith("shahab_mcp_core/") and not n.endswith("/")}
                       actual={p.relative_to(package.parent).as_posix():p.read_bytes() for p in package.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
                       assert actual==expected
-                  print("P03_IDENTITY",json.dumps(dict(executable=sys.executable,prefix=sys.prefix,origin=str(package),version=core.__version__,wheel=digest(WHEEL),inventory_sha256="c95e504925b319561538981e3903a01a1d54d14d061eefbce6e6868d0eb2d763",os=sys.platform)),flush=True)
-                  suite=unittest.defaultTestLoader.loadTestsFromNames(IDS)
-                  actual_ids=list(flatten(suite))
-                  assert actual_ids==IDS, (len(actual_ids),set(IDS)-set(actual_ids),set(actual_ids)-set(IDS))
-                  assert not unittest.defaultTestLoader.errors, unittest.defaultTestLoader.errors
-                  (OUT/"p03-inventory.json").write_text(json.dumps(dict(historical_denominator=147,active=105,executing=IDS,blocked_selector=1,other_not_executed=42),indent=2),encoding="utf-8")
-                  print("P03_BEGIN 104; historical denominator 147; row 147 pending Q07",flush=True)
+                  # Probe the same isolated interpreter, without repository or fixture on its import path.
+                  with tempfile.TemporaryDirectory() as td:
+                      child=json.loads(subprocess.check_output([sys.executable,"-I","-B","-c","import json,shahab_mcp_core as c; from importlib.metadata import version; print(json.dumps(dict(origin=c.__file__,version=version('shahab-mcp-core'))))"],cwd=td,text=True))
+                  assert child["version"]=="0.2.7.dev13" and Path(child["origin"]).resolve().parent==package
+                  import test_task041_selected_destination_stdio as target
+                  assert target.expected_version=="0.2.7.dev13"
+                  evidence=dict(historical_row=147,id=ID,original_sha256=hashlib.sha256(original).hexdigest(),adapted_sha256=hashlib.sha256(adapted).hexdigest(),selector_only=True,original_git_blob="6e3e8efe0a32be6cebbbecf9150f03fd97fd1706",fixture_sha256=FIXTURES,wheel=digest(WHEEL),parent_origin=str(package),child_preprobe=child,version=core.__version__,os=sys.platform,previous_104_runs=[49801146766,49865112245])
+                  print("P03_IDENTITY",json.dumps(evidence),flush=True)
+                  (OUT/"p03-selector-inventory.json").write_text(json.dumps(evidence,indent=2),encoding="utf-8")
+                  suite=unittest.defaultTestLoader.loadTestsFromName(ID)
+                  assert not unittest.defaultTestLoader.errors and suite.countTestCases()==1
+                  assert next(iter(suite)).id()==ID or next(iter(next(iter(suite)))).id()==ID
+                  print("P03_BEGIN row 147 only; original behavioral assertions retained",flush=True)
                   result=unittest.TextTestRunner(verbosity=2).run(suite)
                   print("P03_END",result.testsRun,flush=True)
-                  (OUT/"p03-result.json").write_text(json.dumps(dict(tests_run=result.testsRun,failures=[str(t) for t,_ in result.failures],errors=[str(t) for t,_ in result.errors],skipped=[str(t) for t,_ in result.skipped],expected_failures=[str(t) for t,_ in result.expectedFailures],unexpected_successes=[str(t) for t in result.unexpectedSuccesses],success=result.wasSuccessful()),indent=2),encoding="utf-8")
-                  return int(not(result.wasSuccessful() and result.testsRun==104 and not result.skipped and not result.expectedFailures))
+                  (OUT/"p03-result.json").write_text(json.dumps(dict(historical_row=147,tests_run=result.testsRun,failures=[str(t) for t,_ in result.failures],errors=[str(t) for t,_ in result.errors],skipped=[str(t) for t,_ in result.skipped],expected_failures=[str(t) for t,_ in result.expectedFailures],unexpected_successes=[str(t) for t in result.unexpectedSuccesses],success=result.wasSuccessful()),indent=2),encoding="utf-8")
+                  return int(not(result.wasSuccessful() and result.testsRun==1 and not result.skipped and not result.expectedFailures))
               finally:
+                  TEST.write_bytes(original)
                   shutil.move(str(stash),str(src))
+                  assert TEST.read_bytes()==original
           if __name__=="__main__":
               sys.exit(main())
           PY
@@ -323,7 +205,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
-          name: r17-dev13-p03-installed-${{ runner.os }}
+          name: r17-dev13-p03-row147-${{ runner.os }}
           path: |
             ${{ runner.temp }}/p03-*.log
             ${{ runner.temp }}/p03-*.json
@@ -332,7 +214,7 @@ jobs:
         if: always() && steps.p03_upload.outcome == 'failure'
         uses: actions/upload-artifact@v4
         with:
-          name: r17-dev13-p03-installed-${{ runner.os }}-retry
+          name: r17-dev13-p03-row147-${{ runner.os }}-retry
           path: |
             ${{ runner.temp }}/p03-*.log
             ${{ runner.temp }}/p03-*.json
