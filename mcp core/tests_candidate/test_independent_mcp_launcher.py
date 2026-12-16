@@ -35,6 +35,53 @@ def read_summary(work):
     return json.loads((work / "launcher-summary.json").read_text(encoding="utf-8"))
 
 
+def reviewed_metadata(folder, *, execution=False):
+    """Test-only reviewed metadata; never grants permission to use a real site."""
+    from test_read_flow import fixture, write, host
+    from r01_fixture import configure
+    import run_post_candidate as runner
+    folder = folder.resolve()
+    folder.mkdir()
+    pins = artifact()
+    policy, plan, _, plan_path, profile = fixture(
+        folder, core=pins["wheel"])
+    rule = configure(policy, "json", "single", "json")
+    # Public-looking name is metadata only; no DNS or HTTP call.
+    def replace_domain(value):
+        return json.loads(json.dumps(value).replace(
+            "alpha.example.test", "alpha.example.org"))
+    policy = replace_domain(policy)
+    bank = replace_domain(json.loads(profile.read_bytes()))
+    rule = policy["reads"][0]
+    rule["evidence"] = "test-read-review-reference"
+    plan.update(approval_ref="test-review-only",
+                authorization_ref="test-review-only",
+                read_only_ref=rule["evidence"],
+                bank_sha256=host.digest(runner.HERE))
+    policy.update(approval_ref=plan["approval_ref"],
+                  bank_sha256=plan["bank_sha256"],
+                  profile_sha256=host.digest(write(profile, bank)),
+                  plan_sha256=host.digest(write(plan_path, plan)))
+    policy_path = write(folder / "policy.json", policy)
+    approval = write(folder / "approval.json", dict(
+        status="APPROVED", purpose="candidate-public-read",
+        artifact=pins, authorization_ref=policy["approval_ref"],
+        policy_sha256=host.digest(policy_path),
+        runner_sha256=host.digest(runner.HERE)))
+    pin = host.digest(approval)
+    extra_doc = dict(
+        status="APPROVED", purpose=("independent-mcp-public-read-execute" if execution else
+                 "independent-mcp-public-read-preflight"),
+        candidate_approval_sha256=pin,
+        launcher_sha256=host.digest(LAUNCHER),
+        artifact=pins, authorization_ref=policy["approval_ref"])
+    if execution:
+        extra_doc["bundle_path"] = str(folder)
+    extra = write(folder / "launcher-approval.json", extra_doc)
+    launcher_pin = host.digest(extra)
+    return pins, pin, launcher_pin, (profile, plan_path, policy_path, approval, extra)
+
+
 class IndependentLauncherTests(unittest.TestCase):
     def test_external_client_owns_tool_calls(self):
         async def exercise(work):
@@ -332,40 +379,8 @@ raise SystemExit(launcher.main())
 
         with tempfile.TemporaryDirectory() as td:
             folder = Path(td) / "reviewed"
-            folder.mkdir()
-            pins = artifact()
-            policy, plan, _, plan_path, profile = fixture(
-                folder, core=pins["wheel"])
-            rule = configure(policy, "json", "single", "json")
-            # Public-looking name is metadata only; no DNS or HTTP call.
-            def replace_domain(value):
-                return json.loads(json.dumps(value).replace(
-                    "alpha.example.test", "alpha.example.org"))
-            policy = replace_domain(policy)
-            bank = replace_domain(json.loads(profile.read_bytes()))
-            rule = policy["reads"][0]
-            rule["evidence"] = "test-read-review-reference"
-            plan.update(approval_ref="test-review-only",
-                        authorization_ref="test-review-only",
-                        read_only_ref=rule["evidence"],
-                        bank_sha256=host.digest(runner.HERE))
-            policy.update(approval_ref=plan["approval_ref"],
-                          bank_sha256=plan["bank_sha256"],
-                          profile_sha256=host.digest(write(profile, bank)),
-                          plan_sha256=host.digest(write(plan_path, plan)))
-            policy_path = write(folder / "policy.json", policy)
-            approval = write(folder / "approval.json", dict(
-                status="APPROVED", purpose="candidate-public-read",
-                artifact=pins, authorization_ref=policy["approval_ref"],
-                policy_sha256=host.digest(policy_path),
-                runner_sha256=host.digest(runner.HERE)))
-            pin = host.digest(approval)
-            extra = write(folder / "launcher-approval.json", dict(
-                status="APPROVED", purpose="independent-mcp-public-read-preflight",
-                candidate_approval_sha256=pin,
-                launcher_sha256=host.digest(LAUNCHER),
-                artifact=pins, authorization_ref=policy["approval_ref"]))
-            launcher_pin = host.digest(extra)
+            pins, pin, launcher_pin, paths = reviewed_metadata(folder)
+            profile, plan_path, policy_path, approval, extra = paths
             def check(first=pin, second=launcher_pin):
                 return launcher.live_preflight(folder, pins, first, second)
             with (
@@ -554,6 +569,62 @@ raise SystemExit(launcher.main())
             with self.assertRaises(FileExistsError):
                 runner.mark_dispatch(folder, "b" * 64)
             self.assertEqual((folder / "dispatch.started").read_text(encoding="ascii"), pin)
+
+
+    def test_local_execution_consumes_separate_path_bound_approval_before_worker(self):
+        # This checks the actual execution entrypoint and marker, not the
+        # real network. The common worker lifecycle is exercised separately
+        # by the external-client fixture test.
+        from unittest.mock import patch
+        from shutil import copytree
+        from test_read_flow import host
+        import independent_mcp_launcher as launcher
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td).resolve()
+            preflight = root / "preflight"
+            reviewed = root / "execution"
+            a, p, q, _ = reviewed_metadata(preflight)
+            pins, pin, launcher_pin, _ = reviewed_metadata(reviewed, execution=True)
+            copied = root / "copy"
+            copytree(reviewed, copied)
+            def stop_before_worker(work, artifact, policy, loaded, inputs, *, fixture):
+                self.assertEqual(work, reviewed)
+                self.assertFalse(fixture)
+                marker = work / "dispatch.started"
+                self.assertEqual(marker.read_text(encoding="ascii"), pin)
+                self.assertEqual(inputs[marker], host.digest(marker))
+                self.assertEqual(artifact, pins)
+                # A crash after consuming approval must not restore authority.
+                raise OSError("test-only failure before worker startup")
+
+            with (
+                patch.object(launcher, "supervise", side_effect=stop_before_worker) as start,
+                patch.object(launcher.authority, "Host") as start_host,
+                patch.object(launcher.subprocess, "Popen") as start_worker,
+                patch("socket.getaddrinfo", side_effect=AssertionError("network forbidden")),
+                patch("socket.socket.connect", side_effect=AssertionError("network forbidden")),
+            ):
+                with self.assertRaises(ValueError):
+                    launcher.serve_local(preflight, a, p, q)
+                with self.assertRaises(ValueError):
+                    launcher.serve_local(copied, pins, pin, launcher_pin)
+                with self.assertRaises(ValueError):
+                    launcher.serve_local(reviewed, pins, pin, "0"*64)
+                self.assertFalse((reviewed / "dispatch.started").exists())
+                start.assert_not_called()
+                with self.assertRaisesRegex(OSError, "test-only failure"):
+                    launcher.serve_local(reviewed, pins, pin, launcher_pin)
+                start.assert_called_once()
+                with self.assertRaises(ValueError):
+                    launcher.serve_local(reviewed, pins, pin, launcher_pin)
+                self.assertEqual(start.call_count, 1)
+                self.assertEqual((reviewed / "dispatch.started").read_text(
+                    encoding="ascii"), pin)
+                self.assertFalse((preflight / "dispatch.started").exists())
+                self.assertFalse((copied / "dispatch.started").exists())
+                start_host.assert_not_called()
+                start_worker.assert_not_called()
 
 
 if __name__ == "__main__":
