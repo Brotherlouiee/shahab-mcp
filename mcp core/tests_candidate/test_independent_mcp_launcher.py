@@ -723,5 +723,86 @@ raise SystemExit(launcher.main())
             self.assertEqual(audit.read_bytes(), before)
 
 
+    def test_approved_entrypoint_end_to_end_with_network_denied(self):
+        # Exercise the actual approved entrypoint, containment, Host, Provider,
+        # MCP and installed Core together. Replace ONLY the worker's transport
+        # in this isolated test driver; never use the real site or DNS.
+        fault_driver = """
+import sys
+sys.path.insert(0, sys.argv.pop(1))
+import independent_mcp_launcher as launcher
+worker = launcher.runner.WORKER
+guard = 'if mode=="fixture":'
+assert worker.count(guard) == 2
+worker = worker.replace(guard, 'if mode in ("fixture", "approved"):', 1)
+old = 'elif mode!="approved":\\n    raise ValueError("mode")'
+new = '''elif mode=="approved":
+    import httpx
+    def approved_fixture(req):
+        assert req.method == "POST"
+        assert str(req.url) == "https://alpha.example.org/search"
+        assert req.headers["Origin"] == "https://alpha.example.org"
+        assert req.headers["accept"] == "application/json"
+        assert req.headers["X-Requested-With"] == "XMLHttpRequest"
+        assert req.headers["Referer"] == "https://alpha.example.org/form"
+        assert json.loads(req.content)["province"] == "P"
+        assert json.loads(req.content)["city"] == "C"
+        return httpx.Response(200, json={"data":{"فهرست":[{"کد":"A17"}]}, "next":None})
+    transport = httpx.MockTransport(approved_fixture)
+else:
+    raise ValueError("mode")'''
+assert worker.count(old) == 1
+launcher.runner.WORKER = worker.replace(old, new)
+raise SystemExit(launcher.main())
+"""
+        async def exercise(folder, pins, pin, launcher_pin):
+            args = ["-I", "-B", "-c", fault_driver, str(LAUNCHER.parent),
+                    "--local-approved-read", str(folder),
+                    "--approval-sha256", pin, "--launcher-approval-sha256", launcher_pin]
+            for key, value in pins.items():
+                args.extend(["--" + key, value])
+            async with Client(
+                StdioServerParameters(command=sys.executable, args=args),
+                read_timeout_seconds=15,
+            ) as client:
+                self.assertEqual(len((await client.list_tools()).tools), 15)
+                self.assertEqual((folder / "dispatch.started").read_text(
+                    encoding="ascii"), pin)
+                denied = await client.call_tool("alpha_contact", {})
+                self.assertEqual(denied.structured_content["status"], "blocked")
+                spec, = [t for t in TOOLS if t.name == "branches"]
+                values = {k: v for k, v in FILTERS.items()
+                          if k in spec.json_schema()["properties"]}
+                result = (await client.call_tool("alpha_branches", values)).structured_content
+                self.assertEqual(result["status"], "ok")
+                self.assertEqual(result["data"]["items"], [{"code": "A17"}])
+                self.assertEqual(len(result["sources"]), 1)
+                repeat = await client.call_tool("alpha_branches", values)
+                self.assertEqual(repeat.structured_content["status"], "blocked")
+                return result
+
+        with tempfile.TemporaryDirectory() as td:
+            folder = Path(td).resolve() / "approved-integrated"
+            pins, pin, launcher_pin, _ = reviewed_metadata(folder, execution=True)
+            result = asyncio.run(exercise(folder, pins, pin, launcher_pin))
+            until = time.monotonic() + 5
+            while not (folder / "launcher-summary.json").exists() and time.monotonic() < until:
+                time.sleep(0.02)
+            summary = read_summary(folder)
+            self.assertEqual(summary["mode"], "local_approved_read")
+            self.assertEqual(summary["status"], "STDIO_CLOSED")
+            self.assertEqual(summary["acceptance"], "NOT_EVALUATED")
+            self.assertEqual(summary["requests"], 1)
+            self.assertEqual(summary["outstanding"], 0)
+            rows = [json.loads(line) for line in
+                    (folder / "audit.jsonl").read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(sum(r["event"] == "reserved" for r in rows), 1)
+            receipts = [r for r in rows if r.get("redacted")]
+            self.assertEqual(len(receipts), 1)
+            self.assertEqual(receipts[0]["request_sha256"],
+                             result["sources"][0]["request_sha256"])
+            self.assertEqual(receipts[0]["sha256"], result["sources"][0]["sha256"])
+
+
 if __name__ == "__main__":
     unittest.main()
