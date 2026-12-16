@@ -1,8 +1,8 @@
-"""Independent STDIO lifecycle proof, strictly synthetic/offline.
+"""Independent STDIO lifecycle proof with network-free live preflight.
 
 Reuse the candidate runner's existing Worker, Host and Provider.  The caller
 owns MCP initialize, tools/list and tools/call. No live mode, arbitrary
-profile, command execution tool, or bank network access is exposed here.
+profile, command execution tool, or bank network dispatch is exposed here.
 """
 from __future__ import annotations
 
@@ -137,9 +137,89 @@ def serve_offline(work, artifact, *, seconds=60):
     return 0 if outcome == "STDIO_CLOSED" else 2
 
 
+
+def reviewed_bundle(folder, artifact, approval_pin, launcher_pin):
+    """Validate a fresh, operator-reviewed candidate bundle without dispatch.
+
+    Existing candidate approval remains mandatory. A second independently
+    supplied digest binds that approval to the exact independent launcher.
+    This is a local trusted-operator contract, not remote authentication.
+    """
+    runner.verify(**artifact)
+    folder = Path(folder).resolve(strict=True)
+    require = authority.require
+    require(folder.is_dir())
+    files = ("bank.json", "plan.json", "policy.json", "approval.json",
+             "launcher-approval.json")
+    require({p.name for p in folder.iterdir()} == set(files),
+            "bundle must be fresh and contain only reviewed inputs")
+    require(all((folder / n).is_file() and not (folder / n).is_symlink()
+                for n in files), "regular reviewed input required")
+    require(not (folder / "dispatch.started").exists())
+    policy = runner.approved(folder, approval_pin, artifact)
+    loaded, profile, rule = runner.inputs(folder, policy, artifact["wheel"])
+    require(policy["mode"] == "live" and 0 < policy["seconds"] <= 60)
+    authority.expiry(policy["expires"])
+    authority.expiry(rule["expires"])
+    require(rule["evidence"] != "synthetic-search-reviewed" and
+            all(not d.endswith((".test", ".invalid", ".localhost", ".example"))
+                for d in policy["domains"]), "non-live destination")
+    for value in (loaded.profile.runtime.state_dir,
+                  loaded.profile.runtime.evidence_dir):
+        target = loaded.resolve_project_path(value)
+        require(target.is_relative_to(folder) and target != folder and
+                not target.exists(), "fresh private state required")
+    plan = folder / "plan.json"
+    policy_path = folder / "policy.json"
+    approval = folder / "approval.json"
+    extra = folder / "launcher-approval.json"
+    pins = {f: authority.digest(f) for f in (
+        HERE, profile, plan, policy_path, approval, extra, runner.HERE,
+        Path(authority.__file__), Path(runner.candidate.__file__),
+        runner.candidate.WHEEL, runner.candidate.LOCK,
+        runner.candidate.MANIFEST,
+    )}
+    if policy["version"] == 4:
+        for f in (HERE.parent / "requirements-post-optional-v2.lock",
+                  HERE.parent / "requirements-post-formats.lock",
+                  runner.legacy_lock(rule)):
+            if f is not None:
+                pins[f] = authority.digest(f)
+    require(pins[approval] == approval_pin and pins[extra] == launcher_pin)
+    expected = dict(
+        status="APPROVED",
+        purpose="independent-mcp-public-read-preflight",
+        candidate_approval_sha256=approval_pin,
+        launcher_sha256=pins[HERE],
+        artifact=artifact,
+        authorization_ref=policy["approval_ref"],
+    )
+    require(runner.strict_loads(extra.read_bytes()) == expected,
+            "independent launcher approval mismatch")
+    require(pins[profile] == policy["profile_sha256"] and
+            pins[plan] == policy["plan_sha256"] and
+            pins[runner.HERE] == policy["bank_sha256"] and
+            pins[Path(authority.__file__)] == policy["launcher_sha256"] and
+            runner.approved(folder, approval_pin, artifact) == policy and
+            all(authority.digest(f) == pin for f, pin in pins.items()),
+            "reviewed input changed")
+    return policy, loaded, pins
+
+
+def live_preflight(folder, artifact, approval_pin, launcher_pin):
+    """Pure readiness check: no Host, Worker, network, or spent marker."""
+    policy, _, pins = reviewed_bundle(folder, artifact, approval_pin, launcher_pin)
+    return dict(status="PREFLIGHT_ONLY", bank_id=policy["bank_id"],
+                launcher_sha256=pins[HERE], artifact=artifact,
+                live_dispatch_enabled=False)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("--work", type=Path)
+    parser.add_argument("--live-preflight", type=Path, metavar="BUNDLE")
+    parser.add_argument("--approval-sha256")
+    parser.add_argument("--launcher-approval-sha256")
     parser.add_argument("--seconds", type=int, default=60,
                         help="Synthetic Host lifetime, at most 60 seconds")
     for name in ("version", "wheel", "manifest", "lock"):
@@ -147,6 +227,15 @@ def main():
     ns = parser.parse_args()
     artifact = {k: getattr(ns, k) for k in ("version", "wheel", "manifest", "lock")}
     try:
+        if ns.live_preflight is not None:
+            authority.require(ns.work is None and ns.seconds == 60 and
+                              ns.approval_sha256 and ns.launcher_approval_sha256)
+            result = live_preflight(ns.live_preflight, artifact,
+                                    ns.approval_sha256, ns.launcher_approval_sha256)
+            print(json.dumps(result), file=sys.stderr)
+            return 0
+        authority.require(ns.work is not None and not ns.approval_sha256 and
+                          not ns.launcher_approval_sha256)
         return serve_offline(ns.work, artifact, seconds=ns.seconds)
     except (Exception, KeyboardInterrupt) as exc:
         # Keep raw paths, credentials and policy values out of the protocol.
