@@ -412,5 +412,130 @@ raise SystemExit(launcher.main())
 
 
 
+    def test_supervisor_forced_exit_terminates_real_worker(self):
+        # Raw STDIO avoids the SDK's own process-tree cleanup masking a
+        # launcher defect. Observe the actual child before killing its parent.
+        import queue
+        import threading
+        fault_driver = """
+import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv.pop(1))
+pid_file = Path(sys.argv.pop(1))
+import independent_mcp_launcher as launcher
+real_popen = launcher.subprocess.Popen
+def observe(*args, **kwargs):
+    child = real_popen(*args, **kwargs)
+    pid_file.write_text(str(child.pid), encoding="ascii")
+    return child
+launcher.subprocess.Popen = observe
+raise SystemExit(launcher.main())
+"""
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td).resolve()
+            work = root / "forced"
+            pid_file = root / "worker.pid"
+            temp = root / "temp"
+            temp.mkdir()
+            env = dict(os.environ, TEMP=str(temp), TMP=str(temp), TMPDIR=str(temp))
+            args = ["-I", "-B", "-c", fault_driver, str(LAUNCHER.parent),
+                    str(pid_file), *command(work)[3:]]
+            proc = subprocess.Popen([sys.executable, *args], env=env,
+                                    stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE)
+            worker_pid = None
+            handle = None
+            observed_exit = False
+            try:
+                request = {"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                           "params": {"protocolVersion": "2024-11-05",
+                                      "capabilities": {},
+                                      "clientInfo": {"name": "containment-test", "version": "1"}}}
+                proc.stdin.write((json.dumps(request) + "\n").encode())
+                proc.stdin.flush()
+                responses = queue.Queue()
+                threading.Thread(target=lambda: responses.put(proc.stdout.readline()),
+                                 daemon=True).start()
+                response = json.loads(responses.get(timeout=15))
+                self.assertEqual(response["id"], 1)
+                self.assertIn("serverInfo", response["result"])
+                worker_pid = int(pid_file.read_text(encoding="ascii"))
+                if sys.platform == "win32":
+                    import win32api
+                    import win32event
+                    handle = win32api.OpenProcess(0x00100000, False, worker_pid)
+                    self.assertEqual(win32event.WaitForSingleObject(handle, 0), 258)
+                else:
+                    self.assertEqual(sys.platform, "linux")
+                    self.assertTrue(Path(f"/proc/{worker_pid}/stat").is_file())
+                # Kill only the supervisor, while STDIO is still open.
+                proc.kill()
+                proc.wait(timeout=5)
+                if handle is not None:
+                    observed_exit = win32event.WaitForSingleObject(handle, 5000) == 0
+                else:
+                    deadline = time.monotonic() + 5
+                    stat = Path(f"/proc/{worker_pid}/stat")
+                    while time.monotonic() < deadline:
+                        try:
+                            state = stat.read_text().rsplit(")", 1)[1].split()[0]
+                        except FileNotFoundError:
+                            observed_exit = True
+                            break
+                        if state == "Z":
+                            observed_exit = True
+                            break
+                        time.sleep(0.02)
+                self.assertTrue(observed_exit, "worker survived supervisor death")
+                self.assertFalse((work / "launcher-summary.json").exists(),
+                                 "forced exit must not fabricate a clean summary")
+                audit = work / "audit.jsonl"
+                if audit.exists():
+                    self.assertFalse(any(json.loads(line).get("event") == "reserved"
+                                         for line in audit.read_text().splitlines()))
+                retry = subprocess.run([sys.executable, *command(work)],
+                                       input=b"", capture_output=True, timeout=15)
+                self.assertEqual(retry.returncode, 2)
+                self.assertEqual(retry.stdout, b"")
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.wait(timeout=5)
+                # Cleanup only the recorded test worker on a failing case.
+                if worker_pid is not None and not observed_exit:
+                    try:
+                        os.kill(worker_pid, signal.SIGTERM)
+                    except (ProcessLookupError, OSError):
+                        pass
+                if handle is not None:
+                    handle.Close()
+                for stream in (proc.stdin, proc.stdout, proc.stderr):
+                    if stream and not stream.closed:
+                        stream.close()
+
+    def test_existing_dispatch_marker_is_atomic_and_single_use(self):
+        # Reuse the actual runner primitive; no approved bank inputs,
+        # no host startup and no network traffic.
+        from concurrent.futures import ThreadPoolExecutor
+        import run_post_candidate as runner
+        with tempfile.TemporaryDirectory() as td:
+            folder = Path(td)
+            pin = "a" * 64
+            def attempt(_):
+                try:
+                    runner.mark_dispatch(folder, pin)
+                    return True
+                except FileExistsError:
+                    return False
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                results = list(pool.map(attempt, range(4)))
+            self.assertEqual(results.count(True), 1)
+            self.assertEqual(results.count(False), 3)
+            self.assertEqual((folder / "dispatch.started").read_text(encoding="ascii"), pin)
+            with self.assertRaises(FileExistsError):
+                runner.mark_dispatch(folder, "b" * 64)
+            self.assertEqual((folder / "dispatch.started").read_text(encoding="ascii"), pin)
+
+
 if __name__ == "__main__":
     unittest.main()
