@@ -804,5 +804,51 @@ raise SystemExit(launcher.main())
             self.assertEqual(receipts[0]["sha256"], result["sources"][0]["sha256"])
 
 
+    def test_owner_preparation_only_reviews_fresh_inputs_without_dispatch(self):
+        from unittest.mock import patch
+        from test_read_flow import host
+        import owner_branches as owner
+        import independent_mcp_launcher as launcher
+
+        with tempfile.TemporaryDirectory() as td:
+            folder = Path(td).resolve() / "owner-prepared"
+            pins, pin, _, paths = reviewed_metadata(folder)
+            profile, plan, policy, approval, extra = paths
+            extra.unlink()
+            def accept(prompt):
+                return prompt.split("Type ", 1)[1].split(" : ", 1)[0]
+            def mutate(prompt):
+                profile.write_bytes(profile.read_bytes() + b" ")
+                return accept(prompt)
+            with (
+                patch.object(launcher.authority, "Host") as start_host,
+                patch.object(launcher.subprocess, "Popen") as start_worker,
+                patch.object(launcher, "serve_local") as serve,
+                patch.object(launcher.runner, "mark_dispatch") as consume,
+                patch("socket.getaddrinfo", side_effect=AssertionError("network forbidden")),
+                patch("socket.socket.connect", side_effect=AssertionError("network forbidden")),
+            ):
+                with self.assertRaises(PermissionError):
+                    owner.review_independent(folder, pins, pin, ask=lambda _: "")
+                self.assertFalse(extra.exists())
+                original = profile.read_bytes()
+                with self.assertRaises(ValueError):
+                    owner.review_independent(folder, pins, pin, ask=mutate)
+                self.assertFalse(extra.exists())
+                profile.write_bytes(original)
+                result = owner.review_independent(folder, pins, pin, ask=accept)
+                self.assertEqual(result["status"], "REVIEWED_LOCAL_INPUTS_ONLY")
+                self.assertFalse(result["dispatch_started"])
+                self.assertEqual(result["launcher_approval_sha256"], host.digest(extra))
+                self.assertEqual(result["bundle"], str(folder))
+                self.assertFalse((folder / "dispatch.started").exists())
+                with self.assertRaises(ValueError):
+                    owner.review_independent(folder, pins, pin, ask=accept)
+                start_host.assert_not_called()
+                start_worker.assert_not_called()
+                serve.assert_not_called()
+                consume.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()
