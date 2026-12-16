@@ -1882,7 +1882,7 @@
   ],
   "p05": {
     "revision": "P05-RECONCILIATION-01",
-    "status": "RECONSTRUCTED_WORKING_BASIS_READY_FOR_OWNER_SUBSTITUTION_DECISION",
+    "status": "OWNER_ACCEPTED_OPERATIONAL_CLOSEOUT",
     "reviewed_head": "07f0a095c21c11f0911d4335f679c0543535a052",
     "scope": "One integrated ledger in existing second-pass register. Historical coverage matrix is intentionally detailed (153) and retained unchanged; U01–U15 are separate global criteria, now included in this crosswalk. No changes to original statuses, requirements, family findings or acceptance contract.",
     "sources": {
@@ -16305,7 +16305,6 @@
       }
     ],
     "blockers": [
-      "Owner decision on use of reconstructed working evidence basis rather than missing original audit prose; original audit remains unavailable and its details cannot be claimed recovered.",
       "P06/P07 final dispositions require appropriate actual evidence; no product acceptance promotions.",
       "A10 Q07, full independent L3, final candidate acceptance and release gates remain open."
     ],
@@ -16358,6 +16357,245 @@
       ],
       "decision_required": "Approve this explicitly labeled reconstructed evidence basis for P05 working handoff to P06/P07 in place of unavailable original audit prose. No change of criteria/IDs, no retrospective PASS, no independent acceptance claim. If original found later, compare and append discrepancies. Original missing is permanent provenance limitation, not a reason to require duplicate tests by itself.",
       "remaining": "P06 resolves 10 evidence-insufficient IDs; P07 adjudicates 48 gap IDs; later P08–P21 and independent acceptance remain. Static/evidence annotations are triage inputs, not final dispositions."
+    },
+    "owner_decision": {
+      "status": "OWNER_ACCEPTED_RECONSTRUCTED_WORKING_BASIS",
+      "quote": "حله برو تسک 6",
+      "context": "Direct response to proposed P05 operational closure using explicitly labeled reconstructed evidence basis, not recovery of original audit prose and not product acceptance.",
+      "prior_status": "RECONSTRUCTED_WORKING_BASIS_READY_FOR_OWNER_SUBSTITUTION_DECISION",
+      "prior_blockers": [
+        "Owner decision on use of reconstructed working evidence basis rather than missing original audit prose; original audit remains unavailable and its details cannot be claimed recovered.",
+        "P06/P07 final dispositions require appropriate actual evidence; no product acceptance promotions.",
+        "A10 Q07, full independent L3, final candidate acceptance and release gates remain open."
+      ],
+      "remaining_provenance_limit": "Original audit MD/HTML remains unavailable. Retain all original categories and evidence; compare if found later. Independent per-requirement proof and final gates remain."
     }
+  },
+  "p06": {
+    "revision": "P06-DISPOSITION-01",
+    "status": "TEN_OF_TEN_DISPOSITIONED_READY_FOR_OWNER_OPERATIONAL_CLOSEOUT",
+    "reviewed_head": "0744a112e72cfe581aecb8e4aeab582a6919d9c8",
+    "design_sha256": "7143e9efc5e9f4c793e8313c6b2326f044c33810c754de179931eebcffb25cd2",
+    "canonical_wheel_sha256": "12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+    "method": "Read all ten unchanged V3 criterion sections; verify canonical Wheel bytes and extracted package byte equality; inspect actual prior test sources and recorded execution logs; compare full approved dev12 and current Git trees. Disposition only, not product acceptance. Preserve historical U category and 48 G category; route newly confirmed gaps as separate P06 follow-ups, no silent denominator change.",
+    "metrics": {
+      "total": 10,
+      "dispositioned": 10,
+      "groups": {
+        "EVIDENCE_RESIDUAL": 4,
+        "CONSUMER_OR_CONTEXT_BLOCKED": 4,
+        "IMPLEMENTATION_SCOPE_GAP": 2
+      },
+      "product_acceptance_promotions": 0,
+      "fresh_tests": 0,
+      "source_changes": 0
+    },
+    "records": [
+      {
+        "id": "A04.3",
+        "capability": "100 continue",
+        "criteria_sha256": "04a864b834d97ee54f34c865b67cee73063fa0d75265ac0d6005cfdacf1553c5",
+        "historical_category": "U",
+        "prior_row_reference": "p05.requirement_crosswalk[A04.3]",
+        "group": "EVIDENCE_RESIDUAL",
+        "status": "POSITIVE_PEER_WITNESS_REUSED_NEGATIVE_BARRIER_MISSING",
+        "source": [
+          "read_wire.py:300-339",
+          "test_v2_transport.py:14-80; blob 089c0198717851f21c5734e8ee70343ad18253ab"
+        ],
+        "observed": "The existing real TLS HTTP/1.1 fixture calls handle_expect_100, sends 100 then reads the chunked body, and asserts continue event, request headers and exact body. Exact method reexecuted in S177 on both OS. This supports positive path, not independent proof that bytes were absent before 100. No final 417/timeout/fallback trace in this method. Canonical wheel passes Expect header and POSTFIELDS to curl; lack of explicit continue-specific timeout is not by itself a proven dispatch defect.",
+        "decision": "Reuse positive witness; keep 417-before-body, timeout and policy fallback as bounded residual. No new implementation now.",
+        "next": "P09",
+        "oracle": "Local raw TLS peer records headers, a controlled pre-100 no-body barrier, 100, body bytes, final status; 417/no-body, approved timeout policy and unauthorized retry count. Reuse existing positive fixture, extend only missing cases.",
+        "product_acceptance": "UNCHANGED_NOT_PASS",
+        "fresh_runtime_execution": false
+      },
+      {
+        "id": "B08.1",
+        "capability": "PDF",
+        "criteria_sha256": "514400b864ef14867add3f5261fc9364bc9d876d97962ea7315d08adc68511df",
+        "historical_category": "U",
+        "prior_row_reference": "p05.requirement_crosswalk[B08.1]",
+        "group": "CONSUMER_OR_CONTEXT_BLOCKED",
+        "status": "METADATA_WITNESS_ONLY_APPROVED_PDF_CONSUMER_UNRESOLVED",
+        "source": [
+          "read_payload.py:404-416,864-880",
+          "read_plan.py:1111-1132",
+          "test_v2_vectors.py:89-130; blob 06e5c548d3cf7959d69ffb9eb34308a9b21f74a1"
+        ],
+        "observed": "Opaque path returns length/hash/media/disposition, not PDF bytes delivery to a parser. Historical Attachments.test_wire labels arbitrary b'\\x00\\xffbinary fixture\\r\\n' as PDF, checks digest/MIME/disposition/tampering. This is valid metadata plumbing evidence only; not a valid or damaged PDF oracle. V3 permits metadata only if the approved contract explicitly says so.",
+        "decision": "Required row retained; consumer/approved representation not established. Do not invent PDF parser or OCR. If processing is required, bytes delivery is a static scope gap; if metadata-only approved, verify genuine fixture and applicable boundary.",
+        "next": "P07 then P13/P17 as applicable",
+        "oracle": "Approved existing consumer or explicit metadata-only contract; independent valid PDF fixture/digest and text/table output where required; malformed/over-budget/absent-consumer fail or BLOCKED.",
+        "product_acceptance": "UNCHANGED_NOT_PASS",
+        "fresh_runtime_execution": false
+      },
+      {
+        "id": "B08.2",
+        "capability": "OpenXML",
+        "criteria_sha256": "31c51f634668c1868889691be808b9d585a922438bb5c8401dc6d2eedd6bedcc",
+        "historical_category": "U",
+        "prior_row_reference": "p05.requirement_crosswalk[B08.2]",
+        "group": "CONSUMER_OR_CONTEXT_BLOCKED",
+        "status": "METADATA_WITNESS_ONLY_APPROVED_OPENXML_CONSUMER_UNRESOLVED",
+        "source": [
+          "read_payload.py:404-416,864-880",
+          "read_plan.py:1111-1132",
+          "test_v2_vectors.py:89-130; blob 06e5c548d3cf7959d69ffb9eb34308a9b21f74a1"
+        ],
+        "observed": "Same arbitrary bytes labelled DOCX; no genuine XLSX/DOCX cell/field output or safe ZIP expansion/path handling. The current opaque route intentionally never opens supplied filename or contents.",
+        "decision": "Required row retained; BLOCKED pending approved existing consumer and representation. No new parser or editing platform. Do not credit metadata as extraction.",
+        "next": "P07 then P13/P17 as applicable",
+        "oracle": "Independent genuine OpenXML fixture with distinct cells/fields and exact delivered bytes; existing consumer expected cell coordinates/values; malformed ZIP, expansion, path traversal and macro policy at the responsible layer.",
+        "product_acceptance": "UNCHANGED_NOT_PASS",
+        "fresh_runtime_execution": false
+      },
+      {
+        "id": "B08.3",
+        "capability": "image",
+        "criteria_sha256": "5e9f4e52ad3a76eb5137ac53377b2ae0a30d2f3c913f0d42318f3894ff1c29a0",
+        "historical_category": "U",
+        "prior_row_reference": "p05.requirement_crosswalk[B08.3]",
+        "group": "CONSUMER_OR_CONTEXT_BLOCKED",
+        "status": "METADATA_WITNESS_ONLY_APPROVED_IMAGE_CONSUMER_UNRESOLVED",
+        "source": [
+          "read_payload.py:404-416,864-880",
+          "read_plan.py:1111-1132",
+          "test_v2_vectors.py:89-130; blob 06e5c548d3cf7959d69ffb9eb34308a9b21f74a1"
+        ],
+        "observed": "Same arbitrary bytes labelled PNG; no genuine PNG/JPEG decoder, dimensions or decoded-dimension bound. Only approved byte hash/media/disposition plumbing supported by historical method.",
+        "decision": "Required row retained; BLOCKED pending approved image consumer. No semantic analysis or OCR. Metadata-only mode must not pretend to verify dimensions.",
+        "next": "P07 then P13/P17 as applicable",
+        "oracle": "Known valid PNG/JPEG bytes/digest/dimensions, approved existing consumer delivery, malformed/MIME mismatch/decoded dimensions over approved budget.",
+        "product_acceptance": "UNCHANGED_NOT_PASS",
+        "fresh_runtime_execution": false
+      },
+      {
+        "id": "C04.3",
+        "capability": "Connect",
+        "criteria_sha256": "e4cbaf0e7ff86b9b63c0eca6ca64aa3e5c66ada0773d21fdadb7d9713ac3f2cd",
+        "historical_category": "U",
+        "prior_row_reference": "p05.requirement_crosswalk[C04.3]",
+        "group": "IMPLEMENTATION_SCOPE_GAP",
+        "status": "CONNECT_SPECIFIC_UNARY_AND_STREAM_CONTRACT_INCOMPLETE",
+        "source": [
+          "read_frames.py:8-68",
+          "read_payload.py:20-24,404-411",
+          "test_rpc_stream.py:20-59; blob e18ebf29c624a5e9f049843a4702214e3660d802",
+          "test_unified_stdio.py:23-24; blob 8f4e091ff9a42d9b48250a3b333c14dfea431c47"
+        ],
+        "observed": "Connect in FRAMED always applies 5-byte prefix; finite unframe handles metadata-only end frame and rejects error objects rather than establishing typed error semantics. Native test_rpc_stream is gRPC, not Connect. test_rpc_sdk selects synthetic stream-connect, not reference Connect unary/stream peer. Generic json/protobuf serializers exist, so absence of raw data encoding is NOT asserted; an explicit Connect unary unframed + protocol header/status/compression/streaming contract is incomplete.",
+        "decision": "Confirmed implementation-scope gap for Connect-specific required semantics, plus independent peer evidence gap. Preserve finite existing framed mode. Do not repeat gRPC to prove Connect.",
+        "next": "P07 -> P09/P13/P17",
+        "oracle": "Independent Connect peer with approved unary JSON and Protobuf unframed, framed stream, exact headers/status/end error and negotiated compression; real message barrier/cancel and denied effects.",
+        "product_acceptance": "UNCHANGED_NOT_PASS",
+        "fresh_runtime_execution": false
+      },
+      {
+        "id": "D02.3",
+        "capability": "internal filters",
+        "criteria_sha256": "078aec0dabb112035211207b6e7b44f7474bcf0d21395f81aa1712c3af1aacc8",
+        "historical_category": "U",
+        "prior_row_reference": "p05.requirement_crosswalk[D02.3]",
+        "group": "IMPLEMENTATION_SCOPE_GAP",
+        "status": "CONFIRMED_STATIC_TERMINAL_MAPPING_CONFLICT",
+        "source": [
+          "read_plan.py:445-490,883,1111-1165",
+          "test_v2_bindings.py:141 onward; blob 89aa55ac6410f41756a1a6baeec482715861c884"
+        ],
+        "observed": "Line 490 requires terminal mapping.keys()==rule.filters.keys(); line 883 constructs fields from every mapped filter. An internal-only declared input filter cannot be omitted from terminal wire mapping under that validator. Bindings.test_classification tests PUBLIC/SECRET/INTERNAL response-source binding classifications and salted receipts, not an internal-only input filter or exact post-projection set. Its S177 pass is unrelated to the missing behavior.",
+        "decision": "Confirmed static conflict with V3 valid domain. Add separate approved technical filter classification and deterministic post-projection route without semantic inference; retain reject unknown input/type and no silent ignore. Fix belongs to implementation backlog, not P06.",
+        "next": "P07 -> P17",
+        "oracle": "Independent peer request includes only wire-mapped fields; independent pre/post records and exact technical filtered set/order; invalid/unknown filter denial and no leakage.",
+        "product_acceptance": "UNCHANGED_NOT_PASS",
+        "fresh_runtime_execution": false
+      },
+      {
+        "id": "E03.3",
+        "capability": "partitioned",
+        "criteria_sha256": "7a9405bec62c3a4f94e0549e5907bb7f1ef0bd2caeecc3418282acfe96dfff95",
+        "historical_category": "U",
+        "prior_row_reference": "p05.requirement_crosswalk[E03.3]",
+        "group": "CONSUMER_OR_CONTEXT_BLOCKED",
+        "status": "BROWSER_CONTEXT_NOT_ESTABLISHED",
+        "source": [
+          "read_cookies.py:91-125,197-210",
+          "test_v2_bindings.py:110-139; blob 89aa55ac6410f41756a1a6baeec482715861c884",
+          "test_unified.py:210 onward; blob a245117aa8f556f160c8e7a60bf12c34f3311f4f"
+        ],
+        "observed": "Top context derived from first step hostname; partition slot must equal it; Strict/Lax/None rule is explicit and conservative. test_partition uses synthetic single hostname, checks flags and malformed attributes; wrong partition rejects before dispatch. Scoped-origins test uses mocked separate hosts, not two browser top-level contexts. Exact partition method passed both OS in S177. V3 explicitly allows BLOCKED when no approved real browser context route.",
+        "decision": "Retain existing fail-closed scoped evidence; BLOCKED for real browser semantics until approved browser context/provider. Do not change cookie security or introduce browser execution by assumption.",
+        "next": "P12",
+        "oracle": "Approved existing browser reference, two top-level sites/contexts, actual same/cross-site dispatch and partition isolation, None-without-Secure denial. No simulated single-host equivalence.",
+        "product_acceptance": "UNCHANGED_NOT_PASS",
+        "fresh_runtime_execution": false
+      },
+      {
+        "id": "E04.3",
+        "capability": "signatures",
+        "criteria_sha256": "a6aa91ff4a047b89242f1e2a6d86a252a64be03257cfd35617490426fbe91d0f",
+        "historical_category": "U",
+        "prior_row_reference": "p05.requirement_crosswalk[E04.3]",
+        "group": "EVIDENCE_RESIDUAL",
+        "status": "TRUSTED_SIGNER_INTEGRATION_NOT_PROVEN",
+        "source": [
+          "authorization.py:127-150",
+          "read_plan.py:1033-1051",
+          "test_unified.py:284 onward; blob a245117aa8f556f160c8e7a60bf12c34f3311f4f"
+        ],
+        "observed": "local_read_headers hook receives method,url,body,mime,session,run,step_id; returned names checked, Authorization prefix/printability and secret tracking. wire_digest includes sorted headers/scope. Historical test_provider injects constant 'synthetic_marker', verifies presence, no leaked marker, and zero dispatch when hook absent; not an actual HMAC/signature vector or changed-byte verification. Hook invocation alone is not signer capability; signer responsibility remains trusted provider.",
+        "decision": "Preserve hook, redaction and missing-provider denial evidence. Missing authorized synthetic signer reference/covered-fields integration and wrong-scope proof, not justification to implement account signing in Core.",
+        "next": "P17/P18",
+        "oracle": "External synthetic signer provider and independent verification peer for exact method/URL/header/body coverage, change-byte signature and expired/wrong-scope/key rejection before unauthorized send; no credential storage.",
+        "product_acceptance": "UNCHANGED_NOT_PASS",
+        "fresh_runtime_execution": false
+      },
+      {
+        "id": "U09",
+        "capability": "Compatible interactions",
+        "criteria_sha256": "cd89e97e509c5445ade6767db8d9fade9e1f0b76f8b554fcbe2a509bdf285a93",
+        "historical_category": "U",
+        "prior_row_reference": "p05.requirement_crosswalk[U09]",
+        "group": "EVIDENCE_RESIDUAL",
+        "status": "DECLARED_PAIR_DENOMINATOR_RECONCILED_FULL_INDEPENDENT_SCOPE_OPEN",
+        "source": [
+          "test_v2_pairs.py:1-76; blob 2722c8ba090fb0a0b61c009563ee12f6105c1a9d",
+          "test_composition.py:1-100; blob 844f137d044f16e4205ba5c00afbd5ffb94be272",
+          "S177 jobs 152959156245,152959156216"
+        ],
+        "observed": "Both source job logs record V2 PAIRS 1131 CASES 252. Independently recomputed count for declared six axes: 36 body kinds (252/7), result 4, state 3, wire 4, request encoding 7, response encoding 7. Sum cross-axis products=1143; excluded empty/absent × six nonidentity request encodings=12, hence 1131. This only reconciles the generator's declared denominator, not independently frozen complete V3 compatibility. Mock httpx response extensions emulate HTTP versions; expected and actual constructed in same test, no per-pair raw transport trace recovered.",
+        "decision": "Reuse declared pair arithmetic and execution results, no wholesale rerun. Keep full independent compatibility denominator, high-risk n-wise list, exclusion approval and actual trace requirement open.",
+        "next": "P18",
+        "oracle": "Independent compatible factor/value/exclusion inventory from V3; compare exact expected pairs to actual executed trace set, reuse valid historical witnesses; targeted real H2/H3/stream/cookie/batch combinations and missing-factor fault only.",
+        "product_acceptance": "UNCHANGED_NOT_PASS",
+        "fresh_runtime_execution": false
+      },
+      {
+        "id": "U15",
+        "capability": "Layer ownership",
+        "criteria_sha256": "10825d5899680a8c295ce36bce71d6eef34814979e5017f77e67bcf1d07e2e09",
+        "historical_category": "U",
+        "prior_row_reference": "p05.requirement_crosswalk[U15]",
+        "group": "EVIDENCE_RESIDUAL",
+        "status": "REPOSITORY_SCOPE_AND_OLD_TEST_PRESERVATION_VERIFIED_L3_OPEN",
+        "source": [
+          "Git recursive trees base 089b5edec1629e164c1e0578ada208007ae6b31e vs 0744a112e72cfe581aecb8e4aeab582a6919d9c8",
+          "P03_LEDGER",
+          "V3 U15"
+        ],
+        "observed": "Complete nontruncated tree comparison: 59 changed paths (18 Core source), zero outside mcp core/ and .github/workflows/; all 95 preexisting files under tests/ and tests_candidate/ byte-identical; current_wheel_manifest, new_bank, bank template, run_20q_acceptance unchanged. No separate bank/Agent/RAG tree changes between those refs. This does not certify every delta's authorized ownership, protected identities outside compared baseline, reference vs production Host or independent role separation.",
+        "decision": "Reuse static preservation evidence, record exact base/head scope. Final per-delta requirement/layer owner and independent gate remain, no architecture expansion or forced regression rerun.",
+        "next": "P20/P21",
+        "oracle": "Independent complete approved-base diff-to-row/layer/reuse trace, protected hash comparison, runtime and artifact ownership, scope exceptions explicitly approved, owner confirmation.",
+        "product_acceptance": "UNCHANGED_NOT_PASS",
+        "fresh_runtime_execution": false
+      }
+    ],
+    "guards": [
+      "No new tests or live traffic in P06. Existing historical results are not fresh dev13 proof; source evidence and installed evidence distinct.",
+      "Two implementation-scope gaps enter P07 triage as 2 separate P06 discoveries, not a renaming of original 48 G. Three attachment conditions and browser context retain required applicability; BLOCKED is not NA.",
+      "No scope or criterion change, no new parsers/OCR/account signing, no new Wheel or release. P07 must inspect 48 historical G plus 2 new P06 implementation follow-ups and preserve conditional rows.",
+      "Operational P06 closeout means all 10 have explicit finding, blocker/remaining oracle and owner/task route. It does not mean all ten requirements are passed; final validation remains P18–P20."
+    ]
   }
 }
