@@ -1,0 +1,1741 @@
+[
+  {
+    "question": "Q01 تفکیک مسئولیت طراحی اجرا پذیرش",
+    "expected_id": "docs_bank_public_mcp_development_playbook_quality_q01_roles",
+    "pass": true,
+    "result": {
+      "status": "VERIFIED_FILES_LOOKUP",
+      "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+      "matches": [
+        {
+          "label": "Q01 تفکیک مسئولیت طراحی، اجرا و پذیرش — separation of duties",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "138",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "136",
+              "read_actual_source": true,
+              "relation": "defines",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "Q08 ممنوعیت خودپذیری و تصمیم نهایی مالک — no self acceptance",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "152",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "183-191",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "آزمون ثابت ۲۰ سؤال با plan و run معتبر",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "233-251",
+              "read_actual_source": true,
+              "relation": "conceptually_related_to",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "148",
+              "read_actual_source": true,
+              "relation": "distinguishes",
+              "confidence": "INFERRED"
+            },
+            {
+              "label": "حفظ Freeze و رد قبولی صوری",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "251-254",
+              "read_actual_source": true,
+              "relation": "does_not_replace",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "بودجه، ترتیب اجرا و توقف مأموریت",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "45-68",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "هدف ۶۰ دقیقه‌ای و ظرفیت روزانه هنوز اثبات‌نشده",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "7,45-68,272-280",
+              "read_actual_source": true,
+              "relation": "conceptually_related_to",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "اندازه‌گیری زمان monotonic و UTC",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "56-61,67-68",
+              "read_actual_source": true,
+              "relation": "references",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "نتیجهٔ PARTIAL یا NOT_RUN به‌جای PASS صوری",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "64-68",
+              "read_actual_source": true,
+              "relation": "rationale_for",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "درس PR20 مرز شاهد ممیزی و پذیرش واقعی — evidence limitation",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "222",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "216",
+              "read_actual_source": true,
+              "relation": "qualified_by",
+              "confidence": "INFERRED"
+            }
+          ]
+        },
+        {
+          "label": "تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "212,226",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "178,180,183,186-190",
+              "read_actual_source": true,
+              "relation": "references",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "پاسخ پذیرش باید به دادهٔ ابزار متصل باشد",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "244",
+              "read_actual_source": true,
+              "relation": "qualifies",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "question": "Q02 تثبیت معیارهای پذیرش قبل از توسعه هش مستقل",
+    "expected_id": "docs_bank_public_mcp_development_playbook_quality_q02_frozen_criteria",
+    "pass": true,
+    "result": {
+      "status": "VERIFIED_FILES_LOOKUP",
+      "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+      "matches": [
+        {
+          "label": "هش مستقل مالک و ثبات قرارداد — independent owner pins",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "140",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "140",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "156",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "Q01 تفکیک مسئولیت طراحی، اجرا و پذیرش — separation of duties",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "138",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "درس PR20 مرز شاهد ممیزی و پذیرش واقعی — evidence limitation",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "222",
+              "read_actual_source": true,
+              "relation": "references",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "Q08 ممنوعیت خودپذیری و تصمیم نهایی مالک — no self acceptance",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "152",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "136",
+              "read_actual_source": true,
+              "relation": "defines",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "160",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "محور effectiveness ممیزی L3 — test effectiveness",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "171",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "شش حکم مستقل با شاهد همان commit — six review findings",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "162",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "شش حکم مستقل و شواهد ممیز — review evidence",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "173",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "طرح آزمون ۲۰سؤالی نیازمند تثبیت متن و پارامترهاست",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "248",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "آزمون ثابت ۲۰ سؤال با plan و run معتبر",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "233-251",
+              "read_actual_source": true,
+              "relation": "constrains",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "ساخت تکرارپذیر و پذیرش Wheel نصب‌شده در پلتفرم واقعی — repeatable build and installed-Wheel tests",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "28,34-37",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "محیط مستقل، نصب Wheel و حفظ lock — independent installation and lock",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "28,35-36",
+              "read_actual_source": true,
+              "relation": "references",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "question": "Q03 ممنوعیت تقلیل آزمون معیار مجری",
+    "expected_id": "docs_bank_public_mcp_development_playbook_quality_q03_no_test_weakening",
+    "pass": true,
+    "result": {
+      "status": "VERIFIED_FILES_LOOKUP",
+      "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+      "matches": [
+        {
+          "label": "Q03 ممنوعیت تقلیل آزمون و معیار توسط مجری — no weakening",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "142",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "شاخص عملکرد با مخرج و آستانه مصوب — measurement governance",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "270",
+              "read_actual_source": true,
+              "relation": "qualifies",
+              "confidence": "INFERRED"
+            },
+            {
+              "label": "حفظ Freeze و رد قبولی صوری",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "251-254",
+              "read_actual_source": true,
+              "relation": "qualified_by",
+              "confidence": "INFERRED"
+            },
+            {
+              "label": "حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "136",
+              "read_actual_source": true,
+              "relation": "defines",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "Q08 ممنوعیت خودپذیری و تصمیم نهایی مالک — no self acceptance",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "152",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "Q01 تفکیک مسئولیت طراحی، اجرا و پذیرش — separation of duties",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "138",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "استقلال کنترل ادغام GitHub و تأیید مالک — merge governance",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "181",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "طبقه‌بندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "224",
+              "read_actual_source": true,
+              "relation": "qualified_by",
+              "confidence": "INFERRED"
+            }
+          ]
+        },
+        {
+          "label": "همه آزمون‌های مصوب رفتار — positive negative boundary combination",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "190",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "144",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "تقدم قواعد حاکمیت بر توصیه‌های تاریخی — governance precedence",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "176",
+          "read_actual_source": true,
+          "related": []
+        },
+        {
+          "label": "Q07 تغییر رسمی معیار و استثنا — approved change control",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "150",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "درس PR20 جریان شرطی و موازی طبق قرارداد — conditional parallel",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "220",
+              "read_actual_source": true,
+              "relation": "change_requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "روش جایگزین مستقل و منجمد اثربخشی — approved alternative",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "175",
+              "read_actual_source": true,
+              "relation": "change_requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "توقف ایمن فوری و وضعیت واقعی مانع — safe stop is not pass",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "150",
+              "read_actual_source": true,
+              "relation": "preserves",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "question": "Q04 جامعیت رفتار ماتریس ردیابی",
+    "expected_id": "docs_bank_public_mcp_development_playbook_quality_q04_behavior_traceability",
+    "pass": true,
+    "result": {
+      "status": "VERIFIED_FILES_LOOKUP",
+      "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+      "matches": [
+        {
+          "label": "Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "144",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "همه آزمون‌های مصوب رفتار — positive negative boundary combination",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "190",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "Q07 تغییر رسمی معیار و استثنا — approved change control",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "150",
+              "read_actual_source": true,
+              "relation": "out_of_scope_requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "148",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "216",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "درس PR20 جریان شرطی و موازی طبق قرارداد — conditional parallel",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "220",
+              "read_actual_source": true,
+              "relation": "illustrated_by",
+              "confidence": "INFERRED"
+            },
+            {
+              "label": "درس PR20 Cookie Secure و HTTPS — avoid arbitrary cookie restriction",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "220",
+              "read_actual_source": true,
+              "relation": "illustrated_by",
+              "confidence": "INFERRED"
+            },
+            {
+              "label": "درس PR20 نقص freeze تاریخی و استثنای مبهم — observed governance gap",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "218",
+              "read_actual_source": true,
+              "relation": "has_observed_cause",
+              "confidence": "INFERRED"
+            }
+          ]
+        },
+        {
+          "label": "درس PR20 مرز شاهد ممیزی و پذیرش واقعی — evidence limitation",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "222",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "Q01 تفکیک مسئولیت طراحی، اجرا و پذیرش — separation of duties",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "138",
+              "read_actual_source": true,
+              "relation": "references",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "بازاستفاده plan و ledger و حفظ تاریخچه معیار — existing workflow",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "156",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "136",
+              "read_actual_source": true,
+              "relation": "uses",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "یک شاهد مثبت فقط رفتار آزموده‌شده را ثابت می‌کند — witness sufficiency",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "180",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "178,180,183,186-190",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "INFERRED"
+            },
+            {
+              "label": "Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "148",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "question": "Q05 مرجع مستقل تشخیص صحت oracle",
+    "expected_id": "docs_bank_public_mcp_development_playbook_quality_q05_independent_oracle",
+    "pass": true,
+    "result": {
+      "status": "VERIFIED_FILES_LOOKUP",
+      "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+      "matches": [
+        {
+          "label": "Q05 مرجع مستقل تشخیص صحت — independent oracle",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "146",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "140",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "148",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "136",
+              "read_actual_source": true,
+              "relation": "defines",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "محور oracle ممیزی L3 — oracle independence",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "169",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "160",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "هش مستقل مالک و ثبات قرارداد — independent owner pins",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "140",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "156",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "213-220,222",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "طرح و rubric آزمون ۲۰ سؤال، پنج معیار و امتیاز /200 — 20-question plan and rubric",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "240,242",
+              "read_actual_source": true,
+              "relation": "conceptually_related_to",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "تفکیک گیت‌های G1 تا G3",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "266",
+              "read_actual_source": true,
+              "relation": "qualifies",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "طبقه‌بندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "224",
+              "read_actual_source": true,
+              "relation": "references",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "اثبات نسخه و منشأ Wheel مرجع",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "23-31",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "34-44",
+              "read_actual_source": true,
+              "relation": "conceptually_related_to",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "Wheel نسخه‌دار و حد اعتبار fixture",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "43",
+              "read_actual_source": true,
+              "relation": "qualifies",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "question": "Q06 L1 L2 L3 سه سطح اعتبارسنجی",
+    "expected_id": "docs_bank_public_mcp_development_playbook_quality_q06_three_levels",
+    "pass": true,
+    "result": {
+      "status": "VERIFIED_FILES_LOOKUP",
+      "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+      "matches": [
+        {
+          "label": "L1 وجود پیاده‌سازی در مسیر واقعی محصول — implementation presence",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "148",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "148",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "شش حکم مستقل و شواهد ممیز — review evidence",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "173",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "L2 اجرای موفق همه آزمون‌های الزامی مصوب — execution success",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "148",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "درس PR20 نقص freeze تاریخی و استثنای مبهم — observed governance gap",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "218",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "216",
+              "read_actual_source": true,
+              "relation": "has_observed_cause",
+              "confidence": "INFERRED"
+            }
+          ]
+        },
+        {
+          "label": "بازاستفاده plan و ledger و حفظ تاریخچه معیار — existing workflow",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "156",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "136",
+              "read_actual_source": true,
+              "relation": "uses",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "160",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "148",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "محور implementation ممیزی L3 — real implementation",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "167",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "محور assertions ممیزی L3 — test conditions",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "168",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "question": "Q07 تغییر رسمی معیار استثنا تأیید مالک",
+    "expected_id": "docs_bank_public_mcp_development_playbook_quality_q07_change_control",
+    "pass": true,
+    "result": {
+      "status": "VERIFIED_FILES_LOOKUP",
+      "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+      "matches": [
+        {
+          "label": "Q07 تغییر رسمی معیار و استثنا — approved change control",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "150",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "توقف ایمن فوری و وضعیت واقعی مانع — safe stop is not pass",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "150",
+              "read_actual_source": true,
+              "relation": "preserves",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "درس PR20 جریان شرطی و موازی طبق قرارداد — conditional parallel",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "220",
+              "read_actual_source": true,
+              "relation": "change_requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "روش جایگزین مستقل و منجمد اثربخشی — approved alternative",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "175",
+              "read_actual_source": true,
+              "relation": "change_requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "استقلال کنترل ادغام GitHub و تأیید مالک — merge governance",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "181",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "منبع status مستقل برای hard machine gate — GitHub App",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "181",
+              "read_actual_source": true,
+              "relation": "machine_gate_requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "Q08 ممنوعیت خودپذیری و تصمیم نهایی مالک — no self acceptance",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "152",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "readback حفاظت سروری و آزمون عدم bypass — branch protection verification",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "181",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "Q03 ممنوعیت تقلیل آزمون و معیار توسط مجری — no weakening",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "142",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "شاخص عملکرد با مخرج و آستانه مصوب — measurement governance",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "270",
+              "read_actual_source": true,
+              "relation": "qualifies",
+              "confidence": "INFERRED"
+            },
+            {
+              "label": "حفظ Freeze و رد قبولی صوری",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "251-254",
+              "read_actual_source": true,
+              "relation": "qualified_by",
+              "confidence": "INFERRED"
+            },
+            {
+              "label": "حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "136",
+              "read_actual_source": true,
+              "relation": "defines",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "تقدم قواعد حاکمیت بر توصیه‌های تاریخی — governance precedence",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "176",
+          "read_actual_source": true,
+          "related": []
+        },
+        {
+          "label": "استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "160",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "شش حکم مستقل و شواهد ممیز — review evidence",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "173",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "محور scope ممیزی L3 — scope coverage",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "166",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "148",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "question": "Q08 ممنوعیت خودپذیری تصمیم نهایی مالک",
+    "expected_id": "docs_bank_public_mcp_development_playbook_quality_q08_no_self_acceptance",
+    "pass": true,
+    "result": {
+      "status": "VERIFIED_FILES_LOOKUP",
+      "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+      "matches": [
+        {
+          "label": "Q08 ممنوعیت خودپذیری و تصمیم نهایی مالک — no self acceptance",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "152",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "Q01 تفکیک مسئولیت طراحی، اجرا و پذیرش — separation of duties",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "138",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "136",
+              "read_actual_source": true,
+              "relation": "defines",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "طبقه‌بندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "224",
+              "read_actual_source": true,
+              "relation": "qualified_by",
+              "confidence": "INFERRED"
+            }
+          ]
+        },
+        {
+          "label": "Q03 ممنوعیت تقلیل آزمون و معیار توسط مجری — no weakening",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "142",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "Q07 تغییر رسمی معیار و استثنا — approved change control",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "150",
+              "read_actual_source": true,
+              "relation": "exception_requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "حفظ Freeze و رد قبولی صوری",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "251-254",
+              "read_actual_source": true,
+              "relation": "qualified_by",
+              "confidence": "INFERRED"
+            },
+            {
+              "label": "شاخص عملکرد با مخرج و آستانه مصوب — measurement governance",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "270",
+              "read_actual_source": true,
+              "relation": "qualifies",
+              "confidence": "INFERRED"
+            }
+          ]
+        },
+        {
+          "label": "استقلال کنترل ادغام GitHub و تأیید مالک — merge governance",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "181",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "منبع status مستقل برای hard machine gate — GitHub App",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "181",
+              "read_actual_source": true,
+              "relation": "machine_gate_requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "readback حفاظت سروری و آزمون عدم bypass — branch protection verification",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "181",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "مرز ایمنی و approval پیش از merge",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "221",
+              "read_actual_source": true,
+              "relation": "qualified_by",
+              "confidence": "INFERRED"
+            }
+          ]
+        },
+        {
+          "label": "ممنوعیت POST نوشتنی، login و تراکنش",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "7,207",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "POST خواندنی با مجوز دقیق SD-D02",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "44-47",
+              "read_actual_source": true,
+              "relation": "conceptually_related_to",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "آزمون مثبت و منفی مرز دسترسی POST",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "205",
+              "read_actual_source": true,
+              "relation": "constrains",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "52,58",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "تفکیک لایه‌های خطای شبکه و منبع",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "48-65",
+              "read_actual_source": true,
+              "relation": "implements",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "سطوح شاهد پذیرش MCP",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "174-175,178-212,223-232",
+              "read_actual_source": true,
+              "relation": "supports",
+              "confidence": "INFERRED"
+            },
+            {
+              "label": "تفکیک رزرو، dispatch و provenance",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "247-250",
+              "read_actual_source": true,
+              "relation": "implements",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "question": "Q09 منع محدودسازی خودسرانه آزادی مهندسی",
+    "expected_id": "docs_bank_public_mcp_development_playbook_quality_q09_no_arbitrary_limits",
+    "pass": true,
+    "result": {
+      "status": "VERIFIED_FILES_LOOKUP",
+      "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+      "matches": [
+        {
+          "label": "Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "154",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "بودجه اجرا با سقف قابلیت عمومی متفاوت است — runtime budget vs product cap",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "154",
+              "read_actual_source": true,
+              "relation": "distinguishes",
+              "confidence": "INFERRED"
+            },
+            {
+              "label": "تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "39",
+              "read_actual_source": true,
+              "relation": "qualified_by",
+              "confidence": "INFERRED"
+            },
+            {
+              "label": "درس PR20 Cookie Secure و HTTPS — avoid arbitrary cookie restriction",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "220",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "136",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "تقدم قواعد حاکمیت بر توصیه‌های تاریخی — governance precedence",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "176",
+              "read_actual_source": true,
+              "relation": "references",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "دامنه و سقف مأموریت تعیین‌شده توسط مالک",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "7,11-15,60-68",
+              "read_actual_source": true,
+              "relation": "governed_by",
+              "confidence": "INFERRED"
+            },
+            {
+              "label": "بازاستفاده plan و ledger و حفظ تاریخچه معیار — existing workflow",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "156",
+              "read_actual_source": true,
+              "relation": "uses",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "OCR روش مهندسی است نه مجوز حذف پوشش — OCR completeness",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "106",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "کیفیت متن PDF، صفحات کم‌متن و OCR فارسی — PDF text quality and Persian OCR",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "98,106",
+              "read_actual_source": true,
+              "relation": "qualified_by",
+              "confidence": "INFERRED"
+            }
+          ]
+        },
+        {
+          "label": "سهمیه میزبان و ظرفیت عمومی cache/parallel — approved interactions",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "168",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "Read گروهی، Cache و تازگی",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "161-173",
+              "read_actual_source": true,
+              "relation": "qualified_by",
+              "confidence": "INFERRED"
+            }
+          ]
+        },
+        {
+          "label": "تقدم منع جاری خزشگر بر توصیهٔ تاریخی — current crawler ban precedence",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "5",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "قید الزام‌آور مالک: crawler ممنوع؛ کشف مستقیم منابع مشخص — mandatory owner no-crawler rule",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "5",
+              "read_actual_source": true,
+              "relation": "references",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "۱۵ ابزار عمومی با HTTPS GET ناشناس و TLS معتبر — public GET/TLS scope",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "7",
+              "read_actual_source": true,
+              "relation": "references",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "question": "L3 شش محور ممیزی scope assertions effectiveness",
+    "expected_id": "docs_bank_public_mcp_development_playbook_quality_l3_audit_standard",
+    "pass": true,
+    "result": {
+      "status": "VERIFIED_FILES_LOOKUP",
+      "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+      "matches": [
+        {
+          "label": "محور assertions ممیزی L3 — test conditions",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "168",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "160",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "محور effectiveness ممیزی L3 — test effectiveness",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "171",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "روش جایگزین مستقل و منجمد اثربخشی — approved alternative",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "175",
+              "read_actual_source": true,
+              "relation": "can_use",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "مشخصات منجمد نقص عمدی — mutation fault case",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "175",
+              "read_actual_source": true,
+              "relation": "can_use",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "شش حکم مستقل با شاهد همان commit — six review findings",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "162",
+          "read_actual_source": true,
+          "related": []
+        },
+        {
+          "label": "محور scope ممیزی L3 — scope coverage",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "166",
+          "read_actual_source": true,
+          "related": []
+        },
+        {
+          "label": "قرارداد نسخه ۲ mission gate و نسخه ۱ تاریخی — schema v2",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "177",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "156",
+              "read_actual_source": true,
+              "relation": "enforces_structure_of",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "question": "آزمون جهشی mutation baseline mutant assertion شکست نامرتبط",
+    "expected_id": "docs_bank_public_mcp_development_playbook_quality_mutation_detected_assertion",
+    "pass": true,
+    "result": {
+      "status": "VERIFIED_FILES_LOOKUP",
+      "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+      "matches": [
+        {
+          "label": "کشف نقص با assertion مرتبط — killed vs surviving mutant",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "175",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "مشخصات منجمد نقص عمدی — mutation fault case",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "175",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "محور effectiveness ممیزی L3 — test effectiveness",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "171",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "روش جایگزین مستقل و منجمد اثربخشی — approved alternative",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "175",
+              "read_actual_source": true,
+              "relation": "can_use",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "160",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "قرارداد نسخه ۲ mission gate و نسخه ۱ تاریخی — schema v2",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "177",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "148",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "144",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "148",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "Q05 مرجع مستقل تشخیص صحت — independent oracle",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "146",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "تفکیک تعارض، مقدار مفقود، شکست استخراج، صفر و null — financial conflicts and missing values",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "87,89-90",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "معنای فیلدهای مالی: مبلغ، واحد، نرخ، مدت و قید — financial field semantics",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "83,88",
+              "read_actual_source": true,
+              "relation": "references",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "212,226",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "178,180,183,186-190",
+              "read_actual_source": true,
+              "relation": "references",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "پاسخ پذیرش باید به دادهٔ ابزار متصل باشد",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "244",
+              "read_actual_source": true,
+              "relation": "qualifies",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "question": "GitHub CODEOWNERS branch protection readback bypass",
+    "expected_id": "docs_bank_public_mcp_development_playbook_quality_github_readback_no_bypass",
+    "pass": true,
+    "result": {
+      "status": "VERIFIED_FILES_LOOKUP",
+      "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+      "matches": [
+        {
+          "label": "استقلال کنترل ادغام GitHub و تأیید مالک — merge governance",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "181",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "مرز ایمنی و approval پیش از merge",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "221",
+              "read_actual_source": true,
+              "relation": "qualified_by",
+              "confidence": "INFERRED"
+            },
+            {
+              "label": "Q08 ممنوعیت خودپذیری و تصمیم نهایی مالک — no self acceptance",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "152",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "بازاستفاده آزمون امنیت فقط برای مسیر مشترک — shared test coverage",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "205",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "144",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "readback حفاظت سروری و آزمون عدم bypass — branch protection verification",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "181",
+          "read_actual_source": true,
+          "related": []
+        },
+        {
+          "label": "منبع status مستقل برای hard machine gate — GitHub App",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "181",
+          "read_actual_source": true,
+          "related": []
+        },
+        {
+          "label": "کنترل شاخه و مبنای commit مأموریت",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "209",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "39",
+              "read_actual_source": true,
+              "relation": "constrains",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "question": "GitHub status مستقل App required workflow",
+    "expected_id": "docs_bank_public_mcp_development_playbook_quality_github_trusted_status",
+    "pass": true,
+    "result": {
+      "status": "VERIFIED_FILES_LOOKUP",
+      "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+      "matches": [
+        {
+          "label": "منبع status مستقل برای hard machine gate — GitHub App",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "181",
+          "read_actual_source": true,
+          "related": []
+        },
+        {
+          "label": "قرارداد MCPResponse و وضعیت‌ها/تازگی پاسخ — response status and freshness contract",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "129",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "قرارداد ۱۵ ابزار اطلاعات عمومی",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "7,32,99-130",
+              "read_actual_source": true,
+              "relation": "conceptually_related_to",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "Cache متناسب با هر قابلیت و تازگی هر قلم — per-item cache and freshness",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "165-167",
+              "read_actual_source": true,
+              "relation": "conceptually_related_to",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "قرارداد ورودی، روش اجرا و پذیرش ۱۵ ابزار MCP — 15-tool contract table",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "99,107,111-125",
+              "read_actual_source": true,
+              "relation": "references",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "بازاستفاده plan و ledger و حفظ تاریخچه معیار — existing workflow",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "156",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "136",
+              "read_actual_source": true,
+              "relation": "uses",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "سطوح شاهد پذیرش MCP",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "174-175,178-212,223-232",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "کیفیت بازیابی و پاسخ منبع‌دار",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "170-175,178-194",
+              "read_actual_source": true,
+              "relation": "implements",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "148",
+              "read_actual_source": true,
+              "relation": "distinguishes",
+              "confidence": "INFERRED"
+            },
+            {
+              "label": "آزمون ثابت و طبقه‌بندی شکاف",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "234-242",
+              "read_actual_source": true,
+              "relation": "conceptually_related_to",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "استقلال کنترل ادغام GitHub و تأیید مالک — merge governance",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "181",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "readback حفاظت سروری و آزمون عدم bypass — branch protection verification",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "181",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "Q08 ممنوعیت خودپذیری و تصمیم نهایی مالک — no self acceptance",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "152",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            },
+            {
+              "label": "مرز ایمنی و approval پیش از merge",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "221",
+              "read_actual_source": true,
+              "relation": "qualified_by",
+              "confidence": "INFERRED"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "question": "PR20 Cookie Secure HTTPS scope سیاست",
+    "expected_id": "docs_shahab_mcp_engineering_lessons_pr20_cookie_policy",
+    "pass": true,
+    "result": {
+      "status": "VERIFIED_FILES_LOOKUP",
+      "note": "hash agreement is not proof of graph correctness; verify actual source lines",
+      "matches": [
+        {
+          "label": "درس PR20 Cookie Secure و HTTPS — avoid arbitrary cookie restriction",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "220",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "154",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "درس PR20 مرز شاهد ممیزی و پذیرش واقعی — evidence limitation",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "222",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "Q01 تفکیک مسئولیت طراحی، اجرا و پذیرش — separation of duties",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "138",
+              "read_actual_source": true,
+              "relation": "references",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass",
+          "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+          "source_location": "216",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "درس PR20 جریان شرطی و موازی طبق قرارداد — conditional parallel",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "220",
+              "read_actual_source": true,
+              "relation": "illustrated_by",
+              "confidence": "INFERRED"
+            },
+            {
+              "label": "درس PR20 نقص freeze تاریخی و استثنای مبهم — observed governance gap",
+              "source_file": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+              "source_location": "218",
+              "read_actual_source": true,
+              "relation": "has_observed_cause",
+              "confidence": "INFERRED"
+            },
+            {
+              "label": "حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "136",
+              "read_actual_source": true,
+              "relation": "addressed_by",
+              "confidence": "INFERRED"
+            }
+          ]
+        },
+        {
+          "label": "۱۵ ابزار عمومی با HTTPS GET ناشناس و TLS معتبر — public GET/TLS scope",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "7",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "تقدم منع جاری خزشگر بر توصیهٔ تاریخی — current crawler ban precedence",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "5",
+              "read_actual_source": true,
+              "relation": "references",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        },
+        {
+          "label": "محور scope ممیزی L3 — scope coverage",
+          "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+          "source_location": "166",
+          "read_actual_source": true,
+          "related": [
+            {
+              "label": "استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review",
+              "source_file": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+              "source_location": "160",
+              "read_actual_source": true,
+              "relation": "requires",
+              "confidence": "EXTRACTED"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,36 @@
+Graph: native-result/Graphify_MCP_Documents_Graph.json (250 nodes) | Traversal: BFS depth=1 | Start: ['نمونه تکرار HttpOnly بدون تعارض — cookie duplicate false rejection', 'درس PR20 Cookie Secure و HTTPS — avoid arbitrary cookie restriction', 'مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary', 'پذیرش رفتار معتبر ACCEPT_VALID — false rejection prevention', 'درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass'] | 17 nodes found
+
+NODE نمونه تکرار HttpOnly بدون تعارض — cookie duplicate false rejection [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=316 community=Community 5]
+NODE پذیرش رفتار معتبر ACCEPT_VALID — false rejection prevention [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=306 community=Community 5]
+NODE درس PR20 Cookie Secure و HTTPS — avoid arbitrary cookie restriction [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=220 community=Community 2]
+NODE درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=216 community=Community 2]
+NODE مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=5,143-160 community=Community 6]
+NODE اثربخشی دوطرفه — false rejection and false acceptance mutation [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=310 community=Community 5]
+NODE هم‌ارزی معنایی و byte exact — representation fidelity [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=306 community=Community 5]
+NODE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=136 community=Community 2]
+NODE Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=154 community=Community 2]
+NODE درس dev12: توقف زنده در GET اول — observed evidence [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=289 community=Community 5]
+NODE جلوگیری از تکرار و نتیجه نامعلوم [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=152-160 community=Community 6]
+NODE درس PR20 مرز شاهد ممیزی و پذیرش واقعی — evidence limitation [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=222 community=Community 2]
+NODE سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=5,44-47 community=Community 6]
+NODE تضمین کیفیت دوطرفه R17 — bidirectional quality governance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=300 community=Community 5]
+NODE درس PR20 جریان شرطی و موازی طبق قرارداد — conditional parallel [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=220 community=Community 2]
+NODE درس PR20 نقص freeze تاریخی و استثنای مبهم — observed governance gap [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=218 community=Community 2]
+NODE دانش تاریخی، شاهد جاری نرخ یا وضعیت نیست — history is not current evidence [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=25 community=Community 6]
+EDGE درس dev12: توقف زنده در GET اول — observed evidence --illustrates [EXTRACTED]--> نمونه تکرار HttpOnly بدون تعارض — cookie duplicate false rejection at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:289
+EDGE درس PR20 Cookie Secure و HTTPS — avoid arbitrary cookie restriction --requires [EXTRACTED]--> Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:220
+EDGE مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary --references [EXTRACTED]--> سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5
+EDGE مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary --conceptually_related_to [INFERRED]--> جلوگیری از تکرار و نتیجه نامعلوم at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:143-160
+EDGE دانش تاریخی، شاهد جاری نرخ یا وضعیت نیست — history is not current evidence --references [EXTRACTED]--> مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5,25
+EDGE تضمین کیفیت دوطرفه R17 — bidirectional quality governance --requires [EXTRACTED]--> پذیرش رفتار معتبر ACCEPT_VALID — false rejection prevention at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:306
+EDGE اثربخشی دوطرفه — false rejection and false acceptance mutation --tests [EXTRACTED]--> پذیرش رفتار معتبر ACCEPT_VALID — false rejection prevention at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:310
+EDGE پذیرش رفتار معتبر ACCEPT_VALID — false rejection prevention --requires [EXTRACTED]--> هم‌ارزی معنایی و byte exact — representation fidelity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:306
+EDGE درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass --addressed_by [INFERRED]--> حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:220
+EDGE درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass --has_observed_cause [INFERRED]--> درس PR20 نقص freeze تاریخی و استثنای مبهم — observed governance gap at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:218
+EDGE درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass --illustrated_by [INFERRED]--> درس PR20 جریان شرطی و موازی طبق قرارداد — conditional parallel at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:220
+EDGE درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass --qualified_by [INFERRED]--> درس PR20 مرز شاهد ممیزی و پذیرش واقعی — evidence limitation at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:222
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:154
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> تضمین کیفیت دوطرفه R17 — bidirectional quality governance at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:300
+EDGE نمونه تکرار HttpOnly بدون تعارض — cookie duplicate false rejection --illustrates [EXTRACTED]--> پذیرش رفتار معتبر ACCEPT_VALID — false rejection prevention at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:316
+EDGE درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass --illustrated_by [INFERRED]--> درس PR20 Cookie Secure و HTTPS — avoid arbitrary cookie restriction at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:220
+

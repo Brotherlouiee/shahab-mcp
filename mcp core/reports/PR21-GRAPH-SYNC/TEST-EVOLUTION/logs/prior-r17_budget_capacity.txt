@@ -1,0 +1,40 @@
+Graph: native-result/Graphify_MCP_Documents_Graph.json (250 nodes) | Traversal: BFS depth=1 | Start: ['تفکیک بودجه، default، ظرفیت و قید محصول — resource limits', 'قید الزام\u200cآور مالک: crawler ممنوع؛ کشف مستقیم منابع مشخص — mandatory owner no-crawler rule', 'بودجه، ترتیب اجرا و توقف مأموریت', 'تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke', 'وابستگی پروژهٔ مقصد به Wheel نسخه\u200cدار، نه کپی Core', 'L1 وجود پیاده\u200cسازی در مسیر واقعی محصول — implementation presence'] | 21 nodes found
+
+NODE تفکیک بودجه، default، ظرفیت و قید محصول — resource limits [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=304 community=Community 3]
+NODE قید الزام‌آور مالک: crawler ممنوع؛ کشف مستقیم منابع مشخص — mandatory owner no-crawler rule [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=5 community=Community 8]
+NODE بودجه، ترتیب اجرا و توقف مأموریت [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=45-68 community=Community 11]
+NODE L1 وجود پیاده‌سازی در مسیر واقعی محصول — implementation presence [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=148 community=Community 1]
+NODE وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=34-44 community=Community 12]
+NODE تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=178,180,183,186-190 community=Community 1]
+NODE هدف ۶۰ دقیقه‌ای و ظرفیت روزانه هنوز اثبات‌نشده [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=7,45-68,288-296 community=Community 11]
+NODE دفتر قیود مؤثر در قرارداد — restriction inventory [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=304 community=Community 3]
+NODE شش حکم مستقل و شواهد ممیز — review evidence [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=173 community=Community 1]
+NODE نتیجهٔ PARTIAL یا NOT_RUN به‌جای PASS صوری [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=64-68 community=Community 11]
+NODE آزمون محتوایی زنده و gate امنیتی transport — live test and security gate [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=204,206-207 community=Community 10]
+NODE تقدم منع جاری خزشگر بر توصیهٔ تاریخی — current crawler ban precedence [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=5 community=Community 8]
+NODE اثبات نسخه و منشأ Wheel مرجع [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=23-31 community=Community 12]
+NODE اندازه‌گیری زمان monotonic و UTC [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=56-61,67-68 community=Community 11]
+NODE جداسازی محیط مجازی، State و Evidence هر بانک [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=35-44 community=Community 12]
+NODE Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=148 community=Community 1]
+NODE تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=212,226 community=Community 1]
+NODE یک شاهد مثبت فقط رفتار آزموده‌شده را ثابت می‌کند — witness sufficiency [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=180 community=Community 1]
+NODE کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=38,41 community=Community 8]
+NODE آزمون ثابت ۲۰ سؤال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=236-237 community=Community 1]
+NODE شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=136,230 community=Community 1]
+EDGE دفتر قیود مؤثر در قرارداد — restriction inventory --distinguishes [EXTRACTED]--> تفکیک بودجه، default، ظرفیت و قید محصول — resource limits at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:304
+EDGE قید الزام‌آور مالک: crawler ممنوع؛ کشف مستقیم منابع مشخص — mandatory owner no-crawler rule --rationale_for [EXTRACTED]--> کشف مستقیم منبع رسمی مشخص و مرتبط — direct official-source discovery at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:5
+EDGE قید الزام‌آور مالک: crawler ممنوع؛ کشف مستقیم منابع مشخص — mandatory owner no-crawler rule --references [EXTRACTED]--> تقدم منع جاری خزشگر بر توصیهٔ تاریخی — current crawler ban precedence at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:5
+EDGE بودجه، ترتیب اجرا و توقف مأموریت --conceptually_related_to [EXTRACTED]--> هدف ۶۰ دقیقه‌ای و ظرفیت روزانه هنوز اثبات‌نشده at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:45-68
+EDGE بودجه، ترتیب اجرا و توقف مأموریت --references [EXTRACTED]--> اندازه‌گیری زمان monotonic و UTC at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:56-68
+EDGE نتیجهٔ PARTIAL یا NOT_RUN به‌جای PASS صوری --rationale_for [EXTRACTED]--> بودجه، ترتیب اجرا و توقف مأموریت at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:64-68
+EDGE آزمون ثابت ۲۰ سؤال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance --references [EXTRACTED]--> تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:178
+EDGE تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance --references [EXTRACTED]--> تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:178,212,226
+EDGE شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace --references [EXTRACTED]--> تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:136,180,230
+EDGE تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke --distinguishes [INFERRED]--> آزمون محتوایی زنده و gate امنیتی transport — live test and security gate at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:178,212,226
+EDGE تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke --requires [INFERRED]--> یک شاهد مثبت فقط رفتار آزموده‌شده را ثابت می‌کند — witness sufficiency at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:180
+EDGE اثبات نسخه و منشأ Wheel مرجع --conceptually_related_to [EXTRACTED]--> وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:23-44
+EDGE وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core --conceptually_related_to [EXTRACTED]--> جداسازی محیط مجازی، State و Evidence هر بانک at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:34-44
+EDGE شش حکم مستقل و شواهد ممیز — review evidence --requires [EXTRACTED]--> L1 وجود پیاده‌سازی در مسیر واقعی محصول — implementation presence at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:173
+EDGE Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation --requires [EXTRACTED]--> L1 وجود پیاده‌سازی در مسیر واقعی محصول — implementation presence at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:148
+EDGE Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation --requires [EXTRACTED]--> یک شاهد مثبت فقط رفتار آزموده‌شده را ثابت می‌کند — witness sufficiency at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:180
+

@@ -1,0 +1,73 @@
+Graph: native-result/Graphify_MCP_Documents_Graph.json (250 nodes) | Traversal: BFS depth=1 | Start: ['تفکیک هدف و سطح اثبات آزمون — evidence-aware execution', 'هدف ۶۰ دقیقه\u200cای و ظرفیت روزانه هنوز اثبات\u200cنشده', 'اثبات نسخه و منشأ Wheel مرجع', 'تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke', 'آزمون ثابت ۲۰ سؤال با plan و run معتبر', 'وابستگی پروژهٔ مقصد به Wheel نسخه\u200cدار، نه کپی Core', 'Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation'] | 33 nodes found
+
+[i] Complete answer over budget: all 33 nodes and 35 edges shown (~3810 tokens vs the requested ~3000-token budget). Edges are never dropped once every node fits, so this is already the full answer — raising --budget further will not shrink it. Use a smaller traversal depth or get_node for a specific symbol to reduce size instead.
+
+NODE تفکیک هدف و سطح اثبات آزمون — evidence-aware execution [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=243 community=Community 2]
+NODE هدف ۶۰ دقیقه‌ای و ظرفیت روزانه هنوز اثبات‌نشده [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=7,45-68,288-296 community=Community 11]
+NODE اثبات نسخه و منشأ Wheel مرجع [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=23-31 community=Community 12]
+NODE آزمون ثابت ۲۰ سؤال با plan و run معتبر [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=249-267 community=Community 1]
+NODE Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=148 community=Community 1]
+NODE وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=34-44 community=Community 12]
+NODE تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=178,180,183,186-190 community=Community 1]
+NODE تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=183-191 community=Community 1]
+NODE آزمون محتوایی زنده و gate امنیتی transport — live test and security gate [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=204,206-207 community=Community 10]
+NODE L2 اجرای موفق همه آزمون‌های الزامی مصوب — execution success [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=148 community=Community 1]
+NODE جانشینی و تجمیع معتبر آزمون — test supersession [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=239 community=Community 2]
+NODE مهندسی تکاملی آزمون‌ها — test evolution scope [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=235 community=Community 2]
+NODE L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=148 community=Community 3]
+NODE جداسازی محیط مجازی، State و Evidence هر بانک [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=35-44 community=Community 12]
+NODE پایداری اجرایی و اقتصادی آزمون — sustainable test capacity [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=241 community=Community 2]
+NODE L1 وجود پیاده‌سازی در مسیر واقعی محصول — implementation presence [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=148 community=Community 1]
+NODE طرح آزمون ۲۰سؤالی نیازمند تثبیت متن و پارامترهاست [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=264 community=Community 1]
+NODE هویت و deadline اجرای آزمون تاریخی [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=199 community=Community 1]
+NODE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=136 community=Community 2]
+NODE Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=154 community=Community 2]
+NODE بودجه، ترتیب اجرا و توقف مأموریت [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=45-68 community=Community 11]
+NODE دامنه و سقف مأموریت تعیین‌شده توسط مالک [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=7,11-15,60-68 community=Community 11]
+NODE اعتبارسنجی بهره‌وری در شرایط همسان [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=288-296 community=Community 11]
+NODE امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=253-267 community=Community 1]
+NODE مراحل مستقل اصلاح پروژهٔ موجود [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=97 community=Community 1]
+NODE Wheel نسخه‌دار و حد اعتبار fixture [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=43 community=Community 12]
+NODE تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=212,226 community=Community 1]
+NODE آزمون ثابت ۲۰ سؤال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=236-237 community=Community 1]
+NODE درس PR20 نقص freeze تاریخی و استثنای مبهم — observed governance gap [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=218 community=Community 2]
+NODE شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=136,230 community=Community 1]
+NODE سطوح شاهد پذیرش MCP [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=174-175,178-212,223-232 community=Community 1]
+NODE یک شاهد مثبت فقط رفتار آزموده‌شده را ثابت می‌کند — witness sufficiency [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=180 community=Community 1]
+NODE درس P03: طبقه‌بندی ایستای رگرسیون — historical test audit [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=299 community=Community 5]
+EDGE Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction --governs [EXTRACTED]--> تفکیک هدف و سطح اثبات آزمون — evidence-aware execution at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:243
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --defines [EXTRACTED]--> تفکیک هدف و سطح اثبات آزمون — evidence-aware execution at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:243
+EDGE تفکیک هدف و سطح اثبات آزمون — evidence-aware execution --supports [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:243
+EDGE درس P03: طبقه‌بندی ایستای رگرسیون — historical test audit --motivates [EXTRACTED]--> تفکیک هدف و سطح اثبات آزمون — evidence-aware execution at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:299
+EDGE بودجه، ترتیب اجرا و توقف مأموریت --conceptually_related_to [EXTRACTED]--> هدف ۶۰ دقیقه‌ای و ظرفیت روزانه هنوز اثبات‌نشده at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:45-68
+EDGE اعتبارسنجی بهره‌وری در شرایط همسان --references [EXTRACTED]--> هدف ۶۰ دقیقه‌ای و ظرفیت روزانه هنوز اثبات‌نشده at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:288-296
+EDGE هدف ۶۰ دقیقه‌ای و ظرفیت روزانه هنوز اثبات‌نشده --rationale_for [EXTRACTED]--> دامنه و سقف مأموریت تعیین‌شده توسط مالک at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:7
+EDGE اثبات نسخه و منشأ Wheel مرجع --qualifies [EXTRACTED]--> Wheel نسخه‌دار و حد اعتبار fixture at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:43
+EDGE آزمون ثابت ۲۰ سؤال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance --references [EXTRACTED]--> تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:178
+EDGE تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance --references [EXTRACTED]--> تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:178,212,226
+EDGE شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace --references [EXTRACTED]--> تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:136,180,230
+EDGE تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke --distinguishes [INFERRED]--> آزمون محتوایی زنده و gate امنیتی transport — live test and security gate at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:178,212,226
+EDGE تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke --requires [INFERRED]--> یک شاهد مثبت فقط رفتار آزموده‌شده را ثابت می‌کند — witness sufficiency at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:180
+EDGE تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold --conceptually_related_to [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:183-191
+EDGE امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو --references [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:253-267
+EDGE طرح آزمون ۲۰سؤالی نیازمند تثبیت متن و پارامترهاست --constrains [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:264
+EDGE هویت و deadline اجرای آزمون تاریخی --constrains [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:199
+EDGE مراحل مستقل اصلاح پروژهٔ موجود --requires_stage_evidence [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:97
+EDGE وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core --conceptually_related_to [EXTRACTED]--> جداسازی محیط مجازی، State و Evidence هر بانک at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:34-44
+EDGE تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold --distinguishes [INFERRED]--> Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:148
+EDGE Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation --governs [EXTRACTED]--> جانشینی و تجمیع معتبر آزمون — test supersession at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:239
+EDGE Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation --requires [EXTRACTED]--> L1 وجود پیاده‌سازی در مسیر واقعی محصول — implementation presence at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:148
+EDGE Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation --requires [EXTRACTED]--> L2 اجرای موفق همه آزمون‌های الزامی مصوب — execution success at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:148
+EDGE Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation --requires [EXTRACTED]--> L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:148
+EDGE Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation --requires [EXTRACTED]--> یک شاهد مثبت فقط رفتار آزموده‌شده را ثابت می‌کند — witness sufficiency at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:180
+EDGE سطوح شاهد پذیرش MCP --distinguishes [INFERRED]--> Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:220
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:148
+EDGE درس PR20 نقص freeze تاریخی و استثنای مبهم — observed governance gap --addressed_by [INFERRED]--> Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:220
+EDGE دامنه و سقف مأموریت تعیین‌شده توسط مالک --governed_by [INFERRED]--> حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:136
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:154
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> مهندسی تکاملی آزمون‌ها — test evolution scope at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:235
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --requires [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:241
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --requires [EXTRACTED]--> جانشینی و تجمیع معتبر آزمون — test supersession at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:239
+EDGE جانشینی و تجمیع معتبر آزمون — test supersession --supports [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:241
+EDGE اثبات نسخه و منشأ Wheel مرجع --conceptually_related_to [EXTRACTED]--> وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:23-44
+

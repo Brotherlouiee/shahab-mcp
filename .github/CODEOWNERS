@@ -1,0 +1,4 @@
+# Q08: every mission PR requires the designated owner's acceptance.
+# Effective on main only with server-side required code-owner review enabled.
+# Bootstrap requires a separate executor identity; owner cannot approve own PR.
+* @Brotherlouiee

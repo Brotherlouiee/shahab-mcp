@@ -1,0 +1,15 @@
+Node: Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction
+  ID:        docs_bank_public_mcp_development_playbook_quality_q09_no_arbitrary_limits
+  Source:    docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md 154
+  Type:      concept
+  Community: Community 3
+  Degree:    7
+
+Connections (7):
+  <-- حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance [defines] [EXTRACTED] docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:154
+  --> Q07 تغییر رسمی معیار و استثنا — approved change control [exception_requires] [EXTRACTED] docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:154
+  <-- تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک [qualified_by] [INFERRED 0.85] docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:39
+  --> سهمیه میزبان و ظرفیت عمومی cache/parallel — approved interactions [qualifies] [INFERRED 0.85] docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:168
+  --> OCR روش مهندسی است نه مجوز حذف پوشش — OCR completeness [qualifies] [INFERRED 0.85] docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:106
+  <-- درس PR20 Cookie Secure و HTTPS — avoid arbitrary cookie restriction [requires] [EXTRACTED] docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:220
+  --> بودجه اجرا با سقف قابلیت عمومی متفاوت است — runtime budget vs product cap [distinguishes] [INFERRED 0.85] docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:154

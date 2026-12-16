@@ -1,0 +1,581 @@
+{
+  "baseline": "4a5dedfb5a7bbd33d22e288c6385f5bdddee552c",
+  "changed_source_review": {
+    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": {
+      "3": "Version metadata only",
+      "138": "Roles retained; executor implements new tests; designer audits own criteria",
+      "140": "Independent specifications frozen before development; executable delivery deferred",
+      "142": "Frozen criteria and old tests protected; executor writes new tests against criteria",
+      "154": "Prior no-arbitrary-limits retained and extended to designer and reviewer",
+      "160": "Scope and proportional evidence retained; new test implementation reviewed at delivery",
+      "175": "Prior mutation semantics retained; versions 3/4 extend historical v2",
+      "177": "V2 historical; v3 deferred execution; v4 current with explicit validity-audit gate"
+    },
+    "SHAHAB_MCP_ENGINEERING_LESSONS.md": {
+      "3": "Version metadata only",
+      "220": "Independent design frozen; executor writes new executable tests; prior cookie and budget lessons retained",
+      "222": "Role assignment clarified; historical limits of evidence unchanged"
+    }
+  },
+  "affected_items": [
+    {
+      "kind": "nodes",
+      "id": "docs_bank_public_mcp_development_playbook_quality_q01_roles",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        138
+      ]
+    },
+    {
+      "kind": "nodes",
+      "id": "docs_bank_public_mcp_development_playbook_quality_q02_frozen_criteria",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        140
+      ]
+    },
+    {
+      "kind": "nodes",
+      "id": "docs_bank_public_mcp_development_playbook_quality_independent_pins",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        140
+      ]
+    },
+    {
+      "kind": "nodes",
+      "id": "docs_bank_public_mcp_development_playbook_quality_proportional_test_design",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        140
+      ]
+    },
+    {
+      "kind": "nodes",
+      "id": "docs_bank_public_mcp_development_playbook_quality_q03_no_test_weakening",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        142
+      ]
+    },
+    {
+      "kind": "nodes",
+      "id": "docs_bank_public_mcp_development_playbook_quality_q09_no_arbitrary_limits",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        154
+      ]
+    },
+    {
+      "kind": "nodes",
+      "id": "docs_bank_public_mcp_development_playbook_quality_execution_budget_not_product_cap",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        154
+      ]
+    },
+    {
+      "kind": "nodes",
+      "id": "docs_bank_public_mcp_development_playbook_quality_l3_audit_standard",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        160
+      ]
+    },
+    {
+      "kind": "nodes",
+      "id": "docs_bank_public_mcp_development_playbook_quality_mutation_fault_contract",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        175
+      ]
+    },
+    {
+      "kind": "nodes",
+      "id": "docs_bank_public_mcp_development_playbook_quality_mutation_detected_assertion",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        175
+      ]
+    },
+    {
+      "kind": "nodes",
+      "id": "docs_bank_public_mcp_development_playbook_quality_mutation_isolation",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        175
+      ]
+    },
+    {
+      "kind": "nodes",
+      "id": "docs_bank_public_mcp_development_playbook_quality_effectiveness_alternative",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        175
+      ]
+    },
+    {
+      "kind": "nodes",
+      "id": "docs_bank_public_mcp_development_playbook_quality_contract_v2_effectiveness",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        177
+      ]
+    },
+    {
+      "kind": "nodes",
+      "id": "docs_shahab_mcp_engineering_lessons_pr20_cookie_policy",
+      "source": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "changed_lines": [
+        220
+      ]
+    },
+    {
+      "kind": "nodes",
+      "id": "docs_shahab_mcp_engineering_lessons_pr20_conditional_parallel",
+      "source": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "changed_lines": [
+        220
+      ]
+    },
+    {
+      "kind": "nodes",
+      "id": "docs_shahab_mcp_engineering_lessons_pr20_evidence_limits",
+      "source": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "changed_lines": [
+        222
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_governance -- defines -- docs_bank_public_mcp_development_playbook_quality_q01_roles",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        138
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_governance -- defines -- docs_bank_public_mcp_development_playbook_quality_q02_frozen_criteria",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        140
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_governance -- defines -- docs_bank_public_mcp_development_playbook_quality_q03_no_test_weakening",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        142
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_governance -- defines -- docs_bank_public_mcp_development_playbook_quality_q09_no_arbitrary_limits",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        154
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_q02_frozen_criteria -- requires -- docs_bank_public_mcp_development_playbook_quality_independent_pins",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        140
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_q02_frozen_criteria -- requires -- docs_bank_public_mcp_development_playbook_quality_proportional_test_design",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        140
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_q02_frozen_criteria -- requires -- docs_bank_public_mcp_development_playbook_quality_q05_independent_oracle",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        140
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_q03_no_test_weakening -- exception_requires -- docs_bank_public_mcp_development_playbook_quality_q07_change_control",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        142
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_q09_no_arbitrary_limits -- exception_requires -- docs_bank_public_mcp_development_playbook_quality_q07_change_control",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        154
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_q09_no_arbitrary_limits -- distinguishes -- docs_bank_public_mcp_development_playbook_quality_execution_budget_not_product_cap",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        154
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_l3_adequacy -- requires -- docs_bank_public_mcp_development_playbook_quality_l3_audit_standard",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        160
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_l3_effectiveness -- can_use -- docs_bank_public_mcp_development_playbook_quality_mutation_fault_contract",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        175
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_l3_effectiveness -- can_use -- docs_bank_public_mcp_development_playbook_quality_effectiveness_alternative",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        175
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_mutation_fault_contract -- requires -- docs_bank_public_mcp_development_playbook_quality_mutation_detected_assertion",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        175
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_mutation_fault_contract -- requires -- docs_bank_public_mcp_development_playbook_quality_mutation_isolation",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        175
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_effectiveness_alternative -- change_requires -- docs_bank_public_mcp_development_playbook_quality_q07_change_control",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        175
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_machine_gate_trust_boundary -- enforces_structure_of -- docs_bank_public_mcp_development_playbook_quality_contract_v2_effectiveness",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        177
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_bank_public_mcp_development_playbook_quality_contract_v2_effectiveness -- requires -- docs_bank_public_mcp_development_playbook_quality_l3_effectiveness",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        177
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_shahab_mcp_engineering_lessons_pr20_problem -- addressed_by -- docs_bank_public_mcp_development_playbook_quality_governance",
+      "source": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "changed_lines": [
+        220
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_shahab_mcp_engineering_lessons_pr20_observed_cause -- addressed_by -- docs_bank_public_mcp_development_playbook_quality_q06_three_levels",
+      "source": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "changed_lines": [
+        220
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_shahab_mcp_engineering_lessons_pr20_problem -- illustrated_by -- docs_shahab_mcp_engineering_lessons_pr20_cookie_policy",
+      "source": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "changed_lines": [
+        220
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_shahab_mcp_engineering_lessons_pr20_problem -- illustrated_by -- docs_shahab_mcp_engineering_lessons_pr20_conditional_parallel",
+      "source": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "changed_lines": [
+        220
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_shahab_mcp_engineering_lessons_pr20_problem -- qualified_by -- docs_shahab_mcp_engineering_lessons_pr20_evidence_limits",
+      "source": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "changed_lines": [
+        222
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_shahab_mcp_engineering_lessons_pr20_cookie_policy -- requires -- docs_bank_public_mcp_development_playbook_quality_q09_no_arbitrary_limits",
+      "source": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "changed_lines": [
+        220
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_shahab_mcp_engineering_lessons_pr20_conditional_parallel -- change_requires -- docs_bank_public_mcp_development_playbook_quality_q07_change_control",
+      "source": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "changed_lines": [
+        220
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_shahab_mcp_engineering_lessons_pr20_evidence_limits -- references -- docs_bank_public_mcp_development_playbook_quality_q01_roles",
+      "source": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "changed_lines": [
+        222
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels -- distinguishes -- docs_bank_public_mcp_development_playbook_quality_q06_three_levels",
+      "source": "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "changed_lines": [
+        220
+      ]
+    },
+    {
+      "kind": "edges",
+      "id": "docs_shahab_mcp_engineering_lessons_freeze_integrity -- qualified_by -- docs_bank_public_mcp_development_playbook_quality_q03_no_test_weakening",
+      "source": "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "changed_lines": [
+        142
+      ]
+    }
+  ],
+  "new_nodes": [
+    "r17_bilateral_governance",
+    "r17_criterion_validity",
+    "r17_restriction_inventory",
+    "r17_budget_capacity",
+    "r17_valid_direction",
+    "r17_invalid_direction",
+    "r17_equivalence",
+    "r17_fixture_fidelity",
+    "r17_mutation_both_directions",
+    "r17_l3_axes",
+    "r17_holistic_correction",
+    "r17_cookie_example",
+    "r17_v4_gate",
+    "r17_dev12_evidence",
+    "r17_frozen_wrong_criterion",
+    "r17_general_lesson",
+    "r17_lesson_boundary"
+  ],
+  "new_edges": [
+    [
+      "governance",
+      "defines",
+      "r17_bilateral_governance",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      284
+    ],
+    [
+      "r17_bilateral_governance",
+      "requires",
+      "r17_criterion_validity",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      286
+    ],
+    [
+      "q02_frozen_criteria",
+      "requires",
+      "r17_criterion_validity",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      286
+    ],
+    [
+      "q09_no_arbitrary_limits",
+      "requires",
+      "r17_restriction_inventory",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      288
+    ],
+    [
+      "r17_restriction_inventory",
+      "distinguishes",
+      "r17_budget_capacity",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      288
+    ],
+    [
+      "r17_bilateral_governance",
+      "requires",
+      "r17_valid_direction",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      290
+    ],
+    [
+      "r17_bilateral_governance",
+      "requires",
+      "r17_invalid_direction",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      290
+    ],
+    [
+      "r17_valid_direction",
+      "requires",
+      "r17_equivalence",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      290
+    ],
+    [
+      "q05_independent_oracle",
+      "requires",
+      "r17_fixture_fidelity",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      292
+    ],
+    [
+      "l3_effectiveness",
+      "requires",
+      "r17_mutation_both_directions",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      294
+    ],
+    [
+      "r17_mutation_both_directions",
+      "tests",
+      "r17_valid_direction",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      294
+    ],
+    [
+      "r17_mutation_both_directions",
+      "tests",
+      "r17_invalid_direction",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      294
+    ],
+    [
+      "l3_adequacy",
+      "requires",
+      "r17_l3_axes",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      296
+    ],
+    [
+      "r17_l3_axes",
+      "requires",
+      "r17_restriction_inventory",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      296
+    ],
+    [
+      "r17_l3_axes",
+      "requires",
+      "r17_criterion_validity",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      296
+    ],
+    [
+      "r17_holistic_correction",
+      "change_requires",
+      "q07_change_control",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      298
+    ],
+    [
+      "r17_cookie_example",
+      "illustrates",
+      "r17_valid_direction",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      300
+    ],
+    [
+      "machine_gate_trust_boundary",
+      "enforces_structure_of",
+      "r17_v4_gate",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      302
+    ],
+    [
+      "r17_v4_gate",
+      "requires",
+      "r17_l3_axes",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      302
+    ],
+    [
+      "r17_v4_gate",
+      "requires",
+      "r17_restriction_inventory",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      302
+    ],
+    [
+      "r17_dev12_evidence",
+      "illustrates",
+      "r17_cookie_example",
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      289
+    ],
+    [
+      "r17_dev12_evidence",
+      "supports",
+      "r17_frozen_wrong_criterion",
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      291
+    ],
+    [
+      "r17_frozen_wrong_criterion",
+      "addressed_by",
+      "r17_criterion_validity",
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      293
+    ],
+    [
+      "r17_general_lesson",
+      "requires",
+      "r17_mutation_both_directions",
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      293
+    ],
+    [
+      "r17_general_lesson",
+      "requires",
+      "r17_holistic_correction",
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      293
+    ],
+    [
+      "r17_general_lesson",
+      "qualified_by",
+      "r17_lesson_boundary",
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      295
+    ]
+  ],
+  "source_hashes": {
+    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "d1a54973b3ea180ecbe6cebafbb651ea5a4b4e31bff44558c2df8e4595822356",
+    "SHAHAB_MCP_ENGINEERING_LESSONS.md": "9cba16a2370217accb97e1c10d260dd1e3b466ca81b4c9afee990939cde6c016"
+  }
+}

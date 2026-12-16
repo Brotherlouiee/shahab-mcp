@@ -1,0 +1,53 @@
+Graph: /home/runner/work/_temp/r17-graph/Graphify_MCP_Documents_Graph.json (238 nodes) | Traversal: BFS depth=1 | Start: ['اعتبارسنجی خود معیار پیش از freeze — criterion validity', 'freeze معیار معیوب — wrong criterion protected by green tests', 'آزمون ثابت و طبقه\u200cبندی شکاف', 'سیاست خواندن عمومی جاری: GET پیش\u200cفرض؛ POST خواندنی فقط با مجوز دقیق SD-D02', 'Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction'] | 25 nodes found
+
+NODE اعتبارسنجی خود معیار پیش از freeze — criterion validity [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=286 community=Community 1]
+NODE Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=154 community=Community 3]
+NODE freeze معیار معیوب — wrong criterion protected by green tests [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=291 community=Community 1]
+NODE سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=5,44-47 community=Community 7]
+NODE آزمون ثابت و طبقه‌بندی شکاف [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=234-242 community=Community 6]
+NODE هشت محور L3 در نسخه ۴ — criterion_validity and false_rejection [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=296 community=Community 1]
+NODE Q07 تغییر رسمی معیار و استثنا — approved change control [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=150 community=Community 3]
+NODE تضمین کیفیت دوطرفه R17 — bidirectional quality governance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=284 community=Community 1]
+NODE Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=140 community=Community 1]
+NODE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=136 community=Community 3]
+NODE دفتر قیود مؤثر در قرارداد — restriction inventory [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=288 community=Community 1]
+NODE بودجه اجرا با سقف قابلیت عمومی متفاوت است — runtime budget vs product cap [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=154 community=Community 3]
+NODE حفظ Freeze و رد قبولی صوری [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=251-254 community=Community 6]
+NODE ممنوعیت پیمایش خودکار یا بازگشتی پیوندها و گردآوری انبوه — no recursive link traversal [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=5 community=Community 7]
+NODE ممنوعیت مطلق توسعه، نصب، استفاده و اجرای خزشگر — absolute crawler ban [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=5,14,30,34,38,40-41 community=Community 7]
+NODE POST خواندنی با مجوز دقیق SD-D02 [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=44-47 community=Community 7]
+NODE تغییرمسیر کنترل‌شده با اعتبارسنجی میزبان، مقصد و TLS — controlled redirect [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=35 community=Community 7]
+NODE مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=5,143-160 community=Community 7]
+NODE سطوح شاهد پذیرش MCP [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=174-175,178-212,223-232 community=Community 6]
+NODE سهمیه میزبان و ظرفیت عمومی cache/parallel — approved interactions [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=168 community=Community 6]
+NODE OCR روش مهندسی است نه مجوز حذف پوشش — OCR completeness [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=106 community=Community 3]
+NODE شناسه اجرا، deadline و مقایسه تاریخی [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=195-198 community=Community 6]
+NODE تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=39 community=Community 5]
+NODE درس dev12: توقف زنده در GET اول — observed evidence [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=289 community=Community 1]
+NODE درس PR20 Cookie Secure و HTTPS — avoid arbitrary cookie restriction [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=220 community=Community 3]
+EDGE Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria --requires [EXTRACTED]--> اعتبارسنجی خود معیار پیش از freeze — criterion validity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:286
+EDGE تضمین کیفیت دوطرفه R17 — bidirectional quality governance --requires [EXTRACTED]--> اعتبارسنجی خود معیار پیش از freeze — criterion validity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:286
+EDGE هشت محور L3 در نسخه ۴ — criterion_validity and false_rejection --requires [EXTRACTED]--> اعتبارسنجی خود معیار پیش از freeze — criterion validity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:296
+EDGE درس dev12: توقف زنده در GET اول — observed evidence --supports [EXTRACTED]--> freeze معیار معیوب — wrong criterion protected by green tests at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:291
+EDGE آزمون ثابت و طبقه‌بندی شکاف --conceptually_related_to [INFERRED]--> شناسه اجرا، deadline و مقایسه تاریخی at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:195-198,234-242
+EDGE حفظ Freeze و رد قبولی صوری --conceptually_related_to [EXTRACTED]--> آزمون ثابت و طبقه‌بندی شکاف at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:251-254
+EDGE سطوح شاهد پذیرش MCP --conceptually_related_to [EXTRACTED]--> آزمون ثابت و طبقه‌بندی شکاف at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:174-175,178-212,223-242
+EDGE مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary --references [EXTRACTED]--> سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5
+EDGE سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 --rationale_for [EXTRACTED]--> POST خواندنی با مجوز دقیق SD-D02 at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5,44-47
+EDGE سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 --references [EXTRACTED]--> ممنوعیت مطلق توسعه، نصب، استفاده و اجرای خزشگر — absolute crawler ban at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5
+EDGE سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 --references [EXTRACTED]--> تغییرمسیر کنترل‌شده با اعتبارسنجی میزبان، مقصد و TLS — controlled redirect at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5,35
+EDGE سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 --references [EXTRACTED]--> ممنوعیت پیمایش خودکار یا بازگشتی پیوندها و گردآوری انبوه — no recursive link traversal at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:154
+EDGE Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction --exception_requires [EXTRACTED]--> Q07 تغییر رسمی معیار و استثنا — approved change control at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:154
+EDGE Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction --requires [EXTRACTED]--> دفتر قیود مؤثر در قرارداد — restriction inventory at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:288
+EDGE Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction --distinguishes [INFERRED]--> بودجه اجرا با سقف قابلیت عمومی متفاوت است — runtime budget vs product cap at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:154
+EDGE Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction --qualifies [INFERRED]--> سهمیه میزبان و ظرفیت عمومی cache/parallel — approved interactions at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:168
+EDGE Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction --qualifies [INFERRED]--> OCR روش مهندسی است نه مجوز حذف پوشش — OCR completeness at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:106
+EDGE درس PR20 Cookie Secure و HTTPS — avoid arbitrary cookie restriction --requires [EXTRACTED]--> Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:220
+EDGE تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک --qualified_by [INFERRED]--> Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:39
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:140
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q07 تغییر رسمی معیار و استثنا — approved change control at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:150
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> تضمین کیفیت دوطرفه R17 — bidirectional quality governance at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:284
+EDGE freeze معیار معیوب — wrong criterion protected by green tests --addressed_by [EXTRACTED]--> اعتبارسنجی خود معیار پیش از freeze — criterion validity at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:293
+EDGE هشت محور L3 در نسخه ۴ — criterion_validity and false_rejection --requires [EXTRACTED]--> دفتر قیود مؤثر در قرارداد — restriction inventory at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:296
+

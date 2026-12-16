@@ -1,0 +1,8 @@
+Graph: native-result/Graphify_MCP_Documents_Graph.json (250 nodes) | Traversal: BFS depth=1 | Start: ['اصلاح جامع خانواده محدودیت — holistic correction'] | 3 nodes found
+
+NODE اصلاح جامع خانواده محدودیت — holistic correction [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=314 community=Community 5]
+NODE Q07 تغییر رسمی معیار و استثنا — approved change control [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=150 community=Community 2]
+NODE درس عمومی ممیزی قیود — generalized restriction prevention [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=293 community=Community 5]
+EDGE درس عمومی ممیزی قیود — generalized restriction prevention --requires [EXTRACTED]--> اصلاح جامع خانواده محدودیت — holistic correction at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:293
+EDGE اصلاح جامع خانواده محدودیت — holistic correction --change_requires [EXTRACTED]--> Q07 تغییر رسمی معیار و استثنا — approved change control at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:314
+
