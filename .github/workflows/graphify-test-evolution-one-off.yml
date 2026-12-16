@@ -1,0 +1,61 @@
+name: One-off native Graphify test evolution
+on:
+  push:
+    branches: ['docs/graphify-test-evolution-build-20261216']
+    paths:
+      - '.github/workflows/graphify-test-evolution-one-off.yml'
+      - 'mcp core/reports/PR21-GRAPH-SYNC/TEST-EVOLUTION/build.py'
+      - 'mcp core/reports/PR21-GRAPH-SYNC/TEST-EVOLUTION/graphify-wheel-hashes.lock'
+      - 'mcp core/reports/PR21-GRAPH-SYNC/TEST-EVOLUTION/publish.py'
+permissions:
+  contents: read
+jobs:
+  native-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install exact verified Graphify wheels
+        run: python -m pip install --only-binary=:all: --require-hashes --disable-pip-version-check -r 'mcp core/reports/PR21-GRAPH-SYNC/TEST-EVOLUTION/graphify-wheel-hashes.lock'
+      - name: Build and verify graph from exact source commit
+        run: python 'mcp core/reports/PR21-GRAPH-SYNC/TEST-EVOLUTION/build.py' --repo . --out "$RUNNER_TEMP/native-graph"
+      - name: Preserve build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-graph-test-evolution
+          path: |
+            ${{ runner.temp }}/native-graph/Graphify_MCP_Documents_Graph.*
+            ${{ runner.temp }}/native-graph/semantic-extraction.json
+            ${{ runner.temp }}/native-graph/source-delta-audit.json
+            ${{ runner.temp }}/native-graph/graph.html
+            ${{ runner.temp }}/native-graph/logs/
+          if-no-files-found: warn
+  publish-isolated:
+    needs: native-build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-graph-test-evolution
+          path: ${{ runner.temp }}/native-result
+      - name: Verify and commit only graph artifacts to the isolated branch
+        run: |
+          python 'mcp core/reports/PR21-GRAPH-SYNC/TEST-EVOLUTION/publish.py' "$RUNNER_TEMP/native-result"
+          git add 'mcp core/docs/Graphify_MCP_Documents_Graph.json' 'mcp core/docs/Graphify_MCP_Documents_Graph.md' 'mcp core/docs/Graphify_MCP_Documents_Graph.manifest.json' 'mcp core/reports/PR21-GRAPH-SYNC/TEST-EVOLUTION' 'mcp core/PROJECT_FILE_MANIFEST.csv'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m 'Record verified native Graphify test evolution outputs'
+          git push origin HEAD:refs/heads/docs/graphify-test-evolution-build-20261216
