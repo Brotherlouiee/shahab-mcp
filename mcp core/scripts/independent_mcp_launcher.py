@@ -62,6 +62,13 @@ if sys.platform == "linux":
         raise SystemExit(125)
 elif sys.platform != "win32":
     raise SystemExit(125)
+# A Windows venv may start a redirector before the actual interpreter.
+# Report the actual Python PID before any MCP or network code can run.
+identity = gate.with_name("worker-identity")
+temporary = gate.with_name("worker-identity.tmp")
+with temporary.open("x", encoding="ascii") as f:
+    f.write(f"{os.getpid()} {os.getppid()}")
+os.replace(temporary, identity)
 until = time.monotonic() + 5
 while not gate.is_file():
     if time.monotonic() >= until:
@@ -94,21 +101,47 @@ def containment_job():
         raise
 
 
-def release_worker(job, child, gate):
-    if job is not None:
-        import win32api
-        import win32con
-        import win32job
-        process = win32api.OpenProcess(
-            win32con.PROCESS_SET_QUOTA | win32con.PROCESS_TERMINATE,
-            False, child.pid)
-        try:
+def assign_job_process(job, pid):
+    import win32api
+    import win32con
+    import win32job
+    process = win32api.OpenProcess(
+        win32con.PROCESS_SET_QUOTA | win32con.PROCESS_TERMINATE |
+        win32con.PROCESS_QUERY_INFORMATION, False, pid)
+    try:
+        if not win32job.IsProcessInJob(process, job):
             win32job.AssignProcessToJobObject(job, process)
-        finally:
-            process.Close()
+        authority.require(win32job.IsProcessInJob(process, job),
+                          "worker outside containment job")
+    finally:
+        process.Close()
+
+
+def release_worker(job, child, gate, deadline):
+    if job is not None:
+        assign_job_process(job, child.pid)
+    # Popen.pid can identify the Windows virtualenv redirector instead of
+    # the Python interpreter executing the MCP Worker. Require its own
+    # identity and verify that both processes are in the private job.
+    identity = gate.with_name("worker-identity")
+    until = min(deadline, time.monotonic() + 5)
+    while not identity.is_file():
+        authority.require(child.poll() is None and time.monotonic() < until,
+                          "worker identity unavailable")
+        time.sleep(0.01)
+    pid, parent = map(int, identity.read_text(encoding="ascii").split())
+    authority.require(pid > 0 and parent in (os.getpid(), child.pid) and
+                      child.poll() is None and time.monotonic() < until,
+                      "worker identity invalid or late")
+    if job is not None:
+        assign_job_process(job, pid)
+    else:
+        authority.require(pid == child.pid and parent == os.getpid(),
+                          "unexpected Linux worker identity")
     # Gate cannot be reused, and is never created until containment is set.
     with gate.open("x", encoding="ascii") as f:
         f.write("ready")
+    return pid
 
 
 def serve_offline(work, artifact, *, seconds=60):
@@ -170,7 +203,7 @@ def serve_offline(work, artifact, *, seconds=60):
         # list, call, parse, or write any protocol messages in this launcher.
         child = subprocess.Popen(args, cwd=work, env=worker_environment(),
                                  shell=False)
-        release_worker(job, child, gate)
+        release_worker(job, child, gate, host.end)
         while child.poll() is None:
             if host.remaining() <= 0:
                 stop_reason = "deadline"
