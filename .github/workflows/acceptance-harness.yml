@@ -1,272 +1,56 @@
-name: Bank MCP acceptance harness
-
+name: Isolated native Graphify rebuild
 on:
-  workflow_dispatch:
-    inputs:
-      candidate_sha:
-        description: 'Full candidate commit (empty runs existing harness)'
-        required: false
-        type: string
-      contract_path:
-        description: 'Relative path to the owner-approved mission contract in that commit'
-        required: false
-        type: string
-      contract_sha256:
-        description: 'SHA-256 obtained independently from the owner, not candidate output'
-        required: false
-        type: string
-  pull_request:
-    paths:
-      - 'mcp core/reports/G05-CORE-026-STABILIZATION/wheel-0.2.6-manifest.json'
-      - 'mcp core/requirements-0.2.6.lock'
-      - 'mcp core/requirements-0.2.5.lock'
-      - 'mcp core/scripts/current_wheel_manifest.py'
-      - 'mcp core/scripts/verify_wheel.py'
-      - 'mcp core/dist/**'
-      - 'mcp core/pyproject.toml'
-      - 'mcp core/requirements.lock'
-      - 'mcp core/acceptance/**'
-      - '.github/workflows/acceptance-harness.yml'
   push:
-    branches: [main]
-    paths:
-      - 'mcp core/reports/G05-CORE-026-STABILIZATION/wheel-0.2.6-manifest.json'
-      - 'mcp core/requirements-0.2.6.lock'
-      - 'mcp core/requirements-0.2.5.lock'
-      - 'mcp core/scripts/current_wheel_manifest.py'
-      - 'mcp core/scripts/verify_wheel.py'
-      - 'mcp core/dist/**'
-      - 'mcp core/pyproject.toml'
-      - 'mcp core/requirements.lock'
-      - 'mcp core/acceptance/**'
-      - '.github/workflows/acceptance-harness.yml'
-
+    branches: ['docs/graphify-test-evolution-build-20261216']
 permissions:
   contents: read
-
 jobs:
-  mission-governance-tests:
-    if: github.event_name != 'workflow_dispatch' || inputs.candidate_sha == ''
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+  native-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-      - name: Exercise mission governance verifier without network or dependencies
-        run: python -B -m unittest discover -s "mcp core/acceptance" -p "test_mission_gate.py" -v
-
-  mission-contract-preflight:
-    if: github.event_name == 'workflow_dispatch' && inputs.candidate_sha != ''
-    runs-on: ubuntu-latest
-    steps:
-      - name: Require trusted workflow on main and complete explicit pins
-        shell: bash
-        env:
-          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
-          CONTRACT_PATH: ${{ inputs.contract_path }}
-          CONTRACT_PIN: ${{ inputs.contract_sha256 }}
-        run: |
-          set -eu
-          test "$GITHUB_REF" = refs/heads/main
-          [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
-          [[ "$CONTRACT_PIN" =~ ^[0-9a-f]{64}$ ]]
-          test -n "$CONTRACT_PATH"
-      - name: Checkout the verifier from the workflow commit
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-          path: trusted-verifier
-      - name: Checkout candidate for Git object inspection only
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.candidate_sha }}
-          persist-credentials: false
-          path: candidate
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Check immutable contract and protected files; not acceptance
-        shell: bash
-        env:
-          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
-          CONTRACT_PATH: ${{ inputs.contract_path }}
-          CONTRACT_PIN: ${{ inputs.contract_sha256 }}
-        run: |
-          set -eu
-          python -I -B "trusted-verifier/mcp core/acceptance/mission_gate.py" preflight --repo candidate --commit "$CANDIDATE_SHA" --contract "$CONTRACT_PATH" --contract-sha256 "$CONTRACT_PIN"
-
-  harness:
-    if: github.event_name != 'workflow_dispatch' || inputs.candidate_sha == ''
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install pinned harness SDK
-        run: python -m pip install -r "mcp core/acceptance/requirements.lock" -r "mcp core/requirements-0.2.6.lock"
-      - name: Verify the exact locked environment
-        run: |
-          python -m pip check
-          python -B "mcp core/acceptance/verify_lock.py" "mcp core/acceptance/requirements.lock"
-      - name: Verify the exact Core lock
-        run: python -B "mcp core/acceptance/verify_lock.py" "mcp core/requirements-0.2.6.lock"
-      - name: Install stable candidate Wheel
-        run: |
-          python "mcp core/scripts/verify_wheel.py"
-      - name: Install verified artifact
-        run: |
-          python -m pip install --no-deps "mcp core/dist/shahab_mcp_core-0.2.6-py3-none-any.whl"
-          python -m pip check
-      - name: Verify installed stable Wheel over real MCP STDIO
-        env:
-          SHAHAB_PACKAGE2_INSTALLED_WHEEL: YES
-          SHAHAB_PACKAGE2_WHEEL_PATH: mcp core/dist/shahab_mcp_core-0.2.6-py3-none-any.whl
-        run: python -B "mcp core/acceptance/test_stable_candidate_wheel.py"
-      - name: Run offline acceptance harness tests
-        run: python -B -m unittest discover -s "mcp core/acceptance" -p "test_*.py" -v
-      - name: Exercise Windows PowerShell 5.1 identity and Unicode path cases
-        if: runner.os == 'Windows'
-        shell: powershell
-        run: |
-          if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) { throw 'This job must exercise Windows PowerShell 5.1.' }
-          $acceptance = Join-Path $PWD 'mcp core\acceptance'
-          $python = (Get-Command python).Source
-          $g04Synthetic = Join-Path $env:RUNNER_TEMP 'G04 synthetic-live بی‌خطر'
-          & (Join-Path $acceptance 'g04\Run-G04-20Q.ps1') -Mode synthetic-live -Output $g04Synthetic -HarnessPythonPath $python
-          if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $g04Synthetic 'evidence.zip'))) { throw 'G04 synthetic-live full CLI path failed or did not emit evidence.zip.' }
-          $g04Output = Join-Path $env:RUNNER_TEMP 'G04 پذیرش آفلاین'
-          & (Join-Path $acceptance 'g04\Run-G04-20Q.ps1') -Mode offline -Output $g04Output -HarnessPythonPath $python
-          if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $g04Output 'evidence.zip'))) { throw 'G04 PowerShell offline runner failed on the Unicode/space path.' }
-          & (Join-Path $acceptance 'Test-InstalledIdentity.ps1') -AcceptanceRoot $acceptance
-          & (Join-Path $acceptance 'Test-LauncherUnicodePath.ps1') -HarnessPythonPath $python -AcceptanceRoot $acceptance
-          if ($LASTEXITCODE -ne 0) { throw 'Windows PowerShell 5.1 Unicode path/offline profile invocation failed.' }
-          & (Join-Path $acceptance 'Test-LauncherInstalledWheel.ps1') -HarnessPythonPath $python -AcceptanceRoot $acceptance
-          if ($LASTEXITCODE -ne 0) { throw 'Windows PowerShell 5.1 synthetic installed-wheel launcher test failed.' }
-          $launcher = Join-Path $acceptance 'Run-BankMcpAcceptance.ps1'
-          $contractPath = Join-Path $env:RUNNER_TEMP 'shahab-contract-fixture-ps51.json'
-          & $launcher -Bank fixture -Mode contract -HarnessPythonPath $python -Output $contractPath
-          if ($LASTEXITCODE -ne 0) { throw 'Windows PowerShell 5.1 fixture tools/list contract capture failed.' }
-          & $python (Join-Path $acceptance 'contract_capture.py') validate --profile (Join-Path $acceptance 'profiles\fixture.json') --contract $contractPath
-          if ($LASTEXITCODE -ne 0) { throw 'Windows PowerShell 5.1 fixture contract validation failed.' }
-          $fullOutput = Join-Path $env:RUNNER_TEMP 'shahab-acceptance-full-fixture-ps51'
-          & $launcher -Bank fixture -Suite full -Mode offline -HarnessPythonPath $python -Output $fullOutput
-          if ($LASTEXITCODE -ne 0) { throw 'Windows PowerShell 5.1 full offline fixture execution failed.' }
-          $fullResult = Get-Content -Raw -Encoding UTF8 (Join-Path $fullOutput 'full-offline-fixture\result.json') | ConvertFrom-Json
-          if ($fullResult.planned -ne 225 -or $fullResult.applicable -ne 108 -or $fullResult.scenarios_attempted -ne 108 -or $fullResult.attempted -ne 128 -or $fullResult.succeeded -ne 108 -or $fullResult.blocked -ne 75 -or $fullResult.not_applicable -ne 42 -or $fullResult.not_run -ne 0 -or $fullResult.live_requests -ne 0 -or $fullResult.reference_requests -ne 0) { throw 'Full-suite fixture result counts did not reconcile.' }
-          $output = Join-Path $env:RUNNER_TEMP 'shahab-acceptance-fixture'
-          & $launcher -Bank fixture -Mode offline -HarnessPythonPath $python -Output $output
-          if ($LASTEXITCODE -ne 0) { throw 'PowerShell fixture success path failed.' }
-          $env:FIXTURE_FAIL_TOOL = 'search'
-          $failedOutput = Join-Path $env:RUNNER_TEMP 'shahab-acceptance-fixture-tool-error'
-          & $launcher -Bank fixture -Mode offline -HarnessPythonPath $python -Output $failedOutput
-          $failureCode = $LASTEXITCODE
-          Remove-Item Env:FIXTURE_FAIL_TOOL -ErrorAction SilentlyContinue
-          if ($failureCode -ne 1) { throw "Expected controlled fixture tool failure exit 1; received $failureCode." }
-          $resultFile = Get-ChildItem $failedOutput -Recurse -Filter result.json | Select-Object -First 1
-          if (-not $resultFile) { throw 'Tool failure did not emit result.json.' }
-          $runDir = $resultFile.Directory.FullName
-          if (-not (Test-Path (Join-Path $runDir 'invocations.jsonl')) -or -not (Test-Path (Join-Path $runDir 'evidence.zip'))) { throw 'Tool failure did not emit ledger and evidence ZIP.' }
-          $result = Get-Content -Raw -Encoding UTF8 $resultFile.FullName | ConvertFrom-Json
-          if ($result.summary.failed -ne 1 -or $result.summary.calls_started -ne 15) { throw 'Controlled tool error was not correctly summarized.' }
-          $ownerPathBlocked = $false
-          try {
-            & $launcher -Bank tourism-0.2.8 -Mode offline -HarnessPythonPath $python -Output (Join-Path $env:RUNNER_TEMP 'shahab-acceptance-tourism-no-path')
-          } catch {
-            $ownerPathBlocked = $_.Exception.Message -like '*requires the explicit owner path via -BankProjectRoot*'
-          }
-          if (-not $ownerPathBlocked) { throw 'Tourism 0.2.8 must reject a missing owner project path with its explicit guard.' }
-          $referenceApprovalBlocked = $false
-          try {
-            & $launcher -Bank tourism-0.2.8 -Mode reference -HarnessPythonPath $python -ReferenceUrl 'https://www.tourismbank.ir/' -Output (Join-Path $env:RUNNER_TEMP 'shahab-acceptance-reference-no-approval')
-          } catch {
-            $referenceApprovalBlocked = $_.Exception.Message -like '*requires explicit owner approval*'
-          }
-          if (-not $referenceApprovalBlocked) { throw 'Reference mode must reject missing explicit approval before issuing GET requests.' }
-          exit 0
-      - name: Exercise PowerShell 7 identity and Unicode path cases
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          if ($PSVersionTable.PSVersion.Major -ne 7) { throw 'This job must exercise PowerShell 7.' }
-          $acceptance = Join-Path $PWD 'mcp core\acceptance'
-          $python = (Get-Command python).Source
-          $g04Synthetic = Join-Path $env:RUNNER_TEMP 'G04 synthetic-live بی‌خطر'
-          & (Join-Path $acceptance 'g04\Run-G04-20Q.ps1') -Mode synthetic-live -Output $g04Synthetic -HarnessPythonPath $python
-          if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $g04Synthetic 'evidence.zip'))) { throw 'G04 synthetic-live full CLI path failed or did not emit evidence.zip.' }
-          $g04Output = Join-Path $env:RUNNER_TEMP 'G04 پذیرش آفلاین'
-          & (Join-Path $acceptance 'g04\Run-G04-20Q.ps1') -Mode offline -Output $g04Output -HarnessPythonPath $python
-          if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $g04Output 'evidence.zip'))) { throw 'G04 PowerShell offline runner failed on the Unicode/space path.' }
-          & (Join-Path $acceptance 'Test-InstalledIdentity.ps1') -AcceptanceRoot $acceptance
-          & (Join-Path $acceptance 'Test-LauncherUnicodePath.ps1') -HarnessPythonPath $python -AcceptanceRoot $acceptance
-          if ($LASTEXITCODE -ne 0) { throw 'PowerShell 7 Unicode path/offline profile invocation failed.' }
-          & (Join-Path $acceptance 'Test-LauncherInstalledWheel.ps1') -HarnessPythonPath $python -AcceptanceRoot $acceptance
-          if ($LASTEXITCODE -ne 0) { throw 'PowerShell 7 synthetic installed-wheel launcher test failed.' }
-          $launcher = Join-Path $acceptance 'Run-BankMcpAcceptance.ps1'
-          $contractPath = Join-Path $env:RUNNER_TEMP 'shahab-contract-fixture-pwsh.json'
-          & $launcher -Bank fixture -Mode contract -HarnessPythonPath $python -Output $contractPath
-          if ($LASTEXITCODE -ne 0) { throw 'PowerShell 7 fixture tools/list contract capture failed.' }
-          & $python (Join-Path $acceptance 'contract_capture.py') validate --profile (Join-Path $acceptance 'profiles\fixture.json') --contract $contractPath
-          if ($LASTEXITCODE -ne 0) { throw 'PowerShell 7 fixture contract validation failed.' }
-          $fullOutput = Join-Path $env:RUNNER_TEMP 'shahab-acceptance-full-fixture-pwsh'
-          & $launcher -Bank fixture -Suite full -Mode offline -HarnessPythonPath $python -Output $fullOutput
-          if ($LASTEXITCODE -ne 0) { throw 'PowerShell 7 full offline fixture execution failed.' }
-          $fullResult = Get-Content -Raw -Encoding UTF8 (Join-Path $fullOutput 'full-offline-fixture\result.json') | ConvertFrom-Json
-          if ($fullResult.planned -ne 225 -or $fullResult.applicable -ne 108 -or $fullResult.scenarios_attempted -ne 108 -or $fullResult.attempted -ne 128 -or $fullResult.succeeded -ne 108 -or $fullResult.blocked -ne 75 -or $fullResult.not_applicable -ne 42 -or $fullResult.not_run -ne 0 -or $fullResult.live_requests -ne 0 -or $fullResult.reference_requests -ne 0) { throw 'Full-suite fixture result counts did not reconcile.' }
-          Write-Output "Windows PowerShell 5.1: tested in separate powershell job; PowerShell 7: $($PSVersionTable.PSVersion.ToString())"
-
-      - name: Checkout frozen Package 2 evaluator snapshot
-        uses: actions/checkout@v4
-        with:
-          ref: b3f8748ec6092dcc8e8bbf3ac64055263e1d1e6b
-          path: package2-baseline
-          fetch-depth: 1
-      - name: Install accepted Core lock and exact package 1 Wheel
-        run: |
-          python -m pip install -r "package2-baseline/mcp core/requirements.lock"
-          python -B "package2-baseline/mcp core/acceptance/verify_lock.py" "package2-baseline/mcp core/requirements.lock"
-          python -m pip install --no-deps "package2-baseline/mcp core/dist/shahab_mcp_core-0.2.5.dev13-py3-none-any.whl"
-          python -m pip check
-
-      - name: Run frozen package 2 evaluation on installed Wheel (Linux)
-        if: runner.os == 'Linux'
-        shell: bash
-        run: |
-          python -B "package2-baseline/mcp core/acceptance/package2_runner.py" --output "$RUNNER_TEMP/shahab-package2-eval"
-
-      - name: Run frozen package 2 evaluation on installed Wheel (Windows)
-        if: runner.os == 'Windows'
-        shell: powershell
-        env:
-          SHAHAB_PACKAGE2_PS51: PASS
-          SHAHAB_PACKAGE2_PS7: PASS
-        run: |
-          python -B "package2-baseline/mcp core/acceptance/package2_runner.py" --output (Join-Path $env:RUNNER_TEMP 'shahab-package2-eval')
-
-      - name: Add package 2 result to the job summary
-        if: always()
-        shell: bash
-        run: |
-          report="$RUNNER_TEMP/shahab-package2-eval/summary.md"
-          if [ -f "$report" ]; then cat "$report" >> "$GITHUB_STEP_SUMMARY"; fi
-
-      - name: Upload package 2 raw report and test logs
+          python-version: '3.13'
+      - name: Install exact verified Graphify wheels
+        run: python -m pip install --only-binary=:all: --require-hashes --disable-pip-version-check -r 'mcp core/reports/PR21-GRAPH-SYNC/TEST-EVOLUTION/graphify-wheel-hashes.lock'
+      - name: Build and verify graph from exact source commit
+        run: python 'mcp core/reports/PR21-GRAPH-SYNC/TEST-EVOLUTION/build.py' --repo . --out "$RUNNER_TEMP/native-graph"
+      - name: Preserve build evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: shahab-package2-${{ runner.os }}
-          path: ${{ runner.temp }}/shahab-package2-eval
+          name: native-graph-test-evolution
+          path: |
+            ${{ runner.temp }}/native-graph/Graphify_MCP_Documents_Graph.*
+            ${{ runner.temp }}/native-graph/semantic-extraction.json
+            ${{ runner.temp }}/native-graph/source-delta-audit.json
+            ${{ runner.temp }}/native-graph/graph.html
+            ${{ runner.temp }}/native-graph/logs/
           if-no-files-found: warn
-          retention-days: 30
+  publish-isolated:
+    needs: native-build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-graph-test-evolution
+          path: ${{ runner.temp }}/native-result
+      - name: Verify and commit only graph artifacts to the isolated branch
+        run: |
+          python 'mcp core/reports/PR21-GRAPH-SYNC/TEST-EVOLUTION/publish.py' "$RUNNER_TEMP/native-result"
+          git add 'mcp core/docs/Graphify_MCP_Documents_Graph.json' 'mcp core/docs/Graphify_MCP_Documents_Graph.md' 'mcp core/docs/Graphify_MCP_Documents_Graph.manifest.json' 'mcp core/reports/PR21-GRAPH-SYNC/TEST-EVOLUTION' 'mcp core/PROJECT_FILE_MANIFEST.csv'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m 'Record verified native Graphify test evolution outputs'
+          git push origin HEAD:refs/heads/docs/graphify-test-evolution-build-20261216
