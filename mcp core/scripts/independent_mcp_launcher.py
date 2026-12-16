@@ -43,12 +43,14 @@ def stop_child(child):
         child.wait(timeout=2)
 
 
-def serve_offline(work, artifact):
+def serve_offline(work, artifact, *, seconds=60):
     """Own only the Host and worker lifecycle, with inherited STDIO.
 
     The synthetic fixture deliberately authorizes one operation; publishing
     the existing inventory is not authorization for every listed tool.
     """
+    authority.require(type(seconds) is int and 1 <= seconds <= 60,
+                      "invalid synthetic deadline")
     runner.verify(**artifact)
     work = Path(work).resolve()
     work.mkdir(parents=False, exist_ok=False)
@@ -60,6 +62,7 @@ def serve_offline(work, artifact):
         work, core=artifact["wheel"]
     )
     rule = configure(policy, "json", "single", "json")
+    policy["seconds"] = seconds
     plan.update(authorization_ref=policy["approval_ref"],
                 read_only_ref=rule["evidence"])
     policy["bank_sha256"] = plan["bank_sha256"] = authority.digest(runner.HERE)
@@ -82,6 +85,7 @@ def serve_offline(work, artifact):
     host.pins = pins
     child = None
     outcome = "BLOCKED"
+    stop_reason = "worker_exit"
     try:
         mailbox = host.channel()
         # This is the existing offline Worker, including its network-denying
@@ -96,11 +100,17 @@ def serve_offline(work, artifact):
         child = subprocess.Popen(args, cwd=work, env=worker_environment(),
                                  shell=False)
         while child.poll() is None:
-            if host.stopped.is_set() or host.remaining() <= 0:
+            if host.remaining() <= 0:
+                stop_reason = "deadline"
+                break
+            if host.stopped.is_set():
+                stop_reason = "host_stopped"
                 break
             time.sleep(0.02)
-        if child.poll() == 0:
+        if stop_reason == "worker_exit" and child.poll() == 0:
             outcome = "STDIO_CLOSED"
+        elif stop_reason == "worker_exit":
+            stop_reason = "worker_failed"
     finally:
         try:
             if child is not None:
@@ -113,6 +123,7 @@ def serve_offline(work, artifact):
     summary = {
         "mode": "synthetic_offline",
         "status": outcome,
+        "stop_reason": stop_reason,
         "requests": host.requests,
         "decoded_bytes": host.used,
         "outstanding": host.reserved,
@@ -129,12 +140,14 @@ def serve_offline(work, artifact):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("--seconds", type=int, default=60,
+                        help="Synthetic Host lifetime, at most 60 seconds")
     for name in ("version", "wheel", "manifest", "lock"):
         parser.add_argument("--" + name, required=True)
     ns = parser.parse_args()
     artifact = {k: getattr(ns, k) for k in ("version", "wheel", "manifest", "lock")}
     try:
-        return serve_offline(ns.work, artifact)
+        return serve_offline(ns.work, artifact, seconds=ns.seconds)
     except (Exception, KeyboardInterrupt) as exc:
         # Keep raw paths, credentials and policy values out of the protocol.
         print("Independent launcher stopped: " + type(exc).__name__, file=sys.stderr)
