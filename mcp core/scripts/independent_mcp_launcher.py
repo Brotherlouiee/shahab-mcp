@@ -1,8 +1,8 @@
-"""Independent STDIO lifecycle proof with network-free live preflight.
+"""Independent local STDIO lifecycle for one explicitly approved read.
 
-Reuse the candidate runner's existing Worker, Host and Provider.  The caller
-owns MCP initialize, tools/list and tools/call. No live mode, arbitrary
-profile, command execution tool, or bank network dispatch is exposed here.
+Reuse the existing Worker, Host and Provider. The external local MCP client
+owns initialize, tools/list and tools/call. Synthetic tests never enable live
+network access. No remote transport, login or arbitrary command tool.
 """
 from __future__ import annotations
 
@@ -181,6 +181,14 @@ def serve_offline(work, artifact, *, seconds=60):
         ROOT / "tests_candidate" / "test_read_flow.py",
         ROOT / "tests_candidate" / "test_read_codec.py",
     )}
+    return supervise(work, artifact, policy, loaded, pins, fixture=True)
+
+
+def supervise(work, artifact, policy, loaded, pins, *, fixture):
+    """Common lifecycle; only the trusted entrypoints select worker mode."""
+    profile = loaded.path
+    authority.require(fixture or (work / "dispatch.started").is_file(),
+                      "execution approval not consumed")
     audit = work / "audit.jsonl"
     host = authority.Host(policy, audit, policy["seconds"], loaded=loaded)
     host.pins = pins
@@ -192,12 +200,13 @@ def serve_offline(work, artifact, *, seconds=60):
         mailbox = host.channel()
         gate = mailbox / "launcher-ready"
         job = containment_job()
-        # This is the existing offline Worker, including its network-denying
-        # audit hook and MockTransport. Never start it in approved/live mode.
+        # Reuse the existing worker. Synthetic mode retains its network-
+        # denying audit hook and MockTransport; no test-only override here.
         args = [
             sys.executable, "-I", "-B", "-c", WORKER_BOOTSTRAP + runner.WORKER,
             str(os.getpid()), str(gate), str(HERE.parent), str(mailbox), str(profile),
-            json.dumps({str(k): v for k, v in pins.items()}), "fixture", "",
+            json.dumps({str(k): v for k, v in pins.items()}),
+            "fixture" if fixture else "approved", "",
         ]
         # Inherit the external MCP client's pipe handles. Do not initialize,
         # list, call, parse, or write any protocol messages in this launcher.
@@ -230,7 +239,7 @@ def serve_offline(work, artifact, *, seconds=60):
             or any(authority.digest(p) != pin for p, pin in pins.items())):
         outcome = "BLOCKED"
     summary = {
-        "mode": "synthetic_offline",
+        "mode": "synthetic_offline" if fixture else "local_approved_read",
         "status": outcome,
         "stop_reason": stop_reason,
         "requests": host.requests,
@@ -240,6 +249,9 @@ def serve_offline(work, artifact, *, seconds=60):
         "artifact": artifact,
         "audit_sha256": authority.digest(audit),
     }
+    # A clean transport close is not evidence that a read occurred or that
+    # its result is correct. Keep acceptance separate from lifecycle status.
+    summary["acceptance"] = "NOT_EVALUATED"
     # No summary/log text on STDOUT: it belongs to MCP.
     with (work / "launcher-summary.json").open("x", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
@@ -247,7 +259,7 @@ def serve_offline(work, artifact, *, seconds=60):
 
 
 
-def reviewed_bundle(folder, artifact, approval_pin, launcher_pin):
+def reviewed_bundle(folder, artifact, approval_pin, launcher_pin, *, execution=False):
     """Validate a fresh, operator-reviewed candidate bundle without dispatch.
 
     Existing candidate approval remains mandatory. A second independently
@@ -297,12 +309,16 @@ def reviewed_bundle(folder, artifact, approval_pin, launcher_pin):
     require(pins[approval] == approval_pin and pins[extra] == launcher_pin)
     expected = dict(
         status="APPROVED",
-        purpose="independent-mcp-public-read-preflight",
+        purpose=("independent-mcp-public-read-execute" if execution else
+                 "independent-mcp-public-read-preflight"),
         candidate_approval_sha256=approval_pin,
         launcher_sha256=pins[HERE],
         artifact=artifact,
         authorization_ref=policy["approval_ref"],
     )
+    if execution:
+        # Prevent replay by copying an execution approval to a new run path.
+        expected["bundle_path"] = str(folder)
     require(runner.strict_loads(extra.read_bytes()) == expected,
             "independent launcher approval mismatch")
     require(pins[profile] == policy["profile_sha256"] and
@@ -323,10 +339,34 @@ def live_preflight(folder, artifact, approval_pin, launcher_pin):
                 live_dispatch_enabled=False)
 
 
+def serve_local(folder, artifact, approval_pin, launcher_pin):
+    """Trusted local operator entrypoint for one approved public read.
+
+    The caller cannot supply authority through an MCP Tool Call. An explicit
+    execution-purpose approval, independently supplied pin and private fresh
+    directory are required. No restart/retry after the marker is created.
+    """
+    folder = Path(folder).resolve(strict=True)
+    policy, loaded, pins = reviewed_bundle(
+        folder, artifact, approval_pin, launcher_pin, execution=True)
+    authority.expiry(policy["expires"])
+    authority.expiry(policy["reads"][0]["expires"])
+    authority.require(all(authority.digest(f) == pin for f, pin in pins.items()),
+                      "reviewed input changed")
+    # Use the same candidate marker, so the existing runner cannot reuse
+    # this directory. The trusted operator must preserve it even on failure.
+    runner.mark_dispatch(folder, approval_pin)
+    marker = folder / "dispatch.started"
+    authority.require(marker.read_text(encoding="ascii") == approval_pin)
+    pins[marker] = authority.digest(marker)
+    return supervise(folder, artifact, policy, loaded, pins, fixture=False)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path)
     parser.add_argument("--live-preflight", type=Path, metavar="BUNDLE")
+    parser.add_argument("--local-approved-read", type=Path, metavar="BUNDLE")
     parser.add_argument("--approval-sha256")
     parser.add_argument("--launcher-approval-sha256")
     parser.add_argument("--seconds", type=int, default=60,
@@ -337,12 +377,18 @@ def main():
     artifact = {k: getattr(ns, k) for k in ("version", "wheel", "manifest", "lock")}
     try:
         if ns.live_preflight is not None:
-            authority.require(ns.work is None and ns.seconds == 60 and
+            authority.require(ns.work is None and ns.local_approved_read is None and
+                              ns.seconds == 60 and
                               ns.approval_sha256 and ns.launcher_approval_sha256)
             result = live_preflight(ns.live_preflight, artifact,
                                     ns.approval_sha256, ns.launcher_approval_sha256)
             print(json.dumps(result), file=sys.stderr)
             return 0
+        if ns.local_approved_read is not None:
+            authority.require(ns.work is None and ns.seconds == 60 and
+                              ns.approval_sha256 and ns.launcher_approval_sha256)
+            return serve_local(ns.local_approved_read, artifact,
+                               ns.approval_sha256, ns.launcher_approval_sha256)
         authority.require(ns.work is not None and not ns.approval_sha256 and
                           not ns.launcher_approval_sha256)
         return serve_offline(ns.work, artifact, seconds=ns.seconds)
