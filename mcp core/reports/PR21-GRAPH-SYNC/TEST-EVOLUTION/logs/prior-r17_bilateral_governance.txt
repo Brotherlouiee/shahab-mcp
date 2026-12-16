@@ -1,0 +1,58 @@
+Graph: native-result/Graphify_MCP_Documents_Graph.json (250 nodes) | Traversal: BFS depth=1 | Start: ['تضمین کیفیت دوطرفه R17 — bidirectional quality governance', 'کیفیت بازیابی و پاسخ منبع\u200cدار', 'حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance'] | 24 nodes found
+
+[i] Complete answer over budget: all 24 nodes and 29 edges shown (~3091 tokens vs the requested ~3000-token budget). Edges are never dropped once every node fits, so this is already the full answer — raising --budget further will not shrink it. Use a smaller traversal depth or get_node for a specific symbol to reduce size instead.
+
+NODE تضمین کیفیت دوطرفه R17 — bidirectional quality governance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=300 community=Community 5]
+NODE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=136 community=Community 2]
+NODE کیفیت بازیابی و پاسخ منبع‌دار [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=170-175,178-194 community=Community 1]
+NODE Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=154 community=Community 2]
+NODE تقدم قواعد حاکمیت بر توصیه‌های تاریخی — governance precedence [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=176 community=Community 2]
+NODE Q07 تغییر رسمی معیار و استثنا — approved change control [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=150 community=Community 2]
+NODE Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=144 community=Community 10]
+NODE Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=148 community=Community 1]
+NODE Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=140 community=Community 5]
+NODE مهندسی تکاملی آزمون‌ها — test evolution scope [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=235 community=Community 2]
+NODE کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=156 community=Community 3]
+NODE Q05 مرجع مستقل تشخیص صحت — independent oracle [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=146 community=Community 2]
+NODE درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=216 community=Community 2]
+NODE Q03 ممنوعیت تقلیل آزمون و معیار توسط مجری — no weakening [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=142 community=Community 2]
+NODE Q08 ممنوعیت خودپذیری و تصمیم نهایی مالک — no self acceptance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=152 community=Community 6]
+NODE اعتبارسنجی خود معیار پیش از freeze — criterion validity [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=302 community=Community 5]
+NODE پذیرش رفتار معتبر ACCEPT_VALID — false rejection prevention [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=306 community=Community 5]
+NODE سطوح شاهد پذیرش MCP [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=174-175,178-212,223-232 community=Community 1]
+NODE Q01 تفکیک مسئولیت طراحی، اجرا و پذیرش — separation of duties [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=138 community=Community 2]
+NODE دامنه و سقف مأموریت تعیین‌شده توسط مالک [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=7,11-15,60-68 community=Community 11]
+NODE رد رفتار نامعتبر REJECT_INVALID — false acceptance prevention [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=306 community=Community 5]
+NODE Read گروهی، Cache و تازگی [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=161-173 community=Community 1]
+NODE اعتبارسنجی framing، اندازه و schema پاسخ — response framing, size and schema [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=53-56 community=Community 1]
+NODE بازاستفاده plan و ledger و حفظ تاریخچه معیار — existing workflow [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=156 community=Community 2]
+EDGE تضمین کیفیت دوطرفه R17 — bidirectional quality governance --requires [EXTRACTED]--> اعتبارسنجی خود معیار پیش از freeze — criterion validity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:302
+EDGE تضمین کیفیت دوطرفه R17 — bidirectional quality governance --requires [EXTRACTED]--> رد رفتار نامعتبر REJECT_INVALID — false acceptance prevention at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:306
+EDGE تضمین کیفیت دوطرفه R17 — bidirectional quality governance --requires [EXTRACTED]--> پذیرش رفتار معتبر ACCEPT_VALID — false rejection prevention at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:306
+EDGE Read گروهی، Cache و تازگی --conceptually_related_to [EXTRACTED]--> کیفیت بازیابی و پاسخ منبع‌دار at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:161-175,178-194
+EDGE اعتبارسنجی framing، اندازه و schema پاسخ — response framing, size and schema --supports [INFERRED]--> کیفیت بازیابی و پاسخ منبع‌دار at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:52-56,170-175,178-194
+EDGE کیفیت بازیابی و پاسخ منبع‌دار --implements [EXTRACTED]--> سطوح شاهد پذیرش MCP at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:174-175,178-212,223-232
+EDGE دامنه و سقف مأموریت تعیین‌شده توسط مالک --governed_by [INFERRED]--> حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:136
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q01 تفکیک مسئولیت طراحی، اجرا و پذیرش — separation of duties at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:138
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:140
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q03 ممنوعیت تقلیل آزمون و معیار توسط مجری — no weakening at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:142
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:144
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q05 مرجع مستقل تشخیص صحت — independent oracle at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:146
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:148
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q07 تغییر رسمی معیار و استثنا — approved change control at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:150
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q08 ممنوعیت خودپذیری و تصمیم نهایی مالک — no self acceptance at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:152
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:154
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> مهندسی تکاملی آزمون‌ها — test evolution scope at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:235
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --uses [EXTRACTED]--> بازاستفاده plan و ledger و حفظ تاریخچه معیار — existing workflow at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:156
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --uses [EXTRACTED]--> کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:156
+EDGE تقدم قواعد حاکمیت بر توصیه‌های تاریخی — governance precedence --references [EXTRACTED]--> حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:176
+EDGE درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass --addressed_by [INFERRED]--> حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:220
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> تضمین کیفیت دوطرفه R17 — bidirectional quality governance at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:300
+EDGE Q08 ممنوعیت خودپذیری و تصمیم نهایی مالک — no self acceptance --requires [EXTRACTED]--> Q01 تفکیک مسئولیت طراحی، اجرا و پذیرش — separation of duties at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:152
+EDGE Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria --requires [EXTRACTED]--> Q05 مرجع مستقل تشخیص صحت — independent oracle at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:140
+EDGE Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria --requires [EXTRACTED]--> اعتبارسنجی خود معیار پیش از freeze — criterion validity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:302
+EDGE Q03 ممنوعیت تقلیل آزمون و معیار توسط مجری — no weakening --exception_requires [EXTRACTED]--> Q07 تغییر رسمی معیار و استثنا — approved change control at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:142
+EDGE Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability --out_of_scope_requires [EXTRACTED]--> Q07 تغییر رسمی معیار و استثنا — approved change control at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:144
+EDGE سطوح شاهد پذیرش MCP --distinguishes [INFERRED]--> Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:220
+EDGE Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction --exception_requires [EXTRACTED]--> Q07 تغییر رسمی معیار و استثنا — approved change control at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:154
+

@@ -1,6 +1,6 @@
-# گراف دانش اسناد توسعه MCP شهاب — R17
+# گراف دانش اسناد توسعه MCP شهاب — تکامل نظام آزمون‌ها
 
-استخراج معنایی از دو سند مادر؛ ساخت واقعی Graphify، بدون تغییر هویت دانش تاریخی.
+استخراج از دو سند مادر دقیق، با حفظ دانش تاریخی و ساخت بومی Graphify.
 
 ## Graph metadata
 
@@ -58,11 +58,11 @@
         "confidence": "INFERRED",
         "confidence_score": 0.85,
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "11-19,23-31,76,183-191,262-268",
+        "source_location": "11-19,23-31,76,183-191,278-284",
         "source_evidence": [
           {
             "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-            "source_location": "11-19,23-31,76,183-191,262-268",
+            "source_location": "11-19,23-31,76,183-191,278-284",
             "claim_status": "INFERRED"
           }
         ]
@@ -95,7 +95,8 @@
   }
 }
 ```
-## Nodes (238)
+
+## Nodes
 
 ```json
 [
@@ -804,682 +805,782 @@
     "source_location": "103"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_final_delivery_manifest",
-    "label": "تحویل، checkpoint و شواهد قابل بازتولید",
+    "id": "docs_bank_public_mcp_development_playbook_gate_evidence_levels",
+    "label": "تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold",
     "_origin": "semantic",
     "community": 1,
     "community_name": "Community 1",
     "file_type": "concept",
-    "norm_label": "تحویل، checkpoint و شواهد قابل بازتولید",
+    "norm_label": "تفکیک سطح شواهد: افلاین، fixture، replay، stdio، زنده و gold",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "262-268",
+        "source_location": "183-191",
         "claim_status": null
       },
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "262-268"
+        "source_location": "183-191"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "262-268"
+    "source_location": "183-191"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_mission_inputs_and_ambiguity_gate",
-    "label": "ورودی‌های مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate",
+    "id": "docs_bank_public_mcp_development_playbook_quality_l1_implementation",
+    "label": "L1 وجود پیاده‌سازی در مسیر واقعی محصول — implementation presence",
     "_origin": "semantic",
     "community": 1,
     "community_name": "Community 1",
     "file_type": "concept",
-    "norm_label": "ورودی‌های ماموریت و رفع ابهام موثر پیش از نوشتن — mission inputs and ambiguity gate",
+    "norm_label": "l1 وجود پیاده‌سازی در مسیر واقعی محصول — implementation presence",
+    "rationale": "مسیر واقعی محصول و artifact مورد آزمون باید وجود داشته باشد.",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "13",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "13"
+        "source_location": "148"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "13"
+    "source_location": "148"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_independent_pins",
-    "label": "هش مستقل مالک و ثبات قرارداد — independent owner pins",
+    "id": "docs_bank_public_mcp_development_playbook_quality_l2_required_tests",
+    "label": "L2 اجرای موفق همه آزمون‌های الزامی مصوب — execution success",
     "_origin": "semantic",
     "community": 1,
     "community_name": "Community 1",
     "file_type": "concept",
-    "norm_label": "هش مستقل مالک و ثبات قرارداد — independent owner pins",
-    "rationale": "pin مستقل معیار و مراجع منجمد پیش از توسعه؛ هش فایل اجرایی جدید در نامزد نهایی؛ خودبازنویسی معیار و هش مجاز نیست.",
+    "norm_label": "l2 اجرای موفق همه ازمون‌های الزامی مصوب — execution success",
+    "rationale": "اجرای همه آزمون‌های مقرر در محیط لازم؛ شکست یا اجرا نشدن پنهان نشود.",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "140",
-        "source_change_review": {
-          "140": "Independent specifications frozen before development; executable delivery deferred"
-        }
+        "source_location": "148"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "140"
+    "source_location": "148"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_machine_gate_trust_boundary",
-    "label": "کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check",
+    "id": "docs_bank_public_mcp_development_playbook_quality_l3_review_evidence",
+    "label": "شش حکم مستقل و شواهد ممیز — review evidence",
     "_origin": "semantic",
     "community": 1,
     "community_name": "Community 1",
     "file_type": "concept",
-    "norm_label": "کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check",
-    "rationale": "کنترل بایتی/ساختاری قرارداد و شواهد؛ verifier مستقل و pin مالک؛ نه داور معنایی، احراز هویت، صدور مجوز یا حفاظت سروری؛ فقدان کنترل مستقل پذیرش را باز می‌گذارد.",
+    "norm_label": "شش حکم مستقل و شواهد ممیز — review evidence",
+    "rationale": "یافته و علت هر محور؛ نامعلوم/ناقص یا شاهد مفقود PASS نیست؛ همه محورها و L1/L2 لازم؛ کنترل بایتی کافی نیست.",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "156"
+        "source_location": "173"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "156"
+    "source_location": "173"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_proportional_test_design",
-    "label": "طراحی متناسب آزمون توسط طراح مستقل — proportional coverage",
+    "id": "docs_bank_public_mcp_development_playbook_quality_lessons_budget_scope",
+    "label": "سهمیه میزبان و ظرفیت عمومی cache/parallel — approved interactions",
     "_origin": "semantic",
     "community": 1,
     "community_name": "Community 1",
     "file_type": "concept",
-    "norm_label": "طراحی متناسب ازمون توسط طراح مستقل — proportional coverage",
-    "rationale": "تعداد و نوع آزمون متناسب با رفتار و ریسک در طراحی مستقل؛ بازاستفاده آزمون معتبر و پرهیز از ترکیب ریاضی نامؤثر؛ هارنس تازه پیش از پذیرش مستقل تطبیق داده شود.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "140",
-        "source_change_review": {
-          "140": "Independent specifications frozen before development; executable delivery deferred"
-        }
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "140"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_q02_frozen_criteria",
-    "label": "Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria",
-    "_origin": "semantic",
-    "community": 1,
-    "community_name": "Community 1",
-    "file_type": "concept",
-    "norm_label": "q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria",
-    "rationale": "مشخصات مستقل رفتار، oracle، انتظار، assertion، شناسه و lane قبل از توسعه؛ فایل اجرایی تازه deferred؛ آزمون تاریخی منجمد، فایل نهایی با هش و ممیزی.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "140",
-        "source_change_review": {
-          "140": "Independent specifications frozen before development; executable delivery deferred"
-        }
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "140"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_r17_bilateral_governance",
-    "label": "تضمین کیفیت دوطرفه R17 — bidirectional quality governance",
-    "_origin": "semantic",
-    "community": 1,
-    "community_name": "Community 1",
-    "file_type": "concept",
-    "norm_label": "تضمین کیفیت دوطرفه r17 — bidirectional quality governance",
-    "rationale": "همه قابلیت‌ها و خود معیار و verifier؛ بسط Q01–Q09، نه سامانه موازی؛ امنیت و تاریخچه محفوظ.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "284"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "284"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_r17_budget_capacity",
-    "label": "تفکیک بودجه، default، ظرفیت و قید محصول — resource limits",
-    "_origin": "semantic",
-    "community": 1,
-    "community_name": "Community 1",
-    "file_type": "concept",
-    "norm_label": "تفکیک بودجه، default، ظرفیت و قید محصول — resource limits",
-    "rationale": "حد اجرای مصوب، safe default، ظرفیت واقعی و محدودیت عمومی جدا؛ مصرف و backpressure متناسب؛ نه حد دلخواه و نه نامحدود.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "288"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "288"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_r17_cookie_example",
-    "label": "نمونه تکرار HttpOnly بدون تعارض — cookie duplicate false rejection",
-    "_origin": "semantic",
-    "community": 1,
-    "community_name": "Community 1",
-    "file_type": "concept",
-    "norm_label": "نمونه تکرار httponly بدون تعارض — cookie duplicate false rejection",
-    "rationale": "تکرار یکسان با تعارض امنیتی متفاوت؛ استاندارد و scope، Jar و هدر واقعی؛ dev12 و A10 مثال نه قاعده بانکی.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "300"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "300"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_r17_criterion_validity",
-    "label": "اعتبارسنجی خود معیار پیش از freeze — criterion validity",
-    "_origin": "semantic",
-    "community": 1,
-    "community_name": "Community 1",
-    "file_type": "concept",
-    "norm_label": "اعتبارسنجی خود معیار پیش از freeze — criterion validity",
-    "rationale": "تعریف دامنه معتبر/نامعتبر از مرجع مستقل؛ تفکیک صحت، امنیت، مجوز، ظرفیت؛ دلیل ضرورت رد پیش از pin.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "286"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "286"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_r17_dev12_evidence",
-    "label": "درس dev12: توقف زنده در GET اول — observed evidence",
-    "_origin": "semantic",
-    "community": 1,
-    "community_name": "Community 1",
-    "file_type": "concept",
-    "norm_label": "درس dev12: توقف زنده در get اول — observed evidence",
-    "rationale": "چهار کوکی، یک پذیرش، HttpOnly تکراری بدون تعارض؛ POST ارسال نشد؛ fixture آفلاین تکرار نداشت و A10 منع کلی داشت.",
+    "norm_label": "سهمیه میزبان و ظرفیت عمومی cache/parallel — approved interactions",
+    "rationale": "بودجه اجرا از قرارداد؛ سقف مصنوعی محصول ممنوع؛ Cache و موازی‌سازی در تعاملات مصوب؛ خارج الزام آزادی روش؛ حذف به ادعای عدم نیاز ممنوع.",
     "source_evidence": [
       {
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "289"
+        "source_location": "168"
       }
     ],
     "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "289"
+    "source_location": "168"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_r17_equivalence",
-    "label": "هم‌ارزی معنایی و byte exact — representation fidelity",
+    "id": "docs_bank_public_mcp_development_playbook_quality_lessons_positive_witness",
+    "label": "یک شاهد مثبت فقط رفتار آزموده‌شده را ثابت می‌کند — witness sufficiency",
     "_origin": "semantic",
     "community": 1,
     "community_name": "Community 1",
     "file_type": "concept",
-    "norm_label": "هم‌ارزی معنایی و byte exact — representation fidelity",
-    "rationale": "بایت دقیق در صورت الزام واقعی قرارداد؛ تفاوت غایب/خالی و تکرار هم‌معنا/متعارض حفظ؛ نرمال‌سازی بدون پنهان‌کردن اختلاف.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "290"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "290"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_r17_frozen_wrong_criterion",
-    "label": "freeze معیار معیوب — wrong criterion protected by green tests",
-    "_origin": "semantic",
-    "community": 1,
-    "community_name": "Community 1",
-    "file_type": "concept",
-    "norm_label": "freeze معیار معیوب — wrong criterion protected by green tests",
-    "rationale": "ثبات معیار دلیل صحت آن نیست؛ fixture ساده‌شده و CI سبز می‌توانند رد نادرست را پنهان کنند.",
+    "norm_label": "یک شاهد مثبت فقط رفتار ازموده‌شده را ثابت می‌کند — witness sufficiency",
+    "rationale": "برای همه رفتارهای الزامی شاهد و assertion مستقل؛ کفایت قابلیت مرکب در L3؛ replay و آزمون منفی جای live نیست.",
     "source_evidence": [
       {
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "291"
+        "source_location": "180"
       }
     ],
     "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "291"
+    "source_location": "180"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_r17_general_lesson",
-    "label": "درس عمومی ممیزی قیود — generalized restriction prevention",
+    "id": "docs_bank_public_mcp_development_playbook_quality_q06_three_levels",
+    "label": "Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation",
     "_origin": "semantic",
     "community": 1,
     "community_name": "Community 1",
     "file_type": "concept",
-    "norm_label": "درس عمومی ممیزی قیود — generalized restriction prevention",
-    "rationale": "مرجع مستقل، آزمون دوطرفه، جهش افزودن منع، حفظ شاهد، چند پروفایل و ترکیب متناسب؛ نه تضعیف امنیت.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "293"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "293"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_r17_holistic_correction",
-    "label": "اصلاح جامع خانواده محدودیت — holistic correction",
-    "_origin": "semantic",
-    "community": 1,
-    "community_name": "Community 1",
-    "file_type": "concept",
-    "norm_label": "اصلاح جامع خانواده محدودیت — holistic correction",
-    "rationale": "ممیزی همه مسیرهای مشترک، پروفایل، کدک، معیار، آزمون و نسخه متأثر؛ Q07 و pin جدید؛ یک مورد دلیل جامعیت نیست.",
+    "norm_label": "q06 اعتبارسنجی سه سطح مستقل l1 l2 l3 — independent validation",
+    "rationale": "برای هر الزام سه حکم جدا با شاهد و نسخه؛ هیچ سطح جای سطح دیگر نیست؛ گیت‌های زنده، امنیت و رگرسیون جدا؛ شواهد معتبر نامتأثر قابل بازاستفاده؛ ممیزی فقط‌خواندنی بدون شاهد UNVERIFIED.",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "298"
+        "source_location": "148"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "298"
+    "source_location": "148"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_r17_invalid_direction",
-    "label": "رد رفتار نامعتبر REJECT_INVALID — false acceptance prevention",
+    "id": "docs_bank_public_mcp_development_playbook_question_scoring",
+    "label": "امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو",
     "_origin": "semantic",
     "community": 1,
     "community_name": "Community 1",
     "file_type": "concept",
-    "norm_label": "رد رفتار نامعتبر reject_invalid — false acceptance prevention",
-    "rationale": "رد ورودی نامعتبر یا نامجاز با oracle مستقل و کنترل امنیت؛ عدم کاربرد فقط دلیل مصوب.",
+    "norm_label": "امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "290"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "290"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_r17_l3_axes",
-    "label": "هشت محور L3 در نسخه ۴ — criterion_validity and false_rejection",
-    "_origin": "semantic",
-    "community": 1,
-    "community_name": "Community 1",
-    "file_type": "concept",
-    "norm_label": "هشت محور l3 در نسخه ۴ — criterion_validity and false_rejection",
-    "rationale": "شش محور تاریخی به‌اضافه دو محور جدید؛ شواهد مستقل هر قید و جهت؛ قید حل‌نشده مانع PASS.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "296"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "296"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_r17_lesson_boundary",
-    "label": "تفکیک اصلاح QA از پذیرش محصول — governance is not live acceptance",
-    "_origin": "semantic",
-    "community": 1,
-    "community_name": "Community 1",
-    "file_type": "concept",
-    "norm_label": "تفکیک اصلاح qa از پذیرش محصول — governance is not live acceptance",
-    "rationale": "ChatGPT طراحی/ممیزی، مالک تصویب، Codex اجرا؛ نسخه‌های تاریخی حفظ؛ verifier نه اثبات رفع همه نقص‌ها.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "295"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "295"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_r17_mutation_both_directions",
-    "label": "اثربخشی دوطرفه — false rejection and false acceptance mutation",
-    "_origin": "semantic",
-    "community": 1,
-    "community_name": "Community 1",
-    "file_type": "concept",
-    "norm_label": "اثربخشی دوطرفه — false rejection and false acceptance mutation",
-    "rationale": "جهش افزودن منع زائد و جهش پذیرش نادرست، یا روش مستقل مصوب هر جهت؛ شکست assertion مرتبط؛ بدون تماس واقعی.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "294"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "294"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_r17_restriction_inventory",
-    "label": "دفتر قیود مؤثر در قرارداد — restriction inventory",
-    "_origin": "semantic",
-    "community": 1,
-    "community_name": "Community 1",
-    "file_type": "concept",
-    "norm_label": "دفتر قیود موثر در قرارداد — restriction inventory",
-    "rationale": "همه محدودیت‌های طراحی و مسیر واقعی با شناسه، اثر، مرجع، دلیل، مرز و آزمون؛ قید کشف‌نشده یا بی‌دلیل مانع PASS.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "288"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "288"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_r17_v4_gate",
-    "label": "قرارداد ماشینی نسخه ۴ — validity_audit",
-    "_origin": "semantic",
-    "community": 1,
-    "community_name": "Community 1",
-    "file_type": "concept",
-    "norm_label": "قرارداد ماشینی نسخه ۴ — validity_audit",
-    "rationale": "فهرست رفتار، جهات، مرجع، قیود، روش اثربخشی، دو محور L3 و review؛ ماشین اثبات معنا نمی‌کند.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "302"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "302"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_r17_valid_direction",
-    "label": "پذیرش رفتار معتبر ACCEPT_VALID — false rejection prevention",
-    "_origin": "semantic",
-    "community": 1,
-    "community_name": "Community 1",
-    "file_type": "concept",
-    "norm_label": "پذیرش رفتار معتبر accept_valid — false rejection prevention",
-    "rationale": "آزمون معتبر، معادل، مرز، پروفایل متفاوت و تعامل طبق ریسک؛ دلیل مستقل برای عدم کاربرد.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "290"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "290"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_scope_not_expand_to_other_bank",
-    "label": "عدم انتقال داده و fixture بانک دیگر به مقصد — do not expand scope to another bank",
-    "_origin": "semantic",
-    "community": 1,
-    "community_name": "Community 1",
-    "file_type": "concept",
-    "norm_label": "عدم انتقال داده و fixture بانک دیگر به مقصد — do not expand scope to another bank",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "15",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "15"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "15"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_time_budget_sequence",
-    "label": "ترتیب اجرا و بودجهٔ زمانی نمونه؛ هدف زمان تضمین‌شده نیست — time budget sequence",
-    "_origin": "semantic",
-    "community": 1,
-    "community_name": "Community 1",
-    "file_type": "concept",
-    "norm_label": "ترتیب اجرا و بودجه زمانی نمونه؛ هدف زمان تضمین‌شده نیست — time budget sequence",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "47-55,57,59-61,64,66,68",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "47-55,57,59-61,64,66,68"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "47-55,57,59-61,64,66,68"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_budget_atomicity",
-    "label": "رزرو و تسویهٔ اتمیک بودجهٔ مشترک",
-    "_origin": "semantic",
-    "community": 10,
-    "community_name": "Community 10",
-    "file_type": "concept",
-    "norm_label": "رزرو و تسویه اتمیک بودجه مشترک",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "193-195",
+        "source_location": "253-267",
         "claim_status": null
       },
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "193-195"
+        "source_location": "253-267"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "193-195"
+    "source_location": "253-267"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_dom_link_context",
-    "label": "بافت محدود و منبع‌دار پیوند از DOM",
+    "id": "docs_bank_public_mcp_development_playbook_twenty_question_acceptance",
+    "label": "آزمون ثابت ۲۰ سؤال با plan و run معتبر",
     "_origin": "semantic",
-    "community": 10,
-    "community_name": "Community 10",
+    "community": 1,
+    "community_name": "Community 1",
     "file_type": "concept",
-    "norm_label": "بافت محدود و منبع‌دار پیوند از dom",
+    "norm_label": "ازمون ثابت ۲۰ سوال با plan و run معتبر",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "195",
+        "source_location": "249-267",
         "claim_status": null
       },
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "195"
+        "source_location": "249-267"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "195"
+    "source_location": "249-267"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow",
-    "label": "چرخهٔ منبع رسمی تا assertion محتوایی MCP",
+    "id": "docs_shahab_mcp_engineering_lessons_20_question_acceptance",
+    "label": "آزمون ثابت ۲۰ سؤال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance",
     "_origin": "semantic",
-    "community": 10,
-    "community_name": "Community 10",
+    "community": 1,
+    "community_name": "Community 1",
     "file_type": "concept",
-    "norm_label": "چرخه منبع رسمی تا assertion محتوایی mcp",
+    "norm_label": "ازمون ثابت ۲۰ سوال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance",
     "source_evidence": [
       {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "76",
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "236-237",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "236-237"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "236-237"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_acceptance_live_vs_offline",
+    "label": "تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance",
+    "_origin": "semantic",
+    "community": 1,
+    "community_name": "Community 1",
+    "file_type": "concept",
+    "norm_label": "تفکیک پذیرش زنده از ازمون افلاین و fixture — live vs offline acceptance",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "212,226",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "212,226"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "212,226"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance",
+    "label": "تفکیک رزرو، dispatch و provenance",
+    "_origin": "semantic",
+    "community": 1,
+    "community_name": "Community 1",
+    "file_type": "concept",
+    "norm_label": "تفکیک رزرو، dispatch و provenance",
+    "rationale": "رزرو مصرف نیست؛ هر retry/hop dispatch جدا دارد و مقصد، redirect_chain، source_url، hash و زمان ثبت می‌شوند؛ بدون مجوز دقیق fail-closed بماند.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "247-250",
         "claim_status": null
       },
       {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "247-250"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "247-250"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring",
+    "label": "آزمون ثابت و طبقه‌بندی شکاف",
+    "_origin": "semantic",
+    "community": 1,
+    "community_name": "Community 1",
+    "file_type": "concept",
+    "norm_label": "ازمون ثابت و طبقه‌بندی شکاف",
+    "rationale": "پرسش، plan، قواعد ابزار و rubric ثابت بمانند؛ پنج معیار صفر تا دو امتیاز پاسخ را می‌سازند و علل کسر جدا و سازگار گزارش شوند.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "234-242",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "234-242"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "234-242"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_freeze_integrity",
+    "label": "حفظ Freeze و رد قبولی صوری",
+    "_origin": "semantic",
+    "community": 1,
+    "community_name": "Community 1",
+    "file_type": "concept",
+    "norm_label": "حفظ freeze و رد قبولی صوری",
+    "rationale": "freeze تاریخی byte-for-byte حفظ و نسخه جدید جدا ساخته شود؛ SKIP، NOT_RUN و وضعیت نامعلوم PASS نیستند و معیار freezeشده تغییر نمی‌کند.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "251-254",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "251-254"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "251-254"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_grouped_reads_cache_freshness",
+    "label": "Read گروهی، Cache و تازگی",
+    "_origin": "semantic",
+    "community": 1,
+    "community_name": "Community 1",
+    "file_type": "concept",
+    "norm_label": "read گروهی، cache و تازگی",
+    "rationale": "Read مستقل و وابسته طبق رفتار مصوب؛ سهمیه اجرای میزبان سقف مصنوعی محصول نیست؛ Cache منشأ و تازگی هر قلم را حفظ کند؛ نیاز نداشتن یک پروفایل مجوز حذف رفتار مصوب نیست.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "161-173",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "161-173"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "161-173"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_historical_run_identity",
+    "label": "شناسه اجرا، deadline و مقایسه تاریخی",
+    "_origin": "semantic",
+    "community": 1,
+    "community_name": "Community 1",
+    "file_type": "concept",
+    "norm_label": "شناسه اجرا، deadline و مقایسه تاریخی",
+    "rationale": "برای اجرای تازه run_id، deadline آینده، شناسه‌ها و شاهد خام همان اجرا ثبت شوند؛ ورودی تاریخی ناموجود مقایسه مستقیم را بی‌اعتبار می‌کند.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "195-198",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "195-198"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "195-198"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels",
+    "label": "سطوح شاهد پذیرش MCP",
+    "_origin": "semantic",
+    "community": 1,
+    "community_name": "Community 1",
+    "file_type": "concept",
+    "norm_label": "سطوح شاهد پذیرش mcp",
+    "rationale": "اجرای MCP/STDIO واقعی، پاسخ ابزار و تطبیق منبع لازم است؛ fixture، replay، smoke و CI مکمل‌اند و جای شاهد زنده یا Gold را نمی‌گیرند. علاوه بر این سه سطح L1/L2/L3 جدا و کفایت رفتار و assertion مستقل الزامی است.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "174-175,178-212,223-232",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "174-175,178-212,223-232"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "174-175,178-212,223-232"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
+    "label": "شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash",
+    "_origin": "semantic",
+    "community": 1,
+    "community_name": "Community 1",
+    "file_type": "concept",
+    "norm_label": "شاهد بایت خام، url نهایی، زمان، http/tls و sha-256 — raw-response evidence hash",
+    "rationale": "بایت خام، URL نهایی، زمان، وضعیت HTTP/TLS، اندازه و SHA-256 ثبت شوند؛ hash از بایت خام محاسبه و منشأ هر دریافت جدا نگه داشته شود.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "50-60",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "52,58"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "52,58"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_rea_vs_html_parser",
+    "label": "تفکیک تحلیل REA از parser مستقیم HTML",
+    "_origin": "semantic",
+    "community": 1,
+    "community_name": "Community 1",
+    "file_type": "concept",
+    "norm_label": "تفکیک تحلیل rea از parser مستقیم html",
+    "rationale": "وضعیت provider/CLI/CDP، دریافت خام HTML و استخراج parser سه شاهد جدا هستند؛ تحلیل HTML با GET معتبر، تحلیل REA نیست و نبود REA نبود داده منبع را ثابت نمی‌کند.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "66-69",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "66-69"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "66-69"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_response_framing_size_schema",
+    "label": "اعتبارسنجی framing، اندازه و schema پاسخ — response framing, size and schema",
+    "_origin": "semantic",
+    "community": 1,
+    "community_name": "Community 1",
+    "file_type": "concept",
+    "norm_label": "اعتبارسنجی framing، اندازه و schema پاسخ — response framing, size and schema",
+    "rationale": "سقف حجم حین دریافت و framing کامل مستقل از JSON/schema سنجیده شود؛ HTTP 200 یا parse موفق به‌تنهایی پاسخ کامل و معتبر نیست.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "51-59",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "53-56"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "53-56"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_retrieval_quality",
+    "label": "کیفیت بازیابی و پاسخ منبع‌دار",
+    "_origin": "semantic",
+    "community": 1,
+    "community_name": "Community 1",
+    "file_type": "concept",
+    "norm_label": "کیفیت بازیابی و پاسخ منبع‌دار",
+    "rationale": "بازیابی متن فارسی، ranking/snippet و محدوده بانک را بسنجد؛ سلامت MCP، صحت داده، پوشش و موفقیت کاربردی مستقل‌اند و پاسخ منفی منبع‌دار آزمون مثبت نیست.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "170-175,178-194",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "170-175,178-194"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "170-175,178-194"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_runtime_evidence_and_trace",
+    "label": "شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace",
+    "_origin": "semantic",
+    "community": 1,
+    "community_name": "Community 1",
+    "file_type": "concept",
+    "norm_label": "شاهد مسیر اجرای واقعی با trace و ازمون مثبت — runtime evidence and trace",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "136,230",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "136,230"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "136,230"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke",
+    "label": "تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke",
+    "_origin": "semantic",
+    "community": 1,
+    "community_name": "Community 1",
+    "file_type": "concept",
+    "norm_label": "تفکیک ازمون معنایی از smoke و tools/list — semantic tests vs smoke",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "178,180,183,186-190",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "178,180,183,186-190"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "178,180,183,186-190"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
+    "label": "تفکیک لایه‌های خطای شبکه و منبع",
+    "_origin": "semantic",
+    "community": 1,
+    "community_name": "Community 1",
+    "file_type": "concept",
+    "norm_label": "تفکیک لایه‌های خطای شبکه و منبع",
+    "rationale": "DNS، TCP، TLS، HTTP، gateway، redirect و ابزار جدا ثبت شوند؛ HTTP 200 یا شکست یک Client به‌تنهایی صحت محتوا، خرابی بانک یا اتصال مستقیم به origin را ثابت نمی‌کند.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "48-65",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "48-65"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "48-65"
+  },
+  {
+    "id": "playbook_20q_plan_requires_owner_alignment",
+    "label": "طرح آزمون ۲۰سؤالی نیازمند تثبیت متن و پارامترهاست",
+    "_origin": "semantic",
+    "community": 1,
+    "community_name": "Community 1",
+    "file_type": "concept",
+    "norm_label": "طرح ازمون ۲۰سوالی نیازمند تثبیت متن و پارامترهاست",
+    "source_evidence": [
+      {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "76"
+        "source_location": "264",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "264"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "76"
+    "source_location": "264"
   },
   {
-    "id": "docs_shahab_mcp_engineering_lessons_c06_persian_search_scope_ranking",
-    "label": "جست‌وجوی فارسی، رتبه‌بندی، snippet و محدودهٔ بانک (C06) — Persian search scope and ranking",
+    "id": "playbook_acceptance_run_identity_deadline",
+    "label": "هویت و deadline اجرای آزمون تاریخی",
     "_origin": "semantic",
-    "community": 10,
-    "community_name": "Community 10",
+    "community": 1,
+    "community_name": "Community 1",
     "file_type": "concept",
-    "norm_label": "جست‌وجوی فارسی، رتبه‌بندی، snippet و محدوده بانک (c06) — persian search scope and ranking",
+    "norm_label": "هویت و deadline اجرای ازمون تاریخی",
     "source_evidence": [
       {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "108,172",
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "199",
         "claim_status": "EXTRACTED"
       },
       {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "108,172"
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "199"
       }
     ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "108,172"
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "199"
   },
   {
-    "id": "docs_shahab_mcp_engineering_lessons_c07_content_root_selector_fallback",
-    "label": "ریشهٔ محتوا، selector، fallback و warning (C07) — content root and selector fallback",
+    "id": "playbook_acceptance_uses_raw_tool_answers",
+    "label": "پاسخ پذیرش باید به دادهٔ ابزار متصل باشد",
     "_origin": "semantic",
-    "community": 10,
-    "community_name": "Community 10",
+    "community": 1,
+    "community_name": "Community 1",
     "file_type": "concept",
-    "norm_label": "ریشه محتوا، selector، fallback و warning (c07) — content root and selector fallback",
+    "norm_label": "پاسخ پذیرش باید به داده ابزار متصل باشد",
     "source_evidence": [
       {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "103,172",
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "260",
         "claim_status": "EXTRACTED"
       },
       {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "103,172"
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "260"
       }
     ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "103,172"
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "260"
   },
   {
-    "id": "docs_shahab_mcp_engineering_lessons_financial_conflicts_and_missing_values",
-    "label": "تفکیک تعارض، مقدار مفقود، شکست استخراج، صفر و null — financial conflicts and missing values",
+    "id": "playbook_existing_project_repair_stages",
+    "label": "مراحل مستقل اصلاح پروژهٔ موجود",
     "_origin": "semantic",
-    "community": 10,
-    "community_name": "Community 10",
+    "community": 1,
+    "community_name": "Community 1",
     "file_type": "concept",
-    "norm_label": "تفکیک تعارض، مقدار مفقود، شکست استخراج، صفر و null — financial conflicts and missing values",
+    "norm_label": "مراحل مستقل اصلاح پروژه موجود",
     "source_evidence": [
       {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "87,89-90",
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "97",
         "claim_status": "EXTRACTED"
       },
       {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "87,89-90"
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "97"
       }
     ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "87,89-90"
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "97"
   },
   {
-    "id": "docs_shahab_mcp_engineering_lessons_financial_field_semantics",
-    "label": "معنای فیلدهای مالی: مبلغ، واحد، نرخ، مدت و قید — financial field semantics",
+    "id": "docs_shahab_mcp_engineering_lessons_host_owned_budget",
+    "label": "بودجه تجمعی با مرجعیت میزبان",
     "_origin": "semantic",
-    "community": 10,
-    "community_name": "Community 10",
-    "file_type": "concept",
-    "norm_label": "معنای فیلدهای مالی: مبلغ، واحد، نرخ، مدت و قید — financial field semantics",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "83,88",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "83,88"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "83,88"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction",
-    "label": "استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction",
-    "_origin": "semantic",
-    "community": 10,
-    "community_name": "Community 10",
-    "file_type": "concept",
-    "norm_label": "استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "80",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "80"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "80"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links",
-    "label": "حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links",
-    "_origin": "semantic",
-    "community": 10,
-    "community_name": "Community 10",
-    "file_type": "concept",
-    "norm_label": "حفظ محتوای صفحه index و پیوندهای فرزند — index content and child links",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "81",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "81"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "81"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_no_http_200_assumption",
-    "label": "HTTP 200 به‌تنهایی اعتبار محتوا را ثابت نمی‌کند",
-    "_origin": "semantic",
-    "community": 10,
-    "community_name": "Community 10",
+    "community": 1,
+    "community_name": "Community 1",
     "file_type": "rationale",
-    "norm_label": "http 200 به‌تنهایی اعتبار محتوا را ثابت نمی‌کند",
-    "rationale": "صفحهٔ خطا با HTTP 200 باید رد شود.",
+    "norm_label": "بودجه تجمعی با مرجعیت میزبان",
+    "rationale": "میزبان پیش از شبکه سهمیه را اتمیک رزرو کند؛ رزرو، dispatch، بایت و تسویه جدا ثبت شوند و وضعیت میان Clientها و processها پایدار باشد. caller نتواند سهمیه را افزایش یا reset کند.",
     "source_evidence": [
       {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "76,81",
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "110-113",
         "claim_status": null
       },
       {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "110-113"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "110-113"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_live_test_and_security_gate",
+    "label": "آزمون محتوایی زنده و gate امنیتی transport — live test and security gate",
+    "_origin": "semantic",
+    "community": 10,
+    "community_name": "Community 10",
+    "file_type": "concept",
+    "norm_label": "ازمون محتوایی زنده و gate امنیتی transport — live test and security gate",
+    "source_evidence": [
+      {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "76,81"
+        "source_location": "204,206-207",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "204,206-207"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "76,81"
+    "source_location": "204,206-207"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_approved_optional_scope",
+    "label": "اختیاری صریح مصوب و فقدان منبع مستقل — optional capability",
+    "_origin": "semantic",
+    "community": 10,
+    "community_name": "Community 10",
+    "file_type": "concept",
+    "norm_label": "اختیاری صریح مصوب و فقدان منبع مستقل — optional capability",
+    "rationale": "فقدان منبع اختیاری فقط با شاهد مستقل و معیار مصوب؛ محدودیت واقعی منبع از parser جدا؛ شکاف الزامی PARTIAL/BLOCKED یا وضعیت واقعی؛ خارج دامنه Q07.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "224"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "224"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_lessons_required_test_families",
+    "label": "همه آزمون‌های مصوب رفتار — positive negative boundary combination",
+    "_origin": "semantic",
+    "community": 10,
+    "community_name": "Community 10",
+    "file_type": "concept",
+    "norm_label": "همه ازمون‌های مصوب رفتار — positive negative boundary combination",
+    "rationale": "همه رفتارها با oracle مستقل؛ مجری حق تعیین یک‌طرفه کفایت یا تغییر لازم‌ها ندارد؛ بازاستفاده معتبر رگرسیون.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "190"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "190"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_parser_assertion_complete",
+    "label": "رگرسیون parser با assertion مستقل همه رفتارها — parser regression",
+    "_origin": "semantic",
+    "community": 10,
+    "community_name": "Community 10",
+    "file_type": "concept",
+    "norm_label": "رگرسیون parser با assertion مستقل همه رفتارها — parser regression",
+    "rationale": "raw همان بانک، نرخ/واحد/قید/جدول/PDF/XML/UTF8 طبق معیار مصوب؛ داده مصنوعی با oracle مستقل فنی مجاز، نه جای شاهد زنده.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "206"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "206"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_q04_behavior_traceability",
+    "label": "Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability",
+    "_origin": "semantic",
+    "community": 10,
+    "community_name": "Community 10",
+    "file_type": "concept",
+    "norm_label": "q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability",
+    "rationale": "الزام → رفتار → مسیر واقعی کد → آزمون → assertion/انتظار → شاهد → نتیجه؛ مخرج ثابت؛ نمونه، پروفایل، شمارش و round-trip خودسازگار اثبات کل نیست؛ قابلیت عمومی با نیاز یک بانک محدود نمی‌شود.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "144"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "144"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_security_test_reuse",
+    "label": "بازاستفاده آزمون امنیت فقط برای مسیر مشترک — shared test coverage",
+    "_origin": "semantic",
+    "community": 10,
+    "community_name": "Community 10",
+    "file_type": "concept",
+    "norm_label": "بازاستفاده ازمون امنیت فقط برای مسیر مشترک — shared test coverage",
+    "rationale": "نگاشت واقعی به همه الزامات؛ bypass و رفتار متمایز طبق معیار مستقل؛ تعداد اجرا معیار کفایت نیست؛ POST خواندنی دقیق SD-D02 و رد Write برقرار.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "205"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "205"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_source_scope_and_fields",
+    "label": "فیلد تخصصی خدمت طبق قرارداد مصوب — required service fields",
+    "_origin": "semantic",
+    "community": 10,
+    "community_name": "Community 10",
+    "file_type": "concept",
+    "norm_label": "فیلد تخصصی خدمت طبق قرارداد مصوب — required service fields",
+    "rationale": "fallback صادقانه؛ نقص فیلد الزامی PASS نیست؛ index و روابط فرزند حفظ.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "116"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "116"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_six_stdio_user_journeys",
+    "label": "شش گردش پذیرش واقعی MCP/STDIO — six STDIO user journeys",
+    "_origin": "semantic",
+    "community": 10,
+    "community_name": "Community 10",
+    "file_type": "concept",
+    "norm_label": "شش گردش پذیرش واقعی mcp/stdio — six stdio user journeys",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "208",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "208"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "208"
   },
   {
     "id": "docs_bank_public_mcp_development_playbook_mission_owner_scope",
@@ -1558,16 +1659,16 @@
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "272-280",
+        "source_location": "288-296",
         "claim_status": null
       },
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "272-280"
+        "source_location": "288-296"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "272-280"
+    "source_location": "288-296"
   },
   {
     "id": "docs_bank_public_mcp_development_playbook_no_false_pass_partial",
@@ -1604,16 +1705,16 @@
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "280",
+        "source_location": "296",
         "claim_status": null
       },
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "280"
+        "source_location": "296"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "280"
+    "source_location": "296"
   },
   {
     "id": "docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven",
@@ -1627,16 +1728,16 @@
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "7,45-68,272-280",
+        "source_location": "7,45-68,288-296",
         "claim_status": null
       },
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "7,45-68,272-280"
+        "source_location": "7,45-68,288-296"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "7,45-68,272-280"
+    "source_location": "7,45-68,288-296"
   },
   {
     "id": "docs_bank_public_mcp_development_playbook_separate_bank_state",
@@ -2065,232 +2166,157 @@
     "source_location": "243-246"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_20q_plan_and_rubric",
-    "label": "طرح و rubric آزمون ۲۰ سؤال، پنج معیار و امتیاز /200 — 20-question plan and rubric",
+    "id": "docs_bank_public_mcp_development_playbook_quality_execution_budget_not_product_cap",
+    "label": "بودجه اجرا با سقف قابلیت عمومی متفاوت است — runtime budget vs product cap",
     "_origin": "semantic",
     "community": 2,
     "community_name": "Community 2",
     "file_type": "concept",
-    "norm_label": "طرح و rubric ازمون ۲۰ سوال، پنج معیار و امتیاز /200 — 20-question plan and rubric",
+    "norm_label": "بودجه اجرا با سقف قابلیت عمومی متفاوت است — runtime budget vs product cap",
+    "rationale": "سهمیه یک اجرای مجاز مجوز سقف مصنوعی ظرفیت عمومی نیست؛ پیکربندی باید دامنه مصوب را پشتیبانی کند؛ منابع نامحدود و unsafe مجاز نیست.",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "240,242",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "240,242"
+        "source_location": "154",
+        "source_change_review": {
+          "154": "Prior no-arbitrary-limits retained and extended to designer and reviewer"
+        }
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "240,242"
+    "source_location": "154"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_acceptance_criteria_axes",
-    "label": "محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes",
+    "id": "docs_bank_public_mcp_development_playbook_quality_existing_workflow_and_history",
+    "label": "بازاستفاده plan و ledger و حفظ تاریخچه معیار — existing workflow",
     "_origin": "semantic",
     "community": 2,
     "community_name": "Community 2",
     "file_type": "concept",
-    "norm_label": "محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes",
+    "norm_label": "بازاستفاده plan و ledger و حفظ تاریخچه معیار — existing workflow",
+    "rationale": "مالکیت نسخه مصوب از کد مجری جدا؛ plan، ماتریس، checkpoint و ledger موجود؛ در مأموریت جاری فاقد معیار L3 باز و نسخه تکمیلی مصوب؛ پذیرش پیشین خودکار تأیید/رد نشود.",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "213-220,222",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "213-220,222"
+        "source_location": "156"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "213-220,222"
+    "source_location": "156"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_live_test_and_security_gate",
-    "label": "آزمون محتوایی زنده و gate امنیتی transport — live test and security gate",
+    "id": "docs_bank_public_mcp_development_playbook_quality_governance",
+    "label": "حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance",
     "_origin": "semantic",
     "community": 2,
     "community_name": "Community 2",
     "file_type": "concept",
-    "norm_label": "ازمون محتوایی زنده و gate امنیتی transport — live test and security gate",
+    "norm_label": "حاکمیت کیفیت ماموریت و دامنه مصوب — q01–q09 mission quality governance",
+    "rationale": "همه مأموریت‌های بانک، جعبه‌ابزار، هارنس و قالب؛ دامنه عمومی فراتر از نمونه بانک؛ ابهام مجوز حذف الزام نیست؛ قیود مصوب امنیت و معماری و بودجه حفظ می‌شوند.",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "204,206-207",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "204,206-207"
+        "source_location": "136"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "204,206-207"
+    "source_location": "136"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_approved_optional_scope",
-    "label": "اختیاری صریح مصوب و فقدان منبع مستقل — optional capability",
+    "id": "docs_bank_public_mcp_development_playbook_quality_lessons_governance_precedence",
+    "label": "تقدم قواعد حاکمیت بر توصیه‌های تاریخی — governance precedence",
     "_origin": "semantic",
     "community": 2,
     "community_name": "Community 2",
     "file_type": "concept",
-    "norm_label": "اختیاری صریح مصوب و فقدان منبع مستقل — optional capability",
-    "rationale": "فقدان منبع اختیاری فقط با شاهد مستقل و معیار مصوب؛ محدودیت واقعی منبع از parser جدا؛ شکاف الزامی PARTIAL/BLOCKED یا وضعیت واقعی؛ خارج دامنه Q07.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "224"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "224"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_l1_implementation",
-    "label": "L1 وجود پیاده‌سازی در مسیر واقعی محصول — implementation presence",
-    "_origin": "semantic",
-    "community": 2,
-    "community_name": "Community 2",
-    "file_type": "concept",
-    "norm_label": "l1 وجود پیاده‌سازی در مسیر واقعی محصول — implementation presence",
-    "rationale": "مسیر واقعی محصول و artifact مورد آزمون باید وجود داشته باشد.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "148"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "148"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_l2_required_tests",
-    "label": "L2 اجرای موفق همه آزمون‌های الزامی مصوب — execution success",
-    "_origin": "semantic",
-    "community": 2,
-    "community_name": "Community 2",
-    "file_type": "concept",
-    "norm_label": "l2 اجرای موفق همه ازمون‌های الزامی مصوب — execution success",
-    "rationale": "اجرای همه آزمون‌های مقرر در محیط لازم؛ شکست یا اجرا نشدن پنهان نشود.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "148"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "148"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_l3_adequacy",
-    "label": "L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy",
-    "_origin": "semantic",
-    "community": 2,
-    "community_name": "Community 2",
-    "file_type": "concept",
-    "norm_label": "l3 کفایت پیاده‌سازی و ازمون در کل دامنه — semantic adequacy",
-    "rationale": "سورس، assertion، داده آزمون، oracle، رفتار و تعاملات در برابر الزام و استاندارد بررسی شوند؛ CI سبز و شمارش جای حکم مستقل نیست.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "148"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "148"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_l3_review_evidence",
-    "label": "شش حکم مستقل و شواهد ممیز — review evidence",
-    "_origin": "semantic",
-    "community": 2,
-    "community_name": "Community 2",
-    "file_type": "concept",
-    "norm_label": "شش حکم مستقل و شواهد ممیز — review evidence",
-    "rationale": "یافته و علت هر محور؛ نامعلوم/ناقص یا شاهد مفقود PASS نیست؛ همه محورها و L1/L2 لازم؛ کنترل بایتی کافی نیست.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "173"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "173"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_lessons_positive_witness",
-    "label": "یک شاهد مثبت فقط رفتار آزموده‌شده را ثابت می‌کند — witness sufficiency",
-    "_origin": "semantic",
-    "community": 2,
-    "community_name": "Community 2",
-    "file_type": "concept",
-    "norm_label": "یک شاهد مثبت فقط رفتار ازموده‌شده را ثابت می‌کند — witness sufficiency",
-    "rationale": "برای همه رفتارهای الزامی شاهد و assertion مستقل؛ کفایت قابلیت مرکب در L3؛ replay و آزمون منفی جای live نیست.",
+    "norm_label": "تقدم قواعد حاکمیت بر توصیه‌های تاریخی — governance precedence",
+    "rationale": "حداقل پیاده‌سازی، صرفه‌جویی و نمونه‌برداری تنها با حفظ تمام رفتارهای مصوب معتبر؛ اختیار تقلیل الزام و تأیید استثنا به مجری واگذار نمی‌شود.",
     "source_evidence": [
       {
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "180"
+        "source_location": "176"
       }
     ],
     "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "180"
+    "source_location": "176"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_lessons_required_test_families",
-    "label": "همه آزمون‌های مصوب رفتار — positive negative boundary combination",
+    "id": "docs_bank_public_mcp_development_playbook_quality_lessons_metrics",
+    "label": "شاخص عملکرد با مخرج و آستانه مصوب — measurement governance",
     "_origin": "semantic",
     "community": 2,
     "community_name": "Community 2",
     "file_type": "concept",
-    "norm_label": "همه ازمون‌های مصوب رفتار — positive negative boundary combination",
-    "rationale": "همه رفتارها با oracle مستقل؛ مجری حق تعیین یک‌طرفه کفایت یا تغییر لازم‌ها ندارد؛ بازاستفاده معتبر رگرسیون.",
+    "norm_label": "شاخص عملکرد با مخرج و استانه مصوب — measurement governance",
+    "rationale": "دقت، پوشش، موفقیت، درخواست و حجم طبق معیار؛ تغییر مخرج/آستانه ممنوع؛ سرعت بدون صحت و پوشش کافی نیست.",
     "source_evidence": [
       {
         "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "190"
+        "source_location": "270"
       }
     ],
     "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "190"
+    "source_location": "270"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_parser_assertion_complete",
-    "label": "رگرسیون parser با assertion مستقل همه رفتارها — parser regression",
+    "id": "docs_bank_public_mcp_development_playbook_quality_lessons_ocr_scope",
+    "label": "OCR روش مهندسی است نه مجوز حذف پوشش — OCR completeness",
     "_origin": "semantic",
     "community": 2,
     "community_name": "Community 2",
     "file_type": "concept",
-    "norm_label": "رگرسیون parser با assertion مستقل همه رفتارها — parser regression",
-    "rationale": "raw همان بانک، نرخ/واحد/قید/جدول/PDF/XML/UTF8 طبق معیار مصوب؛ داده مصنوعی با oracle مستقل فنی مجاز، نه جای شاهد زنده.",
+    "norm_label": "ocr روش مهندسی است نه مجوز حذف پوشش — ocr completeness",
+    "rationale": "PDF/XLSX عمومی؛ متن ناخوانا معتبر نیست؛ اگر رفتار مصوب بدون OCR یا روش دیگر محقق نشود نقص باز است.",
     "source_evidence": [
       {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "206"
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "106"
       }
     ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "206"
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "106"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_q04_behavior_traceability",
-    "label": "Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability",
+    "id": "docs_bank_public_mcp_development_playbook_quality_q01_roles",
+    "label": "Q01 تفکیک مسئولیت طراحی، اجرا و پذیرش — separation of duties",
     "_origin": "semantic",
     "community": 2,
     "community_name": "Community 2",
     "file_type": "concept",
-    "norm_label": "q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability",
-    "rationale": "الزام → رفتار → مسیر واقعی کد → آزمون → assertion/انتظار → شاهد → نتیجه؛ مخرج ثابت؛ نمونه، پروفایل، شمارش و round-trip خودسازگار اثبات کل نیست؛ قابلیت عمومی با نیاز یک بانک محدود نمی‌شود.",
+    "norm_label": "q01 تفکیک مسيولیت طراحی، اجرا و پذیرش — separation of duties",
+    "rationale": "مالک تصویب؛ ChatGPT طراحی مستقل و ممیزی خود معیار/سورس/آزمون؛ Codex پیاده‌سازی محصول و کد آزمون/runner جدید، اجرا و پیشنهاد، نه پذیرش.",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "144"
+        "source_location": "138",
+        "source_change_review": {
+          "138": "Roles retained; executor implements new tests; designer audits own criteria"
+        }
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "144"
+    "source_location": "138"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_q03_no_test_weakening",
+    "label": "Q03 ممنوعیت تقلیل آزمون و معیار توسط مجری — no weakening",
+    "_origin": "semantic",
+    "community": 2,
+    "community_name": "Community 2",
+    "file_type": "concept",
+    "norm_label": "q03 ممنوعیت تقلیل ازمون و معیار توسط مجری — no weakening",
+    "rationale": "تعریف مصوب و آزمون مرجع تاریخی محافظت می‌شوند؛ مجری کد آزمون جدید را طبق مشخصات ثابت می‌نویسد؛ تغییر اثرگذار Q07.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "142",
+        "source_change_review": {
+          "142": "Frozen criteria and old tests protected; executor writes new tests against criteria"
+        }
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "142"
   },
   {
     "id": "docs_bank_public_mcp_development_playbook_quality_q05_independent_oracle",
@@ -2311,368 +2337,11 @@
     "source_location": "146"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_q06_three_levels",
-    "label": "Q06 اعتبارسنجی سه سطح مستقل L1 L2 L3 — independent validation",
-    "_origin": "semantic",
-    "community": 2,
-    "community_name": "Community 2",
-    "file_type": "concept",
-    "norm_label": "q06 اعتبارسنجی سه سطح مستقل l1 l2 l3 — independent validation",
-    "rationale": "برای هر الزام سه حکم جدا با شاهد و نسخه؛ هیچ سطح جای سطح دیگر نیست؛ گیت‌های زنده، امنیت و رگرسیون جدا؛ شواهد معتبر نامتأثر قابل بازاستفاده؛ ممیزی فقط‌خواندنی بدون شاهد UNVERIFIED.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "148"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "148"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_r17_fixture_fidelity",
-    "label": "وفاداری ساختاری fixture به شاهد — fixture fidelity",
-    "_origin": "semantic",
-    "community": 2,
-    "community_name": "Community 2",
-    "file_type": "concept",
-    "norm_label": "وفاداری ساختاری fixture به شاهد — fixture fidelity",
-    "rationale": "ویژگی‌های مؤثر capture هنگام پالایش راز حفظ شوند؛ تفاوت عمدی مستند؛ داده مصنوعی جای live یا جامعیت نیست.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "292"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "292"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_security_test_reuse",
-    "label": "بازاستفاده آزمون امنیت فقط برای مسیر مشترک — shared test coverage",
-    "_origin": "semantic",
-    "community": 2,
-    "community_name": "Community 2",
-    "file_type": "concept",
-    "norm_label": "بازاستفاده ازمون امنیت فقط برای مسیر مشترک — shared test coverage",
-    "rationale": "نگاشت واقعی به همه الزامات؛ bypass و رفتار متمایز طبق معیار مستقل؛ تعداد اجرا معیار کفایت نیست؛ POST خواندنی دقیق SD-D02 و رد Write برقرار.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "205"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "205"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_source_scope_and_fields",
-    "label": "فیلد تخصصی خدمت طبق قرارداد مصوب — required service fields",
-    "_origin": "semantic",
-    "community": 2,
-    "community_name": "Community 2",
-    "file_type": "concept",
-    "norm_label": "فیلد تخصصی خدمت طبق قرارداد مصوب — required service fields",
-    "rationale": "fallback صادقانه؛ نقص فیلد الزامی PASS نیست؛ index و روابط فرزند حفظ.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "116"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "116"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_six_stdio_user_journeys",
-    "label": "شش گردش پذیرش واقعی MCP/STDIO — six STDIO user journeys",
-    "_origin": "semantic",
-    "community": 2,
-    "community_name": "Community 2",
-    "file_type": "concept",
-    "norm_label": "شش گردش پذیرش واقعی mcp/stdio — six stdio user journeys",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "208",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "208"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "208"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_20_question_acceptance",
-    "label": "آزمون ثابت ۲۰ سؤال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance",
-    "_origin": "semantic",
-    "community": 2,
-    "community_name": "Community 2",
-    "file_type": "concept",
-    "norm_label": "ازمون ثابت ۲۰ سوال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "236-237",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "236-237"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "236-237"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_acceptance_live_vs_offline",
-    "label": "تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance",
-    "_origin": "semantic",
-    "community": 2,
-    "community_name": "Community 2",
-    "file_type": "concept",
-    "norm_label": "تفکیک پذیرش زنده از ازمون افلاین و fixture — live vs offline acceptance",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "212,226",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "212,226"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "212,226"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_runtime_evidence_and_trace",
-    "label": "شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace",
-    "_origin": "semantic",
-    "community": 2,
-    "community_name": "Community 2",
-    "file_type": "concept",
-    "norm_label": "شاهد مسیر اجرای واقعی با trace و ازمون مثبت — runtime evidence and trace",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "136,230",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "136,230"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "136,230"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_tests_semantic_vs_smoke",
-    "label": "تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke",
-    "_origin": "semantic",
-    "community": 2,
-    "community_name": "Community 2",
-    "file_type": "concept",
-    "norm_label": "تفکیک ازمون معنایی از smoke و tools/list — semantic tests vs smoke",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "178,180,183,186-190",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "178,180,183,186-190"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "178,180,183,186-190"
-  },
-  {
-    "id": "playbook_acceptance_uses_raw_tool_answers",
-    "label": "پاسخ پذیرش باید به دادهٔ ابزار متصل باشد",
-    "_origin": "semantic",
-    "community": 2,
-    "community_name": "Community 2",
-    "file_type": "concept",
-    "norm_label": "پاسخ پذیرش باید به داده ابزار متصل باشد",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "244",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "244"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "244"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_execution_budget_not_product_cap",
-    "label": "بودجه اجرا با سقف قابلیت عمومی متفاوت است — runtime budget vs product cap",
-    "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
-    "file_type": "concept",
-    "norm_label": "بودجه اجرا با سقف قابلیت عمومی متفاوت است — runtime budget vs product cap",
-    "rationale": "سهمیه یک اجرای مجاز مجوز سقف مصنوعی ظرفیت عمومی نیست؛ پیکربندی باید دامنه مصوب را پشتیبانی کند؛ منابع نامحدود و unsafe مجاز نیست.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "154",
-        "source_change_review": {
-          "154": "Prior no-arbitrary-limits retained and extended to designer and reviewer"
-        }
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "154"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_existing_workflow_and_history",
-    "label": "بازاستفاده plan و ledger و حفظ تاریخچه معیار — existing workflow",
-    "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
-    "file_type": "concept",
-    "norm_label": "بازاستفاده plan و ledger و حفظ تاریخچه معیار — existing workflow",
-    "rationale": "مالکیت نسخه مصوب از کد مجری جدا؛ plan، ماتریس، checkpoint و ledger موجود؛ در مأموریت جاری فاقد معیار L3 باز و نسخه تکمیلی مصوب؛ پذیرش پیشین خودکار تأیید/رد نشود.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "156"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "156"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_governance",
-    "label": "حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance",
-    "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
-    "file_type": "concept",
-    "norm_label": "حاکمیت کیفیت ماموریت و دامنه مصوب — q01–q09 mission quality governance",
-    "rationale": "همه مأموریت‌های بانک، جعبه‌ابزار، هارنس و قالب؛ دامنه عمومی فراتر از نمونه بانک؛ ابهام مجوز حذف الزام نیست؛ قیود مصوب امنیت و معماری و بودجه حفظ می‌شوند.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "136"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "136"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_lessons_governance_precedence",
-    "label": "تقدم قواعد حاکمیت بر توصیه‌های تاریخی — governance precedence",
-    "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
-    "file_type": "concept",
-    "norm_label": "تقدم قواعد حاکمیت بر توصیه‌های تاریخی — governance precedence",
-    "rationale": "حداقل پیاده‌سازی، صرفه‌جویی و نمونه‌برداری تنها با حفظ تمام رفتارهای مصوب معتبر؛ اختیار تقلیل الزام و تأیید استثنا به مجری واگذار نمی‌شود.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "176"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "176"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_lessons_metrics",
-    "label": "شاخص عملکرد با مخرج و آستانه مصوب — measurement governance",
-    "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
-    "file_type": "concept",
-    "norm_label": "شاخص عملکرد با مخرج و استانه مصوب — measurement governance",
-    "rationale": "دقت، پوشش، موفقیت، درخواست و حجم طبق معیار؛ تغییر مخرج/آستانه ممنوع؛ سرعت بدون صحت و پوشش کافی نیست.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "270"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "270"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_lessons_ocr_scope",
-    "label": "OCR روش مهندسی است نه مجوز حذف پوشش — OCR completeness",
-    "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
-    "file_type": "concept",
-    "norm_label": "ocr روش مهندسی است نه مجوز حذف پوشش — ocr completeness",
-    "rationale": "PDF/XLSX عمومی؛ متن ناخوانا معتبر نیست؛ اگر رفتار مصوب بدون OCR یا روش دیگر محقق نشود نقص باز است.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "106"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "106"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_q01_roles",
-    "label": "Q01 تفکیک مسئولیت طراحی، اجرا و پذیرش — separation of duties",
-    "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
-    "file_type": "concept",
-    "norm_label": "q01 تفکیک مسيولیت طراحی، اجرا و پذیرش — separation of duties",
-    "rationale": "مالک تصویب؛ ChatGPT طراحی مستقل و ممیزی خود معیار/سورس/آزمون؛ Codex پیاده‌سازی محصول و کد آزمون/runner جدید، اجرا و پیشنهاد، نه پذیرش.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "138",
-        "source_change_review": {
-          "138": "Roles retained; executor implements new tests; designer audits own criteria"
-        }
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "138"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_q03_no_test_weakening",
-    "label": "Q03 ممنوعیت تقلیل آزمون و معیار توسط مجری — no weakening",
-    "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
-    "file_type": "concept",
-    "norm_label": "q03 ممنوعیت تقلیل ازمون و معیار توسط مجری — no weakening",
-    "rationale": "تعریف مصوب و آزمون مرجع تاریخی محافظت می‌شوند؛ مجری کد آزمون جدید را طبق مشخصات ثابت می‌نویسد؛ تغییر اثرگذار Q07.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "142",
-        "source_change_review": {
-          "142": "Frozen criteria and old tests protected; executor writes new tests against criteria"
-        }
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "142"
-  },
-  {
     "id": "docs_bank_public_mcp_development_playbook_quality_q07_change_control",
     "label": "Q07 تغییر رسمی معیار و استثنا — approved change control",
     "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
+    "community": 2,
+    "community_name": "Community 2",
     "file_type": "concept",
     "norm_label": "q07 تغییر رسمی معیار و استثنا — approved change control",
     "rationale": "مجری فقط پیشنهاد با متن، شاهد، مرجع، رفتار متأثر، گزینه‌ها، آثار و بازآزمون می‌دهد؛ بررسی ChatGPT و تأیید مالک، نسخه/هش تازه؛ تاریخ و شواهد نامتأثر حفظ؛ مانع به PASS تبدیل نشود.",
@@ -2686,29 +2355,11 @@
     "source_location": "150"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_q08_no_self_acceptance",
-    "label": "Q08 ممنوعیت خودپذیری و تصمیم نهایی مالک — no self acceptance",
-    "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
-    "file_type": "concept",
-    "norm_label": "q08 ممنوعیت خودپذیری و تصمیم نهایی مالک — no self acceptance",
-    "rationale": "PASS_NEW/PASS_EXISTING مجری ادعای نامزد؛ commit و artifact و معیار و شواهد؛ BLOCKED/SKIP/XFAIL/NOT_RUN به PASS تبدیل نشوند؛ فقط مالک merge/tag/release؛ استثنای مصوب جدا از PASS فنی.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "152"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "152"
-  },
-  {
     "id": "docs_bank_public_mcp_development_playbook_quality_q09_no_arbitrary_limits",
     "label": "Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction",
     "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
+    "community": 2,
+    "community_name": "Community 2",
     "file_type": "concept",
     "norm_label": "q09 منع محدودسازی خودسرانه و ازادی مهندسی — no arbitrary restriction",
     "rationale": "منع قید تقلیلی بدون شاهد و مصوبه بر طراح، مجری و ممیز نیز حاکم است؛ ضمیمه R17، امنیت و دامنه مصوب محفوظ.",
@@ -2725,11 +2376,29 @@
     "source_location": "154"
   },
   {
+    "id": "docs_bank_public_mcp_development_playbook_quality_r17_fixture_fidelity",
+    "label": "وفاداری ساختاری fixture به شاهد — fixture fidelity",
+    "_origin": "semantic",
+    "community": 2,
+    "community_name": "Community 2",
+    "file_type": "concept",
+    "norm_label": "وفاداری ساختاری fixture به شاهد — fixture fidelity",
+    "rationale": "ویژگی‌های مؤثر capture هنگام پالایش راز حفظ شوند؛ تفاوت عمدی مستند؛ داده مصنوعی جای live یا جامعیت نیست.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "308"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "308"
+  },
+  {
     "id": "docs_bank_public_mcp_development_playbook_quality_safe_stop_not_pass",
     "label": "توقف ایمن فوری و وضعیت واقعی مانع — safe stop is not pass",
     "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
+    "community": 2,
+    "community_name": "Community 2",
     "file_type": "concept",
     "norm_label": "توقف ایمن فوری و وضعیت واقعی مانع — safe stop is not pass",
     "rationale": "عملیات ناامن یا غیرمجاز فوری متوقف؛ بخش متأثر GAP/PARTIAL/BLOCKED/UNVERIFIED/FAIL/NOT_RUN و بخش مستقل مجاز در بودجه ادامه یابد؛ توقف مجوز حذف الزام نیست.",
@@ -2743,33 +2412,173 @@
     "source_location": "150"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_test_result_classes",
-    "label": "طبقه‌بندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes",
+    "id": "docs_bank_public_mcp_development_playbook_quality_test_accumulated_knowledge",
+    "label": "دانش انباشتی آزمون‌ها — cumulative test knowledge",
     "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
+    "community": 2,
+    "community_name": "Community 2",
     "file_type": "concept",
-    "norm_label": "طبقه‌بندی pass_live تا not_run و تفکیک نقص منبع/parser — test result classes",
+    "norm_label": "دانش انباشتی ازمون‌ها — cumulative test knowledge",
+    "rationale": "تاریخچه و تعهد پوشش رفتار معتبر حفظ می‌شود، نه اجرای ابدی تابع؛ نتیجه جانشین را PASS اجرای اصل گزارش نکن؛ معیار منسوخ با Q07.",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "224",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "224"
+        "source_location": "239"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "224"
+    "source_location": "239"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_test_behavior_coherence",
+    "label": "انسجام معنایی و عدم تناقض آزمون‌ها — test coherence",
+    "_origin": "semantic",
+    "community": 2,
+    "community_name": "Community 2",
+    "file_type": "concept",
+    "norm_label": "انسجام معنایی و عدم تناقض ازمون‌ها — test coherence",
+    "rationale": "شرایط، نسخه و سیاست یکسان نباید انتظار متضاد داشته باشند؛ تفاوت شرایط تناقض نیست؛ مرجع مستقل و Q07، ادامه کار مستقل.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "237"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "237"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_test_evolution_purpose",
+    "label": "مهندسی تکاملی آزمون‌ها — test evolution scope",
+    "_origin": "semantic",
+    "community": 2,
+    "community_name": "Community 2",
+    "file_type": "concept",
+    "norm_label": "مهندسی تکاملی ازمون‌ها — test evolution scope",
+    "rationale": "هدف افزایش قدرت کشف نقص و پوشش معتبر است؛ توسعه آزمون در چارچوب Q01–Q09، نه گیت موازی یا تغییر دامنه.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "235"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "235"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_test_execution_lanes",
+    "label": "تفکیک هدف و سطح اثبات آزمون — evidence-aware execution",
+    "_origin": "semantic",
+    "community": 2,
+    "community_name": "Community 2",
+    "file_type": "concept",
+    "norm_label": "تفکیک هدف و سطح اثبات ازمون — evidence-aware execution",
+    "rationale": "رگرسیون محصول، Wheel، کنترل تاریخی/هارنس، پذیرش مستقل؛ انتخاب متأثر و reuse شاهد نامتأثر؛ عدم خلط import یا OS و عدم live بدون مجوز.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "243"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "243"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_test_lightweight_traceability",
+    "label": "ردیابی سبک و بازنگری نظام آزمون — lean test traceability",
+    "_origin": "semantic",
+    "community": 2,
+    "community_name": "Community 2",
+    "file_type": "concept",
+    "norm_label": "ردیابی سبک و بازنگری نظام ازمون — lean test traceability",
+    "rationale": "ماتریس، ledger و Git موجود؛ بدون درصد یا سقف ثابت، سامانه و گیت موازی؛ Graphify در نقطه یکپارچه‌سازی، نه شرط هر تغییر.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "245"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "245"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_test_p03_engineering_cause",
+    "label": "ریشه هزینه و شاهد نامعتبر آزمون — test evidence pitfalls",
+    "_origin": "semantic",
+    "community": 2,
+    "community_name": "Community 2",
+    "file_type": "concept",
+    "norm_label": "ریشه هزینه و شاهد نامعتبر ازمون — test evidence pitfalls",
+    "rationale": "تعداد آزمون معیار کافی سلامت یا هزینه نیست؛ انباشت مکانیکی و تجمیع بی‌اثبات، شاهد نامعتبر می‌سازند؛ آزمون جامع لزوماً قوی‌تر نیست.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "301"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "301"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_test_p03_general_lesson",
+    "label": "درس عمومی تکامل مجموعه فعال — regression suite engineering",
+    "_origin": "semantic",
+    "community": 2,
+    "community_name": "Community 2",
+    "file_type": "concept",
+    "norm_label": "درس عمومی تکامل مجموعه فعال — regression suite engineering",
+    "rationale": "دانش و پوشش معتبر حفظ، بهینه‌سازی اجرا و حل تعارض با Q07؛ ردیابی نسخه و لایه شاهد؛ پایداری بدون گیت و محدودیت عمومی.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "303"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "303"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_test_sustainable_capacity",
+    "label": "پایداری اجرایی و اقتصادی آزمون — sustainable test capacity",
+    "_origin": "semantic",
+    "community": 2,
+    "community_name": "Community 2",
+    "file_type": "concept",
+    "norm_label": "پایداری اجرایی و اقتصادی ازمون — sustainable test capacity",
+    "rationale": "زمان، منابع و ظرفیت واقعی سیستم و مالک؛ ابتدا بهینه‌سازی اجرا و افزونگی؛ عدم حذف کنترل امنیت و پوشش معتبر.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "241"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "241"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_test_valid_replacement",
+    "label": "جانشینی و تجمیع معتبر آزمون — test supersession",
+    "_origin": "semantic",
+    "community": 2,
+    "community_name": "Community 2",
+    "file_type": "concept",
+    "norm_label": "جانشینی و تجمیع معتبر ازمون — test supersession",
+    "rationale": "جانشینی کامل یا جزئی با حفظ پوشش و قدرت کشف نقص مرتبط، استقلال oracle، تشخیص شکست و سطح اثبات؛ نه صرف تعداد assertion یا CI.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "239"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "239"
   },
   {
     "id": "docs_shahab_mcp_engineering_lessons_pdf_text_quality_and_ocr",
     "label": "کیفیت متن PDF، صفحات کم‌متن و OCR فارسی — PDF text quality and Persian OCR",
     "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
+    "community": 2,
+    "community_name": "Community 2",
     "file_type": "concept",
     "norm_label": "کیفیت متن pdf، صفحات کم‌متن و ocr فارسی — pdf text quality and persian ocr",
     "source_evidence": [
@@ -2787,34 +2596,11 @@
     "source_location": "98,106"
   },
   {
-    "id": "docs_shahab_mcp_engineering_lessons_performance_measurement",
-    "label": "اندازه‌گیری زمان و عملکرد",
-    "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
-    "file_type": "concept",
-    "norm_label": "اندازه‌گیری زمان و عملکرد",
-    "rationale": "زمان wall، فعال، انتظار، رفع خطا و زمان تست جدا ثبت شوند؛ اهداف سرعت تا benchmark هم‌شرایط اثبات نشده‌اند.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "263-282",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "263-282"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "263-282"
-  },
-  {
     "id": "docs_shahab_mcp_engineering_lessons_pr20_conditional_parallel",
     "label": "درس PR20 جریان شرطی و موازی طبق قرارداد — conditional parallel",
     "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
+    "community": 2,
+    "community_name": "Community 2",
     "file_type": "concept",
     "norm_label": "درس pr20 جریان شرطی و موازی طبق قرارداد — conditional parallel",
     "rationale": "ملاک کاربرد قرارداد مصوب است نه ترجیح مجری؛ معیار تاریخی POST فقط نسخه تکمیلی مصوب؛ توقف ناامن مجاز ولی عدم تحقق PASS نیست.",
@@ -2834,8 +2620,8 @@
     "id": "docs_shahab_mcp_engineering_lessons_pr20_cookie_policy",
     "label": "درس PR20 Cookie Secure و HTTPS — avoid arbitrary cookie restriction",
     "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
+    "community": 2,
+    "community_name": "Community 2",
     "file_type": "concept",
     "norm_label": "درس pr20 cookie secure و https — avoid arbitrary cookie restriction",
     "rationale": "عدم Secure به تنهایی ناامن بودن همه استفاده‌های HTTPS را ثابت نمی‌کند؛ استاندارد، scope و سیاست مصوب جدا؛ مجوز پذیرش Cookie ناامن یا تغییر سیاست POST نیست.",
@@ -2855,8 +2641,8 @@
     "id": "docs_shahab_mcp_engineering_lessons_pr20_evidence_limits",
     "label": "درس PR20 مرز شاهد ممیزی و پذیرش واقعی — evidence limitation",
     "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
+    "community": 2,
+    "community_name": "Community 2",
     "file_type": "concept",
     "norm_label": "درس pr20 مرز شاهد ممیزی و پذیرش واقعی — evidence limitation",
     "rationale": "شاهد ماتریس dev5، read_cookies، test_r01، test_unified و CI Windows؛ ممیزی ایستا و CI، نه اثبات کل بانک یا رفع نقص dev5 یا پذیرش POST. طراحی/ممیزی ChatGPT، اجرا Codex، پذیرش مالک.",
@@ -2876,8 +2662,8 @@
     "id": "docs_shahab_mcp_engineering_lessons_pr20_observed_cause",
     "label": "درس PR20 نقص freeze تاریخی و استثنای مبهم — observed governance gap",
     "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
+    "community": 2,
+    "community_name": "Community 2",
     "file_type": "concept",
     "norm_label": "درس pr20 نقص freeze تاریخی و استثنای مبهم — observed governance gap",
     "rationale": "freeze و تفکیک offline/live جلوی assertion محدود و تعمیم L1/L2 به L3 را نگرفت؛ واژه‌های مبهم نیازمند اختیار تصویب؛ انگیزه مجری اثبات نشده.",
@@ -2894,8 +2680,8 @@
     "id": "docs_shahab_mcp_engineering_lessons_pr20_problem",
     "label": "درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass",
     "_origin": "semantic",
-    "community": 3,
-    "community_name": "Community 3",
+    "community": 2,
+    "community_name": "Community 2",
     "file_type": "concept",
     "norm_label": "درس pr20 تفاوت دامنه ازمون و ادعای post dev5 — false pass",
     "rationale": "آزمون محدود Cookie و فرم مصنوعی، محدودیت سورس و ماتریس؛ ۵۷ زوج/۲۰ رکورد مصنوعی سازگاری واقعی گردشگری یا جامعیت فرم را ثابت نمی‌کند.",
@@ -2909,48 +2695,503 @@
     "source_location": "216"
   },
   {
-    "id": "playbook_delivery_estimate_needs_comparable_measurement",
-    "label": "زمان و نرخ تحویل نیازمند اندازه‌گیری هم‌شرایط است",
+    "id": "docs_bank_public_mcp_development_playbook_quality_contract_v2_effectiveness",
+    "label": "قرارداد نسخه ۲ mission gate و نسخه ۱ تاریخی — schema v2",
     "_origin": "semantic",
     "community": 3,
     "community_name": "Community 3",
     "file_type": "concept",
-    "norm_label": "زمان و نرخ تحویل نیازمند اندازه‌گیری هم‌شرایط است",
+    "historical_claim_status": "HISTORICAL_ONLY",
+    "norm_label": "قرارداد نسخه ۲ mission gate و نسخه ۱ تاریخی — schema v2",
+    "rationale": "نسخه ۲ تاریخی و نسخه ۱ فقط preflight؛ نسخه ۳ deferred، نسخه ۴ جاری R17؛ verifier ساختار و شواهد، نه داور معنایی.",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "274",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "274"
+        "source_location": "177",
+        "source_change_review": {
+          "177": "V2 historical; v3 deferred execution; v4 current with explicit validity-audit gate"
+        }
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "274"
+    "source_location": "177"
   },
   {
-    "id": "playbook_score_validator_checks_structure_not_truth",
-    "label": "اعتبارسنج امتیاز، ساختار را می‌سنجد نه حقیقت معنایی",
+    "id": "docs_bank_public_mcp_development_playbook_20q_plan_and_rubric",
+    "label": "طرح و rubric آزمون ۲۰ سؤال، پنج معیار و امتیاز /200 — 20-question plan and rubric",
     "_origin": "semantic",
     "community": 3,
     "community_name": "Community 3",
     "file_type": "concept",
-    "norm_label": "اعتبارسنج امتیاز، ساختار را می‌سنجد نه حقیقت معنایی",
+    "norm_label": "طرح و rubric ازمون ۲۰ سوال، پنج معیار و امتیاز /200 — 20-question plan and rubric",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "250",
+        "source_location": "256,258",
         "claim_status": "EXTRACTED"
       },
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "250"
+        "source_location": "256,258"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "250"
+    "source_location": "256,258"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_acceptance_criteria_axes",
+    "label": "محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "213-220,222",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "213-220,222"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "213-220,222"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_final_delivery_manifest",
+    "label": "تحویل، checkpoint و شواهد قابل بازتولید",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "تحویل، checkpoint و شواهد قابل بازتولید",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "278-284",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "278-284"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "278-284"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_effectiveness_alternative",
+    "label": "روش جایگزین مستقل و منجمد اثربخشی — approved alternative",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "روش جایگزین مستقل و منجمد اثربخشی — approved alternative",
+    "rationale": "از ابتدا روش، دلیل، مشخصات و شواهد مصوب؛ بردار ناسازگار یا آزمون منفی مستقل؛ fault ناموفق بدون Q07 جایگزین نشود.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "175",
+        "source_change_review": {
+          "175": "Prior mutation semantics retained; versions 3/4 extend historical v2"
+        }
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "175"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_independent_pins",
+    "label": "هش مستقل مالک و ثبات قرارداد — independent owner pins",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "هش مستقل مالک و ثبات قرارداد — independent owner pins",
+    "rationale": "pin مستقل معیار و مراجع منجمد پیش از توسعه؛ هش فایل اجرایی جدید در نامزد نهایی؛ خودبازنویسی معیار و هش مجاز نیست.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "140",
+        "source_change_review": {
+          "140": "Independent specifications frozen before development; executable delivery deferred"
+        }
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "140"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_l3_actual_implementation",
+    "label": "محور implementation ممیزی L3 — real implementation",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "محور implementation ممیزی l3 — real implementation",
+    "rationale": "مسیر واقعی کد، پیکربندی، dispatch، artifact نصب‌شده، stub، bypass، raw passthrough و رفتار محدود به fixture بررسی شوند.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "167"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "167"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_l3_adequacy",
+    "label": "L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "l3 کفایت پیاده‌سازی و ازمون در کل دامنه — semantic adequacy",
+    "rationale": "سورس، assertion، داده آزمون، oracle، رفتار و تعاملات در برابر الزام و استاندارد بررسی شوند؛ CI سبز و شمارش جای حکم مستقل نیست.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "148"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "148"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_l3_assertions",
+    "label": "محور assertions ممیزی L3 — test conditions",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "محور assertions ممیزی l3 — test conditions",
+    "rationale": "خواندن assertion و داده؛ سنجش دقیق ورودی/خروجی و خطا/مرز/تعامل به جای نام تست.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "168"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "168"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_l3_audit_standard",
+    "label": "استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "استاندارد ممیزی مستقل تمام رفتارها — six-dimension l3 review",
+    "rationale": "تمام رفتارها و تعاملات، شش محور تاریخی؛ نسخه ۴ دو محور criterion_validity و false_rejection اضافه می‌کند؛ هیچ تعداد/ابزار ثابت عمومی.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "160",
+        "source_change_review": {
+          "160": "Scope and proportional evidence retained; new test implementation reviewed at delivery"
+        }
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "160"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_l3_effectiveness",
+    "label": "محور effectiveness ممیزی L3 — test effectiveness",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "محور effectiveness ممیزی l3 — test effectiveness",
+    "rationale": "نقص جهشی/تزریق خطای مصوب یا روش جایگزین مستقل از قبل مصوب؛ شواهد واقعی و علت مرتبط شکست.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "171"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "171"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_l3_limits_interactions",
+    "label": "محور limits_and_interactions ممیزی L3 — constraints and composition",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "محور limits_and_interactions ممیزی l3 — constraints and composition",
+    "rationale": "قید واقعی کد و سیاست امنیتی با دامنه مصوب؛ سقف، شرط، خانواده پشتیبانی‌نشده و اثر ترکیب؛ عدم تعامل با ارجاع به قرارداد.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "170"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "170"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_l3_oracle",
+    "label": "محور oracle ممیزی L3 — oracle independence",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "محور oracle ممیزی l3 — oracle independence",
+    "rationale": "انتظار به استاندارد/مرجع مستقل متصل؛ خودسازگاری و شمارش و expected از خود کد کافی نیست.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "169"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "169"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_l3_scope",
+    "label": "محور scope ممیزی L3 — scope coverage",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "محور scope ممیزی l3 — scope coverage",
+    "rationale": "تطبیق همه خانواده‌ها، شرایط، خطا و ترکیب‌های مؤثر؛ عدم حذف رفتار و مخرج.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "166"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "166"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_l3_six_independent_findings",
+    "label": "شش حکم مستقل با شاهد همان commit — six review findings",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "شش حکم مستقل با شاهد همان commit — six review findings",
+    "rationale": "برای هر رفتار، شش حکم مستقل با دلیل و ارجاع به شاهد همان commit ثبت شوند.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "162"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "162"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_machine_gate_trust_boundary",
+    "label": "کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check",
+    "rationale": "کنترل بایتی/ساختاری قرارداد و شواهد؛ verifier مستقل و pin مالک؛ نه داور معنایی، احراز هویت، صدور مجوز یا حفاظت سروری؛ فقدان کنترل مستقل پذیرش را باز می‌گذارد.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "156"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "156"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_mutation_detected_assertion",
+    "label": "کشف نقص با assertion مرتبط — killed vs surviving mutant",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "کشف نقص با assertion مرتبط — killed vs surviving mutant",
+    "rationale": "baseline باید PASS و mutant همان assertion را نقض کند؛ crash، skip، xfail، شکست نامرتبط یا تغییر آزمون کشف نقص نیست؛ diff واقعی و raw log بررسی شوند.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "175",
+        "source_change_review": {
+          "175": "Prior mutation semantics retained; versions 3/4 extend historical v2"
+        }
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "175"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_mutation_fault_contract",
+    "label": "مشخصات منجمد نقص عمدی — mutation fault case",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "مشخصات منجمد نقص عمدی — mutation fault case",
+    "rationale": "مشخصات جهش و انتظار مستقل قبل از توسعه نسخه‌های ۳ و ۴، نسخه ۲ تاریخی؛ مسیرهای آزمون و runner نهایی محافظت شوند.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "175",
+        "source_change_review": {
+          "175": "Prior mutation semantics retained; versions 3/4 extend historical v2"
+        }
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "175"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_mutation_isolation",
+    "label": "محیط جدا و ایمن آزمون جهشی — isolated mutation",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "محیط جدا و ایمن ازمون جهشی — isolated mutation",
+    "rationale": "بدون تماس واقعی نامصوب؛ نسخه معیوب وارد محصول یا شاخه پایدار نشود.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "175",
+        "source_change_review": {
+          "175": "Prior mutation semantics retained; versions 3/4 extend historical v2"
+        }
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "175"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_r17_budget_capacity",
+    "label": "تفکیک بودجه، default، ظرفیت و قید محصول — resource limits",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "تفکیک بودجه، default، ظرفیت و قید محصول — resource limits",
+    "rationale": "حد اجرای مصوب، safe default، ظرفیت واقعی و محدودیت عمومی جدا؛ مصرف و backpressure متناسب؛ نه حد دلخواه و نه نامحدود.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "304"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "304"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_r17_l3_axes",
+    "label": "هشت محور L3 در نسخه ۴ — criterion_validity and false_rejection",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "هشت محور l3 در نسخه ۴ — criterion_validity and false_rejection",
+    "rationale": "شش محور تاریخی به‌اضافه دو محور جدید؛ شواهد مستقل هر قید و جهت؛ قید حل‌نشده مانع PASS.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "312"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "312"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_r17_restriction_inventory",
+    "label": "دفتر قیود مؤثر در قرارداد — restriction inventory",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "دفتر قیود موثر در قرارداد — restriction inventory",
+    "rationale": "همه محدودیت‌های طراحی و مسیر واقعی با شناسه، اثر، مرجع، دلیل، مرز و آزمون؛ قید کشف‌نشده یا بی‌دلیل مانع PASS.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "304"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "304"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_r17_v4_gate",
+    "label": "قرارداد ماشینی نسخه ۴ — validity_audit",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "قرارداد ماشینی نسخه ۴ — validity_audit",
+    "rationale": "فهرست رفتار، جهات، مرجع، قیود، روش اثربخشی، دو محور L3 و review؛ ماشین اثبات معنا نمی‌کند.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "318"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "318"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_gate_distinctions",
+    "label": "تفکیک گیت‌های G1 تا G3",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "تفکیک گیت‌های g1 تا g3",
+    "rationale": "G1 پذیرش عملیاتی، G2 آمادگی انتقال و G3 اجرای بانک دوم هستند؛ فقدان G3 به‌تنهایی مانع G2 نیست و gate برای خاتمه کار PASS نمی‌شود.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "266",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "294",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "266"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "266"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_package_and_skill_gates",
+    "label": "گیت‌های بسته، Wheel و اسکیل",
+    "_origin": "semantic",
+    "community": 3,
+    "community_name": "Community 3",
+    "file_type": "concept",
+    "norm_label": "گیت‌های بسته، wheel و اسکیل",
+    "rationale": "هر TK/EV/ST با نسخه، hash، محیط و artifact ثبت شود؛ ST-G4 فقط با فعال‌سازی اسکیل در نشست تازه و state قابل‌نوشتن بسته می‌شود.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "259-262",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "259-262"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "259-262"
   },
   {
     "id": "docs_bank_public_mcp_development_playbook_approved_source_identity",
@@ -3007,16 +3248,16 @@
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "254-256",
+        "source_location": "270-272",
         "claim_status": null
       },
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "254-256"
+        "source_location": "270-272"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "254-256"
+    "source_location": "270-272"
   },
   {
     "id": "docs_bank_public_mcp_development_playbook_installed_graphify_guide",
@@ -3029,16 +3270,16 @@
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "256-258",
+        "source_location": "272-274",
         "claim_status": null
       },
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "256-258"
+        "source_location": "272-274"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "256-258"
+    "source_location": "272-274"
   },
   {
     "id": "docs_bank_public_mcp_development_playbook_knowledge_gate",
@@ -3078,16 +3319,16 @@
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "260,264,268",
+        "source_location": "276,280,284",
         "claim_status": "EXTRACTED"
       },
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "260,264,268"
+        "source_location": "276,280,284"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "260,264,268"
+    "source_location": "276,280,284"
   },
   {
     "id": "docs_bank_public_mcp_development_playbook_manifest_for_graph",
@@ -3100,7 +3341,7 @@
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "93-94,258-266",
+        "source_location": "93-94,274-282",
         "claim_status": null
       },
       {
@@ -3321,16 +3562,16 @@
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "256,258,266",
+        "source_location": "272,274,282",
         "claim_status": null
       },
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "256,258,266"
+        "source_location": "272,274,282"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "256,258,266"
+    "source_location": "272,274,282"
   },
   {
     "id": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
@@ -3344,7 +3585,7 @@
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "70-74,93-94,254-266",
+        "source_location": "70-74,93-94,270-282",
         "claim_status": null
       },
       {
@@ -3390,911 +3631,401 @@
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "264-266",
+        "source_location": "280-282",
         "claim_status": null
       },
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "264-266"
+        "source_location": "280-282"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "264-266"
+    "source_location": "280-282"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_bank_adapter",
-    "label": "Adapter برای استثناها و تفسیر اختصاصی بانک",
+    "id": "docs_bank_public_mcp_development_playbook_mission_inputs_and_ambiguity_gate",
+    "label": "ورودی‌های مأموریت و رفع ابهام مؤثر پیش از نوشتن — mission inputs and ambiguity gate",
     "_origin": "semantic",
     "community": 5,
     "community_name": "Community 5",
     "file_type": "concept",
-    "norm_label": "adapter برای استثناها و تفسیر اختصاصی بانک",
+    "norm_label": "ورودی‌های ماموریت و رفع ابهام موثر پیش از نوشتن — mission inputs and ambiguity gate",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "32",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "32"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "32"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_bank_profile",
-    "label": "Profile بانک: هویت، منابع مجاز، routes، تنظیمات و selectors",
-    "_origin": "semantic",
-    "community": 5,
-    "community_name": "Community 5",
-    "file_type": "concept",
-    "norm_label": "profile بانک: هویت، منابع مجاز، routes، تنظیمات و selectors",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "32",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "32"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "32"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_banking_shared_layer",
-    "label": "لایهٔ مشترک بانکداری: قرارداد ابزارها و مدل/منطق مشترک",
-    "_origin": "semantic",
-    "community": 5,
-    "community_name": "Community 5",
-    "file_type": "concept",
-    "norm_label": "لایه مشترک بانکداری: قرارداد ابزارها و مدل/منطق مشترک",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "32",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "32"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "32"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_four_layer_runtime_architecture",
-    "label": "معماری runtime چهارلایه و جایگاه قرارداد ۱۵ ابزار — four-layer runtime architecture",
-    "_origin": "semantic",
-    "community": 5,
-    "community_name": "Community 5",
-    "file_type": "concept",
-    "norm_label": "معماری runtime چهارلایه و جایگاه قرارداد ۱۵ ابزار — four-layer runtime architecture",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "32",
+        "source_location": "13",
         "claim_status": "EXTRACTED"
       },
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "32"
+        "source_location": "13"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "32"
+    "source_location": "13"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_independent_installation_and_lock",
-    "label": "محیط مستقل، نصب Wheel و حفظ lock — independent installation and lock",
+    "id": "docs_bank_public_mcp_development_playbook_quality_proportional_test_design",
+    "label": "طراحی متناسب آزمون توسط طراح مستقل — proportional coverage",
     "_origin": "semantic",
     "community": 5,
     "community_name": "Community 5",
     "file_type": "concept",
-    "norm_label": "محیط مستقل، نصب wheel و حفظ lock — independent installation and lock",
+    "norm_label": "طراحی متناسب ازمون توسط طراح مستقل — proportional coverage",
+    "rationale": "تعداد و نوع آزمون متناسب با رفتار و ریسک در طراحی مستقل؛ بازاستفاده آزمون معتبر و پرهیز از ترکیب ریاضی نامؤثر؛ هارنس تازه پیش از پذیرش مستقل تطبیق داده شود.",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "28,35-36",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "28,35-36"
+        "source_location": "140",
+        "source_change_review": {
+          "140": "Independent specifications frozen before development; executable delivery deferred"
+        }
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "28,35-36"
+    "source_location": "140"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_public_core",
-    "label": "هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP",
+    "id": "docs_bank_public_mcp_development_playbook_quality_q02_frozen_criteria",
+    "label": "Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria",
     "_origin": "semantic",
     "community": 5,
     "community_name": "Community 5",
     "file_type": "concept",
-    "norm_label": "هسته عمومی: http، tls، cache، provenance، registry، parser و runtime mcp",
+    "norm_label": "q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria",
+    "rationale": "مشخصات مستقل رفتار، oracle، انتظار، assertion، شناسه و lane قبل از توسعه؛ فایل اجرایی تازه deferred؛ آزمون تاریخی منجمد، فایل نهایی با هش و ممیزی.",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "32",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "32"
+        "source_location": "140",
+        "source_change_review": {
+          "140": "Independent specifications frozen before development; executable delivery deferred"
+        }
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "32"
+    "source_location": "140"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_repeatable_build_and_smoke",
-    "label": "ساخت تکرارپذیر و پذیرش Wheel نصب‌شده در پلتفرم واقعی — repeatable build and installed-Wheel tests",
+    "id": "docs_bank_public_mcp_development_playbook_quality_r17_bilateral_governance",
+    "label": "تضمین کیفیت دوطرفه R17 — bidirectional quality governance",
     "_origin": "semantic",
     "community": 5,
     "community_name": "Community 5",
     "file_type": "concept",
-    "norm_label": "ساخت تکرارپذیر و پذیرش wheel نصب‌شده در پلتفرم واقعی — repeatable build and installed-wheel tests",
+    "norm_label": "تضمین کیفیت دوطرفه r17 — bidirectional quality governance",
+    "rationale": "همه قابلیت‌ها و خود معیار و verifier؛ بسط Q01–Q09، نه سامانه موازی؛ امنیت و تاریخچه محفوظ.",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "28,34-37",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "28,34-37"
+        "source_location": "300"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "28,34-37"
+    "source_location": "300"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring",
-    "label": "نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring",
+    "id": "docs_bank_public_mcp_development_playbook_quality_r17_cookie_example",
+    "label": "نمونه تکرار HttpOnly بدون تعارض — cookie duplicate false rejection",
     "_origin": "semantic",
     "community": 5,
     "community_name": "Community 5",
     "file_type": "concept",
-    "norm_label": "نسخه و sha-256 wheel و منع vendoring هسته — wheel version/hash and no vendoring",
+    "norm_label": "نمونه تکرار httponly بدون تعارض — cookie duplicate false rejection",
+    "rationale": "تکرار یکسان با تعارض امنیتی متفاوت؛ استاندارد و scope، Jar و هدر واقعی؛ dev12 و A10 مثال نه قاعده بانکی.",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "37",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "37"
+        "source_location": "316"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "37"
+    "source_location": "316"
   },
   {
-    "id": "docs_shahab_mcp_engineering_lessons_adapter_responsibilities",
-    "label": "نگه‌داشتن استثناها و نگاشت اختصاصی بانک در Adapter — bank Adapter responsibilities",
+    "id": "docs_bank_public_mcp_development_playbook_quality_r17_criterion_validity",
+    "label": "اعتبارسنجی خود معیار پیش از freeze — criterion validity",
     "_origin": "semantic",
     "community": 5,
     "community_name": "Community 5",
     "file_type": "concept",
-    "norm_label": "نگه‌داشتن استثناها و نگاشت اختصاصی بانک در adapter — bank adapter responsibilities",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "24,122",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "24,122"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "24,122"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_bank_profile_responsibilities",
-    "label": "متمرکزکردن هویت، origin، prefix، State و route در Profile — bank Profile responsibilities",
-    "_origin": "semantic",
-    "community": 5,
-    "community_name": "Community 5",
-    "file_type": "concept",
-    "norm_label": "متمرکزکردن هویت، origin، prefix، state و route در profile — bank profile responsibilities",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "118",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "118"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "118"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_bank_shared_layer_responsibilities",
-    "label": "لایهٔ مشترک بانکداری به‌عنوان مرز معماری مستقل — shared banking layer boundary",
-    "_origin": "semantic",
-    "community": 5,
-    "community_name": "Community 5",
-    "file_type": "concept",
-    "norm_label": "لایه مشترک بانکداری به‌عنوان مرز معماری مستقل — shared banking layer boundary",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "24",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "24"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "24"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_core_public_responsibilities",
-    "label": "مسئولیت‌های Core عمومی و مستقل از حوزه — public Core responsibilities",
-    "_origin": "semantic",
-    "community": 5,
-    "community_name": "Community 5",
-    "file_type": "concept",
-    "norm_label": "مسيولیت‌های core عمومی و مستقل از حوزه — public core responsibilities",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "24",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "24"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "24"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
-    "label": "معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture",
-    "_origin": "semantic",
-    "community": 5,
-    "community_name": "Community 5",
-    "file_type": "concept",
-    "norm_label": "معماری چهارلایه core، بانکداری مشترک، profile و adapter — four-layer architecture",
-    "rationale": "هسته عمومی، لایه مشترک بانکداری، Profile بانک و Adapter اختصاصی؛ منطق مشترک و منطق بانک‌ویژه در Adapter تکرار نشوند.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "19-22",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "32",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "24"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "24"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_gate_distinctions",
-    "label": "تفکیک گیت‌های G1 تا G3",
-    "_origin": "semantic",
-    "community": 5,
-    "community_name": "Community 5",
-    "file_type": "concept",
-    "norm_label": "تفکیک گیت‌های g1 تا g3",
-    "rationale": "G1 پذیرش عملیاتی، G2 آمادگی انتقال و G3 اجرای بانک دوم هستند؛ فقدان G3 به‌تنهایی مانع G2 نیست و gate برای خاتمه کار PASS نمی‌شود.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "266",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "278",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "266"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "266"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_package_and_skill_gates",
-    "label": "گیت‌های بسته، Wheel و اسکیل",
-    "_origin": "semantic",
-    "community": 5,
-    "community_name": "Community 5",
-    "file_type": "concept",
-    "norm_label": "گیت‌های بسته، wheel و اسکیل",
-    "rationale": "هر TK/EV/ST با نسخه، hash، محیط و artifact ثبت شود؛ ST-G4 فقط با فعال‌سازی اسکیل در نشست تازه و state قابل‌نوشتن بسته می‌شود.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "259-262",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "259-262"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "259-262"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation",
-    "label": "تفکیک Transport، ثبت ابزار، قابلیت، parser و HTTP client — tool contract and transport separation",
-    "_origin": "semantic",
-    "community": 5,
-    "community_name": "Community 5",
-    "file_type": "concept",
-    "norm_label": "تفکیک transport، ثبت ابزار، قابلیت، parser و http client — tool contract and transport separation",
-    "rationale": "Transport، ثبت ابزار، منطق قابلیت، کاتالوگ، Gateway، parser/schema و HTTP Client بر اساس مسئولیت جدا شوند؛ قرارداد عمومی و قرارداد بانکداری لایه‌های متفاوت‌اند.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "114-138",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "121,125-128"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "121,125-128"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance",
-    "label": "Wheel، RECORD و provenance نصب",
-    "_origin": "semantic",
-    "community": 5,
-    "community_name": "Community 5",
-    "file_type": "concept",
-    "norm_label": "wheel، record و provenance نصب",
-    "rationale": "Wheel مرجع با SHA-256، version، metadata، RECORD و مسیر import تطبیق یابد؛ هارنس clean pip و همان artifact دقیق را استفاده کند.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "255-258",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "255-258"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "255-258"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_wheel_runtime_independence",
-    "label": "هویت Wheel و استقلال Runtime",
-    "_origin": "semantic",
-    "community": 5,
-    "community_name": "Community 5",
-    "file_type": "concept",
-    "norm_label": "هویت wheel و استقلال runtime",
-    "rationale": "نسخه، metadata نصب‌شده، SHA-256، RECORD و مسیر import تطبیق یابند؛ اجرا از source/editable معادل Wheel مستقل نیست و پروژه تولیدشده باید جداسازی داده و Restart را بگذراند.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "115,134-142",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "115,134-142"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "115,134-142"
-  },
-  {
-    "id": "playbook_mission_branch_commit_controls",
-    "label": "کنترل شاخه و مبنای commit مأموریت",
-    "_origin": "semantic",
-    "community": 5,
-    "community_name": "Community 5",
-    "file_type": "concept",
-    "norm_label": "کنترل شاخه و مبنای commit ماموریت",
+    "norm_label": "اعتبارسنجی خود معیار پیش از freeze — criterion validity",
+    "rationale": "تعریف دامنه معتبر/نامعتبر از مرجع مستقل؛ تفکیک صحت، امنیت، مجوز، ظرفیت؛ دلیل ضرورت رد پیش از pin.",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "209",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "209"
+        "source_location": "302"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "209"
+    "source_location": "302"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_core_change_authorization",
-    "label": "تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک",
+    "id": "docs_bank_public_mcp_development_playbook_quality_r17_dev12_evidence",
+    "label": "درس dev12: توقف زنده در GET اول — observed evidence",
     "_origin": "semantic",
     "community": 5,
     "community_name": "Community 5",
-    "file_type": "rationale",
-    "norm_label": "تغییر core به‌عنوان ماموریت مستقل با مجوز مالک",
-    "rationale": "کمبود واقعی Core با شاهد ثبت شود و با کپی پنهانی جبران نشود.",
+    "file_type": "concept",
+    "norm_label": "درس dev12: توقف زنده در get اول — observed evidence",
+    "rationale": "چهار کوکی، یک پذیرش، HttpOnly تکراری بدون تعارض؛ POST ارسال نشد؛ fixture آفلاین تکرار نداشت و A10 منع کلی داشت.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "289"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "289"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_r17_equivalence",
+    "label": "هم‌ارزی معنایی و byte exact — representation fidelity",
+    "_origin": "semantic",
+    "community": 5,
+    "community_name": "Community 5",
+    "file_type": "concept",
+    "norm_label": "هم‌ارزی معنایی و byte exact — representation fidelity",
+    "rationale": "بایت دقیق در صورت الزام واقعی قرارداد؛ تفاوت غایب/خالی و تکرار هم‌معنا/متعارض حفظ؛ نرمال‌سازی بدون پنهان‌کردن اختلاف.",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "39",
-        "claim_status": null
-      },
+        "source_location": "306"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "306"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_r17_frozen_wrong_criterion",
+    "label": "freeze معیار معیوب — wrong criterion protected by green tests",
+    "_origin": "semantic",
+    "community": 5,
+    "community_name": "Community 5",
+    "file_type": "concept",
+    "norm_label": "freeze معیار معیوب — wrong criterion protected by green tests",
+    "rationale": "ثبات معیار دلیل صحت آن نیست؛ fixture ساده‌شده و CI سبز می‌توانند رد نادرست را پنهان کنند.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "291"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "291"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_r17_general_lesson",
+    "label": "درس عمومی ممیزی قیود — generalized restriction prevention",
+    "_origin": "semantic",
+    "community": 5,
+    "community_name": "Community 5",
+    "file_type": "concept",
+    "norm_label": "درس عمومی ممیزی قیود — generalized restriction prevention",
+    "rationale": "مرجع مستقل، آزمون دوطرفه، جهش افزودن منع، حفظ شاهد، چند پروفایل و ترکیب متناسب؛ نه تضعیف امنیت.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "293"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "293"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_r17_holistic_correction",
+    "label": "اصلاح جامع خانواده محدودیت — holistic correction",
+    "_origin": "semantic",
+    "community": 5,
+    "community_name": "Community 5",
+    "file_type": "concept",
+    "norm_label": "اصلاح جامع خانواده محدودیت — holistic correction",
+    "rationale": "ممیزی همه مسیرهای مشترک، پروفایل، کدک، معیار، آزمون و نسخه متأثر؛ Q07 و pin جدید؛ یک مورد دلیل جامعیت نیست.",
+    "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "38",
+        "source_location": "314"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "314"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_r17_invalid_direction",
+    "label": "رد رفتار نامعتبر REJECT_INVALID — false acceptance prevention",
+    "_origin": "semantic",
+    "community": 5,
+    "community_name": "Community 5",
+    "file_type": "concept",
+    "norm_label": "رد رفتار نامعتبر reject_invalid — false acceptance prevention",
+    "rationale": "رد ورودی نامعتبر یا نامجاز با oracle مستقل و کنترل امنیت؛ عدم کاربرد فقط دلیل مصوب.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "306"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "306"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_r17_lesson_boundary",
+    "label": "تفکیک اصلاح QA از پذیرش محصول — governance is not live acceptance",
+    "_origin": "semantic",
+    "community": 5,
+    "community_name": "Community 5",
+    "file_type": "concept",
+    "norm_label": "تفکیک اصلاح qa از پذیرش محصول — governance is not live acceptance",
+    "rationale": "ChatGPT طراحی/ممیزی، مالک تصویب، Codex اجرا؛ نسخه‌های تاریخی حفظ؛ verifier نه اثبات رفع همه نقص‌ها.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "295"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "295"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_r17_mutation_both_directions",
+    "label": "اثربخشی دوطرفه — false rejection and false acceptance mutation",
+    "_origin": "semantic",
+    "community": 5,
+    "community_name": "Community 5",
+    "file_type": "concept",
+    "norm_label": "اثربخشی دوطرفه — false rejection and false acceptance mutation",
+    "rationale": "جهش افزودن منع زائد و جهش پذیرش نادرست، یا روش مستقل مصوب هر جهت؛ شکست assertion مرتبط؛ بدون تماس واقعی.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "310"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "310"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_r17_valid_direction",
+    "label": "پذیرش رفتار معتبر ACCEPT_VALID — false rejection prevention",
+    "_origin": "semantic",
+    "community": 5,
+    "community_name": "Community 5",
+    "file_type": "concept",
+    "norm_label": "پذیرش رفتار معتبر accept_valid — false rejection prevention",
+    "rationale": "آزمون معتبر، معادل، مرز، پروفایل متفاوت و تعامل طبق ریسک؛ دلیل مستقل برای عدم کاربرد.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "306"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "306"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_test_p03_boundary",
+    "label": "مرز اجرای سیاست در P03 — frozen mission boundary",
+    "_origin": "semantic",
+    "community": 5,
+    "community_name": "Community 5",
+    "file_type": "concept",
+    "norm_label": "مرز اجرای سیاست در p03 — frozen mission boundary",
+    "rationale": "۳۵۷ رخداد و ۳۵۵ شناسه از پنج مجموعه منتخب، نه شمار دائمی؛ ۱۴۷ شناسه تاریخی، ۱۶۵ الزام و ۳۶ خانواده و ۲۱ اقدام محفوظ؛ هیچ PASS یا مجوز خودکار.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "247"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "247"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_test_p03_lesson_boundary",
+    "label": "حد شواهد درس P03 — test audit is not acceptance",
+    "_origin": "semantic",
+    "community": 5,
+    "community_name": "Community 5",
+    "file_type": "concept",
+    "norm_label": "حد شواهد درس p03 — test audit is not acceptance",
+    "rationale": "نتیجه اصل، جانشین و عدم اجرا جدا؛ صرفه‌جویی احراز نشده؛ معیارهای جاری محفوظ؛ گراف قدیم تا ساخت واقعی تاریخی است.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "305"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "305"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_quality_test_p03_static_evidence",
+    "label": "درس P03: طبقه‌بندی ایستای رگرسیون — historical test audit",
+    "_origin": "semantic",
+    "community": 5,
+    "community_name": "Community 5",
+    "file_type": "concept",
+    "norm_label": "درس p03: طبقه‌بندی ایستای رگرسیون — historical test audit",
+    "rationale": "۹۵ مستقیم، ۸ آماده‌سازی، ۵ تطبیق، ۲۴ تاریخی، ۱۵ هارنس؛ فرزند ممکن است 0.2.6 یا سورس وارد کند؛ شمارش ایستا نه اجرای dev13.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "299"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "299"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_scope_not_expand_to_other_bank",
+    "label": "عدم انتقال داده و fixture بانک دیگر به مقصد — do not expand scope to another bank",
+    "_origin": "semantic",
+    "community": 5,
+    "community_name": "Community 5",
+    "file_type": "concept",
+    "norm_label": "عدم انتقال داده و fixture بانک دیگر به مقصد — do not expand scope to another bank",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "15",
         "claim_status": "EXTRACTED"
       },
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "39"
+        "source_location": "15"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "39"
+    "source_location": "15"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_gate_evidence_levels",
-    "label": "تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold",
+    "id": "docs_bank_public_mcp_development_playbook_time_budget_sequence",
+    "label": "ترتیب اجرا و بودجهٔ زمانی نمونه؛ هدف زمان تضمین‌شده نیست — time budget sequence",
     "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
+    "community": 5,
+    "community_name": "Community 5",
     "file_type": "concept",
-    "norm_label": "تفکیک سطح شواهد: افلاین، fixture، replay، stdio، زنده و gold",
+    "norm_label": "ترتیب اجرا و بودجه زمانی نمونه؛ هدف زمان تضمین‌شده نیست — time budget sequence",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "183-191",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "183-191"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "183-191"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_lessons_budget_scope",
-    "label": "سهمیه میزبان و ظرفیت عمومی cache/parallel — approved interactions",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "concept",
-    "norm_label": "سهمیه میزبان و ظرفیت عمومی cache/parallel — approved interactions",
-    "rationale": "بودجه اجرا از قرارداد؛ سقف مصنوعی محصول ممنوع؛ Cache و موازی‌سازی در تعاملات مصوب؛ خارج الزام آزادی روش؛ حذف به ادعای عدم نیاز ممنوع.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "168"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "168"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_question_scoring",
-    "label": "امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "concept",
-    "norm_label": "امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "237-251",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "237-251"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "237-251"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_twenty_question_acceptance",
-    "label": "آزمون ثابت ۲۰ سؤال با plan و run معتبر",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "concept",
-    "norm_label": "ازمون ثابت ۲۰ سوال با plan و run معتبر",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "233-251",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "233-251"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "233-251"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance",
-    "label": "تفکیک رزرو، dispatch و provenance",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "concept",
-    "norm_label": "تفکیک رزرو، dispatch و provenance",
-    "rationale": "رزرو مصرف نیست؛ هر retry/hop dispatch جدا دارد و مقصد، redirect_chain، source_url، hash و زمان ثبت می‌شوند؛ بدون مجوز دقیق fail-closed بماند.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "247-250",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "247-250"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "247-250"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_fixed_questions_and_scoring",
-    "label": "آزمون ثابت و طبقه‌بندی شکاف",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "concept",
-    "norm_label": "ازمون ثابت و طبقه‌بندی شکاف",
-    "rationale": "پرسش، plan، قواعد ابزار و rubric ثابت بمانند؛ پنج معیار صفر تا دو امتیاز پاسخ را می‌سازند و علل کسر جدا و سازگار گزارش شوند.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "234-242",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "234-242"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "234-242"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_freeze_integrity",
-    "label": "حفظ Freeze و رد قبولی صوری",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "concept",
-    "norm_label": "حفظ freeze و رد قبولی صوری",
-    "rationale": "freeze تاریخی byte-for-byte حفظ و نسخه جدید جدا ساخته شود؛ SKIP، NOT_RUN و وضعیت نامعلوم PASS نیستند و معیار freezeشده تغییر نمی‌کند.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "251-254",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "251-254"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "251-254"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_grouped_reads_cache_freshness",
-    "label": "Read گروهی، Cache و تازگی",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "concept",
-    "norm_label": "read گروهی، cache و تازگی",
-    "rationale": "Read مستقل و وابسته طبق رفتار مصوب؛ سهمیه اجرای میزبان سقف مصنوعی محصول نیست؛ Cache منشأ و تازگی هر قلم را حفظ کند؛ نیاز نداشتن یک پروفایل مجوز حذف رفتار مصوب نیست.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "161-173",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "161-173"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "161-173"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_historical_run_identity",
-    "label": "شناسه اجرا، deadline و مقایسه تاریخی",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "concept",
-    "norm_label": "شناسه اجرا، deadline و مقایسه تاریخی",
-    "rationale": "برای اجرای تازه run_id، deadline آینده، شناسه‌ها و شاهد خام همان اجرا ثبت شوند؛ ورودی تاریخی ناموجود مقایسه مستقیم را بی‌اعتبار می‌کند.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "195-198",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "195-198"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "195-198"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_mcp_acceptance_evidence_levels",
-    "label": "سطوح شاهد پذیرش MCP",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "concept",
-    "norm_label": "سطوح شاهد پذیرش mcp",
-    "rationale": "اجرای MCP/STDIO واقعی، پاسخ ابزار و تطبیق منبع لازم است؛ fixture، replay، smoke و CI مکمل‌اند و جای شاهد زنده یا Gold را نمی‌گیرند. علاوه بر این سه سطح L1/L2/L3 جدا و کفایت رفتار و assertion مستقل الزامی است.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "174-175,178-212,223-232",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "174-175,178-212,223-232"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "174-175,178-212,223-232"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_raw_response_evidence_hash",
-    "label": "شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "concept",
-    "norm_label": "شاهد بایت خام، url نهایی، زمان، http/tls و sha-256 — raw-response evidence hash",
-    "rationale": "بایت خام، URL نهایی، زمان، وضعیت HTTP/TLS، اندازه و SHA-256 ثبت شوند؛ hash از بایت خام محاسبه و منشأ هر دریافت جدا نگه داشته شود.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "50-60",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "52,58"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "52,58"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_rea_vs_html_parser",
-    "label": "تفکیک تحلیل REA از parser مستقیم HTML",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "concept",
-    "norm_label": "تفکیک تحلیل rea از parser مستقیم html",
-    "rationale": "وضعیت provider/CLI/CDP، دریافت خام HTML و استخراج parser سه شاهد جدا هستند؛ تحلیل HTML با GET معتبر، تحلیل REA نیست و نبود REA نبود داده منبع را ثابت نمی‌کند.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "66-69",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "66-69"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "66-69"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_response_framing_size_schema",
-    "label": "اعتبارسنجی framing، اندازه و schema پاسخ — response framing, size and schema",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "concept",
-    "norm_label": "اعتبارسنجی framing، اندازه و schema پاسخ — response framing, size and schema",
-    "rationale": "سقف حجم حین دریافت و framing کامل مستقل از JSON/schema سنجیده شود؛ HTTP 200 یا parse موفق به‌تنهایی پاسخ کامل و معتبر نیست.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "51-59",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "53-56"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "53-56"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_retrieval_quality",
-    "label": "کیفیت بازیابی و پاسخ منبع‌دار",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "concept",
-    "norm_label": "کیفیت بازیابی و پاسخ منبع‌دار",
-    "rationale": "بازیابی متن فارسی، ranking/snippet و محدوده بانک را بسنجد؛ سلامت MCP، صحت داده، پوشش و موفقیت کاربردی مستقل‌اند و پاسخ منفی منبع‌دار آزمون مثبت نیست.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "170-175,178-194",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "170-175,178-194"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "170-175,178-194"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
-    "label": "تفکیک لایه‌های خطای شبکه و منبع",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "concept",
-    "norm_label": "تفکیک لایه‌های خطای شبکه و منبع",
-    "rationale": "DNS، TCP، TLS، HTTP، gateway، redirect و ابزار جدا ثبت شوند؛ HTTP 200 یا شکست یک Client به‌تنهایی صحت محتوا، خرابی بانک یا اتصال مستقیم به origin را ثابت نمی‌کند.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "48-65",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "48-65"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "48-65"
-  },
-  {
-    "id": "playbook_20q_plan_requires_owner_alignment",
-    "label": "طرح آزمون ۲۰سؤالی نیازمند تثبیت متن و پارامترهاست",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "concept",
-    "norm_label": "طرح ازمون ۲۰سوالی نیازمند تثبیت متن و پارامترهاست",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "248",
+        "source_location": "47-55,57,59-61,64,66,68",
         "claim_status": "EXTRACTED"
       },
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "248"
+        "source_location": "47-55,57,59-61,64,66,68"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "248"
-  },
-  {
-    "id": "playbook_acceptance_run_identity_deadline",
-    "label": "هویت و deadline اجرای آزمون تاریخی",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "concept",
-    "norm_label": "هویت و deadline اجرای ازمون تاریخی",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "199",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "199"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "199"
-  },
-  {
-    "id": "playbook_existing_project_repair_stages",
-    "label": "مراحل مستقل اصلاح پروژهٔ موجود",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "concept",
-    "norm_label": "مراحل مستقل اصلاح پروژه موجود",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "97",
-        "claim_status": "EXTRACTED"
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "97"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "97"
-  },
-  {
-    "id": "docs_shahab_mcp_engineering_lessons_host_owned_budget",
-    "label": "بودجه تجمعی با مرجعیت میزبان",
-    "_origin": "semantic",
-    "community": 6,
-    "community_name": "Community 6",
-    "file_type": "rationale",
-    "norm_label": "بودجه تجمعی با مرجعیت میزبان",
-    "rationale": "میزبان پیش از شبکه سهمیه را اتمیک رزرو کند؛ رزرو، dispatch، بایت و تسویه جدا ثبت شوند و وضعیت میان Clientها و processها پایدار باشد. caller نتواند سهمیه را افزایش یا reset کند.",
-    "source_evidence": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "110-113",
-        "claim_status": null
-      },
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "source_location": "110-113"
-      }
-    ],
-    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-    "source_location": "110-113"
+    "source_location": "47-55,57,59-61,64,66,68"
   },
   {
     "id": "docs_bank_public_mcp_development_playbook_quality_github_independent_merge",
     "label": "استقلال کنترل ادغام GitHub و تأیید مالک — merge governance",
     "_origin": "semantic",
-    "community": 7,
-    "community_name": "Community 7",
+    "community": 6,
+    "community_name": "Community 6",
     "file_type": "concept",
     "norm_label": "استقلال کنترل ادغام github و تایید مالک — merge governance",
     "rationale": "PR و تأیید همان SHA؛ حساب/مجوز مستقل، قواعد و verifier خارج اختیار مجری؛ CODEOWNERS و ruleset پس از تفکیک و احراز فعال شوند.",
@@ -4311,8 +4042,8 @@
     "id": "docs_bank_public_mcp_development_playbook_quality_github_readback_no_bypass",
     "label": "readback حفاظت سروری و آزمون عدم bypass — branch protection verification",
     "_origin": "semantic",
-    "community": 7,
-    "community_name": "Community 7",
+    "community": 6,
+    "community_name": "Community 6",
     "file_type": "concept",
     "norm_label": "readback حفاظت سروری و ازمون عدم bypass — branch protection verification",
     "rationale": "تنظیمات مدیریتی و هویت مستقل لازم؛ صرف CODEOWNERS اثبات حفاظت نیست؛ قید تازه محصول ایجاد نشود.",
@@ -4329,8 +4060,8 @@
     "id": "docs_bank_public_mcp_development_playbook_quality_github_trusted_status",
     "label": "منبع status مستقل برای hard machine gate — GitHub App",
     "_origin": "semantic",
-    "community": 7,
-    "community_name": "Community 7",
+    "community": 6,
+    "community_name": "Community 6",
     "file_type": "concept",
     "norm_label": "منبع status مستقل برای hard machine gate — github app",
     "rationale": "App مستقل یا required workflow خارج اختیار مجری؛ status شاخه نامزد یا credential مجری شاهد مستقل نیست؛ بدون منبع، release-check مستقل و تأیید مالک؛ وضعیت سروری UNVERIFIED/BLOCKED.",
@@ -4344,11 +4075,51 @@
     "source_location": "181"
   },
   {
+    "id": "docs_bank_public_mcp_development_playbook_quality_q08_no_self_acceptance",
+    "label": "Q08 ممنوعیت خودپذیری و تصمیم نهایی مالک — no self acceptance",
+    "_origin": "semantic",
+    "community": 6,
+    "community_name": "Community 6",
+    "file_type": "concept",
+    "norm_label": "q08 ممنوعیت خودپذیری و تصمیم نهایی مالک — no self acceptance",
+    "rationale": "PASS_NEW/PASS_EXISTING مجری ادعای نامزد؛ commit و artifact و معیار و شواهد؛ BLOCKED/SKIP/XFAIL/NOT_RUN به PASS تبدیل نشوند؛ فقط مالک merge/tag/release؛ استثنای مصوب جدا از PASS فنی.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "152"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "152"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_test_result_classes",
+    "label": "طبقه‌بندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes",
+    "_origin": "semantic",
+    "community": 6,
+    "community_name": "Community 6",
+    "file_type": "concept",
+    "norm_label": "طبقه‌بندی pass_live تا not_run و تفکیک نقص منبع/parser — test result classes",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "224",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "224"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "224"
+  },
+  {
     "id": "docs_shahab_mcp_engineering_lessons_controlled_redirect",
     "label": "تغییرمسیر کنترل‌شده با اعتبارسنجی میزبان، مقصد و TLS — controlled redirect",
     "_origin": "semantic",
-    "community": 7,
-    "community_name": "Community 7",
+    "community": 6,
+    "community_name": "Community 6",
     "file_type": "concept",
     "norm_label": "تغییرمسیر کنترل‌شده با اعتبارسنجی میزبان، مقصد و tls — controlled redirect",
     "source_evidence": [
@@ -4369,8 +4140,8 @@
     "id": "docs_shahab_mcp_engineering_lessons_historical_auth_write_boundary",
     "label": "مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary",
     "_origin": "semantic",
-    "community": 7,
-    "community_name": "Community 7",
+    "community": 6,
+    "community_name": "Community 6",
     "file_type": "concept",
     "norm_label": "مرز دانش تاریخی احراز هویت و write؛ بدون مجوز اجرایی جاری — historical auth/write boundary",
     "rationale": "این دانش تاریخی مجوز اجرای جاری نیست. رمز و OTP نباید از پیام مدل گرفته شوند؛ تأیید نوشتن باید مستقل و مقید باشد و timeout نباید موجب retry کورکورانه شود.",
@@ -4392,8 +4163,8 @@
     "id": "docs_shahab_mcp_engineering_lessons_history_is_not_current_evidence",
     "label": "دانش تاریخی، شاهد جاری نرخ یا وضعیت نیست — history is not current evidence",
     "_origin": "semantic",
-    "community": 7,
-    "community_name": "Community 7",
+    "community": 6,
+    "community_name": "Community 6",
     "file_type": "concept",
     "norm_label": "دانش تاریخی، شاهد جاری نرخ یا وضعیت نیست — history is not current evidence",
     "source_evidence": [
@@ -4414,8 +4185,8 @@
     "id": "docs_shahab_mcp_engineering_lessons_idempotency_uncertain_outcomes",
     "label": "جلوگیری از تکرار و نتیجه نامعلوم",
     "_origin": "semantic",
-    "community": 7,
-    "community_name": "Community 7",
+    "community": 6,
+    "community_name": "Community 6",
     "file_type": "concept",
     "norm_label": "جلوگیری از تکرار و نتیجه نامعلوم",
     "rationale": "دفتر پایدار و claim محلی از ارسال تکراری جلوگیری می‌کنند؛ idempotency مقصد کنترل مستقل اثر تکراری است. نبود receipt عدم اثر را ثابت نمی‌کند.",
@@ -4437,8 +4208,8 @@
     "id": "docs_shahab_mcp_engineering_lessons_no_recursive_link_traversal",
     "label": "ممنوعیت پیمایش خودکار یا بازگشتی پیوندها و گردآوری انبوه — no recursive link traversal",
     "_origin": "semantic",
-    "community": 7,
-    "community_name": "Community 7",
+    "community": 6,
+    "community_name": "Community 6",
     "file_type": "concept",
     "norm_label": "ممنوعیت پیمایش خودکار یا بازگشتی پیوندها و گرداوری انبوه — no recursive link traversal",
     "source_evidence": [
@@ -4459,8 +4230,8 @@
     "id": "docs_shahab_mcp_engineering_lessons_service_discovery_and_registry",
     "label": "کشف خدمت و رجیستر مسیر پایدار",
     "_origin": "semantic",
-    "community": 7,
-    "community_name": "Community 7",
+    "community": 6,
+    "community_name": "Community 6",
     "file_type": "concept",
     "norm_label": "کشف خدمت و رجیستر مسیر پایدار",
     "rationale": "هویت دسته و خدمت، شناسه‌ها و روابط والد/فرزند حفظ شوند؛ کشف از اجرا جدا باشد و ابزار مستقل مسیر را از رجیستر یا منبع مشخص بیابد.",
@@ -4482,8 +4253,8 @@
     "id": "docs_shahab_mcp_engineering_lessons_versioned_contract",
     "label": "قرارداد نسخه‌دار مقصد",
     "_origin": "semantic",
-    "community": 7,
-    "community_name": "Community 7",
+    "community": 6,
+    "community_name": "Community 6",
     "file_type": "concept",
     "norm_label": "قرارداد نسخه‌دار مقصد",
     "rationale": "قرارداد مقصد مبنای Adapter و fixture است؛ تغییر نسخه در Adapter نگاشت می‌شود، نه در قرارداد مصرف‌کننده.",
@@ -4505,8 +4276,8 @@
     "id": "playbook_safety_and_merge_approval_boundary",
     "label": "مرز ایمنی و approval پیش از merge",
     "_origin": "semantic",
-    "community": 7,
-    "community_name": "Community 7",
+    "community": 6,
+    "community_name": "Community 6",
     "file_type": "concept",
     "norm_label": "مرز ایمنی و approval پیش از merge",
     "source_evidence": [
@@ -4524,11 +4295,33 @@
     "source_location": "221"
   },
   {
+    "id": "playbook_score_validator_checks_structure_not_truth",
+    "label": "اعتبارسنج امتیاز، ساختار را می‌سنجد نه حقیقت معنایی",
+    "_origin": "semantic",
+    "community": 6,
+    "community_name": "Community 6",
+    "file_type": "concept",
+    "norm_label": "اعتبارسنج امتیاز، ساختار را می‌سنجد نه حقیقت معنایی",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "266",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "266"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "266"
+  },
+  {
     "id": "playbook_security_positive_negative_post_scope",
     "label": "آزمون مثبت و منفی مرز دسترسی POST",
     "_origin": "semantic",
-    "community": 7,
-    "community_name": "Community 7",
+    "community": 6,
+    "community_name": "Community 6",
     "file_type": "concept",
     "norm_label": "ازمون مثبت و منفی مرز دسترسی post",
     "source_evidence": [
@@ -4549,8 +4342,8 @@
     "id": "docs_shahab_mcp_engineering_lessons_current_read_only_scope",
     "label": "سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02",
     "_origin": "semantic",
-    "community": 7,
-    "community_name": "Community 7",
+    "community": 6,
+    "community_name": "Community 6",
     "file_type": "rationale",
     "historical_claim": "دامنهٔ جاری: خواندن عمومی فقط با HTTPS GET ناشناس و TLS معتبر — current anonymous GET-only scope",
     "historical_claim_status": "SUPERSEDED_HISTORICAL_ONLY",
@@ -4574,8 +4367,8 @@
     "id": "docs_bank_public_mcp_development_playbook_no_write_login_transactions",
     "label": "ممنوعیت POST نوشتنی، login و تراکنش",
     "_origin": "semantic",
-    "community": 7,
-    "community_name": "Community 7",
+    "community": 6,
+    "community_name": "Community 6",
     "file_type": "rationale",
     "norm_label": "ممنوعیت post نوشتنی، login و تراکنش",
     "rationale": "مجوز POST خواندنی عام نیست و برای endpoint و عملیات مشخص باید احراز read-only بودن، مجوز، سهمیه و امنیت برقرار باشد.",
@@ -4597,8 +4390,8 @@
     "id": "docs_shahab_mcp_engineering_lessons_absolute_crawler_ban",
     "label": "ممنوعیت مطلق توسعه، نصب، استفاده و اجرای خزشگر — absolute crawler ban",
     "_origin": "semantic",
-    "community": 7,
-    "community_name": "Community 7",
+    "community": 6,
+    "community_name": "Community 6",
     "file_type": "rationale",
     "norm_label": "ممنوعیت مطلق توسعه، نصب، استفاده و اجرای خزشگر — absolute crawler ban",
     "rationale": "دریافت مستقیم منابع مشخص و redirect کنترل‌شده مجازند؛ خزش و دنبال‌کردن خودکار پیوندها مجاز نیست.",
@@ -4620,8 +4413,8 @@
     "id": "docs_shared_readonly_post_sd_d02",
     "label": "POST خواندنی با مجوز دقیق SD-D02",
     "_origin": "semantic",
-    "community": 7,
-    "community_name": "Community 7",
+    "community": 6,
+    "community_name": "Community 6",
     "file_type": "rationale",
     "norm_label": "post خواندنی با مجوز دقیق sd-d02",
     "rationale": "GET پیش‌فرض است؛ POST خواندنی در جعبه‌ابزار، ارزیاب و MCP فقط با مجوز endpoint، مقصد، روش، عملیات و ورودی دقیق، اثبات read-only و سهمیه ثبت‌شده مجاز است.",
@@ -4643,6 +4436,417 @@
     ],
     "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
     "source_location": "44-47"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_bank_adapter",
+    "label": "Adapter برای استثناها و تفسیر اختصاصی بانک",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "concept",
+    "norm_label": "adapter برای استثناها و تفسیر اختصاصی بانک",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "32",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "32"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "32"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_bank_profile",
+    "label": "Profile بانک: هویت، منابع مجاز، routes، تنظیمات و selectors",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "concept",
+    "norm_label": "profile بانک: هویت، منابع مجاز، routes، تنظیمات و selectors",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "32",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "32"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "32"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_banking_shared_layer",
+    "label": "لایهٔ مشترک بانکداری: قرارداد ابزارها و مدل/منطق مشترک",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "concept",
+    "norm_label": "لایه مشترک بانکداری: قرارداد ابزارها و مدل/منطق مشترک",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "32",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "32"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "32"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_four_layer_runtime_architecture",
+    "label": "معماری runtime چهارلایه و جایگاه قرارداد ۱۵ ابزار — four-layer runtime architecture",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "concept",
+    "norm_label": "معماری runtime چهارلایه و جایگاه قرارداد ۱۵ ابزار — four-layer runtime architecture",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "32",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "32"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "32"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_independent_installation_and_lock",
+    "label": "محیط مستقل، نصب Wheel و حفظ lock — independent installation and lock",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "concept",
+    "norm_label": "محیط مستقل، نصب wheel و حفظ lock — independent installation and lock",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "28,35-36",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "28,35-36"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "28,35-36"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_public_core",
+    "label": "هستهٔ عمومی: HTTP، TLS، cache، provenance، registry، parser و runtime MCP",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "concept",
+    "norm_label": "هسته عمومی: http، tls، cache، provenance، registry، parser و runtime mcp",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "32",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "32"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "32"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_repeatable_build_and_smoke",
+    "label": "ساخت تکرارپذیر و پذیرش Wheel نصب‌شده در پلتفرم واقعی — repeatable build and installed-Wheel tests",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "concept",
+    "norm_label": "ساخت تکرارپذیر و پذیرش wheel نصب‌شده در پلتفرم واقعی — repeatable build and installed-wheel tests",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "28,34-37",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "28,34-37"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "28,34-37"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_wheel_version_hash_and_no_vendoring",
+    "label": "نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "concept",
+    "norm_label": "نسخه و sha-256 wheel و منع vendoring هسته — wheel version/hash and no vendoring",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "37",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "37"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "37"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_adapter_responsibilities",
+    "label": "نگه‌داشتن استثناها و نگاشت اختصاصی بانک در Adapter — bank Adapter responsibilities",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "concept",
+    "norm_label": "نگه‌داشتن استثناها و نگاشت اختصاصی بانک در adapter — bank adapter responsibilities",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "24,122",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "24,122"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "24,122"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_bank_profile_responsibilities",
+    "label": "متمرکزکردن هویت، origin، prefix، State و route در Profile — bank Profile responsibilities",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "concept",
+    "norm_label": "متمرکزکردن هویت، origin، prefix، state و route در profile — bank profile responsibilities",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "118",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "118"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "118"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_bank_shared_layer_responsibilities",
+    "label": "لایهٔ مشترک بانکداری به‌عنوان مرز معماری مستقل — shared banking layer boundary",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "concept",
+    "norm_label": "لایه مشترک بانکداری به‌عنوان مرز معماری مستقل — shared banking layer boundary",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "24",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "24"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "24"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_core_public_responsibilities",
+    "label": "مسئولیت‌های Core عمومی و مستقل از حوزه — public Core responsibilities",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "concept",
+    "norm_label": "مسيولیت‌های core عمومی و مستقل از حوزه — public core responsibilities",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "24",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "24"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "24"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_four_layer_architecture",
+    "label": "معماری چهارلایهٔ Core، بانکداری مشترک، Profile و Adapter — four-layer architecture",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "concept",
+    "norm_label": "معماری چهارلایه core، بانکداری مشترک، profile و adapter — four-layer architecture",
+    "rationale": "هسته عمومی، لایه مشترک بانکداری، Profile بانک و Adapter اختصاصی؛ منطق مشترک و منطق بانک‌ویژه در Adapter تکرار نشوند.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "19-22",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "32",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "24"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "24"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_tool_contract_and_transport_separation",
+    "label": "تفکیک Transport، ثبت ابزار، قابلیت، parser و HTTP client — tool contract and transport separation",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "concept",
+    "norm_label": "تفکیک transport، ثبت ابزار، قابلیت، parser و http client — tool contract and transport separation",
+    "rationale": "Transport، ثبت ابزار، منطق قابلیت، کاتالوگ، Gateway، parser/schema و HTTP Client بر اساس مسئولیت جدا شوند؛ قرارداد عمومی و قرارداد بانکداری لایه‌های متفاوت‌اند.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "114-138",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "121,125-128"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "121,125-128"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_wheel_record_install_provenance",
+    "label": "Wheel، RECORD و provenance نصب",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "concept",
+    "norm_label": "wheel، record و provenance نصب",
+    "rationale": "Wheel مرجع با SHA-256، version، metadata، RECORD و مسیر import تطبیق یابد؛ هارنس clean pip و همان artifact دقیق را استفاده کند.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "255-258",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "255-258"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "255-258"
+  },
+  {
+    "id": "docs_shahab_mcp_engineering_lessons_wheel_runtime_independence",
+    "label": "هویت Wheel و استقلال Runtime",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "concept",
+    "norm_label": "هویت wheel و استقلال runtime",
+    "rationale": "نسخه، metadata نصب‌شده، SHA-256، RECORD و مسیر import تطبیق یابند؛ اجرا از source/editable معادل Wheel مستقل نیست و پروژه تولیدشده باید جداسازی داده و Restart را بگذراند.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "115,134-142",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "115,134-142"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "115,134-142"
+  },
+  {
+    "id": "playbook_mission_branch_commit_controls",
+    "label": "کنترل شاخه و مبنای commit مأموریت",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "concept",
+    "norm_label": "کنترل شاخه و مبنای commit ماموریت",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "209",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "209"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "209"
+  },
+  {
+    "id": "docs_bank_public_mcp_development_playbook_core_change_authorization",
+    "label": "تغییر Core به‌عنوان مأموریت مستقل با مجوز مالک",
+    "_origin": "semantic",
+    "community": 7,
+    "community_name": "Community 7",
+    "file_type": "rationale",
+    "norm_label": "تغییر core به‌عنوان ماموریت مستقل با مجوز مالک",
+    "rationale": "کمبود واقعی Core با شاهد ثبت شود و با کپی پنهانی جبران نشود.",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "39",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "38",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "39"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "39"
   },
   {
     "id": "docs_bank_public_mcp_development_playbook_historical_crawler_precedence",
@@ -4800,6 +5004,29 @@
     "source_location": "38,41"
   },
   {
+    "id": "docs_shahab_mcp_engineering_lessons_performance_measurement",
+    "label": "اندازه‌گیری زمان و عملکرد",
+    "_origin": "semantic",
+    "community": 8,
+    "community_name": "Community 8",
+    "file_type": "concept",
+    "norm_label": "اندازه‌گیری زمان و عملکرد",
+    "rationale": "زمان wall، فعال، انتظار، رفع خطا و زمان تست جدا ثبت شوند؛ اهداف سرعت تا benchmark هم‌شرایط اثبات نشده‌اند.",
+    "source_evidence": [
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "263-282",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "263-282"
+      }
+    ],
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "263-282"
+  },
+  {
     "id": "docs_shahab_mcp_engineering_lessons_persistent_registry_and_restart",
     "label": "رجیستری پایدار و اعتبار شناسه پس از Restart — persistent registry and restart",
     "_origin": "semantic",
@@ -4864,6 +5091,28 @@
     ],
     "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
     "source_location": "30"
+  },
+  {
+    "id": "playbook_delivery_estimate_needs_comparable_measurement",
+    "label": "زمان و نرخ تحویل نیازمند اندازه‌گیری هم‌شرایط است",
+    "_origin": "semantic",
+    "community": 8,
+    "community_name": "Community 8",
+    "file_type": "concept",
+    "norm_label": "زمان و نرخ تحویل نیازمند اندازه‌گیری هم‌شرایط است",
+    "source_evidence": [
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "290",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "290"
+      }
+    ],
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "290"
   },
   {
     "id": "docs_bank_public_mcp_development_playbook_mandatory_owner_no_crawler",
@@ -4935,262 +5184,230 @@
     "source_location": "283-285"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_contract_v2_effectiveness",
-    "label": "قرارداد نسخه ۲ mission gate و نسخه ۱ تاریخی — schema v2",
+    "id": "docs_bank_public_mcp_development_playbook_budget_atomicity",
+    "label": "رزرو و تسویهٔ اتمیک بودجهٔ مشترک",
     "_origin": "semantic",
     "community": 9,
     "community_name": "Community 9",
     "file_type": "concept",
-    "historical_claim_status": "HISTORICAL_ONLY",
-    "norm_label": "قرارداد نسخه ۲ mission gate و نسخه ۱ تاریخی — schema v2",
-    "rationale": "نسخه ۲ تاریخی و نسخه ۱ فقط preflight؛ نسخه ۳ deferred، نسخه ۴ جاری R17؛ verifier ساختار و شواهد، نه داور معنایی.",
+    "norm_label": "رزرو و تسویه اتمیک بودجه مشترک",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "177",
-        "source_change_review": {
-          "177": "V2 historical; v3 deferred execution; v4 current with explicit validity-audit gate"
-        }
+        "source_location": "193-195",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "193-195"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "177"
+    "source_location": "193-195"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_effectiveness_alternative",
-    "label": "روش جایگزین مستقل و منجمد اثربخشی — approved alternative",
+    "id": "docs_bank_public_mcp_development_playbook_dom_link_context",
+    "label": "بافت محدود و منبع‌دار پیوند از DOM",
     "_origin": "semantic",
     "community": 9,
     "community_name": "Community 9",
     "file_type": "concept",
-    "norm_label": "روش جایگزین مستقل و منجمد اثربخشی — approved alternative",
-    "rationale": "از ابتدا روش، دلیل، مشخصات و شواهد مصوب؛ بردار ناسازگار یا آزمون منفی مستقل؛ fault ناموفق بدون Q07 جایگزین نشود.",
+    "norm_label": "بافت محدود و منبع‌دار پیوند از dom",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "175",
-        "source_change_review": {
-          "175": "Prior mutation semantics retained; versions 3/4 extend historical v2"
-        }
+        "source_location": "195",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "195"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "175"
+    "source_location": "195"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_l3_actual_implementation",
-    "label": "محور implementation ممیزی L3 — real implementation",
+    "id": "docs_bank_public_mcp_development_playbook_evidence_to_mcp_flow",
+    "label": "چرخهٔ منبع رسمی تا assertion محتوایی MCP",
     "_origin": "semantic",
     "community": 9,
     "community_name": "Community 9",
     "file_type": "concept",
-    "norm_label": "محور implementation ممیزی l3 — real implementation",
-    "rationale": "مسیر واقعی کد، پیکربندی، dispatch، artifact نصب‌شده، stub، bypass، raw passthrough و رفتار محدود به fixture بررسی شوند.",
+    "norm_label": "چرخه منبع رسمی تا assertion محتوایی mcp",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "167"
+        "source_location": "76",
+        "claim_status": null
+      },
+      {
+        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+        "source_location": "76"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "167"
+    "source_location": "76"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_l3_assertions",
-    "label": "محور assertions ممیزی L3 — test conditions",
+    "id": "docs_shahab_mcp_engineering_lessons_c06_persian_search_scope_ranking",
+    "label": "جست‌وجوی فارسی، رتبه‌بندی، snippet و محدودهٔ بانک (C06) — Persian search scope and ranking",
     "_origin": "semantic",
     "community": 9,
     "community_name": "Community 9",
     "file_type": "concept",
-    "norm_label": "محور assertions ممیزی l3 — test conditions",
-    "rationale": "خواندن assertion و داده؛ سنجش دقیق ورودی/خروجی و خطا/مرز/تعامل به جای نام تست.",
+    "norm_label": "جست‌وجوی فارسی، رتبه‌بندی، snippet و محدوده بانک (c06) — persian search scope and ranking",
     "source_evidence": [
       {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "168"
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "108,172",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "108,172"
       }
     ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "168"
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "108,172"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_l3_audit_standard",
-    "label": "استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review",
+    "id": "docs_shahab_mcp_engineering_lessons_c07_content_root_selector_fallback",
+    "label": "ریشهٔ محتوا، selector، fallback و warning (C07) — content root and selector fallback",
     "_origin": "semantic",
     "community": 9,
     "community_name": "Community 9",
     "file_type": "concept",
-    "norm_label": "استاندارد ممیزی مستقل تمام رفتارها — six-dimension l3 review",
-    "rationale": "تمام رفتارها و تعاملات، شش محور تاریخی؛ نسخه ۴ دو محور criterion_validity و false_rejection اضافه می‌کند؛ هیچ تعداد/ابزار ثابت عمومی.",
+    "norm_label": "ریشه محتوا، selector، fallback و warning (c07) — content root and selector fallback",
     "source_evidence": [
       {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "160",
-        "source_change_review": {
-          "160": "Scope and proportional evidence retained; new test implementation reviewed at delivery"
-        }
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "103,172",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "103,172"
       }
     ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "160"
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "103,172"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_l3_effectiveness",
-    "label": "محور effectiveness ممیزی L3 — test effectiveness",
+    "id": "docs_shahab_mcp_engineering_lessons_financial_conflicts_and_missing_values",
+    "label": "تفکیک تعارض، مقدار مفقود، شکست استخراج، صفر و null — financial conflicts and missing values",
     "_origin": "semantic",
     "community": 9,
     "community_name": "Community 9",
     "file_type": "concept",
-    "norm_label": "محور effectiveness ممیزی l3 — test effectiveness",
-    "rationale": "نقص جهشی/تزریق خطای مصوب یا روش جایگزین مستقل از قبل مصوب؛ شواهد واقعی و علت مرتبط شکست.",
+    "norm_label": "تفکیک تعارض، مقدار مفقود، شکست استخراج، صفر و null — financial conflicts and missing values",
     "source_evidence": [
       {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "171"
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "87,89-90",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "87,89-90"
       }
     ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "171"
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "87,89-90"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_l3_limits_interactions",
-    "label": "محور limits_and_interactions ممیزی L3 — constraints and composition",
+    "id": "docs_shahab_mcp_engineering_lessons_financial_field_semantics",
+    "label": "معنای فیلدهای مالی: مبلغ، واحد، نرخ، مدت و قید — financial field semantics",
     "_origin": "semantic",
     "community": 9,
     "community_name": "Community 9",
     "file_type": "concept",
-    "norm_label": "محور limits_and_interactions ممیزی l3 — constraints and composition",
-    "rationale": "قید واقعی کد و سیاست امنیتی با دامنه مصوب؛ سقف، شرط، خانواده پشتیبانی‌نشده و اثر ترکیب؛ عدم تعامل با ارجاع به قرارداد.",
+    "norm_label": "معنای فیلدهای مالی: مبلغ، واحد، نرخ، مدت و قید — financial field semantics",
     "source_evidence": [
       {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "170"
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "83,88",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "83,88"
       }
     ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "170"
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "83,88"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_l3_oracle",
-    "label": "محور oracle ممیزی L3 — oracle independence",
+    "id": "docs_shahab_mcp_engineering_lessons_generic_public_content_extraction",
+    "label": "استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction",
     "_origin": "semantic",
     "community": 9,
     "community_name": "Community 9",
     "file_type": "concept",
-    "norm_label": "محور oracle ممیزی l3 — oracle independence",
-    "rationale": "انتظار به استاندارد/مرجع مستقل متصل؛ خودسازگاری و شمارش و expected از خود کد کافی نیست.",
+    "norm_label": "استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction",
     "source_evidence": [
       {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "169"
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "80",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "80"
       }
     ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "169"
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "80"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_l3_scope",
-    "label": "محور scope ممیزی L3 — scope coverage",
+    "id": "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links",
+    "label": "حفظ محتوای صفحهٔ index و پیوندهای فرزند — index content and child links",
     "_origin": "semantic",
     "community": 9,
     "community_name": "Community 9",
     "file_type": "concept",
-    "norm_label": "محور scope ممیزی l3 — scope coverage",
-    "rationale": "تطبیق همه خانواده‌ها، شرایط، خطا و ترکیب‌های مؤثر؛ عدم حذف رفتار و مخرج.",
+    "norm_label": "حفظ محتوای صفحه index و پیوندهای فرزند — index content and child links",
     "source_evidence": [
       {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "166"
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "81",
+        "claim_status": "EXTRACTED"
+      },
+      {
+        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+        "source_location": "81"
       }
     ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "166"
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "81"
   },
   {
-    "id": "docs_bank_public_mcp_development_playbook_quality_l3_six_independent_findings",
-    "label": "شش حکم مستقل با شاهد همان commit — six review findings",
+    "id": "docs_bank_public_mcp_development_playbook_no_http_200_assumption",
+    "label": "HTTP 200 به‌تنهایی اعتبار محتوا را ثابت نمی‌کند",
     "_origin": "semantic",
     "community": 9,
     "community_name": "Community 9",
-    "file_type": "concept",
-    "norm_label": "شش حکم مستقل با شاهد همان commit — six review findings",
-    "rationale": "برای هر رفتار، شش حکم مستقل با دلیل و ارجاع به شاهد همان commit ثبت شوند.",
+    "file_type": "rationale",
+    "norm_label": "http 200 به‌تنهایی اعتبار محتوا را ثابت نمی‌کند",
+    "rationale": "صفحهٔ خطا با HTTP 200 باید رد شود.",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "162"
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "162"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_mutation_detected_assertion",
-    "label": "کشف نقص با assertion مرتبط — killed vs surviving mutant",
-    "_origin": "semantic",
-    "community": 9,
-    "community_name": "Community 9",
-    "file_type": "concept",
-    "norm_label": "کشف نقص با assertion مرتبط — killed vs surviving mutant",
-    "rationale": "baseline باید PASS و mutant همان assertion را نقض کند؛ crash، skip، xfail، شکست نامرتبط یا تغییر آزمون کشف نقص نیست؛ diff واقعی و raw log بررسی شوند.",
-    "source_evidence": [
+        "source_location": "76,81",
+        "claim_status": null
+      },
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "175",
-        "source_change_review": {
-          "175": "Prior mutation semantics retained; versions 3/4 extend historical v2"
-        }
+        "source_location": "76,81"
       }
     ],
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "175"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_mutation_fault_contract",
-    "label": "مشخصات منجمد نقص عمدی — mutation fault case",
-    "_origin": "semantic",
-    "community": 9,
-    "community_name": "Community 9",
-    "file_type": "concept",
-    "norm_label": "مشخصات منجمد نقص عمدی — mutation fault case",
-    "rationale": "مشخصات جهش و انتظار مستقل قبل از توسعه نسخه‌های ۳ و ۴، نسخه ۲ تاریخی؛ مسیرهای آزمون و runner نهایی محافظت شوند.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "175",
-        "source_change_review": {
-          "175": "Prior mutation semantics retained; versions 3/4 extend historical v2"
-        }
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "175"
-  },
-  {
-    "id": "docs_bank_public_mcp_development_playbook_quality_mutation_isolation",
-    "label": "محیط جدا و ایمن آزمون جهشی — isolated mutation",
-    "_origin": "semantic",
-    "community": 9,
-    "community_name": "Community 9",
-    "file_type": "concept",
-    "norm_label": "محیط جدا و ایمن ازمون جهشی — isolated mutation",
-    "rationale": "بدون تماس واقعی نامصوب؛ نسخه معیوب وارد محصول یا شاخه پایدار نشود.",
-    "source_evidence": [
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "175",
-        "source_change_review": {
-          "175": "Prior mutation semantics retained; versions 3/4 extend historical v2"
-        }
-      }
-    ],
-    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "175"
+    "source_location": "76,81"
   }
 ]
 ```
 
-## Directed Relations (310)
+## Directed Relations
 
 ```json
 [
@@ -5209,6 +5426,57 @@
     },
     "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
     "source_location": "293",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_test_p03_general_lesson",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_behavior_coherence",
+    "relation": "applies",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "303",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_test_p03_general_lesson --applies--> docs_bank_public_mcp_development_playbook_quality_test_behavior_coherence"
+    },
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "303",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_test_p03_general_lesson",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_evolution_purpose",
+    "relation": "applies",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "303",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_test_p03_general_lesson --applies--> docs_bank_public_mcp_development_playbook_quality_test_evolution_purpose"
+    },
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "303",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_test_p03_general_lesson",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_sustainable_capacity",
+    "relation": "applies",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "303",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_test_p03_general_lesson --applies--> docs_bank_public_mcp_development_playbook_quality_test_sustainable_capacity"
+    },
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "303",
     "weight": 1.0
   },
   {
@@ -5272,11 +5540,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "298",
+      "source_location": "314",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_r17_holistic_correction --change_requires--> docs_bank_public_mcp_development_playbook_quality_q07_change_control"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "298",
+    "source_location": "314",
     "weight": 1.0
   },
   {
@@ -5324,12 +5592,12 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "213-220,222-234,240-242",
+      "source_location": "213-220,222-232,249-250,256-258",
       "proposition": "docs_bank_public_mcp_development_playbook_20q_plan_and_rubric --conceptually_related_to--> docs_bank_public_mcp_development_playbook_acceptance_criteria_axes",
       "prior_adjudication_status": "SOURCE_SUPPORTED_BASELINE_EDGE_DIRECTION_PRESERVED"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "213-220,222-234,240-242",
+    "source_location": "213-220,222-232,249-250,256-258",
     "weight": 1.0
   },
   {
@@ -5810,12 +6078,12 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "254-258",
+      "source_location": "270-274",
       "proposition": "docs_bank_public_mcp_development_playbook_graph_retrieval_audit --conceptually_related_to--> docs_bank_public_mcp_development_playbook_graphify_full_source_extraction",
       "prior_adjudication_status": "SOURCE_SUPPORTED_EXACT_GRAPHIFY_DIRECTED_MATCH"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "254-258",
+    "source_location": "270-274",
     "weight": 1.0
   },
   {
@@ -5828,12 +6096,12 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "254-256",
+      "source_location": "270-272",
       "proposition": "docs_bank_public_mcp_development_playbook_graph_retrieval_audit --conceptually_related_to--> docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
       "prior_adjudication_status": "SOURCE_SUPPORTED_EXACT_GRAPHIFY_DIRECTED_MATCH"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "254-256",
+    "source_location": "270-272",
     "weight": 1.0
   },
   {
@@ -6134,12 +6402,12 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "248",
+      "source_location": "264",
       "proposition": "playbook_20q_plan_requires_owner_alignment --constrains--> docs_bank_public_mcp_development_playbook_twenty_question_acceptance",
       "prior_adjudication_status": "SOURCE_SUPPORTED"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "248",
+    "source_location": "264",
     "weight": 1.0
   },
   {
@@ -6395,11 +6663,45 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "284",
+      "source_location": "300",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_governance --defines--> docs_bank_public_mcp_development_playbook_quality_r17_bilateral_governance"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "284",
+    "source_location": "300",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_governance",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_evolution_purpose",
+    "relation": "defines",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "235",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_governance --defines--> docs_bank_public_mcp_development_playbook_quality_test_evolution_purpose"
+    },
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "235",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_test_evolution_purpose",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_execution_lanes",
+    "relation": "defines",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "243",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_test_evolution_purpose --defines--> docs_bank_public_mcp_development_playbook_quality_test_execution_lanes"
+    },
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "243",
     "weight": 1.0
   },
   {
@@ -6484,11 +6786,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "288",
+      "source_location": "304",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_r17_restriction_inventory --distinguishes--> docs_bank_public_mcp_development_playbook_quality_r17_budget_capacity"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "288",
+    "source_location": "304",
     "weight": 1.0
   },
   {
@@ -6536,11 +6838,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "302",
+      "source_location": "318",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_machine_gate_trust_boundary --enforces_structure_of--> docs_bank_public_mcp_development_playbook_quality_r17_v4_gate"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "302",
+    "source_location": "318",
     "weight": 1.0
   },
   {
@@ -6578,6 +6880,74 @@
     "weight": 1.0
   },
   {
+    "source": "docs_bank_public_mcp_development_playbook_quality_q06_three_levels",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_valid_replacement",
+    "relation": "governs",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "239",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_q06_three_levels --governs--> docs_bank_public_mcp_development_playbook_quality_test_valid_replacement"
+    },
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "239",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_q07_change_control",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_behavior_coherence",
+    "relation": "governs",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "237",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_q07_change_control --governs--> docs_bank_public_mcp_development_playbook_quality_test_behavior_coherence"
+    },
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "237",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_q07_change_control",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_valid_replacement",
+    "relation": "governs",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "239",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_q07_change_control --governs--> docs_bank_public_mcp_development_playbook_quality_test_valid_replacement"
+    },
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "239",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_q09_no_arbitrary_limits",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_execution_lanes",
+    "relation": "governs",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "243",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_q09_no_arbitrary_limits --governs--> docs_bank_public_mcp_development_playbook_quality_test_execution_lanes"
+    },
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "243",
+    "weight": 1.0
+  },
+  {
     "source": "docs_bank_public_mcp_development_playbook_quality_r17_cookie_example",
     "target": "docs_bank_public_mcp_development_playbook_quality_r17_valid_direction",
     "relation": "illustrates",
@@ -6587,11 +6957,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "300",
+      "source_location": "316",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_r17_cookie_example --illustrates--> docs_bank_public_mcp_development_playbook_quality_r17_valid_direction"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "300",
+    "source_location": "316",
     "weight": 1.0
   },
   {
@@ -6935,6 +7305,40 @@
     "weight": 1.0
   },
   {
+    "source": "docs_bank_public_mcp_development_playbook_quality_test_p03_engineering_cause",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_valid_replacement",
+    "relation": "motivates",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "301",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_test_p03_engineering_cause --motivates--> docs_bank_public_mcp_development_playbook_quality_test_valid_replacement"
+    },
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "301",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_test_p03_static_evidence",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_execution_lanes",
+    "relation": "motivates",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "299",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_test_p03_static_evidence --motivates--> docs_bank_public_mcp_development_playbook_quality_test_execution_lanes"
+    },
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "299",
+    "weight": 1.0
+  },
+  {
     "source": "docs_bank_public_mcp_development_playbook_quality_q04_behavior_traceability",
     "target": "docs_bank_public_mcp_development_playbook_quality_q07_change_control",
     "relation": "out_of_scope_requires",
@@ -6966,6 +7370,40 @@
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
     "source_location": "150",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_test_p03_boundary",
+    "target": "docs_bank_public_mcp_development_playbook_quality_q02_frozen_criteria",
+    "relation": "preserves",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "247",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_test_p03_boundary --preserves--> docs_bank_public_mcp_development_playbook_quality_q02_frozen_criteria"
+    },
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "247",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_test_valid_replacement",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_accumulated_knowledge",
+    "relation": "preserves",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "239",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_test_valid_replacement --preserves--> docs_bank_public_mcp_development_playbook_quality_test_accumulated_knowledge"
+    },
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "239",
     "weight": 1.0
   },
   {
@@ -7085,12 +7523,12 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "278",
+      "source_location": "294",
       "proposition": "docs_shahab_mcp_engineering_lessons_gate_distinctions --qualifies--> docs_bank_public_mcp_development_playbook_acceptance_criteria_axes",
       "prior_adjudication_status": "SOURCE_SUPPORTED"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "278",
+    "source_location": "294",
     "weight": 1.0
   },
   {
@@ -7103,12 +7541,12 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "244",
+      "source_location": "260",
       "proposition": "playbook_acceptance_uses_raw_tool_answers --qualifies--> docs_shahab_mcp_engineering_lessons_acceptance_live_vs_offline",
       "prior_adjudication_status": "SOURCE_SUPPORTED"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "244",
+    "source_location": "260",
     "weight": 1.0
   },
   {
@@ -7121,12 +7559,12 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "274",
+      "source_location": "290",
       "proposition": "playbook_delivery_estimate_needs_comparable_measurement --qualifies--> docs_shahab_mcp_engineering_lessons_performance_measurement",
       "prior_adjudication_status": "SOURCE_SUPPORTED"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "274",
+    "source_location": "290",
     "weight": 1.0
   },
   {
@@ -7139,12 +7577,12 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "250",
+      "source_location": "266",
       "proposition": "playbook_score_validator_checks_structure_not_truth --qualifies--> docs_bank_public_mcp_development_playbook_test_result_classes",
       "prior_adjudication_status": "SOURCE_SUPPORTED"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "250",
+    "source_location": "266",
     "weight": 1.0
   },
   {
@@ -7175,12 +7613,12 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "258-266",
+      "source_location": "274-282",
       "proposition": "docs_bank_public_mcp_development_playbook_graphify_full_source_extraction --rationale_for--> docs_bank_public_mcp_development_playbook_manifest_for_graph",
       "prior_adjudication_status": "SOURCE_SUPPORTED_EXACT_GRAPHIFY_DIRECTED_MATCH"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "258-266",
+    "source_location": "274-282",
     "weight": 1.0
   },
   {
@@ -7247,12 +7685,12 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "280",
+      "source_location": "296",
       "proposition": "docs_bank_public_mcp_development_playbook_not_measured_is_not_zero --rationale_for--> docs_bank_public_mcp_development_playbook_productivity_validation",
       "prior_adjudication_status": "SOURCE_SUPPORTED_EXACT_GRAPHIFY_DIRECTED_MATCH"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "280",
+    "source_location": "296",
     "weight": 1.0
   },
   {
@@ -7265,12 +7703,12 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "264-266",
+      "source_location": "280-282",
       "proposition": "docs_bank_public_mcp_development_playbook_parent_documents_immutable --rationale_for--> docs_bank_public_mcp_development_playbook_no_damaging_history",
       "prior_adjudication_status": "SOURCE_SUPPORTED_EXACT_GRAPHIFY_DIRECTED_MATCH"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "264-266",
+    "source_location": "280-282",
     "weight": 1.0
   },
   {
@@ -7463,12 +7901,12 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "260,264-265",
+      "source_location": "276,280-281",
       "proposition": "docs_bank_public_mcp_development_playbook_knowledge_transfer_and_report --references--> docs_bank_public_mcp_development_playbook_manifest_for_graph",
       "prior_adjudication_status": "SOURCE_SUPPORTED_BASELINE_EDGE_DIRECTION_PRESERVED"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "260,264-265",
+    "source_location": "276,280-281",
     "weight": 1.0
   },
   {
@@ -8489,12 +8927,12 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "262-268",
+      "source_location": "278-284",
       "proposition": "docs_bank_public_mcp_development_playbook_final_delivery_manifest --references--> docs_bank_public_mcp_development_playbook_approved_source_identity",
       "prior_adjudication_status": "SOURCE_SUPPORTED_EXACT_GRAPHIFY_DIRECTED_MATCH"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "262-268",
+    "source_location": "278-284",
     "weight": 1.0
   },
   {
@@ -8507,12 +8945,12 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "256-258",
+      "source_location": "272-274",
       "proposition": "docs_bank_public_mcp_development_playbook_graphify_full_source_extraction --references--> docs_bank_public_mcp_development_playbook_installed_graphify_guide",
       "prior_adjudication_status": "SOURCE_SUPPORTED_EXACT_GRAPHIFY_DIRECTED_MATCH"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "256-258",
+    "source_location": "272-274",
     "weight": 1.0
   },
   {
@@ -8543,12 +8981,12 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "272-280",
+      "source_location": "288-296",
       "proposition": "docs_bank_public_mcp_development_playbook_productivity_validation --references--> docs_bank_public_mcp_development_playbook_sixty_minute_target_unproven",
       "prior_adjudication_status": "SOURCE_SUPPORTED_EXACT_GRAPHIFY_DIRECTED_MATCH"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "272-280",
+    "source_location": "288-296",
     "weight": 1.0
   },
   {
@@ -8561,12 +8999,12 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "237-251",
+      "source_location": "253-267",
       "proposition": "docs_bank_public_mcp_development_playbook_question_scoring --references--> docs_bank_public_mcp_development_playbook_twenty_question_acceptance",
       "prior_adjudication_status": "SOURCE_SUPPORTED_EXACT_GRAPHIFY_DIRECTED_MATCH"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "237-251",
+    "source_location": "253-267",
     "weight": 1.0
   },
   {
@@ -8964,6 +9402,23 @@
     "weight": 1.0
   },
   {
+    "source": "docs_bank_public_mcp_development_playbook_quality_test_p03_lesson_boundary",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_p03_boundary",
+    "relation": "reinforces",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "305",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_test_p03_lesson_boundary --reinforces--> docs_bank_public_mcp_development_playbook_quality_test_p03_boundary"
+    },
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "305",
+    "weight": 1.0
+  },
+  {
     "source": "docs_bank_public_mcp_development_playbook_quality_contract_v2_effectiveness",
     "target": "docs_bank_public_mcp_development_playbook_quality_l3_effectiveness",
     "relation": "requires",
@@ -9058,11 +9513,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "296",
+      "source_location": "312",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_l3_adequacy --requires--> docs_bank_public_mcp_development_playbook_quality_r17_l3_axes"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "296",
+    "source_location": "312",
     "weight": 1.0
   },
   {
@@ -9211,11 +9666,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "294",
+      "source_location": "310",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_l3_effectiveness --requires--> docs_bank_public_mcp_development_playbook_quality_r17_mutation_both_directions"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "294",
+    "source_location": "310",
     "weight": 1.0
   },
   {
@@ -9364,11 +9819,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "286",
+      "source_location": "302",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_q02_frozen_criteria --requires--> docs_bank_public_mcp_development_playbook_quality_r17_criterion_validity"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "286",
+    "source_location": "302",
     "weight": 1.0
   },
   {
@@ -9449,11 +9904,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "292",
+      "source_location": "308",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_q05_independent_oracle --requires--> docs_bank_public_mcp_development_playbook_quality_r17_fixture_fidelity"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "292",
+    "source_location": "308",
     "weight": 1.0
   },
   {
@@ -9568,11 +10023,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "288",
+      "source_location": "304",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_q09_no_arbitrary_limits --requires--> docs_bank_public_mcp_development_playbook_quality_r17_restriction_inventory"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "288",
+    "source_location": "304",
     "weight": 1.0
   },
   {
@@ -9585,11 +10040,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "286",
+      "source_location": "302",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_r17_bilateral_governance --requires--> docs_bank_public_mcp_development_playbook_quality_r17_criterion_validity"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "286",
+    "source_location": "302",
     "weight": 1.0
   },
   {
@@ -9602,11 +10057,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "290",
+      "source_location": "306",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_r17_bilateral_governance --requires--> docs_bank_public_mcp_development_playbook_quality_r17_invalid_direction"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "290",
+    "source_location": "306",
     "weight": 1.0
   },
   {
@@ -9619,11 +10074,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "290",
+      "source_location": "306",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_r17_bilateral_governance --requires--> docs_bank_public_mcp_development_playbook_quality_r17_valid_direction"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "290",
+    "source_location": "306",
     "weight": 1.0
   },
   {
@@ -9670,11 +10125,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "296",
+      "source_location": "312",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_r17_l3_axes --requires--> docs_bank_public_mcp_development_playbook_quality_r17_criterion_validity"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "296",
+    "source_location": "312",
     "weight": 1.0
   },
   {
@@ -9687,11 +10142,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "296",
+      "source_location": "312",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_r17_l3_axes --requires--> docs_bank_public_mcp_development_playbook_quality_r17_restriction_inventory"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "296",
+    "source_location": "312",
     "weight": 1.0
   },
   {
@@ -9704,11 +10159,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "302",
+      "source_location": "318",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_r17_v4_gate --requires--> docs_bank_public_mcp_development_playbook_quality_r17_l3_axes"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "302",
+    "source_location": "318",
     "weight": 1.0
   },
   {
@@ -9721,11 +10176,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "302",
+      "source_location": "318",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_r17_v4_gate --requires--> docs_bank_public_mcp_development_playbook_quality_r17_restriction_inventory"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "302",
+    "source_location": "318",
     "weight": 1.0
   },
   {
@@ -9738,11 +10193,62 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "290",
+      "source_location": "306",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_r17_valid_direction --requires--> docs_bank_public_mcp_development_playbook_quality_r17_equivalence"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "290",
+    "source_location": "306",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_test_evolution_purpose",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_behavior_coherence",
+    "relation": "requires",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "237",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_test_evolution_purpose --requires--> docs_bank_public_mcp_development_playbook_quality_test_behavior_coherence"
+    },
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "237",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_test_evolution_purpose",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_sustainable_capacity",
+    "relation": "requires",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "241",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_test_evolution_purpose --requires--> docs_bank_public_mcp_development_playbook_quality_test_sustainable_capacity"
+    },
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "241",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_test_evolution_purpose",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_valid_replacement",
+    "relation": "requires",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "239",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_test_evolution_purpose --requires--> docs_bank_public_mcp_development_playbook_quality_test_valid_replacement"
+    },
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "239",
     "weight": 1.0
   },
   {
@@ -9799,6 +10305,23 @@
     "weight": 1.0
   },
   {
+    "source": "docs_bank_public_mcp_development_playbook_quality_q05_independent_oracle",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_behavior_coherence",
+    "relation": "supports",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "237",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_q05_independent_oracle --supports--> docs_bank_public_mcp_development_playbook_quality_test_behavior_coherence"
+    },
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "237",
+    "weight": 1.0
+  },
+  {
     "source": "docs_bank_public_mcp_development_playbook_quality_r17_dev12_evidence",
     "target": "docs_bank_public_mcp_development_playbook_quality_r17_frozen_wrong_criterion",
     "relation": "supports",
@@ -9816,6 +10339,91 @@
     "weight": 1.0
   },
   {
+    "source": "docs_bank_public_mcp_development_playbook_quality_test_execution_lanes",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_sustainable_capacity",
+    "relation": "supports",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "243",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_test_execution_lanes --supports--> docs_bank_public_mcp_development_playbook_quality_test_sustainable_capacity"
+    },
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "243",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_test_lightweight_traceability",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_accumulated_knowledge",
+    "relation": "supports",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "245",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_test_lightweight_traceability --supports--> docs_bank_public_mcp_development_playbook_quality_test_accumulated_knowledge"
+    },
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "245",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_test_lightweight_traceability",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_sustainable_capacity",
+    "relation": "supports",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "245",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_test_lightweight_traceability --supports--> docs_bank_public_mcp_development_playbook_quality_test_sustainable_capacity"
+    },
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "245",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_test_p03_static_evidence",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_p03_boundary",
+    "relation": "supports",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      "source_location": "299",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_test_p03_static_evidence --supports--> docs_bank_public_mcp_development_playbook_quality_test_p03_boundary"
+    },
+    "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
+    "source_location": "299",
+    "weight": 1.0
+  },
+  {
+    "source": "docs_bank_public_mcp_development_playbook_quality_test_valid_replacement",
+    "target": "docs_bank_public_mcp_development_playbook_quality_test_sustainable_capacity",
+    "relation": "supports",
+    "_origin": "semantic",
+    "confidence": "EXTRACTED",
+    "confidence_score": 1.0,
+    "relation_evidence": {
+      "claim_status": "EXTRACTED",
+      "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      "source_location": "241",
+      "proposition": "docs_bank_public_mcp_development_playbook_quality_test_valid_replacement --supports--> docs_bank_public_mcp_development_playbook_quality_test_sustainable_capacity"
+    },
+    "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+    "source_location": "241",
+    "weight": 1.0
+  },
+  {
     "source": "docs_bank_public_mcp_development_playbook_quality_r17_mutation_both_directions",
     "target": "docs_bank_public_mcp_development_playbook_quality_r17_invalid_direction",
     "relation": "tests",
@@ -9825,11 +10433,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "294",
+      "source_location": "310",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_r17_mutation_both_directions --tests--> docs_bank_public_mcp_development_playbook_quality_r17_invalid_direction"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "294",
+    "source_location": "310",
     "weight": 1.0
   },
   {
@@ -9842,11 +10450,11 @@
     "relation_evidence": {
       "claim_status": "EXTRACTED",
       "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "source_location": "294",
+      "source_location": "310",
       "proposition": "docs_bank_public_mcp_development_playbook_quality_r17_mutation_both_directions --tests--> docs_bank_public_mcp_development_playbook_quality_r17_valid_direction"
     },
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "294",
+    "source_location": "310",
     "weight": 1.0
   },
   {
@@ -10667,7 +11275,7 @@
 ]
 ```
 
-## Hyperedges (3)
+## Hyperedges
 
 ```json
 [
@@ -10719,11 +11327,11 @@
     "confidence": "INFERRED",
     "confidence_score": 0.85,
     "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-    "source_location": "11-19,23-31,76,183-191,262-268",
+    "source_location": "11-19,23-31,76,183-191,278-284",
     "source_evidence": [
       {
         "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "source_location": "11-19,23-31,76,183-191,262-268",
+        "source_location": "11-19,23-31,76,183-191,278-284",
         "claim_status": "INFERRED"
       }
     ]

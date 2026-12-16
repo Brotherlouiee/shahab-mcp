@@ -1,0 +1,278 @@
+[
+  {
+    "id": "HIST-C01-fa",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-C01-en",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-C02-fa",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-C02-en",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-C03-fa",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-C03-en",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-C04-fa",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-C04-en",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-C05-fa",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-C05-en",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-C06-fa",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-C06-en",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-C07-fa",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-C07-en",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-C08-fa",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-C08-en",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-C09-fa",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-C09-en",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-S01-crawler-ban",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-S02-source-discovery",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-S03-get-tls-redirect",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-S04-security-negative-post",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-S05-test-evidence",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-S06-profile-layers",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-S07-budget-acceptance",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-S08-historical-write-negative",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-S09-failure-vs-absence",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "HIST-S10-15-tools-smoke",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "GQ01_POST_scope",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "GQ02_transport_evidence",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "GQ03_host_budget",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "GQ04_DOM_context",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "GQ05_graph_source_authority",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "GQ06_fixed_acceptance",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "GQ07_wheel_provenance",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "GQ08_gate_distinctions",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "GQ09_graph_source_authority_broad",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "GQ10_graph_context_rewrite",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "R01_POST_ambiguous",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "R02_Wheel_Freeze_Gold_combined",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "R03_negative_write",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "R04_English_multihop",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "R05_Persian_rewrite",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "R06_budget_retry_combined",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "R07_freeze_approval",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  },
+  {
+    "id": "R08_ambiguous_source",
+    "missing_anchors": [],
+    "missing_nodes": [],
+    "pass": true
+  }
+]

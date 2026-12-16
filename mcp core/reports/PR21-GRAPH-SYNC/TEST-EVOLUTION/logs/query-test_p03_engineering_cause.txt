@@ -1,0 +1,65 @@
+Graph: native-result/Graphify_MCP_Documents_Graph.json (250 nodes) | Traversal: BFS depth=1 | Start: ['ریشه هزینه و شاهد نامعتبر آزمون — test evidence pitfalls', 'ریشهٔ محتوا، selector، fallback و warning (C07) — content root and selector fallback', 'شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash', 'آزمون ثابت ۲۰ سؤال با plan و run معتبر', 'وابستگی پروژهٔ مقصد به Wheel نسخه\u200cدار، نه کپی Core', 'رد رفتار نامعتبر REJECT_INVALID — false acceptance prevention', 'تفکیک هدف و سطح اثبات آزمون — evidence-aware execution', 'مهندسی تکاملی آزمون\u200cها — test evolution scope'] | 30 nodes found
+
+[i] Complete answer over budget: all 30 nodes and 30 edges shown (~3347 tokens vs the requested ~3000-token budget). Edges are never dropped once every node fits, so this is already the full answer — raising --budget further will not shrink it. Use a smaller traversal depth or get_node for a specific symbol to reduce size instead.
+
+NODE ریشه هزینه و شاهد نامعتبر آزمون — test evidence pitfalls [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=301 community=Community 2]
+NODE شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=52,58 community=Community 1]
+NODE ریشهٔ محتوا، selector، fallback و warning (C07) — content root and selector fallback [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=103,172 community=Community 9]
+NODE آزمون ثابت ۲۰ سؤال با plan و run معتبر [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=249-267 community=Community 1]
+NODE تفکیک هدف و سطح اثبات آزمون — evidence-aware execution [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=243 community=Community 2]
+NODE رد رفتار نامعتبر REJECT_INVALID — false acceptance prevention [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=306 community=Community 5]
+NODE مهندسی تکاملی آزمون‌ها — test evolution scope [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=235 community=Community 2]
+NODE وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=34-44 community=Community 12]
+NODE سطوح شاهد پذیرش MCP [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=174-175,178-212,223-232 community=Community 1]
+NODE درس P03: طبقه‌بندی ایستای رگرسیون — historical test audit [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=299 community=Community 5]
+NODE درس عمومی تکامل مجموعه فعال — regression suite engineering [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=303 community=Community 2]
+NODE تفکیک رزرو، dispatch و provenance [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=247-250 community=Community 1]
+NODE تفکیک لایه‌های خطای شبکه و منبع [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=48-65 community=Community 1]
+NODE اعتبارسنجی framing، اندازه و schema پاسخ — response framing, size and schema [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=53-56 community=Community 1]
+NODE استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=80 community=Community 9]
+NODE جانشینی و تجمیع معتبر آزمون — test supersession [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=239 community=Community 2]
+NODE پایداری اجرایی و اقتصادی آزمون — sustainable test capacity [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=241 community=Community 2]
+NODE انسجام معنایی و عدم تناقض آزمون‌ها — test coherence [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=237 community=Community 2]
+NODE جداسازی محیط مجازی، State و Evidence هر بانک [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=35-44 community=Community 12]
+NODE Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=154 community=Community 2]
+NODE طرح آزمون ۲۰سؤالی نیازمند تثبیت متن و پارامترهاست [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=264 community=Community 1]
+NODE هویت و deadline اجرای آزمون تاریخی [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=199 community=Community 1]
+NODE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=136 community=Community 2]
+NODE تضمین کیفیت دوطرفه R17 — bidirectional quality governance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=300 community=Community 5]
+NODE اثربخشی دوطرفه — false rejection and false acceptance mutation [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=310 community=Community 5]
+NODE ابزار خواندن صفحه (read_page) — read_page tool [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=114 community=Community 0]
+NODE تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=183-191 community=Community 1]
+NODE اثبات نسخه و منشأ Wheel مرجع [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=23-31 community=Community 12]
+NODE امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=253-267 community=Community 1]
+NODE مراحل مستقل اصلاح پروژهٔ موجود [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=97 community=Community 1]
+EDGE ریشه هزینه و شاهد نامعتبر آزمون — test evidence pitfalls --motivates [EXTRACTED]--> جانشینی و تجمیع معتبر آزمون — test supersession at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:301
+EDGE ابزار خواندن صفحه (read_page) — read_page tool --conceptually_related_to [EXTRACTED]--> ریشهٔ محتوا، selector، fallback و warning (C07) — content root and selector fallback at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:114
+EDGE ریشهٔ محتوا، selector، fallback و warning (C07) — content root and selector fallback --references [EXTRACTED]--> استخراج محتوای عمومی: عنوان، متن، فهرست، جدول و لینک معتبر — generic public content extraction at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:103,172
+EDGE تفکیک رزرو، dispatch و provenance --implements [EXTRACTED]--> شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:50-60,247-250
+EDGE شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash --conceptually_related_to [EXTRACTED]--> اعتبارسنجی framing، اندازه و schema پاسخ — response framing, size and schema at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:50-60
+EDGE شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash --supports [INFERRED]--> سطوح شاهد پذیرش MCP at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:52,180
+EDGE تفکیک لایه‌های خطای شبکه و منبع --implements [EXTRACTED]--> شاهد بایت خام، URL نهایی، زمان، HTTP/TLS و SHA-256 — raw-response evidence hash at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:48-65
+EDGE تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold --conceptually_related_to [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:183-191
+EDGE امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو --references [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:253-267
+EDGE طرح آزمون ۲۰سؤالی نیازمند تثبیت متن و پارامترهاست --constrains [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:264
+EDGE هویت و deadline اجرای آزمون تاریخی --constrains [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:199
+EDGE مراحل مستقل اصلاح پروژهٔ موجود --requires_stage_evidence [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:97
+EDGE اثبات نسخه و منشأ Wheel مرجع --conceptually_related_to [EXTRACTED]--> وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:23-44
+EDGE وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core --conceptually_related_to [EXTRACTED]--> جداسازی محیط مجازی، State و Evidence هر بانک at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:34-44
+EDGE تضمین کیفیت دوطرفه R17 — bidirectional quality governance --requires [EXTRACTED]--> رد رفتار نامعتبر REJECT_INVALID — false acceptance prevention at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:306
+EDGE اثربخشی دوطرفه — false rejection and false acceptance mutation --tests [EXTRACTED]--> رد رفتار نامعتبر REJECT_INVALID — false acceptance prevention at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:310
+EDGE Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction --governs [EXTRACTED]--> تفکیک هدف و سطح اثبات آزمون — evidence-aware execution at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:243
+EDGE تفکیک هدف و سطح اثبات آزمون — evidence-aware execution --supports [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:243
+EDGE درس P03: طبقه‌بندی ایستای رگرسیون — historical test audit --motivates [EXTRACTED]--> تفکیک هدف و سطح اثبات آزمون — evidence-aware execution at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:299
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> مهندسی تکاملی آزمون‌ها — test evolution scope at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:235
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --requires [EXTRACTED]--> انسجام معنایی و عدم تناقض آزمون‌ها — test coherence at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:237
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --requires [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:241
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --requires [EXTRACTED]--> جانشینی و تجمیع معتبر آزمون — test supersession at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:239
+EDGE درس عمومی تکامل مجموعه فعال — regression suite engineering --applies [EXTRACTED]--> مهندسی تکاملی آزمون‌ها — test evolution scope at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:303
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q09 منع محدودسازی خودسرانه و آزادی مهندسی — no arbitrary restriction at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:154
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> تضمین کیفیت دوطرفه R17 — bidirectional quality governance at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:300
+EDGE درس عمومی تکامل مجموعه فعال — regression suite engineering --applies [EXTRACTED]--> انسجام معنایی و عدم تناقض آزمون‌ها — test coherence at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:303
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --defines [EXTRACTED]--> تفکیک هدف و سطح اثبات آزمون — evidence-aware execution at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:243
+EDGE درس عمومی تکامل مجموعه فعال — regression suite engineering --applies [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:303
+EDGE جانشینی و تجمیع معتبر آزمون — test supersession --supports [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:241
+

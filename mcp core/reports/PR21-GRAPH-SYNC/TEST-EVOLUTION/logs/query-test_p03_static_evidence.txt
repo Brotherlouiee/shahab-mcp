@@ -1,0 +1,78 @@
+Graph: native-result/Graphify_MCP_Documents_Graph.json (250 nodes) | Traversal: BFS depth=1 | Start: ['درس P03: طبقه\u200cبندی ایستای رگرسیون — historical test audit', 'رگرسیون parser با assertion مستقل همه رفتارها — parser regression', 'طبقه\u200cبندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes', 'درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass', 'مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary', 'قرارداد ماشینی نسخه ۴ — validity_audit', 'مرز اجرای سیاست در P03 — frozen mission boundary', 'آزمون ثابت و طبقه\u200cبندی شکاف', 'مهندسی تکاملی آزمون\u200cها — test evolution scope'] | 35 nodes found
+
+[i] Complete answer over budget: all 35 nodes and 38 edges shown (~4191 tokens vs the requested ~3000-token budget). Edges are never dropped once every node fits, so this is already the full answer — raising --budget further will not shrink it. Use a smaller traversal depth or get_node for a specific symbol to reduce size instead.
+
+NODE درس P03: طبقه‌بندی ایستای رگرسیون — historical test audit [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=299 community=Community 5]
+NODE آزمون ثابت و طبقه‌بندی شکاف [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=234-242 community=Community 1]
+NODE مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=5,143-160 community=Community 6]
+NODE درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=216 community=Community 2]
+NODE طبقه‌بندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=224 community=Community 6]
+NODE رگرسیون parser با assertion مستقل همه رفتارها — parser regression [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=206 community=Community 10]
+NODE قرارداد ماشینی نسخه ۴ — validity_audit [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=318 community=Community 3]
+NODE مرز اجرای سیاست در P03 — frozen mission boundary [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=247 community=Community 5]
+NODE مهندسی تکاملی آزمون‌ها — test evolution scope [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=235 community=Community 2]
+NODE حد شواهد درس P03 — test audit is not acceptance [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=305 community=Community 5]
+NODE درس PR20 مرز شاهد ممیزی و پذیرش واقعی — evidence limitation [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=222 community=Community 2]
+NODE درس عمومی تکامل مجموعه فعال — regression suite engineering [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=303 community=Community 2]
+NODE درس PR20 جریان شرطی و موازی طبق قرارداد — conditional parallel [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=220 community=Community 2]
+NODE درس PR20 Cookie Secure و HTTPS — avoid arbitrary cookie restriction [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=220 community=Community 2]
+NODE درس PR20 نقص freeze تاریخی و استثنای مبهم — observed governance gap [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=218 community=Community 2]
+NODE تفکیک هدف و سطح اثبات آزمون — evidence-aware execution [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=243 community=Community 2]
+NODE جانشینی و تجمیع معتبر آزمون — test supersession [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=239 community=Community 2]
+NODE پایداری اجرایی و اقتصادی آزمون — sustainable test capacity [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=241 community=Community 2]
+NODE انسجام معنایی و عدم تناقض آزمون‌ها — test coherence [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=237 community=Community 2]
+NODE آزمون محتوایی زنده و gate امنیتی transport — live test and security gate [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=204,206-207 community=Community 10]
+NODE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=136 community=Community 2]
+NODE Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=144 community=Community 10]
+NODE Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=140 community=Community 5]
+NODE کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=156 community=Community 3]
+NODE سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=5,44-47 community=Community 6]
+NODE محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=213-220,222 community=Community 3]
+NODE Q08 ممنوعیت خودپذیری و تصمیم نهایی مالک — no self acceptance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=152 community=Community 6]
+NODE هشت محور L3 در نسخه ۴ — criterion_validity and false_rejection [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=312 community=Community 3]
+NODE دفتر قیود مؤثر در قرارداد — restriction inventory [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=304 community=Community 3]
+NODE حفظ Freeze و رد قبولی صوری [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=251-254 community=Community 1]
+NODE سطوح شاهد پذیرش MCP [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=174-175,178-212,223-232 community=Community 1]
+NODE شناسه اجرا، deadline و مقایسه تاریخی [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=195-198 community=Community 1]
+NODE دانش تاریخی، شاهد جاری نرخ یا وضعیت نیست — history is not current evidence [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=25 community=Community 6]
+NODE جلوگیری از تکرار و نتیجه نامعلوم [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=152-160 community=Community 6]
+NODE اعتبارسنج امتیاز، ساختار را می‌سنجد نه حقیقت معنایی [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=266 community=Community 6]
+EDGE درس P03: طبقه‌بندی ایستای رگرسیون — historical test audit --motivates [EXTRACTED]--> تفکیک هدف و سطح اثبات آزمون — evidence-aware execution at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:299
+EDGE آزمون محتوایی زنده و gate امنیتی transport — live test and security gate --qualified_by [INFERRED]--> رگرسیون parser با assertion مستقل همه رفتارها — parser regression at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:206
+EDGE Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability --requires [EXTRACTED]--> رگرسیون parser با assertion مستقل همه رفتارها — parser regression at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:206
+EDGE محورهای پذیرش پروتکل، اتصال، کاربرد، صحت، پوشش، ایمنی و زمان — acceptance criteria axes --references [EXTRACTED]--> طبقه‌بندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:213-220,222-224
+EDGE طبقه‌بندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes --qualified_by [INFERRED]--> Q08 ممنوعیت خودپذیری و تصمیم نهایی مالک — no self acceptance at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:224
+EDGE اعتبارسنج امتیاز، ساختار را می‌سنجد نه حقیقت معنایی --qualifies [EXTRACTED]--> طبقه‌بندی PASS_LIVE تا NOT_RUN و تفکیک نقص منبع/Parser — test result classes at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:266
+EDGE درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass --addressed_by [INFERRED]--> حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:220
+EDGE درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass --has_observed_cause [INFERRED]--> درس PR20 نقص freeze تاریخی و استثنای مبهم — observed governance gap at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:218
+EDGE درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass --illustrated_by [INFERRED]--> درس PR20 جریان شرطی و موازی طبق قرارداد — conditional parallel at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:220
+EDGE درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass --illustrated_by [INFERRED]--> درس PR20 Cookie Secure و HTTPS — avoid arbitrary cookie restriction at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:220
+EDGE درس PR20 تفاوت دامنه آزمون و ادعای POST dev5 — false pass --qualified_by [INFERRED]--> درس PR20 مرز شاهد ممیزی و پذیرش واقعی — evidence limitation at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:222
+EDGE مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary --references [EXTRACTED]--> سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02 at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5
+EDGE مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary --conceptually_related_to [INFERRED]--> جلوگیری از تکرار و نتیجه نامعلوم at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:143-160
+EDGE دانش تاریخی، شاهد جاری نرخ یا وضعیت نیست — history is not current evidence --references [EXTRACTED]--> مرز دانش تاریخی احراز هویت و Write؛ بدون مجوز اجرایی جاری — historical auth/Write boundary at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:5,25
+EDGE کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check --enforces_structure_of [EXTRACTED]--> قرارداد ماشینی نسخه ۴ — validity_audit at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:318
+EDGE قرارداد ماشینی نسخه ۴ — validity_audit --requires [EXTRACTED]--> هشت محور L3 در نسخه ۴ — criterion_validity and false_rejection at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:318
+EDGE قرارداد ماشینی نسخه ۴ — validity_audit --requires [EXTRACTED]--> دفتر قیود مؤثر در قرارداد — restriction inventory at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:318
+EDGE مرز اجرای سیاست در P03 — frozen mission boundary --preserves [EXTRACTED]--> Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:247
+EDGE حد شواهد درس P03 — test audit is not acceptance --reinforces [EXTRACTED]--> مرز اجرای سیاست در P03 — frozen mission boundary at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:305
+EDGE آزمون ثابت و طبقه‌بندی شکاف --conceptually_related_to [INFERRED]--> شناسه اجرا، deadline و مقایسه تاریخی at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:195-198,234-242
+EDGE حفظ Freeze و رد قبولی صوری --conceptually_related_to [EXTRACTED]--> آزمون ثابت و طبقه‌بندی شکاف at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:251-254
+EDGE سطوح شاهد پذیرش MCP --conceptually_related_to [EXTRACTED]--> آزمون ثابت و طبقه‌بندی شکاف at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:174-175,178-212,223-242
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> مهندسی تکاملی آزمون‌ها — test evolution scope at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:235
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --defines [EXTRACTED]--> تفکیک هدف و سطح اثبات آزمون — evidence-aware execution at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:243
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --requires [EXTRACTED]--> انسجام معنایی و عدم تناقض آزمون‌ها — test coherence at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:237
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --requires [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:241
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --requires [EXTRACTED]--> جانشینی و تجمیع معتبر آزمون — test supersession at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:239
+EDGE درس عمومی تکامل مجموعه فعال — regression suite engineering --applies [EXTRACTED]--> مهندسی تکاملی آزمون‌ها — test evolution scope at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:303
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:140
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:144
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q08 ممنوعیت خودپذیری و تصمیم نهایی مالک — no self acceptance at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:152
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --uses [EXTRACTED]--> کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:156
+EDGE هشت محور L3 در نسخه ۴ — criterion_validity and false_rejection --requires [EXTRACTED]--> دفتر قیود مؤثر در قرارداد — restriction inventory at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:312
+EDGE درس عمومی تکامل مجموعه فعال — regression suite engineering --applies [EXTRACTED]--> انسجام معنایی و عدم تناقض آزمون‌ها — test coherence at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:303
+EDGE تفکیک هدف و سطح اثبات آزمون — evidence-aware execution --supports [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:243
+EDGE درس P03: طبقه‌بندی ایستای رگرسیون — historical test audit --supports [EXTRACTED]--> مرز اجرای سیاست در P03 — frozen mission boundary at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:299
+EDGE درس عمومی تکامل مجموعه فعال — regression suite engineering --applies [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:303
+EDGE جانشینی و تجمیع معتبر آزمون — test supersession --supports [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:241
+

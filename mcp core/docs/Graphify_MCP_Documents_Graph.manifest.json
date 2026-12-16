@@ -4,33 +4,33 @@
   "graphify_version": "0.9.124",
   "graphify_executable": "graphify",
   "graphify_command": "graphify diagnose multigraph --graph Graphify_MCP_Documents_Graph.json --json --directed",
-  "source_commit": "7105e882e6127802f1c0766b9a7cae7e9ad8170c",
-  "generation_method": "Independently authored source delta; revalidated prior semantic extraction; actual native Graphify build and CLI",
+  "source_commit": "6547b98deef6bce23d355d8e974d6199b35746ea",
+  "generation_method": "Revalidated source-backed prior extraction and host-agent semantic delta, actual native Graphify build and CLI",
   "inputs": {
-    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "d1a54973b3ea180ecbe6cebafbb651ea5a4b4e31bff44558c2df8e4595822356",
-    "SHAHAB_MCP_ENGINEERING_LESSONS.md": "9cba16a2370217accb97e1c10d260dd1e3b466ca81b4c9afee990939cde6c016"
+    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "f2922d8924935d6dff0ba1a854461c15442ab55e65d6cbcd26169b153aca80e6",
+    "SHAHAB_MCP_ENGINEERING_LESSONS.md": "ee627c5bd164993a5099a23d76bfefe60839abfeff106fe7828a9d314f765bae"
   },
   "outputs": {
-    "Graphify_MCP_Documents_Graph.json": "112587ec07a2374481761e6f3463b87a398ec95ed8544742ee997c5ace3dad37",
-    "Graphify_MCP_Documents_Graph.md": "7d63873093204f1e0c4752062507569475b61ff0c2b8805d005d4a5710f213ef"
+    "Graphify_MCP_Documents_Graph.json": "19cd5ca94eca05162a24acae02a553531220befb3a0623a86834b4063e235d5e",
+    "Graphify_MCP_Documents_Graph.md": "7561f93450a79a2c3a7c1e1f698a537262efc98c67f70b0733ef80a37dd5c494"
   },
   "source_metadata": {
     "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": {
-      "sha256": "d1a54973b3ea180ecbe6cebafbb651ea5a4b4e31bff44558c2df8e4595822356",
-      "lines": 302,
-      "size_bytes": 95099
+      "sha256": "f2922d8924935d6dff0ba1a854461c15442ab55e65d6cbcd26169b153aca80e6",
+      "lines": 318,
+      "size_bytes": 106985
     },
     "SHAHAB_MCP_ENGINEERING_LESSONS.md": {
-      "sha256": "9cba16a2370217accb97e1c10d260dd1e3b466ca81b4c9afee990939cde6c016",
-      "lines": 295,
-      "size_bytes": 84963
+      "sha256": "ee627c5bd164993a5099a23d76bfefe60839abfeff106fe7828a9d314f765bae",
+      "lines": 305,
+      "size_bytes": 89392
     }
   },
   "graph_counts": {
-    "nodes": 238,
-    "directed_edges": 310,
+    "nodes": 250,
+    "directed_edges": 333,
     "hyperedges": 3,
-    "directed_unique_endpoint_pairs": 305,
+    "directed_unique_endpoint_pairs": 328,
     "unassigned_nodes": 0,
     "assigned_communities": 20
   },
@@ -43,16 +43,16 @@
   },
   "cohesion": {
     "0": 0.11088709677419355,
-    "1": 0.09782608695652174,
-    "2": 0.09881422924901186,
-    "3": 0.11688311688311688,
+    "1": 0.07635467980295567,
+    "2": 0.10846560846560846,
+    "3": 0.08666666666666667,
     "4": 0.12105263157894737,
-    "5": 0.11578947368421053,
-    "6": 0.1111111111111111,
-    "7": 0.125,
-    "8": 0.16666666666666666,
-    "9": 0.15384615384615385,
-    "10": 0.2,
+    "5": 0.11052631578947368,
+    "6": 0.10526315789473684,
+    "7": 0.13071895424836602,
+    "8": 0.14285714285714285,
+    "9": 0.2,
+    "10": 0.2857142857142857,
     "11": 0.2857142857142857,
     "12": 0.5,
     "13": 0.6666666666666666,
@@ -66,6 +66,10 @@
   "acceptance": {
     "native_build": "PASS",
     "cli_new_claim_queries": [
+      12,
+      12
+    ],
+    "prior_r17_cli_queries": [
       17,
       17
     ],
@@ -75,29 +79,43 @@
     ],
     "owner_review": "PENDING"
   },
-  "evidence_root": "reports/PR21-GRAPH-SYNC/R17",
+  "evidence_root": "reports/PR21-GRAPH-SYNC/TEST-EVOLUTION",
   "evidence": {
-    "semantic-extraction.json": "0126972e3a737dbcdec6ef0132c308bc487b208957d40930c440936215ca2997",
-    "source-delta-audit.json": "7edb72f25935c995c8b998e416e60cfe57b6a3afff67d00749a007363183c68b",
-    "logs/diagnose.json": "907239ee2b88de02d39a2909d8fda9454f188f9910f9a62f19e563f4ddc3510b",
+    "semantic-extraction.json": "0843edc3b285f2978bc42361a71146f9bec1cf1987f64a31d021d521a6639a11",
+    "source-delta-audit.json": "70a9bf64ea0ea58059412f782ca7061fb720ad458c84503da205d768330513d4",
+    "graph.html": "c72e58b249a3387e855fc1c556cf95524e8fab533cd074a128bd71163f445c9b",
+    "logs/diagnose.json": "052204f624d2b322ed596328e6fbfa12ceca7c207e3db63a81e5f356f166058a",
+    "logs/export-html.txt": "7652f96170668eb869ce2a1b8e7aedbd203a36d71b8a7746d324038c9c6db7e1",
     "logs/historical-retrieval.json": "ad171b983fa97507291ee7e319064199af24514d9c3174330a0ef2a7018eb10e",
-    "logs/query-r17_bilateral_governance.txt": "9217b965d4ed9a6a61f3cae6f110221e2b9c26a024e85f9effe917681dadd2d0",
-    "logs/query-r17_budget_capacity.txt": "a317ff810a450a747386fa0237412a9a5dd286048a4d8e713ef554d9876d02b1",
-    "logs/query-r17_cookie_example.txt": "7b7a0e269519f8b646193569bbe5fdcb3382baea1945be424db868a0a29dc3aa",
-    "logs/query-r17_criterion_validity.txt": "1d5885fd641794b3263dab106909fd0b908410ed476524979bf0350cd263e67d",
-    "logs/query-r17_dev12_evidence.txt": "a73c5c55f31e9b45934716d423908370e11b3af9e3c5942dd8cba9698d3abcbe",
-    "logs/query-r17_equivalence.txt": "606f5642882f197ef959e253ecabf13f4f32d3afbfde9fabe53bfd11ebd8f276",
-    "logs/query-r17_fixture_fidelity.txt": "abab2ff635f2984c525568eaa92cb02b5b7fdb015eb2a6313637c8daee29f2be",
-    "logs/query-r17_frozen_wrong_criterion.txt": "44f5098a96f5bffaa052243b25eeecaf773ccc51884f518c9f09999df6355e9e",
-    "logs/query-r17_general_lesson.txt": "fbeb7e821296b58dd9b2631926c694bb4030026c76da4737e5ce90edc0e978b2",
-    "logs/query-r17_holistic_correction.txt": "4619c7768809a4e646a39acb3b7586451e699a0106b12a741284bf38eb980a12",
-    "logs/query-r17_invalid_direction.txt": "dbd9ec99ea77b4e25b642cb23e10e1d73e8636831829fd95448001e45e031f68",
-    "logs/query-r17_l3_axes.txt": "00dc6271d3c21abeb44c471e00b5900036ad862e32b30141fb54863597a9bd4f",
-    "logs/query-r17_lesson_boundary.txt": "8b32f23d95b8f1a2c7710e4fc030838cd973cc56a8a236cf7d4138b2efadeb5c",
-    "logs/query-r17_mutation_both_directions.txt": "5eb905d3843a1572ae5dbd06e6c3819364489a52760d8945de2de6437bfdb3c1",
-    "logs/query-r17_restriction_inventory.txt": "f9b00ebe29387d4916cedb3974469753660e76ccd288353cd40003695a6d2720",
-    "logs/query-r17_v4_gate.txt": "4956c12734bed095e1eb0137ac2d3cacd1dd96522d3b07da720bceb0d269cc06",
-    "logs/query-r17_valid_direction.txt": "a41319ba1567f581fc0a026c30f38c6d1b4dfc19e9c5841b54c45335c6933e84",
+    "logs/prior-r17_bilateral_governance.txt": "9d845a178ca42dcaebdba9ae7543b77e37f9ad3d1aa18dcde3c94af7cc10ca05",
+    "logs/prior-r17_budget_capacity.txt": "b9c91e967a4cd67f606946fb25ba9c81432554df208ee47a4b94d4c74a852cff",
+    "logs/prior-r17_cookie_example.txt": "71105fd978298b35158d450f085e29537ec8d267417e6729faf43505a59531da",
+    "logs/prior-r17_criterion_validity.txt": "28888e067e2d26c4f3d56a1cb78b644c01519892d80faeebbc6f38cc53f068bf",
+    "logs/prior-r17_dev12_evidence.txt": "4d51f37e636a05503031b6256304bf4874945a89fbe4f642be691c01c88c084e",
+    "logs/prior-r17_equivalence.txt": "2a40d21441d6e3410909ddf1d86585bd3b139870816a0189fff8f759533b9d97",
+    "logs/prior-r17_fixture_fidelity.txt": "ac4f3b06b5f82fc7036f0e38a8711f859451beec213773f7d6ff147ecc3f1b82",
+    "logs/prior-r17_frozen_wrong_criterion.txt": "552e3aa898a8288f6690e78216656883c3d561172b480e952307a43ad7c9d4d4",
+    "logs/prior-r17_general_lesson.txt": "5dc57f2f639a111df0db1609ee92b65cd0f2e18c9293e3fa87b6b587782e07fe",
+    "logs/prior-r17_holistic_correction.txt": "9ee9e9f7ec060d17c92425ec5b4377c321159f208bab27f85637c891eaea3000",
+    "logs/prior-r17_invalid_direction.txt": "f888abbe1742d60c6d7e0edafe1ff1f0f3d79cec1ba93f77cf190496c6c2d150",
+    "logs/prior-r17_l3_axes.txt": "6cb21f3cc2f4af15ff59dc6745ff7d2e5f207148f69ee537342607ae55fe8aba",
+    "logs/prior-r17_lesson_boundary.txt": "9445e5643a6b6609c8555b73aaa104a5d954c415e8be16e3bdf2483e80102246",
+    "logs/prior-r17_mutation_both_directions.txt": "087cd933a62c3eccc7bd021ca877641815daee0f156d24233fef02e01fedc62a",
+    "logs/prior-r17_restriction_inventory.txt": "4e4cda9eb940976166f4e6cd235ba140e6cf672b40ac0f81c4742ffb6dcf49f9",
+    "logs/prior-r17_v4_gate.txt": "7ae8533951bcdd405f18e712c3a423e453216477f38c3a254f7874606935e4af",
+    "logs/prior-r17_valid_direction.txt": "8dd3ea8a048fa23cf7c3479e2d868cfb6ddcbaff098f2c7a484042007995f530",
+    "logs/query-test_accumulated_knowledge.txt": "dc4f71eeb7f5074ff8201d50b0fd3611822f98607de0c2265ded67156279f439",
+    "logs/query-test_behavior_coherence.txt": "502c5252a66a81615b5dbedeae42ab24986a93295552921817714aa68a0e7ca5",
+    "logs/query-test_evolution_purpose.txt": "72760dafa5cd871284d5d3c4798b31dfa94fc1e69faeaab6000608aa62cb23e1",
+    "logs/query-test_execution_lanes.txt": "202f4eee34f12ef93c062fac713a134eed82d78389dfee5d692557b87a3a2b8f",
+    "logs/query-test_lightweight_traceability.txt": "aede96ab155dbde6b0c24f9d537285d46146e13317321310e06cda372052dee0",
+    "logs/query-test_p03_boundary.txt": "9474d747cd5eb25d2bd9959a3e73596657b8b2ded5007e5a69ec535b1c165184",
+    "logs/query-test_p03_engineering_cause.txt": "37d9ed0828d850907a32ca535c580442ffa65abb996e18f871ae751490cc1a9d",
+    "logs/query-test_p03_general_lesson.txt": "52d7f02404d98b5e19678311be6932f5f0ec95c3620dd9c7099c22cef050b419",
+    "logs/query-test_p03_lesson_boundary.txt": "806983e5ea42f15784d376f0c2f899c0a22598c3ac739d48b9c9aff47988654f",
+    "logs/query-test_p03_static_evidence.txt": "a56db72e1c43ae7ac9f1c496a30490ac34cca317802d619125bc7d982defaab7",
+    "logs/query-test_sustainable_capacity.txt": "13647135b7da29f3021b527a654d2808903ccb489cab60679c24df868d65e5da",
+    "logs/query-test_valid_replacement.txt": "0f24bb24345776ad74a25645ef90db8f818fe53c81440b79aae92dbae2748140",
     "logs/version.txt": "f7a93d3bcea1e83ca42be91dad443be1b88a7e596d0f65910a628f4b2f5c72f8"
   }
 }

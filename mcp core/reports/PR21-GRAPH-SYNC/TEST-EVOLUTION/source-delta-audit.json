@@ -1,0 +1,269 @@
+{
+  "source_commit": "6547b98deef6bce23d355d8e974d6199b35746ea",
+  "previous_source_commit": "7105e882e6127802f1c0766b9a7cae7e9ad8170c",
+  "source_hashes": {
+    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "f2922d8924935d6dff0ba1a854461c15442ab55e65d6cbcd26169b153aca80e6",
+    "SHAHAB_MCP_ENGINEERING_LESSONS.md": "ee627c5bd164993a5099a23d76bfefe60839abfeff106fe7828a9d314f765bae"
+  },
+  "historical_witnesses_revalidated": 1838,
+  "rebased_source_objects": 151,
+  "playbook_inserted_lines": [
+    233,
+    248
+  ],
+  "lessons_metadata_line": 3,
+  "lessons_appended_lines": [
+    296,
+    305
+  ],
+  "new_claims": [
+    [
+      "test_evolution_purpose",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      235,
+      "مهندسی تکاملی آزمون‌ها — test evolution scope",
+      "هدف افزایش قدرت کشف نقص و پوشش معتبر است؛ توسعه آزمون در چارچوب Q01–Q09، نه گیت موازی یا تغییر دامنه."
+    ],
+    [
+      "test_behavior_coherence",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      237,
+      "انسجام معنایی و عدم تناقض آزمون‌ها — test coherence",
+      "شرایط، نسخه و سیاست یکسان نباید انتظار متضاد داشته باشند؛ تفاوت شرایط تناقض نیست؛ مرجع مستقل و Q07، ادامه کار مستقل."
+    ],
+    [
+      "test_valid_replacement",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      239,
+      "جانشینی و تجمیع معتبر آزمون — test supersession",
+      "جانشینی کامل یا جزئی با حفظ پوشش و قدرت کشف نقص مرتبط، استقلال oracle، تشخیص شکست و سطح اثبات؛ نه صرف تعداد assertion یا CI."
+    ],
+    [
+      "test_accumulated_knowledge",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      239,
+      "دانش انباشتی آزمون‌ها — cumulative test knowledge",
+      "تاریخچه و تعهد پوشش رفتار معتبر حفظ می‌شود، نه اجرای ابدی تابع؛ نتیجه جانشین را PASS اجرای اصل گزارش نکن؛ معیار منسوخ با Q07."
+    ],
+    [
+      "test_sustainable_capacity",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      241,
+      "پایداری اجرایی و اقتصادی آزمون — sustainable test capacity",
+      "زمان، منابع و ظرفیت واقعی سیستم و مالک؛ ابتدا بهینه‌سازی اجرا و افزونگی؛ عدم حذف کنترل امنیت و پوشش معتبر."
+    ],
+    [
+      "test_execution_lanes",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      243,
+      "تفکیک هدف و سطح اثبات آزمون — evidence-aware execution",
+      "رگرسیون محصول، Wheel، کنترل تاریخی/هارنس، پذیرش مستقل؛ انتخاب متأثر و reuse شاهد نامتأثر؛ عدم خلط import یا OS و عدم live بدون مجوز."
+    ],
+    [
+      "test_lightweight_traceability",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      245,
+      "ردیابی سبک و بازنگری نظام آزمون — lean test traceability",
+      "ماتریس، ledger و Git موجود؛ بدون درصد یا سقف ثابت، سامانه و گیت موازی؛ Graphify در نقطه یکپارچه‌سازی، نه شرط هر تغییر."
+    ],
+    [
+      "test_p03_boundary",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      247,
+      "مرز اجرای سیاست در P03 — frozen mission boundary",
+      "۳۵۷ رخداد و ۳۵۵ شناسه از پنج مجموعه منتخب، نه شمار دائمی؛ ۱۴۷ شناسه تاریخی، ۱۶۵ الزام و ۳۶ خانواده و ۲۱ اقدام محفوظ؛ هیچ PASS یا مجوز خودکار."
+    ],
+    [
+      "test_p03_static_evidence",
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      299,
+      "درس P03: طبقه‌بندی ایستای رگرسیون — historical test audit",
+      "۹۵ مستقیم، ۸ آماده‌سازی، ۵ تطبیق، ۲۴ تاریخی، ۱۵ هارنس؛ فرزند ممکن است 0.2.6 یا سورس وارد کند؛ شمارش ایستا نه اجرای dev13."
+    ],
+    [
+      "test_p03_engineering_cause",
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      301,
+      "ریشه هزینه و شاهد نامعتبر آزمون — test evidence pitfalls",
+      "تعداد آزمون معیار کافی سلامت یا هزینه نیست؛ انباشت مکانیکی و تجمیع بی‌اثبات، شاهد نامعتبر می‌سازند؛ آزمون جامع لزوماً قوی‌تر نیست."
+    ],
+    [
+      "test_p03_general_lesson",
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      303,
+      "درس عمومی تکامل مجموعه فعال — regression suite engineering",
+      "دانش و پوشش معتبر حفظ، بهینه‌سازی اجرا و حل تعارض با Q07؛ ردیابی نسخه و لایه شاهد؛ پایداری بدون گیت و محدودیت عمومی."
+    ],
+    [
+      "test_p03_lesson_boundary",
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      305,
+      "حد شواهد درس P03 — test audit is not acceptance",
+      "نتیجه اصل، جانشین و عدم اجرا جدا؛ صرفه‌جویی احراز نشده؛ معیارهای جاری محفوظ؛ گراف قدیم تا ساخت واقعی تاریخی است."
+    ]
+  ],
+  "new_relations": [
+    [
+      "governance",
+      "defines",
+      "test_evolution_purpose",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      235
+    ],
+    [
+      "test_evolution_purpose",
+      "requires",
+      "test_behavior_coherence",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      237
+    ],
+    [
+      "q07_change_control",
+      "governs",
+      "test_behavior_coherence",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      237
+    ],
+    [
+      "q05_independent_oracle",
+      "supports",
+      "test_behavior_coherence",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      237
+    ],
+    [
+      "test_evolution_purpose",
+      "requires",
+      "test_valid_replacement",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      239
+    ],
+    [
+      "test_valid_replacement",
+      "preserves",
+      "test_accumulated_knowledge",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      239
+    ],
+    [
+      "q06_three_levels",
+      "governs",
+      "test_valid_replacement",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      239
+    ],
+    [
+      "q07_change_control",
+      "governs",
+      "test_valid_replacement",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      239
+    ],
+    [
+      "test_evolution_purpose",
+      "requires",
+      "test_sustainable_capacity",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      241
+    ],
+    [
+      "test_valid_replacement",
+      "supports",
+      "test_sustainable_capacity",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      241
+    ],
+    [
+      "test_execution_lanes",
+      "supports",
+      "test_sustainable_capacity",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      243
+    ],
+    [
+      "test_evolution_purpose",
+      "defines",
+      "test_execution_lanes",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      243
+    ],
+    [
+      "q09_no_arbitrary_limits",
+      "governs",
+      "test_execution_lanes",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      243
+    ],
+    [
+      "test_lightweight_traceability",
+      "supports",
+      "test_accumulated_knowledge",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      245
+    ],
+    [
+      "test_lightweight_traceability",
+      "supports",
+      "test_sustainable_capacity",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      245
+    ],
+    [
+      "test_p03_boundary",
+      "preserves",
+      "q02_frozen_criteria",
+      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
+      247
+    ],
+    [
+      "test_p03_static_evidence",
+      "supports",
+      "test_p03_boundary",
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      299
+    ],
+    [
+      "test_p03_static_evidence",
+      "motivates",
+      "test_execution_lanes",
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      299
+    ],
+    [
+      "test_p03_engineering_cause",
+      "motivates",
+      "test_valid_replacement",
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      301
+    ],
+    [
+      "test_p03_general_lesson",
+      "applies",
+      "test_evolution_purpose",
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      303
+    ],
+    [
+      "test_p03_general_lesson",
+      "applies",
+      "test_behavior_coherence",
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      303
+    ],
+    [
+      "test_p03_general_lesson",
+      "applies",
+      "test_sustainable_capacity",
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      303
+    ],
+    [
+      "test_p03_lesson_boundary",
+      "reinforces",
+      "test_p03_boundary",
+      "SHAHAB_MCP_ENGINEERING_LESSONS.md",
+      305
+    ]
+  ],
+  "prior_graph_used_as_extraction_input": false
+}

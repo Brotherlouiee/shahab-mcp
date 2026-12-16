@@ -1,0 +1,25 @@
+Graph: native-result/Graphify_MCP_Documents_Graph.json (250 nodes) | Traversal: BFS depth=1 | Start: ['freeze معیار معیوب — wrong criterion protected by green tests', 'تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke', 'اعتبارسنجی خود معیار پیش از freeze — criterion validity'] | 12 nodes found
+
+NODE freeze معیار معیوب — wrong criterion protected by green tests [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=291 community=Community 5]
+NODE تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=178,180,183,186-190 community=Community 1]
+NODE اعتبارسنجی خود معیار پیش از freeze — criterion validity [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=302 community=Community 5]
+NODE هشت محور L3 در نسخه ۴ — criterion_validity and false_rejection [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=312 community=Community 3]
+NODE Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=140 community=Community 5]
+NODE تضمین کیفیت دوطرفه R17 — bidirectional quality governance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=300 community=Community 5]
+NODE آزمون محتوایی زنده و gate امنیتی transport — live test and security gate [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=204,206-207 community=Community 10]
+NODE یک شاهد مثبت فقط رفتار آزموده‌شده را ثابت می‌کند — witness sufficiency [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=180 community=Community 1]
+NODE درس dev12: توقف زنده در GET اول — observed evidence [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=289 community=Community 5]
+NODE تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=212,226 community=Community 1]
+NODE آزمون ثابت ۲۰ سؤال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=236-237 community=Community 1]
+NODE شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=136,230 community=Community 1]
+EDGE درس dev12: توقف زنده در GET اول — observed evidence --supports [EXTRACTED]--> freeze معیار معیوب — wrong criterion protected by green tests at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:291
+EDGE آزمون ثابت ۲۰ سؤال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance --references [EXTRACTED]--> تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:178
+EDGE تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance --references [EXTRACTED]--> تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:178,212,226
+EDGE شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace --references [EXTRACTED]--> تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:136,180,230
+EDGE تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke --distinguishes [INFERRED]--> آزمون محتوایی زنده و gate امنیتی transport — live test and security gate at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:178,212,226
+EDGE تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke --requires [INFERRED]--> یک شاهد مثبت فقط رفتار آزموده‌شده را ثابت می‌کند — witness sufficiency at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:180
+EDGE هشت محور L3 در نسخه ۴ — criterion_validity and false_rejection --requires [EXTRACTED]--> اعتبارسنجی خود معیار پیش از freeze — criterion validity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:312
+EDGE Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria --requires [EXTRACTED]--> اعتبارسنجی خود معیار پیش از freeze — criterion validity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:302
+EDGE تضمین کیفیت دوطرفه R17 — bidirectional quality governance --requires [EXTRACTED]--> اعتبارسنجی خود معیار پیش از freeze — criterion validity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:302
+EDGE freeze معیار معیوب — wrong criterion protected by green tests --addressed_by [EXTRACTED]--> اعتبارسنجی خود معیار پیش از freeze — criterion validity at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:293
+

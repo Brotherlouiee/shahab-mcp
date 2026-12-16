@@ -1,0 +1,25 @@
+Graph: native-result/Graphify_MCP_Documents_Graph.json (250 nodes) | Traversal: BFS depth=1 | Start: ['هم\u200cارزی معنایی و byte exact — representation fidelity', 'وابستگی پروژهٔ مقصد به Wheel نسخه\u200cدار، نه کپی Core', 'وفاداری ساختاری fixture به شاهد — fixture fidelity', 'تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke'] | 13 nodes found
+
+NODE هم‌ارزی معنایی و byte exact — representation fidelity [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=306 community=Community 5]
+NODE وفاداری ساختاری fixture به شاهد — fixture fidelity [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=308 community=Community 2]
+NODE وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=34-44 community=Community 12]
+NODE تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=178,180,183,186-190 community=Community 1]
+NODE آزمون محتوایی زنده و gate امنیتی transport — live test and security gate [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=204,206-207 community=Community 10]
+NODE اثبات نسخه و منشأ Wheel مرجع [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=23-31 community=Community 12]
+NODE جداسازی محیط مجازی، State و Evidence هر بانک [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=35-44 community=Community 12]
+NODE Q05 مرجع مستقل تشخیص صحت — independent oracle [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=146 community=Community 2]
+NODE پذیرش رفتار معتبر ACCEPT_VALID — false rejection prevention [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=306 community=Community 5]
+NODE یک شاهد مثبت فقط رفتار آزموده‌شده را ثابت می‌کند — witness sufficiency [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=180 community=Community 1]
+NODE تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=212,226 community=Community 1]
+NODE آزمون ثابت ۲۰ سؤال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=236-237 community=Community 1]
+NODE شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=136,230 community=Community 1]
+EDGE پذیرش رفتار معتبر ACCEPT_VALID — false rejection prevention --requires [EXTRACTED]--> هم‌ارزی معنایی و byte exact — representation fidelity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:306
+EDGE اثبات نسخه و منشأ Wheel مرجع --conceptually_related_to [EXTRACTED]--> وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:23-44
+EDGE وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core --conceptually_related_to [EXTRACTED]--> جداسازی محیط مجازی، State و Evidence هر بانک at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:34-44
+EDGE Q05 مرجع مستقل تشخیص صحت — independent oracle --requires [EXTRACTED]--> وفاداری ساختاری fixture به شاهد — fixture fidelity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:308
+EDGE آزمون ثابت ۲۰ سؤال و rubric پنج‌بعدی از ۲۰۰ — 20-question acceptance --references [EXTRACTED]--> تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:178
+EDGE تفکیک پذیرش زنده از آزمون آفلاین و fixture — live vs offline acceptance --references [EXTRACTED]--> تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:178,212,226
+EDGE شاهد مسیر اجرای واقعی با trace و آزمون مثبت — runtime evidence and trace --references [EXTRACTED]--> تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:136,180,230
+EDGE تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke --distinguishes [INFERRED]--> آزمون محتوایی زنده و gate امنیتی transport — live test and security gate at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:178,212,226
+EDGE تفکیک آزمون معنایی از smoke و tools/list — semantic tests vs smoke --requires [INFERRED]--> یک شاهد مثبت فقط رفتار آزموده‌شده را ثابت می‌کند — witness sufficiency at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:180
+
