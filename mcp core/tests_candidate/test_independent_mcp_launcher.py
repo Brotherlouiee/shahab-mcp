@@ -365,10 +365,12 @@ raise SystemExit(launcher.main())
             launcher_pin = host.digest(extra)
             def check(first=pin, second=launcher_pin):
                 return launcher.live_preflight(folder, pins, first, second)
-            with patch.object(launcher.authority, "Host") as start_host, \\
-                 patch.object(launcher.subprocess, "Popen") as start_worker, \\
-                 patch.object(runner, "mark_dispatch") as consume, \\
-                 patch("socket.getaddrinfo", side_effect=AssertionError("network forbidden")):
+            with (
+                patch.object(launcher.authority, "Host") as start_host,
+                patch.object(launcher.subprocess, "Popen") as start_worker,
+                patch.object(runner, "mark_dispatch") as consume,
+                patch("socket.getaddrinfo", side_effect=AssertionError("network forbidden")),
+            ):
                 self.assertEqual(check()["status"], "PREFLIGHT_ONLY")
                 self.assertFalse(check()["live_dispatch_enabled"])
                 for first, second in ((None, launcher_pin), (pin, None),
