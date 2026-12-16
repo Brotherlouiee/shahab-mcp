@@ -627,5 +627,101 @@ raise SystemExit(launcher.main())
                 start_worker.assert_not_called()
 
 
+    def test_worker_loss_during_reserved_dispatch_preserves_accounting(self):
+        # Stall the actual offline transport after Host reservation. No real
+        # HTTP traffic, and no fabricated reservation or settlement.
+        fault_driver = """
+import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv.pop(1))
+pid_file = Path(sys.argv.pop(1))
+import independent_mcp_launcher as launcher
+old = "    def observe(req):\\n        global page"
+new = old + "\\n        Path('transport-entered').write_text('fixture', encoding='ascii')\\n        time.sleep(20)"
+# The production worker string is not modified on disk.
+assert launcher.runner.WORKER.count(old) == 1
+launcher.runner.WORKER = launcher.runner.WORKER.replace(old, new)
+real_release = launcher.release_worker
+def observe(*args, **kwargs):
+    pid = real_release(*args, **kwargs)
+    pid_file.write_text(str(pid), encoding="ascii")
+    return pid
+launcher.release_worker = observe
+raise SystemExit(launcher.main())
+"""
+        async def exercise(work, pid_file):
+            args = ["-I", "-B", "-c", fault_driver, str(LAUNCHER.parent),
+                    str(pid_file), *command(work)[3:]]
+            killed = False
+            try:
+                async with Client(
+                    StdioServerParameters(command=sys.executable, args=args),
+                    read_timeout_seconds=15,
+                ) as client:
+                    self.assertEqual(len((await client.list_tools()).tools), 15)
+                    spec, = [t for t in TOOLS if t.name == "branches"]
+                    values = {k: v for k, v in FILTERS.items()
+                              if k in spec.json_schema()["properties"]}
+                    call = asyncio.create_task(client.call_tool("alpha_branches", values))
+                    try:
+                        until = time.monotonic() + 10
+                        while not (work / "transport-entered").is_file():
+                            self.assertFalse(call.done(), "fixture did not enter transport")
+                            self.assertLess(time.monotonic(), until)
+                            await asyncio.sleep(0.02)
+                        rows = [json.loads(line) for line in
+                                (work / "audit.jsonl").read_text(encoding="utf-8").splitlines()]
+                        reserved = [row for row in rows if row["event"] == "reserved"]
+                        self.assertEqual(len(reserved), 1)
+                        self.assertGreater(reserved[0]["outstanding"], 0)
+                        pid = int(pid_file.read_text(encoding="ascii"))
+                        os.kill(pid, signal.SIGTERM)
+                        killed = True
+                        try:
+                            result = await asyncio.wait_for(call, timeout=5)
+                        except Exception:
+                            pass
+                        else:
+                            self.assertNotEqual((result.structured_content or {}).get("status"), "ok")
+                    finally:
+                        if not call.done():
+                            call.cancel()
+            except AssertionError:
+                raise
+            except Exception:
+                if not killed:
+                    raise
+            self.assertTrue(killed)
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            work = root / "in-flight"
+            asyncio.run(exercise(work, root / "worker.pid"))
+            until = time.monotonic() + 5
+            while not (work / "launcher-summary.json").exists() and time.monotonic() < until:
+                time.sleep(0.02)
+            summary = read_summary(work)
+            audit = work / "audit.jsonl"
+            before = audit.read_bytes()
+            rows = [json.loads(line) for line in before.splitlines()]
+            reserved = [r for r in rows if r["event"] == "reserved"]
+            closed = [r for r in rows if r["event"] == "closed"]
+            self.assertEqual(len(reserved), 1)
+            self.assertEqual(len(closed), 1)
+            self.assertEqual(closed[0]["unsettled"], 1)
+            self.assertEqual(summary["status"], "BLOCKED")
+            self.assertEqual(summary["requests"], 1)
+            self.assertEqual(summary["decoded_bytes"], 0)
+            self.assertGreater(reserved[0]["ceiling"], 0)
+            self.assertEqual(summary["outstanding"], reserved[0]["ceiling"])
+            self.assertEqual(closed[0]["outstanding"], reserved[0]["ceiling"])
+            self.assertFalse(any(r["event"] == "settled" or r.get("redacted") for r in rows))
+            retry = subprocess.run([sys.executable, *command(work)],
+                                   input=b"", capture_output=True, timeout=15)
+            self.assertEqual(retry.returncode, 2)
+            self.assertEqual(retry.stdout, b"")
+            self.assertEqual(audit.read_bytes(), before)
+
+
 if __name__ == "__main__":
     unittest.main()
