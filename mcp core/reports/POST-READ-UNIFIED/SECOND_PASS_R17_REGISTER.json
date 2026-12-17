@@ -19365,7 +19365,7 @@
   },
   "p08": {
     "revision": "P08-DESIGN-01",
-    "status": "SCOPE_CONTROL_SOURCE_FIXES_VERIFIED_FINAL_EXISTING_CAPACITY_PROBES_PENDING",
+    "status": "PARTIAL_BLOCKED_Q07_RESOURCE_POLICY_AND_NATIVE_ALLOCATION_EVIDENCE",
     "date": "2026-12-17",
     "baseline": {
       "pr": 22,
@@ -19978,8 +19978,389 @@
           "test_unified.Unified.test_expanded_limits",
           "test_unified.Unified.test_wire_quotas"
         ],
-        "status": "PENDING_LOCKED_CI",
-        "note": "No source changes; prior assertions and locked dependencies remain unchanged."
+        "status": "VERIFIED_SUCCESS_BOTH_OS",
+        "note": "No source changes; prior assertions and locked dependencies remain unchanged.",
+        "result": {
+          "run": 50082589676,
+          "head": "ff33d9d36dd0c27237c443fc6f61c82011951abe",
+          "linux_job": 154407100236,
+          "windows_job": 154407100725,
+          "executed_per_os": 4,
+          "pass_per_os": 4,
+          "linux_test_time_seconds": 2.214,
+          "windows_test_time_seconds": 5.185,
+          "asserted_witness": {
+            "ordered_pairs": [
+              57,
+              207
+            ],
+            "large_wire_bytes": ">65536",
+            "cookies": 24,
+            "bindings": 55,
+            "steps": 19,
+            "pages": 26,
+            "actual_dispatches": 44,
+            "small_caps_denied": [
+              "cookies",
+              "bindings",
+              "steps",
+              "pages",
+              "fields"
+            ],
+            "small_request_bytes": 100,
+            "small_request_dispatch_methods": [
+              "GET",
+              "GET"
+            ],
+            "quota_denial_dispatches": {
+              "outbound": 2,
+              "raw": 0,
+              "streams": 1
+            }
+          },
+          "raw_log_name": "p08-capacity-and-quota.log",
+          "artifact_prefix": "p08-capacity-quota-"
+        }
+      },
+      "closeout": {
+        "revision": "P08-SCOPE-CONTROL-CLOSEOUT-01",
+        "date": "2026-12-17",
+        "status": "PARTIAL_BLOCKED_OWNER_Q07_AND_NATIVE_RESOURCE_EVIDENCE",
+        "reason_fa": "همه اقدام‌های مستقل و ضروریِ قابل اجرا در قرارداد فعلی انجام شد. رگرسیون CBOR و کنترل دیرهنگام identity رفع و دو سیستم‌عامل احراز شدند. حدود مستقل لایه میانی/کار/حافظه در قرارداد Host فعلی تعریف نشده‌اند؛ سقف‌های ظرفیت نیز توجیه مستقل کامل ندارند. این دو مانع تعهد اصلی P08 هستند، نه PASS و نه ارجاع صوری به مراحل بعد.",
+        "identity": {
+          "mission_start": "a27ceafd77b7cfd96b9ed10e59d1b11fd656d289",
+          "tested_source_head": "501fd3e4a2c2f16b6fd1c7676db93f16427e88ee",
+          "last_tested_head": "ff33d9d36dd0c27237c443fc6f61c82011951abe",
+          "pr": 22,
+          "branch": "mission/post-r17-valid-domain-implementation",
+          "base_pr20": "089b5edec1629e164c1e0578ada208007ae6b31e",
+          "draft": true,
+          "source_version": "0.2.7.dev13 (source metadata only; no new wheel built or released; historical canonical dev13 immutable)",
+          "diff_since_mission_start": [
+            {
+              "path": ".github/workflows/post-p08-stage3.yml",
+              "additions": 3,
+              "deletions": 8
+            },
+            {
+              "path": "mcp core/reports/POST-READ-UNIFIED/SECOND_PASS_R17_REGISTER.json",
+              "additions": 93,
+              "deletions": 1
+            },
+            {
+              "path": "mcp core/src/shahab_mcp_core/read_resources.py",
+              "additions": 4,
+              "deletions": 0
+            },
+            {
+              "path": "mcp core/src/shahab_mcp_core/read_wire.py",
+              "additions": 3,
+              "deletions": 0
+            },
+            {
+              "path": "mcp core/src/shahab_mcp_core/source.py",
+              "additions": 8,
+              "deletions": 0
+            },
+            {
+              "path": "mcp core/tests_candidate/test_p08_payload_run_candidate.py",
+              "additions": 40,
+              "deletions": 0
+            }
+          ],
+          "history_verified": "All top-level ledger sections other than p08 exactly equal to start snapshot. Historical p08 exactly equal except status and new scope_control_v1. V3, draft V4, 15 tool registry, old assertions and dependency lock unchanged."
+        },
+        "requirement_matrix": [
+          {
+            "id": "A05.6",
+            "result": "PARTIAL",
+            "classification": "ضروری P08؛ بخش قابل اجرا احراز شده و سیاست/شاهد حافظه مسدود",
+            "evidence": [
+              "CBOR sink pre-retention exact boundary both OS 50081312773",
+              "Identity exact/smaller/larger, early stop, actual Host charge and close both OS 50082012561",
+              "S177/Stage3 tests of gzip/deflate/br/zstd bounds and shared stage counters; scoped evidence only"
+            ],
+            "remaining": "Existing raw/final/ratio policy enforced; intermediate ceiling currently min(final,ratio*raw), not independent Host-provided per-layer limit. Actual flow quota lacks cumulative decoded-stage/input and live/native memory dimensions. Native compressed Zstd blocks, Brotli process scratch and full native/legacy packing not independently bounded before allocation. Must remain P08/Q07, not silently defer."
+          },
+          {
+            "id": "D05.1",
+            "result": "PARTIAL",
+            "classification": "ضروری P08؛ اجرای کوچک/بزرگ معتبر احراز شده، ظرفیت/حافظه باز",
+            "evidence": [
+              "Ordered early field rejection from Stage1; exact UTF-7 and other charsets Stage3",
+              "50082589676 test_observed/denial/expanded_limits/wire_quotas: 57/207 pairs, >65536 bytes, 24 cookies, 55 bindings, 19 steps, 26 pages, 44 dispatches, smaller policies reject"
+            ],
+            "remaining": "CAPACITY maxima and aggregate count*max_bytes ceiling not justified for complete valid domain; exact-decimal and native pack fallback allocate before output check; policy decision and bounded native evidence needed."
+          },
+          {
+            "id": "A05.4",
+            "result": "RESOURCE_SUBSET_VERIFIED_WITH_NATIVE_MEMORY_RESIDUAL",
+            "classification": "منابع Zstd در P08؛ انتقال واقعی در P09",
+            "evidence": [
+              "Stage3 Zstd known/unknown-size and concatenated frame checks; 50082012561 ZstdDomain.test_actual_host_accounting_and_no_replay"
+            ],
+            "remaining": "Native compressed-block scratch/pre-allocation A05.6 remains; negotiation/backpressure/first-unit P09."
+          },
+          {
+            "id": "A05.5",
+            "result": "RESOURCE_SUBSET_PARTIAL",
+            "classification": "ضروری P08",
+            "evidence": [
+              "50082012561 test_host_stack and test_compression; existing stage counters and independent stack vectors"
+            ],
+            "remaining": "Actual independent intermediate limits and cumulative run work not approved. No final-only acceptance claim."
+          },
+          {
+            "id": "D01.1",
+            "result": "ORDERED_FORM_RESOURCE_SUBSET_VERIFIED",
+            "classification": "شاهد معتبر؛ بدون بازنویسی",
+            "evidence": [
+              "50082589676 exact order and duplicate SearchBtn, 57/207 pairs; earlier charset/empty/optional-absent checks"
+            ],
+            "remaining": "Full browser/query/multipart ordered multimap independent behavior remains P12; no extra P08 semantics work."
+          },
+          {
+            "id": "U05",
+            "result": "RESOURCE_SUBSET_ONLY",
+            "classification": "تجمعی و وابسته به P12/P18",
+            "evidence": [
+              "Exact ordered form and small/large policy in 50082589676"
+            ],
+            "remaining": "Independent complete browser/combined controls; no global U05 pass."
+          },
+          {
+            "id": "U08",
+            "result": "RESOURCE_SUBSET_PARTIAL",
+            "classification": "ضروری P08 برای resource gaps؛ کل معیار در P18",
+            "evidence": [
+              "Actual Host quota denial outbound/raw/streams, two-step cleanup, identity stop/settle, cancellation checkpoint prior scoped evidence"
+            ],
+            "remaining": "Independent memory/work policy, native allocation and all composite safety interactions not established."
+          },
+          {
+            "id": "B02.1",
+            "result": "SHARED_LOGICAL_ACCOUNTING_EXISTS_NOT_SCHEMA_ACCEPTANCE",
+            "classification": "وابستگی P10",
+            "evidence": [
+              "read_resources.ResourceBudget.remaining/charge and BoundedBytes used by real encoding/decoding/flow paths"
+            ],
+            "remaining": "Schema recursion/pattern/ref/evaluation work policy P10; common actual work/native budget remains P08/Q07."
+          },
+          {
+            "id": "C09.1",
+            "result": "SHARED_LOGICAL_ACCOUNTING_EXISTS_NOT_BACKPRESSURE_ACCEPTANCE",
+            "classification": "وابستگی P09",
+            "evidence": [
+              "Existing source run quota and decode checkpoint, identity pre-retention fix"
+            ],
+            "remaining": "Real H2/H3 streaming/backpressure/cancel transport P09; no complete live-buffer ownership proof."
+          }
+        ],
+        "policy_inventory": [
+          {
+            "source": "read_fields.py:9-23",
+            "metric": "DEFAULT",
+            "values": {
+              "steps": 12,
+              "cookies": 12,
+              "bindings": 32,
+              "pages": 20,
+              "fields": 128,
+              "request": 65536,
+              "depth": 12,
+              "records": 1024
+            },
+            "classification": "existing configurable defaults, not hard ceilings",
+            "evidence": "50082589676 larger policy witnesses",
+            "decision": "retain"
+          },
+          {
+            "source": "read_fields.py:9-23; schema validator depth guard",
+            "metric": "CAPACITY",
+            "values": {
+              "steps": 256,
+              "cookies": 256,
+              "bindings": 4096,
+              "pages": 2048,
+              "fields": 8192,
+              "request": 16777216,
+              "depth": 48,
+              "records": 100000
+            },
+            "classification": "fixed implementation maxima; full independent necessity not established; depth also structural safety",
+            "decision": "keep unchanged pending Q07; do not approve based only on presence or remove structural guards"
+          },
+          {
+            "source": "read_plan.py:296-307; source.py:_send_read; reference Host test_host_authority.py:420-423",
+            "metric": "explicit run quota and authorization",
+            "values": {
+              "outbound": "Host-provided per-flow bytes",
+              "raw": "Host-provided encoded bytes",
+              "streams": "Host-provided count",
+              "decoded": "Host reservation max_response_bytes/total_bytes",
+              "deadline": "approved TTL/expiry/runtime timeout"
+            },
+            "classification": "actual current authority; exact fixture bounds validated",
+            "decision": "retain Host reserve/settle and receipt meanings; local counters supplemental"
+          },
+          {
+            "source": "read_plan.py:296-307",
+            "metric": "fixed maxima",
+            "values": {
+              "ttl": 300,
+              "response_or_aggregate": 20000000,
+              "outbound": 100000000,
+              "raw": 100000000,
+              "streams": 4096
+            },
+            "classification": "existing policy/runtime restrictions; do not infer general capacity or normative limits from fixture code",
+            "decision": "Q07 for affected maxima; retain existing checks until approved replacement"
+          },
+          {
+            "source": "read_wire.py:82-84,203,262,297-302",
+            "metric": "wire",
+            "values": {
+              "layers": 4,
+              "ratio_max": 1000,
+              "raw_limit_max": 20000000,
+              "zstd_http_window": 8388608,
+              "zstd_block": 131072
+            },
+            "classification": "Zstd HTTP window and block normative RFC 9659/8878; other fixed layer/ratio/raw maxima existing contract restrictions, necessity unresolved",
+            "decision": "retain protocol restrictions; Q07 only other affected bounds"
+          },
+          {
+            "source": "read_wire.py:297-319; read_flow.py:187-188; read_resources.py:15-40",
+            "metric": "intermediate/work/live memory",
+            "values": "No approved independent Host quota dimensions for decode_input_bytes/decoded_stage_bytes/live managed/native memory. Existing optional direct ResourceBudget limits are not Host enforcement.",
+            "classification": "observation versus enforcement; pre-allocation/scratch evidence open",
+            "decision": "Q07 decision below, no new fields or invented values"
+          }
+        ],
+        "native_residuals": [
+          {
+            "path": "read_wire.py:_zstd_frames",
+            "defect": "Unknown-size compressed block native output can be produced before append length check. Known frame and raw/RLE prechecks exist.",
+            "owner": "P08 A05.6",
+            "status": "BLOCKED_NATIVE_BOUND_EVIDENCE"
+          },
+          {
+            "path": "read_wire.py:decode br; _encode_bounded zstd and intermediate compression",
+            "defect": "Output buffer arguments or post-check do not independently prove native allocation limit. Final wire limit cannot silently be reused as separate intermediate policy.",
+            "owner": "P08 A05.6/D05.1",
+            "status": "BLOCKED_POLICY_AND_NATIVE_BOUND_EVIDENCE"
+          },
+          {
+            "path": "read_payload.py:pack_bounded first/final fallback and protobuf ParseDict",
+            "defect": "Legacy/binary/native and unbounded fallback (including exact Decimal, canonical XML, BSON, Arrow/ASN.1 and structured codecs) can materialize object/output before final limit; Protobuf ByteSize bounds final serialization only. CBOR/Avro sink bounds retained bytes, not native scratch.",
+            "owner": "P08 D05.1 resource-related part; non-resource format semantics P13",
+            "status": "PARTIAL_NO_BLANKET_REWRITE"
+          },
+          {
+            "path": "read_resources.py:BoundedBytes.finish; source.py:packed/chunks/body join",
+            "defect": "Logical per-buffer limit is not simultaneous live memory, allocation capacity, temporary copies or RSS. Source transport buffering belongs to P09 but independent resource ownership policy remains P08.",
+            "owner": "P08 A05.6/D05.1, actual early transport P09",
+            "status": "BLOCKED_MEMORY_AUTHORITY_AND_EVIDENCE"
+          },
+          {
+            "path": "read_plan.py:request_parts; read_flow.py:execute",
+            "defect": "Existing expiry check before dispatch and decode checkpoints preserve fail-closed dispatch; preflight/native serialization may still consume computation before deadline/cancel is observed. No full computation cap or cooperative checkpoint coverage claimed.",
+            "owner": "P08 D05.1",
+            "status": "PARTIAL_WORK_EVIDENCE"
+          }
+        ],
+        "q07": {
+          "id": "P08-Q07-RESOURCE-POLICY-01",
+          "status": "OWNER_DECISION_REQUIRED_NOT_APPROVED",
+          "existing": "Host quota has outbound/raw/streams; Host independently reserves decoded bytes and deadline. Core fixed per-stage ceiling is min(final,ratio*raw); no separate approved intermediate/work/memory limit. Capacity values above unchanged.",
+          "proposal": "Approve a Host-owned explicit independent per-layer intermediate-byte bound, cumulative decode-input/output accounting and live-buffer/native memory policy, with values per approved contract and runtime capacity rather than universal invented maxima. Define native allocation proof via documented bounded API or independently validated isolation if necessary. Preserve all protocol/security controls and current legacy behavior where new policy absent; keep P08 main criterion open until actual integration and boundary evidence. Separate logical retained bytes, allocator/RSS and cumulative work units.",
+          "capacity_proposal": "Keep existing DEFAULT; replace unsupported affected CAPACITY/aggregate/transport maxima only with explicitly approved, measured Host/runtime capacity or justified protocol/security constraints; preserve depth safety until P10 and no blanket cap deletion. No numerical replacement proposed without measurements.",
+          "options": [
+            {
+              "id": "A",
+              "decision": "Approve explicit Host-owned dimensions and evidence method; implement only resource guards necessary for V3 and independently test; any new specific limits/pin require owner-approved policy values."
+            },
+            {
+              "id": "B",
+              "decision": "Keep current policy and fixed ceilings unchanged as interim; keep A05.6/D05.1 PARTIAL/BLOCKED, no claim of completion."
+            }
+          ],
+          "risk": "Treating final decoded quota as intermediate or native memory quota creates false rejections and false safety claims; removing fixed limits without verified runtime capacity can allow exhaustion.",
+          "prohibited": "No self-approval of V4 or cap changes; no reinterpretation of V3 memory requirement as merely logical bytes, no premature P09/P10."
+        },
+        "deferred_scope": [
+          {
+            "task": "P09",
+            "reason": "Real streaming/backpressure, negotiation and historical test_pull JSON-sequence boundary conflict. P08 resource guards remain independently open where noted."
+          },
+          {
+            "task": "P10",
+            "reason": "JSON Schema full semantics and recursion/pattern/evaluation; resource-policy interface prerequisite remains P08."
+          },
+          {
+            "task": "P12",
+            "reason": "Native browser forms and complete ordered multimap semantic comparison; current resource/ordered form evidence reused."
+          },
+          {
+            "task": "P13",
+            "reason": "Format/version/extension semantics only; native allocation defects listed above remain P08."
+          },
+          {
+            "task": "P18",
+            "reason": "Full compatible combinations, independent fault injection and composite safety; no credit for unapproved draft V4."
+          }
+        ],
+        "evidence": {
+          "fresh_targeted_locked_runs": [
+            {
+              "run": 50081312773,
+              "methods_per_os": 2,
+              "pass_per_os": 2,
+              "inline_contract_probe": "successful both OS",
+              "jobs": [
+                154402529733,
+                154402530328
+              ],
+              "artifacts": "p08-cbor-repair-Linux/Windows; upload step success; exact artifact IDs not returned by connector"
+            },
+            {
+              "run": 50082012561,
+              "methods_per_os": 5,
+              "pass_per_os": 5,
+              "jobs": [
+                154405033299,
+                154405033766
+              ],
+              "artifacts": "p08-identity-host-Linux/Windows; upload step success; exact artifact IDs not returned by connector"
+            },
+            {
+              "run": 50082589676,
+              "methods_per_os": 4,
+              "pass_per_os": 4,
+              "jobs": [
+                154407100236,
+                154407100725
+              ],
+              "artifacts": "p08-capacity-quota-Linux/Windows; upload step success; raw log directly read; exact artifact IDs not independently retrieved"
+            }
+          ],
+          "method_lane_executions": 22,
+          "successful_method_lane_executions": 22,
+          "definition": "3 focused CI runs x 2 OS, 2+5+4 methods per OS; no aggregate unique-suite pass claim. 2 inline writer probes are separate from method count.",
+          "reuse": "Prior stage2 14+53 passing per OS and baseline comparison FAIL, Stage3 21/22 new and 27/28 historical passing per OS; retained within unchanged behavioral scope, not added to current count. No rerun of 147/S177. Original RS test remains FAIL (P09/Q07), not credited.",
+          "raw_logs": "Read exact GitHub job logs; locked Python 3.12.16 Linux / 3.12.10 Windows, existing locks. Artifact upload steps successful; API returned empty artifact lists for first two runs, do not claim independent archive download.",
+          "time_observed_utc": "First targeted test log 14:54:32 to last targeted result 15:01:26 UTC 2026-12-17, about 6m54s observed interval, not total work duration.",
+          "attempts": "One minimal CBOR repair, one identity guard fix, one existing-test-only verification run. Each succeeded both OS. No reretry or additional new workflow."
+        },
+        "final_boundary": {
+          "operational_tasks_accepted": 7,
+          "total": 21,
+          "percent": "33.33%",
+          "product_pass_promotions": 0,
+          "owner_acceptance": "NOT_REQUESTED_AS_COMPLETE; owner decision on Q07 needed",
+          "next_task": "P09_NOT_STARTED",
+          "independent_L3": "OPEN; draft V4 not independently approved; no new wheel, merge, release or live traffic"
+        }
       }
     }
   }
