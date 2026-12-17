@@ -7,6 +7,7 @@ on:
       - 'mcp core/scripts/local_mission_server.py'
       - 'mcp core/scripts/mission_batch.py'
       - 'mcp core/scripts/offline_profile_development.py'
+      - 'mcp core/scripts/public_get_session.py'
       - 'mcp core/tests_candidate/test_mission*.py'
       - '.github/workflows/multibank-local-mission.yml'
 permissions:
