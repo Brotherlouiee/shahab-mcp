@@ -179,6 +179,7 @@ def execute(client, session, operation, filters, *, limit=1024):
     # No scoped cookie jar can be reused by an ordinary fetch or a different run.
     scoped = SourceClient(client.profile, transport=client._transport, clock=client._clock,
                           monotonic_clock=client._monotonic, budget_authority=provider)
+    managed_token=None
     try:
         check((rule["operation"],rule["contract"],rule["filters"]) == (operation,contract,filters))
         from .read_resources import ResourceBudget, R2Budget, validate_resource_policy, resource_policy_digest
@@ -207,6 +208,10 @@ def execute(client, session, operation, filters, *, limit=1024):
                 if client._monotonic()>=deadline:raise SourceError("deadline_exceeded")
             scoped._read_r2_budget=R2Budget(policy,rule.get("quota"),checkpoint)
             scoped._read_run_budget=scoped._read_decode_budget=scoped._read_r2_budget
+            # Native decoder/parser and transport-created objects are not
+            # certified as managed allocations merely by activating this arena.
+            scoped._read_r2_budget.note_unverified("transport/native codec and document parser allocation lifetime")
+            managed_token=scoped._read_r2_budget.activate()
             checkpoint()
         validate_rule(rule, client.allowed_hosts, bank.runtime.max_response_bytes)
         if "resources" in rule and policy is None:
@@ -218,6 +223,10 @@ def execute(client, session, operation, filters, *, limit=1024):
             scoped._client.cookies.clear()
         scoped.close()
         r2=getattr(scoped,"_read_r2_budget",None)
+        if r2 is not None:
+            try:r2.close_managed()
+            finally:
+                if managed_token is not None:r2.deactivate(managed_token)
         evidence={} if r2 is None else {"resource_receipt_v1":r2.receipt(run,contract)}
         if not provider.close_flow(session_id=session, contract=contract,**evidence):
             raise SourceError("request_budget_authority_error")

@@ -19365,7 +19365,7 @@
   },
   "p08": {
     "revision": "P08-DESIGN-01",
-    "status": "PARTIAL_R2_SOURCE_VERIFIED_RUNTIME_AND_MANAGED_MEMORY_OPEN",
+    "status": "PARTIAL_NATIVE_CONTROLLER_VERIFIED_MANAGED_LIFETIME_CANDIDATE_PENDING",
     "date": "2026-12-17",
     "baseline": {
       "pr": 22,
@@ -21072,6 +21072,32 @@
         "product_pass_promotions": 0,
         "operational_tasks_accepted": 7,
         "P09": "NOT_STARTED"
+      },
+      "native_controller": {
+        "status": "IMPLEMENTED_AND_NATIVE_GATE_TESTED_BOTH_OS",
+        "source_commit": "3163e4b3259141a3d59dd531d562d350bbe92d5a",
+        "run": 50123497453,
+        "linux": {
+          "job": 154551593391,
+          "native_gate_and_descendant_denial": 2,
+          "pass": 2,
+          "delegated_cgroup": "dedicated runner child group; actual memory controller enabled in child group; no host-wide memory cap change"
+        },
+        "windows": {
+          "job": 154551594180,
+          "native_gate_and_descendant_denial": 2,
+          "pass": 2
+        },
+        "scope": "RuntimeController with Job/cgroup, actual launcher gate before bank module import, guarded static verifier, membership, termination and cleanup. No positive end-to-end product result or whole managed proof."
+      },
+      "managed_lifetime_candidate": {
+        "status": "PENDING_TARGETED_CI",
+        "changes": [
+          "CPython owned sink backing capacity checked and reserved before allocation/growth; old+new simultaneously charged until sole old owner dropped",
+          "Immutable finish and join copies remain reserved while external aliases exist; arena releases only after last external owner gone and backing dropped",
+          "Context bound to actual R2 flow and guarded Host verifier, raw response sink and final join; incremental digest avoids a full extra body copy"
+        ],
+        "residual": "Native output/transport/parser allocations not fully proven; managed_verified and evidence_complete remain false; no false successful R2 settlement. Existing ceilings untouched."
       }
     }
   }

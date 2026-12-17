@@ -29,29 +29,15 @@ jobs:
           set -euo pipefail
           python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
           python -m pip check
-      - name: P08 native gate and affected Host controls
+      - name: P08 managed lifetime and affected Host controls
         run: |
           set -euo pipefail
-          python -B -c "import sys,unittest; from pathlib import Path; sys.path[:0]=['src','scripts','tests_candidate']; import shahab_mcp_core.source as s,shahab_mcp_core.read_wire as w; assert all(Path(m.__file__).resolve().is_relative_to(Path('src').resolve()) for m in (s,w)); suite=unittest.defaultTestLoader.loadTestsFromNames(['test_p08_native_runtime','test_p08_r2_policy','test_p08_payload_run_candidate.RunBudgetIntegration']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p08-r2-runtime.log"
-      - name: Native Linux isolated delegated cgroup (not a host-wide limit)
-        if: runner.os == 'Linux'
-        run: |
-          set -euo pipefail
-          root="/sys/fs/cgroup/shahab-p08-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          grep -qw memory /sys/fs/cgroup/cgroup.subtree_control || { echo "BLOCKED: parent memory controller unavailable"; exit 1; }
-          sudo -n mkdir "$root"
-          cleanup() {
-            sudo -n sh -c 'for d in "$1"/shahab-r2-*; do if [ -d "$d" ]; then echo 1 > "$d/cgroup.kill"; rmdir "$d" || true; fi; done; rmdir "$1"' sh "$root"
-          }
-          trap cleanup EXIT
-          sudo -n sh -c 'echo +memory > "$1/cgroup.subtree_control"' sh "$root"
-          sudo -n env SHAHAB_R2_CGROUP_ROOT="$root" "$(python -c 'import sys;print(sys.executable)')" -B -c "import sys,unittest; sys.path[:0]=['src','scripts','tests_candidate']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_p08_native_runtime.NativeRuntime.test_native_gate_and_cleanup','test_p08_native_runtime.NativeRuntime.test_descendants_and_native_denial']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful() or bool(result.skipped))" 2>&1 | tee "$RUNNER_TEMP/p08-r2-linux-native.log"
+          python -B -c "import sys,unittest; from pathlib import Path; sys.path[:0]=['src','scripts','tests_candidate']; import shahab_mcp_core.source as s,shahab_mcp_core.read_wire as w; assert all(Path(m.__file__).resolve().is_relative_to(Path('src').resolve()) for m in (s,w)); suite=unittest.defaultTestLoader.loadTestsFromNames(['test_p08_managed_lifetime','test_p08_r2_policy','test_p08_payload_run_candidate.RunBudgetIntegration','test_p08_resource_candidate']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p08-r2-managed.log"
       - name: Preserve raw test output
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p08-r2-runtime-${{ runner.os }}
+          name: p08-r2-managed-${{ runner.os }}
           path: |
-            ${{ runner.temp }}/p08-r2-runtime.log
-            ${{ runner.temp }}/p08-r2-linux-native.log
+            ${{ runner.temp }}/p08-r2-managed.log
           if-no-files-found: error

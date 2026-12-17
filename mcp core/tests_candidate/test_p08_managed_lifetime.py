@@ -1,0 +1,66 @@
+"""Independent backing-allocation and alias-lifetime assertions."""
+import unittest
+from shahab_mcp_core.read_resources import R2Budget,BoundedBytes
+
+def budget(cap):
+    return R2Budget(dict(codec_input_bytes_total=100,codec_output_bytes_total=100,
+                         managed_live_bytes=cap))
+
+class ManagedLifetime(unittest.TestCase):
+    def test_growth_reserves_old_and_new_backing(self):
+        for cap in (9,10,11):
+            with self.subTest(cap=cap):
+                b=budget(cap);token=b.activate()
+                try:
+                    sink=BoundedBytes(100);sink.extend(b"abc")
+                    self.assertEqual((b.live,b.peak,sink.data.__alloc__()),(4,4,4))
+                    if cap==9:
+                        # Geometric 6-byte backing needs 7+4; exact 5-byte
+                        # backing needs 6+4, still too large. No mutation.
+                        with self.assertRaises(ValueError):sink.extend(b"de")
+                        self.assertEqual((len(sink),b.live,b.peak),(3,4,4))
+                        self.assertEqual(bytes(sink.data[:3]),b"abc")
+                    else:
+                        sink.extend(b"de")
+                        capacity=6 if cap==10 else 7
+                        self.assertEqual((len(sink),b.live,b.peak),(5,capacity,4+capacity))
+                        self.assertEqual(bytes(sink.data[:5]),b"abcde")
+                    sink.close();self.assertEqual(b.live,0)
+                finally:b.close_managed();b.deactivate(token)
+
+    def test_finish_reservation_and_alias_lifetime(self):
+        for cap in (9,10,11):
+            b=budget(cap);token=b.activate()
+            try:
+                sink=BoundedBytes(4);sink.extend(b"abcd")
+                if cap==9:
+                    with self.assertRaises(ValueError):sink.finish()
+                    self.assertEqual(b.live,0)
+                else:
+                    value=sink.finish()
+                    self.assertEqual(value,b"abcd")
+                    self.assertEqual((b.live,b.peak),(5,10))
+                    alias=memoryview(value);del value
+                    b.collect_copies();self.assertEqual(b.live,5)
+                    alias.release();del alias
+                    b.collect_copies();self.assertEqual(b.live,0)
+            finally:b.close_managed();b.deactivate(token)
+
+    def test_copy_and_join_lifetime_and_context_isolation(self):
+        a,b=budget(10),budget(10)
+        token=a.activate()
+        try:
+            x=a.join_bytes([b"ab",b"cd"])
+            self.assertEqual(x,b"abcd")
+            self.assertEqual(a.live,5)
+            second=b.activate()
+            try:
+                sink=BoundedBytes(4);sink.extend(b"xy");sink.close()
+                self.assertEqual(b.live,0)
+                self.assertEqual(a.live,5)
+            finally:b.close_managed();b.deactivate(second)
+            # Finish with an outstanding external owner must retain charge.
+            a.close_managed();self.assertEqual(a.live,5)
+            del x;a.collect_copies();self.assertEqual(a.live,0)
+            self.assertFalse(a.managed_verified)
+        finally:a.deactivate(token)

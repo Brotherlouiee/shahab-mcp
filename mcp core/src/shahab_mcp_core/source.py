@@ -688,7 +688,11 @@ class SourceClient:
                             raise SourceError("cancelled")
                         if deadline_expired.is_set() or self._monotonic()>=deadline:
                             raise SourceError("deadline_exceeded")
-                    packed=bytearray()
+                    r2=getattr(self,"_read_r2_budget",None)
+                    if r2 is not None:
+                        from .read_resources import BoundedBytes
+                        packed=BoundedBytes(wire["raw_limit"])
+                    else:packed=bytearray()
                     for piece in response.iter_raw():
                         raw_count=min(len(packed)+len(piece),wire["raw_limit"])
                         decode_checkpoint()
@@ -703,10 +707,10 @@ class SourceClient:
                             consumed=limit
                             raise SourceError("response_too_large")
                         packed.extend(piece)
-                    r2=getattr(self,"_read_r2_budget",None)
                     if r2 is not None:
                         r2.checkpoint()
-                    stream=[decode(bytes(packed),wire["response"],limit,wire["ratio"],
+                    packed_body=packed.finish() if r2 is not None else bytes(packed)
+                    stream=[decode(packed_body,wire["response"],limit,wire["ratio"],
                                    budget=self._read_decode_budget,checkpoint=decode_checkpoint,
                                    stage_limits=r2.policy["step_limits"][scope[9]]["decode_intermediate_bytes"] if r2 is not None else None)]
                 def accounted():
@@ -742,7 +746,8 @@ class SourceClient:
                 if cancel is not None and cancel.is_set():
                     raise SourceError("cancelled")
                 if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
-                body=b"".join(chunks)
+                r2=getattr(self,"_read_r2_budget",None)
+                body=r2.join_bytes(chunks) if r2 is not None else b"".join(chunks)
                 if no_body and body:raise SourceError("unexpected_body")
                 empty_sequence = stream_sink and stream_sink[0]["format"] == "cbor-seq"
                 if not body and not handshake and not transition and not no_body and not empty_sequence:
@@ -751,8 +756,11 @@ class SourceClient:
                 accepted={x.split(";",1)[0].strip().lower() for x in accept.split(",")}
                 if not transition and not no_body and not (handshake and not body) and (not ctype or ("*/*" not in accepted and ctype not in accepted)):raise SourceError("unsupported_content_type")
                 now=self._clock().isoformat()
+                commitment=sha256()
+                if options.get("sensitive"):commitment.update(os.urandom(32))
+                commitment.update(body)
                 result=FetchResult(url,str(response.url),response.status_code,ctype,response.headers.get("content-encoding"),
-                    body,sha256((os.urandom(32) if options.get("sensitive") else b"")+body).hexdigest(),
+                    body,commitment.hexdigest(),
                     now,"live",len(body),round((self._monotonic()-started)*1000,3),
                     served_at=now,cache_origin="network",ttl_seconds=0,redirect_chain=tuple(chain),
                     network_attempts=1,total_response_body_bytes=consumed,method=method,operation=operation,

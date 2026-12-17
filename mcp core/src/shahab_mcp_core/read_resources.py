@@ -4,6 +4,11 @@ Counters measure logical quantities, not process RSS or native allocator usage.
 No new profile ceilings or authorization are introduced here.
 """
 from .read_codec import _require as check
+from contextvars import ContextVar
+import sys
+import weakref
+
+_active_r2 = ContextVar('shahab_r2_managed_context', default=None)
 
 
 class ResourceBudget:
@@ -23,24 +28,89 @@ class ResourceBudget:
 
 
 class BoundedBytes:
-    """Check logical output bytes before retaining a chunk."""
+    """Bound logical bytes and, under R2, explicitly owned backing storage.
+
+    CPython bytearray(n) has n+1 allocated backing bytes for nonempty n.
+    Reserve before growth, keep the old allocation charged during the copy,
+    and release only after dropping its sole owned reference. Native output
+    scratch and Python object headers remain separate OS-envelope evidence.
+    """
     def __init__(self, limit):
         self.budget = ResourceBudget({"bytes": limit})
+        self.owner = _active_r2.get()
         self.data = bytearray()
+        self._size = self._capacity = self._charge = 0
+        self._closed = False
+        if self.owner is not None:
+            check(sys.implementation.name=="cpython")
+            self.owner.sinks.add(self)
 
     @property
     def remaining(self):
         return self.budget.remaining("bytes", self.budget.limits["bytes"])
 
+    def __len__(self):
+        return self._size if self.owner is not None else len(self.data)
+
     def extend(self, chunk):
-        self.budget.charge("bytes", len(chunk))
-        self.data.extend(chunk)
+        if self.owner is None:
+            self.budget.charge("bytes",len(chunk))
+            self.data.extend(chunk)
+            return
+        check(not self._closed)
+        n=len(chunk)
+        check(n<=self.remaining)
+        if not n:return
+        required=self._size+n
+        if required>self._capacity:
+            # Geometric growth is an implementation preference only. When
+            # the larger buffer cannot fit, use the exact required capacity.
+            candidate=min(self.budget.limits["bytes"],max(required,2*self._capacity))
+            self.owner.collect_copies()
+            if candidate+1>self.owner.policy["managed_live_bytes"]-self.owner.live:
+                candidate=required
+            self.owner.reserve_managed(candidate+1)
+            try:
+                replacement=bytearray(candidate)
+                check(replacement.__alloc__()==candidate+1)
+                if self._size:
+                    replacement[:self._size]=memoryview(self.data)[:self._size]
+            except BaseException:
+                if "replacement" in locals():del replacement
+                self.owner.release_managed(candidate+1)
+                raise
+            old=self.data
+            old_charge=self._charge
+            self.data=replacement
+            del replacement,old
+            self._capacity=candidate;self._charge=candidate+1
+            if old_charge:self.owner.release_managed(old_charge)
+        self.data[self._size:required]=chunk
+        self._size=required
+        self.budget.charge("bytes",n)
 
     def finish(self):
-        return bytes(self.data)
+        if self.owner is None:return bytes(self.data)
+        check(not self._closed)
+        try:
+            return self.owner.copy_bytes(memoryview(self.data)[:self._size])
+        finally:self.close()
+
+    def close(self):
+        if self.owner is None or self._closed:return
+        # The managed sink never exports a persistent memoryview; only
+        # short-lived internal views are used for synchronous copies.
+        self._closed=True
+        self.data=None
+        charge=self._charge
+        self._charge=self._capacity=0
+        if charge:self.owner.release_managed(charge)
+
+    def __del__(self):
+        if getattr(self,"owner",None) is not None:
+            self.close()
 
     def writable(self):
-        """The cbor2 encoder requires a writable file-like sink."""
         return True
 
     def write(self, chunk):
@@ -48,7 +118,7 @@ class BoundedBytes:
         return len(chunk)
 
     def tell(self):
-        return len(self.data)
+        return len(self)
 
 
 _B64 = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
@@ -233,6 +303,73 @@ class R2Budget(ResourceBudget):
         self.live=0
         self.peak=0
         self.managed_verified=False
+        self.sinks=weakref.WeakSet()
+        # The arena holds a reference until all external owners are gone.
+        # This permits actual deallocation before releasing its reservation.
+        self.copies=[]
+        self.unverified_paths=set()
+        self.closed=False
+
+    def activate(self):
+        check(not self.closed)
+        return _active_r2.set(self)
+
+    def deactivate(self,token):
+        _active_r2.reset(token)
+
+    def note_unverified(self,path):
+        self.unverified_paths.add(path)
+
+    def collect_copies(self):
+        # Only the arena owns the remaining ref (plus getrefcount's temporary).
+        # Aliases, memoryviews and surviving requests keep the charge alive.
+        retained=[]
+        for entry in self.copies:
+            if sys.getrefcount(entry[0])==2:
+                n=entry[1]
+                entry[0]=None
+                self.release_managed(n)
+            else:retained.append(entry)
+        self.copies=retained
+
+    def copy_bytes(self,view):
+        self.collect_copies()
+        n=len(view)
+        if not n:return b""
+        self.reserve_managed(n+1)
+        try:
+            value=bytes(view)
+            check(len(value)==n)
+        except BaseException:
+            if "value" in locals():del value
+            self.release_managed(n+1)
+            raise
+        self.copies.append([value,n+1])
+        return value
+
+    def join_bytes(self,chunks):
+        if not chunks:return b""
+        if len(chunks)==1:return chunks[0]
+        self.collect_copies()
+        n=sum(map(len,chunks))
+        if not n:return b""
+        self.reserve_managed(n+1)
+        try:
+            value=b"".join(chunks)
+            check(len(value)==n)
+        except BaseException:
+            if "value" in locals():del value
+            self.release_managed(n+1)
+            raise
+        self.copies.append([value,n+1])
+        return value
+
+    def close_managed(self):
+        # Closing the flow is not permission to pretend outstanding aliases
+        # were freed. Incomplete evidence must continue to deny settlement.
+        for sink in list(self.sinks):sink.close()
+        self.collect_copies()
+        self.closed=True
 
     def remaining(self,name,ceiling):
         check(type(ceiling) is int and ceiling>=0)
@@ -258,6 +395,7 @@ class R2Budget(ResourceBudget):
         # must account actual backing capacity and copies, not just len().
         _resource_integer(n)
         if self.checkpoint:self.checkpoint()
+        check(not self.closed)
         check(self.live+n<=self.policy["managed_live_bytes"])
         self.live+=n
         self.peak=max(self.peak,self.live)
@@ -274,4 +412,7 @@ class R2Budget(ResourceBudget):
                     codec_output_bytes_total=self.used.get("codec_output_bytes_total",0),
                     managed_live_bytes=self.live,managed_peak_bytes=self.peak,
                     managed_verified=self.managed_verified,
+                    managed_observed_scope="CPython owned sinks and explicit immutable copies; backing bytes including terminator",
+                    managed_unverified_paths=sorted(self.unverified_paths),
+                    managed_open_copy_count=len(self.copies),
                     evidence_complete=False)
