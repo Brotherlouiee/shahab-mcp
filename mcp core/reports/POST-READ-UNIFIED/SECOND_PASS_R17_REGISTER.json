@@ -19365,7 +19365,7 @@
   },
   "p08": {
     "revision": "P08-DESIGN-01",
-    "status": "PARTIAL_BLOCKED_EXACT_Q07_PIN_AND_RUNTIME_ENVELOPE_PROOF",
+    "status": "PARTIAL_R2_POLICY_APPROVED_CODEX_EXECUTION_PENDING",
     "date": "2026-12-17",
     "baseline": {
       "pr": 22,
@@ -20366,7 +20366,7 @@
     "final_resource_completion_v1": {
       "date": "2026-12-17",
       "mission": "P08-FINAL-RESOURCE-ENFORCEMENT-01 v1.0",
-      "status": "Q07_CONSOLIDATED_PROPOSAL_PREPARED_NATIVE_FEASIBILITY_EXECUTED_PRODUCT_BLOCKED",
+      "status": "R2_OWNER_APPROVED_CODEX_EXECUTION_HANDOFF_PENDING_Q02_PIN",
       "preflight": {
         "head": "ede5851cf88788c4308f53d5bbfb6cb06773f4c9",
         "branch": "mission/post-r17-valid-domain-implementation",
@@ -20596,6 +20596,329 @@
         "total_tasks": 21,
         "product_pass_promotions": 0,
         "P09": "NOT_STARTED"
+      },
+      "owner_policy_approval": {
+        "status": "OWNER_APPROVED_R2_POLICY_AND_STRUCTURE",
+        "date": "2026-12-17",
+        "reference": "Explicit owner instruction in ChatGPT conversation 2026-12-17",
+        "verbatim": "قرارداد پیشنهادی `P08-Q07-RESOURCE-POLICY-01-R2` را از نظر سیاست و ساختار تصویب می کنم.",
+        "approved_proposal_commit": "114b941c2dd26dd6b98c4509df0845970844f0e1",
+        "approved_proposal_sha256": "9e516f7af6f415996f99090225caf418a03d7bd95640a050d064a852ba66fe3c",
+        "scope": "Exact R2 policy and structure. No approval of production numeric ceilings, unresolved OS memory semantics, complete criteria/runner pin or acceptance. Preserve the approved proposal verbatim and append this decision; its historical proposed status remains a property of the hashed original.",
+        "assignments": {
+          "windows_memory_measurement_discrepancy": "Codex",
+          "host_and_core_implementation": "Codex",
+          "targeted_implementation_validation": "Codex",
+          "independent_criteria_and_review": "ChatGPT",
+          "final_acceptance": "Owner"
+        }
+      },
+      "independent_design_r2_1": {
+        "revision": "P08-FINAL-INDEPENDENT-DESIGN-R2.1",
+        "status": "PROPOSED_INDEPENDENT_FIXTURES_PENDING_Q02_OWNER_PIN",
+        "policy_sha256": "9e516f7af6f415996f99090225caf418a03d7bd95640a050d064a852ba66fe3c",
+        "design_sha256": "7143e9efc5e9f4c793e8313c6b2326f044c33810c754de179931eebcffb25cd2",
+        "v3_section_hashes": {
+          "A05.4": "e8693d56e2714f4764b7763a8d18a0aa36f4af56a4eee72fa658932a6fbc91f8",
+          "A05.5": "38d2e3bed834fd758ecbbcebffc553ac867d1b8959d95eec5614baef618e562a",
+          "A05.6": "c719fa2b40e1b7cab299949feacfe0a4c5afce1f6d4356e6971fbf919702b77b",
+          "D01.1": "2e2059c313a2fa5d991c014513ec7c1affc446ce88a5147e24fffac8d765039d",
+          "D05.1": "da3cf53c79554dfa7e229a62f115b82de036db9b5ca238b2c6b08b4f0475f6b8",
+          "U05": "fcac7d3bfdeb1143b440025db20e98cae3c1e606170a6d62228ff579b9601b57",
+          "U08": "24ba682693b9ca9c412fd933e7058bbcbac8db0b3da4c375e3a3c32008d96354",
+          "B02.1": "adc16065cc0842d1fab6596fd272975ab009154c117fdfe187497f4187e7256f",
+          "C09.1": "4f0f453be8e9d0c30e679d8df7f8215f9c595b4f3c78ee2f075c8d34e948ea50"
+        },
+        "section_hash_method": "SHA256 UTF-8 of stripped section body, original V3 from handoff ZIP independently hashed, same reference P05; no changes.",
+        "fixtures": {
+          "stack": {
+            "coding": [
+              "gzip",
+              "deflate"
+            ],
+            "plain_hex": "7b226974656d73223a5b7b226e616d65223a2273616d706c65227d5d2c226e657874223a6e756c6c7d",
+            "gzip_hex": "1f8b08000000000002ffab56ca2c49cd2d56b28aae56ca4bcc4d55b2522a4ecc2dc84955aa8dd551ca4bad2851b2ca2bcdc9a905000e5ce0bf29000000",
+            "wire_hex": "789c93efe6600001a6ffabc34ee9789ed50ddbd4b52eec94f719dfd04d415a7e67744f7886aeeabd1a78ca7bad46e0a653da674fae6465e08b79b05f13a80900dd701897",
+            "lengths": {
+              "raw": 68,
+              "intermediate": 61,
+              "decoded": 41
+            },
+            "decode_work_one": {
+              "input": 129,
+              "output": 102
+            },
+            "decode_work_two": {
+              "input": 258,
+              "output": 204
+            },
+            "encode_work_one": {
+              "input": 102,
+              "output": 129
+            },
+            "two_encode_decode": {
+              "input": 462,
+              "output": 462
+            },
+            "reference": "Independent Python stdlib gzip.compress(mtime=0) and zlib.compress; literal wire fixture authoritative for decode; encode compressed bytes only exact when deterministic contract specifies, else independent decode and stage counters."
+          },
+          "small_final": {
+            "plain_hex": "7b7d",
+            "gzip_hex": "1f8b08000000000002ffabae050043bfa6a302000000",
+            "wire_hex": "789c93efe6600001a6ffabd7b13238ef5fb69809c8030039f2055f",
+            "lengths": {
+              "raw": 27,
+              "intermediate": 22,
+              "decoded": 2
+            },
+            "expected": "Approved intermediate=22 and final=2 is valid even though intermediate > final; intermediate=21 rejected; do not make final a cap for intermediate; preserve separately applicable ratio."
+          },
+          "large_ratio": {
+            "plain_definition": "ASCII A repeated 4096",
+            "plain_sha256": "6896d9ea3f73a4434f5832bc65714e7d066f177373f36f34dc8a6f735daa41b1",
+            "gzip_hex": "1f8b08000000000002ffedc1010d000000c2a06cef5fca1e0e28000000e0dd004034a6fe00100000",
+            "wire_hex": "789c93efe6600001a6ff6f0f32f202198716e4bc8f3f25c7a701643fb8cbe060b2ec1f8300030300e1810b8f",
+            "lengths": {
+              "raw": 44,
+              "intermediate": 40,
+              "decoded": 4096
+            },
+            "ratio_cases": {
+              "valid": 94,
+              "invalid": 93
+            },
+            "note": "Fixture only: 44*93=4092 <4096, 44*94=4136 >=4096; keep existing ratio semantics separate."
+          },
+          "managed_schedule": {
+            "events": [
+              [
+                "reserve_A",
+                6
+              ],
+              [
+                "allocate_A",
+                6
+              ],
+              [
+                "reserve_copy_B",
+                4
+              ],
+              [
+                "allocate_B",
+                4
+              ],
+              [
+                "free_A",
+                6
+              ],
+              [
+                "release_A",
+                6
+              ],
+              [
+                "free_B",
+                4
+              ],
+              [
+                "release_B",
+                4
+              ]
+            ],
+            "expected_peak": 10,
+            "expected_final": 0,
+            "under_cap": 9,
+            "exact_cap": 10,
+            "over_cap": 11,
+            "note": "Artificial backing allocation fixture units are bytes; independent allocation hooks/schedule, not proof of actual Python/native allocation by themselves. Real buffer path/copy lifetime independently observed or unverified."
+          },
+          "native": {
+            "prior_windows_fixture": {
+              "job_limit": 134217728,
+              "small": 2097152,
+              "large": 268435456,
+              "error": 1455,
+              "reported_peak": 278028288
+            },
+            "required_followup": "Reproduce with worker assigned before product code, baseline/readback and process membership; sample independent current commit and Job peak before small, after small, before/after rejected allocation, after free, and after child exit; distinguish current/peak/attempt semantics using exact Windows API evidence; use bounded incremental positive fixture around measured headroom, avoid host pressure. The old peak anomaly remains unresolved until independently explained; no PASS from error 1455 alone. Linux must prove approved dedicated cgroup v2 per-run including descendants/baseline and memory/swap limits; existing RLIMIT_AS witness is not equivalent. Absent delegation or unsupported semantics is BLOCKED. No changes to host-wide limits."
+          },
+          "existing_capacity": {
+            "run": 50082589676,
+            "methods": [
+              "test_unified.Unified.test_observed",
+              "test_unified.Unified.test_denial",
+              "test_unified.Unified.test_expanded_limits",
+              "test_unified.Unified.test_wire_quotas"
+            ],
+            "expected": {
+              "cookies": 24,
+              "bindings": 55,
+              "steps": 19,
+              "pages": 26,
+              "dispatches": 44,
+              "ordered_pairs": [
+                57,
+                207
+              ],
+              "large_wire_bytes": ">65536",
+              "small_resource_denials": [
+                "cookies",
+                "bindings",
+                "steps",
+                "pages",
+                "fields"
+              ],
+              "small_request_bytes": 100,
+              "quota_denial_dispatches": {
+                "outbound": 2,
+                "raw": 0,
+                "streams": 1
+              }
+            },
+            "reuse_only": "If affected by common policy/guard, rerun these existing methods unchanged; otherwise preserve historical evidence with explicit impact analysis."
+          }
+        },
+        "families": [
+          {
+            "id": "P08-FIN-T01",
+            "requires": [
+              "D05.1",
+              "U08"
+            ],
+            "cases": [
+              "approved_exact_rule",
+              "malformed_or_missing_new_fields",
+              "unknown_keys_or_backend",
+              "wrong_step_or_layer_inventory",
+              "noninteger_boolean_negative_or_zero_backend",
+              "absent_runtime_authority",
+              "tool_or_server_budget_injection",
+              "legacy_no_new_assurance",
+              "same_payload_under_small_and_large"
+            ],
+            "expected": "Host authenticates approved policy/run/contract; reject invalid or unauthorized before expensive dependent work and zero dispatch; zero legitimate byte allowance not unlimited; valid exact output; legacy guards and assurance label unchanged.",
+            "independence": "Reference Host approved-rule trace, fixture policy supplied independently, peer dispatch count and exact source output; not self-reported product flag.",
+            "negative_effectiveness": "Remove authority/inventory validation or fall back from invalid new policy; rejection assertions detect. Force new mandatory policy on legacy; valid assertion detects."
+          },
+          {
+            "id": "P08-FIN-T02",
+            "requires": [
+              "A05.5",
+              "A05.6",
+              "D05.1"
+            ],
+            "cases": [
+              "raw_67_68_69",
+              "intermediate_60_61_62",
+              "final_40_41_42",
+              "intermediate_larger_than_final_21_22_23",
+              "two_decode_inputs_257_258_259",
+              "two_decode_outputs_203_204_205",
+              "ratio_93_94",
+              "failure_charge_no_reset",
+              "representation_and_encode_stage_independent_limits",
+              "existing_zstd_brotli_valid_invalid_vectors"
+            ],
+            "expected": "Same stack accepted at/above each approved size, rejected below the relevant dimension; independent stage input/output sums and reverse order; actual charge retained on failure, no duplicate/reset. Whole-run combined encode/decode counters checked where both occur; fixture sums for one and two given. Existing raw/final receipt semantics unchanged.",
+            "independence": "Frozen literal stdlib vectors, independent codecs/peer and exact stage/Host event counters; deterministic compressed encoding only where specified. Preserve all relevant existing codec vectors, including unknown-size/multi-frame Zstd.",
+            "negative_effectiveness": "Replace intermediate cap with final, remove cap/reset per layer or dispatch, refund consumed work or double-charge. Assert both acceptance of 22-byte intermediate with 2-byte final and rejection when intermediate bound=21."
+          },
+          {
+            "id": "P08-FIN-T03",
+            "requires": [
+              "A05.6",
+              "D05.1",
+              "U08"
+            ],
+            "cases": [
+              "managed_copy_schedule_9_10_11",
+              "actual_backing_growth_and_copy",
+              "two_run_isolation_and_host_aggregate",
+              "failure_releases_only_unused_reservations"
+            ],
+            "expected": "Independent schedule peak 10; reject reserve of 4 at occupied 6 with cap9 before allocation; exact and larger cap succeed; live drops only after actual free, work does not refund; independent run contexts; Host shared capacity respected. If allocation ownership/capacity not observable, managed proof remains UNVERIFIED.",
+            "independence": "Independent allocation hook or event schedule, actual backing capacity/lifetime witness; OS metrics separate, no claim from length or sampling alone.",
+            "negative_effectiveness": "Late reserve, release before free, cross-run context or missing aggregate admission."
+          },
+          {
+            "id": "P08-FIN-T04",
+            "requires": [
+              "A05.4",
+              "A05.6",
+              "D05.1"
+            ],
+            "cases": [
+              "windows_peak_discrepancy",
+              "windows_prework_assignment_and_descendant_envelope",
+              "linux_delegated_cgroup_envelope",
+              "valid_native_codec_and_legacy_fallback",
+              "unknown_size_and_multiframe_zstd",
+              "oversized_native_and_cleanup",
+              "all_five_residual_path_guard_mapping"
+            ],
+            "expected": "Windows anomaly resolved with documented independent metric plus actual readback and controlled failure; Linux actual cgroup envelope including descendants; approved runtime guard before native work, accurate technical failure/cleanup and valid exact output. No OS substitute, OOM-to-success or blanket format denial. Complete real guard coverage of five residual categories.",
+            "independence": "OS API/kernel evidence, independent process/child trace and exact codec vectors; prior allocation-denial diagnostic is insufficient by itself.",
+            "negative_effectiveness": "Native fallback bypass, startup/child outside boundary, false rejection of valid unknown-size frame, failed allocation silently treated as success."
+          },
+          {
+            "id": "P08-FIN-T05",
+            "requires": [
+              "D05.1",
+              "U08"
+            ],
+            "cases": [
+              "deadline_before_work",
+              "deadline_during_encode",
+              "cancel_during_decode",
+              "noncooperative_native_worker",
+              "failure_settlement_once",
+              "unknown_consumption_after_worker_loss"
+            ],
+            "expected": "Independent clock and parent stop child on actual timeout/cancel; no subsequent unauthorized dispatch, no child leak; actual known work retained, unused released once, ambiguous consumption explicitly unknown and reservation retained until reconcile. Existing Host deadline semantic preserved.",
+            "independence": "Controlled monotonic test clock, peer/worker barriers and independent Host reserve/settle event trace; no timing-only inference.",
+            "negative_effectiveness": "Remove checkpoint/parent termination, double settle/refund or continue after cancellation."
+          },
+          {
+            "id": "P08-FIN-T06",
+            "requires": [
+              "D05.1",
+              "D01.1",
+              "U05",
+              "U08"
+            ],
+            "cases": [
+              "same_valid_data_small_large",
+              "existing_ordered_and_large_contract_witness",
+              "existing_security_denial_unchanged",
+              "capacity_replacement_if_approved"
+            ],
+            "expected": "Preserve all old valid witnesses and security predicates; any changed cap has approved authority and independently measured capacity, not test fixture numbers; unresolved fixed maximum remains OPEN, not silently deleted or justified.",
+            "independence": "Pinned existing methods and exact peer data, source impact analysis, Host policy values and actual resource counters.",
+            "negative_effectiveness": "Hardcode old/new cap or remove approved guard; positive and negative witnesses detect."
+          }
+        ],
+        "runner_requirements": {
+          "lanes": [
+            "Linux Python 3.12",
+            "Windows Python 3.12"
+          ],
+          "source": "Exact candidate source identity on same branch; existing locked dependencies and stage3 workflow; no new wheel, bank traffic, or change historical tests. Need actual approved Linux cgroup environment if CI delegation absent; do not report other Linux guard as equivalent.",
+          "inventory": "The 6 named families and case IDs are design inventory; use targeted subtests/runner mapping without arbitrary method-count target. Exact final runner map, relevant codec inventory and fixtures for platform-specific envelope/Host policy are still to be completed and independently pinned under Q02; this proposal alone is not activation of V4 or sufficient L2 denominator."
+        },
+        "approval_boundary": "Owner approved R2 structure/policy only. This independent fixture design is new, not yet owner-pinned as an acceptance contract; Codex may immediately perform the independent Windows diagnostic and source/environment preflight, but must not begin dependent implementation under an unfrozen criterion. No production cap approval. Do not silently downgrade V3 or self-approve."
+      },
+      "codex_handoff": {
+        "status": "READY_FOR_LOCAL_CODEX_PREFLIGHT_AND_INDEPENDENT_DIAGNOSTIC; DEPENDENT_IMPLEMENTATION_Q02_PIN_PENDING",
+        "mission": "SHAHAB_P08_CODEX_FINAL_COMPLETION_MISSION_v1.0(1).md",
+        "execution_order": [
+          "Recover exact current branch and uncommitted changes safely; verify owner R2 hash and V3 hash; no reset.",
+          "Resolve Windows peak anomaly and obtain exact native runtime evidence, including Linux delegation status; preserve raw logs.",
+          "Complete the exact runner/fixture and independent pin from this design, without changing R2 policy. Submit one consolidated remaining Q02 decision only if needed.",
+          "After valid pin, implement R2 in reference Host/Core, guard five residual paths, preserve legacy behavior, no arbitrary caps.",
+          "Run targeted approved affected tests both OS; report L1/L2 and raw evidence to same ledger. ChatGPT audits L3; owner accepts."
+        ],
+        "execution_access": "No local Codex connector/CLI or E: checkout available to this ChatGPT session. Handoff is not execution. Do not represent any of the three Codex assignments as completed.",
+        "historical_source_changes": 0,
+        "tests_executed_in_this_turn": 0
       }
     }
   }
