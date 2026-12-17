@@ -19365,7 +19365,7 @@
   },
   "p08": {
     "revision": "P08-DESIGN-01",
-    "status": "STAGE3_SOURCE_CANDIDATE_TRANSFERRED_P08_OPEN",
+    "status": "SCOPE_CONTROL_CBOR_MINIMAL_FIX_PENDING_TARGETED_CI",
     "date": "2026-12-17",
     "baseline": {
       "pr": 22,
@@ -19889,6 +19889,41 @@
         "capacity justification per Q07",
         "locked CI and independent L3"
       ]
+    },
+    "scope_control_v1": {
+      "authorization": "SHAHAB_P08_SCOPE_CONTROL_AND_COMPLETION_PROMPT_v1.0, 2026-12-17; P08 only; V3, Host policy, prior evidence and draft V4 status unchanged.",
+      "preflight": {
+        "head": "a27ceafd77b7cfd96b9ed10e59d1b11fd656d289",
+        "base_pr20": "089b5edec1629e164c1e0578ada208007ae6b31e",
+        "pr": 22,
+        "draft": true,
+        "prior_ci": 50071609537,
+        "linux_job": 154368291067,
+        "windows_job": 154368290607,
+        "prior_each_os": {
+          "new_total": 22,
+          "new_pass": 21,
+          "new_error": 1,
+          "historical_total": 28,
+          "historical_pass": 27,
+          "historical_error": 1
+        },
+        "failed_tests": [
+          "test_p08_stage3_candidate.CodecBoundaries.test_cbor_canonical_literal",
+          "test_payload.Integrated.test_binary"
+        ],
+        "cause": "Exact locked cbor2 6.3.0 runtime raised AttributeError for BoundedBytes.writable and then ValueError: fp must be a writable file-like object. The sink already provides write/extend/tell; no other missing interface was observed.",
+        "local_environment": "Python 3.13.5 only; cbor2/zstd/Avro/MCP absent. No acceptance claimed locally. Existing locked Python 3.12 Linux/Windows CI used."
+      },
+      "action": {
+        "classification": "P08-introduced regression; necessary A05.6/D05.1 support",
+        "source": "mcp core/src/shahab_mcp_core/read_resources.py",
+        "old_blob": "335748dd59f582002a64f2d2e61af365474a6f74",
+        "change": "Add writable() returning True only; preserve charge-before-extend/write and existing canonical/sequence semantics. No changes to codec, existing assertions, pin or policy.",
+        "verification": "Same existing stage3 workflow; original two affected methods on each OS, plus exact cbor2 runtime writable/write trace and direct no-buffer-mutation overflow assertion. Remaining earlier successful tests reused within exact unchanged behavior scope; not counted as new executions.",
+        "ci_status": "PENDING"
+      },
+      "scope_guard": "Uncommitted prior local exploratory changes to CAPACITY and quota dimensions are NOT applied. No extra quota fields, arbitrary caps, broad codec rewrite, new workflow, or release."
     }
   }
 }

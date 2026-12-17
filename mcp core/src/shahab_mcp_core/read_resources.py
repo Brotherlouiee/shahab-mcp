@@ -39,6 +39,10 @@ class BoundedBytes:
     def finish(self):
         return bytes(self.data)
 
+    def writable(self):
+        """The cbor2 encoder requires a writable file-like sink."""
+        return True
+
     def write(self, chunk):
         self.extend(chunk)
         return len(chunk)
