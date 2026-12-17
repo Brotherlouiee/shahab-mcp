@@ -14,6 +14,8 @@ from pathlib import Path
 import sys
 import time
 
+# -I excludes the script directory. Resolve only the reviewed sibling modules.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mission_catalog import open_catalog, require, digest, parse
 
 
