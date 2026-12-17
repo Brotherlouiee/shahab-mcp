@@ -46,11 +46,11 @@ launcher.runner.WORKER=worker.replace(old,new)
 raise SystemExit(launcher.main())
 """
 
-def make_runtime(root):
+def make_runtime(root,*,fresh_parent=False):
     rows=[]
     for bank,prefix in (("alpha","alpha"),("newbank927","newbank")):
         folder=root/("get-"+bank)
-        ap=bundle(folder,bank,prefix)
+        ap=bundle(folder,bank,prefix,fresh_parent=fresh_parent)
         p=json.loads((folder/"policy.json").read_bytes())
         d=json.loads((folder/"get-session.json").read_bytes())
         rows.append(dict(id=folder.name,bundle=folder.name,approval=ap,bank_id=bank,
@@ -90,7 +90,11 @@ def fixture_server(path,pin):
         kwargs["args"]=["-I","-B","-c",POST_DRIVER,str(ROOT/"scripts"),*a[3:]]
         return original(**kwargs)
     # GET params() uses its own original imported constructor.
-    with patch.object(mixed,"get_parameters",side_effect=lambda folder,row:params(folder,row["approval"])), \
+    def get_fixture_parameters(folder,row):
+        policy=json.loads((folder/"policy.json").read_bytes())
+        changed=any(r.get("parent_evidence")=="same_session" for r in policy.get("catalog_reads",[]))
+        return params(folder,row["approval"],changed_parent=changed)
+    with patch.object(mixed,"get_parameters",side_effect=get_fixture_parameters), \
          patch("mcp.client.stdio.StdioServerParameters",side_effect=post_parameters):
         mixed.build_server(mixed.Runtime(path,pin)).run(transport="stdio")
 
@@ -149,6 +153,47 @@ class UnifiedTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             path,pin,actions=make_runtime(Path(td).resolve())
             asyncio.run(exercise(path,pin,actions))
+
+    def test_fresh_catalog_chain_through_unified_runtime(self):
+        async def exercise(path,pin):
+            p=StdioServerParameters(command=sys.executable,args=["-I","-B",str(Path(__file__).resolve()),
+                "--fixture",str(path),pin],cwd=str(ROOT))
+            async with Client(p,read_timeout_seconds=30) as c:
+                async def call(tool,args=None):
+                    v=(await c.call_tool(tool,args or {})).structured_content
+                    self.assertEqual(v["status"],"ok",(tool,v))
+                    return v["data"]
+                inv=await call("list_routes")
+                self.assertEqual(len(inv["get_sessions"]),2)
+                for bank,prefix in (("alpha","alpha"),("newbank927","newbank")):
+                    args=dict(session_id="get-"+bank,bank_id=bank)
+                    await call("open_get",args)
+                    listing=await call("call_get",dict(**args,tool=prefix+"_services",arguments={}))
+                    self.assertEqual(listing["result"]["status"],"ok")
+                    self.assertEqual(listing["technical"],"PENDING_SESSION_CLOSE")
+                    parent_sha=listing["result"]["sources"][0]["sha256"]
+                    service_id=listing["result"]["data"]["items"][0]["service_id"]
+                    details=await call("call_get",dict(**args,tool=prefix+"_service_details",
+                        arguments={"service_id":service_id}))
+                    self.assertIn(details["result"]["status"],("ok","partial"))
+                    self.assertIn(bank,details["result"]["data"]["text"])
+                    self.assertEqual(details["technical"],"PENDING_SESSION_CLOSE")
+                    end=await call("close_get")
+                    self.assertEqual(end["technical"],"GET_ACCOUNTING_PASS")
+                    self.assertEqual(end["requests"],2)
+                    self.assertEqual(end["receipt_binding"],"GET_V1_ACCOUNTING_ONLY")
+                    audit=path.parent/("get-"+bank)/"audit.jsonl"
+                    self.assertEqual(digest(audit.read_bytes()),end["audit_sha256"])
+                    events=[json.loads(line) for line in audit.read_bytes().splitlines()]
+                    witness=[e for e in events if e["event"]=="catalog_witness_verified"]
+                    self.assertEqual(len(witness),1)
+                    self.assertEqual(witness[0]["source_sha256"],parent_sha)
+                    self.assertEqual(witness[0]["parent_index"],1)
+                self.assertEqual((await call("list_routes"))["get_sessions"],[])
+                self.assertEqual(len((await call("list_routes"))["post_actions"]),3)
+        with tempfile.TemporaryDirectory() as td:
+            path,pin,_=make_runtime(Path(td).resolve(),fresh_parent=True)
+            asyncio.run(exercise(path,pin))
 
     def test_discovery_only_actual_entrypoint(self):
         async def exercise():
