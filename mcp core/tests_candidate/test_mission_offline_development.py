@@ -78,7 +78,10 @@ class OfflineDevelopmentTests(unittest.TestCase):
                     details=await op("service_details",{"service_id":sid})
                     self.assertIn(bank,details["text"])
                     categories=await op("categories")
-                    cat=next(x["category_id"] for x in categories["items"] if x.get("title","").lower()=="services")
+                    matches=[x for x in categories["items"] if x.get("category_id") and
+                             x.get("source_url")=="https://"+bank+".example.test/services"]
+                    self.assertTrue(matches,categories)
+                    cat=matches[0]["category_id"]
                     pages=await op("list_pages",{"category_id":cat})
                     page=pages["items"][0]["page_id"]
                     await op("read_page",{"page_id":page})
