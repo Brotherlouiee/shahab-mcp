@@ -47,28 +47,67 @@ class BoundedBytes:
         return len(self.data)
 
 
-def encoded_text(parts, encoding, limit):
-    """Encode in bounded chunks, preserving stateful charset output.
+_B64 = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+_UTF7_DIRECT = frozenset(n for n in range(128) if chr(n).encode("utf-7") == bytes((n,)))
 
-    The UTF-7 fallback preserves one-shot run grouping; its scratch memory
-    is not a process-memory bound.
+
+def utf7_chunks(parts):
+    """One-shot CPython UTF-7 wire semantics with constant shift state.
+
+    Consecutive non-direct UTF-16 code units share one base64 shift. Surrogates
+    follow Python's UTF-7 behavior, including an explicit unpaired surrogate.
     """
+    shifted = False
+    bits = count = 0
+    for part in parts:
+        for ch in part:
+            n = ord(ch)
+            if n in _UTF7_DIRECT:
+                if shifted:
+                    if count:
+                        yield bytes((_B64[bits << (6-count)],))
+                    if n in _B64 or n == 45:
+                        yield b"-"
+                    shifted = False
+                    bits = count = 0
+                yield bytes((n,))
+                continue
+            if n == 43 and not shifted:
+                yield b"+-"
+                continue
+            if not shifted:
+                yield b"+"
+                shifted = True
+            units = (n,) if n <= 0xffff else (0xd800 + ((n-0x10000)>>10), 0xdc00 + ((n-0x10000)&1023))
+            for unit in units:
+                bits = (bits << 16) | unit
+                count += 16
+                while count >= 6:
+                    count -= 6
+                    yield bytes((_B64[(bits >> count) & 63],))
+                bits &= (1 << count)-1
+    if shifted:
+        if count:
+            yield bytes((_B64[bits << (6-count)],))
+        yield b"-"
+
+
+def encoded_chunks(parts, encoding):
     import codecs
-    sink = BoundedBytes(limit)
     if encoding == "utf-7":
-        retained = []
-        count = 0
-        for part in parts:
-            count += len(part)
-            check(count <= limit)
-            retained.append(part)
-        sink.extend("".join(retained).encode(encoding))
-        return sink.finish()
+        yield from utf7_chunks(parts)
+        return
     encoder = codecs.getincrementalencoder(encoding)("strict")
     for part in parts:
         for start in range(0, len(part), 256):
-            sink.extend(encoder.encode(part[start:start+256], final=False))
-    sink.extend(encoder.encode("", final=True))
+            yield encoder.encode(part[start:start+256], final=False)
+    yield encoder.encode("", final=True)
+
+
+def encoded_text(parts, encoding, limit):
+    sink = BoundedBytes(limit)
+    for chunk in encoded_chunks(parts, encoding):
+        sink.extend(chunk)
     return sink.finish()
 
 

@@ -88,9 +88,64 @@ def coding(codes):
     return ", ".join("deflate" if c=="raw-deflate" else c for c in codes) or "identity"
 
 
-def encode(raw,codes):
-    for code in codes:
-        if code=="gzip":
+def _encode_bounded(raw,code,limit,checkpoint=None):
+    """Apply the approved final wire-size limit while collecting output.
+
+    Native compressor scratch allocations are separate from the byte sink;
+    no claim is made that the logical output bound equals a process RSS limit.
+    """
+    from .read_resources import BoundedBytes
+    out=BoundedBytes(limit)
+    if code in ("gzip","deflate","raw-deflate"):
+        wbits={"gzip":31,"deflate":15,"raw-deflate":-15}[code]
+        compressor=zlib.compressobj(9 if code=="gzip" else -1,wbits=wbits)
+        process,finish=compressor.compress,compressor.flush
+    elif code=="br":
+        import brotli
+        compressor=brotli.Compressor()
+        process,finish=compressor.process,compressor.finish
+    else:
+        # Preserve native zstd one-shot framing until a bounded writer has
+        # been verified against the existing independent wire contract.
+        check(code=="zstd")
+        import zstandard
+        raw=zstandard.ZstdCompressor().compress(raw)
+        check(len(raw)<=limit)
+        return raw
+    first=True
+    def append(chunk):
+        nonlocal first
+        if not chunk:
+            return
+        if first and code=="gzip":
+            # gzip.compress(mtime=0) has platform/Python-version-specific
+            # header bytes. Preserve those exact bytes without recompressing
+            # the entire input.
+            check(len(chunk)>=10)
+            out.extend(gzip.compress(b"",mtime=0)[:10])
+            out.extend(memoryview(chunk)[10:])
+        else:
+            out.extend(chunk)
+        first=False
+    for start in range(0,len(raw),16384):
+        if checkpoint is not None:
+            checkpoint()
+        append(process(raw[start:start+16384]))
+    if checkpoint is not None:
+        checkpoint()
+    append(finish())
+    return out.finish()
+
+
+def encode(raw,codes,*,limit=None,checkpoint=None):
+    for i,code in enumerate(codes):
+        if checkpoint is not None:
+            checkpoint()
+        # The final wire bound is not automatically an intermediate bound:
+        # a valid multi-layer result can be smaller than an earlier stage.
+        if limit is not None and i==len(codes)-1:
+            raw=_encode_bounded(raw,code,limit,checkpoint)
+        elif code=="gzip":
             raw=gzip.compress(raw,mtime=0)
         elif code in ("deflate","raw-deflate"):
             raw=zlib.compress(raw,wbits=-15 if code=="raw-deflate" else 15)
@@ -102,6 +157,8 @@ def encode(raw,codes):
             raw=zstandard.ZstdCompressor().compress(raw)
         else:
             raise ValueError("invalid_encoding")
+    if limit is not None:
+        check(len(raw)<=limit)
     return raw
 
 

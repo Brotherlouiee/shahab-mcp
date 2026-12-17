@@ -19365,7 +19365,7 @@
   },
   "p08": {
     "revision": "P08-DESIGN-01",
-    "status": "SECOND_RESOURCE_IMPLEMENTATION_CANDIDATE_PENDING_CROSS_PLATFORM_AND_RESIDUALS",
+    "status": "STAGE3_SOURCE_CANDIDATE_TRANSFERRED_P08_OPEN",
     "date": "2026-12-17",
     "baseline": {
       "pr": 22,
@@ -19848,6 +19848,46 @@
         "UTF-7 one-shot compatibility and bytearray finish copies remain; bounded token writer is logical-byte evidence only.",
         "Host has existing request/decoded reservation; no new approved numerical memory/work policy or complete live allocation lifetime interface. Source-level counters do not prove P09/P10.",
         "Fixed capacity justification and complete V4 case/fault inventory/independent L3 remain open."
+      ],
+      "ci_result": {
+        "run": 50057565121,
+        "linux_job": 154319631660,
+        "windows_job": 154319632362,
+        "conclusion": "SUCCESS_BOTH_OS",
+        "baseline_conflict": "Original JSON-sequence test FAIL reproduced on baseline and candidate; not credited as PASS. Both comparison steps succeeded."
+      }
+    },
+    "stage3_candidate": {
+      "status": "TRANSFERRED_EXACT_LOCALLY_TESTED_SOURCE_PENDING_LOCKED_CI",
+      "base": "c9257ff300cb371fb7410cbec3c7efc62cd5ae44",
+      "local_commit": "b64d12f",
+      "exact_blobs": {
+        "mcp core/src/shahab_mcp_core/read_fields.py": "1123e5ee3259b22c2168d63d46e35bd036e36750",
+        "mcp core/src/shahab_mcp_core/read_payload.py": "a03a8456a1cdf69ff1fcde41bb27fdc5645db150",
+        "mcp core/src/shahab_mcp_core/read_resources.py": "335748dd59f582002a64f2d2e61af365474a6f74",
+        "mcp core/src/shahab_mcp_core/read_wire.py": "da810cda8c15172acce7996a140c5fc5b1362920",
+        "mcp core/src/shahab_mcp_core/read_plan.py": "9b5ccb0592e8c79bad9fb6115a76b8a03a59ea72",
+        "mcp core/tests_candidate/test_p08_stage3_candidate.py": "71a463f0144e6a5dbe36db03e05467b0d37efea3",
+        ".github/workflows/post-p08-stage3.yml": "dc87116a8533a9a23f24abbc8556a195779eb55b"
+      },
+      "local_tests": {
+        "executed": 18,
+        "pass": 18,
+        "not_run": 4,
+        "runtime": "Python 3.13.5 Linux; locked dependencies missing: zstd, CBOR, Avro and host integration"
+      },
+      "changes": [
+        "bounded incremental UTF-7 with independent Python comparison",
+        "MessagePack streamed containers and scalar encoding",
+        "Protobuf exact wire preflight ByteSize (native object allocation not certified)",
+        "bounded Avro and CBOR sinks, framed payloads",
+        "bounded final wire compression output; intermediate stage not constrained by final wire bound"
+      ],
+      "remaining": [
+        "native codec scratch and process memory independent verification",
+        "run-scoped ownership/reservation API and limits authority",
+        "capacity justification per Q07",
+        "locked CI and independent L3"
       ]
     }
   }

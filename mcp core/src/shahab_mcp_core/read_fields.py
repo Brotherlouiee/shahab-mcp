@@ -120,26 +120,15 @@ def _quote_into(sink, parts, encoding):
     length=0
     for part in parts():
         length+=len(part)
+        if encoding=="utf-7":
+            check(length<=sink.remaining)
         space=space or " " in part
     if not length:
         return  # quote_plus('') emits no BOM, even with UTF-16/32.
-    if encoding=="utf-7":
-        # CPython's UTF-7 incremental encoder does not preserve one-shot
-        # base64 run grouping. Preserve exact historical wire bytes. This
-        # compatibility branch has a precheck, but not full native scratch
-        # allocation accounting.
-        from urllib.parse import quote_plus
-        check(length<=sink.remaining)
-        sink.extend(quote_plus("".join(parts()),encoding=encoding,errors="strict").encode("ascii"))
-        return
-    encoder=codecs.getincrementalencoder(encoding)("strict")
-    def write(raw):
+    from .read_resources import encoded_chunks
+    for raw in encoded_chunks(parts(),encoding):
         for byte in raw:
             sink.extend(b"+" if space and byte==32 else _QUOTED[byte])
-    for part in parts():
-        for offset in range(0,len(part),256):
-            write(encoder.encode(part[offset:offset+256],final=False))
-    write(encoder.encode("",final=True))
 
 
 def ordered(codec, values, cap):

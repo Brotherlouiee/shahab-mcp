@@ -304,13 +304,79 @@ def _pairs_text(value, opts, *, encode):
     return rows
 
 
+def _bounded_msgpack(value,limit):
+    """Use native scalar/header encoding but avoid constructing full maps,
+    arrays, string or binary payload buffers. Preserve packb default wire format.
+    """
+    import msgpack
+    from .read_resources import BoundedBytes
+    sink=BoundedBytes(limit)
+    packer=msgpack.Packer(use_bin_type=True)
+    active=set()
+
+    def string_header(n):
+        if n<32:
+            return bytes((0xa0+n,))
+        if n<=255:
+            return struct.pack(">BB",0xd9,n)
+        if n<=65535:
+            return struct.pack(">BH",0xda,n)
+        return struct.pack(">BI",0xdb,n)
+
+    def binary_header(n):
+        if n<=255:
+            return struct.pack(">BB",0xc4,n)
+        if n<=65535:
+            return struct.pack(">BH",0xc5,n)
+        return struct.pack(">BI",0xc6,n)
+
+    def visit(node):
+        if isinstance(node,str):
+            # Byte length is exact, not estimated by the number of characters.
+            n=0
+            for i in range(0,len(node),256):
+                n+=len(node[i:i+256].encode("utf-8"))
+                check(n<=sink.remaining)
+            header=string_header(n)
+            check(len(header)+n<=sink.remaining)
+            sink.extend(header)
+            for i in range(0,len(node),256):
+                sink.extend(node[i:i+256].encode("utf-8"))
+        elif isinstance(node,(bytes,bytearray)):
+            header=binary_header(len(node))
+            check(len(header)+len(node)<=sink.remaining)
+            sink.extend(header)
+            sink.extend(node)
+        elif isinstance(node,msgpack.ExtType):
+            # ExtType is a namedtuple, but native MessagePack encodes it as an extension.
+            sink.extend(packer.pack(node))
+        elif isinstance(node,(list,tuple,dict)):
+            marker=id(node)
+            check(marker not in active)
+            active.add(marker)
+            try:
+                mapping=isinstance(node,dict)
+                sink.extend(packer.pack_map_header(len(node)) if mapping else packer.pack_array_header(len(node)))
+                for item in node.items() if mapping else node:
+                    if mapping:
+                        visit(item[0]);visit(item[1])
+                    else:
+                        visit(item)
+            finally:
+                active.remove(marker)
+        else:
+            sink.extend(packer.pack(node))
+    visit(value)
+    return sink.finish()
+
+
 def pack_bounded(kind,value,opts,limit):
     """Apply the existing request bound during supported encoding paths.
 
     Native codecs without a bounded writer keep their previous semantics and
     post-encoding check; they are not represented as allocation-safe.
     """
-    from .read_resources import BoundedBytes, encoded_text, json_parts
+    from .read_resources import BoundedBytes, encoded_text, json_parts, encoded_chunks
     check(type(limit) is int and limit>=0)
     if kind in read_legacy.MEDIA or kind in read_binary.FORMATS:
         raw=pack(kind,value,opts)
@@ -357,6 +423,43 @@ def pack_bounded(kind,value,opts,limit):
         for row in value:
             check(fmt.size<=sink.remaining)
             sink.extend(fmt.pack(*row))
+        return sink.finish()
+    if kind=="framed":
+        cfg=manifest(opts)
+        sink=BoundedBytes(limit)
+        for row in frame_rows(cfg,value,"request"):
+            prefix_size={"lf":1,"u32be":4,"u16le":2}[cfg["frame"]]
+            check(prefix_size<=sink.remaining)
+            raw=pack_bounded(cfg["payload"],row,{},sink.remaining-prefix_size)
+            if cfg["frame"]=="lf":
+                check(b"\n" not in raw)
+                sink.extend(raw)
+                sink.extend(b"\n")
+            else:
+                sink.extend(struct.pack(">I" if cfg["frame"]=="u32be" else "<H",len(raw)))
+                sink.extend(raw)
+        return sink.finish()
+    if kind=="msgpack":
+        return _bounded_msgpack(value,limit)
+    if kind=="protobuf":
+        from google.protobuf.json_format import ParseDict
+        msg=ParseDict(value,protobuf(opts)())
+        # ByteSize is an exact native wire-length preflight; the native message
+        # object itself is not accounted as process memory by this check.
+        check(msg.ByteSize()<=limit)
+        return msg.SerializeToString(deterministic=True)
+    if kind=="avro":
+        import fastavro
+        sink=BoundedBytes(limit)
+        fastavro.schemaless_writer(sink,opts["schema"],value,strict=True)
+        return sink.finish()
+    if kind in ("cbor","cbor-seq"):
+        import cbor2
+        check(kind!="cbor-seq" or isinstance(value,list))
+        sink=BoundedBytes(limit)
+        encoder=cbor2.CBOREncoder(sink,canonical=True)
+        for row in value if kind=="cbor-seq" else (value,):
+            encoder.encode(row)
         return sink.finish()
     if kind=="multipart":
         return form_parts(value,opts,limit) if opts.get("form_data") else multipart(value,opts,limit)

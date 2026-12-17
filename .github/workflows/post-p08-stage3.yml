@@ -1,0 +1,49 @@
+name: POST P08 stage3 (targeted source verification)
+on:
+  push:
+    branches: [mission/post-r17-valid-domain-implementation]
+    paths: ['.github/workflows/post-p08-stage3.yml']
+permissions:
+  contents: read
+jobs:
+  candidate-probes:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Provision existing locked dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          python -m pip check
+      - name: New and affected P08 source tests
+        run: |
+          set -euo pipefail
+          python -B -c "import sys,unittest; from pathlib import Path; sys.path[:0]=['src','scripts','tests_candidate']; import shahab_mcp_core.read_payload as p,shahab_mcp_core.read_wire as w; assert all(Path(m.__file__).resolve().is_relative_to(Path('src').resolve()) for m in (p,w)); suite=unittest.defaultTestLoader.loadTestsFromNames(['test_p08_resource_candidate','test_p08_payload_run_candidate','test_p08_stage3_candidate']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p08-stage3-new.log"
+      - name: Relevant unchanged historical codec and transport assertions
+        if: always()
+        run: |
+          set -euo pipefail
+          python -B -c "import sys,unittest; sys.path[:0]=['src','scripts','tests_candidate']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_payload','test_post_v3_wire','test_wire.WireTests.test_compression','test_v2_transport.Transport.test_wire','test_v2_vectors.Vectors.test_framing','test_r17_transport_schema']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p08-stage3-affected.log"
+      - name: Preserve raw test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p08-stage3-source-${{ runner.os }}
+          path: |
+            ${{ runner.temp }}/p08-stage3-new.log
+            ${{ runner.temp }}/p08-stage3-affected.log
+          if-no-files-found: warn

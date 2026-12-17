@@ -879,7 +879,10 @@ def encode_step(rule,step,fields,request_limit=None):
     if "wire" in step:
         from .read_wire import encode
         check(len(body)<=rule["max_request_bytes"])
-        body=encode(body,step["wire"]["request"])
+        final_limit=rule["max_request_bytes"]
+        if request_limit is not None:
+            final_limit=min(final_limit,request_limit)
+        body=encode(body,step["wire"]["request"],limit=final_limit)
         mime,extra=metadata(step)
     return body,mime,extra
 
