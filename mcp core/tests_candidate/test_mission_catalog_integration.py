@@ -12,14 +12,15 @@ import sys
 import tempfile
 import unittest
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests_candidate")]
+
 from mcp import Client
 from mcp.client.stdio import StdioServerParameters
 from test_read_flow import fixture, write, host
 from test_r01_launcher import artifact
 from r01_fixture import configure
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
 import independent_mcp_launcher as launcher
 import run_post_candidate as runner
 from mission_catalog import digest, open_catalog
