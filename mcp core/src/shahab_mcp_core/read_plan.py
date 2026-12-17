@@ -886,6 +886,7 @@ def encode_step(rule,step,fields,request_limit=None,stage_budget=None):
     if stage_budget is not None:
         policy=stage_budget.policy["step_limits"][step["id"]]
         check(len(body)<=policy["representation_bytes"])
+        stage_budget.observe_returned(body,"request representation")
         if stage_budget.checkpoint:stage_budget.checkpoint()
     if "precondition" in step:
         extra.update(metadata(step)[1])
@@ -1063,6 +1064,7 @@ def run_plan(client, session, run, rule, expires, limit, detail):
                 raise SourceError("request_budget_exhausted")
             request_limit=run_budget.remaining("outbound",rule["max_request_bytes"])
         stage_budget=getattr(client,"_read_r2_budget",None)
+        if stage_budget is not None:stage_budget.begin_step(i,step["id"])
         parts = request_parts(rule, step, stored, position, expires, jar, request_limit, stage_budget)
         check(now() < parts[-1])
         if "provider" in step:

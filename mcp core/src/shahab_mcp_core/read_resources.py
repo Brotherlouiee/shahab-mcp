@@ -82,9 +82,10 @@ class BoundedBytes:
             old=self.data
             old_charge=self._charge
             self.data=replacement
-            del replacement,old
             self._capacity=candidate;self._charge=candidate+1
-            if old_charge:self.owner.release_managed(old_charge)
+            if old_charge:self.owner.retire_backing(old,old_charge)
+            del replacement,old
+            self.owner.collect_copies()
         self.data[self._size:required]=chunk
         self._size=required
         self.budget.charge("bytes",n)
@@ -101,10 +102,13 @@ class BoundedBytes:
         # The managed sink never exports a persistent memoryview; only
         # short-lived internal views are used for synchronous copies.
         self._closed=True
+        old=self.data
         self.data=None
         charge=self._charge
         self._charge=self._capacity=0
-        if charge:self.owner.release_managed(charge)
+        if charge:self.owner.retire_backing(old,charge)
+        del old
+        self.owner.collect_copies()
 
     def __del__(self):
         if getattr(self,"owner",None) is not None:
@@ -309,6 +313,9 @@ class R2Budget(ResourceBudget):
         self.copies=[]
         self.unverified_paths=set()
         self.closed=False
+        self.step=None
+        self.stage_records=[]
+        self.active_stage=None
 
     def activate(self):
         check(not self.closed)
@@ -331,6 +338,45 @@ class R2Budget(ResourceBudget):
                 self.release_managed(n)
             else:retained.append(entry)
         self.copies=retained
+
+    def retire_backing(self,value,charge):
+        # The charge was already reserved before allocation. Transfer it
+        # without refunding while a memoryview or other alias still exists.
+        self.copies.append([value,charge])
+
+    def observe_returned(self,value,origin):
+        """Retain measured backing returned by an opaque/native boundary.
+
+        This is NOT a preallocation proof. The admitted OS envelope is the
+        guard during the call. Keep the missing preallocation witness explicit.
+        """
+        check(type(value) is bytes)
+        if not value:return value
+        if any(entry[0] is value for entry in self.copies):return value
+        self.note_unverified(origin+" returned allocation before Core ownership")
+        self.collect_copies()
+        self.reserve_managed(len(value)+1)
+        self.copies.append([value,len(value)+1])
+        return value
+
+    def begin_step(self,index,step):
+        check(type(index) is int and index>=0 and type(step) is str)
+        self.step=(index,step)
+
+    def start_stage(self,direction,index,code,n):
+        check(self.active_stage is None)
+        self.stage_input(n)
+        row=dict(dispatch_index=self.step[0] if self.step else None,
+                 step_id=self.step[1] if self.step else None,
+                 direction=direction,stage_index=index,codec=code,
+                 input_bytes=n,output_bytes=0,outcome="incomplete")
+        self.stage_records.append(row)
+        self.active_stage=row
+
+    def end_stage(self,success):
+        check(self.active_stage is not None)
+        self.active_stage["outcome"]="complete" if success else "failed"
+        self.active_stage=None
 
     def copy_bytes(self,view):
         self.collect_copies()
@@ -385,6 +431,7 @@ class R2Budget(ResourceBudget):
         _resource_integer(n)
         key="codec_output_bytes_total"
         self.used[key]=self.used.get(key,0)+n
+        if self.active_stage is not None:self.active_stage["output_bytes"]+=n
         check(self.used[key]<=self.limits[key])
 
     def stage_remaining(self,ceiling):
@@ -405,8 +452,9 @@ class R2Budget(ResourceBudget):
         check(n<=self.live)
         self.live-=n
 
-    def receipt(self,run,contract):
-        return dict(version=1,run=run,contract=contract,
+    def receipt(self,run,contract,*,outcome="unknown"):
+        return dict(version=1,run=run,contract=contract,outcome=outcome,
+                    stage_records=[dict(row) for row in self.stage_records],
                     policy_sha256=resource_policy_digest(self.policy),
                     codec_input_bytes_total=self.used.get("codec_input_bytes_total",0),
                     codec_output_bytes_total=self.used.get("codec_output_bytes_total",0),

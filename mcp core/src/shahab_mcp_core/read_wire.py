@@ -112,13 +112,16 @@ def _encode_bounded(raw,code,limit,checkpoint=None,stage_budget=None):
         raw=zstandard.ZstdCompressor().compress(raw)
         if stage_budget is not None:stage_budget.stage_output(len(raw))
         check(len(raw)<=limit)
+        if stage_budget is not None:stage_budget.observe_returned(raw,"zstd encoder")
         return raw
     first=True
     def append(chunk):
         nonlocal first
         if not chunk:
             return
-        if stage_budget is not None:stage_budget.stage_output(len(chunk))
+        if stage_budget is not None:
+            stage_budget.stage_output(len(chunk))
+            stage_budget.observe_returned(chunk,"native encoder "+code)
         if first and code=="gzip":
             # gzip.compress(mtime=0) has platform/Python-version-specific
             # header bytes. Preserve those exact bytes without recompressing
@@ -132,7 +135,7 @@ def _encode_bounded(raw,code,limit,checkpoint=None,stage_budget=None):
     for start in range(0,len(raw),16384):
         if checkpoint is not None:
             checkpoint()
-        append(process(raw[start:start+16384]))
+        append(process(memoryview(raw)[start:start+16384] if stage_budget is not None else raw[start:start+16384]))
     if checkpoint is not None:
         checkpoint()
     append(finish())
@@ -148,9 +151,13 @@ def encode(raw,codes,*,limit=None,checkpoint=None,stage_limits=None,stage_budget
         # The final wire bound is not automatically an intermediate bound:
         # a valid multi-layer result can be smaller than an earlier stage.
         if stage_limits is not None:
-            stage_budget.stage_input(len(raw))
-            bound=limit if i==len(codes)-1 else stage_limits[i]
-            raw=_encode_bounded(raw,code,stage_budget.stage_remaining(bound),checkpoint,stage_budget)
+            stage_budget.start_stage("encode",i,code,len(raw))
+            success=False
+            try:
+                bound=limit if i==len(codes)-1 else stage_limits[i]
+                raw=_encode_bounded(raw,code,stage_budget.stage_remaining(bound),checkpoint,stage_budget)
+                success=True
+            finally:stage_budget.end_stage(success)
         elif limit is not None and i==len(codes)-1:
             raw=_encode_bounded(raw,code,limit,checkpoint)
         elif code=="gzip":
@@ -194,9 +201,10 @@ def _inflate(raw, ceiling, wbits, members=False, checkpoint=None, budget=None):
         while not decoder.eof:
             if checkpoint is not None:
                 checkpoint()
-            piece=raw[offset:offset+16384]
+            piece=memoryview(raw)[offset:offset+16384] if hasattr(budget,"observe_returned") else raw[offset:offset+16384]
             decoded=decoder.decompress(piece,min(16384,out.remaining+1))
             _record_decoded_output(budget,len(decoded),min(len(decoded),out.remaining))
+            if hasattr(budget,"observe_returned"):budget.observe_returned(decoded,"zlib decoder")
             out.extend(decoded)
             consumed=len(piece)-max(len(decoder.unconsumed_tail),len(decoder.unused_data))
             check(consumed>=0 and (consumed or decoded or decoder.eof))
@@ -226,12 +234,14 @@ def _zstd_frames(raw, ceiling, checkpoint=None, budget=None):
     """
     import zstandard as zstd
 
-    out = bytearray()
+    from .read_resources import BoundedBytes
+    out = BoundedBytes(ceiling) if hasattr(budget,"observe_returned") else bytearray()
     offset = 0
 
     def append(decoded):
         _record_decoded_output(budget,len(decoded),min(len(decoded),ceiling-len(out)))
         check(len(decoded) <= ceiling - len(out))
+        if hasattr(budget,"observe_returned"):budget.observe_returned(decoded,"zstd decoder")
         out.extend(decoded)
 
     check(bool(raw))
@@ -288,7 +298,7 @@ def _zstd_frames(raw, ceiling, checkpoint=None, budget=None):
                 check(len(out) - before == params.content_size)
     except zstd.ZstdError:
         raise ValueError("invalid_read_contract") from None
-    return bytes(out)
+    return out.finish() if hasattr(budget,"observe_returned") else bytes(out)
 
 
 def decode(raw,codes,limit,ratio,*,budget=None,checkpoint=None,stage_limits=None):
@@ -312,29 +322,35 @@ def decode(raw,codes,limit,ratio,*,budget=None,checkpoint=None,stage_limits=None
         if checkpoint is not None:
             checkpoint()
         if stage_limits is not None:
-            budget.stage_input(len(raw))
+            budget.start_stage("decode",i,code,len(raw))
             stage_ceiling=limit if i==len(codes)-1 else stage_limits[i]
             available=budget.stage_remaining(min(stage_ceiling,ratio_ceiling))
         else:
             budget.charge("decode_input_bytes",len(raw))
             available=budget.remaining("decoded_stage_bytes",ceiling)
-        if code=="gzip":
-            raw=_gzip_members(raw,available,checkpoint,budget)
-        elif code in ("deflate","raw-deflate"):
-            raw=_inflate(raw,available,15 if code=="deflate" else -15,checkpoint=checkpoint,budget=budget)
-        elif code=="br":
-            import brotli
-            decoder=brotli.Decompressor()
-            raw=decoder.process(raw,output_buffer_limit=available+1)
-            _record_decoded_output(budget,len(raw),min(len(raw),available))
-            check(decoder.is_finished())
-        elif code=="zstd":
-            raw=_zstd_frames(raw,available,checkpoint,budget)
-        else:
-            raise ValueError("invalid_encoding")
-        check(len(raw)<=available)
-        if checkpoint is not None:
-            checkpoint()
+        success=False
+        try:
+            if code=="gzip":
+                raw=_gzip_members(raw,available,checkpoint,budget)
+            elif code in ("deflate","raw-deflate"):
+                raw=_inflate(raw,available,15 if code=="deflate" else -15,checkpoint=checkpoint,budget=budget)
+            elif code=="br":
+                import brotli
+                decoder=brotli.Decompressor()
+                raw=decoder.process(raw,output_buffer_limit=available+1)
+                _record_decoded_output(budget,len(raw),min(len(raw),available))
+                if stage_limits is not None:budget.observe_returned(raw,"Brotli decoder")
+                check(decoder.is_finished())
+            elif code=="zstd":
+                raw=_zstd_frames(raw,available,checkpoint,budget)
+            else:
+                raise ValueError("invalid_encoding")
+            check(len(raw)<=available)
+            if checkpoint is not None:
+                checkpoint()
+            success=True
+        finally:
+            if stage_limits is not None:budget.end_stage(success)
     return raw
 
 

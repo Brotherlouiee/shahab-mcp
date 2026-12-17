@@ -19365,7 +19365,7 @@
   },
   "p08": {
     "revision": "P08-DESIGN-01",
-    "status": "PARTIAL_NATIVE_CONTROLLER_VERIFIED_MANAGED_LIFETIME_CANDIDATE_PENDING",
+    "status": "PARTIAL_NATIVE_AND_MANAGED_GUARDS_VERIFIED_GATED_E2E_PROBE_PENDING",
     "date": "2026-12-17",
     "baseline": {
       "pr": 22,
@@ -21091,13 +21091,38 @@
         "scope": "RuntimeController with Job/cgroup, actual launcher gate before bank module import, guarded static verifier, membership, termination and cleanup. No positive end-to-end product result or whole managed proof."
       },
       "managed_lifetime_candidate": {
-        "status": "PENDING_TARGETED_CI",
+        "status": "VERIFIED_TARGETED_BOTH_OS",
         "changes": [
           "CPython owned sink backing capacity checked and reserved before allocation/growth; old+new simultaneously charged until sole old owner dropped",
           "Immutable finish and join copies remain reserved while external aliases exist; arena releases only after last external owner gone and backing dropped",
           "Context bound to actual R2 flow and guarded Host verifier, raw response sink and final join; incremental digest avoids a full extra body copy"
         ],
-        "residual": "Native output/transport/parser allocations not fully proven; managed_verified and evidence_complete remain false; no false successful R2 settlement. Existing ceilings untouched."
+        "residual": "Native output/transport/parser allocations not fully proven; managed_verified and evidence_complete remain false; no false successful R2 settlement. Existing ceilings untouched.",
+        "ci": {
+          "run": 50126864704,
+          "commit": "dea2a2f5ddb7f6c972d4b49daa6244d3c6ba6d09",
+          "linux": {
+            "job": 154563397315,
+            "methods": 21,
+            "pass": 21
+          },
+          "windows": {
+            "job": 154563398002,
+            "methods": 21,
+            "pass": 21
+          },
+          "scope": "3 managed-lifetime tests plus 18 affected controls per OS; no complete managed/native proof"
+        }
+      },
+      "r2_e2e_candidate": {
+        "status": "GUARDED_ACTUAL_PROCESSING_AND_SETTLEMENT_PROBE_PENDING",
+        "changes": [
+          "Retired backing remains reserved through external aliases; immutable native/transport outputs acquired with actual backing charge and explicitly unverified preallocation; Zstd retained output uses managed sink.",
+          "Per-dispatch and per-stage direction, ordinal, codec, actual input/output, outcome in R2 receipt; native readback at final settlement.",
+          "Gated actual Core adapter and Host IPC against independent synthetic compressed peer; exact independent gzip/zlib stage counters, projection and cleanup; intentionally no relaxation of incomplete managed-evidence denial.",
+          "No cap changes; approved R2 says retain fixed maxima pending measured replacement and Q07 authority."
+        ],
+        "residual": "Full preallocation/lifetime proof for opaque/native/transport returned buffers and document parser remains unverified. Actual positive contract settlement is not represented as achieved."
       }
     }
   }

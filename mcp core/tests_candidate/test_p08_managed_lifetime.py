@@ -64,3 +64,30 @@ class ManagedLifetime(unittest.TestCase):
             del x;a.collect_copies();self.assertEqual(a.live,0)
             self.assertFalse(a.managed_verified)
         finally:a.deactivate(token)
+
+
+    def test_retired_backing_keeps_charge_until_external_view_released(self):
+        b=budget(100);token=b.activate()
+        try:
+            sink=BoundedBytes(100);sink.extend(b"abc")
+            alias=memoryview(sink.data)
+            sink.extend(b"de")
+            self.assertEqual(bytes(alias),b"abc")
+            self.assertEqual(b.live,11)
+            sink.close()
+            self.assertEqual(b.live,4)
+            alias.release();del alias
+            b.collect_copies()
+            self.assertEqual(b.live,0)
+        finally:b.close_managed();b.deactivate(token)
+
+    def test_native_returned_backing_deduplicates_but_remains_unverified(self):
+        b=budget(10)
+        value=bytes(bytearray(b"abcd"))
+        self.assertIs(b.observe_returned(value,"fixture"),value)
+        b.observe_returned(value,"fixture")
+        self.assertEqual(b.live,5)
+        self.assertFalse(b.managed_verified)
+        self.assertIn("fixture returned allocation before Core ownership",b.unverified_paths)
+        del value;b.collect_copies()
+        self.assertEqual(b.live,0)

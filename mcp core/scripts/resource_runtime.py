@@ -291,6 +291,7 @@ class RuntimeController:
         with self.lock:
             if self.active!=(owner,contract) or run!=self.run or self.failure or self.closed:return False
             evidence=self.native.snapshot()
+            self.last_flow_evidence=evidence
             if receipt.get("managed_verified") is not True or receipt.get("evidence_complete") is not True:
                 # Do not release an ambiguous reservation or assert full proof.
                 return False

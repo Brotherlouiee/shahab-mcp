@@ -706,6 +706,7 @@ class SourceClient:
                             self._account_dispatch_bytes(reservation,limit)
                             consumed=limit
                             raise SourceError("response_too_large")
+                        if r2 is not None:r2.observe_returned(piece,"HTTP transport raw chunk")
                         packed.extend(piece)
                     if r2 is not None:
                         r2.checkpoint()
@@ -725,6 +726,8 @@ class SourceClient:
                             consumed += charged
                         if charged < len(chunk):
                             raise SourceError("response_too_large")
+                        r2=getattr(self,"_read_r2_budget",None)
+                        if r2 is not None:r2.observe_returned(chunk,"HTTP response or decoder chunk")
                         chunks.append(chunk)
                         yield chunk
                 if stream_sink:

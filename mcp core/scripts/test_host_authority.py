@@ -355,9 +355,12 @@ class Host:
                 # A partial logical receipt is not a native/lifetime proof.
                 # Preserve the state and deny continuation on ambiguous loss.
                 self.log("resource_receipt",contract=expected["contract"],receipt=receipt)
-                if self.resource_runtime is None or self.resource_runtime.finish(
-                    owner=owner,run=p["run_id"],contract=expected["contract"],receipt=receipt) is not True:
-                    return False
+                if self.resource_runtime is None:return False
+                verified=self.resource_runtime.finish(
+                    owner=owner,run=p["run_id"],contract=expected["contract"],receipt=receipt)
+                native=getattr(self.resource_runtime,"last_flow_evidence",None)
+                if native is not None:self.log("resource_runtime_at_settlement",contract=expected["contract"],evidence=native)
+                if verified is not True:return False
                 if receipt.get("evidence_complete") is not True or receipt.get("managed_verified") is not True:
                     return False
             elif a!=expected:

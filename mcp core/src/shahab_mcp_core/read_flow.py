@@ -180,6 +180,7 @@ def execute(client, session, operation, filters, *, limit=1024):
     scoped = SourceClient(client.profile, transport=client._transport, clock=client._clock,
                           monotonic_clock=client._monotonic, budget_authority=provider)
     managed_token=None
+    flow_outcome="failed"
     try:
         check((rule["operation"],rule["contract"],rule["filters"]) == (operation,contract,filters))
         from .read_resources import ResourceBudget, R2Budget, validate_resource_policy, resource_policy_digest
@@ -217,7 +218,9 @@ def execute(client, session, operation, filters, *, limit=1024):
         if "resources" in rule and policy is None:
             scoped._read_run_budget=ResourceBudget(rule.get("quota"))
             scoped._read_decode_budget=scoped._read_run_budget
-        return _steps(scoped, session, run, rule, limit)
+        result=_steps(scoped, session, run, rule, limit)
+        flow_outcome=result.status
+        return result
     finally:
         if scoped._client is not None:
             scoped._client.cookies.clear()
@@ -227,7 +230,7 @@ def execute(client, session, operation, filters, *, limit=1024):
             try:r2.close_managed()
             finally:
                 if managed_token is not None:r2.deactivate(managed_token)
-        evidence={} if r2 is None else {"resource_receipt_v1":r2.receipt(run,contract)}
+        evidence={} if r2 is None else {"resource_receipt_v1":r2.receipt(run,contract,outcome=flow_outcome)}
         if not provider.close_flow(session_id=session, contract=contract,**evidence):
             raise SourceError("request_budget_authority_error")
 
