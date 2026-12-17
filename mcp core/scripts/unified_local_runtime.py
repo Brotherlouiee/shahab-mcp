@@ -380,13 +380,40 @@ def build_server(runtime):
     return server
 
 
+class DiscoveryOnly:
+    """Same public tool surface; no approvals, process launch or bank calls."""
+    def __init__(self):
+        launcher.runner.verify(version="0.2.7.dev13",
+            wheel="12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+            manifest="7934df643dc16719335eb758658ca6e63e3b69be0f30080115178147819a4099",
+            lock="dbe003e01a350732848cc184c06368a637a966ad5458bb7c6c7e097d3498d2df")
+
+    def inventory(self):
+        return dict(mode="DISCOVERY_ONLY", bank_dispatch_enabled=False,
+                    get_sessions=[],post_actions=[],active_get=None,
+                    standard_tools=sorted(SPECS),runtime="shahab-unified-local")
+
+    async def start(self,*args):
+        raise ValueError("discovery only")
+
+    call_get=start
+    call_post=start
+
+    async def close(self):
+        return dict(status="no_active_get")
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--manifest",type=Path,required=True)
-    p.add_argument("--manifest-sha256",required=True)
+    mode=p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--manifest",type=Path)
+    mode.add_argument("--discovery-only",action="store_true")
+    p.add_argument("--manifest-sha256")
     a=p.parse_args()
     try:
-        runtime=Runtime(a.manifest,a.manifest_sha256)
+        require((a.discovery_only and not a.manifest_sha256) or
+                (a.manifest is not None and a.manifest_sha256 is not None), "invalid startup mode")
+        runtime=DiscoveryOnly() if a.discovery_only else Runtime(a.manifest,a.manifest_sha256)
         build_server(runtime).run(transport="stdio")
         return 0
     except Exception as exc:
