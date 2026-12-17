@@ -19,10 +19,10 @@ def native_spec():
     return dict(backend="linux_cgroup_v2",memory_max_bytes=128*1024*1024,swap_max_bytes=0)
 
 class NativeRuntime(unittest.TestCase):
+    @unittest.skipUnless(sys.platform.startswith("linux"),"Linux delegation assertion only")
     def test_missing_delegation_fails_closed(self):
-        if sys.platform.startswith("linux"):
-            with self.assertRaises(RuntimeUnavailable):
-                RuntimeController(native_spec(),"r",sys.executable,time.monotonic()+20)
+        with self.assertRaises(RuntimeUnavailable):
+            RuntimeController(native_spec(),"r",sys.executable,time.monotonic()+20)
 
     def test_native_gate_and_cleanup(self):
         parent=os.environ.get("SHAHAB_R2_CGROUP_ROOT")
@@ -54,5 +54,57 @@ class NativeRuntime(unittest.TestCase):
             finally:
                 evidence=runtime.close();proc.wait(timeout=10)
                 self.assertNotEqual(proc.returncode,0)
+                if sys.platform=="win32":self.assertEqual(evidence["active_processes"],0)
+                else:self.assertEqual(evidence["members"],[])
+
+
+    def test_descendants_and_native_denial(self):
+        parent=os.environ.get("SHAHAB_R2_CGROUP_ROOT")
+        if sys.platform.startswith("linux") and not parent:
+            self.skipTest("No delegated Linux cgroup: native lane BLOCKED, not PASS")
+        runtime=RuntimeController(native_spec(),"r",sys.executable,time.monotonic()+30,cgroup_parent=parent)
+        with tempfile.TemporaryDirectory() as td:
+            folder=Path(td);runtime.prepare("w",folder)
+            target=folder/"fixture.py";marker=folder/"ran.json"
+            target.write_text(
+                "import json,sys,os,time,subprocess\nfrom pathlib import Path\n"
+                "child=subprocess.Popen([sys.executable,'-I','-c','import time;time.sleep(60)'])\n"
+                "Path(sys.argv[1]).write_text(json.dumps(dict(pid=os.getpid(),child=child.pid)))\n"
+                "if sys.platform=='win32':\n"
+                " import ctypes as C\n"
+                " k=C.WinDLL('kernel32',use_last_error=True);a=k.VirtualAlloc\n"
+                " a.argtypes=[C.c_void_p,C.c_size_t,C.c_ulong,C.c_ulong];a.restype=C.c_void_p\n"
+                " q=a(None,256*1024*1024,0x3000,4);e=C.get_last_error()\n"
+                " assert not q and e\n"
+                " Path(sys.argv[2]).write_text(json.dumps(dict(denied=True,error=e)))\n"
+                "else:\n"
+                " b=bytearray(256*1024*1024)\n"
+                " for i in range(0,len(b),4096):b[i]=1\n"
+                " Path(sys.argv[2]).write_text('unexpected success')\n"
+                "while True:time.sleep(.02)\n",encoding="utf-8")
+            denied=folder/"denied.json"
+            proc=subprocess.Popen([sys.executable,"-I","-B",str(SCRIPT),td,str(target),str(marker),str(denied)])
+            try:
+                end=time.monotonic()+15
+                while not runtime.attach_ready("w",expected_pid=proc.pid):
+                    self.assertLess(time.monotonic(),end);time.sleep(.005)
+                while not marker.exists():
+                    self.assertLess(time.monotonic(),end);time.sleep(.005)
+                record=json.loads(marker.read_text())
+                if sys.platform=="win32":
+                    self.assertTrue(runtime.native.member(record["child"]))
+                    while not denied.exists():
+                        self.assertLess(time.monotonic(),end);time.sleep(.005)
+                    self.assertTrue(json.loads(denied.read_text())["denied"])
+                else:
+                    proc.wait(timeout=15)
+                    self.assertNotEqual(proc.returncode,0)
+                    self.assertFalse(denied.exists())
+                    snap=runtime.native.snapshot()
+                    self.assertGreater(snap["events"].get("oom_kill",0),runtime.native.baseline.get("oom_kill",0))
+                    self.assertTrue(runtime.native.member(record["child"]))
+            finally:
+                evidence=runtime.close()
+                proc.wait(timeout=10)
                 if sys.platform=="win32":self.assertEqual(evidence["active_processes"],0)
                 else:self.assertEqual(evidence["members"],[])

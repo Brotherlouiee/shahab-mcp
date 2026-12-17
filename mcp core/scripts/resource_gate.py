@@ -16,6 +16,7 @@ os.replace(tmp,folder/"runtime.ready.json")
 # Parent owns the actual approved deadline and terminates the whole envelope.
 # Bootstrap never processes a request while awaiting it.
 while True:
+    if time.monotonic()>=challenge["deadline"]:raise SystemExit("runtime gate expired")
     if not folder.is_dir():raise SystemExit("runtime gate removed")
     go=folder/"runtime.go.json"
     if go.is_file():

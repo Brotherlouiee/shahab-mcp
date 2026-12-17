@@ -183,6 +183,15 @@ class RuntimeController:
     cannot obtain admission merely by claiming it has applied a memory limit.
     """
     def __init__(self,spec,run,python,deadline,*,cgroup_parent=None):
+        import math
+        require(type(spec) is dict and type(deadline) in (float,int)
+                and math.isfinite(deadline) and deadline>time.monotonic(),"invalid runtime policy or deadline")
+        backend=spec.get("backend")
+        fields={"windows_job_commit":{"job_commit_bytes"},
+                "linux_cgroup_v2":{"memory_max_bytes","swap_max_bytes"}}.get(backend)
+        require(fields is not None and set(spec)==fields|{"backend"},"invalid runtime policy fields")
+        require(all(type(spec[k]) is int and (0 if k=="swap_max_bytes" else 1)<=spec[k]<=sys.maxsize
+                    for k in fields),"invalid native runtime limit")
         self.spec=dict(spec);self.run=run;self.python=str(python);self.deadline=deadline
         self.lock=threading.RLock();self.gates={};self.active=None;self.closed=False
         self.stop=threading.Event();self.failure=None;self.final_evidence=None
@@ -212,14 +221,14 @@ class RuntimeController:
         with self.lock:
             require(not self.closed and owner not in self.gates,"invalid startup gate")
             folder=Path(folder);nonce=uuid4().hex
-            write_atomic(folder/"runtime.challenge.json",dict(nonce=nonce))
+            write_atomic(folder/"runtime.challenge.json",dict(nonce=nonce,deadline=self.deadline))
             self.gates[owner]=dict(folder=folder,nonce=nonce,pid=None)
             return folder
 
     def attach_ready(self,owner,*,expected_pid=None):
         with self.lock:
             state=self.gates[owner];folder=state["folder"]
-            if state["pid"] is not None:return self.native.member(state["pid"])
+            if state["pid"] is not None:return self.native.member(state["pid"]) and not self.failure and not self.closed
             ready=folder/"runtime.ready.json"
             if not ready.is_file():return False
             require(not self.closed and self.failure is None and time.monotonic()<self.deadline,"runtime expired")
