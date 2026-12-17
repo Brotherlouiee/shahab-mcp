@@ -150,6 +150,29 @@ class UnifiedTests(unittest.TestCase):
             path,pin,actions=make_runtime(Path(td).resolve())
             asyncio.run(exercise(path,pin,actions))
 
+    def test_discovery_only_actual_entrypoint(self):
+        async def exercise():
+            p=StdioServerParameters(command=sys.executable,args=["-I","-B",
+                str(ROOT/"scripts"/"unified_local_runtime.py"),"--discovery-only"],cwd=str(ROOT))
+            async with Client(p,read_timeout_seconds=20) as c:
+                self.assertEqual({t.name for t in (await c.list_tools()).tools},
+                    {"list_routes","open_get","call_get","close_get","call_post"})
+                r=(await c.call_tool("list_routes",{})).structured_content
+                self.assertEqual(r["status"],"ok")
+                self.assertEqual(r["data"]["mode"],"DISCOVERY_ONLY")
+                self.assertFalse(r["data"]["bank_dispatch_enabled"])
+                self.assertEqual(r["data"]["get_sessions"],[])
+                self.assertEqual(r["data"]["post_actions"],[])
+                self.assertEqual(len(r["data"]["standard_tools"]),15)
+                for name,args in (
+                    ("open_get",dict(session_id="test",bank_id="alpha")),
+                    ("call_get",dict(session_id="test",bank_id="alpha",tool="alpha_services",arguments={})),
+                    ("call_post",dict(bank_id="alpha",tool="alpha_branches",arguments={})),
+                ):
+                    r=(await c.call_tool(name,args)).structured_content
+                    self.assertEqual(r["status"],"blocked")
+        asyncio.run(exercise())
+
     def test_aggregate_budget_and_manifest_mutation(self):
         with tempfile.TemporaryDirectory() as td:
             path,pin,_=make_runtime(Path(td).resolve())
