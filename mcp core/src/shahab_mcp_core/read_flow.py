@@ -182,6 +182,10 @@ def execute(client, session, operation, filters, *, limit=1024):
     try:
         check((rule["operation"],rule["contract"],rule["filters"]) == (operation,contract,filters))
         validate_rule(rule, client.allowed_hosts, bank.runtime.max_response_bytes)
+        if "resources" in rule:
+            from .read_resources import ResourceBudget
+            scoped._read_run_budget=ResourceBudget(rule.get("quota"))
+            scoped._read_decode_budget=scoped._read_run_budget
         return _steps(scoped, session, run, rule, limit)
     finally:
         if scoped._client is not None:

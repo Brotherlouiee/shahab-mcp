@@ -858,17 +858,19 @@ def extract(source, doc, headers, changed):
     return [scalar(locate(doc, path))]
 
 
-def representation_bytes(rule, step, fields):
+def representation_bytes(rule, step, fields, request_limit=None):
     if step["codec"]["kind"] in ("ordered","payload"):
         cap=read_fields.limits(rule)
-        if step["codec"]["kind"]=="ordered" and "wsdl" not in step:
+        if "wsdl" not in step:
             cap={**cap,"request":min(cap["request"],rule["max_request_bytes"])}
+            if request_limit is not None and "wire" not in step:
+                cap={**cap,"request":min(cap["request"],request_limit)}
         return read_fields.encode(step["codec"], fields, cap)
     return encode_read(step["codec"], fields)
 
 
-def encode_step(rule,step,fields):
-    body,mime,extra=representation_bytes(rule,step,fields)
+def encode_step(rule,step,fields,request_limit=None):
+    body,mime,extra=representation_bytes(rule,step,fields,request_limit)
     if "wsdl" in step:
         from .read_protocol import address_soap
         body=address_soap(body,step)
@@ -882,7 +884,7 @@ def encode_step(rule,step,fields):
     return body,mime,extra
 
 
-def request_parts(rule, step, stored, page, expires, jar):
+def request_parts(rule, step, stored, page, expires, jar, request_limit=None):
     fields = {v: rule["filters"][k] for k, v in step["mapping"].items()}
     extra = application_headers(step) if "resources" in rule else step["headers"].copy()
     for b in step["bindings"]:
@@ -917,8 +919,10 @@ def request_parts(rule, step, stored, page, expires, jar):
         key = rule["paging"]["field"]
         spec = step["codec"]["schema"]["properties"][key]
         fields[key] = page if spec["type"] == "integer" else str(page)
-    body, mime, headers = encode_step(rule, step, fields)
+    body, mime, headers = encode_step(rule, step, fields, request_limit)
     check(len(body) <= rule["max_request_bytes"])
+    if request_limit is not None:
+        check(len(body)<=request_limit)
     return body, mime, extra | headers, expires
 
 
@@ -1031,7 +1035,15 @@ def run_plan(client, session, run, rule, expires, limit, detail):
                 raise ControlFailure("BINDING_EXPIRED",binding["name"])
         detail["component"] = "cookie" if step["send"] else "request"
         position=page if i>=len(rule["steps"])-1 else None
-        parts = request_parts(rule, step, stored, position, expires, jar)
+        run_budget=getattr(client,"_read_run_budget",None)
+        request_limit=None
+        if run_budget is not None:
+            raw_limit=step.get("wire",{}).get("raw_limit",rule["max_bytes"])
+            if (run_budget.remaining("streams",1)<1 or
+                    run_budget.remaining("raw",raw_limit)<raw_limit):
+                raise SourceError("request_budget_exhausted")
+            request_limit=run_budget.remaining("outbound",rule["max_request_bytes"])
+        parts = request_parts(rule, step, stored, position, expires, jar, request_limit)
         check(now() < parts[-1])
         if "provider" in step:
             from .authorization import provider_headers

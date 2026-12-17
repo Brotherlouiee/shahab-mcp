@@ -311,7 +311,13 @@ def encode(codec, values, cap):
     check(schema_validator(codec["schema"]).is_valid(values))
     if codec["kind"]=="ordered":
         return ordered(codec,values,cap), "application/x-www-form-urlencoded", {}
-    from .read_payload import pack, mime, template
+    from .read_payload import pack_bounded, mime, template
+    raw=None
+    if codec["format"]=="json" and not codec["options"].get("exact_decimal"):
+        from .read_resources import encoded_text,json_parts
+        raw=encoded_text(json_parts(codec["template"],values),charset(codec["options"].get("charset","utf-8")),cap["request"])
+        if "document_schema" not in codec and "protocol" not in codec:
+            return raw,mime(codec),{}
     value=template(codec["template"],values)
     if "document_schema" in codec:
         check(schema_validator(codec["document_schema"]).is_valid(value))
@@ -323,6 +329,7 @@ def encode(codec, values, cap):
         validate_request(value,codec["protocol"])
     else:
         check(codec["format"] not in ("graphql","sql","sparql","sparql-form"))
-    raw=pack(codec["format"],value,codec["options"])
+    if raw is None:
+        raw=pack_bounded(codec["format"],value,codec["options"],cap["request"])
     check(len(raw)<=cap["request"])
     return raw,mime(codec),{}

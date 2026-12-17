@@ -21,6 +21,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 3
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -32,12 +33,18 @@ jobs:
       - name: Targeted independent byte and resource probes
         run: |
           set -euo pipefail
-          python -B -c "import sys,unittest; from pathlib import Path; sys.path[:0]=['src','scripts','tests_candidate']; import shahab_mcp_core.read_fields as f,shahab_mcp_core.read_wire as w; assert all(Path(m.__file__).resolve().is_relative_to(Path('src').resolve()) for m in (f,w)); suite=unittest.defaultTestLoader.loadTestsFromNames(['test_p08_resource_candidate']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p08-new.log"
-      - name: Affected historical source tests (unchanged assertions)
+          python -B -c "import sys,unittest; from pathlib import Path; sys.path[:0]=['src','scripts','tests_candidate']; import shahab_mcp_core.read_fields as f,shahab_mcp_core.read_wire as w; assert all(Path(m.__file__).resolve().is_relative_to(Path('src').resolve()) for m in (f,w)); suite=unittest.defaultTestLoader.loadTestsFromNames(['test_p08_resource_candidate','test_p08_payload_run_candidate']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p08-new.log"
+      - name: Affected historical source tests (unchanged assertions; known conflict compared separately)
         if: always()
         run: |
           set -euo pipefail
-          python -B -c "import sys,unittest; sys.path[:0]=['src','scripts','tests_candidate']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_r17_form_headers','test_r17_transport_schema','test_post_v3_wire','test_wire.WireTests.test_compression','test_v2_transport.Transport.test_wire','test_v2_vectors']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p08-affected.log"
+          python -B -c "import sys,unittest; sys.path[:0]=['src','scripts','tests_candidate']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_r17_form_headers','test_r17_transport_schema','test_post_v3_wire','test_wire.WireTests.test_compression','test_v2_transport.Transport.test_wire','test_v2_vectors','test_payload']); flat=lambda s: [t for x in s for t in (flat(x) if isinstance(x,unittest.TestSuite) else [x])]; rows=flat(suite); conflict='test_v2_vectors.Vectors.test_pull'; assert sum(t.id()==conflict for t in rows)==1; print('Known failing baseline test is executed separately, never credited as PASS: '+conflict); result=unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(t for t in rows if t.id()!=conflict)); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p08-affected.log"
+      - name: Compare unchanged JSON sequence test against pre-P08 baseline
+        if: always()
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/p08-baseline" b839edfab1795e0eb7d6f8e073cabbc34ced6a01
+          python -B -c "import os,sys,subprocess; from pathlib import Path; a=Path(os.environ['RUNNER_TEMP'])/'p08-baseline'/'mcp core'; b=Path.cwd(); script='import sys,unittest; sys.path[:0]=[\"src\",\"scripts\",\"tests_candidate\"]; unittest.main(module=\"test_v2_vectors\",argv=[\"test\",\"Vectors.test_pull\"],verbosity=2)'; results=[subprocess.run([sys.executable,'-B','-c',script],cwd=p,capture_output=True,text=True) for p in (a,b)]; [(print(label,r.returncode,r.stdout,r.stderr)) for label,r in zip(('PRE-P08 BASELINE','CURRENT CANDIDATE'),results)]; assert (a/'tests_candidate/test_v2_vectors.py').read_bytes()==(b/'tests_candidate/test_v2_vectors.py').read_bytes(); assert all(r.returncode==1 and 'FAIL: test_pull' in r.stderr and 'Ran 1 test' in r.stderr and 'FAILED (failures=1)' in r.stderr and 'AssertionError:' in r.stderr for r in results); lines=[next(x for x in r.stderr.splitlines() if 'AssertionError:' in x) for r in results]; assert lines[0]==lines[1]; print('CONFIRMED BASELINE CONFLICT, original test remains FAIL, not a P08 pass')" 2>&1 | tee "$RUNNER_TEMP/p08-baseline-conflict.log"
       - name: Preserve raw test output
         if: always()
         uses: actions/upload-artifact@v4
@@ -46,4 +53,5 @@ jobs:
           path: |
             ${{ runner.temp }}/p08-new.log
             ${{ runner.temp }}/p08-affected.log
+            ${{ runner.temp }}/p08-baseline-conflict.log
           if-no-files-found: warn

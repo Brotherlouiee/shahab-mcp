@@ -619,6 +619,13 @@ class SourceClient:
                 or ("authorization" in request.headers and "Authorization" not in allowed) or len(request.content) > (scope[10] if extended else 65536)
                 or (grant is not None and not scope)):
             raise SourceError("read_wire_mismatch")
+        run_budget=getattr(self,"_read_run_budget",None) if extended else None
+        outbound=len(payload or b"")
+        raw_limit=wire["raw_limit"] if wire else limit
+        if run_budget is not None and (run_budget.remaining("streams",1)<1 or
+                run_budget.remaining("outbound",outbound)<outbound or
+                run_budget.remaining("raw",raw_limit)<raw_limit):
+            raise SourceError("request_budget_exhausted")
         binding = {} if grant is None else dict(grant=grant, identity=identity)
         reservation = self._reserve_dispatch(operation=operation, url=url, method=method,
             request_bytes=len(payload or b""), max_response_bytes=limit,
@@ -626,6 +633,9 @@ class SourceClient:
         consumed=0;outcome="transport_error";chain=[]
         raw_count=0
         try:
+            if run_budget is not None:
+                run_budget.charge("streams",1)
+                run_budget.charge("outbound",outbound)
             remaining = deadline - self._monotonic()
             if remaining <= 0 or (expires and self._clock().timestamp() >= expires):
                 raise SourceError("deadline_exceeded")
@@ -680,8 +690,8 @@ class SourceClient:
                             raise SourceError("deadline_exceeded")
                     packed=bytearray()
                     for piece in response.iter_raw():
-                        decode_checkpoint()
                         raw_count=min(len(packed)+len(piece),wire["raw_limit"])
+                        decode_checkpoint()
                         if len(packed)+len(piece)>wire["raw_limit"]:
                             raise SourceError("response_too_large")
                         packed.extend(piece)
@@ -767,7 +777,12 @@ class SourceClient:
                 evidence={}
                 if extended:
                     evidence["raw_bytes"]=max(raw_count,request.extensions.get("encoded_count",0)) if wire else consumed
-                self.budget_authority.settle_dispatch(reservation, response_bytes=consumed,
-                    outcome=outcome, response_sha256=result.sha256 if outcome == "response" else None,**evidence)
+                try:
+                    self.budget_authority.settle_dispatch(reservation, response_bytes=consumed,
+                        outcome=outcome, response_sha256=result.sha256 if outcome == "response" else None,**evidence)
+                finally:
+                    if run_budget is not None:
+                        run_budget.charge("raw",evidence["raw_bytes"])
+                        run_budget.charge("response_bytes",consumed)
             else:
                 self._settle_dispatch(reservation,response_bytes=consumed,outcome=outcome)

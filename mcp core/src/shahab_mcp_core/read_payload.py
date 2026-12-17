@@ -203,11 +203,15 @@ def xml(raw,opts, *, as_text=False):
     return raw
 
 
-def multipart(value,opts):
+def multipart(value,opts,limit=None):
     items=[]
     root=EmailMessage(policy=policy.SMTP)
     root.set_type("multipart/mixed")
     root.set_boundary(mime_boundary(opts["boundary"]))
+    if limit is not None:
+        from .read_resources import BoundedBytes
+        sink=BoundedBytes(limit)
+        marker=b"--"+opts["boundary"].encode("ascii")
     for spec in value:
         part=EmailMessage(policy=policy.SMTP)
         media(spec["media"])
@@ -220,17 +224,36 @@ def multipart(value,opts):
             args={k:spec[k] for k in ("name","filename") if k in spec}
             check(all(v.isprintable() for v in args.values()))
             part.add_header("Content-Disposition",spec["disposition"],**args)
-        payload=pack(spec["format"],spec["value"],spec.get("options",{}))
+        if limit is None:
+            payload=pack(spec["format"],spec["value"],spec.get("options",{}))
+        else:
+            sink.extend(marker+b"\r\n")
+            payload=pack_bounded(spec["format"],spec["value"],spec.get("options",{}),sink.remaining)
         boundary_collision_policy(payload,opts)
         if spec["format"] in ("bytes","opaque"):
             from email.encoders import encode_base64
+            if limit is not None:
+                check(4*((len(payload)+2)//3)<=sink.remaining)
             part.set_payload(payload)
             encode_base64(part)
         else:
             part.set_payload(payload)
         items.append((part.get_content_type(),part.get("Content-ID"),payload))
-        root.attach(part)
+        if limit is None:
+            root.attach(part)
+        else:
+            from email.generator import BytesGenerator
+            BytesGenerator(sink, mangle_from_=False, policy=policy.SMTP).flatten(part)
+            sink.extend(b"\r\n")
     verify_xop(items)
+    if limit is not None:
+        # An empty MIME message has special legacy email-generator framing.
+        if not items:
+            raw=root.as_bytes().split(b"\r\n\r\n",1)[1]
+            sink.extend(raw)
+        else:
+            sink.extend(marker+b"--\r\n")
+        return sink.finish()
     return root.as_bytes().split(b"\r\n\r\n",1)[1]
 
 
@@ -279,6 +302,67 @@ def _pairs_text(value, opts, *, encode):
             decoded.append(ch)
         rows.append({"key":key, "value":"".join(decoded)})
     return rows
+
+
+def pack_bounded(kind,value,opts,limit):
+    """Apply the existing request bound during supported encoding paths.
+
+    Native codecs without a bounded writer keep their previous semantics and
+    post-encoding check; they are not represented as allocation-safe.
+    """
+    from .read_resources import BoundedBytes, encoded_text, json_parts
+    check(type(limit) is int and limit>=0)
+    if kind in read_legacy.MEDIA or kind in read_binary.FORMATS:
+        raw=pack(kind,value,opts)
+        check(len(raw)<=limit)
+        return raw
+    enc=charset(opts.get("charset","utf-8"))
+    if kind=="json" and not opts.get("exact_decimal"):
+        return encoded_text(json_parts(value),enc,limit)
+    if kind in TEXT and kind!="sparql-form":
+        return encoded_text((value,),enc,limit)
+    if kind=="xml" and not opts.get("canonical"):
+        return xml(encoded_text((value,),enc,limit),opts)
+    if kind=="rdf":
+        raw=encoded_text((value,),"utf-8",limit)
+        rdf(raw,opts)
+        return raw
+    if kind=="sparql-form":
+        from .read_fields import ordered
+        return ordered({"pairs":[{"name":"query","value":value}],"charset":"utf-8"},{},{"fields":1,"request":limit})
+    if kind in ("bytes","opaque") and isinstance(value,(str,bytes,bytearray)):
+        n=len(value)
+        pad="=" if isinstance(value,str) else 61
+        while n and value[n-1]==pad:
+            n-=1
+        check(n*6//8<=limit)
+    if kind in ("base64","base64url","hex"):
+        data=encoded_text((value,),enc,limit//2 if kind=="hex" else (limit//4)*3)
+        raw={"base64":base64.b64encode,"base64url":base64.urlsafe_b64encode,"hex":lambda b:b.hex().encode()}[kind](data)
+        check(len(raw)<=limit)
+        return raw
+    if kind in ("ndjson","json-seq","sse"):
+        prefix={"ndjson":"","json-seq":"\x1e","sse":"data: "}[kind]
+        def parts():
+            for row in value:
+                yield prefix
+                yield from json_parts(row)
+                yield "\n\n" if kind=="sse" else "\n"
+        return encoded_text(parts(),"utf-8",limit)
+    if kind=="fixed":
+        fmt=fixed_format(opts)
+        if isinstance(value,(list,tuple)):
+            check(len(value)*fmt.size<=limit)
+        sink=BoundedBytes(limit)
+        for row in value:
+            check(fmt.size<=sink.remaining)
+            sink.extend(fmt.pack(*row))
+        return sink.finish()
+    if kind=="multipart":
+        return form_parts(value,opts,limit) if opts.get("form_data") else multipart(value,opts,limit)
+    raw=pack(kind,value,opts)
+    check(len(raw)<=limit)
+    return raw
 
 
 def pack(kind,value,opts):
@@ -775,23 +859,35 @@ def rdf(raw,opts):
     return [dict(subject=str(s),predicate=str(p),object=str(o)) for s,p,o in sorted(graph)]
 
 
-def form_parts(value,opts):
+def form_parts(value,opts,limit=None):
     from httpx._multipart import MultipartStream
     fields=[]
+    payload_bytes=0
     for part in value:
         check(part.keys() <= {"name","media","format","value","filename","options","headers"})
         name=part["name"]
         filename=part.get("filename")
         check(name.isprintable() and (not filename or filename.isprintable() and not re.search(r"[/\\:]",filename)))
         media(part["media"])
-        payload=pack(part["format"],part["value"],part.get("options",{}))
+        payload=(pack(part["format"],part["value"],part.get("options",{})) if limit is None else
+                 pack_bounded(part["format"],part["value"],part.get("options",{}),limit-payload_bytes))
+        payload_bytes+=len(payload)
         headers=part.get("headers",{})
         check(all(k.lower() in ("content-id","content-language") and v.isprintable() for k,v in headers.items()))
         boundary_collision_policy(payload,opts)
         if opts.get("boundary_mode")!="rfc2046":
             check(opts["boundary"] not in name and opts["boundary"] not in (filename or ""))
         fields.append((name,(filename,payload,part["media"],headers)))
-    return b"".join(MultipartStream(data={},files=fields,boundary=opts["boundary"].encode()))
+    stream=MultipartStream(data={},files=fields,boundary=opts["boundary"].encode())
+    if limit is None:
+        return b"".join(stream)
+    from .read_resources import BoundedBytes
+    size=stream.get_content_length()
+    check(size is not None and size<=limit)
+    sink=BoundedBytes(limit)
+    for chunk in stream:
+        sink.extend(chunk)
+    return sink.finish()
 
 
 def http_batch(parts,targets):

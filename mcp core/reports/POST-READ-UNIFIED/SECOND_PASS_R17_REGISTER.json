@@ -19365,7 +19365,7 @@
   },
   "p08": {
     "revision": "P08-DESIGN-01",
-    "status": "FIRST_RESOURCE_IMPLEMENTATION_CANDIDATE_PENDING_CROSS_PLATFORM_AND_RESIDUALS",
+    "status": "SECOND_RESOURCE_IMPLEMENTATION_CANDIDATE_PENDING_CROSS_PLATFORM_AND_RESIDUALS",
     "date": "2026-12-17",
     "baseline": {
       "pr": 22,
@@ -19601,7 +19601,7 @@
     "metrics": {
       "static_findings": 6,
       "proposed_behavior_groups": 6,
-      "source_edits": 5,
+      "source_edits": 7,
       "fresh_tests": 0,
       "product_acceptance_promotions": 0,
       "operational_tasks_accepted": 7,
@@ -19772,6 +19772,82 @@
         "No approved new run-wide memory/work ceiling introduced. Counters observed over scoped client; actual Host run policy integration, reservation lifecycle, and failure consumption across native codecs remain open.",
         "CAPACITY constants unchanged pending necessity evidence/Q07; no safety bypass or arbitrary capacity increase.",
         "Draft V4 contract and mutation lanes not executed; independent L3 not claimed."
+      ]
+    },
+    "stage2_candidate": {
+      "status": "IMPLEMENTED_ADDITIONAL_BOUNDED_SERIALIZATION_AND_EXPLICIT_RUN_QUOTAS_PENDING_CI",
+      "baseline": "6dd370fc440fdb39a1a55432aae26232d2d469a8",
+      "prior_ci": {
+        "run": 50054963650,
+        "linux_job": 154310711645,
+        "windows_job": 154310712257,
+        "new_tests_each": 9,
+        "new_pass_each": 9,
+        "historical_each": 46,
+        "historical_pass_each": 45,
+        "historical_failed_each": 1,
+        "failed_id": "test_v2_vectors.Vectors.test_pull",
+        "observed": "b'\\x1e1\\n\\x1e' != b'\\x1e1\\n'",
+        "baseline_local": "Both pre-P08 canonical and first P08 candidate produce identical extra RS lookahead with exact one-byte producer. read_payload.py was unchanged in first P08 commit.",
+        "decision": "Do not alter original test or change RFC7464 framing under P08; run separate exact original-test baseline comparison in both locked lanes. Count known failure as FAIL, not PASS; global criterion conflict routed to P09/Q07. No claim full regression acceptance."
+      },
+      "changes": [
+        "read_resources: bounded encoded text and compact JSON token writer; JSON template field substitution before full materialization",
+        "read_fields/read_payload: use bounded serializer on actual payload requests; supported text, JSON, XML noncanonical input, RDF input, bytes/base64/hex, fixed, SPARQL form, NDJSON/JSON sequence/SSE output, MIME and form-data construction; keep fallback for native codecs",
+        "read_plan: apply approved per-request and remaining explicit outbound cap before serialization where semantics permit; early raw reservation and stream-count admission",
+        "read_flow/source: one ResourceBudget per modern flow; same context for decode counters and raw/outbound/streams; local admission is supplementary to host reservation, charge only after host reserve and retain settled raw/decoded counts including failure; no changes to authority or receipt shape"
+      ],
+      "local_evidence": {
+        "python": "3.13.5 Linux, not the locked lane",
+        "methods_run": 4,
+        "passed": 4,
+        "host_integration": "not run locally (missing MCP and locked dependencies); included in CI",
+        "source_blobs": {
+          "read_fields.py": "95e9fd0b57f0585142aaf4941e7ccc896c512815",
+          "read_payload.py": "c02dd3256593d79989cac82db3ee2de76c5a56f6",
+          "read_resources.py": "d45adfd4d6b7962122b2c0e4ab4140df0fca61d8",
+          "read_plan.py": "2027ef6c4b6a4bc233f5c3125568a169af415c71",
+          "read_flow.py": "23d59bfff61d03aa5d57e1d604c3d05d9d694d65",
+          "source.py": "68b301bf9888a3d221fc71089872a11b20010d72",
+          "test_p08_payload_run_candidate.py": "a9a2e5197fd8b2823c2a3fe23a3402b3c6ead278"
+        },
+        "reference": "stdlib JSON/base64/struct/urlencode, literal MIME and record sequences; byte-exact and one-below; tests check no eager JSON template and no whole-pack fallback for oversized supported multipart"
+      },
+      "capacity_disposition": {
+        "status": "NO_UNAPPROVED_LIMIT_CHANGE; PARTIAL_REVIEW",
+        "items": [
+          {
+            "name": "DEFAULT",
+            "value": "steps=12,cookies=12,bindings=32,pages=20,fields=128,request=65536,depth=12,records=1024",
+            "decision": "Preserve default, never conflate with CAPACITY; prior witness 129 fields and >65536 accepted where explicit policy allows."
+          },
+          {
+            "name": "CAPACITY",
+            "value": "steps=256,cookies=256,bindings=4096,pages=2048,fields=8192,request=16777216,depth=48,records=100000",
+            "decision": "Necessity not independently established for each maximum; keep as OPEN Q07 review, no unilateral deletion or claim justified."
+          },
+          {
+            "name": "run quotas",
+            "value": "outbound/raw/streams",
+            "decision": "Existing explicit Host rule; new Core checks use exactly same approved values, not a new policy."
+          },
+          {
+            "name": "legacy request and response caps",
+            "value": "65536 and 20000000, aggregate plan response bound; TTL and reference-host maxima",
+            "decision": "Preserve legacy and existing authority contracts; actual capacity/valid-domain rationale remains open."
+          },
+          {
+            "name": "protocol",
+            "value": "RFC 9659 zstd 8MiB window, RFC zstd 128KiB block limit",
+            "decision": "Retain protocol-specific bounds; no global application to unrelated codecs."
+          }
+        ]
+      },
+      "remaining": [
+        "No full native process-memory/scratch accounting: canonical XML, exact Decimal JSON, legacy/native codecs (including protobuf/Arrow/Avro/CBOR/BSON), output compression and some MIME/email internal scratch still post-check or partial.",
+        "UTF-7 one-shot compatibility and bytearray finish copies remain; bounded token writer is logical-byte evidence only.",
+        "Host has existing request/decoded reservation; no new approved numerical memory/work policy or complete live allocation lifetime interface. Source-level counters do not prove P09/P10.",
+        "Fixed capacity justification and complete V4 case/fault inventory/independent L3 remain open."
       ]
     }
   }
