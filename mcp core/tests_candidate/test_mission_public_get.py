@@ -26,7 +26,7 @@ def write(path,value):
     path.write_text(json.dumps(value,ensure_ascii=False),encoding="utf8")
     return path
 
-def bundle(folder,bank,prefix,*,tools=None,wrong_parent=False):
+def bundle(folder,bank,prefix,*,tools=None,wrong_parent=False,fresh_parent=False):
     folder.mkdir()
     data=fixture(bank,prefix)
     # Reserved documentation domain, never a network target in tests.
@@ -51,6 +51,9 @@ def bundle(folder,bank,prefix,*,tools=None,wrong_parent=False):
         catalog.append(dict(operation="read_source",method="GET",url=base+target,
             parent=base+parent,parent_sha256="0"*64 if wrong_parent else sha,
             ref="fixture-observation",expires=expires,max_bytes=65536))
+        if fresh_parent:
+            del catalog[-1]["parent_sha256"]
+            catalog[-1]["parent_evidence"]="same_session"
     policy={k:v for k,v in plan.items() if k not in ("core_wheel","deadline_seconds")}
     policy.update(version=1,bank_id=bank,profile_sha256=get.authority.digest(path),
         plan_sha256=get.authority.digest(pp),core_sha256=pins["wheel"],
@@ -100,9 +103,14 @@ worker(Path(folder),Path(mailbox),json.loads(pins),transport=httpx.MockTransport
 raise SystemExit(get.main())
 """
 
-def params(folder,pin):
+def params(folder,pin,*,changed_parent=False):
+    driver=DRIVER
+    if changed_parent:
+        old='return httpx.Response(200,content=f["body"].encode(),headers={"content-type":f["content_type"]})'
+        assert driver.count(old)==1
+        driver=driver.replace(old,'body=f["body"]+("<!-- fresh changed page -->" if str(req.url).endswith("/services") else "")\n    return httpx.Response(200,content=body.encode(),headers={"content-type":f["content_type"]})')
     return StdioServerParameters(command=sys.executable,args=[
-        "-I","-B","-c",DRIVER,str(ROOT/"scripts"),str(ROOT/"tests_candidate"),
+        "-I","-B","-c",driver,str(ROOT/"scripts"),str(ROOT/"tests_candidate"),
         "--bundle",str(folder),"--approval-sha256",pin],cwd=str(ROOT))
 
 class PublicGETTests(unittest.TestCase):
@@ -211,6 +219,126 @@ class PublicGETTests(unittest.TestCase):
             folder=Path(td).resolve()/"alpha"
             pin=bundle(folder,"alpha","alpha",tools=["services","service_details"],wrong_parent=True)
             asyncio.run(execute(folder,pin))
+
+    def test_fresh_parent_changed_bytes_actual_sdk(self):
+        async def execute(folder,pin,bank,prefix):
+            async with Client(params(folder,pin,changed_parent=True),read_timeout_seconds=30) as c:
+                # The ID must be observed in this session, not supplied by an earlier run.
+                denied=(await c.call_tool(prefix+"_service_details",{"service_id":"unobserved"})).structured_content
+                self.assertIn(denied["status"],("not_found","blocked"))
+                services=(await c.call_tool(prefix+"_services",{})).structured_content
+                self.assertEqual(services["status"],"ok")
+                row=services["data"]["items"][0]
+                parent_sha=services["sources"][0]["sha256"]
+                raw=(folder/"evidence"/"raw"/(parent_sha+".body")).read_bytes()
+                self.assertTrue(raw.endswith(b"<!-- fresh changed page -->"))
+                details=(await c.call_tool(prefix+"_service_details",{"service_id":row["service_id"]})).structured_content
+                self.assertIn(details["status"],("ok","partial"),details)
+                self.assertIn(bank,details["data"]["text"])
+            import time
+            deadline=time.monotonic()+5
+            while not (folder/"get-session-summary.json").exists() and time.monotonic()<deadline:
+                await asyncio.sleep(.05)
+            summary=json.loads((folder/"get-session-summary.json").read_bytes())
+            events=[json.loads(line) for line in (folder/"audit.jsonl").read_bytes().splitlines()]
+            witness=[e for e in events if e["event"]=="catalog_witness_verified"]
+            self.assertEqual(len(witness),1)
+            self.assertEqual(witness[0]["source_sha256"],parent_sha)
+            self.assertEqual(witness[0]["parent_index"],1)
+            self.assertEqual(witness[0]["receipt_binding"],"GET_V1_ACCOUNTING_ONLY")
+            self.assertEqual(summary["requests"],2)
+            self.assertEqual(summary["outstanding"],0)
+            self.assertEqual(summary["status"],"STDIO_CLOSED")
+        with tempfile.TemporaryDirectory() as td:
+            for bank,prefix in (("alpha","alpha"),("newbank927","newbank")):
+                folder=Path(td).resolve()/bank
+                pin=bundle(folder,bank,prefix,tools=["services","service_details"],fresh_parent=True)
+                asyncio.run(execute(folder,pin,bank,prefix))
+
+    def test_fresh_rule_validation_rejects_mixed_and_broader_grants(self):
+        from copy import deepcopy
+        with tempfile.TemporaryDirectory() as td:
+            folder=Path(td).resolve()/"alpha"
+            pin=bundle(folder,"alpha","alpha",fresh_parent=True)
+            _,policy,loaded,_=get.reviewed_session(folder,pin)
+            plan=json.loads((folder/"plan.json").read_bytes())
+            cases=[
+                {"parent_evidence":"unknown"},
+                {"parent_sha256":"a"*64},
+                {"url":"https://other.example.org/loan"},
+                {"url":policy["catalog_reads"][0]["parent"]},
+                {"parent":"https://alpha.example.org/unknown"},
+                {"method":"POST"},
+                {"ref":""},
+            ]
+            for patch in cases:
+                with self.subTest(patch=patch):
+                    changed=deepcopy(policy)
+                    changed["catalog_reads"][0].update(patch)
+                    with self.assertRaises((ValueError,TypeError)):
+                        get.authority.validate(changed,plan,loaded.profile,folder/"plan.json",folder/"bank.json")
+
+    def test_fresh_witness_requires_same_worker_and_actual_link(self):
+        from copy import deepcopy
+        from datetime import datetime, timezone
+        from hashlib import sha256
+        with tempfile.TemporaryDirectory() as td:
+            folder=Path(td).resolve()/"alpha"
+            pin=bundle(folder,"alpha","alpha",fresh_parent=True)
+            _,policy,loaded,_=get.reviewed_session(folder,pin)
+            host=get.authority.Host(policy,folder/"audit.jsonl",60,loaded=loaded)
+            rule=policy["catalog_reads"][0]
+            parent,url=rule["parent"],rule["url"]
+            raw=loaded.resolve_project_path(loaded.profile.runtime.evidence_dir)/"raw"
+            state=loaded.resolve_project_path(loaded.profile.runtime.state_dir)/"public-catalog.json"
+            raw.mkdir(parents=True); state.parent.mkdir(parents=True)
+            body=b'<html><a href="/loan">Loan</a></html>'
+            bad_body=b'<html><a href="/fake">Loan</a></html>'
+            self.assertEqual(len(body),len(bad_body))
+            def install(content,observed,**patch):
+                sha=sha256(content).hexdigest()
+                (raw/(sha+".body")).write_bytes(content)
+                meta=dict(bank_id="alpha",sha256=sha,status_code=200,method="GET",
+                    operation="read_source",freshness="live",cache_origin="network",
+                    tls_verification="verified",redirect_chain=[],response_bytes=len(content),
+                    requested_url=parent,url=parent,observed_at=observed,content_type="text/html")
+                meta.update(patch)
+                write(raw/(sha+".json"),{"observations":[meta]})
+                write(state,{"bank_id":"alpha","services":{"id":dict(bank_id="alpha",
+                    source_sha256=sha,source_url=parent,url=url,observed_at=observed)},"documents":{}})
+                return sha
+            def args(target):
+                return dict(bank_id="alpha",operation="read_source",exact_url=target,
+                    method="GET",request_bytes=0,max_response_bytes=65536,deadline_seconds=1)
+            before=datetime.now(timezone.utc).isoformat()
+            install(body,before)
+            self.assertFalse(host.handle("worker-a","reserve",args(url)))
+            token=host.handle("worker-a","reserve",args(parent))
+            self.assertTrue(token)
+            self.assertFalse(host.handle("worker-a","reserve",args(url)))
+            observed=datetime.now(timezone.utc).isoformat()
+            self.assertTrue(host.handle("worker-a","record",{"token":token,"count":len(body)}))
+            self.assertTrue(host.handle("worker-a","settle",{"token":token,"response_bytes":len(body),"outcome":"response"}))
+            install(body,before)
+            self.assertFalse(host.handle("worker-a","reserve",args(url)))
+            install(bad_body,observed)
+            self.assertFalse(host.handle("worker-a","reserve",args(url)))
+            for patch in ({"freshness":"cached"},{"bank_id":"beta"},{"status_code":302},
+                          {"requested_url":"https://alpha.example.org/other"},
+                          {"tls_verification":"unverified"},{"redirect_chain":["https://alpha.example.org/other"]}):
+                install(body,observed,**patch)
+                self.assertFalse(host.handle("worker-a","reserve",args(url)),patch)
+            sha=install(body,observed)
+            (raw/(sha+".body")).write_bytes(bad_body)
+            self.assertFalse(host.handle("worker-a","reserve",args(url)))
+            install(body,observed)
+            self.assertFalse(host.handle("worker-b","reserve",args(url)))
+            self.assertFalse(host.handle("worker-a","reserve",args("https://alpha.example.org/unapproved")))
+            token=host.handle("worker-a","reserve",args(url))
+            self.assertTrue(token)
+            self.assertTrue(host.handle("worker-a","settle",{"token":token,"response_bytes":0,"outcome":"transport_error"}))
+            self.assertEqual(host.requests,2)
+            self.assertEqual(host.reserved,0)
 
 if __name__=="__main__":
     unittest.main()
