@@ -16373,7 +16373,7 @@
   },
   "p06": {
     "revision": "P06-DISPOSITION-01",
-    "status": "TEN_OF_TEN_DISPOSITIONED_READY_FOR_OWNER_OPERATIONAL_CLOSEOUT",
+    "status": "OWNER_ACCEPTED_OPERATIONAL_CLOSEOUT",
     "reviewed_head": "0744a112e72cfe581aecb8e4aeab582a6919d9c8",
     "design_sha256": "7143e9efc5e9f4c793e8313c6b2326f044c33810c754de179931eebcffb25cd2",
     "canonical_wheel_sha256": "12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
@@ -16596,6 +16596,2764 @@
       "Two implementation-scope gaps enter P07 triage as 2 separate P06 discoveries, not a renaming of original 48 G. Three attachment conditions and browser context retain required applicability; BLOCKED is not NA.",
       "No scope or criterion change, no new parsers/OCR/account signing, no new Wheel or release. P07 must inspect 48 historical G plus 2 new P06 implementation follow-ups and preserve conditional rows.",
       "Operational P06 closeout means all 10 have explicit finding, blocker/remaining oracle and owner/task route. It does not mean all ten requirements are passed; final validation remains P18–P20."
+    ],
+    "owner_decision": {
+      "date": "2026-12-17",
+      "quote": "تسک 6 مورد پذیرش است تسک هفتم را آغاز کن",
+      "prior_status": "TEN_OF_TEN_DISPOSITIONED_READY_FOR_OWNER_OPERATIONAL_CLOSEOUT",
+      "scope": "P06 ten dispositions and explicit authorization to start read-only P07 adjudication and existing ledger documentation only; no product PASS, no independent handoff certification, no code/test/build/live/merge/release authorization."
+    }
+  },
+  "p07": {
+    "revision": "P07-DISPOSITION-01",
+    "status": "FIFTY_OF_FIFTY_DISPOSITIONED_READY_FOR_OWNER_OPERATIONAL_CLOSEOUT",
+    "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+    "prior_ledger_blob": "8109690cb9bea6bfa56edc6fcb3fc98502da0cc7",
+    "design_sha256": "7143e9efc5e9f4c793e8313c6b2326f044c33810c754de179931eebcffb25cd2",
+    "all_168_criteria_aggregate_sha256": "2fe63b33094905ad280fcaba6945a9a5e1366458f7d367c1cf6d89fee4c79387",
+    "queue_sha256": "bec5008ebd7ccdb58925cfa519d547aee2c60a0a9d51a13103faa96ff111bb91",
+    "canonical_wheel_sha256": "12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+    "preflight": {
+      "pr": 22,
+      "base": "089b5edec1629e164c1e0578ada208007ae6b31e",
+      "head_verified": true,
+      "design_document_hash_and_168_section_aggregate_verified": true,
+      "wheel_bytes_verified": true,
+      "source_build_to_head_compare": "7 changed non-source paths reported; no Core source changes",
+      "s177_jobs_read": [
+        152959156245,
+        152959156216
+      ],
+      "p03": "Use previously inspected six successful local result JSONs and 147-row ledger, no rerun",
+      "source_inspection": "Read extracted canonical Wheel source anchors and V3 valid/invalid/independent-oracle sections; inspected existing P05/P06 working records and targeted original source logs. Local aggregate parsing initially consumed first line of U sections; corrected heading parser, all-168 aggregate matched unchanged register."
+    },
+    "method": "Adjudication only: distinguish actual static valid-domain contradictions, mixed implementation/evidence, evidence-only residual, reference/context prerequisite, composite dependency and operational closure with independent gate open. No final claim of requirement PASS. For evidence-only use old evidence where sufficient and obtain only missing independent witness in routed step. Missing original second audit remains disclosed and accepted for P05 working basis; not all old raw peer traces are available/reopened.",
+    "metrics": {
+      "historical_G": 48,
+      "new_P06_scope_gaps": 2,
+      "total": 50,
+      "dispositioned": 50,
+      "classification_counts": {
+        "MIXED_GAP": 14,
+        "EVIDENCE_RESIDUAL": 9,
+        "IMPLEMENTATION_SCOPE_GAP": 18,
+        "REFERENCE_OR_CONTEXT_BLOCKED": 1,
+        "COMPOSITE_DEPENDENCY": 7,
+        "OPERATIONAL_RESOLVED_FINAL_OPEN": 1
+      },
+      "attachment_blockers_separate": 3,
+      "restriction_families_mapped": 36,
+      "original_family_links_preserved": 124,
+      "work_clusters": 21,
+      "product_acceptance_promotions": 0,
+      "fresh_tests": 0,
+      "source_changes": 0
+    },
+    "records": [
+      {
+        "id": "A01.3",
+        "capability": "HTTP/2",
+        "historical_category": "G",
+        "criteria_sha256": "b1c1bb3541a27be591b527eb4eba9b3604faa3e87e5fc67b47940c2d73b37d5d",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §A01.3 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_wire.py:261–353"
+          ],
+          "prior_observation": "Explicit H2 selection and actual version check exist. Buffered per-dispatch path is not a two-concurrent-stream, stream-ID/END_STREAM isolation proof."
+        },
+        "classification": "MIXED_GAP",
+        "layer": "Core transport / Host",
+        "decision": "Preserve actual H2 selection/version check; share native stream isolation and terminal-event work with C09.1. Do not claim all H2 requests defective.",
+        "oracle_required": "Independent H2 TLS peer: ALPN h2, two logical streams, distinct payload/headers/trailers/END_STREAM; reset one, other remains isolated; h1 downgrade denied.",
+        "next": "P09",
+        "work_cluster": "stream-transport",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[A01.3]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "A01.4",
+        "capability": "HTTP/3 QUIC",
+        "historical_category": "G",
+        "criteria_sha256": "d9c907a5494e62eac621d839024e9cce3ef8bc9e346443a28e6a43d3c58d7b7a",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §A01.4 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_wire.py:261–353"
+          ],
+          "prior_observation": "H3-only curl selection and version check exist; no claim that QUIC peer, two streams, reset and fallback policy are all independently proven by the historical loopback."
+        },
+        "classification": "MIXED_GAP",
+        "layer": "Core transport / Host",
+        "decision": "Preserve H3-only negotiation; native two-stream delivery and H3 peer evidence remain; no silent fallback.",
+        "oracle_required": "Independent QUIC peer: actual ALPN, two streams and bytes, reset/invalid CA/no QUIC; policy-authorized fallback only with actual-version receipt.",
+        "next": "P09",
+        "work_cluster": "stream-transport",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[A01.4]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "A01.6",
+        "capability": "proxy CONNECT SOCKS",
+        "historical_category": "G",
+        "criteria_sha256": "b6bb77d79c84e04efa921bba076568fb58c0f5fada5989be9ee4ec94a0fb3bd6",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §A01.6 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_wire.py:65–80,221–248,261–368"
+          ],
+          "prior_observation": "Trusted provider accepts CONNECT/SOCKS5 only with HTTP/1.1 in the explicit network profile; historical tunnel witness does not establish every required platform/proxy combination."
+        },
+        "classification": "EVIDENCE_RESIDUAL",
+        "layer": "Core transport / trusted provider / Host",
+        "decision": "Read existing 1.1 CONNECT/SOCKS profile and provider options; V3 does not by itself require all proxy×HTTP versions. Retrieve historical tunnel and Windows dev5 EOF evidence first; no new code defect inferred.",
+        "oracle_required": "Real approved CONNECT and SOCKS5 peer traces both OS, resolution/method/body/TLS, direct counter zero; unapproved proxy/EOF/bad CA denied.",
+        "next": "P09",
+        "work_cluster": "proxy-negotiation",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[A01.6]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "A02.2",
+        "capability": "query multimap",
+        "historical_category": "G",
+        "criteria_sha256": "df9280a7ca6cced2bba2f932f83ba10a33613487ebab39e1ad5631b5c1730d8d",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §A02.2 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "Historical coverage / R17; read_destination.py:74–85"
+          ],
+          "prior_observation": "Existing ordered-query witness is limited; dynamic next_url rejects duplicate keys, a separate policy from fixed ordered multimap. Do not equate the two modes."
+        },
+        "classification": "EVIDENCE_RESIDUAL",
+        "layer": "Core query serialization / profile",
+        "decision": "Do not confuse fixed ordered multimap with dynamic next-url uniqueness constraint. First compare existing raw request-target evidence for the required sequence; route any actual dynamic restriction to A02.3/F03.2.",
+        "oracle_required": "Independent serializer and raw target for x=1,q=Tehran Unicode,x=2,e=empty,x=1 and unset; exact order/duplicates/encoding; invalid schema or encoding fails.",
+        "next": "P12/P11",
+        "work_cluster": "ordered-controls",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[A02.2]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "A02.3",
+        "capability": "dynamic query approval",
+        "historical_category": "G",
+        "criteria_sha256": "f9796f7c2c83df6f7ba5321a5c4aac8e9577da9efa491169f2877be87560005d",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §A02.3 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_destination.py:18–48,52–90; R17"
+          ],
+          "prior_observation": "Dynamic next_url supports fixed endpoint, bounded integers and finite enum only. Independent provenance of extraction not established."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core destination / Host policy",
+        "decision": "Confirmed fixed origin/path with only bounded integer and enumerated values; support schema-approved non-enumerated runtime values and separately prove source provenance. Keep exact destination mode and scope checks.",
+        "oracle_required": "Independent source extraction and raw peer targets for two valid runtime values including timestamp; expiry/key/type/range/origin/path mismatch yields zero unauthorized dispatch.",
+        "next": "P11",
+        "work_cluster": "destination-provenance",
+        "restriction_families": [
+          "R17"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[A02.3]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "A03.1",
+        "capability": "application headers",
+        "historical_category": "G",
+        "criteria_sha256": "e93eae246a485c38033067a40ae7fea2ef34e62bfe2cec7c3894861bf55d79d3",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §A03.1 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_plan.py:176–223; R29"
+          ],
+          "prior_observation": "Typed explicit public headers exist; reserved field controls retained. List is joined into one field and field-value profile ASCII-only. Repeated-line semantics remain open."
+        },
+        "classification": "MIXED_GAP",
+        "layer": "Core header serialization / profile",
+        "decision": "Existing typed public fields and reserved-header policy remain; list join and printable ASCII rule need per-field semantics review, including repeated lines when required. No indiscriminate obs-text or control acceptance.",
+        "oracle_required": "Independent raw peer per-header case/value/repetition vectors under approved grammar; arbitrary approved name without code change; CRLF/reserved/off-scope secrets denied.",
+        "next": "P17",
+        "work_cluster": "header-mime",
+        "restriction_families": [
+          "R29"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[A03.1]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "A03.2",
+        "capability": "negotiation q",
+        "historical_category": "G",
+        "criteria_sha256": "e2e09a2cf34d8e8d1665a7c90a9c96b6674163a6e5abb88f2a4737e441d5798d",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §A03.2 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_plan.py:152–173,440–444; R29"
+          ],
+          "prior_observation": "Configured request headers and representation controls are not evidence of full Accept q/media negotiation."
+        },
+        "classification": "EVIDENCE_RESIDUAL",
+        "layer": "Core negotiation / profile",
+        "decision": "Existing Transport.test_wire proves one configured Accept quality and headers, not full negotiation. Compare actual peer media selection and client acceptance before deciding code change.",
+        "oracle_required": "Independent representation preference table, 3 media/q and charset/vendor parameters, q=0 excluded; invalid q and response mismatch typed error, no silent fallback.",
+        "next": "P09/P17",
+        "work_cluster": "header-mime",
+        "restriction_families": [
+          "R29"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[A03.2]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_v2_transport.Transport.test_wire"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [
+            "test_v2_transport.Transport.test_wire"
+          ],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "A04.1",
+        "capability": "chunked",
+        "historical_category": "G",
+        "criteria_sha256": "b58d89a9e411da41e1784dade50e2c14731e9e611c8c4f8b796ad421e1ce6578",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §A04.1 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_wire.py:271–280,319–353"
+          ],
+          "prior_observation": "POSTFIELDS uses complete request bytes and response callback accumulates body until curl.perform returns. Setting Transfer-Encoding alone is not generator streaming."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core transport",
+        "decision": "POSTFIELDS requires full content; response accumulates until curl.perform. H1 chunked framing positive is reusable but producer/consumer streaming must be addressed once in shared transport.",
+        "oracle_required": "Raw H1 peer observes first producer chunk before final production, exact reconstructed body and terminal chunk; truncation/ambiguous framing/over-budget fail.",
+        "next": "P09",
+        "work_cluster": "stream-transport",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[A04.1]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_v2_transport.Transport.test_wire"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [
+            "test_v2_transport.Transport.test_wire"
+          ],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "A04.2",
+        "capability": "trailers",
+        "historical_category": "G",
+        "criteria_sha256": "6ad98321c9c381f088f72a7d61fe015b4e33c89c6989334c0781693e517d9a3e",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §A04.2 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_wire.py:27–60,344–350; R13"
+          ],
+          "prior_observation": "Approved trailer exposure, multiplicity checks and H1 peer tests exist. H2/H3 and terminal-dependent binding remain unproven."
+        },
+        "classification": "EVIDENCE_RESIDUAL",
+        "layer": "Core transport / binding",
+        "decision": "Named cardinality support and actual H1 trailer witness exist. Missing independent applicable H2/H3/terminal dependent binding proof; do not invent a second trailer implementation before native transport result.",
+        "oracle_required": "Real peer repeated approved trailers and end event, exact extraction; missing/ambiguous/forbidden trailer and early EOF stop dependent dispatch.",
+        "next": "P09/P12",
+        "work_cluster": "trailers-binding",
+        "restriction_families": [
+          "R13"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[A04.2]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_v2_transport.Transport.test_wire"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [
+            "test_v2_transport.Transport.test_wire"
+          ],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "A05.4",
+        "capability": "zstd",
+        "historical_category": "G",
+        "criteria_sha256": "e8693d56e2714f4764b7763a8d18a0aa36f4af56a4eee72fa658932a6fbc91f8",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §A05.4 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_wire.py:132–219,271–280,339–353; R14"
+          ],
+          "prior_observation": "Zstd frame decoder covers concatenated and unknown-size frames; full transport body is accumulated before delivery in curl path."
+        },
+        "classification": "MIXED_GAP",
+        "layer": "Core transport / compression",
+        "decision": "Native Zstd multi/unknown-size frame path exists; transport still buffers and cumulative allocation/cancel remains. Reuse codec tests, share resource and transport remediation.",
+        "oracle_required": "Independent zstd vectors and negotiated peer with/without size and concatenation; early bounded delivery; truncated/dictionary/window/expansion violation fails.",
+        "next": "P08/P09",
+        "work_cluster": "resource-stream",
+        "restriction_families": [
+          "R14"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[A05.4]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_wire.WireTests.test_compression"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [
+            "test_wire.WireTests.test_compression"
+          ],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "A05.6",
+        "capability": "expansion bounds",
+        "historical_category": "G",
+        "criteria_sha256": "c719fa2b40e1b7cab299949feacfe0a4c5afce1f6d4356e6971fbf919702b77b",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §A05.6 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_wire.py:132–219,271–280; read_fields.py:51–89; R08/R14"
+          ],
+          "prior_observation": "Some frame and output bounds are implemented, but full intermediate allocations/transport and expansion-time work accounting are not proven; form allocation before field limit is a separate observed resource defect."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core resources / Host budget",
+        "decision": "Confirmed full intermediate allocation and post-materialization accounting gaps (also D05.1); do not treat every compression codec as broken. Enforce approved raw/intermediate/decoded/work limits before allocation and cumulatively.",
+        "oracle_required": "Independent counters, same valid data under larger vs smaller approved budgets, exact boundary and stacked expansion; cleanup/no overrun; no arbitrary cap.",
+        "next": "P08",
+        "work_cluster": "resource-budget",
+        "restriction_families": [
+          "R08",
+          "R14"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[A05.6]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_post_v3_wire.MemberTests.test_cumulative_ratio",
+                "test_post_v3_wire.MemberTests.test_exact_limit",
+                "test_post_v3_wire.MemberTests.test_host_stack",
+                "test_post_v3_wire.MemberTests.test_invalid_suffix"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [
+            "test_post_v3_wire.MemberTests.test_cumulative_ratio",
+            "test_post_v3_wire.MemberTests.test_exact_limit",
+            "test_post_v3_wire.MemberTests.test_host_stack",
+            "test_post_v3_wire.MemberTests.test_invalid_suffix"
+          ],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "B01.2",
+        "capability": "octets",
+        "historical_category": "G",
+        "criteria_sha256": "e4f5bed056c734c5d948ba672f044b676b1dd001b05faf904a91d0bca3967364",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §B01.2 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_payload.py:284–296,404–417"
+          ],
+          "prior_observation": "bytes/opaque input decodes base64, output is size/hash summary for both. Summary is not exact octet delivery to an approved bytes consumer."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core codec / approved consumer",
+        "decision": "Bytes/opaque decode yields size/hash, not exact binary delivery. Define approved octet representation/consumer path distinct from opaque metadata; do not expose secret bytes.",
+        "oracle_required": "Independent non-UTF8 octet fixture 00 ff 80/newline; exact approved consumer delivery, MIME/length/size mismatch typed error.",
+        "next": "P13/P17",
+        "work_cluster": "octet-contract",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[B01.2]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "B02.1",
+        "capability": "JSON schema",
+        "historical_category": "G",
+        "criteria_sha256": "adc16065cc0842d1fab6596fd272975ab009154c117fdfe187497f4187e7256f",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §B02.1 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_fields.py:121–139,178–201; R15"
+          ],
+          "prior_observation": "Explicit rejection of pattern/patternProperties and dynamic/recursive refs; depth-only DAG height is not total evaluation-work bound."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core schema / resource guard",
+        "decision": "Pattern and patternProperties explicitly excluded, recursive/dynamic refs blocked; expanded_height is only height, not total work. P08 prerequisite; support required draft semantics safely, no external retrieval.",
+        "oracle_required": "Independent same-draft validator and valid/invalid nested schema, pattern/local refs/composition; malformed/remote ref/type/missing required denied; independent work/regex budget.",
+        "next": "P10",
+        "work_cluster": "schema-work",
+        "restriction_families": [
+          "R15"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[B02.1]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "B06.8",
+        "capability": "SSE",
+        "historical_category": "G",
+        "criteria_sha256": "e938cbfc361b65a3b83acade47cda5f220989fa0af7d300bd867ffa7926913e9",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §B06.8 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_payload.py:600–755; read_wire.py:339–353; R18"
+          ],
+          "prior_observation": "SSE text, framing and explicit opaque IDs implemented for selected profiles. Parser event delivery is not native POST stream first-event latency or automatic reconnect."
+        },
+        "classification": "MIXED_GAP",
+        "layer": "Core stream / codec",
+        "decision": "Preserve existing SSE text/multiline/opaque id parsing. Native first-event delivery and reconnect policy need shared stream path; do not force JSON or numeric IDs.",
+        "oracle_required": "Independent SSE parser and real POST peer barrier; exact event/id/comment/retry semantics, truncated UTF8, expired/unapproved resume and cancel.",
+        "next": "P09",
+        "work_cluster": "stream-transport",
+        "restriction_families": [
+          "R18"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[B06.8]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "B06.11",
+        "capability": "multipart stream",
+        "historical_category": "G",
+        "criteria_sha256": "e200be544d319a26a57ec034589972e3c92e8403cd38f86c6879ba5b2142082b",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §B06.11 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_payload.py:907–1008; read_wire.py:339–353; R20"
+          ],
+          "prior_observation": "Flat JSON MIME iterator can yield before next input chunk; nested/attachment cases and native curl response timing remain open."
+        },
+        "classification": "MIXED_GAP",
+        "layer": "Core stream / MIME",
+        "decision": "Existing flat JSON MIME iterator early yield is parser evidence; native buffered Curl, nested and attachment paths remain. Share transport work, validate approved media only.",
+        "oracle_required": "Independent MIME parser and real peer split boundary, first part before EOF and cancel, exact part headers/bytes, malformed/limit/partial handling.",
+        "next": "P09",
+        "work_cluster": "stream-transport",
+        "restriction_families": [
+          "R20",
+          "R32"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[B06.11]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_v2_stream.Streaming.test_graphql"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [
+            "test_v2_stream.Streaming.test_graphql"
+          ],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "B07.4",
+        "capability": "Protobuf",
+        "historical_category": "G",
+        "criteria_sha256": "30a85f26322e049b6aaf7d348c8143dd6758f020fd887ecb89cb617bfe8d6732",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §B07.4 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_payload.py:173–183,377–379,503–509; R30"
+          ],
+          "prior_observation": "Native descriptor and reject/skip unknown policy exist; decoder discards unknowns, preservation/evolution and broad field/type matrix are not established."
+        },
+        "classification": "EVIDENCE_RESIDUAL",
+        "layer": "Core codec",
+        "decision": "Descriptor and reject/skip unknown behavior exist. Preservation/evolution is policy-dependent, not automatically mandatory. Obtain independent typed vectors and decide actual scope gap only against V3/profile.",
+        "oracle_required": "Independent Protobuf descriptor/SDK golden packed/repeated/map/oneof/enum/nested/binary/numeric, proto2 required when applicable and declared unknown policy; invalid wire/required/schema rejected.",
+        "next": "P13/P17",
+        "work_cluster": "typed-codecs",
+        "restriction_families": [
+          "R30"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[B07.4]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_payload.PayloadTests.test_roundtrip"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [
+            "test_payload.PayloadTests.test_roundtrip"
+          ],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "B07.10",
+        "capability": "Arrow IPC",
+        "historical_category": "G",
+        "criteria_sha256": "522bac4a8e5d753acaa4640dec9918a0aa2d8a296af20bd1d56c20600fc51305",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §B07.10 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_payload.py:394–400,530–533"
+          ],
+          "prior_observation": "Arrow writer infers schema via Table.from_pylist and reads full IPC stream into Python rows; not explicit mixed-type schema/dictionary/null/multi-batch consumer proof."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core codec / resource",
+        "decision": "Table.from_pylist inference and complete IPC read do not fulfill explicit schema/multi-batch contract; implement only required stream/file/schema modes; share bounded allocation.",
+        "oracle_required": "Independent Arrow IPC schema and dictionary/null/mixed-type batches, exact type/values; wrong schema/dictionary/truncation/budget error.",
+        "next": "P13/P17",
+        "work_cluster": "typed-codecs",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[B07.10]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_payload.PayloadTests.test_roundtrip"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [
+            "test_payload.PayloadTests.test_roundtrip"
+          ],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "B07.13",
+        "capability": "base encodings",
+        "historical_category": "G",
+        "criteria_sha256": "d890b8ebc5f8750dc5ba27a82443573763be3a9b517c4a4a8060287498b03b10",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §B07.13 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_payload.py:364–366,481–486"
+          ],
+          "prior_observation": "Only hex/base64/base64url in this branch; encode consumes text and decode forces charset text. Arbitrary binary/base32 and declared padding variants are not covered by this path."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core codec",
+        "decision": "Existing hex/base64/base64url text path lacks base32 and nontext octet output; use approved padding/alphabet profile; do not alter existing text semantics.",
+        "oracle_required": "RFC4648 independent binary vectors and canonical encoding/padding variants; invalid alphabet/bits/padding/size rejected.",
+        "next": "P13/P17",
+        "work_cluster": "typed-codecs",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[B07.13]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "C02.1",
+        "capability": "GraphQL AST",
+        "historical_category": "G",
+        "criteria_sha256": "5319b393c4e912f934ab58632e0ee346988e3d4e4470daedc8a9465120c5a05c",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §C02.1 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_protocol.py:10–26"
+          ],
+          "prior_observation": "AST parse and exact approved document/selected operation checks exist; all operation definitions must match selected read kind. Raw document/media and variables typing across supported variants not established by this function alone."
+        },
+        "classification": "MIXED_GAP",
+        "layer": "Core protocol / Host effect",
+        "decision": "AST/persisted query checking exists; raw media and typed variables/fragments across approved variants incomplete. Review selection without weakening all-operation effect policy or authorizing mutation.",
+        "oracle_required": "Reference GraphQL schema/parser and actual peer, named operation among allowed operations, fragments, typed variables/raw media; mutation, ambiguity and invalid variables deny before dispatch.",
+        "next": "P15",
+        "work_cluster": "graphql",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[C02.1]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_v2_protocol.ProtocolV2.test_persisted"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [
+            "test_v2_protocol.ProtocolV2.test_persisted"
+          ],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "C02.3",
+        "capability": "batch",
+        "historical_category": "G",
+        "criteria_sha256": "6cb2ba1a65a4158a042db435da5ad3fc479e1ec10205399aba895a90a6b50b8f",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §C02.3 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_protocol.py:124–148,187 onward; R23"
+          ],
+          "prior_observation": "Request list may be validated item-by-item. That is not independent GraphQL batch correlation and mixed errors proof."
+        },
+        "classification": "EVIDENCE_RESIDUAL",
+        "layer": "Core protocol / Host",
+        "decision": "Batch list validation and reply correlation exist in limited path; independently verify GraphQL-specific batch protocol before claiming a code gap; JSON-RPC does not substitute.",
+        "oracle_required": "Reference batch peer+SDK, varied member data/errors/correlation; mixed write denied before whole-batch dispatch, missing/malformed response typed.",
+        "next": "P15",
+        "work_cluster": "graphql",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[C02.3]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_v2_protocol.ProtocolV2.test_persisted"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [
+            "test_v2_protocol.ProtocolV2.test_persisted"
+          ],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "C02.4",
+        "capability": "incremental",
+        "historical_category": "G",
+        "criteria_sha256": "03bca0ee0785a0b491493b515ca23fb37c65045821aca80935b3d6bc88d5ae14",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §C02.4 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_protocol.py:332–451; read_payload.py:907–1008; R23/R20"
+          ],
+          "prior_observation": "Path-v2 incremental patches supported; pending/id/completed, null bubbling and deferred targets remain open. Buffered transport can conceal first-patch latency."
+        },
+        "classification": "MIXED_GAP",
+        "layer": "Core protocol / transport",
+        "decision": "Path-v2 patches are not full approved incremental revisions (pending/id/completed and null bubbling open); share first-patch transport barrier.",
+        "oracle_required": "Reference incremental peer/schema with defer/stream, exact reconstructed data/error and first patch before EOF; invalid path/missing terminal/cancel yields typed partial/error.",
+        "next": "P15/P09",
+        "work_cluster": "graphql",
+        "restriction_families": [
+          "R23"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[C02.4]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_v2_stream.Streaming.test_graphql"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [
+            "test_v2_stream.Streaming.test_graphql"
+          ],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "C03.2",
+        "capability": "JSON-RPC 2",
+        "historical_category": "G",
+        "criteria_sha256": "d201e3e0d2b085762fc197abc03558034fb813c621b3dc21c1648c421da88098",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §C03.2 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_protocol.py:133–147; R24"
+          ],
+          "prior_observation": "Mixed requests/notifications supported with declared methods; explicit check requires at least one request with ID, so notification-only no-content is outside this profile."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core protocol / Host effect",
+        "decision": "Explicit requirement of at least one id blocks approved notification-only no-response read contract. Retain approved methods and denied mixed effects; no arbitrary null-ID policy.",
+        "oracle_required": "Independent JSON-RPC2 named/positional, string/number/null per contract, out-of-order batch and approved no-id/no-response; unknown/duplicate id, write, unexpected response denied.",
+        "next": "P15",
+        "work_cluster": "jsonrpc-batch",
+        "restriction_families": [
+          "R24"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[C03.2]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "C04.1",
+        "capability": "gRPC native",
+        "historical_category": "G",
+        "criteria_sha256": "c70ad3939e4bc2f46cfce2e84245fbc1dea732c29d846b9c594beb807c87b28b",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §C04.1 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_frames.py:1–68; read_wire.py:319–353"
+          ],
+          "prior_observation": "Finite buffered frames and native H2 gRPC status check are not client/server/bidi streaming, half-close and independent message/backpressure behavior."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core protocol / transport",
+        "decision": "Finite frame codec and native H2 status check are not actual client/server/bidi streaming. Reuse native gRPC peer evidence in its finite scope; share transport and lifecycle.",
+        "oracle_required": "Independent gRPC peer descriptor, all approved stream modes, message/half-close/status/cancel ordering and bounds; bad status/frame/effect denied.",
+        "next": "P09/P13",
+        "work_cluster": "rpc-stream",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[C04.1]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_v2_stream.Streaming.test_resume"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [
+            "test_v2_stream.Streaming.test_resume"
+          ],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "C04.4",
+        "capability": "Flight",
+        "historical_category": "G",
+        "criteria_sha256": "dcf9aacde03173806fa811489595be9e51f6cf7c3eda1cc90b1d535f1ae33cdf",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §C04.4 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_protocol.py:98–103,301–331; read_plan.py:590–595"
+          ],
+          "prior_observation": "Flight path restricted to pinned DoGet ticket; finite frame result does not prove other applicable read operations or live typed batches."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core protocol / Host / codec",
+        "decision": "DoGet ticket pin and limited finite Flight rows do not satisfy other inventoried authorized reads and typed streaming; keep ticket authority and DoPut denial.",
+        "oracle_required": "Independent Flight SDK peer with exact approved reads/schema/multi-batch/dictionary/null/status; unapproved ticket/DoPut/truncated/over-budget fail.",
+        "next": "P09/P13",
+        "work_cluster": "rpc-stream",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[C04.4]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "C05.2",
+        "capability": "OData batch",
+        "historical_category": "G",
+        "criteria_sha256": "5ca219c6fb504fee462cd555169a14b958888b7bc52cb24dd582c2ee12b87742",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §C05.2 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_protocol.py:124–134; read_payload.py:797–861,1026–1053; R25"
+          ],
+          "prior_observation": "JSON requests and exact application/http members have distinct paths. They do not prove OData multipart and JSON versions, member costs and mixed-error semantics collectively."
+        },
+        "classification": "EVIDENCE_RESIDUAL",
+        "layer": "Core protocol / Host budget",
+        "decision": "JSON and application/http paths exist; compare OData-specific version and correlation/cost evidence. Do not infer broad support from generic batch test.",
+        "oracle_required": "Independent OData JSON and multipart peer per approved version, exact member IDs/status/body/cost/partial; write changeset, duplicate id, malformed/dependency error deny.",
+        "next": "P15",
+        "work_cluster": "odata-batch",
+        "restriction_families": [
+          "R25"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[C05.2]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_v2_protocol.ProtocolV2.test_odata"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [
+            "test_v2_protocol.ProtocolV2.test_odata"
+          ],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "C07.2",
+        "capability": "Hessian",
+        "historical_category": "G",
+        "criteria_sha256": "9f2cc74d0bfb22ec6274c95181990073ef2fce69351b963d905371223abdba77",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §C07.2 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_legacy.py:10–22,172–177"
+          ],
+          "prior_observation": "MEDIA declares hessian1, parser uses ParserV1; Hessian2 absent. Historical Java vectors do not replace wider version/reference/fault coverage."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core legacy codec / independent reference",
+        "decision": "Hessian1 ParserV1 exists; Hessian2 coverage absent if required by approved version inventory. Implementation scope and reference prerequisite recorded; no generic passthrough or unsafe construction.",
+        "oracle_required": "Approved independent Hessian reference version/SDK and local peer scalar/map/list/object/ref/result/fault; malformed tag/ref/chunk or unapproved method deny; absent legitimate reference BLOCKED.",
+        "next": "P14",
+        "work_cluster": "legacy-reference",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[C07.2]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "C07.3",
+        "capability": "Burlap",
+        "historical_category": "G",
+        "criteria_sha256": "dcca0b0faf8b9914b49aa088a08e210669249fd20d476c9deb7d40b676879e38",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §C07.3 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_legacy.py:10–22,104–171"
+          ],
+          "prior_observation": "Burlap v1 data-only parser/encoder exist; complete typed result/fault, namespace and legitimate reference peer evidence remain open."
+        },
+        "classification": "REFERENCE_OR_CONTEXT_BLOCKED",
+        "layer": "Core legacy codec / independent reference",
+        "decision": "Burlap data parser exists; reference/version/namespace/typed peer proof not established. Retain blocked context instead of inventing absence or correctness.",
+        "oracle_required": "Legitimate approved Burlap reference and peer, typed result/fault and XML namespace/method; invalid type/XML/DTD/XXE/write denied; without reference BLOCKED.",
+        "next": "P14",
+        "work_cluster": "legacy-reference",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[C07.3]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "C09.1",
+        "capability": "backpressure",
+        "historical_category": "G",
+        "criteria_sha256": "4f0f453be8e9d0c30e679d8df7f8215f9c595b4f3c78ee2f075c8d34e948ea50",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §C09.1 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_wire.py:267–280,339–353; read_payload.py:907–977"
+          ],
+          "prior_observation": "Curl collects raw bytes until perform returns; early parser yield with synthetic chunks does not prove native transport backpressure/consumer cancellation."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core transport / Host budget",
+        "decision": "Curl buffer-until-perform is confirmed static contradiction to native early delivery/backpressure. P08 prerequisite; consolidate shared producer/consumer/cancel path.",
+        "oracle_required": "Real H2/H3 peer + consumer barrier, first unit before EOF, bounded outstanding bytes and stall/cancel/reset/truncation cleanup; no buffered success.",
+        "next": "P09",
+        "work_cluster": "stream-transport",
+        "restriction_families": [
+          "R19",
+          "R20"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[C09.1]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_v2_stream.Streaming.test_graphql"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [
+            "test_v2_stream.Streaming.test_graphql"
+          ],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "C09.2",
+        "capability": "resume",
+        "historical_category": "G",
+        "criteria_sha256": "4206cd134de80ef9b80289a2e9ee81142b41cafc4ecb6ce14b3873dfb1db4290",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §C09.2 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_payload.py:600–755; read_paging.py:94–112; R18/R28"
+          ],
+          "prior_observation": "Opaque pinned resume input and in-run continuation do not prove actual reconnect, durable persistence and cross-run provenance."
+        },
+        "classification": "MIXED_GAP",
+        "layer": "Core stream / paging / Host",
+        "decision": "Opaque resume and in-run continuation exist; do not equate pinned start with real reconnect. Share provenance, authorized durable state and cross-run dedup design.",
+        "oracle_required": "Independent two connections with known cut, exact combined sequence/no duplicate/receipt; tampered/expired/loop/no approval/over-budget deny or partial, no silent restart.",
+        "next": "P09/P16",
+        "work_cluster": "durable-resume",
+        "restriction_families": [
+          "R18"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[C09.2]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_v2_stream.Streaming.test_resume"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [
+            "test_v2_stream.Streaming.test_resume"
+          ],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "C10.1",
+        "capability": "extension manifest",
+        "historical_category": "G",
+        "criteria_sha256": "a51ddbb30b7958cfb0ec325bdd2ccc14743ec675d7e95887fc84cc23623e3efb",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §C10.1 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_payload.py:78–104,350–360,466–478; read_plan.py:580–586"
+          ],
+          "prior_observation": "Hash-pinned manifest selects fixed framers and JSON/text payloads. Composition of built-ins is not a genuinely new separately installed extension."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core extension registry / Host",
+        "decision": "Hash-pinned manifest only composes fixed framers/codecs; need separately installed genuinely novel trusted capability with no source edits for future extension, not arbitrary eval.",
+        "oracle_required": "Independent novel extension, pinned version/hash/interface, actual Host peer and zero toolkit-source diff for extension installation; bad hash/scope/budget/format denied.",
+        "next": "P13",
+        "work_cluster": "trusted-extension",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[C10.1]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "D01.1",
+        "capability": "ordered fields",
+        "historical_category": "G",
+        "criteria_sha256": "2e2059c313a2fa5d991c014513ec7c1affc446ce88a5147e24fffac8d765039d",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §D01.1 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_fields.py:51–89; read_payload.py:778–795"
+          ],
+          "prior_observation": "Ordered pair construction preserves many duplicate values and absent optionals; exact query/form/multipart differential and preallocation accounting remain open."
+        },
+        "classification": "MIXED_GAP",
+        "layer": "Core form/query serialization / resources",
+        "decision": "Ordered construction exists but builds lists before limit and may group extracted controls by field. Reuse multimap evidence; share pre-allocation guard and grammar-specific differential.",
+        "oracle_required": "Independent query/form/multipart serializers, interleaved repeats/Unicode/brackets/empty/unset exact wire; invalid input deny; independent expansion counters.",
+        "next": "P08/P12",
+        "work_cluster": "ordered-controls",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[D01.1]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "D03.1",
+        "capability": "successful controls",
+        "historical_category": "G",
+        "criteria_sha256": "24a142a7d1b2f7c70e0d096ee59e0c0562533e2ad5df745a6d9abf083743be92",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §D03.1 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_plan.py static-control path; R07 checkpoint 03"
+          ],
+          "prior_observation": "Versioned static controls include associated controls and selected submitter. Static DOM extraction is not native browser successful-control value sanitization/default/line-ending semantics."
+        },
+        "classification": "MIXED_GAP",
+        "layer": "Core static extraction / approved browser reference",
+        "decision": "Static per-name _static_controls handles associated and selected controls but explicitly is not browser; do not invent browser-calculated defaults. Compare native FormData and preserve observed-v1; context only if approved.",
+        "oracle_required": "Independent offline browser successful-control fixture incl. disabled legend/optgroup, hidden/CSS-hidden, checked/default/submitter, order/newlines; wrong action/ambiguous submitter denied.",
+        "next": "P12",
+        "work_cluster": "ordered-controls",
+        "restriction_families": [
+          "R07"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[D03.1]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "D05.1",
+        "capability": "resource ceilings",
+        "historical_category": "G",
+        "criteria_sha256": "da3cf53c79554dfa7e229a62f115b82de036db9b5ca238b2c6b08b4f0475f6b8",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §D05.1 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_fields.py:8–22,51–89; read_plan.py:918; R08"
+          ],
+          "prior_observation": "Versioned larger caps exist; pairs builds list before len check and urlencode constructs complete bytes before outer byte guard. Hard ceilings still need justified capacity review."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core resource guard / Host budget",
+        "decision": "pairs appends before len check; ordered urlencode materializes before outer body cap. Move accounting to generation/allocation and justify caps with real capacity, preserving configurable larger valid domains.",
+        "oracle_required": "Independent counters with two approved resource contracts; valid larger-than-historical examples, exact byte/count/timeout/depth boundaries, deny before excess, no fixed invented cap.",
+        "next": "P08",
+        "work_cluster": "resource-budget",
+        "restriction_families": [
+          "R08"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[D05.1]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "E02.5",
+        "capability": "trailers",
+        "historical_category": "G",
+        "criteria_sha256": "51836c81597b30408f7096f5f40141246a923c9dc9cc986b0d6b535480cadab8",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §E02.5 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_wire.py:27–60,344–350; R13/R16"
+          ],
+          "prior_observation": "Explicit named trailer values can enter approved extraction; H1 evidence is not H2/H3 or exact lifetime/provenance of dependent binding."
+        },
+        "classification": "EVIDENCE_RESIDUAL",
+        "layer": "Core binding / transport / Host",
+        "decision": "Approved extraction and H1 witness available. Reuse A04.2 transport proof; separate dependent-step timing, TTL and provenance. No additional code defect established solely by missing proof.",
+        "oracle_required": "Independent terminal peer event and dependent exact wire/receipt/TTL, H1/H2/H3 applicable; missing/ambiguous/forbidden/early EOF yields zero dependent dispatch.",
+        "next": "P09/P12",
+        "work_cluster": "trailers-binding",
+        "restriction_families": [
+          "R13",
+          "R16"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[E02.5]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_v2_transport.Transport.test_wire"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [
+            "test_v2_transport.Transport.test_wire"
+          ],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "F01.1",
+        "capability": "MIME",
+        "historical_category": "G",
+        "criteria_sha256": "a722750da39fc1a88c590afda32b333c6def1e92302f8b567e2997569d2bf977",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §F01.1 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_payload.py:55–61,1011–1023; read_result.py:122–152; R06/R33"
+          ],
+          "prior_observation": "Explicit charset handling and MIME parser exist; document dispatcher uses selected media cases. Full vendor suffix, charset/BOM/meta precedence and decoder combinations remain open."
+        },
+        "classification": "MIXED_GAP",
+        "layer": "Core MIME dispatch / codec",
+        "decision": "Actual dispatcher selects particular MIME branches and text decode precedence is incomplete across contract combinations. Preserve explicit opaque policy B08.4; no generic success on 200.",
+        "oracle_required": "Independent actual vendor/MIME/charset/BOM/meta vectors, typed output; mismatch/malformed/unsupported required decoder technical error.",
+        "next": "P13/P17",
+        "work_cluster": "header-mime",
+        "restriction_families": [
+          "R06",
+          "R33"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[F01.1]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "F02.1",
+        "capability": "public schema",
+        "historical_category": "G",
+        "criteria_sha256": "3ab150fe64f346048b3893aaf098493d48d939df254ad94092211600fb4e8784",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §F02.1 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_projection.py:48–104,162–220; R26/R31"
+          ],
+          "prior_observation": "Closed typed nested JSON projection and declared public evidence exist; other structured decoder combinations and independent public provenance remain open."
+        },
+        "classification": "MIXED_GAP",
+        "layer": "Core projection / profile",
+        "decision": "Closed schema, nested JSON and declared public evidence present; broader typed extraction/decoder matrix and independent origin of public field not established. Extend only structural contract, not agent inference.",
+        "oracle_required": "Independent full output field/type/nested records and public provenance, missing/type/cardinality and secret leakage negative cases; retain 15 tools, no count-only.",
+        "next": "P17",
+        "work_cluster": "public-projection",
+        "restriction_families": [
+          "R26",
+          "R31"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[F02.1]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "F03.2",
+        "capability": "link",
+        "historical_category": "G",
+        "criteria_sha256": "489700d423cd043a5c6960e33e6da85f83fccab267e47b55be866aabfd953dd1",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §F03.2 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_destination.py:18–90; read_plan.py:1206–1243; R17"
+          ],
+          "prior_observation": "Next URL bound to exact origin/path and finite enum/integer query; worker-supplied digest is not independent parent extraction, arbitrary approved body/header cursor path not established."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core destination / paging / Host",
+        "decision": "Fixed same origin/path enum/integer next_url excludes other approved runtime continuations; digest alone is not parent extraction proof. Share A02.3 mechanism and durable state in P16.",
+        "oracle_required": "Independent Link/HTML/AJAX/OData permitted continuation with runtime query/body/header and raw peer receipt; outside scope/loop/downgrade denied before next dispatch.",
+        "next": "P11/P16",
+        "work_cluster": "destination-provenance",
+        "restriction_families": [
+          "R17"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[F03.2]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "F03.4",
+        "capability": "resume",
+        "historical_category": "G",
+        "criteria_sha256": "86a91ba6ca368f14234375cd41ae4c18da45fa1cfdaedd2338d0839bde9dd600",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §F03.4 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_paging.py:94–112; read_plan.py:1228–1243; R28"
+          ],
+          "prior_observation": "In-memory seen/marker and pinned start are present; no evidence here of durable committed checkpoint across separate authorized executions."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core paging / Host state",
+        "decision": "In-memory seen/marker and pinned start do not supply durable safe checkpoint. Add only approved cross-run state/receipt; no automatic replay.",
+        "oracle_required": "Two distinct authorized executions, exact records/no repeat and same contract/context/receipt; tampered/expired/cross-user/contract mismatch denied.",
+        "next": "P16",
+        "work_cluster": "durable-resume",
+        "restriction_families": [
+          "R28"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[F03.4]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_v2_bindings.Bindings.test_keyset"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [
+            "test_v2_bindings.Bindings.test_keyset"
+          ],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "G05.3",
+        "capability": "binary stream",
+        "historical_category": "G",
+        "criteria_sha256": "11c6708855c1cffa17a90ade6d0010aa3a6d0805fbb29e8c1440cc20d3a12c60",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §G05.3 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_frames.py:20–68; read_wire.py:339–353; R20"
+          ],
+          "prior_observation": "Finite binary frames and SDK witnesses do not establish non-bank native H2/H3 first-frame-before-EOF and backpressure."
+        },
+        "classification": "MIXED_GAP",
+        "layer": "Core transport / codec / installed SDK",
+        "decision": "Binary framed finite/SDK evidence cannot prove nonbank native H2/H3 early delivery; reuse C04/C09 shared path and validate nonbank installed integration once.",
+        "oracle_required": "Independent nonbank binary peer, typed multi-frame records/receipt and first frame before EOF/backpressure/cancel; truncation/status/budget typed partial/error.",
+        "next": "P09/P13/P18",
+        "work_cluster": "rpc-stream",
+        "restriction_families": [
+          "R20"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[G05.3]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "U01",
+        "capability": "Inventory integrity",
+        "historical_category": "G",
+        "criteria_sha256": "36e92d3f0228296d319e80bcb56f35610aa22dc251b100001dd53909e5f32c2a",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §U01 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "V3; P05 crosswalk; P03_LEDGER"
+          ],
+          "prior_observation": "Exact 168 requirements and 147 historical IDs reconciled; original audit detail lost; independent case/lane/axis oracle freeze not established."
+        },
+        "classification": "EVIDENCE_RESIDUAL",
+        "layer": "Independent verifier / owner",
+        "decision": "168 criteria and 147 historical IDs pinned; full independent case/lane/axis/source freeze not established. Preserve category and pin, do not repeat product tests to verify inventory.",
+        "oracle_required": "Independent exact inventory and hash, deletion/self-rehash/missing-axis negative checks; independent frozen test/runner/lane/trace and owner decision.",
+        "next": "P18/P20",
+        "work_cluster": "independent-gates",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[U01]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": {
+            "refs": [
+              "P03_LEDGER",
+              "V3_INVENTORY"
+            ],
+            "note": "168 unique IDs/165 required/3 NA and exact 147 historical ledger; full case/lanes/oracle/independent gate freeze remains open."
+          },
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "U02",
+        "capability": "HTTP versions and TLS",
+        "historical_category": "G",
+        "criteria_sha256": "78b8af667b5d3d15599622a28875aef2a31704e8224110b00ff8ffbf3c65a282",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §U02 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "A01/A04; read_wire.py:261–368"
+          ],
+          "prior_observation": "Configured/verified versions and selected peer/tunnel evidence exist; all four independent lanes, proxy/mTLS and native stream controls not fully reconciled."
+        },
+        "classification": "COMPOSITE_DEPENDENCY",
+        "layer": "Independent verifier / Core transport",
+        "decision": "Aggregate A01/A04 lane, TLS, proxy, mTLS and native streaming evidence; use underlying row oracles, not duplicate suite.",
+        "oracle_required": "Independent peer version/ALPN/bytes all applicable lanes and no direct bypass/verify removal; track dependency evidence rather than separate code fix.",
+        "next": "P09/P18",
+        "work_cluster": "composite-gates",
+        "restriction_families": [
+          "R13",
+          "R14",
+          "R29"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[U02]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "U03",
+        "capability": "Codec evidence",
+        "historical_category": "G",
+        "criteria_sha256": "a49c0a74ce30212ef6749457b663f4dc813b4368911b93892c3f46f91861584e",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §U03 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "B01–B09; R06/R15/R18–R22/R30/R32–R34; S177"
+          ],
+          "prior_observation": "Selected codec tests include native references; source tests and self-round-trip do not establish entire independently frozen codec property domain."
+        },
+        "classification": "COMPOSITE_DEPENDENCY",
+        "layer": "Independent verifier / Core codec",
+        "decision": "Aggregate B01–B09 and approved property inventory; no round-trip-only credit. Use existing codec witnesses plus only missing independent cases.",
+        "oracle_required": "Frozen independently decoded wire/typed values, boundaries/faults, independent property/compatible inventory and exact installed candidate evidence.",
+        "next": "P10/P13/P18",
+        "work_cluster": "composite-gates",
+        "restriction_families": [
+          "R06",
+          "R15",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R30",
+          "R32",
+          "R33",
+          "R34"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[U03]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "U04",
+        "capability": "Read protocols",
+        "historical_category": "G",
+        "criteria_sha256": "3e148b11da91bb8d1193d40067e064b8ee21818ce398d2c91a85c5c8d00a06e2",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §U04 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "C01–C10; R18/R23–R25/R35; S177"
+          ],
+          "prior_observation": "Selected protocol envelopes/Host cases and C07 historical blocked scope are distinct from full read protocol acceptance."
+        },
+        "classification": "COMPOSITE_DEPENDENCY",
+        "layer": "Independent verifier / Core protocol",
+        "decision": "Aggregate applicable C01–C10 rows and reference-blocked C07; no fourth NA or generic 200 success.",
+        "oracle_required": "Reference envelopes/correlation/errors and zero unauthorized mixed-write dispatch; independent peer evidence for each applicable protocol.",
+        "next": "P09/P13/P14/P15/P18",
+        "work_cluster": "composite-gates",
+        "restriction_families": [
+          "R18",
+          "R23",
+          "R24",
+          "R25",
+          "R35"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[U04]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "U05",
+        "capability": "Ordered controls",
+        "historical_category": "G",
+        "criteria_sha256": "fcac7d3bfdeb1143b440025db20e98cae3c1e606170a6d62228ff579b9601b57",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §U05 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "A02,D01–D05,G02/G05.1; R07/R08; OWNER_SOURCE/C8"
+          ],
+          "prior_observation": "57-pair and versioned static-control evidence exists; browser-native differential, dynamic and expansion bounds remain open."
+        },
+        "classification": "COMPOSITE_DEPENDENCY",
+        "layer": "Independent verifier / Core controls",
+        "decision": "Aggregate A02,D01–D05,G02/G05.1; reuse owner 57-pair evidence only for observed scope. No separate code duplication.",
+        "oracle_required": "Independent FormData/serializer/peer exact ordered pairs and resource counters; dictionary grouping, invalid synthetic fill and hidden cap caught.",
+        "next": "P08/P12/P18",
+        "work_cluster": "composite-gates",
+        "restriction_families": [
+          "R07"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[U05]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "U07",
+        "capability": "Projection and paging",
+        "historical_category": "G",
+        "criteria_sha256": "b37d20c62ea3c87e4f8a045fae4b1c7c74414bc033fc162f295ecf44fde5946c",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §U07 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "F01–F04,B,E05; R12/R17/R26–R28/R31/R36; OWNER_LIVE"
+          ],
+          "prior_observation": "One-page owner technical success plus selected projection cases, not full source/secret/status/paging/resume oracle."
+        },
+        "classification": "COMPOSITE_DEPENDENCY",
+        "layer": "Independent verifier / Core projection/paging",
+        "decision": "Aggregate F/B/E05 rows; owner 20-record one-page evidence is limited. Track complete status, continuation and leakage proof once.",
+        "oracle_required": "Independent exact fields/records and partial/error/continuation/receipt; dropped field at same count, stop on empty page and error→not_found fail.",
+        "next": "P11/P16/P17/P18",
+        "work_cluster": "composite-gates",
+        "restriction_families": [
+          "R12",
+          "R17",
+          "R26",
+          "R27",
+          "R28",
+          "R31",
+          "R36"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[U07]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": {
+            "refs": [
+              "OWNER_LIVE",
+              "C8"
+            ],
+            "note": "One-page six-field projection and synthetic typed controls; full projection/paging/error/secret coverage not established."
+          },
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "U08",
+        "capability": "Budgets and denials",
+        "historical_category": "G",
+        "criteria_sha256": "24ba682693b9ca9c412fd933e7058bbcbac8db0b3da4c375e3a3c32008d96354",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §U08 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "A02–A06,B05.5,D05,E01/E05,C08/C09; R08/R14"
+          ],
+          "prior_observation": "Existing denials and byte limits do not prove cumulative work/allocations and every independent zero-dispatch spy."
+        },
+        "classification": "COMPOSITE_DEPENDENCY",
+        "layer": "Independent verifier / Core resource/security",
+        "decision": "Aggregate approved bounds and zero unauthorized dispatch across A/B/D/E/C routes; reuse P08 and relevant safety evidence, not artificial extra ceilings.",
+        "oracle_required": "Independent raw/intermediate/decoded/work counters, lifecycle and deny spies; fault injection catches bypass; no scope reduction.",
+        "next": "P08/P18",
+        "work_cluster": "composite-gates",
+        "restriction_families": [
+          "R08",
+          "R14"
+        ],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[U08]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "U11",
+        "capability": "Trusted extensions",
+        "historical_category": "G",
+        "criteria_sha256": "6e23d0758d7e3465677713abc487961f9b1008a6d4f79c72345c17c891ab2a22",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §U11 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_payload.py:78–104,350–360,466–478; C10.1"
+          ],
+          "prior_observation": "Existing manifest composes fixed built-ins; genuinely novel trusted extension without source edits not demonstrated."
+        },
+        "classification": "COMPOSITE_DEPENDENCY",
+        "layer": "Independent verifier / Core extension",
+        "decision": "Same implementation obligation as C10.1; retain U11 separately as global acceptance dependency, no duplicate implementation.",
+        "oracle_required": "Independent pinned novel extension + actual Host/peer and unchanged toolkit source for extension installation; wrong hash/outside scope/budget denied.",
+        "next": "P13/P18",
+        "work_cluster": "composite-gates",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[U11]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "U13",
+        "capability": "Historical regression",
+        "historical_category": "G",
+        "criteria_sha256": "1b0011c9ac673b69aeb1a20b74b84c0f1db65516453f830e36d89e4bfb56a8c7",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §U13 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "P03_LEDGER / 49801146766 / 49865112245 / 49873673166 / 49882872609"
+          ],
+          "prior_observation": "108 fresh canonical installed tests per OS and 39 original-scope controls reused under owner operational approval. No observed P03 product regression. Historical G is preserved."
+        },
+        "classification": "OPERATIONAL_RESOLVED_FINAL_OPEN",
+        "layer": "Independent verifier / owner",
+        "decision": "P03 operational closure reused: 108 fresh each OS +39 original-scope each; no observed regression in tested scope. Do not repeat P03 merely for P07; final changed candidate and independent L3 remain.",
+        "oracle_required": "Frozen historical inventory and 15-tool/schema, exact final candidate OS lanes and authorized reuse; skip/fail/wrong candidate blocks gate.",
+        "next": "P18/P19/P20",
+        "work_cluster": "independent-gates",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[U13]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": {
+            "refs": [
+              "P03_LEDGER",
+              "P03_104",
+              "P03_147",
+              "P03_63_64_73"
+            ],
+            "note": "Owner operational acceptance: 108 fresh canonical installed tests per OS (104 original + four identity-adapted), 39 historical scope-only reused, no L3 certification. No fresh 147/147 claim."
+          },
+          "p06_record_ref": null,
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "C04.3",
+        "capability": "Connect",
+        "historical_category": "U",
+        "criteria_sha256": "e4cbaf0e7ff86b9b63c0eca6ca64aa3e5c66ada0773d21fdadb7d9713ac3f2cd",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §C04.3 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_frames.py:8-68",
+            "read_payload.py:20-24,404-411",
+            "test_rpc_stream.py:20-59; blob e18ebf29c624a5e9f049843a4702214e3660d802",
+            "test_unified_stdio.py:23-24; blob 8f4e091ff9a42d9b48250a3b333c14dfea431c47"
+          ],
+          "prior_observation": "Connect in FRAMED always applies 5-byte prefix; finite unframe handles metadata-only end frame and rejects error objects rather than establishing typed error semantics. Native test_rpc_stream is gRPC, not Connect. test_rpc_sdk selects synthetic stream-connect, not reference Connect unary/stream peer. Generic json/protobuf serializers exist, so absence of raw data encoding is NOT asserted; an explicit Connect unary unframed + protocol header/status/compression/streaming contract is incomplete."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core protocol / transport",
+        "decision": "P06 confirmed Connect always-framed branch; explicit unary unframed JSON/Protobuf and full stream end/error/compression contract missing. Preserve existing finite framing; gRPC peer is not Connect proof.",
+        "oracle_required": "Independent Connect peer exact unary raw media/headers and framed stream, end error/status/compression/cancel; wrong envelope or unauthorized operation denied.",
+        "next": "P09/P13/P17",
+        "work_cluster": "rpc-stream",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[C04.3]",
+          "exact_reexecuted_coverage_test_ids": [],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": "p06.records[C04.3]",
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      },
+      {
+        "id": "D02.3",
+        "capability": "internal filters",
+        "historical_category": "U",
+        "criteria_sha256": "078aec0dabb112035211207b6e7b44f7474bcf0d21395f81aa1712c3af1aacc8",
+        "criteria_ref": "SRC-02 ACCEPTANCE-DESIGN-v3.0.md §D02.3 (unchanged verified document and all-168 aggregate)",
+        "source_ref": {
+          "wheel": "0.2.7.dev13; SHA256 12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+          "source_build_commit": "1a748741f0ca26fc6de541c66a7a735819b936ba",
+          "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
+          "anchors": [
+            "read_plan.py:445-490,883,1111-1165",
+            "test_v2_bindings.py:141 onward; blob 89aa55ac6410f41756a1a6baeec482715861c884"
+          ],
+          "prior_observation": "Line 490 requires terminal mapping.keys()==rule.filters.keys(); line 883 constructs fields from every mapped filter. An internal-only declared input filter cannot be omitted from terminal wire mapping under that validator. Bindings.test_classification tests PUBLIC/SECRET/INTERNAL response-source binding classifications and salted receipts, not an internal-only input filter or exact post-projection set. Its S177 pass is unrelated to the missing behavior."
+        },
+        "classification": "IMPLEMENTATION_SCOPE_GAP",
+        "layer": "Core technical filter / projection",
+        "decision": "P06 confirmed terminal mapping.keys()==rule.filters.keys() and all mapped filters emitted. Separate explicitly approved internal technical input from wire mapping; no semantic inference.",
+        "oracle_required": "Independent peer receives only wire-mapped fields; exact before/after records and order, invalid/unknown filter denied, internal value never leaks or silently ignored.",
+        "next": "P17",
+        "work_cluster": "public-projection",
+        "restriction_families": [],
+        "evidence": {
+          "historical_coverage_ref": "p05.requirement_crosswalk[D02.3]",
+          "exact_reexecuted_coverage_test_ids": [
+            {
+              "evidence": "S177",
+              "ids": [
+                "test_v2_bindings.Bindings.test_classification"
+              ]
+            }
+          ],
+          "s177_log_confirmed_ids": [],
+          "additional_related_evidence": null,
+          "p06_record_ref": "p06.records[D02.3]",
+          "limits": "Existing proof retained within source/installed/owner/reference scope. No new runtime execution, not all old raw peer traces reopened; absence of an independent trace is not itself code failure."
+        },
+        "acceptance": "UNCHANGED_NOT_PASS",
+        "new_tests": 0
+      }
+    ],
+    "conditional_attachments": [
+      {
+        "id": "B08.1",
+        "criteria_sha256": "514400b864ef14867add3f5261fc9364bc9d876d97962ea7315d08adc68511df",
+        "classification": "CONSUMER_OR_CONTEXT_BLOCKED",
+        "included_in_50": false,
+        "source": [
+          "read_payload.py:404-416,864-880",
+          "read_plan.py:1111-1132",
+          "test_v2_vectors.py:89-130; blob 06e5c548d3cf7959d69ffb9eb34308a9b21f74a1"
+        ],
+        "existing_evidence": "Opaque path returns length/hash/media/disposition, not PDF bytes delivery to a parser. Historical Attachments.test_wire labels arbitrary b'\\x00\\xffbinary fixture\\r\\n' as PDF, checks digest/MIME/disposition/tampering. This is valid metadata plumbing evidence only; not a valid or damaged PDF oracle. V3 permits metadata only if the approved contract explicitly says so.",
+        "decision": "Required row retained; consumer/approved representation not established. Do not invent PDF parser or OCR. If processing is required, bytes delivery is a static scope gap; if metadata-only approved, verify genuine fixture and applicable boundary.",
+        "oracle": "Approved existing consumer or explicit metadata-only contract; independent valid PDF fixture/digest and text/table output where required; malformed/over-budget/absent-consumer fail or BLOCKED.",
+        "route": "P13/P17 only if approved consumer/representation identified; otherwise remain BLOCKED_REQUIRED",
+        "acceptance": "UNCHANGED_NOT_PASS"
+      },
+      {
+        "id": "B08.2",
+        "criteria_sha256": "31c51f634668c1868889691be808b9d585a922438bb5c8401dc6d2eedd6bedcc",
+        "classification": "CONSUMER_OR_CONTEXT_BLOCKED",
+        "included_in_50": false,
+        "source": [
+          "read_payload.py:404-416,864-880",
+          "read_plan.py:1111-1132",
+          "test_v2_vectors.py:89-130; blob 06e5c548d3cf7959d69ffb9eb34308a9b21f74a1"
+        ],
+        "existing_evidence": "Same arbitrary bytes labelled DOCX; no genuine XLSX/DOCX cell/field output or safe ZIP expansion/path handling. The current opaque route intentionally never opens supplied filename or contents.",
+        "decision": "Required row retained; BLOCKED pending approved existing consumer and representation. No new parser or editing platform. Do not credit metadata as extraction.",
+        "oracle": "Independent genuine OpenXML fixture with distinct cells/fields and exact delivered bytes; existing consumer expected cell coordinates/values; malformed ZIP, expansion, path traversal and macro policy at the responsible layer.",
+        "route": "P13/P17 only if approved consumer/representation identified; otherwise remain BLOCKED_REQUIRED",
+        "acceptance": "UNCHANGED_NOT_PASS"
+      },
+      {
+        "id": "B08.3",
+        "criteria_sha256": "5e9f4e52ad3a76eb5137ac53377b2ae0a30d2f3c913f0d42318f3894ff1c29a0",
+        "classification": "CONSUMER_OR_CONTEXT_BLOCKED",
+        "included_in_50": false,
+        "source": [
+          "read_payload.py:404-416,864-880",
+          "read_plan.py:1111-1132",
+          "test_v2_vectors.py:89-130; blob 06e5c548d3cf7959d69ffb9eb34308a9b21f74a1"
+        ],
+        "existing_evidence": "Same arbitrary bytes labelled PNG; no genuine PNG/JPEG decoder, dimensions or decoded-dimension bound. Only approved byte hash/media/disposition plumbing supported by historical method.",
+        "decision": "Required row retained; BLOCKED pending approved image consumer. No semantic analysis or OCR. Metadata-only mode must not pretend to verify dimensions.",
+        "oracle": "Known valid PNG/JPEG bytes/digest/dimensions, approved existing consumer delivery, malformed/MIME mismatch/decoded dimensions over approved budget.",
+        "route": "P13/P17 only if approved consumer/representation identified; otherwise remain BLOCKED_REQUIRED",
+        "acceptance": "UNCHANGED_NOT_PASS"
+      }
+    ],
+    "additional_context_blocker": {
+      "id": "E03.3",
+      "ref": "p06.records[E03.3]",
+      "route": "P12",
+      "state": "BLOCKED until approved real browser context; not in 50"
+    },
+    "family_map": [
+      {
+        "family": "R01",
+        "historical_requirement_ids": [
+          "E03.1",
+          "E03.2",
+          "U06"
+        ],
+        "p07_linked_ids": [],
+        "existing_action_ref": "findings[R01].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R02",
+        "historical_requirement_ids": [
+          "E03.1",
+          "U06"
+        ],
+        "p07_linked_ids": [],
+        "existing_action_ref": "findings[R02].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R03",
+        "historical_requirement_ids": [
+          "E03.1",
+          "E03.2",
+          "U06"
+        ],
+        "p07_linked_ids": [],
+        "existing_action_ref": "findings[R03].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R04",
+        "historical_requirement_ids": [
+          "E03.1",
+          "A02.1",
+          "U06"
+        ],
+        "p07_linked_ids": [],
+        "existing_action_ref": "findings[R04].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R05",
+        "historical_requirement_ids": [
+          "E02.4",
+          "E04.1",
+          "F03.1",
+          "U06"
+        ],
+        "p07_linked_ids": [],
+        "existing_action_ref": "findings[R05].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R06",
+        "historical_requirement_ids": [
+          "B06.1",
+          "B05.1",
+          "B09.1",
+          "F01.1",
+          "U03"
+        ],
+        "p07_linked_ids": [
+          "F01.1",
+          "U03"
+        ],
+        "existing_action_ref": "findings[R06].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R07",
+        "historical_requirement_ids": [
+          "D03.1",
+          "D03.2",
+          "D03.3",
+          "G05.1",
+          "U05"
+        ],
+        "p07_linked_ids": [
+          "D03.1",
+          "U05"
+        ],
+        "existing_action_ref": "findings[R07].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R08",
+        "historical_requirement_ids": [
+          "D05.1",
+          "A05.6",
+          "U08"
+        ],
+        "p07_linked_ids": [
+          "A05.6",
+          "D05.1",
+          "U08"
+        ],
+        "existing_action_ref": "findings[R08].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R09",
+        "historical_requirement_ids": [
+          "E03.1",
+          "U06"
+        ],
+        "p07_linked_ids": [],
+        "existing_action_ref": "findings[R09].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R10",
+        "historical_requirement_ids": [
+          "E03.1",
+          "E03.2",
+          "G04.1",
+          "G06.1",
+          "U06",
+          "U12"
+        ],
+        "p07_linked_ids": [],
+        "existing_action_ref": "findings[R10].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R11",
+        "historical_requirement_ids": [
+          "B01.1",
+          "B03.1",
+          "G01.1",
+          "G04.1",
+          "U10"
+        ],
+        "p07_linked_ids": [],
+        "existing_action_ref": "findings[R11].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R12",
+        "historical_requirement_ids": [
+          "F01.2",
+          "F02.2",
+          "F02.3",
+          "U07"
+        ],
+        "p07_linked_ids": [
+          "U07"
+        ],
+        "existing_action_ref": "findings[R12].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R13",
+        "historical_requirement_ids": [
+          "A04.2",
+          "E02.5",
+          "U02",
+          "U06"
+        ],
+        "p07_linked_ids": [
+          "A04.2",
+          "E02.5",
+          "U02"
+        ],
+        "existing_action_ref": "findings[R13].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R14",
+        "historical_requirement_ids": [
+          "A05.4",
+          "A05.6",
+          "U02",
+          "U08"
+        ],
+        "p07_linked_ids": [
+          "A05.4",
+          "A05.6",
+          "U02",
+          "U08"
+        ],
+        "existing_action_ref": "findings[R14].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R15",
+        "historical_requirement_ids": [
+          "B02.1",
+          "D02.1",
+          "U03"
+        ],
+        "p07_linked_ids": [
+          "B02.1",
+          "U03"
+        ],
+        "existing_action_ref": "findings[R15].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R16",
+        "historical_requirement_ids": [
+          "E02.2",
+          "E02.3",
+          "E02.5",
+          "U06"
+        ],
+        "p07_linked_ids": [
+          "E02.5"
+        ],
+        "existing_action_ref": "findings[R16].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R17",
+        "historical_requirement_ids": [
+          "A02.3",
+          "F03.2",
+          "U06",
+          "U07"
+        ],
+        "p07_linked_ids": [
+          "A02.3",
+          "F03.2",
+          "U07"
+        ],
+        "existing_action_ref": "findings[R17].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R18",
+        "historical_requirement_ids": [
+          "B06.8",
+          "C09.2",
+          "U03",
+          "U04"
+        ],
+        "p07_linked_ids": [
+          "B06.8",
+          "C09.2",
+          "U03",
+          "U04"
+        ],
+        "existing_action_ref": "findings[R18].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R19",
+        "historical_requirement_ids": [
+          "B06.10",
+          "C09.1",
+          "U03"
+        ],
+        "p07_linked_ids": [
+          "C09.1",
+          "U03"
+        ],
+        "existing_action_ref": "findings[R19].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R20",
+        "historical_requirement_ids": [
+          "B06.11",
+          "C09.1",
+          "G05.3",
+          "U03"
+        ],
+        "p07_linked_ids": [
+          "B06.11",
+          "C09.1",
+          "G05.3",
+          "U03"
+        ],
+        "existing_action_ref": "findings[R20].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R21",
+        "historical_requirement_ids": [
+          "B07.5",
+          "U03"
+        ],
+        "p07_linked_ids": [
+          "U03"
+        ],
+        "existing_action_ref": "findings[R21].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R22",
+        "historical_requirement_ids": [
+          "B07.8",
+          "B07.9",
+          "U03"
+        ],
+        "p07_linked_ids": [
+          "U03"
+        ],
+        "existing_action_ref": "findings[R22].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R23",
+        "historical_requirement_ids": [
+          "C02.4",
+          "U04",
+          "U06"
+        ],
+        "p07_linked_ids": [
+          "C02.4",
+          "U04"
+        ],
+        "existing_action_ref": "findings[R23].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R24",
+        "historical_requirement_ids": [
+          "C03.2",
+          "C08.1",
+          "U04"
+        ],
+        "p07_linked_ids": [
+          "C03.2",
+          "U04"
+        ],
+        "existing_action_ref": "findings[R24].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R25",
+        "historical_requirement_ids": [
+          "C08.2",
+          "C05.2",
+          "U04"
+        ],
+        "p07_linked_ids": [
+          "C05.2",
+          "U04"
+        ],
+        "existing_action_ref": "findings[R25].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R26",
+        "historical_requirement_ids": [
+          "F02.1",
+          "F02.3",
+          "U07"
+        ],
+        "p07_linked_ids": [
+          "F02.1",
+          "U07"
+        ],
+        "existing_action_ref": "findings[R26].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R27",
+        "historical_requirement_ids": [
+          "F03.3",
+          "F03.5",
+          "U07"
+        ],
+        "p07_linked_ids": [
+          "U07"
+        ],
+        "existing_action_ref": "findings[R27].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R28",
+        "historical_requirement_ids": [
+          "F03.1",
+          "F03.4",
+          "U07"
+        ],
+        "p07_linked_ids": [
+          "F03.4",
+          "U07"
+        ],
+        "existing_action_ref": "findings[R28].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R29",
+        "historical_requirement_ids": [
+          "A03.1",
+          "A03.2",
+          "A03.3",
+          "U02"
+        ],
+        "p07_linked_ids": [
+          "A03.1",
+          "A03.2",
+          "U02"
+        ],
+        "existing_action_ref": "findings[R29].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R30",
+        "historical_requirement_ids": [
+          "B07.4",
+          "U03"
+        ],
+        "p07_linked_ids": [
+          "B07.4",
+          "U03"
+        ],
+        "existing_action_ref": "findings[R30].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R31",
+        "historical_requirement_ids": [
+          "E05.1",
+          "E05.2",
+          "F02.1",
+          "U07"
+        ],
+        "p07_linked_ids": [
+          "F02.1",
+          "U07"
+        ],
+        "existing_action_ref": "findings[R31].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R32",
+        "historical_requirement_ids": [
+          "B04.1",
+          "B04.2",
+          "B06.11",
+          "U03"
+        ],
+        "p07_linked_ids": [
+          "B06.11",
+          "U03"
+        ],
+        "existing_action_ref": "findings[R32].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R33",
+        "historical_requirement_ids": [
+          "B09.1",
+          "F01.1",
+          "U03"
+        ],
+        "p07_linked_ids": [
+          "F01.1",
+          "U03"
+        ],
+        "existing_action_ref": "findings[R33].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R34",
+        "historical_requirement_ids": [
+          "B07.7",
+          "U03"
+        ],
+        "p07_linked_ids": [
+          "U03"
+        ],
+        "existing_action_ref": "findings[R34].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R35",
+        "historical_requirement_ids": [
+          "B06.6",
+          "B06.7",
+          "C06.1",
+          "U04"
+        ],
+        "p07_linked_ids": [
+          "U04"
+        ],
+        "existing_action_ref": "findings[R35].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      },
+      {
+        "family": "R36",
+        "historical_requirement_ids": [
+          "F01.2",
+          "B05.3",
+          "U07"
+        ],
+        "p07_linked_ids": [
+          "U07"
+        ],
+        "existing_action_ref": "findings[R36].p05",
+        "status": "RETAIN_EXISTING_FAMILY_STATUS_NO_CLOSURE",
+        "note": "Historical relationship is not direct proof. Family work outside queue remains open; no new family ID or replacement of original 124 links."
+      }
+    ],
+    "work_clusters": [
+      {
+        "id": "resource-budget",
+        "action": "P08 primary: pre-allocation and cumulative approved resource/work accounting, no arbitrary caps.",
+        "requirement_ids": [
+          "A05.6",
+          "D05.1"
+        ]
+      },
+      {
+        "id": "resource-stream",
+        "action": "P08 before P09: compression resource checks feed native streaming; reuse codec evidence.",
+        "requirement_ids": [
+          "A05.4"
+        ]
+      },
+      {
+        "id": "stream-transport",
+        "action": "P09 primary: shared native producer/consumer lifecycle, isolation, cancel and backpressure.",
+        "requirement_ids": [
+          "A01.3",
+          "A01.4",
+          "A04.1",
+          "B06.8",
+          "B06.11",
+          "C09.1"
+        ]
+      },
+      {
+        "id": "proxy-negotiation",
+        "action": "P09: historical tunnel trace first, targeted peer residual only.",
+        "requirement_ids": [
+          "A01.6"
+        ]
+      },
+      {
+        "id": "trailers-binding",
+        "action": "P09/P12: terminal-event evidence and dependent binding share witness.",
+        "requirement_ids": [
+          "A04.2",
+          "E02.5"
+        ]
+      },
+      {
+        "id": "ordered-controls",
+        "action": "P08/P12: common multimap and approved browser-reference semantics.",
+        "requirement_ids": [
+          "A02.2",
+          "D01.1",
+          "D03.1"
+        ]
+      },
+      {
+        "id": "destination-provenance",
+        "action": "P11 then P16: exact scope with independent source provenance, dynamic approved values.",
+        "requirement_ids": [
+          "A02.3",
+          "F03.2"
+        ]
+      },
+      {
+        "id": "header-mime",
+        "action": "P09/P13/P17: per-header/media negotiated semantics and reference decoder.",
+        "requirement_ids": [
+          "A03.1",
+          "A03.2",
+          "F01.1"
+        ]
+      },
+      {
+        "id": "octet-contract",
+        "action": "P13/P17: approved binary representation/consumer, distinct from opaque metadata.",
+        "requirement_ids": [
+          "B01.2"
+        ]
+      },
+      {
+        "id": "schema-work",
+        "action": "P10 after P08: local JSON Schema correctness and evaluation work.",
+        "requirement_ids": [
+          "B02.1"
+        ]
+      },
+      {
+        "id": "typed-codecs",
+        "action": "P13/P17: explicit typed codec contracts and independent SDK vectors.",
+        "requirement_ids": [
+          "B07.4",
+          "B07.10",
+          "B07.13"
+        ]
+      },
+      {
+        "id": "graphql",
+        "action": "P15 plus P09 native stream dependency; reuse existing AST/patch evidence.",
+        "requirement_ids": [
+          "C02.1",
+          "C02.3",
+          "C02.4"
+        ]
+      },
+      {
+        "id": "jsonrpc-batch",
+        "action": "P15: notification-only and correlated read-only batch.",
+        "requirement_ids": [
+          "C03.2"
+        ]
+      },
+      {
+        "id": "rpc-stream",
+        "action": "P09/P13/P17/P18: shared transport, distinct gRPC/Flight/Connect protocol oracles and nonbank integration.",
+        "requirement_ids": [
+          "C04.1",
+          "C04.4",
+          "G05.3",
+          "C04.3"
+        ]
+      },
+      {
+        "id": "odata-batch",
+        "action": "P15: OData-specific version, correlation and member budget evidence.",
+        "requirement_ids": [
+          "C05.2"
+        ]
+      },
+      {
+        "id": "legacy-reference",
+        "action": "P14: legitimate independent reference prerequisite, no hidden PASS.",
+        "requirement_ids": [
+          "C07.2",
+          "C07.3"
+        ]
+      },
+      {
+        "id": "durable-resume",
+        "action": "P09/P16: actual reconnect and authorized cross-run persistence/dedup.",
+        "requirement_ids": [
+          "C09.2",
+          "F03.4"
+        ]
+      },
+      {
+        "id": "trusted-extension",
+        "action": "P13: C10.1 implementation, U11 global oracle remains separately tracked.",
+        "requirement_ids": [
+          "C10.1"
+        ]
+      },
+      {
+        "id": "public-projection",
+        "action": "P17: explicit technical filters and exact public projection/secret provenance.",
+        "requirement_ids": [
+          "F02.1",
+          "D02.3"
+        ]
+      },
+      {
+        "id": "independent-gates",
+        "action": "P18/P19/P20: freeze inventory and preserve scoped P03 evidence; no automatic acceptance.",
+        "requirement_ids": [
+          "U01",
+          "U13"
+        ]
+      },
+      {
+        "id": "composite-gates",
+        "action": "Aggregate child-row evidence; not seven extra product changes. Full V3 dependencies beyond P07 stay open.",
+        "requirement_ids": [
+          "U02",
+          "U03",
+          "U04",
+          "U05",
+          "U07",
+          "U08",
+          "U11"
+        ]
+      }
+    ],
+    "guards": [
+      "P05/P06 historical categories, criteria, family links and prior evidence retained. No promotion to product PASS.",
+      "Classification counts are obligations, not distinct bugs; clusters are routing groups, not new tasks or acceptance denominators.",
+      "P07 decision does not replace independent oracle or owner acceptance. A10 Q07 and full 165 required, 3 NA, all 36 family decisions, final gates remain open.",
+      "No product source/test/harness/criteria change, no fresh test, no CI request, no build, no live dispatch, no merge/release. Only existing ledger metadata updated; automatic CI if configured is not product validation.",
+      "P08 primary priority resource work; start only after explicit owner P07 acceptance and authorization."
     ]
   }
 }
