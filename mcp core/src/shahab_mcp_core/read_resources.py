@@ -94,7 +94,11 @@ class BoundedBytes:
         if self.owner is None:return bytes(self.data)
         check(not self._closed)
         try:
-            return self.owner.copy_bytes(memoryview(self.data)[:self._size])
+            # Release both borrowed views even when reserve_managed raises:
+            # an exception traceback may retain the argument object.
+            with memoryview(self.data) as backing:
+                with backing[:self._size] as view:
+                    return self.owner.copy_bytes(view)
         finally:self.close()
 
     def close(self):

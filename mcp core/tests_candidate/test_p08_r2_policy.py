@@ -11,13 +11,27 @@ GZIP=bytes.fromhex("1f8b08000000000002ffab56ca2c49cd2d56b28aae56ca4bcc4d55b2522a
 WIRE=bytes.fromhex("789c93efe6600001a6ffabc34ee9789ed50ddbd4b52eec94f719dfd04d415a7e67744f7886aeeabd1a78ca7bad46e0a653da674fae6465e08b79b05f13a80900dd701897")
 SMALL_WIRE=bytes.fromhex("789c93efe6600001a6ffabd7b13238ef5fb69809c8030039f2055f")
 
-def rule(in_total=10000,out_total=10000,inter=61):
+def rule(in_total=10000,out_total=10000,inter=61,*,managed=10):
     return {"resources":{},"steps":[{"id":"s","wire":{"request":["gzip","deflate"],"response":["gzip","deflate"]}}],
             "resource_policy_v1":{"version":1,"step_limits":{"s":{"representation_bytes":41,"encode_intermediate_bytes":[61],"decode_intermediate_bytes":[inter]}},
-                                  "codec_input_bytes_total":in_total,"codec_output_bytes_total":out_total,"managed_live_bytes":10,
+                                  "codec_input_bytes_total":in_total,"codec_output_bytes_total":out_total,"managed_live_bytes":managed,
                                   "runtime_memory":{"backend":"linux_cgroup_v2","memory_max_bytes":1000000,"swap_max_bytes":0}}}
 
+# 4096 is an independent fixture allowance for the codec-axis probes,
+# not a product capacity or an accepted replacement for any fixed limit.
+# The separate managed-axis probe still uses the original exact 10 bytes.
 class Policy(unittest.TestCase):
+    def test_codec_rejects_original_ten_byte_managed_limit(self):
+        for direction in ("encode","decode"):
+            b=R2Budget(validate_resource_policy(rule()))
+            with self.subTest(direction=direction), self.assertRaises(ValueError):
+                if direction=="encode":
+                    read_wire.encode(PLAIN,["gzip","deflate"],limit=68,stage_limits=[61],stage_budget=b)
+                else:
+                    read_wire.decode(WIRE,["gzip","deflate"],41,100,budget=b,stage_limits=[61])
+            self.assertLessEqual(b.peak,10)
+            self.assertFalse(b.managed_verified)
+
     def test_exact_shape_and_legacy(self):
         r=rule()
         self.assertEqual(validate_resource_policy(r),r["resource_policy_v1"])
@@ -51,7 +65,7 @@ class Policy(unittest.TestCase):
     def test_independent_intermediate_larger_than_final(self):
         self.assertEqual((len(WIRE),len(GZIP),len(PLAIN)),(68,61,41))
         for n in (21,22,23):
-            b=R2Budget(validate_resource_policy(rule(inter=n)))
+            b=R2Budget(validate_resource_policy(rule(inter=n,managed=4096)))
             if n==21:
                 with self.assertRaises(ValueError):
                     read_wire.decode(SMALL_WIRE,["gzip","deflate"],2,100,budget=b,stage_limits=[n])
@@ -62,7 +76,7 @@ class Policy(unittest.TestCase):
 
     def test_two_dispatch_work_and_failure_accounting(self):
         for limit in (203,204,205):
-            b=R2Budget(validate_resource_policy(rule(258,limit)))
+            b=R2Budget(validate_resource_policy(rule(258,limit,managed=4096)))
             self.assertEqual(read_wire.decode(WIRE,["gzip","deflate"],41,100,budget=b,stage_limits=[61]),PLAIN)
             if limit==203:
                 with self.assertRaises(ValueError):
@@ -72,7 +86,7 @@ class Policy(unittest.TestCase):
             self.assertEqual(b.used["codec_input_bytes_total"],258)
             # Even the rejected overflow sentinel was actually produced.
             self.assertEqual(b.used["codec_output_bytes_total"],204)
-        b=R2Budget(validate_resource_policy(rule(257,204)))
+        b=R2Budget(validate_resource_policy(rule(257,204,managed=4096)))
         read_wire.decode(WIRE,["gzip","deflate"],41,100,budget=b,stage_limits=[61])
         with self.assertRaises(ValueError):
             read_wire.decode(WIRE,["gzip","deflate"],41,100,budget=b,stage_limits=[61])
@@ -82,7 +96,7 @@ class Policy(unittest.TestCase):
     def test_encoding_and_decoding_share_total(self):
         # Independent gzip/deflate decoders, not candidate roundtrip.
         import gzip,zlib
-        b=R2Budget(validate_resource_policy(rule(231,231)))
+        b=R2Budget(validate_resource_policy(rule(231,231,managed=4096)))
         result=read_wire.encode(PLAIN,["gzip","deflate"],limit=68,stage_limits=[61],stage_budget=b)
         mid=zlib.decompress(result)
         self.assertEqual((len(result),len(mid)),(68,61))

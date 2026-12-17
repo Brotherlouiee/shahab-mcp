@@ -34,7 +34,7 @@ jobs:
           set -euo pipefail
           python -c "import site; from pathlib import Path; root=Path.cwd(); p=Path(site.getsitepackages()[0])/'shahab_p08_candidate.pth'; assert not p.exists(); p.write_text('\n'.join(str(root/x) for x in ('src','scripts','tests_candidate'))+'\n',encoding='utf-8')"
           python -I -c "import shahab_mcp_core, pathlib; assert pathlib.Path(shahab_mcp_core.__file__).resolve().is_relative_to(pathlib.Path.cwd()/'src')"
-      - name: P08 managed ownership and real guarded R2 flow
+      - name: P08 repaired managed ownership and real guarded R2 flow
         run: |
           set -euo pipefail
           python -B -c "import sys,unittest; from pathlib import Path; sys.path[:0]=['src','scripts','tests_candidate']; import shahab_mcp_core.source as s,shahab_mcp_core.read_wire as w; assert all(Path(m.__file__).resolve().is_relative_to(Path('src').resolve()) for m in (s,w)); suite=unittest.defaultTestLoader.loadTestsFromNames(['test_p08_managed_lifetime','test_p08_r2_policy','test_p08_payload_run_candidate.RunBudgetIntegration','test_p08_resource_candidate','test_p08_r2_e2e']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p08-r2-e2e.log"

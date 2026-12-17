@@ -91,3 +91,19 @@ class ManagedLifetime(unittest.TestCase):
         self.assertIn("fixture returned allocation before Core ownership",b.unverified_paths)
         del value;b.collect_copies()
         self.assertEqual(b.live,0)
+
+
+    def test_failed_finish_does_not_keep_internal_view_in_traceback(self):
+        b=budget(9);token=b.activate()
+        try:
+            sink=BoundedBytes(4);sink.extend(b"abcd")
+            try:
+                sink.finish()
+            except ValueError as exc:
+                # The traceback remains alive here; only an actual external
+                # alias may keep the underlying backing charged.
+                self.assertIsNotNone(exc.__traceback__)
+                self.assertEqual(b.live,0)
+                self.assertEqual(b.copies,[])
+            else:self.fail("insufficient managed capacity accepted")
+        finally:b.close_managed();b.deactivate(token)

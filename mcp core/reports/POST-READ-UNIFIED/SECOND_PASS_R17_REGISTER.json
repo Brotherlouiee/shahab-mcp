@@ -21115,14 +21115,36 @@
         }
       },
       "r2_e2e_candidate": {
-        "status": "GUARDED_ACTUAL_PROCESSING_AND_SETTLEMENT_PROBE_PENDING",
+        "status": "REPAIR_PENDING_CI",
         "changes": [
           "Retired backing remains reserved through external aliases; immutable native/transport outputs acquired with actual backing charge and explicitly unverified preallocation; Zstd retained output uses managed sink.",
           "Per-dispatch and per-stage direction, ordinal, codec, actual input/output, outcome in R2 receipt; native readback at final settlement.",
           "Gated actual Core adapter and Host IPC against independent synthetic compressed peer; exact independent gzip/zlib stage counters, projection and cleanup; intentionally no relaxation of incomplete managed-evidence denial.",
           "No cap changes; approved R2 says retain fixed maxima pending measured replacement and Q07 authority."
         ],
-        "residual": "Full preallocation/lifetime proof for opaque/native/transport returned buffers and document parser remains unverified. Actual positive contract settlement is not represented as achieved."
+        "residual": "Full preallocation/lifetime proof for opaque/native/transport returned buffers and document parser remains unverified. Actual positive contract settlement is not represented as achieved.",
+        "failed_ci": {
+          "run": 50129941829,
+          "commit": "acc96ef38c91d8b16b6a3f2c6d794791381da1b0",
+          "linux": {
+            "job": 154574231289,
+            "methods": 24,
+            "failures": 1,
+            "errors": 3,
+            "skipped": 1
+          },
+          "windows": {
+            "job": 154574231733,
+            "methods": 24,
+            "failures": 1,
+            "errors": 3
+          },
+          "causes": [
+            "Internal memoryview survives failed finish in traceback and retains 5-byte backing reservation. Explicitly release both temporary views before close; assert while traceback is alive.",
+            "Three codec-axis tests retained a 10-byte fixture cap from an earlier logical-counter-only implementation; actual managed accounting correctly rejects that allowance. Isolate codec-axis tests with 4096 fixture bytes and preserve all original input/output/intermediate assertions, original 10-byte schedule, and add explicit 10-byte codec rejection test."
+          ],
+          "scope": "No approved policy or product ceiling changed. Failed runs preserved. No claim of R2 acceptance."
+        }
       }
     }
   }
