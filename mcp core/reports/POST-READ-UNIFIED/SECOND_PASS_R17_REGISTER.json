@@ -19365,7 +19365,7 @@
   },
   "p08": {
     "revision": "P08-DESIGN-01",
-    "status": "PARTIAL_R2_CORE_HOST_CANDIDATE_PENDING_RUNTIME_AND_CI",
+    "status": "PARTIAL_R2_SOURCE_VERIFIED_RUNTIME_AND_MANAGED_MEMORY_OPEN",
     "date": "2026-12-17",
     "baseline": {
       "pr": 22,
@@ -20366,7 +20366,7 @@
     "final_resource_completion_v1": {
       "date": "2026-12-17",
       "mission": "P08-FINAL-RESOURCE-ENFORCEMENT-01 v1.0",
-      "status": "R2_CANDIDATE_IMPLEMENTATION_IN_PROGRESS",
+      "status": "R2_LOGICAL_CANDIDATE_VERIFIED_RUNTIME_IMPLEMENTATION_OPEN",
       "preflight": {
         "head": "ede5851cf88788c4308f53d5bbfb6cb06773f4c9",
         "branch": "mission/post-r17-valid-domain-implementation",
@@ -20988,13 +20988,90 @@
         "source_limit": "Official documentation describes hard commit limit and process private commit. Q&A response is supporting explanation, not documented kernel guarantee."
       },
       "r2_admission_hardening": {
-        "status": "PENDING_CI",
+        "status": "VERIFIED_TARGETED_SOURCE_BOTH_OS",
         "changes": [
           "Do not use legacy representation bound for R2 static materialization outside approved context; Host exact static body verification retained using R2 bounded encoder.",
           "Use authorized Host remaining deadline instead of inventing per-request timeout as whole-flow limit.",
           "Seal unresolved receipt state before cleanup; prevent subsequent open/reserve even for another worker; reject repeat settlement."
         ],
-        "new_test": "Synthetic reference Host controller tests actual state machine, explicitly not runtime enforcement."
+        "new_test": "Synthetic reference Host controller tests actual state machine, explicitly not runtime enforcement.",
+        "ci": {
+          "run": 50099762775,
+          "commit": "5dd684d2096da54ceadfe152d6f6f55d08ab93d9",
+          "linux": {
+            "job": 154467944752,
+            "methods": 13,
+            "pass": 13,
+            "artifact": 17136349361,
+            "sha256": "656b54f2a8225c1c9391db9b9d8d186c407bdd63e2f86343b8b34f4a96c15a45"
+          },
+          "windows": {
+            "job": 154467945446,
+            "methods": 13,
+            "pass": 13,
+            "artifact": 17138350111,
+            "sha256": "4b68ecf88dd69f29c55184c005ef81c5fe227718138462fce0e96e21395d8bf0"
+          },
+          "scope": "7 R2 policy/authority/logical methods and 6 affected existing Host and large/small tests; synthetic controller does not establish native enforcement."
+        }
+      },
+      "execution_result": {
+        "status": "PARTIAL_R2_LOGICAL_SOURCE_AND_WINDOWS_MEASUREMENT_VERIFIED_RUNTIME_GAP_OPEN",
+        "role": "Owner explicitly assigned implementation and execution to ChatGPT; no claim independent L3 or owner acceptance.",
+        "source_commit": "5dd684d2096da54ceadfe152d6f6f55d08ab93d9",
+        "source_files": [
+          "mcp core/scripts/test_host_authority.py",
+          "mcp core/src/shahab_mcp_core/read_flow.py",
+          "mcp core/src/shahab_mcp_core/read_plan.py",
+          "mcp core/src/shahab_mcp_core/read_resources.py",
+          "mcp core/src/shahab_mcp_core/read_wire.py",
+          "mcp core/src/shahab_mcp_core/source.py"
+        ],
+        "windows_measurement": "Resolved empirically: denied 256 MiB native commit left PrivateUsage exactly unchanged (8617984 bytes); historical Job peak increased to 277577728. No claim about undocumented kernel mechanism or multi-worker hard-envelope proof.",
+        "new_candidate_evidence": {
+          "r2_first_run_method_os": 40,
+          "admission_followup_method_os": 26,
+          "total_method_os": 66,
+          "pass": 66,
+          "windows_diagnostic_separate": 1,
+          "distinct_test_count_not_claimed": true,
+          "prior_22_evidence_not_recounted": true
+        },
+        "requirement_matrix": [
+          {
+            "id": "A05.6",
+            "status": "PARTIAL",
+            "done": "Independent intermediate limits and common stage output/input counters implemented and tested with same data at approved fixture boundaries.",
+            "remaining": "Actual runtime envelope, native scratch and simultaneous managed backing allocation proof."
+          },
+          {
+            "id": "D05.1",
+            "status": "PARTIAL",
+            "done": "Versioned policy structure, exact validation, representation bound, Host gate, shared accounting, legacy behavior, bounded failure/receipt gate tested.",
+            "remaining": "Complete real R2 positive-path runtime admission and measured replacement of affected fixed caps; no approved new production capacity."
+          },
+          {
+            "id": "A05.4/A05.5",
+            "status": "PARTIAL_RESOURCE_SUBSET",
+            "done": "Existing compression paths retained; separate stage limits and common counters.",
+            "remaining": "All affected native paths within verified hard envelope."
+          },
+          {
+            "id": "U08",
+            "status": "PARTIAL",
+            "done": "Missing runtime authority denies actual reference Host flow before dispatch; unresolved receipt seals flow and prevents subsequent admissions.",
+            "remaining": "Actual runtime cleanup/parent termination, full failure accounting and concurrent isolation under real backend."
+          }
+        ],
+        "blockers": [
+          "R2 receipt evidence_complete and managed_verified remain false in actual Core, intentionally preventing a successful new-policy result until proven; no valid end-to-end R2 success is claimed.",
+          "Trusted runtime controller interface exists; concrete controller/launcher integration and native/managed allocation enforcement remain unfinished. Available Linux environments have no delegated writable per-run cgroup; Windows diagnostic does not establish full product startup/descendant coverage.",
+          "Final independent exact Q02 pin and production capacity decisions not implied by R2 structure approval; independent L3 remains open."
+        ],
+        "acceptance": "NOT_READY_FOR_INDEPENDENT_P08_REVIEW",
+        "product_pass_promotions": 0,
+        "operational_tasks_accepted": 7,
+        "P09": "NOT_STARTED"
       }
     }
   }
