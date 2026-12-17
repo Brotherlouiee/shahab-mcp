@@ -19365,7 +19365,7 @@
   },
   "p08": {
     "revision": "P08-DESIGN-01",
-    "status": "V4_CRITERIA_DRAFT_PINNED_FOR_REVIEW_PRODUCT_IMPLEMENTATION_OPEN",
+    "status": "FIRST_RESOURCE_IMPLEMENTATION_CANDIDATE_PENDING_CROSS_PLATFORM_AND_RESIDUALS",
     "date": "2026-12-17",
     "baseline": {
       "pr": 22,
@@ -19601,12 +19601,15 @@
     "metrics": {
       "static_findings": 6,
       "proposed_behavior_groups": 6,
-      "source_edits": 0,
+      "source_edits": 5,
       "fresh_tests": 0,
       "product_acceptance_promotions": 0,
       "operational_tasks_accepted": 7,
       "task_total": 21,
-      "baseline_diagnostic_probes": 3
+      "baseline_diagnostic_probes": 3,
+      "local_candidate_test_methods": 8,
+      "local_candidate_pass": 8,
+      "local_candidate_not_run": 1
     },
     "limits": "No fresh runtime or native allocation measurements performed. Exact approved memory/work policy dimensions and justified capacity not independently pinned yet. Six proposed groups are not a frozen test count or acceptance denominator. Original source-audit provenance and P18–P20 gates remain open.",
     "baseline_diagnostic": {
@@ -19730,6 +19733,46 @@
       ],
       "implementation_status": "NOT_STARTED_Q02; exact detailed policy and pin not independently approved; locked runtime not available in chat",
       "note": "Contract draft has gate-compatible field layout; structural machine preflight not executed. Do not use as acceptance or final full-inventory freeze."
+    },
+    "implementation_candidate": {
+      "status": "PARTIAL_IMPLEMENTATION_NOT_ACCEPTED",
+      "baseline": "b839edfab1795e0eb7d6f8e073cabbc34ced6a01",
+      "owner_authorization": "2026-12-17: انجام بده دیگه; implementation inside existing approved V3 scope, no changed acceptance criteria or new externally visible limits. V4 draft remains distinct and unapproved as acceptance pin.",
+      "changes": [
+        "read_resources.py: caller-supplied logical budget and bounded byte buffer",
+        "read_fields.py: charge list count before expansion; lazy join/trim; incremental URL quoting; exact existing charset wire semantics; request cap applied during serialization",
+        "read_plan.py: effective min of rule and codec request limits for ordered body",
+        "read_wire.py: bounded zlib output chunks, overflow sentinel never retained, cumulative stage input and output accounting, partial charges retained for zlib/Zstd, raw/RLE Zstd block check, cancellation checkpoints",
+        "source.py: scoped SourceClient cumulative decode accounting and raw/decode deadline/cancel checks"
+      ],
+      "local_evidence": {
+        "runtime": "Python 3.13.5 Linux; not locked Python 3.12",
+        "method": "8 methods executed, all passed; Zstd test not run locally (module unavailable). All committed source and test Git blob IDs match bytes tested in local candidate.",
+        "source_and_test_blobs": {
+          "read_resources.py": "870b6dbb6b33092e600cfe6338c28af0c6c29d0e",
+          "read_fields.py": "2f109dd04bfa744bb3fd788fd9bd62f59d9b6275",
+          "read_plan.py": "14b01e03850ff4a1e52dd9196fa31a798b67c7cd",
+          "read_wire.py": "6211e8e5aa0ef9fd88c0eb48c4cadf5c8065038b",
+          "source.py": "119b94c109f35bba62990c070f647e15c882f19c",
+          "test_p08_resource_candidate.py": "2f8103edde238a307410bc775bff0b7dfa7e5531"
+        },
+        "examples": [
+          "10000-item list with limit 4: rejected with 0 item iteration",
+          "129 fields and 65539-byte valid form accepted when approved fixture limit permits",
+          "12 charset/value reference cases exact bytes and one-below rejection",
+          "15 zlib codec/size cases with truncation and bad suffix",
+          "multi-member stack, cumulative limit, overflow charge, cancellation, Brotli"
+        ]
+      },
+      "ci": "New targeted source-only two-OS workflow; historical canonical wheel workflow unchanged. No installed wheel rebuild or bank contact.",
+      "limits": [
+        "P08-B02 native codec/template/JSON/multipart preallocation remains unresolved.",
+        "UTF-7 one-shot compatibility path not fully allocation bounded; Python bytearray capacity/copy and native scratch not measured as process memory.",
+        "Brotli and compressed Zstd native allocation not proved; prior per-stage policy retained. Zstd local test unavailable; CI required.",
+        "No approved new run-wide memory/work ceiling introduced. Counters observed over scoped client; actual Host run policy integration, reservation lifecycle, and failure consumption across native codecs remain open.",
+        "CAPACITY constants unchanged pending necessity evidence/Q07; no safety bypass or arbitrary capacity increase.",
+        "Draft V4 contract and mutation lanes not executed; independent L3 not claimed."
+      ]
     }
   }
 }

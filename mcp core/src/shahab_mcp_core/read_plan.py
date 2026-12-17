@@ -860,7 +860,10 @@ def extract(source, doc, headers, changed):
 
 def representation_bytes(rule, step, fields):
     if step["codec"]["kind"] in ("ordered","payload"):
-        return read_fields.encode(step["codec"], fields, read_fields.limits(rule))
+        cap=read_fields.limits(rule)
+        if step["codec"]["kind"]=="ordered" and "wsdl" not in step:
+            cap={**cap,"request":min(cap["request"],rule["max_request_bytes"])}
+        return read_fields.encode(step["codec"], fields, cap)
     return encode_read(step["codec"], fields)
 
 

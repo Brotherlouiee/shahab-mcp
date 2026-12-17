@@ -1,7 +1,6 @@
 """Approved v4 field expressions. No evaluation, filesystem or external schema retrieval."""
 import codecs
 import json
-from urllib.parse import urlencode
 
 from jsonschema import Draft202012Validator
 
@@ -48,24 +47,36 @@ def charset(name):
     return codec.name
 
 
-def pairs(specs, values):
-    out = []
+def _pair_values(specs, values, budget=None):
+    """Iterate without materializing expanded fields; join/trim stay lazy."""
+    def charge(n):
+        if budget is not None:
+            budget.charge("fields", n)
+
     for spec in specs:
         if "field" in spec and spec["field"] not in values and spec.get("optional"):
             continue
         if "coordinates" in spec:
             prefix=spec["name"]+"." if spec["name"] else ""
-            out.extend((prefix+k,str(v)) for k,v in zip(("x","y"),spec["coordinates"]))
+            charge(2)
+            for k,v in zip(("x","y"),spec["coordinates"]):
+                yield prefix+k, lambda v=v: (str(v),)
             continue
-        if "value" in spec:
-            val = spec["value"]
-        elif "join" in spec:
-            val = spec["separator"].join(values[key] for key in spec["join"])
-        else:
-            val = values[spec["field"]]
+        if "join" in spec:
+            charge(1)
+            def joined(spec=spec):
+                for i,key in enumerate(spec["join"]):
+                    if i:
+                        yield spec["separator"]
+                    val=values[key]
+                    check(isinstance(val,str))
+                    yield val
+            yield spec["name"], joined
+            continue
+        val=spec["value"] if "value" in spec else values[spec["field"]]
         if "lookup" in spec:
             check(isinstance(val,str) and val in spec["lookup"])
-            val = spec["lookup"][val]
+            val=spec["lookup"][val]
         if "transform" in spec:
             transform=spec["transform"]
             if transform=="boolean":
@@ -76,17 +87,75 @@ def pairs(specs, values):
                 val=str(val)
             else:
                 check(transform=="trim" and isinstance(val,str))
-                val=val.strip()
-        for item in val if isinstance(val,list) else [val]:
+                charge(1)
+                def trimmed(val=val):
+                    start,end=0,len(val)
+                    while start<end and val[start].isspace():
+                        start+=1
+                    while end>start and val[end-1].isspace():
+                        end-=1
+                    for offset in range(start,end,256):
+                        yield val[offset:min(offset+256,end)]
+                yield spec["name"], trimmed
+                continue
+        items=val if isinstance(val,list) else (val,)
+        charge(len(items))
+        for item in items:
             check(type(item) in (str,int))
-            out.append((spec["name"],str(item)))
-    return out
+            yield spec["name"], lambda item=item: (str(item),)
+
+
+def pairs(specs, values):
+    return [(name,"".join(parts())) for name,parts in _pair_values(specs,values)]
+
+
+_QUOTED=tuple(bytes((n,)) if n in b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.-~"
+              else ("%%%02X" % n).encode("ascii") for n in range(256))
+
+
+def _quote_into(sink, parts, encoding):
+    # urllib.quote_plus selects its space behavior from the original text,
+    # not from incidental 0x20 bytes in a multibyte encoding.
+    space=False
+    length=0
+    for part in parts():
+        length+=len(part)
+        space=space or " " in part
+    if not length:
+        return  # quote_plus('') emits no BOM, even with UTF-16/32.
+    if encoding=="utf-7":
+        # CPython's UTF-7 incremental encoder does not preserve one-shot
+        # base64 run grouping. Preserve exact historical wire bytes. This
+        # compatibility branch has a precheck, but not full native scratch
+        # allocation accounting.
+        from urllib.parse import quote_plus
+        check(length<=sink.remaining)
+        sink.extend(quote_plus("".join(parts()),encoding=encoding,errors="strict").encode("ascii"))
+        return
+    encoder=codecs.getincrementalencoder(encoding)("strict")
+    def write(raw):
+        for byte in raw:
+            sink.extend(b"+" if space and byte==32 else _QUOTED[byte])
+    for part in parts():
+        for offset in range(0,len(part),256):
+            write(encoder.encode(part[offset:offset+256],final=False))
+    write(encoder.encode("",final=True))
 
 
 def ordered(codec, values, cap):
-    items = pairs(codec["pairs"], values)
-    check(len(items) <= cap["fields"])
-    return urlencode(items,encoding=charset(codec["charset"]),errors="strict").encode("ascii")
+    from .read_resources import ResourceBudget, BoundedBytes
+    budget=ResourceBudget({"fields":cap["fields"]})
+    sink=BoundedBytes(cap["request"])
+    encoding=charset(codec["charset"])
+    first=True
+    for name,parts in _pair_values(codec["pairs"],values,budget):
+        if not first:
+            sink.extend(b"&")
+        first=False
+        _quote_into(sink,lambda: (name,),encoding)
+        sink.extend(b"=")
+        _quote_into(sink,parts,encoding)
+    return sink.finish()
 
 
 def validate_schema(schema, depth):

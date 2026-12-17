@@ -105,21 +105,38 @@ def encode(raw,codes):
     return raw
 
 
-def _gzip_members(raw, ceiling):
-    # RFC 1952 members share one output budget. Limit the amount copied
-    # into zlib.unused_data for streams containing many small members.
-    out = bytearray()
-    offset = 0
+def _inflate(raw, ceiling, wbits, members=False, checkpoint=None, budget=None):
+    """Bound each zlib output call; a one-byte sentinel detects overflow.
+
+    The sentinel is never retained. Input slices and output chunks are bounded
+    implementation buffers, not limits on the accepted entity length.
+    """
+    from .read_resources import BoundedBytes
+    out=BoundedBytes(ceiling)
+    offset=0
     while True:
-        decoder = zlib.decompressobj(31)
+        decoder=zlib.decompressobj(wbits)
         while not decoder.eof:
-            check(offset < len(raw))
-            chunk = raw[offset:offset + 16384]
-            out.extend(decoder.decompress(chunk, ceiling - len(out) + 1))
-            check(len(out) <= ceiling)
-            offset += len(chunk) - len(decoder.unused_data)
-        if offset == len(raw):
-            return bytes(out)
+            if checkpoint is not None:
+                checkpoint()
+            piece=raw[offset:offset+16384]
+            decoded=decoder.decompress(piece,min(16384,out.remaining+1))
+            if budget is not None:
+                admitted=min(len(decoded),out.remaining)
+                budget.charge("decoded_stage_bytes",admitted)
+                if len(decoded)>admitted:
+                    budget.charge("decode_overflow_probe_bytes",len(decoded)-admitted)
+            out.extend(decoded)
+            consumed=len(piece)-max(len(decoder.unconsumed_tail),len(decoder.unused_data))
+            check(consumed>=0 and (consumed or decoded or decoder.eof))
+            offset+=consumed
+        if offset==len(raw):
+            return out.finish()
+        check(members)
+
+
+def _gzip_members(raw, ceiling, checkpoint=None, budget=None):
+    return _inflate(raw,ceiling,31,True,checkpoint,budget)
 
 
 # RFC 9659 section 3: zstd HTTP content coding uses windows up to 8 MiB.
@@ -129,7 +146,7 @@ def _gzip_members(raw, ceiling):
 _ZSTD_WINDOW_BYTES = 8 * 1024 * 1024
 
 
-def _zstd_frames(raw, ceiling):
+def _zstd_frames(raw, ceiling, checkpoint=None, budget=None):
     """RFC 8878 frame sequences; feed whole bounded blocks to native zstd.
 
     The framing walk only determines byte boundaries. Native libzstd still
@@ -142,12 +159,19 @@ def _zstd_frames(raw, ceiling):
     offset = 0
 
     def append(decoded):
+        if budget is not None:
+            admitted=min(len(decoded),ceiling-len(out))
+            budget.charge("decoded_stage_bytes",admitted)
+            if len(decoded)>admitted:
+                budget.charge("decode_overflow_probe_bytes",len(decoded)-admitted)
         check(len(decoded) <= ceiling - len(out))
         out.extend(decoded)
 
     check(bool(raw))
     try:
         while offset < len(raw):
+            if checkpoint is not None:
+                checkpoint()
             check(len(raw) - offset >= 4)
             magic = int.from_bytes(raw[offset:offset + 4], "little")
             if 0x184D2A50 <= magic <= 0x184D2A5F:
@@ -172,11 +196,15 @@ def _zstd_frames(raw, ceiling):
             append(decoder.decompress(raw[offset:offset + header_size]))
             offset += header_size
             while True:
+                if checkpoint is not None:
+                    checkpoint()
                 check(len(raw) - offset >= 3 and not decoder.eof)
                 block = int.from_bytes(raw[offset:offset + 3], "little")
                 last, kind, size = bool(block & 1), (block >> 1) & 3, block >> 3
                 # RFC block maximum is 128 KiB, not a product-specific cap.
                 check(kind != 3 and size <= 128 * 1024)
+                if kind in (0,1):
+                    check(size <= ceiling - len(out))
                 end = offset + 3 + (1 if kind == 1 else size)
                 check(end <= len(raw))
                 append(decoder.decompress(raw[offset:end]))
@@ -196,25 +224,42 @@ def _zstd_frames(raw, ceiling):
     return bytes(out)
 
 
-def decode(raw,codes,limit,ratio):
+def decode(raw,codes,limit,ratio,*,budget=None,checkpoint=None):
+    """Keep existing per-stage/ratio policy; optionally account shared work.
+
+    decoded_stage_bytes counts every stage output, not just the final entity.
+    decode_input_bytes counts each stage input. Limits for these dimensions
+    are optional, explicitly supplied by the caller, never invented here.
+    """
+    from .read_resources import ResourceBudget
+    if budget is None:
+        budget=ResourceBudget()
     ceiling=min(limit,ratio*len(raw))
     for code in reversed(codes):
+        if checkpoint is not None:
+            checkpoint()
+        budget.charge("decode_input_bytes",len(raw))
+        available=budget.remaining("decoded_stage_bytes",ceiling)
         if code=="gzip":
-            raw=_gzip_members(raw,ceiling)
+            raw=_gzip_members(raw,available,checkpoint,budget)
         elif code in ("deflate","raw-deflate"):
-            decoder=zlib.decompressobj({"deflate":15,"raw-deflate":-15}[code])
-            raw=decoder.decompress(raw,ceiling+1)
-            check(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail)
+            raw=_inflate(raw,available,15 if code=="deflate" else -15,checkpoint=checkpoint,budget=budget)
         elif code=="br":
             import brotli
             decoder=brotli.Decompressor()
-            raw=decoder.process(raw,output_buffer_limit=ceiling+1)
+            raw=decoder.process(raw,output_buffer_limit=available+1)
+            admitted=min(len(raw),available)
+            budget.charge("decoded_stage_bytes",admitted)
+            if len(raw)>admitted:
+                budget.charge("decode_overflow_probe_bytes",len(raw)-admitted)
             check(decoder.is_finished())
         elif code=="zstd":
-            raw=_zstd_frames(raw,ceiling)
+            raw=_zstd_frames(raw,available,checkpoint,budget)
         else:
             raise ValueError("invalid_encoding")
-        check(len(raw)<=ceiling)
+        check(len(raw)<=available)
+        if checkpoint is not None:
+            checkpoint()
     return raw
 
 

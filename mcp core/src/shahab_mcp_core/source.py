@@ -670,13 +670,23 @@ class SourceClient:
                     actual = [item.strip(" \t") for item in encodings.split(",")]
                     if actual != coding(wire["response"]).split(", "):
                         raise SourceError("unsupported_content_encoding")
+                    from .read_resources import ResourceBudget
+                    if not hasattr(self,"_read_decode_budget"):
+                        self._read_decode_budget=ResourceBudget()
+                    def decode_checkpoint():
+                        if cancel is not None and cancel.is_set():
+                            raise SourceError("cancelled")
+                        if deadline_expired.is_set() or self._monotonic()>=deadline:
+                            raise SourceError("deadline_exceeded")
                     packed=bytearray()
                     for piece in response.iter_raw():
+                        decode_checkpoint()
                         raw_count=min(len(packed)+len(piece),wire["raw_limit"])
                         if len(packed)+len(piece)>wire["raw_limit"]:
                             raise SourceError("response_too_large")
                         packed.extend(piece)
-                    stream=[decode(bytes(packed),wire["response"],limit,wire["ratio"])]
+                    stream=[decode(bytes(packed),wire["response"],limit,wire["ratio"],
+                                   budget=self._read_decode_budget,checkpoint=decode_checkpoint)]
                 def accounted():
                     nonlocal consumed
                     for chunk in stream:
