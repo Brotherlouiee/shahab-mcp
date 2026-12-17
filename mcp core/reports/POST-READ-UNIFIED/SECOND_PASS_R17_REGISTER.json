@@ -19605,8 +19605,108 @@
       "fresh_tests": 0,
       "product_acceptance_promotions": 0,
       "operational_tasks_accepted": 7,
-      "task_total": 21
+      "task_total": 21,
+      "baseline_diagnostic_probes": 3
     },
-    "limits": "No fresh runtime or native allocation measurements performed. Exact approved memory/work policy dimensions and justified capacity not independently pinned yet. Six proposed groups are not a frozen test count or acceptance denominator. Original source-audit provenance and P18–P20 gates remain open."
+    "limits": "No fresh runtime or native allocation measurements performed. Exact approved memory/work policy dimensions and justified capacity not independently pinned yet. Six proposed groups are not a frozen test count or acceptance denominator. Original source-audit provenance and P18–P20 gates remain open.",
+    "baseline_diagnostic": {
+      "status": "BASELINE_DIAGNOSTIC_EXECUTED_NOT_CANDIDATE_ACCEPTANCE",
+      "scope": "Canonical extracted package direct source probe; offline; Python 3.13.5 Linux x86_64; not the locked acceptance runtime",
+      "source_blobs": {
+        "read_fields.py": "70244ce43bb14ad0ee4084f5f0fa82606ef0e469",
+        "read_wire.py": "3ecec4a26c717bbe6b49637b838ec20d7e9c62d7",
+        "read_plan.py": "9c2720770f9855559f32042ff365b2e998448316",
+        "read_payload.py": "d27209a39c619f30f9db7b563a7dbaf727eec7e6",
+        "source.py": "024e78fb0ab5e3f5b16e43a7cf071f4ec21d51f8"
+      },
+      "results": [
+        {
+          "id": "P08-DIAG-01",
+          "fixture_items": 10000,
+          "fixture_field_limit": 4,
+          "actual_items_consumed_before_rejection": 10000,
+          "error": "invalid_read_contract",
+          "conclusion": "Late count enforcement reproduced."
+        },
+        {
+          "id": "P08-DIAG-02",
+          "input": "q = سلام repeated 256 times",
+          "fixture_request_limit": 64,
+          "actual_serialized_bytes": 6146,
+          "reference": "urllib.parse.urlencode",
+          "expected_and_actual_sha256": "fd74ad197dd1f8828641fe5e553f4a6ceb8ced5ae3b2dbf158f9ffda9bb27561",
+          "conclusion": "Full over-budget allocation reproduced in ordered serializer; outer request guard not exercised by this unit probe."
+        },
+        {
+          "id": "P08-DIAG-03",
+          "raw_bytes": 58,
+          "intermediate_bytes": 65,
+          "decoded_bytes": 2400,
+          "decoded_sha256": "52e719cbacc0feb3a349b3a5f3886f3d1f3dfa492a27f5ab9800a463df5eed24",
+          "exact_boundary_ok": true,
+          "below_boundary_rejected": true,
+          "python_traced_peak_delta": 19873,
+          "conclusion": "Existing final-bound check works for this stack. Tracemalloc measures Python allocation only, not native memory or cumulative budget."
+        }
+      ],
+      "missing": [
+        "locked Python 3.12 Linux/Windows environments",
+        "zstandard dependency",
+        "independent candidate execution and approved detailed Q02 pin"
+      ],
+      "product_acceptance": false
+    },
+    "proposed_oracle_vectors": {
+      "status": "DRAFT_NOT_APPROVED_NOT_EXECUTED_AS_ACCEPTANCE",
+      "source": "Independent Python stdlib reference serialization/compression and Brotli; Zstd frame candidates constructed from raw-block framing, pending independent decoder verification.",
+      "ordered": {
+        "pairs": [
+          [
+            "q",
+            "1"
+          ],
+          [
+            "e",
+            ""
+          ],
+          [
+            "q",
+            "سلام"
+          ],
+          [
+            "x[]",
+            "a b"
+          ],
+          [
+            "q",
+            "1"
+          ]
+        ],
+        "expected_ascii": "q=1&e=&q=%D8%B3%D9%84%D8%A7%D9%85&x%5B%5D=a+b&q=1",
+        "count_cases": [
+          4,
+          5,
+          6
+        ],
+        "policy": "These are test fixture counts, not new product ceilings. Byte limits are exact expected length minus one, equal and plus one. Verify no output allocation beyond remaining approved budget; preserve original pair order."
+      },
+      "compression": {
+        "plain_hex": "53484148414200ff0a53484148414200ff0a53484148414200ff0a53484148414200ff0a",
+        "gzip_hex": "1f8b08000000000002ff0bf670f4707462f8cf158c9b0100b32923c224000000",
+        "deflate_hex": "789c0bf670f4707462f8cf158c9b0100c5200ac1",
+        "raw_deflate_hex": "0bf670f4707462f8cf158c9b0100",
+        "brotli_hex": "1b2300f81d09364e72a3bd785322094d95c27f0104053fc1c0ae09",
+        "stack_gzip_deflate_hex": "789c93efe6600001a6ffdcdf0abe149424fd382fda339b9161b3a6f22115a03800a69f0a48",
+        "gzip_concat_hex": "1f8b08000000000002ff0bf670f4707462f8cf158c9b0100b32923c2240000001f8b08000000000002ff0bf670f4707462f8cf158c9b0100b32923c224000000",
+        "zstd_known_hex": "28b52ffd202421010053484148414200ff0a53484148414200ff0a53484148414200ff0a53484148414200ff0a",
+        "zstd_unknown_hex": "28b52ffd000021010053484148414200ff0a53484148414200ff0a53484148414200ff0a53484148414200ff0a",
+        "expected_plain_bytes": 36,
+        "expected_concat_plain_bytes": 72,
+        "expected_stack_intermediate_bytes": 32,
+        "expected_stack_raw_bytes": 37,
+        "policy": "Independently verify all fixture bytes, then test exact and one-below per-stage bounds under approved policy, retain corruption/truncation and valid unknown-size checks; no claim these vectors exhaust required codec coverage."
+      },
+      "remaining": "Freeze complete case inventory and policy authority, actual fixture assertions and approved independent pin; this is additional baseline/oracle evidence, not a machine-validated v4 contract."
+    }
   }
 }
