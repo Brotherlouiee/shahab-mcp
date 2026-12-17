@@ -21145,6 +21145,30 @@
           ],
           "scope": "No approved policy or product ceiling changed. Failed runs preserved. No claim of R2 acceptance."
         }
+      },
+      "settlement_repair_v1": {
+        "status": "OWNERSHIP_REPAIR_PENDING_CI",
+        "mission": "P08-FINAL-SETTLEMENT-REPAIR-01",
+        "base": "df5685f032cff700ea8cdc31f157b59c0de5d519",
+        "previous_evidence": {
+          "run": 50131057150,
+          "windows_job": 154578177104,
+          "linux_job": 154578178043,
+          "successful_method_lane_executions": 52,
+          "raw": 71,
+          "decoded": 39,
+          "codec_input": 171,
+          "codec_output": 164,
+          "managed_live": 114,
+          "peak": 355,
+          "open_copies": 2,
+          "contract": "BLOCKED_MANAGED_EVIDENCE"
+        },
+        "changes": [
+          "Join the cancelled response deadline callback inside the original remaining deadline for R2 only, avoiding continued response/request ownership by the timer after normal return.",
+          "Record origin and charged backing size for outstanding copies; test-only identity/referrer-type witness distinguishes shared synthetic peer data from Core allocations, without exposing content."
+        ],
+        "policy": "No changes to R2 schema, numeric production limits, managed verification flags, or existing negative acceptance. Existing stage vectors and negative end-to-end fixture retained. Positive full settlement requires Q07 decision if opaque library preallocation cannot be proved."
       }
     }
   }

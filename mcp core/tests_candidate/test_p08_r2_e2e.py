@@ -57,6 +57,16 @@ def worker(folder,profile,out):
     client=SourceClient(loaded,transport=httpx.MockTransport(peer))
     adapter=GenericBankAdapter(loaded,client=client,authorization_provider=provider)
     original=read_flow._steps
+    from shahab_mcp_core.read_resources import R2Budget
+    original_receipt=R2Budget.receipt
+    def observe_receipt(budget,*args,**kwargs):
+        # Test-only identity evidence, never bytes or private referents.
+        import gc
+        observed["open_backing_ownership"]=[
+            dict(origin=entry[2],bytes=entry[1],peer_fixture_alias=entry[0] is RESPONSE_WIRE,
+                 referrer_types=sorted({type(ref).__name__ for ref in gc.get_referrers(entry[0])}))
+            for entry in budget.copies]
+        return original_receipt(budget,*args,**kwargs)
     def observe(*args,**kwargs):
         result=original(*args,**kwargs)
         observed["actual_projection"]=dict(status=result.status,items=result.data["items"])
@@ -64,7 +74,7 @@ def worker(folder,profile,out):
     try:
         # Transparent observation only: the actual result still passes
         # through production close_flow/settlement, without bypass.
-        with patch.object(read_flow,"_steps",side_effect=observe):
+        with patch.object(read_flow,"_steps",side_effect=observe), patch.object(R2Budget,"receipt",observe_receipt):
             try:
                 result=search(adapter)
                 observed["returned_status"]=result.status
@@ -129,6 +139,12 @@ class GatedR2(unittest.TestCase):
                 self.assertFalse(receipt["evidence_complete"])
                 self.assertTrue(receipt["managed_unverified_paths"])
                 self.assertGreater(receipt["managed_peak_bytes"],0)
+                ownership=result["open_backing_ownership"]
+                self.assertEqual(sum(row["bytes"] for row in ownership),receipt["managed_live_bytes"])
+                self.assertEqual(len(ownership),receipt["managed_open_copy_count"])
+                self.assertEqual([{k:v for k,v in row.items() if k in ("origin","bytes")} for row in ownership],
+                                 receipt["managed_open_backings"])
+                print("R2_OPEN_BACKING_OWNERSHIP",json.dumps(ownership),flush=True)
                 print("R2_GUARDED_PROCESSING",json.dumps(dict(projection=result["actual_projection"],
                       raw_bytes=len(RESPONSE_WIRE),final_bytes=len(DATA),receipt=receipt,
                       native=next(x["evidence"] for x in entries if x["event"]=="resource_runtime_at_settlement"),

@@ -51,12 +51,13 @@ class _UnsafeDestinationError(RuntimeError):
 
 
 @contextmanager
-def _close_at_deadline(response, seconds: float):
+def _close_at_deadline(response, seconds: float, *, join_on_exit=False):
     """Close a live response at the operation deadline, including a stalled read."""
     expired=Event()
     def expire():
         expired.set()
         response.close()
+    until=monotonic()+max(0.0,seconds)
     timer=Timer(max(0.0,seconds),expire)
     timer.daemon=True
     timer.start()
@@ -64,6 +65,10 @@ def _close_at_deadline(response, seconds: float):
         yield expired
     finally:
         timer.cancel()
+        if join_on_exit:
+            # The cancelled Timer retains its callback until the thread exits.
+            # Wait only within the existing deadline, not a new timeout.
+            timer.join(max(0.0,until-monotonic()))
 
 
 _UNSAFE_DESTINATION_MARKER = "shahab_unsafe_destination:"
@@ -639,7 +644,7 @@ class SourceClient:
             remaining = deadline - self._monotonic()
             if remaining <= 0 or (expires and self._clock().timestamp() >= expires):
                 raise SourceError("deadline_exceeded")
-            with closing(client.send(request,stream=True,follow_redirects=False)) as response, _close_at_deadline(response,remaining) as deadline_expired:
+            with closing(client.send(request,stream=True,follow_redirects=False)) as response, _close_at_deadline(response,remaining,join_on_exit=getattr(self,"_read_r2_budget",None) is not None) as deadline_expired:
                 transition=options.get("on_status")
                 if transition and response.status_code!=transition["code"]:
                     raise SourceError("unexpected_http_status",status_code=response.status_code)

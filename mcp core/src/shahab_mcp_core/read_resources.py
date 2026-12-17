@@ -346,7 +346,7 @@ class R2Budget(ResourceBudget):
     def retire_backing(self,value,charge):
         # The charge was already reserved before allocation. Transfer it
         # without refunding while a memoryview or other alias still exists.
-        self.copies.append([value,charge])
+        self.copies.append([value,charge,"retired managed mutable backing"])
 
     def observe_returned(self,value,origin):
         """Retain measured backing returned by an opaque/native boundary.
@@ -360,7 +360,7 @@ class R2Budget(ResourceBudget):
         self.note_unverified(origin+" returned allocation before Core ownership")
         self.collect_copies()
         self.reserve_managed(len(value)+1)
-        self.copies.append([value,len(value)+1])
+        self.copies.append([value,len(value)+1,origin])
         return value
 
     def begin_step(self,index,step):
@@ -394,7 +394,7 @@ class R2Budget(ResourceBudget):
             if "value" in locals():del value
             self.release_managed(n+1)
             raise
-        self.copies.append([value,n+1])
+        self.copies.append([value,n+1,"managed finish copy"])
         return value
 
     def join_bytes(self,chunks):
@@ -411,7 +411,7 @@ class R2Budget(ResourceBudget):
             if "value" in locals():del value
             self.release_managed(n+1)
             raise
-        self.copies.append([value,n+1])
+        self.copies.append([value,n+1,"managed join copy"])
         return value
 
     def close_managed(self):
@@ -467,4 +467,5 @@ class R2Budget(ResourceBudget):
                     managed_observed_scope="CPython owned sinks and explicit immutable copies; backing bytes including terminator",
                     managed_unverified_paths=sorted(self.unverified_paths),
                     managed_open_copy_count=len(self.copies),
+                    managed_open_backings=[dict(origin=entry[2],bytes=entry[1]) for entry in self.copies],
                     evidence_complete=False)

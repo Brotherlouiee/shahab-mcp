@@ -107,3 +107,29 @@ class ManagedLifetime(unittest.TestCase):
                 self.assertEqual(b.copies,[])
             else:self.fail("insufficient managed capacity accepted")
         finally:b.close_managed();b.deactivate(token)
+
+
+    def test_deadline_callback_cancelled_before_return_releases_response(self):
+        import weakref
+        from shahab_mcp_core.source import _close_at_deadline
+        class Response:
+            def close(self):raise AssertionError("normal completion must not expire")
+        response=Response();ref=weakref.ref(response)
+        with _close_at_deadline(response,10,join_on_exit=True) as expired:
+            self.assertFalse(expired.is_set())
+        del response
+        self.assertIsNone(ref())
+
+    def test_receipt_exposes_outstanding_backing_without_refunding(self):
+        b=budget(10);token=b.activate()
+        try:
+            sink=BoundedBytes(4);sink.extend(b"abcd")
+            value=sink.finish()
+            b.close_managed()
+            receipt=b.receipt("r","c")
+            self.assertEqual(receipt["managed_open_backings"],[{"origin":"managed finish copy","bytes":5}])
+            self.assertEqual(receipt["managed_live_bytes"],5)
+            self.assertFalse(receipt["evidence_complete"])
+            del value;b.collect_copies()
+            self.assertEqual(b.receipt("r","c")["managed_open_backings"],[])
+        finally:b.deactivate(token)
