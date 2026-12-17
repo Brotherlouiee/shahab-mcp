@@ -19365,7 +19365,7 @@
   },
   "p08": {
     "revision": "P08-DESIGN-01",
-    "status": "STARTED_STATIC_DIAGNOSIS_AND_PROPOSED_INDEPENDENT_CRITERIA",
+    "status": "V4_CRITERIA_DRAFT_PINNED_FOR_REVIEW_PRODUCT_IMPLEMENTATION_OPEN",
     "date": "2026-12-17",
     "baseline": {
       "pr": 22,
@@ -19707,6 +19707,29 @@
         "policy": "Independently verify all fixture bytes, then test exact and one-below per-stage bounds under approved policy, retain corruption/truncation and valid unknown-size checks; no claim these vectors exhaust required codec coverage."
       },
       "remaining": "Freeze complete case inventory and policy authority, actual fixture assertions and approved independent pin; this is additional baseline/oracle evidence, not a machine-validated v4 contract."
+    },
+    "contract_proposal": {
+      "status": "V4_DRAFT_EXACT_PIN_NOT_APPROVED",
+      "path": "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-CONTRACT-v1.json",
+      "sha256": "9bdd7155ce652731cbec0ace0cf2e1091776b24b910685fea4c754794c3dc531",
+      "oracle_path": "mcp core/reports/POST-READ-UNIFIED/P08-RESOURCE-ORACLE-v1.json",
+      "oracle_sha256": "3142ba9677983bcef0c3973edaa34dbbc4ca82a1bcc437e3c3cfac8ac573888f",
+      "behavior_groups": 6,
+      "tests": 12,
+      "subtest_cases_per_lane": 87,
+      "lanes": [
+        "linux-py312",
+        "windows-py312"
+      ],
+      "fault_cases": 12,
+      "independent_vector_validation": "8 compression cases and 3 form reference outputs locally checked; native Zstd known/unknown independently decoded using libzstd.so.1. Not candidate tests.",
+      "unresolved": [
+        "تعیین معنای رسمی و مرجع اختیار memory/work و ظرفیت‌های فعلی؛ نمونه‌های جدول فقط داده آزمون‌اند.",
+        "تثبیت fixtureهای دقیق ساختارهای native codec و multipart و مسیر واقعی بزرگ‌تر، فهرست property/compatible affected paths و جزئیات fault patch؛ موارد غیرقابل اندازه‌گیری BLOCKED بمانند.",
+        "این سند پیش‌نویس مستقل است؛ اجرای verifier و تصویب pin لازم است؛ مجری نمی‌تواند آن را خودش تصویب کند."
+      ],
+      "implementation_status": "NOT_STARTED_Q02; exact detailed policy and pin not independently approved; locked runtime not available in chat",
+      "note": "Contract draft has gate-compatible field layout; structural machine preflight not executed. Do not use as acceptance or final full-inventory freeze."
     }
   }
 }
