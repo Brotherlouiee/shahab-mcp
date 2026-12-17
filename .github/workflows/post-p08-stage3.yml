@@ -29,15 +29,15 @@ jobs:
           set -euo pipefail
           python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
           python -m pip check
-      - name: P08 identity bound and existing affected Host and compression controls
+      - name: P08 final affected existing large-policy and Host-quota assertions
         run: |
           set -euo pipefail
-          python -B -c "import sys,unittest; from pathlib import Path; sys.path[:0]=['src','scripts','tests_candidate']; import shahab_mcp_core.source as s,shahab_mcp_core.read_wire as w; assert all(Path(m.__file__).resolve().is_relative_to(Path('src').resolve()) for m in (s,w)); suite=unittest.defaultTestLoader.loadTestsFromNames(['test_p08_payload_run_candidate.RunBudgetIntegration','test_post_v3_wire.MemberTests.test_host_stack','test_r17_transport_schema.ZstdDomain.test_actual_host_accounting_and_no_replay','test_wire.WireTests.test_compression']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p08-identity-and-host.log"
+          python -B -c "import sys,unittest; from pathlib import Path; sys.path[:0]=['src','scripts','tests_candidate']; import shahab_mcp_core.source as s,shahab_mcp_core.read_wire as w; assert all(Path(m.__file__).resolve().is_relative_to(Path('src').resolve()) for m in (s,w)); suite=unittest.defaultTestLoader.loadTestsFromNames(['test_unified.Unified.test_observed','test_unified.Unified.test_denial','test_unified.Unified.test_expanded_limits','test_unified.Unified.test_wire_quotas']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p08-capacity-and-quota.log"
       - name: Preserve raw test output
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p08-identity-host-${{ runner.os }}
+          name: p08-capacity-quota-${{ runner.os }}
           path: |
             ${{ runner.temp }}/p08-stage3-new.log
             ${{ runner.temp }}/p08-stage3-affected.log

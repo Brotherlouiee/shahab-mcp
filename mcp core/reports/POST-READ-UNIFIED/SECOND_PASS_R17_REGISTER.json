@@ -19365,7 +19365,7 @@
   },
   "p08": {
     "revision": "P08-DESIGN-01",
-    "status": "SCOPE_CONTROL_CBOR_VERIFIED_IDENTITY_FIX_PENDING_CI",
+    "status": "SCOPE_CONTROL_SOURCE_FIXES_VERIFIED_FINAL_EXISTING_CAPACITY_PROBES_PENDING",
     "date": "2026-12-17",
     "baseline": {
       "pr": 22,
@@ -19950,7 +19950,36 @@
         "observation": "identity with raw_limit greater than max_bytes previously materialized full raw buffer and a bytes copy before the final entity limit was enforced. This is a concrete local allocation-order defect, independent of P09 streaming.",
         "change": "Only for identity, reject before packed.extend when decoded limit exceeded; charge existing Host reservation up to authorized bound, preserve raw receipt and cleanup. Direct identity decode validates final bound. No new resource dimension, no change to coded decoding or stream semantics.",
         "test": "Same exact DATA under smaller/exact/larger approved max_bytes; independent peer pull and close counters, exact output, Host actual bytes/settlement, one dispatch; focused affected Host/stack controls. Prior CBOR test unchanged.",
-        "status": "PENDING_LOCKED_CI"
+        "status": "VERIFIED_SUCCESS_BOTH_OS",
+        "result": {
+          "run": 50082012561,
+          "head": "501fd3e4a2c2f16b6fd1c7676db93f16427e88ee",
+          "linux_job": 154405033299,
+          "windows_job": 154405033766,
+          "executed_per_os": 5,
+          "pass_per_os": 5,
+          "tests": [
+            "test_p08_payload_run_candidate.RunBudgetIntegration.test_identity_response_bound_before_retention",
+            "test_p08_payload_run_candidate.RunBudgetIntegration.test_actual_host_two_step_quota",
+            "test_post_v3_wire.MemberTests.test_host_stack",
+            "test_r17_transport_schema.ZstdDomain.test_actual_host_accounting_and_no_replay",
+            "test_wire.WireTests.test_compression"
+          ],
+          "artifact_prefix": "p08-identity-host-",
+          "result_scope": "Independent same-payload peer under smaller/exact/larger response caps, early no-EOF on rejection, close and settle, actual authorized bytes, exact output; prior host/stack tests all pass."
+        }
+      },
+      "final_capacity_probe": {
+        "classification": "ضروری D05.1/U05/U08؛ استفاده مجدد از چهار آزمون اجرایی قبلی، نه تعریف معیار یا سناریوی جدید",
+        "reason": "The historical explicit large-policy end-to-end paths (24 cookies, 55 bindings, 19 steps, 26 pages, 44 dispatches, >65536 form bytes and 57 ordered pairs) and the existing 3 quota denial dimensions are directly affected by P08 ordered serialization and local run admission. They were not observed in the stage2/stage3 targeted run logs. Execute only these 4 existing methods against the identical repaired source.",
+        "tests": [
+          "test_unified.Unified.test_observed",
+          "test_unified.Unified.test_denial",
+          "test_unified.Unified.test_expanded_limits",
+          "test_unified.Unified.test_wire_quotas"
+        ],
+        "status": "PENDING_LOCKED_CI",
+        "note": "No source changes; prior assertions and locked dependencies remain unchanged."
       }
     }
   }
