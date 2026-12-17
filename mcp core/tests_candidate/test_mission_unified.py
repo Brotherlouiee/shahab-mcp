@@ -169,6 +169,16 @@ class UnifiedTests(unittest.TestCase):
                     args=dict(session_id="get-"+bank,bank_id=bank)
                     await call("open_get",args)
                     listing=await call("call_get",dict(**args,tool=prefix+"_services",arguments={}))
+                    if listing["result"]["status"]!="ok":
+                        # Preserve synthetic diagnostics before the temporary root is removed.
+                        failure_folder=path.parent/("get-"+bank)
+                        closed=await call("close_get")
+                        evidence={}
+                        for name in ("audit.jsonl","get-session-summary.json","call-001.json"):
+                            file=failure_folder/name
+                            if file.is_file():
+                                evidence[name]=file.read_text(encoding="utf-8")
+                        self.fail((bank,listing,closed,evidence))
                     self.assertEqual(listing["result"]["status"],"ok")
                     self.assertEqual(listing["technical"],"PENDING_SESSION_CLOSE")
                     parent_sha=listing["result"]["sources"][0]["sha256"]
