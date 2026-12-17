@@ -13,6 +13,8 @@ import json
 from pathlib import Path
 import sys
 
+# -I excludes the script directory. Resolve only the reviewed sibling modules.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mission_catalog import (canonical, digest, expiry, identifier, open_catalog,
                               parse, pin, positive, require, safe_bundle)
 
