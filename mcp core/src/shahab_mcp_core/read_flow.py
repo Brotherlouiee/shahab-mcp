@@ -190,12 +190,17 @@ def execute(client, session, operation, filters, *, limit=1024):
             ticket=opened.get("resource_admission")
             expected=dict(run=run,contract=contract,policy_sha256=resource_policy_digest(policy),
                           backend=policy["runtime_memory"]["backend"])
-            if ticket!=expected:
+            import math
+            if (type(ticket) is not dict or set(ticket)!=set(expected)|{"deadline_seconds"}
+                    or any(ticket[k]!=v for k,v in expected.items())
+                    or type(ticket["deadline_seconds"]) not in (int,float)
+                    or not math.isfinite(ticket["deadline_seconds"]) or ticket["deadline_seconds"]<=0):
                 raise SourceError("resource_runtime_unverified")
             from datetime import datetime
+            # The profile's per-dispatch timeout is not a whole-flow cap.
             deadline=client._monotonic()+max(0,min(
                 datetime.fromisoformat(rule["expires"]).timestamp()-client._clock().timestamp(),
-                rule["ttl"],bank.runtime.timeout_seconds))
+                rule["ttl"],ticket["deadline_seconds"]))
             cancel=getattr(provider,"read_cancel_event",None)
             def checkpoint():
                 if cancel is not None and cancel.is_set():raise SourceError("cancelled")

@@ -595,7 +595,10 @@ def validate_plan(r, domains, limit):
                       and step["accept"]=="application/grpc" and
                       urlsplit(step["url"]).path=="/arrow.flight.protocol.FlightService/DoGet")
             metadata(step)
-            if extended and not step["bindings"] and not (i==len(steps)-1 and r["paging"]):
+            # R2 performs actual materialization inside the admitted context.
+            # Do not repeat an expensive legacy-size encoding in unguarded
+            # structural validation. The Host still verifies static bodies.
+            if extended and "resource_policy_v1" not in r and not step["bindings"] and not (i==len(steps)-1 and r["paging"]):
                 encoded = encode_step(r,step,{v:r["filters"][k] for k,v in step["mapping"].items()})
                 check(len(encoded[0]) <= r["max_request_bytes"])
         ids[step["id"]] = i

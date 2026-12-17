@@ -20940,7 +20940,61 @@
           "New R2 flow is intentionally denied when runtime authority is absent; incomplete receipt does not constitute successful new-policy run.",
           "Capacity replacement remains open; no new fixed cap, no legacy semantics change intended."
         ],
-        "prior_fixtures": "Exact V3 section hashes and literal stdlib compressed vectors checked against uploaded handoff V3 and independent Python gzip/zlib."
+        "prior_fixtures": "Exact V3 section hashes and literal stdlib compressed vectors checked against uploaded handoff V3 and independent Python gzip/zlib.",
+        "ci": {
+          "run": 50097673001,
+          "commit": "b4961775feb31377041eb4d0152c41335330f3db",
+          "linux": {
+            "job": 154460568803,
+            "methods": 20,
+            "pass": 20,
+            "artifact": 17137222038,
+            "sha256": "355a2cc7a233b22df686fe24d51b6ad6c5cc70698fc5e7e601f23a9b9458977b"
+          },
+          "windows": {
+            "job": 154460567847,
+            "methods": 20,
+            "pass": 20,
+            "artifact": 17136918020,
+            "sha256": "817438d94bfb04e5aa9a8aa03d2b13c4d4bacc5290020f9813c5a88f735be8e5"
+          },
+          "scope": "6 new logical/authority methods plus 14 directly affected historical/candidate methods per OS. No full Q02 L2 or real new-policy runtime admission."
+        }
+      },
+      "windows_measurement_resolution": {
+        "status": "EMPIRICAL_MEASUREMENT_DISCREPANCY_RESOLVED_KERNEL_CAUSE_NOT_PROVEN",
+        "commit": "30dd1e04aee4347e0bc32380b0dca8112bc93973",
+        "run": 50098292064,
+        "job": 154462773780,
+        "artifact": 17137371379,
+        "artifact_sha256": "0faa49de5248ca740f0aaff8afe41ff5372e869fd657e70ff7435c756b85a372",
+        "fixture_job_limit_bytes": 134217728,
+        "private_commit_before_small": 6516736,
+        "private_commit_after_small": 8617984,
+        "private_commit_after_denied_256MiB": 8617984,
+        "private_commit_after_free": 6516736,
+        "denial_error": 1455,
+        "job_peak_before_denial": 8617984,
+        "job_peak_after_denial": 277577728,
+        "private_commit_delta": 0,
+        "job_peak_delta": 268959744,
+        "active_processes_after_cleanup": 0,
+        "interpretation": "The rejected request changed historical peak without changing independently sampled successful private commit. PeakJobMemoryUsed is not a reliable alone measure of successfully committed memory for this build; no undocumented kernel sequence asserted. Use configured JobMemoryLimit enforcement/readback, process membership, independent private commit snapshots and actual allocation outcome, with separate peak field and cleanup. Not atomic multi-worker proof or actual product envelope.",
+        "references": [
+          "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_extended_limit_information",
+          "https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-process_memory_counters_ex",
+          "https://learn.microsoft.com/en-us/answers/questions/6054259/windows-job-object-can-a-rejected-memory-commit-in"
+        ],
+        "source_limit": "Official documentation describes hard commit limit and process private commit. Q&A response is supporting explanation, not documented kernel guarantee."
+      },
+      "r2_admission_hardening": {
+        "status": "PENDING_CI",
+        "changes": [
+          "Do not use legacy representation bound for R2 static materialization outside approved context; Host exact static body verification retained using R2 bounded encoder.",
+          "Use authorized Host remaining deadline instead of inventing per-request timeout as whole-flow limit.",
+          "Seal unresolved receipt state before cleanup; prevent subsequent open/reserve even for another worker; reject repeat settlement."
+        ],
+        "new_test": "Synthetic reference Host controller tests actual state machine, explicitly not runtime enforcement."
       }
     }
   }

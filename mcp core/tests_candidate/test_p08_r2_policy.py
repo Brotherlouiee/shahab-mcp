@@ -101,3 +101,38 @@ class Policy(unittest.TestCase):
         with self.assertRaises(ValueError):b.release_managed(1)
         self.assertFalse(b.receipt("r","c")["managed_verified"])
         self.assertFalse(b.receipt("r","c")["evidence_complete"])
+
+
+    def test_incomplete_receipt_seals_reference_host_flow(self):
+        # Synthetic trusted controller exercises Host state transitions only.
+        # It is deliberately NOT evidence of real OS memory enforcement.
+        import tempfile,time
+        from pathlib import Path
+        from datetime import datetime,timezone,timedelta
+        import test_host_authority as host_module
+        class Controller:
+            def __init__(self):self.admissions=0;self.finishes=0
+            def admit(self,**kwargs):self.admissions+=1;return True
+            def finish(self,**kwargs):self.finishes+=1;return True
+        controller=Controller()
+        r=rule()
+        r.update(contract="c1",operation="branches",filters={},ttl=60,
+                 expires=(datetime.now(timezone.utc)+timedelta(seconds=60)).isoformat())
+        r2=deepcopy(r);r2["contract"]="c2"
+        policy=dict(version=4,run_id="r",bank_id="bank",mode="live",seconds=60,
+                    expires=r["expires"],requests=10,total_bytes=100000,reads=[r,r2])
+        with tempfile.TemporaryDirectory() as td:
+            h=host_module.Host(policy,Path(td)/"audit.jsonl",60,resource_runtime=controller)
+            try:
+                selection=dict(bank_id="bank",session_id="s",operation="branches",contract="c1",filters={})
+                opened=h._flow("worker","open_flow",selection)
+                self.assertGreater(opened["resource_admission"]["deadline_seconds"],0)
+                self.assertLessEqual(opened["resource_admission"]["deadline_seconds"],60)
+                receipt=R2Budget(r["resource_policy_v1"]).receipt("r","c1")
+                self.assertFalse(h._flow("worker","close_flow",dict(session_id="s",contract="c1",resource_receipt_v1=receipt)))
+                self.assertEqual(h.flows["worker"]["phase"],"resource_unresolved")
+                self.assertFalse(h._flow("worker","open_flow",selection|{"contract":"c2"}))
+                self.assertFalse(h._flow("other","open_flow",selection|{"contract":"c2"}))
+                self.assertFalse(h._flow("worker","close_flow",dict(session_id="s",contract="c1",resource_receipt_v1=receipt)))
+                self.assertEqual((controller.admissions,controller.finishes),(1,1))
+            finally:h.close()

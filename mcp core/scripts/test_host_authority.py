@@ -290,7 +290,8 @@ class Host:
                 return False
             session = a["session_id"]
             if (not session or a["bank_id"] != p["bank_id"] or self.sessions.setdefault(owner, session) != session
-                    or state and state["phase"] in ("held","active")):
+                    or state and state["phase"] in ("held","active","resource_unresolved")
+                    or any(x["phase"]=="resource_unresolved" for x in self.flows.values())):
                 return False
             for r in p["reads"]:
                 if (r["contract"] == a["contract"] and r["operation"] == a["operation"]
@@ -306,26 +307,34 @@ class Host:
                             owner=owner,run=p["run_id"],contract=r["contract"],policy=policy) is not True:
                             self.log("resource_runtime_denied",contract=r["contract"])
                             return False
+                        remaining=min(self.remaining(),expiry(r["expires"])-time.time(),r["ttl"])
+                        if remaining<=0:
+                            return False
                         admission=dict(run=p["run_id"],contract=r["contract"],
                                        policy_sha256=resource_policy_digest(policy),
-                                       backend=policy["runtime_memory"]["backend"])
+                                       backend=policy["runtime_memory"]["backend"],deadline_seconds=remaining)
                     self.spent.add(r["contract"])
                     self.flows[owner] = dict(rule=r, index=0, parent=None, phase="ready",
                                              until=min(expiry(r["expires"]), time.time()+r.get("ttl", 300)), times={},outbound=0,raw=0,streams=0)
                     return dict(rule=r,run=p["run_id"],**({"resource_admission":admission} if admission is not None else {}))
             return False
         if method == "close_flow":
-            if not state or state["phase"]=="active":
+            if not state or state["phase"] in ("active","resource_unresolved"):
                 return False
             expected=dict(session_id=self.sessions[owner],contract=state["rule"]["contract"])
             if "resource_policy_v1" in state["rule"]:
                 from shahab_mcp_core.read_resources import resource_policy_digest
                 policy=state["rule"]["resource_policy_v1"]
                 receipt=a.get("resource_receipt_v1")
-                if {k:v for k,v in a.items() if k!="resource_receipt_v1"}!=expected or type(receipt) is not dict:
+                if {k:v for k,v in a.items() if k!="resource_receipt_v1"}!=expected:
                     return False
-                if (receipt.get("run")!=p["run_id"] or receipt.get("contract")!=expected["contract"] or
+                # Seal the flow before any external cleanup/verification. An
+                # incomplete receipt must never authorize another operation.
+                state["phase"]="resource_unresolved"
+                if type(receipt) is not dict or (receipt.get("run")!=p["run_id"] or
+                    receipt.get("contract")!=expected["contract"] or
                     receipt.get("policy_sha256")!=resource_policy_digest(policy)):
+                    self.log("resource_receipt_missing_or_invalid",contract=expected["contract"])
                     return False
                 # A partial logical receipt is not a native/lifetime proof.
                 # Preserve the state and deny continuation on ambiguous loss.
@@ -340,7 +349,8 @@ class Host:
             del self.flows[owner]
             self.pending.pop(owner, None)
             return True
-        if not state or state["until"] <= time.time():
+        if (not state or state["until"] <= time.time()
+                or any(x["phase"]=="resource_unresolved" for x in self.flows.values())):
             return False
         rule, i = state["rule"], state["index"]
         v3 = p["version"] in (3, 4)
@@ -397,8 +407,15 @@ class Host:
                     expected = None
                     if not step["bindings"] and (dynamic or not (i >= len(rule["steps"])-1 and rule["paging"])):
                         from shahab_mcp_core.read_plan import encode_step
+                        stage_budget=None
+                        if "resource_policy_v1" in rule:
+                            from shahab_mcp_core.read_resources import R2Budget
+                            # This is independent Host verification, not the
+                            # worker's codec counters; the trusted controller
+                            # must cover the Host verification context as well.
+                            stage_budget=R2Budget(rule["resource_policy_v1"])
                         expected = encode_step(rule, step, {
-                            v:rule["filters"][k] for k,v in step["mapping"].items()})[0]
+                            v:rule["filters"][k] for k,v in step["mapping"].items()},stage_budget=stage_budget)[0]
             else:
                 mime, extra = validate_rule(rule, p["domains"], p["response_bytes"])
                 expected = b""
