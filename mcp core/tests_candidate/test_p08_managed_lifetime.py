@@ -133,3 +133,25 @@ class ManagedLifetime(unittest.TestCase):
             del value;b.collect_copies()
             self.assertEqual(b.receipt("r","c")["managed_open_backings"],[])
         finally:b.deactivate(token)
+
+
+    def test_close_reclaims_unreachable_cycle_but_preserves_reachable_alias(self):
+        import gc
+        b=budget(100);token=b.activate()
+        enabled=gc.isenabled();gc.disable()
+        try:
+            sink=BoundedBytes(8);sink.extend(b"abcd")
+            value=sink.finish()
+            cycle=[value];cycle.append(cycle)
+            del value,cycle
+            held=b.copy_bytes(memoryview(b"xyz"))
+            self.assertEqual(b.live,9)
+            b.close_managed()
+            self.assertEqual(b.live,4)
+            self.assertEqual(b.receipt("r","c")["managed_open_backings"],[
+                {"origin":"managed finish copy","bytes":4}])
+            del held;b.collect_copies()
+            self.assertEqual(b.live,0)
+        finally:
+            if enabled:gc.enable()
+            b.deactivate(token)

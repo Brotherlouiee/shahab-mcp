@@ -126,6 +126,7 @@ class GatedR2(unittest.TestCase):
                 self.assertEqual([x["phase"] for x in host.flows.values()],["resource_unresolved"])
                 entries=[json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()]
                 receipt=next(x["receipt"] for x in entries if x["event"]=="resource_receipt")
+                self.assertTrue(next(x["consistent"] for x in entries if x["event"]=="resource_receipt_reconciliation"))
                 self.assertEqual(receipt["outcome"],"ok")
                 self.assertEqual(receipt["codec_input_bytes_total"],WORK_IN)
                 self.assertEqual(receipt["codec_output_bytes_total"],WORK_OUT)

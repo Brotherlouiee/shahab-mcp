@@ -419,6 +419,14 @@ class R2Budget(ResourceBudget):
         # were freed. Incomplete evidence must continue to deny settlement.
         for sink in list(self.sinks):sink.close()
         self.collect_copies()
+        if self.copies:
+            # HTTPX Response/stream/request may be an unreachable reference
+            # cycle after transport close. Reclaim actual garbage rather than
+            # refunding its backing early. Reachable aliases remain charged.
+            # Actual R2 worker runs inside the existing native watchdog.
+            import gc
+            gc.collect()
+            self.collect_copies()
         self.closed=True
 
     def remaining(self,name,ceiling):

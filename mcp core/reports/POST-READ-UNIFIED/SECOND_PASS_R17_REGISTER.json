@@ -21168,7 +21168,47 @@
           "Join the cancelled response deadline callback inside the original remaining deadline for R2 only, avoiding continued response/request ownership by the timer after normal return.",
           "Record origin and charged backing size for outstanding copies; test-only identity/referrer-type witness distinguishes shared synthetic peer data from Core allocations, without exposing content."
         ],
-        "policy": "No changes to R2 schema, numeric production limits, managed verification flags, or existing negative acceptance. Existing stage vectors and negative end-to-end fixture retained. Positive full settlement requires Q07 decision if opaque library preallocation cannot be proved."
+        "policy": "No changes to R2 schema, numeric production limits, managed verification flags, or existing negative acceptance. Existing stage vectors and negative end-to-end fixture retained. Positive full settlement requires Q07 decision if opaque library preallocation cannot be proved.",
+        "ownership_ci": {
+          "run": 50137328450,
+          "source_commit": "8ffff638ebb7be24927aa12fe99e34456a94f25f",
+          "linux_job": 154600264653,
+          "windows_job": 154600265361,
+          "pass_per_os": 11,
+          "method_lane_executions": 22,
+          "scope": "10 normal Linux + 1 dedicated cgroup; 11 Windows. Two added ownership methods, rest affected. No product acceptance.",
+          "observed": [
+            {
+              "origin": "managed finish copy",
+              "bytes": 42,
+              "referrers": [
+                "ByteStream",
+                "Request",
+                "list"
+              ],
+              "peer_fixture_alias": false
+            },
+            {
+              "origin": "HTTP transport raw chunk",
+              "bytes": 72,
+              "referrers": [
+                "ByteStream",
+                "dict",
+                "list"
+              ],
+              "peer_fixture_alias": true
+            }
+          ],
+          "conclusion": "Timer join alone did not release the request reference. Shared peer fixture bytes are reachable external data, not evidence of a Core memory leak. Request/stream lifetime remains real until collection."
+        },
+        "followup": {
+          "status": "PENDING_CI",
+          "changes": [
+            "Collect actual unreachable HTTPX reference cycles before managed close, retain all reachable aliases; independent cycle plus reachable alias witness.",
+            "Independently reconcile stage chain and totals against actual Host dispatch raw/outbound/final receipts; verify the native worker still belongs to the actual envelope at settlement. Do not release an unresolved or contradictory receipt."
+          ],
+          "limitations": "No new policy. Opaque native-return preallocation remains explicitly unverified; no positive R2 success expected until approved boundary and proof."
+        }
       }
     }
   }

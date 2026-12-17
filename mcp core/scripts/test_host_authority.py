@@ -332,6 +332,7 @@ class Host:
                     self.spent.add(r["contract"])
                     self.flows[owner] = dict(rule=r, index=0, parent=None, phase="ready",
                                              until=min(expiry(r["expires"]), time.time()+r.get("ttl", 300)), times={},outbound=0,raw=0,streams=0)
+                    if admission is not None:self.flows[owner]["resource_dispatches"]=[]
                     return dict(rule=r,run=p["run_id"],**({"resource_admission":admission} if admission is not None else {}))
             return False
         if method == "close_flow":
@@ -356,11 +357,17 @@ class Host:
                 # Preserve the state and deny continuation on ambiguous loss.
                 self.log("resource_receipt",contract=expected["contract"],receipt=receipt)
                 if self.resource_runtime is None:return False
+                from resource_reconcile import reconcile_completed
+                consistent=reconcile_completed(policy,receipt,state["resource_dispatches"])
+                self.log("resource_receipt_reconciliation",contract=expected["contract"],consistent=consistent)
+                # No release on a claimed-complete but contradictory receipt.
+                # Incomplete receipts still obtain native diagnostic evidence.
+                if not consistent and receipt.get("evidence_complete") is True:return False
                 verified=self.resource_runtime.finish(
                     owner=owner,run=p["run_id"],contract=expected["contract"],receipt=receipt)
                 native=getattr(self.resource_runtime,"last_flow_evidence",None)
                 if native is not None:self.log("resource_runtime_at_settlement",contract=expected["contract"],evidence=native)
-                if verified is not True:return False
+                if verified is not True or not consistent:return False
                 if receipt.get("evidence_complete") is not True or receipt.get("managed_verified") is not True:
                     return False
             elif a!=expected:
@@ -538,6 +545,11 @@ class Host:
                         raw=a["raw_bytes"]
                         require(type(raw) is int and 0<=raw<=state["raw_limit"])
                         state["raw"]+=raw
+                        if "resource_dispatches" in state:
+                            from shahab_mcp_core.read_plan import at
+                            step=at(state["rule"],state["index"],state.get("resolved_destination"))
+                            state["resource_dispatches"].append(dict(index=state["index"],step=step,
+                                outbound=state["size"],raw=raw,decoded=n,outcome=a["outcome"]))
                         self.log("wire_accounting",index=row["index"],encoded_response=raw,
                                  outbound=state["size"],streams=state["streams"])
                     if a["outcome"] == "response":

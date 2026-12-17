@@ -290,9 +290,15 @@ class RuntimeController:
     def finish(self,*,owner,run,contract,receipt):
         with self.lock:
             if self.active!=(owner,contract) or run!=self.run or self.failure or self.closed:return False
+            state=self.gates.get(owner)
+            if (not state or state["pid"] is None or not self.native.member(state["pid"])
+                    or time.monotonic()>=self.deadline):return False
             evidence=self.native.snapshot()
             self.last_flow_evidence=evidence
-            if receipt.get("managed_verified") is not True or receipt.get("evidence_complete") is not True:
+            if (receipt.get("managed_verified") is not True or receipt.get("evidence_complete") is not True
+                    or receipt.get("managed_unverified_paths")!=[]
+                    or receipt.get("managed_open_backings")!=[]
+                    or receipt.get("managed_live_bytes")!=0 or receipt.get("managed_open_copy_count")!=0):
                 # Do not release an ambiguous reservation or assert full proof.
                 return False
             if evidence["backend"]=="linux_cgroup_v2" and any(
