@@ -77,8 +77,8 @@ class BankFixture:
         data = profile.model_dump(mode="json")
         data["runtime"].update(state_dir="state", evidence_dir="evidence",
                                cache_ttl_seconds=0, max_redirects=0)
-        self.root = work / profile.bank_id
-        self.root.mkdir(exist_ok=False)
+        self.root = work / profile.bank_id / "profile"
+        self.root.mkdir(parents=True, exist_ok=False)
         path = self.root / "bank.json"
         path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         loaded = load_profile(path)
@@ -115,9 +115,9 @@ class BankFixture:
 
     def respond(self, req):
         # No fallback whatsoever, including for discovered links.
-        self.budget["requests_used"] += 1
-        if self.budget["requests_used"] > self.budget["requests"]:
+        if self.budget["requests_used"] >= self.budget["requests"]:
             raise httpx.TransportError("fixture request budget exceeded")
+        self.budget["requests_used"] += 1
         if req.method != "GET" or str(req.url) not in self.fixtures:
             raise httpx.TransportError("fixture missing or method denied")
         media, body = self.fixtures[str(req.url)]
@@ -236,8 +236,7 @@ def build_server(session):
         """Run a selected installed Core tool against fixtures, retaining bank-local registry."""
         async with lock:
             try:
-                return DevelopmentResult(status="ok",data=await asyncio.to_thread(
-                    session.call,bank_id,tool,arguments))
+                return DevelopmentResult(status="ok",data=session.call(bank_id,tool,arguments))
             except (ValueError,OSError):
                 return DevelopmentResult(status="blocked",data={"mode":"offline_fixture"})
 
@@ -253,6 +252,7 @@ def main():
     p.add_argument("--manifest-sha256",required=True)
     args=p.parse_args()
     try:
+        require(sys.flags.isolated and not sys.flags.optimize, "isolated Python required")
         sys.addaudithook(deny_network)
         # All internal evidence is disposable fixture scratch, not live proof.
         with tempfile.TemporaryDirectory(prefix="shahab-offline-development-") as td:
