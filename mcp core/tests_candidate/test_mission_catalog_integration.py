@@ -174,6 +174,77 @@ class MissionSDKTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 seal(draft,preview["candidate_pin"],preview["launcher_pin"])
 
+    def test_selected_read_through_real_contained_worker_network_denied(self):
+        # Run the new executor, actual SDK, original launcher, Host, Provider,
+        # installed Core and the real contained Worker. Test-only child driver
+        # replaces HTTP transport and denies network, using the existing
+        # PR23 test pattern. No test transport switch in production code.
+        from unittest.mock import patch
+        from local_mission_server import execute_local
+        driver = r"""
+import sys, json
+from pathlib import Path
+sys.path.insert(0, sys.argv.pop(1))
+import independent_mcp_launcher as launcher
+folder = Path(sys.argv[sys.argv.index("--local-approved-read")+1])
+profile = json.loads((folder/"bank.json").read_bytes())
+bank = profile["bank_id"]
+assert bank in {"alpha","beta","newbank927"}
+host = bank+".example.org"
+worker = launcher.runner.WORKER
+guard = 'if mode=="fixture":'
+assert worker.count(guard)==2
+worker = worker.replace(guard, 'if mode in ("fixture", "approved"):', 1)
+old = 'elif mode!="approved":\n    raise ValueError("mode")'
+new = '''elif mode=="approved":
+    import httpx
+    expected_host = ''' + repr(host) + '''
+    def approved_fixture(req):
+        assert req.method == "POST"
+        assert str(req.url) == "https://"+expected_host+"/search"
+        assert req.headers["Origin"] == "https://"+expected_host
+        assert req.headers["Referer"] == "https://"+expected_host+"/form"
+        assert req.headers["accept"] == "application/json"
+        assert json.loads(req.content)["province"] == "P"
+        assert json.loads(req.content)["city"] == "C"
+        return httpx.Response(200,json={"data":{"فهرست":[{"کد":"SYNTHETIC"}]},"next":None})
+    transport = httpx.MockTransport(approved_fixture)
+else:
+    raise ValueError("mode")'''
+assert worker.count(old)==1
+launcher.runner.WORKER = worker.replace(old,new)
+raise SystemExit(launcher.main())
+"""
+        def parameters(**kwargs):
+            original = kwargs["args"]
+            self.assertEqual(original[:3],["-I","-B",str(launcher.HERE)])
+            kwargs["args"]=["-I","-B","-c",driver,str(launcher.HERE.parent),*original[3:]]
+            return StdioServerParameters(**kwargs)
+        async def exercise(cat, rows):
+            # Select two different profiles in reverse order, including one
+            # whose bank ID differs from the actual MCP tool prefix.
+            with patch("mcp.client.stdio.StdioServerParameters",side_effect=parameters):
+                for row in reversed(rows[1:]):
+                    action=cat.claim(row["bank_id"],row["tool"],row["arguments"])
+                    result=await execute_local(cat,action)
+                    self.assertEqual(result["bank_id"],row["bank_id"])
+                    self.assertEqual(result["result"]["data"]["items"],[{"code":"SYNTHETIC"}])
+                    self.assertEqual(result["technical"]["requests"],1)
+                    self.assertEqual(result["technical"]["semantic_acceptance"],"NOT_EVALUATED")
+                    self.assertEqual(result["technical"]["remote_agent_acceptance"],"NOT_EVALUATED")
+                    self.assertTrue((action.bundle/"dispatch.started").exists())
+                    self.assertTrue((action.bundle/"audit.jsonl").exists())
+                    summary=json.loads((action.bundle/"launcher-summary.json").read_bytes())
+                    self.assertEqual(summary["outstanding"],0)
+                    self.assertEqual(summary["status"],"STDIO_CLOSED")
+                    with self.assertRaises(ValueError):
+                        cat.claim(row["bank_id"],row["tool"],row["arguments"])
+            self.assertEqual([a["bank_id"] for a in cat.discover()],["alpha"])
+        with tempfile.TemporaryDirectory() as td:
+            path,pin,rows=make_mission(Path(td).resolve())
+            cat=open_catalog(path,pin)
+            asyncio.run(exercise(cat,rows))
+
     def test_evidence_contract_rejects_mismatch(self):
         # Fabricated evidence: verifies checker logic, not live data.
         with tempfile.TemporaryDirectory() as td:
