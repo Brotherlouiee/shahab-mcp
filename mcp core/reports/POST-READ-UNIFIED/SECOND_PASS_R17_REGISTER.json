@@ -19365,7 +19365,7 @@
   },
   "p08": {
     "revision": "P08-DESIGN-01",
-    "status": "PARTIAL_BLOCKED_Q07_RESOURCE_POLICY_AND_NATIVE_ALLOCATION_EVIDENCE",
+    "status": "PARTIAL_BLOCKED_EXACT_Q07_PIN_AND_RUNTIME_ENVELOPE_PROOF",
     "date": "2026-12-17",
     "baseline": {
       "pr": 22,
@@ -20361,6 +20361,241 @@
           "next_task": "P09_NOT_STARTED",
           "independent_L3": "OPEN; draft V4 not independently approved; no new wheel, merge, release or live traffic"
         }
+      }
+    },
+    "final_resource_completion_v1": {
+      "date": "2026-12-17",
+      "mission": "P08-FINAL-RESOURCE-ENFORCEMENT-01 v1.0",
+      "status": "Q07_CONSOLIDATED_PROPOSAL_PREPARED_NATIVE_FEASIBILITY_EXECUTED_PRODUCT_BLOCKED",
+      "preflight": {
+        "head": "ede5851cf88788c4308f53d5bbfb6cb06773f4c9",
+        "branch": "mission/post-r17-valid-domain-implementation",
+        "base_pr20": "089b5edec1629e164c1e0578ada208007ae6b31e",
+        "pr": 22,
+        "draft": true,
+        "merged": false,
+        "ledger_blob": "25174992873c2597056886d970f4c50eada63020",
+        "design_sha256": "7143e9efc5e9f4c793e8313c6b2326f044c33810c754de179931eebcffb25cd2",
+        "v3_sections_verified_from_handoff": [
+          "A05.5",
+          "A05.6",
+          "D05.1",
+          "U08"
+        ],
+        "governance": "PR21 5189c8f5e43d963ca02301b9a85ddb4af300cb2a §7 Q01–Q09",
+        "local_environment": "Linux sandbox Python 3.13.5; Codex CLI absent; Windows E:\\SHAHAB-MCP and local checkout not accessible. Existing reference Host explicitly non-production per scripts/HOST_AUTHORITY.md. No claim local Codex ran.",
+        "previous_v4": "Both original draft files unchanged, no independent approved pin."
+      },
+      "q07": {
+        "id": "P08-Q07-RESOURCE-POLICY-01",
+        "owner_architecture": "Option A endorsed in new mission; detailed schema, runtime semantics and specific capacity replacement not yet approved.",
+        "proposal_sha256": "9e516f7af6f415996f99090225caf418a03d7bd95640a050d064a852ba66fe3c",
+        "hash_encoding": "SHA256 UTF-8 compact JSON.stringify(proposal), insertion order as stored, no LF",
+        "proposal": {
+          "revision": "P08-Q07-RESOURCE-POLICY-01-R2",
+          "status": "PROPOSED_EXACT_POLICY_NOT_APPROVED",
+          "authority": {
+            "existing": "Host policy SHA-256 independently approved, open_flow binds rule/run to session/contract; reference Host only, production Host not evidenced. Existing reserve/record/settle, decoded bytes, outbound/raw/streams, deadline and receipt meanings unchanged.",
+            "new": "Optional versioned resource_policy_v1 on the approved Host-owned read rule, bound to existing approved policy digest, exact run, contract and selected runtime capability. Transport via trusted open_flow, never MCP tool arguments, bank input, server data or untrusted worker assertion. Existing rules without field retain legacy guards and receive no new-policy PASS. Present but incomplete/invalid/unsupported policy fails before expensive validation, encode or dispatch; no silent legacy fallback.",
+            "approval": "Owner approval of schema/semantics and independent Q02 fixture/criteria pin precedes dependent product implementation. Each real run's limits are selected and pinned by trusted Host against measured runtime capacity. No global numeric capacity is proposed."
+          },
+          "schema_proposal": {
+            "version": 1,
+            "exact_fields": {
+              "version": "integer 1 only",
+              "step_limits": "object keyed by each approved step ID including reused page steps; exact key set, no unknown or duplicate keys; each value contains representation_bytes, encode_intermediate_bytes, decode_intermediate_bytes",
+              "step_limits.*.representation_bytes": "nonnegative integer bytes; maximum serialized pre-content-encoding entity for that step; separate from max_request_bytes final wire; no derivation from wire size",
+              "step_limits.*.encode_intermediate_bytes": "array of nonnegative integer bytes, one per output of encoding stage except final wire, in actual encode order; length max(number_of_request_codings-1,0); empty for zero or one coding",
+              "step_limits.*.decode_intermediate_bytes": "array of nonnegative integer bytes, one per output of decoding stage except final decoded entity, in reverse content-coding order; length max(number_of_response_codings-1,0); empty for zero or one coding",
+              "codec_input_bytes_total": "nonnegative integer byte count across all encoding/decoding stage inputs for the run, including repeated pages; no charge for identity with no codec stage; not CPU metric",
+              "codec_output_bytes_total": "nonnegative integer byte count across all encoding/decoding stage outputs for the run, including intermediates; distinct from Host wire/decoded quota; partial actual output on failure retained, no double charge within one metric",
+              "managed_live_bytes": "nonnegative integer bytes for simultaneously owned backing allocations and necessary temporary copies, not just logical length; reserve before allocation/growth/copy, release after actual lifetime ends; if size/ownership not proven, use approved runtime envelope and explicitly mark managed metric unverified until resolved; no claim that RSS equals this metric",
+              "runtime_memory": "tagged object; platform-specific hard-envelope semantics below, required for new-policy native paths unless documented bounded API independently establishes equivalent coverage under an owner-approved variant; exact keys by backend",
+              "runtime_memory.backend": "linux_cgroup_v2 or windows_job_commit; no arbitrary fallback",
+              "runtime_memory.linux_cgroup_v2": "exact keys backend, memory_max_bytes, swap_max_bytes; memory_max_bytes positive integer, swap_max_bytes nonnegative integer; delegated dedicated run group including descendants and baseline/overhead; memory.max/memory.swap.max, memory.events and cleanup; transient overshoot semantics require independent decision/validation; not a strict preallocation proof by itself",
+              "runtime_memory.windows_job_commit": "exact keys backend, job_commit_bytes; positive integer committed-memory envelope for dedicated Job including child processes; bind before product work, baseline/overhead included; verify readback, membership/no breakaway, commit denial, job cleanup; peak anomaly below must be resolved; not RSS",
+              "deadline": "reuse existing authorized Host remaining deadline, monotonic parent enforcement, cooperative checkpoints before/during expensive work, external termination and cleanup for noncooperative native worker; no new arbitrary CPU weighting; any separate CPU units/limit require approved extension"
+            },
+            "validation": "All byte/count values JSON integer (no bool, negative, float, null, strings or implicit infinity); zero is real zero allowance for optional byte/work dimensions and does not authorize dispatch; positive backend limit required to run process with nonzero baseline. Exact keys, finite representable OS API limits, checked arithmetic. Existing positive quotas remain unchanged. Reject malformed, missing, inconsistent layer inventory, unknown backend or absent runtime authority before dependent work. Host checks aggregate concurrent admission/reservations and per-run capacity; Core checks local approved limits. No policy supplied via tool args. Legacy no field: current behavior, explicitly LEGACY_NO_NEW_RESOURCE_ASSURANCE."
+          },
+          "semantics": {
+            "per_layer": "Check raw wire and final decoded independently under existing limits; per-step representation and each intermediate output use independently supplied limits. Existing applicable ratio security predicate stays separate; do not silently reuse final limit as intermediate bound. No weakening TLS, SSRF, XXE, CRLF, redirect, effect, scope or native format validity. Exact output for valid data; fail before retaining excessive controlled bytes; guard native allocations by independently verified API or approved isolated runtime envelope.",
+            "lifecycle": "Context created once before expensive preflight and bound to run; shared by encode/transport/decode and subsequent pages, no reset. Charge actual consumed bytes on failure/timeout/cancel; unused reservation released once, consumed work never refunded. Distinguish logical bytes, backing capacity and platform memory metric; no fabricated actual count after worker death. Missing final report is explicit accounting incomplete, retain unresolved Host reservation conservatively and deny further dispatch until reconciled.",
+            "receipt": "Versioned supplementary resource_receipt_v1 bound to run/contract/policy digest and step/dispatch, with exact raw/final receipt unchanged; stage input/output and actual consumed counters, live reservation/peak with metric labels, backend/readback and observed peak/events, outcome, cleanup and evidence-completeness flag. Native OOM/kill/deadline is technical failure, never successful empty data. Unknown actual consumption explicitly unknown, not zero. Host reconciles independently available evidence; no release of ambiguous reservation."
+          },
+          "capacity": {
+            "default": "Retain existing DEFAULT and large-policy accepted behavior.",
+            "protocol": "Retain documented Zstd HTTP window 8388608 and block 131072 and other security guards; scope to actual normative rule.",
+            "unjustified": "Retain CAPACITY and aggregate/raw/ratio/layer/TTL/outbound/streams maxima temporarily as explicit OPEN constraints. No deletion/replacement without per-dimension evidence of effective runtime capacity and Q07 approval. Real Host-supplied values, not fixture numbers; depth structural guards preserved pending appropriate review.",
+            "alternative": "Keep legacy fixed ceilings with open A05.6/D05.1; do not declare product complete. Separate native worker rather than per-codec allocator is preferred only if whole-path coverage and metric semantics are proven."
+          },
+          "scope": "A05.6 and D05.1 primary; resource parts A05.4/A05.5/D01.1/U05/U08; reusable interface B02.1/C09.1 only. No P09/P10/P12/P13/P18 semantics, no new tools, no live contact, release or merge.",
+          "risks": "New policy changes accepted inputs and resource accounting; false rejection if representation/intermediate conflated with wire/final, false acceptance if logical length equals native memory, process death/uncertain settlement, concurrent-run exhaustion or backend metrics conflated. Runtime envelope may require dedicated worker/IPC and verified OS permissions, not just adding a counter. Cost: one common guard and targeted cross-platform verification; no reliable numeric cost estimate until runtime availability and baseline are established.",
+          "criterion_mapping": [
+            {
+              "id": "P08-FIN-T01",
+              "requires": "V3 D05.1/U08; actual Host authority and versioned rule",
+              "oracle": "Trusted reference Host exact policy pin; independent trace verifies policy not supplied by tool or server; malformed/missing new policy denies before encode/dispatch, legacy still uses old guards without new PASS; same payload small/large exact.",
+              "fault": "Bypass authority, unknown field or new-policy silent fallback."
+            },
+            {
+              "id": "P08-FIN-T02",
+              "requires": "A05.5/A05.6",
+              "oracle": "Existing independent stack vectors, exact raw/intermediate/final bytes and per-stage input/output sums from reference codecs, N-1/N/N+1 per dimension; two dispatches/pages plus failure; independent peer and Host receipt. Fixture policy is not production cap.",
+              "fault": "Reset on layer/dispatch, final-only limit, duplicate or refunded consumption."
+            },
+            {
+              "id": "P08-FIN-T03",
+              "requires": "A05.6/D05.1",
+              "oracle": "Independent allocation/copy/release schedule; reserve before known backing allocation, exact simultaneous peak and cleanup; two independent run contexts; separately verify OS memory metric and baseline.",
+              "fault": "Reserve after allocation, early free, shared context, logical length substituted for memory."
+            },
+            {
+              "id": "P08-FIN-T04",
+              "requires": "A05.6/D05.1 and A05.4 resource subset",
+              "oracle": "Independent exact codec vectors and native allocation fixture under/over approved runtime metric; guard actual five residual paths and descendants before work; reconcile peak, failures and cleanup; valid known/unknown Zstd, CBOR/Avro and other existing formats kept.",
+              "fault": "Native fallback bypass, unguarded startup/copy, unsupported blanket, OOM treated as success."
+            },
+            {
+              "id": "P08-FIN-T05",
+              "requires": "D05.1/U08",
+              "oracle": "Independent monotonic clock and controlled worker/peer; deadline/cancel during encode/decode, parent observes termination and child cleanup, one settlement, known actual consumption retained, zero unauthorized subsequent dispatch.",
+              "fault": "Unresponsive native worker, refund/duplicate settlement, next dispatch after expiry."
+            },
+            {
+              "id": "P08-FIN-T06",
+              "requires": "D05.1/D01.1",
+              "oracle": "Reuse 50082589676 large/small policy and exact ordered form witnesses if unchanged; rerun only impacted caps/guards; demonstrate same valid input on both sides of configured policy and retained security denial.",
+              "fault": "Hidden fixed cap, arbitrary expansion, removal of security guard."
+            }
+          ],
+          "approval_boundary": "This is a consolidated proposal, not an approved contract or V4 activation. Exact independent criterion and fixture pin, runtime envelope metric/evidence, and authority for replacement of each fixed cap remain required. Architecture A alone does not approve any of those."
+        },
+        "decision_request": "Approve or amend this versioned policy's meanings, authority, legacy/fail-closed behavior, separate OS metrics and evidence requirements; do not approve fixed numerical production caps or unverified runtime backend. Freeze exact independent fixture/criteria and runner inventory under Q02 before dependent implementation. Actual per-run approved capacities are bound by Host after verified runtime capacity; no arbitrary global values."
+      },
+      "native_feasibility": {
+        "classification": "Independent synthetic OS-only feasibility, not product L1/L2/L3, not full runtime bound; no codec or bank traffic.",
+        "commit": "9ae1310f9f4594cc66ea9b7301ed208b9c12baee",
+        "run": 50092785116,
+        "local_linux": {
+          "python": "3.13.5",
+          "baseline_virtual_bytes": 425885696,
+          "limit_virtual_bytes": 434274304,
+          "allowed_touched_bytes": 2097152,
+          "denied_malloc_bytes": 16777216,
+          "errno": 12,
+          "post_release_virtual_bytes": 425885696,
+          "exit": 0,
+          "cgroup_mount": "read-only"
+        },
+        "linux_ci": {
+          "job": 154443179244,
+          "python": "3.12.16",
+          "baseline_virtual_bytes": 18305024,
+          "limit_virtual_bytes": 26693632,
+          "allowed_touched_bytes": 2097152,
+          "denied_malloc_bytes": 16777216,
+          "errno": 12,
+          "post_release_virtual_bytes": 18305024,
+          "exit": 0,
+          "cgroup_v2_present": true,
+          "cgroup_root_writable": false,
+          "cgroup_envelope_executed": false,
+          "artifact": {
+            "id": 17134716878,
+            "sha256": "50c09edca0e45a0c5b2e838a1d68afe3be5af49c20c7cfd36dd95ae88e4c4dd1"
+          },
+          "result": "RLIMIT_AS native malloc denial demonstrated for single process address-space metric only; delegated cgroup memory envelope NOT RUN. Does not certify process group/live memory."
+        },
+        "windows_ci": {
+          "job": 154443180081,
+          "python": "3.12.10",
+          "job_limit_bytes": 134217728,
+          "limit_readback": 134217728,
+          "assigned_before_fixture_work": true,
+          "baseline_startup_guarded": false,
+          "allowed_committed_and_touched_bytes": 2097152,
+          "denied_virtual_alloc_bytes": 268435456,
+          "error": 1455,
+          "peak_job_commit_reported_bytes": 278028288,
+          "artifact": {
+            "id": 17135600211,
+            "sha256": "e6501b0eced8a1b80336a607314ed3c562e82cfcd7efda704203f609fdfdffdc"
+          },
+          "result": "Native commit denial observed; reported peak exceeds configured limit by 143810560 bytes. Exact cause unverified; cannot certify hard envelope or full baseline/descendant coverage from this run. Preserve anomaly despite CI success. Require independent peak interpretation and membership-before-work/runtime proof under approved metric."
+        },
+        "references": [
+          {
+            "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+            "section": "memory.max, memory.swap.max, memory.events; transient overshoot possible; dedicated group and cleanup required"
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-jobobject_basic_limit_information",
+            "section": "JOB_OBJECT_LIMIT_JOB_MEMORY committed-memory semantics"
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/windows/desktop/api/winnt/ns-winnt-jobobject_extended_limit_information",
+            "section": "JobMemoryLimit/PeakJobMemoryUsed"
+          },
+          {
+            "url": "https://learn.microsoft.com/windows/win32/api/jobapi2/nf-jobapi2-assignprocesstojobobject",
+            "section": "association applies limits; prior memory operations not examined"
+          }
+        ],
+        "logs": "Both raw job logs read; artifact IDs/digests retrieved from actual listing, archive bytes not independently downloaded."
+      },
+      "artifact_pipeline_fix": {
+        "cause": "Existing stage3 workflow published p08-capacity-and-quota.log but upload requested p08-stage3-new.log and p08-stage3-affected.log. Prior empty artifact listing not proof of missing assertions; direct logs retained.",
+        "action": "Restore previous test runner/assertions, set archive path to actual p08-capacity-and-quota.log and fail if absent; avoid unnecessary rerun with skip-ci marker on documentation/runner restoration commit. Diagnostic workflow remains reproducible by pinned commit."
+      },
+      "five_residuals": [
+        {
+          "path": "read_wire.py:_zstd_frames",
+          "status": "BLOCKED",
+          "guard": "existing known frame/raw-RLE/output checks; native compressed scratch needs approved envelope or independently bounded API"
+        },
+        {
+          "path": "read_wire.py:Brotli/encode/stack",
+          "status": "BLOCKED",
+          "guard": "existing bounded sink; independent intermediate policy and native envelope not implemented"
+        },
+        {
+          "path": "read_payload.py:pack_bounded/ParseDict/native fallback",
+          "status": "BLOCKED",
+          "guard": "existing logical sinks/ByteSize; native objects and fallback need shared verified guard"
+        },
+        {
+          "path": "read_resources.py:BoundedBytes.finish; source.py",
+          "status": "BLOCKED",
+          "guard": "existing early byte retention checks; live allocation/copy lifetime and hard envelope not established"
+        },
+        {
+          "path": "read_plan.py:request_parts; read_flow.py",
+          "status": "PARTIAL",
+          "guard": "existing deadline/Host checks; preflight/native worker cancellation and complete settlement need approved policy and runtime"
+        }
+      ],
+      "result": {
+        "product_changes": 0,
+        "product_tests_new": 0,
+        "diagnostic_methods_by_os": {
+          "Linux": 1,
+          "Windows": 1
+        },
+        "diagnostic_scope": "native synthetic allocations only; CI success does not equal hard-envelope acceptance",
+        "prior_product_evidence": "22 successful method/OS executions retained in previous scope, no reexecution or promotion; test_pull historical FAIL retained",
+        "L1": "Existing source candidate from previous phases; new policy implementation NOT STARTED",
+        "L2": "New policy acceptance NOT RUN",
+        "L3": "OPEN",
+        "blockers": [
+          "Exact resource policy and independent fixture/criteria pin require approval per Q02/Q07; no numerical replacement approved.",
+          "No authorized delegated Linux per-run cgroup in available environments; Windows reported peak anomaly and startup/descendant coverage unresolved.",
+          "Local Codex/owner Windows checkout unavailable in this chat; production Host not present in reference harness."
+        ],
+        "accepted_tasks": 7,
+        "total_tasks": 21,
+        "product_pass_promotions": 0,
+        "P09": "NOT_STARTED"
       }
     }
   }
