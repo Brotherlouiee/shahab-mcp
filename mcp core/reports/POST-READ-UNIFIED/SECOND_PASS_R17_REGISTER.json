@@ -16606,7 +16606,7 @@
   },
   "p07": {
     "revision": "P07-DISPOSITION-01",
-    "status": "FIFTY_OF_FIFTY_DISPOSITIONED_READY_FOR_OWNER_OPERATIONAL_CLOSEOUT",
+    "status": "OWNER_ACCEPTED_OPERATIONAL_CLOSEOUT",
     "reviewed_head": "91950fb2327131a04cb6eb16c4c7598ef30dd231",
     "prior_ledger_blob": "8109690cb9bea6bfa56edc6fcb3fc98502da0cc7",
     "design_sha256": "7143e9efc5e9f4c793e8313c6b2326f044c33810c754de179931eebcffb25cd2",
@@ -19354,6 +19354,259 @@
       "P07 decision does not replace independent oracle or owner acceptance. A10 Q07 and full 165 required, 3 NA, all 36 family decisions, final gates remain open.",
       "No product source/test/harness/criteria change, no fresh test, no CI request, no build, no live dispatch, no merge/release. Only existing ledger metadata updated; automatic CI if configured is not product validation.",
       "P08 primary priority resource work; start only after explicit owner P07 acceptance and authorization."
-    ]
+    ],
+    "owner_decision": {
+      "date": "2026-12-17",
+      "audit_conclusion": "P07 ready for acceptance; no further corrective action before acceptance",
+      "quote": "شروع کن دیگه",
+      "context": "Direct instruction to start after the prior response stated formal acceptance of P07 and start of P08 were the remaining authorization. P08 priorities explicitly provided by owner.",
+      "scope": "P07 operational disposition and P08 start only; not product acceptance, not new caps, not independent Q02 contract pin, not release."
+    }
+  },
+  "p08": {
+    "revision": "P08-DESIGN-01",
+    "status": "STARTED_STATIC_DIAGNOSIS_AND_PROPOSED_INDEPENDENT_CRITERIA",
+    "date": "2026-12-17",
+    "baseline": {
+      "pr": 22,
+      "head": "703dae68dec278bd3e2dea52a72ce9bc62c71e30",
+      "ledger_blob": "10973b0b22aa3535b78a5a3c14ca9821e6c16850",
+      "wheel": "0.2.7.dev13",
+      "wheel_sha256": "12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+      "design_sha256": "7143e9efc5e9f4c793e8313c6b2326f044c33810c754de179931eebcffb25cd2",
+      "governance_ref": "PR21 5189c8f5e43d963ca02301b9a85ddb4af300cb2a, playbook §7 lines 134–156; draft reconciliation remains open"
+    },
+    "owner_priorities": [
+      "Check before allocation",
+      "Cumulative processing and decompression budget",
+      "No arbitrary restriction; preserve security",
+      "Common resource foundation for P09/P10",
+      "Reuse valid evidence and test affected changes only"
+    ],
+    "scope": {
+      "families": [
+        "R08",
+        "R14 affected resource slice"
+      ],
+      "requirements": [
+        {
+          "id": "A05.4",
+          "criteria_sha256": "e8693d56e2714f4764b7763a8d18a0aa36f4af56a4eee72fa658932a6fbc91f8",
+          "scope": "AFFECTED_SUBSET_ONLY"
+        },
+        {
+          "id": "A05.5",
+          "criteria_sha256": "38d2e3bed834fd758ecbbcebffc553ac867d1b8959d95eec5614baef618e562a",
+          "scope": "AFFECTED_SUBSET_ONLY"
+        },
+        {
+          "id": "A05.6",
+          "criteria_sha256": "c719fa2b40e1b7cab299949feacfe0a4c5afce1f6d4356e6971fbf919702b77b",
+          "scope": "PRIMARY"
+        },
+        {
+          "id": "B02.1",
+          "criteria_sha256": "adc16065cc0842d1fab6596fd272975ab009154c117fdfe187497f4187e7256f",
+          "scope": "DOWNSTREAM_INTERFACE_ONLY"
+        },
+        {
+          "id": "C09.1",
+          "criteria_sha256": "4f0f453be8e9d0c30e679d8df7f8215f9c595b4f3c78ee2f075c8d34e948ea50",
+          "scope": "DOWNSTREAM_INTERFACE_ONLY"
+        },
+        {
+          "id": "D01.1",
+          "criteria_sha256": "2e2059c313a2fa5d991c014513ec7c1affc446ce88a5147e24fffac8d765039d",
+          "scope": "AFFECTED_SUBSET_ONLY"
+        },
+        {
+          "id": "D05.1",
+          "criteria_sha256": "da3cf53c79554dfa7e229a62f115b82de036db9b5ca238b2c6b08b4f0475f6b8",
+          "scope": "PRIMARY"
+        },
+        {
+          "id": "U05",
+          "criteria_sha256": "fcac7d3bfdeb1143b440025db20e98cae3c1e606170a6d62228ff579b9601b57",
+          "scope": "AFFECTED_SUBSET_ONLY"
+        },
+        {
+          "id": "U08",
+          "criteria_sha256": "24ba682693b9ca9c412fd933e7058bbcbac8db0b3da4c375e3a3c32008d96354",
+          "scope": "RESOURCE_SUBSET_ONLY"
+        }
+      ],
+      "excluded_from_completion": [
+        "native transport early-yield/backpressure proof P09",
+        "recursive/regex JSON Schema semantics P10",
+        "browser-native control semantics P12",
+        "complete compatible interactions and independent final acceptance P18–P20"
+      ],
+      "authority": "Host authorizes limits/reserves dispatch; Core enforces technical resource budgets, not agent or adapter semantics. Do not change 15 tools, profiles, effect or release policy."
+    },
+    "static_diagnosis": [
+      {
+        "id": "P08-F01",
+        "source": "read_fields.py:51–89, 235–260; read_plan.py:861–879,917–918",
+        "observation": "pairs() eagerly appends expanded items, join/trim/int conversion may allocate before pair/byte checks; ordered() checks count after list creation and urlencode constructs complete string then ASCII bytes; outer max_request_bytes checked only after encode_step.",
+        "action": "Bound iteration before next pair; enforce effective min of existing approved request/codec/host bounds before allocating encoded output. Preserve multimap order, repeat, unset/empty and exact supported charset semantics; preflight transforms and use bounded incremental encoding, including stateful charset compatibility."
+      },
+      {
+        "id": "P08-F02",
+        "source": "read_payload.py:64–71,284–403,778–794; read_fields.py:235–260",
+        "observation": "template recursively materializes objects; pack() builds full JSON/text/CSV/structured/binary/native codec payload; form_parts packs all parts and joins full MIME stream. Post-pack length check cannot prove allocation bounded.",
+        "action": "Inventory every reachable allocation path under the affected budget. Use checked incremental sinks or proven pre-allocation sizing; include nested parts and temporary copies. Where a native API cannot meet the approved bound, document exact limitation and choose an independently validated equivalent or route Q07; do not blanket reject valid formats or silently declare full coverage."
+      },
+      {
+        "id": "P08-F03",
+        "source": "read_wire.py:91–218,267–280,339–353; source.py:664–717",
+        "observation": "Existing decoder uses per-output ceiling and original-wire ratio, gzip/deflate and br bounded calls, zstd frame/window checks. Not zero controls. Current loop does not account simultaneous input/output allocations or aggregate intermediate work; zstd append checks after native block output; copy bytearray->bytes, raw Curl buffer, packed buffer, decoded chunks and join may coexist. No-wire planned path denies nonidentity; preserve.",
+        "action": "Shared accounting across all stages; measure actual raw entity, per-layer input/output, final decoded and total charged work; distinguish memory peak/current from cumulative work. Reserve output/copies and decoder scratch before native calls; never infer memory use solely from final length. Bound unknown-size zstd with legal window/block-aware strategy or bounded native reader; retain RFC 9659 8 MiB HTTP window and RFC block constraints. Preserve exact truncation, suffix, ratio, dictionary and EOF validation."
+      },
+      {
+        "id": "P08-F04",
+        "source": "source.py:560–621,630–760; authorization.py:104–116; read_flow.py:170–195",
+        "observation": "Host already reserves one dispatch/bytes/deadline and settles in finally. Raw counting and decoded charging occur at different stages; some work before final decoded accounting. Source copies body and keeps chunks for result. Flow opens scoped client then closes in finally.",
+        "action": "Retain Host authority and existing receipt meanings; enforce effective limits before local allocations, monotonic cancellation/deadline/work during long processing, and retain consumed usage on failure. Do not double-charge a byte in the same metric, or release retained memory early; no duplicate settlement or unauthorized dispatch. Use one run-scoped resource context across requests/pages; isolate concurrent runs."
+      },
+      {
+        "id": "P08-F05",
+        "source": "read_fields.py:10–23; read_plan.py:292–307; profile.py:52–59; read_wire.py:66–85,305; source.py:560,621; read_flow.py:64,247",
+        "observation": "Existing CAPACITY/DEFAULT distinct; hard ceilings include request 16,777,216, step/cookie 256, binding 4096, page 2048, field 8192, depth 48, record 100000, aggregate 20,000,000, quota outbound/raw 100,000,000 and streams 4096, wire raw 20,000,000, ratio 1000, layer count 4, fixed Curl header 65536. Not all are necessarily arbitrary or in P08; legacy identity/wire and runtime constraints may be deliberate.",
+        "action": "For each ceiling distinguish immutable protocol/security rule, approved Host/profile policy, safe default, verified capacity, or unjustified rejection. Retain current constraints until evidence and Q07 decision where required; no automatic removal, invented limits, unlimited memory, alteration of TLS/SSRF/CRLF/effect, or generalized bank-specific cap."
+      },
+      {
+        "id": "P08-F06",
+        "source": "read_fields.py:92–199; read_plan.py:1000–1025; read_wire.py:271–280,339–353",
+        "observation": "Schema expanded_height measures height not evaluation work, and native streaming currently buffers. These are not solved by naming a budget object.",
+        "action": "Provide checked reservation/charge/release, cancellation/deadline, per-layer and per-run counters, explicit lifetime and typed failure interface for P09/P10. Preserve old schema restrictions pending P10. P08 cannot claim real native streaming or complete schema validator acceptance."
+      }
+    ],
+    "resource_model_proposal": {
+      "state": "DESIGN_ONLY_NOT_NEW_POLICY",
+      "dimensions": [
+        "field/record counts",
+        "outbound serialized bytes",
+        "raw encoded entity bytes",
+        "per-layer intermediate bytes",
+        "decoded entity bytes",
+        "aggregate work units (document cost model and independent measurement)",
+        "current/peak owned memory and bounded native scratch",
+        "requests/stream slots",
+        "monotonic deadline/cancel"
+      ],
+      "invariants": [
+        "Reserve before creating, growing, copying or handing an allocation to a native codec; check requested <= remaining, not only final size.",
+        "Commit actual charge once to its defined metric; release only unused reservation or no-longer-live memory; cumulative work and consumed bytes never refund on failure.",
+        "Per-layer, per-dispatch and per-run totals stay distinct; simultaneous allocations counted in peak memory, not summed as lifetime memory; no raw/decoded conflation.",
+        "Use approved limits already supplied by Host/profile. Any additional externally visible budget dimension/meaning, capacity change or numeric maximum not previously approved requires Q07. No user/tool-provided increase.",
+        "Bounded buffer internal chunk size is implementation detail only when it does not reduce accepted behavior. Preserve valid zero/empty, exact boundary and concatenated frames."
+      ],
+      "interfaces": "Names are not API mandate: preflight/reserve(resource, amount, context), commit(actual), release/unwind, check_deadline_cancel, snapshot sanitized counters. Core local enforcement cannot substitute Host reservation or independently verified runtime capacity."
+    },
+    "criterion_design": [
+      {
+        "id": "P08-T01",
+        "requirements": [
+          "D05.1",
+          "D01.1"
+        ],
+        "behavior": "Ordered expansion before allocation",
+        "fixture": "Independent literal multimap [q=1,q=2,e=empty, q=سلام, optional absent], explicit duplicate/order and two approved field budgets; same input below/at/above each boundary. Larger historical witness >128 field default when approved, not new product cap.",
+        "oracle": "Independent urllib.parse/WHATWG compatible serializer for UTF-8 and independent reference for selected supported charset; precomputed exact wire, independent iterator/allocation spy verifies no over-limit append/transform/join; invalid types and missing required deny before dispatch. Include stateful charset and escaped Unicode/space/brackets, preserve exact historic semantics.",
+        "effectiveness": "Detect delayed field limit, grouping, absent→empty, wrong charset, cap forced to default.",
+        "lanes": "source Python 3.12 Linux/Windows; final installed evidence P19"
+      },
+      {
+        "id": "P08-T02",
+        "requirements": [
+          "D05.1",
+          "U08"
+        ],
+        "behavior": "Pre-materialization request bytes and intermediate allocations",
+        "fixture": "Independent exact byte sizes for ordered form, JSON and nested multipart/typed paths affected by change. Budget = exact size, size−1, size+1; independently larger approved >65536 witness; compression input/output different lengths. Determine affected native pack paths by source inventory, not a fixed subset masquerading as all codecs.",
+        "oracle": "Reference literal bytes or independent standard codec; instrument allocation/serializer boundaries and actual peak owned memory/temporary copy; before-dispatch spy zero on failed contract. Independently verify typed rejection, not MemoryError or post-build success.",
+        "effectiveness": "Detect serialize-then-check, bypass nested/multipart size, hidden cap or duplicate allocation unaccounted.",
+        "lanes": "source both OS, affected native deps from approved lock"
+      },
+      {
+        "id": "P08-T03",
+        "requirements": [
+          "A05.6",
+          "A05.5",
+          "A05.4"
+        ],
+        "behavior": "Cumulative expansion and exact limits",
+        "fixture": "Independent encoded vectors gzip concatenated, zlib/raw-deflate, br, zstd known and unknown size, multiple frames, valid stacks with intermediate lengths distinct from raw/final; same bytes under two approved policies; raw/intermediate/final budget boundary and ratio; corrupt suffix/truncation/dictionary/window.",
+        "oracle": "Independent stdlib/reference codecs and byte counters based on known plain and intermediate bytes; native allocation instrumentation or documented bounded allocator API plus independent stress measurement. Exact output, reject pre-excess, no unbounded scratch; retain RFC constraints. Identity no-op preserved.",
+        "effectiveness": "Detect reset per frame/layer, only final bound, reject all unknown-size frames, skip checksum/suffix, ignore approved higher budget.",
+        "lanes": "both OS; existing historical S177 exact cases preserved, changed paths rerun only"
+      },
+      {
+        "id": "P08-T04",
+        "requirements": [
+          "A05.6",
+          "D05.1",
+          "U08"
+        ],
+        "behavior": "Run-wide budget and ownership lifecycle",
+        "fixture": "Independent controlled Host spy and two sequential dispatch/page steps, distinct compressed/decoded counts, concurrent independent runs, failed intermediate decode and cancellation/deadline between chunks.",
+        "oracle": "Host transcript counts reservations, raw/decoded metrics and settlements; independent clock/counter expected sums; assert actual consumed retained, unused returned exactly once, live-memory ownership released on cleanup; deny further unapproved dispatch, no secret or body persistence.",
+        "effectiveness": "Detect per-dispatch budget reset, double charging, early release, skipped settlement, cancellation ignored, silent partial/ok.",
+        "lanes": "offline reference Host both OS; no new bank contact"
+      },
+      {
+        "id": "P08-T05",
+        "requirements": [
+          "D05.1",
+          "U08"
+        ],
+        "behavior": "Capacity and valid domain preservation",
+        "fixture": "Same valid step/cookie/binding/page/field/request input across independently approved small/large policy; old thresholds from V3 are witness lower bounds, not mandatory maxima. Compare existing unaffected security fixtures.",
+        "oracle": "Independent count and exact peer trace/output; map each hard limit to existing reference/capacity or Q07 unresolved; reject over-policy and missing/invalid authority, keep TLS/SSRF/redirect/effect controls. No claim every old cap removable.",
+        "effectiveness": "Detect hardcoded old caps, bypass approved limits, scope/security regression.",
+        "lanes": "both OS targeted changed controls"
+      },
+      {
+        "id": "P08-T06",
+        "requirements": [
+          "U08",
+          "B02.1",
+          "C09.1"
+        ],
+        "behavior": "Shared resource foundation for P09/P10",
+        "fixture": "Independent artificial producer and schema-evaluation consumer of same budget interface; branching work, outstanding allocation, nested cancellation and failure; no real transport/schema completion claim.",
+        "oracle": "Independent counter schedule and injected fake monotonic clock; exact remaining/peak, cancellation, run isolation, no overrun and cleanup; independent code-path inspection that real P08 form/decode use shared interface.",
+        "effectiveness": "Detect hidden per-caller counters, missing deadline, resource leak or false success.",
+        "lanes": "both OS source; P09/P10 real behavior separately"
+      }
+    ],
+    "evidence_reuse": {
+      "prior": "S177 job 152959156245 Linux and 152959156216 Windows; P03 canonical 108 fresh and 39 original-scope per OS; retain histories, not new candidate pass.",
+      "specific": [
+        "test_post_v3_wire.MemberTests.test_cumulative_ratio",
+        "test_post_v3_wire.MemberTests.test_exact_limit",
+        "test_post_v3_wire.MemberTests.test_host_stack",
+        "test_post_v3_wire.MemberTests.test_invalid_suffix",
+        "test_wire.WireTests.test_compression",
+        "test_r17_transport_schema.ZstdDomain.* and test_r17_form_headers.RelationshipBudget.* as related per R14/R08, exact methods per existing register"
+      ],
+      "rule": "Rerun only affected historical assertions and new independently specified boundary/interaction cases; source/installed/OS identity kept separate. Formal reuse beyond existing approved scope requires applicable Q07. Do not run full S177/147 wholesale merely to start P08."
+    },
+    "handoff_to_implementation": {
+      "role": "Codex under Q01; ChatGPT criteria and independent review; owner approves pin and final acceptance",
+      "required_before_product_edit": "Freeze exact fixture bytes/digests, expected values independent of candidate, case/variant/lane inventory, affected test identities and runner requirements in valid existing mission-gate v4 contract. Resolve any new policy dimension or ceiling via Q07. Obtain independent approved pin and run existing preflight; no self-approval. This ledger is a proposed criterion design, not a validated machine contract or executable test suite.",
+      "deliverables": "Minimal source changes, targeted test source and raw results per OS, candidate HEAD/diff/identity, runtime environment and effective dependency hashes, allocation/byte/work/cleanup witnesses, reuse decisions, residual gaps. New version for any modified Wheel; no rebuild canonical dev13, no live dispatch, no merge/release.",
+      "status": "DESIGN_STARTED_IMPLEMENTATION_NOT_AUTHORIZED_AGAINST_UNFROZEN_DETAILED_CRITERIA"
+    },
+    "metrics": {
+      "static_findings": 6,
+      "proposed_behavior_groups": 6,
+      "source_edits": 0,
+      "fresh_tests": 0,
+      "product_acceptance_promotions": 0,
+      "operational_tasks_accepted": 7,
+      "task_total": 21
+    },
+    "limits": "No fresh runtime or native allocation measurements performed. Exact approved memory/work policy dimensions and justified capacity not independently pinned yet. Six proposed groups are not a frozen test count or acceptance denominator. Original source-audit provenance and P18–P20 gates remain open."
   }
 }
