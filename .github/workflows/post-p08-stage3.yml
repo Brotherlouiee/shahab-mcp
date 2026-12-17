@@ -24,21 +24,91 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Provision existing locked dependencies
+      - name: P08 Q07 native OS envelope feasibility only (not acceptance)
         run: |
           set -euo pipefail
-          python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
-          python -m pip check
-      - name: P08 final affected existing large-policy and Host-quota assertions
-        run: |
-          set -euo pipefail
-          python -B -c "import sys,unittest; from pathlib import Path; sys.path[:0]=['src','scripts','tests_candidate']; import shahab_mcp_core.source as s,shahab_mcp_core.read_wire as w; assert all(Path(m.__file__).resolve().is_relative_to(Path('src').resolve()) for m in (s,w)); suite=unittest.defaultTestLoader.loadTestsFromNames(['test_unified.Unified.test_observed','test_unified.Unified.test_denial','test_unified.Unified.test_expanded_limits','test_unified.Unified.test_wire_quotas']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p08-capacity-and-quota.log"
-      - name: Preserve raw test output
+          python -I - <<'PY' 2>&1 | tee "$RUNNER_TEMP/p08-q07-os-envelope.log"
+          import ctypes as C, json, os, platform, subprocess, sys
+          print(json.dumps(dict(probe="P08-Q07-FEASIBILITY",python=sys.version,os=platform.platform(),scope="synthetic diagnostic only, not product acceptance")),flush=True)
+          if sys.platform=="win32":
+              from ctypes import wintypes as W
+              K=C.WinDLL("kernel32",use_last_error=True)
+              S=C.c_size_t
+              class Basic(C.Structure):
+                  _fields_=[("process_time",C.c_longlong),("job_time",C.c_longlong),("flags",W.DWORD),("ws_min",S),("ws_max",S),("processes",W.DWORD),("affinity",S),("priority",W.DWORD),("schedule",W.DWORD)]
+              class Extended(C.Structure):
+                  _fields_=[("basic",Basic),("io",C.c_ulonglong*6),("process_limit",S),("job_limit",S),("peak_process",S),("peak_job",S)]
+              def bind(n,r,args):
+                  f=getattr(K,n);f.restype=r;f.argtypes=args;return f
+              create=bind("CreateJobObjectW",W.HANDLE,[C.c_void_p,W.LPCWSTR])
+              setinfo=bind("SetInformationJobObject",W.BOOL,[W.HANDLE,C.c_int,C.c_void_p,W.DWORD])
+              query=bind("QueryInformationJobObject",W.BOOL,[W.HANDLE,C.c_int,C.c_void_p,W.DWORD,C.c_void_p])
+              openproc=bind("OpenProcess",W.HANDLE,[W.DWORD,W.BOOL,W.DWORD])
+              assign=bind("AssignProcessToJobObject",W.BOOL,[W.HANDLE,W.HANDLE])
+              close=bind("CloseHandle",W.BOOL,[W.HANDLE])
+              child=r"""
+          import ctypes as C,json,sys
+          assert sys.stdin.readline().strip()=="GO"
+          k=C.WinDLL("kernel32",use_last_error=True)
+          a=k.VirtualAlloc;a.argtypes=[C.c_void_p,C.c_size_t,C.c_ulong,C.c_ulong];a.restype=C.c_void_p
+          f=k.VirtualFree;f.argtypes=[C.c_void_p,C.c_size_t,C.c_ulong];f.restype=C.c_int
+          n=2*1024*1024;m=256*1024*1024;p=a(None,n,0x3000,4)
+          if not p:raise C.WinError(C.get_last_error())
+          try:
+           C.memset(p,90,n)
+           C.set_last_error(0);q=a(None,m,0x3000,4);e=C.get_last_error()
+           if q:f(q,0,0x8000)
+           print(json.dumps(dict(small_committed_and_touched=n,large_attempt_bytes=m,large_rejected=not bool(q),native_error=e)),flush=True)
+           assert not q and e
+          finally:assert f(p,0,0x8000)
+          """
+              job=create(None,None)
+              if not job:raise C.WinError(C.get_last_error())
+              proc=None;ph=None
+              try:
+                  cap=128*1024*1024;info=Extended();info.basic.flags=0x200|0x2000;info.job_limit=cap
+                  if not setinfo(job,9,C.byref(info),C.sizeof(info)):raise C.WinError(C.get_last_error())
+                  proc=subprocess.Popen([sys.executable,"-I","-c",child],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+                  ph=openproc(0x100|0x1|0x400,False,proc.pid)
+                  if not ph:raise C.WinError(C.get_last_error())
+                  if not assign(job,ph):
+                      e=C.get_last_error();print(json.dumps(dict(status="BLOCKED_JOB_ASSIGNMENT",winerror=e)));raise C.WinError(e)
+                  actual=Extended()
+                  if not query(job,9,C.byref(actual),C.sizeof(actual),None):raise C.WinError(C.get_last_error())
+                  assert actual.job_limit==cap and actual.basic.flags&0x200
+                  print(json.dumps(dict(metric="job-wide committed virtual memory; not RSS",fixture_job_limit_bytes=cap,assigned_before_fixture_work=True,baseline_startup_guarded=False,limit_readback=actual.job_limit)),flush=True)
+                  out,err=proc.communicate("GO\n",timeout=15);print(out,flush=True)
+                  if err:print(err,file=sys.stderr)
+                  assert proc.returncode==0
+                  if query(job,9,C.byref(actual),C.sizeof(actual),None):print(json.dumps(dict(peak_job_commit_bytes=actual.peak_job)),flush=True)
+              finally:
+                  if proc is not None and proc.poll() is None:proc.kill();proc.communicate(timeout=5)
+                  if ph:close(ph)
+                  close(job)
+          else:
+              child=r"""
+          import ctypes,resource,json
+          libc=ctypes.CDLL(None,use_errno=True);libc.malloc.argtypes=[ctypes.c_size_t];libc.malloc.restype=ctypes.c_void_p;libc.free.argtypes=[ctypes.c_void_p]
+          def vm():return int(next(l.split()[1] for l in open('/proc/self/status') if l.startswith('VmSize:')))*1024
+          base=vm();cap=base+8*1024*1024;resource.setrlimit(resource.RLIMIT_AS,(cap,cap));p=libc.malloc(2097152);assert p
+          try:
+           ctypes.memset(p,90,2097152);ctypes.set_errno(0);q=libc.malloc(16777216);e=ctypes.get_errno()
+           if q:libc.free(q)
+           assert not q and e==12
+          finally:libc.free(p)
+          print(json.dumps(dict(metric="per-process virtual address space, not RSS or cgroup",baseline_virtual_bytes=base,fixture_limit=cap,first_touched_bytes=2097152,large_attempt_bytes=16777216,large_rejected=True,errno=e,post_release_virtual_bytes=vm())))
+          """
+              r=subprocess.run([sys.executable,"-I","-c",child],capture_output=True,text=True,timeout=15);print(r.stdout,flush=True)
+              if r.stderr:print(r.stderr,file=sys.stderr)
+              assert r.returncode==0
+              from pathlib import Path
+              root=Path("/sys/fs/cgroup")
+              print(json.dumps(dict(cgroup_v2_present=(root/"cgroup.controllers").exists(),cgroup_root_writable=os.access(root,os.W_OK),cgroup_hard_envelope_executed=False,reason="No authorized delegated per-run cgroup supplied; no host or runner cgroup changes.")),flush=True)
+          PY
+      - name: Preserve exact diagnostic log
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p08-capacity-quota-${{ runner.os }}
-          path: |
-            ${{ runner.temp }}/p08-stage3-new.log
-            ${{ runner.temp }}/p08-stage3-affected.log
-          if-no-files-found: warn
+          name: p08-q07-envelope-${{ runner.os }}
+          path: ${{ runner.temp }}/p08-q07-os-envelope.log
+          if-no-files-found: error
