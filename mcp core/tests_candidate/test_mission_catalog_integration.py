@@ -1,0 +1,169 @@
+"""SDK discovery and selection through real pinned profiles; NO bank dispatch.
+
+Only test metadata and injected fixture result. The production local executor
+is not invoked by this suite. No network listener or remote connector.
+"""
+import asyncio
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+import socket
+import sys
+import tempfile
+import unittest
+
+from mcp import Client
+from mcp.client.stdio import StdioServerParameters
+from test_read_flow import fixture, write, host
+from test_r01_launcher import artifact
+from r01_fixture import configure
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import independent_mcp_launcher as launcher
+import run_post_candidate as runner
+from mission_catalog import digest, open_catalog
+from local_mission_server import build_local_server, verify_result
+
+
+def make_bundle(root, bank_id, i, pins):
+    folder = root / ("run" + str(i))
+    folder.mkdir()
+    policy, plan, _, plan_path, profile = fixture(folder, core=pins["wheel"])
+    configure(policy, "json", "single", "json")
+    # All destinations are test metadata. No production site is named or used.
+    def replace(value):
+        return json.loads(json.dumps(value).replace("alpha.example.test", bank_id + ".example.org"))
+    policy = replace(policy)
+    bank = replace(json.loads(profile.read_bytes()))
+    bank.update(bank_id=bank_id, bank_name=bank_id, tool_prefix=bank_id)
+    policy["bank_id"] = bank_id
+    rule = policy["reads"][0]
+    rule["evidence"] = "synthetic-metadata-only"
+    plan.update(mission_id="multibank-fixture", approval_ref="fixture-reviewed-" + str(i),
+                authorization_ref="fixture-reviewed-" + str(i),
+                read_only_ref=rule["evidence"], bank_sha256=host.digest(runner.HERE))
+    policy.update(mission_id=plan["mission_id"], approval_ref=plan["approval_ref"],
+                  bank_sha256=plan["bank_sha256"],
+                  profile_sha256=host.digest(write(profile, bank)),
+                  plan_sha256=host.digest(write(plan_path, plan)))
+    pp = write(folder / "policy.json", policy)
+    approval = write(folder / "approval.json", dict(
+        status="APPROVED", purpose="candidate-public-read", artifact=pins,
+        authorization_ref=policy["approval_ref"], policy_sha256=host.digest(pp),
+        runner_sha256=host.digest(runner.HERE)))
+    ap = host.digest(approval)
+    extra = write(folder / "launcher-approval.json", dict(
+        status="APPROVED", purpose="independent-mcp-public-read-execute",
+        candidate_approval_sha256=ap, launcher_sha256=host.digest(launcher.HERE),
+        artifact=pins, authorization_ref=policy["approval_ref"], bundle_path=str(folder)))
+    return dict(action_id="a"+str(i),bundle=folder.name, approval=ap,
+                launcher_approval=host.digest(extra),bank_id=bank_id,
+                tool=bank_id+"_"+rule["operation"],arguments=runner.selection(rule),
+                run_id=policy["run_id"],expires=policy["expires"],requests=policy["requests"],
+                decoded_bytes=policy["total_bytes"],seconds=policy["seconds"])
+
+
+def make_mission(root):
+    pins = artifact()
+    rows = [make_bundle(root,bank,i,pins) for i,bank in enumerate(
+        ("alpha","beta","newbank927"),1)]
+    doc = dict(version=1, mission_id="multibank-fixture",
+               expires=(datetime.now(timezone.utc)+timedelta(seconds=600)).isoformat(),
+               artifact=pins, budget=dict(actions=len(rows),
+                  requests=sum(r["requests"] for r in rows),
+                  decoded_bytes=sum(r["decoded_bytes"] for r in rows),
+                  seconds=sum(r["seconds"] for r in rows)), actions=rows)
+    path = write(root/"mission.json", doc)
+    return path, host.digest(path), rows
+
+
+def fixture_server(path, expected):
+    # Network is denied in the actual SDK child. The sole permitted socket
+    # operation is CPython's Windows loopback socketpair implementation.
+    def deny(event,args):
+        if (event=="socket.connect" and args[1][0] in ("127.0.0.1","::1")
+                and sys._getframe(1).f_code is socket._fallback_socketpair.__code__):
+            return
+        if event in ("socket.connect","socket.getaddrinfo","socket.sendto"):
+            raise PermissionError("synthetic network denied")
+    sys.addaudithook(deny)
+    catalog = open_catalog(path, expected)
+    async def fixture_result(cat, action):
+        # Independent selection came over real MCP. No underlying bank read.
+        return dict(status="fixture_only", bank_id=action.bank_id, tool=action.tool,
+                    arguments=action.arguments(), freshness="offline")
+    build_local_server(catalog, execute=fixture_result).run(transport="stdio")
+
+
+class MissionSDKTests(unittest.TestCase):
+    def test_three_profiles_discovery_selection_reconnect(self):
+        async def session(path, pin, rows):
+            args=["-I","-B",str(Path(__file__).resolve()),"--fixture",
+                  str(path),pin]
+            params=StdioServerParameters(command=sys.executable,args=args,cwd=str(ROOT))
+            async with Client(params,read_timeout_seconds=25) as client:
+                names={t.name for t in (await client.list_tools()).tools}
+                self.assertEqual(names,{"list_authorized_reads","call_authorized_read"})
+                listing=(await client.call_tool("list_authorized_reads",{})).structured_content
+                self.assertEqual(len(listing["actions"]),3)
+                self.assertFalse(list(path.parent.glob("claimed-*")))
+                self.assertFalse(list(path.parent.glob("*/dispatch.started")))
+                # Independent external client chooses the third bank first.
+                target=rows[2]
+                selection={k:target[k] for k in ("bank_id","tool","arguments")}
+                wrong=selection|{"bank_id":"unknown"}
+                denied=(await client.call_tool("call_authorized_read",wrong)).structured_content
+                self.assertEqual(denied["status"],"blocked")
+                result=(await client.call_tool("call_authorized_read",selection)).structured_content
+                self.assertEqual((result["bank_id"],result["freshness"]),("newbank927","offline"))
+                denied=(await client.call_tool("call_authorized_read",selection)).structured_content
+                self.assertEqual(denied["status"],"blocked")
+            async with Client(params,read_timeout_seconds=25) as client:
+                listing=(await client.call_tool("list_authorized_reads",{})).structured_content
+                self.assertEqual({a["bank_id"] for a in listing["actions"]},{"alpha","beta"})
+                for target in rows[:2]:
+                    selection={k:target[k] for k in ("bank_id","tool","arguments")}
+                    result=(await client.call_tool("call_authorized_read",selection)).structured_content
+                    self.assertEqual(result["bank_id"],target["bank_id"])
+                listing=(await client.call_tool("list_authorized_reads",{})).structured_content
+                self.assertEqual(listing["actions"],[])
+            self.assertEqual(len(list(path.parent.glob("claimed-*"))),3)
+            self.assertFalse(list(path.parent.glob("*/dispatch.started")))
+            self.assertFalse(list(path.parent.glob("*/audit.jsonl")))
+        with tempfile.TemporaryDirectory() as td:
+            path,pin,rows=make_mission(Path(td).resolve())
+            asyncio.run(session(path,pin,rows))
+
+    def test_evidence_contract_rejects_mismatch(self):
+        # Fabricated evidence: verifies checker logic, not live data.
+        with tempfile.TemporaryDirectory() as td:
+            path,pin,rows=make_mission(Path(td).resolve())
+            cat=open_catalog(path,pin)
+            row=rows[0]
+            a=cat.claim(row["bank_id"],row["tool"],row["arguments"])
+            (a.bundle/"dispatch.started").write_text(a.approval,encoding="ascii")
+            pair=dict(request_sha256="a"*64,sha256="b"*64)
+            events=[dict(event="reserved"),dict(event="settled",outcome="response"),
+                    dict(event="receipt",redacted=True,**pair),
+                    dict(event="closed",unsettled=0,outstanding=0)]
+            raw=("\n".join(json.dumps(r) for r in events)+"\n").encode()
+            (a.bundle/"audit.jsonl").write_bytes(raw)
+            write(a.bundle/"launcher-summary.json",dict(mode="local_approved_read",
+                status="STDIO_CLOSED",artifact=dict(cat.artifact),host_failure=None,
+                outstanding=0,audit_sha256=digest(raw),requests=1,decoded_bytes=100))
+            result=dict(status="ok",freshness="live",data={"items":[]},
+                        sources=[dict(freshness="live",tls_verification="verified",
+                                      status_code=200,**pair)])
+            self.assertEqual(verify_result(a.bundle,dict(cat.artifact),a,result)["status"],
+                             "LOCAL_TECHNICAL_CHECKS_PASS")
+            result["sources"][0]["sha256"]="c"*64
+            with self.assertRaises(ValueError):
+                verify_result(a.bundle,dict(cat.artifact),a,result)
+
+
+if __name__ == "__main__":
+    if len(sys.argv)==4 and sys.argv[1]=="--fixture":
+        fixture_server(Path(sys.argv[2]),sys.argv[3])
+    else:
+        unittest.main()
