@@ -1,0 +1,58 @@
+"""Actual OS envelope and trusted startup tests; no bank traffic."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+
+from resource_runtime import RuntimeController, RuntimeUnavailable
+
+SCRIPT=Path(__file__).resolve().parents[1]/"scripts"/"resource_gate.py"
+
+def native_spec():
+    # Test values only. Production caps are supplied by approved Host policy.
+    if sys.platform=="win32":
+        return dict(backend="windows_job_commit",job_commit_bytes=128*1024*1024)
+    return dict(backend="linux_cgroup_v2",memory_max_bytes=128*1024*1024,swap_max_bytes=0)
+
+class NativeRuntime(unittest.TestCase):
+    def test_missing_delegation_fails_closed(self):
+        if sys.platform.startswith("linux"):
+            with self.assertRaises(RuntimeUnavailable):
+                RuntimeController(native_spec(),"r",sys.executable,time.monotonic()+20)
+
+    def test_native_gate_and_cleanup(self):
+        parent=os.environ.get("SHAHAB_R2_CGROUP_ROOT")
+        if sys.platform.startswith("linux") and not parent:
+            self.skipTest("No delegated Linux cgroup: native lane BLOCKED, not PASS")
+        runtime=RuntimeController(native_spec(),"r",sys.executable,time.monotonic()+30,cgroup_parent=parent)
+        with tempfile.TemporaryDirectory() as td:
+            folder=Path(td);runtime.prepare("w",folder)
+            target=folder/"fixture.py";marker=folder/"ran.json"
+            target.write_text("import json,sys,os,time\nfrom pathlib import Path\n"
+                              "b=bytearray(2*1024*1024);b[0]=1\n"
+                              "Path(sys.argv[1]).write_text(json.dumps(dict(pid=os.getpid(),n=len(b))))\n"
+                              "while True:time.sleep(.02)\n",encoding="utf-8")
+            proc=subprocess.Popen([sys.executable,"-I","-B",str(SCRIPT),td,str(target),str(marker)])
+            try:
+                end=time.monotonic()+10
+                while not (folder/"runtime.ready.json").exists():
+                    self.assertLess(time.monotonic(),end);time.sleep(.005)
+                self.assertFalse(marker.exists())
+                self.assertFalse(runtime.admit(owner="w",run="r",contract="c",policy={"runtime_memory":native_spec()}))
+                self.assertTrue(runtime.attach_ready("w",expected_pid=proc.pid))
+                while not marker.exists():
+                    self.assertLess(time.monotonic(),end);time.sleep(.005)
+                self.assertEqual(json.loads(marker.read_text()),dict(pid=proc.pid,n=2097152))
+                self.assertTrue(runtime.native.member(proc.pid))
+                self.assertTrue(runtime.admit(owner="w",run="r",contract="c",policy={"runtime_memory":native_spec()}))
+                self.assertFalse(runtime.admit(owner="w",run="r",contract="other",policy={"runtime_memory":native_spec()}))
+                self.assertFalse(runtime.finish(owner="w",run="r",contract="c",receipt={"managed_verified":False,"evidence_complete":False}))
+            finally:
+                evidence=runtime.close();proc.wait(timeout=10)
+                self.assertNotEqual(proc.returncode,0)
+                if sys.platform=="win32":self.assertEqual(evidence["active_processes"],0)
+                else:self.assertEqual(evidence["members"],[])

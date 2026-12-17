@@ -206,7 +206,10 @@ class Host:
         # EV04 file IPC, private mailbox per worker with strictly ordered RPCs.
         folder = tempfile.TemporaryDirectory(prefix="mcp-host-")
         path = Path(folder.name)
-        thread = threading.Thread(target=self.serve, args=(path, uuid4().hex,), daemon=True)
+        owner=uuid4().hex
+        if self.resource_runtime is not None:
+            self.resource_runtime.prepare(owner,path)
+        thread = threading.Thread(target=self.serve, args=(path, owner,), daemon=True)
         self.workers.append((thread, folder))
         thread.start()
         return path
@@ -216,6 +219,16 @@ class Host:
         for thread, folder in self.workers:
             thread.join()
             folder.cleanup()
+        if self.resource_runtime is not None and hasattr(self.resource_runtime,"close"):
+            try:
+                evidence=self.resource_runtime.close()
+                self.log("resource_runtime_closed",evidence=evidence)
+                if self.resource_runtime.active is not None or self.resource_runtime.failure:
+                    self.failure=self.failure or "resource_runtime_unresolved"
+            except Exception:
+                self.failure=self.failure or "resource_runtime_cleanup_failed"
+        if any(s["phase"]=="resource_unresolved" for s in self.flows.values()):
+            self.failure=self.failure or "resource_receipt_unresolved"
         self.log("closed", failure=self.failure, unsettled=len(self.active))
 
     def serve(self, path, owner):
@@ -223,6 +236,9 @@ class Host:
         try:
             while not self.stopped.wait(.003):
                 require(self.remaining() > 0, "deadline")
+                if self.resource_runtime is not None:
+                    if not self.resource_runtime.attach_ready(owner):
+                        continue
                 request = path/"request.json"
                 if not request.exists():
                     continue
@@ -392,6 +408,7 @@ class Host:
             scope = scope_for(p["bank_id"], self.sessions[owner], p["run_id"], rule, i, state["parent"],destination)
             if a["scope"] != scope or type(a["size"]) is not int:
                 return False
+            expected_commitment=None
             if v3:
                 mime, extra = metadata(step)
                 if p["version"]==4:
@@ -407,15 +424,12 @@ class Host:
                     expected = None
                     if not step["bindings"] and (dynamic or not (i >= len(rule["steps"])-1 and rule["paging"])):
                         from shahab_mcp_core.read_plan import encode_step
-                        stage_budget=None
                         if "resource_policy_v1" in rule:
-                            from shahab_mcp_core.read_resources import R2Budget
-                            # This is independent Host verification, not the
-                            # worker's codec counters; the trusted controller
-                            # must cover the Host verification context as well.
-                            stage_budget=R2Budget(rule["resource_policy_v1"])
-                        expected = encode_step(rule, step, {
-                            v:rule["filters"][k] for k,v in step["mapping"].items()},stage_budget=stage_budget)[0]
+                            if self.resource_runtime is None:return False
+                            expected_commitment=self.resource_runtime.verify_static(rule,step)
+                        else:
+                            expected = encode_step(rule, step, {
+                                v:rule["filters"][k] for k,v in step["mapping"].items()})[0]
             else:
                 mime, extra = validate_rule(rule, p["domains"], p["response_bytes"])
                 expected = b""
@@ -430,6 +444,8 @@ class Host:
                         expected = None
                     else:
                         expected = mapped(rule, page=first_page(rule))[0]
+            if expected_commitment is not None and expected_commitment!=dict(size=a["size"],sha256=a["body_hash"]):
+                return False
             if expected is not None and (len(expected) != a["size"] or
                     hashlib.sha256(expected).hexdigest() != a["body_hash"]):
                 return False
