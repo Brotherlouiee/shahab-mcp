@@ -37,7 +37,8 @@ def make_bundle(root, bank_id, i, pins):
         return json.loads(json.dumps(value).replace("alpha.example.test", bank_id + ".example.org"))
     policy = replace(policy)
     bank = replace(json.loads(profile.read_bytes()))
-    bank.update(bank_id=bank_id, bank_name=bank_id, tool_prefix=bank_id)
+    prefix = "newbank" if bank_id == "newbank927" else bank_id
+    bank.update(bank_id=bank_id, bank_name=bank_id, tool_prefix=prefix)
     policy["bank_id"] = bank_id
     rule = policy["reads"][0]
     rule["evidence"] = "synthetic-metadata-only"
@@ -60,7 +61,7 @@ def make_bundle(root, bank_id, i, pins):
         artifact=pins, authorization_ref=policy["approval_ref"], bundle_path=str(folder)))
     return dict(action_id="a"+str(i),bundle=folder.name, approval=ap,
                 launcher_approval=host.digest(extra),bank_id=bank_id,
-                tool=bank_id+"_"+rule["operation"],arguments=runner.selection(rule),
+                tool=prefix+"_"+rule["operation"],arguments=runner.selection(rule),
                 run_id=policy["run_id"],expires=policy["expires"],requests=policy["requests"],
                 decoded_bytes=policy["total_bytes"],seconds=policy["seconds"])
 
@@ -135,6 +136,43 @@ class MissionSDKTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             path,pin,rows=make_mission(Path(td).resolve())
             asyncio.run(session(path,pin,rows))
+
+    def test_generic_batch_two_reviews_no_dispatch(self):
+        from mission_batch import build_preview, seal
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td).resolve()
+            original=root/"original"
+            original.mkdir()
+            path,_,rows=make_mission(original)
+            doc=json.loads(path.read_bytes())
+            spec={k:v for k,v in doc.items() if k!="actions"}
+            spec.update(status="DRAFT",actions=[])
+            for i,row in enumerate(rows,1):
+                src=root/("draft"+str(i))
+                src.mkdir()
+                for file in ("bank.json","plan.json","policy.json"):
+                    value=json.loads((original/row["bundle"]/file).read_bytes())
+                    value["status"]="DRAFT"
+                    write(src/file,value)
+                spec["actions"].append(dict(action_id=row["action_id"],
+                                       draft_dir=src.name,bundle="approved"+str(i)))
+            draft=write(root/"batch-draft.json",spec)
+            preview=build_preview(draft)
+            self.assertFalse(list(root.glob("approved*")))
+            self.assertFalse((root/"mission.json").exists())
+            with self.assertRaises(ValueError):
+                seal(draft,"0"*64,preview["launcher_pin"])
+            self.assertFalse(list(root.glob("approved*")))
+            self.assertFalse(list(root.glob("claimed-*")))
+            readiness=seal(draft,preview["candidate_pin"],preview["launcher_pin"])
+            self.assertEqual(readiness["status"],"REVIEWED_LOCAL_MISSION_ONLY")
+            cat=open_catalog(root/"mission.json",readiness["mission_sha256"])
+            self.assertEqual({a["bank_id"] for a in cat.discover()},
+                             {"alpha","beta","newbank927"})
+            self.assertFalse(list(root.glob("approved*/dispatch.started")))
+            self.assertFalse(list(root.glob("approved*/audit.jsonl")))
+            with self.assertRaises(ValueError):
+                seal(draft,preview["candidate_pin"],preview["launcher_pin"])
 
     def test_evidence_contract_rejects_mismatch(self):
         # Fabricated evidence: verifies checker logic, not live data.
