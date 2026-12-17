@@ -13,10 +13,32 @@ import json
 from pathlib import Path
 import sys
 import time
+from typing import Any
+from pydantic import BaseModel, ConfigDict, Field
 
 # -I excludes the script directory. Resolve only the reviewed sibling modules.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mission_catalog import open_catalog, require, digest, parse
+
+
+class InventoryResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    status: str
+    actions: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class MissionReadResult(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    status: str
+    action_id: str | None = None
+    bank_id: str | None = None
+    tool: str | None = None
+    arguments: dict[str, Any] | None = None
+    freshness: str | None = None
+    result: dict[str, Any] | None = None
+    technical: dict[str, Any] | None = None
+    reason: str | None = None
+    error_type: str | None = None
 
 
 def private_save(path, value):
@@ -121,7 +143,7 @@ async def execute_local(catalog, action):
             require(time.monotonic() < until, "missing launcher summary")
             await asyncio.sleep(.05)
         technical = verify_result(action.bundle, artifact, action, result)
-    return dict(action_id=action.action_id, bank_id=action.bank_id, tool=action.tool,
+    return dict(status="ok", action_id=action.action_id, bank_id=action.bank_id, tool=action.tool,
                 result=result, technical=technical)
 
 
@@ -136,28 +158,28 @@ def build_local_server(catalog, *, execute=execute_local):
                      "No authorization or configuration can be created through tools.")
     lock = asyncio.Lock()
 
-    async def list_authorized_reads(bank_id: str | None = None) -> dict:
+    async def list_authorized_reads(bank_id: str | None = None) -> InventoryResult:
         """List remaining reviewed operations. No network or approval consumption."""
         try:
-            return {"status":"ok","actions":catalog.discover(bank_id)}
+            return InventoryResult(status="ok", actions=catalog.discover(bank_id))
         except (ValueError, OSError):
-            return {"status":"blocked","actions":[]}
+            return InventoryResult(status="blocked", actions=[])
 
-    async def call_authorized_read(bank_id: str, tool: str, arguments: dict) -> dict:
+    async def call_authorized_read(bank_id: str, tool: str, arguments: dict[str, Any]) -> MissionReadResult:
         """Select and invoke one exact reviewed read. No automatic retry."""
         async with lock:
             try:
                 action = catalog.claim(bank_id, tool, arguments)
             except (ValueError, OSError):
-                return {"status":"blocked","reason":"selection_or_claim_denied"}
+                return MissionReadResult(status="blocked", reason="selection_or_claim_denied")
             try:
-                return await execute(catalog, action)
+                return MissionReadResult.model_validate(await execute(catalog, action))
             except Exception as exc:
                 # Do not reveal private paths, secrets or raw exception strings.
                 # A claim remains spent even when startup/transport fails.
-                return {"status":"blocked","action_id":action.action_id,
-                        "reason":"execution_or_evidence_incomplete",
-                        "error_type":type(exc).__name__}
+                return MissionReadResult(status="blocked", action_id=action.action_id,
+                        reason="execution_or_evidence_incomplete",
+                        error_type=type(exc).__name__)
     server.add_tool(list_authorized_reads, structured_output=True,
         annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False,
                                    idempotentHint=True, openWorldHint=False))
