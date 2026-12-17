@@ -19365,7 +19365,7 @@
   },
   "p08": {
     "revision": "P08-DESIGN-01",
-    "status": "SCOPE_CONTROL_CBOR_MINIMAL_FIX_PENDING_TARGETED_CI",
+    "status": "SCOPE_CONTROL_CBOR_VERIFIED_IDENTITY_FIX_PENDING_CI",
     "date": "2026-12-17",
     "baseline": {
       "pr": 22,
@@ -19921,9 +19921,37 @@
         "old_blob": "335748dd59f582002a64f2d2e61af365474a6f74",
         "change": "Add writable() returning True only; preserve charge-before-extend/write and existing canonical/sequence semantics. No changes to codec, existing assertions, pin or policy.",
         "verification": "Same existing stage3 workflow; original two affected methods on each OS, plus exact cbor2 runtime writable/write trace and direct no-buffer-mutation overflow assertion. Remaining earlier successful tests reused within exact unchanged behavior scope; not counted as new executions.",
-        "ci_status": "PENDING"
+        "ci_status": "VERIFIED_SUCCESS_BOTH_OS",
+        "result": {
+          "run": 50081312773,
+          "head": "334392734547bf006c8a67b824517c5efef3ac81",
+          "linux_job": 154402529733,
+          "windows_job": 154402530328,
+          "new_executions_per_os": 2,
+          "pass_per_os": 2,
+          "native_runtime": "cbor2 6.3.0",
+          "writer_events": [
+            "writable",
+            [
+              "write",
+              7
+            ]
+          ],
+          "literal_canonical_hex": "a2616102616201",
+          "overflow_check": "BoundedBytes(2) retains b'ab' and rejects b'c' before mutation.",
+          "raw_artifact_prefix": "p08-cbor-repair-",
+          "scope": "Only two previously failed test methods and direct writer boundary; no reuse promoted."
+        }
       },
-      "scope_guard": "Uncommitted prior local exploratory changes to CAPACITY and quota dimensions are NOT applied. No extra quota fields, arbitrary caps, broad codec rewrite, new workflow, or release."
+      "scope_guard": "Uncommitted prior local exploratory changes to CAPACITY and quota dimensions are NOT applied. No extra quota fields, arbitrary caps, broad codec rewrite, new workflow, or release.",
+      "identity_gap": {
+        "classification": "ضروری برای A05.6 در P08",
+        "source": "source.py: raw buffering, read_wire.py: decode(identity)",
+        "observation": "identity with raw_limit greater than max_bytes previously materialized full raw buffer and a bytes copy before the final entity limit was enforced. This is a concrete local allocation-order defect, independent of P09 streaming.",
+        "change": "Only for identity, reject before packed.extend when decoded limit exceeded; charge existing Host reservation up to authorized bound, preserve raw receipt and cleanup. Direct identity decode validates final bound. No new resource dimension, no change to coded decoding or stream semantics.",
+        "test": "Same exact DATA under smaller/exact/larger approved max_bytes; independent peer pull and close counters, exact output, Host actual bytes/settlement, one dispatch; focused affected Host/stack controls. Prior CBOR test unchanged.",
+        "status": "PENDING_LOCKED_CI"
+      }
     }
   }
 }

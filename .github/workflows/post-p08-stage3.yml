@@ -29,20 +29,15 @@ jobs:
           set -euo pipefail
           python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
           python -m pip check
-      - name: Confirm exact locked CBOR writer contract and run failed tests
+      - name: P08 identity bound and existing affected Host and compression controls
         run: |
           set -euo pipefail
-          python -B -c "import sys,unittest; from pathlib import Path; sys.path[:0]=['src','scripts','tests_candidate']; import shahab_mcp_core.read_payload as p,shahab_mcp_core.read_wire as w; assert all(Path(m.__file__).resolve().is_relative_to(Path('src').resolve()) for m in (p,w)); suite=unittest.defaultTestLoader.loadTestsFromNames(['test_p08_stage3_candidate.CodecBoundaries.test_cbor_canonical_literal','test_payload.Integrated.test_binary']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p08-cbor-regression.log"
-      - name: Verify the native CBOR sink contract and affected writer boundary
-        if: always()
-        run: |
-          set -euo pipefail
-          python -B -c "import sys,importlib.metadata as md; from pathlib import Path; sys.path[:0]=['src']; import cbor2; from shahab_mcp_core.read_resources import BoundedBytes; assert md.version('cbor2')=='6.3.0'; print('locked cbor2',md.version('cbor2'),cbor2.CBOREncoder.__module__,cbor2.__file__); print(cbor2.CBOREncoder.__doc__); events=[]; class_code='class TraceSink(BoundedBytes):\\n    def writable(self):\\n        events.append(\\'writable\\'); return super().writable()\\n    def write(self,chunk):\\n        events.append((\\'write\\',len(chunk))); return super().write(chunk)'; exec(class_code); expected=bytes.fromhex('a2616102616201'); sink=TraceSink(len(expected)); cbor2.CBOREncoder(sink,canonical=True).encode({'b':1,'a':2}); assert sink.finish()==expected and 'writable' in events; print('native writer events',events); sink=BoundedBytes(2); sink.write(b'ab'); import unittest; unittest.TestCase().assertRaises(ValueError,sink.write,b'c'); assert sink.finish()==b'ab' and sink.remaining==0; print('pre-retention overflow rejected without buffer mutation')" 2>&1 | tee "$RUNNER_TEMP/p08-cbor-writer-contract.log"
+          python -B -c "import sys,unittest; from pathlib import Path; sys.path[:0]=['src','scripts','tests_candidate']; import shahab_mcp_core.source as s,shahab_mcp_core.read_wire as w; assert all(Path(m.__file__).resolve().is_relative_to(Path('src').resolve()) for m in (s,w)); suite=unittest.defaultTestLoader.loadTestsFromNames(['test_p08_payload_run_candidate.RunBudgetIntegration','test_post_v3_wire.MemberTests.test_host_stack','test_r17_transport_schema.ZstdDomain.test_actual_host_accounting_and_no_replay','test_wire.WireTests.test_compression']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p08-identity-and-host.log"
       - name: Preserve raw test output
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p08-cbor-repair-${{ runner.os }}
+          name: p08-identity-host-${{ runner.os }}
           path: |
             ${{ runner.temp }}/p08-stage3-new.log
             ${{ runner.temp }}/p08-stage3-affected.log

@@ -72,6 +72,46 @@ class PayloadBudget(unittest.TestCase):
 
 
 class RunBudgetIntegration(unittest.TestCase):
+    def test_identity_response_bound_before_retention(self):
+        import httpx
+        from shahab_mcp_core.read_wire import decode
+        from test_wire import DATA, payload_plan, exercise, search, SourceError
+        for delta in (-1,0,1):
+            bound=len(DATA)+delta
+            pulled=[]
+            closed=[]
+            class Peer(httpx.SyncByteStream):
+                def __iter__(self):
+                    for piece in (DATA[:-1],DATA[-1:]):
+                        pulled.append(len(piece))
+                        yield piece
+                    pulled.append("eof")
+                def close(self):
+                    closed.append(True)
+            def change(p):
+                r=payload_plan(p,"json","application/json",{})
+                r["max_bytes"]=bound
+                r["steps"][0]["wire"]=dict(version="1.1",request=[],response=[],raw_limit=len(DATA)+16,ratio=100)
+            def respond(req):
+                return httpx.Response(200,headers={"Content-Type":"application/json"},stream=Peer())
+            with self.subTest(delta=delta),exercise(respond,change=change) as (app,host,sent):
+                if delta<0:
+                    with self.assertRaises(SourceError) as err:
+                        search(app)
+                    self.assertEqual(err.exception.code,"response_too_large")
+                    self.assertNotIn("eof",pulled)
+                    with self.assertRaises(ValueError):
+                        decode(DATA,[],bound,100)
+                else:
+                    self.assertEqual(search(app).status,"ok")
+                    self.assertIn("eof",pulled)
+                    self.assertEqual(decode(DATA,[],bound,100),DATA)
+                self.assertEqual(pulled[:2],[len(DATA)-1,1])
+                self.assertTrue(closed)
+                self.assertEqual(host.used,min(len(DATA),bound))
+                self.assertEqual(len(sent),1)
+                self.assertEqual(host.reserved,0)
+
     def test_actual_host_two_step_quota(self):
         from r01_fixture import configure, reply
         from test_read_flow import exercise, search, SourceError

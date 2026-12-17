@@ -694,6 +694,14 @@ class SourceClient:
                         decode_checkpoint()
                         if len(packed)+len(piece)>wire["raw_limit"]:
                             raise SourceError("response_too_large")
+                        if not wire["response"] and len(packed)+len(piece)>limit:
+                            # Identity has no separate expansion stage. Stop
+                            # before retaining bytes beyond the decoded entity
+                            # bound, retaining the existing Host charge up to
+                            # the authorized limit on a failed response.
+                            self._account_dispatch_bytes(reservation,limit)
+                            consumed=limit
+                            raise SourceError("response_too_large")
                         packed.extend(piece)
                     stream=[decode(bytes(packed),wire["response"],limit,wire["ratio"],
                                    budget=self._read_decode_budget,checkpoint=decode_checkpoint)]

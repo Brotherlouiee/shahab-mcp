@@ -291,6 +291,9 @@ def decode(raw,codes,limit,ratio,*,budget=None,checkpoint=None):
     from .read_resources import ResourceBudget
     if budget is None:
         budget=ResourceBudget()
+    if not codes:
+        check(len(raw)<=limit)
+        return raw
     ceiling=min(limit,ratio*len(raw))
     for code in reversed(codes):
         if checkpoint is not None:
