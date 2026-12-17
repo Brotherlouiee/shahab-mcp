@@ -703,8 +703,12 @@ class SourceClient:
                             consumed=limit
                             raise SourceError("response_too_large")
                         packed.extend(piece)
+                    r2=getattr(self,"_read_r2_budget",None)
+                    if r2 is not None:
+                        r2.checkpoint()
                     stream=[decode(bytes(packed),wire["response"],limit,wire["ratio"],
-                                   budget=self._read_decode_budget,checkpoint=decode_checkpoint)]
+                                   budget=self._read_decode_budget,checkpoint=decode_checkpoint,
+                                   stage_limits=r2.policy["step_limits"][scope[9]]["decode_intermediate_bytes"] if r2 is not None else None)]
                 def accounted():
                     nonlocal consumed
                     for chunk in stream:

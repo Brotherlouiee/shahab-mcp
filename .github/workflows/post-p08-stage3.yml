@@ -29,15 +29,15 @@ jobs:
           set -euo pipefail
           python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
           python -m pip check
-      - name: P08 final affected existing large-policy and Host-quota assertions
+      - name: P08 R2 candidate logical policy and affected source assertions
         run: |
           set -euo pipefail
-          python -B -c "import sys,unittest; from pathlib import Path; sys.path[:0]=['src','scripts','tests_candidate']; import shahab_mcp_core.source as s,shahab_mcp_core.read_wire as w; assert all(Path(m.__file__).resolve().is_relative_to(Path('src').resolve()) for m in (s,w)); suite=unittest.defaultTestLoader.loadTestsFromNames(['test_unified.Unified.test_observed','test_unified.Unified.test_denial','test_unified.Unified.test_expanded_limits','test_unified.Unified.test_wire_quotas']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p08-capacity-and-quota.log"
+          python -B -c "import sys,unittest; from pathlib import Path; sys.path[:0]=['src','scripts','tests_candidate']; import shahab_mcp_core.source as s,shahab_mcp_core.read_wire as w; assert all(Path(m.__file__).resolve().is_relative_to(Path('src').resolve()) for m in (s,w)); suite=unittest.defaultTestLoader.loadTestsFromNames(['test_p08_r2_policy','test_p08_resource_candidate','test_p08_payload_run_candidate.RunBudgetIntegration','test_unified.Unified.test_expanded_limits','test_unified.Unified.test_wire_quotas','test_post_v3_wire.MemberTests.test_host_stack']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p08-r2-candidate.log"
       - name: Preserve raw test output
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: p08-capacity-quota-${{ runner.os }}
+          name: p08-r2-candidate-${{ runner.os }}
           path: |
-            ${{ runner.temp }}/p08-capacity-and-quota.log
+            ${{ runner.temp }}/p08-r2-candidate.log
           if-no-files-found: error

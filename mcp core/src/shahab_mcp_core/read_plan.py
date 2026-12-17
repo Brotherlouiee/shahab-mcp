@@ -289,7 +289,9 @@ def validate_relationships(rule):
 
 def validate_plan(r, domains, limit):
     cap = read_fields.limits(r)
-    check(set(r)-{"resources","origins","quota","relationship_budget"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
+    from .read_resources import validate_resource_policy
+    validate_resource_policy(r)
+    check(set(r)-{"resources","origins","quota","relationship_budget","resource_policy_v1"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
                         "filters steps pages paging cookies ttl result pairs".split()))
     check(ID.fullmatch(r["operation"]) and ID.fullmatch(r["contract"])
           and r["effect"] == "public_read_only" and r["evidence"].strip())
@@ -858,36 +860,47 @@ def extract(source, doc, headers, changed):
     return [scalar(locate(doc, path))]
 
 
-def representation_bytes(rule, step, fields, request_limit=None):
+def representation_bytes(rule, step, fields, request_limit=None, stage_budget=None):
     if step["codec"]["kind"] in ("ordered","payload"):
         cap=read_fields.limits(rule)
         if "wsdl" not in step:
-            cap={**cap,"request":min(cap["request"],rule["max_request_bytes"])}
-            if request_limit is not None and "wire" not in step:
-                cap={**cap,"request":min(cap["request"],request_limit)}
+            representation_limit=(stage_budget.policy["step_limits"][step["id"]]["representation_bytes"]
+                                  if stage_budget is not None else rule["max_request_bytes"])
+            cap={**cap,"request":min(cap["request"],representation_limit)}
+            if "wire" not in step:
+                cap={**cap,"request":min(cap["request"],rule["max_request_bytes"])}
+                if request_limit is not None:cap={**cap,"request":min(cap["request"],request_limit)}
         return read_fields.encode(step["codec"], fields, cap)
     return encode_read(step["codec"], fields)
 
 
-def encode_step(rule,step,fields,request_limit=None):
-    body,mime,extra=representation_bytes(rule,step,fields,request_limit)
+def encode_step(rule,step,fields,request_limit=None,stage_budget=None):
+    if stage_budget is not None and stage_budget.checkpoint:stage_budget.checkpoint()
+    body,mime,extra=representation_bytes(rule,step,fields,request_limit,stage_budget)
     if "wsdl" in step:
         from .read_protocol import address_soap
         body=address_soap(body,step)
+    if stage_budget is not None:
+        policy=stage_budget.policy["step_limits"][step["id"]]
+        check(len(body)<=policy["representation_bytes"])
+        if stage_budget.checkpoint:stage_budget.checkpoint()
     if "precondition" in step:
         extra.update(metadata(step)[1])
     if "wire" in step:
         from .read_wire import encode
-        check(len(body)<=rule["max_request_bytes"])
+        if stage_budget is None:check(len(body)<=rule["max_request_bytes"])
         final_limit=rule["max_request_bytes"]
         if request_limit is not None:
             final_limit=min(final_limit,request_limit)
-        body=encode(body,step["wire"]["request"],limit=final_limit)
+        body=encode(body,step["wire"]["request"],limit=final_limit,
+                    checkpoint=stage_budget.checkpoint if stage_budget is not None else None,
+                    stage_limits=policy["encode_intermediate_bytes"] if stage_budget is not None else None,
+                    stage_budget=stage_budget)
         mime,extra=metadata(step)
     return body,mime,extra
 
 
-def request_parts(rule, step, stored, page, expires, jar, request_limit=None):
+def request_parts(rule, step, stored, page, expires, jar, request_limit=None, stage_budget=None):
     fields = {v: rule["filters"][k] for k, v in step["mapping"].items()}
     extra = application_headers(step) if "resources" in rule else step["headers"].copy()
     for b in step["bindings"]:
@@ -922,7 +935,7 @@ def request_parts(rule, step, stored, page, expires, jar, request_limit=None):
         key = rule["paging"]["field"]
         spec = step["codec"]["schema"]["properties"][key]
         fields[key] = page if spec["type"] == "integer" else str(page)
-    body, mime, headers = encode_step(rule, step, fields, request_limit)
+    body, mime, headers = encode_step(rule, step, fields, request_limit, stage_budget)
     check(len(body) <= rule["max_request_bytes"])
     if request_limit is not None:
         check(len(body)<=request_limit)
@@ -1046,7 +1059,8 @@ def run_plan(client, session, run, rule, expires, limit, detail):
                     run_budget.remaining("raw",raw_limit)<raw_limit):
                 raise SourceError("request_budget_exhausted")
             request_limit=run_budget.remaining("outbound",rule["max_request_bytes"])
-        parts = request_parts(rule, step, stored, position, expires, jar, request_limit)
+        stage_budget=getattr(client,"_read_r2_budget",None)
+        parts = request_parts(rule, step, stored, position, expires, jar, request_limit, stage_budget)
         check(now() < parts[-1])
         if "provider" in step:
             from .authorization import provider_headers

@@ -181,9 +181,30 @@ def execute(client, session, operation, filters, *, limit=1024):
                           monotonic_clock=client._monotonic, budget_authority=provider)
     try:
         check((rule["operation"],rule["contract"],rule["filters"]) == (operation,contract,filters))
+        from .read_resources import ResourceBudget, R2Budget, validate_resource_policy, resource_policy_digest
+        policy=validate_resource_policy(rule)
+        if policy is not None:
+            # Only the trusted Host's open_flow result may admit a runtime.
+            # The reference Host denies new policy by default until a verified
+            # envelope controller is supplied; this is not native proof.
+            ticket=opened.get("resource_admission")
+            expected=dict(run=run,contract=contract,policy_sha256=resource_policy_digest(policy),
+                          backend=policy["runtime_memory"]["backend"])
+            if ticket!=expected:
+                raise SourceError("resource_runtime_unverified")
+            from datetime import datetime
+            deadline=client._monotonic()+max(0,min(
+                datetime.fromisoformat(rule["expires"]).timestamp()-client._clock().timestamp(),
+                rule["ttl"],bank.runtime.timeout_seconds))
+            cancel=getattr(provider,"read_cancel_event",None)
+            def checkpoint():
+                if cancel is not None and cancel.is_set():raise SourceError("cancelled")
+                if client._monotonic()>=deadline:raise SourceError("deadline_exceeded")
+            scoped._read_r2_budget=R2Budget(policy,rule.get("quota"),checkpoint)
+            scoped._read_run_budget=scoped._read_decode_budget=scoped._read_r2_budget
+            checkpoint()
         validate_rule(rule, client.allowed_hosts, bank.runtime.max_response_bytes)
-        if "resources" in rule:
-            from .read_resources import ResourceBudget
+        if "resources" in rule and policy is None:
             scoped._read_run_budget=ResourceBudget(rule.get("quota"))
             scoped._read_decode_budget=scoped._read_run_budget
         return _steps(scoped, session, run, rule, limit)
@@ -191,7 +212,9 @@ def execute(client, session, operation, filters, *, limit=1024):
         if scoped._client is not None:
             scoped._client.cookies.clear()
         scoped.close()
-        if not provider.close_flow(session_id=session, contract=contract):
+        r2=getattr(scoped,"_read_r2_budget",None)
+        evidence={} if r2 is None else {"resource_receipt_v1":r2.receipt(run,contract)}
+        if not provider.close_flow(session_id=session, contract=contract,**evidence):
             raise SourceError("request_budget_authority_error")
 
 

@@ -88,7 +88,7 @@ def coding(codes):
     return ", ".join("deflate" if c=="raw-deflate" else c for c in codes) or "identity"
 
 
-def _encode_bounded(raw,code,limit,checkpoint=None):
+def _encode_bounded(raw,code,limit,checkpoint=None,stage_budget=None):
     """Apply the approved final wire-size limit while collecting output.
 
     Native compressor scratch allocations are separate from the byte sink;
@@ -110,6 +110,7 @@ def _encode_bounded(raw,code,limit,checkpoint=None):
         check(code=="zstd")
         import zstandard
         raw=zstandard.ZstdCompressor().compress(raw)
+        if stage_budget is not None:stage_budget.stage_output(len(raw))
         check(len(raw)<=limit)
         return raw
     first=True
@@ -117,6 +118,7 @@ def _encode_bounded(raw,code,limit,checkpoint=None):
         nonlocal first
         if not chunk:
             return
+        if stage_budget is not None:stage_budget.stage_output(len(chunk))
         if first and code=="gzip":
             # gzip.compress(mtime=0) has platform/Python-version-specific
             # header bytes. Preserve those exact bytes without recompressing
@@ -137,13 +139,19 @@ def _encode_bounded(raw,code,limit,checkpoint=None):
     return out.finish()
 
 
-def encode(raw,codes,*,limit=None,checkpoint=None):
+def encode(raw,codes,*,limit=None,checkpoint=None,stage_limits=None,stage_budget=None):
+    if stage_limits is not None:
+        check(limit is not None and len(stage_limits)==max(len(codes)-1,0) and stage_budget is not None)
     for i,code in enumerate(codes):
         if checkpoint is not None:
             checkpoint()
         # The final wire bound is not automatically an intermediate bound:
         # a valid multi-layer result can be smaller than an earlier stage.
-        if limit is not None and i==len(codes)-1:
+        if stage_limits is not None:
+            stage_budget.stage_input(len(raw))
+            bound=limit if i==len(codes)-1 else stage_limits[i]
+            raw=_encode_bounded(raw,code,stage_budget.stage_remaining(bound),checkpoint,stage_budget)
+        elif limit is not None and i==len(codes)-1:
             raw=_encode_bounded(raw,code,limit,checkpoint)
         elif code=="gzip":
             raw=gzip.compress(raw,mtime=0)
@@ -162,6 +170,16 @@ def encode(raw,codes,*,limit=None,checkpoint=None):
     return raw
 
 
+def _record_decoded_output(budget,n,admitted):
+    if budget is not None:
+        if hasattr(budget,"stage_output"):
+            budget.stage_output(n)
+        else:
+            budget.charge("decoded_stage_bytes",admitted)
+            if n>admitted:
+                budget.charge("decode_overflow_probe_bytes",n-admitted)
+
+
 def _inflate(raw, ceiling, wbits, members=False, checkpoint=None, budget=None):
     """Bound each zlib output call; a one-byte sentinel detects overflow.
 
@@ -178,11 +196,7 @@ def _inflate(raw, ceiling, wbits, members=False, checkpoint=None, budget=None):
                 checkpoint()
             piece=raw[offset:offset+16384]
             decoded=decoder.decompress(piece,min(16384,out.remaining+1))
-            if budget is not None:
-                admitted=min(len(decoded),out.remaining)
-                budget.charge("decoded_stage_bytes",admitted)
-                if len(decoded)>admitted:
-                    budget.charge("decode_overflow_probe_bytes",len(decoded)-admitted)
+            _record_decoded_output(budget,len(decoded),min(len(decoded),out.remaining))
             out.extend(decoded)
             consumed=len(piece)-max(len(decoder.unconsumed_tail),len(decoder.unused_data))
             check(consumed>=0 and (consumed or decoded or decoder.eof))
@@ -216,11 +230,7 @@ def _zstd_frames(raw, ceiling, checkpoint=None, budget=None):
     offset = 0
 
     def append(decoded):
-        if budget is not None:
-            admitted=min(len(decoded),ceiling-len(out))
-            budget.charge("decoded_stage_bytes",admitted)
-            if len(decoded)>admitted:
-                budget.charge("decode_overflow_probe_bytes",len(decoded)-admitted)
+        _record_decoded_output(budget,len(decoded),min(len(decoded),ceiling-len(out)))
         check(len(decoded) <= ceiling - len(out))
         out.extend(decoded)
 
@@ -281,7 +291,7 @@ def _zstd_frames(raw, ceiling, checkpoint=None, budget=None):
     return bytes(out)
 
 
-def decode(raw,codes,limit,ratio,*,budget=None,checkpoint=None):
+def decode(raw,codes,limit,ratio,*,budget=None,checkpoint=None,stage_limits=None):
     """Keep existing per-stage/ratio policy; optionally account shared work.
 
     decoded_stage_bytes counts every stage output, not just the final entity.
@@ -291,15 +301,23 @@ def decode(raw,codes,limit,ratio,*,budget=None,checkpoint=None):
     from .read_resources import ResourceBudget
     if budget is None:
         budget=ResourceBudget()
+    if stage_limits is not None:
+        check(len(stage_limits)==max(len(codes)-1,0) and hasattr(budget,"stage_input"))
     if not codes:
         check(len(raw)<=limit)
         return raw
-    ceiling=min(limit,ratio*len(raw))
-    for code in reversed(codes):
+    ratio_ceiling=ratio*len(raw)
+    ceiling=min(limit,ratio_ceiling)
+    for i,code in enumerate(reversed(codes)):
         if checkpoint is not None:
             checkpoint()
-        budget.charge("decode_input_bytes",len(raw))
-        available=budget.remaining("decoded_stage_bytes",ceiling)
+        if stage_limits is not None:
+            budget.stage_input(len(raw))
+            stage_ceiling=limit if i==len(codes)-1 else stage_limits[i]
+            available=budget.stage_remaining(min(stage_ceiling,ratio_ceiling))
+        else:
+            budget.charge("decode_input_bytes",len(raw))
+            available=budget.remaining("decoded_stage_bytes",ceiling)
         if code=="gzip":
             raw=_gzip_members(raw,available,checkpoint,budget)
         elif code in ("deflate","raw-deflate"):
@@ -308,10 +326,7 @@ def decode(raw,codes,limit,ratio,*,budget=None,checkpoint=None):
             import brotli
             decoder=brotli.Decompressor()
             raw=decoder.process(raw,output_buffer_limit=available+1)
-            admitted=min(len(raw),available)
-            budget.charge("decoded_stage_bytes",admitted)
-            if len(raw)>admitted:
-                budget.charge("decode_overflow_probe_bytes",len(raw)-admitted)
+            _record_decoded_output(budget,len(raw),min(len(raw),available))
             check(decoder.is_finished())
         elif code=="zstd":
             raw=_zstd_frames(raw,available,checkpoint,budget)

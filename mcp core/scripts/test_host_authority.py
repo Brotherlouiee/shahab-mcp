@@ -171,9 +171,13 @@ def publish(path, data, until=0):
 
 class Host:
     """Single writer. Used bytes + outstanding unconsumed reservations <= total."""
-    def __init__(self, policy, audit, seconds, *, loaded=None):
+    def __init__(self, policy, audit, seconds, *, loaded=None, resource_runtime=None):
         require(type(policy["version"]) is int and policy["version"] in (1,2,3,4))
         self.loaded = loaded
+        # Trusted local controller only, never populated from policy JSON or IPC.
+        # No default backend: R2 admission fails closed until an independently
+        # verified runtime controller is wired into the launcher.
+        self.resource_runtime=resource_runtime
         self.p = policy
         self.audit = audit
         self.end = time.monotonic() + min(seconds, policy["seconds"], expiry(policy["expires"]) - time.time())
@@ -292,14 +296,46 @@ class Host:
                 if (r["contract"] == a["contract"] and r["operation"] == a["operation"]
                         and r["contract"] not in self.spent and expiry(r["expires"]) > time.time()
                         and json.dumps(r["filters"], sort_keys=True) == json.dumps(a["filters"], sort_keys=True)):
+                    admission=None
+                    if "resource_policy_v1" in r:
+                        from shahab_mcp_core.read_resources import validate_resource_policy,resource_policy_digest
+                        policy=validate_resource_policy(r)
+                        # The guard must already cover the actual execution context.
+                        # Missing controller or unverifiable capability is a denial.
+                        if self.resource_runtime is None or self.resource_runtime.admit(
+                            owner=owner,run=p["run_id"],contract=r["contract"],policy=policy) is not True:
+                            self.log("resource_runtime_denied",contract=r["contract"])
+                            return False
+                        admission=dict(run=p["run_id"],contract=r["contract"],
+                                       policy_sha256=resource_policy_digest(policy),
+                                       backend=policy["runtime_memory"]["backend"])
                     self.spent.add(r["contract"])
                     self.flows[owner] = dict(rule=r, index=0, parent=None, phase="ready",
                                              until=min(expiry(r["expires"]), time.time()+r.get("ttl", 300)), times={},outbound=0,raw=0,streams=0)
-                    return dict(rule=r, run=p["run_id"])
+                    return dict(rule=r,run=p["run_id"],**({"resource_admission":admission} if admission is not None else {}))
             return False
         if method == "close_flow":
-            if (not state or state["phase"] == "active"
-                    or a != dict(session_id=self.sessions[owner], contract=state["rule"]["contract"])):
+            if not state or state["phase"]=="active":
+                return False
+            expected=dict(session_id=self.sessions[owner],contract=state["rule"]["contract"])
+            if "resource_policy_v1" in state["rule"]:
+                from shahab_mcp_core.read_resources import resource_policy_digest
+                policy=state["rule"]["resource_policy_v1"]
+                receipt=a.get("resource_receipt_v1")
+                if {k:v for k,v in a.items() if k!="resource_receipt_v1"}!=expected or type(receipt) is not dict:
+                    return False
+                if (receipt.get("run")!=p["run_id"] or receipt.get("contract")!=expected["contract"] or
+                    receipt.get("policy_sha256")!=resource_policy_digest(policy)):
+                    return False
+                # A partial logical receipt is not a native/lifetime proof.
+                # Preserve the state and deny continuation on ambiguous loss.
+                self.log("resource_receipt",contract=expected["contract"],receipt=receipt)
+                if self.resource_runtime is None or self.resource_runtime.finish(
+                    owner=owner,run=p["run_id"],contract=expected["contract"],receipt=receipt) is not True:
+                    return False
+                if receipt.get("evidence_complete") is not True or receipt.get("managed_verified") is not True:
+                    return False
+            elif a!=expected:
                 return False
             del self.flows[owner]
             self.pending.pop(owner, None)

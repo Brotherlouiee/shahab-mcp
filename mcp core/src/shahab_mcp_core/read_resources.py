@@ -161,3 +161,117 @@ def json_parts(value, fields=None):
         else:
             yield scalar(node)
     yield from walk(value,fields is not None)
+
+
+def _resource_integer(value, *, positive=False):
+    check(type(value) is int and value >= (1 if positive else 0))
+
+
+def validate_resource_policy(rule):
+    """Validate R2 structure; no tool/response can supply this Host rule.
+
+    This is structural validation, not runtime-capability attestation.
+    Existing rules without the field keep their historical behavior.
+    """
+    import sys
+    if "resource_policy_v1" not in rule:
+        return None
+    policy=rule["resource_policy_v1"]
+    check("resources" in rule and type(policy) is dict)
+    check(set(policy)=={"version","step_limits","codec_input_bytes_total",
+                        "codec_output_bytes_total","managed_live_bytes","runtime_memory"})
+    check(type(policy["version"]) is int and policy["version"]==1)
+    for k in ("codec_input_bytes_total","codec_output_bytes_total","managed_live_bytes"):
+        _resource_integer(policy[k])
+    steps=rule["steps"]
+    check(type(steps) is list and all(type(s) is dict and type(s.get("id")) is str for s in steps))
+    limits=policy["step_limits"]
+    check(type(limits) is dict and len(steps)==len(limits) and set(limits)=={s["id"] for s in steps})
+    for step in steps:
+        value=limits[step["id"]]
+        check(type(value) is dict and set(value)=={"representation_bytes","encode_intermediate_bytes","decode_intermediate_bytes"})
+        _resource_integer(value["representation_bytes"])
+        wire=step.get("wire",{})
+        check(type(wire) is dict)
+        for key,direction in (("encode_intermediate_bytes","request"),("decode_intermediate_bytes","response")):
+            codes=wire.get(direction,[])
+            check(type(codes) is list and type(value[key]) is list and len(value[key])==max(len(codes)-1,0))
+            for n in value[key]:_resource_integer(n)
+    runtime=policy["runtime_memory"]
+    check(type(runtime) is dict)
+    if runtime.get("backend")=="linux_cgroup_v2":
+        check(set(runtime)=={"backend","memory_max_bytes","swap_max_bytes"})
+        _resource_integer(runtime["memory_max_bytes"],positive=True)
+        _resource_integer(runtime["swap_max_bytes"])
+    elif runtime.get("backend")=="windows_job_commit":
+        check(set(runtime)=={"backend","job_commit_bytes"})
+        _resource_integer(runtime["job_commit_bytes"],positive=True)
+    else:
+        check(False)
+    for k,v in runtime.items():
+        if k!="backend":check(v<=sys.maxsize)
+    return policy
+
+
+def resource_policy_digest(policy):
+    import hashlib,json
+    return hashlib.sha256(json.dumps(policy,sort_keys=True,separators=(",",":"),ensure_ascii=False,allow_nan=False).encode("utf-8")).hexdigest()
+
+
+class R2Budget(ResourceBudget):
+    """One run's codec-byte counters; actual overflow output is not refunded.
+
+    A codec input is the byte string submitted to a coding stage, not CPU
+    work or the count of bytes internally consumed by native code.
+    This class does not establish a native memory envelope.
+    """
+    def __init__(self, policy, quota=None, checkpoint=None):
+        super().__init__(dict(quota or {})|{k:policy[k] for k in
+            ("codec_input_bytes_total","codec_output_bytes_total")})
+        self.policy=policy
+        self.checkpoint=checkpoint
+        self.live=0
+        self.peak=0
+        self.managed_verified=False
+
+    def remaining(self,name,ceiling):
+        check(type(ceiling) is int and ceiling>=0)
+        return min(ceiling,max(0,self.limits[name]-self.used.get(name,0))) if name in self.limits else ceiling
+
+    def stage_input(self,n):
+        if self.checkpoint:self.checkpoint()
+        self.charge("codec_input_bytes_total",n)
+
+    def stage_output(self,n):
+        # Record actual bytes returned by the library, including an overflow
+        # probe or a rejected chunk. No storage mutation has occurred yet.
+        _resource_integer(n)
+        key="codec_output_bytes_total"
+        self.used[key]=self.used.get(key,0)+n
+        check(self.used[key]<=self.limits[key])
+
+    def stage_remaining(self,ceiling):
+        return self.remaining("codec_output_bytes_total",ceiling)
+
+    def reserve_managed(self,n):
+        # Only for a known backing allocation/ownership schedule. A caller
+        # must account actual backing capacity and copies, not just len().
+        _resource_integer(n)
+        if self.checkpoint:self.checkpoint()
+        check(self.live+n<=self.policy["managed_live_bytes"])
+        self.live+=n
+        self.peak=max(self.peak,self.live)
+
+    def release_managed(self,n):
+        _resource_integer(n)
+        check(n<=self.live)
+        self.live-=n
+
+    def receipt(self,run,contract):
+        return dict(version=1,run=run,contract=contract,
+                    policy_sha256=resource_policy_digest(self.policy),
+                    codec_input_bytes_total=self.used.get("codec_input_bytes_total",0),
+                    codec_output_bytes_total=self.used.get("codec_output_bytes_total",0),
+                    managed_live_bytes=self.live,managed_peak_bytes=self.peak,
+                    managed_verified=self.managed_verified,
+                    evidence_complete=False)

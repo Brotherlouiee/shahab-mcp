@@ -19365,7 +19365,7 @@
   },
   "p08": {
     "revision": "P08-DESIGN-01",
-    "status": "PARTIAL_R2_POLICY_APPROVED_CODEX_EXECUTION_PENDING",
+    "status": "PARTIAL_R2_CORE_HOST_CANDIDATE_PENDING_RUNTIME_AND_CI",
     "date": "2026-12-17",
     "baseline": {
       "pr": 22,
@@ -20366,7 +20366,7 @@
     "final_resource_completion_v1": {
       "date": "2026-12-17",
       "mission": "P08-FINAL-RESOURCE-ENFORCEMENT-01 v1.0",
-      "status": "R2_OWNER_APPROVED_CODEX_EXECUTION_HANDOFF_PENDING_Q02_PIN",
+      "status": "R2_CANDIDATE_IMPLEMENTATION_IN_PROGRESS",
       "preflight": {
         "head": "ede5851cf88788c4308f53d5bbfb6cb06773f4c9",
         "branch": "mission/post-r17-valid-domain-implementation",
@@ -20919,6 +20919,28 @@
         "execution_access": "No local Codex connector/CLI or E: checkout available to this ChatGPT session. Handoff is not execution. Do not represent any of the three Codex assignments as completed.",
         "historical_source_changes": 0,
         "tests_executed_in_this_turn": 0
+      },
+      "execution_role_transfer": {
+        "status": "OWNER_EXPLICITLY_ASSIGNED_EXECUTION_TO_CHATGPT",
+        "verbatim": "منظور خود تو هستی خودت باید انجامشون بدی",
+        "date": "2026-12-17",
+        "scope": "Implementation and targeted execution assigned to current assistant; independent acceptance not self-issued. R2 policy/structure approved; exact full Q02 pin and numerical production capacities not implied."
+      },
+      "r2_candidate": {
+        "status": "PARTIAL_SOURCE_IMPLEMENTATION_PENDING_CI",
+        "changes": [
+          "R2 exact policy validation; new versioned rule accepted structurally without altering legacy contract",
+          "reference Host requires trusted local runtime controller admission before new policy flow and refuses incomplete resource receipt; no controller wired in production or reference launcher yet",
+          "one shared codec input/output budget per admitted flow, independent representation and encoding/decoding stage limits in actual Core request/response paths",
+          "actual generated overflow bytes retained in shared output counter; known managed allocation reservation interface only, not actual buffer lifetime proof"
+        ],
+        "tests": "6 focused candidate test methods plus directly affected existing resource/Host/stack assertions; locked Python 3.12 both OS. Synthetic policy/fixture values, not production ceilings; no full Q02 acceptance or native envelope claim.",
+        "remaining": [
+          "Runtime controller/launcher integration, Windows peak discrepancy, delegated Linux cgroup proof, actual managed backing allocation/lifetime and native guards, full failure settlement and independent review remain open.",
+          "New R2 flow is intentionally denied when runtime authority is absent; incomplete receipt does not constitute successful new-policy run.",
+          "Capacity replacement remains open; no new fixed cap, no legacy semantics change intended."
+        ],
+        "prior_fixtures": "Exact V3 section hashes and literal stdlib compressed vectors checked against uploaded handoff V3 and independent Python gzip/zlib."
       }
     }
   }
