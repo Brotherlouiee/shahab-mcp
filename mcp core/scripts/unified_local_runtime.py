@@ -383,10 +383,10 @@ def build_server(runtime):
 class DiscoveryOnly:
     """Same public tool surface; no approvals, process launch or bank calls."""
     def __init__(self):
-        launcher.runner.verify(version="0.2.7.dev13",
-            wheel="12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
-            manifest="7934df643dc16719335eb758658ca6e63e3b69be0f30080115178147819a4099",
-            lock="dbe003e01a350732848cc184c06368a637a966ad5458bb7c6c7e097d3498d2df")
+        launcher.runner.verify(version="0.2.7.dev14",
+            wheel="72f2699fbf99cec26e174baea8fce1955130ff3a6f715268309311430bc24f1b",
+            manifest="7748c55211320ac08ce8e4b3263041f62c2d21ca50682fa72ef904061985779c",
+            lock="ae49d57c9269e19dd8f2739a30c338b5cd381b4982db8652f0c66c73b7e36b06")
 
     def inventory(self):
         return dict(mode="DISCOVERY_ONLY", bank_dispatch_enabled=False,
