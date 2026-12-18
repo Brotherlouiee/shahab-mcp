@@ -28,3 +28,48 @@ class Reconciliation(unittest.TestCase):
             with self.subTest(key=key):self.assertFalse(reconcile_completed(policy,altered,dispatch))
         altered=deepcopy(dispatch);altered[0]["outcome"]="transport_error"
         self.assertFalse(reconcile_completed(policy,receipt,altered))
+
+    def test_failed_or_ambiguous_dispatch_reservation_reconciles_once(self):
+        # Reference Host state after a real-shaped dispatch reservation.
+        # This is isolated settlement accounting, not an OS-envelope witness.
+        import json,tempfile
+        from pathlib import Path
+        from test_read_flow import fixture
+        from test_payload import payload_plan
+        from test_host_authority import Host
+        from test_p08_r2_policy import rule as resource_rule
+        for abandoned in (False,True):
+            with self.subTest(abandoned=abandoned),tempfile.TemporaryDirectory() as td:
+                folder=Path(td)
+                p,plan,loaded,path,profile=fixture(folder)
+                r=payload_plan(p,"json","application/json",{"q":{"$field":"q"}})
+                r["resource_policy_v1"]=resource_rule(managed=4096)["resource_policy_v1"]
+                h=Host(p,folder/"audit.jsonl",30,loaded=loaded)
+                h.flows["w"]=dict(rule=r,index=0,phase="active",raw_limit=10,
+                    raw=0,size=16,streams=1,resource_dispatches=[])
+                h.active["t"]=dict(owner="w",index=1,left=10,limit=10)
+                h.reserved=10
+                try:
+                    self.assertTrue(h.handle("w","record",dict(token="t",count=4)))
+                    self.assertEqual((h.used,h.reserved),(4,6))
+                    # Contradiction must not refund 6 or close the token.
+                    with self.assertRaises(ValueError):
+                        h.handle("w","settle",dict(token="t",response_bytes=4,raw_bytes=11,
+                                                   outcome="transport_error"))
+                    self.assertEqual((h.used,h.reserved),(4,6))
+                    self.assertIn("t",h.active)
+                    if not abandoned:
+                        valid=dict(token="t",response_bytes=4,raw_bytes=4,outcome="transport_error")
+                        self.assertTrue(h.handle("w","settle",valid))
+                        self.assertFalse(h.handle("w","settle",valid))
+                        self.assertEqual((h.used,h.reserved),(4,0))
+                finally:h.close()
+                events=[json.loads(line) for line in (folder/"audit.jsonl").read_text().splitlines()]
+                unresolved=[x for x in events if x["event"]=="resource_dispatch_unresolved"]
+                if abandoned:
+                    self.assertEqual((h.used,h.reserved),(4,6))
+                    self.assertEqual(len(unresolved),1)
+                    self.assertEqual((unresolved[0]["known_decoded_bytes"],
+                                      unresolved[0]["unresolved_reserved_bytes"],
+                                      unresolved[0]["codec_consumption"]),(4,6,"unknown"))
+                else:self.assertEqual(unresolved,[])
