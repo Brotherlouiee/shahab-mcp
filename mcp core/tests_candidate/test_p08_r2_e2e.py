@@ -1,7 +1,7 @@
 """Actual R2 Host/Core IPC behind the native gate; synthetic peer only.
 
-A processing success with incomplete managed evidence is NOT contract
-acceptance. This probe records both and requires fail-closed finalization.
+Q02 v1.1: same peer and actual native gate; positive settlement and
+negative with a real outstanding Core-owned backing, not forged flags.
 """
 import gzip
 import json
@@ -16,7 +16,7 @@ import zlib
 
 ROOT=Path(__file__).resolve().parents[1]
 GATE=ROOT/"scripts/resource_gate.py"
-from resource_runtime import RuntimeController
+from resource_runtime import RuntimeController, SharedRuntimeCapacity, RuntimeUnavailable
 from test_read_flow import fixture
 from test_payload import payload_plan
 from test_wire import DATA
@@ -35,7 +35,7 @@ def native_spec():
     if sys.platform=="win32":return dict(backend="windows_job_commit",job_commit_bytes=512*1024*1024)
     return dict(backend="linux_cgroup_v2",memory_max_bytes=512*1024*1024,swap_max_bytes=0)
 
-def worker(folder,profile,out):
+def worker(folder,profile,out,case):
     import httpx
     from shahab_mcp_core.adapter import GenericBankAdapter
     from shahab_mcp_core.profile import load_profile
@@ -59,6 +59,15 @@ def worker(folder,profile,out):
     original=read_flow._steps
     from shahab_mcp_core.read_resources import R2Budget
     original_receipt=R2Budget.receipt
+    original_return=R2Budget.observe_returned
+    held=[]
+    def observe_return(budget,value,origin):
+        result=original_return(budget,value,origin)
+        if value is RESPONSE_WIRE:
+            observed["borrowed_peer_backing"]=dict(
+                bytes=len(value),same_object=result is value,
+                directly_charged=any(entry[0] is value for entry in budget.copies))
+        return result
     def observe_receipt(budget,*args,**kwargs):
         # Test-only identity evidence, never bytes or private referents.
         import gc
@@ -70,14 +79,21 @@ def worker(folder,profile,out):
     def observe(*args,**kwargs):
         result=original(*args,**kwargs)
         observed["actual_projection"]=dict(status=result.status,items=result.data["items"])
+        if case=="invalid":
+            # Keep a real Core-created copy alive beyond the flow. This is
+            # an external alias, not a forged receipt or changed accounting.
+            budget=args[0]._read_r2_budget
+            assert budget.copies
+            held.append(budget.copies[0][0])
         return result
     try:
         # Transparent observation only: the actual result still passes
         # through production close_flow/settlement, without bypass.
-        with patch.object(read_flow,"_steps",side_effect=observe), patch.object(R2Budget,"receipt",observe_receipt):
+        with patch.object(read_flow,"_steps",side_effect=observe), patch.object(R2Budget,"receipt",observe_receipt), patch.object(R2Budget,"observe_returned",observe_return):
             try:
                 result=search(adapter)
                 observed["returned_status"]=result.status
+                observed["returned_projection"]=dict(status=result.status,items=result.data["items"])
             except SourceError as e:
                 observed["returned_error"]=e.code
     finally:
@@ -85,7 +101,41 @@ def worker(folder,profile,out):
     Path(out).write_text(json.dumps(observed),encoding="utf-8")
 
 class GatedR2(unittest.TestCase):
+    def test_guarded_processing_and_verified_settlement(self):
+        # Both valid runs use the real Host/controller/worker path. The
+        # barrier exposes simultaneous leases before either worker starts.
+        import threading
+        from concurrent.futures import ThreadPoolExecutor
+        parent=os.environ.get("SHAHAB_R2_CGROUP_ROOT")
+        if sys.platform.startswith("linux") and not parent:
+            self.skipTest("No delegated Linux cgroup: native E2E BLOCKED, not PASS")
+        spec=native_spec()
+        pool=SharedRuntimeCapacity({k:2*v for k,v in spec.items() if k!="backend"})
+        ready=threading.Barrier(3)
+        proceed=threading.Event()
+        with ThreadPoolExecutor(max_workers=2) as workers:
+            futures=[workers.submit(self._settlement,"valid",pool,ready,proceed) for _ in range(2)]
+            try:
+                ready.wait(timeout=20)
+                leases=pool.snapshot()
+                self.assertEqual(len(leases),2)
+                for k,v in pool.capacity.items():self.assertEqual(sum(r[k] for r in leases.values()),v)
+                with self.assertRaises(RuntimeUnavailable):
+                    RuntimeController(spec,"third-run",sys.executable,time.monotonic()+15,
+                                      cgroup_parent=parent,shared_capacity=pool)
+                self.assertEqual(pool.snapshot(),leases)
+            finally:proceed.set()
+            for future in futures:future.result(timeout=90)
+        self.assertEqual(pool.snapshot(),{})
+        subsequent=RuntimeController(spec,"third-run",sys.executable,time.monotonic()+15,
+                                     cgroup_parent=parent,shared_capacity=pool)
+        subsequent.close()
+        self.assertEqual(pool.snapshot(),{})
+
     def test_guarded_processing_and_unverified_settlement(self):
+        self._settlement("invalid")
+
+    def _settlement(self,case,pool=None,ready=None,proceed=None):
         parent=os.environ.get("SHAHAB_R2_CGROUP_ROOT")
         if sys.platform.startswith("linux") and not parent:
             self.skipTest("No delegated Linux cgroup: native E2E BLOCKED, not PASS")
@@ -104,26 +154,36 @@ class GatedR2(unittest.TestCase):
                 managed_live_bytes=1024*1024,runtime_memory=native_spec())
             validate(p,plan,loaded.profile,path,profile)
             audit=folder/"audit.jsonl"
-            controller=RuntimeController.from_rules(p,sys.executable,time.monotonic()+45,cgroup_parent=parent)
+            controller=RuntimeController.from_rules(p,sys.executable,time.monotonic()+45,cgroup_parent=parent,
+                                                   shared_capacity=pool)
             host=Host(p,audit,45,loaded=loaded,resource_runtime=controller)
             channel=host.channel()
             result_path=folder/"worker.json"
             proc=None
             try:
+                if ready is not None:
+                    ready.wait(timeout=20)
+                    self.assertTrue(proceed.wait(timeout=20))
                 proc=subprocess.Popen([sys.executable,"-I","-B",str(GATE),str(channel),str(Path(__file__).resolve()),
-                                       "--worker",str(channel),str(profile),str(result_path)],
+                                       "--worker",str(channel),str(profile),str(result_path),case],
                                        stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
                 stdout,stderr=proc.communicate(timeout=40)
                 self.assertEqual(proc.returncode,0,stdout+stderr)
                 result=json.loads(result_path.read_text(encoding="utf-8"))
                 self.assertEqual(result["dispatches"],[len(REQUEST_WIRE)])
                 self.assertEqual(result["actual_projection"],dict(status="ok",items=[{"code":"01"}]))
-                self.assertEqual(result["returned_error"],"request_budget_authority_error")
-                self.assertNotIn("returned_status",result)
+                self.assertEqual(result["borrowed_peer_backing"],dict(bytes=len(RESPONSE_WIRE),
+                    same_object=True,directly_charged=False))
+                if case=="valid":
+                    self.assertEqual(result["returned_projection"],dict(status="ok",items=[{"code":"01"}]))
+                    self.assertNotIn("returned_error",result)
+                else:
+                    self.assertEqual(result["returned_error"],"request_budget_authority_error")
+                    self.assertNotIn("returned_status",result)
                 self.assertEqual(host.used,len(DATA))
                 self.assertEqual(host.reserved,0)
                 self.assertFalse(host.active)
-                self.assertEqual([x["phase"] for x in host.flows.values()],["resource_unresolved"])
+                self.assertEqual([x["phase"] for x in host.flows.values()],[] if case=="valid" else ["resource_unresolved"])
                 entries=[json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()]
                 receipt=next(x["receipt"] for x in entries if x["event"]=="resource_receipt")
                 self.assertTrue(next(x["consistent"] for x in entries if x["event"]=="resource_receipt_reconciliation"))
@@ -136,9 +196,18 @@ class GatedR2(unittest.TestCase):
                      ("encode","deflate",len(REQUEST_MID),len(REQUEST_WIRE),"complete"),
                      ("decode","gzip",len(RESPONSE_WIRE),len(RESPONSE_MID),"complete"),
                      ("decode","deflate",len(RESPONSE_MID),len(DATA),"complete")])
-                self.assertFalse(receipt["managed_verified"])
-                self.assertFalse(receipt["evidence_complete"])
-                self.assertTrue(receipt["managed_unverified_paths"])
+                self.assertEqual(receipt["managed_verified"],case=="valid")
+                self.assertEqual(receipt["evidence_complete"],case=="valid")
+                self.assertEqual(receipt["managed_unverified_paths"],[])
+                self.assertIn("HTTP transport raw chunk",receipt["native_envelope_paths"])
+                if case=="valid":
+                    self.assertEqual(receipt["managed_live_bytes"],0)
+                    self.assertEqual(receipt["managed_open_copy_count"],0)
+                    self.assertIsNone(controller.active)
+                else:
+                    self.assertGreater(receipt["managed_live_bytes"],0)
+                    self.assertGreater(receipt["managed_open_copy_count"],0)
+                    self.assertIsNotNone(controller.active)
                 self.assertGreater(receipt["managed_peak_bytes"],0)
                 ownership=result["open_backing_ownership"]
                 self.assertEqual(sum(row["bytes"] for row in ownership),receipt["managed_live_bytes"])
@@ -149,11 +218,11 @@ class GatedR2(unittest.TestCase):
                 print("R2_GUARDED_PROCESSING",json.dumps(dict(projection=result["actual_projection"],
                       raw_bytes=len(RESPONSE_WIRE),final_bytes=len(DATA),receipt=receipt,
                       native=next(x["evidence"] for x in entries if x["event"]=="resource_runtime_at_settlement"),
-                      final_contract="BLOCKED_MANAGED_EVIDENCE"),ensure_ascii=True),flush=True)
+                      final_contract="VERIFIED_SETTLEMENT" if case=="valid" else "BLOCKED_MANAGED_EVIDENCE"),ensure_ascii=True),flush=True)
             finally:
                 host.close()
                 if proc is not None and proc.poll() is None:proc.kill();proc.wait(timeout=5)
-                self.assertEqual(host.failure,"resource_runtime_unresolved")
+                self.assertEqual(host.failure,None if case=="valid" else "resource_runtime_unresolved")
                 if sys.platform=="win32":self.assertEqual(controller.final_evidence["active_processes"],0)
                 else:self.assertEqual(controller.final_evidence["members"],[])
                 print("R2_NATIVE_CLEANUP",json.dumps(controller.final_evidence),flush=True)
