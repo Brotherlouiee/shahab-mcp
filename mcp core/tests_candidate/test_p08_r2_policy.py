@@ -150,3 +150,51 @@ class Policy(unittest.TestCase):
                 self.assertFalse(h._flow("worker","close_flow",dict(session_id="s",contract="c1",resource_receipt_v1=receipt)))
                 self.assertEqual((controller.admissions,controller.finishes),(1,1))
             finally:h.close()
+
+    def test_deadline_and_cancel_codec_checkpoint_preserves_actual_consumption(self):
+        # T05 logical stage fixture: independent controlled clock/event and
+        # stdlib byte oracle. Does not substitute for the native Host witness.
+        import gzip,zlib,threading
+        from shahab_mcp_core.source import SourceError
+        plain=b"x"*50000
+        packed=gzip.compress(plain,mtime=0)
+        for case in ("deadline_before_work","deadline_during_encode","cancel_during_decode"):
+            with self.subTest(case=case):
+                policy=rule(100000,100000,managed=200000)["resource_policy_v1"]
+                b=R2Budget(policy)
+                event=threading.Event()
+                clock=[0];calls=[0]
+                def checkpoint():
+                    calls[0]+=1
+                    if case=="deadline_before_work" or (case=="deadline_during_encode" and calls[0]==3):
+                        clock[0]=1
+                    if case=="cancel_during_decode" and calls[0]==3:event.set()
+                    if clock[0]>=1:raise SourceError("deadline_exceeded")
+                    if event.is_set():raise SourceError("cancelled")
+                with self.assertRaises(SourceError) as caught:
+                    if case=="cancel_during_decode":
+                        read_wire.decode(packed,["gzip"],len(plain),1000,budget=b,
+                                         stage_limits=[],checkpoint=checkpoint)
+                    else:
+                        read_wire.encode(PLAIN,["gzip"],limit=61,stage_limits=[],
+                                         stage_budget=b,checkpoint=checkpoint)
+                self.assertEqual(caught.exception.code,"cancelled" if case=="cancel_during_decode" else "deadline_exceeded")
+                self.assertIsNone(b.active_stage)
+                if case=="deadline_before_work":
+                    self.assertEqual(b.used,{})
+                    self.assertEqual(b.stage_records,[])
+                else:
+                    self.assertEqual(len(b.stage_records),1)
+                    stage=b.stage_records[0]
+                    self.assertEqual(stage["outcome"],"failed")
+                    if case=="deadline_during_encode":
+                        ref=zlib.compressobj(wbits=31)
+                        expected=(len(PLAIN),len(ref.compress(PLAIN)))
+                    else:
+                        ref=zlib.decompressobj(wbits=31)
+                        expected=(len(packed),len(ref.decompress(packed,16384)))
+                    self.assertEqual((stage["input_bytes"],stage["output_bytes"]),expected)
+                    self.assertEqual(b.used,dict(codec_input_bytes_total=expected[0],codec_output_bytes_total=expected[1]))
+                b.close_managed()
+                self.assertFalse(b.receipt("r","c",outcome="unknown")["evidence_complete"])
+                print("R2_INTERRUPTED_CODEC",case,b.used,b.stage_records,flush=True)
