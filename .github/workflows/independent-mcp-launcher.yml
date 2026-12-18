@@ -1,0 +1,55 @@
+name: Independent MCP Launcher synthetic integration
+on:
+  push:
+    branches: [mission/independent-mcp-launcher]
+    paths:
+      - 'mcp core/scripts/independent_mcp_launcher.py'
+      - 'mcp core/tests_candidate/test_independent_mcp_launcher.py'
+      - '.github/workflows/independent-mcp-launcher.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  launcher:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Existing knowledge lookup (read only)
+        run: |
+          python -B scripts/lookup_knowledge.py "STDIO Host Authority IPC lifecycle restart" --limit 5
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-dev13-wheel-Linux
+          run-id: 49660971297
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/canonical-dev13
+      - name: Verify and provision exact existing candidate
+        run: |
+          set -euo pipefail
+          python -B -c "from pathlib import Path; import os,hashlib,shutil; root=Path(os.environ['RUNNER_TEMP'])/'canonical-dev13'; w,=root.rglob('shahab_mcp_core-0.2.7.dev13-py3-none-any.whl'); m,=root.rglob('wheel-0.2.7.dev13-manifest.json'); assert hashlib.sha256(w.read_bytes()).hexdigest()=='12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13'; assert hashlib.sha256(m.read_bytes()).hexdigest()=='7934df643dc16719335eb758658ca6e63e3b69be0f30080115178147819a4099'; assert hashlib.sha256(Path('requirements-0.2.7.dev13.lock').read_bytes()).hexdigest()=='dbe003e01a350732848cc184c06368a637a966ad5458bb7c6c7e097d3498d2df'; shutil.copyfile(w,Path('dist')/w.name); shutil.copyfile(m,Path('reports/POST-READ-UNIFIED')/m.name)"
+          python -m venv .launcher-test-venv
+          if [[ -f .launcher-test-venv/Scripts/python.exe ]]; then PY=.launcher-test-venv/Scripts/python.exe; else PY=.launcher-test-venv/bin/python; fi
+          "$PY" -m pip download --only-binary=:all: --dest "$RUNNER_TEMP/launcher-wheelhouse" -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-index --find-links "$RUNNER_TEMP/launcher-wheelhouse" --only-binary=:all: -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev13-py3-none-any.whl
+          "$PY" -m pip check
+          "$PY" -I -B -c "import sys; sys.path[:0]=['scripts','tests_candidate']; from test_r01_launcher import artifact; from run_post_candidate import verify; verify(**artifact()); print(artifact())"
+      - name: External SDK integration and targeted existing launcher regressions (synthetic only)
+        run: |
+          set -euo pipefail
+          if [[ -f .launcher-test-venv/Scripts/python.exe ]]; then PY=.launcher-test-venv/Scripts/python.exe; else PY=.launcher-test-venv/bin/python; fi
+          "$PY" -I -B -c "import sys,unittest; sys.path[:0]=['scripts','tests_candidate']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_independent_mcp_launcher','test_r01_launcher','test_read_flow.ReadTests.test_wire_and_receipt','test_read_flow.ReadTests.test_reject_cookie_token_and_expiry','test_read_flow.ReadTests.test_query_page_and_budget_stops','test_read_flow.ReadTests.test_expired_unknown_or_extended_policy','test_read_flow.ReadTests.test_exact_grant_atomicity_and_parent','test_read_flow.ReadTests.test_racing_same_contract_and_worker_reuse','test_read_flow.MailboxTests']); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
