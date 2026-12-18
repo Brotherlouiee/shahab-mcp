@@ -155,3 +155,28 @@ class ManagedLifetime(unittest.TestCase):
         finally:
             if enabled:gc.enable()
             b.deactivate(token)
+
+    def test_admitted_borrow_is_not_managed_copy_and_live_copy_blocks(self):
+        # Logical ownership witness; real envelope checked in GatedR2.
+        b=R2Budget(dict(codec_input_bytes_total=100,codec_output_bytes_total=100,
+                        managed_live_bytes=5),admitted_envelope={"run":"r"})
+        external=bytes(bytearray(b"outside-owner"))
+        self.assertIs(b.observe_returned(external,"native peer"),external)
+        self.assertEqual((b.live,b.peak),(0,0))
+        direct=b.copy_bytes(memoryview(external)[:4])
+        self.assertEqual(b.live,5)
+        self.assertIs(b.observe_returned(direct,"native return alias"),direct)
+        self.assertEqual(b.live,5)
+        with self.assertRaises(ValueError):b.copy_bytes(memoryview(external)[:1])
+        b.close_managed()
+        self.assertFalse(b.receipt("r","c",outcome="ok")["managed_verified"])
+        self.assertEqual(direct,b"outs")
+        del direct;b.collect_copies()
+        self.assertEqual(b.live,0)
+        self.assertEqual(external,b"outside-owner")
+        # A separate complete context may settle despite the live borrowed
+        # backing in the external owner's scope.
+        a=R2Budget(b.policy,admitted_envelope={"run":"r2"})
+        a.observe_returned(external,"native peer")
+        a.close_managed()
+        self.assertTrue(a.receipt("r2","c",outcome="ok")["managed_verified"])
