@@ -108,3 +108,52 @@ class NativeRuntime(unittest.TestCase):
                 proc.wait(timeout=10)
                 if sys.platform=="win32":self.assertEqual(evidence["active_processes"],0)
                 else:self.assertEqual(evidence["members"],[])
+
+    def test_deadline_watchdog_terminates_noncooperative_tree(self):
+        # T05 existing case: parent watchdog, real OS envelope, no cooperation.
+        from resource_runtime import SharedRuntimeCapacity
+        parent=os.environ.get("SHAHAB_R2_CGROUP_ROOT")
+        if sys.platform.startswith("linux") and not parent:
+            self.skipTest("No delegated Linux cgroup: native lane BLOCKED, not PASS")
+        spec=native_spec()
+        pool=SharedRuntimeCapacity({k:v for k,v in spec.items() if k!="backend"})
+        deadline=time.monotonic()+10
+        runtime=RuntimeController(spec,"deadline-run",sys.executable,deadline,
+                                  cgroup_parent=parent,shared_capacity=pool)
+        with tempfile.TemporaryDirectory() as td:
+            folder=Path(td);runtime.prepare("w",folder)
+            target=folder/"fixture.py";marker=folder/"run.json"
+            target.write_text(
+                "import json,sys,os,time,subprocess\nfrom pathlib import Path\n"
+                "child=subprocess.Popen([sys.executable,'-I','-c','import time;time.sleep(60)'])\n"
+                "Path(sys.argv[1]).write_text(json.dumps(dict(pid=os.getpid(),child=child.pid)))\n"
+                "while True:time.sleep(.02)\n",encoding="utf-8")
+            proc=subprocess.Popen([sys.executable,"-I","-B",str(SCRIPT),td,str(target),str(marker)])
+            try:
+                while not runtime.attach_ready("w",expected_pid=proc.pid):
+                    self.assertLess(time.monotonic(),deadline);time.sleep(.005)
+                while not marker.exists():
+                    self.assertLess(time.monotonic(),deadline);time.sleep(.005)
+                row=json.loads(marker.read_text())
+                self.assertEqual(row["pid"],proc.pid)
+                self.assertTrue(runtime.native.member(row["child"]))
+                self.assertTrue(runtime.admit(owner="w",run="deadline-run",contract="c",
+                                              policy={"runtime_memory":spec}))
+                proc.wait(timeout=max(0,deadline-time.monotonic())+5)
+                self.assertGreaterEqual(time.monotonic(),deadline)
+                self.assertNotEqual(proc.returncode,0)
+                self.assertEqual(runtime.failure,"deadline_exceeded")
+                self.assertFalse(runtime.admit(owner="w",run="deadline-run",contract="c",
+                                               policy={"runtime_memory":spec}))
+                self.assertFalse(runtime.finish(owner="w",run="deadline-run",contract="c",receipt={}))
+                self.assertIn("deadline-run",pool.snapshot())
+                with self.assertRaises(RuntimeUnavailable):
+                    RuntimeController(spec,"next",sys.executable,time.monotonic()+10,
+                                      cgroup_parent=parent,shared_capacity=pool)
+            finally:
+                evidence=runtime.close();proc.wait(timeout=5)
+                if sys.platform=="win32":self.assertEqual(evidence["active_processes"],0)
+                else:self.assertEqual(evidence["members"],[])
+            self.assertEqual(pool.snapshot(),{})
+            print("R2_DEADLINE_WATCHDOG",json.dumps(dict(failure=runtime.failure,
+                  returncode=proc.returncode,cleanup=evidence,reservations=pool.snapshot())),flush=True)
