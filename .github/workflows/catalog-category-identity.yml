@@ -1,0 +1,109 @@
+name: Category identity isolated candidate
+on:
+  push:
+    branches: [fix/catalog-category-identity]
+    paths:
+      - 'mcp core/src/shahab_mcp_core/catalog.py'
+      - 'mcp core/tests_candidate/test_catalog_category_identity.py'
+      - 'mcp core/pyproject.toml'
+      - 'mcp core/scripts/post_candidate.py'
+      - 'mcp core/requirements-0.2.7.dev14.lock'
+      - '.github/workflows/catalog-category-identity.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-dev13-wheel-Linux
+          run-id: 49660971297
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/canonical-dev13
+      - name: Provision unchanged dependency lock and exact old wheel
+        run: |
+          set -euo pipefail
+          python -B -c "from pathlib import Path; import os,hashlib; root=Path(os.environ['RUNNER_TEMP'])/'canonical-dev13'; w,=root.rglob('shahab_mcp_core-0.2.7.dev13-py3-none-any.whl'); m,=root.rglob('wheel-0.2.7.dev13-manifest.json'); assert hashlib.sha256(w.read_bytes()).hexdigest()=='12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13'; assert hashlib.sha256(m.read_bytes()).hexdigest()=='7934df643dc16719335eb758658ca6e63e3b69be0f30080115178147819a4099'; assert hashlib.sha256(Path('requirements-0.2.7.dev13.lock').read_bytes()).hexdigest()=='dbe003e01a350732848cc184c06368a637a966ad5458bb7c6c7e097d3498d2df'; assert Path('requirements-0.2.7.dev14.lock').read_bytes().splitlines()[2:]==Path('requirements-0.2.7.dev13.lock').read_bytes().splitlines()[2:]"
+          python -m venv .catalog-venv
+          PY=.catalog-venv/bin/python
+          "$PY" -m pip download --only-binary=:all: --dest "$RUNNER_TEMP/catalog-wheelhouse" -r requirements-0.2.7.dev14.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-index --find-links "$RUNNER_TEMP/catalog-wheelhouse" --only-binary=:all: -r requirements-0.2.7.dev14.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-deps "$(find "$RUNNER_TEMP/canonical-dev13" -name 'shahab_mcp_core-0.2.7.dev13-py3-none-any.whl' -type f)"
+          "$PY" -m pip check
+      - name: Prove exact old wheel fails the new regression for identity loss
+        run: |
+          set -euo pipefail
+          .catalog-venv/bin/python -I -B -c "import unittest,sys,importlib.metadata as md; assert md.version('shahab-mcp-core')=='0.2.7.dev13'; sys.path.insert(0,'tests_candidate'); from test_catalog_category_identity import CategoryIdentityTests; suite=unittest.defaultTestLoader.loadTestsFromTestCase(CategoryIdentityTests); result=unittest.TextTestRunner(verbosity=2).run(suite); assert result.testsRun==2 and len(result.failures)==2 and not result.errors and all('canonical category must not be overwritten by a page' in trace for _,trace in result.failures); print('BASELINE_REPRODUCED: 2/2 expected identity-loss assertions')"
+      - name: Build exact isolated candidate, verify installed bytes and fix regression
+        run: |
+          set -euo pipefail
+          PY=.catalog-venv/bin/python
+          mkdir -p dist reports/POST-READ-UNIFIED
+          SOURCE_DATE_EPOCH=0 "$PY" -m pip wheel --no-deps --no-build-isolation --wheel-dir dist .
+          "$PY" -I -B -c "import sys,json; sys.path.insert(0,'scripts'); import post_candidate as p; p.MANIFEST.write_text(json.dumps(p.manifest(),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')"
+          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev14-py3-none-any.whl
+          "$PY" -m pip check
+          "$PY" -I -B -c "import sys,json; sys.path[:0]=['scripts','tests_candidate']; from test_r01_launcher import artifact; from run_post_candidate import verify; pins=artifact(); verify(**pins); print(json.dumps(pins)); open('dist/catalog-dev14-pins.json','w',encoding='utf-8').write(json.dumps(pins,indent=2)+'\n')"
+          "$PY" -I -B -c "import sys,unittest; sys.path.insert(0,'tests_candidate'); from test_catalog_category_identity import CategoryIdentityTests; result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(CategoryIdentityTests)); assert result.testsRun==2 and result.wasSuccessful()"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog-dev14-wheel
+          path: |
+            mcp core/dist/shahab_mcp_core-0.2.7.dev14-py3-none-any.whl
+            mcp core/dist/catalog-dev14-pins.json
+            mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev14-manifest.json
+            mcp core/requirements-0.2.7.dev14.lock
+          if-no-files-found: error
+  regression:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalog-dev14-wheel
+          path: ${{ runner.temp }}/catalog-dev14
+      - name: Verify identical candidate artifact in isolated environment
+        run: |
+          set -euo pipefail
+          mkdir -p dist reports/POST-READ-UNIFIED
+          python -B -c "from pathlib import Path; import os,json,hashlib,shutil; root=Path(os.environ['RUNNER_TEMP'])/'catalog-dev14'; pin,=root.rglob('catalog-dev14-pins.json'); pins=json.loads(pin.read_bytes()); w,=root.rglob('shahab_mcp_core-0.2.7.dev14-py3-none-any.whl'); m,=root.rglob('wheel-0.2.7.dev14-manifest.json'); l,=root.rglob('requirements-0.2.7.dev14.lock'); assert pins['version']=='0.2.7.dev14' and all(hashlib.sha256(p.read_bytes()).hexdigest()==pins[k] for k,p in [('wheel',w),('manifest',m),('lock',l)]); assert l.read_bytes()==Path(l.name).read_bytes(); shutil.copyfile(w,Path('dist')/w.name); shutil.copyfile(m,Path('reports/POST-READ-UNIFIED')/m.name)"
+          python -m venv .catalog-venv
+          if [[ -f .catalog-venv/Scripts/python.exe ]]; then PY=.catalog-venv/Scripts/python.exe; else PY=.catalog-venv/bin/python; fi
+          "$PY" -m pip download --only-binary=:all: --dest "$RUNNER_TEMP/catalog-wheelhouse" -r requirements-0.2.7.dev14.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-index --find-links "$RUNNER_TEMP/catalog-wheelhouse" --only-binary=:all: -r requirements-0.2.7.dev14.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev14-py3-none-any.whl
+          "$PY" -m pip check
+          "$PY" -I -B -c "import sys; sys.path[:0]=['scripts','tests_candidate']; from test_r01_launcher import artifact; from run_post_candidate import verify; verify(**artifact()); print(artifact())"
+      - name: Category regression and existing multibank integration suite (no bank network)
+        run: |
+          set -euo pipefail
+          if [[ -f .catalog-venv/Scripts/python.exe ]]; then PY=.catalog-venv/Scripts/python.exe; else PY=.catalog-venv/bin/python; fi
+          "$PY" -I -B -c "import sys,unittest; sys.path[:0]=['scripts','tests_candidate']; loader=unittest.defaultTestLoader; from test_catalog_category_identity import CategoryIdentityTests; suite=unittest.TestSuite([loader.loadTestsFromTestCase(CategoryIdentityTests),loader.discover('tests_candidate',pattern='test_mission*.py')]); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"
