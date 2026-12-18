@@ -23197,7 +23197,7 @@
             {
               "dimension": "records",
               "value": 100000,
-              "source": "read_fields.py:9–22 resources.records",
+              "source": "read_fields.py:9–22 resources.records; read_plan.py:1022,1198; read_flow.py:331; read_projection.py:177; read_result.py:237,254; read_thrift.py:29; read_asn1.py:41; read_legacy.py:24; read_binary_typed.py:15",
               "behavior": "record budget",
               "proposal": "Host records/work/output/native bounds",
               "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
@@ -23307,7 +23307,117 @@
           "T03 shared host capacity is shown in reference host with explicitly shared pool; standalone launcher processes without coordinator not proven.",
           "T05 deadline/cancel/noncooperative precise oracle and complete mutation effectiveness remain open; no blanket PASS.",
           "Independent L3 and owner acceptance outstanding; source candidate not installed wheel; no P09, release, merge, or acceptance promotion. Operational count remains 7/21."
-        ]
+        ],
+        "t05_followup": {
+          "source_unchanged_from": "2f8b6efc9cb5b9a7601e08e38a4f9a017a4507ae",
+          "latest_test_only_candidate": "5430da98b4f10cf12049a40e926129103a88b9da",
+          "watchdog": {
+            "run": 50395277543,
+            "sha": "09f7cc8499bdb68fb7ce147d87458280f888cd14",
+            "test_blob": "fd584be4c03e15c9e96b307bbce8e3b1b38c870b",
+            "test_sha256": "83dcb4703ba26fce752a0b5792973f023a87422f553da927b7dac07fba128cc8",
+            "runner_blob": "d0bbfbb3abe3ce76606c8940fb4fc28e1292ff89",
+            "result": "PASS on both real native lanes; noncooperative parent and child terminated at authorized fixture deadline, admission denied after deadline, shared lease remains until verified cleanup; no success or re-admission before cleanup",
+            "jobs": [
+              {
+                "job": 155483526620,
+                "raw": {
+                  "failure": "deadline_exceeded",
+                  "returncode": -9,
+                  "cleanup": {
+                    "backend": "linux_cgroup_v2",
+                    "memory_max": "134217728",
+                    "swap_max": "0",
+                    "current_bytes": 311296,
+                    "peak_bytes": 5099520,
+                    "events": {
+                      "low": 0,
+                      "high": 0,
+                      "max": 0,
+                      "oom": 0,
+                      "oom_kill": 0,
+                      "oom_group_kill": 0,
+                      "sock_throttled": 0
+                    },
+                    "members": [],
+                    "metric": "cgroup charged memory; transient overshoot possible"
+                  },
+                  "reservations": {}
+                }
+              },
+              {
+                "job": 155483527258,
+                "raw": {
+                  "failure": "deadline_exceeded",
+                  "returncode": 1,
+                  "cleanup": {
+                    "backend": "windows_job_commit",
+                    "job_limit_bytes": 134217728,
+                    "historical_peak_bytes": 15302656,
+                    "active_processes": 0,
+                    "metric": "Job committed-memory limit; historical peak may include rejected attempt"
+                  },
+                  "reservations": {}
+                }
+              }
+            ],
+            "artifacts": [
+              {
+                "id": 17270122149,
+                "name": "p08-r2-e2e-Linux",
+                "digest": "sha256:c4056ea1fee6659b59ce459ed41b1ccc2edf864d2d9adbab6b8538d251df97be"
+              },
+              {
+                "id": 17269638798,
+                "name": "p08-r2-e2e-Windows",
+                "digest": "sha256:a1e87a2ff57741544d835ca9d154abdc8576402bbe4de9aaae88805205e923df"
+              }
+            ]
+          },
+          "codec": {
+            "run": 50395557974,
+            "sha": "5430da98b4f10cf12049a40e926129103a88b9da",
+            "test_blob": "65f7f680a35cff9e8b96648aabaed7c2f012d00d",
+            "test_sha256": "0b25b6a373024b7f67a809cd119fcfdce4a99fbe33143fc3f2fcd81e8f0e1c82",
+            "runner_blob": "6a84db566e9a2a540561f7623d13ed7ae5c42c6b",
+            "runner_sha256": "93e41c4f328fcb15d2259b0dd8c862b739255609b9e6b86ee50cf1a5b6f8bb36",
+            "scope": "Controlled stage checkpoint and independent stdlib oracle. Not full end-to-end Host deadline/cancel dispatch proof. No source changes and no rerun of already successful E2E.",
+            "jobs": [
+              {
+                "id": 155484500435,
+                "name": "candidate-probes (windows-latest)",
+                "status": "in_progress",
+                "conclusion": null
+              },
+              {
+                "id": 155484501050,
+                "name": "candidate-probes (ubuntu-latest)",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ],
+            "raw": [
+              {
+                "job": 155484501050,
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-18T21:50:11.3329714Z test_deadline_and_cancel_codec_checkpoint_preserves_actual_consumption (test_p08_r2_policy.Policy.test_deadline_and_cancel_codec_checkpoint_preserves_actual_consumption) ... R2_INTERRUPTED_CODEC deadline_before_work {} []",
+                  "2026-12-18T21:50:11.3331332Z R2_INTERRUPTED_CODEC deadline_during_encode {'codec_input_bytes_total': 41, 'codec_output_bytes_total': 10} [{'dispatch_index': None, 'step_id': None, 'direction': 'encode', 'stage_index': 0, 'codec': 'gzip', 'input_bytes': 41, 'output_bytes': 10, 'outcome': 'failed'}]",
+                  "2026-12-18T21:50:11.3333110Z R2_INTERRUPTED_CODEC cancel_during_decode {'codec_input_bytes_total': 83, 'codec_output_bytes_total': 16384} [{'dispatch_index': None, 'step_id': None, 'direction': 'decode', 'stage_index': 0, 'codec': 'gzip', 'input_bytes': 83, 'output_bytes': 16384, 'outcome': 'failed'}]",
+                  "2026-12-18T21:50:11.3334672Z Ran 1 test in 0.001s"
+                ]
+              }
+            ],
+            "artifacts": [
+              {
+                "id": 17269883184,
+                "name": "p08-r2-e2e-Linux",
+                "digest": "sha256:e9f08d9f2c4b5638677734c1701a10544391fc64e4ead6666f04a3b2c02afc8b"
+              }
+            ]
+          },
+          "remaining": "Full flow dispatch prevention for each codec-interruption fixture and independent two-sided mutation crosswalk remain unresolved; retain existing tests and separate L3."
+        }
       }
     }
   }
