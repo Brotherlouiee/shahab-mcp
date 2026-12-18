@@ -303,7 +303,7 @@ class R2Budget(ResourceBudget):
     work or the count of bytes internally consumed by native code.
     This class does not establish a native memory envelope.
     """
-    def __init__(self, policy, quota=None, checkpoint=None):
+    def __init__(self, policy, quota=None, checkpoint=None, *, admitted_envelope=None):
         super().__init__(dict(quota or {})|{k:policy[k] for k in
             ("codec_input_bytes_total","codec_output_bytes_total")})
         self.policy=policy
@@ -311,6 +311,11 @@ class R2Budget(ResourceBudget):
         self.live=0
         self.peak=0
         self.managed_verified=False
+        # A trusted Host admission binds the whole worker lifetime to an
+        # independently checked native envelope. This is not a native
+        # allocation measurement; the Host must reconcile its own evidence.
+        self.admitted_envelope=admitted_envelope
+        self.envelope_paths=set()
         self.sinks=weakref.WeakSet()
         # The arena holds a reference until all external owners are gone.
         # This permits actual deallocation before releasing its reservation.
@@ -351,12 +356,17 @@ class R2Budget(ResourceBudget):
     def observe_returned(self,value,origin):
         """Retain measured backing returned by an opaque/native boundary.
 
-        This is NOT a preallocation proof. The admitted OS envelope is the
-        guard during the call. Keep the missing preallocation witness explicit.
+        A returned library backing is borrowed inside the admitted process
+        envelope, not a Core-created copy. Core-created backings remain
+        charged independently; do not charge a second alias. Without the
+        trusted admission, keep the historical conservative unverified path.
         """
         check(type(value) is bytes)
         if not value:return value
         if any(entry[0] is value for entry in self.copies):return value
+        if self.admitted_envelope is not None:
+            self.envelope_paths.add(origin)
+            return value
         self.note_unverified(origin+" returned allocation before Core ownership")
         self.collect_copies()
         self.reserve_managed(len(value)+1)
@@ -428,6 +438,12 @@ class R2Budget(ResourceBudget):
             gc.collect()
             self.collect_copies()
         self.closed=True
+        # No Core-owned backing can disappear from its reservation merely
+        # because a consumer still holds it. Borrowed native objects are
+        # covered by the same live process envelope until native cleanup.
+        self.managed_verified=(self.admitted_envelope is not None and
+                               self.live==0 and not self.copies and
+                               not self.unverified_paths)
 
     def remaining(self,name,ceiling):
         check(type(ceiling) is int and ceiling>=0)
@@ -473,7 +489,12 @@ class R2Budget(ResourceBudget):
                     managed_live_bytes=self.live,managed_peak_bytes=self.peak,
                     managed_verified=self.managed_verified,
                     managed_observed_scope="CPython owned sinks and explicit immutable copies; backing bytes including terminator",
+                    native_envelope_paths=sorted(self.envelope_paths),
+                    native_admission=self.admitted_envelope,
                     managed_unverified_paths=sorted(self.unverified_paths),
                     managed_open_copy_count=len(self.copies),
                     managed_open_backings=[dict(origin=entry[2],bytes=entry[1]) for entry in self.copies],
-                    evidence_complete=False)
+                    evidence_complete=(self.closed and self.managed_verified and
+                                       self.active_stage is None and
+                                       all(row["outcome"]=="complete" for row in self.stage_records) and
+                                       outcome in ("ok","not_found","partial")))
