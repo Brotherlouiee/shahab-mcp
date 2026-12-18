@@ -21209,6 +21209,453 @@
           ],
           "limitations": "No new policy. Opaque native-return preallocation remains explicitly unverified; no positive R2 success expected until approved boundary and proof."
         }
+      },
+      "q02_owner_pin_v1_1": {
+        "status": "OWNER_APPROVED_Q02_DESIGN_PIN_EXECUTION_AUTHORIZED_NOT_ACCEPTANCE",
+        "date": "2026-12-18",
+        "owner_verbatim": "معیارهای نسخه ۱٫۱ را تصویب می‌کنم. آن‌ها را طبق Q02 تثبیت کن و اجرای مأموریت را تا خاتمه ادامه بده",
+        "policy_amendment": "Owner approved section 3.2 of closure prompt v1.1 in prior turn; exact R2 original preserved",
+        "approved_delta": {
+          "name": "SHAHAB_P08_R2_Q02_DELTA_v1.1(1).md",
+          "library_file_id": "libfile_50dd874af0d88191b02b7aaa1f78a642",
+          "sha256": "37ec3454b7120a61ec506a58147cbb4c0781e2d33c48ac607f1b74b7b4ce523f",
+          "version": "1.1",
+          "review": "Independent review section 7 in approved document; no self-acceptance",
+          "precedence": "Only explicit sections 2–5 delta supersede conflicting base design; all other case/oracle/behaviour commitments preserved."
+        },
+        "baseline_sha": "27994627f92e4668a94c71346559b1200a4904e0",
+        "baseline_design_sha256": "7143e9efc5e9f4c793e8313c6b2326f044c33810c754de179931eebcffb25cd2",
+        "qa": "PR21 at 5189c8f5e43d963ca02301b9a85ddb4af300cb2a remains open draft/unmerged; no activated V4 pin evidenced. Apply owner-approved Q02/Q07 design with independent review and both directions; do not claim machine V4 preflight.",
+        "runner": "existing .github/workflows/post-p08-stage3.yml; Python3.12 locked deps, isolated source; exact candidate executable map after implementation; real native lanes; skip not pass",
+        "inventory": [
+          {
+            "family": "P08-FIN-T01",
+            "case": "approved_exact_rule",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; independent R2.1 authority fixtures; actual Host trace",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T01",
+            "case": "malformed_or_missing_new_fields",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; independent R2.1 authority fixtures; actual Host trace",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T01",
+            "case": "unknown_keys_or_backend",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; independent R2.1 authority fixtures; actual Host trace",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T01",
+            "case": "wrong_step_or_layer_inventory",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; independent R2.1 authority fixtures; actual Host trace",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T01",
+            "case": "noninteger_boolean_negative_or_zero_backend",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; independent R2.1 authority fixtures; actual Host trace",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T01",
+            "case": "absent_runtime_authority",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; independent R2.1 authority fixtures; actual Host trace",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T01",
+            "case": "tool_or_server_budget_injection",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; independent R2.1 authority fixtures; actual Host trace",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T01",
+            "case": "legacy_no_new_assurance",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; independent R2.1 authority fixtures; actual Host trace",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T01",
+            "case": "same_payload_under_small_and_large",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; independent R2.1 authority fixtures; actual Host trace",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "raw_67_68_69",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; existing wire and RunBudgetIntegration selectors; frozen R2.1 stage vectors",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "intermediate_60_61_62",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; existing wire and RunBudgetIntegration selectors; frozen R2.1 stage vectors",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "final_40_41_42",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; existing wire and RunBudgetIntegration selectors; frozen R2.1 stage vectors",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "intermediate_larger_than_final_21_22_23",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; existing wire and RunBudgetIntegration selectors; frozen R2.1 stage vectors",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "two_decode_inputs_257_258_259",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; existing wire and RunBudgetIntegration selectors; frozen R2.1 stage vectors",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "two_decode_outputs_203_204_205",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; existing wire and RunBudgetIntegration selectors; frozen R2.1 stage vectors",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "ratio_93_94",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; existing wire and RunBudgetIntegration selectors; frozen R2.1 stage vectors",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "failure_charge_no_reset",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; existing wire and RunBudgetIntegration selectors; frozen R2.1 stage vectors",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "representation_and_encode_stage_independent_limits",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; existing wire and RunBudgetIntegration selectors; frozen R2.1 stage vectors",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "existing_zstd_brotli_valid_invalid_vectors",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_r2_policy.Policy; existing wire and RunBudgetIntegration selectors; frozen R2.1 stage vectors",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T03",
+            "case": "managed_copy_schedule_9_10_11",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_managed_lifetime.ManagedLifetime; existing schedule; borrow/transfer and actual Host aggregate subcases",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T03",
+            "case": "actual_backing_growth_and_copy",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_managed_lifetime.ManagedLifetime; existing schedule; borrow/transfer and actual Host aggregate subcases",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T03",
+            "case": "two_run_isolation_and_host_aggregate",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_managed_lifetime.ManagedLifetime; existing schedule; borrow/transfer and actual Host aggregate subcases",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T03",
+            "case": "failure_releases_only_unused_reservations",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_managed_lifetime.ManagedLifetime; existing schedule; borrow/transfer and actual Host aggregate subcases",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T04",
+            "case": "windows_peak_discrepancy",
+            "lanes": [
+              "windows-native"
+            ],
+            "reference": "test_p08_native_runtime.NativeRuntime; test_wire.WireTests.test_compression; affected payload selectors; five-path gate mapping",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T04",
+            "case": "windows_prework_assignment_and_descendant_envelope",
+            "lanes": [
+              "windows-native"
+            ],
+            "reference": "test_p08_native_runtime.NativeRuntime; test_wire.WireTests.test_compression; affected payload selectors; five-path gate mapping",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T04",
+            "case": "linux_delegated_cgroup_envelope",
+            "lanes": [
+              "linux-delegated-cgroup"
+            ],
+            "reference": "test_p08_native_runtime.NativeRuntime; test_wire.WireTests.test_compression; affected payload selectors; five-path gate mapping",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T04",
+            "case": "valid_native_codec_and_legacy_fallback",
+            "lanes": [
+              "windows-native",
+              "linux-delegated-cgroup"
+            ],
+            "reference": "test_p08_native_runtime.NativeRuntime; test_wire.WireTests.test_compression; affected payload selectors; five-path gate mapping",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T04",
+            "case": "unknown_size_and_multiframe_zstd",
+            "lanes": [
+              "windows-native",
+              "linux-delegated-cgroup"
+            ],
+            "reference": "test_p08_native_runtime.NativeRuntime; test_wire.WireTests.test_compression; affected payload selectors; five-path gate mapping",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T04",
+            "case": "oversized_native_and_cleanup",
+            "lanes": [
+              "windows-native",
+              "linux-delegated-cgroup"
+            ],
+            "reference": "test_p08_native_runtime.NativeRuntime; test_wire.WireTests.test_compression; affected payload selectors; five-path gate mapping",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T04",
+            "case": "all_five_residual_path_guard_mapping",
+            "lanes": [
+              "windows-native",
+              "linux-delegated-cgroup"
+            ],
+            "reference": "test_p08_native_runtime.NativeRuntime; test_wire.WireTests.test_compression; affected payload selectors; five-path gate mapping",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T05",
+            "case": "deadline_before_work",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_managed_lifetime.ManagedLifetime; test_p08_r2_policy.Policy; test_p08_r2_reconcile.Reconciliation; controlled worker/parent/Host events",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T05",
+            "case": "deadline_during_encode",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_managed_lifetime.ManagedLifetime; test_p08_r2_policy.Policy; test_p08_r2_reconcile.Reconciliation; controlled worker/parent/Host events",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T05",
+            "case": "cancel_during_decode",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_managed_lifetime.ManagedLifetime; test_p08_r2_policy.Policy; test_p08_r2_reconcile.Reconciliation; controlled worker/parent/Host events",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T05",
+            "case": "noncooperative_native_worker",
+            "lanes": [
+              "windows-native",
+              "linux-delegated-cgroup"
+            ],
+            "reference": "test_p08_managed_lifetime.ManagedLifetime; test_p08_r2_policy.Policy; test_p08_r2_reconcile.Reconciliation; controlled worker/parent/Host events",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T05",
+            "case": "failure_settlement_once",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_managed_lifetime.ManagedLifetime; test_p08_r2_policy.Policy; test_p08_r2_reconcile.Reconciliation; controlled worker/parent/Host events",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T05",
+            "case": "unknown_consumption_after_worker_loss",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_p08_managed_lifetime.ManagedLifetime; test_p08_r2_policy.Policy; test_p08_r2_reconcile.Reconciliation; controlled worker/parent/Host events",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T06",
+            "case": "same_valid_data_small_large",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_unified.Unified.test_observed/test_denial/test_expanded_limits/test_wire_quotas; capacity replacement only with Q07",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T06",
+            "case": "existing_ordered_and_large_contract_witness",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_unified.Unified.test_observed/test_denial/test_expanded_limits/test_wire_quotas; capacity replacement only with Q07",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T06",
+            "case": "existing_security_denial_unchanged",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_unified.Unified.test_observed/test_denial/test_expanded_limits/test_wire_quotas; capacity replacement only with Q07",
+            "execution": "TARGET_IF_AFFECTED_OR_REUSE_ONLY_WITH_IMPACT_PROOF"
+          },
+          {
+            "family": "P08-FIN-T06",
+            "case": "capacity_replacement_if_approved",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "reference": "test_unified.Unified.test_observed/test_denial/test_expanded_limits/test_wire_quotas; capacity replacement only with Q07",
+            "execution": "OPEN_PENDING_SEPARATE_SCHEDULED_CAPACITY_Q07"
+          },
+          {
+            "family": "P08-FIN-T01/T02/T03/T04 (T05 failure witness preserved)",
+            "case": "r2_e2e_settlement_valid",
+            "lanes": [
+              "windows-native",
+              "linux-delegated-cgroup"
+            ],
+            "reference": "test_p08_r2_e2e.GatedR2; delta v1.1 section 4",
+            "execution": "REQUIRED"
+          },
+          {
+            "family": "P08-FIN-T01/T02/T03/T04 (T05 failure witness preserved)",
+            "case": "r2_e2e_settlement_invalid",
+            "lanes": [
+              "windows-native",
+              "linux-delegated-cgroup"
+            ],
+            "reference": "test_p08_r2_e2e.GatedR2; delta v1.1 section 4",
+            "execution": "REQUIRED"
+          }
+        ],
+        "prior_evidence_correction": {
+          "run": 50138227918,
+          "head": "27994627f92e4668a94c71346559b1200a4904e0",
+          "windows_success": 14,
+          "linux_normal_success": 13,
+          "linux_native_success": 1,
+          "final_contract": "BLOCKED_MANAGED_EVIDENCE",
+          "scope": "Raw logs previously examined; not positive settlement. Preserve historical pending status."
+        },
+        "open": "Capacity changes need per-dimension evidence + owner Q07; exact executable source/runner hashes L1 and independent L3 after execution; no P09, no merge/release, no promotion."
       }
     }
   }
