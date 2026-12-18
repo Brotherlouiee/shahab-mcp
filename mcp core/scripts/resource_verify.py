@@ -4,12 +4,15 @@ import json
 from pathlib import Path
 import sys
 from shahab_mcp_core.read_plan import encode_step
-from shahab_mcp_core.read_resources import R2Budget,validate_resource_policy
+from shahab_mcp_core.read_resources import R2Budget,validate_resource_policy,resource_policy_digest
 
 request=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 rule,step=request["rule"],request["step"]
 policy=validate_resource_policy(rule)
-budget=R2Budget(policy)
+# Parent starts this helper only through the verified native startup gate.
+# It returns a static-body commitment, never an admission or receipt.
+budget=R2Budget(policy,admitted_envelope=dict(run=request["run"],contract=rule["contract"],
+    policy_sha256=resource_policy_digest(policy),backend=policy["runtime_memory"]["backend"]))
 token=budget.activate()
 try:
     body=encode_step(rule,step,{v:rule["filters"][k] for k,v in step["mapping"].items()},
