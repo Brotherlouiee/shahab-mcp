@@ -21656,6 +21656,1658 @@
           "scope": "Raw logs previously examined; not positive settlement. Preserve historical pending status."
         },
         "open": "Capacity changes need per-dimension evidence + owner Q07; exact executable source/runner hashes L1 and independent L3 after execution; no P09, no merge/release, no promotion."
+      },
+      "q02_execution_v1_1": {
+        "date": "2026-12-19",
+        "status": "POSITIVE_NATIVE_R2_VERIFIED_BOTH_OS_SCOPE_PARTIAL_CAPACITY_AND_INDEPENDENT_REVIEW_OPEN",
+        "candidate_sha": "2f8b6efc9cb5b9a7601e08e38a4f9a017a4507ae",
+        "criterion_pin_commit": "a334df962f6772909d3afe5c02a3e56118932295",
+        "source_and_runner": [
+          {
+            "path": ".github/workflows/post-p08-stage3.yml",
+            "blob": "9d647b110d8521f33902df1f2b75f3d0c1f4e360",
+            "sha256": "dc78215d72dee17bbfcd0956345d705ac0fbf16d72aad745ba1fcc318f7eb237"
+          },
+          {
+            "path": "mcp core/src/shahab_mcp_core/read_resources.py",
+            "blob": "c9f50e54912cea2011a0cbf4021545787655e8cf",
+            "sha256": "d3a8cc50cbd53373d77a71c41243909a8110d513ea2cd46a27fa403ccc714874"
+          },
+          {
+            "path": "mcp core/src/shahab_mcp_core/read_flow.py",
+            "blob": "06d5a284cc8d65d1497c29637fb2fe4ddb6171ee",
+            "sha256": "b2eb95fa25035d601da1df987adeea8d38f3833305766af2b0615398f3fee4af"
+          },
+          {
+            "path": "mcp core/scripts/resource_runtime.py",
+            "blob": "b626892d636a1abbc2ae4a063280e582659eda40",
+            "sha256": "f4a606bba85d486b10f6a3350f478216158a964ba162432f4268db1243b38bbc"
+          },
+          {
+            "path": "mcp core/scripts/resource_verify.py",
+            "blob": "ddef5cd6f9e0629aec88277f941f166014e50ba0",
+            "sha256": "436686b0ee99f357c721fdb418819d7b0f6d00f7c40a5374dd3605724aed8d3e"
+          },
+          {
+            "path": "mcp core/scripts/test_host_authority.py",
+            "blob": "096593d3e2cd90b36f4636556201bec57ba0bbad",
+            "sha256": "5a38da879c687de83bc35ead589b2d59af26b2601e083c24dc03abb1faf30b23"
+          },
+          {
+            "path": "mcp core/tests_candidate/test_p08_managed_lifetime.py",
+            "blob": "2a06cabcd7472572e240b9924ae6ec57bdb2dafa",
+            "sha256": "c8cd3de61866b7d9e11f42c891f4598c98eabb878bb3018d23b7b4404a5c9824"
+          },
+          {
+            "path": "mcp core/tests_candidate/test_p08_r2_e2e.py",
+            "blob": "a213cb9ef28845a497c213ac761f5cb172df12eb",
+            "sha256": "fd8bbaececad3db2067cd502c7065ee1e9f4c364e05de2499deba5cb2fb05145"
+          },
+          {
+            "path": "mcp core/tests_candidate/test_p08_r2_reconcile.py",
+            "blob": "e68da5897c9bbbd53563e6059e735aabd9f1bee1",
+            "sha256": "371d44b5dd7bf47845f0a2c37e76c1b7745f09ec7888012b0e4ffc8fa433ebc7"
+          }
+        ],
+        "verification_scope": "Isolated Python 3.12 exact source, locked dependencies, real reference Host IPC/native guard/worker on GitHub Actions, synthetic peer only. Not installed wheel or live bank. L1 source identity and developer evidence; not independent L3 acceptance.",
+        "runs": [
+          {
+            "run": 50352440543,
+            "sha": "73ab4776aeddb05d536506ae44562fe42303e978",
+            "success": true,
+            "linux_methods": 30,
+            "windows_methods": 30,
+            "artifacts": [
+              {
+                "id": 17252241676,
+                "name": "Linux",
+                "digest": "sha256:12038bf3c7d4e44b6a9a02c3e5ce79c4e77550a1dee5586784711eacefe1476b"
+              },
+              {
+                "id": 17252022169,
+                "name": "Windows",
+                "digest": "sha256:cdf385aecabc6c5188e4e97d0a1897036f9b5a654e84bcd22f7521fba3d8bc6c"
+              }
+            ]
+          },
+          {
+            "run": 50394568736,
+            "sha": "2f8b6efc9cb5b9a7601e08e38a4f9a017a4507ae",
+            "success": true,
+            "linux_methods": 7,
+            "windows_methods": 7,
+            "artifacts": [
+              {
+                "id": 17270530261,
+                "name": "p08-r2-e2e-Windows",
+                "digest": "sha256:9d95fcb12947ab41e3e4281a02ab9586074ff66c20c5e66b6c2cf8e77c6d4dc0"
+              },
+              {
+                "id": 17270521486,
+                "name": "p08-r2-e2e-Linux",
+                "digest": "sha256:fcd6f8f17afc89f8994969ee6fd7d68e367835adc1daf7d51ad60b7894e4c2e1"
+              }
+            ],
+            "reason": "Host settlement changed; rerun only reconciliation, incomplete receipt, affected Host integration and real guarded E2E; native feasibility, wire and managed unit witnesses unmodified."
+          }
+        ],
+        "jobs": [
+          {
+            "job": 155332965853,
+            "methods": [
+              "test_p08_managed_lifetime.ManagedLifetime.test_admitted_borrow_is_not_managed_copy_and_live_copy_blocks",
+              "test_p08_managed_lifetime.ManagedLifetime.test_close_reclaims_unreachable_cycle_but_preserves_reachable_alias",
+              "test_p08_managed_lifetime.ManagedLifetime.test_copy_and_join_lifetime_and_context_isolation",
+              "test_p08_managed_lifetime.ManagedLifetime.test_deadline_callback_cancelled_before_return_releases_response",
+              "test_p08_managed_lifetime.ManagedLifetime.test_failed_finish_does_not_keep_internal_view_in_traceback",
+              "test_p08_managed_lifetime.ManagedLifetime.test_finish_reservation_and_alias_lifetime",
+              "test_p08_managed_lifetime.ManagedLifetime.test_growth_reserves_old_and_new_backing",
+              "test_p08_managed_lifetime.ManagedLifetime.test_native_returned_backing_deduplicates_but_remains_unverified",
+              "test_p08_managed_lifetime.ManagedLifetime.test_receipt_exposes_outstanding_backing_without_refunding",
+              "test_p08_managed_lifetime.ManagedLifetime.test_retired_backing_keeps_charge_until_external_view_released",
+              "test_p08_r2_reconcile.Reconciliation.test_independent_host_counts_reject_inconsistent_receipt",
+              "test_p08_r2_policy.Policy.test_codec_rejects_original_ten_byte_managed_limit",
+              "test_p08_r2_policy.Policy.test_encoding_and_decoding_share_total",
+              "test_p08_r2_policy.Policy.test_exact_shape_and_legacy",
+              "test_p08_r2_policy.Policy.test_incomplete_receipt_seals_reference_host_flow",
+              "test_p08_r2_policy.Policy.test_independent_intermediate_larger_than_final",
+              "test_p08_r2_policy.Policy.test_known_allocation_schedule_only",
+              "test_p08_r2_policy.Policy.test_native_authority_absent_denies_real_host_flow",
+              "test_p08_r2_policy.Policy.test_two_dispatch_work_and_failure_accounting",
+              "test_p08_payload_run_candidate.PayloadBudget.test_json_independent_bytes_and_template",
+              "test_p08_payload_run_candidate.PayloadBudget.test_multipart_literal_and_no_late_full_pack",
+              "test_p08_payload_run_candidate.PayloadBudget.test_reference_payload_families",
+              "test_p08_payload_run_candidate.PayloadBudget.test_run_counters_independent_and_cumulative",
+              "test_p08_payload_run_candidate.RunBudgetIntegration.test_actual_host_two_step_quota",
+              "test_p08_payload_run_candidate.RunBudgetIntegration.test_identity_response_bound_before_retention",
+              "test_wire.WireTests.test_compression",
+              "test_p08_r2_e2e.GatedR2.test_guarded_processing_and_unverified_settlement",
+              "test_p08_r2_e2e.GatedR2.test_guarded_processing_and_verified_settlement",
+              "test_p08_native_runtime.NativeRuntime.test_native_gate_and_cleanup",
+              "test_p08_native_runtime.NativeRuntime.test_descendants_and_native_denial"
+            ],
+            "counts": [
+              26,
+              4
+            ],
+            "settlements": [
+              {
+                "projection": {
+                  "status": "ok",
+                  "items": [
+                    {
+                      "code": "01"
+                    }
+                  ]
+                },
+                "raw_bytes": 71,
+                "final_bytes": 39,
+                "receipt": {
+                  "version": 1,
+                  "run": "tmp8qq876gi",
+                  "contract": "search",
+                  "outcome": "ok",
+                  "stage_records": [
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 16,
+                      "output_bytes": 36,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 36,
+                      "output_bytes": 41,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 71,
+                      "output_bytes": 48,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 48,
+                      "output_bytes": 39,
+                      "outcome": "complete"
+                    }
+                  ],
+                  "policy_sha256": "74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392",
+                  "codec_input_bytes_total": 171,
+                  "codec_output_bytes_total": 164,
+                  "managed_live_bytes": 42,
+                  "managed_peak_bytes": 243,
+                  "managed_verified": false,
+                  "managed_observed_scope": "CPython owned sinks and explicit immutable copies; backing bytes including terminator",
+                  "native_envelope_paths": [
+                    "HTTP transport raw chunk",
+                    "native encoder deflate",
+                    "native encoder gzip",
+                    "transport/native codec and document parser allocation lifetime",
+                    "zlib decoder"
+                  ],
+                  "native_admission": {
+                    "run": "tmp8qq876gi",
+                    "contract": "search",
+                    "policy_sha256": "74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392",
+                    "backend": "linux_cgroup_v2"
+                  },
+                  "managed_unverified_paths": [],
+                  "managed_open_copy_count": 1,
+                  "managed_open_backings": [
+                    {
+                      "origin": "managed finish copy",
+                      "bytes": 42
+                    }
+                  ],
+                  "evidence_complete": false
+                },
+                "native": {
+                  "backend": "linux_cgroup_v2",
+                  "memory_max": "536870912",
+                  "swap_max": "0",
+                  "current_bytes": 37306368,
+                  "peak_bytes": 69877760,
+                  "events": {
+                    "low": 0,
+                    "high": 0,
+                    "max": 0,
+                    "oom": 0,
+                    "oom_kill": 0,
+                    "oom_group_kill": 0,
+                    "sock_throttled": 0
+                  },
+                  "members": [
+                    2987
+                  ],
+                  "metric": "cgroup charged memory; transient overshoot possible"
+                },
+                "final_contract": "BLOCKED_MANAGED_EVIDENCE"
+              },
+              {
+                "projection": {
+                  "status": "ok",
+                  "items": [
+                    {
+                      "code": "01"
+                    }
+                  ]
+                },
+                "raw_bytes": 71,
+                "final_bytes": 39,
+                "receipt": {
+                  "version": 1,
+                  "run": "tmp_uh9_7ga",
+                  "contract": "search",
+                  "outcome": "ok",
+                  "stage_records": [
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 16,
+                      "output_bytes": 36,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 36,
+                      "output_bytes": 41,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 71,
+                      "output_bytes": 48,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 48,
+                      "output_bytes": 39,
+                      "outcome": "complete"
+                    }
+                  ],
+                  "policy_sha256": "74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392",
+                  "codec_input_bytes_total": 171,
+                  "codec_output_bytes_total": 164,
+                  "managed_live_bytes": 0,
+                  "managed_peak_bytes": 243,
+                  "managed_verified": true,
+                  "managed_observed_scope": "CPython owned sinks and explicit immutable copies; backing bytes including terminator",
+                  "native_envelope_paths": [
+                    "HTTP transport raw chunk",
+                    "native encoder deflate",
+                    "native encoder gzip",
+                    "transport/native codec and document parser allocation lifetime",
+                    "zlib decoder"
+                  ],
+                  "native_admission": {
+                    "run": "tmp_uh9_7ga",
+                    "contract": "search",
+                    "policy_sha256": "74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392",
+                    "backend": "linux_cgroup_v2"
+                  },
+                  "managed_unverified_paths": [],
+                  "managed_open_copy_count": 0,
+                  "managed_open_backings": [],
+                  "evidence_complete": true
+                },
+                "native": {
+                  "backend": "linux_cgroup_v2",
+                  "memory_max": "536870912",
+                  "swap_max": "0",
+                  "current_bytes": 36716544,
+                  "peak_bytes": 69246976,
+                  "events": {
+                    "low": 0,
+                    "high": 0,
+                    "max": 0,
+                    "oom": 0,
+                    "oom_kill": 0,
+                    "oom_group_kill": 0,
+                    "sock_throttled": 0
+                  },
+                  "members": [
+                    2998
+                  ],
+                  "metric": "cgroup charged memory; transient overshoot possible"
+                },
+                "final_contract": "VERIFIED_SETTLEMENT"
+              },
+              {
+                "projection": {
+                  "status": "ok",
+                  "items": [
+                    {
+                      "code": "01"
+                    }
+                  ]
+                },
+                "raw_bytes": 71,
+                "final_bytes": 39,
+                "receipt": {
+                  "version": 1,
+                  "run": "tmpmjl5vfrl",
+                  "contract": "search",
+                  "outcome": "ok",
+                  "stage_records": [
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 16,
+                      "output_bytes": 36,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 36,
+                      "output_bytes": 41,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 71,
+                      "output_bytes": 48,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 48,
+                      "output_bytes": 39,
+                      "outcome": "complete"
+                    }
+                  ],
+                  "policy_sha256": "74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392",
+                  "codec_input_bytes_total": 171,
+                  "codec_output_bytes_total": 164,
+                  "managed_live_bytes": 0,
+                  "managed_peak_bytes": 243,
+                  "managed_verified": true,
+                  "managed_observed_scope": "CPython owned sinks and explicit immutable copies; backing bytes including terminator",
+                  "native_envelope_paths": [
+                    "HTTP transport raw chunk",
+                    "native encoder deflate",
+                    "native encoder gzip",
+                    "transport/native codec and document parser allocation lifetime",
+                    "zlib decoder"
+                  ],
+                  "native_admission": {
+                    "run": "tmpmjl5vfrl",
+                    "contract": "search",
+                    "policy_sha256": "74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392",
+                    "backend": "linux_cgroup_v2"
+                  },
+                  "managed_unverified_paths": [],
+                  "managed_open_copy_count": 0,
+                  "managed_open_backings": [],
+                  "evidence_complete": true
+                },
+                "native": {
+                  "backend": "linux_cgroup_v2",
+                  "memory_max": "536870912",
+                  "swap_max": "0",
+                  "current_bytes": 37277696,
+                  "peak_bytes": 69513216,
+                  "events": {
+                    "low": 0,
+                    "high": 0,
+                    "max": 0,
+                    "oom": 0,
+                    "oom_kill": 0,
+                    "oom_group_kill": 0,
+                    "sock_throttled": 0
+                  },
+                  "members": [
+                    2997
+                  ],
+                  "metric": "cgroup charged memory; transient overshoot possible"
+                },
+                "final_contract": "VERIFIED_SETTLEMENT"
+              }
+            ]
+          },
+          {
+            "job": 155332966409,
+            "methods": [
+              "test_p08_managed_lifetime.ManagedLifetime.test_admitted_borrow_is_not_managed_copy_and_live_copy_blocks",
+              "test_p08_managed_lifetime.ManagedLifetime.test_close_reclaims_unreachable_cycle_but_preserves_reachable_alias",
+              "test_p08_managed_lifetime.ManagedLifetime.test_copy_and_join_lifetime_and_context_isolation",
+              "test_p08_managed_lifetime.ManagedLifetime.test_deadline_callback_cancelled_before_return_releases_response",
+              "test_p08_managed_lifetime.ManagedLifetime.test_failed_finish_does_not_keep_internal_view_in_traceback",
+              "test_p08_managed_lifetime.ManagedLifetime.test_finish_reservation_and_alias_lifetime",
+              "test_p08_managed_lifetime.ManagedLifetime.test_growth_reserves_old_and_new_backing",
+              "test_p08_managed_lifetime.ManagedLifetime.test_native_returned_backing_deduplicates_but_remains_unverified",
+              "test_p08_managed_lifetime.ManagedLifetime.test_receipt_exposes_outstanding_backing_without_refunding",
+              "test_p08_managed_lifetime.ManagedLifetime.test_retired_backing_keeps_charge_until_external_view_released",
+              "test_p08_r2_reconcile.Reconciliation.test_independent_host_counts_reject_inconsistent_receipt",
+              "test_p08_r2_policy.Policy.test_codec_rejects_original_ten_byte_managed_limit",
+              "test_p08_r2_policy.Policy.test_encoding_and_decoding_share_total",
+              "test_p08_r2_policy.Policy.test_exact_shape_and_legacy",
+              "test_p08_r2_policy.Policy.test_incomplete_receipt_seals_reference_host_flow",
+              "test_p08_r2_policy.Policy.test_independent_intermediate_larger_than_final",
+              "test_p08_r2_policy.Policy.test_known_allocation_schedule_only",
+              "test_p08_r2_policy.Policy.test_native_authority_absent_denies_real_host_flow",
+              "test_p08_r2_policy.Policy.test_two_dispatch_work_and_failure_accounting",
+              "test_p08_payload_run_candidate.PayloadBudget.test_json_independent_bytes_and_template",
+              "test_p08_payload_run_candidate.PayloadBudget.test_multipart_literal_and_no_late_full_pack",
+              "test_p08_payload_run_candidate.PayloadBudget.test_reference_payload_families",
+              "test_p08_payload_run_candidate.PayloadBudget.test_run_counters_independent_and_cumulative",
+              "test_p08_payload_run_candidate.RunBudgetIntegration.test_actual_host_two_step_quota",
+              "test_p08_payload_run_candidate.RunBudgetIntegration.test_identity_response_bound_before_retention",
+              "test_wire.WireTests.test_compression",
+              "test_p08_r2_e2e.GatedR2.test_guarded_processing_and_unverified_settlement",
+              "test_p08_r2_e2e.GatedR2.test_guarded_processing_and_verified_settlement",
+              "test_p08_native_runtime.NativeRuntime.test_native_gate_and_cleanup",
+              "test_p08_native_runtime.NativeRuntime.test_descendants_and_native_denial"
+            ],
+            "counts": [
+              30
+            ],
+            "settlements": [
+              {
+                "projection": {
+                  "status": "ok",
+                  "items": [
+                    {
+                      "code": "01"
+                    }
+                  ]
+                },
+                "raw_bytes": 71,
+                "final_bytes": 39,
+                "receipt": {
+                  "version": 1,
+                  "run": "tmpxhyygg9z",
+                  "contract": "search",
+                  "outcome": "ok",
+                  "stage_records": [
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 16,
+                      "output_bytes": 36,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 36,
+                      "output_bytes": 41,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 71,
+                      "output_bytes": 48,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 48,
+                      "output_bytes": 39,
+                      "outcome": "complete"
+                    }
+                  ],
+                  "policy_sha256": "773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2",
+                  "codec_input_bytes_total": 171,
+                  "codec_output_bytes_total": 164,
+                  "managed_live_bytes": 42,
+                  "managed_peak_bytes": 243,
+                  "managed_verified": false,
+                  "managed_observed_scope": "CPython owned sinks and explicit immutable copies; backing bytes including terminator",
+                  "native_envelope_paths": [
+                    "HTTP transport raw chunk",
+                    "native encoder deflate",
+                    "native encoder gzip",
+                    "transport/native codec and document parser allocation lifetime",
+                    "zlib decoder"
+                  ],
+                  "native_admission": {
+                    "run": "tmpxhyygg9z",
+                    "contract": "search",
+                    "policy_sha256": "773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2",
+                    "backend": "windows_job_commit"
+                  },
+                  "managed_unverified_paths": [],
+                  "managed_open_copy_count": 1,
+                  "managed_open_backings": [
+                    {
+                      "origin": "managed finish copy",
+                      "bytes": 42
+                    }
+                  ],
+                  "evidence_complete": false
+                },
+                "native": {
+                  "backend": "windows_job_commit",
+                  "job_limit_bytes": 536870912,
+                  "historical_peak_bytes": 86450176,
+                  "active_processes": 1,
+                  "metric": "Job committed-memory limit; historical peak may include rejected attempt"
+                },
+                "final_contract": "BLOCKED_MANAGED_EVIDENCE"
+              },
+              {
+                "projection": {
+                  "status": "ok",
+                  "items": [
+                    {
+                      "code": "01"
+                    }
+                  ]
+                },
+                "raw_bytes": 71,
+                "final_bytes": 39,
+                "receipt": {
+                  "version": 1,
+                  "run": "tmpg40l3pg1",
+                  "contract": "search",
+                  "outcome": "ok",
+                  "stage_records": [
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 16,
+                      "output_bytes": 36,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 36,
+                      "output_bytes": 41,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 71,
+                      "output_bytes": 48,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 48,
+                      "output_bytes": 39,
+                      "outcome": "complete"
+                    }
+                  ],
+                  "policy_sha256": "773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2",
+                  "codec_input_bytes_total": 171,
+                  "codec_output_bytes_total": 164,
+                  "managed_live_bytes": 0,
+                  "managed_peak_bytes": 243,
+                  "managed_verified": true,
+                  "managed_observed_scope": "CPython owned sinks and explicit immutable copies; backing bytes including terminator",
+                  "native_envelope_paths": [
+                    "HTTP transport raw chunk",
+                    "native encoder deflate",
+                    "native encoder gzip",
+                    "transport/native codec and document parser allocation lifetime",
+                    "zlib decoder"
+                  ],
+                  "native_admission": {
+                    "run": "tmpg40l3pg1",
+                    "contract": "search",
+                    "policy_sha256": "773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2",
+                    "backend": "windows_job_commit"
+                  },
+                  "managed_unverified_paths": [],
+                  "managed_open_copy_count": 0,
+                  "managed_open_backings": [],
+                  "evidence_complete": true
+                },
+                "native": {
+                  "backend": "windows_job_commit",
+                  "job_limit_bytes": 536870912,
+                  "historical_peak_bytes": 86704128,
+                  "active_processes": 1,
+                  "metric": "Job committed-memory limit; historical peak may include rejected attempt"
+                },
+                "final_contract": "VERIFIED_SETTLEMENT"
+              },
+              {
+                "projection": {
+                  "status": "ok",
+                  "items": [
+                    {
+                      "code": "01"
+                    }
+                  ]
+                },
+                "raw_bytes": 71,
+                "final_bytes": 39,
+                "receipt": {
+                  "version": 1,
+                  "run": "tmpfywsa6se",
+                  "contract": "search",
+                  "outcome": "ok",
+                  "stage_records": [
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 16,
+                      "output_bytes": 36,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 36,
+                      "output_bytes": 41,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 71,
+                      "output_bytes": 48,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 48,
+                      "output_bytes": 39,
+                      "outcome": "complete"
+                    }
+                  ],
+                  "policy_sha256": "773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2",
+                  "codec_input_bytes_total": 171,
+                  "codec_output_bytes_total": 164,
+                  "managed_live_bytes": 0,
+                  "managed_peak_bytes": 243,
+                  "managed_verified": true,
+                  "managed_observed_scope": "CPython owned sinks and explicit immutable copies; backing bytes including terminator",
+                  "native_envelope_paths": [
+                    "HTTP transport raw chunk",
+                    "native encoder deflate",
+                    "native encoder gzip",
+                    "transport/native codec and document parser allocation lifetime",
+                    "zlib decoder"
+                  ],
+                  "native_admission": {
+                    "run": "tmpfywsa6se",
+                    "contract": "search",
+                    "policy_sha256": "773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2",
+                    "backend": "windows_job_commit"
+                  },
+                  "managed_unverified_paths": [],
+                  "managed_open_copy_count": 0,
+                  "managed_open_backings": [],
+                  "evidence_complete": true
+                },
+                "native": {
+                  "backend": "windows_job_commit",
+                  "job_limit_bytes": 536870912,
+                  "historical_peak_bytes": 85364736,
+                  "active_processes": 1,
+                  "metric": "Job committed-memory limit; historical peak may include rejected attempt"
+                },
+                "final_contract": "VERIFIED_SETTLEMENT"
+              }
+            ]
+          },
+          {
+            "job": 155481092877,
+            "methods": [
+              "test_p08_r2_reconcile.Reconciliation.test_failed_or_ambiguous_dispatch_reservation_reconciles_once",
+              "test_p08_r2_reconcile.Reconciliation.test_independent_host_counts_reject_inconsistent_receipt",
+              "test_p08_r2_policy.Policy.test_incomplete_receipt_seals_reference_host_flow",
+              "test_p08_payload_run_candidate.RunBudgetIntegration.test_actual_host_two_step_quota",
+              "test_p08_payload_run_candidate.RunBudgetIntegration.test_identity_response_bound_before_retention",
+              "test_p08_r2_e2e.GatedR2.test_guarded_processing_and_unverified_settlement",
+              "test_p08_r2_e2e.GatedR2.test_guarded_processing_and_verified_settlement"
+            ],
+            "counts": [
+              5,
+              2
+            ],
+            "settlements": [
+              {
+                "projection": {
+                  "status": "ok",
+                  "items": [
+                    {
+                      "code": "01"
+                    }
+                  ]
+                },
+                "raw_bytes": 71,
+                "final_bytes": 39,
+                "receipt": {
+                  "version": 1,
+                  "run": "tmpgtk6o0bg",
+                  "contract": "search",
+                  "outcome": "ok",
+                  "stage_records": [
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 16,
+                      "output_bytes": 36,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 36,
+                      "output_bytes": 41,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 71,
+                      "output_bytes": 48,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 48,
+                      "output_bytes": 39,
+                      "outcome": "complete"
+                    }
+                  ],
+                  "policy_sha256": "74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392",
+                  "codec_input_bytes_total": 171,
+                  "codec_output_bytes_total": 164,
+                  "managed_live_bytes": 42,
+                  "managed_peak_bytes": 243,
+                  "managed_verified": false,
+                  "managed_observed_scope": "CPython owned sinks and explicit immutable copies; backing bytes including terminator",
+                  "native_envelope_paths": [
+                    "HTTP transport raw chunk",
+                    "native encoder deflate",
+                    "native encoder gzip",
+                    "transport/native codec and document parser allocation lifetime",
+                    "zlib decoder"
+                  ],
+                  "native_admission": {
+                    "run": "tmpgtk6o0bg",
+                    "contract": "search",
+                    "policy_sha256": "74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392",
+                    "backend": "linux_cgroup_v2"
+                  },
+                  "managed_unverified_paths": [],
+                  "managed_open_copy_count": 1,
+                  "managed_open_backings": [
+                    {
+                      "origin": "managed finish copy",
+                      "bytes": 42
+                    }
+                  ],
+                  "evidence_complete": false
+                },
+                "native": {
+                  "backend": "linux_cgroup_v2",
+                  "memory_max": "536870912",
+                  "swap_max": "0",
+                  "current_bytes": 36597760,
+                  "peak_bytes": 69120000,
+                  "events": {
+                    "low": 0,
+                    "high": 0,
+                    "max": 0,
+                    "oom": 0,
+                    "oom_kill": 0,
+                    "oom_group_kill": 0,
+                    "sock_throttled": 0
+                  },
+                  "members": [
+                    2971
+                  ],
+                  "metric": "cgroup charged memory; transient overshoot possible"
+                },
+                "final_contract": "BLOCKED_MANAGED_EVIDENCE"
+              },
+              {
+                "projection": {
+                  "status": "ok",
+                  "items": [
+                    {
+                      "code": "01"
+                    }
+                  ]
+                },
+                "raw_bytes": 71,
+                "final_bytes": 39,
+                "receipt": {
+                  "version": 1,
+                  "run": "tmpclpo79va",
+                  "contract": "search",
+                  "outcome": "ok",
+                  "stage_records": [
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 16,
+                      "output_bytes": 36,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 36,
+                      "output_bytes": 41,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 71,
+                      "output_bytes": 48,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 48,
+                      "output_bytes": 39,
+                      "outcome": "complete"
+                    }
+                  ],
+                  "policy_sha256": "74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392",
+                  "codec_input_bytes_total": 171,
+                  "codec_output_bytes_total": 164,
+                  "managed_live_bytes": 0,
+                  "managed_peak_bytes": 243,
+                  "managed_verified": true,
+                  "managed_observed_scope": "CPython owned sinks and explicit immutable copies; backing bytes including terminator",
+                  "native_envelope_paths": [
+                    "HTTP transport raw chunk",
+                    "native encoder deflate",
+                    "native encoder gzip",
+                    "transport/native codec and document parser allocation lifetime",
+                    "zlib decoder"
+                  ],
+                  "native_admission": {
+                    "run": "tmpclpo79va",
+                    "contract": "search",
+                    "policy_sha256": "74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392",
+                    "backend": "linux_cgroup_v2"
+                  },
+                  "managed_unverified_paths": [],
+                  "managed_open_copy_count": 0,
+                  "managed_open_backings": [],
+                  "evidence_complete": true
+                },
+                "native": {
+                  "backend": "linux_cgroup_v2",
+                  "memory_max": "536870912",
+                  "swap_max": "0",
+                  "current_bytes": 37380096,
+                  "peak_bytes": 69971968,
+                  "events": {
+                    "low": 0,
+                    "high": 0,
+                    "max": 0,
+                    "oom": 0,
+                    "oom_kill": 0,
+                    "oom_group_kill": 0,
+                    "sock_throttled": 0
+                  },
+                  "members": [
+                    2981
+                  ],
+                  "metric": "cgroup charged memory; transient overshoot possible"
+                },
+                "final_contract": "VERIFIED_SETTLEMENT"
+              },
+              {
+                "projection": {
+                  "status": "ok",
+                  "items": [
+                    {
+                      "code": "01"
+                    }
+                  ]
+                },
+                "raw_bytes": 71,
+                "final_bytes": 39,
+                "receipt": {
+                  "version": 1,
+                  "run": "tmp2tsuq5n1",
+                  "contract": "search",
+                  "outcome": "ok",
+                  "stage_records": [
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 16,
+                      "output_bytes": 36,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 36,
+                      "output_bytes": 41,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 71,
+                      "output_bytes": 48,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 48,
+                      "output_bytes": 39,
+                      "outcome": "complete"
+                    }
+                  ],
+                  "policy_sha256": "74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392",
+                  "codec_input_bytes_total": 171,
+                  "codec_output_bytes_total": 164,
+                  "managed_live_bytes": 0,
+                  "managed_peak_bytes": 243,
+                  "managed_verified": true,
+                  "managed_observed_scope": "CPython owned sinks and explicit immutable copies; backing bytes including terminator",
+                  "native_envelope_paths": [
+                    "HTTP transport raw chunk",
+                    "native encoder deflate",
+                    "native encoder gzip",
+                    "transport/native codec and document parser allocation lifetime",
+                    "zlib decoder"
+                  ],
+                  "native_admission": {
+                    "run": "tmp2tsuq5n1",
+                    "contract": "search",
+                    "policy_sha256": "74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392",
+                    "backend": "linux_cgroup_v2"
+                  },
+                  "managed_unverified_paths": [],
+                  "managed_open_copy_count": 0,
+                  "managed_open_backings": [],
+                  "evidence_complete": true
+                },
+                "native": {
+                  "backend": "linux_cgroup_v2",
+                  "memory_max": "536870912",
+                  "swap_max": "0",
+                  "current_bytes": 36831232,
+                  "peak_bytes": 69148672,
+                  "events": {
+                    "low": 0,
+                    "high": 0,
+                    "max": 0,
+                    "oom": 0,
+                    "oom_kill": 0,
+                    "oom_group_kill": 0,
+                    "sock_throttled": 0
+                  },
+                  "members": [
+                    2982
+                  ],
+                  "metric": "cgroup charged memory; transient overshoot possible"
+                },
+                "final_contract": "VERIFIED_SETTLEMENT"
+              }
+            ]
+          },
+          {
+            "job": 155481092461,
+            "methods": [
+              "test_p08_r2_reconcile.Reconciliation.test_failed_or_ambiguous_dispatch_reservation_reconciles_once",
+              "test_p08_r2_reconcile.Reconciliation.test_independent_host_counts_reject_inconsistent_receipt",
+              "test_p08_r2_policy.Policy.test_incomplete_receipt_seals_reference_host_flow",
+              "test_p08_payload_run_candidate.RunBudgetIntegration.test_actual_host_two_step_quota",
+              "test_p08_payload_run_candidate.RunBudgetIntegration.test_identity_response_bound_before_retention",
+              "test_p08_r2_e2e.GatedR2.test_guarded_processing_and_unverified_settlement",
+              "test_p08_r2_e2e.GatedR2.test_guarded_processing_and_verified_settlement"
+            ],
+            "counts": [
+              7
+            ],
+            "settlements": [
+              {
+                "projection": {
+                  "status": "ok",
+                  "items": [
+                    {
+                      "code": "01"
+                    }
+                  ]
+                },
+                "raw_bytes": 71,
+                "final_bytes": 39,
+                "receipt": {
+                  "version": 1,
+                  "run": "tmp6z21tpzq",
+                  "contract": "search",
+                  "outcome": "ok",
+                  "stage_records": [
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 16,
+                      "output_bytes": 36,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 36,
+                      "output_bytes": 41,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 71,
+                      "output_bytes": 48,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 48,
+                      "output_bytes": 39,
+                      "outcome": "complete"
+                    }
+                  ],
+                  "policy_sha256": "773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2",
+                  "codec_input_bytes_total": 171,
+                  "codec_output_bytes_total": 164,
+                  "managed_live_bytes": 42,
+                  "managed_peak_bytes": 243,
+                  "managed_verified": false,
+                  "managed_observed_scope": "CPython owned sinks and explicit immutable copies; backing bytes including terminator",
+                  "native_envelope_paths": [
+                    "HTTP transport raw chunk",
+                    "native encoder deflate",
+                    "native encoder gzip",
+                    "transport/native codec and document parser allocation lifetime",
+                    "zlib decoder"
+                  ],
+                  "native_admission": {
+                    "run": "tmp6z21tpzq",
+                    "contract": "search",
+                    "policy_sha256": "773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2",
+                    "backend": "windows_job_commit"
+                  },
+                  "managed_unverified_paths": [],
+                  "managed_open_copy_count": 1,
+                  "managed_open_backings": [
+                    {
+                      "origin": "managed finish copy",
+                      "bytes": 42
+                    }
+                  ],
+                  "evidence_complete": false
+                },
+                "native": {
+                  "backend": "windows_job_commit",
+                  "job_limit_bytes": 536870912,
+                  "historical_peak_bytes": 86581248,
+                  "active_processes": 1,
+                  "metric": "Job committed-memory limit; historical peak may include rejected attempt"
+                },
+                "final_contract": "BLOCKED_MANAGED_EVIDENCE"
+              },
+              {
+                "projection": {
+                  "status": "ok",
+                  "items": [
+                    {
+                      "code": "01"
+                    }
+                  ]
+                },
+                "raw_bytes": 71,
+                "final_bytes": 39,
+                "receipt": {
+                  "version": 1,
+                  "run": "tmpori53fgi",
+                  "contract": "search",
+                  "outcome": "ok",
+                  "stage_records": [
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 16,
+                      "output_bytes": 36,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 36,
+                      "output_bytes": 41,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 71,
+                      "output_bytes": 48,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 48,
+                      "output_bytes": 39,
+                      "outcome": "complete"
+                    }
+                  ],
+                  "policy_sha256": "773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2",
+                  "codec_input_bytes_total": 171,
+                  "codec_output_bytes_total": 164,
+                  "managed_live_bytes": 0,
+                  "managed_peak_bytes": 243,
+                  "managed_verified": true,
+                  "managed_observed_scope": "CPython owned sinks and explicit immutable copies; backing bytes including terminator",
+                  "native_envelope_paths": [
+                    "HTTP transport raw chunk",
+                    "native encoder deflate",
+                    "native encoder gzip",
+                    "transport/native codec and document parser allocation lifetime",
+                    "zlib decoder"
+                  ],
+                  "native_admission": {
+                    "run": "tmpori53fgi",
+                    "contract": "search",
+                    "policy_sha256": "773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2",
+                    "backend": "windows_job_commit"
+                  },
+                  "managed_unverified_paths": [],
+                  "managed_open_copy_count": 0,
+                  "managed_open_backings": [],
+                  "evidence_complete": true
+                },
+                "native": {
+                  "backend": "windows_job_commit",
+                  "job_limit_bytes": 536870912,
+                  "historical_peak_bytes": 86245376,
+                  "active_processes": 1,
+                  "metric": "Job committed-memory limit; historical peak may include rejected attempt"
+                },
+                "final_contract": "VERIFIED_SETTLEMENT"
+              },
+              {
+                "projection": {
+                  "status": "ok",
+                  "items": [
+                    {
+                      "code": "01"
+                    }
+                  ]
+                },
+                "raw_bytes": 71,
+                "final_bytes": 39,
+                "receipt": {
+                  "version": 1,
+                  "run": "tmp881b_2ac",
+                  "contract": "search",
+                  "outcome": "ok",
+                  "stage_records": [
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 16,
+                      "output_bytes": 36,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "encode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 36,
+                      "output_bytes": 41,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 0,
+                      "codec": "gzip",
+                      "input_bytes": 71,
+                      "output_bytes": 48,
+                      "outcome": "complete"
+                    },
+                    {
+                      "dispatch_index": 0,
+                      "step_id": "search",
+                      "direction": "decode",
+                      "stage_index": 1,
+                      "codec": "deflate",
+                      "input_bytes": 48,
+                      "output_bytes": 39,
+                      "outcome": "complete"
+                    }
+                  ],
+                  "policy_sha256": "773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2",
+                  "codec_input_bytes_total": 171,
+                  "codec_output_bytes_total": 164,
+                  "managed_live_bytes": 0,
+                  "managed_peak_bytes": 243,
+                  "managed_verified": true,
+                  "managed_observed_scope": "CPython owned sinks and explicit immutable copies; backing bytes including terminator",
+                  "native_envelope_paths": [
+                    "HTTP transport raw chunk",
+                    "native encoder deflate",
+                    "native encoder gzip",
+                    "transport/native codec and document parser allocation lifetime",
+                    "zlib decoder"
+                  ],
+                  "native_admission": {
+                    "run": "tmp881b_2ac",
+                    "contract": "search",
+                    "policy_sha256": "773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2",
+                    "backend": "windows_job_commit"
+                  },
+                  "managed_unverified_paths": [],
+                  "managed_open_copy_count": 0,
+                  "managed_open_backings": [],
+                  "evidence_complete": true
+                },
+                "native": {
+                  "backend": "windows_job_commit",
+                  "job_limit_bytes": 536870912,
+                  "historical_peak_bytes": 88338432,
+                  "active_processes": 1,
+                  "metric": "Job committed-memory limit; historical peak may include rejected attempt"
+                },
+                "final_contract": "VERIFIED_SETTLEMENT"
+              }
+            ]
+          }
+        ],
+        "source_changes": [
+          "R2 admission is bound to Host run/contract/policy digest/backend, with native coverage and independent Host readback; owned backing reserves before allocation, actual copies charged until lifetime ends, external borrowed native return within admitted envelope not double counted.",
+          "Reference Host verifier executes inside native gate and reconciles exact stage and dispatch totals. No fixed flag override.",
+          "Host shared capacity pool reserves per admitted run if the same trusted coordinator is supplied, denies excess and releases only after verified cleanup. No global assurance across independent launcher processes not using the pool.",
+          "Rejected inconsistent settlement now validates before reservation mutation; known consumption is retained; valid unused reservation reconciled once; unresolved dispatch and flow explicitly logged with unknown codec consumption rather than fabricated zero."
+        ],
+        "families": {
+          "T01": "Exact policy/legacy/absence tests and actual Host gate plus identity evidence. Full independent case/oracle trace pending.",
+          "T02": "Existing stage vectors, payload and codec tests on first candidate, exact 171/164 cumulative and 41/71/39 dispatch on final. No altered codec contract.",
+          "T03": "10 managed methods including alias and real copy, positive/negative E2E, 2 simultaneous admitted runs, third deny and re-admit. Shared pool within one trusted controller only; production coordination and full independent verification open.",
+          "T04": "Real native gate and descendants/denial cleanup first candidate; final E2E real Job/cgroup. Zstd/Brotli/payload regression first lane; not complete proof of every path allocation or mutation. Five-path mapping below.",
+          "T05": "Atomic settlement once and unresolved accounting verified final; native cleanup tested first. Deadline/cancel during codec and noncooperative watchdog case-specific two-sided witness remains incomplete.",
+          "T06": "Source census and targeted diagnostics below. All unapportioned fixed ceilings remain open until per-dimension evidence and separate Q07; no numerical production decision."
+        },
+        "five_path_mapping": [
+          [
+            "Zstd",
+            "read_wire._zstd_frames / zstd native encoder and decoder",
+            "Native guard + BoundedBytes owned output; codec regression first run, static connection; not dedicated guarded per-format E2E"
+          ],
+          [
+            "Brotli/encode/stack",
+            "read_wire._encode_bounded and decode",
+            "Native borrowed outputs inside admission; direct sink + cumulative stage counts; wire regression / gzip-deflate E2E"
+          ],
+          [
+            "payload/ParseDict/fallback",
+            "read_payload.pack_bounded/read_fields",
+            "Opaque parser allocations in envelope; bounded output sinks / regression first run; no separate native witness each serializer"
+          ],
+          [
+            "backing/transport",
+            "read_resources.BoundedBytes / copy_bytes / join_bytes; source.SourceClient",
+            "Pre-reserve and retain actual copies; source observes native/HTTP borrowed boundary; managed methods and real peer witness"
+          ],
+          [
+            "request_parts/read_flow",
+            "read_plan request_parts/read_flow preflight and close_flow, resource_verify",
+            "R2 activation after Host admission before request/dispatch; verifier gated; exact E2E"
+          ]
+        ],
+        "effectiveness_diagnostics": [
+          {
+            "mutation": "premature_refund",
+            "method": "test_finish_reservation_and_alias_lifetime",
+            "observation": "assertion failed expected live=5 peak=10, obtained live=0 peak=10",
+            "scope": "isolated in-process patch, no repo modifications"
+          },
+          {
+            "mutation": "blanket_borrow_charge",
+            "method": "test_admitted_borrow_is_not_managed_copy_and_live_copy_blocks",
+            "observation": "valid borrowed backing rejected at reserve_managed via invalid_read_contract; relevant error, not independent L3",
+            "scope": "isolated in-process patch; further case-specific mutation proof open"
+          }
+        ],
+        "capacity": {
+          "status": "OPEN",
+          "defaults": "Preserve configurable DEFAULT; not a hard product ceiling.",
+          "normative": "Zstd HTTP window=8388608 block=131072; security controls unchanged. Do not equate method budget with security predicate.",
+          "rows": [
+            {
+              "dimension": "steps",
+              "value": 256,
+              "source": "read_fields.py:9–22; read_plan.py:308",
+              "behavior": "plan steps",
+              "proposal": "Host work/dispatch budget; independently bounded plan validation",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; not a technical pass, no production replacement authorized"
+            },
+            {
+              "dimension": "cookies",
+              "value": 256,
+              "source": "read_fields.py:9–22; read_plan.py:308",
+              "behavior": "cookie entries",
+              "proposal": "Host cookie-state bytes/count under scope/security",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; not a technical pass, no production replacement authorized"
+            },
+            {
+              "dimension": "bindings",
+              "value": 4096,
+              "source": "read_fields.py:9–22; read_plan.py:423",
+              "behavior": "bindings per step",
+              "proposal": "Host count and bytes",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; not a technical pass, no production replacement authorized"
+            },
+            {
+              "dimension": "pages",
+              "value": 2048,
+              "source": "read_fields.py:9–22; read_plan.py:299",
+              "behavior": "page count",
+              "proposal": "Host aggregate dispatch, deadline, page budget",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; not a technical pass, no production replacement authorized"
+            },
+            {
+              "dimension": "fields",
+              "value": 8192,
+              "source": "read_fields.py:9–22,136,272; read_plan.py:320",
+              "behavior": "field expansion/spec/filter count",
+              "proposal": "Host explicit field and representation work/bytes; see diagnostic",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; not a technical pass, no production replacement authorized"
+            },
+            {
+              "dimension": "request",
+              "value": 16777216,
+              "source": "read_fields.py:9–22,137,307,322–323; read_plan.py:299,872–875",
+              "behavior": "representation/request bytes",
+              "proposal": "Host representation/outbound/native and managed bounds",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; not a technical pass, no production replacement authorized"
+            },
+            {
+              "dimension": "depth",
+              "value": 48,
+              "source": "read_fields.py:9–22,256,267; read_plan.py:541",
+              "behavior": "schema/structural depth",
+              "proposal": "bounded traversal and stack capacity; coordinate P10 scope decision; no arbitrary transfer",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; not a technical pass, no production replacement authorized"
+            },
+            {
+              "dimension": "records",
+              "value": 100000,
+              "source": "read_fields.py:9–22 resources.records",
+              "behavior": "record budget",
+              "proposal": "Host records/work/output/native bounds",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; not a technical pass, no production replacement authorized"
+            },
+            {
+              "dimension": "ttl",
+              "value": 300,
+              "source": "read_plan.py:298; read_flow.py:243",
+              "behavior": "TTL and legacy flow deadline",
+              "proposal": "Host trusted monotonic deadline; retain legacy default",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; not a technical pass, no production replacement authorized"
+            },
+            {
+              "dimension": "response",
+              "value": 20000000,
+              "source": "read_plan.py:298; read_flow.py:64",
+              "behavior": "per-response bytes",
+              "proposal": "Host approved response and codec limits",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; not a technical pass, no production replacement authorized"
+            },
+            {
+              "dimension": "aggregate",
+              "value": 20000000,
+              "source": "read_plan.py:309; read_flow.py:293",
+              "behavior": "aggregate response bytes",
+              "proposal": "Host cumulative response budget",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; not a technical pass, no production replacement authorized"
+            },
+            {
+              "dimension": "outbound",
+              "value": 100000000,
+              "source": "read_plan.py:304",
+              "behavior": "outbound quota",
+              "proposal": "Host outbound cumulative budget",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; not a technical pass, no production replacement authorized"
+            },
+            {
+              "dimension": "raw",
+              "value": 100000000,
+              "source": "read_plan.py:304",
+              "behavior": "raw quota",
+              "proposal": "Host raw cumulative budget",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; not a technical pass, no production replacement authorized"
+            },
+            {
+              "dimension": "streams",
+              "value": 4096,
+              "source": "read_plan.py:304",
+              "behavior": "streams quota",
+              "proposal": "Host capacity and cumulative dispatch budget",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; not a technical pass, no production replacement authorized"
+            },
+            {
+              "dimension": "layers",
+              "value": 4,
+              "source": "read_wire.py:81–83",
+              "behavior": "codec layers",
+              "proposal": "Host ordered layer inventory, codec work and native envelope",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; not a technical pass, no production replacement authorized"
+            },
+            {
+              "dimension": "ratio_max",
+              "value": 1000,
+              "source": "read_wire.py:83–84",
+              "behavior": "maximum configurable expansion ratio",
+              "proposal": "Do not remove ratio check; assess numerical maximum separately with independent security/capacity basis",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; not a technical pass, no production replacement authorized"
+            },
+            {
+              "dimension": "raw_limit_max",
+              "value": 20000000,
+              "source": "read_wire.py:83–84",
+              "behavior": "maximum raw wire bound",
+              "proposal": "Host per-step raw and cumulative budget",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; not a technical pass, no production replacement authorized"
+            }
+          ],
+          "reused": {
+            "run": 50082589676,
+            "scope": "24 cookies, 55 bindings,19 steps,26 pages,44 dispatches,57/207 pairs, wire >65536; historical evidence only, not a basis for current high maxima"
+          },
+          "diagnostics": {
+            "limits": "Current read_fields.limits accepts all eight exact CAPACITY values; replacing only any one with value+1 rejects. Configuration check, not real capacity evidence.",
+            "fields": {
+              "method": "actual read_fields.ordered with explicit lower-level caller budget (no plan modification), 8193 ordered q=x fields vs independent urllib.parse.urlencode; old 8192 field budget rejects",
+              "bytes": 32771,
+              "sha256": "ba04ccbdf9937c4c44f7f1ddcb8fa680faa67f6b84ec9bd7ce47e9836558aff7",
+              "elapsed_seconds": 0.04729295799995725,
+              "process_peak_rss_kib": 20960,
+              "scope": "Linux scratch process, lower-level legacy path only. Not complete Host/native capacity evidence, no production threshold justified."
+            }
+          },
+          "next": "Obtain proportionate valid per-dimension capacity witness and separate Q07 decision/pin before replacement. Independent L3 checks actual coverage and scope (especially host shared coordinator and T05 cases)."
+        },
+        "remaining": [
+          "T06 effective fixed caps not adjudicated for removal/replacement; owner decision per dimension after evidence, no delegation to later mission without approval.",
+          "T03 shared host capacity is shown in reference host with explicitly shared pool; standalone launcher processes without coordinator not proven.",
+          "T05 deadline/cancel/noncooperative precise oracle and complete mutation effectiveness remain open; no blanket PASS.",
+          "Independent L3 and owner acceptance outstanding; source candidate not installed wheel; no P09, release, merge, or acceptance promotion. Operational count remains 7/21."
+        ]
       }
     }
   }
