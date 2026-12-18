@@ -207,11 +207,13 @@ def execute(client, session, operation, filters, *, limit=1024):
             def checkpoint():
                 if cancel is not None and cancel.is_set():raise SourceError("cancelled")
                 if client._monotonic()>=deadline:raise SourceError("deadline_exceeded")
-            scoped._read_r2_budget=R2Budget(policy,rule.get("quota"),checkpoint)
+            scoped._read_r2_budget=R2Budget(policy,rule.get("quota"),checkpoint,
+                                              admitted_envelope=expected)
             scoped._read_run_budget=scoped._read_decode_budget=scoped._read_r2_budget
-            # Native decoder/parser and transport-created objects are not
-            # certified as managed allocations merely by activating this arena.
-            scoped._read_r2_budget.note_unverified("transport/native codec and document parser allocation lifetime")
+            # Native scratch, parser objects and transport backing stay
+            # within the independently admitted worker envelope; explicit
+            # Core-owned sinks/copies are still reserved before allocation.
+            scoped._read_r2_budget.envelope_paths.add("transport/native codec and document parser allocation lifetime")
             managed_token=scoped._read_r2_budget.activate()
             checkpoint()
         validate_rule(rule, client.allowed_hosts, bank.runtime.max_response_bytes)
