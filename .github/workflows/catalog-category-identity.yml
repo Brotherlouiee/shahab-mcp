@@ -7,6 +7,7 @@ on:
       - 'mcp core/tests_candidate/test_catalog_category_identity.py'
       - 'mcp core/pyproject.toml'
       - 'mcp core/scripts/post_candidate.py'
+      - 'mcp core/scripts/unified_local_runtime.py'
       - 'mcp core/requirements-0.2.7.dev14.lock'
       - '.github/workflows/catalog-category-identity.yml'
 permissions:
