@@ -229,6 +229,21 @@ class Host:
                 self.failure=self.failure or "resource_runtime_cleanup_failed"
         if any(s["phase"]=="resource_unresolved" for s in self.flows.values()):
             self.failure=self.failure or "resource_receipt_unresolved"
+        # No successful reconciliation can be fabricated for a lost worker.
+        # Independently recorded decoded bytes stay consumed; outstanding
+        # uncertain reservation remains charged. Native memory cleanup above
+        # is a separate resource dimension.
+        for row in self.active.values():
+            state=self.flows.get(row["owner"])
+            if state is not None and "resource_policy_v1" in state["rule"]:
+                self.log("resource_dispatch_unresolved",index=row["index"],
+                         known_decoded_bytes=row["limit"]-row["left"],
+                         unresolved_reserved_bytes=row["left"],codec_consumption="unknown")
+        for state in self.flows.values():
+            if "resource_policy_v1" in state["rule"]:
+                self.log("resource_flow_unresolved",contract=state["rule"]["contract"],
+                         phase=state["phase"],codec_consumption="unknown_or_unreconciled",
+                         known_dispatches=len(state.get("resource_dispatches",[])))
         self.log("closed", failure=self.failure, unsettled=len(self.active))
 
     def serve(self, path, owner):
@@ -537,32 +552,45 @@ class Host:
                     self.log("ambiguous_settlement",index=row["index"])
                     require(False, "ambiguous settlement")
                 require(a["outcome"] in ("response","transport_error","retry","redirect"))
-                self.reserved -= row["left"]
+                # Validate the entire settlement before mutating reservations.
+                # A contradictory raw count or digest must not refund bytes.
+                state=self.flows[owner] if v2 else None
+                step=None
+                step_id=None
+                csrf_until=None
                 if v2:
-                    state = self.flows[owner]
-                    state["phase"] = "closed"
-                    if self.p["version"]==4:
+                    if p["version"]==4:
                         raw=a["raw_bytes"]
                         require(type(raw) is int and 0<=raw<=state["raw_limit"])
-                        state["raw"]+=raw
                         if "resource_dispatches" in state:
                             from shahab_mcp_core.read_plan import at
                             step=at(state["rule"],state["index"],state.get("resolved_destination"))
+                    if a["outcome"]=="response":
+                        require(re.fullmatch("[a-f0-9]{64}",a["response_sha256"]))
+                        if p["version"] in (3,4):
+                            from shahab_mcp_core.read_plan import at
+                            step_id=(step if step is not None else
+                                     at(state["rule"],state["index"],state.get("resolved_destination")))["id"]
+                        elif not state["index"] and state["rule"]["csrf"]:
+                            csrf_until=min(state["until"],time.time()+state["rule"]["csrf"]["ttl"])
+                self.reserved -= row["left"]
+                if v2:
+                    state["phase"] = "closed"
+                    if p["version"]==4:
+                        state["raw"]+=raw
+                        if "resource_dispatches" in state:
                             state["resource_dispatches"].append(dict(index=state["index"],step=step,
                                 outbound=state["size"],raw=raw,decoded=n,outcome=a["outcome"]))
                         self.log("wire_accounting",index=row["index"],encoded_response=raw,
                                  outbound=state["size"],streams=state["streams"])
-                    if a["outcome"] == "response":
-                        require(re.fullmatch("[0-9a-f]{64}", a["response_sha256"]))
-                        if self.p["version"] in (3, 4):
-                            from shahab_mcp_core.read_plan import at
-                            state["times"][at(state["rule"], state["index"], state.get("resolved_destination"))["id"]] = time.time()
+                    if a["outcome"]=="response":
+                        if step_id is not None:
+                            state["times"][step_id]=time.time()
                             state.pop("resolved_destination",None)
-                        elif not state["index"] and state["rule"]["csrf"]:
-                            state["until"] = min(state["until"], time.time()+state["rule"]["csrf"]["ttl"])
-                        state.update(phase="ready", parent=a["response_sha256"], index=state["index"]+1)
-                        self.log("redacted_response", index=row["index"], sha256=a["response_sha256"],
-                                 request_sha256=state["identity"], redacted=True, replay=False)
+                        elif csrf_until is not None:state["until"]=csrf_until
+                        state.update(phase="ready",parent=a["response_sha256"],index=state["index"]+1)
+                        self.log("redacted_response",index=row["index"],sha256=a["response_sha256"],
+                                 request_sha256=state["identity"],redacted=True,replay=False)
                 del self.active[token]
                 self.log("settled", index=row["index"], count=n, outcome=a["outcome"])
             return True
