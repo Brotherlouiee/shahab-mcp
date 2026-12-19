@@ -383,7 +383,7 @@ def build_server(runtime):
 class DiscoveryOnly:
     """Same public tool surface; no approvals, process launch or bank calls."""
     def __init__(self):
-        launcher.runner.verify(version="0.2.7.dev14",
+        launcher.runner.verify(version="0.2.7.dev15",
             wheel="72f2699fbf99cec26e174baea8fce1955130ff3a6f715268309311430bc24f1b",
             manifest="7748c55211320ac08ce8e4b3263041f62c2d21ca50682fa72ef904061985779c",
             lock="ae49d57c9269e19dd8f2739a30c338b5cd381b4982db8652f0c66c73b7e36b06")

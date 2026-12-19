@@ -91,11 +91,20 @@ def parse_contact_channels(raw: bytes) -> list[dict]:
     phone_pattern = re.compile(r"(?<!\d)(?:(?:\+?98|0098)[\s().-]*)?0?\d(?:[\s().-]*\d){6,11}(?!\d)")
     email_pattern = re.compile(r"(?<![\w.+-])[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}(?![\w.-])", re.I)
 
+    # A short regional service number is valid only with an explicit contact
+    # centre label immediately before it. Do not relax ordinary phone/fax rules.
+    short_phone_pattern = re.compile(r"0[1-9]\d\s*[-–]\s*\d{4}")
+    contact_center_short_pattern = re.compile(
+        r"(?P<label>مرکز(?:\s+[^\W\d_]+){0,3}\s+ارتباط(?:ات)?(?:\s+با\s+مشتریان)?|مرکز\s+تماس|call\s+center|contact\s+center)"
+        r"\s*[:：]?\s*(?P<value>0[1-9]\d\s*[-–]\s*\d{4})(?!\d|\s*[-–]\s*\d)", re.I)
+
     def add(kind: str, value: str, label: str | None, evidence_type: str) -> None:
         normalized = normalize(value).strip(" \t.,;:??()[]")
         if kind in {"phone", "fax"}:
             digits = re.sub(r"\D", "", normalized)
-            if not 8 <= len(digits) <= 13: return
+            is_short = (kind == "phone" and evidence_type == "contact_center_short_number"
+                        and short_phone_pattern.fullmatch(normalized) is not None)
+            if not (8 <= len(digits) <= 13 or is_short): return
             key = (kind, digits)
         elif kind == "email":
             if not re.fullmatch(r"[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+", normalized): return
@@ -148,7 +157,10 @@ def parse_contact_channels(raw: bytes) -> list[dict]:
         href = anchor.get("href", "")[7:].split("?", 1)[0].strip()
         label = anchor.get_text(" ", strip=True) or anchor.parent.get_text(" ", strip=True)
         add("email", href, label, "mailto_link")
-    scan_labeled(soup.get_text(" ", strip=True))
+    visible_text = soup.get_text(" ", strip=True)
+    scan_labeled(visible_text)
+    for match in contact_center_short_pattern.finditer(normalize(visible_text)):
+        add("phone", match.group("value"), match.group("label"), "contact_center_short_number")
     for row in soup.select("tr"):
         cells = [normalize(cell.get_text(" ", strip=True)) for cell in row.find_all(["th", "td"], recursive=False)]
         for index, label in enumerate(cells[:-1]):
@@ -933,20 +945,36 @@ def _pdf_text(reader, raw, start, end):
     return "\n".join(pages), warnings
 
 
+def document_url_claim(url: str) -> str | None:
+    """Infer an unverified type from a filename in an observed public URL.
+
+    Some file portals use a bare query of the form numeric-id/filename.ext
+    instead of a filename in the path. Do not treat arbitrary query parameters
+    or redirect URLs as filenames. The downloaded bytes still need verification.
+    """
+    parts = urlsplit(url)
+    suffix = parts.path.rsplit(".", 1)[-1].lower() if "." in parts.path else ""
+    if suffix in {"pdf", "xlsx", "csv", "txt"}:
+        return suffix
+    if not parts.path.endswith("/"):
+        return None
+    match = re.fullmatch(r"[0-9]+/[^/?#=&\\]+\.(pdf|xlsx|csv|txt)", parts.query, re.I)
+    return match.group(1).lower() if match else None
+
+
 def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str | None=None, sheet: str | None=None,
                   max_rows: int=100, max_chars: int=12000, claimed_type: str | None=None) -> dict:
-    mime=content_type.split(";",1)[0].strip().lower(); low=url.lower()
+    mime=content_type.split(";",1)[0].strip().lower()
     if len(raw)>20_000_000: raise ValueError("document_too_large")
-    extension=low.rsplit(".",1)[-1].split("?",1)[0] if "." in low.rsplit("/",1)[-1] else None
-    url_claim=extension if extension in {"pdf","xlsx","csv","txt"} else None
+    url_claim=document_url_claim(url)
     mime_claim={"application/pdf":"pdf","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":"xlsx","text/csv":"csv","text/plain":"txt"}.get(mime)
     effective_claim=claimed_type or url_claim
     if claimed_type and url_claim and claimed_type!=url_claim: raise ValueError("document_claim_mismatch")
     if mime_claim and effective_claim and mime_claim!=effective_claim: raise ValueError("document_type_mismatch")
     pdf_magic=raw.startswith(b"%PDF-")
     xlsx_mime=mime=="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-    xlsx_claim=xlsx_mime or low.endswith(".xlsx") or claimed_type=="xlsx"
-    if pdf_magic or mime=="application/pdf" or low.endswith(".pdf") or claimed_type=="pdf":
+    xlsx_claim=xlsx_mime or effective_claim=="xlsx"
+    if pdf_magic or mime=="application/pdf" or effective_claim=="pdf":
         if not pdf_magic or (mime not in {"application/pdf","application/octet-stream",""}):
             raise ValueError("document_type_mismatch")
         from pypdf import PdfReader
@@ -986,8 +1014,8 @@ def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str |
             if len(rows)>=max(1,min(max_rows,1000)):break
         book.close()
         return {"document_type":"xlsx","sheet":ws.title,"rows":rows,"max_rows":max_rows,"truncated":ws.max_row>len(rows)}
-    if mime.startswith("text/") or low.endswith((".txt",".csv")) or claimed_type in {"txt","csv"}:
-        declared_text_type=claimed_type or ("csv" if low.endswith(".csv") else "txt" if low.endswith(".txt") else None)
+    if mime.startswith("text/") or effective_claim in {"txt","csv"}:
+        declared_text_type=effective_claim
         allowed_mimes={"application/octet-stream",""}
         if declared_text_type=="csv":allowed_mimes.add("text/csv")
         elif declared_text_type=="txt":allowed_mimes.add("text/plain")
@@ -997,7 +1025,7 @@ def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str |
         try: text=raw.decode("utf-8-sig",errors="strict")
         except UnicodeDecodeError as exc: raise ValueError("text_encoding_invalid") from exc
         if "\x00" in text: raise ValueError("text_content_not_readable")
-        if low.endswith(".csv") or mime=="text/csv" or claimed_type=="csv":
+        if effective_claim=="csv" or mime=="text/csv":
             rows=list(csv.reader(text.splitlines()))[:max(1,min(max_rows,1000))]
             return {"document_type":"csv","rows":rows,"truncated":len(text.splitlines())>len(rows)}
         return {"document_type":"text","text":text[:max_chars],"truncated":len(text)>max_chars}
