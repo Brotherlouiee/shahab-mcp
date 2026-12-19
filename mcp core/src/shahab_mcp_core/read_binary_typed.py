@@ -145,7 +145,8 @@ def convert(kind,opts,*,value=None,raw=None):
                 else: builder.PrependUOffsetTRelative(x)
             return builder.EndVector()
         builder.Finish(make(opts["schema"],value))
-        result=bytes(builder.Output())
+        from .read_resources import owned_bytes
+        result=owned_bytes(builder.Output())
         check(len(result)<=opts["bytes"])
         return result
 
