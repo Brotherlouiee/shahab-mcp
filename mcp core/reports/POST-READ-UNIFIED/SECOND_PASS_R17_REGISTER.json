@@ -19365,7 +19365,7 @@
   },
   "p08": {
     "revision": "P08-DESIGN-01",
-    "status": "PARTIAL_NATIVE_AND_MANAGED_GUARDS_VERIFIED_GATED_E2E_PROBE_PENDING",
+    "status": "COMPLETED_WITHIN_APPROVED_SCOPE_OWNER_ACCEPTED",
     "date": "2026-12-17",
     "baseline": {
       "pr": 22,
@@ -20366,7 +20366,7 @@
     "final_resource_completion_v1": {
       "date": "2026-12-17",
       "mission": "P08-FINAL-RESOURCE-ENFORCEMENT-01 v1.0",
-      "status": "FINAL_INDEPENDENT_L3_PASS_WITHIN_APPROVED_SCOPE_OWNER_ACCEPTANCE_PENDING",
+      "status": "FINAL_INDEPENDENT_L3_PASS_OWNER_ACCEPTED_WITHIN_APPROVED_SCOPE",
       "preflight": {
         "head": "ede5851cf88788c4308f53d5bbfb6cb06773f4c9",
         "branch": "mission/post-r17-valid-domain-implementation",
@@ -25310,7 +25310,29 @@
             "This L3 result is not owner acceptance, PR merge, or release approval."
           ]
         }
+      },
+      "owner_acceptance": {
+        "date": "2026-12-19",
+        "decision": "OWNER_ACCEPTED_WITHIN_APPROVED_P08_SCOPE",
+        "authority": "Explicit owner instruction in conversation: merge/accept P08 and proceed to task 09.",
+        "basis": "Existing final_resource_completion_v1 records independent L3 PASS within approved scope; owner acceptance was pending.",
+        "limitations_retained": [
+          "Acceptance is limited to the approved P08 scope and the recorded L3 evidence.",
+          "P09 transport early-yield/backpressure proof remains outside P08 and open.",
+          "No acceptance of the umbrella PR22, merge to PR20/main, release, or installed-wheel acceptance is implied."
+        ]
       }
+    },
+    "owner_acceptance": {
+      "date": "2026-12-19",
+      "decision": "OWNER_ACCEPTED_WITHIN_APPROVED_P08_SCOPE",
+      "authority": "Explicit owner instruction in conversation: merge/accept P08 and proceed to task 09.",
+      "basis": "Existing final_resource_completion_v1 records independent L3 PASS within approved scope; owner acceptance was pending.",
+      "limitations_retained": [
+        "Acceptance is limited to the approved P08 scope and the recorded L3 evidence.",
+        "P09 transport early-yield/backpressure proof remains outside P08 and open.",
+        "No acceptance of the umbrella PR22, merge to PR20/main, release, or installed-wheel acceptance is implied."
+      ]
     }
   }
 }
