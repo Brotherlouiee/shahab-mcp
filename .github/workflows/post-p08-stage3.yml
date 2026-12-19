@@ -29,23 +29,6 @@ jobs:
           set -euo pipefail
           python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
           python -m pip check
-      - name: Prepare isolated Linux cgroup capacity scope
-        if: runner.os == 'Linux'
-        run: |
-          set -euo pipefail
-          parent="/sys/fs/cgroup/shahab-r2-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          grep -qw memory /sys/fs/cgroup/cgroup.controllers
-          echo +memory | sudo tee /sys/fs/cgroup/cgroup.subtree_control >/dev/null
-          sudo mkdir "$parent"
-          trap 'sudo rmdir "$parent" 2>/dev/null || true' ERR
-          echo +memory | sudo tee "$parent/cgroup.subtree_control" >/dev/null
-          sudo chown "$(id -u):$(id -g)" "$parent"
-          available=$(awk '$1=="MemAvailable:" {print $2*1024}' /proc/meminfo)
-          test -n "$available" && test "$available" -gt 0
-          printf '%s' "$available" | sudo tee "$parent/memory.max" >/dev/null
-          printf '0' | sudo tee "$parent/memory.swap.max" >/dev/null
-          test -f "$parent/cgroup.kill" && test -f "$parent/memory.events"
-          echo "SHAHAB_R2_CGROUP_ROOT=$parent" >> "$GITHUB_ENV"
       - name: Pin source import path for isolated guarded subprocesses (no wheel)
         run: |
           set -euo pipefail
@@ -54,17 +37,30 @@ jobs:
       - name: Verify Q07 capacity, process sharing, and parser ownership
         run: |
           set -euo pipefail
+          if [[ "${RUNNER_OS}" == "Linux" ]]; then
+            parent="/sys/fs/cgroup/shahab-r2-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+            sudo mkdir "$parent"
+            sudo mkdir "$parent/test-runner"
+            available=$(awk '$1=="MemAvailable:" {print $2*1024}' /proc/meminfo)
+            test -n "$available" && test "$available" -gt 0
+            printf '%s' "$available" | sudo tee "$parent/memory.max" >/dev/null
+            printf '0' | sudo tee "$parent/memory.swap.max" >/dev/null
+            echo "$" | sudo tee "$parent/test-runner/cgroup.procs" >/dev/null
+            echo +memory | sudo tee "$parent/cgroup.subtree_control" >/dev/null
+            sudo chown "$(id -u):$(id -g)" "$parent" "$parent/cgroup.procs" "$parent/cgroup.subtree_control"
+            export SHAHAB_R2_CGROUP_ROOT="$parent"
+            cleanup_cgroup() {
+              echo "$" | sudo tee /sys/fs/cgroup/cgroup.procs >/dev/null
+              sudo rmdir "$parent/test-runner"
+              sudo rmdir "$parent"
+            }
+            trap cleanup_cgroup EXIT
+          fi
           python -I -B -m unittest -v test_p08_managed_lifetime.ManagedLifetime.test_stream_sequence_direct_backing test_payload.PayloadTests.test_vectors test_p08_managed_lifetime.ManagedLifetime.test_line_and_incremental_multipart_buffers_are_managed test_payload.Structured.test_http_parts test_p08_r2_policy.Policy.test_owner_approved_capacity_overrides_are_host_bound_and_r2_only test_p08_native_runtime.NativeRuntime.test_independent_launcher_processes_share_actual_host_capacity_atomically test_p08_r2_e2e.GatedR2.test_fields_capacity_diagnostic test_p08_r2_e2e.GatedR2.test_layers_and_ratio_capacity_diagnostics 2>&1 | tee "$RUNNER_TEMP/p08-r2-e2e.log"
       - name: Remove isolated source import pin
         if: always()
         run: |
           python -c "import site; from pathlib import Path; (Path(site.getsitepackages()[0])/'shahab_p08_candidate.pth').unlink(missing_ok=True)"
-      - name: Remove isolated Linux cgroup scope
-        if: always() && runner.os == 'Linux'
-        run: |
-          set -euo pipefail
-          parent=$(printf "%s" "${SHAHAB_R2_CGROUP_ROOT:-}" | tr -d "\n")
-          if [[ -n "$parent" ]]; then sudo rmdir "$parent"; fi
       - name: Preserve raw test output
         if: always()
         uses: actions/upload-artifact@v4
