@@ -198,3 +198,51 @@ class Policy(unittest.TestCase):
                 b.close_managed()
                 self.assertFalse(b.receipt("r","c",outcome="unknown")["evidence_complete"])
                 print("R2_INTERRUPTED_CODEC",case,b.used,b.stage_records,flush=True)
+
+    def test_pinned_remaining_codec_boundaries(self):
+        # Literal independent vectors from already pinned R2.1 design.
+        for axis,values in (("inter",(60,61,62)),("final",(40,41,42)),("input",(258,259))):
+            for value in values:
+                with self.subTest(axis=axis,value=value):
+                    b=R2Budget(validate_resource_policy(rule(
+                        in_total=value if axis=="input" else 10000,
+                        inter=value if axis=="inter" else 61,managed=4096)))
+                    if (axis,value) in (("inter",60),("final",40)):
+                        with self.assertRaises(ValueError):
+                            read_wire.decode(WIRE,["gzip","deflate"],value if axis=="final" else 41,100,
+                                             budget=b,stage_limits=[value if axis=="inter" else 61])
+                        self.assertTrue(any(x["outcome"]=="failed" for x in b.stage_records))
+                    else:
+                        repetitions=2 if axis=="input" else 1
+                        for _ in range(repetitions):
+                            self.assertEqual(read_wire.decode(WIRE,["gzip","deflate"],
+                                value if axis=="final" else 41,100,budget=b,
+                                stage_limits=[value if axis=="inter" else 61]),PLAIN)
+                        self.assertEqual(b.used,dict(codec_input_bytes_total=129*repetitions,
+                                                     codec_output_bytes_total=102*repetitions))
+        ratio_wire=bytes.fromhex("789c93efe6600001a6ff6f0f32f202198716e4bc8f3f25c7a701643fb8cbe060b2ec1f8300030300e1810b8f")
+        self.assertEqual(len(ratio_wire),44)
+        for ratio in (93,94):
+            b=R2Budget(validate_resource_policy(rule(managed=16384)))
+            if ratio==93:
+                with self.assertRaises(ValueError):
+                    read_wire.decode(ratio_wire,["gzip","deflate"],4096,ratio,budget=b,stage_limits=[40])
+            else:
+                self.assertEqual(read_wire.decode(ratio_wire,["gzip","deflate"],4096,ratio,
+                                                  budget=b,stage_limits=[40]),b"A"*4096)
+                self.assertEqual(b.used,dict(codec_input_bytes_total=84,codec_output_bytes_total=4136))
+
+    def test_missing_and_unknown_r2_members_fail_closed(self):
+        r=rule()
+        for key in r["resource_policy_v1"]:
+            with self.subTest(missing=key):
+                bad=deepcopy(r);del bad["resource_policy_v1"][key]
+                with self.assertRaises(ValueError):validate_resource_policy(bad)
+        for label in ("unexpected_top","unexpected_step","unexpected_backend","wrong_step"):
+            with self.subTest(label=label):
+                bad=deepcopy(r);q=bad["resource_policy_v1"]
+                if label=="unexpected_top":q["unapproved"]=0
+                elif label=="unexpected_step":q["step_limits"]["s"]["unapproved"]=0
+                elif label=="unexpected_backend":q["runtime_memory"]["unapproved"]=0
+                else:q["step_limits"]["other"]=q["step_limits"].pop("s")
+                with self.assertRaises(ValueError):validate_resource_policy(bad)
