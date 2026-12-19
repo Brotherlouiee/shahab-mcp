@@ -11,6 +11,18 @@ import weakref
 _active_r2 = ContextVar('shahab_r2_managed_context', default=None)
 
 
+def owned_bytes(value):
+    """Explicit Core-controlled conversion of an opaque byte backing.
+
+    Exact immutable bytes are an alias, not a new backing. For a mutable or
+    subclass backing, reserve the actual immutable copy before conversion;
+    native source lifetime remains covered by the admitted envelope.
+    """
+    if type(value) is bytes:return value
+    owner=_active_r2.get()
+    return bytes(value) if owner is None else owner.copy_bytes(value)
+
+
 class ResourceBudget:
     def __init__(self, limits=None):
         self.limits = dict(limits or {})
