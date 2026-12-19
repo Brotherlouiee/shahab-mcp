@@ -20,6 +20,7 @@ from authorized_live_read_host import (
     AuthorizedLiveReadHost, LiveReadBlocked, Read, ReadScope, RetrievalResult,
 )
 from unified_local_runtime import Result, SPECS, identifier
+from jsonschema import Draft202012Validator
 
 
 @dataclass(frozen=True)
@@ -38,7 +39,7 @@ _PUBLIC_REASONS = frozenset({
     "agent_binding_required", "agent_binding_mismatch", "read_scope_denied",
     "invalid_read_proposal", "independent_approval_required", "reviewed_read_unavailable",
     "retrieval_not_active", "retrieval_did_not_complete", "read_already_finished",
-    "read_accounting_incomplete",
+    "read_accounting_incomplete", "reviewed_post_unavailable",
 })
 
 
@@ -106,8 +107,10 @@ class _AgentReadBridge:
     def __init__(
         self, host: AuthorizedLiveReadHost | Mapping[str, AuthorizedLiveReadHost],
         resolve_binding: ResolveBankBinding, seconds: int,
+        standing_routes=None,
     ) -> None:
         self.host = host
+        self.standing_routes = standing_routes
         self.resolve_binding = resolve_binding
         self.seconds = seconds
         self.lock = asyncio.Lock()
@@ -125,8 +128,26 @@ class _AgentReadBridge:
     async def read(self, bank: str, tool: str, arguments: dict[str, Any]) -> dict[str, Any]:
         async with self.lock:
             binding = await self.binding(bank)
-            if tool not in SPECS:
+            if (tool not in SPECS or type(arguments) is not dict
+                    or not Draft202012Validator(SPECS[tool].json_schema()).is_valid(arguments)):
                 raise LiveReadBlocked("invalid_read_proposal")
+            if self.standing_routes is not None:
+                selected = self.standing_routes.select_post(bank, tool, arguments)
+                if selected is not None:
+                    # POST is an individually reviewed action. The existing
+                    # launcher requires GET settlement before execution.
+                    previous = None
+                    if self.lease is not None:
+                        try:
+                            previous = await self.lease.close()
+                        finally:
+                            await self.abort()
+                    result = await self.standing_routes.dispatch_post(bank, selected, arguments)
+                    if previous is not None:
+                        result = dict(result, previous_get_accounting=previous)
+                    return result
+                if tool not in self.standing_routes.available_get_tools(bank):
+                    raise LiveReadBlocked("independent_approval_required")
             if self.lease is None:
                 host = self.host.get(bank) if isinstance(self.host, Mapping) else self.host
                 if host is None:
@@ -191,6 +212,7 @@ def build_authorized_agent_server(
     token_verifier: TokenVerifier | None = None,
     discovery_only: bool = False,
     isolated_stdio: bool = False,
+    standing_routes=None,
 ) -> MCPServer:
     """Build for one isolated transport; live policy stays in host.resolve_grant.
 
@@ -205,6 +227,8 @@ def build_authorized_agent_server(
         raise ValueError("configure exactly one trusted binding resolver")
     if isolated_stdio and (auth is not None or token_verifier is not None or discovery_only):
         raise ValueError("isolated stdio is a separate private pipe mode")
+    if standing_routes is not None and not isolated_stdio:
+        raise ValueError("standing routes require a private isolated stdio transport")
     if isinstance(host, Mapping) and (
         resolve_bank_binding is None or not isolated_stdio and (auth is None or token_verifier is None)
     ):
@@ -216,7 +240,7 @@ def build_authorized_agent_server(
         assert resolve_binding is not None
         return await resolve_binding()
 
-    bridge = _AgentReadBridge(host, resolve, seconds)
+    bridge = _AgentReadBridge(host, resolve, seconds, standing_routes)
 
     @asynccontextmanager
     async def lifespan(_: MCPServer):
@@ -234,9 +258,11 @@ def build_authorized_agent_server(
             "Bank dispatch is disabled."
         ) if discovery_only else (
             "Use list_public_read_tools for the standard tool schemas. Choose a bank and a "
-            "tool for each public GET read. Follow up only with data returned by a previous "
-            "read in this retrieval. No tool grants approval. Close the read and check the "
-            "accounting receipt before using provisional evidence in the final answer."
+            "tool for each authorized public read. Follow up using returned identifiers in "
+            "the same GET retrieval. No tool grants approval. A reviewed POST action, when "
+            "listed, requires its exact arguments and settles any preceding GET first. "
+            "Close a GET read and check the accounting receipt before using provisional "
+            "evidence in the final answer. POST returns its own technical receipt."
         ),
         lifespan=lifespan,
     )
@@ -257,6 +283,20 @@ def build_authorized_agent_server(
     async def contracts(bank: str) -> dict[str, Any]:
         async with bridge.lock:
             await bridge.binding(bank)
+            if standing_routes is not None:
+                get_tools = set(standing_routes.available_get_tools(bank))
+                post = standing_routes.post_routes(bank)
+                post_tools = {name for _, _, name in post}
+                return {"bank_id": bank, "mode": "MIXED" if post_tools else "GET",
+                        "routing_only": True, "tools": [
+                    {"name": name, "description": spec.description,
+                     "input_schema": spec.json_schema(),
+                     "method": "POST" if name in post_tools else "GET"}
+                    for name, spec in sorted(SPECS.items()) if name in get_tools | post_tools
+                ], "reviewed_post_actions": [
+                    {"tool": name, "arguments": route["arguments"]}
+                    for _, route, name in post
+                ]}
             return {"bank_id": bank, "mode": "GET", "routing_only": True, "tools": [
                 {"name": name, "description": spec.description, "input_schema": spec.json_schema()}
                 for name, spec in sorted(SPECS.items())

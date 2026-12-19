@@ -42,6 +42,7 @@ class ReviewedGrant:
 
 
 ResolveGrant = Callable[[ReadScope, str, str], Awaitable[ReviewedGrant | None]]
+ReleaseGrant = Callable[[ReviewedGrant], None]
 
 
 @dataclass(frozen=True)
@@ -97,9 +98,11 @@ class AuthorizedLiveReadHost:
     provisional for follow-up selection until run() returns its receipt.
     """
 
-    def __init__(self, *, bank: str, resolve_grant: ResolveGrant) -> None:
+    def __init__(self, *, bank: str, resolve_grant: ResolveGrant,
+                 release_grant: ReleaseGrant | None = None) -> None:
         self._bank = launcher.identifier(bank)
         self._resolve_grant = resolve_grant
+        self._release_grant = release_grant
         self._slot = asyncio.Lock()
 
     async def run(
@@ -137,8 +140,8 @@ class AuthorizedLiveReadHost:
                             or candidate.bank != bank or (grant is not None and candidate != grant)):
                         raise LiveReadBlocked("read_scope_denied")
                     if runtime is None:
-                        path, runtime, name, prefix = _prepare(candidate, tool)
                         grant = candidate
+                        path, runtime, name, prefix = _prepare(candidate, tool)
                         await runtime.start(name, bank)
                     return await runtime.call_get(name, bank, f"{prefix}_{tool}", args)
                 except (LiveReadBlocked, asyncio.CancelledError):
@@ -159,15 +162,21 @@ class AuthorizedLiveReadHost:
                 value = await decide(read)
             finally:
                 finished = True
-                if path is not None:
-                    cleanup = asyncio.create_task(settle())
-                    try:
-                        receipt = await asyncio.shield(cleanup)
-                    except asyncio.CancelledError:
-                        await cleanup
-                        raise
-                    except Exception:
-                        raise LiveReadBlocked("read_accounting_incomplete") from None
+                try:
+                    if path is not None:
+                        cleanup = asyncio.create_task(settle())
+                        try:
+                            receipt = await asyncio.shield(cleanup)
+                        except asyncio.CancelledError:
+                            await cleanup
+                            raise
+                        except Exception:
+                            raise LiveReadBlocked("read_accounting_incomplete") from None
+                finally:
+                    # Release only the in-memory retrieval binding. The durable
+                    # approval/dispatch reservation is never refunded or reused.
+                    if grant is not None and self._release_grant is not None:
+                        self._release_grant(grant)
             if failed:
                 raise LiveReadBlocked("retrieval_did_not_complete")
             if runtime is not None and (not isinstance(receipt, dict)
