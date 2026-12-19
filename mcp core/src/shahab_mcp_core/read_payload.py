@@ -1171,7 +1171,7 @@ def iter_json_parts(chunks,opts,maximum):
             count+=1
             ended=closing
             return [value]
-        check(not delimiter.startswith(marker))
+        check(not (len(line)>=len(marker) and memoryview(line)[:len(marker)]==marker))
         if started and not ended:
             check(len(part)+len(line)+2<=limit)
             part.extend(line)
