@@ -24022,6 +24022,51 @@
                 "expired": false
               }
             ]
+          },
+          {
+            "run": 50482865947,
+            "head": "41a39295f5857178216785c4bc2a9726a72a3873",
+            "scope": "Direct JSON RS sequence and CBOR sequence reader mutable backing and immutable copy use existing BoundedBytes, no arbitrary caps. Exact budget 5 fails, 6 succeeds and release, legacy pretty-printed/truncated framing retained; affected existing vectors reused only by rerun due to modified path. Direct witness, not whole-format native proof.",
+            "python": "3.12",
+            "dependencies": "locked requirements; isolated source imports",
+            "jobs": [
+              {
+                "id": 155768534069,
+                "name": "Linux",
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-19T11:40:33.6187894Z test_stream_sequence_direct_backing (test_p08_managed_lifetime.ManagedLifetime.test_stream_sequence_direct_backing) ... ok",
+                  "2026-12-19T11:40:33.6285863Z test_vectors (test_payload.PayloadTests.test_vectors) ... ok",
+                  "2026-12-19T11:40:33.6289519Z Ran 2 tests in 0.011s",
+                  "2026-12-19T11:40:33.6290400Z OK"
+                ]
+              },
+              {
+                "id": 155768534536,
+                "name": "Windows",
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-19T11:40:55.4049859Z test_stream_sequence_direct_backing (test_p08_managed_lifetime.ManagedLifetime.test_stream_sequence_direct_backing) ... ok",
+                  "2026-12-19T11:40:55.4232162Z test_vectors (test_payload.PayloadTests.test_vectors) ... ok",
+                  "2026-12-19T11:40:55.4233468Z Ran 2 tests in 0.015s",
+                  "2026-12-19T11:40:55.4233833Z OK"
+                ]
+              }
+            ],
+            "artifacts": [
+              {
+                "id": 17308265114,
+                "name": "p08-r2-e2e-Windows",
+                "digest": "sha256:edcd02a67815bd33b6973c5c0a60462b10a48d88eca6b0e124c43758fcdff257",
+                "expired": false
+              },
+              {
+                "id": 17306909316,
+                "name": "p08-r2-e2e-Linux",
+                "digest": "sha256:f10a18ae98c68649a33b237b4096c36a8fcde0ab5814f493c99be81cee96c5df",
+                "expired": false
+              }
+            ]
           }
         ],
         "topology": {
@@ -24262,7 +24307,7 @@
         "remaining": [
           "Actual shared authority Q07 policy approved, implement after independent Q02 pin.",
           "3 ceilings Q07 policy approved, independent Q02 pin pending; remaining 14 dimensions unadjudicated.",
-          "Independent two-sided mutation crosswalk and remaining format-specific/effectiveness gaps per case map. T01 injection and T05 worker-loss now witnessed.",
+          "Remaining direct parser/AMF ownership and independent effectiveness/L3. T01 injection, T05 worker-loss and T02 representation/encode covered.",
           "Independent L3 and final owner acceptance; 7/21 remains. No release, live banking, merge, wheel rebuild, or P09."
         ],
         "case_map": [
@@ -24935,7 +24980,7 @@
           {
             "path": "payload/ParseDict/fallback",
             "status": "PARTIAL_EXPLICIT_DIRECT_COPIES_AND_BUFFER_GAP",
-            "scope": "Three explicit native-backing conversions corrected and exact direct positive/negative/mutation evidence both OS (50482438131), actual guarded BSON both OS (50482654205). AMF concat and other direct parser bytearray/slicing/joins still need ownership verification. Do not equate opaque native envelope with direct backing reservation."
+            "scope": "Three explicit native-backing conversions corrected and exact direct positive/negative/mutation evidence both OS (50482438131), actual guarded BSON both OS (50482654205); two direct sequence parser buffers corrected using managed sinks, exact boundary plus framing regression both OS (50482865947). AMF concat, legacy line-oriented parser, incremental multipart and embedded HTTP body direct backing still need ownership verification. Do not equate opaque native envelope with direct backing reservation."
           },
           {
             "path": "backing/transport",
@@ -24967,6 +25012,11 @@
           "scope": "Explicit immutable conversion of native BSON subclass / FlatBuffers bytearray, preserve exact bytes alias and non-R2 behavior. No effect on already-proven gzip/deflate/ordered/JSON native fixture path. Remaining AMF and streaming parser direct backing gaps open.",
           "status": "L2_DIRECT_COPY_AND_NATIVE_BSON_VERIFIED_BOTH_OS_PENDING_L3",
           "native_run": 50482654205
+        },
+        "sequence_buffer_repair": {
+          "source_commit": "ff8708403661047899fe3669501e13a2b0c78565",
+          "test_commit": "ffb89fd0bf8b804d30f9073b58513ddf36d64cac",
+          "status": "L2_DIRECT_SEQUENCE_BACKING_VERIFIED_BOTH_OS_PENDING_L3"
         }
       }
     }
