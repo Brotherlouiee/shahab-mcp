@@ -301,10 +301,10 @@ class ManagedLifetime(unittest.TestCase):
         import hashlib
         from shahab_mcp_core.read_payload import http_batch
         body=b'{"q":1}'
-        value=("POST /catalog HTTP/1.1\\r\\n"
-               "Host: alpha.example.test\\r\\n"
-               "Content-Type: application/json\\r\\n"
-               "Content-Length: 7\\r\\n\\r\\n"+body.decode("ascii"))
+        value=("POST /catalog HTTP/1.1\r\n"
+               "Host: alpha.example.test\r\n"
+               "Content-Type: application/json\r\n"
+               "Content-Length: 7\r\n\r\n"+body.decode("ascii"))
         part=dict(format="text",media="application/http",headers={"Content-ID":"1"},value=value)
         target=dict(id="1",method="POST",host="alpha.example.test",target="/catalog",
                     headers=[["host","alpha.example.test"],["content-type","application/json"],
