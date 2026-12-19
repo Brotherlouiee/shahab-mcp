@@ -1,0 +1,57 @@
+name: Multibank local mission targeted tests
+on:
+  push:
+    branches: [mission/multibank-agent-runtime]
+    paths:
+      - 'mcp core/scripts/mission_catalog.py'
+      - 'mcp core/scripts/local_mission_server.py'
+      - 'mcp core/scripts/mission_batch.py'
+      - 'mcp core/scripts/offline_profile_development.py'
+      - 'mcp core/scripts/public_get_session.py'
+      - 'mcp core/scripts/unified_local_runtime.py'
+      - 'mcp core/tests_candidate/test_mission*.py'
+      - '.github/workflows/multibank-local-mission.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  launcher:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-content-dev15-wheel
+          run-id: 50484994990
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/canonical-dev15
+      - name: Verify and provision exact existing candidate
+        run: |
+          set -euo pipefail
+          python -B -c "from pathlib import Path; import os,hashlib,shutil; root=Path(os.environ['RUNNER_TEMP'])/'canonical-dev15'; w,=root.rglob('shahab_mcp_core-0.2.7.dev15-py3-none-any.whl'); m,=root.rglob('wheel-0.2.7.dev15-manifest.json'); assert hashlib.sha256(w.read_bytes()).hexdigest()=='ed8612f5e757b1143384c16283fc8ddb7bd0ff20c619c502bd9253d649be0f35'; assert hashlib.sha256(m.read_bytes()).hexdigest()=='392b57f30822ba4826e8cbe49ae05e5c6174a5dae6f1e83ed42b0076ca66f72d'; assert hashlib.sha256(Path('requirements-0.2.7.dev15.lock').read_bytes()).hexdigest()=='b7c8583d125453e9a9245fc2f2f3063363514f7ba66191755b41afb66c96fa27'; shutil.copyfile(w,Path('dist')/w.name); shutil.copyfile(m,Path('reports/POST-READ-UNIFIED')/m.name)"
+          python -m venv .launcher-test-venv
+          if [[ -f .launcher-test-venv/Scripts/python.exe ]]; then PY=.launcher-test-venv/Scripts/python.exe; else PY=.launcher-test-venv/bin/python; fi
+          "$PY" -m pip download --only-binary=:all: --dest "$RUNNER_TEMP/launcher-wheelhouse" -r requirements-0.2.7.dev15.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-index --find-links "$RUNNER_TEMP/launcher-wheelhouse" --only-binary=:all: -r requirements-0.2.7.dev15.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev15-py3-none-any.whl
+          "$PY" -m pip check
+          "$PY" -I -B -c "import sys; sys.path[:0]=['scripts','tests_candidate']; from test_r01_launcher import artifact; from run_post_candidate import verify; verify(**artifact()); print(artifact())"
+      - name: Targeted mission catalog and SDK fixture tests (no bank dispatch)
+        run: |
+          set -euo pipefail
+          if [[ -f .launcher-test-venv/Scripts/python.exe ]]; then PY=.launcher-test-venv/Scripts/python.exe; else PY=.launcher-test-venv/bin/python; fi
+          "$PY" -I -B -c "import sys,unittest; sys.path[:0]=['scripts','tests_candidate']; suite=unittest.defaultTestLoader.discover('tests_candidate',pattern='test_mission*.py'); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"

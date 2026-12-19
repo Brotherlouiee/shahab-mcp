@@ -9,7 +9,7 @@ import re
 import tempfile
 import threading
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 from uuid import uuid4
@@ -21,6 +21,12 @@ from shahab_mcp_core.source import SourceClient
 SELECTED = "read_selected_destination"
 SEED = "read_source"
 VERSION = 1
+
+
+def _catalog_observation_time():
+    # Match SourceClient's UTC observation clock and timestamp representation.
+    # In particular, do not mix datetime.now with time.time for these bounds.
+    return datetime.now(timezone.utc).timestamp()
 
 
 def digest(path):
@@ -127,11 +133,21 @@ def validate(policy, plan, profile, plan_path, profile_path):
     require(type(catalog) is list and (not catalog or p["mode"] == "live"))
     targets = set()
     for r in catalog:
-        require(set(r) == {"operation","method","url","parent","parent_sha256","ref","expires","max_bytes"})
+        fields = {"operation","method","url","parent","ref","expires","max_bytes"}
+        fresh = "parent_evidence" in r
+        if fresh:
+            require(set(r) == fields | {"parent_evidence"}
+                    and r["parent_evidence"] == "same_session"
+                    and p["version"] == 1 and p["module"] == "public_get_session"
+                    and not any(p[k] for k in ("reads","redirects","cache","replay")),
+                    "invalid same-session catalog rule")
+        else:
+            require(set(r) == fields | {"parent_sha256"}, "invalid pinned catalog rule")
         require(r["operation"] == SEED and r["method"] == "GET" and r["ref"].strip())
         url(r["url"])
         require(r["url"] not in seeds and r["url"] not in targets and r["parent"] in p["seeds"])
-        require(re.fullmatch("[a-f0-9]{64}", r["parent_sha256"]))
+        if not fresh:
+            require(re.fullmatch("[a-f0-9]{64}", r["parent_sha256"]))
         require(type(r["max_bytes"]) is int and profile.runtime.max_response_bytes <= r["max_bytes"] <= p["response_bytes"])
         require(expiry(r["expires"]) <= expiry(p["expires"]))
         targets.add(r["url"])
@@ -179,6 +195,8 @@ class Host:
         self.end = time.monotonic() + min(seconds, policy["seconds"], expiry(policy["expires"]) - time.time())
         self.active, self.pending, self.sessions = {}, {}, {}
         self.flows = {}
+        # Only successful parent reads by this Host/worker can support a fresh rule.
+        self.catalog_parents = {}
         self.spent = set()
         self.requests = self.used = self.reserved = 0
         self.stopped = threading.Event()
@@ -241,7 +259,7 @@ class Host:
             self.stopped.set()
             self.log("ipc_error_or_expiry", reason=self.failure)
 
-    def catalog_allowed(self, url, limit, timeout):
+    def catalog_allowed(self, url, limit, timeout, *, owner=None):
         # Core reports a URL, not a tool ID. Verify its stored discovery witness
         # and the parent observation in the fresh, plan-bound run directory.
         if self.loaded is None:
@@ -252,6 +270,8 @@ class Host:
         cfg = self.loaded.profile.runtime
         state = self.loaded.resolve_project_path(cfg.state_dir) / "public-catalog.json"
         raw = self.loaded.resolve_project_path(cfg.evidence_dir) / "raw"
+        if rule.get("parent_evidence") == "same_session":
+            return self.fresh_catalog_allowed(rule, state, raw, timeout, owner)
         sha = rule["parent_sha256"]
         parent = rule["parent"]
         bank = self.p["bank_id"]
@@ -271,6 +291,75 @@ class Host:
                             and SourceClient.canonical_url(row["url"]) == url):
                         return time.time()+timeout <= expiry(rule["expires"]) and timeout <= self.remaining()
         except (OSError, KeyError, TypeError, ValueError):
+            return False
+        return False
+
+    def fresh_catalog_allowed(self, rule, state, raw, timeout, owner):
+        """Check the exact reviewed destination against this run's settled parent.
+
+        V1 accounting cannot cryptographically bind a response receipt to its
+        bytes. Do not claim that: this checks trusted private Worker evidence,
+        actual raw bytes, matching registry/HTML link and Host accounting.
+        """
+        parent, url = rule["parent"], rule["url"]
+        bank = self.p["bank_id"]
+        settled = self.catalog_parents.get((owner, parent))
+        if not settled:
+            return False
+        try:
+            if time.time()+timeout > expiry(rule["expires"]) or timeout > self.remaining():
+                return False
+            if state.is_symlink() or raw.is_symlink():
+                return False
+            catalog = json.loads(state.read_bytes())
+            if catalog["bank_id"] != bank:
+                return False
+            for bucket in ("services", "documents"):
+                for row in catalog[bucket].values():
+                    sha = row.get("source_sha256")
+                    if (row.get("bank_id") != bank or row.get("source_url") != parent
+                            or not isinstance(sha, str) or not re.fullmatch("[a-f0-9]{64}", sha)
+                            or SourceClient.canonical_url(row["url"]) != url):
+                        continue
+                    body_path, meta_path = raw / (sha+".body"), raw / (sha+".json")
+                    if (body_path.is_symlink() or meta_path.is_symlink()
+                            or not body_path.is_file() or not meta_path.is_file()
+                            or body_path.stat().st_size != settled["count"]):
+                        continue
+                    body = body_path.read_bytes()
+                    if len(body) != settled["count"] or hashlib.sha256(body).hexdigest() != sha:
+                        continue
+                    metadata = json.loads(meta_path.read_bytes())
+                    for o in metadata["observations"]:
+                        if not (o["bank_id"] == bank and o["sha256"] == sha and o["status_code"] == 200
+                                and o["method"] == "GET" and o["operation"] == SEED
+                                and o["freshness"] == "live" and o["cache_origin"] == "network"
+                                and o["tls_verification"] == "verified" and not o["redirect_chain"]
+                                and o["response_bytes"] == len(body)
+                                and o["requested_url"] == o["url"] == parent
+                                and o["observed_at"] == row.get("observed_at")):
+                            continue
+                        observed = datetime.fromisoformat(o["observed_at"])
+                        if observed.tzinfo is None or not settled["started"] <= observed.timestamp() <= settled["ended"]:
+                            continue
+                        # Independently confirm the destination actually occurs in
+                        # the fresh HTML, not merely in a registry row.
+                        if not o["content_type"].startswith(("text/html","application/xhtml+xml")):
+                            continue
+                        from bs4 import BeautifulSoup
+                        from shahab_mcp_core.parsers import safe_link
+                        for anchor in BeautifulSoup(body,"html.parser").select("a[href]"):
+                            link = safe_link(parent, anchor.get("href"), set(self.p["domains"]))
+                            if link and SourceClient.canonical_url(link) == url:
+                                if time.time()+timeout > expiry(rule["expires"]) or timeout > self.remaining():
+                                    return False
+                                self.log("catalog_witness_verified", worker=owner,
+                                         parent_index=settled["index"], source_sha256=sha,
+                                         parent=hashlib.sha256(parent.encode()).hexdigest(),
+                                         destination=hashlib.sha256(url.encode()).hexdigest(),
+                                         receipt_binding="GET_V1_ACCOUNTING_ONLY")
+                                return True
+        except (OSError, KeyError, TypeError, ValueError, AttributeError):
             return False
         return False
 
@@ -479,6 +568,13 @@ class Host:
                         state.update(phase="ready", parent=a["response_sha256"], index=state["index"]+1)
                         self.log("redacted_response", index=row["index"], sha256=a["response_sha256"],
                                  request_sha256=state["identity"], redacted=True, replay=False)
+                if row.get("catalog_parent"):
+                    key = (owner,row["catalog_parent"])
+                    if a["outcome"] == "response":
+                        self.catalog_parents[key] = dict(index=row["index"], count=n,
+                                                         started=row["started"], ended=_catalog_observation_time())
+                    else:
+                        self.catalog_parents.pop(key, None)
                 del self.active[token]
                 self.log("settled", index=row["index"], count=n, outcome=a["outcome"])
             return True
@@ -496,7 +592,7 @@ class Host:
                     and number(timeout) and timeout <= self.remaining()
                     and self.requests < p["requests"] and self.used+self.reserved+limit <= p["total_bytes"]):
                 return False
-            if v2 or not (op == SEED and verb == "GET" and size == 0 and (url in p["seeds"] or self.catalog_allowed(url, limit, timeout))):
+            if v2 or not (op == SEED and verb == "GET" and size == 0 and (url in p["seeds"] or self.catalog_allowed(url, limit, timeout, owner=owner))):
                 expected = self.pending.pop(owner, None)
                 if not expected or expected[:4] != (op,url,verb,size) or limit > expected[4]:
                     return False
@@ -513,6 +609,11 @@ class Host:
             self.requests += 1
             self.reserved += limit
             self.active[token] = dict(owner=owner, index=self.requests, left=limit, limit=limit)
+            if (not v2 and op == SEED and verb == "GET" and size == 0 and url in p["seeds"]
+                    and any(r.get("parent_evidence") == "same_session" and r["parent"] == url
+                            for r in p.get("catalog_reads", []))):
+                self.catalog_parents.pop((owner,url), None)
+                self.active[token].update(catalog_parent=url, started=_catalog_observation_time())
             self.log("reserved", index=self.requests, worker=owner, operation=op, method=verb,
                      destination=hashlib.sha256(url.encode()).hexdigest(), ceiling=limit)
             return token

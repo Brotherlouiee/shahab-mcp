@@ -31,7 +31,8 @@ class CatalogMixin:
         rows += [r for r in self.registry.values('pages') if r.get('node_type') in {'category','root'}]
         if parent_id: rows=[r for r in rows if parent_id in r.get('parent_ids',[])]
         if query: rows=[r for r in rows if query.casefold() in r.get('title','').casefold()]
-        unique={r.get('category_id') or r.get('page_id'):r for r in rows}
+        # A category_id on a page expresses membership, not page identity.
+        unique={('page',r['page_id']) if r.get('page_id') else ('category',r['category_id']):r for r in rows}
         return response('ok' if unique else 'not_found',{'items':list(unique.values())[:self._limit(limit,200)]},freshness='cached',coverage={'automatic_discovery':False},warnings=['only configured or previously observed categories are returned'])
 
     def _list_pages(self,category_id,include_descendants=False,limit=50,page_token=None):
