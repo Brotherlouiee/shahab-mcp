@@ -34,7 +34,7 @@ jobs:
           set -euo pipefail
           python -c "import site; from pathlib import Path; root=Path.cwd(); p=Path(site.getsitepackages()[0])/'shahab_p08_candidate.pth'; assert not p.exists(); p.write_text('\n'.join(str(root/x) for x in ('src','scripts','tests_candidate'))+'\n',encoding='utf-8')"
           python -I -c "import shahab_mcp_core, pathlib; assert pathlib.Path(shahab_mcp_core.__file__).resolve().is_relative_to(pathlib.Path.cwd()/'src')"
-      - name: T03 sequence parser direct backing and affected framing regression
+      - name: Q07 capacity, process sharing, and parser ownership regressions
         run: |
           set -euo pipefail
           python -I -B -m unittest -v test_p08_managed_lifetime.ManagedLifetime.test_stream_sequence_direct_backing test_payload.PayloadTests.test_vectors test_p08_managed_lifetime.ManagedLifetime.test_line_and_incremental_multipart_buffers_are_managed test_payload.Structured.test_http_parts test_p08_r2_policy.Policy.test_owner_approved_capacity_overrides_are_host_bound_and_r2_only test_p08_native_runtime.NativeRuntime.test_independent_launcher_processes_share_actual_host_capacity_atomically test_p08_r2_e2e.GatedR2.test_fields_capacity_diagnostic test_p08_r2_e2e.GatedR2.test_layers_and_ratio_capacity_diagnostics 2>&1 | tee "$RUNNER_TEMP/p08-r2-e2e.log"
