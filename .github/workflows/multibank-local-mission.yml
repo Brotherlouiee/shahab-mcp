@@ -35,19 +35,19 @@ jobs:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          name: r17-dev13-wheel-Linux
-          run-id: 49660971297
+          name: catalog-dev14-wheel
+          run-id: 50352795836
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ${{ runner.temp }}/canonical-dev13
+          path: ${{ runner.temp }}/canonical-dev14
       - name: Verify and provision exact existing candidate
         run: |
           set -euo pipefail
-          python -B -c "from pathlib import Path; import os,hashlib,shutil; root=Path(os.environ['RUNNER_TEMP'])/'canonical-dev13'; w,=root.rglob('shahab_mcp_core-0.2.7.dev13-py3-none-any.whl'); m,=root.rglob('wheel-0.2.7.dev13-manifest.json'); assert hashlib.sha256(w.read_bytes()).hexdigest()=='12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13'; assert hashlib.sha256(m.read_bytes()).hexdigest()=='7934df643dc16719335eb758658ca6e63e3b69be0f30080115178147819a4099'; assert hashlib.sha256(Path('requirements-0.2.7.dev13.lock').read_bytes()).hexdigest()=='dbe003e01a350732848cc184c06368a637a966ad5458bb7c6c7e097d3498d2df'; shutil.copyfile(w,Path('dist')/w.name); shutil.copyfile(m,Path('reports/POST-READ-UNIFIED')/m.name)"
+          python -B -c "from pathlib import Path; import os,hashlib,shutil; root=Path(os.environ['RUNNER_TEMP'])/'canonical-dev14'; w,=root.rglob('shahab_mcp_core-0.2.7.dev14-py3-none-any.whl'); m,=root.rglob('wheel-0.2.7.dev14-manifest.json'); assert hashlib.sha256(w.read_bytes()).hexdigest()=='72f2699fbf99cec26e174baea8fce1955130ff3a6f715268309311430bc24f1b'; assert hashlib.sha256(m.read_bytes()).hexdigest()=='7748c55211320ac08ce8e4b3263041f62c2d21ca50682fa72ef904061985779c'; assert hashlib.sha256(Path('requirements-0.2.7.dev14.lock').read_bytes()).hexdigest()=='ae49d57c9269e19dd8f2739a30c338b5cd381b4982db8652f0c66c73b7e36b06'; shutil.copyfile(w,Path('dist')/w.name); shutil.copyfile(m,Path('reports/POST-READ-UNIFIED')/m.name)"
           python -m venv .launcher-test-venv
           if [[ -f .launcher-test-venv/Scripts/python.exe ]]; then PY=.launcher-test-venv/Scripts/python.exe; else PY=.launcher-test-venv/bin/python; fi
-          "$PY" -m pip download --only-binary=:all: --dest "$RUNNER_TEMP/launcher-wheelhouse" -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
-          "$PY" -m pip install --no-index --find-links "$RUNNER_TEMP/launcher-wheelhouse" --only-binary=:all: -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
-          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev13-py3-none-any.whl
+          "$PY" -m pip download --only-binary=:all: --dest "$RUNNER_TEMP/launcher-wheelhouse" -r requirements-0.2.7.dev14.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-index --find-links "$RUNNER_TEMP/launcher-wheelhouse" --only-binary=:all: -r requirements-0.2.7.dev14.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev14-py3-none-any.whl
           "$PY" -m pip check
           "$PY" -I -B -c "import sys; sys.path[:0]=['scripts','tests_candidate']; from test_r01_launcher import artifact; from run_post_candidate import verify; verify(**artifact()); print(artifact())"
       - name: Targeted mission catalog and SDK fixture tests (no bank dispatch)
