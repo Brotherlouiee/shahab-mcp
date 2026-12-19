@@ -129,6 +129,16 @@ def worker(folder,profile,out,case):
     provider=Provider(folder)
     client=SourceClient(loaded,transport=httpx.MockTransport(peer),monotonic_clock=clock if interruption else None)
     adapter=GenericBankAdapter(loaded,client=client,authorization_provider=provider)
+    if case=="worker_loss":
+        # Lose the actual guarded process immediately after the Host has
+        # recorded known decoded bytes, before its settlement RPC. No forged
+        # Host state or receipt; os._exit deliberately bypasses finally.
+        original_record=provider.record_response_bytes
+        def record_then_exit(reservation,count):
+            assert original_record(reservation,count) is True
+            assert count==len(DATA)
+            os._exit(73)
+        provider.record_response_bytes=record_then_exit
     original=read_flow._steps
     from shahab_mcp_core.read_resources import R2Budget
     original_receipt=R2Budget.receipt
@@ -169,6 +179,16 @@ def worker(folder,profile,out,case):
             held.append(budget.copies[0][0])
         return result
     try:
+        if case=="injection":
+            from test_read_flow import FILTERS
+            extra=dict(resource_policy_v1={"managed_live_bytes":10**9})
+            selection=dict(bank_id="alpha",session_id=adapter.session_id,operation="branches",contract="search",filters=FILTERS)
+            assert provider.open_flow(**(selection|extra)) is False
+            try:adapter._read_contract("branches",FILTERS|extra)
+            except SourceError as e:observed["injected_filter_denial"]=e.code
+            else:raise AssertionError("injected resource policy accepted")
+            assert not observed["dispatches"]
+            observed["injected_rpc_denied"]=True
         # Transparent observation only: the actual result still passes
         # through production close_flow/settlement, without bypass.
         with patch.object(read_flow,"_steps",side_effect=observe), patch.object(R2Budget,"receipt",observe_receipt), patch.object(R2Budget,"observe_returned",observe_return), patch.object(R2Budget,"activate",activate):
@@ -237,6 +257,12 @@ class GatedR2(unittest.TestCase):
     def test_layers_and_ratio_capacity_diagnostics(self):
         for case in ("layers_5","ratio_1001","ratio_1000"):
             with self.subTest(case=case):self._settlement(case)
+
+    def test_worker_loss_preserves_unresolved_active_reservation(self):
+        self._settlement("worker_loss")
+
+    def test_tool_and_server_budget_injection(self):
+        self._settlement("injection")
 
     def test_pinned_raw_boundary(self):
         for limit in (67,68,69):
@@ -310,8 +336,34 @@ class GatedR2(unittest.TestCase):
                                        "--worker",str(channel),str(profile),str(result_path),case],
                                        stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
                 stdout,stderr=proc.communicate(timeout=40)
+                if case=="worker_loss":
+                    self.assertEqual(proc.returncode,73,stdout+stderr)
+                    self.assertFalse(result_path.exists())
+                    self.assertEqual(host.requests,1)
+                    self.assertEqual(host.used,len(DATA))
+                    self.assertEqual(host.reserved,rule["max_bytes"]-len(DATA))
+                    self.assertEqual(len(host.active),1)
+                    self.assertIsNotNone(controller.active)
+                    entries=[json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()]
+                    self.assertFalse(any(x["event"] in ("settled","resource_receipt") for x in entries))
+                    return
                 self.assertEqual(proc.returncode,0,stdout+stderr)
                 result=json.loads(result_path.read_text(encoding="utf-8"))
+                if case=="injection":
+                    self.assertTrue(result["injected_rpc_denied"])
+                    self.assertEqual(result["injected_filter_denial"],"blocked")
+                    self.assertEqual(host.requests,1)
+                    self.assertEqual(result["returned_projection"],dict(status="ok",items=[{"code":"01"}]))
+                    self.assertEqual(result["dispatches"],[len(request_wire)])
+                    entries=[json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()]
+                    receipt=next(x["receipt"] for x in entries if x["event"]=="resource_receipt")
+                    from shahab_mcp_core.read_resources import resource_policy_digest
+                    self.assertEqual(receipt["policy_sha256"],resource_policy_digest(rule["resource_policy_v1"]))
+                    self.assertTrue(receipt["evidence_complete"] and receipt["managed_verified"])
+                    self.assertFalse(host.reserved or host.active)
+                    self.assertIsNone(controller.active)
+                    print("R2_INJECTION_PROBE",json.dumps(dict(result=result,receipt=receipt)),flush=True)
+                    return
                 if case in ("layers_5","ratio_1001","ratio_1000"):
                     entries=[json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()]
                     receipt=next(x["receipt"] for x in entries if x["event"]=="resource_receipt")
@@ -460,7 +512,16 @@ class GatedR2(unittest.TestCase):
             finally:
                 host.close()
                 if proc is not None and proc.poll() is None:proc.kill();proc.wait(timeout=5)
-                if case!="reclaim":self.assertEqual(host.failure,None if case in ("valid","fields","raw_68","raw_69","layers_5","ratio_1001") else "resource_runtime_unresolved")
+                if case=="worker_loss":
+                    entries=[json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()]
+                    x=[x for x in entries if x["event"]=="resource_dispatch_unresolved"]
+                    self.assertEqual(len(x),1)
+                    self.assertEqual((x[0]["known_decoded_bytes"],x[0]["unresolved_reserved_bytes"],x[0]["codec_consumption"]),
+                                     (len(DATA),rule["max_bytes"]-len(DATA),"unknown"))
+                    self.assertEqual((host.used,host.reserved),(len(DATA),rule["max_bytes"]-len(DATA)))
+                    self.assertFalse(any(x["event"]=="settled" for x in entries))
+                    print("R2_WORKER_LOSS_PROBE",json.dumps(dict(unresolved=x[0],native=controller.final_evidence,host_failure=host.failure)),flush=True)
+                if case!="reclaim":self.assertEqual(host.failure,None if case in ("valid","fields","raw_68","raw_69","layers_5","ratio_1001","injection") else "resource_runtime_unresolved")
                 if sys.platform=="win32":self.assertEqual(controller.final_evidence["active_processes"],0)
                 else:self.assertEqual(controller.final_evidence["members"],[])
                 print("R2_NATIVE_CLEANUP",json.dumps(controller.final_evidence),flush=True)
