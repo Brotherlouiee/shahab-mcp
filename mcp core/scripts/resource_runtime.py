@@ -164,7 +164,8 @@ class WindowsEnvelope:
         self.ok(self.query(self.job,9,C.byref(e),C.sizeof(e),None))
         self.ok(self.query(self.job,1,C.byref(a),C.sizeof(a),None))
         require(e.job_limit==self.limit and e.basic.flags&0x200 and e.basic.flags&0x2000
-                and not e.basic.flags&(0x800|0x1000),"Job limit/readback mismatch")
+                and not e.basic.flags&(0x800|0x1000),
+                f"Job limit/readback mismatch: requested={self.limit}, observed={e.job_limit}, flags={e.basic.flags}")
         return dict(backend="windows_job_commit",job_limit_bytes=int(e.job_limit),
                     historical_peak_bytes=int(e.peak_job),active_processes=int(a.active),
                     metric="Job committed-memory limit; historical peak may include rejected attempt")
