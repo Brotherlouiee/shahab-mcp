@@ -1,0 +1,135 @@
+{
+  "status": "OWNER_EXECUTED_LIVE_INSTALLED_TECHNICAL_PASS_PENDING_INDEPENDENT_ACCEPTANCE",
+  "date": "2026-12-16",
+  "source_commit": "1a6d577f1a2daa65e13b7c5e829f294ab4eb3bcc",
+  "run_id": "da306262c64e43c096b96c25a6a5ac3a",
+  "provenance": "Owner console transcript and uploaded text copy of branches.json; parsed and checked independently from supplied bytes, not independent HTTP capture or executor bank dispatch.",
+  "artifact": {
+    "version": "0.2.7.dev13",
+    "sha256": "12470f1f28ce2e51a9aeb985efafa1ea7c5968fc462946f2b400d7a770754c13",
+    "manifest_sha256": "7934df643dc16719335eb758658ca6e63e3b69be0f30080115178147819a4099",
+    "lock_sha256": "dbe003e01a350732848cc184c06368a637a966ad5458bb7c6c7e097d3498d2df",
+    "identity": "Owner command verified pinned bytes and launcher checked installed package equivalence, according to successful execution."
+  },
+  "uploaded_text": {
+    "name": "Pasted text(20261216-072348).txt",
+    "size_bytes": 13582,
+    "sha256": "8fe33d11419180a3cf3f127d64cf2af366877a6195c6152733e9ddbc3244b6a5",
+    "not_asserted": "Hash of original Windows disk file not independently obtained."
+  },
+  "canonical_rows": {
+    "algorithm": "UTF-8 json.dumps(items,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)",
+    "sha256": "bf07a5d9689f3f996d4063ad19f4fe9ce7116e6af648a8d7b1edebfc39bc99c8"
+  },
+  "scope": {
+    "bank": "tourism",
+    "province": "8",
+    "city": "1110",
+    "category": "ALL",
+    "pages": 1,
+    "profile": "observed-v1",
+    "path": "installed core; owner_branches.py; SDK Client/STDIO; reference Host; public read"
+  },
+  "approval": {
+    "sha256": "ef0bb8cd432a21433df6318685912eb6586f8a533c5a7f1c67d45074f96ab273",
+    "policy_sha256": "a934016e213b41c218ae28f439df392b41de1cd0c1acafabfabd8910f5e378d1",
+    "console": "APPROVE <displayed prefix> and SEND ONCE observed"
+  },
+  "offline_preflight_cases": 16,
+  "requests": 3,
+  "decoded_bytes": 524132,
+  "sum_reported_latency_ms": 17563,
+  "receipts_match_sources": true,
+  "rows": 20,
+  "unique_numbers": 20,
+  "unique_titles": 20,
+  "unique_center_codes": 20,
+  "center_codes": [
+    "110",
+    "152",
+    "112",
+    "113",
+    "115",
+    "116",
+    "118",
+    "129",
+    "126",
+    "132",
+    "123",
+    "120",
+    "124",
+    "128",
+    "122",
+    "114",
+    "125",
+    "133",
+    "119",
+    "117"
+  ],
+  "fields": [
+    "number",
+    "title",
+    "center_type",
+    "location",
+    "description",
+    "barcode"
+  ],
+  "all_rows_same_fields": true,
+  "empty_barcode_count": 20,
+  "technical": "ok",
+  "complete": true,
+  "warnings": [],
+  "result_status": "PENDING_OWNER_REVIEW",
+  "sources": [
+    {
+      "method": "GET",
+      "observed_at": "2026-12-16T07:22:08.730911+00:00",
+      "status_code": 200,
+      "response_bytes": 236730,
+      "latency_ms": 4188,
+      "request_commitment": "1470eeca311fe5c8f1d4fecf53cd8ed4d4cf7162b7d5f49c4d09922f87bb8c6a",
+      "response_commitment": "4953515fff3491777f03f0c74ad281720a4be97401699c1216b0c21240b80109",
+      "digest_mode": "ephemeral_salted_commitment",
+      "tls_verification": "verified",
+      "network_attempts": 1,
+      "freshness": "live",
+      "cache_origin": "network",
+      "redirect_chain": []
+    },
+    {
+      "method": "GET",
+      "observed_at": "2026-12-16T07:22:16.002526+00:00",
+      "status_code": 200,
+      "response_bytes": 128,
+      "latency_ms": 6859,
+      "request_commitment": "6ce10ebf46ed7cdfbe8af105ae5d32d65b3f2a505b5e0d2085b7077e4dfb28c3",
+      "response_commitment": "e7115da6d27370e8eb0999a4586aa80d71616d7ecc25e20b9c9c0fc2bb24743a",
+      "digest_mode": "ephemeral_salted_commitment",
+      "tls_verification": "verified",
+      "network_attempts": 1,
+      "freshness": "live",
+      "cache_origin": "network",
+      "redirect_chain": []
+    },
+    {
+      "method": "POST",
+      "observed_at": "2026-12-16T07:22:22.686891+00:00",
+      "status_code": 200,
+      "response_bytes": 287274,
+      "latency_ms": 6516,
+      "request_commitment": "04806518c57ac25b8a44519929a79ddae5dd75030fd5595400f0512f8d98d02e",
+      "response_commitment": "03ca1d64cf12c311d1aed8656ecb0196f632ca3f0328cd827f5de210ec725910",
+      "tls_verification": "verified",
+      "network_attempts": 1,
+      "freshness": "live",
+      "cache_origin": "network",
+      "redirect_chain": []
+    }
+  ],
+  "boundaries": [
+    "No raw cookies, tokens, HAR, original response bodies or full branch records committed.",
+    "Receipt equality is internal consistency of owner result, not independent authentication of response bytes.",
+    "No assertion of all branches, all six fields populated, or all 165 requirements accepted.",
+    "Historical 147-test regression on same canonical wheel remains next priority; no new live dispatch or product change."
+  ]
+}

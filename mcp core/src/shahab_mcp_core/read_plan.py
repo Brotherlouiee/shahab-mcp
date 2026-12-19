@@ -1,5 +1,5 @@
 """Policy v3. A finite list of public reads followed by a bounded final page step."""
-from . import read_cookies
+from . import read_cookies, read_paging, read_destination
 import re
 from urllib.parse import parse_qs, urlsplit
 
@@ -44,9 +44,12 @@ def wire_url(value):
         raise ValueError("invalid_read_flow") from exc
 
 
-def at(rule, index):
+def at(rule, index, destination=None):
     check(0 <= index < count(rule))
     step=rule["steps"][min(index,len(rule["steps"])-1)]
+    if read_destination.pending(rule,index):
+        return dict(step,url=read_destination.resolve(rule,destination))
+    check(destination is None)
     if index>=len(rule["steps"]) and rule["paging"]["kind"]=="next_url":
         return dict(step,url=rule["paging"]["approved"][index-len(rule["steps"])+1])
     return dict(step, url=wire_url(step["url"])) if "resources" in rule else step
@@ -54,16 +57,31 @@ def at(rule, index):
 
 def validate_source(source, step):
     kind = source["kind"]
-    check(set(source) == {"kind"} | SOURCES[kind])
+    extended_selector = source.get("version") == 2 and kind in ("css", "xpath", "header", "html", "plain_html")
+    extra = ({"version", "namespaces"} if kind == "xpath" else
+             {"version", "submitter"} if kind == "html" else {"version"}) if extended_selector else set()
+    check(set(source) == {"kind"} | SOURCES[kind] | extra)
     if kind=="decoded":
         check("decode" in step)
     else:
         check(step["accept"] in TYPES.get(kind, MEDIA))
     if kind=="xpath":
-        check(re.fullmatch(r"[.](?:/[a-zA-Z_][a-zA-Z0-9_.-]{0,63}){1,12}",source["selector"]))
+        if extended_selector:
+            _compiled_xpath(source)
+        else:
+            check(re.fullmatch(r"[.](?:/[a-zA-Z_][a-zA-Z0-9_.-]{0,63}){1,12}",source["selector"]))
     if kind=="css":
-        check(re.fullmatch(r"[a-zA-Z][a-zA-Z0-9-]{0,31}[.#][a-zA-Z_][a-zA-Z0-9_-]{0,63}",source["selector"])
-              and re.fullmatch(r"content|value|data-[a-zA-Z0-9_-]+",source["attr"]))
+        if extended_selector:
+            import soupsieve
+            check(isinstance(source["selector"], str) and isinstance(source["attr"], str)
+                  and re.fullmatch(r"""[^\x00-\x20\x7f"'<>/=]+""", source["attr"]))
+            try:
+                soupsieve.compile(source["selector"])
+            except (ValueError, soupsieve.SelectorSyntaxError):
+                raise ValueError("invalid_read_flow") from None
+        else:
+            check(re.fullmatch(r"[a-zA-Z][a-zA-Z0-9-]{0,31}[.#][a-zA-Z_][a-zA-Z0-9_-]{0,63}",source["selector"])
+                  and re.fullmatch(r"content|value|data-[a-zA-Z0-9_-]+",source["attr"]))
     if kind=="jsonpath":
         import jsonpath_rfc9535
         jsonpath_rfc9535.compile(source["query"])
@@ -81,10 +99,22 @@ def validate_source(source, step):
     if kind == "link":
         check(ID.fullmatch(source["id"]) and source["url"] == step["url"])
     if kind == "html":
-        check(0 < len(source["form"]) <= 128 and 0 < len(source["name"]) <= 128
-              and source["attr"] in ("value", "label", "data-code", "submit"))
+        check(source["attr"] in ("value", "label", "data-code", "submit"))
+        if extended_selector:
+            check(all(isinstance(source[k], str) and source[k] and "\0" not in source[k]
+                      for k in ("form", "name")))
+            check(source["submitter"] is None or
+                  isinstance(source["submitter"],str) and source["submitter"] and "\0" not in source["submitter"])
+            check(source["attr"]!="submit" or source["submitter"] is not None)
+        else:
+            check(0 < len(source["form"]) <= 128 and 0 < len(source["name"]) <= 128)
     if kind == "header":
-        check(source["name"] in TOKEN_HEADERS | {"X-Next-Page", "X-Cursor"})
+        if extended_selector:
+            from .read_wire import trailer_fields
+            check(isinstance(source["name"], str) and source["name"].lower() in
+                  {name.lower() for name in trailer_fields(step.get("wire", {}))})
+        else:
+            check(source["name"] in TOKEN_HEADERS | {"X-Next-Page", "X-Cursor"})
     if kind == "cookie":
         check(source["name"] in step["set"])
     if "path" in source:
@@ -112,8 +142,8 @@ def representation(step):
             keys.add("action")
     check(set(codec) == keys)
     if kind == "multipart":
-        check(re.fullmatch(r"[A-Za-z0-9_-]{12,70}", codec["boundary"]))
-        return "multipart/form-data; boundary=" + codec["boundary"], {}
+        from .read_payload import boundary_parameter
+        return "multipart/form-data; boundary=" + boundary_parameter(codec["boundary"]), {}
     if kind in ("xml", "soap11", "soap12"):
         return _xml(codec, [])[1:]
     return {"json": "application/json", "form": "application/x-www-form-urlencoded"}[kind], {}
@@ -163,12 +193,25 @@ def public_schema(step):
               and key not in _RESERVED and key not in result
               and not key.startswith(("proxy-", "sec-", "x-forwarded-", "grpc-"))
               and set(spec) == {"type", "url"} and spec["url"] == step["url"]
-              and spec["type"] in ("string", "integer", "boolean", "list"))
+              and spec["type"] in ("string", "integer", "boolean", "list", "field-value"))
         result[key] = (name, spec["type"])
     return result
 
 
+def field_value(value):
+    """ASCII HTTP field-value, with HTAB/SP only internally.
+
+    HTTPX's string header transport is ASCII. The Host still binds the exact
+    approved header name, bytes, endpoint and digest. No obs-fold or controls.
+    """
+    check(isinstance(value,str) and value==value.strip(" \t")
+          and all(ch=="\t" or "\x20"<=ch<="\x7e" for ch in value))
+    return value
+
+
 def public_value(value, kind):
+    if kind == "field-value":
+        return field_value(value)
     if kind == "integer":
         check(type(value) is int)
         return str(value)
@@ -205,9 +248,50 @@ def application_headers(step):
     return approved
 
 
+def validate_relationships(rule):
+    """Bound trusted relationship tables by an explicit policy budget.
+
+    Historical descriptors retain their original per-table limits. Modern
+    tables can choose independent count/entry/serialized-byte budgets.
+    This is policy metadata, not request payload or response capacity.
+    """
+    import json
+    tables = rule["pairs"]
+    budget = rule.get("relationship_budget")
+    if budget is None:
+        check(len(tables)<=32)
+    else:
+        check("resources" in rule and type(budget) is dict
+              and set(budget)=={"rules","entries","bytes"}
+              and all(type(n) is int and n>0 for n in budget.values())
+              and len(tables)<=budget["rules"])
+    entries = 0
+    for pair in tables:
+        check(type(pair) is dict and set(pair)=={"parent","child","allowed"}
+              and type(pair["allowed"]) is list and bool(pair["allowed"]))
+        if budget is None:
+            check(len(pair["allowed"])<=512)
+        else:
+            entries += len(pair["allowed"])
+            check(entries<=budget["entries"])
+        check(pair["parent"] in rule["filters"] and pair["child"] in rule["filters"])
+    if budget is not None:
+        # Count the actual UTF-8 compact JSON representation without building
+        # a second full policy string. No automatic expansion of owner budget.
+        encoder=json.JSONEncoder(ensure_ascii=False,separators=(",",":"),allow_nan=False)
+        used=0
+        for chunk in encoder.iterencode(tables):
+            used += len(chunk.encode("utf-8"))
+            check(used<=budget["bytes"])
+    for pair in tables:
+        check([rule["filters"][pair["parent"]],rule["filters"][pair["child"]]] in pair["allowed"])
+
+
 def validate_plan(r, domains, limit):
+    from .read_resources import validate_resource_policy
+    resource_policy=validate_resource_policy(r)
     cap = read_fields.limits(r)
-    check(set(r)-{"resources","origins","quota"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
+    check(set(r)-{"resources","origins","quota","relationship_budget","resource_policy_v1"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
                         "filters steps pages paging cookies ttl result pairs".split()))
     check(ID.fullmatch(r["operation"]) and ID.fullmatch(r["contract"])
           and r["effect"] == "public_read_only" and r["evidence"].strip())
@@ -234,14 +318,18 @@ def validate_plan(r, domains, limit):
     for name in cookies:
         read_cookies.validate(r,name,origins)
     check(isinstance(r["filters"], dict) and len(r["filters"]) <= cap["fields"]
-          and all(ID.fullmatch(k) for k in r["filters"]) and len(r["pairs"]) <= 32)
-    for pair in r["pairs"]:
-        check(set(pair) == {"parent", "child", "allowed"} and 0 < len(pair["allowed"]) <= 512
-              and [r["filters"][pair["parent"]], r["filters"][pair["child"]]] in pair["allowed"])
+          and all(ID.fullmatch(k) for k in r["filters"]))
+    check("relationship_budget" not in r or r["relationship_budget"] is not None)
+    validate_relationships(r)
     ids, available = {}, set()
     classifications={}
     result = r["result"]
     decoder = result.get("decoder")
+    if result.get("version")==2:
+        # Explicit error evidence applies to original documents, not already
+        # interpreted protocol envelopes or decoded application responses.
+        check(not decoder and not (steps[-1]["codec"] or {}).get("protocol")
+              and (not r["paging"] or r["paging"].get("version")==2))
     if decoder:
         from .read_payload import media, mime
         check("resources" in r and set(decoder)=={"format","media","options"}
@@ -250,7 +338,7 @@ def validate_plan(r, domains, limit):
         if "wire" in step:
             from .read_wire import validate
             check("resources" in r and step["method"]=="POST")
-            validate(step["wire"])
+            validate(step["wire"],None if resource_policy is None else resource_policy.get("r2_capacity"))
         if "provider" in step:
             from .authorization import provider_headers
             check("resources" in r and provider_headers(step["provider"]) and "on_status" not in step)
@@ -279,7 +367,7 @@ def validate_plan(r, domains, limit):
                     check(prior["method"]=="GET" and not prior["send"] and not prior["set"]
                           and not prior["bindings"] and not prior.keys() & {"precondition","provider","decode","on_status"}
                           and all(prior.get(k)==step.get(k) for k in
-                                  ("url","accept","quality","headers","public_headers")))
+                                  ("url","accept","quality","headers","public_headers","response_charset")))
             elif status==206:
                 check(step["method"] != "HEAD")
                 check(set(spec)=={"status","start","end","size","sha256"}
@@ -311,11 +399,16 @@ def validate_plan(r, domains, limit):
                   and "on_status" not in step and set(spec)=={"format","media","options"}
                   and spec["format"] in ("cbor","msgpack","protobuf","multipart","bson","json")
                   and media(mime(spec))==step["accept"])
+        if "response_charset" in step:
+            check("resources" in r and step["method"] in ("GET","POST")
+                  and step["accept"] in ("text/html","text/plain") and "decode" not in step
+                  and not (i==len(steps)-1 and decoder))
+            read_fields.charset(step["response_charset"])
         if "quality" in step:
             check("resources" in r and re.fullmatch(r"0[.]\d{1,3}|1(?:[.]0{1,3})?",step["quality"],re.ASCII)
                   and float(step["quality"])>0)
         check("public_headers" not in step or "resources" in r)
-        check(set(step)-{"public_headers","wire","form_check","on_status","provider","decode","apq_fallback","quality","precondition","wsdl"} == set("id method url accept codec mapping headers bindings send set".split()))
+        check(set(step)-{"public_headers","wire","form_check","on_status","provider","decode","apq_fallback","quality","precondition","wsdl","response_charset"} == set("id method url accept codec mapping headers bindings send set".split()))
         target = endpoint(step["url"], domains)
         check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.hostname in origins
               and (step["accept"] in MEDIA or "decode" in step or decoder and i==len(steps)-1) and str(httpx.URL(step["url"])) == step["url"])
@@ -334,9 +427,13 @@ def validate_plan(r, domains, limit):
                 continue
             if key=="Last-Event-ID":
                 check("resources" in r and i==len(steps)-1 and decoder and decoder["format"]=="sse"
-                      and re.fullmatch(r"0|[1-9][0-9]{0,17}",value)
-                      and type(decoder["options"].get("resume_after")) is int
-                      and decoder["options"]["resume_after"]==int(value))
+                      and "resume_after" in decoder["options"])
+                options=decoder["options"]
+                if "sse_mode" in options:
+                    check(bool(field_value(value)) and options["resume_after"]==value)
+                else:
+                    check(re.fullmatch(r"0|[1-9][0-9]{0,17}",value)
+                          and type(options["resume_after"]) is int and options["resume_after"]==int(value))
                 continue
             if key in ("Accept-Language","Accept-Charset"):
                 for item in value.split(","):
@@ -355,9 +452,13 @@ def validate_plan(r, domains, limit):
                 if binding["class"] == "PUBLIC":
                     check(binding["source"]["kind"] in ("json","html","xml") and binding["schema"].get("enum")
                           and binding["to"]!="header")
-            check(set(binding)-{"class"} == set("from source to name ttl schema optional".split())
-                  and type(binding["ttl"]) is int and 1 <= binding["ttl"] <= 120
+            check(set(binding)-{"class","header_format","lifetime"} == set("from source to name ttl schema optional".split())
+                  and type(binding["ttl"]) is int and 1 <= binding["ttl"] <=
+                  (r["ttl"] if binding.get("lifetime")=="flow" else 120)
                   and type(binding["optional"]) is bool)
+            check("lifetime" not in binding or "resources" in r and binding["lifetime"]=="flow")
+            check("header_format" not in binding or
+                  "resources" in r and binding["to"]=="header" and binding["header_format"]=="field-value")
             check(binding["from"] in ids and binding["source"]["kind"] != "link")
             identity=(binding["from"],repr(sorted(binding["source"].items())))
             classification=binding.get("class","SECRET")
@@ -368,6 +469,14 @@ def validate_plan(r, domains, limit):
                 check("reuse" in source_step["precondition"] and binding["source"]["kind"] in
                       ("json","pointer","jsonpath","xml","text"))
             validate_source(binding["source"], source_step)
+            if binding["source"]["kind"]=="html" and binding["source"].get("version")==2:
+                check("resources" in r)
+                submitter = binding["source"]["submitter"]
+                if submitter is not None:
+                    check(step.get("form_check")==dict(form=binding["source"]["form"],
+                          submitter=submitter, **{"from":binding["from"]}))
+            if binding["source"]["kind"]=="plain_html" and binding["source"].get("version")==2:
+                check("resources" in r and binding["schema"]["type"]=="string")
             _validate(binding["schema"], _MISSING, "json", [128])
             name = binding["name"]
             if binding["to"] == "body":
@@ -383,7 +492,17 @@ def validate_plan(r, domains, limit):
             check(step["mapping"].keys() == r["filters"].keys())
         if i == len(steps)-1 and r["paging"]:
             paging = r["paging"]
-            if paging["kind"]=="next_url":
+            if paging.get("version")==2:
+                read_paging.validate(paging,r,result,step)
+                if paging["source"]["kind"]=="page_info":
+                    check(paging["kind"]=="cursor")
+                validate_source(paging["source"],step)
+                fields.append(paging["field"])
+            elif read_destination.enabled(r):
+                read_destination.validate(r,step,domains)
+                if paging["source"]!={"kind":"http_link"}:
+                    validate_source(paging["source"],step)
+            elif paging["kind"]=="next_url":
                 check("resources" in r and set(paging)=={"kind","approved","source","key"}
                       and paging["key"] in result["fields"].values())
                 urls=paging["approved"]
@@ -426,11 +545,21 @@ def validate_plan(r, domains, limit):
             for key, name in step["mapping"].items():
                 spec = schema["properties"][name]
                 if extended:
-                    check(read_fields.Draft202012Validator(spec).is_valid(r["filters"][key]))
+                    check(read_fields.schema_validator(schema).evolve(schema=spec).is_valid(r["filters"][key]))
                 else:
                     _validate(spec, r["filters"][key], codec["kind"], [1024], 1)
                 if key == "sort":
                     check("enum" in spec)
+            if codec.get("format")=="multipart" and any(
+                    isinstance(member,dict) for member in codec.get("options",{}).get("targets",[])):
+                # Inner request host and canonical origin-form path must be
+                # inside the same approved origin, not a tunnel to another host.
+                check("resources" in r)
+                for member in codec["options"]["targets"]:
+                    check(type(member) is dict and member["host"]==target.netloc
+                          and member["target"].startswith("/") and not member["target"].startswith("//"))
+                    inner=endpoint("https://"+member["host"]+member["target"],domains)
+                    check(inner.netloc==target.netloc)
             if decoder and "http_ids" in decoder["options"] and i==len(steps)-1:
                 check(decoder["format"]==codec["format"]=="multipart"
                       and all(x["media"]=="application/http" for x in codec["template"])
@@ -466,7 +595,10 @@ def validate_plan(r, domains, limit):
                       and step["accept"]=="application/grpc" and
                       urlsplit(step["url"]).path=="/arrow.flight.protocol.FlightService/DoGet")
             metadata(step)
-            if extended and not step["bindings"] and not (i==len(steps)-1 and r["paging"]):
+            # R2 performs actual materialization inside the admitted context.
+            # Do not repeat an expensive legacy-size encoding in unguarded
+            # structural validation. The Host still verifies static bodies.
+            if extended and "resource_policy_v1" not in r and not step["bindings"] and not (i==len(steps)-1 and r["paging"]):
                 encoded = encode_step(r,step,{v:r["filters"][k] for k,v in step["mapping"].items()})
                 check(len(encoded[0]) <= r["max_request_bytes"])
         ids[step["id"]] = i
@@ -480,11 +612,114 @@ def validate_plan(r, domains, limit):
                      "application/json" if decoder else steps[-1]["accept"],r.get("resources"))
 
 
+def _associated(tag, form):
+    if tag.has_attr("form"):
+        return bool(form.get("id")) and tag["form"] == form["id"]
+    return tag.find_parent("form") is form
+
+
+def _disabled(tag):
+    return tag.has_attr("disabled") or any(
+        not any(legend is parent for parent in tag.parents)
+        for fs in tag.find_parents("fieldset", disabled=True)
+        for legend in [fs.find("legend", recursive=False)])
+
+
+def _static_controls(doc, source, form):
+    """Extract observed static control values, not a simulated browser.
+
+    The caller selects the exact submitter; verify_form separately authorizes
+    its method/action/encoding. File/password controls and browser-calculated
+    values without an observed value are not acquired.
+    """
+    values = []
+    attr = source["attr"]
+    submitter = source["submitter"]
+    if submitter is not None:
+        selected = one(doc.find_all(["input","button"], id=submitter))
+        check(_associated(selected,form) and not _disabled(selected)
+              and selected.get("type","submit" if selected.name=="button" else "text").lower()
+                  in ("submit","image"))
+    else:
+        selected = None
+
+    for tag in doc.find_all(["input","select","textarea","button"], attrs={"name":source["name"]}):
+        if not _associated(tag,form) or _disabled(tag) or tag.find_parent("datalist") is not None:
+            continue
+        if tag.name == "select":
+            choices = tag.find_all("option")
+            selected_options = [o for o in choices if o.has_attr("selected")]
+            if not tag.has_attr("multiple"):
+                # The last explicitly selected option wins in a single select.
+                selected_options = selected_options[-1:]
+                try:
+                    size = int(tag.get("size","1"))
+                except ValueError:
+                    size = 1
+                if not selected_options and size <= 1:
+                    selected_options = [o for o in choices if not o.has_attr("disabled")
+                                        and not o.find_parent("optgroup",disabled=True)][:1]
+            if attr=="submit":
+                continue
+            for option in selected_options:
+                if option.has_attr("disabled") or option.find_parent("optgroup",disabled=True):
+                    continue
+                text = re.sub(r"[\t\n\f\r ]+", " ", option.get_text()).strip(" ")
+                if attr=="data-code":
+                    check(option.has_attr(attr))
+                values.append(option.get("label",text) if attr=="label" else option.get(attr,text))
+            continue
+        if tag.name=="textarea":
+            if attr=="submit":
+                continue
+            if attr=="data-code":
+                check(tag.has_attr(attr))
+                values.append(tag[attr])
+            else:
+                value=tag.get_text()
+                # HTML tokenizer ignores the first LF directly after textarea.
+                values.append(value[1:] if value.startswith("\n") else value)
+            continue
+        kind=tag.get("type","submit" if tag.name=="button" else "text").lower()
+        if tag.name=="button":
+            if kind not in ("submit","reset","button"):
+                kind="submit"
+        else:
+            known={"hidden","text","search","tel","url","email","password","date","month",
+                   "week","time","datetime-local","number","range","color","checkbox","radio",
+                   "file","submit","image","reset","button"}
+            if kind not in known:
+                kind="text"
+        if kind in ("button","reset","image"):
+            # Image coordinates use the already approved coordinate mapping,
+            # never an invented value here.
+            continue
+        if kind=="submit" and (tag is not selected or attr!="submit"):
+            continue
+        if kind!="submit" and attr=="submit":
+            continue
+        if kind in ("password","file"):
+            raise ControlFailure("FIELD_INVALID")
+        if kind in ("checkbox","radio") and not tag.has_attr("checked"):
+            continue
+        if attr=="data-code":
+            check(tag.has_attr(attr))
+            values.append(tag[attr])
+        else:
+            # Range and color have browser-computed defaults; do not guess.
+            if kind in ("range","color") and not tag.has_attr("value"):
+                raise ControlFailure("FIELD_MISSING")
+            values.append(tag.get("value","on" if kind in ("checkbox","radio") else ""))
+    return values
+
+
 def controls(doc, source):
     forms = [f for f in doc.find_all("form") if source["form"] in (f.get("id"), f.get("name"))]
     if len(forms) != 1:
         raise ControlFailure("FORM_AMBIGUOUS" if forms else "FORM_NOT_FOUND")
     form = forms[0]
+    if source.get("version")==2:
+        return _static_controls(doc,source,form)
     values = []
     attr = source["attr"]
     for tag in doc.find_all(["input", "select", "textarea", "button"], attrs={"name": source["name"]}):
@@ -528,11 +763,56 @@ def controls(doc, source):
     return values
 
 
+def _compiled_xpath(source):
+    """Pinned XPath 1.0, with namespace context but no custom extensions.
+
+    The parsed document has already passed the inert XML parser. XPath itself
+    cannot fetch external documents; EXSLT regex extensions are disabled.
+    """
+    from lxml import etree
+    check(isinstance(source["selector"], str) and isinstance(source["namespaces"], dict)
+          and all(isinstance(k, str) and k and isinstance(v, str) and v
+                  for k,v in source["namespaces"].items()))
+    try:
+        return etree.XPath(source["selector"], namespaces=source["namespaces"],
+                           smart_strings=False, regexp=False, extensions={})
+    except (etree.XPathError, ValueError, TypeError):
+        raise ValueError("invalid_read_flow") from None
+
+
 def extract(source, doc, headers, changed):
     kind = source["kind"]
     if kind=="xpath":
+        if source.get("version") == 2:
+            from lxml import etree
+            from xml.etree import ElementTree
+            # Reuse the already validated inert tree; no parse of a new source,
+            # no external resolver and no DTD expansion.
+            if not isinstance(doc, etree._Element):
+                doc = etree.fromstring(ElementTree.tostring(doc, encoding="utf-8"),
+                    parser=etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False))
+            try:
+                result = _compiled_xpath(source)(doc)
+            except etree.XPathError:
+                raise ValueError("invalid_read_flow") from None
+            return [scalar(node) for node in result] if isinstance(result, list) else [result]
         return [scalar(one(doc.findall(source["selector"])))]
     if kind=="css":
+        if source.get("version") == 2:
+            # BeautifulSoup normally tokenizes attributes such as class and rel.
+            # When the exact parsed HTML is available, retain the attribute's
+            # original string rather than guessing it from the token list.
+            from bs4 import BeautifulSoup
+            if isinstance(getattr(doc, "_read_exact", None), str):
+                doc = BeautifulSoup(doc._read_exact, "html.parser", multi_valued_attributes=None)
+            values = []
+            for node in doc.select(source["selector"]):
+                value = node.get(source["attr"].lower())
+                if value is None:
+                    raise ControlFailure("FIELD_MISSING")
+                check(isinstance(value, str))
+                values.append(value)
+            return values
         return [one(doc.select(source["selector"]))[source["attr"]]]
     if kind=="decoded":
         return [locate(doc,source["path"])]
@@ -555,6 +835,10 @@ def extract(source, doc, headers, changed):
         value = doc._read_exact
         if len(value) != source["length"]:
             raise ControlFailure("TOKEN_LENGTH")
+        if source.get("version")==2:
+            # Exact observed text and approved schema determine the body
+            # value; header wire syntax is checked separately.
+            return [value]
         if not re.fullmatch(r"[a-zA-Z0-9._~+/=-]+",value):
             raise ControlFailure("TOKEN_FORMAT")
         return [value]
@@ -579,28 +863,48 @@ def extract(source, doc, headers, changed):
     return [scalar(locate(doc, path))]
 
 
-def representation_bytes(rule, step, fields):
+def representation_bytes(rule, step, fields, request_limit=None, stage_budget=None):
     if step["codec"]["kind"] in ("ordered","payload"):
-        return read_fields.encode(step["codec"], fields, read_fields.limits(rule))
+        cap=read_fields.limits(rule)
+        if "wsdl" not in step:
+            representation_limit=(stage_budget.policy["step_limits"][step["id"]]["representation_bytes"]
+                                  if stage_budget is not None else rule["max_request_bytes"])
+            cap={**cap,"request":min(cap["request"],representation_limit)}
+            if "wire" not in step:
+                cap={**cap,"request":min(cap["request"],rule["max_request_bytes"])}
+                if request_limit is not None:cap={**cap,"request":min(cap["request"],request_limit)}
+        return read_fields.encode(step["codec"], fields, cap)
     return encode_read(step["codec"], fields)
 
 
-def encode_step(rule,step,fields):
-    body,mime,extra=representation_bytes(rule,step,fields)
+def encode_step(rule,step,fields,request_limit=None,stage_budget=None):
+    if stage_budget is not None and stage_budget.checkpoint:stage_budget.checkpoint()
+    body,mime,extra=representation_bytes(rule,step,fields,request_limit,stage_budget)
     if "wsdl" in step:
         from .read_protocol import address_soap
         body=address_soap(body,step)
+    if stage_budget is not None:
+        policy=stage_budget.policy["step_limits"][step["id"]]
+        check(len(body)<=policy["representation_bytes"])
+        stage_budget.observe_returned(body,"request representation")
+        if stage_budget.checkpoint:stage_budget.checkpoint()
     if "precondition" in step:
         extra.update(metadata(step)[1])
     if "wire" in step:
         from .read_wire import encode
-        check(len(body)<=rule["max_request_bytes"])
-        body=encode(body,step["wire"]["request"])
+        if stage_budget is None:check(len(body)<=rule["max_request_bytes"])
+        final_limit=rule["max_request_bytes"]
+        if request_limit is not None:
+            final_limit=min(final_limit,request_limit)
+        body=encode(body,step["wire"]["request"],limit=final_limit,
+                    checkpoint=stage_budget.checkpoint if stage_budget is not None else None,
+                    stage_limits=policy["encode_intermediate_bytes"] if stage_budget is not None else None,
+                    stage_budget=stage_budget)
         mime,extra=metadata(step)
     return body,mime,extra
 
 
-def request_parts(rule, step, stored, page, expires, jar):
+def request_parts(rule, step, stored, page, expires, jar, request_limit=None, stage_budget=None):
     fields = {v: rule["filters"][k] for k, v in step["mapping"].items()}
     extra = application_headers(step) if "resources" in rule else step["headers"].copy()
     for b in step["bindings"]:
@@ -612,7 +916,10 @@ def request_parts(rule, step, stored, page, expires, jar):
         if b["to"] == "body":
             fields[b["name"]] = value
         elif b["to"] == "header":
-            check(isinstance(value, str) and VALUE.fullmatch(value))
+            if b.get("header_format")=="field-value":
+                check(bool(field_value(value)))
+            else:
+                check(isinstance(value, str) and VALUE.fullmatch(value))
             extra[b["name"]] = value
     if step["send"]:
         cookie,expires=read_cookies.outgoing(rule,step,jar,expires)
@@ -620,15 +927,22 @@ def request_parts(rule, step, stored, page, expires, jar):
             extra["Cookie"]=cookie
     if step["method"] in ("GET","HEAD","OPTIONS"):
         return None, None, extra | metadata(step)[1], expires
-    if (rule["paging"] and rule["paging"]["source"]["kind"]=="page_info"
+    if (rule["paging"] and rule["paging"].get("version")==2
+            and step["id"]==rule["steps"][-1]["id"]):
+        paging=rule["paging"]
+        if page is not None or paging["field"] in step["codec"]["schema"].get("required",[]):
+            fields[paging["field"]]=page
+    elif (rule["paging"] and rule["paging"]["source"]["kind"]=="page_info"
             and step["id"]==rule["steps"][-1]["id"]):
         fields[rule["paging"]["field"]] = page
     elif page is not None and rule["paging"]["kind"]!="next_url":
         key = rule["paging"]["field"]
         spec = step["codec"]["schema"]["properties"][key]
         fields[key] = page if spec["type"] == "integer" else str(page)
-    body, mime, headers = encode_step(rule, step, fields)
+    body, mime, headers = encode_step(rule, step, fields, request_limit, stage_budget)
     check(len(body) <= rule["max_request_bytes"])
+    if request_limit is not None:
+        check(len(body)<=request_limit)
     return body, mime, extra | headers, expires
 
 
@@ -648,7 +962,9 @@ def capture(rule, step, doc, headers, changed, stored, secrets, now):
             schema = b["schema"]
             if schema["type"] != "array" and len(values) != 1:
                 raise ControlFailure("FIELD_AMBIGUOUS" if values else "FIELD_MISSING", b["name"])
-            value = values if schema["type"] == "array" and b["source"]["kind"] in ("html","header","jsonpath") else one(values)
+            multivalue = (b["source"]["kind"] in ("html","header","jsonpath") or
+                          b["source"]["kind"] in ("css","xpath") and b["source"].get("version") == 2)
+            value = values if schema["type"] == "array" and multivalue else one(values)
             _validate(schema, value, "json", [128])
             if b["to"] != "query" and b.get("class") != "PUBLIC":
                 for v in value if isinstance(value, list) else [value]:
@@ -713,14 +1029,24 @@ def run_plan(client, session, run, rule, expires, limit, detail):
     requested = {s["precondition"]["reuse"] for s in rule["steps"]
                  if "reuse" in s.get("precondition",{})}
     rows, sources = [], []
-    known=set()
     paging = rule["paging"]
+    modern_paging = bool(paging and paging.get("version")==2)
+    known={} if modern_paging else set()
     page = {"offset": 0, "page": 1, "cursor": None, "next_url":None,"keyset":paging.get("start")}[paging["kind"]] if paging else None
+    if modern_paging:
+        page=paging["start"]
+        if page is not None:
+            seen.add(read_paging.marker(paging,page))
+            if paging["kind"]=="cursor":
+                secrets.add(page)
+    if read_destination.enabled(rule):
+        seen.add(read_destination.resolve(rule,rule["steps"][-1]["url"]))
     parent = None
     jar = client._http().cookies
     status = "partial"
     for i in range(count(rule)):
-        step = at(rule, i)
+        destination=page if read_destination.pending(rule,i) else None
+        step = at(rule, i, destination)
         detail.update(component="binding", step=step["id"], http_status=None, response_type=None,
                       response_bytes=None, received=0, accepted=0, ignored=0, rejected=0)
         for binding in step["bindings"]:
@@ -729,7 +1055,17 @@ def run_plan(client, session, run, rule, expires, limit, detail):
                 raise ControlFailure("BINDING_EXPIRED",binding["name"])
         detail["component"] = "cookie" if step["send"] else "request"
         position=page if i>=len(rule["steps"])-1 else None
-        parts = request_parts(rule, step, stored, position, expires, jar)
+        run_budget=getattr(client,"_read_run_budget",None)
+        request_limit=None
+        if run_budget is not None:
+            raw_limit=step.get("wire",{}).get("raw_limit",rule["max_bytes"])
+            if (run_budget.remaining("streams",1)<1 or
+                    run_budget.remaining("raw",raw_limit)<raw_limit):
+                raise SourceError("request_budget_exhausted")
+            request_limit=run_budget.remaining("outbound",rule["max_request_bytes"])
+        stage_budget=getattr(client,"_read_r2_budget",None)
+        if stage_budget is not None:stage_budget.begin_step(i,step["id"])
+        parts = request_parts(rule, step, stored, position, expires, jar, request_limit, stage_budget)
         check(now() < parts[-1])
         if "provider" in step:
             from .authorization import provider_headers
@@ -749,12 +1085,17 @@ def run_plan(client, session, run, rule, expires, limit, detail):
             parts=body,mime,extra|supplied,until
         streamed=[]
         detail.update(component="transport", attempts=i+1)
-        result, headers = dispatch(client, session, run, rule, i, parent, *parts,stream_output=streamed)
+        result, headers = dispatch(client, session, run, rule, i, parent, *parts,stream_output=streamed,destination=destination)
         detail.update(component="cookie", http_status=result.status_code, response_bytes=len(result.body),
                       response_type=result.content_type if result.content_type in MEDIA else None)
         check(now() < parts[-1])
         parent = result.sha256
         ref=result.source_ref()
+        if read_destination.enabled(rule):
+            # Keep the query out of public evidence, even when classified public.
+            for k in ("url","requested_url"):
+                ref[k]=ref[k].split("?",1)[0]
+            ref["destination_commitment"]=__import__("hashlib").sha256(step["url"].encode()).hexdigest()
         if "resources" in rule and any(
                 b["from"]==step["id"] and b.get("class")!="PUBLIC"
                 for dest in rule["steps"] for b in dest["bindings"]):
@@ -790,7 +1131,11 @@ def run_plan(client, session, run, rule, expires, limit, detail):
                 continue
         if step["method"] in ("HEAD","OPTIONS"):
             continue
-        secrets.update(changed.values())
+        # An empty cookie value is a valid wire value, not secret material.
+        # It must not cause unrelated empty public fields to be rejected.
+        secrets.update(v for v in changed.values() if v)
+        secrets.update(v[1:-1] for v in changed.values()
+                       if len(v) > 2 and v.startswith('"') and v.endswith('"'))
         decoder = rule["result"].get("decoder") if i>=len(rule["steps"])-1 else step.get("decode")
         protocol = (step["codec"] or {}).get("protocol")
         if decoder:
@@ -826,7 +1171,7 @@ def run_plan(client, session, run, rule, expires, limit, detail):
             from .read_codec import strict_loads
             doc = strict_loads(result.body)
         else:
-            doc = document(result)
+            doc = document(result,rule["result"] if i>=len(rule["steps"])-1 else None)
         if step.get("apq_fallback") and isinstance(doc,dict) and set(doc)=={"errors"}:
             error=one(doc["errors"])
             check(isinstance(error.get("message"),str) and
@@ -855,7 +1200,7 @@ def run_plan(client, session, run, rule, expires, limit, detail):
                 if protocol["kind"]=="graphql" and decoder:
                     if decoder["options"].get("incremental"):
                         from .read_protocol import incremental_graphql
-                        doc=incremental_graphql(doc)
+                        doc=incremental_graphql(doc,decoder["options"]["incremental"])
                     if protocol.get("subscription") is True:
                         check(doc and isinstance(request,dict))
                         request=[request]*len(doc)
@@ -865,7 +1210,7 @@ def run_plan(client, session, run, rule, expires, limit, detail):
                     graphql_errors(doc["errors"])
                     status = "partial"
                     break
-                doc,partial = reply(protocol["kind"],doc,request)
+                doc,partial = reply(protocol["kind"],doc,request,protocol)
         if step["id"] in requested:
             check(not headers.get_list("vary") and "no-store" not in headers.get("cache-control","").lower())
             reusable[step["id"]] = one(headers.get_list("ETag")), doc
@@ -884,7 +1229,10 @@ def run_plan(client, session, run, rule, expires, limit, detail):
         if status not in ("ok", "not_found"):
             break
         if partial or partial_range:
-            rows.extend(items)
+            if modern_paging:
+                read_paging.merge(paging,rows,known,items)
+            else:
+                rows.extend(items)
             status = "partial"
             break
         next_value = None
@@ -912,8 +1260,24 @@ def run_plan(client, session, run, rule, expires, limit, detail):
             if next_value == "":
                 next_value = None
             if next_value is not None and paging["kind"] == "cursor":
-                check(type(next_value) is str and (source["kind"]=="page_info" or VALUE.fullmatch(next_value)))
+                check(type(next_value) is str and (modern_paging or source["kind"]=="page_info" or VALUE.fullmatch(next_value)))
                 secrets.add(next_value)
+        if modern_paging:
+            next_value=read_paging.continuation(paging,page,items,next_value)
+            read_paging.merge(paging,rows,known,items)
+            if len(rows)>limit or len(rows)==limit and next_value is not None:
+                status="partial"
+                break
+            if next_value is None:
+                status="ok" if rows else status
+                break
+            marker=read_paging.marker(paging,next_value)
+            status="partial"
+            if marker in seen:
+                break
+            seen.add(marker)
+            page=next_value
+            continue
         if paging and paging["kind"]=="keyset":
             previous=page
             for item in items:
@@ -927,11 +1291,12 @@ def run_plan(client, session, run, rule, expires, limit, detail):
             if next_value is not None:
                 check(items and type(next_value) is int and next_value==previous)
         fresh=[]
-        for item in items:
-            key=item[paging["key"]] if paging and paging["kind"]=="next_url" else tuple(sorted(item.items()))
-            if key not in known:
-                known.add(key)
-                fresh.append(item)
+        if paging:
+            for item in items:
+                key=item[paging["key"]] if paging["kind"]=="next_url" else tuple(sorted(item.items()))
+                if key not in known:
+                    known.add(key)
+                    fresh.append(item)
         if paging and rows and items and not fresh:
             status = "partial"
             break
@@ -948,8 +1313,15 @@ def run_plan(client, session, run, rule, expires, limit, detail):
             if i+1==count(rule):
                 status="partial"
                 break
-            check(isinstance(next_value,str) and "#" not in next_value and
-                  SourceClient.canonical_url(urljoin(step["url"],next_value))==at(rule,i+1)["url"])
+            if read_destination.enabled(rule):
+                next_value=read_destination.resolve(rule,next_value)
+                from urllib.parse import parse_qsl
+                for name,value in parse_qsl(urlsplit(next_value).query,keep_blank_values=True):
+                    check(not any(secret and (secret==part or len(secret)>=4 and secret in part)
+                                  for secret in secrets for part in (name,value)))
+            else:
+                check(isinstance(next_value,str) and "#" not in next_value and
+                      SourceClient.canonical_url(urljoin(step["url"],next_value))==at(rule,i+1)["url"])
         elif paging["kind"] not in ("cursor","keyset"):
             if isinstance(next_value, str) and re.fullmatch("[0-9]{1,15}", next_value):
                 next_value = int(next_value)
@@ -960,9 +1332,13 @@ def run_plan(client, session, run, rule, expires, limit, detail):
         seen.add(next_value)
         page = next_value
     check(now() < expires)
-    for row in rows:
-        for value in row.values():
-            check(not any(v == str(value) or (len(v) >= 4 and v in str(value)) for v in secrets))
+    if rule["result"].get("version")==2:
+        from .read_projection import check_no_secrets
+        check_no_secrets(rows,secrets)
+    else:
+        for row in rows:
+            for value in row.values():
+                check(not any(v == str(value) or (len(v) >= 4 and v in str(value)) for v in secrets))
     warnings=["incomplete_read"] if status=="partial" else []
     return response(status, {"items": rows[:limit]}, sources=sources, freshness="live",warnings=warnings)
 
@@ -975,7 +1351,7 @@ def verify_form(doc,origin,destination,spec):
     submit=one(doc.find_all(["input","button"],id=spec["submitter"]))
     check((submit.get("form")==form.get("id") if submit.has_attr("form") else
            submit.find_parent("form") is form) and not submit.has_attr("disabled")
-          and not submit.find_parent("fieldset",disabled=True)
+          and not _disabled(submit)
           and submit.get("type","submit" if submit.name=="button" else "text").lower() in ("submit","image"))
     base=doc.find("base",href=True)
     root=urljoin(origin,base["href"]) if base else origin

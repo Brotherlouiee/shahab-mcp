@@ -12,6 +12,9 @@ def record(kind,opts,*,value=None,raw=None):
     if kind.startswith("thrift-") and "schema" in opts:
         from .read_thrift import message
         return message(kind, opts, value=value, raw=raw)
+    if kind in ("flatbuffers","capnp") and "schema" in opts:
+        from .read_binary_typed import convert
+        return convert(kind,opts,value=value,raw=raw)
     names=opts["fields"]
     check(isinstance(names,list) and 1<=len(names)<=128 and len(set(names))==len(names)
           and all(re.fullmatch(r"[a-z][A-Za-z0-9]{0,62}",n) for n in names))
@@ -31,7 +34,8 @@ def record(kind,opts,*,value=None,raw=None):
             for i,offset in enumerate(offsets):
                 builder.PrependUOffsetTRelativeSlot(i,offset,0)
             builder.Finish(builder.EndObject())
-            return bytes(builder.Output())
+            from .read_resources import owned_bytes
+            return owned_bytes(builder.Output())
         table=Table(raw,encode.Get(packer.uoffset,raw,0))
         result={}
         for i,k in enumerate(names):

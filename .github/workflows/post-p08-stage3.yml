@@ -1,0 +1,53 @@
+name: POST P08 stage3 (targeted source verification)
+on:
+  push:
+    branches: [mission/post-r17-valid-domain-implementation]
+    paths: ['.github/workflows/post-p08-stage3.yml']
+permissions:
+  contents: read
+jobs:
+  candidate-probes:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Provision existing locked dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          python -m pip check
+      - name: Pin source import path for isolated guarded subprocesses (no wheel)
+        run: |
+          set -euo pipefail
+          python -c "import site; from pathlib import Path; root=Path.cwd(); p=Path(site.getsitepackages()[0])/'shahab_p08_candidate.pth'; assert not p.exists(); p.write_text('\n'.join(str(root/x) for x in ('src','scripts','tests_candidate'))+'\n',encoding='utf-8')"
+          python -I -c "import shahab_mcp_core, pathlib; assert pathlib.Path(shahab_mcp_core.__file__).resolve().is_relative_to(pathlib.Path.cwd()/'src')"
+      - name: T03 sequence parser direct backing and affected framing regression
+        run: |
+          set -euo pipefail
+          python -I -B -m unittest -v test_p08_managed_lifetime.ManagedLifetime.test_stream_sequence_direct_backing test_payload.PayloadTests.test_vectors test_p08_managed_lifetime.ManagedLifetime.test_line_and_incremental_multipart_buffers_are_managed test_payload.PayloadTests.test_http_parts test_p08_r2_policy.Policy.test_owner_approved_capacity_overrides_are_host_bound_and_r2_only 2>&1 | tee "$RUNNER_TEMP/p08-r2-e2e.log"
+      - name: Remove isolated source import pin
+        if: always()
+        run: |
+          python -c "import site; from pathlib import Path; (Path(site.getsitepackages()[0])/'shahab_p08_candidate.pth').unlink(missing_ok=True)"
+      - name: Preserve raw test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p08-r2-e2e-${{ runner.os }}
+          path: |
+            ${{ runner.temp }}/p08-r2-e2e.log
+            ${{ runner.temp }}/p08-r2-linux-e2e.log
+          if-no-files-found: error

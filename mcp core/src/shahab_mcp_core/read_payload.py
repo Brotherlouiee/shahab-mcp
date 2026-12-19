@@ -24,8 +24,37 @@ FORMATS = read_binary.FORMATS | set(read_legacy.MEDIA) | FRAMED | TEXT | set("rd
                      "framed base64 base64url hex".split())
 
 
+def mime_boundary(value):
+    """RFC 2046 bchars, including quoted punctuation and interior spaces."""
+    check(type(value) is str and re.fullmatch(r"[0-9A-Za-z'()+_,./:=? -]{0,69}[0-9A-Za-z'()+_,./:=?-]",value))
+    return value
+
+
+def boundary_parameter(boundary):
+    boundary=mime_boundary(boundary)
+    # Quoting is required if the MIME token grammar is not satisfied.
+    return boundary if re.fullmatch(TOKEN,boundary) else '"'+boundary+'"'
+
+
+def no_boundary_collision(payload,boundary):
+    # A boundary is a delimiter at the beginning of a MIME line, not an
+    # arbitrary occurrence in content. Reject the entire delimiter prefix
+    # at line start, including ambiguous suffixes.
+    marker=b"--"+mime_boundary(boundary).encode("ascii")
+    check(not payload.startswith(marker) and b"\n"+marker not in payload and b"\r"+marker not in payload)
+
+
+def boundary_collision_policy(payload,opts):
+    check(opts.get("boundary_mode","legacy") in ("legacy","rfc2046"))
+    if opts.get("boundary_mode")=="rfc2046":
+        no_boundary_collision(payload,opts["boundary"])
+    else:
+        check(opts["boundary"].encode() not in payload)
+
+
 def media(value):
-    check(re.fullmatch(TOKEN+"/"+TOKEN+r'(?:; *'+TOKEN+r'=(?:'+TOKEN+r'|"[a-zA-Z0-9:/._+-]+"))*',value))
+    check(type(value) is str and re.fullmatch(TOKEN+"/"+TOKEN+
+          r"(?:; *"+TOKEN+r"=(?:"+TOKEN+r'|"[0-9A-Za-z\x27:/._+(),=? -]+"))*',value))
     parts=value.split(";")
     names=[item.partition("=")[0].strip().lower() for item in parts[1:]]
     check(len(names)==len(set(names)))
@@ -68,9 +97,9 @@ def manifest(options):
 
 def frame_rows(cfg,rows,direction):
     if cfg["version"]==2:
-        from jsonschema import Draft202012Validator
+        from .read_fields import schema_validator
         check(type(rows) is list and 0<len(rows)<=cfg["max_frames"])
-        validator=Draft202012Validator(cfg[direction])
+        validator=schema_validator(cfg[direction])
         check(all(validator.is_valid(row) for row in rows))
     return rows
 
@@ -99,6 +128,11 @@ def mime(spec):
         return None
     typ=media(value)
     opts=spec["options"]
+    if kind=="sse":
+        sse_options(opts)
+    if kind in ("der","ber","tlv") and "schema" in opts:
+        from .read_asn1 import validate
+        validate(kind,opts)
     if kind in ("bytes","opaque"):
         check(set(opts)<={"sha256","disposition"})
         if "sha256" in opts:
@@ -109,9 +143,18 @@ def mime(spec):
         check(value==manifest(opts)["mime"])
     if kind=="multipart":
         boundary=opts["boundary"]
+        if "stream_mode" in opts:
+            check(opts["stream_mode"]=="json-parts-v2" and opts.get("incremental")
+                  and not ("http_ids" in opts or "part_id" in opts or opts.get("form_data"))
+                  and type(opts.get("part_bytes")) is int and 0<opts["part_bytes"]<=20_000_000)
+        check(opts.get("boundary_mode","legacy") in ("legacy","rfc2046"))
         check((typ=="multipart/form-data")==bool(opts.get("form_data")))
-        check(typ.startswith("multipart/") and re.fullmatch(r"[a-zA-Z0-9_-]{12,70}",boundary)
-              and value==typ+"; boundary="+boundary)
+        from email.message import Message
+        mime_boundary(boundary)
+        declared=Message()
+        declared["Content-Type"]=value
+        check(typ.startswith("multipart/") and
+              declared.get_params()==[(typ,""),("boundary",boundary)])
     if "charset" in opts:
         charset(opts["charset"])
         from email.message import Message
@@ -129,6 +172,7 @@ def fixed_format(options):
 
 def protobuf(opts):
     from google.protobuf import descriptor_pb2, descriptor_pool, message_factory
+    check(opts.get("unknown","reject") in ("reject","skip"))
     raw=base64.b64decode(opts["descriptor"],validate=True)
     check(hashlib.sha256(raw).hexdigest()==opts["sha256"])
     pool=descriptor_pool.DescriptorPool()
@@ -159,11 +203,15 @@ def xml(raw,opts, *, as_text=False):
     return raw
 
 
-def multipart(value,opts):
+def multipart(value,opts,limit=None):
     items=[]
     root=EmailMessage(policy=policy.SMTP)
     root.set_type("multipart/mixed")
-    root.set_boundary(opts["boundary"])
+    root.set_boundary(mime_boundary(opts["boundary"]))
+    if limit is not None:
+        from .read_resources import BoundedBytes
+        sink=BoundedBytes(limit)
+        marker=b"--"+opts["boundary"].encode("ascii")
     for spec in value:
         part=EmailMessage(policy=policy.SMTP)
         media(spec["media"])
@@ -176,17 +224,36 @@ def multipart(value,opts):
             args={k:spec[k] for k in ("name","filename") if k in spec}
             check(all(v.isprintable() for v in args.values()))
             part.add_header("Content-Disposition",spec["disposition"],**args)
-        payload=pack(spec["format"],spec["value"],spec.get("options",{}))
-        check(opts["boundary"].encode() not in payload)
+        if limit is None:
+            payload=pack(spec["format"],spec["value"],spec.get("options",{}))
+        else:
+            sink.extend(marker+b"\r\n")
+            payload=pack_bounded(spec["format"],spec["value"],spec.get("options",{}),sink.remaining)
+        boundary_collision_policy(payload,opts)
         if spec["format"] in ("bytes","opaque"):
             from email.encoders import encode_base64
+            if limit is not None:
+                check(4*((len(payload)+2)//3)<=sink.remaining)
             part.set_payload(payload)
             encode_base64(part)
         else:
             part.set_payload(payload)
         items.append((part.get_content_type(),part.get("Content-ID"),payload))
-        root.attach(part)
+        if limit is None:
+            root.attach(part)
+        else:
+            from email.generator import BytesGenerator
+            BytesGenerator(sink, mangle_from_=False, policy=policy.SMTP).flatten(part)
+            sink.extend(b"\r\n")
     verify_xop(items)
+    if limit is not None:
+        # An empty MIME message has special legacy email-generator framing.
+        if not items:
+            raw=root.as_bytes().split(b"\r\n\r\n",1)[1]
+            sink.extend(raw)
+        else:
+            sink.extend(marker+b"--\r\n")
+        return sink.finish()
     return root.as_bytes().split(b"\r\n\r\n",1)[1]
 
 
@@ -235,6 +302,170 @@ def _pairs_text(value, opts, *, encode):
             decoded.append(ch)
         rows.append({"key":key, "value":"".join(decoded)})
     return rows
+
+
+def _bounded_msgpack(value,limit):
+    """Use native scalar/header encoding but avoid constructing full maps,
+    arrays, string or binary payload buffers. Preserve packb default wire format.
+    """
+    import msgpack
+    from .read_resources import BoundedBytes
+    sink=BoundedBytes(limit)
+    packer=msgpack.Packer(use_bin_type=True)
+    active=set()
+
+    def string_header(n):
+        if n<32:
+            return bytes((0xa0+n,))
+        if n<=255:
+            return struct.pack(">BB",0xd9,n)
+        if n<=65535:
+            return struct.pack(">BH",0xda,n)
+        return struct.pack(">BI",0xdb,n)
+
+    def binary_header(n):
+        if n<=255:
+            return struct.pack(">BB",0xc4,n)
+        if n<=65535:
+            return struct.pack(">BH",0xc5,n)
+        return struct.pack(">BI",0xc6,n)
+
+    def visit(node):
+        if isinstance(node,str):
+            # Byte length is exact, not estimated by the number of characters.
+            n=0
+            for i in range(0,len(node),256):
+                n+=len(node[i:i+256].encode("utf-8"))
+                check(n<=sink.remaining)
+            header=string_header(n)
+            check(len(header)+n<=sink.remaining)
+            sink.extend(header)
+            for i in range(0,len(node),256):
+                sink.extend(node[i:i+256].encode("utf-8"))
+        elif isinstance(node,(bytes,bytearray)):
+            header=binary_header(len(node))
+            check(len(header)+len(node)<=sink.remaining)
+            sink.extend(header)
+            sink.extend(node)
+        elif isinstance(node,msgpack.ExtType):
+            # ExtType is a namedtuple, but native MessagePack encodes it as an extension.
+            sink.extend(packer.pack(node))
+        elif isinstance(node,(list,tuple,dict)):
+            marker=id(node)
+            check(marker not in active)
+            active.add(marker)
+            try:
+                mapping=isinstance(node,dict)
+                sink.extend(packer.pack_map_header(len(node)) if mapping else packer.pack_array_header(len(node)))
+                for item in node.items() if mapping else node:
+                    if mapping:
+                        visit(item[0]);visit(item[1])
+                    else:
+                        visit(item)
+            finally:
+                active.remove(marker)
+        else:
+            sink.extend(packer.pack(node))
+    visit(value)
+    return sink.finish()
+
+
+def pack_bounded(kind,value,opts,limit):
+    """Apply the existing request bound during supported encoding paths.
+
+    Native codecs without a bounded writer keep their previous semantics and
+    post-encoding check; they are not represented as allocation-safe.
+    """
+    from .read_resources import BoundedBytes, encoded_text, json_parts, encoded_chunks
+    check(type(limit) is int and limit>=0)
+    if kind in read_legacy.MEDIA or kind in read_binary.FORMATS:
+        raw=pack(kind,value,opts)
+        check(len(raw)<=limit)
+        return raw
+    enc=charset(opts.get("charset","utf-8"))
+    if kind=="json" and not opts.get("exact_decimal"):
+        return encoded_text(json_parts(value),enc,limit)
+    if kind in TEXT and kind!="sparql-form":
+        return encoded_text((value,),enc,limit)
+    if kind=="xml" and not opts.get("canonical"):
+        return xml(encoded_text((value,),enc,limit),opts)
+    if kind=="rdf":
+        raw=encoded_text((value,),"utf-8",limit)
+        rdf(raw,opts)
+        return raw
+    if kind=="sparql-form":
+        from .read_fields import ordered
+        return ordered({"pairs":[{"name":"query","value":value}],"charset":"utf-8"},{},{"fields":1,"request":limit})
+    if kind in ("bytes","opaque") and isinstance(value,(str,bytes,bytearray)):
+        n=len(value)
+        pad="=" if isinstance(value,str) else 61
+        while n and value[n-1]==pad:
+            n-=1
+        check(n*6//8<=limit)
+    if kind in ("base64","base64url","hex"):
+        data=encoded_text((value,),enc,limit//2 if kind=="hex" else (limit//4)*3)
+        raw={"base64":base64.b64encode,"base64url":base64.urlsafe_b64encode,"hex":lambda b:b.hex().encode()}[kind](data)
+        check(len(raw)<=limit)
+        return raw
+    if kind in ("ndjson","json-seq","sse"):
+        prefix={"ndjson":"","json-seq":"\x1e","sse":"data: "}[kind]
+        def parts():
+            for row in value:
+                yield prefix
+                yield from json_parts(row)
+                yield "\n\n" if kind=="sse" else "\n"
+        return encoded_text(parts(),"utf-8",limit)
+    if kind=="fixed":
+        fmt=fixed_format(opts)
+        if isinstance(value,(list,tuple)):
+            check(len(value)*fmt.size<=limit)
+        sink=BoundedBytes(limit)
+        for row in value:
+            check(fmt.size<=sink.remaining)
+            sink.extend(fmt.pack(*row))
+        return sink.finish()
+    if kind=="framed":
+        cfg=manifest(opts)
+        sink=BoundedBytes(limit)
+        for row in frame_rows(cfg,value,"request"):
+            prefix_size={"lf":1,"u32be":4,"u16le":2}[cfg["frame"]]
+            check(prefix_size<=sink.remaining)
+            raw=pack_bounded(cfg["payload"],row,{},sink.remaining-prefix_size)
+            if cfg["frame"]=="lf":
+                check(b"\n" not in raw)
+                sink.extend(raw)
+                sink.extend(b"\n")
+            else:
+                sink.extend(struct.pack(">I" if cfg["frame"]=="u32be" else "<H",len(raw)))
+                sink.extend(raw)
+        return sink.finish()
+    if kind=="msgpack":
+        return _bounded_msgpack(value,limit)
+    if kind=="protobuf":
+        from google.protobuf.json_format import ParseDict
+        msg=ParseDict(value,protobuf(opts)())
+        # ByteSize is an exact native wire-length preflight; the native message
+        # object itself is not accounted as process memory by this check.
+        check(msg.ByteSize()<=limit)
+        return msg.SerializeToString(deterministic=True)
+    if kind=="avro":
+        import fastavro
+        sink=BoundedBytes(limit)
+        fastavro.schemaless_writer(sink,opts["schema"],value,strict=True)
+        return sink.finish()
+    if kind in ("cbor","cbor-seq"):
+        import cbor2
+        check(kind!="cbor-seq" or isinstance(value,list))
+        sink=BoundedBytes(limit)
+        encoder=cbor2.CBOREncoder(sink,canonical=True)
+        for row in value if kind=="cbor-seq" else (value,):
+            encoder.encode(row)
+        return sink.finish()
+    if kind=="multipart":
+        return form_parts(value,opts,limit) if opts.get("form_data") else multipart(value,opts,limit)
+    raw=pack(kind,value,opts)
+    check(len(raw)<=limit)
+    return raw
 
 
 def pack(kind,value,opts):
@@ -329,10 +560,14 @@ def pack(kind,value,opts):
         return msgpack.packb(value,use_bin_type=True)
     if kind=="bson":
         from bson import BSON
-        return bytes(BSON.encode(value))
+        from .read_resources import owned_bytes
+        return owned_bytes(BSON.encode(value))
     if kind=="protobuf":
         from google.protobuf.json_format import ParseDict
         return ParseDict(value,protobuf(opts)()).SerializeToString(deterministic=True)
+    if kind in ("der","ber","tlv") and "schema" in opts:
+        from .read_asn1 import convert
+        return convert(kind,value,opts)
     if kind=="tlv":
         return tlv(value,opts)
     if kind in ("der","ber"):
@@ -386,7 +621,7 @@ def unpack(kind,raw,opts):
         return xml(raw, opts, as_text=True)
     if kind=="multipart":
         boundary=opts["boundary"]
-        check(re.fullmatch(r"[a-zA-Z0-9_-]{12,70}",boundary))
+        mime_boundary(boundary)
         return stream_parts([raw],opts,4096)
     if kind in ("csv","tsv","ini"):
         buf=io.StringIO(raw.decode(enc),newline="")
@@ -413,7 +648,8 @@ def unpack(kind,raw,opts):
             check(depth<=48)
         return yaml.load(text,Loader=UniqueLoader)
     if kind in ("ndjson","json-seq","sse"):
-        return list(records(kind,[raw],len(raw)))
+        return list(records(kind,[raw],len(raw),opts.get("subscription",False),
+                            opts.get("resume_after"),opts.get("sse_mode")))
     if kind=="framed":
         cfg=manifest(opts)
         if cfg["frame"]=="lf":
@@ -457,8 +693,11 @@ def unpack(kind,raw,opts):
         msg=protobuf(opts).FromString(raw)
         size=msg.ByteSize()
         msg.DiscardUnknownFields()
-        check(size==msg.ByteSize() and msg.IsInitialized())
+        check((opts.get("unknown","reject")=="skip" or size==msg.ByteSize()) and msg.IsInitialized())
         return MessageToDict(msg,preserving_proto_field_name=True)
+    if kind in ("der","ber","tlv") and "schema" in opts:
+        from .read_asn1 import convert
+        return convert(kind,raw,opts,True)
     if kind=="tlv":
         return tlv(raw,opts,True)
     if kind in ("der","ber"):
@@ -507,17 +746,159 @@ class _SequenceReader:
         return True
 
     def read(self, size):
+        from .read_resources import BoundedBytes
         check(size >= 0)
-        result = bytearray()
-        while len(result) < size and self.available():
-            n = min(size - len(result), len(self.pending))
-            result.extend(self.pending[:n])
-            self.pending = self.pending[n:]
-        return bytes(result)
+        result = BoundedBytes(size)
+        try:
+            while len(result) < size and self.available():
+                n = min(size - len(result), len(self.pending))
+                result.extend(self.pending[:n])
+                self.pending = self.pending[n:]
+            return result.finish()
+        finally:result.close()
 
 
-def records(kind,chunks,limit,subscription=False,resume_after=None):
+def _json_sequence(chunks, limit):
+    """RFC 7464 RS framing, with the existing strict LF completion policy.
+
+    LF inside pretty-printed JSON is not a record boundary. The next RS
+    delimits the previous record; the final record is checked at EOF.
+    Consecutive RS bytes do not create an empty JSON value. An invalid or
+    incomplete record fails rather than silently skipping it.
+    """
+    from .read_resources import BoundedBytes
+    buf=BoundedBytes(limit)
+    started=False
+    total=0
+    try:
+        for chunk in chunks:
+            total+=len(chunk)
+            check(total<=limit)
+            offset=0
+            # Search the borrowed input in-place. Do not materialize split
+            # byte strings outside the managed backing ledger.
+            with memoryview(chunk) as view:
+                while True:
+                    end=chunk.find(b"\x1e",offset)
+                    stop=len(chunk) if end<0 else end
+                    if stop>offset:
+                        check(started)
+                        buf.extend(view[offset:stop])
+                    if end<0:break
+                    if started and len(buf):
+                        check(buf.data[len(buf)-1]==10)
+                        yield strict_loads(buf.finish())
+                        buf=BoundedBytes(limit)
+                    started=True
+                    offset=end+1
+        if started:
+            check(len(buf) and buf.data[len(buf)-1]==10)
+            yield strict_loads(buf.finish())
+    finally:buf.close()
+
+
+
+def sse_options(opts):
+    """Explicit event-data and opaque cursor policy. Legacy numeric resume stays intact."""
+    if "sse_mode" not in opts:
+        return
+    check(set(opts)<={"sse_mode","resume_after","subscription"}
+          and opts["sse_mode"] in ("text","json")
+          and type(opts.get("subscription",False)) is bool
+          and (not opts.get("subscription") or opts["sse_mode"]=="json"))
+    if "resume_after" in opts:
+        # The current ASCII header transport carries an exact, pinned cursor.
+        from .read_plan import field_value
+        check(isinstance(opts["resume_after"],str) and bool(field_value(opts["resume_after"])))
+
+
+def _sse_lines(chunks,limit):
+    """Strict UTF-8 SSE, CR/LF/CRLF across arbitrary transport chunks."""
+    import codecs
+    decoder=codecs.getincrementaldecoder("utf-8-sig")(errors="strict")
+    chars=[]
+    after_cr=False
+    total=0
+    for chunk in chunks:
+        total+=len(chunk)
+        check(total<=limit)
+        for ch in decoder.decode(chunk):
+            if after_cr:
+                after_cr=False
+                if ch=="\n":
+                    continue
+            if ch in "\r\n":
+                after_cr=ch=="\r"
+                line="".join(chars)
+                chars.clear()
+                yield line
+            else:
+                chars.append(ch)
+    check(not decoder.decode(b"",final=True) and not chars)
+
+
+def _sse_records(chunks,limit,mode,subscription,resume_after):
+    """SSE framing is independent of the approved data representation.
+
+    Without resume, IDs follow standard last-event-ID/reset semantics and are
+    not exposed as public data. A resume profile explicitly requires a fresh
+    ID per emitted record for bounded replay detection; opaque IDs have no
+    ordering assumption and are never automatically sent to a new endpoint.
+    """
+    sse_options(dict(sse_mode=mode,subscription=subscription,
+                     **({"resume_after":resume_after} if resume_after is not None else {})))
+    data=[]
+    event_type=""
+    cursor=None
+    explicit=False
+    seen={resume_after} if resume_after is not None else set()
+    ended=False
+    pending=False
+    for line in _sse_lines(chunks,limit):
+        if line.startswith(":"):
+            continue
+        if not line:
+            if ended:
+                continue
+            if subscription and event_type=="complete":
+                check(data in ([],[""],["{}"]))
+                ended=True
+            elif data:
+                if resume_after is not None:
+                    check(explicit and cursor and cursor not in seen)
+                    seen.add(cursor)
+                check(not subscription or event_type=="next")
+                value="\n".join(data)
+                yield {"data":value} if mode=="text" else strict_loads(value.encode("utf-8"))
+            data.clear()
+            event_type=""
+            explicit=False
+            pending=False
+            continue
+        check(not ended)
+        field,_,value=line.partition(":")
+        value=value.removeprefix(" ")
+        if field=="data":
+            data.append(value)
+            pending=True
+        elif field=="event":
+            event_type=value
+            pending=True
+        elif field=="id" and "\0" not in value:
+            cursor=value
+            explicit=True
+        # retry and unknown fields have no authorization over network timing.
+    check(not pending and (not subscription or ended))
+
+
+def records(kind,chunks,limit,subscription=False,resume_after=None,sse_mode=None):
     """Bounded pull parser. A final unterminated record is not a successful EOF."""
+    if kind=="sse" and sse_mode is not None:
+        yield from _sse_records(chunks,limit,sse_mode,subscription,resume_after)
+        return
+    if kind == "json-seq":
+        yield from _json_sequence(chunks, limit)
+        return
     if kind == "cbor-seq":
         import cbor2
         reader = _SequenceReader(chunks, limit)
@@ -525,7 +906,8 @@ def records(kind,chunks,limit,subscription=False,resume_after=None):
         while reader.available():
             yield decoder.decode()
         return
-    buf=bytearray()
+    from .read_resources import BoundedBytes, joined_bytes
+    buf=BoundedBytes(limit)
     event=[]
     event_type=None
     next_id=None
@@ -537,7 +919,7 @@ def records(kind,chunks,limit,subscription=False,resume_after=None):
         buf.extend(chunk)
         start=0
         while (end:=buf.find(b"\n",start))!=-1:
-            line=bytes(buf[start:end]).removesuffix(b"\r")
+            line=buf.copy(start,end-1) if end>start and buf.data[end-1]==13 else buf.copy(start,end)
             start=end+1
             if kind=="sse":
                 check(not ended)
@@ -563,17 +945,15 @@ def records(kind,chunks,limit,subscription=False,resume_after=None):
                         resume_after,next_id=next_id,None
                     check(not subscription or event_type==b"next")
                     event_type=None
-                    yield strict_loads(b"\n".join(event))
+                    yield strict_loads(joined_bytes(event))
                     event.clear()
                 else:
                     check(not line or line.startswith((b":",b"id:",b"retry:",b"event:")))
                 continue
-            if kind=="json-seq":
-                check(line.startswith(b"\x1e"))
-                line=line[1:]
             yield strict_loads(line)
-        del buf[:start]
+        buf.discard_prefix(start)
     check(not buf and not event and next_id is None and (not subscription or ended))
+    buf.close()
 
 
 def rdf(raw,opts):
@@ -598,28 +978,64 @@ def rdf(raw,opts):
     return [dict(subject=str(s),predicate=str(p),object=str(o)) for s,p,o in sorted(graph)]
 
 
-def form_parts(value,opts):
+def form_parts(value,opts,limit=None):
     from httpx._multipart import MultipartStream
     fields=[]
+    payload_bytes=0
     for part in value:
         check(part.keys() <= {"name","media","format","value","filename","options","headers"})
         name=part["name"]
         filename=part.get("filename")
         check(name.isprintable() and (not filename or filename.isprintable() and not re.search(r"[/\\:]",filename)))
         media(part["media"])
-        payload=pack(part["format"],part["value"],part.get("options",{}))
+        payload=(pack(part["format"],part["value"],part.get("options",{})) if limit is None else
+                 pack_bounded(part["format"],part["value"],part.get("options",{}),limit-payload_bytes))
+        payload_bytes+=len(payload)
         headers=part.get("headers",{})
         check(all(k.lower() in ("content-id","content-language") and v.isprintable() for k,v in headers.items()))
-        check(opts["boundary"].encode() not in payload and opts["boundary"] not in name
-              and opts["boundary"] not in (filename or ""))
+        boundary_collision_policy(payload,opts)
+        if opts.get("boundary_mode")!="rfc2046":
+            check(opts["boundary"] not in name and opts["boundary"] not in (filename or ""))
         fields.append((name,(filename,payload,part["media"],headers)))
-    return b"".join(MultipartStream(data={},files=fields,boundary=opts["boundary"].encode()))
+    stream=MultipartStream(data={},files=fields,boundary=opts["boundary"].encode())
+    if limit is None:
+        return b"".join(stream)
+    from .read_resources import BoundedBytes
+    size=stream.get_content_length()
+    check(size is not None and size<=limit)
+    sink=BoundedBytes(limit)
+    for chunk in stream:
+        sink.extend(chunk)
+    return sink.finish()
 
 
-def http_batch(parts,targets):
-    """Validate embedded HTTP/1 reads before MIME construction. Never execute inner requests."""
+def http_batch(parts,targets,limit=None):
+    """Validate embedded HTTP/1 requests before MIME construction.
+
+    The legacy GET-only profile remains intact. A new exact member profile
+    pins each Content-ID, method, endpoint, ordered headers and body hash.
+    POST is allowed only with explicit public_read_only evidence; no method,
+    target, header or payload is inferred from the caller.
+    """
     import h11
+    from .read_resources import BoundedBytes
+    if limit is None:limit=sum(len(part["value"]) for part in parts)
+    check(type(limit) is int and limit>=0)
     ids=set()
+    exact=bool(targets) and all(type(target) is dict for target in targets)
+    by_id={}
+    if exact:
+        for target in targets:
+            check(set(target)=={"id","method","host","target","headers","body_sha256","effect","evidence"}
+                  and isinstance(target["id"],str) and bool(target["id"]) and target["id"] not in by_id
+                  and target["method"] in ("GET","POST") and target["effect"]=="public_read_only"
+                  and isinstance(target["evidence"],str) and bool(target["evidence"].strip())
+                  and isinstance(target["host"],str) and isinstance(target["target"],str)
+                  and isinstance(target["body_sha256"],str) and re.fullmatch(r"[a-f0-9]{64}",target["body_sha256"])
+                  and type(target["headers"]) is list)
+            by_id[target["id"]]=target
+    else:
+        check(type(targets) is list and all(type(t) is list and len(t)==2 for t in targets))
     for part in parts:
         check(part["format"]=="text" and part["media"]=="application/http")
         key=part["headers"]["Content-ID"]
@@ -628,10 +1044,40 @@ def http_batch(parts,targets):
         parser=h11.Connection(h11.SERVER)
         parser.receive_data(part["value"].encode("ascii"))
         event=parser.next_event()
-        check(isinstance(event,h11.Request) and event.method==b"GET" and
-              [dict(event.headers)[b"host"].decode(),event.target.decode()] in targets)
-        check(set(dict(event.headers))=={b"host"} and isinstance(parser.next_event(),h11.EndOfMessage)
-              and not parser.trailing_data[0])
+        check(isinstance(event,h11.Request))
+        headers=list(event.headers)
+        if not exact:
+            check(event.method==b"GET" and [dict(headers)[b"host"].decode(),event.target.decode()] in targets
+                  and set(dict(headers))=={b"host"} and isinstance(parser.next_event(),h11.EndOfMessage)
+                  and not parser.trailing_data[0])
+            continue
+        spec=by_id.get(key)
+        check(spec is not None and event.http_version==b"1.1" and event.method.decode()==spec["method"]
+              and event.target.decode()==spec["target"])
+        observed=[[name.decode("ascii"),value.decode("ascii")] for name,value in headers]
+        check(observed==spec["headers"] and [v for k,v in observed if k=="host"]==[spec["host"]])
+        # Do not let an inner message alter authority or framing, or introduce
+        # credentials. Content-Length is validated by h11 and the actual body.
+        allowed={"host","content-length","content-type","accept","accept-language"}
+        check(all(k in allowed for k,v in observed)
+              and len({k for k,v in observed})==len(observed))
+        body=BoundedBytes(limit)
+        while True:
+            item=parser.next_event()
+            if isinstance(item,h11.Data):
+                body.extend(item.data)
+            else:
+                check(isinstance(item,h11.EndOfMessage) and not item.headers)
+                break
+        body=body.finish()
+        check(not parser.trailing_data[0] and hashlib.sha256(body).hexdigest()==spec["body_sha256"])
+        if spec["method"]=="GET":
+            check(not body)
+        else:
+            check("content-type" in dict(observed) and "content-length" in dict(observed)
+                  and int(dict(observed)["content-length"])==len(body))
+    if exact:
+        check(ids==by_id.keys())
 
 
 def attachment(summary,headers,decoder):
@@ -677,12 +1123,96 @@ def verify_xop(parts):
     check(used and used=={key for typ,key,_ in parts if typ!="application/xop+xml"})
 
 
+def iter_json_parts(chunks,opts,maximum):
+    """Flat JSON MIME profile: validate each part before requesting more bytes.
+
+    Input is the existing Host-accounted, deadline/cancellation-aware iterator.
+    Yield only a complete part separated by a valid CRLF delimiter; completion
+    of the envelope still requires a terminal boundary and end of transport.
+    No public partial success is committed if a later part is malformed.
+    """
+    check(opts.get("stream_mode")=="json-parts-v2" and opts.get("incremental")
+          and not ("http_ids" in opts or "part_id" in opts))
+    marker=b"--"+mime_boundary(opts["boundary"]).encode("ascii")
+    limit=opts["part_bytes"]
+    check(type(limit) is int and limit>0 and type(maximum) is int and maximum>0)
+    from .read_resources import BoundedBytes
+    buffer=BoundedBytes(maximum*(limit+len(marker)+4)+len(marker)+4)
+    part=BoundedBytes(limit)
+    started=False
+    ended=False
+    count=0
+    def line_action(line):
+        nonlocal started,ended,count,part
+        trim=len(line)
+        while trim and line[trim-1] in (32,9):trim-=1
+        is_marker=trim==len(marker) and memoryview(line)[:trim]==marker
+        is_closing=trim==len(marker)+2 and memoryview(line)[:trim]==marker+b"--"
+        if is_marker or is_closing:
+            check(not ended)
+            closing=is_closing
+            if not started:
+                check(not closing and not part)
+                started=True
+                return None
+            check(part.data.endswith(b"\r\n") and count<maximum)
+            raw=part.copy(0,len(part)-2)
+            message=BytesParser(policy=policy.strict).parsebytes(raw)
+            check(not message.defects and not message.is_multipart()
+                  and len(message.get_all("Content-Type",[]))==1
+                  and message.get_content_type()=="application/json"
+                  and len(message.get_all("Content-ID",[]))<=1
+                  and len(message.get_all("Content-Transfer-Encoding",[]))<=1
+                  and message.get("Content-Transfer-Encoding","7bit").lower() in ("7bit","8bit","binary","base64","quoted-printable"))
+            value=strict_loads(message.get_payload(decode=True))
+            check(not message.defects)
+            part.close()
+            part=BoundedBytes(limit)
+            count+=1
+            ended=closing
+            return [value]
+        check(not delimiter.startswith(marker))
+        if started and not ended:
+            check(len(part)+len(line)+2<=limit)
+            part.extend(line)
+            part.extend(b"\r\n")
+        else:
+            # This profile has no non-empty preamble or epilogue.
+            check(not line)
+        return None
+    for chunk in chunks:
+        buffer.extend(chunk)
+        consumed=0
+        while True:
+            end=buffer.find(b"\r\n",consumed)
+            if end<0: break
+            line=buffer.copy(consumed,end)
+            consumed=end+2
+            result=line_action(line)
+            if result is not None: yield result[0]
+        if consumed:
+            buffer.discard_prefix(consumed)
+        check(len(buffer)<=max(limit,len(marker)+4))
+    if buffer:
+        # A terminal delimiter without the optional final CRLF is legal.
+        end=len(buffer)
+        while end and buffer.data[end-1] in (32,9):end-=1
+        result=line_action(buffer.copy(0,end))
+        if result is not None: yield result[0]
+    check(ended and count>0)
+    buffer.close();part.close()
+
+
 def stream_parts(chunks,opts,maximum):
+    if opts.get("stream_mode")=="json-parts-v2":
+        return list(iter_json_parts(chunks,opts,maximum))
+    check("stream_mode" not in opts)
     from email.feedparser import BytesFeedParser
     boundary=opts["boundary"]
-    check(re.fullmatch(r"[a-zA-Z0-9_-]{12,70}",boundary))
+    check(opts.get("boundary_mode","legacy") in ("legacy","rfc2046"))
+    mime_boundary(boundary)
     parser=BytesFeedParser(policy=policy.strict)
-    parser.feed(b"Content-Type: multipart/mixed; boundary="+boundary.encode()+b"\r\n\r\n")
+    parser.feed(b"Content-Type: multipart/mixed; boundary="+boundary_parameter(boundary).encode()+b"\r\n\r\n")
     for chunk in chunks:
         parser.feed(chunk)
     msg=parser.close()

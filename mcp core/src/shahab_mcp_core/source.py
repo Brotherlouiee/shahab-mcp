@@ -51,12 +51,13 @@ class _UnsafeDestinationError(RuntimeError):
 
 
 @contextmanager
-def _close_at_deadline(response, seconds: float):
+def _close_at_deadline(response, seconds: float, *, join_on_exit=False):
     """Close a live response at the operation deadline, including a stalled read."""
     expired=Event()
     def expire():
         expired.set()
         response.close()
+    until=monotonic()+max(0.0,seconds)
     timer=Timer(max(0.0,seconds),expire)
     timer.daemon=True
     timer.start()
@@ -64,6 +65,10 @@ def _close_at_deadline(response, seconds: float):
         yield expired
     finally:
         timer.cancel()
+        if join_on_exit:
+            # The cancelled Timer retains its callback until the thread exits.
+            # Wait only within the existing deadline, not a new timeout.
+            timer.join(max(0.0,until-monotonic()))
 
 
 _UNSAFE_DESTINATION_MARKER = "shahab_unsafe_destination:"
@@ -157,6 +162,7 @@ class FetchResult:
     operation: str = "read_source"
     request_sha256: str = ""
     replay_metadata: dict | None = None
+    response_charset: str | None = None
 
     def source_ref(self) -> dict:
         served=self.served_at or datetime.now(timezone.utc).isoformat()
@@ -618,6 +624,13 @@ class SourceClient:
                 or ("authorization" in request.headers and "Authorization" not in allowed) or len(request.content) > (scope[10] if extended else 65536)
                 or (grant is not None and not scope)):
             raise SourceError("read_wire_mismatch")
+        run_budget=getattr(self,"_read_run_budget",None) if extended else None
+        outbound=len(payload or b"")
+        raw_limit=wire["raw_limit"] if wire else limit
+        if run_budget is not None and (run_budget.remaining("streams",1)<1 or
+                run_budget.remaining("outbound",outbound)<outbound or
+                run_budget.remaining("raw",raw_limit)<raw_limit):
+            raise SourceError("request_budget_exhausted")
         binding = {} if grant is None else dict(grant=grant, identity=identity)
         reservation = self._reserve_dispatch(operation=operation, url=url, method=method,
             request_bytes=len(payload or b""), max_response_bytes=limit,
@@ -625,10 +638,13 @@ class SourceClient:
         consumed=0;outcome="transport_error";chain=[]
         raw_count=0
         try:
+            if run_budget is not None:
+                run_budget.charge("streams",1)
+                run_budget.charge("outbound",outbound)
             remaining = deadline - self._monotonic()
             if remaining <= 0 or (expires and self._clock().timestamp() >= expires):
                 raise SourceError("deadline_exceeded")
-            with closing(client.send(request,stream=True,follow_redirects=False)) as response, _close_at_deadline(response,remaining) as deadline_expired:
+            with closing(client.send(request,stream=True,follow_redirects=False)) as response, _close_at_deadline(response,remaining,join_on_exit=getattr(self,"_read_r2_budget",None) is not None) as deadline_expired:
                 transition=options.get("on_status")
                 if transition and response.status_code!=transition["code"]:
                     raise SourceError("unexpected_http_status",status_code=response.status_code)
@@ -669,13 +685,40 @@ class SourceClient:
                     actual = [item.strip(" \t") for item in encodings.split(",")]
                     if actual != coding(wire["response"]).split(", "):
                         raise SourceError("unsupported_content_encoding")
-                    packed=bytearray()
+                    from .read_resources import ResourceBudget
+                    if not hasattr(self,"_read_decode_budget"):
+                        self._read_decode_budget=ResourceBudget()
+                    def decode_checkpoint():
+                        if cancel is not None and cancel.is_set():
+                            raise SourceError("cancelled")
+                        if deadline_expired.is_set() or self._monotonic()>=deadline:
+                            raise SourceError("deadline_exceeded")
+                    r2=getattr(self,"_read_r2_budget",None)
+                    if r2 is not None:
+                        from .read_resources import BoundedBytes
+                        packed=BoundedBytes(wire["raw_limit"])
+                    else:packed=bytearray()
                     for piece in response.iter_raw():
                         raw_count=min(len(packed)+len(piece),wire["raw_limit"])
+                        decode_checkpoint()
                         if len(packed)+len(piece)>wire["raw_limit"]:
                             raise SourceError("response_too_large")
+                        if not wire["response"] and len(packed)+len(piece)>limit:
+                            # Identity has no separate expansion stage. Stop
+                            # before retaining bytes beyond the decoded entity
+                            # bound, retaining the existing Host charge up to
+                            # the authorized limit on a failed response.
+                            self._account_dispatch_bytes(reservation,limit)
+                            consumed=limit
+                            raise SourceError("response_too_large")
+                        if r2 is not None:r2.observe_returned(piece,"HTTP transport raw chunk")
                         packed.extend(piece)
-                    stream=[decode(bytes(packed),wire["response"],limit,wire["ratio"])]
+                    if r2 is not None:
+                        r2.checkpoint()
+                    packed_body=packed.finish() if r2 is not None else bytes(packed)
+                    stream=[decode(packed_body,wire["response"],limit,wire["ratio"],
+                                   budget=self._read_decode_budget,checkpoint=decode_checkpoint,
+                                   stage_limits=r2.policy["step_limits"][scope[9]]["decode_intermediate_bytes"] if r2 is not None else None)]
                 def accounted():
                     nonlocal consumed
                     for chunk in stream:
@@ -688,6 +731,8 @@ class SourceClient:
                             consumed += charged
                         if charged < len(chunk):
                             raise SourceError("response_too_large")
+                        r2=getattr(self,"_read_r2_budget",None)
+                        if r2 is not None:r2.observe_returned(chunk,"HTTP response or decoder chunk")
                         chunks.append(chunk)
                         yield chunk
                 if stream_sink:
@@ -698,7 +743,7 @@ class SourceClient:
                         output.append(stream_parts(accounted(),decoder["options"],maximum))
                     else:
                         rows=[]
-                        for item in records(fmt,accounted(),limit,decoder["options"].get("subscription",False),decoder["options"].get("resume_after")):
+                        for item in records(fmt,accounted(),limit,decoder["options"].get("subscription",False),decoder["options"].get("resume_after"),decoder["options"].get("sse_mode")):
                             if len(rows)>=maximum:
                                 raise SourceError("record_limit")
                             rows.append(item)
@@ -709,7 +754,8 @@ class SourceClient:
                 if cancel is not None and cancel.is_set():
                     raise SourceError("cancelled")
                 if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
-                body=b"".join(chunks)
+                r2=getattr(self,"_read_r2_budget",None)
+                body=r2.join_bytes(chunks) if r2 is not None else b"".join(chunks)
                 if no_body and body:raise SourceError("unexpected_body")
                 empty_sequence = stream_sink and stream_sink[0]["format"] == "cbor-seq"
                 if not body and not handshake and not transition and not no_body and not empty_sequence:
@@ -718,12 +764,15 @@ class SourceClient:
                 accepted={x.split(";",1)[0].strip().lower() for x in accept.split(",")}
                 if not transition and not no_body and not (handshake and not body) and (not ctype or ("*/*" not in accepted and ctype not in accepted)):raise SourceError("unsupported_content_type")
                 now=self._clock().isoformat()
+                commitment=sha256()
+                if options.get("sensitive"):commitment.update(os.urandom(32))
+                commitment.update(body)
                 result=FetchResult(url,str(response.url),response.status_code,ctype,response.headers.get("content-encoding"),
-                    body,sha256((os.urandom(32) if options.get("sensitive") else b"")+body).hexdigest(),
+                    body,commitment.hexdigest(),
                     now,"live",len(body),round((self._monotonic()-started)*1000,3),
                     served_at=now,cache_origin="network",ttl_seconds=0,redirect_chain=tuple(chain),
                     network_attempts=1,total_response_body_bytes=consumed,method=method,operation=operation,
-                    request_sha256=identity)
+                    request_sha256=identity,response_charset=options.get("charset") if extended else None)
                 if grant:
                     outcome = "response"
                     return result, response.headers
@@ -756,7 +805,12 @@ class SourceClient:
                 evidence={}
                 if extended:
                     evidence["raw_bytes"]=max(raw_count,request.extensions.get("encoded_count",0)) if wire else consumed
-                self.budget_authority.settle_dispatch(reservation, response_bytes=consumed,
-                    outcome=outcome, response_sha256=result.sha256 if outcome == "response" else None,**evidence)
+                try:
+                    self.budget_authority.settle_dispatch(reservation, response_bytes=consumed,
+                        outcome=outcome, response_sha256=result.sha256 if outcome == "response" else None,**evidence)
+                finally:
+                    if run_budget is not None:
+                        run_budget.charge("raw",evidence["raw_bytes"])
+                        run_budget.charge("response_bytes",consumed)
             else:
                 self._settle_dispatch(reservation,response_bytes=consumed,outcome=outcome)

@@ -53,10 +53,10 @@ def _tree(value, spec):
 
 
 def encode(kind, value, spec):
-    from jsonschema import Draft202012Validator
+    from .read_fields import schema_validator
     check(set(value) == {"method","params"} and value["method"] == spec["method"])
     args = _tree(value["params"], spec)
-    check(type(args) is list and Draft202012Validator(spec["parameters"]).is_valid(args))
+    check(type(args) is list and schema_validator(spec["parameters"]).is_valid(args))
     method = spec["method"]
     if kind == "burlap":
         root = ET.Element("burlap:call")
@@ -79,13 +79,14 @@ def encode(kind, value, spec):
     encoder.writeElement(args)
     name = method.encode()
     # BlazeDS 4.8 uses the unknown-content-length sentinel 1.
-    return (pack(">HHHH", spec["version"], 0, 1, len(name)) + name +
-            b"\x00\x02/1\x00\x00\x00\x01" + (b"\x11" if kind=="amf3" else b"") +
-            encoder.stream.getvalue())
+    from .read_resources import joined_bytes
+    return joined_bytes((pack(">HHHH", spec["version"], 0, 1, len(name)), name,
+                         b"\x00\x02/1\x00\x00\x00\x01", (b"\x11" if kind=="amf3" else b""),
+                         encoder.stream.getvalue()))
 
 
 def decode(kind, raw, spec):
-    from jsonschema import Draft202012Validator
+    from .read_fields import schema_validator
     if kind == "burlap":
         value = _burlap(raw, spec)
     elif kind == "hessian1":
@@ -97,7 +98,7 @@ def decode(kind, raw, spec):
         except (BaseError, OSError, StructError, IndexError) as exc:
             raise ValueError("invalid_amf") from exc
     result = _tree(value, spec)
-    check(Draft202012Validator(spec["result"]).is_valid(result))
+    check(schema_validator(spec["result"]).is_valid(result))
     return result
 
 

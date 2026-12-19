@@ -101,26 +101,30 @@ def first_page(rule):
         return {"page":1, "offset":0, "cursor":None}[rule["paging"]["kind"]]
 
 
-def step_spec(rule, index):
+def step_spec(rule, index, destination=None):
     if "steps" in rule:
         from .read_plan import at
-        step = at(rule, index)
+        step = at(rule, index, destination)
         return step["method"], step["url"], step["accept"]+(";q="+step["quality"] if "quality" in step else "")
     if index == 0 and rule["form"]:
         return "GET", rule["form"], "text/html"
     return "POST", rule["url"], rule["accept"]
 
 
-def scope_for(bank, session, run, rule, index, parent):
+def scope_for(bank, session, run, rule, index, parent, destination=None):
     scope = [bank, session, run, rule["operation"], rule["contract"], index, parent,
             sha256(json.dumps(rule, separators=(",",":")).encode()).hexdigest()]
     if "steps" in rule:
         from .read_plan import at
         if "resources" in rule:
-            step = at(rule,index)
+            step = at(rule,index,destination)
             options={key:step[key] for key in ("wire","on_status","provider","precondition") if key in step}
+            if destination is not None:
+                options["destination_v1"] = step["url"]
             if step.get("public_headers"):
                 options["public_headers"] = list(step["public_headers"])
+            if "response_charset" in step:
+                options["charset"]=step["response_charset"]
             if "decode" in step:
                 options["charset"]=step["decode"]["options"].get("charset","utf-8")
             if index>=len(rule["steps"])-1 and "decoder" in rule["result"]:
@@ -175,15 +179,61 @@ def execute(client, session, operation, filters, *, limit=1024):
     # No scoped cookie jar can be reused by an ordinary fetch or a different run.
     scoped = SourceClient(client.profile, transport=client._transport, clock=client._clock,
                           monotonic_clock=client._monotonic, budget_authority=provider)
+    managed_token=None
+    flow_outcome="failed"
     try:
         check((rule["operation"],rule["contract"],rule["filters"]) == (operation,contract,filters))
+        from .read_resources import ResourceBudget, R2Budget, validate_resource_policy, resource_policy_digest
+        policy=validate_resource_policy(rule)
+        if policy is not None:
+            # Only the trusted Host's open_flow result may admit a runtime.
+            # The reference Host denies new policy by default until a verified
+            # envelope controller is supplied; this is not native proof.
+            ticket=opened.get("resource_admission")
+            expected=dict(run=run,contract=contract,policy_sha256=resource_policy_digest(policy),
+                          backend=policy["runtime_memory"]["backend"])
+            import math
+            if (type(ticket) is not dict or set(ticket)!=set(expected)|{"deadline_seconds"}
+                    or any(ticket[k]!=v for k,v in expected.items())
+                    or type(ticket["deadline_seconds"]) not in (int,float)
+                    or not math.isfinite(ticket["deadline_seconds"]) or ticket["deadline_seconds"]<=0):
+                raise SourceError("resource_runtime_unverified")
+            from datetime import datetime
+            # The profile's per-dispatch timeout is not a whole-flow cap.
+            deadline=client._monotonic()+max(0,min(
+                datetime.fromisoformat(rule["expires"]).timestamp()-client._clock().timestamp(),
+                rule["ttl"],ticket["deadline_seconds"]))
+            cancel=getattr(provider,"read_cancel_event",None)
+            def checkpoint():
+                if cancel is not None and cancel.is_set():raise SourceError("cancelled")
+                if client._monotonic()>=deadline:raise SourceError("deadline_exceeded")
+            scoped._read_r2_budget=R2Budget(policy,rule.get("quota"),checkpoint,
+                                              admitted_envelope=expected)
+            scoped._read_run_budget=scoped._read_decode_budget=scoped._read_r2_budget
+            # Native scratch, parser objects and transport backing stay
+            # within the independently admitted worker envelope; explicit
+            # Core-owned sinks/copies are still reserved before allocation.
+            scoped._read_r2_budget.envelope_paths.add("transport/native codec and document parser allocation lifetime")
+            managed_token=scoped._read_r2_budget.activate()
+            checkpoint()
         validate_rule(rule, client.allowed_hosts, bank.runtime.max_response_bytes)
-        return _steps(scoped, session, run, rule, limit)
+        if "resources" in rule and policy is None:
+            scoped._read_run_budget=ResourceBudget(rule.get("quota"))
+            scoped._read_decode_budget=scoped._read_run_budget
+        result=_steps(scoped, session, run, rule, limit)
+        flow_outcome=result.status
+        return result
     finally:
         if scoped._client is not None:
             scoped._client.cookies.clear()
         scoped.close()
-        if not provider.close_flow(session_id=session, contract=contract):
+        r2=getattr(scoped,"_read_r2_budget",None)
+        if r2 is not None:
+            try:r2.close_managed()
+            finally:
+                if managed_token is not None:r2.deactivate(managed_token)
+        evidence={} if r2 is None else {"resource_receipt_v1":r2.receipt(run,contract,outcome=flow_outcome)}
+        if not provider.close_flow(session_id=session, contract=contract,**evidence):
             raise SourceError("request_budget_authority_error")
 
 
@@ -263,10 +313,10 @@ def _steps(client, session, run, rule, limit):
     return response(status, {"items": rows}, sources=sources, freshness="live")
 
 
-def dispatch(client, session, run, rule, index, parent, body, mime, extra, expires, *, stream_output=None):
+def dispatch(client, session, run, rule, index, parent, body, mime, extra, expires, *, stream_output=None, destination=None):
     bank = client.profile.profile
-    method, url, accept = step_spec(rule, index)
-    scope = scope_for(bank.bank_id, session, run, rule, index, parent)
+    method, url, accept = step_spec(rule, index, destination)
+    scope = scope_for(bank.bank_id, session, run, rule, index, parent, destination)
     body_hash = sha256(body or b"").hexdigest()
     protected = {k:sha256(v.encode()).hexdigest() for k,v in extra.items()}
     identity = wire_digest(method, url, mime, accept, body_hash, protected, scope)
