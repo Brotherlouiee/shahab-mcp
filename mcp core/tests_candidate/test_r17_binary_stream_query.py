@@ -223,12 +223,15 @@ class Multipart(unittest.TestCase):
                     self.inner.close()
             transport = LoopbackTransport()
             real_dispatch = read_flow.dispatch
-            streamed = []
+            captured_streams = []
             parsed = []
             real_parts = read_payload.stream_parts
 
-            def dispatch_with_stream(*args, **kwargs):
-                kwargs["stream_output"] = streamed
+            def observe_dispatch(*args, **kwargs):
+                output = kwargs.get("stream_output")
+                if output is None:
+                    raise AssertionError("production read plan did not provide its stream sink")
+                captured_streams.append(output)
                 return real_dispatch(*args, **kwargs)
 
             def observe_parts(chunks, opts, maximum):
@@ -259,7 +262,7 @@ class Multipart(unittest.TestCase):
 
             try:
                 with patch("socket.getaddrinfo", side_effect=resolve_local), \
-                     patch.object(read_flow, "dispatch", dispatch_with_stream), \
+                     patch.object(read_flow, "dispatch", observe_dispatch), \
                      patch.object(read_payload, "stream_parts", observe_parts):
                     with exercise(lambda req: self.fail("mock transport unexpectedly used"),
                                   change=setup, transport=transport) as (app, host, sent):
@@ -268,8 +271,9 @@ class Multipart(unittest.TestCase):
                 self.assertEqual(result.data["items"], [{"name": "A"}, {"name": "B"}])
                 self.assertEqual([row.get("data", {}).get("catalog") for row in parsed[:1]],
                                  [[{"name": "A"}]])
-                self.assertEqual(len(streamed), 1)
-                self.assertEqual(len(streamed[0]), 2)
+                self.assertEqual(len(captured_streams), 1)
+                self.assertEqual(len(captured_streams[0]), 1)
+                self.assertEqual(len(captured_streams[0][0]), 2)
                 self.assertEqual(sequence, ["first-part-parsed", "terminal-chunk-sent"])
                 self.assertEqual(server_errors, [])
             finally:
