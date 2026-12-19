@@ -312,7 +312,7 @@ def encode(codec, values, cap):
         check(schema_validator(codec["document_schema"]).is_valid(value))
     if codec["format"]=="multipart" and any(part.get("media")=="application/http" for part in value):
         from .read_payload import http_batch
-        http_batch(value,codec["options"]["targets"])
+        http_batch(value,codec["options"]["targets"],cap["request"])
     if "protocol" in codec:
         from .read_protocol import validate_request
         validate_request(value,codec["protocol"])
