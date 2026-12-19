@@ -11,6 +11,8 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from typing import Any
 
+from mcp.server.auth.provider import TokenVerifier
+from mcp.server.auth.settings import AuthSettings
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
@@ -161,6 +163,9 @@ def build_authorized_agent_server(
     *,
     resolve_binding: ResolveBinding,
     seconds: int = 60,
+    auth: AuthSettings | None = None,
+    token_verifier: TokenVerifier | None = None,
+    discovery_only: bool = False,
 ) -> MCPServer:
     """Build for one isolated transport; live policy stays in host.resolve_grant.
 
@@ -169,6 +174,8 @@ def build_authorized_agent_server(
     """
     if type(seconds) is not int or not 1 <= seconds <= 120:
         raise ValueError("invalid agent read lifetime")
+    if discovery_only and (auth is None or token_verifier is None):
+        raise ValueError("discovery transport requires authentication")
     bridge = _AgentReadBridge(host, resolve_binding, seconds)
 
     @asynccontextmanager
@@ -180,7 +187,12 @@ def build_authorized_agent_server(
 
     server = MCPServer(
         "Shahab authorized public bank read",
+        auth=auth,
+        token_verifier=token_verifier,
         instructions=(
+            "Use list_public_read_tools to verify the authenticated connection. "
+            "Bank dispatch is disabled."
+        ) if discovery_only else (
             "Use list_public_read_tools for the standard tool schemas. Choose a bank and a "
             "tool for each public GET read. Follow up only with data returned by a previous "
             "read in this retrieval. No tool grants approval. Close the read and check the "
@@ -222,7 +234,10 @@ def build_authorized_agent_server(
         """Close the current retrieval and return its accounting evidence."""
         return await response(bridge.close, bank)
 
-    for fn in (list_public_read_tools, read_public_bank, close_public_read):
+    enabled = (list_public_read_tools,) if discovery_only else (
+        list_public_read_tools, read_public_bank, close_public_read,
+    )
+    for fn in enabled:
         server.add_tool(fn, structured_output=True, annotations=ToolAnnotations(
             readOnlyHint=True, destructiveHint=False,
             idempotentHint=fn is list_public_read_tools,
