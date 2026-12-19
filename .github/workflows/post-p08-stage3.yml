@@ -34,7 +34,7 @@ jobs:
           set -euo pipefail
           python -c "import site; from pathlib import Path; root=Path.cwd(); p=Path(site.getsitepackages()[0])/'shahab_p08_candidate.pth'; assert not p.exists(); p.write_text('\n'.join(str(root/x) for x in ('src','scripts','tests_candidate'))+'\n',encoding='utf-8')"
           python -I -c "import shahab_mcp_core, pathlib; assert pathlib.Path(shahab_mcp_core.__file__).resolve().is_relative_to(pathlib.Path.cwd()/'src')"
-      - name: T04 actual guarded Zstd and Brotli positive and negative probes
+      - name: T02 actual guarded representation and encode-stage boundary denials
         run: |
           set -euo pipefail
           root=""
@@ -45,44 +45,14 @@ jobs:
           }
           trap cleanup EXIT
           if [ "$RUNNER_OS" = Linux ]; then
-            root="/sys/fs/cgroup/shahab-p08-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-formats"
+            root="/sys/fs/cgroup/shahab-p08-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-representation"
             sudo -n mkdir "$root"
             sudo -n sh -c 'echo +memory > "$1/cgroup.subtree_control"' sh "$root"
             cmd=(sudo -n env SHAHAB_R2_CGROUP_ROOT="$root" "$(python -c 'import sys;print(sys.executable)')")
           else
             cmd=(python)
           fi
-          "${cmd[@]}" -I -B -c "import unittest; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_p08_r2_e2e.GatedR2.test_native_zstd_and_brotli_valid_invalid']); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful() or bool(result.skipped))" 2>&1 | tee "$RUNNER_TEMP/p08-r2-e2e.log"
-      - name: T02 disposable effectiveness diagnostics with prior pinned selectors
-        if: ${{ !cancelled() }}
-        run: |
-          set -euo pipefail
-          python - <<'PYCODE' 2>&1 | tee "$RUNNER_TEMP/p08-r2-linux-e2e.log"
-          import hashlib,subprocess,sys
-          from pathlib import Path
-          p=Path("src/shahab_mcp_core/read_wire.py")
-          base=p.read_bytes()
-          selector="test_p08_r2_policy.Policy."
-          cases=[
-            ("deny_valid_intermediate",b"min(stage_ceiling,ratio_ceiling)",b"min(stage_ceiling,limit,ratio_ceiling)","test_independent_intermediate_larger_than_final","ValueError: invalid_read_contract","FAILED (errors=1)"),
-            ("allow_invalid_intermediate",b"stage_ceiling=limit if i==len(codes)-1 else stage_limits[i]",b"stage_ceiling=limit if i==len(codes)-1 else ratio_ceiling","test_pinned_remaining_codec_boundaries","AssertionError: ValueError not raised","FAILED (failures=1)"),
-            ("allow_invalid_ratio",b"min(stage_ceiling,ratio_ceiling)",b"stage_ceiling","test_pinned_remaining_codec_boundaries","AssertionError: ValueError not raised","FAILED (failures=1)"),
-          ]
-          for name,old,new,method,error,summary in cases:
-              assert base.count(old)==1
-              mutant=base.replace(old,new)
-              try:
-                  p.write_bytes(mutant)
-                  print("R2_MUTATION",name,hashlib.sha256(base).hexdigest(),hashlib.sha256(mutant).hexdigest(),flush=True)
-                  result=subprocess.run([sys.executable,"-I","-B","-m","unittest","-v",selector+method],capture_output=True,text=True)
-                  evidence=result.stdout+result.stderr
-                  print(evidence,flush=True)
-                  assert result.returncode==1 and error in evidence and summary in evidence, (name,result.returncode,evidence)
-                  print("R2_MUTATION_DETECTED",name,flush=True)
-              finally:
-                  p.write_bytes(base)
-          PYCODE
-          git diff --exit-code -- src/shahab_mcp_core/read_wire.py
+          "${cmd[@]}" -I -B -c "import unittest; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_p08_r2_e2e.GatedR2.test_independent_representation_and_encode_limits']); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful() or bool(result.skipped))" 2>&1 | tee "$RUNNER_TEMP/p08-r2-e2e.log"
       - name: Remove isolated source import pin
         if: always()
         run: |
