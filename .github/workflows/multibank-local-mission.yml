@@ -10,6 +10,7 @@ on:
       - 'mcp core/scripts/public_get_session.py'
       - 'mcp core/scripts/unified_local_runtime.py'
       - 'mcp core/scripts/authorized_live_read_host.py'
+      - 'mcp core/scripts/authorized_agent_mcp.py'
       - 'mcp core/tests_candidate/test_mission*.py'
       - '.github/workflows/multibank-local-mission.yml'
 permissions:
