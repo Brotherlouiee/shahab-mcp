@@ -25337,12 +25337,12 @@
   },
   "p09": {
     "revision": "P09-NATIVE-HTTP-STREAM-PROBE-01",
-    "status": "NATIVE_EARLY_PARSE_AND_PULL_BACKPRESSURE_PROVEN_IN_PRODUCTION_READ_PLAN_BOTH_OS; FORMAL_P09_ACCEPTANCE_OPEN",
+    "status": "DEFINED_NATIVE_EARLY_PARSE_AND_PULL_BACKPRESSURE_PROOF_PASS_BOTH_OS; READY_FOR_INDEPENDENT_REVIEW",
     "evidence": {
-      "branch_head": "e8426f4d3b75719614af09073fb7abd06970dcc8",
+      "branch_head": "11b7728ab4234749c6134e93f07c0f19bb9d3835",
       "test_commit": "63d7d206a6d99615baa7b6514e2fee681250f67e",
-      "workflow_run": 50527342518,
-      "workflow_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50527342518",
+      "workflow_run": 50528322394,
+      "workflow_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50528322394",
       "workflow": "POST R17 implementation probes",
       "operating_systems": [
         "ubuntu-latest",
@@ -25364,6 +25364,6 @@
       "No claim of progressive delivery to the external caller, aggregate memory bound, or cancellation behavior is made.",
       "This is developer CI evidence, not independent L3 review or formal P09 acceptance."
     ],
-    "next": "Continue against the authoritative P09 acceptance criteria; preserve full-envelope validation and no-partial-success semantics."
+    "next": "Independent review of the P09 proof and its declared limits; merge this P09 change into the PR22 branch only after review. PR22 remains open for the remaining mission tasks."
   }
 }
