@@ -268,3 +268,62 @@ class ManagedLifetime(unittest.TestCase):
             b.collect_copies()
             self.assertEqual(b.live,0)
         finally:b.close_managed();b.deactivate(token)
+
+    def test_amf_r2_join_copy_is_managed(self):
+        from shahab_mcp_core.read_legacy import encode
+        for kind,version in (("amf0",0),("amf3",3)):
+            spec=dict(method="echo",parameters={"type":"array","items":{"type":"string"}},
+                      depth=8,nodes=8,version=version)
+            value={"method":"echo","params":["ab"]}
+            expected=encode(kind,value,spec)
+            n=len(expected)
+            for cap in (n,n+1):
+                with self.subTest(kind=kind,cap=cap):
+                    b=R2Budget(dict(codec_input_bytes_total=100,codec_output_bytes_total=100,
+                                    managed_live_bytes=cap),admitted_envelope={"fixture":True})
+                    token=b.activate()
+                    try:
+                        if cap==n:
+                            with self.assertRaises(ValueError):encode(kind,value,spec)
+                            self.assertEqual((b.live,b.peak,b.copies),(0,0,[]))
+                        else:
+                            actual=encode(kind,value,spec)
+                            self.assertEqual(actual,expected)
+                            self.assertEqual((b.live,b.peak),(n+1,n+1))
+                            self.assertEqual([x[2] for x in b.copies],["managed join copy"])
+                            del actual;b.collect_copies()
+                            self.assertEqual(b.live,0)
+                            b.close_managed()
+                            self.assertTrue(b.managed_verified)
+                    finally:b.close_managed();b.deactivate(token)
+
+    def test_http_batch_r2_embedded_body_is_managed(self):
+        import hashlib
+        from shahab_mcp_core.read_payload import http_batch
+        body=b'{"q":1}'
+        value=("POST /catalog HTTP/1.1\\r\\n"
+               "Host: alpha.example.test\\r\\n"
+               "Content-Type: application/json\\r\\n"
+               "Content-Length: 7\\r\\n\\r\\n"+body.decode("ascii"))
+        part=dict(format="text",media="application/http",headers={"Content-ID":"1"},value=value)
+        target=dict(id="1",method="POST",host="alpha.example.test",target="/catalog",
+                    headers=[["host","alpha.example.test"],["content-type","application/json"],
+                             ["content-length","7"]],
+                    body_sha256=hashlib.sha256(body).hexdigest(),
+                    effect="public_read_only",evidence="bounded unit fixture")
+        for cap in (15,16):
+            with self.subTest(cap=cap):
+                b=R2Budget(dict(codec_input_bytes_total=100,codec_output_bytes_total=100,
+                                managed_live_bytes=cap),admitted_envelope={"fixture":True})
+                token=b.activate()
+                try:
+                    if cap==15:
+                        with self.assertRaises(ValueError):http_batch([part],[target],limit=len(body))
+                        self.assertEqual((b.live,b.peak,b.copies),(0,8,[]))
+                    else:
+                        self.assertIsNone(http_batch([part],[target],limit=len(body)))
+                        self.assertEqual((b.live,b.peak),(0,16))
+                        self.assertEqual(b.copies,[])
+                        b.close_managed()
+                        self.assertTrue(b.managed_verified)
+                finally:b.close_managed();b.deactivate(token)
