@@ -384,9 +384,9 @@ class DiscoveryOnly:
     """Same public tool surface; no approvals, process launch or bank calls."""
     def __init__(self):
         launcher.runner.verify(version="0.2.7.dev15",
-            wheel="72f2699fbf99cec26e174baea8fce1955130ff3a6f715268309311430bc24f1b",
-            manifest="7748c55211320ac08ce8e4b3263041f62c2d21ca50682fa72ef904061985779c",
-            lock="ae49d57c9269e19dd8f2739a30c338b5cd381b4982db8652f0c66c73b7e36b06")
+            wheel="ed8612f5e757b1143384c16283fc8ddb7bd0ff20c619c502bd9253d649be0f35",
+            manifest="392b57f30822ba4826e8cbe49ae05e5c6174a5dae6f1e83ed42b0076ca66f72d",
+            lock="b7c8583d125453e9a9245fc2f2f3063363514f7ba66191755b41afb66c96fa27")
 
     def inventory(self):
         return dict(mode="DISCOVERY_ONLY", bank_dispatch_enabled=False,
