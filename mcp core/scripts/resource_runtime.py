@@ -354,8 +354,13 @@ class RuntimeController:
                     or receipt.get("managed_live_bytes")!=0 or receipt.get("managed_open_copy_count")!=0):
                 # Do not release an ambiguous reservation or assert full proof.
                 return False
+            # Linux memory.events.max counts attempted crossings that can
+            # be resolved by successful reclaim; it is not an OOM signal.
+            # Keep the actual envelope readback/membership above and fail on
+            # allocation failure risk or kernel OOM kill; report max unchanged.
             if evidence["backend"]=="linux_cgroup_v2" and any(
-                evidence["events"].get(k,0)>self.native.baseline.get(k,0) for k in ("oom","oom_kill","max")):
+                evidence["events"].get(k,0)>self.native.baseline.get(k,0)
+                for k in ("oom","oom_kill","oom_group_kill")):
                 return False
             self.active=None
             return True
