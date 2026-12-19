@@ -37,7 +37,7 @@ jobs:
       - name: T03 sequence parser direct backing and affected framing regression
         run: |
           set -euo pipefail
-          python -I -B -m unittest -v test_p08_managed_lifetime.ManagedLifetime.test_stream_sequence_direct_backing test_payload.PayloadTests.test_vectors test_p08_managed_lifetime.ManagedLifetime.test_line_and_incremental_multipart_buffers_are_managed test_payload.PayloadTests.test_http_parts 2>&1 | tee "$RUNNER_TEMP/p08-r2-e2e.log"
+          python -I -B -m unittest -v test_p08_managed_lifetime.ManagedLifetime.test_stream_sequence_direct_backing test_payload.PayloadTests.test_vectors test_p08_managed_lifetime.ManagedLifetime.test_line_and_incremental_multipart_buffers_are_managed test_payload.PayloadTests.test_http_parts test_p08_r2_policy.Policy.test_owner_approved_capacity_overrides_are_host_bound_and_r2_only 2>&1 | tee "$RUNNER_TEMP/p08-r2-e2e.log"
       - name: Remove isolated source import pin
         if: always()
         run: |
