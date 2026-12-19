@@ -25337,7 +25337,7 @@
   },
   "p09": {
     "revision": "P09-NATIVE-HTTP-STREAM-PROBE-01",
-    "status": "DEFINED_NATIVE_EARLY_PARSE_AND_PULL_BACKPRESSURE_PROOF_PASS_BOTH_OS; READY_FOR_INDEPENDENT_REVIEW",
+    "status": "P09_PROOF_IMPLEMENTED_CI_PASS; INDEPENDENT_REVIEW_PENDING",
     "evidence": {
       "branch_head": "11b7728ab4234749c6134e93f07c0f19bb9d3835",
       "test_commit": "63d7d206a6d99615baa7b6514e2fee681250f67e",
@@ -25364,6 +25364,12 @@
       "No claim of progressive delivery to the external caller, aggregate memory bound, or cancellation behavior is made.",
       "This is developer CI evidence, not independent L3 review or formal P09 acceptance."
     ],
-    "next": "Independent review of the P09 proof and its declared limits; merge this P09 change into the PR22 branch only after review. PR22 remains open for the remaining mission tasks."
+    "next": "Independent review of the P09 proof and its declared limits; merge this P09 change into the PR22 branch only after review. PR22 remains open for the remaining mission tasks.",
+    "pull_request": {
+      "number": 28,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/pull/28",
+      "base": "mission/post-r17-valid-domain-implementation",
+      "state": "OPEN_READY_FOR_INDEPENDENT_REVIEW"
+    }
   }
 }
