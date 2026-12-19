@@ -1155,7 +1155,8 @@ def iter_json_parts(chunks,opts,maximum):
                 check(not closing and not part)
                 started=True
                 return None
-            check(part.data.endswith(b"\r\n") and count<maximum)
+            check(len(part)>=2 and part.data[len(part)-2]==13 and part.data[len(part)-1]==10
+                  and count<maximum)
             raw=part.copy(0,len(part)-2)
             message=BytesParser(policy=policy.strict).parsebytes(raw)
             check(not message.defects and not message.is_multipart()
