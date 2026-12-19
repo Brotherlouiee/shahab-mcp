@@ -180,3 +180,43 @@ class ManagedLifetime(unittest.TestCase):
         a.observe_returned(external,"native peer")
         a.close_managed()
         self.assertTrue(a.receipt("r2","c",outcome="ok")["managed_verified"])
+
+    def test_explicit_fallback_copy_pre_reservation(self):
+        # Observable Core copies of third-party backing, distinct from
+        # opaque native memory. This is a direct lifetime witness, not a
+        # claim about native envelope admission or whole-format coverage.
+        import hashlib,json,struct
+        import flatbuffers
+        from shahab_mcp_core.read_payload import pack_bounded
+        from shahab_mcp_core.read_resources import owned_bytes
+        row={"q":"سلام"}
+        raw=row["q"].encode("utf-8")
+        bson_ref=struct.pack("<i",13+len(raw))+b"\x02q\x00"+struct.pack("<i",1+len(raw))+raw+b"\x00\x00"
+        schema={"kind":"record","fields":[{"name":"q","type":"text"}]}
+        typed=dict(schema=schema,sha256=hashlib.sha256(json.dumps(schema,sort_keys=True,separators=(",",":")).encode()).hexdigest(),depth=3,items=4,bytes=128)
+        def flat_ref(force):
+            b=flatbuffers.Builder(0);b.ForceDefaults(force)
+            offset=b.CreateString(row["q"]);b.StartObject(1)
+            b.PrependUOffsetTRelativeSlot(0,offset,0);b.Finish(b.EndObject())
+            return bytes(b.Output())
+        for kind,opts,reference in (("bson",{},bson_ref),("flatbuffers",{"fields":["q"]},flat_ref(False)),("flatbuffers",typed,flat_ref(True))):
+            n=len(reference)
+            self.assertEqual(pack_bounded(kind,row,opts,n),reference)
+            for cap in (n,n+1):
+                with self.subTest(kind=kind,typed="schema" in opts,cap=cap):
+                    b=R2Budget(dict(codec_input_bytes_total=100,codec_output_bytes_total=100,managed_live_bytes=cap),admitted_envelope={"fixture":True})
+                    token=b.activate()
+                    try:
+                        if cap==n:
+                            with self.assertRaises(ValueError):pack_bounded(kind,row,opts,n)
+                            self.assertEqual((b.live,b.peak),(0,0))
+                        else:
+                            actual=pack_bounded(kind,row,opts,n)
+                            self.assertEqual(actual,reference)
+                            self.assertIs(owned_bytes(actual),actual)
+                            self.assertEqual((b.live,b.peak),(n+1,n+1))
+                            alias=memoryview(actual);del actual
+                            b.collect_copies();self.assertEqual(b.live,n+1)
+                            alias.release();del alias
+                            b.collect_copies();self.assertEqual(b.live,0)
+                    finally:b.close_managed();b.deactivate(token)
