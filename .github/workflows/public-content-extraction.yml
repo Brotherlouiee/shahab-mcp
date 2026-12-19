@@ -1,0 +1,113 @@
+name: Public content extraction isolated candidate
+on:
+  push:
+    branches: [fix/public-content-extraction]
+    paths:
+      - 'mcp core/src/shahab_mcp_core/parsers.py'
+      - 'mcp core/src/shahab_mcp_core/content.py'
+      - 'mcp core/tests_candidate/test_public_content_extraction.py'
+      - 'mcp core/pyproject.toml'
+      - 'mcp core/scripts/post_candidate.py'
+      - 'mcp core/scripts/unified_local_runtime.py'
+      - 'mcp core/scripts/test_host_authority.py'
+      - 'mcp core/tests_candidate/test_mission_public_get.py'
+      - 'mcp core/requirements-0.2.7.dev15.lock'
+      - '.github/workflows/public-content-extraction.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalog-dev14-wheel
+          run-id: 50352795836
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/canonical-dev14
+      - name: Provision unchanged dependency lock and exact old wheel
+        run: |
+          set -euo pipefail
+          python -B -c "from pathlib import Path; import os,hashlib; root=Path(os.environ['RUNNER_TEMP'])/'canonical-dev14'; w,=root.rglob('shahab_mcp_core-0.2.7.dev14-py3-none-any.whl'); m,=root.rglob('wheel-0.2.7.dev14-manifest.json'); assert hashlib.sha256(w.read_bytes()).hexdigest()=='72f2699fbf99cec26e174baea8fce1955130ff3a6f715268309311430bc24f1b'; assert hashlib.sha256(m.read_bytes()).hexdigest()=='7748c55211320ac08ce8e4b3263041f62c2d21ca50682fa72ef904061985779c'; assert hashlib.sha256(Path('requirements-0.2.7.dev14.lock').read_bytes()).hexdigest()=='ae49d57c9269e19dd8f2739a30c338b5cd381b4982db8652f0c66c73b7e36b06'; assert Path('requirements-0.2.7.dev15.lock').read_bytes().splitlines()[2:]==Path('requirements-0.2.7.dev14.lock').read_bytes().splitlines()[2:]"
+          python -m venv .catalog-venv
+          PY=.catalog-venv/bin/python
+          "$PY" -m pip download --only-binary=:all: --dest "$RUNNER_TEMP/catalog-wheelhouse" -r requirements-0.2.7.dev15.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-index --find-links "$RUNNER_TEMP/catalog-wheelhouse" --only-binary=:all: -r requirements-0.2.7.dev15.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-deps "$(find "$RUNNER_TEMP/canonical-dev14" -name 'shahab_mcp_core-0.2.7.dev14-py3-none-any.whl' -type f)"
+          "$PY" -m pip check
+      - name: Prove exact old wheel fails the two extraction regressions
+        run: |
+          set -euo pipefail
+          .catalog-venv/bin/python -I -B -c "import unittest,sys,importlib.metadata as md; assert md.version('shahab-mcp-core')=='0.2.7.dev14'; sys.path.insert(0,'tests_candidate'); from test_public_content_extraction import PublicContentRegressionTests as T; suite=unittest.TestSuite([T('test_query_filename_candidates'),T('test_labeled_short_contact')]); result=unittest.TextTestRunner(verbosity=2).run(suite); traces=[t for _,t in result.failures]; assert result.testsRun==2 and len(traces)==2 and not result.errors and any('bare query filename candidates must be discovered' in t for t in traces) and any('explicitly labeled short contact must be discovered' in t for t in traces); print('BASELINE_REPRODUCED: 2/2 expected extraction failures')"
+      - name: Build exact isolated candidate, verify installed bytes and fix regression
+        run: |
+          set -euo pipefail
+          PY=.catalog-venv/bin/python
+          mkdir -p dist reports/POST-READ-UNIFIED
+          SOURCE_DATE_EPOCH=0 "$PY" -m pip wheel --no-deps --no-build-isolation --wheel-dir dist .
+          "$PY" -I -B -c "import sys,json; sys.path.insert(0,'scripts'); import post_candidate as p; p.MANIFEST.write_text(json.dumps(p.manifest(),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')"
+          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev15-py3-none-any.whl
+          "$PY" -m pip check
+          "$PY" -I -B -c "import sys,json; sys.path[:0]=['scripts','tests_candidate']; from test_r01_launcher import artifact; from run_post_candidate import verify; pins=artifact(); verify(**pins); print(json.dumps(pins)); open('dist/public-content-dev15-pins.json','w',encoding='utf-8').write(json.dumps(pins,indent=2)+'\n')"
+          "$PY" -I -B -c "import sys,unittest; sys.path.insert(0,'tests_candidate'); from test_public_content_extraction import PublicContentRegressionTests; result=unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(PublicContentRegressionTests)); assert result.testsRun==4 and result.wasSuccessful()"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-content-dev15-wheel
+          path: |
+            mcp core/dist/shahab_mcp_core-0.2.7.dev15-py3-none-any.whl
+            mcp core/dist/public-content-dev15-pins.json
+            mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev15-manifest.json
+            mcp core/requirements-0.2.7.dev15.lock
+          if-no-files-found: error
+  regression:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-content-dev15-wheel
+          path: ${{ runner.temp }}/public-content-dev15
+      - name: Verify identical candidate artifact in isolated environment
+        run: |
+          set -euo pipefail
+          mkdir -p dist reports/POST-READ-UNIFIED
+          python -B -c "from pathlib import Path; import os,json,hashlib,shutil; root=Path(os.environ['RUNNER_TEMP'])/'public-content-dev15'; pin,=root.rglob('public-content-dev15-pins.json'); pins=json.loads(pin.read_bytes()); w,=root.rglob('shahab_mcp_core-0.2.7.dev15-py3-none-any.whl'); m,=root.rglob('wheel-0.2.7.dev15-manifest.json'); l,=root.rglob('requirements-0.2.7.dev15.lock'); assert pins['version']=='0.2.7.dev15' and all(hashlib.sha256(p.read_bytes()).hexdigest()==pins[k] for k,p in [('wheel',w),('manifest',m),('lock',l)]); assert l.read_bytes()==Path(l.name).read_bytes(); shutil.copyfile(w,Path('dist')/w.name); shutil.copyfile(m,Path('reports/POST-READ-UNIFIED')/m.name)"
+          python -m venv .catalog-venv
+          if [[ -f .catalog-venv/Scripts/python.exe ]]; then PY=.catalog-venv/Scripts/python.exe; else PY=.catalog-venv/bin/python; fi
+          "$PY" -m pip download --only-binary=:all: --dest "$RUNNER_TEMP/catalog-wheelhouse" -r requirements-0.2.7.dev15.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-index --find-links "$RUNNER_TEMP/catalog-wheelhouse" --only-binary=:all: -r requirements-0.2.7.dev15.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          "$PY" -m pip install --no-deps dist/shahab_mcp_core-0.2.7.dev15-py3-none-any.whl
+          "$PY" -m pip check
+          "$PY" -I -B -c "import sys; sys.path[:0]=['scripts','tests_candidate']; from test_r01_launcher import artifact; from run_post_candidate import verify; verify(**artifact()); print(artifact())"
+      - name: Category regression and existing multibank integration suite (no bank network)
+        run: |
+          set -euo pipefail
+          if [[ -f .catalog-venv/Scripts/python.exe ]]; then PY=.catalog-venv/Scripts/python.exe; else PY=.catalog-venv/bin/python; fi
+          "$PY" -I -B -c "import sys,unittest; sys.path[:0]=['scripts','tests_candidate']; loader=unittest.defaultTestLoader; from test_catalog_category_identity import CategoryIdentityTests; from test_public_content_extraction import PublicContentRegressionTests; suite=unittest.TestSuite([loader.loadTestsFromTestCase(PublicContentRegressionTests),loader.loadTestsFromTestCase(CategoryIdentityTests),loader.discover('tests_candidate',pattern='test_mission*.py')]); result=unittest.TextTestRunner(verbosity=2).run(suite); raise SystemExit(not result.wasSuccessful())"

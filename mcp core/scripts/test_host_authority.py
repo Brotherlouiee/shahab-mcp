@@ -9,7 +9,7 @@ import re
 import tempfile
 import threading
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 from uuid import uuid4
@@ -21,6 +21,12 @@ from shahab_mcp_core.source import SourceClient
 SELECTED = "read_selected_destination"
 SEED = "read_source"
 VERSION = 1
+
+
+def _catalog_observation_time():
+    # Match SourceClient's UTC observation clock and timestamp representation.
+    # In particular, do not mix datetime.now with time.time for these bounds.
+    return datetime.now(timezone.utc).timestamp()
 
 
 def digest(path):
@@ -566,7 +572,7 @@ class Host:
                     key = (owner,row["catalog_parent"])
                     if a["outcome"] == "response":
                         self.catalog_parents[key] = dict(index=row["index"], count=n,
-                                                         started=row["started"], ended=time.time())
+                                                         started=row["started"], ended=_catalog_observation_time())
                     else:
                         self.catalog_parents.pop(key, None)
                 del self.active[token]
@@ -607,7 +613,7 @@ class Host:
                     and any(r.get("parent_evidence") == "same_session" and r["parent"] == url
                             for r in p.get("catalog_reads", []))):
                 self.catalog_parents.pop((owner,url), None)
-                self.active[token].update(catalog_parent=url, started=time.time())
+                self.active[token].update(catalog_parent=url, started=_catalog_observation_time())
             self.log("reserved", index=self.requests, worker=owner, operation=op, method=verb,
                      destination=hashlib.sha256(url.encode()).hexdigest(), ceiling=limit)
             return token
