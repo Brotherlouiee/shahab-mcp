@@ -23386,8 +23386,8 @@
               {
                 "id": 155484500435,
                 "name": "candidate-probes (windows-latest)",
-                "status": "in_progress",
-                "conclusion": null
+                "status": "completed",
+                "conclusion": "success"
               },
               {
                 "id": 155484501050,
@@ -23397,6 +23397,16 @@
               }
             ],
             "raw": [
+              {
+                "job": 155484500435,
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-18T21:56:03.8376136Z test_deadline_and_cancel_codec_checkpoint_preserves_actual_consumption (test_p08_r2_policy.Policy.test_deadline_and_cancel_codec_checkpoint_preserves_actual_consumption) ... R2_INTERRUPTED_CODEC deadline_before_work {} []",
+                  "2026-12-18T21:56:03.8381484Z R2_INTERRUPTED_CODEC deadline_during_encode {'codec_input_bytes_total': 41, 'codec_output_bytes_total': 10} [{'dispatch_index': None, 'step_id': None, 'direction': 'encode', 'stage_index': 0, 'codec': 'gzip', 'input_bytes': 41, 'output_bytes': 10, 'outcome': 'failed'}]",
+                  "2026-12-18T21:56:03.8387041Z R2_INTERRUPTED_CODEC cancel_during_decode {'codec_input_bytes_total': 83, 'codec_output_bytes_total': 16384} [{'dispatch_index': None, 'step_id': None, 'direction': 'decode', 'stage_index': 0, 'codec': 'gzip', 'input_bytes': 83, 'output_bytes': 16384, 'outcome': 'failed'}]",
+                  "2026-12-18T21:56:03.8391003Z Ran 1 test in 0.001s"
+                ]
+              },
               {
                 "job": 155484501050,
                 "conclusion": "success",
@@ -23412,11 +23422,1047 @@
               {
                 "id": 17269883184,
                 "name": "p08-r2-e2e-Linux",
-                "digest": "sha256:e9f08d9f2c4b5638677734c1701a10544391fc64e4ead6666f04a3b2c02afc8b"
+                "digest": "sha256:e9f08d9f2c4b5638677734c1701a10544391fc64e4ead6666f04a3b2c02afc8b",
+                "expired": false
+              },
+              {
+                "id": 17268889575,
+                "name": "p08-r2-e2e-Windows",
+                "digest": "sha256:1cc00d0309343152ea5cbb021b3df1715e2f4d5c5345153b1ffe84b44bb326f1",
+                "expired": false
               }
             ]
           },
-          "remaining": "Full flow dispatch prevention for each codec-interruption fixture and independent two-sided mutation crosswalk remain unresolved; retain existing tests and separate L3."
+          "remaining": "See residual_closure_v1_0: complete guarded interruption dispatch witness, partial worker-loss X and independent effectiveness."
+        }
+      },
+      "residual_closure_v1_0": {
+        "date": "2026-12-19",
+        "status": "PARTIAL_EXECUTION_OPEN_Q07_AND_L3",
+        "criterion_sha256": "37ec3454b7120a61ec506a58147cbb4c0781e2d33c48ac607f1b74b7b4ce523f",
+        "criterion_pin_commit": "a334df962f6772909d3afe5c02a3e56118932295",
+        "historical_head": "20ec11718b95bb94d7d2adb8b9c2ce47eeeb5173",
+        "candidate_source_change": {
+          "path": "mcp core/scripts/resource_runtime.py",
+          "commit": "216f3f6e5994919c89a72508a99399486ab62a03",
+          "blob": "b424c494b3f98c028909569be2a828ff19ae4666",
+          "reason": "Linux cgroup memory.events.max counts pressure/attempts handled by reclaim, not itself OOM. Preserve native limit readback, runtime membership, completion, native cleanup, oom, oom_kill and oom_group_kill. No tolerance or policy change.",
+          "reference": "https://docs.kernel.org/admin-guide/cgroup-v2.html#memory-interface-files",
+          "impact": "Linux-only successful completion predicate; prior Windows results unaffected, unsuccessful interruption and managed-lifetime controls unchanged. Linux actual successful reclaim and actual OOM retested only."
+        },
+        "runs": [
+          {
+            "run": 50463245942,
+            "head": "db435bf20df83a07370d498d570a960716557731",
+            "scope": "Old Linux false-rejection diagnostic failed as intended; three interrupted actual flow subcases pass on each OS, no repetition required.",
+            "python": "3.12",
+            "dependencies": "locked requirements; isolated source imports",
+            "jobs": [
+              {
+                "id": 155707409511,
+                "name": "candidate-probes (windows-latest)",
+                "status": "completed",
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-19T08:06:22.3395289Z test_interrupted_flow_has_no_unauthorized_dispatch (test_p08_r2_e2e.GatedR2.test_interrupted_flow_has_no_unauthorized_dispatch) ... R2_INTERRUPTED_FLOW {\"case\": \"deadline_before\", \"result\": {\"dispatches\": [], \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\", \"second_error\": \"blocked\"}, \"receipt\": {\"version\": 1, \"run\": \"tmpvovh8j3a\", \"contract\": \"search\", \"outcome\": \"failed\", \"stage_records\": [], \"policy_sha256\": \"773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2\", \"codec_input_bytes_total\": 0, \"codec_output_bytes_total\": 0, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 0, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"transport/native codec and document parser allocation lifetime\"], \"native_admission\": {\"run\": \"tmpvovh8j3a\", \"contract\": \"search\", \"policy_sha256\": \"773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2\", \"backend\": \"windows_job_commit\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": false}, \"host_requests\": 0, \"used\": 0, \"reserved\": 0, \"settled\": []}",
+                  "2026-12-19T08:06:23.0157929Z R2_INTERRUPTED_FLOW {\"case\": \"deadline_encode\", \"result\": {\"dispatches\": [], \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\", \"second_error\": \"blocked\"}, \"receipt\": {\"version\": 1, \"run\": \"tmp79wy6x5n\", \"contract\": \"search\", \"outcome\": \"failed\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 10, \"outcome\": \"failed\"}], \"policy_sha256\": \"773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2\", \"codec_input_bytes_total\": 16, \"codec_output_bytes_total\": 10, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 34, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\"], \"native_admission\": {\"run\": \"tmp79wy6x5n\", \"contract\": \"search\", \"policy_sha256\": \"773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2\", \"backend\": \"windows_job_commit\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": false}, \"host_requests\": 0, \"used\": 0, \"reserved\": 0, \"settled\": []}",
+                  "2026-12-19T08:06:24.0988259Z R2_INTERRUPTED_FLOW {\"case\": \"cancel_decode\", \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 71, \"same_object\": true, \"directly_charged\": false}, \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\", \"second_error\": \"blocked\"}, \"receipt\": {\"version\": 1, \"run\": \"tmp4xvunscp\", \"contract\": \"search\", \"outcome\": \"failed\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 71, \"output_bytes\": 48, \"outcome\": \"failed\"}], \"policy_sha256\": \"773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2\", \"codec_input_bytes_total\": 123, \"codec_output_bytes_total\": 125, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 186, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmp4xvunscp\", \"contract\": \"search\", \"policy_sha256\": \"773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2\", \"backend\": \"windows_job_commit\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": false}, \"host_requests\": 1, \"used\": 0, \"reserved\": 0, \"settled\": [{\"event\": \"settled\", \"run\": \"tmp4xvunscp\", \"timestamp\": 1797667583.9888318, \"remaining\": 9, \"consumed\": 0, \"outstanding\": 0, \"available\": 65536, \"index\": 1, \"count\": 0, \"outcome\": \"transport_error\"}]}",
+                  "2026-12-19T08:06:24.0993500Z Ran 1 test in 2.404s",
+                  "2026-12-19T08:06:24.0993666Z OK"
+                ]
+              },
+              {
+                "id": 155707409839,
+                "name": "candidate-probes (ubuntu-latest)",
+                "status": "completed",
+                "conclusion": "failure",
+                "observations": [
+                  "2026-12-19T08:06:11.2667788Z test_reclaim_is_not_failed_settlement (test_p08_r2_e2e.GatedR2.test_reclaim_is_not_failed_settlement) ... R2_RECLAIM_PROBE {\"result\": {\"dispatches\": [41], \"reclaim_file_bytes\": 201326592, \"borrowed_peer_backing\": {\"bytes\": 71, \"same_object\": true, \"directly_charged\": false}, \"actual_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}, \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\"}, \"receipt\": {\"version\": 1, \"run\": \"tmptw6bnrb4\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 71, \"output_bytes\": 48, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 48, \"output_bytes\": 39, \"outcome\": \"complete\"}], \"policy_sha256\": \"2ab55f8118c1aad3a65be2541ce403c4ffab4dabd1d8f3b32e0ff2b27c303a7f\", \"codec_input_bytes_total\": 171, \"codec_output_bytes_total\": 164, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 243, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmptw6bnrb4\", \"contract\": \"search\", \"policy_sha256\": \"2ab55f8118c1aad3a65be2541ce403c4ffab4dabd1d8f3b32e0ff2b27c303a7f\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}, \"native\": {\"backend\": \"linux_cgroup_v2\", \"memory_max\": \"134217728\", \"swap_max\": \"0\", \"current_bytes\": 36777984, \"peak_bytes\": 134217728, \"events\": {\"low\": 0, \"high\": 0, \"max\": 599, \"oom\": 0, \"oom_kill\": 0, \"oom_group_kill\": 0, \"sock_throttled\": 0}, \"members\": [2288], \"metric\": \"cgroup charged memory; transient overshoot possible\"}}",
+                  "2026-12-19T08:06:11.8334901Z test_interrupted_flow_has_no_unauthorized_dispatch (test_p08_r2_e2e.GatedR2.test_interrupted_flow_has_no_unauthorized_dispatch) ... R2_INTERRUPTED_FLOW {\"case\": \"deadline_before\", \"result\": {\"dispatches\": [], \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\", \"second_error\": \"blocked\"}, \"receipt\": {\"version\": 1, \"run\": \"tmpooetl655\", \"contract\": \"search\", \"outcome\": \"failed\", \"stage_records\": [], \"policy_sha256\": \"74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392\", \"codec_input_bytes_total\": 0, \"codec_output_bytes_total\": 0, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 0, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"transport/native codec and document parser allocation lifetime\"], \"native_admission\": {\"run\": \"tmpooetl655\", \"contract\": \"search\", \"policy_sha256\": \"74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": false}, \"host_requests\": 0, \"used\": 0, \"reserved\": 0, \"settled\": []}",
+                  "2026-12-19T08:06:12.4344189Z R2_INTERRUPTED_FLOW {\"case\": \"deadline_encode\", \"result\": {\"dispatches\": [], \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\", \"second_error\": \"blocked\"}, \"receipt\": {\"version\": 1, \"run\": \"tmpshsvc5ro\", \"contract\": \"search\", \"outcome\": \"failed\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 10, \"outcome\": \"failed\"}], \"policy_sha256\": \"74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392\", \"codec_input_bytes_total\": 16, \"codec_output_bytes_total\": 10, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 34, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\"], \"native_admission\": {\"run\": \"tmpshsvc5ro\", \"contract\": \"search\", \"policy_sha256\": \"74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": false}, \"host_requests\": 0, \"used\": 0, \"reserved\": 0, \"settled\": []}",
+                  "2026-12-19T08:06:13.4945057Z R2_INTERRUPTED_FLOW {\"case\": \"cancel_decode\", \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 71, \"same_object\": true, \"directly_charged\": false}, \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\", \"second_error\": \"blocked\"}, \"receipt\": {\"version\": 1, \"run\": \"tmprila3lta\", \"contract\": \"search\", \"outcome\": \"failed\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 71, \"output_bytes\": 48, \"outcome\": \"failed\"}], \"policy_sha256\": \"74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392\", \"codec_input_bytes_total\": 123, \"codec_output_bytes_total\": 125, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 186, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmprila3lta\", \"contract\": \"search\", \"policy_sha256\": \"74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": false}, \"host_requests\": 1, \"used\": 0, \"reserved\": 0, \"settled\": [{\"event\": \"settled\", \"run\": \"tmprila3lta\", \"timestamp\": 1797667573.443389, \"remaining\": 9, \"consumed\": 0, \"outstanding\": 0, \"available\": 65536, \"index\": 1, \"count\": 0, \"outcome\": \"transport_error\"}]}",
+                  "2026-12-19T08:06:13.4964116Z Ran 2 tests in 5.690s",
+                  "2026-12-19T08:06:13.4964381Z FAILED (errors=1)"
+                ]
+              }
+            ],
+            "artifacts": [
+              {
+                "id": 17299951730,
+                "name": "p08-r2-e2e-Windows",
+                "digest": "sha256:2b58ecdb48820261cc0abbf5ec48eb8a837278f51dc25250710673c1d2352c16",
+                "expired": false
+              },
+              {
+                "id": 17298974943,
+                "name": "p08-r2-e2e-Linux",
+                "digest": "sha256:490fa8a971083b270b2507146c97658fc75f13479929c9ca21df4972bc92e90d",
+                "expired": false
+              }
+            ]
+          },
+          {
+            "run": 50463482991,
+            "head": "423952d56f94b1c8285807549795c7beabd87104",
+            "scope": "Linux corrected positive reclaim and actual OOM negative; both OS disposable 8193-field diagnostic with restored original source.",
+            "python": "3.12",
+            "dependencies": "locked requirements; isolated source imports",
+            "jobs": [
+              {
+                "id": 155708164469,
+                "name": "candidate-probes (ubuntu-latest)",
+                "status": "completed",
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-19T08:08:37.5628918Z test_reclaim_is_not_failed_settlement (test_p08_r2_e2e.GatedR2.test_reclaim_is_not_failed_settlement) ... R2_RECLAIM_PROBE {\"result\": {\"dispatches\": [41], \"reclaim_file_bytes\": 201326592, \"borrowed_peer_backing\": {\"bytes\": 71, \"same_object\": true, \"directly_charged\": false}, \"actual_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}, \"open_backing_ownership\": [], \"returned_status\": \"ok\", \"returned_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}}, \"receipt\": {\"version\": 1, \"run\": \"tmpvwo4l7be\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 71, \"output_bytes\": 48, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 48, \"output_bytes\": 39, \"outcome\": \"complete\"}], \"policy_sha256\": \"2ab55f8118c1aad3a65be2541ce403c4ffab4dabd1d8f3b32e0ff2b27c303a7f\", \"codec_input_bytes_total\": 171, \"codec_output_bytes_total\": 164, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 243, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmpvwo4l7be\", \"contract\": \"search\", \"policy_sha256\": \"2ab55f8118c1aad3a65be2541ce403c4ffab4dabd1d8f3b32e0ff2b27c303a7f\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}, \"native\": {\"backend\": \"linux_cgroup_v2\", \"memory_max\": \"134217728\", \"swap_max\": \"0\", \"current_bytes\": 37826560, \"peak_bytes\": 134217728, \"events\": {\"low\": 0, \"high\": 0, \"max\": 294, \"oom\": 0, \"oom_kill\": 0, \"oom_group_kill\": 0, \"sock_throttled\": 0}, \"members\": [2507], \"metric\": \"cgroup charged memory; transient overshoot possible\"}}",
+                  "2026-12-19T08:08:38.8991050Z test_oom_child_bars_positive_settlement (test_p08_r2_e2e.GatedR2.test_oom_child_bars_positive_settlement) ... R2_OOM_CHILD_PROBE {\"result\": {\"dispatches\": [41], \"oom_child_returncode\": -9, \"borrowed_peer_backing\": {\"bytes\": 71, \"same_object\": true, \"directly_charged\": false}, \"actual_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}, \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\"}, \"receipt\": {\"version\": 1, \"run\": \"tmph1a3amly\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 71, \"output_bytes\": 48, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 48, \"output_bytes\": 39, \"outcome\": \"complete\"}], \"policy_sha256\": \"2ab55f8118c1aad3a65be2541ce403c4ffab4dabd1d8f3b32e0ff2b27c303a7f\", \"codec_input_bytes_total\": 171, \"codec_output_bytes_total\": 164, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 243, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmph1a3amly\", \"contract\": \"search\", \"policy_sha256\": \"2ab55f8118c1aad3a65be2541ce403c4ffab4dabd1d8f3b32e0ff2b27c303a7f\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}, \"native\": {\"backend\": \"linux_cgroup_v2\", \"memory_max\": \"134217728\", \"swap_max\": \"0\", \"current_bytes\": 37728256, \"peak_bytes\": 134217728, \"events\": {\"low\": 0, \"high\": 0, \"max\": 37, \"oom\": 1, \"oom_kill\": 1, \"oom_group_kill\": 0, \"sock_throttled\": 0}, \"members\": [2512], \"metric\": \"cgroup charged memory; transient overshoot possible\"}}",
+                  "2026-12-19T08:08:38.9008183Z Ran 2 tests in 3.365s",
+                  "2026-12-19T08:08:38.9008518Z OK",
+                  "2026-12-19T08:08:38.9913365Z DIAGNOSTIC_ONLY a271623ecc474784dabada5060830adad0b3af7046d5d44a667bc1dce802a9b4 dc03527c5a1c0ba71a37d04eda2435be1d99ec4795c72ea13634015c6b25b222",
+                  "2026-12-19T08:08:41.2113479Z test_fields_capacity_diagnostic (test_p08_r2_e2e.GatedR2.test_fields_capacity_diagnostic) ... R2_FIELDS_CAPACITY_DIAGNOSTIC {\"fields\": 8193, \"request_bytes\": 32816, \"request_sha256\": \"2ad66a7eb03a0c957b771f1ae266af4ee3dd5bdbbf52cc27118d2b23b92cddcd\", \"managed_peak\": 65634, \"native\": {\"backend\": \"linux_cgroup_v2\", \"memory_max\": \"536870912\", \"swap_max\": \"0\", \"current_bytes\": 39194624, \"peak_bytes\": 69496832, \"events\": {\"low\": 0, \"high\": 0, \"max\": 0, \"oom\": 0, \"oom_kill\": 0, \"oom_group_kill\": 0, \"sock_throttled\": 0}, \"members\": [2536], \"metric\": \"cgroup charged memory; transient overshoot possible\"}}",
+                  "2026-12-19T08:08:41.2134071Z Ran 1 test in 1.552s",
+                  "2026-12-19T08:08:41.2134272Z OK"
+                ]
+              },
+              {
+                "id": 155708164688,
+                "name": "candidate-probes (windows-latest)",
+                "status": "completed",
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-19T08:08:59.8151879Z DIAGNOSTIC_ONLY a271623ecc474784dabada5060830adad0b3af7046d5d44a667bc1dce802a9b4 dc03527c5a1c0ba71a37d04eda2435be1d99ec4795c72ea13634015c6b25b222",
+                  "2026-12-19T08:09:02.3598023Z test_fields_capacity_diagnostic (test_p08_r2_e2e.GatedR2.test_fields_capacity_diagnostic) ... R2_FIELDS_CAPACITY_DIAGNOSTIC {\"fields\": 8193, \"request_bytes\": 32816, \"request_sha256\": \"2ad66a7eb03a0c957b771f1ae266af4ee3dd5bdbbf52cc27118d2b23b92cddcd\", \"managed_peak\": 65634, \"native\": {\"backend\": \"windows_job_commit\", \"job_limit_bytes\": 536870912, \"historical_peak_bytes\": 83996672, \"active_processes\": 1, \"metric\": \"Job committed-memory limit; historical peak may include rejected attempt\"}}",
+                  "2026-12-19T08:09:02.3755519Z Ran 1 test in 1.506s",
+                  "2026-12-19T08:09:02.3755693Z OK"
+                ]
+              }
+            ],
+            "artifacts": [
+              {
+                "id": 17300315268,
+                "name": "p08-r2-e2e-Linux",
+                "digest": "sha256:2f21acfacff092488148face35893f23231353ed1e0747680f21e2e56d3dde2e",
+                "expired": false
+              },
+              {
+                "id": 17299509565,
+                "name": "p08-r2-e2e-Windows",
+                "digest": "sha256:bb8f3cd2847220f550151810baa04d441ecea769bd01b18c1fb3b9b28d634434",
+                "expired": false
+              }
+            ]
+          },
+          {
+            "run": 50463734900,
+            "head": "f9fb7ea6a1d48e5dc07e7503a55c66c866b83b2e",
+            "scope": "Exact pinned boundary and malformed policy checks with actual Host raw boundary; both OS success.",
+            "python": "3.12",
+            "dependencies": "locked requirements; isolated source imports",
+            "jobs": [
+              {
+                "id": 155708956410,
+                "name": "candidate-probes (ubuntu-latest)",
+                "status": "completed",
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-19T08:11:16.5616182Z test_pinned_remaining_codec_boundaries (test_p08_r2_policy.Policy.test_pinned_remaining_codec_boundaries) ... ok",
+                  "2026-12-19T08:11:16.5618576Z test_missing_and_unknown_r2_members_fail_closed (test_p08_r2_policy.Policy.test_missing_and_unknown_r2_members_fail_closed) ... ok",
+                  "2026-12-19T08:11:16.5620239Z Ran 2 tests in 0.001s",
+                  "2026-12-19T08:11:16.5620447Z OK",
+                  "2026-12-19T08:11:18.5120630Z test_pinned_raw_boundary (test_p08_r2_e2e.GatedR2.test_pinned_raw_boundary) ... R2_RAW_BOUNDARY {\"limit\": 67, \"result\": {\"dispatches\": [41], \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\"}, \"receipt\": {\"version\": 1, \"run\": \"tmp3ip_l_4a\", \"contract\": \"search\", \"outcome\": \"failed\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}], \"policy_sha256\": \"b0f52c58b2f1a242b585107cfe351d0518f8d195f1eff7581f627bcfb3b0e2b4\", \"codec_input_bytes_total\": 52, \"codec_output_bytes_total\": 77, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 138, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\"], \"native_admission\": {\"run\": \"tmp3ip_l_4a\", \"contract\": \"search\", \"policy_sha256\": \"b0f52c58b2f1a242b585107cfe351d0518f8d195f1eff7581f627bcfb3b0e2b4\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": false}, \"wire\": {\"event\": \"wire_accounting\", \"run\": \"tmp3ip_l_4a\", \"timestamp\": 1797667878.4592638, \"remaining\": 9, \"consumed\": 0, \"outstanding\": 0, \"available\": 65536, \"index\": 1, \"encoded_response\": 67, \"outbound\": 41, \"streams\": 1}}",
+                  "2026-12-19T08:11:19.3702891Z R2_RAW_BOUNDARY {\"limit\": 68, \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 68, \"same_object\": true, \"directly_charged\": false}, \"actual_projection\": {\"status\": \"ok\", \"items\": [{\"name\": \"sample\"}]}, \"open_backing_ownership\": [], \"returned_status\": \"ok\", \"returned_projection\": {\"status\": \"ok\", \"items\": [{\"name\": \"sample\"}]}}, \"receipt\": {\"version\": 1, \"run\": \"tmp65j74nge\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"deflate\", \"input_bytes\": 68, \"output_bytes\": 61, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"gzip\", \"input_bytes\": 61, \"output_bytes\": 41, \"outcome\": \"complete\"}], \"policy_sha256\": \"b0f52c58b2f1a242b585107cfe351d0518f8d195f1eff7581f627bcfb3b0e2b4\", \"codec_input_bytes_total\": 181, \"codec_output_bytes_total\": 179, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 257, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmp65j74nge\", \"contract\": \"search\", \"policy_sha256\": \"b0f52c58b2f1a242b585107cfe351d0518f8d195f1eff7581f627bcfb3b0e2b4\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}, \"wire\": {\"event\": \"wire_accounting\", \"run\": \"tmp65j74nge\", \"timestamp\": 1797667879.3247526, \"remaining\": 9, \"consumed\": 41, \"outstanding\": 0, \"available\": 65495, \"index\": 1, \"encoded_response\": 68, \"outbound\": 41, \"streams\": 1}}",
+                  "2026-12-19T08:11:20.2249393Z R2_RAW_BOUNDARY {\"limit\": 69, \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 68, \"same_object\": true, \"directly_charged\": false}, \"actual_projection\": {\"status\": \"ok\", \"items\": [{\"name\": \"sample\"}]}, \"open_backing_ownership\": [], \"returned_status\": \"ok\", \"returned_projection\": {\"status\": \"ok\", \"items\": [{\"name\": \"sample\"}]}}, \"receipt\": {\"version\": 1, \"run\": \"tmp3qrtq5i0\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"deflate\", \"input_bytes\": 68, \"output_bytes\": 61, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"gzip\", \"input_bytes\": 61, \"output_bytes\": 41, \"outcome\": \"complete\"}], \"policy_sha256\": \"b0f52c58b2f1a242b585107cfe351d0518f8d195f1eff7581f627bcfb3b0e2b4\", \"codec_input_bytes_total\": 181, \"codec_output_bytes_total\": 179, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 257, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmp3qrtq5i0\", \"contract\": \"search\", \"policy_sha256\": \"b0f52c58b2f1a242b585107cfe351d0518f8d195f1eff7581f627bcfb3b0e2b4\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}, \"wire\": {\"event\": \"wire_accounting\", \"run\": \"tmp3qrtq5i0\", \"timestamp\": 1797667880.1786666, \"remaining\": 9, \"consumed\": 41, \"outstanding\": 0, \"available\": 65495, \"index\": 1, \"encoded_response\": 68, \"outbound\": 41, \"streams\": 1}}",
+                  "2026-12-19T08:11:20.2255228Z Ran 1 test in 2.579s",
+                  "2026-12-19T08:11:20.2255353Z OK"
+                ]
+              },
+              {
+                "id": 155708956631,
+                "name": "candidate-probes (windows-latest)",
+                "status": "completed",
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-19T08:11:49.1141815Z test_pinned_remaining_codec_boundaries (test_p08_r2_policy.Policy.test_pinned_remaining_codec_boundaries) ... ok",
+                  "2026-12-19T08:11:49.1143132Z test_missing_and_unknown_r2_members_fail_closed (test_p08_r2_policy.Policy.test_missing_and_unknown_r2_members_fail_closed) ... ok",
+                  "2026-12-19T08:11:49.1144690Z Ran 2 tests in 0.001s",
+                  "2026-12-19T08:11:49.1145102Z OK",
+                  "2026-12-19T08:11:51.6763714Z test_pinned_raw_boundary (test_p08_r2_e2e.GatedR2.test_pinned_raw_boundary) ... R2_RAW_BOUNDARY {\"limit\": 67, \"result\": {\"dispatches\": [41], \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\"}, \"receipt\": {\"version\": 1, \"run\": \"tmp18v2lqyf\", \"contract\": \"search\", \"outcome\": \"failed\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}], \"policy_sha256\": \"d813dd226ae52dced14703d4aef2af667ab319343a27f8a62d766fe99f665054\", \"codec_input_bytes_total\": 52, \"codec_output_bytes_total\": 77, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 138, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\"], \"native_admission\": {\"run\": \"tmp18v2lqyf\", \"contract\": \"search\", \"policy_sha256\": \"d813dd226ae52dced14703d4aef2af667ab319343a27f8a62d766fe99f665054\", \"backend\": \"windows_job_commit\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": false}, \"wire\": {\"event\": \"wire_accounting\", \"run\": \"tmp18v2lqyf\", \"timestamp\": 1797667911.580126, \"remaining\": 9, \"consumed\": 0, \"outstanding\": 0, \"available\": 65536, \"index\": 1, \"encoded_response\": 67, \"outbound\": 41, \"streams\": 1}}",
+                  "2026-12-19T08:11:53.2028135Z R2_RAW_BOUNDARY {\"limit\": 68, \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 68, \"same_object\": true, \"directly_charged\": false}, \"actual_projection\": {\"status\": \"ok\", \"items\": [{\"name\": \"sample\"}]}, \"open_backing_ownership\": [], \"returned_status\": \"ok\", \"returned_projection\": {\"status\": \"ok\", \"items\": [{\"name\": \"sample\"}]}}, \"receipt\": {\"version\": 1, \"run\": \"tmps7u00zuz\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"deflate\", \"input_bytes\": 68, \"output_bytes\": 61, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"gzip\", \"input_bytes\": 61, \"output_bytes\": 41, \"outcome\": \"complete\"}], \"policy_sha256\": \"d813dd226ae52dced14703d4aef2af667ab319343a27f8a62d766fe99f665054\", \"codec_input_bytes_total\": 181, \"codec_output_bytes_total\": 179, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 257, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmps7u00zuz\", \"contract\": \"search\", \"policy_sha256\": \"d813dd226ae52dced14703d4aef2af667ab319343a27f8a62d766fe99f665054\", \"backend\": \"windows_job_commit\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}, \"wire\": {\"event\": \"wire_accounting\", \"run\": \"tmps7u00zuz\", \"timestamp\": 1797667913.1122599, \"remaining\": 9, \"consumed\": 41, \"outstanding\": 0, \"available\": 65495, \"index\": 1, \"encoded_response\": 68, \"outbound\": 41, \"streams\": 1}}",
+                  "2026-12-19T08:11:54.7500200Z R2_RAW_BOUNDARY {\"limit\": 69, \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 68, \"same_object\": true, \"directly_charged\": false}, \"actual_projection\": {\"status\": \"ok\", \"items\": [{\"name\": \"sample\"}]}, \"open_backing_ownership\": [], \"returned_status\": \"ok\", \"returned_projection\": {\"status\": \"ok\", \"items\": [{\"name\": \"sample\"}]}}, \"receipt\": {\"version\": 1, \"run\": \"tmpey1akybh\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"deflate\", \"input_bytes\": 68, \"output_bytes\": 61, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"gzip\", \"input_bytes\": 61, \"output_bytes\": 41, \"outcome\": \"complete\"}], \"policy_sha256\": \"d813dd226ae52dced14703d4aef2af667ab319343a27f8a62d766fe99f665054\", \"codec_input_bytes_total\": 181, \"codec_output_bytes_total\": 179, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 257, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmpey1akybh\", \"contract\": \"search\", \"policy_sha256\": \"d813dd226ae52dced14703d4aef2af667ab319343a27f8a62d766fe99f665054\", \"backend\": \"windows_job_commit\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}, \"wire\": {\"event\": \"wire_accounting\", \"run\": \"tmpey1akybh\", \"timestamp\": 1797667914.670682, \"remaining\": 9, \"consumed\": 41, \"outstanding\": 0, \"available\": 65495, \"index\": 1, \"encoded_response\": 68, \"outbound\": 41, \"streams\": 1}}",
+                  "2026-12-19T08:11:54.7514196Z Ran 1 test in 4.663s",
+                  "2026-12-19T08:11:54.7514616Z OK"
+                ]
+              }
+            ],
+            "artifacts": [
+              {
+                "id": 17299907928,
+                "name": "p08-r2-e2e-Windows",
+                "digest": "sha256:ddeef42fcc91689086d704fc18447baf081320f42aced41915731c51f6fe6257",
+                "expired": false
+              },
+              {
+                "id": 17299773533,
+                "name": "p08-r2-e2e-Linux",
+                "digest": "sha256:6b7cb8ff225cc758212be364e748296623823acf9f5d5c94a90ad18a8104becb",
+                "expired": false
+              }
+            ]
+          },
+          {
+            "run": 50464153733,
+            "head": "4e615ec62cae1b47d9fed3c57a340d3a372d3d7f",
+            "scope": "Both OS disposable wire diagnostics: 5 layers, ratio 1001 valid at 105058/105, same payload ratio 1000 denied; original production source restored. No cap change.",
+            "python": "3.12",
+            "dependencies": "locked requirements; isolated source imports",
+            "jobs": [
+              {
+                "id": 155710264279,
+                "name": "candidate-probes (windows-latest)",
+                "status": "completed",
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-19T08:16:20.7122796Z BASELINE_WIRE_LIMITS_REJECT",
+                  "2026-12-19T08:16:20.8067931Z DIAGNOSTIC_ONLY ecabeb51503862ff3246cb2dc588f8f7c5eda17e3da53f801d5b90ef8c4a4474 608ed3c6d6e1d795af56b2f53bab7883c085a53b6801d849ef050ddb476945b3",
+                  "2026-12-19T08:16:23.5001212Z test_layers_and_ratio_capacity_diagnostics (test_p08_r2_e2e.GatedR2.test_layers_and_ratio_capacity_diagnostics) ... R2_WIRE_CAPACITY_DIAGNOSTIC {\"case\": \"layers_5\", \"raw\": 122, \"final\": 39, \"stage_outputs\": [99, 90, 67, 60, 39], \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 122, \"same_object\": true, \"directly_charged\": false}, \"actual_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}, \"open_backing_ownership\": [], \"returned_status\": \"ok\", \"returned_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}}, \"receipt\": {\"version\": 1, \"run\": \"tmpn4lmr4wf\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 122, \"output_bytes\": 99, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 99, \"output_bytes\": 90, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 2, \"codec\": \"gzip\", \"input_bytes\": 90, \"output_bytes\": 67, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 3, \"codec\": \"deflate\", \"input_bytes\": 67, \"output_bytes\": 60, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 4, \"codec\": \"gzip\", \"input_bytes\": 60, \"output_bytes\": 39, \"outcome\": \"complete\"}], \"policy_sha256\": \"3ba2627fb9bf95af6ff3dcce317e62bf062c879a06aca178e6708af39b21a35f\", \"codec_input_bytes_total\": 490, \"codec_output_bytes_total\": 432, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 447, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmpn4lmr4wf\", \"contract\": \"search\", \"policy_sha256\": \"3ba2627fb9bf95af6ff3dcce317e62bf062c879a06aca178e6708af39b21a35f\", \"backend\": \"windows_job_commit\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}, \"native\": {\"backend\": \"windows_job_commit\", \"job_limit_bytes\": 536870912, \"historical_peak_bytes\": 87416832, \"active_processes\": 1, \"metric\": \"Job committed-memory limit; historical peak may include rejected attempt\"}}",
+                  "2026-12-19T08:16:25.1449061Z R2_WIRE_CAPACITY_DIAGNOSTIC {\"case\": \"ratio_1001\", \"raw\": 105, \"final\": 105058, \"stage_outputs\": [179, 105058], \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 105, \"same_object\": true, \"directly_charged\": false}, \"actual_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}, \"open_backing_ownership\": [], \"returned_status\": \"ok\", \"returned_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}}, \"receipt\": {\"version\": 1, \"run\": \"tmp78k_yus0\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 105, \"output_bytes\": 179, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 179, \"output_bytes\": 105058, \"outcome\": \"complete\"}], \"policy_sha256\": \"62f5d1a610b0af7eeacc3fda85ecf65e995e06846a888077c64efec9957a87e1\", \"codec_input_bytes_total\": 336, \"codec_output_bytes_total\": 105314, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 210446, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmp78k_yus0\", \"contract\": \"search\", \"policy_sha256\": \"62f5d1a610b0af7eeacc3fda85ecf65e995e06846a888077c64efec9957a87e1\", \"backend\": \"windows_job_commit\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}, \"native\": {\"backend\": \"windows_job_commit\", \"job_limit_bytes\": 536870912, \"historical_peak_bytes\": 87154688, \"active_processes\": 1, \"metric\": \"Job committed-memory limit; historical peak may include rejected attempt\"}}",
+                  "2026-12-19T08:16:26.7822791Z R2_WIRE_CAPACITY_DIAGNOSTIC {\"case\": \"ratio_1000\", \"raw\": 105, \"final\": 105058, \"stage_outputs\": [179, 105058], \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 105, \"same_object\": true, \"directly_charged\": false}, \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\"}, \"receipt\": {\"version\": 1, \"run\": \"tmplgz6e_as\", \"contract\": \"search\", \"outcome\": \"failed\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 105, \"output_bytes\": 179, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 179, \"output_bytes\": 105001, \"outcome\": \"failed\"}], \"policy_sha256\": \"62f5d1a610b0af7eeacc3fda85ecf65e995e06846a888077c64efec9957a87e1\", \"codec_input_bytes_total\": 336, \"codec_output_bytes_total\": 105257, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 170866, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmplgz6e_as\", \"contract\": \"search\", \"policy_sha256\": \"62f5d1a610b0af7eeacc3fda85ecf65e995e06846a888077c64efec9957a87e1\", \"backend\": \"windows_job_commit\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": false}, \"native\": {\"backend\": \"windows_job_commit\", \"job_limit_bytes\": 536870912, \"historical_peak_bytes\": 86720512, \"active_processes\": 1, \"metric\": \"Job committed-memory limit; historical peak may include rejected attempt\"}}",
+                  "2026-12-19T08:16:26.7833318Z Ran 1 test in 4.994s",
+                  "2026-12-19T08:16:26.7833506Z OK"
+                ]
+              },
+              {
+                "id": 155710264497,
+                "name": "candidate-probes (ubuntu-latest)",
+                "status": "completed",
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-19T08:15:54.0523531Z BASELINE_WIRE_LIMITS_REJECT",
+                  "2026-12-19T08:15:54.1019421Z DIAGNOSTIC_ONLY ecabeb51503862ff3246cb2dc588f8f7c5eda17e3da53f801d5b90ef8c4a4474 608ed3c6d6e1d795af56b2f53bab7883c085a53b6801d849ef050ddb476945b3",
+                  "2026-12-19T08:15:55.9188849Z test_layers_and_ratio_capacity_diagnostics (test_p08_r2_e2e.GatedR2.test_layers_and_ratio_capacity_diagnostics) ... R2_WIRE_CAPACITY_DIAGNOSTIC {\"case\": \"layers_5\", \"raw\": 122, \"final\": 39, \"stage_outputs\": [99, 90, 67, 60, 39], \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 122, \"same_object\": true, \"directly_charged\": false}, \"actual_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}, \"open_backing_ownership\": [], \"returned_status\": \"ok\", \"returned_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}}, \"receipt\": {\"version\": 1, \"run\": \"tmpl97ysj3_\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 122, \"output_bytes\": 99, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 99, \"output_bytes\": 90, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 2, \"codec\": \"gzip\", \"input_bytes\": 90, \"output_bytes\": 67, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 3, \"codec\": \"deflate\", \"input_bytes\": 67, \"output_bytes\": 60, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 4, \"codec\": \"gzip\", \"input_bytes\": 60, \"output_bytes\": 39, \"outcome\": \"complete\"}], \"policy_sha256\": \"e2e2b9058cf7e6fafa744d7c42f223939b3bb1ec821ba76883cfb317c5ed0117\", \"codec_input_bytes_total\": 490, \"codec_output_bytes_total\": 432, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 447, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmpl97ysj3_\", \"contract\": \"search\", \"policy_sha256\": \"e2e2b9058cf7e6fafa744d7c42f223939b3bb1ec821ba76883cfb317c5ed0117\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}, \"native\": {\"backend\": \"linux_cgroup_v2\", \"memory_max\": \"536870912\", \"swap_max\": \"0\", \"current_bytes\": 37363712, \"peak_bytes\": 69877760, \"events\": {\"low\": 0, \"high\": 0, \"max\": 0, \"oom\": 0, \"oom_kill\": 0, \"oom_group_kill\": 0, \"sock_throttled\": 0}, \"members\": [2552], \"metric\": \"cgroup charged memory; transient overshoot possible\"}}",
+                  "2026-12-19T08:15:56.8613787Z R2_WIRE_CAPACITY_DIAGNOSTIC {\"case\": \"ratio_1001\", \"raw\": 105, \"final\": 105058, \"stage_outputs\": [179, 105058], \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 105, \"same_object\": true, \"directly_charged\": false}, \"actual_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}, \"open_backing_ownership\": [], \"returned_status\": \"ok\", \"returned_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}}, \"receipt\": {\"version\": 1, \"run\": \"tmpi981v6hx\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 105, \"output_bytes\": 179, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 179, \"output_bytes\": 105058, \"outcome\": \"complete\"}], \"policy_sha256\": \"8ef180f86b329ad5d3fcf726d7be351f405e3e4100c50f54ec6ff204de885ac6\", \"codec_input_bytes_total\": 336, \"codec_output_bytes_total\": 105314, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 210446, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmpi981v6hx\", \"contract\": \"search\", \"policy_sha256\": \"8ef180f86b329ad5d3fcf726d7be351f405e3e4100c50f54ec6ff204de885ac6\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}, \"native\": {\"backend\": \"linux_cgroup_v2\", \"memory_max\": \"536870912\", \"swap_max\": \"0\", \"current_bytes\": 37683200, \"peak_bytes\": 69877760, \"events\": {\"low\": 0, \"high\": 0, \"max\": 0, \"oom\": 0, \"oom_kill\": 0, \"oom_group_kill\": 0, \"sock_throttled\": 0}, \"members\": [2557], \"metric\": \"cgroup charged memory; transient overshoot possible\"}}",
+                  "2026-12-19T08:15:57.7908057Z R2_WIRE_CAPACITY_DIAGNOSTIC {\"case\": \"ratio_1000\", \"raw\": 105, \"final\": 105058, \"stage_outputs\": [179, 105058], \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 105, \"same_object\": true, \"directly_charged\": false}, \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\"}, \"receipt\": {\"version\": 1, \"run\": \"tmpnbvug14g\", \"contract\": \"search\", \"outcome\": \"failed\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 105, \"output_bytes\": 179, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 179, \"output_bytes\": 105001, \"outcome\": \"failed\"}], \"policy_sha256\": \"8ef180f86b329ad5d3fcf726d7be351f405e3e4100c50f54ec6ff204de885ac6\", \"codec_input_bytes_total\": 336, \"codec_output_bytes_total\": 105257, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 170866, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmpnbvug14g\", \"contract\": \"search\", \"policy_sha256\": \"8ef180f86b329ad5d3fcf726d7be351f405e3e4100c50f54ec6ff204de885ac6\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": false}, \"native\": {\"backend\": \"linux_cgroup_v2\", \"memory_max\": \"536870912\", \"swap_max\": \"0\", \"current_bytes\": 37715968, \"peak_bytes\": 70004736, \"events\": {\"low\": 0, \"high\": 0, \"max\": 0, \"oom\": 0, \"oom_kill\": 0, \"oom_group_kill\": 0, \"sock_throttled\": 0}, \"members\": [2562], \"metric\": \"cgroup charged memory; transient overshoot possible\"}}",
+                  "2026-12-19T08:15:57.7927026Z Ran 1 test in 2.917s",
+                  "2026-12-19T08:15:57.7927465Z OK"
+                ]
+              }
+            ],
+            "artifacts": [
+              {
+                "id": 17300301731,
+                "name": "p08-r2-e2e-Windows",
+                "digest": "sha256:16a793b0af4f77c8d57442692a2aa16dec5fdea98073d0b040f78f4df6c0783e",
+                "expired": false
+              },
+              {
+                "id": 17299908579,
+                "name": "p08-r2-e2e-Linux",
+                "digest": "sha256:83dbafdb5c1514efe954dd2f554098880fa0521025f00b8ec744487bb28f2dab",
+                "expired": false
+              }
+            ]
+          }
+        ],
+        "topology": {
+          "status": "OPEN_ACTUAL_SHARED_HOST_AUTHORITY_GAP",
+          "source": "mcp core/scripts/run_20q_acceptance.py:200–209",
+          "blob": "3d939df351000bfb31492c29b9f9612c090727f6",
+          "finding": "Actual capture launches RuntimeController.from_rules with cgroup_parent if provided but not shared_capacity. Independent processes have separate pools/native envelopes, no proof of disjoint host resources or coordinated admission. Explicit shared pool proof from 50352440543 remains valid in its reference-host scope.",
+          "q07": "Owner and independent review requested for trusted scope-specific capacity and atomic interprocess reservations with release only after verified cleanup; no arbitrary totals or concurrency cap; do not extend to independently proven resources. New configuration authority awaits Q07."
+        },
+        "capacity": {
+          "classification": "17 enforced historical maxima distinct from defaults, no affirmative independent numerical necessity/capacity basis established; depth and ratio intersect control semantics which are preserved. No production cap removal authorized.",
+          "rows": [
+            {
+              "dimension": "steps",
+              "value": 256,
+              "source": "read_fields.py:9–22; read_plan.py:308",
+              "behavior": "plan steps",
+              "proposal": "Host work/dispatch budget; independently bounded plan validation",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
+              "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
+              "evidence": "Historic 19 steps, 44 dispatch; no >256 witness",
+              "proposed_validation_and_effect": "Host work/dispatch/deadline; valid >256 and exceeded approved work denied; bounded validation."
+            },
+            {
+              "dimension": "cookies",
+              "value": 256,
+              "source": "read_fields.py:9–22; read_plan.py:308",
+              "behavior": "cookie entries",
+              "proposal": "Host cookie-state bytes/count under scope/security",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
+              "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
+              "evidence": "Historic 24 cookies; no >256 witness",
+              "proposed_validation_and_effect": "Host cookie-state count/bytes, same scope/domain/path; valid >256 and over-cap invalid denied."
+            },
+            {
+              "dimension": "bindings",
+              "value": 4096,
+              "source": "read_fields.py:9–22; read_plan.py:423",
+              "behavior": "bindings per step",
+              "proposal": "Host count and bytes",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
+              "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
+              "evidence": "Historic 55 bindings; no >4096 witness",
+              "proposed_validation_and_effect": "Host count/work/bytes; expanded valid and exceeded budget denied, preserve binding/schema."
+            },
+            {
+              "dimension": "pages",
+              "value": 2048,
+              "source": "read_fields.py:9–22; read_plan.py:299",
+              "behavior": "page count",
+              "proposal": "Host aggregate dispatch, deadline, page budget",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
+              "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
+              "evidence": "Historic 26 pages; no >2048 witness",
+              "proposed_validation_and_effect": "Host page/aggregate dispatch/deadline; valid expanded and over-budget denial, no live traffic."
+            },
+            {
+              "dimension": "fields",
+              "value": 8192,
+              "source": "read_fields.py:9–22,136,272; read_plan.py:320",
+              "behavior": "field expansion/spec/filter count",
+              "proposal": "Host explicit field and representation work/bytes; see diagnostic",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
+              "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
+              "evidence": "50463482991 both OS: 8193 baseline rejection; disposable legal guarded Host/Core/native, 32816-byte independent urllib oracle SHA256 2ad66a7eb03a0c957b771f1ae266af4ee3dd5bdbbf52cc27118d2b23b92cddcd, managed peak65634 live0. Original restored.",
+              "proposed_validation_and_effect": "Replace only R2 trusted resources.fields numerical ceiling by approved count plus representation/work/native limits; retain legacy; verify >8192 and rejection above trusted policy, invalid field semantics unchanged."
+            },
+            {
+              "dimension": "request",
+              "value": 16777216,
+              "source": "read_fields.py:9–22,137,307,322–323; read_plan.py:299,872–875",
+              "behavior": "representation/request bytes",
+              "proposal": "Host representation/outbound/native and managed bounds",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
+              "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
+              "evidence": "Historic 65536 bytes, exact representation/encode counters, no >16MiB witness",
+              "proposed_validation_and_effect": "Host representation, encoding work, outbound, managed/native. Legal >16MiB and one-byte over approved budget; preserve formats/security."
+            },
+            {
+              "dimension": "depth",
+              "value": 48,
+              "source": "read_fields.py:9–22,256,267; read_plan.py:541",
+              "behavior": "schema/structural depth",
+              "proposal": "bounded traversal and stack capacity; coordinate P10 scope decision; no arbitrary transfer",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "classification": "NUMERICAL_STRUCTURAL_GUARD_REQUIRES_SCOPE_AND_CAPACITY_REVIEW",
+              "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
+              "evidence": "No independent >48 traversal proof; recursion/security and P10 boundary",
+              "proposed_validation_and_effect": "Keep guard pending scope Q07; bounded traversal/stack capacity, representative valid and invalid depth; no P10."
+            },
+            {
+              "dimension": "records",
+              "value": 100000,
+              "source": "read_fields.py:9–22 resources.records; read_plan.py:1022,1198; read_flow.py:331; read_projection.py:177; read_result.py:237,254; read_thrift.py:29; read_asn1.py:41; read_legacy.py:24; read_binary_typed.py:15",
+              "behavior": "record budget",
+              "proposal": "Host records/work/output/native bounds",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
+              "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
+              "evidence": "No >100000 witness across affected parsers",
+              "proposed_validation_and_effect": "Host records/work/output/native, legal >100000 and reject exceeded approved budget; parser safety unchanged."
+            },
+            {
+              "dimension": "ttl",
+              "value": 300,
+              "source": "read_plan.py:298; read_flow.py:243",
+              "behavior": "TTL and legacy flow deadline",
+              "proposal": "Host trusted monotonic deadline; retain legacy default",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
+              "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
+              "evidence": "Native watchdog and interruption verified; no >300 configured scope test",
+              "proposed_validation_and_effect": "Trusted monotonic expiry/deadline; preserve legacy TTL; controlled clock valid >300 and expiry denial."
+            },
+            {
+              "dimension": "response",
+              "value": 20000000,
+              "source": "read_plan.py:298; read_flow.py:64",
+              "behavior": "per-response bytes",
+              "proposal": "Host approved response and codec limits",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
+              "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
+              "evidence": "Exact final 40/41/42, real successful R2; no >20m",
+              "proposed_validation_and_effect": "Host final bytes + codec/native; legal >20m and exceeded limit."
+            },
+            {
+              "dimension": "aggregate",
+              "value": 20000000,
+              "source": "read_plan.py:309; read_flow.py:293",
+              "behavior": "aggregate response bytes",
+              "proposal": "Host cumulative response budget",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
+              "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
+              "evidence": "Cumulative accounting demonstrated; no >20m",
+              "proposed_validation_and_effect": "Host aggregate response budget across requests; valid cumulative >20m and exceeded total."
+            },
+            {
+              "dimension": "outbound",
+              "value": 100000000,
+              "source": "read_plan.py:304",
+              "behavior": "outbound quota",
+              "proposal": "Host outbound cumulative budget",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
+              "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
+              "evidence": "Exact encoded dispatch counts, not >100m",
+              "proposed_validation_and_effect": "Host cumulative outbound reservation/settlement; fixture valid >100m and over-budget denial before dispatch."
+            },
+            {
+              "dimension": "raw",
+              "value": 100000000,
+              "source": "read_plan.py:304",
+              "behavior": "raw quota",
+              "proposal": "Host raw cumulative budget",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
+              "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
+              "evidence": "Raw 67/68/69 real E2E; no >100m aggregate",
+              "proposed_validation_and_effect": "Host cumulative raw reservation/read bound; fixture valid >100m and unauthorized aggregate deny."
+            },
+            {
+              "dimension": "streams",
+              "value": 4096,
+              "source": "read_plan.py:304",
+              "behavior": "streams quota",
+              "proposal": "Host capacity and cumulative dispatch budget",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
+              "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
+              "evidence": "44 historic dispatch; no >4096",
+              "proposed_validation_and_effect": "Host cumulative streams/dispatch and deadline; authorized >4096 fixture count and refusal beyond scope."
+            },
+            {
+              "dimension": "layers",
+              "value": 4,
+              "source": "read_wire.py:81–83",
+              "behavior": "codec layers",
+              "proposal": "Host ordered layer inventory, codec work and native envelope",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
+              "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
+              "evidence": "50464153733 both OS: baseline rejects 5 layers; disposable legal response raw122, independent ordered stage outputs 99/90/67/60/39, verified settlement; restore original",
+              "proposed_validation_and_effect": "Replace only R2 historical layer max by exact Host-approved ordered inventory and bounded validation, known codecs, stage/aggregate work, native; legacy max unchanged; prove excessive or wrong inventory denied."
+            },
+            {
+              "dimension": "ratio_max",
+              "value": 1000,
+              "source": "read_wire.py:83–84",
+              "behavior": "maximum configurable expansion ratio",
+              "proposal": "Do not remove ratio check; assess numerical maximum separately with independent security/capacity basis",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "classification": "UNJUSTIFIED_NUMERICAL_MAXIMUM_DISTINCT_FROM_SECURITY_PREDICATE",
+              "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
+              "evidence": "50464153733 both OS: baseline rejects 1001; temporary 1001 admits raw105 final105058; identical data ratio1000 fails verified predicate. Original source restored.",
+              "proposed_validation_and_effect": "Retain security ratio predicate; only R2 maximum configuration replaced by Host-authorized ratio under independent byte/work/native; preserve legacy max. Prove valid ratio under approved setting and same payload rejected below ratio."
+            },
+            {
+              "dimension": "raw_limit_max",
+              "value": 20000000,
+              "source": "read_wire.py:83–84",
+              "behavior": "maximum raw wire bound",
+              "proposal": "Host per-step raw and cumulative budget",
+              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
+              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
+              "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
+              "evidence": "Real raw 67/68/69, no >20m",
+              "proposed_validation_and_effect": "Host per-step raw + cumulative budget; authorized >20m and over-budget denial, final ratio/decoded bounds unchanged."
+            }
+          ]
+        },
+        "remaining": [
+          "Trusted shared-host capacity authority for real standalone launchers, not reference pool.",
+          "Owner Q07 decisions and independent pin for historical-cap replacement. No removal or new defaults without approval.",
+          "T01 tool/server budget injection exact witness; T05 worker-loss X path; full independent two-sided mutation crosswalk, remaining format-specific/effectiveness gaps per case map.",
+          "Independent L3 and final owner acceptance; 7/21 remains. No release, live banking, merge, wheel rebuild, or P09."
+        ],
+        "case_map": [
+          {
+            "family": "P08-FIN-T01",
+            "case": "approved_exact_rule",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50394568736,
+            "scope": "actual positive",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T01",
+            "case": "malformed_or_missing_new_fields",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50463734900,
+            "scope": "exact absent/malformed",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T01",
+            "case": "unknown_keys_or_backend",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50463734900,
+            "scope": "unknown top/step/backend",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T01",
+            "case": "wrong_step_or_layer_inventory",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50463734900,
+            "scope": "wrong step/shape; prior stage vectors",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T01",
+            "case": "noninteger_boolean_negative_or_zero_backend",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50352440543,
+            "scope": "exact shape and legacy",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T01",
+            "case": "absent_runtime_authority",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50352440543,
+            "scope": "actual Host denial",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T01",
+            "case": "tool_or_server_budget_injection",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": [],
+            "scope": "exact injection witness missing",
+            "L1_L2_status": "PARTIAL",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T01",
+            "case": "legacy_no_new_assurance",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50352440543,
+            "scope": "legacy selector; Linux R2-only predicate changed",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T01",
+            "case": "same_payload_under_small_and_large",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50082589676,
+            "scope": "historical budget fixture, R2 all-axis not established",
+            "L1_L2_status": "PARTIAL",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "raw_67_68_69",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50463734900,
+            "scope": "actual Host 67 denied, 68/69 accepted",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "intermediate_60_61_62",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50463734900,
+            "scope": "pinned vectors",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "final_40_41_42",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50463734900,
+            "scope": "pinned vectors",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "intermediate_larger_than_final_21_22_23",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50352440543,
+            "scope": "prior exact vector",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "two_decode_inputs_257_258_259",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": [
+              50352440543,
+              50463734900
+            ],
+            "scope": "prior 257; new 258/259",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "two_decode_outputs_203_204_205",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50352440543,
+            "scope": "prior cumulative vector",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "ratio_93_94",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50463734900,
+            "scope": "pinned vector",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "failure_charge_no_reset",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": [
+              50352440543,
+              50463245942
+            ],
+            "scope": "stage/actual interruption",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "representation_and_encode_stage_independent_limits",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": [
+              50352440543,
+              50463245942
+            ],
+            "scope": "direct budget and actual E2E; exact completeness needs independent check",
+            "L1_L2_status": "PARTIAL",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T02",
+            "case": "existing_zstd_brotli_valid_invalid_vectors",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50352440543,
+            "scope": "prior compression; guarded format scope not independently established",
+            "L1_L2_status": "PARTIAL",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T03",
+            "case": "managed_copy_schedule_9_10_11",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50352440543,
+            "scope": "prior schedule",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T03",
+            "case": "actual_backing_growth_and_copy",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": [
+              50352440543,
+              50394568736
+            ],
+            "scope": "actual backing/retained 42 bytes",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T03",
+            "case": "two_run_isolation_and_host_aggregate",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50352440543,
+            "scope": "explicit pool; standalone shared scope gap",
+            "L1_L2_status": "PARTIAL",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T03",
+            "case": "failure_releases_only_unused_reservations",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": [
+              50394568736,
+              50395277543,
+              50463245942
+            ],
+            "scope": "atomic settlement/watchdog/interrupt",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T04",
+            "case": "windows_peak_discrepancy",
+            "lanes": [
+              "windows-native"
+            ],
+            "runs": 50098292064,
+            "scope": "prior measurement; Windows branch unchanged",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T04",
+            "case": "windows_prework_assignment_and_descendant_envelope",
+            "lanes": [
+              "windows-native"
+            ],
+            "runs": [
+              50352440543,
+              50395277543
+            ],
+            "scope": "native gate descendants watchdog",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T04",
+            "case": "linux_delegated_cgroup_envelope",
+            "lanes": [
+              "linux-delegated-cgroup"
+            ],
+            "runs": [
+              50352440543,
+              50463482991
+            ],
+            "scope": "native gate; real reclaim and OOM",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T04",
+            "case": "valid_native_codec_and_legacy_fallback",
+            "lanes": [
+              "windows-native",
+              "linux-delegated-cgroup"
+            ],
+            "runs": 50352440543,
+            "scope": "native and regression; full fallback scope check",
+            "L1_L2_status": "PARTIAL",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T04",
+            "case": "unknown_size_and_multiframe_zstd",
+            "lanes": [
+              "windows-native",
+              "linux-delegated-cgroup"
+            ],
+            "runs": [],
+            "scope": "related historical selector; exact guarded runtime witness not established",
+            "L1_L2_status": "PARTIAL",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T04",
+            "case": "oversized_native_and_cleanup",
+            "lanes": [
+              "windows-native",
+              "linux-delegated-cgroup"
+            ],
+            "runs": [
+              50352440543,
+              50463482991
+            ],
+            "scope": "native rejection and child OOM",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T04",
+            "case": "all_five_residual_path_guard_mapping",
+            "lanes": [
+              "windows-native",
+              "linux-delegated-cgroup"
+            ],
+            "runs": 50352440543,
+            "scope": "static five-path mapping and actual gzip/deflate/ordered/JSON; verify each guard effect",
+            "L1_L2_status": "PARTIAL",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T05",
+            "case": "deadline_before_work",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": [
+              50395557974,
+              50463245942
+            ],
+            "scope": "0 work and dispatch; second call blocked",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T05",
+            "case": "deadline_during_encode",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": [
+              50395557974,
+              50463245942
+            ],
+            "scope": "16/10 actual partial work; zero dispatch",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T05",
+            "case": "cancel_during_decode",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": [
+              50395557974,
+              50463245942
+            ],
+            "scope": "one 41-byte dispatch, raw71, work123/125; failure settles once",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T05",
+            "case": "noncooperative_native_worker",
+            "lanes": [
+              "windows-native",
+              "linux-delegated-cgroup"
+            ],
+            "runs": 50395277543,
+            "scope": "actual native parent/child watchdog",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T05",
+            "case": "failure_settlement_once",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": [
+              50394568736,
+              50463245942
+            ],
+            "scope": "actual failed settlement once",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T05",
+            "case": "unknown_consumption_after_worker_loss",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": [
+              50394568736,
+              50395277543
+            ],
+            "scope": "isolated X and native watchdog separately; active-reservation loss exact E2E absent",
+            "L1_L2_status": "PARTIAL",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T06",
+            "case": "same_valid_data_small_large",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50082589676,
+            "scope": "existing valid small/large fixture",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T06",
+            "case": "existing_ordered_and_large_contract_witness",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": [
+              50082589676,
+              50463482991
+            ],
+            "scope": "historical bounded large; additional disposable fields",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T06",
+            "case": "existing_security_denial_unchanged",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": 50082589676,
+            "scope": "prior denial unaffected by Linux-only success predicate",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T06",
+            "case": "capacity_replacement_if_approved",
+            "lanes": [
+              "windows-python3.12",
+              "linux-python3.12"
+            ],
+            "runs": [
+              50463482991,
+              50464153733
+            ],
+            "scope": "three controlled diagnostics only; pending Q07 and pin",
+            "L1_L2_status": "OPEN_Q07",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T01/T02/T03/T04 (T05 failure witness preserved)",
+            "case": "r2_e2e_settlement_valid",
+            "lanes": [
+              "windows-native",
+              "linux-delegated-cgroup"
+            ],
+            "runs": [
+              50394568736,
+              50463482991
+            ],
+            "scope": "real positive both OS, corrected Linux reclaim",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          },
+          {
+            "family": "P08-FIN-T01/T02/T03/T04 (T05 failure witness preserved)",
+            "case": "r2_e2e_settlement_invalid",
+            "lanes": [
+              "windows-native",
+              "linux-delegated-cgroup"
+            ],
+            "runs": [
+              50394568736,
+              50463482991
+            ],
+            "scope": "real retained 42B both OS and actual Linux OOM",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
+            "L3": "PENDING_INDEPENDENT_REVIEW"
+          }
+        ],
+        "tests": {
+          "interruption": "6189fb7ac8b0e654ed65c624e9687ff3ea00d617",
+          "linux_retest": "92c4ed20b504a7a80cdf352f39e185e6a16b14c5",
+          "policy_boundaries": "951c3188732a52f031103bfba8c54be94172d117",
+          "raw_boundary": "431dc197a65044d2f89de05db89417cb1906d10c",
+          "wire_diagnostics": "428424d9acdc8eea9da8b93c4303cd65ce6a5d68"
         }
       }
     }
