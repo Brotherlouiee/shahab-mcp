@@ -560,7 +560,8 @@ def pack(kind,value,opts):
         return msgpack.packb(value,use_bin_type=True)
     if kind=="bson":
         from bson import BSON
-        return bytes(BSON.encode(value))
+        from .read_resources import owned_bytes
+        return owned_bytes(BSON.encode(value))
     if kind=="protobuf":
         from google.protobuf.json_format import ParseDict
         return ParseDict(value,protobuf(opts)()).SerializeToString(deterministic=True)
