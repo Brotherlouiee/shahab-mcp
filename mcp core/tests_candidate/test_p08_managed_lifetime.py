@@ -220,3 +220,36 @@ class ManagedLifetime(unittest.TestCase):
                             alias.release();del alias
                             b.collect_copies();self.assertEqual(b.live,0)
                     finally:b.close_managed();b.deactivate(token)
+
+    def test_stream_sequence_direct_backing(self):
+        from shahab_mcp_core.read_payload import _SequenceReader,records
+        # 2-byte owned mutable backing (+terminator) and its explicit
+        # immutable 2-byte finish copy coexist: exact managed peak 6.
+        for kind in ("cbor-reader","json-seq"):
+            for cap in (5,6):
+                with self.subTest(kind=kind,cap=cap):
+                    b=R2Budget(dict(codec_input_bytes_total=100,codec_output_bytes_total=100,managed_live_bytes=cap),admitted_envelope={"fixture":True})
+                    token=b.activate()
+                    try:
+                        if kind=="cbor-reader":
+                            operation=lambda:_SequenceReader([b"ab"],2).read(2)
+                            expected=b"ab"
+                        else:
+                            operation=lambda:list(records("json-seq",[b"\x1e1\n"],3))
+                            expected=[1]
+                        if cap==5:
+                            with self.assertRaises(ValueError):operation()
+                            self.assertLessEqual(b.peak,5)
+                        else:
+                            result=operation()
+                            self.assertEqual(result,expected)
+                            self.assertEqual(b.peak,6)
+                            if kind=="cbor-reader":self.assertEqual(b.live,3)
+                            del result
+                        b.collect_copies()
+                        self.assertEqual(b.live,0)
+                    finally:b.close_managed();b.deactivate(token)
+        # Preserve the existing RS/pretty-printed/truncated contract; no new
+        # parser rules or count limits. The legacy selector is unchanged.
+        self.assertEqual(list(records("json-seq",[b"\x1e{\n",b'"q":1}\n\x1e',b"2\n"],32)),[{"q":1},2])
+        with self.assertRaises(ValueError):list(records("json-seq",[b"\x1e1"],2))
