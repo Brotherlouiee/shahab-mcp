@@ -23846,6 +23846,131 @@
                 "expired": false
               }
             ]
+          },
+          {
+            "run": 50482438131,
+            "head": "c8ca4670e493da826651070b270b7d790ae20dcd",
+            "scope": "Direct explicit BSON and flatbuffers simple/typed fallback copy pre-reservation. Exact external wire oracle; n rejects before direct backing allocation; n+1 accepted; alias dedup/lifetime/release and legacy exact bytes. Both OS. Untracked-copy and excessive alias-charge mutations detect both directions, original source restored. Direct managed witness, not itself native acceptance.",
+            "python": "3.12",
+            "dependencies": "locked requirements; isolated source imports",
+            "jobs": [
+              {
+                "id": 155767211109,
+                "name": "Linux",
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-19T11:35:46.5761367Z test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) ... ok",
+                  "2026-12-19T11:35:46.5763200Z OK",
+                  "2026-12-19T11:35:46.6138142Z \u001b[36;1mselector=\"test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation\"\u001b[0m",
+                  "2026-12-19T11:35:46.6484546Z R2_FALLBACK_MUTATION untracked_copy 1dd1d80d9b9d3779a019fb4e3c81cdf3163309b8156c2b17a99a4e2e0591d06d cb73f9c37b42ef3cf09e4de1c14685d32ac619d93fbe57a3322b11acbbe7fdc3",
+                  "2026-12-19T11:35:47.0515282Z test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) ... ",
+                  "2026-12-19T11:35:47.0516462Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='bson', typed=False, cap=21) ... FAIL",
+                  "2026-12-19T11:35:47.0517933Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='bson', typed=False, cap=22) ... FAIL",
+                  "2026-12-19T11:35:47.0519108Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=False, cap=36) ... FAIL",
+                  "2026-12-19T11:35:47.0520340Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=False, cap=37) ... FAIL",
+                  "2026-12-19T11:35:47.0521567Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=True, cap=36) ... FAIL",
+                  "2026-12-19T11:35:47.0522758Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=True, cap=37) ... FAIL",
+                  "2026-12-19T11:35:47.0523941Z FAIL: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='bson', typed=False, cap=21)",
+                  "2026-12-19T11:35:47.0529474Z   File \"/home/runner/work/shahab-mcp/shahab-mcp/mcp core/tests_candidate/test_p08_managed_lifetime.py\", line 211, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:35:47.0530688Z AssertionError: ValueError not raised",
+                  "2026-12-19T11:35:47.0531700Z FAIL: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='bson', typed=False, cap=22)",
+                  "2026-12-19T11:35:47.0533152Z   File \"/home/runner/work/shahab-mcp/shahab-mcp/mcp core/tests_candidate/test_p08_managed_lifetime.py\", line 217, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:35:47.0535602Z FAIL: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=False, cap=36)",
+                  "2026-12-19T11:35:47.0537167Z   File \"/home/runner/work/shahab-mcp/shahab-mcp/mcp core/tests_candidate/test_p08_managed_lifetime.py\", line 211, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:35:47.0538240Z AssertionError: ValueError not raised",
+                  "2026-12-19T11:35:47.0539048Z FAIL: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=False, cap=37)",
+                  "2026-12-19T11:35:47.0540536Z   File \"/home/runner/work/shahab-mcp/shahab-mcp/mcp core/tests_candidate/test_p08_managed_lifetime.py\", line 217, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:35:47.0542935Z FAIL: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=True, cap=36)",
+                  "2026-12-19T11:35:47.0544287Z   File \"/home/runner/work/shahab-mcp/shahab-mcp/mcp core/tests_candidate/test_p08_managed_lifetime.py\", line 211, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:35:47.0545327Z AssertionError: ValueError not raised",
+                  "2026-12-19T11:35:47.0546220Z FAIL: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=True, cap=37)",
+                  "2026-12-19T11:35:47.0547648Z   File \"/home/runner/work/shahab-mcp/shahab-mcp/mcp core/tests_candidate/test_p08_managed_lifetime.py\", line 217, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:35:47.0550011Z FAILED (failures=6)",
+                  "2026-12-19T11:35:47.0550206Z R2_FALLBACK_MUTATION_DETECTED untracked_copy",
+                  "2026-12-19T11:35:47.0550799Z R2_FALLBACK_MUTATION charge_existing_alias 1dd1d80d9b9d3779a019fb4e3c81cdf3163309b8156c2b17a99a4e2e0591d06d 4f135b92869e4218a2edcab8e7f8fdf0b09634823a1835f0feda9d40af8be12e",
+                  "2026-12-19T11:35:47.4758043Z test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) ... ",
+                  "2026-12-19T11:35:47.4758930Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='bson', typed=False, cap=22) ... ERROR",
+                  "2026-12-19T11:35:47.4759855Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=False, cap=37) ... ERROR",
+                  "2026-12-19T11:35:47.4760801Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=True, cap=37) ... ERROR",
+                  "2026-12-19T11:35:47.4762189Z ERROR: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='bson', typed=False, cap=22)",
+                  "2026-12-19T11:35:47.4763738Z   File \"/home/runner/work/shahab-mcp/shahab-mcp/mcp core/tests_candidate/test_p08_managed_lifetime.py\", line 216, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:35:47.4768996Z ValueError: invalid_read_contract",
+                  "2026-12-19T11:35:47.4769823Z ERROR: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=False, cap=37)",
+                  "2026-12-19T11:35:47.4771223Z   File \"/home/runner/work/shahab-mcp/shahab-mcp/mcp core/tests_candidate/test_p08_managed_lifetime.py\", line 216, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:35:47.4775933Z ValueError: invalid_read_contract",
+                  "2026-12-19T11:35:47.4776836Z ERROR: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=True, cap=37)",
+                  "2026-12-19T11:35:47.4778343Z   File \"/home/runner/work/shahab-mcp/shahab-mcp/mcp core/tests_candidate/test_p08_managed_lifetime.py\", line 216, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:35:47.4782971Z ValueError: invalid_read_contract",
+                  "2026-12-19T11:35:47.4783757Z FAILED (errors=3)",
+                  "2026-12-19T11:35:47.4783966Z R2_FALLBACK_MUTATION_DETECTED charge_existing_alias"
+                ]
+              },
+              {
+                "id": 155767210889,
+                "name": "Windows",
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-19T11:36:13.1321017Z test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) ... ok",
+                  "2026-12-19T11:36:13.1322963Z OK",
+                  "2026-12-19T11:36:13.1883632Z \u001b[36;1mselector=\"test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation\"\u001b[0m",
+                  "2026-12-19T11:36:13.2902931Z R2_FALLBACK_MUTATION untracked_copy 1dd1d80d9b9d3779a019fb4e3c81cdf3163309b8156c2b17a99a4e2e0591d06d cb73f9c37b42ef3cf09e4de1c14685d32ac619d93fbe57a3322b11acbbe7fdc3",
+                  "2026-12-19T11:36:13.9241227Z test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) ... ",
+                  "2026-12-19T11:36:13.9243308Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='bson', typed=False, cap=21) ... FAIL",
+                  "2026-12-19T11:36:13.9245615Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='bson', typed=False, cap=22) ... FAIL",
+                  "2026-12-19T11:36:13.9247954Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=False, cap=36) ... FAIL",
+                  "2026-12-19T11:36:13.9252782Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=False, cap=37) ... FAIL",
+                  "2026-12-19T11:36:13.9255296Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=True, cap=36) ... FAIL",
+                  "2026-12-19T11:36:13.9257623Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=True, cap=37) ... FAIL",
+                  "2026-12-19T11:36:13.9260899Z FAIL: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='bson', typed=False, cap=21)",
+                  "2026-12-19T11:36:13.9271415Z   File \"D:\\a\\shahab-mcp\\shahab-mcp\\mcp core\\tests_candidate\\test_p08_managed_lifetime.py\", line 211, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:36:13.9273864Z AssertionError: ValueError not raised",
+                  "2026-12-19T11:36:13.9275794Z FAIL: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='bson', typed=False, cap=22)",
+                  "2026-12-19T11:36:13.9279058Z   File \"D:\\a\\shahab-mcp\\shahab-mcp\\mcp core\\tests_candidate\\test_p08_managed_lifetime.py\", line 217, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:36:13.9284825Z FAIL: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=False, cap=36)",
+                  "2026-12-19T11:36:13.9288198Z   File \"D:\\a\\shahab-mcp\\shahab-mcp\\mcp core\\tests_candidate\\test_p08_managed_lifetime.py\", line 211, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:36:13.9290611Z AssertionError: ValueError not raised",
+                  "2026-12-19T11:36:13.9292557Z FAIL: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=False, cap=37)",
+                  "2026-12-19T11:36:13.9296696Z   File \"D:\\a\\shahab-mcp\\shahab-mcp\\mcp core\\tests_candidate\\test_p08_managed_lifetime.py\", line 217, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:36:13.9301954Z FAIL: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=True, cap=36)",
+                  "2026-12-19T11:36:13.9305857Z   File \"D:\\a\\shahab-mcp\\shahab-mcp\\mcp core\\tests_candidate\\test_p08_managed_lifetime.py\", line 211, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:36:13.9308231Z AssertionError: ValueError not raised",
+                  "2026-12-19T11:36:13.9310129Z FAIL: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=True, cap=37)",
+                  "2026-12-19T11:36:13.9313330Z   File \"D:\\a\\shahab-mcp\\shahab-mcp\\mcp core\\tests_candidate\\test_p08_managed_lifetime.py\", line 217, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:36:13.9318266Z FAILED (failures=6)",
+                  "2026-12-19T11:36:13.9318683Z R2_FALLBACK_MUTATION_DETECTED untracked_copy",
+                  "2026-12-19T11:36:13.9320137Z R2_FALLBACK_MUTATION charge_existing_alias 1dd1d80d9b9d3779a019fb4e3c81cdf3163309b8156c2b17a99a4e2e0591d06d 4f135b92869e4218a2edcab8e7f8fdf0b09634823a1835f0feda9d40af8be12e",
+                  "2026-12-19T11:36:14.5263923Z test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) ... ",
+                  "2026-12-19T11:36:14.5266217Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='bson', typed=False, cap=22) ... ERROR",
+                  "2026-12-19T11:36:14.5268437Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=False, cap=37) ... ERROR",
+                  "2026-12-19T11:36:14.5270742Z   test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=True, cap=37) ... ERROR",
+                  "2026-12-19T11:36:14.5273854Z ERROR: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='bson', typed=False, cap=22)",
+                  "2026-12-19T11:36:14.5277358Z   File \"D:\\a\\shahab-mcp\\shahab-mcp\\mcp core\\tests_candidate\\test_p08_managed_lifetime.py\", line 216, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:36:14.5288006Z ValueError: invalid_read_contract",
+                  "2026-12-19T11:36:14.5289951Z ERROR: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=False, cap=37)",
+                  "2026-12-19T11:36:14.5293296Z   File \"D:\\a\\shahab-mcp\\shahab-mcp\\mcp core\\tests_candidate\\test_p08_managed_lifetime.py\", line 216, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:36:14.5303064Z ValueError: invalid_read_contract",
+                  "2026-12-19T11:36:14.5304966Z ERROR: test_explicit_fallback_copy_pre_reservation (test_p08_managed_lifetime.ManagedLifetime.test_explicit_fallback_copy_pre_reservation) (kind='flatbuffers', typed=True, cap=37)",
+                  "2026-12-19T11:36:14.5308444Z   File \"D:\\a\\shahab-mcp\\shahab-mcp\\mcp core\\tests_candidate\\test_p08_managed_lifetime.py\", line 216, in test_explicit_fallback_copy_pre_reservation",
+                  "2026-12-19T11:36:14.5318962Z ValueError: invalid_read_contract",
+                  "2026-12-19T11:36:14.5319823Z FAILED (errors=3)",
+                  "2026-12-19T11:36:14.5320063Z R2_FALLBACK_MUTATION_DETECTED charge_existing_alias"
+                ]
+              }
+            ],
+            "artifacts": [
+              {
+                "id": 17307821081,
+                "name": "p08-r2-e2e-Windows",
+                "digest": "sha256:ef96a57d8d999c70a759296876c5148bd6ce5dde027fd6e921cadeba886d2112",
+                "expired": false
+              },
+              {
+                "id": 17306794132,
+                "name": "p08-r2-e2e-Linux",
+                "digest": "sha256:353f45a30169d5e1f6e82aa76abc3692fee7a9bf3d5f884f8412c6b7fa7a7ec1",
+                "expired": false
+              }
+            ]
           }
         ],
         "topology": {
@@ -24759,7 +24884,7 @@
           {
             "path": "payload/ParseDict/fallback",
             "status": "PARTIAL_EXPLICIT_DIRECT_COPIES_AND_BUFFER_GAP",
-            "scope": "Gate and opaque library object coverage traced; explicit Core copies in read_payload.py:563 BSON, read_binary.py:37 and read_binary_typed.py:148 FlatBuffers bytes(builder.Output()), read_legacy.py:79 AMF concatenation and read_payload.py direct streaming bytearray paths (765,895,1119,1241) require precise ownership/control verification. Do not equate envelope with direct backing reservation. Affects existing T03/T04 only; no new format semantics."
+            "scope": "Three explicit native-backing conversions corrected and exact direct positive/negative/mutation evidence both OS (50482438131); actual guard inherited, targeted native fallback witness still in progress. AMF concat and direct parser bytearray/slicing/joins still need ownership verification. Do not equate opaque native envelope with direct backing reservation."
           },
           {
             "path": "backing/transport",
@@ -24779,7 +24904,18 @@
             ],
             "scope": "Guard before work; exact representation and encode independent denial; no unauthorized dispatch."
           }
-        ]
+        ],
+        "fallback_copy_repair": {
+          "source_commits": [
+            "0ff70842aae49a10770aa3ce5807c8330ab4b678",
+            "3b94f6818fdc93a1f7350a3d3eb2f14e2ee4541b",
+            "3f262e2e3842b212e09819fef3f74397a58365ac",
+            "0c7ee06545d4388af726474819c48b24cd3aeade"
+          ],
+          "test_commit": "1ffa79271fef15c034cd2bd21e40c1ccb5ae3089",
+          "scope": "Explicit immutable conversion of native BSON subclass / FlatBuffers bytearray, preserve exact bytes alias and non-R2 behavior. No effect on already-proven gzip/deflate/ordered/JSON native fixture path. Remaining AMF and streaming parser direct backing gaps open.",
+          "status": "L2_DIRECT_COPY_VERIFIED_BOTH_OS_PENDING_L3"
+        }
       }
     }
   }
