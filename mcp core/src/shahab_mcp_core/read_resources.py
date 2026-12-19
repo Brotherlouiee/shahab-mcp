@@ -297,9 +297,14 @@ def validate_resource_policy(rule):
         return None
     policy=rule["resource_policy_v1"]
     check("resources" in rule and type(policy) is dict)
-    check(set(policy)=={"version","step_limits","codec_input_bytes_total",
-                        "codec_output_bytes_total","managed_live_bytes","runtime_memory"})
+    base={"version","step_limits","codec_input_bytes_total",
+          "codec_output_bytes_total","managed_live_bytes","runtime_memory"}
+    check(set(policy) in (base,base|{"r2_capacity"}))
     check(type(policy["version"]) is int and policy["version"]==1)
+    if "r2_capacity" in policy:
+        capacity=policy["r2_capacity"]
+        check(type(capacity) is dict and set(capacity)=={"fields","layers","ratio_max"})
+        for key in capacity:_resource_integer(capacity[key],positive=True)
     for k in ("codec_input_bytes_total","codec_output_bytes_total","managed_live_bytes"):
         _resource_integer(policy[k])
     steps=rule["steps"]
