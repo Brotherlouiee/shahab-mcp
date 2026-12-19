@@ -211,7 +211,17 @@ class Multipart(unittest.TestCase):
             server_thread = threading.Thread(target=listener.serve_forever, daemon=True)
             server_thread.start()
             port = listener.server_address[1]
-            transport = httpx.HTTPTransport(verify=str(ca))
+            class LoopbackTransport(httpx.BaseTransport):
+                def __init__(self):
+                    self.inner = httpx.HTTPTransport(verify=str(ca))
+                def handle_request(self, request):
+                    url = request.url.copy_with(port=port)
+                    forwarded = httpx.Request(request.method, url, headers=request.headers,
+                                               content=request.content)
+                    return self.inner.handle_request(forwarded)
+                def close(self):
+                    self.inner.close()
+            transport = LoopbackTransport()
             real_dispatch = read_flow.dispatch
             streamed = []
             parsed = []
@@ -230,11 +240,11 @@ class Multipart(unittest.TestCase):
                 first_parsed.set()
                 return [first_record, *records]
 
-            def resolve_local(host, requested_port, *args, **kwargs):
+            original_getaddrinfo = socket.getaddrinfo\n\n            def resolve_local(host, requested_port, *args, **kwargs):
                 if host == "alpha.example.test":
                     return [(socket.AF_INET, socket.SOCK_STREAM, socket.IPPROTO_TCP,
                              "", ("127.0.0.1", requested_port))]
-                return socket.getaddrinfo(host, requested_port, *args, **kwargs)
+                return original_getaddrinfo(host, requested_port, *args, **kwargs)
 
             def setup(profile):
                 query = "query Rows { catalog @stream { name } }"
