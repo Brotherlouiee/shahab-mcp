@@ -45,12 +45,12 @@ jobs:
             test -n "$available" && test "$available" -gt 0
             printf '%s' "$available" | sudo tee "$parent/memory.max" >/dev/null
             printf '0' | sudo tee "$parent/memory.swap.max" >/dev/null
-            echo "$" | sudo tee "$parent/test-runner/cgroup.procs" >/dev/null
+            echo "$BASHPID" | sudo tee "$parent/test-runner/cgroup.procs" >/dev/null
             echo +memory | sudo tee "$parent/cgroup.subtree_control" >/dev/null
             sudo chown "$(id -u):$(id -g)" "$parent" "$parent/cgroup.procs" "$parent/cgroup.subtree_control"
             export SHAHAB_R2_CGROUP_ROOT="$parent"
             cleanup_cgroup() {
-              echo "$" | sudo tee /sys/fs/cgroup/cgroup.procs >/dev/null
+              echo "$BASHPID" | sudo tee /sys/fs/cgroup/cgroup.procs >/dev/null
               sudo rmdir "$parent/test-runner"
               sudo rmdir "$parent"
             }
