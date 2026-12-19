@@ -43,6 +43,19 @@ def response_vector(case):
     if case.startswith("raw_"):
         from test_p08_r2_policy import PLAIN,GZIP,WIRE
         return PLAIN,GZIP,WIRE,"gzip, deflate"
+    if case.startswith("zstd_"):
+        import zstandard as zstd
+        compressor=zstd.ZstdCompressor(write_content_size=False,write_checksum=True)
+        mid=len(DATA)//2
+        frames=compressor.compress(DATA[:mid])+compressor.compress(DATA[mid:])
+        assert zstd.get_frame_parameters(frames).content_size==zstd.CONTENTSIZE_UNKNOWN
+        return DATA,None,frames[:-1] if case=="zstd_invalid" else frames,"zstd"
+    if case.startswith("brotli_"):
+        import brotli
+        # Stack an opaque native decoder and a standard decoder.
+        mid=gzip.compress(DATA,mtime=0)
+        raw=brotli.compress(mid)
+        return DATA,mid,raw[:-1] if case=="brotli_invalid" else raw,"gzip, br"
     if case=="layers_5":
         codes=["gzip","deflate","gzip","deflate","gzip"]
         enc=DATA
@@ -258,6 +271,10 @@ class GatedR2(unittest.TestCase):
         for case in ("layers_5","ratio_1001","ratio_1000"):
             with self.subTest(case=case):self._settlement(case)
 
+    def test_native_zstd_and_brotli_valid_invalid(self):
+        for case in ("zstd_valid","zstd_invalid","brotli_valid","brotli_invalid"):
+            with self.subTest(case=case):self._settlement(case)
+
     def test_worker_loss_preserves_unresolved_active_reservation(self):
         self._settlement("worker_loss")
 
@@ -285,7 +302,8 @@ class GatedR2(unittest.TestCase):
             response_data,response_mid,response_wire,response_header=response_vector(case)
             raw_case=case.startswith("raw_")
             raw_limit=int(case.split("_")[1]) if raw_case else len(response_wire)
-            outputs=stage_outputs(response_wire,response_header)
+            opaque=case.startswith(("zstd_","brotli_"))
+            outputs=([response_data] if case.startswith("zstd_") else [response_mid,response_data]) if opaque else stage_outputs(response_wire,response_header)
             self.assertEqual(outputs[-1],response_data)
             work_in=len(request)+len(request_mid)+len(response_wire)+sum(map(len,outputs[:-1]))
             work_out=len(request_mid)+len(request_wire)+sum(map(len,outputs))
@@ -349,6 +367,26 @@ class GatedR2(unittest.TestCase):
                     return
                 self.assertEqual(proc.returncode,0,stdout+stderr)
                 result=json.loads(result_path.read_text(encoding="utf-8"))
+                if opaque:
+                    entries=[json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()]
+                    receipt=next(x["receipt"] for x in entries if x["event"]=="resource_receipt")
+                    self.assertEqual(result["dispatches"],[len(request_wire)])
+                    self.assertFalse(host.reserved or host.active)
+                    if case.endswith("invalid"):
+                        self.assertEqual(result["returned_error"],"request_budget_authority_error")
+                        self.assertNotIn("returned_projection",result)
+                        self.assertFalse(receipt["evidence_complete"])
+                        self.assertTrue(any(x["outcome"]=="failed" for x in receipt["stage_records"]))
+                    else:
+                        self.assertEqual(result["returned_projection"],dict(status="ok",items=[{"code":"01"}]))
+                        self.assertEqual(host.used,len(DATA))
+                        self.assertTrue(receipt["evidence_complete"] and receipt["managed_verified"])
+                        self.assertEqual(receipt["managed_live_bytes"],0)
+                        self.assertEqual((receipt["codec_input_bytes_total"],receipt["codec_output_bytes_total"]),(work_in,work_out))
+                        self.assertIn("zstd decoder" if case.startswith("zstd_") else "Brotli decoder",receipt["native_envelope_paths"])
+                        self.assertIsNone(controller.active)
+                    print("R2_OPAQUE_CODEC_PROBE",json.dumps(dict(case=case,raw=len(response_wire),result=result,receipt=receipt)),flush=True)
+                    return
                 if case=="injection":
                     self.assertTrue(result["injected_rpc_denied"])
                     self.assertEqual(result["injected_filter_denial"],"blocked")
@@ -521,7 +559,7 @@ class GatedR2(unittest.TestCase):
                     self.assertEqual((host.used,host.reserved),(len(DATA),rule["max_bytes"]-len(DATA)))
                     self.assertFalse(any(x["event"]=="settled" for x in entries))
                     print("R2_WORKER_LOSS_PROBE",json.dumps(dict(unresolved=x[0],native=controller.final_evidence,host_failure=host.failure)),flush=True)
-                if case!="reclaim":self.assertEqual(host.failure,None if case in ("valid","fields","raw_68","raw_69","layers_5","ratio_1001","injection") else "resource_runtime_unresolved")
+                if case!="reclaim":self.assertEqual(host.failure,None if case in ("valid","fields","raw_68","raw_69","layers_5","ratio_1001","injection","zstd_valid","brotli_valid") else "resource_runtime_unresolved")
                 if sys.platform=="win32":self.assertEqual(controller.final_evidence["active_processes"],0)
                 else:self.assertEqual(controller.final_evidence["members"],[])
                 print("R2_NATIVE_CLEANUP",json.dumps(controller.final_evidence),flush=True)
