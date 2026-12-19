@@ -174,11 +174,11 @@ class Multipart(unittest.TestCase):
         from shahab_mcp_core import read_flow, read_payload
         from test_wire import certificate
 
-        first = (b'--X\\r\\nContent-Type: application/json\\r\\n\\r\\n'
-                 b'{"data":{"catalog":[{"name":"A"}]},"hasNext":true}\\r\\n--X\\r\\n')
-        last = (b'Content-Type: application/json\\r\\n\\r\\n'
+        first = (b'--X\r\nContent-Type: application/json\r\n\r\n'
+                 b'{"data":{"catalog":[{"name":"A"}]},"hasNext":true}\r\n--X\r\n')
+        last = (b'Content-Type: application/json\r\n\r\n'
                 b'{"incremental":[{"path":["catalog",1],"items":[{"name":"B"}]}],'
-                b'"hasNext":false}\\r\\n--X--\\r\\n')
+                b'"hasNext":false}\r\n--X--\r\n')
         first_parsed = threading.Event()
         sequence = []
         server_errors = []
@@ -193,12 +193,12 @@ class Multipart(unittest.TestCase):
                 self.send_header("Content-Type", "multipart/mixed; boundary=X")
                 self.send_header("Transfer-Encoding", "chunked")
                 self.end_headers()
-                self.wfile.write(f"{len(first):X}\\r\\n".encode("ascii") + first + b"\\r\\n")
+                self.wfile.write(f"{len(first):X}\r\n".encode("ascii") + first + b"\r\n")
                 self.wfile.flush()
                 if not first_parsed.wait(3):
                     server_errors.append("consumer did not parse first part before next transport read")
                 sequence.append("first-part-parsed")
-                self.wfile.write(f"{len(last):X}\\r\\n".encode("ascii") + last + b"\\r\\n0\\r\\n\\r\\n")
+                self.wfile.write(f"{len(last):X}\r\n".encode("ascii") + last + b"\r\n0\r\n\r\n")
                 self.wfile.flush()
                 sequence.append("terminal-chunk-sent")
 
@@ -246,8 +246,8 @@ class Multipart(unittest.TestCase):
                 rule["result"]["path"] = ["catalog"]
 
             try:
-                with patch("socket.getaddrinfo", side_effect=resolve_local), \\
-                     patch.object(read_flow, "dispatch", dispatch_with_stream), \\
+                with patch("socket.getaddrinfo", side_effect=resolve_local), \
+                     patch.object(read_flow, "dispatch", dispatch_with_stream), \
                      patch.object(read_payload, "stream_parts", observe_parts):
                     with exercise(lambda req: self.fail("mock transport unexpectedly used"),
                                   change=setup, transport=transport) as (app, host, sent):
