@@ -10,7 +10,10 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import sqlite3
+from contextlib import closing
 from pathlib import Path
+import platform
 import subprocess
 import sys
 import tempfile
@@ -188,17 +191,61 @@ class SharedRuntimeCapacity:
     the native envelope, not cumulative codec consumption. It remains held
     until native cleanup is independently confirmed.
     """
-    def __init__(self,capacity):
+    def __init__(self,capacity,*,state_path=None):
         require(type(capacity) is dict and capacity and
                 all(type(v) is int and v>=0 for v in capacity.values()),
                 "invalid Host capacity")
         self.capacity=dict(capacity);self.leases={};self.lock=threading.RLock()
+        self.state_path=Path(state_path) if state_path is not None else None
+        if self.state_path is not None:
+            self.state_path.parent.mkdir(parents=True,exist_ok=True)
+            with closing(self._connect()) as db:
+                db.execute("CREATE TABLE IF NOT EXISTS capacity (key TEXT PRIMARY KEY, value INTEGER NOT NULL)")
+                db.execute("CREATE TABLE IF NOT EXISTS leases (run TEXT PRIMARY KEY, values_json TEXT NOT NULL)")
+
+    def _connect(self):
+        db=sqlite3.connect(self.state_path,timeout=30,isolation_level=None)
+        db.execute("PRAGMA busy_timeout=30000")
+        return db
+
+    def _reserve_shared(self,run,values):
+        with closing(self._connect()) as db:
+            db.execute("BEGIN IMMEDIATE")
+            try:
+                previous=dict(db.execute("SELECT key,value FROM capacity"))
+                require(not previous or set(previous)==set(self.capacity),"shared Host capacity shape changed")
+                for key,value in self.capacity.items():
+                    db.execute("INSERT INTO capacity(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                               (key,value))
+                leases={name:json.loads(payload) for name,payload in db.execute("SELECT run,values_json FROM leases")}
+                require(run not in leases,"duplicate shared capacity reservation")
+                require(all(sum(row[k] for row in leases.values())+v<=self.capacity[k]
+                            for k,v in values.items()),"Host shared capacity exhausted")
+                db.execute("INSERT INTO leases(run,values_json) VALUES(?,?)",
+                           (run,json.dumps(values,sort_keys=True,separators=(",",":"))))
+                db.commit()
+            except BaseException:
+                db.rollback();raise
+
+    def _release_shared(self,run):
+        with closing(self._connect()) as db:
+            db.execute("BEGIN IMMEDIATE")
+            try:
+                cur=db.execute("DELETE FROM leases WHERE run=?",(run,))
+                require(cur.rowcount==1,"unknown/already released native lease")
+                db.commit()
+            except BaseException:
+                db.rollback();raise
 
     def reserve(self,run,spec):
         values={k:v for k,v in spec.items() if k!="backend"}
         with self.lock:
             require(run not in self.leases and set(values)==set(self.capacity),
                     "invalid shared capacity reservation")
+            if self.state_path is not None:
+                self._reserve_shared(run,values)
+                self.leases[run]=values
+                return
             require(all(type(v) is int and v>=0 and
                         sum(x[k] for x in self.leases.values())+v<=self.capacity[k]
                         for k,v in values.items()),"Host shared capacity exhausted")
@@ -206,12 +253,63 @@ class SharedRuntimeCapacity:
 
     def release(self,run):
         with self.lock:
+            if self.state_path is not None:
+                self._release_shared(run)
+                self.leases.pop(run,None)
+                return
             require(run in self.leases,"unknown/already released native lease")
             del self.leases[run]
 
     def snapshot(self):
-        with self.lock:return {k:dict(v) for k,v in self.leases.items()}
+        with self.lock:
+            if self.state_path is not None:
+                with closing(self._connect()) as db:
+                    return {name:json.loads(payload) for name,payload in db.execute("SELECT run,values_json FROM leases")}
+            return {k:dict(v) for k,v in self.leases.items()}
 
+
+
+def _host_capacity(spec,cgroup_parent):
+    """Derive aggregate lease capacity from the actual shared OS scope."""
+    if spec["backend"]=="linux_cgroup_v2":
+        require(cgroup_parent is not None,"delegated cgroup parent required for shared capacity")
+        parent=Path(cgroup_parent).resolve(strict=True)
+        def number(name):
+            value=(parent/name).read_text(encoding="ascii").strip()
+            require(value!="max" and value.isdigit(),"finite delegated Host capacity unavailable")
+            return int(value)
+        children=[p for p in parent.iterdir() if p.is_dir() and p.name.startswith("shahab-r2-")]
+        used={"memory":int((parent/"memory.current").read_text()),
+              "swap":int((parent/"memory.swap.current").read_text()) if (parent/"memory.swap.current").is_file() else 0}
+        for child in children:
+            used["memory"]-=int((child/"memory.current").read_text())
+            if (child/"memory.swap.current").is_file():used["swap"]-=int((child/"memory.swap.current").read_text())
+        return {"memory_max_bytes":max(0,number("memory.max")-max(0,used["memory"])),
+                "swap_max_bytes":max(0,number("memory.swap.max")-max(0,used["swap"]))}
+    require(os.name=="nt","Windows commit capacity unavailable")
+    import ctypes as C
+    from ctypes import wintypes as W
+    class MemoryStatus(C.Structure):
+        _fields_=[("dwLength",W.DWORD),("dwMemoryLoad",W.DWORD),
+                  ("ullTotalPhys",C.c_ulonglong),("ullAvailPhys",C.c_ulonglong),
+                  ("ullTotalPageFile",C.c_ulonglong),("ullAvailPageFile",C.c_ulonglong),
+                  ("ullTotalVirtual",C.c_ulonglong),("ullAvailVirtual",C.c_ulonglong),
+                  ("ullAvailExtendedVirtual",C.c_ulonglong)]
+    status=MemoryStatus();status.dwLength=C.sizeof(status)
+    require(C.windll.kernel32.GlobalMemoryStatusEx(C.byref(status)),"Host commit capacity query failed")
+    return {"job_commit_bytes":int(status.ullTotalPageFile)}
+
+
+def _shared_capacity_path(cgroup_parent):
+    configured=os.environ.get("SHAHAB_R2_CAPACITY_STORE")
+    if configured:return Path(configured)
+    if sys.platform.startswith("linux"):
+        scope=str(Path(cgroup_parent).resolve(strict=True))
+        root=Path(tempfile.gettempdir())/"shahab-r2-capacity"
+    else:
+        scope=platform.node()
+        root=Path(os.environ.get("ProgramData") or tempfile.gettempdir())/"Shahab"/"R2-capacity"
+    return root/(hashlib.sha256(scope.encode()).hexdigest()+".sqlite3")
 
 class RuntimeController:
     """Host-owned envelope plus one-shot startup gates and guarded verifier.
@@ -250,6 +348,9 @@ class RuntimeController:
         policies=[r["resource_policy_v1"]["runtime_memory"] for r in rules["reads"] if "resource_policy_v1" in r]
         if not policies:return None
         require(all(p==policies[0] for p in policies),"conflicting runtime policies require separate approved runs")
+        if shared_capacity is None:
+            shared_capacity=SharedRuntimeCapacity(_host_capacity(policies[0],cgroup_parent),
+                                                  state_path=_shared_capacity_path(cgroup_parent))
         return cls(policies[0],rules["run_id"],python,deadline,cgroup_parent=cgroup_parent,
                    shared_capacity=shared_capacity)
 
