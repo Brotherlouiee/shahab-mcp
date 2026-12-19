@@ -27,7 +27,7 @@ jobs:
           set -euo pipefail
           python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
           python -m pip check
-      - name: Verify production P09 native TLS stream backpressure and installed regressions
+      - name: Verify source provenance and run new R17 controls
         run: |
           set -euo pipefail
           python -B -c "import sys; from pathlib import Path; sys.path[:0]=['src']; import shahab_mcp_core.read_cookies as c; assert Path(c.__file__).resolve().is_relative_to(Path('src').resolve()); print(c.__file__)"
