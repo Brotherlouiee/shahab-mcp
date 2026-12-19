@@ -273,7 +273,7 @@ class GatedR2(unittest.TestCase):
         # Exact owner-approved positive and negative policy values on the real
         # R2 Host path; the legacy and default capacities remain unchanged.
         self._settlement("fields")
-        self._settlement("fields_8192")
+        with self.assertRaises(ValueError):self._settlement("fields_8192")
 
     def test_layers_and_ratio_capacity_diagnostics(self):
         for case in ("layers_5","ratio_1001","ratio_1000"):
