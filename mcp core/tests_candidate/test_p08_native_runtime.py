@@ -18,7 +18,74 @@ def native_spec():
         return dict(backend="windows_job_commit",job_commit_bytes=128*1024*1024)
     return dict(backend="linux_cgroup_v2",memory_max_bytes=128*1024*1024,swap_max_bytes=0)
 
+def _independent_runtime_lease(spec,run,parent,state_path,capacity,release,results):
+    from resource_runtime import SharedRuntimeCapacity
+    try:
+        pool=SharedRuntimeCapacity(capacity,state_path=state_path)
+        runtime=RuntimeController(spec,run,sys.executable,time.monotonic()+60,
+                                  cgroup_parent=parent,shared_capacity=pool)
+        results.put(("ready",run))
+        if not release.wait(50):raise RuntimeError("test release signal missing")
+        runtime.close()
+        results.put(("closed",run))
+    except BaseException as exc:
+        results.put(("error",run,type(exc).__name__,str(exc)))
+        raise
+
+
 class NativeRuntime(unittest.TestCase):
+    def test_independent_launcher_processes_share_actual_host_capacity_atomically(self):
+        import multiprocessing as mp
+        from resource_runtime import SharedRuntimeCapacity,_host_capacity
+        parent=os.environ.get("SHAHAB_R2_CGROUP_ROOT")
+        if sys.platform.startswith("linux") and not parent:
+            self.skipTest("No delegated Linux cgroup: native lane BLOCKED, not PASS")
+        probe=native_spec()
+        capacity=_host_capacity(probe,parent)
+        key="job_commit_bytes" if sys.platform=="win32" else "memory_max_bytes"
+        each=capacity[key]//2
+        if each<1:self.skipTest("Host cannot provision two positive native envelopes")
+        if sys.platform=="win32":spec={"backend":"windows_job_commit","job_commit_bytes":each}
+        else:spec={"backend":"linux_cgroup_v2","memory_max_bytes":each,"swap_max_bytes":0}
+        capacity=_host_capacity(spec,parent)
+        ctx=mp.get_context("spawn")
+        with tempfile.TemporaryDirectory() as td:
+            store=str(Path(td)/"host-capacity.sqlite3")
+            release=ctx.Event();results=ctx.Queue()
+            workers=[ctx.Process(target=_independent_runtime_lease,
+                                 args=(spec,f"independent-{i}",parent,store,capacity,release,results))
+                     for i in range(2)]
+            try:
+                for worker in workers:worker.start()
+                started=[]
+                while len(started)<2:
+                    item=results.get(timeout=40)
+                    self.assertEqual(item[0],"ready",item)
+                    started.append(item[1])
+                pool=SharedRuntimeCapacity(capacity,state_path=store)
+                leases=pool.snapshot()
+                self.assertEqual(set(leases),set(started))
+                self.assertEqual({k:sum(row[k] for row in leases.values()) for k in capacity},
+                                 {k:2*spec.get(k,0) for k in capacity})
+                with self.assertRaises(RuntimeUnavailable):
+                    RuntimeController(spec,"third-independent",sys.executable,time.monotonic()+20,
+                                      cgroup_parent=parent,shared_capacity=pool)
+                release.set()
+                closed=[]
+                while len(closed)<2:
+                    item=results.get(timeout=40)
+                    self.assertEqual(item[0],"closed",item)
+                    closed.append(item[1])
+            finally:
+                release.set()
+                for worker in workers:
+                    worker.join(timeout=20)
+                    if worker.is_alive():worker.terminate();worker.join(timeout=5)
+                results.close()
+            self.assertEqual([worker.exitcode for worker in workers],[0,0])
+            self.assertEqual(pool.snapshot(),{})
+
+
     @unittest.skipUnless(sys.platform.startswith("linux"),"Linux delegation assertion only")
     def test_missing_delegation_fails_closed(self):
         with self.assertRaises(RuntimeUnavailable):
