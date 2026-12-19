@@ -39,6 +39,7 @@ jobs:
           sudo mkdir "$parent"
           trap 'sudo rmdir "$parent" 2>/dev/null || true' ERR
           echo +memory | sudo tee "$parent/cgroup.subtree_control" >/dev/null
+          sudo chown "$(id -u):$(id -g)" "$parent"
           available=$(awk '$1=="MemAvailable:" {print $2*1024}' /proc/meminfo)
           test -n "$available" && test "$available" -gt 0
           printf '%s' "$available" | sudo tee "$parent/memory.max" >/dev/null
