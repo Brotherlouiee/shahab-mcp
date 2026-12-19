@@ -12,6 +12,7 @@ on:
       - 'mcp core/scripts/authorized_live_read_host.py'
       - 'mcp core/scripts/authorized_agent_mcp.py'
       - 'mcp core/scripts/run_abri_tunnel_stdio.py'
+      - 'mcp core/scripts/inspect_abri_history.py'
       - 'mcp core/tests_candidate/test_mission*.py'
       - '.github/workflows/multibank-local-mission.yml'
 permissions:
