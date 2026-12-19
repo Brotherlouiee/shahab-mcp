@@ -23971,6 +23971,57 @@
                 "expired": false
               }
             ]
+          },
+          {
+            "run": 50482654205,
+            "head": "8c0228c9c27b29ba2c975aa4fb8750690011e94e",
+            "scope": "Actual R2 Host/Core/native guarded BSON request serialization both OS. Independent BSON bytes + actual gzip/deflate peer. Allowed budget verified settlement and exact work; insufficient direct copy budget denies before any codec or dispatch. Native cleanup confirmed.",
+            "python": "3.12",
+            "dependencies": "locked requirements; isolated source imports",
+            "jobs": [
+              {
+                "id": 155767875755,
+                "name": "Linux",
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-19T11:38:17.6426793Z test_explicit_fallback_copy_guarded_flow (test_p08_r2_e2e.GatedR2.test_explicit_fallback_copy_guarded_flow) ... R2_OPEN_BACKING_OWNERSHIP []",
+                  "2026-12-19T11:38:17.6434639Z R2_GUARDED_PROCESSING {\"projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}, \"raw_bytes\": 71, \"final_bytes\": 39, \"receipt\": {\"version\": 1, \"run\": \"tmpo4w95e7m\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 21, \"output_bytes\": 40, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 40, \"output_bytes\": 45, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 71, \"output_bytes\": 48, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 48, \"output_bytes\": 39, \"outcome\": \"complete\"}], \"policy_sha256\": \"43302d3683f01db876646a446c626aa61f42f8c04f9bec2ef3468767eb9edbb7\", \"codec_input_bytes_total\": 180, \"codec_output_bytes_total\": 172, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 247, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmpo4w95e7m\", \"contract\": \"search\", \"policy_sha256\": \"43302d3683f01db876646a446c626aa61f42f8c04f9bec2ef3468767eb9edbb7\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}, \"native\": {\"backend\": \"linux_cgroup_v2\", \"memory_max\": \"536870912\", \"swap_max\": \"0\", \"current_bytes\": 36986880, \"peak_bytes\": 69447680, \"events\": {\"low\": 0, \"high\": 0, \"max\": 0, \"oom\": 0, \"oom_kill\": 0, \"oom_group_kill\": 0, \"sock_throttled\": 0}, \"members\": [2563], \"metric\": \"cgroup charged memory; transient overshoot possible\"}, \"final_contract\": \"VERIFIED_SETTLEMENT\"}",
+                  "2026-12-19T11:38:17.6442475Z R2_NATIVE_CLEANUP {\"backend\": \"linux_cgroup_v2\", \"memory_max\": \"536870912\", \"swap_max\": \"0\", \"current_bytes\": 868352, \"peak_bytes\": 69447680, \"events\": {\"low\": 0, \"high\": 0, \"max\": 0, \"oom\": 0, \"oom_kill\": 0, \"oom_group_kill\": 0, \"sock_throttled\": 0}, \"members\": [], \"metric\": \"cgroup charged memory; transient overshoot possible\"}",
+                  "2026-12-19T11:38:18.4318722Z R2_FALLBACK_GUARD_PROBE {\"case\": \"bson_low\", \"result\": {\"dispatches\": [], \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\"}, \"receipt\": {\"version\": 1, \"run\": \"tmp0et2nglw\", \"contract\": \"search\", \"outcome\": \"failed\", \"stage_records\": [], \"policy_sha256\": \"f9e88613dbf6822b4a336e9790c0041896b4fd1f09fdd83bfb9fab9acc9c638a\", \"codec_input_bytes_total\": 0, \"codec_output_bytes_total\": 0, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 0, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"transport/native codec and document parser allocation lifetime\"], \"native_admission\": {\"run\": \"tmp0et2nglw\", \"contract\": \"search\", \"policy_sha256\": \"f9e88613dbf6822b4a336e9790c0041896b4fd1f09fdd83bfb9fab9acc9c638a\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": false}}",
+                  "2026-12-19T11:38:18.4325792Z R2_NATIVE_CLEANUP {\"backend\": \"linux_cgroup_v2\", \"memory_max\": \"536870912\", \"swap_max\": \"0\", \"current_bytes\": 372736, \"peak_bytes\": 37187584, \"events\": {\"low\": 0, \"high\": 0, \"max\": 0, \"oom\": 0, \"oom_kill\": 0, \"oom_group_kill\": 0, \"sock_throttled\": 0}, \"members\": [], \"metric\": \"cgroup charged memory; transient overshoot possible\"}",
+                  "2026-12-19T11:38:18.4328456Z Ran 1 test in 2.222s",
+                  "2026-12-19T11:38:18.4328808Z OK"
+                ]
+              },
+              {
+                "id": 155767875597,
+                "name": "Windows",
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-19T11:38:36.5895950Z test_explicit_fallback_copy_guarded_flow (test_p08_r2_e2e.GatedR2.test_explicit_fallback_copy_guarded_flow) ... R2_OPEN_BACKING_OWNERSHIP []",
+                  "2026-12-19T11:38:36.6060483Z R2_GUARDED_PROCESSING {\"projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}, \"raw_bytes\": 71, \"final_bytes\": 39, \"receipt\": {\"version\": 1, \"run\": \"tmpy5rr1lb1\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 21, \"output_bytes\": 40, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 40, \"output_bytes\": 45, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 71, \"output_bytes\": 48, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 48, \"output_bytes\": 39, \"outcome\": \"complete\"}], \"policy_sha256\": \"38cafc0fdc25080eb3d3758f6b5a90f38729b1262b85af946e06eea2f6090627\", \"codec_input_bytes_total\": 180, \"codec_output_bytes_total\": 172, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 247, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmpy5rr1lb1\", \"contract\": \"search\", \"policy_sha256\": \"38cafc0fdc25080eb3d3758f6b5a90f38729b1262b85af946e06eea2f6090627\", \"backend\": \"windows_job_commit\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}, \"native\": {\"backend\": \"windows_job_commit\", \"job_limit_bytes\": 536870912, \"historical_peak_bytes\": 85315584, \"active_processes\": 1, \"metric\": \"Job committed-memory limit; historical peak may include rejected attempt\"}, \"final_contract\": \"VERIFIED_SETTLEMENT\"}",
+                  "2026-12-19T11:38:36.6069817Z R2_NATIVE_CLEANUP {\"backend\": \"windows_job_commit\", \"job_limit_bytes\": 536870912, \"historical_peak_bytes\": 85315584, \"active_processes\": 0, \"metric\": \"Job committed-memory limit; historical peak may include rejected attempt\"}",
+                  "2026-12-19T11:38:37.4116661Z R2_FALLBACK_GUARD_PROBE {\"case\": \"bson_low\", \"result\": {\"dispatches\": [], \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\"}, \"receipt\": {\"version\": 1, \"run\": \"tmp95anns9f\", \"contract\": \"search\", \"outcome\": \"failed\", \"stage_records\": [], \"policy_sha256\": \"645b2e8693552f6120f2b442efac81f9759b39a9f25bb60ac9c5e5d9a3588099\", \"codec_input_bytes_total\": 0, \"codec_output_bytes_total\": 0, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 0, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"transport/native codec and document parser allocation lifetime\"], \"native_admission\": {\"run\": \"tmp95anns9f\", \"contract\": \"search\", \"policy_sha256\": \"645b2e8693552f6120f2b442efac81f9759b39a9f25bb60ac9c5e5d9a3588099\", \"backend\": \"windows_job_commit\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": false}}",
+                  "2026-12-19T11:38:37.4119714Z R2_NATIVE_CLEANUP {\"backend\": \"windows_job_commit\", \"job_limit_bytes\": 536870912, \"historical_peak_bytes\": 47165440, \"active_processes\": 0, \"metric\": \"Job committed-memory limit; historical peak may include rejected attempt\"}",
+                  "2026-12-19T11:38:37.4120869Z Ran 1 test in 2.468s",
+                  "2026-12-19T11:38:37.4121042Z OK"
+                ]
+              }
+            ],
+            "artifacts": [
+              {
+                "id": 17307647801,
+                "name": "p08-r2-e2e-Linux",
+                "digest": "sha256:e49ef4a7e1f7bcc3fe46d948cc6551c65063bff9042a42e6ee732acf5cfa133a",
+                "expired": false
+              },
+              {
+                "id": 17307309909,
+                "name": "p08-r2-e2e-Windows",
+                "digest": "sha256:71fbb66996b78d2ab6493a8747bebbd1ca0c49c8de29cf8f3b888c0e4b5b294f",
+                "expired": false
+              }
+            ]
           }
         ],
         "topology": {
@@ -24884,7 +24935,7 @@
           {
             "path": "payload/ParseDict/fallback",
             "status": "PARTIAL_EXPLICIT_DIRECT_COPIES_AND_BUFFER_GAP",
-            "scope": "Three explicit native-backing conversions corrected and exact direct positive/negative/mutation evidence both OS (50482438131); actual guard inherited, targeted native fallback witness still in progress. AMF concat and direct parser bytearray/slicing/joins still need ownership verification. Do not equate opaque native envelope with direct backing reservation."
+            "scope": "Three explicit native-backing conversions corrected and exact direct positive/negative/mutation evidence both OS (50482438131), actual guarded BSON both OS (50482654205). AMF concat and other direct parser bytearray/slicing/joins still need ownership verification. Do not equate opaque native envelope with direct backing reservation."
           },
           {
             "path": "backing/transport",
@@ -24914,7 +24965,8 @@
           ],
           "test_commit": "1ffa79271fef15c034cd2bd21e40c1ccb5ae3089",
           "scope": "Explicit immutable conversion of native BSON subclass / FlatBuffers bytearray, preserve exact bytes alias and non-R2 behavior. No effect on already-proven gzip/deflate/ordered/JSON native fixture path. Remaining AMF and streaming parser direct backing gaps open.",
-          "status": "L2_DIRECT_COPY_VERIFIED_BOTH_OS_PENDING_L3"
+          "status": "L2_DIRECT_COPY_AND_NATIVE_BSON_VERIFIED_BOTH_OS_PENDING_L3",
+          "native_run": 50482654205
         }
       }
     }
