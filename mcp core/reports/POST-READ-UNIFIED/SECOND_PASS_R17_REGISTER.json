@@ -23661,6 +23661,55 @@
                 "expired": false
               }
             ]
+          },
+          {
+            "run": 50481434118,
+            "head": "ecc4c627595d887a31f3da9020fb4d17e3e8554b",
+            "scope": "Targeted T01 authority injection and T05 actual guarded process loss after acknowledged Host record, before settlement. Both native lanes success. Injected RPC and tool filters blocked, legitimate exact rule succeeds. 39 known decoded bytes retained, 4057 unknown outstanding, no receipt or settlement; native cleanup independently confirmed.",
+            "python": "3.12",
+            "dependencies": "locked requirements; isolated source imports",
+            "jobs": [
+              {
+                "id": 155764151918,
+                "name": "Linux",
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-19T11:24:44.7726623Z test_tool_and_server_budget_injection (test_p08_r2_e2e.GatedR2.test_tool_and_server_budget_injection) ... R2_INJECTION_PROBE {\"result\": {\"dispatches\": [41], \"injected_filter_denial\": \"blocked\", \"injected_rpc_denied\": true, \"borrowed_peer_backing\": {\"bytes\": 71, \"same_object\": true, \"directly_charged\": false}, \"actual_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}, \"open_backing_ownership\": [], \"returned_status\": \"ok\", \"returned_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}}, \"receipt\": {\"version\": 1, \"run\": \"tmp9idf_x_c\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 71, \"output_bytes\": 48, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 48, \"output_bytes\": 39, \"outcome\": \"complete\"}], \"policy_sha256\": \"74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392\", \"codec_input_bytes_total\": 171, \"codec_output_bytes_total\": 164, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 243, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmp9idf_x_c\", \"contract\": \"search\", \"policy_sha256\": \"74f6b23d3176dce944d4a731814baf4dedf07eb5053f220a484e3d1b1606a392\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}}",
+                  "2026-12-19T11:24:44.7740701Z R2_NATIVE_CLEANUP {\"backend\": \"linux_cgroup_v2\", \"memory_max\": \"536870912\", \"swap_max\": \"0\", \"current_bytes\": 569344, \"peak_bytes\": 69705728, \"events\": {\"low\": 0, \"high\": 0, \"max\": 0, \"oom\": 0, \"oom_kill\": 0, \"oom_group_kill\": 0, \"sock_throttled\": 0}, \"members\": [], \"metric\": \"cgroup charged memory; transient overshoot possible\"}",
+                  "2026-12-19T11:24:46.0599711Z test_worker_loss_preserves_unresolved_active_reservation (test_p08_r2_e2e.GatedR2.test_worker_loss_preserves_unresolved_active_reservation) ... R2_WORKER_LOSS_PROBE {\"unresolved\": {\"event\": \"resource_dispatch_unresolved\", \"run\": \"tmpfawb6ow1\", \"timestamp\": 1797679486.059165, \"remaining\": 9, \"consumed\": 39, \"outstanding\": 4057, \"available\": 61440, \"index\": 1, \"known_decoded_bytes\": 39, \"unresolved_reserved_bytes\": 4057, \"codec_consumption\": \"unknown\"}, \"native\": {\"backend\": \"linux_cgroup_v2\", \"memory_max\": \"536870912\", \"swap_max\": \"0\", \"current_bytes\": 634880, \"peak_bytes\": 69726208, \"events\": {\"low\": 0, \"high\": 0, \"max\": 0, \"oom\": 0, \"oom_kill\": 0, \"oom_group_kill\": 0, \"sock_throttled\": 0}, \"members\": [], \"metric\": \"cgroup charged memory; transient overshoot possible\"}, \"host_failure\": \"resource_runtime_unresolved\"}",
+                  "2026-12-19T11:24:46.0605190Z R2_NATIVE_CLEANUP {\"backend\": \"linux_cgroup_v2\", \"memory_max\": \"536870912\", \"swap_max\": \"0\", \"current_bytes\": 634880, \"peak_bytes\": 69726208, \"events\": {\"low\": 0, \"high\": 0, \"max\": 0, \"oom\": 0, \"oom_kill\": 0, \"oom_group_kill\": 0, \"sock_throttled\": 0}, \"members\": [], \"metric\": \"cgroup charged memory; transient overshoot possible\"}",
+                  "2026-12-19T11:24:46.0606948Z Ran 2 tests in 2.724s",
+                  "2026-12-19T11:24:46.0607164Z OK"
+                ]
+              },
+              {
+                "id": 155764152113,
+                "name": "Windows",
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-19T11:25:11.3212929Z test_tool_and_server_budget_injection (test_p08_r2_e2e.GatedR2.test_tool_and_server_budget_injection) ... R2_INJECTION_PROBE {\"result\": {\"dispatches\": [41], \"injected_filter_denial\": \"blocked\", \"injected_rpc_denied\": true, \"borrowed_peer_backing\": {\"bytes\": 71, \"same_object\": true, \"directly_charged\": false}, \"actual_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}, \"open_backing_ownership\": [], \"returned_status\": \"ok\", \"returned_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}}, \"receipt\": {\"version\": 1, \"run\": \"tmpfnjlmfaw\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 71, \"output_bytes\": 48, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 48, \"output_bytes\": 39, \"outcome\": \"complete\"}], \"policy_sha256\": \"773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2\", \"codec_input_bytes_total\": 171, \"codec_output_bytes_total\": 164, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 243, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmpfnjlmfaw\", \"contract\": \"search\", \"policy_sha256\": \"773b69dee22cb9b04172c0cc2a6eaef481eddf90ffb53a3e127729ddbfb239b2\", \"backend\": \"windows_job_commit\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}}",
+                  "2026-12-19T11:25:11.3220742Z R2_NATIVE_CLEANUP {\"backend\": \"windows_job_commit\", \"job_limit_bytes\": 536870912, \"historical_peak_bytes\": 86552576, \"active_processes\": 0, \"metric\": \"Job committed-memory limit; historical peak may include rejected attempt\"}",
+                  "2026-12-19T11:25:12.8378750Z test_worker_loss_preserves_unresolved_active_reservation (test_p08_r2_e2e.GatedR2.test_worker_loss_preserves_unresolved_active_reservation) ... R2_WORKER_LOSS_PROBE {\"unresolved\": {\"event\": \"resource_dispatch_unresolved\", \"run\": \"tmpvsgem0w2\", \"timestamp\": 1797679512.832241, \"remaining\": 9, \"consumed\": 39, \"outstanding\": 4057, \"available\": 61440, \"index\": 1, \"known_decoded_bytes\": 39, \"unresolved_reserved_bytes\": 4057, \"codec_consumption\": \"unknown\"}, \"native\": {\"backend\": \"windows_job_commit\", \"job_limit_bytes\": 536870912, \"historical_peak_bytes\": 87740416, \"active_processes\": 0, \"metric\": \"Job committed-memory limit; historical peak may include rejected attempt\"}, \"host_failure\": \"resource_runtime_unresolved\"}",
+                  "2026-12-19T11:25:12.8382713Z R2_NATIVE_CLEANUP {\"backend\": \"windows_job_commit\", \"job_limit_bytes\": 536870912, \"historical_peak_bytes\": 87740416, \"active_processes\": 0, \"metric\": \"Job committed-memory limit; historical peak may include rejected attempt\"}",
+                  "2026-12-19T11:25:12.8384458Z Ran 2 tests in 3.160s",
+                  "2026-12-19T11:25:12.8384691Z OK"
+                ]
+              }
+            ],
+            "artifacts": [
+              {
+                "id": 17307451275,
+                "name": "p08-r2-e2e-Windows",
+                "digest": "sha256:294905e2331c2a2d9236a0c398628dd84a443bc00d103d042a7c7109d52d0deb",
+                "expired": false
+              },
+              {
+                "id": 17306754326,
+                "name": "p08-r2-e2e-Linux",
+                "digest": "sha256:9e8c1b5ad0b1c720427b25fe59b056973d8109cc9cd2e18be16d28c54c283b90",
+                "expired": false
+              }
+            ]
           }
         ],
         "topology": {
@@ -23899,7 +23948,7 @@
         "remaining": [
           "Trusted shared-host capacity authority for real standalone launchers, not reference pool.",
           "Owner Q07 decisions and independent pin for historical-cap replacement. No removal or new defaults without approval.",
-          "T01 tool/server budget injection exact witness; T05 worker-loss X path; full independent two-sided mutation crosswalk, remaining format-specific/effectiveness gaps per case map.",
+          "Independent two-sided mutation crosswalk and remaining format-specific/effectiveness gaps per case map. T01 injection and T05 worker-loss now witnessed.",
           "Independent L3 and final owner acceptance; 7/21 remains. No release, live banking, merge, wheel rebuild, or P09."
         ],
         "case_map": [
@@ -23982,9 +24031,11 @@
               "windows-python3.12",
               "linux-python3.12"
             ],
-            "runs": [],
-            "scope": "exact injection witness missing",
-            "L1_L2_status": "PARTIAL",
+            "runs": [
+              50481434118
+            ],
+            "scope": "Actual guarded tool filter and server RPC budget injections rejected; one valid dispatch and verified settlement with exact Host policy digest.",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
             "L3": "PENDING_INDEPENDENT_REVIEW"
           },
           {
@@ -24365,11 +24416,10 @@
               "linux-python3.12"
             ],
             "runs": [
-              50394568736,
-              50395277543
+              50481434118
             ],
-            "scope": "isolated X and native watchdog separately; active-reservation loss exact E2E absent",
-            "L1_L2_status": "PARTIAL",
+            "scope": "Actual guarded process exit after 39 Host-recorded bytes, 4057 reservation retained, no positive settlement or refund, codec consumption unknown, real cleanup.",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
             "L3": "PENDING_INDEPENDENT_REVIEW"
           },
           {
