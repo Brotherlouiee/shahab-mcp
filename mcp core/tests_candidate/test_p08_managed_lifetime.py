@@ -253,3 +253,18 @@ class ManagedLifetime(unittest.TestCase):
         # parser rules or count limits. The legacy selector is unchanged.
         self.assertEqual(list(records("json-seq",[b"\x1e{\n",b'"q":1}\n\x1e',b"2\n"],32)),[{"q":1},2])
         with self.assertRaises(ValueError):list(records("json-seq",[b"\x1e1"],2))
+
+    def test_line_and_incremental_multipart_buffers_are_managed(self):
+        from shahab_mcp_core.read_payload import iter_json_parts,records
+        b=R2Budget(dict(codec_input_bytes_total=10000,codec_output_bytes_total=10000,managed_live_bytes=10000),
+                   admitted_envelope={"fixture":True})
+        token=b.activate()
+        try:
+            self.assertEqual(list(records("ndjson",[b'{"v":1}\\n'],32)),[{"v":1}])
+            opts={"stream_mode":"json-parts-v2","incremental":True,"boundary":"x","part_bytes":128}
+            body=b'--x\\r\\nContent-Type: application/json\\r\\n\\r\\n{"v":2}\\r\\n--x--\\r\\n'
+            self.assertEqual(list(iter_json_parts([body],opts,4)),[{"v":2}])
+            self.assertGreater(b.peak,0)
+            b.collect_copies()
+            self.assertEqual(b.live,0)
+        finally:b.close_managed();b.deactivate(token)
