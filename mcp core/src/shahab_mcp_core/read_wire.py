@@ -62,7 +62,7 @@ def merge_approved_trailers(parsed, trailers, wire):
             parsed[name] = value
 
 
-def validate(wire):
+def validate(wire,r2_capacity=None):
     check(set(wire)-{"chunked","continue","trailer","network","reuse"}=={"version","request","response","ratio","raw_limit"})
     check(wire["version"] in ("1.0","1.1","2","3"))
     if "reuse" in wire:
@@ -78,9 +78,11 @@ def validate(wire):
             check(wire[flag] is True and wire["version"]=="1.1")
     if "trailer" in wire:
         check(wire["version"]!="1.0" and bool(trailer_fields(wire)))
+    layers_max=4 if r2_capacity is None else r2_capacity["layers"]
+    ratio_max=1000 if r2_capacity is None else r2_capacity["ratio_max"]
     for k in ("request","response"):
-        check(isinstance(wire[k],list) and len(wire[k])<=4 and set(wire[k])<=CODES)
-    for k,n in (("ratio",1000),("raw_limit",20_000_000)):
+        check(isinstance(wire[k],list) and len(wire[k])<=layers_max and set(wire[k])<=CODES)
+    for k,n in (("ratio",ratio_max),("raw_limit",20_000_000)):
         check(type(wire[k]) is int and 0<wire[k]<=n)
 
 
