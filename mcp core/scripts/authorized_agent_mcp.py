@@ -6,7 +6,7 @@ This is not a standalone CLI or a way to authorize the existing tunnel.
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Mapping
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from typing import Any
@@ -31,6 +31,7 @@ class AgentBinding:
 
 
 ResolveBinding = Callable[[], Awaitable[AgentBinding | None]]
+ResolveBankBinding = Callable[[str], Awaitable[AgentBinding | None]]
 
 
 _PUBLIC_REASONS = frozenset({
@@ -103,7 +104,8 @@ class _Lease:
 
 class _AgentReadBridge:
     def __init__(
-        self, host: AuthorizedLiveReadHost, resolve_binding: ResolveBinding, seconds: int,
+        self, host: AuthorizedLiveReadHost | Mapping[str, AuthorizedLiveReadHost],
+        resolve_binding: ResolveBankBinding, seconds: int,
     ) -> None:
         self.host = host
         self.resolve_binding = resolve_binding
@@ -113,7 +115,7 @@ class _AgentReadBridge:
 
     async def binding(self, bank: str) -> AgentBinding:
         identifier(bank)
-        binding = await self.resolve_binding()
+        binding = await self.resolve_binding(bank)
         if not isinstance(binding, AgentBinding) or binding.bank != bank:
             raise LiveReadBlocked("agent_binding_required")
         if self.lease is not None and self.lease.binding != binding:
@@ -126,7 +128,10 @@ class _AgentReadBridge:
             if tool not in SPECS:
                 raise LiveReadBlocked("invalid_read_proposal")
             if self.lease is None:
-                self.lease = _Lease(self.host, binding, self.seconds)
+                host = self.host.get(bank) if isinstance(self.host, Mapping) else self.host
+                if host is None:
+                    raise LiveReadBlocked("read_scope_denied")
+                self.lease = _Lease(host, binding, self.seconds)
             try:
                 return await self.lease.read(tool, arguments)
             except asyncio.CancelledError:
@@ -177,9 +182,10 @@ def build_abri_transport_probe() -> MCPServer:
 
 
 def build_authorized_agent_server(
-    host: AuthorizedLiveReadHost,
+    host: AuthorizedLiveReadHost | Mapping[str, AuthorizedLiveReadHost],
     *,
-    resolve_binding: ResolveBinding,
+    resolve_binding: ResolveBinding | None = None,
+    resolve_bank_binding: ResolveBankBinding | None = None,
     seconds: int = 60,
     auth: AuthSettings | None = None,
     token_verifier: TokenVerifier | None = None,
@@ -194,7 +200,20 @@ def build_authorized_agent_server(
         raise ValueError("invalid agent read lifetime")
     if discovery_only and (auth is None or token_verifier is None):
         raise ValueError("discovery transport requires authentication")
-    bridge = _AgentReadBridge(host, resolve_binding, seconds)
+    if (resolve_binding is None) == (resolve_bank_binding is None):
+        raise ValueError("configure exactly one trusted binding resolver")
+    if isinstance(host, Mapping) and (
+        auth is None or token_verifier is None or resolve_bank_binding is None
+    ):
+        raise ValueError("multi-bank live transport requires authenticated bank bindings")
+
+    async def resolve(bank: str) -> AgentBinding | None:
+        if resolve_bank_binding is not None:
+            return await resolve_bank_binding(bank)
+        assert resolve_binding is not None
+        return await resolve_binding()
+
+    bridge = _AgentReadBridge(host, resolve, seconds)
 
     @asynccontextmanager
     async def lifespan(_: MCPServer):

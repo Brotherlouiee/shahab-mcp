@@ -72,9 +72,11 @@ class DiscoveryConfig:
 class ABRITokenVerifier:
     """Verify on every incoming MCP HTTP request at the configured authority."""
 
-    def __init__(self, config: DiscoveryConfig, transport=None):
+    def __init__(self, config: DiscoveryConfig, transport=None, *, required_scope=SCOPE, require_jti=False):
         self.config = config
         self.transport = transport
+        self.required_scope = required_scope
+        self.require_jti = require_jti
 
     async def verify_token(self, token: str) -> AccessToken | None:
         c = self.config
@@ -105,20 +107,22 @@ class ABRITokenVerifier:
         aud = doc.get("aud")
         scopes = doc.get("scope")
         expires = doc.get("exp")
+        jti = doc.get("jti")
         if (
             doc.get("active") is not True
             or doc.get("iss") != c.issuer
             or doc.get("sub") != c.expected_subject
             or doc.get("client_id") != c.expected_client
             or not (aud == c.resource or isinstance(aud, list) and c.resource in aud)
-            or not isinstance(scopes, str) or SCOPE not in scopes.split()
+            or not isinstance(scopes, str) or self.required_scope not in scopes.split()
+            or self.require_jti and (not isinstance(jti, str) or not 1 <= len(jti) <= 512)
             or type(expires) is not int or expires <= time.time()
         ):
             return None
         return AccessToken(
             token=token, client_id=c.expected_client, scopes=scopes.split(),
             expires_at=expires, resource=c.resource, subject=c.expected_subject,
-            claims={"iss": c.issuer},
+            claims={"iss": c.issuer, **({"jti": jti} if self.require_jti else {})},
         )
 
 
