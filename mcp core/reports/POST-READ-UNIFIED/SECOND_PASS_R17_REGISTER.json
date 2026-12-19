@@ -21659,7 +21659,7 @@
       },
       "q02_execution_v1_1": {
         "date": "2026-12-19",
-        "status": "POSITIVE_NATIVE_R2_VERIFIED_BOTH_OS_SCOPE_PARTIAL_CAPACITY_AND_INDEPENDENT_REVIEW_OPEN",
+        "status": "EXECUTION_EVIDENCE_COMPLETE_READY_FOR_FINAL_INDEPENDENT_L3",
         "candidate_sha": "2f8b6efc9cb5b9a7601e08e38a4f9a017a4507ae",
         "criterion_pin_commit": "a334df962f6772909d3afe5c02a3e56118932295",
         "source_and_runner": [
@@ -23303,10 +23303,10 @@
           "next": "Obtain proportionate valid per-dimension capacity witness and separate Q07 decision/pin before replacement. Independent L3 checks actual coverage and scope (especially host shared coordinator and T05 cases)."
         },
         "remaining": [
-          "T06 effective fixed caps not adjudicated for removal/replacement; owner decision per dimension after evidence, no delegation to later mission without approval.",
-          "T03 shared host capacity is shown in reference host with explicitly shared pool; standalone launcher processes without coordinator not proven.",
-          "T05 deadline/cancel/noncooperative precise oracle and complete mutation effectiveness remain open; no blanket PASS.",
-          "Independent L3 and owner acceptance outstanding; source candidate not installed wheel; no P09, release, merge, or acceptance promotion. Operational count remains 7/21."
+          "Approved Q07 delta is pinned and its scoped L3 review passed; R2-only Host-configurable replacement of the three approved historical maxima and atomic shared-capacity reservations are verified on Windows and Linux.",
+          "T05 deadline, cancellation, unresolved worker-loss reservation, settlement and noncooperative descendant cleanup are now verified on both operating systems in run 50517921422.",
+          "Fourteen other historical dimensions remain unchanged for this mission; no technical-necessity or optimality finding is claimed, and no replacement limit was authorized.",
+          "Final independent L3 over the consolidated P08 evidence and owner acceptance remain pending. No installed-wheel, merge, or release acceptance is claimed; operational count stays 7/21 until owner acceptance."
         ],
         "t05_followup": {
           "source_unchanged_from": "2f8b6efc9cb5b9a7601e08e38a4f9a017a4507ae",
@@ -23433,7 +23433,49 @@
               }
             ]
           },
-          "remaining": "See residual_closure_v1_0: complete guarded interruption dispatch witness, partial worker-loss X and independent effectiveness."
+          "remaining": "T05 execution witnesses are complete on both OS; consolidated independent L3 and owner acceptance remain pending.",
+          "latest_execution": {
+            "source_commit": "ca00a566cde3efc1c729710a6ffc6af2d1c1b5ed",
+            "workflow_blob": "f0e32074b233e5234b4204d5f08a0c9e6a15de74",
+            "run": 50517921422,
+            "workflow": "POST P08 stage3 (targeted source verification)",
+            "status": "SUCCESS_BOTH_OS",
+            "tests": {
+              "q07_capacity_and_direct_ownership": "10/10 per OS; existing Q07 witnesses were rerun because this workflow invokes them alongside T05",
+              "t05": "3/3 per OS"
+            },
+            "jobs": [
+              {
+                "id": 155876520606,
+                "os": "ubuntu-latest",
+                "conclusion": "success"
+              },
+              {
+                "id": 155876520861,
+                "os": "windows-latest",
+                "conclusion": "success"
+              }
+            ],
+            "artifacts": [
+              {
+                "id": 17321363669,
+                "os": "Linux",
+                "sha256": "67c3c8c3d73319d9d5c3cd4dcefa590469a94130b75eafefcb4352e24e1be102"
+              },
+              {
+                "id": 17322155620,
+                "os": "Windows",
+                "sha256": "083d9c1dd538f782b290d8e5c45d60667f8e1ab591102bf9a451e617af3185a3"
+              }
+            ],
+            "observations": {
+              "deadline_before_and_during_encode": "Zero dispatch; no unauthorized work; failed/incomplete receipt reflects actual 0/0 and 16/10 codec byte counters.",
+              "cancellation_during_decode": "One authorized dispatch; 123 input and 125 output codec bytes retained; one transport_error settlement, no repeat settlement or further dispatch.",
+              "worker_loss": "39 decoded bytes known, 4057 bytes retained unresolved, consumption remains unknown; no positive settlement/refund before cleanup.",
+              "noncooperative_tree": "Deadline exceeded; native parent/child tree terminated; Linux cgroup empty and Windows Job active_processes=0; shared lease released only after cleanup."
+            },
+            "scope": "Source-only on exact candidate; actual delegated Linux cgroup and Windows Job; no wheel, merge or release."
+          }
         }
       },
       "residual_closure_v1_0": {
@@ -25179,6 +25221,35 @@
             "limitations": "Not full P08 acceptance; no installed-wheel, release or merge acceptance."
           }
         }
+      },
+      "final_l3_readiness_v1_0": {
+        "date": "2026-12-19",
+        "status": "READY_FOR_FINAL_INDEPENDENT_L3",
+        "criteria": {
+          "q02_v1_1": "Owner-pinned; original 42 cases retained, no denominator expansion.",
+          "q07": "Exact approved delta SHA 0840a2e009c8d3e4ef60917d183531c90020b9055a51fb93068bd3bf71472540; scoped independent review and two-OS execution recorded.",
+          "historical_caps": "Three authorized R2-only replacements verified; fourteen other dimensions remain unchanged and explicitly unclaimed as technically necessary/optimal.",
+          "memory_ownership": "Enumerated direct ownership witnesses remain scoped as recorded; no claim that every parser/native allocation is covered."
+        },
+        "execution_evidence": {
+          "capacity_and_direct_ownership_run": 50514751273,
+          "deadline_and_settlement_run": 50517921422,
+          "os": "Windows Job and Linux delegated cgroup",
+          "latest_test_counts": "Q07/direct ownership 10/10 per OS; T05 3/3 per OS.",
+          "artifacts": [
+            {
+              "id": 17321363669,
+              "os": "Linux",
+              "sha256": "67c3c8c3d73319d9d5c3cd4dcefa590469a94130b75eafefcb4352e24e1be102"
+            },
+            {
+              "id": 17322155620,
+              "os": "Windows",
+              "sha256": "083d9c1dd538f782b290d8e5c45d60667f8e1ab591102bf9a451e617af3185a3"
+            }
+          ]
+        },
+        "review_boundary": "This readiness entry does not self-assign final independent L3, full P08 acceptance, installed-wheel acceptance, merge, or release. No additional test run is required solely for this register update."
       }
     }
   }
