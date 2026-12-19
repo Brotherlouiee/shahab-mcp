@@ -20366,7 +20366,7 @@
     "final_resource_completion_v1": {
       "date": "2026-12-17",
       "mission": "P08-FINAL-RESOURCE-ENFORCEMENT-01 v1.0",
-      "status": "R2_LOGICAL_CANDIDATE_VERIFIED_RUNTIME_IMPLEMENTATION_OPEN",
+      "status": "Q07_IMPLEMENTED_TARGETED_VERIFIED_BOTH_OS_READY_FOR_INDEPENDENT_L3",
       "preflight": {
         "head": "ede5851cf88788c4308f53d5bbfb6cb06773f4c9",
         "branch": "mission/post-r17-valid-domain-implementation",
@@ -20927,7 +20927,7 @@
         "scope": "Implementation and targeted execution assigned to current assistant; independent acceptance not self-issued. R2 policy/structure approved; exact full Q02 pin and numerical production capacities not implied."
       },
       "r2_candidate": {
-        "status": "PARTIAL_SOURCE_IMPLEMENTATION_PENDING_CI",
+        "status": "Q07_SOURCE_IMPLEMENTATION_TARGETED_VERIFIED_BOTH_OS_PENDING_L3",
         "changes": [
           "R2 exact policy validation; new versioned rule accepted structurally without altering legacy contract",
           "reference Host requires trusted local runtime controller admission before new policy flow and refuses incomplete resource receipt; no controller wired in production or reference launcher yet",
@@ -21115,7 +21115,7 @@
         }
       },
       "r2_e2e_candidate": {
-        "status": "REPAIR_PENDING_CI",
+        "status": "Q07_FIELDS_LAYERS_RATIO_SETTLEMENT_VERIFIED_BOTH_OS_PENDING_L3",
         "changes": [
           "Retired backing remains reserved through external aliases; immutable native/transport outputs acquired with actual backing charge and explicitly unverified preallocation; Zstd retained output uses managed sink.",
           "Per-dispatch and per-stage direction, ordinal, codec, actual input/output, outcome in R2 receipt; native readback at final settlement.",
@@ -21147,7 +21147,7 @@
         }
       },
       "settlement_repair_v1": {
-        "status": "OWNERSHIP_REPAIR_PENDING_CI",
+        "status": "Q07_AFFECTED_SETTLEMENTS_VERIFIED_BOTH_OS_PENDING_L3",
         "mission": "P08-FINAL-SETTLEMENT-REPAIR-01",
         "base": "df5685f032cff700ea8cdc31f157b59c0de5d519",
         "previous_evidence": {
@@ -23438,7 +23438,7 @@
       },
       "residual_closure_v1_0": {
         "date": "2026-12-19",
-        "status": "PARTIAL_EXECUTION_OPEN_Q07_AND_L3",
+        "status": "READY_FOR_INDEPENDENT_L3",
         "criterion_sha256": "37ec3454b7120a61ec506a58147cbb4c0781e2d33c48ac607f1b74b7b4ce523f",
         "criterion_pin_commit": "a334df962f6772909d3afe5c02a3e56118932295",
         "historical_head": "20ec11718b95bb94d7d2adb8b9c2ce47eeeb5173",
@@ -24067,6 +24067,38 @@
                 "expired": false
               }
             ]
+          },
+          {
+            "run": 50513597471,
+            "commit": "0757f57b2efa46a5259c553369758034626c5e91",
+            "workflow": "POST P08 stage3 (targeted source verification)",
+            "conclusion": "SUCCESS_BOTH_OS",
+            "tests_per_os": 8,
+            "jobs": [
+              {
+                "id": 155863074697,
+                "os": "ubuntu-latest",
+                "conclusion": "success"
+              },
+              {
+                "id": 155863074516,
+                "os": "windows-latest",
+                "conclusion": "success"
+              }
+            ],
+            "artifacts": [
+              {
+                "id": 17319748579,
+                "os": "Linux",
+                "sha256": "0889c35b451e785ef922815751feb53ca054945f49f783548316ab971f082f34"
+              },
+              {
+                "id": 17319089924,
+                "os": "Windows",
+                "sha256": "d3f219c2aca6f12c0f624423ae7638a9a05bf5104e4c56570446967ce1057d79"
+              }
+            ],
+            "scope": "Only the eight approved affected source witnesses: owned streaming/sequence backing, payload vector, managed line/multipart buffers, embedded HTTP body, R2-only Host capacity policy, actual independent launcher shared-capacity reservations, and guarded fields/layers/ratio R2 settlement. No bank traffic or wheel claim."
           }
         ],
         "topology": {
@@ -24077,7 +24109,7 @@
           "q07": "Owner and independent review requested for trusted scope-specific capacity and atomic interprocess reservations with release only after verified cleanup; no arbitrary totals or concurrency cap; do not extend to independently proven resources. New configuration authority awaits Q07."
         },
         "capacity": {
-          "classification": "17 enforced historical maxima distinct from defaults, no affirmative independent numerical necessity/capacity basis established; depth and ratio intersect control semantics which are preserved. No production cap removal authorized.",
+          "classification": "17 enforced historical maxima distinct from defaults. Q07 v1.0 authorizes R2 policy replacement only for fields, layers and ratio_max; the remaining 14 are dispositioned unchanged for mission scope without a technical-necessity or optimality claim. Normative limits, security predicates and legacy behavior preserved.",
           "rows": [
             {
               "dimension": "steps",
@@ -24085,8 +24117,8 @@
               "source": "read_fields.py:9–22; read_plan.py:308",
               "behavior": "plan steps",
               "proposal": "Host work/dispatch budget; independently bounded plan validation",
-              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "status": "DISPOSITIONED_UNCHANGED_FOR_THIS_MISSION_SCOPE",
+              "decision": "Retain the existing value and behavior; Q07 v1.0 authorizes only fields, layers and ratio_max. No alternate value is authorized and this is not a technical pass or proof of optimality.",
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "Historic 19 steps, 44 dispatch; no >256 witness",
@@ -24098,8 +24130,8 @@
               "source": "read_fields.py:9–22; read_plan.py:308",
               "behavior": "cookie entries",
               "proposal": "Host cookie-state bytes/count under scope/security",
-              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "status": "DISPOSITIONED_UNCHANGED_FOR_THIS_MISSION_SCOPE",
+              "decision": "Retain the existing value and behavior; Q07 v1.0 authorizes only fields, layers and ratio_max. No alternate value is authorized and this is not a technical pass or proof of optimality.",
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "Historic 24 cookies; no >256 witness",
@@ -24111,8 +24143,8 @@
               "source": "read_fields.py:9–22; read_plan.py:423",
               "behavior": "bindings per step",
               "proposal": "Host count and bytes",
-              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "status": "DISPOSITIONED_UNCHANGED_FOR_THIS_MISSION_SCOPE",
+              "decision": "Retain the existing value and behavior; Q07 v1.0 authorizes only fields, layers and ratio_max. No alternate value is authorized and this is not a technical pass or proof of optimality.",
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "Historic 55 bindings; no >4096 witness",
@@ -24124,8 +24156,8 @@
               "source": "read_fields.py:9–22; read_plan.py:299",
               "behavior": "page count",
               "proposal": "Host aggregate dispatch, deadline, page budget",
-              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "status": "DISPOSITIONED_UNCHANGED_FOR_THIS_MISSION_SCOPE",
+              "decision": "Retain the existing value and behavior; Q07 v1.0 authorizes only fields, layers and ratio_max. No alternate value is authorized and this is not a technical pass or proof of optimality.",
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "Historic 26 pages; no >2048 witness",
@@ -24137,8 +24169,8 @@
               "source": "read_fields.py:9–22,136,272; read_plan.py:320",
               "behavior": "field expansion/spec/filter count",
               "proposal": "Host explicit field and representation work/bytes; see diagnostic",
-              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "OWNER_Q07_POLICY_APPROVED_ONLY; affected Q02 independent pin then code + targeted verification; no production modification yet.",
+              "status": "IMPLEMENTED_AND_TARGETED_VERIFIED_BOTH_OS_PENDING_L3",
+              "decision": "Q07 v1.0 implemented only in R2; trusted Host-configured value verified by affected positive/negative diagnostics on Windows and Linux (run 50513597471); legacy/default/security behavior preserved. Independent L3 remains.",
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "50463482991 both OS: 8193 baseline rejection; disposable legal guarded Host/Core/native, 32816-byte independent urllib oracle SHA256 2ad66a7eb03a0c957b771f1ae266af4ee3dd5bdbbf52cc27118d2b23b92cddcd, managed peak65634 live0. Original restored.",
@@ -24150,8 +24182,8 @@
               "source": "read_fields.py:9–22,137,307,322–323; read_plan.py:299,872–875",
               "behavior": "representation/request bytes",
               "proposal": "Host representation/outbound/native and managed bounds",
-              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "status": "DISPOSITIONED_UNCHANGED_FOR_THIS_MISSION_SCOPE",
+              "decision": "Retain the existing value and behavior; Q07 v1.0 authorizes only fields, layers and ratio_max. No alternate value is authorized and this is not a technical pass or proof of optimality.",
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "Historic 65536 bytes, exact representation/encode counters, no >16MiB witness",
@@ -24164,8 +24196,8 @@
               "source": "read_fields.py:9–22,256,267; read_plan.py:541",
               "behavior": "schema/structural depth",
               "proposal": "bounded traversal and stack capacity; coordinate P10 scope decision; no arbitrary transfer",
-              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "status": "DISPOSITIONED_UNCHANGED_FOR_THIS_MISSION_SCOPE",
+              "decision": "Retain the existing 48 structural recursion guard; Q07 v1.0 does not authorize changing it. This is a scope disposition, not proof that the magnitude is optimal.",
               "classification": "NUMERICAL_STRUCTURAL_GUARD_REQUIRES_SCOPE_AND_CAPACITY_REVIEW",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "No independent >48 traversal proof; recursion/security and P10 boundary",
@@ -24177,8 +24209,8 @@
               "source": "read_fields.py:9–22 resources.records; read_plan.py:1022,1198; read_flow.py:331; read_projection.py:177; read_result.py:237,254; read_thrift.py:29; read_asn1.py:41; read_legacy.py:24; read_binary_typed.py:15",
               "behavior": "record budget",
               "proposal": "Host records/work/output/native bounds",
-              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "status": "DISPOSITIONED_UNCHANGED_FOR_THIS_MISSION_SCOPE",
+              "decision": "Retain the existing value and behavior; Q07 v1.0 authorizes only fields, layers and ratio_max. No alternate value is authorized and this is not a technical pass or proof of optimality.",
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "No >100000 witness across affected parsers",
@@ -24190,8 +24222,8 @@
               "source": "read_plan.py:298; read_flow.py:243",
               "behavior": "TTL and legacy flow deadline",
               "proposal": "Host trusted monotonic deadline; retain legacy default",
-              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "status": "DISPOSITIONED_UNCHANGED_FOR_THIS_MISSION_SCOPE",
+              "decision": "Retain the existing 300 deadline/TTL behavior; Q07 v1.0 does not authorize changing it. This is a scope disposition, not proof that the magnitude is optimal.",
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "Native watchdog and interruption verified; no >300 configured scope test",
@@ -24203,8 +24235,8 @@
               "source": "read_plan.py:298; read_flow.py:64",
               "behavior": "per-response bytes",
               "proposal": "Host approved response and codec limits",
-              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "status": "DISPOSITIONED_UNCHANGED_FOR_THIS_MISSION_SCOPE",
+              "decision": "Retain the existing value and behavior; Q07 v1.0 authorizes only fields, layers and ratio_max. No alternate value is authorized and this is not a technical pass or proof of optimality.",
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "Exact final 40/41/42, real successful R2; no >20m",
@@ -24217,8 +24249,8 @@
               "source": "read_plan.py:309; read_flow.py:293",
               "behavior": "aggregate response bytes",
               "proposal": "Host cumulative response budget",
-              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "status": "DISPOSITIONED_UNCHANGED_FOR_THIS_MISSION_SCOPE",
+              "decision": "Retain the existing value and behavior; Q07 v1.0 authorizes only fields, layers and ratio_max. No alternate value is authorized and this is not a technical pass or proof of optimality.",
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "Cumulative accounting demonstrated; no >20m",
@@ -24230,8 +24262,8 @@
               "source": "read_plan.py:304",
               "behavior": "outbound quota",
               "proposal": "Host outbound cumulative budget",
-              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "status": "DISPOSITIONED_UNCHANGED_FOR_THIS_MISSION_SCOPE",
+              "decision": "Retain the existing value and behavior; Q07 v1.0 authorizes only fields, layers and ratio_max. No alternate value is authorized and this is not a technical pass or proof of optimality.",
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "Exact encoded dispatch counts, not >100m",
@@ -24243,8 +24275,8 @@
               "source": "read_plan.py:304",
               "behavior": "raw quota",
               "proposal": "Host raw cumulative budget",
-              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "status": "DISPOSITIONED_UNCHANGED_FOR_THIS_MISSION_SCOPE",
+              "decision": "Retain the existing value and behavior; Q07 v1.0 authorizes only fields, layers and ratio_max. No alternate value is authorized and this is not a technical pass or proof of optimality.",
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "Raw 67/68/69 real E2E; no >100m aggregate",
@@ -24256,8 +24288,8 @@
               "source": "read_plan.py:304",
               "behavior": "streams quota",
               "proposal": "Host capacity and cumulative dispatch budget",
-              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "status": "DISPOSITIONED_UNCHANGED_FOR_THIS_MISSION_SCOPE",
+              "decision": "Retain the existing value and behavior; Q07 v1.0 authorizes only fields, layers and ratio_max. No alternate value is authorized and this is not a technical pass or proof of optimality.",
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "44 historic dispatch; no >4096",
@@ -24269,8 +24301,8 @@
               "source": "read_wire.py:81–83",
               "behavior": "codec layers",
               "proposal": "Host ordered layer inventory, codec work and native envelope",
-              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "OWNER_Q07_POLICY_APPROVED_ONLY; affected Q02 independent pin then code + targeted verification; no production modification yet.",
+              "status": "IMPLEMENTED_AND_TARGETED_VERIFIED_BOTH_OS_PENDING_L3",
+              "decision": "Q07 v1.0 implemented only in R2; trusted Host-configured value verified by affected positive/negative diagnostics on Windows and Linux (run 50513597471); legacy/default/security behavior preserved. Independent L3 remains.",
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "50464153733 both OS: baseline rejects 5 layers; disposable legal response raw122, independent ordered stage outputs 99/90/67/60/39, verified settlement; restore original",
@@ -24282,8 +24314,8 @@
               "source": "read_wire.py:83–84",
               "behavior": "maximum configurable expansion ratio",
               "proposal": "Do not remove ratio check; assess numerical maximum separately with independent security/capacity basis",
-              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "OWNER_Q07_POLICY_APPROVED_ONLY; affected Q02 independent pin then code + targeted verification; no production modification yet.",
+              "status": "IMPLEMENTED_AND_TARGETED_VERIFIED_BOTH_OS_PENDING_L3",
+              "decision": "Q07 v1.0 implemented only in R2; trusted Host-configured value verified by affected positive/negative diagnostics on Windows and Linux (run 50513597471); legacy/default/security behavior preserved. Independent L3 remains.",
               "classification": "UNJUSTIFIED_NUMERICAL_MAXIMUM_DISTINCT_FROM_SECURITY_PREDICATE",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "50464153733 both OS: baseline rejects 1001; temporary 1001 admits raw105 final105058; identical data ratio1000 fails verified predicate. Original source restored.",
@@ -24295,20 +24327,41 @@
               "source": "read_wire.py:83–84",
               "behavior": "maximum raw wire bound",
               "proposal": "Host per-step raw and cumulative budget",
-              "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "status": "DISPOSITIONED_UNCHANGED_FOR_THIS_MISSION_SCOPE",
+              "decision": "Retain the existing value and behavior; Q07 v1.0 authorizes only fields, layers and ratio_max. No alternate value is authorized and this is not a technical pass or proof of optimality.",
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "Real raw 67/68/69, no >20m",
               "proposed_validation_and_effect": "Host per-step raw + cumulative budget; authorized >20m and over-budget denial, final ratio/decoded bounds unchanged."
             }
-          ]
+          ],
+          "remaining_14_disposition": {
+            "status": "DISPOSITIONED_UNCHANGED_SCOPE_NOT_TECHNICAL_PASS",
+            "dimensions": [
+              "steps",
+              "cookies",
+              "bindings",
+              "pages",
+              "request",
+              "depth",
+              "records",
+              "ttl",
+              "response",
+              "aggregate",
+              "outbound",
+              "raw",
+              "streams",
+              "raw_limit_max"
+            ],
+            "decision": "Keep existing values/behavior for this mission. No additional fixed cap, limit, or replacement policy is introduced. Changing any of these requires separate evidence and owner authorization under Q02.",
+            "interpretation": "Mission-scope disposition only; not an affirmative technical basis, proof of optimality, or acceptance promotion."
+          }
         },
         "remaining": [
-          "Actual shared authority Q07 policy approved, implement after independent Q02 pin.",
-          "3 ceilings Q07 policy approved, independent Q02 pin pending; remaining 14 dimensions unadjudicated.",
-          "Remaining direct parser/AMF ownership and independent effectiveness/L3. T01 injection, T05 worker-loss and T02 representation/encode covered.",
-          "Independent L3 and final owner acceptance; 7/21 remains. No release, live banking, merge, wheel rebuild, or P09."
+          "Fourteen historical dimensions are dispositioned unchanged for this mission scope; the register explicitly does not claim their numerical optimality or technical justification. No new limit or replacement is authorized.",
+          "Q07 v1.0 implementation and its eight affected witnesses pass on Windows and Linux; independent L3 review and owner acceptance remain.",
+          "Pre-existing Q02 v1.1 residuals outside the approved delta remain tracked separately; this closeout makes no unapproved acceptance promotion.",
+          "No installed-wheel acceptance, release, live banking, merge, or P09 claim."
         ],
         "case_map": [
           {
@@ -24987,8 +25040,9 @@
           },
           {
             "path": "payload/ParseDict/fallback",
-            "status": "PARTIAL_EXPLICIT_DIRECT_COPIES_AND_BUFFER_GAP",
-            "scope": "Three explicit native-backing conversions corrected and exact direct positive/negative/mutation evidence both OS (50482438131), actual guarded BSON both OS (50482654205); two direct sequence parser buffers corrected using managed sinks, exact boundary plus framing regression both OS (50482865947). AMF concat, legacy line-oriented parser, incremental multipart and embedded HTTP body direct backing still need ownership verification. Do not equate opaque native envelope with direct backing reservation."
+            "status": "TARGETED_MANAGED_OWNERSHIP_WITNESSES_VERIFIED_BOTH_OS_PENDING_L3",
+            "scope": "Managed stream/sequence, explicit native byte conversions, AMF vectors, line records, incremental multipart buffers and embedded HTTP body are covered by prior direct/native witnesses plus run 41 targeted regressions. L3 must confirm all relevant backing owners and boundaries; no blanket claim beyond these enumerated paths.",
+            "run": 50513597471
           },
           {
             "path": "backing/transport",
@@ -25019,12 +25073,55 @@
           "test_commit": "1ffa79271fef15c034cd2bd21e40c1ccb5ae3089",
           "scope": "Explicit immutable conversion of native BSON subclass / FlatBuffers bytearray, preserve exact bytes alias and non-R2 behavior. No effect on already-proven gzip/deflate/ordered/JSON native fixture path. Remaining AMF and streaming parser direct backing gaps open.",
           "status": "L2_DIRECT_COPY_AND_NATIVE_BSON_VERIFIED_BOTH_OS_PENDING_L3",
-          "native_run": 50482654205
+          "native_run": 50482654205,
+          "ownership_regression_run": 50513597471
         },
         "sequence_buffer_repair": {
           "source_commit": "ff8708403661047899fe3669501e13a2b0c78565",
           "test_commit": "ffb89fd0bf8b804d30f9073b58513ddf36d64cac",
-          "status": "L2_DIRECT_SEQUENCE_BACKING_VERIFIED_BOTH_OS_PENDING_L3"
+          "status": "L2_DIRECT_SEQUENCE_AND_STREAM_BACKING_VERIFIED_BOTH_OS_PENDING_L3",
+          "ownership_regression_run": 50513597471
+        },
+        "q07_execution_v1_0": {
+          "status": "IMPLEMENTED_AND_TARGETED_VERIFIED_BOTH_OS_PENDING_INDEPENDENT_L3",
+          "pin": "0840a2e009c8d3e4ef60917d183531c90020b9055a51fb93068bd3bf71472540",
+          "source_head": "0757f57b2efa46a5259c553369758034626c5e91",
+          "run": 50513597471,
+          "run_number": 41,
+          "test_methods": [
+            "test_p08_managed_lifetime.ManagedLifetime.test_stream_sequence_direct_backing",
+            "test_payload.PayloadTests.test_vectors",
+            "test_p08_managed_lifetime.ManagedLifetime.test_line_and_incremental_multipart_buffers_are_managed",
+            "test_payload.Structured.test_http_parts",
+            "test_p08_r2_policy.Policy.test_owner_approved_capacity_overrides_are_host_bound_and_r2_only",
+            "test_p08_native_runtime.NativeRuntime.test_independent_launcher_processes_share_actual_host_capacity_atomically",
+            "test_p08_r2_e2e.GatedR2.test_fields_capacity_diagnostic",
+            "test_p08_r2_e2e.GatedR2.test_layers_and_ratio_capacity_diagnostics"
+          ],
+          "outcome": "8/8 pass on Windows and 8/8 pass on Linux; both jobs successful; exact source and locked dependencies; actual Windows Job and Linux cgroup enforcement.",
+          "capacity_outcomes": {
+            "fields": "8193 approved R2 fields settled positive (independent request 32816 bytes); 8192 policy rejects excess; legacy behavior preserved.",
+            "layers": "five ordered supported layers settle positive under exact Host inventory; legacy behavior preserved.",
+            "ratio_max": "1001 configured ratio accepts the proven vector; same vector at 1000 denies under unchanged ratio predicate.",
+            "shared_reservations": "two independent launcher processes admitted under real Host-derived capacity; third over-capacity reservation denied; exact releases verified."
+          },
+          "artifacts": [
+            {
+              "id": 17319748579,
+              "os": "Linux",
+              "sha256": "0889c35b451e785ef922815751feb53ca054945f49f783548316ab971f082f34"
+            },
+            {
+              "id": 17319089924,
+              "os": "Windows",
+              "sha256": "d3f219c2aca6f12c0f624423ae7638a9a05bf5104e4c56570446967ce1057d79"
+            }
+          ],
+          "no_claims": [
+            "independent L3 acceptance",
+            "installed wheel acceptance",
+            "release or merge"
+          ]
         }
       }
     }
