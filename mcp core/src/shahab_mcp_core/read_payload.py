@@ -746,13 +746,16 @@ class _SequenceReader:
         return True
 
     def read(self, size):
+        from .read_resources import BoundedBytes
         check(size >= 0)
-        result = bytearray()
-        while len(result) < size and self.available():
-            n = min(size - len(result), len(self.pending))
-            result.extend(self.pending[:n])
-            self.pending = self.pending[n:]
-        return bytes(result)
+        result = BoundedBytes(size)
+        try:
+            while len(result) < size and self.available():
+                n = min(size - len(result), len(self.pending))
+                result.extend(self.pending[:n])
+                self.pending = self.pending[n:]
+            return result.finish()
+        finally:result.close()
 
 
 def _json_sequence(chunks, limit):
@@ -763,26 +766,36 @@ def _json_sequence(chunks, limit):
     Consecutive RS bytes do not create an empty JSON value. An invalid or
     incomplete record fails rather than silently skipping it.
     """
-    buf = bytearray()
-    started = False
-    total = 0
-    for chunk in chunks:
-        total += len(chunk)
-        check(total <= limit)
-        parts = chunk.split(b"\x1e")
-        for i, part in enumerate(parts):
-            if i:
-                if started and buf:
-                    check(buf.endswith(b"\n"))
-                    yield strict_loads(bytes(buf))
-                    buf.clear()
-                started = True
-            if part:
-                check(started)
-                buf.extend(part)
-    if started:
-        check(buf and buf.endswith(b"\n"))
-        yield strict_loads(bytes(buf))
+    from .read_resources import BoundedBytes
+    buf=BoundedBytes(limit)
+    started=False
+    total=0
+    try:
+        for chunk in chunks:
+            total+=len(chunk)
+            check(total<=limit)
+            offset=0
+            # Search the borrowed input in-place. Do not materialize split
+            # byte strings outside the managed backing ledger.
+            with memoryview(chunk) as view:
+                while True:
+                    end=chunk.find(b"\x1e",offset)
+                    stop=len(chunk) if end<0 else end
+                    if stop>offset:
+                        check(started)
+                        buf.extend(view[offset:stop])
+                    if end<0:break
+                    if started and len(buf):
+                        check(buf.data[len(buf)-1]==10)
+                        yield strict_loads(buf.finish())
+                        buf=BoundedBytes(limit)
+                    started=True
+                    offset=end+1
+        if started:
+            check(len(buf) and buf.data[len(buf)-1]==10)
+            yield strict_loads(buf.finish())
+    finally:buf.close()
+
 
 
 def sse_options(opts):
