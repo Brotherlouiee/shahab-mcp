@@ -23710,10 +23710,97 @@
                 "expired": false
               }
             ]
+          },
+          {
+            "run": 50481662118,
+            "head": "1202439c2aa14f3aaf647d433153583123267fc3",
+            "scope": "Actual R2 native Host/worker/IPC with known independent response, Zstd unknown-size two frames and Brotli/gzip stack: legal accepted, truncated denied; both OS. Disposable separate mutations: deny valid intermediate, allow invalid intermediate, allow invalid ratio; exact expected related failures on both OS; source restored.",
+            "python": "3.12",
+            "dependencies": "locked requirements; isolated source imports",
+            "jobs": [
+              {
+                "id": 155764857045,
+                "name": "Linux",
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-19T11:27:14.9537557Z test_native_zstd_and_brotli_valid_invalid (test_p08_r2_e2e.GatedR2.test_native_zstd_and_brotli_valid_invalid) ... R2_OPAQUE_CODEC_PROBE {\"case\": \"zstd_valid\", \"raw\": 65, \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 65, \"same_object\": true, \"directly_charged\": false}, \"actual_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}, \"open_backing_ownership\": [], \"returned_status\": \"ok\", \"returned_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}}, \"receipt\": {\"version\": 1, \"run\": \"tmpx5q_d3oq\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"zstd\", \"input_bytes\": 65, \"output_bytes\": 39, \"outcome\": \"complete\"}], \"policy_sha256\": \"964a35357707bc21a571c8c70a1da2090749890f45fe8faeabed04dac9a8d63a\", \"codec_input_bytes_total\": 117, \"codec_output_bytes_total\": 116, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 188, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zstd decoder\"], \"native_admission\": {\"run\": \"tmpx5q_d3oq\", \"contract\": \"search\", \"policy_sha256\": \"964a35357707bc21a571c8c70a1da2090749890f45fe8faeabed04dac9a8d63a\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}}",
+                  "2026-12-19T11:27:14.9542418Z R2_NATIVE_CLEANUP {\"backend\": \"linux_cgroup_v2\", \"memory_max\": \"536870912\", \"swap_max\": \"0\", \"current_bytes\": 561152, \"peak_bytes\": 70135808, \"events\": {\"low\": 0, \"high\": 0, \"max\": 0, \"oom\": 0, \"oom_kill\": 0, \"oom_group_kill\": 0, \"sock_throttled\": 0}, \"members\": [], \"metric\": \"cgroup charged memory; transient overshoot possible\"}",
+                  "2026-12-19T11:27:15.8708182Z R2_OPAQUE_CODEC_PROBE {\"case\": \"zstd_invalid\", \"raw\": 64, \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 64, \"same_object\": true, \"directly_charged\": false}, \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\"}, \"receipt\": {\"version\": 1, \"run\": \"tmpa53krvti\", \"contract\": \"search\", \"outcome\": \"failed\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"zstd\", \"input_bytes\": 64, \"output_bytes\": 39, \"outcome\": \"failed\"}], \"policy_sha256\": \"41f98a6d5c855feb79a0d67a76a077aa6f4fb17567facea0fb590e0dc6891423\", \"codec_input_bytes_total\": 116, \"codec_output_bytes_total\": 116, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 172, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zstd decoder\"], \"native_admission\": {\"run\": \"tmpa53krvti\", \"contract\": \"search\", \"policy_sha256\": \"41f98a6d5c855feb79a0d67a76a077aa6f4fb17567facea0fb590e0dc6891423\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": false}}",
+                  "2026-12-19T11:27:15.8713430Z R2_NATIVE_CLEANUP {\"backend\": \"linux_cgroup_v2\", \"memory_max\": \"536870912\", \"swap_max\": \"0\", \"current_bytes\": 483328, \"peak_bytes\": 69062656, \"events\": {\"low\": 0, \"high\": 0, \"max\": 0, \"oom\": 0, \"oom_kill\": 0, \"oom_group_kill\": 0, \"sock_throttled\": 0}, \"members\": [], \"metric\": \"cgroup charged memory; transient overshoot possible\"}",
+                  "2026-12-19T11:27:16.7710495Z R2_OPAQUE_CODEC_PROBE {\"case\": \"brotli_valid\", \"raw\": 64, \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 64, \"same_object\": true, \"directly_charged\": false}, \"actual_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}, \"open_backing_ownership\": [], \"returned_status\": \"ok\", \"returned_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}}, \"receipt\": {\"version\": 1, \"run\": \"tmpfns983qc\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"br\", \"input_bytes\": 64, \"output_bytes\": 60, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"gzip\", \"input_bytes\": 60, \"output_bytes\": 39, \"outcome\": \"complete\"}], \"policy_sha256\": \"c123159fbb728a0ad593e1f2ff24ec2f1fd200b7a9b5bad54132a5a175869fc9\", \"codec_input_bytes_total\": 176, \"codec_output_bytes_total\": 176, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 187, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"Brotli decoder\", \"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmpfns983qc\", \"contract\": \"search\", \"policy_sha256\": \"c123159fbb728a0ad593e1f2ff24ec2f1fd200b7a9b5bad54132a5a175869fc9\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}}",
+                  "2026-12-19T11:27:16.7717177Z R2_NATIVE_CLEANUP {\"backend\": \"linux_cgroup_v2\", \"memory_max\": \"536870912\", \"swap_max\": \"0\", \"current_bytes\": 360448, \"peak_bytes\": 69824512, \"events\": {\"low\": 0, \"high\": 0, \"max\": 0, \"oom\": 0, \"oom_kill\": 0, \"oom_group_kill\": 0, \"sock_throttled\": 0}, \"members\": [], \"metric\": \"cgroup charged memory; transient overshoot possible\"}",
+                  "2026-12-19T11:27:17.6765058Z R2_OPAQUE_CODEC_PROBE {\"case\": \"brotli_invalid\", \"raw\": 63, \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 63, \"same_object\": true, \"directly_charged\": false}, \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\"}, \"receipt\": {\"version\": 1, \"run\": \"tmpfzxemvnw\", \"contract\": \"search\", \"outcome\": \"failed\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"br\", \"input_bytes\": 63, \"output_bytes\": 60, \"outcome\": \"failed\"}], \"policy_sha256\": \"0b12b72e811629ea85bcf1d37f6fa78bdb09994642d01cc8e545717433f67295\", \"codec_input_bytes_total\": 115, \"codec_output_bytes_total\": 137, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 170, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"Brotli decoder\", \"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\"], \"native_admission\": {\"run\": \"tmpfzxemvnw\", \"contract\": \"search\", \"policy_sha256\": \"0b12b72e811629ea85bcf1d37f6fa78bdb09994642d01cc8e545717433f67295\", \"backend\": \"linux_cgroup_v2\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": false}}",
+                  "2026-12-19T11:27:17.6770804Z R2_NATIVE_CLEANUP {\"backend\": \"linux_cgroup_v2\", \"memory_max\": \"536870912\", \"swap_max\": \"0\", \"current_bytes\": 712704, \"peak_bytes\": 69824512, \"events\": {\"low\": 0, \"high\": 0, \"max\": 0, \"oom\": 0, \"oom_kill\": 0, \"oom_group_kill\": 0, \"sock_throttled\": 0}, \"members\": [], \"metric\": \"cgroup charged memory; transient overshoot possible\"}",
+                  "2026-12-19T11:27:17.6772857Z Ran 1 test in 3.611s",
+                  "2026-12-19T11:27:17.6773050Z OK",
+                  "2026-12-19T11:27:17.7619294Z R2_MUTATION deny_valid_intermediate ecabeb51503862ff3246cb2dc588f8f7c5eda17e3da53f801d5b90ef8c4a4474 c8d1657784574b2f5d5a0b7f9224f09bb03f2d53caa560bd6b6f589e98ddd4e9",
+                  "2026-12-19T11:27:18.0128166Z ValueError: invalid_read_contract",
+                  "2026-12-19T11:27:18.0128559Z Ran 1 test in 0.001s",
+                  "2026-12-19T11:27:18.0128689Z FAILED (errors=1)",
+                  "2026-12-19T11:27:18.0128846Z R2_MUTATION_DETECTED deny_valid_intermediate",
+                  "2026-12-19T11:27:18.0129258Z R2_MUTATION allow_invalid_intermediate ecabeb51503862ff3246cb2dc588f8f7c5eda17e3da53f801d5b90ef8c4a4474 011a5719449ba49d730c22ce42984ff3aab3b09c00251832510cb03d7d4803a5",
+                  "2026-12-19T11:27:18.2662606Z AssertionError: ValueError not raised",
+                  "2026-12-19T11:27:18.2663191Z Ran 1 test in 0.001s",
+                  "2026-12-19T11:27:18.2663367Z FAILED (failures=1)",
+                  "2026-12-19T11:27:18.2663602Z R2_MUTATION_DETECTED allow_invalid_intermediate",
+                  "2026-12-19T11:27:18.2666727Z R2_MUTATION allow_invalid_ratio ecabeb51503862ff3246cb2dc588f8f7c5eda17e3da53f801d5b90ef8c4a4474 a7ec35a79b4d23763b18abf454bd6552d67e91a98f2b312e85f2bc71f7f182d5",
+                  "2026-12-19T11:27:18.5193229Z AssertionError: ValueError not raised",
+                  "2026-12-19T11:27:18.5193785Z Ran 1 test in 0.001s",
+                  "2026-12-19T11:27:18.5193990Z FAILED (failures=1)",
+                  "2026-12-19T11:27:18.5194201Z R2_MUTATION_DETECTED allow_invalid_ratio"
+                ]
+              },
+              {
+                "id": 155764857396,
+                "name": "Windows",
+                "conclusion": "success",
+                "observations": [
+                  "2026-12-19T11:27:47.7542968Z test_native_zstd_and_brotli_valid_invalid (test_p08_r2_e2e.GatedR2.test_native_zstd_and_brotli_valid_invalid) ... R2_OPAQUE_CODEC_PROBE {\"case\": \"zstd_valid\", \"raw\": 65, \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 65, \"same_object\": true, \"directly_charged\": false}, \"actual_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}, \"open_backing_ownership\": [], \"returned_status\": \"ok\", \"returned_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}}, \"receipt\": {\"version\": 1, \"run\": \"tmpjh9m35fe\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"zstd\", \"input_bytes\": 65, \"output_bytes\": 39, \"outcome\": \"complete\"}], \"policy_sha256\": \"9173c9ce6db1e07455eb4c421a5c22b55f1fbd40b9cba02fd27728f09aa66078\", \"codec_input_bytes_total\": 117, \"codec_output_bytes_total\": 116, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 188, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zstd decoder\"], \"native_admission\": {\"run\": \"tmpjh9m35fe\", \"contract\": \"search\", \"policy_sha256\": \"9173c9ce6db1e07455eb4c421a5c22b55f1fbd40b9cba02fd27728f09aa66078\", \"backend\": \"windows_job_commit\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}}",
+                  "2026-12-19T11:27:47.7549291Z R2_NATIVE_CLEANUP {\"backend\": \"windows_job_commit\", \"job_limit_bytes\": 536870912, \"historical_peak_bytes\": 86638592, \"active_processes\": 0, \"metric\": \"Job committed-memory limit; historical peak may include rejected attempt\"}",
+                  "2026-12-19T11:27:49.2856853Z R2_OPAQUE_CODEC_PROBE {\"case\": \"zstd_invalid\", \"raw\": 64, \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 64, \"same_object\": true, \"directly_charged\": false}, \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\"}, \"receipt\": {\"version\": 1, \"run\": \"tmp9aiaf01d\", \"contract\": \"search\", \"outcome\": \"failed\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"zstd\", \"input_bytes\": 64, \"output_bytes\": 39, \"outcome\": \"failed\"}], \"policy_sha256\": \"0f31cc1f3717f03a6c22505cbb0dd22bdbcb956e2bc8821492b8b9e72db2b9e4\", \"codec_input_bytes_total\": 116, \"codec_output_bytes_total\": 116, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 172, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zstd decoder\"], \"native_admission\": {\"run\": \"tmp9aiaf01d\", \"contract\": \"search\", \"policy_sha256\": \"0f31cc1f3717f03a6c22505cbb0dd22bdbcb956e2bc8821492b8b9e72db2b9e4\", \"backend\": \"windows_job_commit\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": false}}",
+                  "2026-12-19T11:27:49.2862593Z R2_NATIVE_CLEANUP {\"backend\": \"windows_job_commit\", \"job_limit_bytes\": 536870912, \"historical_peak_bytes\": 86630400, \"active_processes\": 0, \"metric\": \"Job committed-memory limit; historical peak may include rejected attempt\"}",
+                  "2026-12-19T11:27:50.8481363Z R2_OPAQUE_CODEC_PROBE {\"case\": \"brotli_valid\", \"raw\": 64, \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 64, \"same_object\": true, \"directly_charged\": false}, \"actual_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}, \"open_backing_ownership\": [], \"returned_status\": \"ok\", \"returned_projection\": {\"status\": \"ok\", \"items\": [{\"code\": \"01\"}]}}, \"receipt\": {\"version\": 1, \"run\": \"tmpxm9fz4rj\", \"contract\": \"search\", \"outcome\": \"ok\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"br\", \"input_bytes\": 64, \"output_bytes\": 60, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 1, \"codec\": \"gzip\", \"input_bytes\": 60, \"output_bytes\": 39, \"outcome\": \"complete\"}], \"policy_sha256\": \"11c415236d190888188787beaf539451643760ce64caa01af0cd62dcf2c6e614\", \"codec_input_bytes_total\": 176, \"codec_output_bytes_total\": 176, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 187, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"Brotli decoder\", \"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\", \"zlib decoder\"], \"native_admission\": {\"run\": \"tmpxm9fz4rj\", \"contract\": \"search\", \"policy_sha256\": \"11c415236d190888188787beaf539451643760ce64caa01af0cd62dcf2c6e614\", \"backend\": \"windows_job_commit\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": true}}",
+                  "2026-12-19T11:27:50.8493550Z R2_NATIVE_CLEANUP {\"backend\": \"windows_job_commit\", \"job_limit_bytes\": 536870912, \"historical_peak_bytes\": 85467136, \"active_processes\": 0, \"metric\": \"Job committed-memory limit; historical peak may include rejected attempt\"}",
+                  "2026-12-19T11:27:52.4138924Z R2_OPAQUE_CODEC_PROBE {\"case\": \"brotli_invalid\", \"raw\": 63, \"result\": {\"dispatches\": [41], \"borrowed_peer_backing\": {\"bytes\": 63, \"same_object\": true, \"directly_charged\": false}, \"open_backing_ownership\": [], \"returned_error\": \"request_budget_authority_error\"}, \"receipt\": {\"version\": 1, \"run\": \"tmpu2gn3rt_\", \"contract\": \"search\", \"outcome\": \"failed\", \"stage_records\": [{\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 0, \"codec\": \"gzip\", \"input_bytes\": 16, \"output_bytes\": 36, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"encode\", \"stage_index\": 1, \"codec\": \"deflate\", \"input_bytes\": 36, \"output_bytes\": 41, \"outcome\": \"complete\"}, {\"dispatch_index\": 0, \"step_id\": \"search\", \"direction\": \"decode\", \"stage_index\": 0, \"codec\": \"br\", \"input_bytes\": 63, \"output_bytes\": 60, \"outcome\": \"failed\"}], \"policy_sha256\": \"4d06500e9cdfbfdad68aaad183d0cf5d9fdcfc2ecdffde2fcca47ae4c1e1a259\", \"codec_input_bytes_total\": 115, \"codec_output_bytes_total\": 137, \"managed_live_bytes\": 0, \"managed_peak_bytes\": 170, \"managed_verified\": true, \"managed_observed_scope\": \"CPython owned sinks and explicit immutable copies; backing bytes including terminator\", \"native_envelope_paths\": [\"Brotli decoder\", \"HTTP transport raw chunk\", \"native encoder deflate\", \"native encoder gzip\", \"transport/native codec and document parser allocation lifetime\"], \"native_admission\": {\"run\": \"tmpu2gn3rt_\", \"contract\": \"search\", \"policy_sha256\": \"4d06500e9cdfbfdad68aaad183d0cf5d9fdcfc2ecdffde2fcca47ae4c1e1a259\", \"backend\": \"windows_job_commit\"}, \"managed_unverified_paths\": [], \"managed_open_copy_count\": 0, \"managed_open_backings\": [], \"evidence_complete\": false}}",
+                  "2026-12-19T11:27:52.4154066Z R2_NATIVE_CLEANUP {\"backend\": \"windows_job_commit\", \"job_limit_bytes\": 536870912, \"historical_peak_bytes\": 85274624, \"active_processes\": 0, \"metric\": \"Job committed-memory limit; historical peak may include rejected attempt\"}",
+                  "2026-12-19T11:27:52.4156960Z Ran 1 test in 6.277s",
+                  "2026-12-19T11:27:52.4157453Z OK",
+                  "2026-12-19T11:27:52.6041546Z R2_MUTATION deny_valid_intermediate ecabeb51503862ff3246cb2dc588f8f7c5eda17e3da53f801d5b90ef8c4a4474 c8d1657784574b2f5d5a0b7f9224f09bb03f2d53caa560bd6b6f589e98ddd4e9",
+                  "2026-12-19T11:27:53.0629086Z ValueError: invalid_read_contract",
+                  "2026-12-19T11:27:53.0629931Z Ran 1 test in 0.001s",
+                  "2026-12-19T11:27:53.0630257Z FAILED (errors=1)",
+                  "2026-12-19T11:27:53.0630590Z R2_MUTATION_DETECTED deny_valid_intermediate",
+                  "2026-12-19T11:27:53.0631357Z R2_MUTATION allow_invalid_intermediate ecabeb51503862ff3246cb2dc588f8f7c5eda17e3da53f801d5b90ef8c4a4474 011a5719449ba49d730c22ce42984ff3aab3b09c00251832510cb03d7d4803a5",
+                  "2026-12-19T11:27:53.5051841Z AssertionError: ValueError not raised",
+                  "2026-12-19T11:27:53.5052956Z Ran 1 test in 0.002s",
+                  "2026-12-19T11:27:53.5053446Z FAILED (failures=1)",
+                  "2026-12-19T11:27:53.5053800Z R2_MUTATION_DETECTED allow_invalid_intermediate",
+                  "2026-12-19T11:27:53.5055333Z R2_MUTATION allow_invalid_ratio ecabeb51503862ff3246cb2dc588f8f7c5eda17e3da53f801d5b90ef8c4a4474 a7ec35a79b4d23763b18abf454bd6552d67e91a98f2b312e85f2bc71f7f182d5",
+                  "2026-12-19T11:27:53.9621898Z AssertionError: ValueError not raised",
+                  "2026-12-19T11:27:53.9623096Z Ran 1 test in 0.001s",
+                  "2026-12-19T11:27:53.9623632Z FAILED (failures=1)",
+                  "2026-12-19T11:27:53.9624066Z R2_MUTATION_DETECTED allow_invalid_ratio"
+                ]
+              }
+            ],
+            "artifacts": [
+              {
+                "id": 17307790115,
+                "name": "p08-r2-e2e-Windows",
+                "digest": "sha256:0d1c195bcfe9dd4b294a5cdbc1d22d9a6ca1a018b9ea098f0442b202bf7d6823",
+                "expired": false
+              },
+              {
+                "id": 17306349358,
+                "name": "p08-r2-e2e-Linux",
+                "digest": "sha256:e5f9ad1535b658a4401f51248913ae20a0af4cef6680202b3521b82791be3ea7",
+                "expired": false
+              }
+            ]
           }
         ],
         "topology": {
-          "status": "OPEN_ACTUAL_SHARED_HOST_AUTHORITY_GAP",
+          "status": "OWNER_Q07_POLICY_APPROVED_Q02_INDEPENDENT_PIN_PENDING",
           "source": "mcp core/scripts/run_20q_acceptance.py:200–209",
           "blob": "3d939df351000bfb31492c29b9f9612c090727f6",
           "finding": "Actual capture launches RuntimeController.from_rules with cgroup_parent if provided but not shared_capacity. Independent processes have separate pools/native envelopes, no proof of disjoint host resources or coordinated admission. Explicit shared pool proof from 50352440543 remains valid in its reference-host scope.",
@@ -23781,7 +23868,7 @@
               "behavior": "field expansion/spec/filter count",
               "proposal": "Host explicit field and representation work/bytes; see diagnostic",
               "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "decision": "OWNER_Q07_POLICY_APPROVED_ONLY; affected Q02 independent pin then code + targeted verification; no production modification yet.",
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "50463482991 both OS: 8193 baseline rejection; disposable legal guarded Host/Core/native, 32816-byte independent urllib oracle SHA256 2ad66a7eb03a0c957b771f1ae266af4ee3dd5bdbbf52cc27118d2b23b92cddcd, managed peak65634 live0. Original restored.",
@@ -23798,7 +23885,8 @@
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "Historic 65536 bytes, exact representation/encode counters, no >16MiB witness",
-              "proposed_validation_and_effect": "Host representation, encoding work, outbound, managed/native. Legal >16MiB and one-byte over approved budget; preserve formats/security."
+              "proposed_validation_and_effect": "Host representation, encoding work, outbound, managed/native. Legal >16MiB and one-byte over approved budget; preserve formats/security.",
+              "additional_effective_path_sites": "read_frames.py:15,32 separate format-specific 16MiB controls; no automatic equivalence or change."
             },
             {
               "dimension": "depth",
@@ -23850,7 +23938,8 @@
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "Exact final 40/41/42, real successful R2; no >20m",
-              "proposed_validation_and_effect": "Host final bytes + codec/native; legal >20m and exceeded limit."
+              "proposed_validation_and_effect": "Host final bytes + codec/native; legal >20m and exceeded limit.",
+              "additional_effective_path_sites": "profile.py:57; authorization.py:34; source.py:565; read_codec.py:43,70; parsers.py:939 (document guards need scope/security classification, not automatic removal)."
             },
             {
               "dimension": "aggregate",
@@ -23911,7 +24000,7 @@
               "behavior": "codec layers",
               "proposal": "Host ordered layer inventory, codec work and native envelope",
               "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "decision": "OWNER_Q07_POLICY_APPROVED_ONLY; affected Q02 independent pin then code + targeted verification; no production modification yet.",
               "classification": "ENFORCED_HISTORICAL_MAXIMUM_NO_INDEPENDENT_NORMATIVE_OR_CAPACITY_BASIS",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "50464153733 both OS: baseline rejects 5 layers; disposable legal response raw122, independent ordered stage outputs 99/90/67/60/39, verified settlement; restore original",
@@ -23924,7 +24013,7 @@
               "behavior": "maximum configurable expansion ratio",
               "proposal": "Do not remove ratio check; assess numerical maximum separately with independent security/capacity basis",
               "status": "OPEN_NO_INDEPENDENT_CAPACITY_BASIS_OR_SEPARATE_Q07_PIN",
-              "decision": "Keep temporarily; pending independent review / Q07 owner decision and affected pin; not technical PASS.",
+              "decision": "OWNER_Q07_POLICY_APPROVED_ONLY; affected Q02 independent pin then code + targeted verification; no production modification yet.",
               "classification": "UNJUSTIFIED_NUMERICAL_MAXIMUM_DISTINCT_FROM_SECURITY_PREDICATE",
               "affected_criterion": "P08-FIN-T06 capacity_replacement_if_approved",
               "evidence": "50464153733 both OS: baseline rejects 1001; temporary 1001 admits raw105 final105058; identical data ratio1000 fails verified predicate. Original source restored.",
@@ -23946,8 +24035,8 @@
           ]
         },
         "remaining": [
-          "Trusted shared-host capacity authority for real standalone launchers, not reference pool.",
-          "Owner Q07 decisions and independent pin for historical-cap replacement. No removal or new defaults without approval.",
+          "Actual shared authority Q07 policy approved, implement after independent Q02 pin.",
+          "3 ceilings Q07 policy approved, independent Q02 pin pending; remaining 14 dimensions unadjudicated.",
           "Independent two-sided mutation crosswalk and remaining format-specific/effectiveness gaps per case map. T01 injection and T05 worker-loss now witnessed.",
           "Independent L3 and final owner acceptance; 7/21 remains. No release, live banking, merge, wheel rebuild, or P09."
         ],
@@ -24057,9 +24146,12 @@
               "windows-python3.12",
               "linux-python3.12"
             ],
-            "runs": 50082589676,
-            "scope": "historical budget fixture, R2 all-axis not established",
-            "L1_L2_status": "PARTIAL",
+            "runs": [
+              50082589676,
+              50463734900
+            ],
+            "scope": "Historical smaller/larger policy plus actual same literal raw68 under limits 67 deny / 68 and 69 accept.",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
             "L3": "PENDING_INDEPENDENT_REVIEW"
           },
           {
@@ -24186,9 +24278,12 @@
               "windows-python3.12",
               "linux-python3.12"
             ],
-            "runs": 50352440543,
-            "scope": "prior compression; guarded format scope not independently established",
-            "L1_L2_status": "PARTIAL",
+            "runs": [
+              50352440543,
+              50481662118
+            ],
+            "scope": "Existing legacy codec vectors preserved, plus actual R2 native valid unknown-size multi-frame Zstd, Brotli/gzip stack and real truncated denial. Legacy fallback coverage restricted to historical unaffected scope.",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
             "L3": "PENDING_INDEPENDENT_REVIEW"
           },
           {
@@ -24292,9 +24387,12 @@
               "windows-native",
               "linux-delegated-cgroup"
             ],
-            "runs": 50352440543,
-            "scope": "native and regression; full fallback scope check",
-            "L1_L2_status": "PARTIAL",
+            "runs": [
+              50352440543,
+              50481662118
+            ],
+            "scope": "Existing legacy codec vectors preserved, plus actual R2 native valid unknown-size multi-frame Zstd, Brotli/gzip stack and real truncated denial. Legacy fallback coverage restricted to historical unaffected scope.",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
             "L3": "PENDING_INDEPENDENT_REVIEW"
           },
           {
@@ -24304,9 +24402,12 @@
               "windows-native",
               "linux-delegated-cgroup"
             ],
-            "runs": [],
-            "scope": "related historical selector; exact guarded runtime witness not established",
-            "L1_L2_status": "PARTIAL",
+            "runs": [
+              50352440543,
+              50481662118
+            ],
+            "scope": "Existing legacy codec vectors preserved, plus actual R2 native valid unknown-size multi-frame Zstd, Brotli/gzip stack and real truncated denial. Legacy fallback coverage restricted to historical unaffected scope.",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
             "L3": "PENDING_INDEPENDENT_REVIEW"
           },
           {
@@ -24513,6 +24614,81 @@
           "policy_boundaries": "951c3188732a52f031103bfba8c54be94172d117",
           "raw_boundary": "431dc197a65044d2f89de05db89417cb1906d10c",
           "wire_diagnostics": "428424d9acdc8eea9da8b93c4303cd65ce6a5d68"
+        },
+        "effectiveness_addendum": [
+          {
+            "run": 50481662118,
+            "mutations": [
+              "deny_valid_intermediate",
+              "allow_invalid_intermediate",
+              "allow_invalid_ratio"
+            ],
+            "status": "DETECTED_BOTH_OS",
+            "scope": "Existing pinned selectors on disposable source; exact related failures, original source restored. Independent L3 still required."
+          }
+        ],
+        "owner_q07_2026_12_19": {
+          "status": "OWNER_POLICY_APPROVED_Q02_INDEPENDENT_PIN_PENDING",
+          "owner_verbatim": [
+            "جایگزینی هر سه سقف تاریخی را فقط در مسیر R2 با سیاست معتبر و قابل تنظیم Host تصویب می‌کنم. پیش‌فرض‌ها، رفتار مسیر قدیمی، کنترل نسبت انبساط و سایر کنترل‌های امنیتی حفظ شوند. معیارهای متأثر طبق Q02 تثبیت و سپس پیاده‌سازی و اعتبارسنجی انجام شود. هیچ سقف ثابت دلخواه دیگری جایگزین این مقادیر نشود.",
+            "تأمین ظرفیت قابل احراز توسط Host و رزرو اتمی منابع میان اجراهای مستقل دارای منابع مشترک را تصویب می‌کنم. ظرفیت بر اساس منابع واقعی و سیاست معتبر میزبان تعیین شود. آزادسازی اعتبار بر اساس پایان واقعی مسئولیت و شواهد معتبر انجام شود. منابع مستقل نیازمند هماهنگی مشترک نیستند. هیچ سقف عددی ثابت، محدودیت هم‌زمانی یا فناوری خاصی تحمیل نشود. معیارهای متأثر طبق Q02 تثبیت و سپس پیاده‌سازی و اعتبارسنجی شوند."
+          ],
+          "delta": {
+            "id": "P08-Q07-CAPACITY-DELTA-2026-12-19",
+            "version": "1.0",
+            "baseline_criterion_sha256": "37ec3454b7120a61ec506a58147cbb4c0781e2d33c48ac607f1b74b7b4ce523f",
+            "baseline_criterion_pin": "a334df962f6772909d3afe5c02a3e56118932295",
+            "scope": "Only owner-approved fields/layers/ratio_max in R2; trusted shared-resource admission in actual independent launcher paths. No change to other cases, legacy behavior, default values, security predicates, normative Zstd limits, unrelated scope or concurrency count.",
+            "cases": [
+              {
+                "case": "capacity_replacement_if_approved",
+                "family": "P08-FIN-T06",
+                "dimension": "fields",
+                "existing_ceiling": 8192,
+                "positive": "Same valid 8193 ordered fields and independent urllib serialization (32816 bytes, sha256 2ad66a7eb03a0c957b771f1ae266af4ee3dd5bdbbf52cc27118d2b23b92cddcd) through unchanged candidate Host/Core/native with trusted policy authorizing count; actual verified settlement and exact peer request.",
+                "negative": "Same data with trusted field allowance 8192 cannot dispatch successfully; missing/malformed/untrusted policy denies; legacy 8192 ceiling and defaults unchanged; retain byte/work and native/managed bounds.",
+                "oracle": "Independent urllib count/bytes, peer dispatch, trusted rule/receipt digest and native membership/readback; diagnostic 50463482991.",
+                "effectiveness": "Omit field accounting or reintroduce 8192 for authorized R2: relevant respective assertion must fail."
+              },
+              {
+                "case": "capacity_replacement_if_approved",
+                "family": "P08-FIN-T06",
+                "dimension": "layers",
+                "existing_ceiling": 4,
+                "positive": "Same five ordered supported response codes from diagnostic 50464153733, raw122 and independent stage outputs 99/90/67/60/39, under exact Host-approved ordered inventory and per-stage/cumulative work/native budget, verified settlement. No arbitrary replacement maximum.",
+                "negative": "Mismatched or missing Host inventory, unknown codec, excess stage/cumulative/final/raw work denied; legacy four-layer ceiling unchanged. No implied new limits or permitting arbitrary untrusted layer metadata.",
+                "oracle": "Independent stdlib vector and peer counts, exact ordered inventory, stage receipt and native proof.",
+                "effectiveness": "Bypass exact stage/inventory control or reapply four-layer max under authorized R2 must fail respective witness."
+              },
+              {
+                "case": "capacity_replacement_if_approved",
+                "family": "P08-FIN-T06",
+                "dimension": "ratio_max",
+                "existing_ceiling": 1000,
+                "positive": "Same independently constructed raw105 / decoded105058 vector under trusted configured ratio 1001 and all independent bounds produces verified projection; no fixed replacement maximum.",
+                "negative": "Identical vector under trusted ratio 1000 denied (actual expansion exceeds authorized predicate); missing, malformed or untrusted limit denied. Preserve legacy maximum, ratio predicate, stage, native and raw/final quotas.",
+                "oracle": "Independent stdlib decode sizes and exact integer comparison final <= ratio*raw; receipt and native proof; diagnostic 50464153733.",
+                "effectiveness": "Remove predicate or impose historical maximum on duly authorized R2; respective assertion must detect."
+              },
+              {
+                "case": "two_run_isolation_and_host_aggregate",
+                "family": "P08-FIN-T03 (T01 admission/T05 failure semantics preserved)",
+                "positive": "Actual independent launcher processes with distinct run identities in a demonstrably shared resource scope; host-provided capacity derived from real resource evidence and approved policy, reservations A/B within capacity admitted or validly queued; after verified end of responsibility/release a new run may proceed. Independently demonstrated disjoint envelopes do not require shared arbitration.",
+                "negative": "In common scope, concurrent admission cannot exceed trusted remaining capacity; forged/missing/mismatched capacity authority cannot authorize an R2 admission; unresolved reservation remains charged after ambiguous loss, no duplicate release or cross-run mix. No arbitrary shared total, global concurrency limit, lock technology or coordination of independent resources.",
+                "oracle": "Independent trusted host capacity evidence, barrier/trace of two or more actual launcher processes, actual native membership/cleanup, reservation identity and before/after balances; same-pool prior 50352440543 not alone sufficient.",
+                "effectiveness": "Bypass aggregate reservation or premature release / impose blanket denial of lawful admission or coordination of disjoint scopes; detect opposite behaviors."
+              }
+            ],
+            "lanes": [
+              "windows-native Python 3.12",
+              "linux delegated cgroup Python 3.12"
+            ],
+            "reuse": "Keep all active Q02 v1.1 42 cases/IDs and criteria. Only rerun affected witnesses after change; other valid observations reused with impact trace. No new test family/denominator, fixed caps or architectural prescription.",
+            "review": "Independent reviewer must verify policy equivalence, positive/negative oracles, capacity derivation and actual-path scope and pin exact delta before dependent production edits. L3 after execution remains separate; no self-acceptance."
+          },
+          "delta_sha256": "0840a2e009c8d3e4ef60917d183531c90020b9055a51fb93068bd3bf71472540",
+          "digest_serialization": "UTF-8 JSON.stringify(delta) compact, insertion order, no trailing newline",
+          "pin_status": "PROPOSED_FOR_INDEPENDENT_REVIEW_NOT_ACTIVE_PIN"
         }
       }
     }
