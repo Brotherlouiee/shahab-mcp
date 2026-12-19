@@ -284,8 +284,10 @@ def _host_capacity(spec,cgroup_parent):
         for child in children:
             used["memory"]-=int((child/"memory.current").read_text())
             if (child/"memory.swap.current").is_file():used["swap"]-=int((child/"memory.swap.current").read_text())
+        swap_capacity=(max(0,number("memory.swap.max")-max(0,used["swap"]))
+                       if spec["swap_max_bytes"] else 0)
         return {"memory_max_bytes":max(0,number("memory.max")-max(0,used["memory"])),
-                "swap_max_bytes":max(0,number("memory.swap.max")-max(0,used["swap"]))}
+                "swap_max_bytes":swap_capacity}
     require(os.name=="nt","Windows commit capacity unavailable")
     import ctypes as C
     from ctypes import wintypes as W
@@ -297,7 +299,7 @@ def _host_capacity(spec,cgroup_parent):
                   ("ullAvailExtendedVirtual",C.c_ulonglong)]
     status=MemoryStatus();status.dwLength=C.sizeof(status)
     require(C.windll.kernel32.GlobalMemoryStatusEx(C.byref(status)),"Host commit capacity query failed")
-    return {"job_commit_bytes":int(status.ullTotalPageFile)}
+    return {"job_commit_bytes":int(status.ullAvailPageFile)}
 
 
 def _shared_capacity_path(cgroup_parent):
