@@ -20366,7 +20366,7 @@
     "final_resource_completion_v1": {
       "date": "2026-12-17",
       "mission": "P08-FINAL-RESOURCE-ENFORCEMENT-01 v1.0",
-      "status": "Q07_IMPLEMENTED_TARGETED_VERIFIED_BOTH_OS_READY_FOR_INDEPENDENT_L3",
+      "status": "Q07_AND_SCOPED_MEMORY_OWNERSHIP_VERIFIED_BOTH_OS_READY_FOR_INDEPENDENT_L3_RECHECK",
       "preflight": {
         "head": "ede5851cf88788c4308f53d5bbfb6cb06773f4c9",
         "branch": "mission/post-r17-valid-domain-implementation",
@@ -20927,7 +20927,7 @@
         "scope": "Implementation and targeted execution assigned to current assistant; independent acceptance not self-issued. R2 policy/structure approved; exact full Q02 pin and numerical production capacities not implied."
       },
       "r2_candidate": {
-        "status": "Q07_SOURCE_IMPLEMENTATION_TARGETED_VERIFIED_BOTH_OS_PENDING_L3",
+        "status": "Q07_SOURCE_IMPLEMENTATION_TARGETED_VERIFIED_BOTH_OS_PENDING_L3_RECHECK",
         "changes": [
           "R2 exact policy validation; new versioned rule accepted structurally without altering legacy contract",
           "reference Host requires trusted local runtime controller admission before new policy flow and refuses incomplete resource receipt; no controller wired in production or reference launcher yet",
@@ -21115,7 +21115,7 @@
         }
       },
       "r2_e2e_candidate": {
-        "status": "Q07_FIELDS_LAYERS_RATIO_SETTLEMENT_VERIFIED_BOTH_OS_PENDING_L3",
+        "status": "Q07_FIELDS_LAYERS_RATIO_SETTLEMENT_VERIFIED_BOTH_OS_PENDING_L3_RECHECK",
         "changes": [
           "Retired backing remains reserved through external aliases; immutable native/transport outputs acquired with actual backing charge and explicitly unverified preallocation; Zstd retained output uses managed sink.",
           "Per-dispatch and per-stage direction, ordinal, codec, actual input/output, outcome in R2 receipt; native readback at final settlement.",
@@ -21147,7 +21147,7 @@
         }
       },
       "settlement_repair_v1": {
-        "status": "Q07_AFFECTED_SETTLEMENTS_VERIFIED_BOTH_OS_PENDING_L3",
+        "status": "Q07_AFFECTED_SETTLEMENTS_VERIFIED_BOTH_OS_PENDING_L3_RECHECK",
         "mission": "P08-FINAL-SETTLEMENT-REPAIR-01",
         "base": "df5685f032cff700ea8cdc31f157b59c0de5d519",
         "previous_evidence": {
@@ -23438,7 +23438,7 @@
       },
       "residual_closure_v1_0": {
         "date": "2026-12-19",
-        "status": "READY_FOR_INDEPENDENT_L3",
+        "status": "READY_FOR_INDEPENDENT_L3_RECHECK",
         "criterion_sha256": "37ec3454b7120a61ec506a58147cbb4c0781e2d33c48ac607f1b74b7b4ce523f",
         "criterion_pin_commit": "a334df962f6772909d3afe5c02a3e56118932295",
         "historical_head": "20ec11718b95bb94d7d2adb8b9c2ce47eeeb5173",
@@ -24099,6 +24099,38 @@
               }
             ],
             "scope": "Only the eight approved affected source witnesses: owned streaming/sequence backing, payload vector, managed line/multipart buffers, embedded HTTP body, R2-only Host capacity policy, actual independent launcher shared-capacity reservations, and guarded fields/layers/ratio R2 settlement. No bank traffic or wheel claim."
+          },
+          {
+            "run": 50514751273,
+            "commit": "cd7f3ede87e1d6a2bcc11a2df469f68a1a91eec9",
+            "workflow": "POST P08 stage3 (targeted source verification)",
+            "conclusion": "SUCCESS_BOTH_OS",
+            "tests_per_os": 10,
+            "jobs": [
+              {
+                "id": 155866632266,
+                "os": "ubuntu-latest",
+                "conclusion": "success"
+              },
+              {
+                "id": 155866631956,
+                "os": "windows-latest",
+                "conclusion": "success"
+              }
+            ],
+            "artifacts": [
+              {
+                "id": 17320930672,
+                "os": "Linux",
+                "sha256": "591e86d5beea4e5508577e7308151962915c2f198b9d011a79eeb4bbf8d26113"
+              },
+              {
+                "id": 17320501506,
+                "os": "Windows",
+                "sha256": "01c58a2f908cf4447816a90fb465a1aa2be0421ad7604c2f48d38b407127f11f"
+              }
+            ],
+            "scope": "Eight prior affected witnesses plus two direct ownership witnesses for R2 AMF concatenation and R2 embedded HTTP body. Exact source, locked dependencies, actual Windows Job and Linux cgroup enforcement; no bank traffic or wheel claim."
           }
         ],
         "topology": {
@@ -24358,8 +24390,8 @@
           }
         },
         "remaining": [
-          "Fourteen historical dimensions are dispositioned unchanged for this mission scope; the register explicitly does not claim their numerical optimality or technical justification. No new limit or replacement is authorized.",
-          "Q07 v1.0 implementation and its eight affected witnesses pass on Windows and Linux; independent L3 review and owner acceptance remain.",
+          "The independent L3 reviewer identified two ownership witness gaps; both now have direct positive/negative tests and pass on Windows and Linux in run 50514751273. Independent recheck remains pending.",
+          "Fourteen historical dimensions are dispositioned unchanged for mission scope; this is not a technical-necessity or optimality claim. No new limit or replacement is authorized.",
           "Pre-existing Q02 v1.1 residuals outside the approved delta remain tracked separately; this closeout makes no unapproved acceptance promotion.",
           "No installed-wheel acceptance, release, live banking, merge, or P09 claim."
         ],
@@ -25040,9 +25072,12 @@
           },
           {
             "path": "payload/ParseDict/fallback",
-            "status": "TARGETED_MANAGED_OWNERSHIP_WITNESSES_VERIFIED_BOTH_OS_PENDING_L3",
-            "scope": "Managed stream/sequence, explicit native byte conversions, AMF vectors, line records, incremental multipart buffers and embedded HTTP body are covered by prior direct/native witnesses plus run 41 targeted regressions. L3 must confirm all relevant backing owners and boundaries; no blanket claim beyond these enumerated paths.",
-            "run": 50513597471
+            "status": "DIRECT_OWNERSHIP_WITNESSES_VERIFIED_BOTH_OS_PENDING_L3_RECHECK",
+            "scope": "Direct AMF0/AMF3 joined_bytes exact managed-capacity witness and limited R2 embedded HTTP body BoundedBytes positive/negative witness added after independent review; line records, incremental multipart, HTTP body and sequence-stream regressions all passed in the same 10-test Windows/Linux run. Other parsers remain covered only where their named witnesses apply.",
+            "run": [
+              50513597471,
+              50514751273
+            ]
           },
           {
             "path": "backing/transport",
@@ -25074,20 +25109,20 @@
           "scope": "Explicit immutable conversion of native BSON subclass / FlatBuffers bytearray, preserve exact bytes alias and non-R2 behavior. No effect on already-proven gzip/deflate/ordered/JSON native fixture path. Remaining AMF and streaming parser direct backing gaps open.",
           "status": "L2_DIRECT_COPY_AND_NATIVE_BSON_VERIFIED_BOTH_OS_PENDING_L3",
           "native_run": 50482654205,
-          "ownership_regression_run": 50513597471
+          "ownership_regression_run": 50514751273
         },
         "sequence_buffer_repair": {
           "source_commit": "ff8708403661047899fe3669501e13a2b0c78565",
           "test_commit": "ffb89fd0bf8b804d30f9073b58513ddf36d64cac",
           "status": "L2_DIRECT_SEQUENCE_AND_STREAM_BACKING_VERIFIED_BOTH_OS_PENDING_L3",
-          "ownership_regression_run": 50513597471
+          "ownership_regression_run": 50514751273
         },
         "q07_execution_v1_0": {
-          "status": "IMPLEMENTED_AND_TARGETED_VERIFIED_BOTH_OS_PENDING_INDEPENDENT_L3",
+          "status": "IMPLEMENTED_AND_TARGETED_VERIFIED_BOTH_OS_PENDING_INDEPENDENT_L3_RECHECK",
           "pin": "0840a2e009c8d3e4ef60917d183531c90020b9055a51fb93068bd3bf71472540",
-          "source_head": "0757f57b2efa46a5259c553369758034626c5e91",
-          "run": 50513597471,
-          "run_number": 41,
+          "source_head": "cd7f3ede87e1d6a2bcc11a2df469f68a1a91eec9",
+          "run": 50514751273,
+          "run_number": 43,
           "test_methods": [
             "test_p08_managed_lifetime.ManagedLifetime.test_stream_sequence_direct_backing",
             "test_payload.PayloadTests.test_vectors",
@@ -25096,9 +25131,11 @@
             "test_p08_r2_policy.Policy.test_owner_approved_capacity_overrides_are_host_bound_and_r2_only",
             "test_p08_native_runtime.NativeRuntime.test_independent_launcher_processes_share_actual_host_capacity_atomically",
             "test_p08_r2_e2e.GatedR2.test_fields_capacity_diagnostic",
-            "test_p08_r2_e2e.GatedR2.test_layers_and_ratio_capacity_diagnostics"
+            "test_p08_r2_e2e.GatedR2.test_layers_and_ratio_capacity_diagnostics",
+            "test_p08_managed_lifetime.ManagedLifetime.test_amf_r2_join_copy_is_managed",
+            "test_p08_managed_lifetime.ManagedLifetime.test_http_batch_r2_embedded_body_is_managed"
           ],
-          "outcome": "8/8 pass on Windows and 8/8 pass on Linux; both jobs successful; exact source and locked dependencies; actual Windows Job and Linux cgroup enforcement.",
+          "outcome": "10/10 pass on Windows and 10/10 pass on Linux; both jobs successful; exact source and locked dependencies; actual Windows Job and Linux cgroup enforcement.",
           "capacity_outcomes": {
             "fields": "8193 approved R2 fields settled positive (independent request 32816 bytes); 8192 policy rejects excess; legacy behavior preserved.",
             "layers": "five ordered supported layers settle positive under exact Host inventory; legacy behavior preserved.",
@@ -25107,21 +25144,34 @@
           },
           "artifacts": [
             {
-              "id": 17319748579,
+              "id": 17320930672,
               "os": "Linux",
-              "sha256": "0889c35b451e785ef922815751feb53ca054945f49f783548316ab971f082f34"
+              "sha256": "591e86d5beea4e5508577e7308151962915c2f198b9d011a79eeb4bbf8d26113"
             },
             {
-              "id": 17319089924,
+              "id": 17320501506,
               "os": "Windows",
-              "sha256": "d3f219c2aca6f12c0f624423ae7638a9a05bf5104e4c56570446967ce1057d79"
+              "sha256": "01c58a2f908cf4447816a90fb465a1aa2be0421ad7604c2f48d38b407127f11f"
             }
           ],
           "no_claims": [
             "independent L3 acceptance",
             "installed wheel acceptance",
             "release or merge"
-          ]
+          ],
+          "tests_per_os": 10,
+          "memory_ownership_witnesses": {
+            "amf": "AMF0 and AMF3 read_legacy.encode exercised under R2. Exact managed capacity n denies before allocation; n+1 returns byte-identical result with managed join copy charged n+1, then releases to zero.",
+            "embedded_http": "Exact POST target/body in http_batch with non-null R2 limit exercised. Managed cap 15 denies without retained backing; cap 16 succeeds with observed peak 16 and live charge returns to zero after owner collection.",
+            "coverage": "Direct witnesses for both paths flagged in independent review; targeted run 50514751273 passes on both OS."
+          },
+          "independent_l3": {
+            "first_review": "CONDITIONAL",
+            "reviewer": "independent Q02 L3 reviewer",
+            "findings": "Two missing direct witnesses identified: AMF joined_bytes path and limited R2 http_batch body path.",
+            "recheck": "REQUESTED_AFTER_RUN_43",
+            "no_self_acceptance": true
+          }
         }
       }
     }
