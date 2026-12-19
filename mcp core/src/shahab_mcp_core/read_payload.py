@@ -906,7 +906,8 @@ def records(kind,chunks,limit,subscription=False,resume_after=None,sse_mode=None
         while reader.available():
             yield decoder.decode()
         return
-    buf=bytearray()
+    from .read_resources import BoundedBytes, joined_bytes
+    buf=BoundedBytes(limit)
     event=[]
     event_type=None
     next_id=None
@@ -918,7 +919,7 @@ def records(kind,chunks,limit,subscription=False,resume_after=None,sse_mode=None
         buf.extend(chunk)
         start=0
         while (end:=buf.find(b"\n",start))!=-1:
-            line=bytes(buf[start:end]).removesuffix(b"\r")
+            line=buf.copy(start,end-1) if end>start and buf.data[end-1]==13 else buf.copy(start,end)
             start=end+1
             if kind=="sse":
                 check(not ended)
@@ -944,14 +945,15 @@ def records(kind,chunks,limit,subscription=False,resume_after=None,sse_mode=None
                         resume_after,next_id=next_id,None
                     check(not subscription or event_type==b"next")
                     event_type=None
-                    yield strict_loads(b"\n".join(event))
+                    yield strict_loads(joined_bytes(event))
                     event.clear()
                 else:
                     check(not line or line.startswith((b":",b"id:",b"retry:",b"event:")))
                 continue
             yield strict_loads(line)
-        del buf[:start]
+        buf.discard_prefix(start)
     check(not buf and not event and next_id is None and (not subscription or ended))
+    buf.close()
 
 
 def rdf(raw,opts):
@@ -1007,7 +1009,7 @@ def form_parts(value,opts,limit=None):
     return sink.finish()
 
 
-def http_batch(parts,targets):
+def http_batch(parts,targets,limit=None):
     """Validate embedded HTTP/1 requests before MIME construction.
 
     The legacy GET-only profile remains intact. A new exact member profile
@@ -1016,6 +1018,9 @@ def http_batch(parts,targets):
     target, header or payload is inferred from the caller.
     """
     import h11
+    from .read_resources import BoundedBytes
+    if limit is None:limit=sum(len(part["value"]) for part in parts)
+    check(type(limit) is int and limit>=0)
     ids=set()
     exact=bool(targets) and all(type(target) is dict for target in targets)
     by_id={}
@@ -1056,7 +1061,7 @@ def http_batch(parts,targets):
         allowed={"host","content-length","content-type","accept","accept-language"}
         check(all(k in allowed for k,v in observed)
               and len({k for k,v in observed})==len(observed))
-        body=bytearray()
+        body=BoundedBytes(limit)
         while True:
             item=parser.next_event()
             if isinstance(item,h11.Data):
@@ -1064,6 +1069,7 @@ def http_batch(parts,targets):
             else:
                 check(isinstance(item,h11.EndOfMessage) and not item.headers)
                 break
+        body=body.finish()
         check(not parser.trailing_data[0] and hashlib.sha256(body).hexdigest()==spec["body_sha256"])
         if spec["method"]=="GET":
             check(not body)
@@ -1130,23 +1136,28 @@ def iter_json_parts(chunks,opts,maximum):
     marker=b"--"+mime_boundary(opts["boundary"]).encode("ascii")
     limit=opts["part_bytes"]
     check(type(limit) is int and limit>0 and type(maximum) is int and maximum>0)
-    buffer=bytearray()
-    part=bytearray()
+    from .read_resources import BoundedBytes
+    buffer=BoundedBytes(maximum*(limit+len(marker)+4)+len(marker)+4)
+    part=BoundedBytes(limit)
     started=False
     ended=False
     count=0
     def line_action(line):
-        nonlocal started,ended,count
-        delimiter=line.rstrip(b" \t")
-        if delimiter in (marker,marker+b"--"):
+        nonlocal started,ended,count,part
+        trim=len(line)
+        while trim and line[trim-1] in (32,9):trim-=1
+        is_marker=trim==len(marker) and memoryview(line)[:trim]==marker
+        is_closing=trim==len(marker)+2 and memoryview(line)[:trim]==marker+b"--"
+        if is_marker or is_closing:
             check(not ended)
-            closing=delimiter==marker+b"--"
+            closing=is_closing
             if not started:
                 check(not closing and not part)
                 started=True
                 return None
-            check(part.endswith(b"\r\n") and count<maximum)
-            message=BytesParser(policy=policy.strict).parsebytes(bytes(part[:-2]))
+            check(part.data.endswith(b"\r\n") and count<maximum)
+            raw=part.copy(0,len(part)-2)
+            message=BytesParser(policy=policy.strict).parsebytes(raw)
             check(not message.defects and not message.is_multipart()
                   and len(message.get_all("Content-Type",[]))==1
                   and message.get_content_type()=="application/json"
@@ -1155,14 +1166,16 @@ def iter_json_parts(chunks,opts,maximum):
                   and message.get("Content-Transfer-Encoding","7bit").lower() in ("7bit","8bit","binary","base64","quoted-printable"))
             value=strict_loads(message.get_payload(decode=True))
             check(not message.defects)
-            part.clear()
+            part.close()
+            part=BoundedBytes(limit)
             count+=1
             ended=closing
             return [value]
         check(not delimiter.startswith(marker))
         if started and not ended:
             check(len(part)+len(line)+2<=limit)
-            part.extend(line+b"\r\n")
+            part.extend(line)
+            part.extend(b"\r\n")
         else:
             # This profile has no non-empty preamble or epilogue.
             check(not line)
@@ -1173,19 +1186,21 @@ def iter_json_parts(chunks,opts,maximum):
         while True:
             end=buffer.find(b"\r\n",consumed)
             if end<0: break
-            line=bytes(buffer[consumed:end])
+            line=buffer.copy(consumed,end)
             consumed=end+2
             result=line_action(line)
             if result is not None: yield result[0]
         if consumed:
-            del buffer[:consumed]
+            buffer.discard_prefix(consumed)
         check(len(buffer)<=max(limit,len(marker)+4))
     if buffer:
         # A terminal delimiter without the optional final CRLF is legal.
-        check(bytes(buffer).rstrip(b" \t")==marker+b"--")
-        result=line_action(bytes(buffer))
+        end=len(buffer)
+        while end and buffer.data[end-1] in (32,9):end-=1
+        result=line_action(buffer.copy(0,end))
         if result is not None: yield result[0]
     check(ended and count>0)
+    buffer.close();part.close()
 
 
 def stream_parts(chunks,opts,maximum):
