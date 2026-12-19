@@ -322,6 +322,7 @@ class ManagedLifetime(unittest.TestCase):
                         self.assertEqual((b.live,b.peak,b.copies),(0,8,[]))
                     else:
                         self.assertIsNone(http_batch([part],[target],limit=len(body)))
+                        b.collect_copies()
                         self.assertEqual((b.live,b.peak),(0,16))
                         self.assertEqual(b.copies,[])
                         b.close_managed()
