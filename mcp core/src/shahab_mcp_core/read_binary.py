@@ -34,7 +34,8 @@ def record(kind,opts,*,value=None,raw=None):
             for i,offset in enumerate(offsets):
                 builder.PrependUOffsetTRelativeSlot(i,offset,0)
             builder.Finish(builder.EndObject())
-            return bytes(builder.Output())
+            from .read_resources import owned_bytes
+            return owned_bytes(builder.Output())
         table=Table(raw,encode.Get(packer.uoffset,raw,0))
         result={}
         for i,k in enumerate(names):
