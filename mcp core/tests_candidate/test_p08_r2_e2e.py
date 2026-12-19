@@ -39,6 +39,12 @@ def field_vector():
     mid=gzip.compress(plain,mtime=0)
     return plain,mid,zlib.compress(mid)
 
+def response_vector(case):
+    if case.startswith("raw_"):
+        from test_p08_r2_policy import PLAIN,GZIP,WIRE
+        return PLAIN,GZIP,WIRE,"gzip, deflate"
+    return DATA,RESPONSE_MID,RESPONSE_WIRE,"deflate, gzip"
+
 def native_spec():
     # Test-only allowance including dependency imports and second verifier.
     if sys.platform=="win32":return dict(backend="windows_job_commit",job_commit_bytes=512*1024*1024)
@@ -55,6 +61,7 @@ def worker(folder,profile,out,case):
     from unittest.mock import patch
     observed={"dispatches":[]}
     interruption=case in ("deadline_before","deadline_encode","cancel_decode")
+    response_data,response_mid,response_wire,response_header=response_vector(case)
     shifted=[False]
     def clock():return time.monotonic()+(1000 if shifted[0] else 0)
     def pressure():
@@ -87,8 +94,8 @@ def worker(folder,profile,out,case):
                 "b=bytearray(256*1024*1024); b[::4096]=b'x'*(len(b)//4096)"],timeout=20)
             observed["oom_child_returncode"]=child.returncode
             assert child.returncode!=0
-        return httpx.Response(200,headers={"Content-Type":"application/json","Content-Encoding":"deflate, gzip"},
-                              stream=httpx.ByteStream(RESPONSE_WIRE))
+        return httpx.Response(200,headers={"Content-Type":"application/json","Content-Encoding":response_header},
+                              stream=httpx.ByteStream(response_wire))
     loaded=load_profile(profile)
     provider=Provider(folder)
     client=SourceClient(loaded,transport=httpx.MockTransport(peer),monotonic_clock=clock if interruption else None)
@@ -109,7 +116,7 @@ def worker(folder,profile,out,case):
             shifted[0]=True
         if case=="cancel_decode" and origin=="zlib decoder":
             provider.read_cancel_event.set()
-        if value is RESPONSE_WIRE:
+        if value is response_wire:
             observed["borrowed_peer_backing"]=dict(
                 bytes=len(value),same_object=result is value,
                 directly_charged=any(entry[0] is value for entry in budget.copies))
@@ -198,6 +205,10 @@ class GatedR2(unittest.TestCase):
         # by exactly one. No candidate contract or production limit is changed.
         self._settlement("fields")
 
+    def test_pinned_raw_boundary(self):
+        for limit in (67,68,69):
+            with self.subTest(raw_limit=limit):self._settlement(f"raw_{limit}")
+
     def test_interrupted_flow_has_no_unauthorized_dispatch(self):
         for case in ("deadline_before","deadline_encode","cancel_decode"):
             with self.subTest(case=case):self._settlement(case)
@@ -212,8 +223,11 @@ class GatedR2(unittest.TestCase):
             rule=payload_plan(p,"json","application/json",{"q":{"$field":"q"}})
             step=rule["steps"][0]
             request,request_mid,request_wire=(field_vector() if case=="fields" else (REQUEST,REQUEST_MID,REQUEST_WIRE))
-            work_in=len(request)+len(request_mid)+len(RESPONSE_WIRE)+len(RESPONSE_MID)
-            work_out=len(request_mid)+len(request_wire)+len(RESPONSE_MID)+len(DATA)
+            response_data,response_mid,response_wire,response_header=response_vector(case)
+            raw_case=case.startswith("raw_")
+            raw_limit=int(case.split("_")[1]) if raw_case else len(response_wire)
+            work_in=len(request)+len(request_mid)+len(response_wire)+len(response_mid)
+            work_out=len(request_mid)+len(request_wire)+len(response_mid)+len(response_data)
             if case=="fields":
                 rule["resources"]["fields"]=8193
                 step["codec"]=dict(kind="ordered",schema=step["codec"]["schema"],charset="utf-8",
@@ -224,15 +238,16 @@ class GatedR2(unittest.TestCase):
                 self.assertEqual(read_fields.CAPACITY["fields"],8193)
                 with patch.dict(read_fields.CAPACITY,fields=8192):
                     with self.assertRaises(ValueError):validate(p,plan,loaded.profile,path,profile)
-            step["wire"]=dict(version="1.1",request=["gzip","deflate"],response=["deflate","gzip"],
-                              raw_limit=len(RESPONSE_WIRE),ratio=100)
-            rule["quota"]=dict(outbound=len(request_wire),raw=len(RESPONSE_WIRE),streams=1)
+            step["wire"]=dict(version="1.1",request=["gzip","deflate"],response=response_header.split(", "),
+                              raw_limit=raw_limit,ratio=100)
+            if raw_case:rule["result"]=dict(path=["items"],fields={"name":"name"},empty=True)
+            rule["quota"]=dict(outbound=len(request_wire),raw=raw_limit,streams=1)
             interruption=case in ("deadline_before","deadline_encode","cancel_decode")
             spec=native_spec()
             if case in ("reclaim","oom_child"):spec["memory_max_bytes"]=128*1024*1024
             rule["resource_policy_v1"]=dict(version=1,step_limits={step["id"]:dict(
                 representation_bytes=len(request),encode_intermediate_bytes=[len(request_mid)],
-                decode_intermediate_bytes=[len(RESPONSE_MID)])},
+                decode_intermediate_bytes=[len(response_mid)])},
                 codec_input_bytes_total=work_in,codec_output_bytes_total=work_out,
                 managed_live_bytes=1024*1024,runtime_memory=spec)
             validate(p,plan,loaded.profile,path,profile)
@@ -253,6 +268,27 @@ class GatedR2(unittest.TestCase):
                 stdout,stderr=proc.communicate(timeout=40)
                 self.assertEqual(proc.returncode,0,stdout+stderr)
                 result=json.loads(result_path.read_text(encoding="utf-8"))
+                if raw_case:
+                    entries=[json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()]
+                    receipt=next(x["receipt"] for x in entries if x["event"]=="resource_receipt")
+                    wire_log=next(x for x in entries if x["event"]=="wire_accounting")
+                    print("R2_RAW_BOUNDARY",json.dumps(dict(limit=raw_limit,result=result,receipt=receipt,wire=wire_log)),flush=True)
+                    self.assertEqual(result["dispatches"],[len(request_wire)])
+                    self.assertEqual(wire_log["encoded_response"],min(raw_limit,len(response_wire)))
+                    self.assertEqual(host.requests,1)
+                    self.assertEqual(host.reserved,0)
+                    self.assertFalse(host.active)
+                    if raw_limit==67:
+                        self.assertEqual(result["returned_error"],"request_budget_authority_error")
+                        self.assertFalse(receipt["evidence_complete"])
+                        self.assertEqual(receipt["codec_input_bytes_total"],len(request)+len(request_mid))
+                        self.assertEqual(receipt["codec_output_bytes_total"],len(request_mid)+len(request_wire))
+                    else:
+                        self.assertEqual(result["returned_projection"],dict(status="ok",items=[{"name":"sample"}]))
+                        self.assertTrue(receipt["evidence_complete"])
+                        self.assertEqual(host.used,len(response_data))
+                        self.assertEqual((receipt["codec_input_bytes_total"],receipt["codec_output_bytes_total"]),(work_in,work_out))
+                    return
                 if interruption:
                     entries=[json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()]
                     receipt=next(x["receipt"] for x in entries if x["event"]=="resource_receipt")
@@ -360,7 +396,7 @@ class GatedR2(unittest.TestCase):
             finally:
                 host.close()
                 if proc is not None and proc.poll() is None:proc.kill();proc.wait(timeout=5)
-                if case!="reclaim":self.assertEqual(host.failure,None if case in ("valid","fields") else "resource_runtime_unresolved")
+                if case!="reclaim":self.assertEqual(host.failure,None if case in ("valid","fields","raw_68","raw_69") else "resource_runtime_unresolved")
                 if sys.platform=="win32":self.assertEqual(controller.final_evidence["active_processes"],0)
                 else:self.assertEqual(controller.final_evidence["members"],[])
                 print("R2_NATIVE_CLEANUP",json.dumps(controller.final_evidence),flush=True)
