@@ -1,7 +1,7 @@
 name: POST R17 implementation probes
 on:
   push:
-    branches: [mission/post-r17-valid-domain-implementation]
+    branches: [mission/post-r17-valid-domain-implementation, mission/p09-native-stream-backpressure]
     paths: ['.github/workflows/post-r17-implementation-probes.yml']
 permissions:
   contents: read
