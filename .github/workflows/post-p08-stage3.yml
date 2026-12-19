@@ -44,7 +44,7 @@ jobs:
           printf '%s' "$available" | sudo tee "$parent/memory.max" >/dev/null
           printf '0' | sudo tee "$parent/memory.swap.max" >/dev/null
           test -f "$parent/cgroup.kill" && test -f "$parent/memory.events"
-          printf 'SHAHAB_R2_CGROUP_ROOT=%s\\n' "$parent" >> "$GITHUB_ENV"
+          printf 'SHAHAB_R2_CGROUP_ROOT=%s\n' "$parent" >> "$GITHUB_ENV"
       - name: Pin source import path for isolated guarded subprocesses (no wheel)
         run: |
           set -euo pipefail
