@@ -158,6 +158,24 @@ class _AgentReadBridge:
             await self.abort()
 
 
+def build_abri_transport_probe() -> MCPServer:
+    """Connection-only responder; no host, bank methods, or auth assertions."""
+    server = MCPServer(
+        "Shahab ABRI transport probe",
+        instructions="Use abri_connection_status to check transport only. No bank access.",
+    )
+
+    async def abri_connection_status() -> dict[str, str | bool]:
+        """Return ABRI's connection-only status. No data or identity is read."""
+        return {"service": "ABRI", "mode": "TRANSPORT_PROBE",
+                "bank_dispatch_enabled": False, "caller_verified": False}
+
+    server.add_tool(abri_connection_status, structured_output=True, annotations=ToolAnnotations(
+        readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False,
+    ))
+    return server
+
+
 def build_authorized_agent_server(
     host: AuthorizedLiveReadHost,
     *,

@@ -1,4 +1,4 @@
-"""Authenticated ABRI discovery on loopback HTTP; never opens a bank session."""
+"""ABRI discovery or transport-only probe on loopback HTTP, with no bank access."""
 from __future__ import annotations
 
 import argparse
@@ -19,7 +19,7 @@ from pydantic import AnyHttpUrl, TypeAdapter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from authorized_agent_mcp import AgentBinding, build_authorized_agent_server
+from authorized_agent_mcp import AgentBinding, build_abri_transport_probe, build_authorized_agent_server
 from authorized_live_read_host import AuthorizedLiveReadHost, ReadScope
 
 SCOPE = "abri:discover"
@@ -151,16 +151,22 @@ def discovery_server(config: DiscoveryConfig, *, transport=None):
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=18083)
+    parser.add_argument("--transport-probe-only", action="store_true",
+                        help="Return a static connection marker; no identity or bank tools.")
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error("port must be 1024 to 65535")
-    try:
-        config = DiscoveryConfig.from_env()
-    except KeyError as exc:
-        parser.error(f"missing required environment variable: {exc.args[0]}")
-    except ValueError:
-        parser.error("invalid ABRI discovery configuration")
-    discovery_server(config).run(
+    if args.transport_probe_only:
+        server = build_abri_transport_probe()
+    else:
+        try:
+            config = DiscoveryConfig.from_env()
+        except KeyError as exc:
+            parser.error(f"missing required environment variable: {exc.args[0]}")
+        except ValueError:
+            parser.error("invalid ABRI discovery configuration")
+        server = discovery_server(config)
+    server.run(
         transport="streamable-http", host="127.0.0.1", port=args.port,
         streamable_http_path="/mcp", stateless_http=True, json_response=True,
         max_request_body_size=65536,
