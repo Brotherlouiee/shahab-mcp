@@ -50,7 +50,7 @@ jobs:
           set -euo pipefail
           python -c "import site; from pathlib import Path; root=Path.cwd(); p=Path(site.getsitepackages()[0])/'shahab_p08_candidate.pth'; assert not p.exists(); p.write_text('\n'.join(str(root/x) for x in ('src','scripts','tests_candidate'))+'\n',encoding='utf-8')"
           python -I -c "import shahab_mcp_core, pathlib; assert pathlib.Path(shahab_mcp_core.__file__).resolve().is_relative_to(pathlib.Path.cwd()/'src')"
-      - name: Verify Q07 capacity, process sharing, and parser ownership
+      - name: Verify Q07 capacity, process sharing, and direct ownership
         run: |
           set -euo pipefail
           if [[ "${RUNNER_OS}" == "Linux" ]]; then
