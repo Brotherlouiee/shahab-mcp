@@ -44,7 +44,7 @@ jobs:
           printf '%s' "$available" | sudo tee "$parent/memory.max" >/dev/null
           printf '0' | sudo tee "$parent/memory.swap.max" >/dev/null
           test -f "$parent/cgroup.kill" && test -f "$parent/memory.events"
-          printf 'SHAHAB_R2_CGROUP_ROOT=%s\n' "$parent" >> "$GITHUB_ENV"
+          echo "SHAHAB_R2_CGROUP_ROOT=$parent" >> "$GITHUB_ENV"
       - name: Pin source import path for isolated guarded subprocesses (no wheel)
         run: |
           set -euo pipefail
@@ -62,7 +62,8 @@ jobs:
         if: always() && runner.os == 'Linux'
         run: |
           set -euo pipefail
-          if [[ -n "${SHAHAB_R2_CGROUP_ROOT:-}" ]]; then sudo rmdir "$SHAHAB_R2_CGROUP_ROOT"; fi
+          parent=$(printf "%s" "${SHAHAB_R2_CGROUP_ROOT:-}" | tr -d "\n")
+          if [[ -n "$parent" ]]; then sudo rmdir "$parent"; fi
       - name: Preserve raw test output
         if: always()
         uses: actions/upload-artifact@v4
