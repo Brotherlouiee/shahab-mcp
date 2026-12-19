@@ -71,7 +71,9 @@ class StandingScope:
                              else "owner-approved-private-tunnel-public-read")
             or not isinstance(p["owner_ref"], str) or not re.fullmatch(r"[a-zA-Z0-9._:-]{8,100}", p["owner_ref"])
             or p["tunnel_id"] != tunnel or not re.fullmatch(r"tunnel_[a-f0-9]{32}", tunnel)
-            or not isinstance(p["banks"], dict) or set(p["banks"]) != set(BANKS)
+            or not isinstance(p["banks"], dict) or not p["banks"]
+            or any(not re.fullmatch(r"[a-z][a-z0-9_]{1,31}", bank) for bank in p["banks"])
+            or (self.version == 1 and set(p["banks"]) != set(BANKS))
         ):
             raise ValueError("invalid standing scope")
         self.expires = datetime.fromisoformat(p["expires"])
@@ -81,7 +83,8 @@ class StandingScope:
             raise ValueError("standing scope expiry invalid")
         self.root, self.policy = path.parent, p
         get.runner.verify(**p["artifact"])
-        self.profiles = {bank: self.load_bank(bank) for bank in BANKS}
+        self.banks = tuple(p["banks"])
+        self.profiles = {bank: self.load_bank(bank) for bank in self.banks}
         self.scope = ReadScope(tunnel, pin)
         self.active: dict[str, ReviewedGrant] = {}
         self.catalogs = ()
@@ -94,7 +97,7 @@ class StandingScope:
         fields = {"profile", "profile_sha256", "tools", "requests", "response_bytes",
                   "total_bytes", "max_calls"}
         if self.version == 2:
-            fields |= {"max_sessions", "seconds", "seeds", "catalog_reads"}
+            fields |= {"max_sessions", "seconds", "domains", "seeds", "catalog_reads"}
         if not isinstance(row, dict) or set(row) != fields:
             raise ValueError("bank scope fields")
         if not isinstance(row["profile"], str) or not re.fullmatch(r"[a-zA-Z0-9_-]+\.json", row["profile"]):
@@ -103,7 +106,14 @@ class StandingScope:
         raw = read_pin(p, row["profile_sha256"], 2**20)
         profile = get.load_profile(p).profile
         domains = set(profile.official_domains)
-        if profile.bank_id != bank or BANKS[bank] not in domains or (
+        approved = row["domains"] if self.version == 2 else [BANKS[bank]]
+        from urllib.parse import urlsplit
+        if (not isinstance(approved, list) or not approved
+                or any(not isinstance(d, str) or d not in domains for d in approved)
+                or len(set(approved)) != len(approved)
+                or urlsplit(profile.base_url).hostname not in approved):
+            raise ValueError("invalid independently approved bank domains")
+        if profile.bank_id != bank or (
             self.version == 1 and domains != {BANKS[bank]}
         ) or (
             profile.read_contracts or profile.runtime.replay_directory
@@ -118,7 +128,6 @@ class StandingScope:
             for family in (profile.source_routes, profile.category_routes)
             for urls in family.values() for url in urls
         })
-        from urllib.parse import urlsplit
         if self.version == 2:
             selected = row["seeds"]
             if (not isinstance(selected, list) or not selected
@@ -127,7 +136,7 @@ class StandingScope:
                 raise ValueError("invalid approved seed subset")
             seeds = sorted(selected)
         if not seeds or any(
-            urlsplit(s).scheme != "https" or urlsplit(s).netloc != BANKS[bank] for s in seeds
+            urlsplit(s).scheme != "https" or urlsplit(s).netloc not in approved for s in seeds
         ):
             raise ValueError("source outside the bank scope")
         tools = row["tools"]
@@ -159,7 +168,7 @@ class StandingScope:
                     raise ValueError("invalid catalogue rule")
                 url = rule["url"]
                 if (not isinstance(url, str) or SourceClient.canonical_url(url) != url
-                        or urlsplit(url).scheme != "https" or urlsplit(url).netloc != BANKS[bank]
+                        or urlsplit(url).scheme != "https" or urlsplit(url).netloc not in approved
                         or url in seen or url in seeds or rule["parent"] not in seeds
                         or not isinstance(rule["ref"], str) or not rule["ref"].strip()
                         or type(rule["max_bytes"]) is not int
@@ -187,6 +196,16 @@ class StandingScope:
                 if action.bank_id not in self.profiles:
                     raise ValueError("POST bank outside standing scope")
                 bank = self.policy["banks"][action.bank_id]
+                # Catalog already verifies the independently pinned bundle.
+                # A separately reviewed POST must also remain in this
+                # standing authority's approved official-domain subset.
+                if not catalog._consumed(action) and action.expires > datetime.now(timezone.utc):
+                    file = action.bundle / "policy.json"
+                    if file.is_symlink() or file.resolve() != file or not file.is_file():
+                        raise ValueError("invalid POST policy input")
+                    post_policy = json.loads(file.read_bytes())
+                    if not set(post_policy["domains"]) <= set(bank["domains"]):
+                        raise ValueError("POST domains outside standing scope")
                 prefix = self.profiles[action.bank_id][2] + "_"
                 names = {prefix + name: name for name in SPECS}
                 name = names.get(action.tool)
@@ -313,7 +332,8 @@ class StandingScope:
         policy.update(
             version=1, bank_id=bank, profile_sha256=digest(profile), plan_sha256=plan_pin,
             core_sha256=pins["wheel"], launcher_sha256=get.authority.digest(get.authority.__file__),
-            units="dispatch/decoded_bytes/seconds", domains=[BANKS[bank]], requests=row["requests"],
+            units="dispatch/decoded_bytes/seconds",
+            domains=row["domains"] if self.version == 2 else [BANKS[bank]], requests=row["requests"],
             total_bytes=row["total_bytes"], response_bytes=row["response_bytes"], seconds=seconds,
             expires=expires, seeds=seeds, reads=[], redirects=[], cache=[], replay=[],
             catalog_reads=[dict(rule, operation="read_source", method="GET",
@@ -330,7 +350,7 @@ class StandingScope:
         return ReviewedGrant(self.scope, bank, folder, ap)
 
     async def resolve(self, scope, bank, tool):
-        if scope != self.scope or bank not in BANKS or tool not in self.policy["banks"][bank]["tools"]:
+        if scope != self.scope or bank not in self.banks or tool not in self.policy["banks"][bank]["tools"]:
             return None
         try:
             if not self.valid():
@@ -361,15 +381,15 @@ def main():
         print(json.dumps({"status": "REVIEW_ONLY", "version": policy.version,
                           "banks": {bank: {"get_tools": policy.available_get_tools(bank),
                                            "post_actions": [route["tool"] for _, route, _ in policy.post_routes(bank)]}
-                                    for bank in BANKS}, "bank_network_calls": 0}, ensure_ascii=True))
+                                    for bank in policy.banks}, "bank_network_calls": 0}, ensure_ascii=True))
         return
 
     async def bind(bank):
-        return AgentBinding(policy.scope, bank) if bank in BANKS and policy.valid() else None
+        return AgentBinding(policy.scope, bank) if bank in policy.banks and policy.valid() else None
 
     build_authorized_agent_server(
         {bank: AuthorizedLiveReadHost(bank=bank, resolve_grant=policy.resolve,
-                                      release_grant=policy.release) for bank in BANKS},
+                                      release_grant=policy.release) for bank in policy.banks},
         resolve_bank_binding=bind, isolated_stdio=True, seconds=get.MAX_SECONDS,
         standing_routes=policy if policy.version == 2 else None,
     ).run(transport="stdio")

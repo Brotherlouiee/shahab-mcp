@@ -45,7 +45,7 @@ def prepare(root, *, version=2, with_post=False):
                           response_bytes=65536, total_bytes=300000, max_calls=10)
         if version == 2:
             base = profile["base_url"].rstrip("/")
-            rows[bank].update(max_sessions=2, seconds=60,
+            rows[bank].update(max_sessions=2, seconds=60, domains=profile["official_domains"],
                               seeds=sorted({u for urls in profile["source_routes"].values() for u in urls}),
                               catalog_reads=[dict(url=base+"/loan", parent=base+"/services",
                                                   ref="synthetic-review", max_bytes=65536)])
@@ -99,6 +99,23 @@ class StandingPolicyTests(unittest.IsolatedAsyncioTestCase):
             tunnel.StandingScope(path, write(path, doc), TUNNEL)
         doc["budget"]["sessions"] += 1
         doc["banks"]["saman"]["catalog_reads"][0]["url"] = "https://tourism.example.org/loan"
+        with self.assertRaises(ValueError):
+            tunnel.StandingScope(path, write(path, doc), TUNNEL)
+        self.assertFalse(list(self.root.glob(".abri-read-*.claim")))
+
+    def test_v2_bank_list_comes_only_from_owner_pinned_profiles(self):
+        path, _, _ = prepare(self.root)
+        doc = json.loads(path.read_bytes())
+        row = doc["banks"].pop("saman")
+        profile = json.loads((self.root/row["profile"]).read_bytes())
+        profile = json.loads(json.dumps(profile).replace("saman", "synthetic"))
+        row = json.loads(json.dumps(row).replace("saman", "synthetic"))
+        row["profile_sha256"] = write(self.root/row["profile"], profile)
+        doc["banks"]["synthetic"] = row
+        p = tunnel.StandingScope(path, write(path, doc), TUNNEL)
+        self.assertEqual(set(p.banks), {"synthetic", "tourism"})
+        self.assertTrue(p.available_get_tools("synthetic"))
+        row["domains"] = ["other.example.org"]
         with self.assertRaises(ValueError):
             tunnel.StandingScope(path, write(path, doc), TUNNEL)
         self.assertFalse(list(self.root.glob(".abri-read-*.claim")))
