@@ -288,9 +288,9 @@ def validate_relationships(rule):
 
 
 def validate_plan(r, domains, limit):
-    cap = read_fields.limits(r)
     from .read_resources import validate_resource_policy
-    validate_resource_policy(r)
+    resource_policy=validate_resource_policy(r)
+    cap = read_fields.limits(r)
     check(set(r)-{"resources","origins","quota","relationship_budget","resource_policy_v1"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
                         "filters steps pages paging cookies ttl result pairs".split()))
     check(ID.fullmatch(r["operation"]) and ID.fullmatch(r["contract"])
@@ -338,7 +338,7 @@ def validate_plan(r, domains, limit):
         if "wire" in step:
             from .read_wire import validate
             check("resources" in r and step["method"]=="POST")
-            validate(step["wire"])
+            validate(step["wire"],None if resource_policy is None else resource_policy.get("r2_capacity"))
         if "provider" in step:
             from .authorization import provider_headers
             check("resources" in r and provider_headers(step["provider"]) and "on_status" not in step)
