@@ -260,9 +260,9 @@ class ManagedLifetime(unittest.TestCase):
                    admitted_envelope={"fixture":True})
         token=b.activate()
         try:
-            self.assertEqual(list(records("ndjson",[b'{"v":1}\\n'],32)),[{"v":1}])
+            self.assertEqual(list(records("ndjson",[b'{"v":1}\n'],32)),[{"v":1}])
             opts={"stream_mode":"json-parts-v2","incremental":True,"boundary":"x","part_bytes":128}
-            body=b'--x\\r\\nContent-Type: application/json\\r\\n\\r\\n{"v":2}\\r\\n--x--\\r\\n'
+            body=b'--x\r\nContent-Type: application/json\r\n\r\n{"v":2}\r\n--x--\r\n'
             self.assertEqual(list(iter_json_parts([body],opts,4)),[{"v":2}])
             self.assertGreater(b.peak,0)
             b.collect_copies()
