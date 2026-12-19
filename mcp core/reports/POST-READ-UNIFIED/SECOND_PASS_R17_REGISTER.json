@@ -20366,7 +20366,7 @@
     "final_resource_completion_v1": {
       "date": "2026-12-17",
       "mission": "P08-FINAL-RESOURCE-ENFORCEMENT-01 v1.0",
-      "status": "SCOPED_L3_PASS_Q07_AND_ENUMERATED_OWNERSHIP_PATHS",
+      "status": "FINAL_INDEPENDENT_L3_PASS_WITHIN_APPROVED_SCOPE_OWNER_ACCEPTANCE_PENDING",
       "preflight": {
         "head": "ede5851cf88788c4308f53d5bbfb6cb06773f4c9",
         "branch": "mission/post-r17-valid-domain-implementation",
@@ -21659,7 +21659,7 @@
       },
       "q02_execution_v1_1": {
         "date": "2026-12-19",
-        "status": "EXECUTION_EVIDENCE_COMPLETE_READY_FOR_FINAL_INDEPENDENT_L3",
+        "status": "EXECUTION_EVIDENCE_COMPLETE_FINAL_L3_PASS_OWNER_ACCEPTANCE_PENDING",
         "candidate_sha": "2f8b6efc9cb5b9a7601e08e38a4f9a017a4507ae",
         "criterion_pin_commit": "a334df962f6772909d3afe5c02a3e56118932295",
         "source_and_runner": [
@@ -23078,12 +23078,12 @@
           "Rejected inconsistent settlement now validates before reservation mutation; known consumption is retained; valid unused reservation reconciled once; unresolved dispatch and flow explicitly logged with unknown codec consumption rather than fabricated zero."
         ],
         "families": {
-          "T01": "Exact policy/legacy/absence tests and actual Host gate plus identity evidence. Full independent case/oracle trace pending.",
+          "T01": "Final L3 traced all nine T01 cases in the pinned 42-case inventory to the listed actual-host, boundary, injection and legacy witnesses. Exact policy/legacy/absence behavior retained; no case or oracle meaning expanded.",
           "T02": "Existing stage vectors, payload and codec tests on first candidate, exact 171/164 cumulative and 41/71/39 dispatch on final. No altered codec contract.",
-          "T03": "10 managed methods including alias and real copy, positive/negative E2E, 2 simultaneous admitted runs, third deny and re-admit. Shared pool within one trusted controller only; production coordination and full independent verification open.",
-          "T04": "Real native gate and descendants/denial cleanup first candidate; final E2E real Job/cgroup. Zstd/Brotli/payload regression first lane; not complete proof of every path allocation or mutation. Five-path mapping below.",
-          "T05": "Atomic settlement once and unresolved accounting verified final; native cleanup tested first. Deadline/cancel during codec and noncooperative watchdog case-specific two-sided witness remains incomplete.",
-          "T06": "Source census and targeted diagnostics below. All unapportioned fixed ceilings remain open until per-dimension evidence and separate Q07; no numerical production decision."
+          "T03": "The earlier same-controller scope gap is superseded for the approved shared-resource scope by run 50514751273: two independent launcher processes, Host-derived capacity, over-capacity denial and exact release verified on both OS. This does not claim coordination across proven-independent resource scopes or installed-wheel acceptance.",
+          "T04": "Final native gate evidence verified on both OS. Direct ownership witnesses for enumerated sequence, line/multipart, AMF and embedded-HTTP paths pass in runs 50513597471 and 50514751273; Zstd/Brotli and reclaim/OOM witnesses remain scoped as mapped. No claim covers every parser/native allocation or mutation.",
+          "T05": "T05 witnesses are complete within the pinned six-case scope: earlier settlement/worker-loss witnesses plus run 50517921422 deadline-before/during-encode, cancellation-during-decode, unresolved reservation and descendant cleanup on both OS. The earlier incomplete-summary is superseded; no change to T05 meaning.",
+          "T06": "Q07-approved replacements for fields, layers and ratio_max are verified R2-only in run 50514751273 on both OS; the 14 other dimensions remain unchanged for this mission and are not certified necessary or optimal. No new limit is implied."
         },
         "five_path_mapping": [
           [
@@ -23306,7 +23306,7 @@
           "Approved Q07 delta is pinned and its scoped L3 review passed; R2-only Host-configurable replacement of the three approved historical maxima and atomic shared-capacity reservations are verified on Windows and Linux.",
           "T05 deadline, cancellation, unresolved worker-loss reservation, settlement and noncooperative descendant cleanup are now verified on both operating systems in run 50517921422.",
           "Fourteen other historical dimensions remain unchanged for this mission; no technical-necessity or optimality finding is claimed, and no replacement limit was authorized.",
-          "Final independent L3 over the consolidated P08 evidence and owner acceptance remain pending. No installed-wheel, merge, or release acceptance is claimed; operational count stays 7/21 until owner acceptance."
+          "Final independent L3 PASS is recorded for the approved 42-case Q02 v1.1 and Q07 scope. Owner acceptance remains pending; no installed-wheel, merge, or release acceptance is claimed. Operational count remains 7/21 until owner acceptance."
         ],
         "t05_followup": {
           "source_unchanged_from": "2f8b6efc9cb5b9a7601e08e38a4f9a017a4507ae",
@@ -23433,7 +23433,7 @@
               }
             ]
           },
-          "remaining": "T05 execution witnesses are complete on both OS; consolidated independent L3 and owner acceptance remain pending.",
+          "remaining": "T05 execution witnesses are complete on both OS; final independent L3 PASS within approved scope is recorded; owner acceptance remains pending.",
           "latest_execution": {
             "source_commit": "ca00a566cde3efc1c729710a6ffc6af2d1c1b5ed",
             "workflow_blob": "f0e32074b233e5234b4204d5f08a0c9e6a15de74",
@@ -23480,7 +23480,7 @@
       },
       "residual_closure_v1_0": {
         "date": "2026-12-19",
-        "status": "SCOPED_L3_PASS_Q07_AND_DIRECT_OWNERSHIP_WITNESSES",
+        "status": "FINAL_INDEPENDENT_L3_PASS_WITHIN_APPROVED_SCOPE_OWNER_ACCEPTANCE_PENDING",
         "criterion_sha256": "37ec3454b7120a61ec506a58147cbb4c0781e2d33c48ac607f1b74b7b4ce523f",
         "criterion_pin_commit": "a334df962f6772909d3afe5c02a3e56118932295",
         "historical_head": "20ec11718b95bb94d7d2adb8b9c2ce47eeeb5173",
@@ -24432,9 +24432,9 @@
           }
         },
         "remaining": [
-          "Fourteen historical dimensions remain unchanged for this mission scope; their values are not certified as technically necessary or optimal. No new limit or replacement was authorized.",
-          "Pre-existing Q02 v1.1 residuals outside the approved Q07 delta remain tracked separately.",
-          "This is a scoped Q07 and enumerated ownership-path PASS, not full P08, installed-wheel, release, or merge acceptance."
+          "Fourteen historical dimensions remain unchanged for this mission; no technical-necessity or optimality finding is claimed, and no replacement limit was authorized.",
+          "Memory-ownership acceptance is limited to the enumerated direct R2 witnesses and native envelopes; no claim is made for every parser or native allocation.",
+          "Owner acceptance remains pending. No installed-wheel, merge, or release acceptance is claimed."
         ],
         "case_map": [
           {
@@ -24446,8 +24446,8 @@
             ],
             "runs": 50394568736,
             "scope": "actual positive",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T01",
@@ -24458,8 +24458,8 @@
             ],
             "runs": 50463734900,
             "scope": "exact absent/malformed",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T01",
@@ -24470,8 +24470,8 @@
             ],
             "runs": 50463734900,
             "scope": "unknown top/step/backend",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T01",
@@ -24482,8 +24482,8 @@
             ],
             "runs": 50463734900,
             "scope": "wrong step/shape; prior stage vectors",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T01",
@@ -24494,8 +24494,8 @@
             ],
             "runs": 50352440543,
             "scope": "exact shape and legacy",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T01",
@@ -24506,8 +24506,8 @@
             ],
             "runs": 50352440543,
             "scope": "actual Host denial",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T01",
@@ -24520,8 +24520,8 @@
               50481434118
             ],
             "scope": "Actual guarded tool filter and server RPC budget injections rejected; one valid dispatch and verified settlement with exact Host policy digest.",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T01",
@@ -24532,8 +24532,8 @@
             ],
             "runs": 50352440543,
             "scope": "legacy selector; Linux R2-only predicate changed",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T01",
@@ -24547,8 +24547,8 @@
               50463734900
             ],
             "scope": "Historical smaller/larger policy plus actual same literal raw68 under limits 67 deny / 68 and 69 accept.",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T02",
@@ -24559,8 +24559,8 @@
             ],
             "runs": 50463734900,
             "scope": "actual Host 67 denied, 68/69 accepted",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T02",
@@ -24571,8 +24571,8 @@
             ],
             "runs": 50463734900,
             "scope": "pinned vectors",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T02",
@@ -24583,8 +24583,8 @@
             ],
             "runs": 50463734900,
             "scope": "pinned vectors",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T02",
@@ -24595,8 +24595,8 @@
             ],
             "runs": 50352440543,
             "scope": "prior exact vector",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T02",
@@ -24610,8 +24610,8 @@
               50463734900
             ],
             "scope": "prior 257; new 258/259",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T02",
@@ -24622,8 +24622,8 @@
             ],
             "runs": 50352440543,
             "scope": "prior cumulative vector",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T02",
@@ -24634,8 +24634,8 @@
             ],
             "runs": 50463734900,
             "scope": "pinned vector",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T02",
@@ -24649,8 +24649,8 @@
               50463245942
             ],
             "scope": "stage/actual interruption",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T02",
@@ -24664,8 +24664,8 @@
               50482042208
             ],
             "scope": "Actual exact representation and encode stage distinct under-limit denied pre-dispatch, prior exact positive reused.",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T02",
@@ -24679,8 +24679,8 @@
               50481662118
             ],
             "scope": "Existing legacy codec vectors preserved, plus actual R2 native valid unknown-size multi-frame Zstd, Brotli/gzip stack and real truncated denial. Legacy fallback coverage restricted to historical unaffected scope.",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T03",
@@ -24691,8 +24691,8 @@
             ],
             "runs": 50352440543,
             "scope": "prior schedule",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T03",
@@ -24706,8 +24706,8 @@
               50394568736
             ],
             "scope": "actual backing/retained 42 bytes",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T03",
@@ -24716,10 +24716,13 @@
               "windows-python3.12",
               "linux-python3.12"
             ],
-            "runs": 50352440543,
-            "scope": "explicit pool; standalone shared scope gap",
-            "L1_L2_status": "PARTIAL",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "runs": [
+              50352440543,
+              50514751273
+            ],
+            "scope": "Initial same-controller evidence was partial; run 50514751273 closes the approved shared-resource case: independent launcher processes, Host-derived capacity, third over-capacity denial and verified release on both OS. No global coordination claim.",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T03",
@@ -24731,11 +24734,12 @@
             "runs": [
               50394568736,
               50395277543,
-              50463245942
+              50463245942,
+              50517921422
             ],
             "scope": "atomic settlement/watchdog/interrupt",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T04",
@@ -24745,8 +24749,8 @@
             ],
             "runs": 50098292064,
             "scope": "prior measurement; Windows branch unchanged",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T04",
@@ -24759,8 +24763,8 @@
               50395277543
             ],
             "scope": "native gate descendants watchdog",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T04",
@@ -24773,8 +24777,8 @@
               50463482991
             ],
             "scope": "native gate; real reclaim and OOM",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T04",
@@ -24788,8 +24792,8 @@
               50481662118
             ],
             "scope": "Existing legacy codec vectors preserved, plus actual R2 native valid unknown-size multi-frame Zstd, Brotli/gzip stack and real truncated denial. Legacy fallback coverage restricted to historical unaffected scope.",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T04",
@@ -24803,8 +24807,8 @@
               50481662118
             ],
             "scope": "Existing legacy codec vectors preserved, plus actual R2 native valid unknown-size multi-frame Zstd, Brotli/gzip stack and real truncated denial. Legacy fallback coverage restricted to historical unaffected scope.",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T04",
@@ -24818,8 +24822,8 @@
               50463482991
             ],
             "scope": "native rejection and child OOM",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T04",
@@ -24831,11 +24835,13 @@
             "runs": [
               50352440543,
               50481662118,
-              50482042208
+              50482042208,
+              50513597471,
+              50514751273
             ],
-            "scope": "Four paths now have additional actual evidence, payload fallback explicit Core-owned copies/sinks require further verification; no blanket claim.",
-            "L1_L2_status": "PARTIAL",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "scope": "Scoped L3 PASS for the enumerated five-path guard map and direct ownership witnesses. Sequence/line/multipart, AMF and embedded HTTP direct paths are evidenced; this is not a claim that every parser/native allocation is covered.",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T05",
@@ -24846,11 +24852,12 @@
             ],
             "runs": [
               50395557974,
-              50463245942
+              50463245942,
+              50517921422
             ],
             "scope": "0 work and dispatch; second call blocked",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T05",
@@ -24861,11 +24868,12 @@
             ],
             "runs": [
               50395557974,
-              50463245942
+              50463245942,
+              50517921422
             ],
             "scope": "16/10 actual partial work; zero dispatch",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T05",
@@ -24876,11 +24884,12 @@
             ],
             "runs": [
               50395557974,
-              50463245942
+              50463245942,
+              50517921422
             ],
             "scope": "one 41-byte dispatch, raw71, work123/125; failure settles once",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T05",
@@ -24889,10 +24898,13 @@
               "windows-native",
               "linux-delegated-cgroup"
             ],
-            "runs": 50395277543,
+            "runs": [
+              50395277543,
+              50517921422
+            ],
             "scope": "actual native parent/child watchdog",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T05",
@@ -24903,11 +24915,12 @@
             ],
             "runs": [
               50394568736,
-              50463245942
+              50463245942,
+              50517921422
             ],
             "scope": "actual failed settlement once",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T05",
@@ -24917,11 +24930,12 @@
               "linux-python3.12"
             ],
             "runs": [
-              50481434118
+              50481434118,
+              50517921422
             ],
             "scope": "Actual guarded process exit after 39 Host-recorded bytes, 4057 reservation retained, no positive settlement or refund, codec consumption unknown, real cleanup.",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T06",
@@ -24932,8 +24946,8 @@
             ],
             "runs": 50082589676,
             "scope": "existing valid small/large fixture",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T06",
@@ -24947,8 +24961,8 @@
               50463482991
             ],
             "scope": "historical bounded large; additional disposable fields",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T06",
@@ -24959,8 +24973,8 @@
             ],
             "runs": 50082589676,
             "scope": "prior denial unaffected by Linux-only success predicate",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T06",
@@ -24971,11 +24985,12 @@
             ],
             "runs": [
               50463482991,
-              50464153733
+              50464153733,
+              50514751273
             ],
-            "scope": "three controlled diagnostics only; pending Q07 and pin",
-            "L1_L2_status": "OPEN_Q07",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "scope": "Q07 is pinned and approved: fields, layers and ratio_max replaced only in R2 under trusted Host policy; both OS verify positive and negative boundaries and preserve legacy/security checks. Fourteen other historical dimensions remain unchanged without necessity/optimality claim.",
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T01/T02/T03/T04 (T05 failure witness preserved)",
@@ -24986,11 +25001,12 @@
             ],
             "runs": [
               50394568736,
-              50463482991
+              50463482991,
+              50517921422
             ],
             "scope": "real positive both OS, corrected Linux reclaim",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           },
           {
             "family": "P08-FIN-T01/T02/T03/T04 (T05 failure witness preserved)",
@@ -25001,11 +25017,12 @@
             ],
             "runs": [
               50394568736,
-              50463482991
+              50463482991,
+              50517921422
             ],
             "scope": "real retained 42B both OS and actual Linux OOM",
-            "L1_L2_status": "EVIDENCE_AVAILABLE_PENDING_INDEPENDENT_REVIEW",
-            "L3": "PENDING_INDEPENDENT_REVIEW"
+            "L1_L2_status": "EVIDENCE_AVAILABLE_L3_REVIEWED",
+            "L3": "PASS_SCOPED"
           }
         ],
         "tests": {
@@ -25224,12 +25241,12 @@
       },
       "final_l3_readiness_v1_0": {
         "date": "2026-12-19",
-        "status": "READY_FOR_FINAL_INDEPENDENT_L3",
+        "status": "FINAL_INDEPENDENT_L3_PASS_OWNER_ACCEPTANCE_PENDING",
         "criteria": {
-          "q02_v1_1": "Owner-pinned; original 42 cases retained, no denominator expansion.",
+          "q02_v1_1": "Owner-pinned exact v1.1 delta; all original 42 cases retained, independently traced to evidence, no denominator expansion.",
           "q07": "Exact approved delta SHA 0840a2e009c8d3e4ef60917d183531c90020b9055a51fb93068bd3bf71472540; scoped independent review and two-OS execution recorded.",
           "historical_caps": "Three authorized R2-only replacements verified; fourteen other dimensions remain unchanged and explicitly unclaimed as technically necessary/optimal.",
-          "memory_ownership": "Enumerated direct ownership witnesses remain scoped as recorded; no claim that every parser/native allocation is covered."
+          "memory_ownership": "Scoped PASS for enumerated direct ownership witnesses; no claim that every parser/native allocation is covered."
         },
         "execution_evidence": {
           "capacity_and_direct_ownership_run": 50514751273,
@@ -25249,7 +25266,50 @@
             }
           ]
         },
-        "review_boundary": "This readiness entry does not self-assign final independent L3, full P08 acceptance, installed-wheel acceptance, merge, or release. No additional test run is required solely for this register update."
+        "review_boundary": "Independent L3 PASS is limited to the pinned P08 scope and evidence below. Owner acceptance remains pending; no installed-wheel, merge, or release acceptance is recorded.",
+        "independent_review": {
+          "date": "2026-12-19",
+          "reviewer_role": "Independent read-only L3 reviewer; did not author the source implementation or execute new tests.",
+          "verdict": "PASS_WITHIN_APPROVED_Q02_V1_1_AND_Q07_SCOPE",
+          "reviewed_head": "a70fd77575b208bca976c5a808c6828c616f0ba1",
+          "criteria_sha256": "37ec3454b7120a61ec506a58147cbb4c0781e2d33c48ac607f1b74b7b4ce523f",
+          "q07_delta_sha256": "0840a2e009c8d3e4ef60917d183531c90020b9055a51fb93068bd3bf71472540",
+          "original_case_count": 42,
+          "case_results": "42/42 mapped to the pinned inventory and reviewed evidence; the three stale PARTIAL/OPEN_Q07 map entries are superseded by later successful targeted runs 50513597471 and 50514751273.",
+          "evidence_runs": [
+            50082589676,
+            50098292064,
+            50352440543,
+            50394568736,
+            50395277543,
+            50395557974,
+            50463245942,
+            50463482991,
+            50463734900,
+            50464153733,
+            50481434118,
+            50481662118,
+            50482042208,
+            50482438131,
+            50482654205,
+            50482865947,
+            50513597471,
+            50514751273,
+            50517921422
+          ],
+          "cross_platform_results": {
+            "q07_and_direct_ownership": "10/10 tests per OS in 50514751273; Windows and Linux jobs successful.",
+            "t05": "3/3 tests per OS in 50517921422; Windows and Linux jobs successful.",
+            "earlier_linux_reclaim_failure": "Run 50463245942 had a Linux false rejection on reclaim; source predicate corrected in 216f3f6e5994919c89a72508a99399486ab62a03 and the corrected positive reclaim plus actual OOM negative passed both OS in 50463482991."
+          },
+          "findings": [],
+          "limitations": [
+            "Fourteen historical dimensions were intentionally retained without a necessity or optimality claim.",
+            "Direct memory-ownership evidence is enumerated and does not prove coverage of every parser/native allocation.",
+            "Evidence is source-only with locked dependencies; installed-wheel acceptance is outside this L3 result.",
+            "This L3 result is not owner acceptance, PR merge, or release approval."
+          ]
+        }
       }
     }
   }
