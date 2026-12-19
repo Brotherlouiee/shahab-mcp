@@ -240,7 +240,9 @@ class Multipart(unittest.TestCase):
                 first_parsed.set()
                 return [first_record, *records]
 
-            original_getaddrinfo = socket.getaddrinfo\n\n            def resolve_local(host, requested_port, *args, **kwargs):
+            original_getaddrinfo = socket.getaddrinfo
+
+            def resolve_local(host, requested_port, *args, **kwargs):
                 if host == "alpha.example.test":
                     return [(socket.AF_INET, socket.SOCK_STREAM, socket.IPPROTO_TCP,
                              "", ("127.0.0.1", requested_port))]
