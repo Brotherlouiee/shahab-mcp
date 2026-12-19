@@ -190,6 +190,7 @@ def build_authorized_agent_server(
     auth: AuthSettings | None = None,
     token_verifier: TokenVerifier | None = None,
     discovery_only: bool = False,
+    isolated_stdio: bool = False,
 ) -> MCPServer:
     """Build for one isolated transport; live policy stays in host.resolve_grant.
 
@@ -202,10 +203,12 @@ def build_authorized_agent_server(
         raise ValueError("discovery transport requires authentication")
     if (resolve_binding is None) == (resolve_bank_binding is None):
         raise ValueError("configure exactly one trusted binding resolver")
+    if isolated_stdio and (auth is not None or token_verifier is not None or discovery_only):
+        raise ValueError("isolated stdio is a separate private pipe mode")
     if isinstance(host, Mapping) and (
-        auth is None or token_verifier is None or resolve_bank_binding is None
+        resolve_bank_binding is None or not isolated_stdio and (auth is None or token_verifier is None)
     ):
-        raise ValueError("multi-bank live transport requires authenticated bank bindings")
+        raise ValueError("multi-bank live transport requires trusted bank bindings")
 
     async def resolve(bank: str) -> AgentBinding | None:
         if resolve_bank_binding is not None:
