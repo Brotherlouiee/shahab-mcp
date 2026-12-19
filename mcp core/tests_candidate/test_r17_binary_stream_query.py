@@ -164,6 +164,107 @@ class Multipart(unittest.TestCase):
             self.assertEqual(search(app).data["items"],[{"name":"A"},{"name":"B"}])
             self.assertEqual(len(sent),1)
 
+    def test_native_http_transport_yields_before_eof_with_pull_backpressure(self):
+        import http.server
+        import socket
+        import ssl
+        import tempfile
+        import threading
+        from pathlib import Path
+        from shahab_mcp_core import read_flow, read_payload
+        from test_wire import certificate
+
+        first = (b'--X\\r\\nContent-Type: application/json\\r\\n\\r\\n'
+                 b'{"data":{"catalog":[{"name":"A"}]},"hasNext":true}\\r\\n--X\\r\\n')
+        last = (b'Content-Type: application/json\\r\\n\\r\\n'
+                b'{"incremental":[{"path":["catalog",1],"items":[{"name":"B"}]}],'
+                b'"hasNext":false}\\r\\n--X--\\r\\n')
+        first_parsed = threading.Event()
+        sequence = []
+        server_errors = []
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+            def log_message(self, *args):
+                pass
+            def do_POST(self):
+                self.rfile.read(int(self.headers.get("Content-Length", "0")))
+                self.send_response(200)
+                self.send_header("Content-Type", "multipart/mixed; boundary=X")
+                self.send_header("Transfer-Encoding", "chunked")
+                self.end_headers()
+                self.wfile.write(f"{len(first):X}\\r\\n".encode("ascii") + first + b"\\r\\n")
+                self.wfile.flush()
+                if not first_parsed.wait(3):
+                    server_errors.append("consumer did not parse first part before next transport read")
+                sequence.append("first-part-parsed")
+                self.wfile.write(f"{len(last):X}\\r\\n".encode("ascii") + last + b"\\r\\n0\\r\\n\\r\\n")
+                self.wfile.flush()
+                sequence.append("terminal-chunk-sent")
+
+        with tempfile.TemporaryDirectory() as td:
+            ca, key = certificate(Path(td))
+            listener = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+            tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            tls.load_cert_chain(ca, key)
+            listener.socket = tls.wrap_socket(listener.socket, server_side=True)
+            server_thread = threading.Thread(target=listener.serve_forever, daemon=True)
+            server_thread.start()
+            port = listener.server_address[1]
+            transport = httpx.HTTPTransport(verify=str(ca))
+            real_dispatch = read_flow.dispatch
+            streamed = []
+            parsed = []
+            real_parts = read_payload.stream_parts
+
+            def dispatch_with_stream(*args, **kwargs):
+                kwargs["stream_output"] = streamed
+                return real_dispatch(*args, **kwargs)
+
+            def observe_parts(chunks, opts, maximum):
+                if opts.get("stream_mode") != "json-parts-v2":
+                    return real_parts(chunks, opts, maximum)
+                records = iter_json_parts(chunks, opts, maximum)
+                first_record = next(records)
+                parsed.append(first_record)
+                first_parsed.set()
+                return [first_record, *records]
+
+            def resolve_local(host, requested_port, *args, **kwargs):
+                if host == "alpha.example.test":
+                    return [(socket.AF_INET, socket.SOCK_STREAM, socket.IPPROTO_TCP,
+                             "", ("127.0.0.1", requested_port))]
+                return socket.getaddrinfo(host, requested_port, *args, **kwargs)
+
+            def setup(profile):
+                query = "query Rows { catalog @stream { name } }"
+                options = dict(self.opts, incremental="path-v2", part_bytes=512)
+                rule = payload_plan(profile, "json", "application/json", dict(query=query),
+                    decoder=dict(format="multipart", media="multipart/mixed; boundary=X", options=options))
+                rule["steps"][0]["codec"]["protocol"] = dict(kind="graphql", name="Rows",
+                    document=query, max_items=1)
+                rule["result"]["path"] = ["catalog"]
+
+            try:
+                with patch("socket.getaddrinfo", side_effect=resolve_local), \\
+                     patch.object(read_flow, "dispatch", dispatch_with_stream), \\
+                     patch.object(read_payload, "stream_parts", observe_parts):
+                    with exercise(lambda req: self.fail("mock transport unexpectedly used"),
+                                  change=setup, transport=transport) as (app, host, sent):
+                        result = search(app)
+                self.assertEqual(result.status, "ok")
+                self.assertEqual(result.data["items"], [{"name": "A"}, {"name": "B"}])
+                self.assertEqual([row.get("data", {}).get("catalog") for row in parsed[:1]],
+                                 [[{"name": "A"}]])
+                self.assertEqual(len(streamed), 1)
+                self.assertEqual(len(streamed[0]), 2)
+                self.assertEqual(sequence, ["first-part-parsed", "terminal-chunk-sent"])
+                self.assertEqual(server_errors, [])
+            finally:
+                listener.shutdown()
+                listener.server_close()
+                server_thread.join(3)
+
 class Queries(unittest.TestCase):
     profile=dict(dialect="postgres",tables=["products","categories"],evidence="fixture read-only catalogue")
     def test_read_expressions_and_negative_effects(self):
