@@ -271,6 +271,12 @@ class GatedR2(unittest.TestCase):
         for case in ("layers_5","ratio_1001","ratio_1000"):
             with self.subTest(case=case):self._settlement(case)
 
+    def test_independent_representation_and_encode_limits(self):
+        # Same previously pinned valid representation16 / gzip36 / wire41.
+        # The exact positive is already verified; only distinct failed axes.
+        for case in ("representation_15","encode_35"):
+            with self.subTest(case=case):self._settlement(case)
+
     def test_native_zstd_and_brotli_valid_invalid(self):
         for case in ("zstd_valid","zstd_invalid","brotli_valid","brotli_invalid"):
             with self.subTest(case=case):self._settlement(case)
@@ -338,6 +344,8 @@ class GatedR2(unittest.TestCase):
                 decode_intermediate_bytes=list(map(len,outputs[:-1])))},
                 codec_input_bytes_total=work_in,codec_output_bytes_total=work_out,
                 managed_live_bytes=1024*1024,runtime_memory=spec)
+            if case=="representation_15":rule["resource_policy_v1"]["step_limits"][step["id"]]["representation_bytes"]=len(request)-1
+            if case=="encode_35":rule["resource_policy_v1"]["step_limits"][step["id"]]["encode_intermediate_bytes"]=[len(request_mid)-1]
             validate(p,plan,loaded.profile,path,profile)
             audit=folder/"audit.jsonl"
             controller=RuntimeController.from_rules(p,sys.executable,time.monotonic()+45,cgroup_parent=parent,
@@ -367,6 +375,21 @@ class GatedR2(unittest.TestCase):
                     return
                 self.assertEqual(proc.returncode,0,stdout+stderr)
                 result=json.loads(result_path.read_text(encoding="utf-8"))
+                if case in ("representation_15","encode_35"):
+                    entries=[json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()]
+                    receipt=next(x["receipt"] for x in entries if x["event"]=="resource_receipt")
+                    self.assertEqual(result["dispatches"],[])
+                    self.assertEqual(result["returned_error"],"request_budget_authority_error")
+                    self.assertNotIn("returned_projection",result)
+                    self.assertFalse(receipt["evidence_complete"])
+                    self.assertEqual((host.requests,host.used,host.reserved),(0,0,0))
+                    self.assertFalse(host.active)
+                    expected=(0,0) if case=="representation_15" else (len(request),len(request_mid))
+                    self.assertEqual((receipt["codec_input_bytes_total"],receipt["codec_output_bytes_total"]),expected)
+                    self.assertEqual(len(receipt["stage_records"]),0 if case=="representation_15" else 1)
+                    if case=="encode_35":self.assertEqual(receipt["stage_records"][0]["outcome"],"failed")
+                    print("R2_REPRESENTATION_ENCODE_PROBE",json.dumps(dict(case=case,result=result,receipt=receipt)),flush=True)
+                    return
                 if opaque:
                     entries=[json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()]
                     receipt=next(x["receipt"] for x in entries if x["event"]=="resource_receipt")
