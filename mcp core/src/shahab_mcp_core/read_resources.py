@@ -23,6 +23,12 @@ def owned_bytes(value):
     return bytes(value) if owner is None else owner.copy_bytes(value)
 
 
+def joined_bytes(parts):
+    """Account a Core-created concatenation while keeping legacy behavior."""
+    owner=_active_r2.get()
+    return b"".join(parts) if owner is None else owner.join_bytes(parts)
+
+
 class ResourceBudget:
     def __init__(self, limits=None):
         self.limits = dict(limits or {})
@@ -63,6 +69,29 @@ class BoundedBytes:
 
     def __len__(self):
         return self._size if self.owner is not None else len(self.data)
+
+    def find(self, value, start=0):
+        return self.data.find(value,start)
+
+    def copy(self, start=0, end=None):
+        size=len(self)
+        end=size if end is None else end
+        check(0<=start<=end<=size)
+        if self.owner is None:return bytes(self.data[start:end])
+        with memoryview(self.data) as backing:
+            with backing[start:end] as view:
+                return self.owner.copy_bytes(view)
+
+    def discard_prefix(self, count):
+        check(type(count) is int and 0<=count<=len(self))
+        if not count:return
+        del self.data[:count]
+        if self.owner is not None:
+            self._size-=count
+            # Deletion can shrink CPython's backing. Keep the original charge
+            # until close, but observe the new capacity before later growth.
+            self._capacity=max(0,self.data.__alloc__()-1)
+        self.budget.used["bytes"]-=count
 
     def extend(self, chunk):
         if self.owner is None:
