@@ -79,9 +79,10 @@ def encode(kind, value, spec):
     encoder.writeElement(args)
     name = method.encode()
     # BlazeDS 4.8 uses the unknown-content-length sentinel 1.
-    return (pack(">HHHH", spec["version"], 0, 1, len(name)) + name +
-            b"\x00\x02/1\x00\x00\x00\x01" + (b"\x11" if kind=="amf3" else b"") +
-            encoder.stream.getvalue())
+    from .read_resources import joined_bytes
+    return joined_bytes((pack(">HHHH", spec["version"], 0, 1, len(name)), name,
+                         b"\x00\x02/1\x00\x00\x00\x01", (b"\x11" if kind=="amf3" else b""),
+                         encoder.stream.getvalue()))
 
 
 def decode(kind, raw, spec):
