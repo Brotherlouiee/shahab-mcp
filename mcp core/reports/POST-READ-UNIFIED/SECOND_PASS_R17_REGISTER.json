@@ -25337,27 +25337,33 @@
   },
   "p09": {
     "revision": "P09-NATIVE-HTTP-STREAM-PROBE-01",
-    "status": "EARLY_PARSE_AND_PULL_BACKPRESSURE_PROVEN_ON_LOOPBACK_TLS_BOTH_OS; FULL_P09_ACCEPTANCE_OPEN",
+    "status": "NATIVE_EARLY_PARSE_AND_PULL_BACKPRESSURE_PROVEN_IN_PRODUCTION_READ_PLAN_BOTH_OS; FORMAL_P09_ACCEPTANCE_OPEN",
     "evidence": {
-      "commit": "c9e6cde7cab2fb5f9a38cc57026f8731000b915f",
-      "workflow_run": 50526838752,
-      "workflow_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50526838752",
+      "branch_head": "e8426f4d3b75719614af09073fb7abd06970dcc8",
+      "test_commit": "63d7d206a6d99615baa7b6514e2fee681250f67e",
+      "workflow_run": 50527342518,
+      "workflow_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50527342518",
       "workflow": "POST R17 implementation probes",
       "operating_systems": [
         "ubuntu-latest",
         "windows-latest"
       ],
       "test": "mcp core/tests_candidate/test_r17_binary_stream_query.py::Multipart.test_native_http_transport_yields_before_eof_with_pull_backpressure",
-      "workflow_scope": "Source probes plus installed-candidate build and SDK/STDIO/loopback-TLS regression; all four matrix jobs PASS."
+      "results": {
+        "source_probes_linux": "PASS",
+        "source_probes_windows": "PASS",
+        "installed_candidate_linux": "PASS",
+        "installed_candidate_windows": "PASS"
+      }
     },
-    "proven_behavior": "In the real SourceClient HTTP/1.1 TLS loopback path, the first complete multipart record is parsed before the server is allowed to send the next network chunk. The server waits for that parse event, establishing demand-driven read/backpressure at the transport-to-parser boundary.",
-    "changes": "Test-fixture transport injection, one loopback-TLS integration test, and workflow step naming only; production runtime behavior was not changed.",
+    "proven_behavior": "The normal run_plan path supplies the stream sink. Over an actual local HTTPS HTTP/1.1 chunked response, the first complete multipart record is parsed before the server is allowed to send the next network chunk. The test asserts the production path supplies the sink; it does not inject or force one.",
+    "changes": "Test-fixture transport injection, a loopback-TLS integration probe, and workflow step naming only; no production runtime code changed.",
     "remaining_limits": [
-      "The production path still accumulates decoded chunks and joins them into FetchResult.body; the test does not establish bounded full-response retention.",
+      "The production path still accumulates decoded chunks and joins them into FetchResult.body; this proof does not establish bounded full-response retention.",
       "The response-coding path still buffers the complete raw entity before decoding.",
       "No claim of progressive delivery to the external caller, aggregate memory bound, or cancellation behavior is made.",
       "This is developer CI evidence, not independent L3 review or formal P09 acceptance."
     ],
-    "next": "Review the approved P09 criteria and decide whether the task requires eliminating response-body retention or only proving native early-parse/backpressure. Preserve the existing full-envelope validation and no-partial-success semantics."
+    "next": "Continue against the authoritative P09 acceptance criteria; preserve full-envelope validation and no-partial-success semantics."
   }
 }
