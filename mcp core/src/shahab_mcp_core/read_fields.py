@@ -17,8 +17,12 @@ def limits(rule):
         return DEFAULT
     caps = rule["resources"]
     check(isinstance(caps, dict) and caps.keys() == CAPACITY.keys())
+    policy=rule.get("resource_policy_v1")
+    capacity=policy.get("r2_capacity",{}) if type(policy) is dict else {}
+    dynamic_fields=capacity.get("fields",CAPACITY["fields"]) if type(capacity) is dict else CAPACITY["fields"]
     for name,value in caps.items():
-        check(type(value) is int and 0 < value <= CAPACITY[name])
+        maximum=dynamic_fields if name=="fields" else CAPACITY[name]
+        check(type(value) is int and 0 < value <= maximum)
     return caps
 
 
