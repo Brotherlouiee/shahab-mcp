@@ -90,7 +90,7 @@ def records(page=None):
 
 
 @contextmanager
-def exercise(respond, *, change=None, transport=None, **options):
+def exercise(respond, *, change=None, **options):
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         p, plan, loaded, path, profile = fixture(root, **options)
@@ -104,7 +104,7 @@ def exercise(respond, *, change=None, transport=None, **options):
         def observe(req):
             sent.append(req)
             return respond(req)
-        client = SourceClient(loaded, transport=transport if transport is not None else httpx.MockTransport(observe))
+        client = SourceClient(loaded, transport=httpx.MockTransport(observe))
         adapter = GenericBankAdapter(loaded, client=client, authorization_provider=provider)
         try:
             yield adapter, h, sent
