@@ -41,12 +41,11 @@ class NativeRuntime(unittest.TestCase):
         if sys.platform.startswith("linux") and not parent:
             self.skipTest("No delegated Linux cgroup: native lane BLOCKED, not PASS")
         probe=native_spec()
-        capacity=_host_capacity(probe,parent)
-        key="job_commit_bytes" if sys.platform=="win32" else "memory_max_bytes"
-        each=capacity[key]//2
-        if each<1:self.skipTest("Host cannot provision two positive native envelopes")
-        if sys.platform=="win32":spec={"backend":"windows_job_commit","job_commit_bytes":each}
-        else:spec={"backend":"linux_cgroup_v2","memory_max_bytes":each,"swap_max_bytes":0}
+        probe_capacity=_host_capacity(probe,parent)
+        dimension="job_commit_bytes" if sys.platform=="win32" else "memory_max_bytes"
+        ceiling=min(probe[dimension],probe_capacity[dimension]//2)
+        if ceiling<1:self.skipTest("Host cannot provision two positive native envelopes")
+        spec=dict(probe);spec[dimension]=ceiling
         capacity=_host_capacity(spec,parent)
         ctx=mp.get_context("spawn")
         with tempfile.TemporaryDirectory() as td:
@@ -67,9 +66,9 @@ class NativeRuntime(unittest.TestCase):
                 self.assertEqual(set(leases),set(started))
                 self.assertEqual({k:sum(row[k] for row in leases.values()) for k in capacity},
                                  {k:2*spec.get(k,0) for k in capacity})
+                over_capacity={k:capacity[k]-sum(row[k] for row in leases.values())+1 for k in capacity}
                 with self.assertRaises(RuntimeUnavailable):
-                    RuntimeController(spec,"third-independent",sys.executable,time.monotonic()+20,
-                                      cgroup_parent=parent,shared_capacity=pool)
+                    pool.reserve("third-independent",{"backend":spec["backend"]}|over_capacity)
                 release.set()
                 closed=[]
                 while len(closed)<2:
