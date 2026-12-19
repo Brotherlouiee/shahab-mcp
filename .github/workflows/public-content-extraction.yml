@@ -9,6 +9,8 @@ on:
       - 'mcp core/pyproject.toml'
       - 'mcp core/scripts/post_candidate.py'
       - 'mcp core/scripts/unified_local_runtime.py'
+      - 'mcp core/scripts/test_host_authority.py'
+      - 'mcp core/tests_candidate/test_mission_public_get.py'
       - 'mcp core/requirements-0.2.7.dev15.lock'
       - '.github/workflows/public-content-extraction.yml'
 permissions:

@@ -279,9 +279,9 @@ class PublicGETTests(unittest.TestCase):
                         get.authority.validate(changed,plan,loaded.profile,folder/"plan.json",folder/"bank.json")
 
     def test_fresh_witness_requires_same_worker_and_actual_link(self):
-        from copy import deepcopy
-        from datetime import datetime, timezone
+        from datetime import datetime, timedelta, timezone
         from hashlib import sha256
+        from unittest.mock import patch
         with tempfile.TemporaryDirectory() as td:
             folder=Path(td).resolve()/"alpha"
             pin=bundle(folder,"alpha","alpha",fresh_parent=True)
@@ -310,16 +310,26 @@ class PublicGETTests(unittest.TestCase):
             def args(target):
                 return dict(bank_id="alpha",operation="read_source",exact_url=target,
                     method="GET",request_bytes=0,max_response_bytes=65536,deadline_seconds=1)
-            before=datetime.now(timezone.utc).isoformat()
+            # Explicit ordering, independent of OS clock granularity. Only the
+            # witness timestamps are controlled; deadlines and accounting remain real.
+            start=datetime.now(timezone.utc)
+            end=start+timedelta(milliseconds=2)
+            before=(start-timedelta(milliseconds=1)).isoformat()
+            observed=(start+timedelta(milliseconds=1)).isoformat()
+            after=(end+timedelta(milliseconds=1)).isoformat()
             install(body,before)
             self.assertFalse(host.handle("worker-a","reserve",args(url)))
-            token=host.handle("worker-a","reserve",args(parent))
-            self.assertTrue(token)
-            self.assertFalse(host.handle("worker-a","reserve",args(url)))
-            observed=datetime.now(timezone.utc).isoformat()
-            self.assertTrue(host.handle("worker-a","record",{"token":token,"count":len(body)}))
-            self.assertTrue(host.handle("worker-a","settle",{"token":token,"response_bytes":len(body),"outcome":"response"}))
+            with patch.object(get.authority,"_catalog_observation_time",side_effect=[start.timestamp(),end.timestamp()]):
+                token=host.handle("worker-a","reserve",args(parent))
+                self.assertTrue(token)
+                self.assertFalse(host.handle("worker-a","reserve",args(url)))
+                self.assertTrue(host.handle("worker-a","record",{"token":token,"count":len(body)}))
+                self.assertTrue(host.handle("worker-a","settle",{"token":token,"response_bytes":len(body),"outcome":"response"}))
+            witness=host.catalog_parents[("worker-a",parent)]
+            self.assertEqual((witness["started"],witness["ended"]),(start.timestamp(),end.timestamp()))
             install(body,before)
+            self.assertFalse(host.handle("worker-a","reserve",args(url)))
+            install(body,after)
             self.assertFalse(host.handle("worker-a","reserve",args(url)))
             install(bad_body,observed)
             self.assertFalse(host.handle("worker-a","reserve",args(url)))
