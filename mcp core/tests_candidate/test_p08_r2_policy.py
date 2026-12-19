@@ -47,6 +47,25 @@ class Policy(unittest.TestCase):
         zero=rule(0,0)
         self.assertEqual(validate_resource_policy(zero)["codec_input_bytes_total"],0)
 
+    def test_owner_approved_capacity_overrides_are_host_bound_and_r2_only(self):
+        from shahab_mcp_core import read_fields
+        r=rule()
+        r["resources"]=read_fields.DEFAULT|{"fields":8193}
+        capacity={"fields":8193,"layers":5,"ratio_max":1001}
+        r["resource_policy_v1"]["r2_capacity"]=capacity
+        self.assertEqual(validate_resource_policy(r)["r2_capacity"],capacity)
+        self.assertEqual(read_fields.limits(r)["fields"],8193)
+        wire={"version":"1.1","request":["gzip"]*5,"response":[],"ratio":1001,"raw_limit":20000000}
+        read_wire.validate(wire,capacity)
+        with self.assertRaises(ValueError):read_wire.validate(wire)
+        with self.assertRaises(ValueError):read_wire.validate(wire,{"fields":8193,"layers":4,"ratio_max":1001})
+        with self.assertRaises(ValueError):read_wire.validate(wire,{"fields":8193,"layers":5,"ratio_max":1000})
+        bad=deepcopy(r);bad["resource_policy_v1"]["r2_capacity"]["ratio_max"]=False
+        with self.assertRaises(ValueError):validate_resource_policy(bad)
+        old=deepcopy(r);del old["resource_policy_v1"]["r2_capacity"]
+        old["resources"]["fields"]=8193
+        with self.assertRaises(ValueError):read_fields.limits(old)
+
     def test_native_authority_absent_denies_real_host_flow(self):
         from r01_fixture import configure,reply
         from test_read_flow import exercise,search,SourceError
