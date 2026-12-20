@@ -27,10 +27,10 @@ class BrowserContextOracle(unittest.TestCase):
         browser_values = [value for name, value in evidence["form_entries"] if name == "field"]
         self.assertEqual(controls(page, field), browser_values)
 
-        submitter = field | {"attr": "submit", "submitter": "s2"}
+        submitter = field | {"name": "submit", "attr": "submit", "submitter": "s2"}
         product_submitter = controls(page, submitter)
         browser_submitter = [value for name, value in evidence["submitter_entries"]
-                             if name == "field"][-1:]
+                             if name == "submit"]
         self.assertEqual(product_submitter, browser_submitter)
         self.assertTrue(evidence["browser_context_ids"]["first"])
         self.assertTrue(evidence["browser_context_ids"]["second"])
