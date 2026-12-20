@@ -13,7 +13,8 @@ sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests_candidate")]
 from mcp import Client
 from mcp.client.stdio import StdioServerParameters
 
-from authorized_agent_mcp import AgentBinding, build_authorized_agent_server
+from authorized_agent_mcp import AgentBinding, _AgentReadBridge, build_authorized_agent_server
+from authorized_live_read_host import LiveReadBlocked
 from authorized_live_read_host import AuthorizedLiveReadHost, ReadScope, ReviewedGrant
 from test_mission_public_get import bundle, params
 import unified_local_runtime as launcher
@@ -121,6 +122,46 @@ class AuthorizedAgentMCPTests(unittest.TestCase):
             self.assertEqual(blocked["reason"], "agent_binding_required")
             self.assert_no_dispatch(root)
         self.exercise(test, "no-binding")
+
+
+class AgentMethodSelectionTests(unittest.IsolatedAsyncioTestCase):
+    async def test_get_and_exact_reviewed_post_can_share_tool_name(self):
+        scope = ReadScope("fixture-principal", "isolated-retrieval")
+        posted = []
+
+        class Routes:
+            def available_get_tools(self, bank):
+                return ("branches",)
+
+            def select_post(self, bank, tool, arguments):
+                if bank == "tourism" and tool == "branches" and arguments == {"city": "Tehran"}:
+                    return ("catalog", "tourism_branches")
+                return None
+
+            async def dispatch_post(self, bank, selected, arguments):
+                posted.append((bank, selected, arguments))
+                return {"method": "POST", "items": ["post-result"]}
+
+        class Host:
+            async def run(self, read_scope, bank, interact):
+                async def read(tool, arguments):
+                    return {"method": "GET", "items": ["get-result"]}
+                await interact(read)
+                return type("Receipt", (), {"accounting": {"status": "GET_ACCOUNTING_PASS"}})()
+
+        async def resolve(bank):
+            return AgentBinding(scope, bank)
+
+        bridge = _AgentReadBridge(Host(), resolve, 60, Routes())
+        arguments = {"city": "Tehran"}
+        post = await bridge.read("tourism", "branches", arguments, "POST")
+        self.assertEqual(post["method"], "POST")
+        self.assertEqual(len(posted), 1)
+        with self.assertRaises(LiveReadBlocked):
+            await bridge.read("tourism", "branches", {"city": "Qazvin"}, "POST")
+        get = await bridge.read("tourism", "branches", arguments, "GET")
+        self.assertEqual(get["method"], "GET")
+        self.assertEqual(await bridge.close("tourism"), {"status": "GET_ACCOUNTING_PASS"})
 
 
 if __name__ == "__main__":
