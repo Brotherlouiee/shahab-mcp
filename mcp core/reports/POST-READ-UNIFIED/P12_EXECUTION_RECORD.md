@@ -32,7 +32,7 @@
 | R09 | `PASS_WITHIN_SCOPE` برای رفتارهای legacy و extension موجود در آزمون‌های اجراشده؛ رفتار legacy دست‌نخورده ماند. | ماتریس کامل extension/partition/legacy خارج از بردارهای آزموده‌شده باز است. |
 | R10 | `PASS_WITHIN_SCOPE`: توالی observed-v1، receive/state/send و عدم ورود slotهای ignore/خارج از allowlist به header بازتولید شد. | ضرورت مستقل هر کوکی نگه‌داشته‌شده هنوز اثبات نشده است. |
 | R11 | `PASS_WITHIN_SCOPE`: raw/HAR presence، present-empty و malformed redaction اجرا شدند. | هم‌ارزی کامل absent/missing، partial-only و همهٔ نمایش‌های HAR با مرجع مستقل کامل نشده است. |
-| R12 | `PASS_WITHIN_SCOPE` برای دو projection error case موجود که در هر دو OS اجرا شدند. | Host-pinned diagnostics به manifest ثابت `wheel-0.2.7.dev13-manifest.json` نیاز دارد که در پایه موجود نیست؛ challenge/error واقعی بانک بررسی نشد و هیچ پاسخ خطایی موفقیت فرض نشد. |
+| R12 | `GAP`: دو projection error case موجود در هر دو OS PASS شدند، اما challenge/error مسیر P12 احراز نشد. | Host-pinned diagnostics به manifest ثابت `wheel-0.2.7.dev13-manifest.json` نیاز دارد که در پایه موجود نیست؛ challenge/error واقعی بانک بررسی نشد و هیچ پاسخ خطایی موفقیت فرض نشد. |
 
 هر PASS بالا فقط به شاهد/بردار نام‌برده محدود است و status کلی R01–R12 را به قبولی requirement ارتقا نمی‌دهد.
 
