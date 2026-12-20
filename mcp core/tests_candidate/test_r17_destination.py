@@ -144,9 +144,8 @@ class DynamicDestination(unittest.TestCase):
             rule["paging"]["dynamic"]["fields"]["cursor"]={"kind":"opaque","required":False}
         from urllib.parse import quote_plus
         outputs=[data(1,"?page=37&sort=asc&cursor="+quote_plus(cursor,safe="~")),data(2,None)]
-        with exercise(lambda r:httpx.Response(200,json=outputs[len(sent)]),change=change) as (app,host,sent):
+        with exercise(lambda r:httpx.Response(200,json=outputs[len(sent)-1]),change=change) as (app,host,sent):
             result=search(app)
-            print("OPAQUE_DEBUG",result.status,result.warnings,[str(r.url) for r in sent],result.data,flush=True)
             from urllib.parse import quote_plus
             expected=ROOT+"?page=37&sort=asc&cursor="+quote_plus(cursor,safe="~")
             self.assertEqual(result.status,"ok")
