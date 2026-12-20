@@ -32,13 +32,22 @@
 | R09 | `PASS_WITHIN_SCOPE` برای رفتارهای legacy و extension موجود در آزمون‌های اجراشده؛ رفتار legacy دست‌نخورده ماند. | ماتریس کامل extension/partition/legacy خارج از بردارهای آزموده‌شده باز است. |
 | R10 | `PASS_WITHIN_SCOPE`: توالی observed-v1، receive/state/send و عدم ورود slotهای ignore/خارج از allowlist به header بازتولید شد. | ضرورت مستقل هر کوکی نگه‌داشته‌شده هنوز اثبات نشده است. |
 | R11 | `PASS_WITHIN_SCOPE`: raw/HAR presence، present-empty و malformed redaction اجرا شدند. | هم‌ارزی کامل absent/missing، partial-only و همهٔ نمایش‌های HAR با مرجع مستقل کامل نشده است. |
-| R12 | `GAP`: دو projection error case موجود در هر دو OS PASS شدند، اما challenge/error مسیر P12 احراز نشد. | Host-pinned diagnostics به manifest ثابت `wheel-0.2.7.dev13-manifest.json` نیاز دارد که در پایه موجود نیست؛ challenge/error واقعی بانک بررسی نشد و هیچ پاسخ خطایی موفقیت فرض نشد. |
+| R12 | `GAP`: دو projection error case در هر دو OS PASS شدند؛ آزمون‌های تشخیصی موجود F01/F02/F05 دارند اما برای candidate جاری اجرا نشدند. | توضیح دقیق artifact و علت عدم انطباق manifest تاریخی در بخش زیر آمده است؛ هیچ پاسخ خطا یا challenge موفقیت بانکی فرض نشده. |
 
 هر PASS بالا فقط به شاهد/بردار نام‌برده محدود است و status کلی R01–R12 را به قبولی requirement ارتقا نمی‌دهد.
 
 ## E03.3 و آمادگی ادغام
 
-در موجودی ابزار مرورگر، فقط یک browser instance متصل و contextهای آن قابل مشاهده بود؛ دو top-level browser context مستقلِ قابل اجرا همراه با مرجع مستقل oracle فراهم نبود. بنابراین E03.3 با معیار تاریخی SHA-256 `7a9405bec62c3a4f94e0549e5907bb7f1ef0bd2caeecc3418282acfe96dfff95` در `P06_EVIDENCE_INSUFFICIENT` باقی می‌ماند. runtime یا وابستگی تازه‌ای اضافه نشد.
+در موجودی CUA فقط یک مرورگر `Chrome` از نوع `cdp` با شناسهٔ `1` و یک تب `chrome://newtab/` دیده شد. API نمایان‌شده نسخهٔ Chrome را گزارش نمی‌کند و فقط ساخت تب را مستند می‌کند؛ API ساخت context مستقل ندارد. تلاش read-only برای `chrome://version/` به‌علت سیاست URL داخلی رد شد و دور زده نشد. پس دو top-level context و oracle مستقل در امکانات موجود احراز نشدند؛ E03.3 طبق معیار تاریخی SHA-256 `7a9405bec62c3a4f94e0549e5907bb7f1ef0bd2caeecc3418282acfe96dfff95` در `P06_EVIDENCE_INSUFFICIENT` می‌ماند.
+
+## بررسی منابع تاریخی R12
+
+- در درخت پایهٔ `b1fdf97ecab36aa0a106ba61d1b510ed1a27cf77` و رأس جاری قبل از این ثبت، فایل `mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev13-manifest.json` وجود ندارد؛ جست‌وجوی تاریخچه برای همین مسیر نیز نتیجه نداد.
+- آزمون موجود `test_session_cookie_diagnostics.py` شامل F01/F02/F05 است و از peer محلی TLS و مسیر واقعی STDIO/Host استفاده می‌کند. رسید `diagnostics12.txt` با blob `b5515b9b21330d5a6492b830591b226864c6a01b` ثبت تاریخی ۳ آزمون PASS دارد؛ اما `preflight.json` با blob `1605926c91eb4633afd72d93762eec3803c0db9d` آن را به candidate commit `00fc463d5fa8021e9f44e4d69759263be363d662` وصل می‌کند و صریحاً `acceptance: NOT_ASSESSED` است. این شاهد جاری P12 نیست.
+- جست‌وجوی کامل artifactهای GitHub یافت که artifact شمارهٔ `17354750889` از run `50597632026` در رأس `f695f39a696657859d62ee95f84b460fe66f0083` شامل مسیر دقیق manifest در ZIP است. SHA-256 آرشیو `7451b79b9f7e785c21c85389281d7205e4caaad0fced0935d6d68893f47bc89a` با GitHub برابر است؛ SHA-256 خود manifest `fa7080f46b21c867987a791acf4bee58e0ca98bd2ffff3bf955fa30466bec294` است. نسخه `0.2.7.dev13`، وضعیت `CANDIDATE_PENDING_OWNER` و SHA-256 چرخ `a8bd3332279549550d17389d4081c5cbe96be117441bf82b9aad64554c480979` با ۱۶۳٬۷۸۱ بایت از داخل همان آرشیو دقیقاً با manifest تطبیق دارد.
+- این manifest معتبرِ تاریخی است، اما برای رأس P12 قابل‌استفاده نیست: مقایسهٔ commit آن با پایهٔ P12 نشان می‌دهد `read_destination.py` و `read_plan.py` پس از ساخت آن تغییر کرده‌اند. اجرای diagnostics با manifest قدیمی یا جعل/جایگزینی pin برای wheel تازه، هویت candidate فعلی را ثابت نمی‌کند. run تازهٔ P12 شمارهٔ ۸ نیز artifact چرخ/manifest بارگذاری نکرده است.
+
+برای اجرای تشخیصی معتبر لازم است artifact موجودی از همان candidate P12 با wheel و manifest هماهنگ و provenance قابل‌تأیید در دسترس باشد؛ یا همان اجرای CI جاری چنین artifactی را از مسیر رسمی موجود منتشر کند. تا آن زمان R12 باز می‌ماند.
 
 **PR32 همچنان draft و ادغام‌نشده است.** موارد مانع آمادگی ادغام عبارت‌اند از نبود oracle مستقل مرورگر برای R07/E03.3، و نبود شاهد قابل‌بازتولید challenge/error در R12؛ diagnostics قدیمی نیز به manifest ثابتِ موجود در پایه نیاز دارد. این موارد از شکاف‌های شواهد معیارهای موجودند، نه گیت‌های تازه. تفاوت A10 مانع نیست و معیار فعال R01 اکنون با تصمیم مالک همسو و pin شده است. P13 آغاز نشده، چون PR32 هنوز ادغام نشده است.
 
