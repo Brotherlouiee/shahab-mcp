@@ -172,6 +172,36 @@ def row_for(bank, profile, chain, contact, profile_hash):
                 seeds=seeds, catalog_reads=[selected])
 
 
+def reviewed_post_missions(root, paths, banks):
+    """Pin only fresh, independently reviewed POST mission catalogues.
+
+    Mission contents and per-action bundle approvals are revalidated by the
+    existing catalogue and standing-scope validators. This helper never
+    creates a mission, approval, dispatch marker, or bank request.
+    """
+    from mission_catalog import open_catalog
+
+    rows, seen = [], set()
+    for supplied in paths or ():
+        folder = Path(supplied).resolve(strict=True)
+        require(folder.parent == root and folder.is_dir() and not folder.is_symlink()
+                and re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", folder.name),
+                "POST mission must be one private child folder under history root")
+        mission = folder / "mission.json"
+        require(mission.is_file() and not mission.is_symlink()
+                and mission.resolve() == mission, "regular POST mission file required")
+        pin = sha(mission.read_bytes())
+        catalog = open_catalog(mission, pin)
+        require(dict(catalog.artifact) == ARTIFACT, "POST mission artifact mismatch")
+        require(all(action.bank_id in banks for action in catalog.actions),
+                "POST mission bank outside standing scope")
+        require(catalog.discover(), "POST mission has no fresh unconsumed actions")
+        require(folder.name not in seen, "duplicate POST mission folder")
+        seen.add(folder.name)
+        rows.append(dict(folder=folder.name, sha256=pin))
+    return rows
+
+
 def prepare(ns):
     root = ns.history_root.resolve(strict=True)
     repo = Path(__file__).resolve().parents[2]
@@ -231,6 +261,7 @@ def prepare(ns):
                             "contact seed absent from full tourism profile")
         raws[bank] = raw
         rows[bank] = row_for(bank, profile, chain, contact, sha(raw))
+    missions = reviewed_post_missions(root, ns.post_mission, set(rows))
     out = Path(tempfile.mkdtemp(prefix="abri-v2-stability-",dir=root)).resolve(strict=True)
     for bank, raw in raws.items():
         write(out/(bank+".json"),raw)
@@ -239,7 +270,7 @@ def prepare(ns):
                      expires=(datetime.now(timezone.utc)+timedelta(minutes=110)).isoformat(),
                      tunnel_id=tunnel,artifact=ARTIFACT,banks=rows,
                      budget=dict(sessions=4,requests=10,decoded_bytes=32_000_000,seconds=240),
-                     post_missions=[])
+                     post_missions=missions)
     raw = encode(candidate)
     path = out/"standing-candidate.json"
     write(path,raw)
@@ -249,12 +280,16 @@ def prepare(ns):
     validated = StandingScope(path,sha(raw),tunnel)
     require(all(set(validated.available_get_tools(bank)) == set(EXPOSED_TOOLS) for bank in rows),
             "candidate discovery mismatch")
+    post_routes = {bank: validated.post_routes(bank) for bank in rows}
     review = dict(status="DRAFT_REVIEW_ONLY",head=head,artifact=ARTIFACT,
                   candidate_path=str(path),candidate_sha256=sha(raw),expires=candidate["expires"],
-                  banks=rows,budget=candidate["budget"],post_missions=[],
+                  banks=rows,budget=candidate["budget"],post_missions=missions,
+                  post_actions={bank: [route["tool"] for _, route, _ in routes]
+                                for bank, routes in post_routes.items()},
                   profile_provenance=provenance,tunnel_config_paths=config_paths,
                   bank_network_calls=0,approvals_created=0,deployment_changed=False,
-                  scope_note="All shared GET tool contracts are agent-visible; profile source coverage varies. POST missions remain separately pinned.")
+                  scope_note=("All shared GET tool contracts are agent-visible; POST actions are "
+                              "available only from the pinned, unconsumed reviewed mission catalogues."))
     write(out/"review.json",encode(review))
     summary = {k:v for k,v in review.items() if k != "profile_provenance"}
     print(json.dumps(dict(summary,review_path=str(out/"review.json"),review_sha256=sha(encode(review))),
@@ -271,6 +306,8 @@ def main():
     parser.add_argument("--artifact-core",type=Path,required=True)
     parser.add_argument("--tunnel-id")
     parser.add_argument("--tunnel-config",type=Path)
+    parser.add_argument("--post-mission",type=Path,action="append",default=[],
+                        help="Fresh private child folder containing an independently reviewed mission.json; repeatable")
     prepare(parser.parse_args())
 
 
