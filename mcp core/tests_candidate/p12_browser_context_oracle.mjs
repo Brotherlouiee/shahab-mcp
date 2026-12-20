@@ -17,8 +17,8 @@ const formHtml = `<!doctype html><meta charset="utf-8">
   <input name="field" type="reset" value="reset">
   <button name="field" type="button" value="ignored"></button>
   <select name="field"><option selected value="old"></option><option selected value="last"></option></select>
-  <button id="s1" name="field" value="wrong">Other</button>
-  <button id="s2" name="field" value="send">Send</button>
+  <button id="s1" name="submit" value="wrong">Other</button>
+  <button id="s2" name="submit" value="send">Send</button>
 </form>
 <form id="other"><input name="field" value="foreign"></form>
 <input name="field" form="f" value="outside-last">
