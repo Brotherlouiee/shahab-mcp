@@ -25382,7 +25382,7 @@
   },
   "p11": {
     "mission": "P11/R17 dynamic destination provenance",
-    "status": "PARTIAL_SOURCE_CANDIDATE_EVIDENCE_COMPLETE",
+    "status": "PARTIAL",
     "baseline_commit": "290dc0e301d50bfcbe21ad9aaa16c0b615950525",
     "requirement_ids": [
       "A02.3",
@@ -25398,18 +25398,53 @@
     ],
     "changes": [
       "Extend real TLS parent fixture with retained raw parent-response bytes, independently extracted next values and literal expected child URLs; oracle does not call product resolver.",
-      "Add isolated Windows/Linux workflow for the R17 candidate suite."
+      "Add isolated Windows/Linux workflow for the R17 candidate suite.",
+      "Support opaque cursor query values under existing aggregate query_bytes bound and canonical query encoding; retain Host destination authorization and secret checks for non-cursor fields."
     ],
     "criterion_status": {
       "response_to_destination": "PASS — source-candidate response-to-destination oracle passed on Windows and Linux in workflow 50633621670; retained parent response bytes and literal expected child URL comparison.",
       "host_independent_authorization": "PASS — existing Host denial vectors for forged scope, parent, body, session, run, index and reserve passed on Windows and Linux in workflow 50633621670. Production Host evidence remains open.",
-      "negative_no_dispatch": "PASS — invalid destination vectors did not dispatch on Windows and Linux in workflow 50633621670."
+      "negative_no_dispatch": "PASS — invalid destination vectors did not dispatch on Windows and Linux in workflow 50633621670.",
+      "opaque_cursor": "PASS_WITH_EVIDENCE: installed-candidate wheel test exercises canonical opaque query value through Host-authorized R17 path; no new ceiling, query_bytes is existing.",
+      "installed_host": "PASS_WITH_EVIDENCE for installed candidate Core plus Host authority harness on Windows/Linux and production launcher discovery (15 tools, discovery-only); live bank read remains untested."
     },
     "limitations": [
-      "Source-candidate tests only; no installed-wheel/production Host evidence.",
-      "Production Host open and opaque cursor remain existing R17 residuals; not expanded or claimed."
+      "No live bank GET was executed; launcher discovery has zero GET/POST sessions. No live-response production acceptance is claimed.",
+      "Independent L3 not performed."
     ],
-    "execution_evidence": {"workflow_run": 50633621670, "workflow_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50633621670", "commit": "0972459f171f520e5933f42a91fb0edb95868b3d", "jobs": {"windows-latest": "success", "ubuntu-latest": "success"}},
-    "pr": "https://github.com/Brotherlouiee/shahab-mcp/pull/30"
+    "execution_evidence": {
+      "run": 50639878487,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50639878487",
+      "windows": {
+        "job": 156257437336,
+        "tests": 6,
+        "result": "success",
+        "raw": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50639878487/job/156257437336"
+      },
+      "linux": {
+        "job": 156257437637,
+        "tests": 6,
+        "result": "success",
+        "raw": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50639878487/job/156257437637"
+      },
+      "installed_candidate": "Both CI lanes build and install a clean candidate wheel, verify shahab_mcp_core imports from site-packages, then execute the R17 suite against Host authorization harness.",
+      "host_discovery": {
+        "runtime": "shahab-unified-local",
+        "status": "ok",
+        "mode": "DISCOVERY_ONLY",
+        "bank_dispatch_enabled": false,
+        "standard_tool_count": 15,
+        "live_bank_read": false
+      },
+      "oracle": "Real TLS fixture preserves exact parent response bytes and literal expected next destination; oracle does not call product resolver.",
+      "opaque_cursor": "Installed-wheel integration test passed: canonical encoded opaque cursor accepted and authorized; same existing query_bytes budget applies.",
+      "root_cause": "The test fixture indexed responses with len(sent) after request append, so the first response was the terminal response. Fixed to len(sent)-1. Product cursor implementation was not the cause.",
+      "remaining": [
+        "No live bank GET was executed; launcher discovery has zero GET/POST sessions. Production live-read behavior is therefore not claimed.",
+        "Independent L3 and owner acceptance not performed."
+      ],
+      "source_head": "41856eb43be9b58e771f32b19cc2e12e41728d27"
+    },
+    "pr": 30
   }
 }
