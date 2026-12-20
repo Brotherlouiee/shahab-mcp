@@ -72,7 +72,7 @@ class ObservedV1(unittest.TestCase):
             for key, value in issued:
                 attrs = SLOTS.get(key) if key in SLOTS else extra
                 scope = attrs["path"]
-                header = f"{attrs['name']}={value}; Path={scope}"
+                header = f"{attrs.get('name', key)}={value}; Path={scope}"
                 if attrs["host_only"] is False:
                     header += f"; Domain={HOST}"
                 if attrs["secure"]:

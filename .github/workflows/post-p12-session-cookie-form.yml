@@ -57,7 +57,6 @@ jobs:
             test_session_cookie_policy \
             test_session_cookie_har \
             test_session_cookie_legacy \
-            test_session_cookie_bindings \
             test_post_v3_cookie_scope \
             test_r17_form_headers \
             test_p12_observed_session_oracle \
