@@ -10,6 +10,8 @@ on:
       - 'mcp core/src/shahab_mcp_core/read_projection.py'
       - 'mcp core/tests_candidate/test_session_cookie_*.py'
       - 'mcp core/tests_candidate/test_p12_observed_session_oracle.py'
+      - 'mcp core/tests_candidate/test_p12_browser_context_oracle.py'
+      - 'mcp core/tests_candidate/p12_browser_context_oracle.mjs'
       - 'mcp core/tests_candidate/test_post_v3_cookie_scope.py'
       - 'mcp core/tests_candidate/test_r17_form_headers.py'
       - 'mcp core/tests_candidate/test_r17_projection.py'
@@ -54,17 +56,19 @@ jobs:
         run: |
           python -c "import site; from pathlib import Path; root=Path.cwd(); (Path(site.getsitepackages()[0])/'shahab_p12_harness.pth').write_text('\\n'.join(str(root/x) for x in ('scripts','tests_candidate'))+'\\n',encoding='utf-8')"
           python -I -c "import shahab_mcp_core, test_session_cookie_policy, pathlib; assert 'site-packages' in str(pathlib.Path(shahab_mcp_core.__file__).resolve()); print(shahab_mcp_core.__file__)"
-      - name: Installed wheel P12 cookie, form and XML probes
+      - name: Installed wheel P12 cookie, form, XML and browser oracle probes
         run: |
           python -I -B -m unittest -v \
             test_session_cookie_policy \
             test_session_cookie_har \
             test_session_cookie_legacy \
+            test_session_cookie_diagnostics \
             test_post_v3_cookie_scope \
             test_r17_form_headers \
             test_r17_projection.Projection.test_schema_and_negative_error_cases \
             test_r17_projection.Projection.test_xml_data_error_tag_not_protocol_fault \
             test_p12_observed_session_oracle \
+            test_p12_browser_context_oracle \
             test_r17_valid_domain.CookieDomain.test_equal_known_attributes \
             test_r17_valid_domain.CookieDomain.test_wire_grammar_and_empty_not_deletion \
             test_r17_valid_domain.CookieDomain.test_scope_and_path_not_artificial_whitelist \
