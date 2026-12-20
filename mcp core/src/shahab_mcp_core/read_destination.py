@@ -44,7 +44,7 @@ def validate(rule,step,domains):
             check(set(field)=={"kind","required","values"}
                   and type(field["values"]) is list and bool(field["values"])
                   and all(type(v) is str and all(ch.isprintable() for ch in v) and "%" not in v
-                          and "\\" not in v for ch in v)
+                          and "\\" not in v for v in field["values"])
                   and len(set(field["values"]))==len(field["values"]))
         else:
             # Opaque values use the existing aggregate query_bytes bound and
