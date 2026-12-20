@@ -1,0 +1,75 @@
+name: POST P12 session cookie form browser
+on:
+  push:
+    branches: [mission/p12-session-cookie-form-browser]
+    paths:
+      - 'mcp core/src/shahab_mcp_core/read_cookies.py'
+      - 'mcp core/src/shahab_mcp_core/read_fields.py'
+      - 'mcp core/src/shahab_mcp_core/read_plan.py'
+      - 'mcp core/src/shahab_mcp_core/read_payload.py'
+      - 'mcp core/src/shahab_mcp_core/read_projection.py'
+      - 'mcp core/tests_candidate/test_session_cookie_*.py'
+      - 'mcp core/tests_candidate/test_post_v3_cookie_scope.py'
+      - 'mcp core/tests_candidate/test_r17_form_headers.py'
+      - 'mcp core/tests_candidate/test_r17_live_observed_stdio.py'
+      - 'mcp core/tests_candidate/test_r17_valid_domain.py'
+      - 'mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/**'
+      - '.github/workflows/post-p12-session-cookie-form.yml'
+permissions:
+  contents: read
+jobs:
+  installed-p12:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing locked dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          python -m pip check
+      - name: Build and install candidate wheel
+        run: |
+          rm -rf dist
+          python -m pip wheel --no-deps . --wheel-dir dist
+          python -m pip install --no-deps --force-reinstall dist/*.whl
+      - name: Pin harness imports and verify installed Core
+        run: |
+          python -c "import site; from pathlib import Path; root=Path.cwd(); (Path(site.getsitepackages()[0])/'shahab_p12_harness.pth').write_text('\\n'.join(str(root/x) for x in ('scripts','tests_candidate'))+'\\n',encoding='utf-8')"
+          python -I -c "import shahab_mcp_core, test_session_cookie_policy, pathlib; assert 'site-packages' in str(pathlib.Path(shahab_mcp_core.__file__).resolve()); print(shahab_mcp_core.__file__)"
+      - name: Installed wheel P12 cookie, form, XML and observed-v1 probes
+        run: |
+          python -I -B -m unittest -v \
+            test_session_cookie_policy \
+            test_session_cookie_har \
+            test_session_cookie_integration \
+            test_session_cookie_legacy \
+            test_session_cookie_bindings \
+            test_session_cookie_diagnostics \
+            test_post_v3_cookie_scope \
+            test_r17_form_headers \
+            test_r17_live_observed_stdio \
+            test_r17_valid_domain.CookieDomain.test_equal_known_attributes \
+            test_r17_valid_domain.CookieDomain.test_wire_grammar_and_empty_not_deletion \
+            test_r17_valid_domain.CookieDomain.test_scope_and_path_not_artificial_whitelist \
+            test_r17_valid_domain.CookieDomain.test_conflicts_and_malformed_are_denied \
+            test_r17_valid_domain.CookieDomain.test_unknown_cookie_and_repeated_header_not_new_authority \
+            test_r17_valid_domain.CookieDomain.test_legacy_policy_not_relaxed \
+            test_r17_valid_domain.CookieDomain.test_real_tls_peer_exact_wire \
+            test_r17_valid_domain.CookieDomain.test_declared_encoding_and_bom \
+            test_r17_valid_domain.CookieDomain.test_dtd_and_xinclude_still_denied_in_multiple_encodings \
+            test_r17_valid_domain.CookieDomain.test_present_empty_is_not_absent \
+            test_r17_valid_domain.CookieDomain.test_malformed_raw_never_echoes_value
