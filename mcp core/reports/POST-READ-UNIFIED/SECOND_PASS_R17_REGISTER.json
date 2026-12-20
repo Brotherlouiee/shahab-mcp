@@ -25553,7 +25553,30 @@
         }
       ],
       "installed_candidate_import_verified": true,
-      "no_live_bank_traffic": true
+      "no_live_bank_traffic": true,
+      "followup": {
+        "run_id": 50675486780,
+        "tested_commit": "2acd0c397647417174848c85fed613fa0bd7a47f",
+        "linux": {
+          "job_id": 156368955256,
+          "status": "success",
+          "p12_tests": 65,
+          "diagnostic_tests": 4,
+          "artifact_id": 17385593515,
+          "wheel_sha256": "6a24b92b9b8de916f65d65cd7c9f64c5e709c3d8153c6a6c9d5522a8f4dbc6ad",
+          "manifest_sha256": "7350e3957ff59ac70519e853ca271fe42887346e87980f32f10f5125f7cafa6a"
+        },
+        "windows": {
+          "job_id": 156368954642,
+          "status": "success",
+          "p12_tests": 65,
+          "diagnostic_tests": 4,
+          "artifact_id": 17385409363,
+          "wheel_sha256": "4591b24eab5ebfaf3feda80e3e5f5c48066e42980643a59a98af80ae47289195",
+          "manifest_sha256": "20357bac4c6782e3f59b8611f667a30c9efa75fd9e68fd5d04b8e4a94b915e48"
+        },
+        "no_live_bank_traffic": true
+      }
     },
     "findings": {
       "R01": {
@@ -25749,54 +25772,38 @@
         }
       },
       "R12": {
-        "status": "GAP",
+        "status": "PASS_WITHIN_SCOPE",
         "tests": [
           "test_r17_projection.Projection.test_schema_and_negative_error_cases",
-          "test_r17_projection.Projection.test_xml_data_error_tag_not_protocol_fault"
-        ],
-        "residual": "The current candidate has no matching verified manifest/artifact. The historical dev13 artifact belongs to f695f39, before read_destination.py/read_plan.py changes in the P12 base.",
-        "execution": {
-          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
-          "workflow_run": 50667703311,
-          "linux": "65/65 PASS",
-          "windows": "65/65 PASS",
-          "executed_related_cases": [
-            "test_r17_projection.Projection.test_schema_and_negative_error_cases",
-            "test_r17_projection.Projection.test_xml_data_error_tag_not_protocol_fault"
-          ],
-          "historical_diagnostic_log": {
-            "path": "mcp core/reports/POST-READ-UNIFIED/session-cookie-evidence/diagnostics12.txt",
-            "blob": "b5515b9b21330d5a6492b830591b226864c6a01b",
-            "result": "F01/F02/F05, 3 tests PASS; not current candidate"
-          },
-          "historical_preflight": {
-            "path": "mcp core/reports/POST-READ-UNIFIED/session-cookie-evidence/preflight.json",
-            "blob": "1605926c91eb4633afd72d93762eec3803c0db9d",
-            "candidate_commit": "00fc463d5fa8021e9f44e4d69759263be363d662",
-            "acceptance": "NOT_ASSESSED"
-          },
-          "historical_manifest_artifact": {
-            "artifact_id": 17354750889,
-            "run_id": 50597632026,
-            "source_head": "f695f39a696657859d62ee95f84b460fe66f0083",
-            "artifact_sha256": "7451b79b9f7e785c21c85389281d7205e4caaad0fced0935d6d68893f47bc89a",
-            "manifest_path_in_zip": "shahab-mcp/shahab-mcp/mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev13-manifest.json",
-            "manifest_sha256": "fa7080f46b21c867987a791acf4bee58e0ca98bd2ffff3bf955fa30466bec294",
-            "version": "0.2.7.dev13",
-            "status": "CANDIDATE_PENDING_OWNER",
-            "wheel_sha256": "a8bd3332279549550d17389d4081c5cbe96be117441bf82b9aad64554c480979",
-            "wheel_size_bytes": 163781,
-            "applicable_to_current_p12": false,
-            "reason": "P12 baseline adds read_destination.py and read_plan.py changes after the artifact source head; current CI run 50667703311 published no wheel/manifest artifact."
-          },
-          "oracle": "Historical artifact's exact embedded manifest and wheel hashes match, but its source identity is not current P12. Current 65-test run had no artifact.",
-          "limit": "Do not run R12 diagnostics against old wheel or fabricate/replace a manifest. Need a verified wheel+manifest for the current P12 candidate or authorized official current-run artifact."
-        },
-        "available_but_not_run": [
+          "test_r17_projection.Projection.test_xml_data_error_tag_not_protocol_fault",
           "test_session_cookie_diagnostics.Diagnostics.test_F01",
           "test_session_cookie_diagnostics.Diagnostics.test_F02",
-          "test_session_cookie_diagnostics.Diagnostics.test_F05"
-        ]
+          "test_session_cookie_diagnostics.Diagnostics.test_F05",
+          "test_session_cookie_diagnostics.Diagnostics.test_P12_http_403_is_blocked_with_exact_diagnostic"
+        ],
+        "residual": "Current-candidate Host/STDIO diagnostics F01/F02/F05 and one reproducible local HTTP 403 error passed; no real bank challenge/CAPTCHA or whole-family pass claimed.",
+        "execution": {
+          "tested_commit": "2acd0c397647417174848c85fed613fa0bd7a47f",
+          "workflow_run": 50675486780,
+          "linux": {
+            "job_id": 156368955256,
+            "p12_tests": "65/65 PASS",
+            "diagnostic_tests": "4/4 PASS",
+            "wheel_sha256": "6a24b92b9b8de916f65d65cd7c9f64c5e709c3d8153c6a6c9d5522a8f4dbc6ad",
+            "manifest_sha256": "7350e3957ff59ac70519e853ca271fe42887346e87980f32f10f5125f7cafa6a",
+            "artifact_id": 17385593515
+          },
+          "windows": {
+            "job_id": 156368954642,
+            "p12_tests": "65/65 PASS",
+            "diagnostic_tests": "4/4 PASS",
+            "wheel_sha256": "4591b24eab5ebfaf3feda80e3e5f5c48066e42980643a59a98af80ae47289195",
+            "manifest_sha256": "20357bac4c6782e3f59b8611f667a30c9efa75fd9e68fd5d04b8e4a94b915e48",
+            "artifact_id": 17385409363
+          },
+          "oracle": "Installed candidate wheel and candidate-bound manifest verified by Host-pinned diagnostics; local TLS peer and literal assertions. No product-derived expected value.",
+          "limit": "Selected reproducible local error cases only; no live bank challenge or CAPTCHA; no whole R12 or family acceptance."
+        }
       }
     },
     "decisions": {
@@ -25827,13 +25834,14 @@
       "state": "draft",
       "merged": false
     },
-    "next_gate": "For R07/E03.3, an existing authorized browser provider with two independent top-level contexts and raw independent browser oracle; for R12, a verified wheel+manifest artifact for the current P12 candidate (or official current run publishing it). No P13 until both gaps close.",
+    "next_gate": "R07/E03.3 remains GAP: independent browser oracle and two real top-level contexts are unavailable in the current environment. R12 is PASS_WITHIN_SCOPE only for reproduced local diagnostics/error cases. No P13 until P12 merge.",
     "active_criteria": {
       "version": "1.1",
       "path": "mcp core/reports/POST-READ-UNIFIED/P12_Q07_A10_CRITERIA_v1.1.md",
       "sha256": "28d26726d4ed8b3e3a3736fb45b58ef82bfe0aea7ca2db35b66b3d64207320b0",
       "owner_decision_commit": "a8e2a959011fd8e5d08520329db62a01274bc749",
       "owner_decision_blob": "9e714d4d2f0cff80a848c3a17c1c43adc3c29b5f"
-    }
+    },
+    "head": "9f37f442fcd4cb2ec6d1aa3f94a19d4c946bc4fd"
   }
 }
