@@ -25513,5 +25513,170 @@
       "owner_instruction": "Owner explicitly directed merge after verifying the issue was resolved and PR was mergeable.",
       "note": "Integration into the PR22 mission branch is complete. This does not claim independent L3 review, live bank read, or merge of PR22 into PR20/main."
     }
+  },
+  "p12": {
+    "mission": "P12 session cookie form browser",
+    "status": "PARTIAL_READY_FOR_INDEPENDENT_REVIEW",
+    "baseline_commit": "b1fdf97ecab36aa0a106ba61d1b510ed1a27cf77",
+    "branch": "mission/p12-session-cookie-form-browser",
+    "tested_commit": "94cb2e526756453b8b0060ed2b0ac53842323084",
+    "register_base_blob": "4683f660bf43a242ba237d542e2d765b878a9926",
+    "report": "mcp core/reports/POST-READ-UNIFIED/P12_EXECUTION_RECORD.md",
+    "delta": "mcp core/reports/POST-READ-UNIFIED/P12_Q07_A10_DELTA_v1.0.md",
+    "scope": "R01-R12 only, and E03.3 browser-context evidence boundary; no P08, live bank, runtime/dependency, broad acceptance or P13 work.",
+    "product_source_changed": false,
+    "changes": [
+      "Added installed-wheel Windows/Linux P12 workflow",
+      "Added observed-v1 owner-oracle replay test using retained same-stage receipt/send evidence",
+      "Added P12 crosswalk and minimal Q07/A10 decision delta"
+    ],
+    "ci": {
+      "run_id": 50646150903,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50646150903",
+      "head_commit": "94cb2e526756453b8b0060ed2b0ac53842323084",
+      "jobs": [
+        {
+          "os": "ubuntu-latest",
+          "job_id": 156277119940,
+          "status": "success",
+          "tests": 63,
+          "raw_log": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50646150903/job/156277119940"
+        },
+        {
+          "os": "windows-latest",
+          "job_id": 156277119619,
+          "status": "success",
+          "tests": 63,
+          "raw_log": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50646150903/job/156277119619"
+        }
+      ],
+      "installed_candidate_import_verified": true,
+      "no_live_bank_traffic": true
+    },
+    "findings": {
+      "R01": {
+        "status": "BLOCKED",
+        "scope": "identical HttpOnly duplicate only; Q07/A10 conflict unresolved",
+        "tests": [
+          "test_r17_valid_domain.CookieDomain.test_equal_known_attributes",
+          "test_r17_valid_domain.CookieDomain.test_conflicts_and_malformed_are_denied",
+          "test_p12_observed_session_oracle.ObservedV1.test_receive_state_and_exact_next_request_cookies"
+        ],
+        "residual": "Do not promote whole finding or E03.1/E03.2/U06."
+      },
+      "R02": {
+        "status": "GAP",
+        "tests": [
+          "test_r17_valid_domain.CookieDomain.test_wire_grammar_and_empty_not_deletion",
+          "test_r17_valid_domain.WirePeer.test_real_tls_peer_exact_wire"
+        ],
+        "residual": "Full wire name/size and cross-feature Host evidence open."
+      },
+      "R03": {
+        "status": "GAP",
+        "tests": [
+          "test_session_cookie_policy",
+          "test_r17_valid_domain.HarPresence.test_malformed_raw_never_echoes_value"
+        ],
+        "residual": "Complete lifecycle, redaction and existing budget boundary review open."
+      },
+      "R04": {
+        "status": "GAP",
+        "tests": [
+          "test_session_cookie_policy.Policy.test_A02",
+          "test_r17_valid_domain.CookieDomain.test_scope_and_path_not_artificial_whitelist"
+        ],
+        "residual": "Full canonicalization and cross-feature matching open."
+      },
+      "R05": {
+        "status": "GAP",
+        "tests": [
+          "test_r17_form_headers.test_exact_body_token_and_length",
+          "test_r17_form_headers.test_binding_lifetime_limited_by_approved_flow"
+        ],
+        "residual": "Byte/character semantics and full placement/binding schema matrix open."
+      },
+      "R06": {
+        "status": "GAP",
+        "tests": [
+          "test_r17_valid_domain.XmlDomain.test_declared_encoding_and_bom",
+          "test_r17_valid_domain.XmlDomain.test_dtd_and_xinclude_still_denied_in_multiple_encodings"
+        ],
+        "residual": "All product decoding paths and differential evidence open."
+      },
+      "R07": {
+        "status": "GAP",
+        "tests": [
+          "test_r17_form_headers.test_explicit_values_for_standard_input_types",
+          "test_r17_form_headers.test_associated_controls_disabled_and_submitter"
+        ],
+        "residual": "Independent browser differential open."
+      },
+      "R08": {
+        "status": "PASS_WITHIN_SCOPE",
+        "tests": [
+          "test_r17_form_headers.test_explicit_relationship_budget_boundaries",
+          "test_r17_form_headers.test_host_accepts_larger_approved_relationship_table"
+        ],
+        "residual": "Only form expansion/preparation with existing approved controls; no new ceiling; global/cumulative inventory open."
+      },
+      "R09": {
+        "status": "GAP",
+        "tests": [
+          "test_session_cookie_legacy",
+          "test_r17_valid_domain.CookieDomain.test_legacy_policy_not_relaxed"
+        ],
+        "residual": "Full extension/partition/legacy differential open."
+      },
+      "R10": {
+        "status": "PASS_WITHIN_SCOPE",
+        "tests": [
+          "test_p12_observed_session_oracle.ObservedV1.test_receive_state_and_exact_next_request_cookies"
+        ],
+        "residual": "Recorded observed-v1 receive/state/send and allowlist isolation reproduced; necessity of each retained cookie remains open."
+      },
+      "R11": {
+        "status": "GAP",
+        "tests": [
+          "test_session_cookie_har",
+          "test_r17_valid_domain.HarPresence.test_present_empty_is_not_absent",
+          "test_r17_valid_domain.HarPresence.test_malformed_raw_never_echoes_value"
+        ],
+        "residual": "partial-only/missing/empty representations not fully reconciled."
+      },
+      "R12": {
+        "status": "GAP",
+        "tests": [],
+        "residual": "Host-pinned diagnostics lane not run because wheel-0.2.7.dev13-manifest.json is absent from base; challenge/error variants and decoded paths remain open."
+      }
+    },
+    "decisions": {
+      "q07_a10": {
+        "status": "BLOCKED_PENDING_INDEPENDENT_Q02_REVIEW",
+        "historical_conflict": "Frozen A10 rejects identical duplicate attributes; current policy_v2 accepts identical bare known flags and rejects conflicting/malformed attributes.",
+        "choices": [
+          "A: accept identical flags idempotently; reject conflict/malformed",
+          "B: reject every duplicate, including identical bare HttpOnly"
+        ],
+        "delta": "P12_Q07_A10_DELTA_v1.0.md",
+        "active_revised_pin": null,
+        "owner_resolution_required": true
+      },
+      "e03_3": {
+        "status": "BLOCKED_EVIDENCE_INSUFFICIENT",
+        "historical_criteria_sha256": "7a9405bec62c3a4f94e0549e5907bb7f1ef0bd2caeecc3418282acfe96dfff95",
+        "review_boundary": "CookieJar same-host fixture does not establish two browser top-level contexts or browser SameSite/partition behavior.",
+        "decision": "Provide an independent browser reference and two real contexts, or retain historical E03.3 as open until such evidence is authorized."
+      }
+    },
+    "acceptance_promotion": false,
+    "whole_finding_or_family_pass": false,
+    "l3_acceptance": false,
+    "pr": {
+      "number": 32,
+      "state": "draft",
+      "merged": false
+    },
+    "next_gate": "Independent Q02 review/stabilization for R01 delta; owner decision/evidence route for E03.3; no P13 started."
   }
 }
