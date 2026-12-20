@@ -54,11 +54,18 @@ def public_form(private):
             return owner.page(a["url"]), owner.page(b["url"]), owner.submits([f["value"] for f in fields])
     raise ValueError("Missing PR23 public form evidence; no approval created")
 
+def profile_bytes(raw):
+    # This file is outside the repository's -text paths. Accept exactly the
+    # Git blob or its byte-for-byte Git CRLF checkout, never arbitrary whitespace.
+    lf=raw.replace(b"\r\n",b"\n")
+    require(digest(lf)==PROFILE and raw in (lf,lf.replace(b"\n",b"\r\n")),"profile changed")
+    return lf
+
 def resources(until):
     raw = (CORE.parent/"tourism-mcp-g05/config/bank_profile.json").read_bytes()
-    require(digest(raw)==PROFILE and digest((CORE/"acceptance/g04/questions.json").read_bytes())==QUESTIONS,
-            "profile or question set changed")
-    bank = parse(raw)
+    require(digest((CORE/"acceptance/g04/questions.json").read_bytes())==QUESTIONS,
+            "question set changed")
+    bank = parse(profile_bytes(raw))
     # Private runtime projection only; preserve all source routes and selectors.
     bank["runtime"].update(cache_ttl_seconds=0,max_redirects=0)
     url = SourceClient.canonical_url
@@ -80,7 +87,7 @@ def resources(until):
             require(parent in seeds and target.startswith(owner.ROOT+"/"),"unverified destination")
             catalog.append(dict(operation="read_source",method="GET",url=target,parent=parent,
                 parent_evidence="same_session",ref="G04 "+item["title"],expires=until,max_bytes=4000000))
-    return bank,seeds,catalog
+    return bank,seeds,catalog,digest(raw)
 
 def preview(root, form):
     owner.runner.verify(**PINS)
@@ -92,7 +99,7 @@ def preview(root, form):
     _,plan,policy = docs
     plan["mission_id"]=policy["mission_id"]=mission
     until = policy["expires"]
-    bank,seeds,catalog = resources(until)
+    bank,seeds,catalog,checkout_pin = resources(until)
     post = root/"post"
     draft = post/"draft"
     draft.mkdir(parents=True)
@@ -130,7 +137,7 @@ def preview(root, form):
         post_mission=dict(folder="post",sha256=post_review["mission_pin"])))
     pins = (post_review["candidate_pin"],post_review["launcher_pin"],digest(manifest))
     review = dict(status="DRAFT_REVIEW_ONLY",question_sha256=QUESTIONS,source_profile_sha256=PROFILE,
-                  mixed=parse(manifest),post=post_review["review"],candidate_pin=pins[0],
+                  checkout_profile_sha256=checkout_pin,mixed=parse(manifest),post=post_review["review"],candidate_pin=pins[0],
                   launcher_pin=pins[1],mixed_pin=pins[2],get_profile=bank,
                   get_policy=parse(next(iter(files.values()))["policy.json"]))
     # Inspection only. No prospective approval files are written to the preview.

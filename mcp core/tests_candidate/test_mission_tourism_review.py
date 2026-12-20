@@ -18,6 +18,15 @@ class Review(unittest.TestCase):
         root=Path(tmp.name).resolve()
         return root,prep.preview(root,(prep.owner.PAGE,prep.owner.PAGE,("TEST1","TEST2")))
 
+    def test_only_exact_profile_checkouts(self):
+        raw=(ROOT.parent/"tourism-mcp-g05/config/bank_profile.json").read_bytes()
+        lf=raw.replace(b"\r\n",b"\n")
+        self.assertEqual(prep.profile_bytes(lf),lf)
+        self.assertEqual(prep.profile_bytes(lf.replace(b"\n",b"\r\n")),lf)
+        for changed in (lf+b" ",lf.replace(b"\n",b"\r\n",1),lf.replace(b"tourism",b"other",1)):
+            with self.assertRaises(ValueError):
+                prep.profile_bytes(changed)
+
     def test_preview_and_pins(self):
         root,p=self.proposal()
         for i in range(3):
