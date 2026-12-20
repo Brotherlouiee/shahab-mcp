@@ -175,7 +175,7 @@ async function main() {
       }
     } catch {}
     await new Promise(resolve=>server.close(resolve));
-    await rm(profile,{recursive:true,force:true});
+    if (process.platform !== "win32") await rm(profile,{recursive:true,force:true});
   }
 }
 
