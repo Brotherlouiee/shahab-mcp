@@ -125,29 +125,34 @@ class _AgentReadBridge:
             raise LiveReadBlocked("agent_binding_mismatch")
         return binding
 
-    async def read(self, bank: str, tool: str, arguments: dict[str, Any]) -> dict[str, Any]:
+    async def read(self, bank: str, tool: str, arguments: dict[str, Any],
+                   method: str = "GET") -> dict[str, Any]:
         async with self.lock:
             binding = await self.binding(bank)
-            if (tool not in SPECS or type(arguments) is not dict
+            if (method not in {"GET", "POST"} or tool not in SPECS or type(arguments) is not dict
                     or not Draft202012Validator(SPECS[tool].json_schema()).is_valid(arguments)):
                 raise LiveReadBlocked("invalid_read_proposal")
-            if self.standing_routes is not None:
-                selected = self.standing_routes.select_post(bank, tool, arguments)
-                if selected is not None:
-                    # POST is an individually reviewed action. The existing
-                    # launcher requires GET settlement before execution.
-                    previous = None
-                    if self.lease is not None:
-                        try:
-                            previous = await self.lease.close()
-                        finally:
-                            await self.abort()
-                    result = await self.standing_routes.dispatch_post(bank, selected, arguments)
-                    if previous is not None:
-                        result = dict(result, previous_get_accounting=previous)
-                    return result
-                if tool not in self.standing_routes.available_get_tools(bank):
+            if method == "POST":
+                if self.standing_routes is None:
                     raise LiveReadBlocked("independent_approval_required")
+                selected = self.standing_routes.select_post(bank, tool, arguments)
+                if selected is None:
+                    raise LiveReadBlocked("independent_approval_required")
+                # POST is an individually reviewed action. The existing
+                # launcher requires GET settlement before execution.
+                previous = None
+                if self.lease is not None:
+                    try:
+                        previous = await self.lease.close()
+                    finally:
+                        await self.abort()
+                result = await self.standing_routes.dispatch_post(bank, selected, arguments)
+                if previous is not None:
+                    result = dict(result, previous_get_accounting=previous)
+                return result
+            if (self.standing_routes is not None
+                    and tool not in self.standing_routes.available_get_tools(bank)):
+                raise LiveReadBlocked("independent_approval_required")
             if self.lease is None:
                 host = self.host.get(bank) if isinstance(self.host, Mapping) else self.host
                 if host is None:
@@ -291,7 +296,8 @@ def build_authorized_agent_server(
                         "routing_only": True, "tools": [
                     {"name": name, "description": spec.description,
                      "input_schema": spec.json_schema(),
-                     "method": "POST" if name in post_tools else "GET"}
+                     "methods": (["GET"] if name in get_tools else [])
+                                + (["POST"] if name in post_tools else [])}
                     for name, spec in sorted(SPECS.items()) if name in get_tools | post_tools
                 ], "reviewed_post_actions": [
                     {"tool": name, "arguments": route["arguments"]}
@@ -306,9 +312,10 @@ def build_authorized_agent_server(
         """Show the tool schemas; discovery neither opens nor approves a read."""
         return await response(contracts, bank)
 
-    async def read_public_bank(bank: str, tool: str, arguments: dict[str, Any]) -> Result:
-        """Prepare on the first approved read and return provisional data and sources."""
-        return await response(bridge.read, bank, tool, arguments)
+    async def read_public_bank(bank: str, tool: str, arguments: dict[str, Any],
+                               method: str = "GET") -> Result:
+        """Read with an explicit method selected from the reviewed route inventory."""
+        return await response(bridge.read, bank, tool, arguments, method)
 
     async def close_public_read(bank: str) -> Result:
         """Close the current retrieval and return its accounting evidence."""
