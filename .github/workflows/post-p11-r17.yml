@@ -31,6 +31,7 @@ jobs:
           python -m pip check
       - name: Build and install candidate wheel
         run: |
+          rm -rf dist
           python -m pip wheel --no-deps . --wheel-dir dist
           python -m pip install --no-deps --force-reinstall dist/*.whl
       - name: Pin Host harness imports and verify installed Core
