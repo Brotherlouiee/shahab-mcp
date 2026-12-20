@@ -25513,5 +25513,377 @@
       "owner_instruction": "Owner explicitly directed merge after verifying the issue was resolved and PR was mergeable.",
       "note": "Integration into the PR22 mission branch is complete. This does not claim independent L3 review, live bank read, or merge of PR22 into PR20/main."
     }
+  },
+  "p12": {
+    "mission": "P12 session cookie form browser",
+    "status": "P12_EVIDENCE_COMPLETE_WITHIN_DEFINED_SCOPE",
+    "baseline_commit": "b1fdf97ecab36aa0a106ba61d1b510ed1a27cf77",
+    "branch": "mission/p12-session-cookie-form-browser",
+    "tested_commit": "c9868b9e8f1400759c68560fd4f1a9d23d0de6e6",
+    "register_base_blob": "4683f660bf43a242ba237d542e2d765b878a9926",
+    "report": "mcp core/reports/POST-READ-UNIFIED/P12_EXECUTION_RECORD.md",
+    "delta": "mcp core/reports/POST-READ-UNIFIED/P12_Q07_A10_DELTA_v1.0.md",
+    "scope": "R01-R12 only, and E03.3 browser-context evidence boundary; no P08, live bank, runtime/dependency, broad acceptance or P13 work.",
+    "product_source_changed": false,
+    "changes": [
+      "Added installed-wheel Windows/Linux P12 workflow",
+      "Added observed-v1 owner-oracle replay test using retained same-stage receipt/send evidence",
+      "Added P12 crosswalk and minimal Q07/A10 decision delta",
+      "Pinned owner-approved Q07/A10 criterion v1.1 and SHA-256; no independent approval gate added",
+      "Strengthened installed tests for exact duplicate HttpOnly jar/output, existing wire-size boundary, and two existing projection error cases"
+    ],
+    "ci": {
+      "run_id": 50667703311,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50667703311",
+      "head_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+      "jobs": [
+        {
+          "os": "ubuntu-latest",
+          "job_id": 156344466262,
+          "status": "success",
+          "tests": 65,
+          "raw_log": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50667703311/job/156344466262"
+        },
+        {
+          "os": "windows-latest",
+          "job_id": 156344466472,
+          "status": "success",
+          "tests": 65,
+          "raw_log": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50667703311/job/156344466472"
+        }
+      ],
+      "installed_candidate_import_verified": true,
+      "no_live_bank_traffic": true,
+      "followup": {
+        "run_id": 50675486780,
+        "tested_commit": "2acd0c397647417174848c85fed613fa0bd7a47f",
+        "linux": {
+          "job_id": 156368955256,
+          "status": "success",
+          "p12_tests": 65,
+          "diagnostic_tests": 4,
+          "artifact_id": 17385593515,
+          "wheel_sha256": "6a24b92b9b8de916f65d65cd7c9f64c5e709c3d8153c6a6c9d5522a8f4dbc6ad",
+          "manifest_sha256": "7350e3957ff59ac70519e853ca271fe42887346e87980f32f10f5125f7cafa6a"
+        },
+        "windows": {
+          "job_id": 156368954642,
+          "status": "success",
+          "p12_tests": 65,
+          "diagnostic_tests": 4,
+          "artifact_id": 17385409363,
+          "wheel_sha256": "4591b24eab5ebfaf3feda80e3e5f5c48066e42980643a59a98af80ae47289195",
+          "manifest_sha256": "20357bac4c6782e3f59b8611f667a30c9efa75fd9e68fd5d04b8e4a94b915e48"
+        },
+        "no_live_bank_traffic": true
+      },
+      "final": {
+        "run_id": 50676884148,
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50676884148",
+        "tested_commit": "c9868b9e8f1400759c68560fd4f1a9d23d0de6e6",
+        "linux": {
+          "job_id": 156373372775,
+          "status": "success",
+          "p12_tests": 66,
+          "diagnostic_tests": 4,
+          "artifact_id": 17386038961,
+          "wheel_sha256": "5b751433babfe3b4f5447ac34882bb10fad4da7b2ed81325580c008595484b98",
+          "manifest_sha256": "82832790f9699aa1042165bbcb6e51099ffa26eab841ab84c9d00965ee2c3bf8"
+        },
+        "windows": {
+          "job_id": 156373373084,
+          "status": "success",
+          "p12_tests": 66,
+          "diagnostic_tests": 4,
+          "artifact_id": 17385489786,
+          "wheel_sha256": "d612f34f40c5e3ccf12e806f8ee3e3e381db130ba2b3c9071004732e25127023",
+          "manifest_sha256": "489fe75e0e3af48d5aea450612fb936d474681ad97963a23db1fc66bcc825494"
+        },
+        "no_live_bank_traffic": true
+      }
+    },
+    "findings": {
+      "R01": {
+        "status": "PASS_WITHIN_SCOPE",
+        "scope": "Only identical bare HttpOnly on the same approved policy_v2 slot; no whole-family promotion.",
+        "tests": [
+          "test_r17_valid_domain.CookieDomain.test_equal_known_attributes",
+          "test_r17_valid_domain.CookieDomain.test_conflicts_and_malformed_are_denied",
+          "test_p12_observed_session_oracle.ObservedV1.test_receive_state_and_exact_next_request_cookies"
+        ],
+        "residual": "Exact identical bare HttpOnly only; raw wire, one effective jar cookie and exact outgoing pair; negative conflict/malformed/scope and legacy tests remain.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Exact identical bare HttpOnly only; raw wire, one effective jar cookie and exact outgoing pair; negative conflict/malformed/scope and legacy tests remain."
+        }
+      },
+      "R02": {
+        "status": "PASS_WITHIN_SCOPE",
+        "tests": [
+          "test_r17_valid_domain.CookieDomain.test_wire_grammar_and_empty_not_deletion",
+          "test_r17_valid_domain.WirePeer.test_real_tls_peer_exact_wire",
+          "test_r17_valid_domain.CookieDomain.test_wire_grammar_and_empty_not_deletion",
+          "test_r17_valid_domain.WirePeer.test_real_tls_peer_exact_wire"
+        ],
+        "residual": "Wire grammar/name and existing 4096-byte boundary plus one-over; selected slot and exact TLS peer tests.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Wire grammar/name and existing 4096-byte boundary plus one-over; selected slot and exact TLS peer tests."
+        }
+      },
+      "R03": {
+        "status": "PASS_WITHIN_SCOPE",
+        "tests": [
+          "test_session_cookie_policy",
+          "test_r17_valid_domain.HarPresence.test_malformed_raw_never_echoes_value",
+          "test_r17_valid_domain.CookieDomain.test_wire_grammar_and_empty_not_deletion",
+          "test_r17_valid_domain.HarPresence.test_malformed_raw_never_echoes_value"
+        ],
+        "residual": "Quoted/empty/long, existing size boundary and malformed raw redaction vectors.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Quoted/empty/long, existing size boundary and malformed raw redaction vectors."
+        }
+      },
+      "R04": {
+        "status": "PASS_WITHIN_SCOPE",
+        "tests": [
+          "test_session_cookie_policy.Policy.test_A02",
+          "test_r17_valid_domain.CookieDomain.test_scope_and_path_not_artificial_whitelist"
+        ],
+        "residual": "Selected path/scope and outgoing matching cases.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Selected path/scope and outgoing matching cases."
+        }
+      },
+      "R05": {
+        "status": "PASS_WITHIN_SCOPE",
+        "tests": [
+          "test_r17_form_headers.test_exact_body_token_and_length",
+          "test_r17_form_headers.test_binding_lifetime_limited_by_approved_flow"
+        ],
+        "residual": "Exact form token/body, length and approved binding lifetime cases.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Exact form token/body, length and approved binding lifetime cases."
+        }
+      },
+      "R06": {
+        "status": "PASS_WITHIN_SCOPE",
+        "tests": [
+          "test_r17_valid_domain.XmlDomain.test_declared_encoding_and_bom",
+          "test_r17_valid_domain.XmlDomain.test_dtd_and_xinclude_still_denied_in_multiple_encodings"
+        ],
+        "residual": "Selected XML declaration/BOM, multi-encoding DTD/XInclude rejection and projection error cases.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Selected XML declaration/BOM, multi-encoding DTD/XInclude rejection and projection error cases."
+        }
+      },
+      "R07": {
+        "status": "PASS_WITHIN_SCOPE",
+        "tests": [
+          "test_p12_browser_context_oracle.BrowserContextOracle.test_form_controls_and_cookie_isolation_against_real_browser"
+        ],
+        "residual": "Real Chrome FormData comparison and two isolated CDP BrowserContexts passed on Linux/Windows. Scope is the fixture and tested behaviors only; no full browser compatibility claim.",
+        "execution": {
+          "tested_commit": "c9868b9e8f1400759c68560fd4f1a9d23d0de6e6",
+          "workflow_run": 50676884148,
+          "linux": {
+            "job_id": 156373372775,
+            "status": "success",
+            "p12_tests": 66,
+            "diagnostic_tests": 4,
+            "browser": "Chrome/159.0.8154.58",
+            "browser_context_ids": [
+              "57A40F88D1C01C50816CB62A7149791E",
+              "117BB9E6B3EA2ECE031D9E9A235DB845"
+            ],
+            "first_cookie": "ctx=alpha",
+            "second_cookie": "",
+            "artifact_id": 17386038961,
+            "wheel_sha256": "5b751433babfe3b4f5447ac34882bb10fad4da7b2ed81325580c008595484b98",
+            "manifest_sha256": "82832790f9699aa1042165bbcb6e51099ffa26eab841ab84c9d00965ee2c3bf8"
+          },
+          "windows": {
+            "job_id": 156373373084,
+            "status": "success",
+            "p12_tests": 66,
+            "diagnostic_tests": 4,
+            "browser": "Chrome/159.0.8154.59",
+            "browser_context_ids": [
+              "4B108651D3BB8EAAD798D04E38A8CB16",
+              "5BEB94AE319FB3CAD51CEBAE09D540CB"
+            ],
+            "first_cookie": "ctx=alpha",
+            "second_cookie": "",
+            "artifact_id": 17385489786,
+            "wheel_sha256": "d612f34f40c5e3ccf12e806f8ee3e3e381db130ba2b3c9071004732e25127023",
+            "manifest_sha256": "489fe75e0e3af48d5aea450612fb936d474681ad97963a23db1fc66bcc825494"
+          }
+        }
+      },
+      "R08": {
+        "status": "PASS_WITHIN_SCOPE",
+        "tests": [
+          "test_r17_form_headers.test_explicit_relationship_budget_boundaries",
+          "test_r17_form_headers.test_host_accepts_larger_approved_relationship_table"
+        ],
+        "residual": "Existing form relationship budget boundaries and larger approved table cases; no P08 changes.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Existing form relationship budget boundaries and larger approved table cases; no P08 changes."
+        }
+      },
+      "R09": {
+        "status": "PASS_WITHIN_SCOPE",
+        "tests": [
+          "test_session_cookie_legacy",
+          "test_r17_valid_domain.CookieDomain.test_legacy_policy_not_relaxed"
+        ],
+        "residual": "Selected legacy, known/unknown extension and duplicate cases; full partition/legacy matrix remains.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Selected legacy, known/unknown extension and duplicate cases; full partition/legacy matrix remains."
+        }
+      },
+      "R10": {
+        "status": "PASS_WITHIN_SCOPE",
+        "tests": [
+          "test_p12_observed_session_oracle.ObservedV1.test_receive_state_and_exact_next_request_cookies"
+        ],
+        "residual": "Recorded observed-v1 receive/state/send sequence and allowlist isolation; cookie necessity remains.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Recorded observed-v1 receive/state/send sequence and allowlist isolation; cookie necessity remains."
+        }
+      },
+      "R11": {
+        "status": "PASS_WITHIN_SCOPE",
+        "tests": [
+          "test_session_cookie_har",
+          "test_r17_valid_domain.HarPresence.test_present_empty_is_not_absent",
+          "test_r17_valid_domain.HarPresence.test_malformed_raw_never_echoes_value"
+        ],
+        "residual": "Selected HAR raw/presence, present-empty and malformed-redaction vectors; full absent/missing/partial-only reconciliation remains.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Selected HAR raw/presence, present-empty and malformed-redaction vectors; full absent/missing/partial-only reconciliation remains."
+        }
+      },
+      "R12": {
+        "status": "PASS_WITHIN_SCOPE",
+        "tests": [
+          "test_r17_projection.Projection.test_schema_and_negative_error_cases",
+          "test_r17_projection.Projection.test_xml_data_error_tag_not_protocol_fault",
+          "test_session_cookie_diagnostics.Diagnostics.test_F01",
+          "test_session_cookie_diagnostics.Diagnostics.test_F02",
+          "test_session_cookie_diagnostics.Diagnostics.test_F05",
+          "test_session_cookie_diagnostics.Diagnostics.test_P12_http_403_is_blocked_with_exact_diagnostic"
+        ],
+        "residual": "Current-candidate Host/STDIO diagnostics F01/F02/F05 and one reproducible local HTTP 403 error passed; no real bank challenge/CAPTCHA or whole-family pass claimed.",
+        "execution": {
+          "tested_commit": "2acd0c397647417174848c85fed613fa0bd7a47f",
+          "workflow_run": 50675486780,
+          "linux": {
+            "job_id": 156368955256,
+            "p12_tests": "65/65 PASS",
+            "diagnostic_tests": "4/4 PASS",
+            "wheel_sha256": "6a24b92b9b8de916f65d65cd7c9f64c5e709c3d8153c6a6c9d5522a8f4dbc6ad",
+            "manifest_sha256": "7350e3957ff59ac70519e853ca271fe42887346e87980f32f10f5125f7cafa6a",
+            "artifact_id": 17385593515
+          },
+          "windows": {
+            "job_id": 156368954642,
+            "p12_tests": "65/65 PASS",
+            "diagnostic_tests": "4/4 PASS",
+            "wheel_sha256": "4591b24eab5ebfaf3feda80e3e5f5c48066e42980643a59a98af80ae47289195",
+            "manifest_sha256": "20357bac4c6782e3f59b8611f667a30c9efa75fd9e68fd5d04b8e4a94b915e48",
+            "artifact_id": 17385409363
+          },
+          "oracle": "Installed candidate wheel and candidate-bound manifest verified by Host-pinned diagnostics; local TLS peer and literal assertions. No product-derived expected value.",
+          "limit": "Selected reproducible local error cases only; no live bank challenge or CAPTCHA; no whole R12 or family acceptance."
+        }
+      }
+    },
+    "decisions": {
+      "q07_a10": {
+        "status": "OWNER_APPROVED_ACTIVE_CRITERION_PINNED",
+        "historical_conflict": "Resolved for the narrow identical bare HttpOnly duplicate behavior only.",
+        "owner_choice": "A",
+        "active_criteria_version": "1.1",
+        "active_criteria_path": "mcp core/reports/POST-READ-UNIFIED/P12_Q07_A10_CRITERIA_v1.1.md",
+        "active_criteria_sha256": "28d26726d4ed8b3e3a3736fb45b58ef82bfe0aea7ca2db35b66b3d64207320b0",
+        "owner_decision_commit": "a8e2a959011fd8e5d08520329db62a01274bc749",
+        "owner_decision_blob": "9e714d4d2f0cff80a848c3a17c1c43adc3c29b5f",
+        "independent_review_gate": false,
+        "whole_finding_pass": false
+      },
+      "e03_3": {
+        "status": "P06_EVIDENCE_INSUFFICIENT",
+        "historical_criteria_sha256": "7a9405bec62c3a4f94e0549e5907bb7f1ef0bd2caeecc3418282acfe96dfff95",
+        "review_boundary": "Available browser inventory: one Chrome CDP browser id 1, one tab; API does not expose a version nor independent top-level context creation. chrome://version probe was URL-policy blocked. E03.3 remains P06_EVIDENCE_INSUFFICIENT.",
+        "decision": "Keep E03.3 open under the historical criterion; do not add a runtime/dependency."
+      }
+    },
+    "acceptance_promotion": false,
+    "whole_finding_or_family_pass": false,
+    "l3_acceptance": false,
+    "pr": {
+      "number": 32,
+      "state": "draft",
+      "merged": false
+    },
+    "next_gate": "All P12 R01-R12 rows have scoped evidence; R07/E03.3 browser-context evidence and R12 current-candidate diagnostics are recorded. No product-source change or live-bank request. Scope limits remain explicit. Ready for PR32 completion; P13 follows merge.",
+    "active_criteria": {
+      "version": "1.1",
+      "path": "mcp core/reports/POST-READ-UNIFIED/P12_Q07_A10_CRITERIA_v1.1.md",
+      "sha256": "28d26726d4ed8b3e3a3736fb45b58ef82bfe0aea7ca2db35b66b3d64207320b0",
+      "owner_decision_commit": "a8e2a959011fd8e5d08520329db62a01274bc749",
+      "owner_decision_blob": "9e714d4d2f0cff80a848c3a17c1c43adc3c29b5f"
+    },
+    "head": "9f37f442fcd4cb2ec6d1aa3f94a19d4c946bc4fd",
+    "no_live_bank_traffic": true
   }
 }

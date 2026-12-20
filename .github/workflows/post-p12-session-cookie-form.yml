@@ -1,0 +1,101 @@
+name: POST P12 session cookie form browser
+on:
+  push:
+    branches: [mission/p12-session-cookie-form-browser]
+    paths:
+      - 'mcp core/src/shahab_mcp_core/read_cookies.py'
+      - 'mcp core/src/shahab_mcp_core/read_fields.py'
+      - 'mcp core/src/shahab_mcp_core/read_plan.py'
+      - 'mcp core/src/shahab_mcp_core/read_payload.py'
+      - 'mcp core/src/shahab_mcp_core/read_projection.py'
+      - 'mcp core/tests_candidate/test_session_cookie_*.py'
+      - 'mcp core/tests_candidate/test_p12_observed_session_oracle.py'
+      - 'mcp core/tests_candidate/test_p12_browser_context_oracle.py'
+      - 'mcp core/tests_candidate/p12_browser_context_oracle.mjs'
+      - 'mcp core/tests_candidate/test_post_v3_cookie_scope.py'
+      - 'mcp core/tests_candidate/test_r17_form_headers.py'
+      - 'mcp core/tests_candidate/test_r17_projection.py'
+      - 'mcp core/tests_candidate/test_r17_live_observed_stdio.py'
+      - 'mcp core/tests_candidate/test_r17_valid_domain.py'
+      - 'mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/**'
+      - '.github/workflows/post-p12-session-cookie-form.yml'
+permissions:
+  contents: read
+jobs:
+  installed-p12:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing locked dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          python -m pip check
+      - name: Build candidate wheel and candidate-bound manifest
+        run: |
+          rm -rf dist
+          python -m pip wheel --no-deps . --wheel-dir dist
+          python -c "import hashlib,json,sys; sys.path.insert(0,'scripts'); import post_candidate as p; data=json.dumps(p.manifest(),ensure_ascii=False,indent=2)+'\\n'; p.MANIFEST.write_text(data,encoding='utf-8'); print('candidate manifest sha256='+hashlib.sha256(data.encode()).hexdigest()); print('candidate wheel sha256='+p.describe(p.WHEEL)['sha256'])"
+      - name: Install candidate wheel
+        run: python -m pip install --no-deps --force-reinstall dist/*.whl
+      - name: Pin harness imports and verify installed Core
+        run: |
+          python -c "import site; from pathlib import Path; root=Path.cwd(); (Path(site.getsitepackages()[0])/'shahab_p12_harness.pth').write_text('\\n'.join(str(root/x) for x in ('scripts','tests_candidate'))+'\\n',encoding='utf-8')"
+          python -I -c "import shahab_mcp_core, test_session_cookie_policy, pathlib; assert 'site-packages' in str(pathlib.Path(shahab_mcp_core.__file__).resolve()); print(shahab_mcp_core.__file__)"
+      - name: Installed wheel P12 cookie, form, XML and browser oracle probes
+        run: |
+          python -I -B -m unittest -v \
+            test_session_cookie_policy \
+            test_session_cookie_har \
+            test_session_cookie_legacy \
+            test_post_v3_cookie_scope \
+            test_r17_form_headers \
+            test_r17_projection.Projection.test_schema_and_negative_error_cases \
+            test_r17_projection.Projection.test_xml_data_error_tag_not_protocol_fault \
+            test_p12_observed_session_oracle \
+            test_p12_browser_context_oracle \
+            test_r17_valid_domain.CookieDomain.test_equal_known_attributes \
+            test_r17_valid_domain.CookieDomain.test_wire_grammar_and_empty_not_deletion \
+            test_r17_valid_domain.CookieDomain.test_scope_and_path_not_artificial_whitelist \
+            test_r17_valid_domain.CookieDomain.test_conflicts_and_malformed_are_denied \
+            test_r17_valid_domain.CookieDomain.test_unknown_cookie_and_repeated_header_not_new_authority \
+            test_r17_valid_domain.CookieDomain.test_legacy_policy_not_relaxed \
+            test_r17_valid_domain.WirePeer.test_real_tls_peer_exact_wire \
+            test_r17_valid_domain.XmlDomain.test_declared_encoding_and_bom \
+            test_r17_valid_domain.XmlDomain.test_dtd_and_xinclude_still_denied_in_multiple_encodings \
+            test_r17_valid_domain.HarPresence.test_present_empty_is_not_absent \
+            test_r17_valid_domain.HarPresence.test_malformed_raw_never_echoes_value
+      - name: Create isolated diagnostics runner
+        run: python -m venv --system-site-packages .p12-venv
+      - name: Install candidate wheel in isolated diagnostics runner
+        run: |
+          if [[ "$RUNNER_OS" == "Windows" ]]; then DIAG=.p12-venv/Scripts/python.exe; else DIAG=.p12-venv/bin/python; fi
+          "$DIAG" -m pip install --no-deps --force-reinstall dist/*.whl
+      - name: Run Host-pinned session diagnostics on candidate wheel
+        run: |
+          if [[ "$RUNNER_OS" == "Windows" ]]; then DIAG=.p12-venv/Scripts/python.exe; else DIAG=.p12-venv/bin/python; fi
+          "$DIAG" -I -B -m unittest -v test_session_cookie_diagnostics
+      - name: Publish candidate wheel and manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p12-candidate-${{ matrix.os }}
+          path: |
+            mcp core/dist/*.whl
+            mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev13-manifest.json
+          if-no-files-found: warn
+          retention-days: 30
