@@ -78,6 +78,10 @@ jobs:
             test_r17_valid_domain.HarPresence.test_malformed_raw_never_echoes_value
       - name: Create isolated diagnostics runner
         run: python -m venv --system-site-packages .p12-venv
+      - name: Install candidate wheel in isolated diagnostics runner
+        run: |
+          if [[ "$RUNNER_OS" == "Windows" ]]; then DIAG=.p12-venv/Scripts/python.exe; else DIAG=.p12-venv/bin/python; fi
+          "$DIAG" -m pip install --no-deps --force-reinstall dist/*.whl
       - name: Run Host-pinned session diagnostics on candidate wheel
         run: |
           if [[ "$RUNNER_OS" == "Windows" ]]; then DIAG=.p12-venv/Scripts/python.exe; else DIAG=.p12-venv/bin/python; fi
