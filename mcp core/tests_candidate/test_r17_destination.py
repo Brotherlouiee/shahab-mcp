@@ -141,7 +141,7 @@ class DynamicDestination(unittest.TestCase):
         cursor="abc+/="
         def change(p):
             rule=config(p)
-            rule["paging"]["dynamic"]["fields"]["cursor"]={"kind":"opaque","required":True}
+            rule["paging"]["dynamic"]["fields"]["cursor"]={"kind":"opaque","required":False}
         outputs=[data(1,"?page=37&sort=asc&cursor="+cursor),data(2,None)]
         with exercise(lambda r:httpx.Response(200,json=outputs[len(sent)]),change=change) as (app,host,sent):
             result=search(app)
