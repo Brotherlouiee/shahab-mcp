@@ -32,7 +32,7 @@
 | R09 | `PASS_WITHIN_SCOPE` برای رفتارهای legacy و extension موجود در آزمون‌های اجراشده؛ رفتار legacy دست‌نخورده ماند. | ماتریس کامل extension/partition/legacy خارج از بردارهای آزموده‌شده باز است. |
 | R10 | `PASS_WITHIN_SCOPE`: توالی observed-v1، receive/state/send و عدم ورود slotهای ignore/خارج از allowlist به header بازتولید شد. | ضرورت مستقل هر کوکی نگه‌داشته‌شده هنوز اثبات نشده است. |
 | R11 | `PASS_WITHIN_SCOPE`: raw/HAR presence، present-empty و malformed redaction اجرا شدند. | هم‌ارزی کامل absent/missing، partial-only و همهٔ نمایش‌های HAR با مرجع مستقل کامل نشده است. |
-| R12 | `GAP`: دو projection error case در هر دو OS PASS شدند؛ آزمون‌های تشخیصی موجود F01/F02/F05 دارند اما برای candidate جاری اجرا نشدند. | توضیح دقیق artifact و علت عدم انطباق manifest تاریخی در بخش زیر آمده است؛ هیچ پاسخ خطا یا challenge موفقیت بانکی فرض نشده. |
+| R12 | `PASS_WITHIN_SCOPE`: آزمون‌های diagnostics نصب‌شده برای F01/F02/F05 و خطای HTTP 403 در Host/STDIO با wheel و manifest همان candidate اجرا شدند. | بردارهای خطای محلی و diagnostics انتخاب‌شده؛ challenge واقعی بانک یا کل finding R12 اثبات نشده است. |
 
 هر PASS بالا فقط به شاهد/بردار نام‌برده محدود است و status کلی R01–R12 را به قبولی requirement ارتقا نمی‌دهد.
 
@@ -47,8 +47,14 @@
 - جست‌وجوی کامل artifactهای GitHub یافت که artifact شمارهٔ `17354750889` از run `50597632026` در رأس `f695f39a696657859d62ee95f84b460fe66f0083` شامل مسیر دقیق manifest در ZIP است. SHA-256 آرشیو `7451b79b9f7e785c21c85389281d7205e4caaad0fced0935d6d68893f47bc89a` با GitHub برابر است؛ SHA-256 خود manifest `fa7080f46b21c867987a791acf4bee58e0ca98bd2ffff3bf955fa30466bec294` است. نسخه `0.2.7.dev13`، وضعیت `CANDIDATE_PENDING_OWNER` و SHA-256 چرخ `a8bd3332279549550d17389d4081c5cbe96be117441bf82b9aad64554c480979` با ۱۶۳٬۷۸۱ بایت از داخل همان آرشیو دقیقاً با manifest تطبیق دارد.
 - این manifest معتبرِ تاریخی است، اما برای رأس P12 قابل‌استفاده نیست: مقایسهٔ commit آن با پایهٔ P12 نشان می‌دهد `read_destination.py` و `read_plan.py` پس از ساخت آن تغییر کرده‌اند. اجرای diagnostics با manifest قدیمی یا جعل/جایگزینی pin برای wheel تازه، هویت candidate فعلی را ثابت نمی‌کند. run تازهٔ P12 شمارهٔ ۸ نیز artifact چرخ/manifest بارگذاری نکرده است.
 
-برای اجرای تشخیصی معتبر لازم است artifact موجودی از همان candidate P12 با wheel و manifest هماهنگ و provenance قابل‌تأیید در دسترس باشد؛ یا همان اجرای CI جاری چنین artifactی را از مسیر رسمی موجود منتشر کند. تا آن زمان R12 باز می‌ماند.
+در اجرای CI شمارهٔ ۱۲، workflow برای هر سیستم‌عامل از wheel ساخته‌شده manifest همان candidate را تولید کرد، wheel را در venv diagnostics نصب کرد، آزمون‌های F01/F02/F05 و خطای HTTP 403 را اجرا کرد و wheel/manifest را به‌عنوان artifact منتشر کرد. هر دو lane موفق شدند: ۶۵/۶۵ آزمون P12 و ۴/۴ آزمون diagnostics. آزمون 403 از peer محلی TLS است و ترافیک بانکی یا challenge واقعی نیست؛ بنابراین R12 فقط برای بردار خطای بازتولیدشدهٔ P12 به `PASS_WITHIN_SCOPE` ارتقا می‌یابد.
 
-**PR32 همچنان draft و ادغام‌نشده است.** موارد مانع آمادگی ادغام عبارت‌اند از نبود oracle مستقل مرورگر برای R07/E03.3، و نبود شاهد قابل‌بازتولید challenge/error در R12؛ diagnostics قدیمی نیز به manifest ثابتِ موجود در پایه نیاز دارد. این موارد از شکاف‌های شواهد معیارهای موجودند، نه گیت‌های تازه. تفاوت A10 مانع نیست و معیار فعال R01 اکنون با تصمیم مالک همسو و pin شده است. P13 آغاز نشده، چون PR32 هنوز ادغام نشده است.
+- رأس آزموده‌شده: `2acd0c397647417174848c85fed613fa0bd7a47f`؛ run: [50675486780](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50675486780).
+- Linux: job `156368955256`; wheel SHA-256 `6a24b92b9b8de916f65d65cd7c9f64c5e709c3d8153c6a6c9d5522a8f4dbc6ad`; manifest SHA-256 `7350e3957ff59ac70519e853ca271fe42887346e87980f32f10f5125f7cafa6a`; artifact `17385593515`.
+- Windows: job `156368954642`; wheel SHA-256 `4591b24eab5ebfaf3feda80e3e5f5c48066e42980643a59a98af80ae47289195`; manifest SHA-256 `20357bac4c6782e3f59b8611f667a30c9efa75fd9e68fd5d04b8e4a94b915e48`; artifact `17385409363`.
+- runner موجود، نسخهٔ نصب‌شده، wheel و manifest هر lane را با هم تطبیق داد؛ تفاوت هش‌های دو OS حفظ شده و هر artifact به build همان lane مربوط است.
+- این شواهد R12 را به قبولی کل خانواده/requirement تعمیم نمی‌دهد و هیچ challenge واقعی بانک را اثبات نمی‌کند.
+
+**PR32 همچنان draft و ادغام‌نشده است.** R12 اکنون برای بردارهای diagnostics و HTTP 403 محلی `PASS_WITHIN_SCOPE` است؛ challenge واقعی بانک ادعا نمی‌شود. مانع باقیماندهٔ آمادگی P12، نبود oracle مستقل مرورگر و دو top-level context واقعی برای R07/E03.3 است. P13 هنوز شروع نشده است.
 
 </div>
