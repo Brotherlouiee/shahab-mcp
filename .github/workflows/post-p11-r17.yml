@@ -29,5 +29,9 @@ jobs:
           set -euo pipefail
           python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
           python -m pip check
+      - name: Pin candidate source and test imports
+        run: |
+          python -c "import site; from pathlib import Path; root=Path.cwd(); (Path(site.getsitepackages()[0])/'shahab_p11_candidate.pth').write_text('\\n'.join(str(root/x) for x in ('src','scripts','tests_candidate'))+'\\n',encoding='utf-8')"
+          python -I -c "import shahab_mcp_core, test_wire; print(shahab_mcp_core.__file__)"
       - name: R17 dynamic provenance and Host denial vectors
-        run: python -I -B -m unittest discover -s tests_candidate -p 'test_r17_destination.py' -v
+        run: python -I -B -m unittest -v test_r17_destination
