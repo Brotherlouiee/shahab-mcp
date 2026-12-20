@@ -1,9 +1,10 @@
 """Local operator composition for the Tourism 20Q review. Never an MCP tool."""
 import argparse
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
+import os
 import subprocess
 import sys
 import tempfile
@@ -23,7 +24,7 @@ sys.path.insert(0, str(CORE/"scripts"))
 import mission_batch as batch
 import owner_branches as owner
 import unified_local_runtime as rt
-from mission_catalog import digest, parse, require, canonical
+from mission_catalog import digest, parse, require
 from public_get_session import SourceClient, code_pins, reviewed_session
 
 PINS = dict(version="0.2.7.dev15",
@@ -63,7 +64,10 @@ def resources(until):
     url = SourceClient.canonical_url
     seeds = sorted({url(u) for routes in (bank["source_routes"],bank["category_routes"])
                     for name,urls in routes.items() if name!="branches" for u in urls})
-    calls = parse((CORE/"acceptance/g04/artifacts/replay-owner-capture.json").read_bytes())["calls"]
+    capture = (CORE/"acceptance/g04/artifacts/replay-owner-capture.json").read_bytes()
+    require(digest(capture)=="2d55730ef787d36c9b49640457d73e57a737741443c24e9ea9a1571021b83d0e",
+            "source evidence changed")
+    calls = parse(capture)["calls"]
     # Only public destination candidates. Never expose the capture or call plan to Solver.
     catalog = []
     for group,key,indices in (
@@ -133,13 +137,16 @@ def preview(root, form):
     review["get_policy"]["status"]="DRAFT"
     review["post"][0]["plan"]["status"]=review["post"][0]["policy"]["status"]="DRAFT"
     batch.exclusive(root/"review.json",batch.encoded(review))
-    return path,files,manifest,pins
+    return path,files,manifest,digest(batch.encoded(review)),pins
 
 def publish(proposal, supplied):
-    path,files,manifest,pins = proposal
+    path,files,manifest,review_pin,pins = proposal
     root = path.parent.parent
+    require(digest(rt.regular(root/"review.json").read_bytes())==review_pin,"review changed")
     require(tuple(supplied)==pins and digest(manifest)==pins[2],"independent review mismatch")
     require(not (root/"mixed.json").exists() and all(not p.exists() for p in files),"not fresh")
+    current=batch.build_preview(path)
+    require((current["candidate_pin"],current["launcher_pin"])==pins[:2],"batch changed")
     for row in parse(manifest)["get_sessions"]:
         folder = root/row["bundle"]
         folder.mkdir()
@@ -148,14 +155,12 @@ def publish(proposal, supplied):
         reviewed_session(folder,row["approval"])
     receipt = batch.seal(path,supplied[0],supplied[1])
     require(receipt["mission_sha256"]==parse(manifest)["post_mission"]["sha256"],"POST changed")
-    pending = root/"pending.json"
-    batch.exclusive(pending,manifest)
-    inv = rt.Runtime(pending,supplied[2]).inventory()
+    batch.exclusive(root/"mixed.json",manifest)
+    inv = rt.Runtime(root/"mixed.json",supplied[2]).inventory()
     require(len(inv["get_sessions"])==COUNT and len(inv["post_actions"])==1
             and inv["active_get"] is None,"incomplete scope")
     batch.exclusive(root/"owner-review.json",batch.encoded(dict(candidate=supplied[0],
         launcher=supplied[1],mixed=supplied[2],at=datetime.now(timezone.utc).isoformat())))
-    batch.exclusive(root/"mixed.json",manifest)
     return inv
 
 def tunnel(config, manifest, pin):
@@ -174,7 +179,11 @@ if __name__=="__main__":
     require(sys.stdin.isatty(),"local owner terminal required")
     private=opts.private.resolve(strict=True)
     config=opts.config.resolve(strict=True).read_text(encoding="utf-8-sig")
-    require("env:CONTROL_PLANE_API_KEY" in config,"use existing environment reference")
+    require("env:CONTROL_PLANE_API_KEY" in config and os.environ.get("CONTROL_PLANE_API_KEY"),
+            "use the authorized tunnel terminal with its key already set")
+    require(opts.client.is_file() and opts.client.name.lower()=="tunnel-client.exe","tunnel client missing")
+    require(not os.environ.get("MCP_COMMAND") and not os.environ.get("MCP_SERVER_URL"),
+            "unexpected tunnel target override")
     root=Path(tempfile.mkdtemp(prefix="review-20q-",dir=private))
     proposal=preview(root,public_form(private))
     target=tunnel(config,root/"mixed.json",proposal[-1][2])
@@ -182,6 +191,7 @@ if __name__=="__main__":
     print("Review candidate, launcher and mixed pins separately. No requests sent.")
     print("Submit only after checking the exact draft, private tunnel, expiry and limits.")
     print("Candidate / launcher / mixed:",*proposal[-1])
+    print("No bank requests. Before approval verify the restricted tunnel and stop its previous client.")
     reply=input("APPROVE followed by the three reviewed digests, or Enter to cancel: ").split()
     if not reply or reply[0]!="APPROVE":
         raise SystemExit("Not approved")

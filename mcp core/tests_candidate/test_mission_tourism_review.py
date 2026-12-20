@@ -1,6 +1,5 @@
 """Only offline review and local STDIO discovery. Never call a bank tool."""
 import asyncio
-import json
 from pathlib import Path
 import sys
 import tempfile
@@ -29,6 +28,14 @@ class Review(unittest.TestCase):
         self.assertFalse(list(root.rglob("*approval.json")))
         self.assertFalse(list(root.glob("get-*")))
         self.assertFalse((root/"mixed.json").exists())
+        self.assertFalse((root/"post/mission.json").exists())
+
+    def test_changed_review_cannot_publish(self):
+        root,p=self.proposal()
+        (root/"review.json").write_text("{}",encoding="utf-8")
+        with self.assertRaisesRegex(ValueError,"review changed"):
+            prep.publish(p,p[-1])
+        self.assertFalse(list(root.glob("get-*")))
         self.assertFalse((root/"post/mission.json").exists())
 
     def test_exact_discovery_no_dispatch(self):
