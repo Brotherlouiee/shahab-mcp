@@ -17,6 +17,7 @@ class BrowserContextOracle(unittest.TestCase):
         proc = subprocess.run([node, str(script)], capture_output=True, text=True, timeout=90)
         self.assertEqual(proc.returncode, 0, proc.stderr[-4000:])
         evidence = json.loads(proc.stdout)
+        print("P12_BROWSER_ORACLE " + json.dumps({key: evidence[key] for key in ("browser", "browser_context_ids", "contexts")}, sort_keys=True))
         self.assertIn("Chrome/", evidence["browser"])
         self.assertEqual(evidence["contexts"]["first_cookie"], "ctx=alpha")
         self.assertEqual(evidence["contexts"]["second_cookie"], "")
