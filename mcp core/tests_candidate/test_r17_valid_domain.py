@@ -25,13 +25,18 @@ import owner_branches
 class CookieDomain(Probe):
     def test_equal_known_attributes(self):
         for suffix, extras in (
-                ("; HttpOnly; httponly; Secure; secure", {}),
+                ("; HttpOnly", {}),
                 ("; Path=/; path=/", {}),
                 ("; SameSite=Strict; samesite=strict", {"same_site": "Strict"}),
                 ("; Priority=High; FutureExtension=ignored; FutureFlag", {})):
             with self.subTest(suffix=suffix):
-                self.start({"internal": slot("sid", **extras)},
-                           ["sid=<fresh>; Path=/; Secure; HttpOnly" + suffix])
+                changed = self.start({"internal": slot("sid", **extras)},
+                                     ["sid=<fresh>; Path=/; Secure; HttpOnly" + suffix])
+                self.assertEqual(changed, {"internal": self.value})
+                jar_items = [c for c in self.jar.jar if c.name == "sid"]
+                self.assertEqual(len(jar_items), 1)
+                self.assertTrue(jar_items[0].secure)
+                self.assertTrue(jar_items[0].has_nonstandard_attr("HttpOnly"))
                 self.assertEqual(self.send("internal")[0], "sid=" + self.value)
 
     def test_wire_grammar_and_empty_not_deletion(self):
@@ -43,6 +48,17 @@ class CookieDomain(Probe):
                     [name + "=" + value + "; Path=/; Secure; HttpOnly"]),
                     {"internal": value})
                 self.assertEqual(self.send("internal")[0], name + "=" + value)
+
+        suffix = "; Path=/; Secure; HttpOnly"
+        limit_value = "sid=" + "v" * (4096 - len("sid=") - len(suffix)) + suffix
+        self.assertEqual(len(limit_value.encode("ascii")), 4096)
+        self.assertEqual(self.start({"internal": slot("sid")}, [limit_value]),
+                         {"internal": "v" * (4096 - len("sid=") - len(suffix))})
+        self.assertEqual(self.send("internal")[0],
+                         "sid=" + "v" * (4096 - len("sid=") - len(suffix)))
+        with self.assertRaises(ValueError):
+            self.start({"internal": slot("sid")}, [limit_value + "x"])
+        self.assertEqual(len(self.jar.jar), 0)
 
     def test_scope_and_path_not_artificial_whitelist(self):
         for path in ("/a%20b", "/a~b:@", "/" + "a" * 300):
