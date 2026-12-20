@@ -36,6 +36,21 @@ class Schema(unittest.TestCase):
             self.assert_vectors(spec, [{'q':'ABC','x1':3}, {'q':'A'}], [{'q':'abc'}, {'q':'A','x1':'3'}, {'q':'A','y':1}])
         self.assertTrue(schema_validator(spec).evolve(schema=spec['properties']['q']).is_valid('ABC'))
 
+    def test_ecmascript_differences_and_unsupported(self):
+        # Independent literal expectations also checked against ECMAScript RegExp.
+        for pattern, positive, negative in (
+            ('^a$', ['a'], ['a\n']), (r'^\d+$', ['12'], ['۱۲']),
+            (r'^\s$', ['\ufeff'], ['\x85']), ('^.$', ['a'], ['\r', '\u2028']),
+        ):
+            with self.subTest(pattern=pattern):
+                self.assert_vectors({'pattern':pattern}, positive, negative)
+        self.assert_vectors({'patternProperties': {'^a$':True, '^b$':True}, 'additionalProperties':False},
+                            [{'a':1,'b':2}], [{'a\n':1}])
+        for pattern in (r'\p{Letter}', r'(a)\1', '(?i)a'):
+            with self.assertRaises(SourceError) as raised:
+                schema_validator({'pattern':pattern})
+            self.assertEqual(raised.exception.code, 'schema_unsupported')
+
     def test_nested_resource_anchor_and_recursive(self):
         spec = {'$id':'https://schema.invalid/root', '$defs': {'node': {'$id':'node', '$anchor':'start', 'type':'object',
                 'properties': {'next':{'$ref':'#start'}}}}, '$ref':'node#start'}
@@ -70,6 +85,32 @@ class Schema(unittest.TestCase):
             v.is_valid([1, 2, 3])
         self.assertEqual(raised.exception.code,'cancelled')
         self.assertEqual(len(ticks),4)
+
+    def test_repeated_dag_and_wide_arrays(self):
+        # A finite, shallow DAG induces repeated evaluations rather than deep
+        # syntax. These fixture sizes are examples, not resource policy limits.
+        spec = {'$defs': {'leaf': {'type': 'integer'},
+                          'branch': {'allOf': [{'$ref': '#/$defs/leaf'} for _ in range(8)]}},
+                'type': 'array', 'items': {'allOf': [{'$ref': '#/$defs/branch'} for _ in range(8)]}}
+        with schema.scope({'resource_policy_v1': {}}):
+            v = schema_validator(spec)
+            seen = []
+            self.budget.checkpoint = lambda: seen.append(True)
+            self.assertTrue(v.is_valid(list(range(64))))
+            self.assertFalse(v.is_valid([0, 'not an integer']))
+            self.assertTrue(seen)
+            def cancel():
+                if len(seen) > 10:
+                    raise SourceError('cancelled')
+                seen.append(True)
+            seen.clear()
+            self.budget.checkpoint = cancel
+            with self.assertRaises(SourceError) as raised:
+                v.is_valid(list(range(64)))
+            self.assertEqual(raised.exception.code, 'cancelled')
+            self.budget.checkpoint = None
+            self.assertTrue(v.is_valid([0]))
+            self.assert_vectors({'type':'array','uniqueItems':True}, [list(range(64))], [[1,1]])
 
     def test_regex_process_is_reaped_on_cancel(self):
         import subprocess

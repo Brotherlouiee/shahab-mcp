@@ -8,7 +8,7 @@ from contextvars import ContextVar
 from contextlib import contextmanager
 from urllib.parse import urldefrag, urljoin, unquote
 import re
-from jsonschema import Draft202012Validator, validators, exceptions
+from jsonschema import Draft202012Validator, FormatChecker, validators, exceptions
 from referencing import Registry, Resource, exceptions as ref_errors
 from referencing.jsonschema import DRAFT202012
 from .read_resources import _active_r2
@@ -121,6 +121,102 @@ def _evolve(self, **changes):
 GuardedValidator.evolve = _evolve
 
 
+# The Python engine is not an ECMAScript engine. Translate the common
+# dialect-equivalent constructs and fail closed on constructs whose semantics
+# cannot be preserved by this adapter (rather than silently use Python syntax).
+# This is a runtime compatibility gap, not a schema policy or numeric limit.
+_JS_SPACE = r'\x09-\x0d\x20\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff'
+
+
+def _pattern_expression(pattern):
+    out, in_class, i = [], False, 0
+    while i < len(pattern):
+        checkpoint()
+        c = pattern[i]
+        if c == '\\':
+            i += 1
+            if i == len(pattern):
+                raise _error('schema_invalid')
+            c = pattern[i]
+            if c in 'sS':
+                if in_class and c == 'S':
+                    raise _error('schema_unsupported')
+                out.append(_JS_SPACE if in_class else ('[' if c == 's' else '[^') + _JS_SPACE + ']')
+            elif c in 'dDwWbBfnrtv' or c in r'^$\.*+?()[]{}|/-':
+                if c == 'B' and not in_class:
+                    out.append(r'(?:(?<!\w)(?!\w)|(?<=\w)(?=\w))')
+                else:
+                    out.append('\\' + c)
+            elif c in 'xu':
+                n = 2 if c == 'x' else 4
+                digits = pattern[i+1:i+1+n]
+                if len(digits) != n or not all(d in '0123456789abcdefABCDEF' for d in digits):
+                    raise _error('schema_unsupported')
+                if c == 'u' and 0xd800 <= int(digits, 16) <= 0xdfff:
+                    raise _error('schema_unsupported')
+                out.append('\\' + c + digits)
+                i += n
+            else:
+                raise _error('schema_unsupported')
+        elif c == '[' and not in_class:
+            if pattern.startswith('[^]', i):
+                out.append(r'[\s\S]')
+                i += 2
+            elif pattern.startswith('[]', i):
+                out.append('(?!)')
+                i += 1
+            else:
+                in_class = True
+                out.append(c)
+        elif c == ']' and in_class:
+            in_class = False
+            out.append(c)
+        elif in_class:
+            if c == '[' or pattern[i:i+2] in ('&&', '--', '~~', '||'):
+                raise _error('schema_unsupported')
+            out.append(c)
+        elif c == '$':
+            out.append(r'\Z')
+        elif c == '.':
+            out.append(r'[^\n\r\u2028\u2029]')
+        elif c == '(' and pattern.startswith('(?', i):
+            if not any(pattern.startswith(p, i) for p in ('(?:', '(?=', '(?!', '(?<=', '(?<!')):
+                raise _error('schema_unsupported')
+            out.append(c)
+        elif c == '+' and i and pattern[i-1] in '*+?}':
+            raise _error('schema_unsupported')
+        else:
+            out.append(c)
+        i += 1
+    return ''.join(out)
+
+
+def _compile_pattern(pattern):
+    try:
+        return re.compile(_pattern_expression(pattern), re.ASCII)
+    except re.error:
+        raise _error('schema_unsupported') from None
+
+
+def _regex_search(pattern, instance):
+    return _compile_pattern(pattern).search(instance)
+
+
+def _install_child_regex():
+    # Only the disposable evaluator process uses this adapter. In particular,
+    # the legacy validator in the admitted worker is never monkey-patched.
+    from jsonschema import _keywords, _utils
+    from types import SimpleNamespace
+    def additional(instance, schema):
+        for name in instance:
+            if name not in schema.get('properties', {}) and not any(
+                _regex_search(p, name) for p in schema.get('patternProperties', {})
+            ):
+                yield name
+    _keywords.re = _utils.re = SimpleNamespace(search=_regex_search)
+    _keywords.find_additional_properties = _utils.find_additional_properties = additional
+
+
 def _registry(schema, depth):
     resources = _scope.get() or {}
     entries = [('', schema), *resources.items()]
@@ -139,6 +235,11 @@ def _registry(schema, depth):
                 parent = parent[:-1]
             base = base_by_path.get(parent, uri) if path else uri
             if type(node) is dict:
+                if 'pattern' in node and type(node['pattern']) is str:
+                    _compile_pattern(node['pattern'])
+                if type(node.get('patternProperties')) is dict:
+                    for pattern in node['patternProperties']:
+                        _compile_pattern(pattern)
                 if '$id' in node:
                     if type(node['$id']) is not str or '#' in node['$id']:
                         raise _error('schema_invalid')
@@ -159,9 +260,14 @@ def _registry(schema, depth):
             base_by_path[path] = base
         try:
             checkpoint()
-            Draft202012Validator.check_schema(root)
+            Draft202012Validator.check_schema(root, format_checker=FormatChecker(
+                formats=[f for f in Draft202012Validator.FORMAT_CHECKER.checkers if f != "regex"]))
             checkpoint()
-        except (exceptions.SchemaError, re.error, TypeError, RecursionError):
+        except exceptions.SchemaError as exc:
+            if exc.validator == 'format' and exc.validator_value == 'regex':
+                raise _error('schema_unsupported') from None
+            raise _error('schema_invalid') from None
+        except (re.error, TypeError, RecursionError):
             raise _error('schema_invalid') from None
         registry = registry.with_resource(uri, Resource(root, DRAFT202012))
     registry = registry.crawl()
@@ -197,8 +303,12 @@ def validate_schema(schema, depth):
     _registry(schema, depth)
 
 
-def _has_pattern(schema):
-    return any(type(node) is dict and ('pattern' in node or 'patternProperties' in node)
+def _requires_isolation(schema):
+    # These keywords perform bulk work within a single library invocation,
+    # including non-cooperative comparisons and evaluation bookkeeping.
+    bulk = {'pattern', 'patternProperties', 'enum', 'const', 'uniqueItems',
+            'unevaluatedItems', 'unevaluatedProperties', 'multipleOf'}
+    return any(type(node) is dict and bulk.intersection(node)
                for _, node in _locations(schema))
 
 
@@ -267,7 +377,7 @@ class Validator:
     def __init__(self, validator, root, depth, resources, target=None):
         self.validator = validator
         self.root, self.depth, self.resources, self.target = root, depth, resources, target
-        self.patterns = _has_pattern(root) or any(_has_pattern(s) for s in resources.values())
+        self.isolation = _requires_isolation(root) or any(_requires_isolation(s) for s in resources.values())
 
     def evolve(self, **changes):
         # Enter the actual child resource (including relative $id) when
@@ -282,7 +392,7 @@ class Validator:
         if not guarded():
             raise _error('resource_runtime_unverified')
         checkpoint()
-        if self.patterns:
+        if self.isolation:
             return _isolated(self.root, self.target, self.resources, self.depth, instance)
         try:
             result = self.validator.is_valid(instance)
@@ -308,6 +418,7 @@ def _child():
         ((root, target, resources, instance), depth) = pickle.load(sys.stdin.buffer)
         with scope({'resource_policy_v1': {}, 'schema_resources': resources}):
             registry = _registry(root, depth)
+            _install_child_regex()
             v = GuardedValidator(root, registry=registry)
             if target is not None:
                 v = v.evolve(schema=target, _resolver=v._resolver.in_subresource(DRAFT202012.create_resource(target)))
