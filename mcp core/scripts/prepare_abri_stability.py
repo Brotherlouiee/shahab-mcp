@@ -172,7 +172,7 @@ def row_for(bank, profile, chain, contact, profile_hash):
                 seeds=seeds, catalog_reads=[selected])
 
 
-def reviewed_post_missions(root, paths, banks):
+def reviewed_post_missions(root, paths, banks, *, budget=None):
     """Pin only fresh, independently reviewed POST mission catalogues.
 
     Mission contents and per-action bundle approvals are revalidated by the
@@ -183,10 +183,11 @@ def reviewed_post_missions(root, paths, banks):
 
     rows, seen = [], set()
     for supplied in paths or ():
-        folder = Path(supplied).resolve(strict=True)
-        require(folder.parent == root and folder.is_dir() and not folder.is_symlink()
+        folder = Path(supplied).absolute()
+        require(folder.resolve(strict=True) == folder and folder.parent == root
+                and folder.is_dir() and not folder.is_symlink()
                 and re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", folder.name),
-                "POST mission must be one private child folder under history root")
+                "POST mission must be one private child folder under standing root")
         mission = folder / "mission.json"
         require(mission.is_file() and not mission.is_symlink()
                 and mission.resolve() == mission, "regular POST mission file required")
@@ -199,6 +200,12 @@ def reviewed_post_missions(root, paths, banks):
         require(folder.name not in seen, "duplicate POST mission folder")
         seen.add(folder.name)
         rows.append(dict(folder=folder.name, sha256=pin))
+        if budget is not None:
+            for action in catalog.actions:
+                budget["sessions"] += 1
+                budget["requests"] += action.requests
+                budget["decoded_bytes"] += action.decoded_bytes
+                budget["seconds"] += action.seconds
     return rows
 
 
@@ -261,15 +268,31 @@ def prepare(ns):
                             "contact seed absent from full tourism profile")
         raws[bank] = raw
         rows[bank] = row_for(bank, profile, chain, contact, sha(raw))
-    missions = reviewed_post_missions(root, ns.post_mission, set(rows))
-    out = Path(tempfile.mkdtemp(prefix="abri-v2-stability-",dir=root)).resolve(strict=True)
+    # A launcher approval binds the actual bundle path; never move or copy
+    # an already reviewed mission. Its parent is the new standing root.
+    if ns.output_root is None:
+        require(not ns.post_mission, "POST missions require --output-root")
+        out = Path(tempfile.mkdtemp(prefix="abri-v2-stability-",dir=root)).resolve(strict=True)
+    else:
+        out = ns.output_root.absolute()
+        require(out.resolve(strict=True) == out and out.is_dir() and out.parent == root,
+                "standing output root must be a private child of history root")
+        require(all(not (out/name).exists() and not (out/name).is_symlink()
+                    for name in ("standing-candidate.json", "review.json",
+                                 *(bank+".json" for bank in rows))),
+                "standing output already exists")
+    budget = dict(sessions=sum(r["max_sessions"] for r in rows.values()),
+                  requests=sum(r["max_sessions"]*r["requests"] for r in rows.values()),
+                  decoded_bytes=sum(r["max_sessions"]*r["total_bytes"] for r in rows.values()),
+                  seconds=sum(r["max_sessions"]*r["seconds"] for r in rows.values()))
+    missions = reviewed_post_missions(out, ns.post_mission, set(rows), budget=budget)
     for bank, raw in raws.items():
         write(out/(bank+".json"),raw)
     candidate = dict(version=2,purpose="owner-approved-private-tunnel-public-read",
                      owner_ref="pr27-stability-"+out.name,
                      expires=(datetime.now(timezone.utc)+timedelta(minutes=110)).isoformat(),
                      tunnel_id=tunnel,artifact=ARTIFACT,banks=rows,
-                     budget=dict(sessions=4,requests=10,decoded_bytes=32_000_000,seconds=240),
+                     budget=budget,
                      post_missions=missions)
     raw = encode(candidate)
     path = out/"standing-candidate.json"
@@ -284,7 +307,7 @@ def prepare(ns):
     review = dict(status="DRAFT_REVIEW_ONLY",head=head,artifact=ARTIFACT,
                   candidate_path=str(path),candidate_sha256=sha(raw),expires=candidate["expires"],
                   banks=rows,budget=candidate["budget"],post_missions=missions,
-                  post_actions={bank: [route["tool"] for _, route, _ in routes]
+                  post_actions={bank: [route for _, route, _ in routes]
                                 for bank, routes in post_routes.items()},
                   profile_provenance=provenance,tunnel_config_paths=config_paths,
                   bank_network_calls=0,approvals_created=0,deployment_changed=False,
@@ -306,6 +329,8 @@ def main():
     parser.add_argument("--artifact-core",type=Path,required=True)
     parser.add_argument("--tunnel-id")
     parser.add_argument("--tunnel-config",type=Path)
+    parser.add_argument("--output-root",type=Path,
+                        help="Fresh private standing root containing the already reviewed POST mission directories")
     parser.add_argument("--post-mission",type=Path,action="append",default=[],
                         help="Fresh private child folder containing an independently reviewed mission.json; repeatable")
     prepare(parser.parse_args())
