@@ -258,6 +258,10 @@ class GatedR2(unittest.TestCase):
         subsequent.close()
         self.assertEqual(pool.snapshot(),{})
 
+    def test_p10_schema_guarded_host(self):
+        for case in ("schema_valid", "schema_invalid"):
+            with self.subTest(case=case):self._settlement(case)
+
     def test_guarded_processing_and_unverified_settlement(self):
         self._settlement("invalid")
 
@@ -362,6 +366,9 @@ class GatedR2(unittest.TestCase):
             if case=="bson_low":rule["resource_policy_v1"]["managed_live_bytes"]=len(request)
             if case=="representation_15":rule["resource_policy_v1"]["step_limits"][step["id"]]["representation_bytes"]=len(request)-1
             if case=="encode_35":rule["resource_policy_v1"]["step_limits"][step["id"]]["encode_intermediate_bytes"]=[len(request_mid)-1]
+            if case.startswith("schema_"):
+                rule["schema_resources"]={"https://schema.invalid/query": {"type":"string", "pattern":"^سلام$" if case=="schema_valid" else "^other$"}}
+                step["codec"]["schema"]["properties"]["q"]={"$ref":"https://schema.invalid/query"}
             validate(p,plan,loaded.profile,path,profile)
             audit=folder/"audit.jsonl"
             controller=RuntimeController.from_rules(p,sys.executable,time.monotonic()+45,cgroup_parent=parent,
@@ -391,6 +398,26 @@ class GatedR2(unittest.TestCase):
                     return
                 self.assertEqual(proc.returncode,0,stdout+stderr)
                 result=json.loads(result_path.read_text(encoding="utf-8"))
+                if case=="schema_invalid":
+                    entries=[json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()]
+                    receipt=next(x["receipt"] for x in entries if x["event"]=="resource_receipt")
+                    self.assertEqual(result["dispatches"],[])
+                    self.assertEqual(result["returned_error"],"request_budget_authority_error")
+                    self.assertFalse(receipt["evidence_complete"])
+                    self.assertEqual((host.requests,host.used,host.reserved),(0,0,0))
+                    print("P10_SCHEMA_REJECT",json.dumps(dict(result=result,receipt=receipt)),flush=True)
+                    return
+                if case=="schema_valid":
+                    entries=[json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()]
+                    receipt=next(x["receipt"] for x in entries if x["event"]=="resource_receipt")
+                    self.assertEqual(result["returned_projection"],dict(status="ok",items=[{"code":"01"}]))
+                    self.assertEqual(result["dispatches"],[len(request_wire)])
+                    self.assertTrue(receipt["evidence_complete"] and receipt["managed_verified"])
+                    self.assertEqual((receipt["codec_input_bytes_total"],receipt["codec_output_bytes_total"]),(work_in,work_out))
+                    self.assertFalse(host.active or host.reserved)
+                    self.assertIsNone(controller.active)
+                    print("P10_SCHEMA_VALID",json.dumps(dict(result=result,receipt=receipt)),flush=True)
+                    return
                 if case=="bson_low":
                     entries=[json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()]
                     receipt=next(x["receipt"] for x in entries if x["event"]=="resource_receipt")

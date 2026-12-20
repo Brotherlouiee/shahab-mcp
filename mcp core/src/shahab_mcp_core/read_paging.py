@@ -66,6 +66,9 @@ def validate(paging,rule,result,step):
         check(paging["start"] is None or type(paging["start"]) is str and bool(paging["start"]))
     schema=step["codec"]["schema"]
     from .read_fields import schema_validator
+    from .read_schema import active, guarded
+    if active() and not guarded():
+        return  # instance validation is repeated inside the admitted worker
     check(schema_validator(schema).evolve(schema=schema["properties"][paging["field"]]).is_valid(paging["start"])
           or kind=="cursor" and paging["start"] is None and paging["field"] not in schema.get("required",[]))
 

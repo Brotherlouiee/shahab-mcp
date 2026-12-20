@@ -1,0 +1,86 @@
+name: POST P10 R15 JSON Schema probes
+on:
+  push:
+    branches: [mission/p10-r15-json-schema]
+permissions:
+  contents: read
+jobs:
+  candidate-probes:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Provision existing locked dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          python -m pip check
+      - name: Prepare isolated Linux cgroup capacity scope
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          parent="/sys/fs/cgroup/shahab-r2-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          grep -qw memory /sys/fs/cgroup/cgroup.controllers
+          echo +memory | sudo tee /sys/fs/cgroup/cgroup.subtree_control >/dev/null
+          sudo mkdir "$parent"
+          trap 'sudo rmdir "$parent" 2>/dev/null || true' ERR
+          echo +memory | sudo tee "$parent/cgroup.subtree_control" >/dev/null
+          available=$(awk '$1=="MemAvailable:" {print $2*1024}' /proc/meminfo)
+          test -n "$available" && test "$available" -gt 0
+          printf '%s' "$available" | sudo tee "$parent/memory.max" >/dev/null
+          printf '0' | sudo tee "$parent/memory.swap.max" >/dev/null
+          test -f "$parent/cgroup.kill" && test -f "$parent/memory.events"
+          echo "SHAHAB_R2_CGROUP_ROOT=$parent" >> "$GITHUB_ENV"
+      - name: Pin source import path for isolated guarded subprocesses (no wheel)
+        run: |
+          set -euo pipefail
+          python -c "import site; from pathlib import Path; root=Path.cwd(); p=Path(site.getsitepackages()[0])/'shahab_p10_candidate.pth'; assert not p.exists(); p.write_text('\n'.join(str(root/x) for x in ('src','scripts','tests_candidate'))+'\n',encoding='utf-8')"
+          python -I -c "import shahab_mcp_core, pathlib; assert pathlib.Path(shahab_mcp_core.__file__).resolve().is_relative_to(pathlib.Path.cwd()/'src')"
+      - name: R15 semantic probes and affected historical reference controls
+        run: |
+          set -euo pipefail
+          python -I -B -m unittest -v test_p10_schema test_r17_transport_schema.LocalSchemaDomain 2>&1 | tee "$RUNNER_TEMP/p10-schema.log"
+      - name: Actual R2 native Host validation and settlement
+        if: always()
+        run: |
+          set -euo pipefail
+          if [[ "${RUNNER_OS}" == "Linux" ]]; then
+            python_exe=$(python -c 'import sys;print(sys.executable)')
+            sudo -n env SHAHAB_R2_CGROUP_ROOT="$SHAHAB_R2_CGROUP_ROOT" "$python_exe" -I -B -m unittest -v test_p08_r2_e2e.GatedR2.test_p10_schema_guarded_host 2>&1 | tee "$RUNNER_TEMP/p10-native.log"
+          else
+            python -I -B -m unittest -v test_p08_r2_e2e.GatedR2.test_p10_schema_guarded_host 2>&1 | tee "$RUNNER_TEMP/p10-native.log"
+          fi
+      - name: Remove isolated source import pin
+        if: always()
+        run: |
+          python -c "import site; from pathlib import Path; (Path(site.getsitepackages()[0])/'shahab_p10_candidate.pth').unlink(missing_ok=True)"
+      - name: Remove isolated Linux cgroup scope
+        if: always() && runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          parent=$(printf "%s" "${SHAHAB_R2_CGROUP_ROOT:-}" | tr -d "\n")
+          if [[ -n "$parent" ]]; then
+            sudo sh -c 'for d in "$1"/shahab-r2-*; do if [ -d "$d" ]; then echo 1 > "$d/cgroup.kill"; rmdir "$d" || true; fi; done; rmdir "$1"' sh "$parent"
+          fi
+      - name: Preserve raw test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p10-r15-${{ runner.os }}
+          path: |
+            ${{ runner.temp }}/p10-schema.log
+            ${{ runner.temp }}/p10-native.log
+          if-no-files-found: error

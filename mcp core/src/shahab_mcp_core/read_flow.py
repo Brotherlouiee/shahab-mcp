@@ -220,7 +220,9 @@ def execute(client, session, operation, filters, *, limit=1024):
         if "resources" in rule and policy is None:
             scoped._read_run_budget=ResourceBudget(rule.get("quota"))
             scoped._read_decode_budget=scoped._read_run_budget
-        result=_steps(scoped, session, run, rule, limit)
+        from .read_schema import scope
+        with scope(rule):
+            result=_steps(scoped, session, run, rule, limit)
         flow_outcome=result.status
         return result
     finally:

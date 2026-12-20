@@ -158,6 +158,9 @@ def validate_schema(schema, depth):
     not yet full recursive/dynamic-reference or regex vocabulary support.
     Retain the approved structural depth budget for the expanded schema.
     """
+    from . import read_schema
+    if read_schema.active():
+        return read_schema.validate_schema(schema, depth)
     import re
     from urllib.parse import unquote
 
@@ -256,6 +259,9 @@ def validate_schema(schema, depth):
 
 def schema_validator(schema):
     """Always use an offline registry; even a bad reference cannot fetch a URI."""
+    from . import read_schema
+    if read_schema.active():
+        return read_schema.validator(schema, CAPACITY["depth"])
     from referencing import Registry
     validate_schema(schema, CAPACITY["depth"])
     return Draft202012Validator(schema, registry=Registry())

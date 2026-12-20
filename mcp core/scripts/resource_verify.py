@@ -15,8 +15,10 @@ budget=R2Budget(policy,admitted_envelope=dict(run=request["run"],contract=rule["
     policy_sha256=resource_policy_digest(policy),backend=policy["runtime_memory"]["backend"]))
 token=budget.activate()
 try:
-    body=encode_step(rule,step,{v:rule["filters"][k] for k,v in step["mapping"].items()},
-                     stage_budget=budget)[0]
+    from shahab_mcp_core.read_schema import scope
+    with scope(rule):
+        body=encode_step(rule,step,{v:rule["filters"][k] for k,v in step["mapping"].items()},
+                         stage_budget=budget)[0]
     result=dict(size=len(body),sha256=hashlib.sha256(body).hexdigest())
     del body
 finally:
