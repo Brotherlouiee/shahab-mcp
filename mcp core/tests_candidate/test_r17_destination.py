@@ -152,6 +152,30 @@ class DynamicDestination(unittest.TestCase):
             self.assertEqual([str(r.url) for r in sent],[FIRST,expected])
             self.assertEqual(host.reserved,0)
 
+    def test_opaque_cursor_uses_existing_query_byte_boundary(self):
+        def change(p):
+            rule=config(p)
+            rule["paging"]["dynamic"]["fields"]["cursor"]={"kind":"opaque","required":False}
+        from urllib.parse import quote_plus
+
+        # Existing query_bytes=48: base query (16) + cursor key (8) + value (24).
+        cursor="x"*24
+        next_value="?page=37&sort=asc&cursor="+quote_plus(cursor,safe="~")
+        with exercise(lambda r:httpx.Response(200,json=data(1,next_value) if len(sent)==1 else data(2,None)),
+                      change=change) as (app,host,sent):
+            result=search(app)
+            self.assertEqual(result.status,"ok")
+            self.assertEqual([str(r.url) for r in sent],[FIRST,ROOT+next_value])
+            self.assertEqual(host.reserved,0)
+
+        # One byte over the same approved query_bytes budget must not dispatch.
+        too_long="?page=37&sort=asc&cursor="+quote_plus("x"*25,safe="~")
+        with exercise(lambda r:httpx.Response(200,json=data(1,too_long)),change=change) as (app,host,sent):
+            with self.assertRaises(SourceError):
+                search(app)
+            self.assertEqual(len(sent),1)
+            self.assertEqual(host.reserved,0)
+
     def test_host_denies_forged_scope_body_or_reserve(self):
         for bad in ("origin","parent","version","body","reserve","missing","session","run","index"):
             observed=[]
