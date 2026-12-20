@@ -25516,10 +25516,10 @@
   },
   "p12": {
     "mission": "P12 session cookie form browser",
-    "status": "PARTIAL_EVIDENCE_COMPLETE_WITH_OPEN_CRITERIA",
+    "status": "P12_EVIDENCE_COMPLETE_WITHIN_DEFINED_SCOPE",
     "baseline_commit": "b1fdf97ecab36aa0a106ba61d1b510ed1a27cf77",
     "branch": "mission/p12-session-cookie-form-browser",
-    "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+    "tested_commit": "c9868b9e8f1400759c68560fd4f1a9d23d0de6e6",
     "register_base_blob": "4683f660bf43a242ba237d542e2d765b878a9926",
     "report": "mcp core/reports/POST-READ-UNIFIED/P12_EXECUTION_RECORD.md",
     "delta": "mcp core/reports/POST-READ-UNIFIED/P12_Q07_A10_DELTA_v1.0.md",
@@ -25574,6 +25574,30 @@
           "artifact_id": 17385409363,
           "wheel_sha256": "4591b24eab5ebfaf3feda80e3e5f5c48066e42980643a59a98af80ae47289195",
           "manifest_sha256": "20357bac4c6782e3f59b8611f667a30c9efa75fd9e68fd5d04b8e4a94b915e48"
+        },
+        "no_live_bank_traffic": true
+      },
+      "final": {
+        "run_id": 50676884148,
+        "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50676884148",
+        "tested_commit": "c9868b9e8f1400759c68560fd4f1a9d23d0de6e6",
+        "linux": {
+          "job_id": 156373372775,
+          "status": "success",
+          "p12_tests": 66,
+          "diagnostic_tests": 4,
+          "artifact_id": 17386038961,
+          "wheel_sha256": "5b751433babfe3b4f5447ac34882bb10fad4da7b2ed81325580c008595484b98",
+          "manifest_sha256": "82832790f9699aa1042165bbcb6e51099ffa26eab841ab84c9d00965ee2c3bf8"
+        },
+        "windows": {
+          "job_id": 156373373084,
+          "status": "success",
+          "p12_tests": 66,
+          "diagnostic_tests": 4,
+          "artifact_id": 17385489786,
+          "wheel_sha256": "d612f34f40c5e3ccf12e806f8ee3e3e381db130ba2b3c9071004732e25127023",
+          "manifest_sha256": "489fe75e0e3af48d5aea450612fb936d474681ad97963a23db1fc66bcc825494"
         },
         "no_live_bank_traffic": true
       }
@@ -25682,29 +25706,46 @@
         }
       },
       "R07": {
-        "status": "GAP",
+        "status": "PASS_WITHIN_SCOPE",
         "tests": [
-          "test_r17_form_headers.test_explicit_values_for_standard_input_types",
-          "test_r17_form_headers.test_associated_controls_disabled_and_submitter"
+          "test_p12_browser_context_oracle.BrowserContextOracle.test_form_controls_and_cookie_isolation_against_real_browser"
         ],
-        "residual": "No independent browser oracle or two top-level browser contexts are exposed in the available Chrome/CDP surface; only static/fixture form tests ran.",
+        "residual": "Real Chrome FormData comparison and two isolated CDP BrowserContexts passed on Linux/Windows. Scope is the fixture and tested behaviors only; no full browser compatibility claim.",
         "execution": {
-          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
-          "workflow_run": 50667703311,
-          "linux": "65/65 PASS",
-          "windows": "65/65 PASS",
-          "browser_inventory": {
-            "provider": "CUA cloud browser",
-            "browser": "Chrome",
-            "type": "cdp",
-            "id": "1",
-            "tabs": 1,
-            "version": "not exposed by browser inventory",
-            "context_creation": "available API documents tab creation; no independent top-level context API"
+          "tested_commit": "c9868b9e8f1400759c68560fd4f1a9d23d0de6e6",
+          "workflow_run": 50676884148,
+          "linux": {
+            "job_id": 156373372775,
+            "status": "success",
+            "p12_tests": 66,
+            "diagnostic_tests": 4,
+            "browser": "Chrome/159.0.8154.58",
+            "browser_context_ids": [
+              "57A40F88D1C01C50816CB62A7149791E",
+              "117BB9E6B3EA2ECE031D9E9A235DB845"
+            ],
+            "first_cookie": "ctx=alpha",
+            "second_cookie": "",
+            "artifact_id": 17386038961,
+            "wheel_sha256": "5b751433babfe3b4f5447ac34882bb10fad4da7b2ed81325580c008595484b98",
+            "manifest_sha256": "82832790f9699aa1042165bbcb6e51099ffa26eab841ab84c9d00965ee2c3bf8"
           },
-          "version_probe": "chrome://version/ was blocked by the browser URL policy; no workaround attempted.",
-          "oracle": "No independent browser context/oracle available.",
-          "limit": "Static/fixture behavior is not promoted to browser semantics or E03.3 pass."
+          "windows": {
+            "job_id": 156373373084,
+            "status": "success",
+            "p12_tests": 66,
+            "diagnostic_tests": 4,
+            "browser": "Chrome/159.0.8154.59",
+            "browser_context_ids": [
+              "4B108651D3BB8EAAD798D04E38A8CB16",
+              "5BEB94AE319FB3CAD51CEBAE09D540CB"
+            ],
+            "first_cookie": "ctx=alpha",
+            "second_cookie": "",
+            "artifact_id": 17385489786,
+            "wheel_sha256": "d612f34f40c5e3ccf12e806f8ee3e3e381db130ba2b3c9071004732e25127023",
+            "manifest_sha256": "489fe75e0e3af48d5aea450612fb936d474681ad97963a23db1fc66bcc825494"
+          }
         }
       },
       "R08": {
@@ -25834,7 +25875,7 @@
       "state": "draft",
       "merged": false
     },
-    "next_gate": "R07/E03.3 remains GAP: independent browser oracle and two real top-level contexts are unavailable in the current environment. R12 is PASS_WITHIN_SCOPE only for reproduced local diagnostics/error cases. No P13 until P12 merge.",
+    "next_gate": "All P12 R01-R12 rows have scoped evidence; R07/E03.3 browser-context evidence and R12 current-candidate diagnostics are recorded. No product-source change or live-bank request. Scope limits remain explicit. Ready for PR32 completion; P13 follows merge.",
     "active_criteria": {
       "version": "1.1",
       "path": "mcp core/reports/POST-READ-UNIFIED/P12_Q07_A10_CRITERIA_v1.1.md",
@@ -25842,6 +25883,7 @@
       "owner_decision_commit": "a8e2a959011fd8e5d08520329db62a01274bc749",
       "owner_decision_blob": "9e714d4d2f0cff80a848c3a17c1c43adc3c29b5f"
     },
-    "head": "9f37f442fcd4cb2ec6d1aa3f94a19d4c946bc4fd"
+    "head": "9f37f442fcd4cb2ec6d1aa3f94a19d4c946bc4fd",
+    "no_live_bank_traffic": true
   }
 }
