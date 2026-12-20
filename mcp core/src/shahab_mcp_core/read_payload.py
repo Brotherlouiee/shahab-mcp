@@ -97,10 +97,11 @@ def manifest(options):
 
 def frame_rows(cfg,rows,direction):
     if cfg["version"]==2:
-        from .read_fields import schema_validator
+        from .read_fields import schema_validator, require_schema_instance
         check(type(rows) is list and 0<len(rows)<=cfg["max_frames"])
         validator=schema_validator(cfg[direction])
-        check(all(validator.is_valid(row) for row in rows))
+        for row in rows:
+            require_schema_instance(validator, row)
     return rows
 
 

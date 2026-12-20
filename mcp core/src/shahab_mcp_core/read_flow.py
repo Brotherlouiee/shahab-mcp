@@ -220,7 +220,9 @@ def execute(client, session, operation, filters, *, limit=1024):
         if "resources" in rule and policy is None:
             scoped._read_run_budget=ResourceBudget(rule.get("quota"))
             scoped._read_decode_budget=scoped._read_run_budget
-        result=_steps(scoped, session, run, rule, limit)
+        from .read_schema import scope
+        with scope(rule):
+            result=_steps(scoped, session, run, rule, limit)
         flow_outcome=result.status
         return result
     finally:
@@ -234,7 +236,16 @@ def execute(client, session, operation, filters, *, limit=1024):
                 if managed_token is not None:r2.deactivate(managed_token)
         evidence={} if r2 is None else {"resource_receipt_v1":r2.receipt(run,contract,outcome=flow_outcome)}
         if not provider.close_flow(session_id=session, contract=contract,**evidence):
-            raise SourceError("request_budget_authority_error")
+            # Keep the existing P08 settlement error while preserving the
+            # fixed, non-sensitive schema outcome for the public diagnostic.
+            import sys
+            original = sys.exception()
+            failure = SourceError("request_budget_authority_error")
+            if r2 is not None and isinstance(original, SourceError) and original.code in {
+                    "schema_invalid", "schema_instance_invalid", "schema_reference_unavailable",
+                    "schema_unsupported", "schema_evaluation_unsupported", "deadline_exceeded", "cancelled"}:
+                failure.diagnostic = {"control": original.code, "settlement": "unverified"}
+            raise failure from None
 
 
 def _steps(client, session, run, rule, limit):

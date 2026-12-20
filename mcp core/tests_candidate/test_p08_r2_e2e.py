@@ -109,7 +109,7 @@ def worker(folder,profile,out,case):
     from test_read_flow import search
     from unittest.mock import patch
     observed={"dispatches":[]}
-    interruption=case in ("deadline_before","deadline_encode","cancel_decode")
+    interruption=case in ("deadline_before","deadline_encode","cancel_decode","schema_deadline","schema_cancel")
     response_data,response_mid,response_wire,response_header=response_vector(case)
     shifted=[False]
     def clock():return time.monotonic()+(1000 if shifted[0] else 0)
@@ -198,6 +198,14 @@ def worker(folder,profile,out,case):
             assert budget.copies
             held.append(budget.copies[0][0])
         return result
+    original_popen=subprocess.Popen
+    def schema_popen(*args,**kwargs):
+        child=original_popen(*args,**kwargs)
+        if case in ("schema_deadline","schema_cancel") and "shahab_mcp_core.read_schema" in args[0]:
+            observed["schema_child_started"]=True
+            if case=="schema_deadline":shifted[0]=True
+            else:provider.read_cancel_event.set()
+        return child
     try:
         if case=="injection":
             from test_read_flow import FILTERS
@@ -211,13 +219,15 @@ def worker(folder,profile,out,case):
             observed["injected_rpc_denied"]=True
         # Transparent observation only: the actual result still passes
         # through production close_flow/settlement, without bypass.
-        with patch.object(read_flow,"_steps",side_effect=observe), patch.object(R2Budget,"receipt",observe_receipt), patch.object(R2Budget,"observe_returned",observe_return), patch.object(R2Budget,"activate",activate):
+        with patch.object(read_flow,"_steps",side_effect=observe), patch.object(R2Budget,"receipt",observe_receipt), patch.object(R2Budget,"observe_returned",observe_return), patch.object(R2Budget,"activate",activate), patch.object(subprocess,"Popen",side_effect=schema_popen):
             try:
                 result=search(adapter)
                 observed["returned_status"]=result.status
                 observed["returned_projection"]=dict(status=result.status,items=result.data["items"])
             except SourceError as e:
                 observed["returned_error"]=e.code
+                if case.startswith("schema_"):
+                    observed["diagnostic"]=getattr(e,"diagnostic",{})
             if interruption:
                 try:search(adapter)
                 except SourceError as e:observed["second_error"]=e.code
@@ -257,6 +267,10 @@ class GatedR2(unittest.TestCase):
                                      cgroup_parent=parent,shared_capacity=pool)
         subsequent.close()
         self.assertEqual(pool.snapshot(),{})
+
+    def test_p10_schema_guarded_host(self):
+        for case in ("schema_valid", "schema_invalid", "schema_deadline", "schema_cancel"):
+            with self.subTest(case=case):self._settlement(case)
 
     def test_guarded_processing_and_unverified_settlement(self):
         self._settlement("invalid")
@@ -362,6 +376,9 @@ class GatedR2(unittest.TestCase):
             if case=="bson_low":rule["resource_policy_v1"]["managed_live_bytes"]=len(request)
             if case=="representation_15":rule["resource_policy_v1"]["step_limits"][step["id"]]["representation_bytes"]=len(request)-1
             if case=="encode_35":rule["resource_policy_v1"]["step_limits"][step["id"]]["encode_intermediate_bytes"]=[len(request_mid)-1]
+            if case.startswith("schema_"):
+                rule["schema_resources"]={"https://schema.invalid/query": {"type":"string", "pattern":"^other$" if case=="schema_invalid" else "^سلام$"}}
+                step["codec"]["schema"]["properties"]["q"]={"$ref":"https://schema.invalid/query"}
             validate(p,plan,loaded.profile,path,profile)
             audit=folder/"audit.jsonl"
             controller=RuntimeController.from_rules(p,sys.executable,time.monotonic()+45,cgroup_parent=parent,
@@ -391,6 +408,31 @@ class GatedR2(unittest.TestCase):
                     return
                 self.assertEqual(proc.returncode,0,stdout+stderr)
                 result=json.loads(result_path.read_text(encoding="utf-8"))
+                if case in ("schema_invalid","schema_deadline","schema_cancel"):
+                    entries=[json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()]
+                    receipt=next(x["receipt"] for x in entries if x["event"]=="resource_receipt")
+                    self.assertEqual(result["dispatches"],[])
+                    self.assertEqual(result["returned_error"],"request_budget_authority_error")
+                    self.assertFalse(receipt["evidence_complete"])
+                    self.assertEqual((host.requests,host.used,host.reserved),(0,0,0))
+                    expected={"schema_invalid":"schema_instance_invalid","schema_deadline":"deadline_exceeded","schema_cancel":"cancelled"}[case]
+                    self.assertEqual(result["diagnostic"],dict(control=expected,settlement="unverified"))
+                    if case!="schema_invalid":
+                        self.assertTrue(result["schema_child_started"])
+                        self.assertIn("second_error",result)
+                    print("P10_SCHEMA_REJECT",json.dumps(dict(result=result,receipt=receipt)),flush=True)
+                    return
+                if case=="schema_valid":
+                    entries=[json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()]
+                    receipt=next(x["receipt"] for x in entries if x["event"]=="resource_receipt")
+                    self.assertEqual(result["returned_projection"],dict(status="ok",items=[{"code":"01"}]))
+                    self.assertEqual(result["dispatches"],[len(request_wire)])
+                    self.assertTrue(receipt["evidence_complete"] and receipt["managed_verified"])
+                    self.assertEqual((receipt["codec_input_bytes_total"],receipt["codec_output_bytes_total"]),(work_in,work_out))
+                    self.assertFalse(host.active or host.reserved)
+                    self.assertIsNone(controller.active)
+                    print("P10_SCHEMA_VALID",json.dumps(dict(result=result,receipt=receipt)),flush=True)
+                    return
                 if case=="bson_low":
                     entries=[json.loads(line) for line in audit.read_text(encoding="utf-8").splitlines()]
                     receipt=next(x["receipt"] for x in entries if x["event"]=="resource_receipt")
@@ -619,7 +661,7 @@ class GatedR2(unittest.TestCase):
                     self.assertEqual((host.used,host.reserved),(len(DATA),rule["max_bytes"]-len(DATA)))
                     self.assertFalse(any(x["event"]=="settled" for x in entries))
                     print("R2_WORKER_LOSS_PROBE",json.dumps(dict(unresolved=x[0],native=controller.final_evidence,host_failure=host.failure)),flush=True)
-                if case!="reclaim":self.assertEqual(host.failure,None if case in ("valid","fields","raw_68","raw_69","layers_5","ratio_1001","injection","zstd_valid","brotli_valid","bson_valid") else "resource_runtime_unresolved")
+                if case!="reclaim":self.assertEqual(host.failure,None if case in ("valid","fields","raw_68","raw_69","layers_5","ratio_1001","injection","zstd_valid","brotli_valid","bson_valid","schema_valid") else "resource_runtime_unresolved")
                 if sys.platform=="win32":self.assertEqual(controller.final_evidence["active_processes"],0)
                 else:self.assertEqual(controller.final_evidence["members"],[])
                 print("R2_NATIVE_CLEANUP",json.dumps(controller.final_evidence),flush=True)

@@ -158,6 +158,9 @@ def validate_schema(schema, depth):
     not yet full recursive/dynamic-reference or regex vocabulary support.
     Retain the approved structural depth budget for the expanded schema.
     """
+    from . import read_schema
+    if read_schema.active():
+        return read_schema.validate_schema(schema, depth)
     import re
     from urllib.parse import unquote
 
@@ -256,9 +259,21 @@ def validate_schema(schema, depth):
 
 def schema_validator(schema):
     """Always use an offline registry; even a bad reference cannot fetch a URI."""
+    from . import read_schema
+    if read_schema.active():
+        return read_schema.validator(schema, CAPACITY["depth"])
     from referencing import Registry
     validate_schema(schema, CAPACITY["depth"])
     return Draft202012Validator(schema, registry=Registry())
+
+
+def require_schema_instance(validator, instance):
+    if not validator.is_valid(instance):
+        from .read_schema import active
+        if active():
+            from .source import SourceError
+            raise SourceError("schema_instance_invalid")
+        check(False)
 
 
 def validate_fields(codec, fields, cap):
@@ -301,7 +316,7 @@ def validate_fields(codec, fields, cap):
 
 
 def encode(codec, values, cap):
-    check(schema_validator(codec["schema"]).is_valid(values))
+    require_schema_instance(schema_validator(codec["schema"]), values)
     if codec["kind"]=="ordered":
         return ordered(codec,values,cap), "application/x-www-form-urlencoded", {}
     from .read_payload import pack_bounded, mime, template
@@ -313,7 +328,7 @@ def encode(codec, values, cap):
             return raw,mime(codec),{}
     value=template(codec["template"],values)
     if "document_schema" in codec:
-        check(schema_validator(codec["document_schema"]).is_valid(value))
+        require_schema_instance(schema_validator(codec["document_schema"]), value)
     if codec["format"]=="multipart" and any(part.get("media")=="application/http" for part in value):
         from .read_payload import http_batch
         http_batch(value,codec["options"]["targets"],cap["request"])

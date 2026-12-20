@@ -288,10 +288,17 @@ def validate_relationships(rule):
 
 
 def validate_plan(r, domains, limit):
+    from .read_schema import scope
+    with scope(r):
+        return _validate_plan(r, domains, limit)
+
+
+def _validate_plan(r, domains, limit):
+    from .read_schema import active, guarded
     from .read_resources import validate_resource_policy
     resource_policy=validate_resource_policy(r)
     cap = read_fields.limits(r)
-    check(set(r)-{"resources","origins","quota","relationship_budget","resource_policy_v1"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
+    check(set(r)-{"resources","origins","quota","relationship_budget","resource_policy_v1","schema_resources"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
                         "filters steps pages paging cookies ttl result pairs".split()))
     check(ID.fullmatch(r["operation"]) and ID.fullmatch(r["contract"])
           and r["effect"] == "public_read_only" and r["evidence"].strip())
@@ -545,7 +552,8 @@ def validate_plan(r, domains, limit):
             for key, name in step["mapping"].items():
                 spec = schema["properties"][name]
                 if extended:
-                    check(read_fields.schema_validator(schema).evolve(schema=spec).is_valid(r["filters"][key]))
+                    if not active() or guarded():
+                        read_fields.require_schema_instance(read_fields.schema_validator(schema).evolve(schema=spec), r["filters"][key])
                 else:
                     _validate(spec, r["filters"][key], codec["kind"], [1024], 1)
                 if key == "sort":
