@@ -43,21 +43,24 @@ jobs:
           set -euo pipefail
           python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
           python -m pip check
-      - name: Build and install candidate wheel
+      - name: Build candidate wheel and candidate-bound manifest
         run: |
           rm -rf dist
           python -m pip wheel --no-deps . --wheel-dir dist
-          python -m pip install --no-deps --force-reinstall dist/*.whl
+          python -c "import hashlib,json,sys; sys.path.insert(0,'scripts'); import post_candidate as p; data=json.dumps(p.manifest(),ensure_ascii=False,indent=2)+'\\n'; p.MANIFEST.write_text(data,encoding='utf-8'); print('candidate manifest sha256='+hashlib.sha256(data.encode()).hexdigest()); print('candidate wheel sha256='+p.describe(p.WHEEL)['sha256'])"
+      - name: Install candidate wheel
+        run: python -m pip install --no-deps --force-reinstall dist/*.whl
       - name: Pin harness imports and verify installed Core
         run: |
           python -c "import site; from pathlib import Path; root=Path.cwd(); (Path(site.getsitepackages()[0])/'shahab_p12_harness.pth').write_text('\\n'.join(str(root/x) for x in ('scripts','tests_candidate'))+'\\n',encoding='utf-8')"
           python -I -c "import shahab_mcp_core, test_session_cookie_policy, pathlib; assert 'site-packages' in str(pathlib.Path(shahab_mcp_core.__file__).resolve()); print(shahab_mcp_core.__file__)"
-      - name: Installed wheel P12 cookie, form, XML and observed-v1 probes
+      - name: Installed wheel P12 cookie, form, XML and diagnostics probes
         run: |
           python -I -B -m unittest -v \
             test_session_cookie_policy \
             test_session_cookie_har \
             test_session_cookie_legacy \
+            test_session_cookie_diagnostics \
             test_post_v3_cookie_scope \
             test_r17_form_headers \
             test_r17_projection.Projection.test_schema_and_negative_error_cases \
@@ -74,3 +77,13 @@ jobs:
             test_r17_valid_domain.XmlDomain.test_dtd_and_xinclude_still_denied_in_multiple_encodings \
             test_r17_valid_domain.HarPresence.test_present_empty_is_not_absent \
             test_r17_valid_domain.HarPresence.test_malformed_raw_never_echoes_value
+      - name: Publish candidate wheel and manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p12-candidate-${{ matrix.os }}
+          path: |
+            mcp core/dist/*.whl
+            mcp core/reports/POST-READ-UNIFIED/wheel-0.2.7.dev13-manifest.json
+          if-no-files-found: warn
+          retention-days: 30
