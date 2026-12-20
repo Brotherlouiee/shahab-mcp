@@ -84,11 +84,13 @@ class StabilityPreparation(unittest.TestCase):
             mission.write_text("{}", encoding="utf-8")
             catalog = SimpleNamespace(
                 artifact=ARTIFACT,
-                actions=[SimpleNamespace(bank_id="tourism")],
+                actions=[SimpleNamespace(bank_id="tourism",requests=3,decoded_bytes=3000000,seconds=60)],
                 discover=lambda: [{"tool": "branches"}],
             )
+            budget = dict(sessions=4,requests=10,decoded_bytes=32000000,seconds=240)
             with patch("mission_catalog.open_catalog", return_value=catalog) as opened:
-                rows = reviewed_post_missions(root, [folder], {"tourism", "saman"})
+                rows = reviewed_post_missions(root, [folder], {"tourism", "saman"}, budget=budget)
+            self.assertEqual(budget, dict(sessions=5,requests=13,decoded_bytes=35000000,seconds=300))
             opened.assert_called_once()
             self.assertEqual(rows, [{
                 "folder": folder.name,
