@@ -25337,7 +25337,7 @@
   },
   "p09": {
     "revision": "P09-NATIVE-HTTP-STREAM-PROBE-01",
-    "status": "P09_PROOF_IMPLEMENTED_CI_PASS; INDEPENDENT_REVIEW_PENDING",
+    "status": "P09_PROOF_MERGED_INTO_PR22_BY_OWNER_DIRECTED_ACTION; INDEPENDENT_REVIEW_NOT_PERFORMED",
     "evidence": {
       "branch_head": "11b7728ab4234749c6134e93f07c0f19bb9d3835",
       "test_commit": "63d7d206a6d99615baa7b6514e2fee681250f67e",
@@ -25370,6 +25370,14 @@
       "url": "https://github.com/Brotherlouiee/shahab-mcp/pull/28",
       "base": "mission/post-r17-valid-domain-implementation",
       "state": "OPEN_READY_FOR_INDEPENDENT_REVIEW"
+    },
+    "integration": {
+      "pull_request": 28,
+      "merged": true,
+      "merge_commit": "f695f39a696657859d62ee95f84b460fe66f0083",
+      "target_pr": 22,
+      "target_branch": "mission/post-r17-valid-domain-implementation",
+      "note": "Merged at the owner's explicit instruction after successful Linux/Windows CI. No GitHub review was recorded; this is not represented as an independent L3 review."
     }
   }
 }
