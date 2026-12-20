@@ -1,5 +1,6 @@
 """Only offline review and local STDIO discovery. Never call a bank tool."""
 import asyncio
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -57,8 +58,13 @@ class Review(unittest.TestCase):
             {"tourism_"+n for n in prep.TOOLS} for x in inv["get_sessions"]))
         with self.assertRaises(ValueError):
             prep.publish(p,p[-1])
-        sample='    command: "unified_local_runtime.py --discovery-only"\n'
+        sample='mcp:\n  commands:\n    - channel: main\n      command: "unified_local_runtime.py --discovery-only"\n'
         command=prep.tunnel(sample,root/"mixed.json",p[-1][2]).decode()
+        prefix='mcp:\n  commands:\n    - channel: main\n      command: '
+        self.assertTrue(command.startswith(prefix))
+        self.assertEqual(json.loads(command[len(prefix):]),
+            '"{}" -I -B "{}" --manifest "{}" --manifest-sha256 {}'.format(
+                Path(sys.executable).as_posix(),prep.rt.HERE.as_posix(),(root/"mixed.json").as_posix(),p[-1][2]))
         self.assertIn("--manifest-sha256",command)
         self.assertNotIn("--discovery-only",command)
         async def run():

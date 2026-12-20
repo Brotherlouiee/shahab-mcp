@@ -179,7 +179,7 @@ def tunnel(config, manifest, pin):
     require("unified_local_runtime.py" in old and "run_abri" not in old,"wrong tunnel target")
     cmd='"{}" -I -B "{}" --manifest "{}" --manifest-sha256 {}'.format(
         Path(sys.executable).as_posix(),rt.HERE.as_posix(),manifest.as_posix(),pin)
-    lines[i]=key+" "+json.dumps(cmd,ensure_ascii=False)+"\n"
+    lines[i]=key+": "+json.dumps(cmd,ensure_ascii=False)+"\n"
     return "".join(lines).encode()
 
 if __name__=="__main__":
