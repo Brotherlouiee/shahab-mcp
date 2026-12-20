@@ -1316,9 +1316,15 @@ def run_plan(client, session, run, rule, expires, limit, detail):
             if read_destination.enabled(rule):
                 next_value=read_destination.resolve(rule,next_value)
                 from urllib.parse import parse_qsl
+                opaque_names={name for name,field in rule["paging"]["dynamic"]["fields"].items()
+                              if field["kind"]=="opaque"}
                 for name,value in parse_qsl(urlsplit(next_value).query,keep_blank_values=True):
+                    # A Host-approved opaque cursor is expected to appear in the
+                    # destination query. Continue checking parameter names and
+                    # all non-cursor values for accidental secret disclosure.
+                    parts=(name,) if name in opaque_names else (name,value)
                     check(not any(secret and (secret==part or len(secret)>=4 and secret in part)
-                                  for secret in secrets for part in (name,value)))
+                                  for secret in secrets for part in parts))
             else:
                 check(isinstance(next_value,str) and "#" not in next_value and
                       SourceClient.canonical_url(urljoin(step["url"],next_value))==at(rule,i+1)["url"])
