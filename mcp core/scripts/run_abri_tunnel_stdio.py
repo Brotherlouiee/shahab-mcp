@@ -206,10 +206,6 @@ class StandingScope:
                     post_policy = json.loads(file.read_bytes())
                     if not set(post_policy["domains"]) <= set(bank["domains"]):
                         raise ValueError("POST domains outside standing scope")
-                    reads = post_policy.get("reads")
-                    if (not isinstance(reads, list) or len(reads) != 1
-                            or reads[0].get("method") != "POST"):
-                        raise ValueError("POST mission does not contain one POST read")
                 prefix = self.profiles[action.bank_id][2] + "_"
                 names = {prefix + name: name for name in SPECS}
                 name = names.get(action.tool)
