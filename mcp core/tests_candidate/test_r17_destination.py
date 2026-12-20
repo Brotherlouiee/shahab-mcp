@@ -142,7 +142,7 @@ class DynamicDestination(unittest.TestCase):
         def change(p):
             rule=config(p)
             rule["paging"]["dynamic"]["fields"]["cursor"]={"kind":"opaque","required":False}
-        outputs=[data(1,"?page=37&sort=asc&cursor="+cursor),data(2,None)]
+        from urllib.parse import quote_plus\n        outputs=[data(1,"?page=37&sort=asc&cursor="+quote_plus(cursor,safe="~")),data(2,None)]
         with exercise(lambda r:httpx.Response(200,json=outputs[len(sent)]),change=change) as (app,host,sent):
             result=search(app)
             from urllib.parse import quote_plus
