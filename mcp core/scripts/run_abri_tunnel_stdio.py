@@ -206,14 +206,19 @@ class StandingScope:
                     post_policy = json.loads(file.read_bytes())
                     if not set(post_policy["domains"]) <= set(bank["domains"]):
                         raise ValueError("POST domains outside standing scope")
+                    reads = post_policy.get("reads")
+                    if (not isinstance(reads, list) or len(reads) != 1
+                            or reads[0].get("method") != "POST"):
+                        raise ValueError("POST mission does not contain one POST read")
                 prefix = self.profiles[action.bank_id][2] + "_"
                 names = {prefix + name: name for name in SPECS}
                 name = names.get(action.tool)
-                # Same common tool contract; a POST-only route must never
-                # silently degrade into reading the form via GET.
-                if (name is None or name in bank["tools"]
+                # One standard tool may have both a GET projection and an
+                # exact reviewed POST action. Method selection is explicit
+                # at the agent boundary, and POST still requires catalog match.
+                if (name is None
                         or not Draft202012Validator(SPECS[name].json_schema()).is_valid(action.arguments())):
-                    raise ValueError("POST tool overlaps GET or is outside the standard contract")
+                    raise ValueError("POST tool is outside the standard contract")
             catalogs.append(catalog)
         return tuple(catalogs)
 
