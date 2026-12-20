@@ -137,6 +137,20 @@ class DynamicDestination(unittest.TestCase):
         with self.assertRaises(ValueError),exercise(lambda r:self.fail("unexpected dispatch"),change=independent):
             self.fail("unexpected authorization")
 
+    def test_opaque_cursor_is_canonical_and_host_authorized(self):
+        cursor="abc+/="
+        def change(p):
+            rule=config(p)
+            rule["paging"]["dynamic"]["fields"]["cursor"]={"kind":"opaque","required":True}
+        outputs=[data(1,"?page=37&sort=asc&cursor="+cursor),data(2,None)]
+        with exercise(lambda r:httpx.Response(200,json=outputs[len(sent)]),change=change) as (app,host,sent):
+            result=search(app)
+            from urllib.parse import quote_plus
+            expected=ROOT+"?page=37&sort=asc&cursor="+quote_plus(cursor,safe="~")
+            self.assertEqual(result.status,"ok")
+            self.assertEqual([str(r.url) for r in sent],[FIRST,expected])
+            self.assertEqual(host.reserved,0)
+
     def test_host_denies_forged_scope_body_or_reserve(self):
         for bad in ("origin","parent","version","body","reserve","missing","session","run","index"):
             observed=[]

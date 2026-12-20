@@ -40,12 +40,16 @@ def validate(rule,step,domains):
             check(set(field)=={"kind","required","minimum","maximum"}
                   and type(field["minimum"]) is int and type(field["maximum"]) is int
                   and field["minimum"]<=field["maximum"])
-        else:
-            check(kind=="enum" and set(field)=={"kind","required","values"}
+        elif kind=="enum":
+            check(set(field)=={"kind","required","values"}
                   and type(field["values"]) is list and bool(field["values"])
                   and all(type(v) is str and all(ch.isprintable() for ch in v) and "%" not in v
-                          and "\\" not in v for v in field["values"])
+                          and "\\" not in v for ch in v)
                   and len(set(field["values"]))==len(field["values"]))
+        else:
+            # Opaque values use the existing aggregate query_bytes bound and
+            # still pass canonical URL validation plus Host authorization.
+            check(kind=="opaque" and set(field)=={"kind","required"})
     endpoint(step["url"],domains)
     check(resolve(rule,step["url"])==step["url"])
 
