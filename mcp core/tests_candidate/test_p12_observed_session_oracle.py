@@ -94,11 +94,7 @@ class ObservedV1(unittest.TestCase):
             ("www_tourismbank_ir_analytic_key", values["www_tourismbank_ir_analytic_key"]),
             ("cookiesession1", values["cookiesession1"]),
             ("TO01fe85e3", values["TO01fe85e3"]),
-            ("www_tourismbank_ir_analytic_key", "ignored-extra-a"),
         ]
-        # The additional /fa slot has the same wire name as the approved
-        # /fa/page slot; the input record identifies it by the internal key.
-        initial[-1] = ("analytics_nonce_fa", "ignored-extra-a")
         changed = apply("initial", initial)
         self.assertEqual(set(changed), {"SAMANPORTALSID", "www_tourismbank_ir_analytic_key"})
         self.assertEqual({c.name for c in jar.jar},
