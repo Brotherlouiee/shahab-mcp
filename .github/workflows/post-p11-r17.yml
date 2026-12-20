@@ -30,4 +30,4 @@ jobs:
           python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
           python -m pip check
       - name: R17 dynamic provenance and Host denial vectors
-        run: python -I -B -m unittest -v test_r17_destination
+        run: python -I -B -m unittest discover -s tests_candidate -p 'test_r17_destination.py' -v
