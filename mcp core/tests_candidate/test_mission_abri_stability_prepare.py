@@ -8,7 +8,7 @@ import sys
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from prepare_abri_stability import combine, tunnel_id, write
+from prepare_abri_stability import EXPOSED_TOOLS, combine, tunnel_id, write
 
 
 class StabilityPreparation(unittest.TestCase):
@@ -24,6 +24,15 @@ class StabilityPreparation(unittest.TestCase):
         self.fragment.update(source_routes={"contact":["https://bank.test/contact"]},
                              category_routes={"contact":["https://bank.test/contact"]})
         self.fragment.pop("selectors")
+
+    def test_all_shared_tools_are_exposed_to_agent(self):
+        expected = {
+            "sitemap", "categories", "list_pages", "read_page", "services",
+            "service_details", "search", "documents", "read_document",
+            "digital_systems", "contact", "branches", "news", "rss", "faq",
+        }
+        self.assertEqual(set(EXPOSED_TOOLS), expected)
+        self.assertEqual(len(EXPOSED_TOOLS), 15)
 
     def test_combine_keeps_independent_service_routes_and_selectors(self):
         result = combine(self.base, [self.fragment])
