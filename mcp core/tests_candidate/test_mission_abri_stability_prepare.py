@@ -8,7 +8,8 @@ import sys
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from prepare_abri_stability import EXPOSED_TOOLS, combine, tunnel_id, write
+from prepare_abri_stability import (ARTIFACT, EXPOSED_TOOLS, combine,
+                                      reviewed_post_missions, tunnel_id, write)
 
 
 class StabilityPreparation(unittest.TestCase):
@@ -70,6 +71,50 @@ class StabilityPreparation(unittest.TestCase):
             ns.tunnel_id="tunnel_"+"b"*32
             with self.assertRaisesRegex(ValueError,"ambiguous"):
                 tunnel_id(ns,Path(d),Path(d))
+
+
+    def test_reviewed_post_mission_is_pinned_without_dispatch(self):
+        from unittest.mock import patch
+        import hashlib
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            folder = root / "tourism-branches-review"
+            folder.mkdir()
+            mission = folder / "mission.json"
+            mission.write_text("{}", encoding="utf-8")
+            catalog = SimpleNamespace(
+                artifact=ARTIFACT,
+                actions=[SimpleNamespace(bank_id="tourism")],
+                discover=lambda: [{"tool": "branches"}],
+            )
+            with patch("mission_catalog.open_catalog", return_value=catalog) as opened:
+                rows = reviewed_post_missions(root, [folder], {"tourism", "saman"})
+            opened.assert_called_once()
+            self.assertEqual(rows, [{
+                "folder": folder.name,
+                "sha256": hashlib.sha256(mission.read_bytes()).hexdigest(),
+            }])
+
+    def test_reviewed_post_mission_rejects_outside_scope_and_artifact_mismatch(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            outside = Path(d).parent / (Path(d).name + "-outside")
+            outside.mkdir()
+            (outside / "mission.json").write_text("{}", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "private child folder"):
+                reviewed_post_missions(root, [outside], {"tourism", "saman"})
+            folder = root / "bad-artifact"
+            folder.mkdir()
+            (folder / "mission.json").write_text("{}", encoding="utf-8")
+            catalog = SimpleNamespace(
+                artifact=dict(ARTIFACT, version="wrong"),
+                actions=[SimpleNamespace(bank_id="tourism")],
+                discover=lambda: [{"tool": "branches"}],
+            )
+            with patch("mission_catalog.open_catalog", return_value=catalog):
+                with self.assertRaisesRegex(ValueError, "artifact mismatch"):
+                    reviewed_post_missions(root, [folder], {"tourism", "saman"})
 
 
 if __name__ == "__main__":
