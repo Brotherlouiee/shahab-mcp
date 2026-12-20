@@ -27,7 +27,9 @@ ARTIFACT = dict(version="0.2.7.dev15",
                 lock="b7c8583d125453e9a9245fc2f2f3063363514f7ba66191755b41afb66c96fa27")
 IDENTITY = ("schema_version", "bank_id", "bank_name", "tool_prefix", "official_domains", "base_url")
 LIMITS = {"tourism": 2, "saman": 3}
-TOOLS = ["services", "service_details", "contact"]
+TOOLS = ["services", "service_details", "contact"]  # historical evidence scope
+from shahab_mcp_core.contracts import TOOLS as SHARED_TOOL_SPECS
+EXPOSED_TOOLS = [spec.name for spec in SHARED_TOOL_SPECS]
 TUNNEL = re.compile(r"tunnel_[a-f0-9]{32}")
 
 
@@ -164,9 +166,9 @@ def row_for(bank, profile, chain, contact, profile_hash):
             "historical source outside scope")
     require(chain["requests"] == LIMITS[bank] and contact["requests"] == 1,
             "historical request budget mismatch")
-    return dict(profile=bank+".json", profile_sha256=profile_hash, tools=TOOLS.copy(),
+    return dict(profile=bank+".json", profile_sha256=profile_hash, tools=EXPOSED_TOOLS.copy(),
                 requests=LIMITS[bank], response_bytes=4_000_000, total_bytes=8_000_000,
-                max_calls=4, max_sessions=2, seconds=60, domains=sorted(allowed),
+                max_calls=len(EXPOSED_TOOLS), max_sessions=2, seconds=60, domains=sorted(allowed),
                 seeds=seeds, catalog_reads=[selected])
 
 
@@ -245,14 +247,14 @@ def prepare(ns):
     # materialization, approval env, subprocess server or dispatch.
     from run_abri_tunnel_stdio import StandingScope
     validated = StandingScope(path,sha(raw),tunnel)
-    require(all(set(validated.available_get_tools(bank)) == set(TOOLS) for bank in rows),
+    require(all(set(validated.available_get_tools(bank)) == set(EXPOSED_TOOLS) for bank in rows),
             "candidate discovery mismatch")
     review = dict(status="DRAFT_REVIEW_ONLY",head=head,artifact=ARTIFACT,
                   candidate_path=str(path),candidate_sha256=sha(raw),expires=candidate["expires"],
                   banks=rows,budget=candidate["budget"],post_missions=[],
                   profile_provenance=provenance,tunnel_config_paths=config_paths,
                   bank_network_calls=0,approvals_created=0,deployment_changed=False,
-                  scope_note="Saman verified GET projections only; no full 15-tool or POST acceptance")
+                  scope_note="All shared GET tool contracts are agent-visible; profile source coverage varies. POST missions remain separately pinned.")
     write(out/"review.json",encode(review))
     summary = {k:v for k,v in review.items() if k != "profile_provenance"}
     print(json.dumps(dict(summary,review_path=str(out/"review.json"),review_sha256=sha(encode(review))),
