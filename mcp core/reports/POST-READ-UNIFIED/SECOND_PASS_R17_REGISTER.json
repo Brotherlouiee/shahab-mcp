@@ -25659,6 +25659,36 @@
         "reason": "P10 controls partly demonstrated under pinned delta; whole work and full regex semantics open; independent full requirement acceptance not established."
       }
     },
-    "next": "Complete full regex dialect support with a controllable conformant backend, and independently demonstrate active hostile matching, actual native capacity boundaries for DAG/wide input, and any P08-dependent evidence that current approved contract cannot produce; continue independently without changing P08 policy, criterion, or denominators."
+    "next": "Complete full regex dialect support with a controllable conformant backend, and independently demonstrate active hostile matching, actual native capacity boundaries for DAG/wide input, and any P08-dependent evidence that current approved contract cannot produce; continue independently without changing P08 policy, criterion, or denominators.",
+    "remediation_2026_12_20": {
+      "user_decision": "No new runtime. Keep C3 GAP. Continue only C4 evidence using current P08.",
+      "status": "PARTIAL",
+      "source_review": {
+        "read_resources": "R2Budget counts codec input/output and explicit managed copies; checkpoint uses existing deadline/cancel event. It does not account schema CPU/evaluation count.",
+        "read_flow": "R2 ticket binds existing policy/run/contract/backend; schema scope executes under activated R2 budget; close_flow always submits existing receipt; failed close maps to request_budget_authority_error and diagnostic settlement=unverified.",
+        "native_runtime": "Existing Host verifies native admission and runtime process membership and requires complete receipt before releasing reservation. CI evidence established valid-path complete receipt. Failure receipts in current probes are intentionally incomplete and do not prove settlement."
+      },
+      "C3": {
+        "status": "GAP",
+        "evidence": "No ECMAScript runtime is declared in product dependencies; do not add one per owner decision.",
+        "changes": []
+      },
+      "C4": {
+        "status": "GAP",
+        "evidence_proven": [
+          "R2 admission before worker validation; validation occurs before dispatch.",
+          "Existing deadline and cancellation checkpoints stop schema child; no later dispatch; P08 close_flow is invoked with actual failure receipt.",
+          "Valid R2 scenario: existing native envelope, one dispatch, complete managed-verified receipt, counters and managed live bytes reconcile; earlier Windows/Linux CI artifacts remain source-candidate evidence."
+        ],
+        "not_proven": [
+          "No existing P08 counter measures schema evaluation work/CPU or full Schema cost; codec byte totals are not such a measure.",
+          "No P08-supported positive failure settlement for invalid/cancel/deadline in observed scenarios; receipts are incomplete and must remain unverified.",
+          "Existing CI does not independently prove a native capacity boundary specific to Schema-wide evaluation."
+        ],
+        "decision": "Keep only these limitations as GAP. Do not add a counter, receipt field, cap, runtime or P08 change.",
+        "tests": "No rerun: existing applicable Windows/Linux native and semantic CI already exists and code is unchanged by this evidence review."
+      },
+      "previous_records_preserved": true
+    }
   }
 }
