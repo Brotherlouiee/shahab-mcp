@@ -25382,7 +25382,7 @@
   },
   "p11": {
     "mission": "P11/R17 dynamic destination provenance",
-    "status": "IN_PROGRESS",
+    "status": "PARTIAL_SOURCE_CANDIDATE_EVIDENCE_COMPLETE",
     "baseline_commit": "290dc0e301d50bfcbe21ad9aaa16c0b615950525",
     "requirement_ids": [
       "A02.3",
@@ -25401,14 +25401,15 @@
       "Add isolated Windows/Linux workflow for the R17 candidate suite."
     ],
     "criterion_status": {
-      "response_to_destination": "Awaiting CI evidence",
-      "host_independent_authorization": "Existing test vectors cover forged scope, parent, body, session, run, index and reserve; await CI",
-      "negative_no_dispatch": "Existing invalid destination vectors; await CI"
+      "response_to_destination": "PASS — source-candidate response-to-destination oracle passed on Windows and Linux in workflow 50633621670; retained parent response bytes and literal expected child URL comparison.",
+      "host_independent_authorization": "PASS — existing Host denial vectors for forged scope, parent, body, session, run, index and reserve passed on Windows and Linux in workflow 50633621670. Production Host evidence remains open.",
+      "negative_no_dispatch": "PASS — invalid destination vectors did not dispatch on Windows and Linux in workflow 50633621670."
     },
     "limitations": [
       "Source-candidate tests only; no installed-wheel/production Host evidence.",
       "Production Host open and opaque cursor remain existing R17 residuals; not expanded or claimed."
     ],
-    "pr": "pending creation"
+    "execution_evidence": {"workflow_run": 50633621670, "workflow_url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50633621670", "commit": "0972459f171f520e5933f42a91fb0edb95868b3d", "jobs": {"windows-latest": "success", "ubuntu-latest": "success"}},
+    "pr": "https://github.com/Brotherlouiee/shahab-mcp/pull/30"
   }
 }
