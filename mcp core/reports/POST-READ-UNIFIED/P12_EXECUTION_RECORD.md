@@ -1,48 +1,45 @@
 <div dir="rtl">
 
-# رسید نهایی اجرای P12
+# رسید اجرای P12
 
-**وضعیت مأموریت:** `PARTIAL` — شواهد اجرایی آمادهٔ بازبینی مستقل؛ پذیرش یا بستن requirement ادعا نمی‌شود.  
+**وضعیت:** `PARTIAL`؛ شواهد ممکن تکمیل شده‌اند، اما چند ردیف P12 همچنان GAP دارند و E03.3 طبق معیار تاریخی `P06_EVIDENCE_INSUFFICIENT` است. این رسید پذیرش کل requirement، خانواده‌ها یا L3 را ادعا نمی‌کند.  
 **شاخه:** `mission/p12-session-cookie-form-browser`  
-**پایه:** `b1fdf97ecab36aa0a106ba61d1b510ed1a27cf77`، همان HEAD بررسی‌شدهٔ PR22 پس از ادغام PR30.  
-**رأس آزمون‌ها:** `94cb2e526756453b8b0060ed2b0ac53842323084`.  
-**اجرا:** [CI شمارهٔ ۶](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50646150903)، رویداد push روی همین رأس.
+**پایه:** `b1fdf97ecab36aa0a106ba61d1b510ed1a27cf77`  
+**رأس CI:** `4c16cef294917388cfdcfc0d113e545b2a3788c8`  
+**معیار فعال R01:** `P12_Q07_A10_CRITERIA_v1.1.md` — SHA-256: `28d26726d4ed8b3e3a3736fb45b58ef82bfe0aea7ca2db35b66b3d64207320b0`. تصمیم مالک گزینهٔ A در commit `a8e2a959011fd8e5d08520329db62a01274bc749`، blob `9e714d4d2f0cff80a848c3a17c1c43adc3c29b5f` ثبت شده است.
 
-## کارهای انجام‌شده
+## اجرای تازه
 
-- Wheel کاندید از همین شاخه ساخته و نصب شد؛ import هر دو lane از `site-packages` احراز شد. وابستگی‌های lockشدهٔ موجود به‌کار رفتند.
-- **Linux:** job `156277119940` — ۶۳ آزمون، PASS؛ لاگ خام [Linux](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50646150903/job/156277119940).
-- **Windows:** job `156277119619` — ۶۳ آزمون، PASS؛ لاگ خام [Windows](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50646150903/job/156277119619).
-- مجموعه شامل cookie policy/HAR/legacy، cookie scope، فرم و binding، نام و grammar و Path، loopback TLS با تطبیق دقیق بایت header، XML declaration/BOM و رد DTD/XInclude و oracle تازهٔ replay برای `observed-v1` بود.
-- آزمون جدید `test_p12_observed_session_oracle.ObservedV1.test_receive_state_and_exact_next_request_cookies` از فایل owner-provided همان مرحله، receiveها و sendهای مورد انتظار را خواند؛ cookie jar باقی‌مانده و header دقیق nonce/lookup را مقایسه کرد؛ slotهای ignore و یک مقدار هم‌میزبانِ خارج از allowlist را از خروجی حذف‌شده احراز کرد. این fixture/loopback evidence است، نه ترافیک بانکی.
-- **تغییر محصول:** هیچ فایل runtime یا وابستگی تغییر نکرد؛ اصلاح لازم در کد نسبت به رفتارهای مجاز این اجرا از شواهد آزمون حاصل نشد. افزوده‌ها فقط workflow هدفمند، آزمون oracle و اسناد P12 هستند.
+- اجرای نصب wheel کاندید و آزمون‌های P12 در Windows و Linux: [CI شمارهٔ ۸](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50667703311).
+- Linux job `156344466262`: **۶۵/۶۵ PASS**. [لاگ](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50667703311/job/156344466262)
+- Windows job `156344466472`: **۶۵/۶۵ PASS**. [لاگ](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50667703311/job/156344466472)
+- هر دو lane wheel همین شاخه را ساختند و نصب کردند، import از `site-packages` را احراز کردند و آزمون‌های policy/HAR/legacy، cookie scope، فرم و binding، دو projection error case، observed-v1، grammar و اندازهٔ wire، TLS دقیق و XML را اجرا کردند. آزمون تازه شامل مرز موجود ۴۰۹۶ بایت و رد یک بایت بیش از آن است؛ سقف تازه‌ای تعریف نشده.
+- آزمون observed-v1 از receipt/send ثبت‌شده به‌عنوان oracle استفاده کرد؛ CookieJar و header خروجی دقیق را سنجید. این fixture/loopback evidence است، نه مشاهدهٔ زندهٔ بانک.
+- هیچ runtime، dependency، کد محصول، سیاست P08، PR22 یا ترافیک بانکی تغییر نکرد.
 
-## Crosswalk محدود P12
+## Crosswalk محدود
 
-| شناسه | مسیر / آزمون قابل بازتولید | نتیجهٔ این اجرا و مرز ادعا |
+| مورد | شاهد و نتیجه | باقی‌مانده و حد اعتبار |
 |---|---|---|
-| R01 | `read_cookies.py`; آزمون‌های `equal_known_attributes`، `conflicts_and_malformed_are_denied` و oracle observed-v1 | `BLOCKED` فقط برای پذیرش تکرار عین `HttpOnly`: frozen A10 با رفتار فعلی تعارض دارد و Q07/A10 هنوز pin اصلاح‌شده ندارد. هیچ نتیجه‌ای برای کل R01 یا E03.1/E03.2/U06 ثبت نمی‌شود. |
-| R02 | grammar wire و peer TLS دقیق | `GAP`: مسیر موجود نام wire را از slot جدا می‌کند؛ ماتریس کامل نام/اندازه و اتصال Host احراز نشده. |
-| R03 | quote/empty، lifecycle حذف و آزمون عدم echo مقدار خام | `GAP`: این زیرحالت‌ها شاهد دارند؛ چرخهٔ عمر کامل، redaction و مرزهای بودجه هنوز پوشش جامع ندارند. |
-| R04 | Pathهای missing/exact و تطبیق header jar | `GAP`: موارد آزموده‌شده pass؛ canonicalization و ترکیب کامل cross-feature باز است. |
-| R05 | آزمون binding/token فرم و طول دقیق body | `GAP`: byte/character semantics و همهٔ schema/placementهای موردنیاز باز است. |
-| R06 | آزمون XML encoding declaration، BOM، DTD و XInclude در چند encoding | `GAP`: این شاخه‌ها pass؛ تمام مسیرهای decode محصول و differential آن‌ها ثابت نشده‌اند. |
-| R07 | کنترل‌های HTML استاندارد، disabled/associated/submitter و normalization آزموده‌شده | `GAP`: آزمون‌های موجود static/fixture هستند؛ differential مرجع مرورگر پوشش ندارد. |
-| R08 | `test_explicit_relationship_budget_boundaries` و `test_host_accepts_larger_approved_relationship_table` | `PASS_WITHIN_SCOPE` برای گسترش و آماده‌سازی فرم تحت کنترل موجود؛ هیچ سقف یا سیاست P08 جدیدی ساخته نشد. سقف‌های سراسری و کار تجمعی خارج از این ادعا می‌مانند. |
-| R09 | legacy policy و attributeهای شناخته‌شده/ناشناخته در parser | `GAP`: رفتارهای آزموده‌شده pass؛ ماتریس کامل extension/partition/legacy باز است. |
-| R10 | آزمون دقیق `observed-v1` و header خروجی مرحله‌ای | `PASS_WITHIN_SCOPE` برای receive/state/send ثبت‌شده و عدم ورود slotهای ignore/خارج از allowlist به خروجی. ضرورت مستقل هر cookie نگه‌داشته‌شده هنوز اثبات نشده؛ کل R10 بسته نیست. |
-| R11 | HAR raw/ordered params، present-empty و عدم افشای raw malformed | `GAP`: partial-only، missing و empty در همهٔ نمایش‌ها با oracle مستقل کامل نشده. |
-| R12 | خروجی‌های خطای/diagnostic وابسته به Host | `GAP`: suite موجودی که این حالات را اجرا می‌کند به manifest ثابت `wheel-0.2.7.dev13` نیاز دارد و آن فایل در پایه نیست؛ در این lane اجرا نشد. challenge/errorهای واقعی و decoded pathها شاهد ندارند. |
+| R01 | `PASS_WITHIN_SCOPE` برای تصمیم محدود مالک: آزمون نصب‌شده ورودی تکراری bare `HttpOnly`، یک کوکی مؤثر در jar و header خروجی را تطبیق می‌دهد؛ آزمون‌های جداگانه شکل خراب/تعارض، legacy و scope را حفظ می‌کنند. معیار v1.1 و هش آن در رجیستر pin شد. | فقط همین زیررفتار؛ کل R01 و E03.1/E03.2/U06 بسته نیستند. |
+| R02 | `PASS_WITHIN_SCOPE`: grammar و اندازهٔ wire آزموده شد، از جمله مرز جاری ۴۰۹۶ بایت و رد یک بایت اضافه؛ slot و TLS peer دقیق نیز در آزمون‌های موجود بررسی شدند. | ماتریس کامل نام/اندازه و همهٔ تعامل‌های Host/slot بسته نیست. |
+| R03 | `PASS_WITHIN_SCOPE`: quoted/empty/long، boundary جاری و عدم echo مقدار malformed در مجموعهٔ اجراشده حضور دارند. | چرخهٔ عمر کامل و پوشش جامع redaction/بودجه ثابت نشده است. |
+| R04 | `PASS_WITHIN_SCOPE`: Pathهای نمونه و تطبیق scope/درخواست اجرا شدند. | canonicalization تمام شکل‌های نامعتبر، مرزهای همسایه و ترکیب کامل مسیرهای P12 اثبات نشده است. |
+| R05 | `PASS_WITHIN_SCOPE`: token/body دقیق، طول و lifetime binding با آزمون نصب‌شده اجرا شدند. | همهٔ محل‌ها و schemaهای واقعاً مصرف‌شده با oracle کامل تثبیت نشده‌اند. |
+| R06 | `PASS_WITHIN_SCOPE`: BOM، declaration، چند encoding و رد DTD/XInclude در مسیرهای آزموده‌شده PASS شدند. | تمام مسیرهای decode مصرف‌شده و differential جامع ادعا نمی‌شوند. |
+| R07 | `GAP`: کنترل‌های static/fixture، disabled/associated/submitter و normalization آزموده شدند. | مرجع مستقل مرورگر و differential واقعی در محیط فعلی در دسترس نبود؛ ادعای browser semantics نداریم. |
+| R08 | `PASS_WITHIN_SCOPE`: آزمون‌های موجود توسعهٔ جدول رابطهٔ فرم و پذیرش جدول بزرگ‌ترِ تأییدشده PASS شدند. | سیاست یا سقف تازه‌ای ایجاد نشد؛ این شاهد P08 را بازطراحی یا همهٔ هزینهٔ تجمعی را اثبات نمی‌کند. |
+| R09 | `PASS_WITHIN_SCOPE` برای رفتارهای legacy و extension موجود در آزمون‌های اجراشده؛ رفتار legacy دست‌نخورده ماند. | ماتریس کامل extension/partition/legacy خارج از بردارهای آزموده‌شده باز است. |
+| R10 | `PASS_WITHIN_SCOPE`: توالی observed-v1، receive/state/send و عدم ورود slotهای ignore/خارج از allowlist به header بازتولید شد. | ضرورت مستقل هر کوکی نگه‌داشته‌شده هنوز اثبات نشده است. |
+| R11 | `PASS_WITHIN_SCOPE`: raw/HAR presence، present-empty و malformed redaction اجرا شدند. | هم‌ارزی کامل absent/missing، partial-only و همهٔ نمایش‌های HAR با مرجع مستقل کامل نشده است. |
+| R12 | `PASS_WITHIN_SCOPE` برای دو projection error case موجود که در هر دو OS اجرا شدند. | Host-pinned diagnostics به manifest ثابت `wheel-0.2.7.dev13-manifest.json` نیاز دارد که در پایه موجود نیست؛ challenge/error واقعی بانک بررسی نشد و هیچ پاسخ خطایی موفقیت فرض نشد. |
 
-## معیار و تصمیم باز
+هر PASS بالا فقط به شاهد/بردار نام‌برده محدود است و status کلی R01–R12 را به قبولی requirement ارتقا نمی‌دهد.
 
-- رجیستر پایه `SECOND_PASS_R17_REGISTER.json` با blob `4683f660bf43a242ba237d542e2d765b878a9926` وضعیت خود را `SECOND_PASS_REGISTER_NOT_ACCEPTANCE` ثبت می‌کند. R01–R12 در آن `OPEN_PENDING_DETAILED_REVIEW` هستند؛ آزمون محدود، status خانواده را به‌تنهایی نمی‌بندد.
-- در پایه، برای A10 هیچ اصلاح canonical و مستقلاً pin‌شده‌ای پیدا نشد. متن Q07 در PR21 draft است و به‌عنوان معیار مصوب استفاده نشده. P03 فقط روش/جایگزینی identity آزمون را تصویب کرده و تعارض رفتار را حل نمی‌کند.
-- دلتا کمینهٔ R01 در [P12_Q07_A10_DELTA_v1.0.md](P12_Q07_A10_DELTA_v1.0.md) دو گزینه را ثبت می‌کند: پذیرش تکرار یکسان bare flags یا رد هر تکرار. تا بازبینی مستقل و تثبیت Q02، همین رفتار `BLOCKED` است.
-- E03.3 در رجیستر با هش تاریخی `7a9405bec62c3a4f94e0549e5907bb7f1ef0bd2caeecc3418282acfe96dfff95` هنوز `P06_EVIDENCE_INSUFFICIENT` است. پرونده می‌گوید CookieJar هم‌میزبان، دو browser top-level context را ثابت نمی‌کند. آزمون فعلی عمداً ادعای browser semantics ندارد. تصمیم محدود لازم برای بستن این مانع: **آیا مرجع مستقل مرورگر و دو context واقعی برای اثبات E03.3 فراهم می‌شود، یا E03.3 با معیار تاریخی فعلی باز می‌ماند تا چنین شاهدی مجاز شود؟** معیار تاریخی تغییر داده نشده است.
+## E03.3 و آمادگی ادغام
 
-## وضعیت رجیستر و PR
+در موجودی ابزار مرورگر، فقط یک browser instance متصل و contextهای آن قابل مشاهده بود؛ دو top-level browser context مستقلِ قابل اجرا همراه با مرجع مستقل oracle فراهم نبود. بنابراین E03.3 با معیار تاریخی SHA-256 `7a9405bec62c3a4f94e0549e5907bb7f1ef0bd2caeecc3418282acfe96dfff95` در `P06_EVIDENCE_INSUFFICIENT` باقی می‌ماند. runtime یا وابستگی تازه‌ای اضافه نشد.
 
-فیلد `p12` به رجیستر اصلی افزوده شده و همهٔ statusها، شاهدها، محدودیت‌ها و عدم promotion را نگه می‌دارد. PR مستقل P12 روی پایهٔ واقعی PR22 به‌صورت draft ساخته شده؛ ادغام، release، ترافیک بانکی و شروع P13 انجام نشده است. شرط پذیرش مستقل L3/مالک برقرار نشده؛ PR برای بررسی مستقل آماده است، اما برای پذیرش یا merge نهایی آماده اعلام نمی‌شود.
+**PR32 همچنان draft و ادغام‌نشده است.** مانع مستند ادغام، شاهد واقعی E03.3 طبق همان معیار تاریخی است؛ تفاوت A10 مانع نیست و معیار فعال R01 اکنون با تصمیم مالک همسو و pin شده است. باقی GAPهای ردیف‌ها و حدود شواهد در رجیستر ثبت شده‌اند؛ هیچ‌کدام به‌تنهایی به‌عنوان معیار تازه یا گیت جدید معرفی نشده‌اند. P13 آغاز نشده، چون PR32 هنوز ادغام نشده است.
 
 </div>
