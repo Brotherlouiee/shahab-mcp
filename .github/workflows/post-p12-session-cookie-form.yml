@@ -72,4 +72,4 @@ jobs:
             test_r17_valid_domain.CookieDomain.test_declared_encoding_and_bom \
             test_r17_valid_domain.CookieDomain.test_dtd_and_xinclude_still_denied_in_multiple_encodings \
             test_r17_valid_domain.CookieDomain.test_present_empty_is_not_absent \
-            test_r17_valid_domain.CookieDomain.test_malformed_raw_never_echoes_value
+            test_r17_valid_domain.HarPresence.test_malformed_raw_never_echoes_value
