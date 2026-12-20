@@ -25739,19 +25739,19 @@
         }
       },
       "R12": {
-        "status": "PASS_WITHIN_SCOPE",
+        "status": "GAP",
         "tests": [
           "test_r17_projection.Projection.test_schema_and_negative_error_cases",
           "test_r17_projection.Projection.test_xml_data_error_tag_not_protocol_fault"
         ],
-        "residual": "Two existing projection error tests executed; host-pinned diagnostics and reproducible bank challenge/error absent.",
+        "residual": "No reproducible P12 challenge/error vector; Host-pinned diagnostics manifest absent from base.",
         "execution": {
           "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
           "workflow_run": 50667703311,
           "linux": "65/65 PASS",
           "windows": "65/65 PASS",
           "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
-          "limit": "Two existing projection error tests executed; host-pinned diagnostics and reproducible bank challenge/error absent."
+          "limit": "The two selected projection error cases passed; they do not prove reproducible P12 challenge/error behavior. Host-pinned diagnostics require the absent fixed manifest."
         }
       }
     },
