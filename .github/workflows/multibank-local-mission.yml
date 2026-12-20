@@ -1,7 +1,7 @@
 name: Multibank local mission targeted tests
 on:
   push:
-    branches: [mission/multibank-agent-runtime, feat/authorized-live-read-host]
+    branches: [mission/multibank-agent-runtime, feat/authorized-live-read-host, fix/pr27-minimal-agent-transport]
     paths:
       - 'mcp core/scripts/mission_catalog.py'
       - 'mcp core/scripts/local_mission_server.py'
