@@ -1,0 +1,33 @@
+name: POST P11 R17 dynamic destination provenance
+on:
+  push:
+    branches: [mission/p11-r17-dynamic-provenance]
+    paths: ['mcp core/tests_candidate/test_r17_destination.py', '.github/workflows/post-p11-r17.yml']
+permissions:
+  contents: read
+jobs:
+  r17:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing locked dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          python -m pip check
+      - name: R17 dynamic provenance and Host denial vectors
+        run: python -I -B -m unittest -v test_r17_destination
