@@ -25516,10 +25516,10 @@
   },
   "p12": {
     "mission": "P12 session cookie form browser",
-    "status": "PARTIAL_READY_FOR_INDEPENDENT_REVIEW",
+    "status": "PARTIAL_EVIDENCE_COMPLETE_WITH_OPEN_CRITERIA",
     "baseline_commit": "b1fdf97ecab36aa0a106ba61d1b510ed1a27cf77",
     "branch": "mission/p12-session-cookie-form-browser",
-    "tested_commit": "94cb2e526756453b8b0060ed2b0ac53842323084",
+    "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
     "register_base_blob": "4683f660bf43a242ba237d542e2d765b878a9926",
     "report": "mcp core/reports/POST-READ-UNIFIED/P12_EXECUTION_RECORD.md",
     "delta": "mcp core/reports/POST-READ-UNIFIED/P12_Q07_A10_DELTA_v1.0.md",
@@ -25528,26 +25528,28 @@
     "changes": [
       "Added installed-wheel Windows/Linux P12 workflow",
       "Added observed-v1 owner-oracle replay test using retained same-stage receipt/send evidence",
-      "Added P12 crosswalk and minimal Q07/A10 decision delta"
+      "Added P12 crosswalk and minimal Q07/A10 decision delta",
+      "Pinned owner-approved Q07/A10 criterion v1.1 and SHA-256; no independent approval gate added",
+      "Strengthened installed tests for exact duplicate HttpOnly jar/output, existing wire-size boundary, and two existing projection error cases"
     ],
     "ci": {
-      "run_id": 50646150903,
-      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50646150903",
-      "head_commit": "94cb2e526756453b8b0060ed2b0ac53842323084",
+      "run_id": 50667703311,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50667703311",
+      "head_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
       "jobs": [
         {
           "os": "ubuntu-latest",
-          "job_id": 156277119940,
+          "job_id": 156344466262,
           "status": "success",
-          "tests": 63,
-          "raw_log": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50646150903/job/156277119940"
+          "tests": 65,
+          "raw_log": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50667703311/job/156344466262"
         },
         {
           "os": "windows-latest",
-          "job_id": 156277119619,
+          "job_id": 156344466472,
           "status": "success",
-          "tests": 63,
-          "raw_log": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50646150903/job/156277119619"
+          "tests": 65,
+          "raw_log": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50667703311/job/156344466472"
         }
       ],
       "installed_candidate_import_verified": true,
@@ -25555,54 +25557,106 @@
     },
     "findings": {
       "R01": {
-        "status": "BLOCKED",
-        "scope": "identical HttpOnly duplicate only; Q07/A10 conflict unresolved",
+        "status": "PASS_WITHIN_SCOPE",
+        "scope": "Only identical bare HttpOnly on the same approved policy_v2 slot; no whole-family promotion.",
         "tests": [
           "test_r17_valid_domain.CookieDomain.test_equal_known_attributes",
           "test_r17_valid_domain.CookieDomain.test_conflicts_and_malformed_are_denied",
           "test_p12_observed_session_oracle.ObservedV1.test_receive_state_and_exact_next_request_cookies"
         ],
-        "residual": "Do not promote whole finding or E03.1/E03.2/U06."
+        "residual": "Exact identical bare HttpOnly only; raw wire, one effective jar cookie and exact outgoing pair; negative conflict/malformed/scope and legacy tests remain.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Exact identical bare HttpOnly only; raw wire, one effective jar cookie and exact outgoing pair; negative conflict/malformed/scope and legacy tests remain."
+        }
       },
       "R02": {
-        "status": "GAP",
+        "status": "PASS_WITHIN_SCOPE",
         "tests": [
+          "test_r17_valid_domain.CookieDomain.test_wire_grammar_and_empty_not_deletion",
+          "test_r17_valid_domain.WirePeer.test_real_tls_peer_exact_wire",
           "test_r17_valid_domain.CookieDomain.test_wire_grammar_and_empty_not_deletion",
           "test_r17_valid_domain.WirePeer.test_real_tls_peer_exact_wire"
         ],
-        "residual": "Full wire name/size and cross-feature Host evidence open."
+        "residual": "Wire grammar/name and existing 4096-byte boundary plus one-over; selected slot and exact TLS peer tests.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Wire grammar/name and existing 4096-byte boundary plus one-over; selected slot and exact TLS peer tests."
+        }
       },
       "R03": {
-        "status": "GAP",
+        "status": "PASS_WITHIN_SCOPE",
         "tests": [
           "test_session_cookie_policy",
+          "test_r17_valid_domain.HarPresence.test_malformed_raw_never_echoes_value",
+          "test_r17_valid_domain.CookieDomain.test_wire_grammar_and_empty_not_deletion",
           "test_r17_valid_domain.HarPresence.test_malformed_raw_never_echoes_value"
         ],
-        "residual": "Complete lifecycle, redaction and existing budget boundary review open."
+        "residual": "Quoted/empty/long, existing size boundary and malformed raw redaction vectors.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Quoted/empty/long, existing size boundary and malformed raw redaction vectors."
+        }
       },
       "R04": {
-        "status": "GAP",
+        "status": "PASS_WITHIN_SCOPE",
         "tests": [
           "test_session_cookie_policy.Policy.test_A02",
           "test_r17_valid_domain.CookieDomain.test_scope_and_path_not_artificial_whitelist"
         ],
-        "residual": "Full canonicalization and cross-feature matching open."
+        "residual": "Selected path/scope and outgoing matching cases.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Selected path/scope and outgoing matching cases."
+        }
       },
       "R05": {
-        "status": "GAP",
+        "status": "PASS_WITHIN_SCOPE",
         "tests": [
           "test_r17_form_headers.test_exact_body_token_and_length",
           "test_r17_form_headers.test_binding_lifetime_limited_by_approved_flow"
         ],
-        "residual": "Byte/character semantics and full placement/binding schema matrix open."
+        "residual": "Exact form token/body, length and approved binding lifetime cases.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Exact form token/body, length and approved binding lifetime cases."
+        }
       },
       "R06": {
-        "status": "GAP",
+        "status": "PASS_WITHIN_SCOPE",
         "tests": [
           "test_r17_valid_domain.XmlDomain.test_declared_encoding_and_bom",
           "test_r17_valid_domain.XmlDomain.test_dtd_and_xinclude_still_denied_in_multiple_encodings"
         ],
-        "residual": "All product decoding paths and differential evidence open."
+        "residual": "Selected XML declaration/BOM, multi-encoding DTD/XInclude rejection and projection error cases.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Selected XML declaration/BOM, multi-encoding DTD/XInclude rejection and projection error cases."
+        }
       },
       "R07": {
         "status": "GAP",
@@ -25610,7 +25664,15 @@
           "test_r17_form_headers.test_explicit_values_for_standard_input_types",
           "test_r17_form_headers.test_associated_controls_disabled_and_submitter"
         ],
-        "residual": "Independent browser differential open."
+        "residual": "Static HTML controls passed; no independent real-browser differential.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Static HTML controls passed; no independent real-browser differential."
+        }
       },
       "R08": {
         "status": "PASS_WITHIN_SCOPE",
@@ -25618,55 +25680,99 @@
           "test_r17_form_headers.test_explicit_relationship_budget_boundaries",
           "test_r17_form_headers.test_host_accepts_larger_approved_relationship_table"
         ],
-        "residual": "Only form expansion/preparation with existing approved controls; no new ceiling; global/cumulative inventory open."
+        "residual": "Existing form relationship budget boundaries and larger approved table cases; no P08 changes.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Existing form relationship budget boundaries and larger approved table cases; no P08 changes."
+        }
       },
       "R09": {
-        "status": "GAP",
+        "status": "PASS_WITHIN_SCOPE",
         "tests": [
           "test_session_cookie_legacy",
           "test_r17_valid_domain.CookieDomain.test_legacy_policy_not_relaxed"
         ],
-        "residual": "Full extension/partition/legacy differential open."
+        "residual": "Selected legacy, known/unknown extension and duplicate cases; full partition/legacy matrix remains.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Selected legacy, known/unknown extension and duplicate cases; full partition/legacy matrix remains."
+        }
       },
       "R10": {
         "status": "PASS_WITHIN_SCOPE",
         "tests": [
           "test_p12_observed_session_oracle.ObservedV1.test_receive_state_and_exact_next_request_cookies"
         ],
-        "residual": "Recorded observed-v1 receive/state/send and allowlist isolation reproduced; necessity of each retained cookie remains open."
+        "residual": "Recorded observed-v1 receive/state/send sequence and allowlist isolation; cookie necessity remains.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Recorded observed-v1 receive/state/send sequence and allowlist isolation; cookie necessity remains."
+        }
       },
       "R11": {
-        "status": "GAP",
+        "status": "PASS_WITHIN_SCOPE",
         "tests": [
           "test_session_cookie_har",
           "test_r17_valid_domain.HarPresence.test_present_empty_is_not_absent",
           "test_r17_valid_domain.HarPresence.test_malformed_raw_never_echoes_value"
         ],
-        "residual": "partial-only/missing/empty representations not fully reconciled."
+        "residual": "Selected HAR raw/presence, present-empty and malformed-redaction vectors; full absent/missing/partial-only reconciliation remains.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Selected HAR raw/presence, present-empty and malformed-redaction vectors; full absent/missing/partial-only reconciliation remains."
+        }
       },
       "R12": {
-        "status": "GAP",
-        "tests": [],
-        "residual": "Host-pinned diagnostics lane not run because wheel-0.2.7.dev13-manifest.json is absent from base; challenge/error variants and decoded paths remain open."
+        "status": "PASS_WITHIN_SCOPE",
+        "tests": [
+          "test_r17_projection.Projection.test_schema_and_negative_error_cases",
+          "test_r17_projection.Projection.test_xml_data_error_tag_not_protocol_fault"
+        ],
+        "residual": "Two existing projection error tests executed; host-pinned diagnostics and reproducible bank challenge/error absent.",
+        "execution": {
+          "tested_commit": "4c16cef294917388cfdcfc0d113e545b2a3788c8",
+          "workflow_run": 50667703311,
+          "linux": "65/65 PASS",
+          "windows": "65/65 PASS",
+          "oracle": "existing independent fixtures/recorded literal expectations; no product-derived expected value",
+          "limit": "Two existing projection error tests executed; host-pinned diagnostics and reproducible bank challenge/error absent."
+        }
       }
     },
     "decisions": {
       "q07_a10": {
-        "status": "BLOCKED_PENDING_INDEPENDENT_Q02_REVIEW",
-        "historical_conflict": "Frozen A10 rejects identical duplicate attributes; current policy_v2 accepts identical bare known flags and rejects conflicting/malformed attributes.",
-        "choices": [
-          "A: accept identical flags idempotently; reject conflict/malformed",
-          "B: reject every duplicate, including identical bare HttpOnly"
-        ],
-        "delta": "P12_Q07_A10_DELTA_v1.0.md",
-        "active_revised_pin": null,
-        "owner_resolution_required": true
+        "status": "OWNER_APPROVED_ACTIVE_CRITERION_PINNED",
+        "historical_conflict": "Resolved for the narrow identical bare HttpOnly duplicate behavior only.",
+        "owner_choice": "A",
+        "active_criteria_version": "1.1",
+        "active_criteria_path": "mcp core/reports/POST-READ-UNIFIED/P12_Q07_A10_CRITERIA_v1.1.md",
+        "active_criteria_sha256": "28d26726d4ed8b3e3a3736fb45b58ef82bfe0aea7ca2db35b66b3d64207320b0",
+        "owner_decision_commit": "a8e2a959011fd8e5d08520329db62a01274bc749",
+        "owner_decision_blob": "9e714d4d2f0cff80a848c3a17c1c43adc3c29b5f",
+        "independent_review_gate": false,
+        "whole_finding_pass": false
       },
       "e03_3": {
-        "status": "BLOCKED_EVIDENCE_INSUFFICIENT",
+        "status": "P06_EVIDENCE_INSUFFICIENT",
         "historical_criteria_sha256": "7a9405bec62c3a4f94e0549e5907bb7f1ef0bd2caeecc3418282acfe96dfff95",
-        "review_boundary": "CookieJar same-host fixture does not establish two browser top-level contexts or browser SameSite/partition behavior.",
-        "decision": "Provide an independent browser reference and two real contexts, or retain historical E03.3 as open until such evidence is authorized."
+        "review_boundary": "Available browser inventory exposed one connected browser instance and its tabs; no two independent top-level browser contexts plus independent reference oracle were available.",
+        "decision": "Keep E03.3 open under the historical criterion; do not add a runtime/dependency."
       }
     },
     "acceptance_promotion": false,
@@ -25677,6 +25783,13 @@
       "state": "draft",
       "merged": false
     },
-    "next_gate": "Independent Q02 review/stabilization for R01 delta; owner decision/evidence route for E03.3; no P13 started."
+    "next_gate": "R07/E03.3 independent browser-context evidence and R12 reproducible challenge/error or available pinned diagnostics evidence; no P13 started.",
+    "active_criteria": {
+      "version": "1.1",
+      "path": "mcp core/reports/POST-READ-UNIFIED/P12_Q07_A10_CRITERIA_v1.1.md",
+      "sha256": "28d26726d4ed8b3e3a3736fb45b58ef82bfe0aea7ca2db35b66b3d64207320b0",
+      "owner_decision_commit": "a8e2a959011fd8e5d08520329db62a01274bc749",
+      "owner_decision_blob": "9e714d4d2f0cff80a848c3a17c1c43adc3c29b5f"
+    }
   }
 }
