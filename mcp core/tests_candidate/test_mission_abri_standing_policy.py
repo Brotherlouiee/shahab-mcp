@@ -60,6 +60,8 @@ def prepare(root, *, version=2, with_post=False):
             post = root / "post"
             post.mkdir()
             action = make_bundle(post, "tourism", 1, artifact())
+            post_tool = action["tool"].removeprefix("tourism_")
+            rows["tourism"]["tools"].append(post_tool)
             post_expiry = (datetime.now(timezone.utc)+timedelta(minutes=10)).isoformat()
             mission = dict(version=1, mission_id="multibank-fixture", expires=post_expiry,
                            artifact=artifact(), actions=[action], budget=dict(
@@ -166,7 +168,7 @@ class StandingPolicyTests(unittest.IsolatedAsyncioTestCase):
         bind = AsyncMock(side_effect=lambda bank: abri.AgentBinding(p.scope,bank))
         bridge = abri._AgentReadBridge(hosts, bind, 60, p)
         name = action["tool"].removeprefix("tourism_")
-        self.assertNotIn(name, p.available_get_tools("tourism"))
+        self.assertIn(name, p.available_get_tools("tourism"))
         self.assertIsNone(p.select_post("saman", name, action["arguments"]))
         self.assertIsNone(p.select_post("tourism", name, action["arguments"] | {"unapproved":True}))
         self.assertEqual(len(p.post_routes("tourism")), 1)
@@ -184,14 +186,14 @@ class StandingPolicyTests(unittest.IsolatedAsyncioTestCase):
                               params(folder, row["approval"], changed_parent=True)), \
                  patch("mcp.client.stdio.StdioServerParameters", side_effect=post_parameters):
                 await bridge.read("tourism", "services", {})
-                post = await bridge.read("tourism", name, action["arguments"])
+                post = await bridge.read("tourism", name, action["arguments"], "POST")
                 self.assertEqual(post["previous_get_accounting"]["technical"], "GET_ACCOUNTING_PASS")
                 self.assertEqual(post["result"]["data"]["items"], [{"code":"SYNTHETIC"}])
                 self.assertEqual(post["technical"]["status"], "LOCAL_TECHNICAL_CHECKS_PASS")
                 self.assertIsNone(bridge.lease)
                 self.assertFalse(p.post_routes("tourism"))
                 with self.assertRaisesRegex(product.LiveReadBlocked,"independent_approval_required"):
-                    await bridge.read("tourism", name, action["arguments"])
+                    await bridge.read("tourism", name, action["arguments"], "POST")
         finally:
             await bridge.shutdown()
         self.assertEqual(len(list((self.root/"post").glob("claimed-*"))), 1)
