@@ -1,7 +1,7 @@
 name: Multibank local mission targeted tests
 on:
   push:
-    branches: [mission/multibank-agent-runtime]
+    branches: [mission/multibank-agent-runtime, feat/authorized-live-read-host]
     paths:
       - 'mcp core/scripts/mission_catalog.py'
       - 'mcp core/scripts/local_mission_server.py'
@@ -9,6 +9,10 @@ on:
       - 'mcp core/scripts/offline_profile_development.py'
       - 'mcp core/scripts/public_get_session.py'
       - 'mcp core/scripts/unified_local_runtime.py'
+      - 'mcp core/scripts/authorized_live_read_host.py'
+      - 'mcp core/scripts/authorized_agent_mcp.py'
+      - 'mcp core/scripts/run_abri_tunnel_stdio.py'
+      - 'mcp core/scripts/inspect_abri_history.py'
       - 'mcp core/tests_candidate/test_mission*.py'
       - '.github/workflows/multibank-local-mission.yml'
 permissions:
