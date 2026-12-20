@@ -85,8 +85,11 @@ def resolve(rule,candidate):
         if field["kind"]=="integer":
             check(re.fullmatch(r"0|-?[1-9][0-9]*",value,re.ASCII))
             check(field["minimum"]<=int(value)<=field["maximum"])
-        else:
+        elif field["kind"]=="enum":
             check(value in field["values"])
+        else:
+            check(field["kind"]=="opaque" and all(ch.isprintable() for ch in value)
+                  and "\\" not in value)
     check(all(not field["required"] or name in seen for name,field in spec["fields"].items()))
     # Prevent encoded path normalization or URL-library rewriting.
     from .read_plan import wire_url
