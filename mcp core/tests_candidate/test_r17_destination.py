@@ -37,12 +37,18 @@ def data(n,next_value):
 class DynamicDestination(unittest.TestCase):
     def test_exact_three_requests_real_tls_peer(self):
         events=[]
+        parent_oracle=[]
         class Peer(http.server.BaseHTTPRequestHandler):
             def log_message(self,*a): pass
             def do_POST(self):
                 events.append((self.path,self.rfile.read(int(self.headers["Content-Length"]))))
                 n=len(events)
-                raw=json.dumps(data(n,["?page=37&sort=asc","/search?page=82&sort=asc",None][n-1])).encode()
+                next_value=["?page=37&sort=asc","/search?page=82&sort=asc",None][n-1]
+                raw=json.dumps(data(n,next_value),separators=(",",":")).encode()
+                # Independent oracle retains the exact parent bytes and the
+                # literal expected child URL; it never calls product resolve().
+                expected_child={1:SECOND,2:THIRD,3:None}[n]
+                parent_oracle.append(dict(raw=raw,extracted=json.loads(raw)["next"],expected_child=expected_child))
                 self.send_response(200)
                 self.send_header("Content-Type","application/json")
                 self.send_header("Content-Length",str(len(raw)))
@@ -81,6 +87,12 @@ class DynamicDestination(unittest.TestCase):
                 server.shutdown()
                 t.join()
         self.assertEqual(events,[("/search?page="+str(n)+"&sort=asc",b"{}") for n in (0,37,82)])
+        self.assertEqual([(x["extracted"],x["expected_child"]) for x in parent_oracle],
+                         [("?page=37&sort=asc",SECOND),("/search?page=82&sort=asc",THIRD),(None,None)])
+        self.assertEqual([x["raw"] for x in parent_oracle],
+                         [json.dumps(data(1,"?page=37&sort=asc"),separators=(",",":")).encode(),
+                          json.dumps(data(2,"/search?page=82&sort=asc"),separators=(",",":")).encode(),
+                          json.dumps(data(3,None),separators=(",",":")).encode()])
 
     def test_invalid_destinations_never_dispatch(self):
         for bad in ("https://outside.invalid/search?page=37&sort=asc",
@@ -124,6 +136,45 @@ class DynamicDestination(unittest.TestCase):
             config(p)["paging"]["dynamic"]["provenance"]="independent"
         with self.assertRaises(ValueError),exercise(lambda r:self.fail("unexpected dispatch"),change=independent):
             self.fail("unexpected authorization")
+
+    def test_opaque_cursor_is_canonical_and_host_authorized(self):
+        cursor="abc+/="
+        def change(p):
+            rule=config(p)
+            rule["paging"]["dynamic"]["fields"]["cursor"]={"kind":"opaque","required":False}
+        from urllib.parse import quote_plus
+        outputs=[data(1,"?page=37&sort=asc&cursor="+quote_plus(cursor,safe="~")),data(2,None)]
+        with exercise(lambda r:httpx.Response(200,json=outputs[len(sent)-1]),change=change) as (app,host,sent):
+            result=search(app)
+            from urllib.parse import quote_plus
+            expected=ROOT+"?page=37&sort=asc&cursor="+quote_plus(cursor,safe="~")
+            self.assertEqual(result.status,"ok")
+            self.assertEqual([str(r.url) for r in sent],[FIRST,expected])
+            self.assertEqual(host.reserved,0)
+
+    def test_opaque_cursor_uses_existing_query_byte_boundary(self):
+        def change(p):
+            rule=config(p)
+            rule["paging"]["dynamic"]["fields"]["cursor"]={"kind":"opaque","required":False}
+        from urllib.parse import quote_plus
+
+        # Existing query_bytes=48: base query (16) + cursor key (8) + value (24).
+        cursor="x"*24
+        next_value="?page=37&sort=asc&cursor="+quote_plus(cursor,safe="~")
+        with exercise(lambda r:httpx.Response(200,json=data(1,next_value) if len(sent)==1 else data(2,None)),
+                      change=change) as (app,host,sent):
+            result=search(app)
+            self.assertEqual(result.status,"ok")
+            self.assertEqual([str(r.url) for r in sent],[FIRST,ROOT+next_value])
+            self.assertEqual(host.reserved,0)
+
+        # One byte over the same approved query_bytes budget must not dispatch.
+        too_long="?page=37&sort=asc&cursor="+quote_plus("x"*25,safe="~")
+        with exercise(lambda r:httpx.Response(200,json=data(1,too_long)),change=change) as (app,host,sent):
+            with self.assertRaises(SourceError):
+                search(app)
+            self.assertEqual(len(sent),1)
+            self.assertEqual(host.reserved,0)
 
     def test_host_denies_forged_scope_body_or_reserve(self):
         for bad in ("origin","parent","version","body","reserve","missing","session","run","index"):

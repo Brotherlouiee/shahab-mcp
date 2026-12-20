@@ -864,8 +864,8 @@
         "line": 52,
         "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
       },
-      "status": "OPEN_PENDING_DETAILED_REVIEW",
-      "residual": "Trusted-worker same-endpoint bounded integer/enum; independent provenance, opaque cursor and production Host open.",
+      "status": "P11_SCOPED_SOURCE_AND_INSTALLED_EVIDENCE_COMPLETE; INDEPENDENT_L3_PENDING",
+      "residual": "No live bank GET/POST or live-response behavior was exercised; the connected launcher was discovery-only. Independent L3 review and owner acceptance remain open. Trusted-worker provenance mode remains the active runtime contract.",
       "priority": "P1",
       "p05": {
         "initial_finding_ref": {
@@ -906,7 +906,44 @@
         "action": "KEEP_OPEN_FOR_EXISTING_RESIDUAL_REVIEW",
         "q07": null,
         "static_defect_detail": null
-      }
+      },
+      "related_installed_test_ids": [
+        "test_r17_destination.DynamicDestination.test_exact_three_requests_real_tls_peer",
+        "test_r17_destination.DynamicDestination.test_host_denies_forged_scope_body_or_reserve",
+        "test_r17_destination.DynamicDestination.test_initial_and_later_cycle_terminate",
+        "test_r17_destination.DynamicDestination.test_invalid_destinations_never_dispatch",
+        "test_r17_destination.DynamicDestination.test_opaque_cursor_is_canonical_and_host_authorized",
+        "test_r17_destination.DynamicDestination.test_opaque_cursor_uses_existing_query_byte_boundary",
+        "test_r17_destination.DynamicDestination.test_query_budget_and_provenance"
+      ],
+      "installed_evidence": {
+        "run": 50640744414,
+        "source_head": "28f51d6ad8f8638b18e86d968c33a68f289754ce",
+        "platforms": {
+          "windows": {
+            "job": 156260172688,
+            "tests": 7,
+            "result": "success",
+            "wheel_installed": true,
+            "core_origin": "site-packages"
+          },
+          "linux": {
+            "job": 156260172547,
+            "tests": 7,
+            "result": "success",
+            "wheel_installed": true,
+            "core_origin": "site-packages"
+          }
+        },
+        "host_authorization": "Installed candidate exercised against the Host authorization harness, including canonical opaque cursor, exact existing query_bytes boundary, over-budget no-dispatch, invalid destination denial and forged scope/parent/body/reserve/session/run/index denial vectors.",
+        "launcher_discovery": {
+          "runtime": "shahab-unified-local",
+          "standard_tools": 15,
+          "mode": "DISCOVERY_ONLY",
+          "bank_dispatch": false
+        }
+      },
+      "action": "INDEPENDENT_L3_REVIEW_OF_SCOPED_P11_EVIDENCE"
     },
     {
       "id": "R18",
@@ -25379,5 +25416,93 @@
       "target_branch": "mission/post-r17-valid-domain-implementation",
       "note": "Merged at the owner's explicit instruction after successful Linux/Windows CI. No GitHub review was recorded; this is not represented as an independent L3 review."
     }
+  },
+  "p11": {
+    "mission": "P11/R17 dynamic destination provenance",
+    "status": "PARTIAL",
+    "baseline_commit": "290dc0e301d50bfcbe21ad9aaa16c0b615950525",
+    "requirement_ids": [
+      "A02.3",
+      "F03.2",
+      "U06",
+      "U07"
+    ],
+    "reused_tests": [
+      "test_r17_destination.DynamicDestination.test_exact_three_requests_real_tls_peer",
+      "test_r17_destination.DynamicDestination.test_invalid_destinations_never_dispatch",
+      "test_r17_destination.DynamicDestination.test_host_denies_forged_scope_body_or_reserve",
+      "test_r17_destination.DynamicDestination.test_query_budget_and_provenance"
+    ],
+    "changes": [
+      "Extend real TLS parent fixture with retained raw parent-response bytes, independently extracted next values and literal expected child URLs; oracle does not call product resolver.",
+      "Add isolated Windows/Linux workflow for the R17 candidate suite.",
+      "Support opaque cursor query values under existing aggregate query_bytes bound and canonical query encoding; retain Host destination authorization and secret checks for non-cursor fields."
+    ],
+    "criterion_status": {
+      "response_to_destination": "PASS — source-candidate response-to-destination oracle passed on Windows and Linux in workflow 50633621670; retained parent response bytes and literal expected child URL comparison.",
+      "host_independent_authorization": "PASS for installed-candidate Core plus Host authority harness on Windows/Linux in workflow 50639878487. The runtime discovery was DISCOVERY_ONLY; no live bank dispatch/read is claimed.",
+      "negative_no_dispatch": "PASS — invalid destination vectors did not dispatch on Windows and Linux in workflow 50633621670.",
+      "opaque_cursor": "PASS for canonical opaque cursor through installed-candidate Host-authorized path on Windows/Linux under the existing query_bytes budget; no additional ceiling. Query-budget boundary is separately covered by the same run.",
+      "installed_host": "PASS_WITH_EVIDENCE for clean installed candidate and Host authorization harness on both OS; production launcher discovery returned the 15 standard tools in DISCOVERY_ONLY mode. Live-read behavior remains untested.",
+      "opaque_cursor_query_budget": "PASS — installed-wheel Host-authorized route accepts the query at the existing 48-byte fixture budget and rejects one byte over before dispatch on Windows/Linux in workflow 50640744414."
+    },
+    "limitations": [
+      "No live bank GET/POST was executed; launcher discovery was DISCOVERY_ONLY. No live-response behavior is claimed.",
+      "Independent L3 review and owner acceptance have not been performed."
+    ],
+    "execution_evidence": {
+      "run": 50640744414,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50640744414",
+      "windows": {
+        "job": 156260172688,
+        "tests": 7,
+        "result": "success",
+        "raw": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50640744414/job/156260172688"
+      },
+      "linux": {
+        "job": 156260172547,
+        "tests": 7,
+        "result": "success",
+        "raw": "https://github.com/Brotherlouiee/shahab-mcp/actions/runs/50640744414/job/156260172547"
+      },
+      "installed_candidate": "Both CI lanes build and install a clean candidate wheel, verify shahab_mcp_core imports from site-packages, then execute the R17 suite against Host authorization harness.",
+      "host_discovery": {
+        "runtime": "shahab-unified-local",
+        "status": "ok",
+        "mode": "DISCOVERY_ONLY",
+        "bank_dispatch_enabled": false,
+        "standard_tool_count": 15,
+        "live_bank_read": false
+      },
+      "oracle": "Real TLS fixture preserves exact parent response bytes and literal expected next destination; oracle does not call product resolver.",
+      "opaque_cursor": "Canonical opaque cursor and exact 48-byte query boundary pass on the installed wheel; 49-byte query is rejected before the second dispatch on both OS.",
+      "root_cause": "The test fixture indexed responses with len(sent) after request append, so the first response was the terminal response. Fixed to len(sent)-1. Product cursor implementation was not the cause.",
+      "remaining": [
+        "No live bank GET was executed; launcher discovery has zero GET/POST sessions. Production live-read behavior is therefore not claimed.",
+        "Independent L3 and owner acceptance not performed."
+      ],
+      "source_head": "28f51d6ad8f8638b18e86d968c33a68f289754ce",
+      "tests": {
+        "windows": [
+          "test_exact_three_requests_real_tls_peer",
+          "test_host_denies_forged_scope_body_or_reserve",
+          "test_initial_and_later_cycle_terminate",
+          "test_invalid_destinations_never_dispatch",
+          "test_opaque_cursor_is_canonical_and_host_authorized",
+          "test_opaque_cursor_uses_existing_query_byte_boundary",
+          "test_query_budget_and_provenance"
+        ],
+        "linux": [
+          "test_exact_three_requests_real_tls_peer",
+          "test_host_denies_forged_scope_body_or_reserve",
+          "test_initial_and_later_cycle_terminate",
+          "test_invalid_destinations_never_dispatch",
+          "test_opaque_cursor_is_canonical_and_host_authorized",
+          "test_opaque_cursor_uses_existing_query_byte_boundary",
+          "test_query_budget_and_provenance"
+        ]
+      }
+    },
+    "pr": 30
   }
 }

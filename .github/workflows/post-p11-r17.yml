@@ -1,0 +1,42 @@
+name: POST P11 R17 dynamic destination provenance
+on:
+  push:
+    branches: [mission/p11-r17-dynamic-provenance]
+    paths: ['mcp core/src/shahab_mcp_core/read_destination.py', 'mcp core/src/shahab_mcp_core/read_plan.py', 'mcp core/tests_candidate/test_r17_destination.py', '.github/workflows/post-p11-r17.yml']
+permissions:
+  contents: read
+jobs:
+  r17:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing locked dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          python -m pip check
+      - name: Build and install candidate wheel
+        run: |
+          rm -rf dist
+          python -m pip wheel --no-deps . --wheel-dir dist
+          python -m pip install --no-deps --force-reinstall dist/*.whl
+      - name: Pin Host harness imports and verify installed Core
+        run: |
+          python -c "import site; from pathlib import Path; root=Path.cwd(); (Path(site.getsitepackages()[0])/'shahab_p11_host_harness.pth').write_text('\\n'.join(str(root/x) for x in ('scripts','tests_candidate'))+'\\n',encoding='utf-8')"
+          python -I -c "import shahab_mcp_core, test_wire, pathlib; assert 'site-packages' in str(pathlib.Path(shahab_mcp_core.__file__).resolve()); print(shahab_mcp_core.__file__)"
+      - name: Installed Core with Host authorization and provenance vectors
+        run: python -I -B -m unittest -v test_r17_destination

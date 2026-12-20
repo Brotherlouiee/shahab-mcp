@@ -40,12 +40,16 @@ def validate(rule,step,domains):
             check(set(field)=={"kind","required","minimum","maximum"}
                   and type(field["minimum"]) is int and type(field["maximum"]) is int
                   and field["minimum"]<=field["maximum"])
-        else:
-            check(kind=="enum" and set(field)=={"kind","required","values"}
+        elif kind=="enum":
+            check(set(field)=={"kind","required","values"}
                   and type(field["values"]) is list and bool(field["values"])
                   and all(type(v) is str and all(ch.isprintable() for ch in v) and "%" not in v
                           and "\\" not in v for v in field["values"])
                   and len(set(field["values"]))==len(field["values"]))
+        else:
+            # Opaque values use the existing aggregate query_bytes bound and
+            # still pass canonical URL validation plus Host authorization.
+            check(kind=="opaque" and set(field)=={"kind","required"})
     endpoint(step["url"],domains)
     check(resolve(rule,step["url"])==step["url"])
 
@@ -81,8 +85,11 @@ def resolve(rule,candidate):
         if field["kind"]=="integer":
             check(re.fullmatch(r"0|-?[1-9][0-9]*",value,re.ASCII))
             check(field["minimum"]<=int(value)<=field["maximum"])
-        else:
+        elif field["kind"]=="enum":
             check(value in field["values"])
+        else:
+            check(field["kind"]=="opaque" and all(ch.isprintable() for ch in value)
+                  and "\\" not in value)
     check(all(not field["required"] or name in seen for name,field in spec["fields"].items()))
     # Prevent encoded path normalization or URL-library rewriting.
     from .read_plan import wire_url
