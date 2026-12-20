@@ -25419,7 +25419,7 @@
   },
   "p11": {
     "mission": "P11/R17 dynamic destination provenance",
-    "status": "PARTIAL",
+    "status": "PARTIAL_MERGED_INTO_PR22; INDEPENDENT_L3_PENDING",
     "baseline_commit": "290dc0e301d50bfcbe21ad9aaa16c0b615950525",
     "requirement_ids": [
       "A02.3",
@@ -25503,6 +25503,15 @@
         ]
       }
     },
-    "pr": 30
+    "pr": 30,
+    "integration": {
+      "pr": 30,
+      "url": "https://github.com/Brotherlouiee/shahab-mcp/pull/30",
+      "merged": true,
+      "merge_commit": "04bb9f7a3b48a0322848bd73db266a4492adfd3a",
+      "target_branch": "mission/post-r17-valid-domain-implementation",
+      "owner_instruction": "Owner explicitly directed merge after verifying the issue was resolved and PR was mergeable.",
+      "note": "Integration into the PR22 mission branch is complete. This does not claim independent L3 review, live bank read, or merge of PR22 into PR20/main."
+    }
   }
 }
