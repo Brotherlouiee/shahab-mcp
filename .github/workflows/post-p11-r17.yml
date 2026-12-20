@@ -2,7 +2,7 @@ name: POST P11 R17 dynamic destination provenance
 on:
   push:
     branches: [mission/p11-r17-dynamic-provenance]
-    paths: ['mcp core/src/shahab_mcp_core/read_destination.py', 'mcp core/tests_candidate/test_r17_destination.py', '.github/workflows/post-p11-r17.yml']
+    paths: ['mcp core/src/shahab_mcp_core/read_destination.py', 'mcp core/src/shahab_mcp_core/read_plan.py', 'mcp core/tests_candidate/test_r17_destination.py', '.github/workflows/post-p11-r17.yml']
 permissions:
   contents: read
 jobs:
