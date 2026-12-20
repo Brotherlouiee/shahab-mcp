@@ -864,8 +864,8 @@
         "line": 52,
         "commit": "2ea6ef83d5a0d7804f22810b3829075f70b4d1fe"
       },
-      "status": "OPEN_PENDING_DETAILED_REVIEW",
-      "residual": "Trusted-worker same-endpoint bounded integer/enum; independent provenance, opaque cursor and production Host open.",
+      "status": "P11_SCOPED_SOURCE_AND_INSTALLED_EVIDENCE_COMPLETE; INDEPENDENT_L3_PENDING",
+      "residual": "No live bank GET/POST or live-response behavior was exercised; the connected launcher was discovery-only. Independent L3 review and owner acceptance remain open. Trusted-worker provenance mode remains the active runtime contract.",
       "priority": "P1",
       "p05": {
         "initial_finding_ref": {
@@ -906,7 +906,43 @@
         "action": "KEEP_OPEN_FOR_EXISTING_RESIDUAL_REVIEW",
         "q07": null,
         "static_defect_detail": null
-      }
+      },
+      "related_installed_test_ids": [
+        "test_r17_destination.DynamicDestination.test_exact_three_requests_real_tls_peer",
+        "test_r17_destination.DynamicDestination.test_host_denies_forged_scope_body_or_reserve",
+        "test_r17_destination.DynamicDestination.test_initial_and_later_cycle_terminate",
+        "test_r17_destination.DynamicDestination.test_invalid_destinations_never_dispatch",
+        "test_r17_destination.DynamicDestination.test_opaque_cursor_is_canonical_and_host_authorized",
+        "test_r17_destination.DynamicDestination.test_query_budget_and_provenance"
+      ],
+      "installed_evidence": {
+        "run": 50639878487,
+        "source_head": "41856eb43be9b58e771f32b19cc2e12e41728d27",
+        "platforms": {
+          "windows": {
+            "job": 156257437336,
+            "tests": 6,
+            "result": "success",
+            "wheel_installed": true,
+            "core_origin": "site-packages"
+          },
+          "linux": {
+            "job": 156257437637,
+            "tests": 6,
+            "result": "success",
+            "wheel_installed": true,
+            "core_origin": "site-packages"
+          }
+        },
+        "host_authorization": "Installed candidate exercised against the Host authorization harness, including canonical opaque cursor, invalid destination denial and forged scope/parent/body/reserve/session/run/index denial vectors.",
+        "launcher_discovery": {
+          "runtime": "shahab-unified-local",
+          "standard_tools": 15,
+          "mode": "DISCOVERY_ONLY",
+          "bank_dispatch": false
+        }
+      },
+      "action": "INDEPENDENT_L3_REVIEW_OF_SCOPED_P11_EVIDENCE"
     },
     {
       "id": "R18",
@@ -25403,14 +25439,14 @@
     ],
     "criterion_status": {
       "response_to_destination": "PASS — source-candidate response-to-destination oracle passed on Windows and Linux in workflow 50633621670; retained parent response bytes and literal expected child URL comparison.",
-      "host_independent_authorization": "PASS — existing Host denial vectors for forged scope, parent, body, session, run, index and reserve passed on Windows and Linux in workflow 50633621670. Production Host evidence remains open.",
+      "host_independent_authorization": "PASS for installed-candidate Core plus Host authority harness on Windows/Linux in workflow 50639878487. The runtime discovery was DISCOVERY_ONLY; no live bank dispatch/read is claimed.",
       "negative_no_dispatch": "PASS — invalid destination vectors did not dispatch on Windows and Linux in workflow 50633621670.",
-      "opaque_cursor": "PASS_WITH_EVIDENCE: installed-candidate wheel test exercises canonical opaque query value through Host-authorized R17 path; no new ceiling, query_bytes is existing.",
-      "installed_host": "PASS_WITH_EVIDENCE for installed candidate Core plus Host authority harness on Windows/Linux and production launcher discovery (15 tools, discovery-only); live bank read remains untested."
+      "opaque_cursor": "PASS for canonical opaque cursor through installed-candidate Host-authorized path on Windows/Linux under the existing query_bytes budget; no additional ceiling.",
+      "installed_host": "PASS_WITH_EVIDENCE for clean installed candidate and Host authorization harness on both OS; production launcher discovery returned the 15 standard tools in DISCOVERY_ONLY mode. Live-read behavior remains untested."
     },
     "limitations": [
-      "No live bank GET was executed; launcher discovery has zero GET/POST sessions. No live-response production acceptance is claimed.",
-      "Independent L3 not performed."
+      "No live bank GET/POST was executed; launcher discovery was DISCOVERY_ONLY. No live-response behavior is claimed.",
+      "Independent L3 review and owner acceptance have not been performed."
     ],
     "execution_evidence": {
       "run": 50639878487,
@@ -25443,7 +25479,25 @@
         "No live bank GET was executed; launcher discovery has zero GET/POST sessions. Production live-read behavior is therefore not claimed.",
         "Independent L3 and owner acceptance not performed."
       ],
-      "source_head": "41856eb43be9b58e771f32b19cc2e12e41728d27"
+      "source_head": "41856eb43be9b58e771f32b19cc2e12e41728d27",
+      "tests": {
+        "windows": [
+          "test_exact_three_requests_real_tls_peer",
+          "test_host_denies_forged_scope_body_or_reserve",
+          "test_initial_and_later_cycle_terminate",
+          "test_invalid_destinations_never_dispatch",
+          "test_opaque_cursor_is_canonical_and_host_authorized",
+          "test_query_budget_and_provenance"
+        ],
+        "linux": [
+          "test_exact_three_requests_real_tls_peer",
+          "test_host_denies_forged_scope_body_or_reserve",
+          "test_initial_and_later_cycle_terminate",
+          "test_invalid_destinations_never_dispatch",
+          "test_opaque_cursor_is_canonical_and_host_authorized",
+          "test_query_budget_and_provenance"
+        ]
+      }
     },
     "pr": 30
   }
