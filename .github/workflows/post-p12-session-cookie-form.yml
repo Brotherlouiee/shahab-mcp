@@ -12,6 +12,7 @@ on:
       - 'mcp core/tests_candidate/test_p12_observed_session_oracle.py'
       - 'mcp core/tests_candidate/test_post_v3_cookie_scope.py'
       - 'mcp core/tests_candidate/test_r17_form_headers.py'
+      - 'mcp core/tests_candidate/test_r17_projection.py'
       - 'mcp core/tests_candidate/test_r17_live_observed_stdio.py'
       - 'mcp core/tests_candidate/test_r17_valid_domain.py'
       - 'mcp core/reports/POST-READ-UNIFIED/session-cookie-v3/**'
@@ -59,6 +60,8 @@ jobs:
             test_session_cookie_legacy \
             test_post_v3_cookie_scope \
             test_r17_form_headers \
+            test_r17_projection.Projection.test_schema_and_negative_error_cases \
+            test_r17_projection.Projection.test_xml_data_error_tag_not_protocol_fault \
             test_p12_observed_session_oracle \
             test_r17_valid_domain.CookieDomain.test_equal_known_attributes \
             test_r17_valid_domain.CookieDomain.test_wire_grammar_and_empty_not_deletion \
