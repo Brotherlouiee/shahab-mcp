@@ -53,10 +53,11 @@ def _tree(value, spec):
 
 
 def encode(kind, value, spec):
-    from .read_fields import schema_validator
+    from .read_fields import schema_validator, require_schema_instance
     check(set(value) == {"method","params"} and value["method"] == spec["method"])
     args = _tree(value["params"], spec)
-    check(type(args) is list and schema_validator(spec["parameters"]).is_valid(args))
+    check(type(args) is list)
+    require_schema_instance(schema_validator(spec["parameters"]), args)
     method = spec["method"]
     if kind == "burlap":
         root = ET.Element("burlap:call")
@@ -86,7 +87,7 @@ def encode(kind, value, spec):
 
 
 def decode(kind, raw, spec):
-    from .read_fields import schema_validator
+    from .read_fields import schema_validator, require_schema_instance
     if kind == "burlap":
         value = _burlap(raw, spec)
     elif kind == "hessian1":
@@ -98,7 +99,7 @@ def decode(kind, raw, spec):
         except (BaseError, OSError, StructError, IndexError) as exc:
             raise ValueError("invalid_amf") from exc
     result = _tree(value, spec)
-    check(schema_validator(spec["result"]).is_valid(result))
+    require_schema_instance(schema_validator(spec["result"]), result)
     return result
 
 

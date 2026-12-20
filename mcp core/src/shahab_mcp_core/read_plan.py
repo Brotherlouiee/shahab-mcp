@@ -553,7 +553,7 @@ def _validate_plan(r, domains, limit):
                 spec = schema["properties"][name]
                 if extended:
                     if not active() or guarded():
-                        check(read_fields.schema_validator(schema).evolve(schema=spec).is_valid(r["filters"][key]))
+                        read_fields.require_schema_instance(read_fields.schema_validator(schema).evolve(schema=spec), r["filters"][key])
                 else:
                     _validate(spec, r["filters"][key], codec["kind"], [1024], 1)
                 if key == "sort":

@@ -265,7 +265,14 @@ def project(doc, profile, mime, caps=None):
     if "schema" in profile:
         from .read_fields import schema_validator
         validator=schema_validator(profile["schema"])
-        if any(not validator.is_valid(row) or any(
+        from .read_schema import active
+        from .read_fields import require_schema_instance
+        if active():
+            for row in mapped:
+                require_schema_instance(validator, row)
+                if any(type(v) not in (str,int,float,bool,type(None)) for v in row.values()):
+                    return "error", []
+        elif any(not validator.is_valid(row) or any(
                 type(v) not in (str,int,float,bool,type(None)) for v in row.values()) for row in mapped):
             return "error", []
         return ("ok" if mapped else "not_found"),mapped

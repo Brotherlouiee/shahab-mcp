@@ -160,7 +160,7 @@ def _error_gate(doc,profile,mime):
             stack.extend((child,path+(child.tag,)) for child in node)
 
 def project(doc,profile,mime,caps):
-    from .read_fields import schema_validator
+    from .read_fields import schema_validator, require_schema_instance
     _error_gate(doc,profile,mime)
     if mime=="application/json":
         rows=locate(doc,profile["path"])
@@ -193,7 +193,7 @@ def project(doc,profile,mime,caps):
                 if mime in XML_MEDIA:
                     value=scalar(value)
             values[dest]=value
-        check(validator.is_valid(values))
+        require_schema_instance(validator, values)
         mapped.append(values)
     return "ok",mapped
 

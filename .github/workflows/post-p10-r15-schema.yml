@@ -2,6 +2,7 @@ name: POST P10 R15 JSON Schema probes
 on:
   push:
     branches: [mission/p10-r15-json-schema]
+    paths: ['mcp core/src/**', 'mcp core/scripts/**', 'mcp core/tests_candidate/**', '.github/workflows/post-p10-r15-schema.yml']
 permissions:
   contents: read
 jobs:
