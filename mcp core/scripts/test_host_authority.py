@@ -216,7 +216,7 @@ class Host:
     def remaining(self):
         return min(self.end-time.monotonic(), expiry(self.p["expires"])-time.time())
 
-    def _c02(self, ref, op, verb, url, size, limit, timeout):
+    def _c02(self, ref, op, verb, url, size, limit, timeout, body_hash):
         """One negative-only check inside the locked host reservation.
 
         The operator pins the backend public key in the reviewed policy.
@@ -235,7 +235,7 @@ class Host:
                 challenge = dict(protocol="c02-v1", nonce=uuid4().hex,
                                  run=self.p["run_id"], mission=self.p["mission_id"],
                                  bank=self.p["bank_id"], index=self.requests+1,
-                                 operation=op, method=verb, size=size, ceiling=limit,
+                                 operation=op, method=verb, size=size, ceiling=limit, body_hash=body_hash,
                                  destination=hashlib.sha256(url.encode()).hexdigest())
                 publish(root/"check.json", challenge, until)
                 reply = root/"continue.sig"
@@ -526,7 +526,7 @@ class Host:
                     or a["identity"] != wire_digest(verb,url,mime,accept,a["body_hash"],protected,scope)):
                 return False
             grant = uuid4().hex
-            state.update(phase="held", grant=grant, identity=a["identity"], size=a["size"])
+            state.update(phase="held", grant=grant, identity=a["identity"], size=a["size"], body_hash=a["body_hash"])
             if dynamic:
                 state["resolved_destination"]=destination
                 state.setdefault("destinations",set()).add(destination)
@@ -636,7 +636,10 @@ class Host:
             self.pending.pop(owner, None)
             ref = p.get("approval_ref", "")
             if str(ref).strip().lower().startswith("c02"):
-                if (not self._c02(ref, op, verb, url, size, limit, timeout)
+                if not v2 and (verb != "GET" or size != 0):
+                    return False
+                body_hash = self.flows[owner]["body_hash"] if v2 else hashlib.sha256(b"").hexdigest()
+                if (not self._c02(ref, op, verb, url, size, limit, timeout, body_hash)
                         or timeout > self.remaining()
                         or (expected and time.time() + (0 if v2 else timeout) > expected[5])
                         or (not expected and url not in p["seeds"]
