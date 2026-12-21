@@ -216,6 +216,40 @@ class Host:
     def remaining(self):
         return min(self.end-time.monotonic(), expiry(self.p["expires"])-time.time())
 
+    def _c02(self, ref, op, verb, url, size, limit, timeout, body_hash):
+        """One negative-only check inside the locked host reservation.
+
+        The operator pins the backend public key in the reviewed policy.
+        The private audit directory is shared only with the local backend.
+        No worker selects a path, key, or network endpoint.
+        """
+        try:
+            from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+            if not re.fullmatch(r"c02-v1:[0-9a-f]{64}", ref):
+                return False
+            key = Ed25519PublicKey.from_public_bytes(bytes.fromhex(ref[7:]))
+            until = time.monotonic() + min(1.0, self.remaining(), timeout)
+            with tempfile.TemporaryDirectory(dir=self.audit.parent, prefix="c02-") as folder:
+                root = Path(folder)
+                challenge = dict(protocol="c02-v1", nonce=uuid4().hex,
+                                 run=self.p["run_id"], mission=self.p["mission_id"],
+                                 bank=self.p["bank_id"], index=self.requests+1,
+                                 operation=op, method=verb, size=size, ceiling=limit, body_hash=body_hash,
+                                 destination=hashlib.sha256(url.encode()).hexdigest())
+                publish(root/"check.json", challenge, until)
+                reply = root/"continue.sig"
+                while not reply.exists():
+                    if self.stopped.is_set() or time.monotonic() >= until:
+                        return False
+                    time.sleep(0.005)
+                with reply.open("rb") as stream:
+                    signature = stream.read(65)
+                key.verify(signature, json.dumps(challenge, sort_keys=True, separators=(",", ":")).encode())
+            return time.monotonic() < until and not self.stopped.is_set()
+        except Exception:
+            return False
+
     def channel(self):
         # EV04 file IPC, private mailbox per worker with strictly ordered RPCs.
         folder = tempfile.TemporaryDirectory(prefix="mcp-host-")
@@ -492,7 +526,7 @@ class Host:
                     or a["identity"] != wire_digest(verb,url,mime,accept,a["body_hash"],protected,scope)):
                 return False
             grant = uuid4().hex
-            state.update(phase="held", grant=grant, identity=a["identity"], size=a["size"])
+            state.update(phase="held", grant=grant, identity=a["identity"], size=a["size"], body_hash=a["body_hash"])
             if dynamic:
                 state["resolved_destination"]=destination
                 state.setdefault("destinations",set()).add(destination)
@@ -592,6 +626,7 @@ class Host:
                     and number(timeout) and timeout <= self.remaining()
                     and self.requests < p["requests"] and self.used+self.reserved+limit <= p["total_bytes"]):
                 return False
+            expected = None
             if v2 or not (op == SEED and verb == "GET" and size == 0 and (url in p["seeds"] or self.catalog_allowed(url, limit, timeout, owner=owner))):
                 expected = self.pending.pop(owner, None)
                 if not expected or expected[:4] != (op,url,verb,size) or limit > expected[4]:
@@ -599,6 +634,18 @@ class Host:
                 if time.time() + (0 if v2 else timeout) > expected[5]:
                     return False
             self.pending.pop(owner, None)
+            ref = p.get("approval_ref", "")
+            if str(ref).strip().lower().startswith("c02"):
+                if not v2 and (verb != "GET" or size != 0):
+                    return False
+                body_hash = self.flows[owner]["body_hash"] if v2 else hashlib.sha256(b"").hexdigest()
+                if (not self._c02(ref, op, verb, url, size, limit, timeout, body_hash)
+                        or timeout > self.remaining()
+                        or (expected and time.time() + (0 if v2 else timeout) > expected[5])
+                        or (not expected and url not in p["seeds"]
+                            and not self.catalog_allowed(url, limit, timeout, owner=owner))):
+                    self.log("c02_denied", index=self.requests+1)
+                    return False
             token = uuid4().hex
             if v2:
                 self.flows[owner]["phase"] = "active"
