@@ -94,6 +94,8 @@ class TrustedExtensions(unittest.TestCase):
         options["media_type"] = "application/x-unknown"
         with self.assertRaises(ValueError):
             pack("opaque", "AA==", options)
+        with self.assertRaises(ValueError):
+            mime({"format": "opaque", "media": "application/octet-stream", "options": options})
         options["media_type"] = "application/octet-stream"
         with self.assertRaises(ValueError):
             pack("json", "{}", options)
@@ -112,6 +114,12 @@ class TrustedExtensions(unittest.TestCase):
             parse_manifest(b'{"contract_version":1,"contract_version":1,"extensions":[]}')
         with self.assertRaises(ValueError):
             parse_manifest(b'{"contract_version":2,"extensions":[]}')
+        invalid_version = dict(entry, contract_version=2)
+        with self.assertRaises(ValueError):
+            parse_manifest(serialize_manifest([invalid_version]))
+        invalid_capability = dict(entry, capabilities=["decode", "execute"])
+        with self.assertRaises(ValueError):
+            parse_manifest(serialize_manifest([invalid_capability]))
 
     def test_malicious_code_fields_are_data_rejected_without_import_or_io(self):
         attacks = [
