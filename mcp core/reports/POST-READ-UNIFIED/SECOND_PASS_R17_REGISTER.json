@@ -25885,5 +25885,151 @@
     },
     "head": "9f37f442fcd4cb2ec6d1aa3f94a19d4c946bc4fd",
     "no_live_bank_traffic": true
+  },
+  "p13": {
+    "status": "PASS_WITHIN_SCOPE",
+    "scope": "Q26 P13 trusted codec/protocol extension manifest and registry, limited by the attached P13 v1.0 prompt.",
+    "base_commit": "7623e2bae24c4f0a508e7ee2f4d3a99bc9f9d534",
+    "tested_code_commit": "bed48517b13a2859d1fecc82cc774d70451aba8b",
+    "branch": "mission/p13-codec-protocol-extensibility",
+    "pull_request": 34,
+    "denominator_and_existing_criterion_hashes": "UNCHANGED",
+    "acceptance_crosswalk": [
+      {
+        "criterion": 1,
+        "status": "PASS",
+        "evidence": [
+          "test_canonical_parse_serialization_and_receipt"
+        ]
+      },
+      {
+        "criterion": 2,
+        "status": "PASS",
+        "evidence": [
+          "test_fail_closed_ids_aliases_and_contract_conflicts",
+          "test_protocol_declaration_is_not_executable"
+        ]
+      },
+      {
+        "criterion": 3,
+        "status": "PASS",
+        "evidence": [
+          "test_duplicate_ids_alias_conflicts_and_malformed_json_rejected",
+          "test_fail_closed_ids_aliases_and_contract_conflicts"
+        ]
+      },
+      {
+        "criterion": 4,
+        "status": "PASS",
+        "evidence": [
+          "test_malicious_code_fields_are_data_rejected_without_import_or_io"
+        ]
+      },
+      {
+        "criterion": 5,
+        "status": "PASS",
+        "evidence": [
+          "test_json_vertical_slice_matches_independent_wire_oracle",
+          "test_existing_read_consumer_uses_manifest_selected_decoder"
+        ]
+      },
+      {
+        "criterion": 6,
+        "status": "PASS",
+        "evidence": [
+          "test_opaque_bytes_are_preserved_exactly_by_installed_handler"
+        ]
+      },
+      {
+        "criterion": 7,
+        "status": "PASS",
+        "evidence": [
+          "test_json_vertical_slice_matches_independent_wire_oracle",
+          "test_fail_closed_ids_aliases_and_contract_conflicts",
+          "test_duplicate_ids_alias_conflicts_and_malformed_json_rejected"
+        ]
+      },
+      {
+        "criterion": 8,
+        "status": "PASS",
+        "evidence": [
+          "workflow 50892469998: 57/57 Windows and 57/57 Linux; installed candidate wheel at bed48517"
+        ]
+      },
+      {
+        "criterion": 9,
+        "status": "PASS",
+        "evidence": [
+          "P13_EXECUTION_RECORD.md; PR #34"
+        ]
+      }
+    ],
+    "official_row_crosswalk": {
+      "B01.2": {
+        "p13": "OPAQUE_BYTE_SLICE_VERIFIED",
+        "overall_requirement": "OPEN",
+        "next": "retain broader attachment/size-provenance review"
+      },
+      "B07.4": {
+        "p13": "GAP",
+        "next": "P17"
+      },
+      "B07.10": {
+        "p13": "GAP",
+        "next": "P17"
+      },
+      "B07.13": {
+        "p13": "GAP",
+        "next": "P17"
+      },
+      "C04.1": {
+        "p13": "GAP",
+        "next": "P09"
+      },
+      "C04.4": {
+        "p13": "GAP",
+        "next": "P09"
+      },
+      "C10.1": {
+        "p13": "PASS_WITHIN_SCOPE",
+        "detail": "contract v1, deterministic manifest, static JSON/opaque implementation allowlist"
+      },
+      "F01.1": {
+        "p13": "ALIAS_SLICE_ONLY",
+        "overall_requirement": "OPEN"
+      },
+      "G05.3": {
+        "p13": "GAP",
+        "next": "P09/P18"
+      },
+      "U11": {
+        "p13": "PASS_WITHIN_SCOPE",
+        "detail": "no manifest-directed loading; protocol declaration remains unsupported"
+      }
+    },
+    "composite_rows_retained": [
+      "U03",
+      "U04"
+    ],
+    "verification": {
+      "run_id": 50892469998,
+      "head_sha": "bed48517b13a2859d1fecc82cc774d70451aba8b",
+      "python": "3.12",
+      "linux": {
+        "tests": "57/57 PASS",
+        "wheel_sha256": "c897e63eba1a4837be3d943120d821975eed5adf1f8c16848dfe7197910a0714",
+        "artifact_id": 17477201780,
+        "artifact_zip_sha256": "e157f6da505462698123e496f73ce3dec8b00e8aead691d91bc0a50ae31f2146"
+      },
+      "windows": {
+        "tests": "57/57 PASS",
+        "wheel_sha256": "69511a8acfac5c2fbfe26b208fae6722419d2ffcc2397b02a87ddde10276df76",
+        "artifact_id": 17477817453,
+        "artifact_zip_sha256": "7d61a58a0dd302ac3f31478abd7118da41bbf400e95145832b0505b8049d34f8"
+      },
+      "source_wheel_inputs_unchanged_after": "bed48517b13a2859d1fecc82cc774d70451aba8b",
+      "documentation_correction_only": true,
+      "no_live_bank_traffic": true
+    }
   }
 }

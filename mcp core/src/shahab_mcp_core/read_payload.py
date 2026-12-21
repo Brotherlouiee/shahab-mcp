@@ -13,6 +13,7 @@ import struct
 import tomllib
 
 from .read_codec import _require as check, strict_loads, safe_xml
+from . import read_extensions
 from .read_fields import charset
 from .read_frames import FRAMED,frame,unframe
 from . import read_binary, read_legacy
@@ -123,18 +124,25 @@ def mime(spec):
     kind=spec["format"]
     check(kind in FORMATS)
     value=spec["media"]
+    opts=spec["options"]
     if kind=="absent":
         check(value is None)
         return None
     typ=media(value)
-    opts=spec["options"]
+    if "extension_manifest" in opts or "extension_id" in opts or "media_type" in opts:
+        check(opts.get("media_type")==typ)
+        handler=read_extensions.resolve(opts.get("extension_manifest"), opts.get("extension_id"), typ)
+        check(handler.format_name==kind)
     if kind=="sse":
         sse_options(opts)
     if kind in ("der","ber","tlv") and "schema" in opts:
         from .read_asn1 import validate
         validate(kind,opts)
     if kind in ("bytes","opaque"):
-        check(set(opts)<={"sha256","disposition"})
+        allowed={"sha256","disposition"}
+        if "extension_manifest" in opts:
+            allowed.update({"extension_manifest","extension_id","media_type"})
+        check(set(opts)<=allowed)
         if "sha256" in opts:
             check(re.fullmatch("[a-f0-9]{64}",opts["sha256"]))
         if "disposition" in opts:
@@ -469,6 +477,9 @@ def pack_bounded(kind,value,opts,limit):
 
 
 def pack(kind,value,opts):
+    extended=read_extensions.dispatch("encode",kind,value,opts)
+    if read_extensions.is_selected(extended):
+        return extended
     if kind in read_legacy.MEDIA:
         return read_legacy.encode(kind, value, opts)
     if kind in read_binary.FORMATS:
@@ -590,6 +601,9 @@ def pack(kind,value,opts):
 
 
 def unpack(kind,raw,opts):
+    extended=read_extensions.dispatch("decode",kind,raw,opts)
+    if read_extensions.is_selected(extended):
+        return extended
     if kind in read_legacy.MEDIA:
         return read_legacy.decode(kind, raw, opts)
     if kind in read_binary.FORMATS:
@@ -1280,3 +1294,4 @@ def http_results(parts,expected):
         check(event.status_code==200 and type(value) is dict and "error" not in value)
         results[key]=value
     return [results[key] for key in expected]
+
