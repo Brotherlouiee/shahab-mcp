@@ -1,7 +1,10 @@
 import base64
 import hashlib
 import json
+import os
+import subprocess
 import unittest
+import urllib.request
 from unittest.mock import patch
 
 from shahab_mcp_core.read_extensions import (
@@ -123,12 +126,20 @@ class TrustedExtensions(unittest.TestCase):
                 document = json.loads(manifest())
                 document["extensions"][0].update(attack)
                 raw = json.dumps(document).encode()
-                with patch("builtins.__import__", side_effect=AssertionError("dynamic import")):
+                with patch("builtins.__import__", side_effect=AssertionError("dynamic import")), \
+                     patch("builtins.open", side_effect=AssertionError("filesystem access")), \
+                     patch("os.system", side_effect=AssertionError("command execution")), \
+                     patch("subprocess.Popen", side_effect=AssertionError("process execution")), \
+                     patch("urllib.request.urlopen", side_effect=AssertionError("network access")):
                     with self.assertRaises(ValueError):
                         parse_manifest(raw)
 
         uninstalled = manifest(implementation="evil.module.v1")
-        with patch("builtins.__import__", side_effect=AssertionError("dynamic import")):
+        with patch("builtins.__import__", side_effect=AssertionError("dynamic import")), \
+             patch("builtins.open", side_effect=AssertionError("filesystem access")), \
+             patch("os.system", side_effect=AssertionError("command execution")), \
+             patch("subprocess.Popen", side_effect=AssertionError("process execution")), \
+             patch("urllib.request.urlopen", side_effect=AssertionError("network access")):
             with self.assertRaisesRegex(ValueError, "unsupported_extension"):
                 resolve(uninstalled, "codec.opaque", "application/octet-stream")
 
