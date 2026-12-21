@@ -25885,5 +25885,149 @@
     },
     "head": "9f37f442fcd4cb2ec6d1aa3f94a19d4c946bc4fd",
     "no_live_bank_traffic": true
+  },
+  "p13": {
+    "status": "PASS_WITHIN_SCOPE",
+    "scope": "Q26 P13 trusted codec/protocol extension manifest and registry, limited by the attached P13 v1.0 prompt.",
+    "base_commit": "7623e2bae24c4f0a508e7ee2f4d3a99bc9f9d534",
+    "tested_code_commit": "f93c5ec332d7f917363badd6d080fe381979dcfa",
+    "branch": "mission/p13-codec-protocol-extensibility",
+    "pull_request": 34,
+    "denominator_and_existing_criterion_hashes": "UNCHANGED",
+    "acceptance_crosswalk": [
+      {
+        "criterion": 1,
+        "status": "PASS",
+        "evidence": [
+          "test_canonical_parse_serialization_and_receipt"
+        ]
+      },
+      {
+        "criterion": 2,
+        "status": "PASS",
+        "evidence": [
+          "test_fail_closed_ids_aliases_and_contract_conflicts",
+          "test_protocol_declaration_is_not_executable"
+        ]
+      },
+      {
+        "criterion": 3,
+        "status": "PASS",
+        "evidence": [
+          "test_duplicate_ids_alias_conflicts_and_malformed_json_rejected",
+          "test_fail_closed_ids_aliases_and_contract_conflicts"
+        ]
+      },
+      {
+        "criterion": 4,
+        "status": "PASS",
+        "evidence": [
+          "test_malicious_code_fields_are_data_rejected_without_import_or_io"
+        ]
+      },
+      {
+        "criterion": 5,
+        "status": "PASS",
+        "evidence": [
+          "test_json_vertical_slice_matches_independent_wire_oracle",
+          "test_existing_read_consumer_uses_manifest_selected_decoder"
+        ]
+      },
+      {
+        "criterion": 6,
+        "status": "PASS",
+        "evidence": [
+          "test_opaque_bytes_are_preserved_exactly_by_installed_handler"
+        ]
+      },
+      {
+        "criterion": 7,
+        "status": "PASS",
+        "evidence": [
+          "test_json_vertical_slice_matches_independent_wire_oracle",
+          "test_fail_closed_ids_aliases_and_contract_conflicts",
+          "test_duplicate_ids_alias_conflicts_and_malformed_json_rejected"
+        ]
+      },
+      {
+        "criterion": 8,
+        "status": "PASS",
+        "evidence": [
+          "workflow 50891748942: 57/57 Windows and 57/57 Linux; installed candidate wheel"
+        ]
+      },
+      {
+        "criterion": 9,
+        "status": "PASS",
+        "evidence": [
+          "P13_EXECUTION_RECORD.md; PR #34"
+        ]
+      }
+    ],
+    "official_row_crosswalk": {
+      "B01.2": {
+        "p13": "OPAQUE_BYTE_SLICE_VERIFIED",
+        "overall_requirement": "OPEN",
+        "next": "retain broader attachment/size-provenance review"
+      },
+      "B07.4": {
+        "p13": "GAP",
+        "next": "P17"
+      },
+      "B07.10": {
+        "p13": "GAP",
+        "next": "P17"
+      },
+      "B07.13": {
+        "p13": "GAP",
+        "next": "P17"
+      },
+      "C04.1": {
+        "p13": "GAP",
+        "next": "P09"
+      },
+      "C04.4": {
+        "p13": "GAP",
+        "next": "P09"
+      },
+      "C10.1": {
+        "p13": "PASS_WITHIN_SCOPE",
+        "detail": "contract v1, deterministic manifest, static JSON/opaque implementation allowlist"
+      },
+      "F01.1": {
+        "p13": "ALIAS_SLICE_ONLY",
+        "overall_requirement": "OPEN"
+      },
+      "G05.3": {
+        "p13": "GAP",
+        "next": "P09/P18"
+      },
+      "U11": {
+        "p13": "PASS_WITHIN_SCOPE",
+        "detail": "no manifest-directed loading; protocol declaration remains unsupported"
+      }
+    },
+    "composite_rows_retained": [
+      "U03",
+      "U04"
+    ],
+    "verification": {
+      "run_id": 50891748942,
+      "head_sha": "f93c5ec332d7f917363badd6d080fe381979dcfa",
+      "python": "3.12",
+      "linux": {
+        "tests": "57/57 PASS",
+        "wheel_sha256": "a4daffce324981ba0d0c75cb23f9e3c0c6bc1ee2a06e7911a45242ef15853eaf",
+        "artifact_id": 17476532832,
+        "artifact_zip_sha256": "3ef47dbfd44cf81d208adfe0dd3ce908c912b8b28b6009202b07e1d637045f16"
+      },
+      "windows": {
+        "tests": "57/57 PASS",
+        "wheel_sha256": "699809cef9817db47dec1e94fd7ff22fadc49fc2ed31d21abc48f2bb439b14b9",
+        "artifact_id": 17476163527,
+        "artifact_zip_sha256": "beb7b7d2b1e66ee9117126c0da6989652852f4a254ced8c98b99e7d7b6b5631d"
+      },
+      "same_final_branch_head_receipts": "emitted by the final P13 workflow after report/register commits; the workflow change does not alter source wheel or tests"
+    }
   }
 }
