@@ -9,7 +9,7 @@
 - Base: `mission/post-r17-valid-domain-implementation` at P12 merge `7623e2bae24c4f0a508e7ee2f4d3a99bc9f9d534`.
 - P13 branch: `mission/p13-codec-protocol-extensibility`.
 - PR: [#34](https://github.com/Brotherlouiee/shahab-mcp/pull/34), targeting the same base. PR22 and the base branch were not edited.
-- Changed files: `read_extensions.py`, the existing `read_payload.py` dispatcher, `test_p13_trusted_extensions.py`, and the P13-only Windows/Linux workflow. The official register and this report record the crosswalk without changing the existing denominator or criterion hashes.
+- Changed files: `read_extensions.py`, the existing `read_payload.py` dispatcher, `test_p13_trusted_extensions.py`, the P13-only Windows/Linux workflow, `P13_EXECUTION_RECORD.md`, and `SECOND_PASS_R17_REGISTER.json`. The register crosswalk leaves the existing denominator and criterion hashes unchanged.
 - No dependency, lock, package version, stable wheel, transport, Host authority, or policy change.
 
 ## Implementation
