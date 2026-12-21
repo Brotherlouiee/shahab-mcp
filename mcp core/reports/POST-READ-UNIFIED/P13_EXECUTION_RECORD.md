@@ -34,14 +34,14 @@ Resolution uses a closed table of two existing installed implementations (`json`
 
 ## Installed candidate evidence
 
-Workflow run **50891748942**, source head `f93c5ec332d7f917363badd6d080fe381979dcfa`, Python 3.12. Candidate wheel was built, installed, and imported from `site-packages` before running the suite. Both lanes completed 57/57 tests.
+Final workflow run **50892469998**, tested code head `bed48517b13a2859d1fecc82cc774d70451aba8b`, Python 3.12. Candidate wheel was built, installed, and imported from `site-packages` before running the suite. Both lanes completed 57/57 tests.
 
 | OS | Tests | Wheel SHA-256 | Artifact ID | Artifact ZIP SHA-256 |
 |---|---:|---|---:|---|
-| Linux | 57/57 PASS | `a4daffce324981ba0d0c75cb23f9e3c0c6bc1ee2a06e7911a45242ef15853eaf` | `17476532832` | `3ef47dbfd44cf81d208adfe0dd3ce908c912b8b28b6009202b07e1d637045f16` |
-| Windows | 57/57 PASS | `699809cef9817db47dec1e94fd7ff22fadc49fc2ed31d21abc48f2bb439b14b9` | `17476163527` | `beb7b7d2b1e66ee9117126c0da6989652852f4a254ced8c98b99e7d7b6b5631d` |
+| Linux | 57/57 PASS | `c897e63eba1a4837be3d943120d821975eed5adf1f8c16848dfe7197910a0714` | `17477201780` | `e157f6da505462698123e496f73ce3dec8b00e8aead691d91bc0a50ae31f2146` |
+| Windows | 57/57 PASS | `69511a8acfac5c2fbfe26b208fae6722419d2ffcc2397b02a87ddde10276df76` | `17477817453` | `7d61a58a0dd302ac3f31478abd7118da41bbf400e95145832b0505b8049d34f8` |
 
-The P13 workflow also writes a per-OS receipt after the test step and uploads it with the wheel. The final workflow run is required after documentation/register commits so its receipts identify the resulting exact branch head; it does not change wheel source or test selection.
+The final workflow run `50892469998` built and installed the candidate at code head `bed48517b13a2859d1fecc82cc774d70451aba8b`, ran the seven-module suite on both operating systems, wrote per-OS receipts, and uploaded them with the wheels. Later corrections to this report/register are documentation-only and do not change the wheel source, tests, or test selection.
 
 ## Q26 / R17 crosswalk and remaining gaps
 
