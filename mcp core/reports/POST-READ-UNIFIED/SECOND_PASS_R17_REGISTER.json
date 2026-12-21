@@ -25890,7 +25890,7 @@
     "status": "PASS_WITHIN_SCOPE",
     "scope": "Q26 P13 trusted codec/protocol extension manifest and registry, limited by the attached P13 v1.0 prompt.",
     "base_commit": "7623e2bae24c4f0a508e7ee2f4d3a99bc9f9d534",
-    "tested_code_commit": "f93c5ec332d7f917363badd6d080fe381979dcfa",
+    "tested_code_commit": "bed48517b13a2859d1fecc82cc774d70451aba8b",
     "branch": "mission/p13-codec-protocol-extensibility",
     "pull_request": 34,
     "denominator_and_existing_criterion_hashes": "UNCHANGED",
@@ -25953,7 +25953,7 @@
         "criterion": 8,
         "status": "PASS",
         "evidence": [
-          "workflow 50891748942: 57/57 Windows and 57/57 Linux; installed candidate wheel"
+          "workflow 50892469998: 57/57 Windows and 57/57 Linux; installed candidate wheel at bed48517"
         ]
       },
       {
@@ -26012,22 +26012,24 @@
       "U04"
     ],
     "verification": {
-      "run_id": 50891748942,
-      "head_sha": "f93c5ec332d7f917363badd6d080fe381979dcfa",
+      "run_id": 50892469998,
+      "head_sha": "bed48517b13a2859d1fecc82cc774d70451aba8b",
       "python": "3.12",
       "linux": {
         "tests": "57/57 PASS",
-        "wheel_sha256": "a4daffce324981ba0d0c75cb23f9e3c0c6bc1ee2a06e7911a45242ef15853eaf",
-        "artifact_id": 17476532832,
-        "artifact_zip_sha256": "3ef47dbfd44cf81d208adfe0dd3ce908c912b8b28b6009202b07e1d637045f16"
+        "wheel_sha256": "c897e63eba1a4837be3d943120d821975eed5adf1f8c16848dfe7197910a0714",
+        "artifact_id": 17477201780,
+        "artifact_zip_sha256": "e157f6da505462698123e496f73ce3dec8b00e8aead691d91bc0a50ae31f2146"
       },
       "windows": {
         "tests": "57/57 PASS",
-        "wheel_sha256": "699809cef9817db47dec1e94fd7ff22fadc49fc2ed31d21abc48f2bb439b14b9",
-        "artifact_id": 17476163527,
-        "artifact_zip_sha256": "beb7b7d2b1e66ee9117126c0da6989652852f4a254ced8c98b99e7d7b6b5631d"
+        "wheel_sha256": "69511a8acfac5c2fbfe26b208fae6722419d2ffcc2397b02a87ddde10276df76",
+        "artifact_id": 17477817453,
+        "artifact_zip_sha256": "7d61a58a0dd302ac3f31478abd7118da41bbf400e95145832b0505b8049d34f8"
       },
-      "same_final_branch_head_receipts": "emitted by the final P13 workflow after report/register commits; the workflow change does not alter source wheel or tests"
+      "source_wheel_inputs_unchanged_after": "bed48517b13a2859d1fecc82cc774d70451aba8b",
+      "documentation_correction_only": true,
+      "no_live_bank_traffic": true
     }
   }
 }
