@@ -4,6 +4,7 @@ import json
 import unittest
 import httpx
 from test_protocol import DOC, ROW, configure_protocol
+from test_payload import payload_plan
 from test_read_flow import exercise, search, SourceError
 from shahab_mcp_core.read_protocol import validate_request, reply
 
@@ -75,6 +76,35 @@ class ProtocolV2(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_request(dict(query="query Lookup($limit: Int!) { catalog(limit: $limit) { name } }",
                                   operationName="Lookup",variables={"limit":3}),typed)
+
+    def test_host_graphql_batch_correlation_and_pre_dispatch_denial(self):
+        doc="query Lookup($limit: Int!) { catalog(limit: $limit) { name } }"
+        schema="type Query { catalog(limit: Int!): [Item!]! } type Item { name: String! }"
+        spec=dict(kind="graphql",name="Lookup",document=doc,schema=schema,max_items=2)
+        requests=[dict(query=doc,operationName="Lookup",variables={"limit":1}),
+                  dict(query=doc,operationName="Lookup",variables={"limit":2})]
+        def setup(p,items=requests):
+            rule=payload_plan(p,"json","application/json",items)
+            rule["steps"][0]["codec"]["protocol"]=spec
+            rule["result"]["path"]=["catalog"]
+        def peer(req):
+            self.assertEqual(json.loads(req.content),requests)
+            return httpx.Response(200,json=[
+                {"data":{"catalog":[{"name":"first"}]}},
+                {"errors":[{"message":"second member failed"}]}])
+        with exercise(peer,change=setup) as (app,host,sent):
+            result=search(app)
+            self.assertEqual(result.status,"partial")
+            self.assertEqual(result.data["items"],[{"name":"first"}])
+            self.assertEqual(len(sent),1)
+        for invalid in (
+                [requests[0],dict(query="mutation Lookup { deleteItem }",operationName="Lookup")],
+                [requests[0],dict(query=doc,operationName="Lookup",variables={"limit":"2"})]):
+            with exercise(lambda req:self.fail("invalid GraphQL batch member was dispatched"),
+                          change=lambda p:setup(p,invalid)) as (app,host,sent):
+                with self.assertRaises(SourceError):
+                    search(app)
+                self.assertEqual(sent,[])
 
     def test_partial_search(self):
         for kind,bad in (("solr",dict(responseHeader=dict(status=0,partialResults=True),response=[])),
