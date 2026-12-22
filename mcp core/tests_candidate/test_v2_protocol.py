@@ -245,6 +245,8 @@ class ProtocolV2(unittest.TestCase):
             rule=payload_plan(p,"multipart",mime,req,opts,
                               dict(format="multipart",media=mime,options=dict(boundary="BatchBoundary")))
             rule["steps"][0]["url"]="https://alpha.example.test/$batch"
+            rule["steps"][0]["codec"]["protocol"]=odata_spec
+            rule["steps"][0]["headers"]["OData-Version"]="4.01"
             rule["result"]["path"]=[]
             rule["result"]["fields"]={"name":"name"}
         def odata_peer(req):
@@ -264,6 +266,18 @@ class ProtocolV2(unittest.TestCase):
         rows,partial=reply("odata-batch",odata_response,odata_request,odata_spec)
         self.assertEqual(rows,[dict(name="a"),dict(name="b")])
         self.assertFalse(partial)
+        with exercise(odata_peer,change=odata_change) as (app,host,sent):
+            result=search(app)
+            self.assertEqual(result.status,"partial")
+            self.assertEqual(result.data["items"],[dict(name="a")])
+            self.assertEqual(len(sent),1)
+        def missing_version(p):
+            odata_change(p)
+            del p["reads"][0]["steps"][0]["headers"]["OData-Version"]
+        with self.assertRaises(ValueError):
+            with exercise(lambda request:self.fail("unversioned OData batch reached transport"),
+                          change=missing_version):
+                self.fail("unversioned OData batch passed Host validation")
 
     def test_sparql(self):
         from test_payload import payload_plan
