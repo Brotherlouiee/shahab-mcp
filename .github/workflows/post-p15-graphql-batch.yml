@@ -1,0 +1,77 @@
+name: POST P15 GraphQL and batch evidence
+on:
+  push:
+    branches: [mission/p15-graphql-batch-protocol]
+    paths:
+      - 'mcp core/src/shahab_mcp_core/read_protocol.py'
+      - 'mcp core/src/shahab_mcp_core/read_payload.py'
+      - 'mcp core/tests_candidate/test_v2_protocol.py'
+      - 'mcp core/tests_candidate/test_r17_protocol_stream.py'
+      - 'mcp core/scripts/requirements-post-legacy.lock'
+      - '.github/workflows/post-p15-graphql-batch.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  installed-p15:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing locked dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          python -m pip check
+      - name: Build candidate wheel
+        run: |
+          rm -rf dist
+          python -m pip wheel --no-deps . --wheel-dir dist
+      - name: Install candidate wheel
+        run: python -m pip install --no-deps --force-reinstall dist/*.whl
+      - name: Pin harness and prove installed import
+        run: |
+          python -c "import site; from pathlib import Path; root=Path.cwd(); (Path(site.getsitepackages()[0])/'shahab_p15_harness.pth').write_text('\\n'.join(str(root/x) for x in ('scripts','tests_candidate'))+'\\n',encoding='utf-8')"
+          python -I -c "import pathlib,shahab_mcp_core,shahab_mcp_core.read_protocol,shahab_mcp_core.read_payload; path=pathlib.Path(shahab_mcp_core.__file__).resolve(); assert 'site-packages' in str(path); print(path)"
+      - name: Existing installed P15 protocol tests
+        run: |
+          python -I -B -m unittest -v \
+            test_v2_protocol.ProtocolV2.test_batch \
+            test_v2_protocol.ProtocolV2.test_odata \
+            test_v2_protocol.ProtocolV2.test_http_batch \
+            test_r17_protocol_stream.GraphQL.test_defer_and_reordered_stream \
+            test_r17_protocol_stream.GraphQL.test_errors_and_terminal_marker \
+            test_r17_protocol_stream.GraphQL.test_reject_overlap_gap_wrong_path_and_missing_terminal \
+            test_r17_protocol_stream.GraphQL.test_host_multipart_incremental \
+            test_r17_protocol_stream.RPC.test_mixed_requests_notifications_and_correlation \
+            test_r17_protocol_stream.RPC.test_no_implicit_notification_authority \
+            test_r17_protocol_stream.RPC.test_host_mixed_batch_only_one_outer_dispatch \
+            test_r17_protocol_stream.HttpMembers.test_exact_members_and_denied_variants \
+            test_r17_protocol_stream.HttpMembers.test_host_batch_and_foreign_inner_denial
+      - name: Write candidate evidence manifest
+        if: success()
+        run: |
+          python -c "import hashlib,json,os,pathlib,sys; wheel=next(pathlib.Path('dist').glob('*.whl')); report=pathlib.Path('reports/POST-READ-UNIFIED'); report.mkdir(parents=True,exist_ok=True); data={'mission':'P15','test_result':'PASS','source_commit':os.environ['GITHUB_SHA'],'workflow_run':os.environ['GITHUB_RUN_ID'],'runner_os':os.environ['RUNNER_OS'],'python':sys.version.split()[0],'wheel':wheel.name,'wheel_sha256':hashlib.sha256(wheel.read_bytes()).hexdigest(),'scope':['C02.1','C02.3','C02.4','C03.2','C05.2'],'tests':'12 existing targeted unittest cases'}; path=report/('P15-CANDIDATE-'+os.environ['RUNNER_OS']+'.json'); path.write_text(json.dumps(data,ensure_ascii=False,sort_keys=True,indent=2)+'\\n',encoding='utf-8'); print(path.read_text())"
+      - name: Publish candidate wheel and platform receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p15-candidate-${{ runner.os }}
+          path: |
+            mcp core/dist/*.whl
+            mcp core/reports/POST-READ-UNIFIED/P15-CANDIDATE-${{ runner.os }}.json
+          if-no-files-found: warn
+          retention-days: 30
