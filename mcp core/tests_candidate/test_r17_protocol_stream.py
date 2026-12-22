@@ -175,7 +175,7 @@ class GraphQL(unittest.TestCase):
             rule=payload_plan(p,"json","application/json",dict(query=query),decoder=decoder)
             rule["steps"][0]["codec"]["protocol"]=dict(kind="graphql",name="Rows",document=query,max_items=1)
             rule["result"]["path"]=["catalog"]
-        for mode in ("missing_terminal","bad_path","transport"):
+        for mode in ("missing_terminal","bad_path","transport","cancelled"):
             with self.subTest(mode=mode):
                 parts=self.parts()
                 if mode=="bad_path":parts[1]["incremental"][1]["path"]=["absent"]
@@ -191,10 +191,14 @@ class GraphQL(unittest.TestCase):
                         if mode=="transport":raise httpx.ReadError("controlled truncation")
                         yield wire[cut:]
                     def close(inner):pass
+                def observe(event):
+                    events.append(event)
+                    if mode=="cancelled" and event["type"]=="initial":
+                        raise SourceError("cancelled")
                 with exercise(lambda req:httpx.Response(200,headers={"Content-Type":mime},stream=BrokenStream()),
                               change=setup) as (app,host,sent):
                     with self.assertRaises((SourceError,ValueError)):
-                        app._read_contract("branches",FILTERS,incremental_consumer=events.append)
+                        app._read_contract("branches",FILTERS,incremental_consumer=observe)
                     self.assertTrue(any(event["type"]=="initial" for event in events))
                     self.assertFalse(any(event["type"]=="complete" for event in events))
     def test_host_multipart_incremental(self):
