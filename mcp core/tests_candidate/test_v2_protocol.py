@@ -241,7 +241,7 @@ class ProtocolV2(unittest.TestCase):
         # but correlation and status semantics are checked by the OData protocol.
         odata_spec=dict(kind="odata-batch",version="4.01",max_items=2,targets=["/Items"])
         def odata_change(p):
-            req=[part(i,"GET /Items HTTP/1.1\\r\\nHost: alpha.example.test\\r\\n\\r\\n") for i in ("a","b")]
+            req=[part(i,"GET /Items HTTP/1.1\r\nHost: alpha.example.test\r\n\r\n") for i in ("a","b")]
             rule=payload_plan(p,"multipart",mime,req,opts,
                               dict(format="multipart",media=mime,options=dict(boundary="BatchBoundary")))
             rule["steps"][0]["url"]="https://alpha.example.test/$batch"
@@ -253,11 +253,14 @@ class ProtocolV2(unittest.TestCase):
             for identifier in ("b","a"):
                 body=json.dumps({"name":identifier})
                 responses.append(part(identifier,
-                    f"HTTP/1.1 200 OK\\r\\nContent-Type: application/json\\r\\nContent-Length: {len(body)}\\r\\n\\r\\n{body}"))
+                    f"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {len(body)}\r\n\r\n{body}"))
             return httpx.Response(200,headers={"content-type":mime},content=pack("multipart",responses,opts))
-        odata_request=[part(i,"GET /Items HTTP/1.1\\r\\nHost: alpha.example.test\\r\\n\\r\\n") for i in ("a","b")]
+        odata_request=[part(i,"GET /Items HTTP/1.1\r\nHost: alpha.example.test\r\n\r\n") for i in ("a","b")]
         validate_request(odata_request,odata_spec)
-        odata_response=[part(i,f"HTTP/1.1 200 OK\\r\\nContent-Type: application/json\\r\\nContent-Length: 12\\r\\n\\r\\n{{\\"name\\":\\"{i}\\"}}") for i in ("b","a")]
+        odata_response=[]
+        for i in ("b","a"):
+            body=json.dumps({"name":i})
+            odata_response.append(part(i,f"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {len(body)}\r\n\r\n{body}"))
         rows,partial=reply("odata-batch",odata_response,odata_request,odata_spec)
         self.assertEqual(rows,[dict(name="a"),dict(name="b")])
         self.assertFalse(partial)
