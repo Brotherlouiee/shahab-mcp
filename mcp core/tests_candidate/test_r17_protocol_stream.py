@@ -5,6 +5,7 @@ import httpx
 from shahab_mcp_core.read_payload import records,pack
 from shahab_mcp_core.read_protocol import incremental_graphql, validate_request, reply
 from test_wire import exercise, search, SourceError, payload_plan
+from test_read_flow import FILTERS
 
 class SSE(unittest.TestCase):
     def test_text_framing_and_opaque_ids(self):
