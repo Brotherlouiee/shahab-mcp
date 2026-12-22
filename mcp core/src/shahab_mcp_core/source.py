@@ -783,7 +783,8 @@ class SourceClient:
                     fmt=decoder["format"]
                     if fmt=="multipart":
                         on_part=stream_sink[3] if len(stream_sink)>3 else None
-                        if on_part is not None:
+                        protocol=stream_sink[4] if len(stream_sink)>4 else None
+                        if on_part is not None or (protocol and protocol.get("kind")=="odata-batch"):
                             from email.message import Message
                             values=response.headers.get_list("content-type")
                             if len(values)!=1:
@@ -794,7 +795,9 @@ class SourceClient:
                             if (message.get_content_type()!="multipart/mixed"
                                     or boundaries!=[decoder["options"]["boundary"]]):
                                 raise SourceError("unsupported_content_type")
-                        protocol=stream_sink[4] if len(stream_sink)>4 else None
+                            if protocol and protocol.get("kind")=="odata-batch":
+                                if response.headers.get_list("odata-version")!=["4.01"]:
+                                    raise SourceError("unsupported_content_type")
                         output.append(stream_parts(accounted(),decoder["options"],maximum,on_part=on_part,protocol=protocol))
                     else:
                         rows=[]
