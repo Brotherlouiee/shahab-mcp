@@ -880,6 +880,12 @@ def representation_bytes(rule, step, fields, request_limit=None, stage_budget=No
 def encode_step(rule,step,fields,request_limit=None,stage_budget=None):
     if stage_budget is not None and stage_budget.checkpoint:stage_budget.checkpoint()
     body,mime,extra=representation_bytes(rule,step,fields,request_limit,stage_budget)
+    codec=step["codec"] or {}
+    if "protocol" in codec:
+        from .read_payload import unpack
+        from .read_protocol import validate_request
+        request=unpack(codec["format"],body,codec["options"])
+        validate_request(request,codec["protocol"])
     if "wsdl" in step:
         from .read_protocol import address_soap
         body=address_soap(body,step)
