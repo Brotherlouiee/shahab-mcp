@@ -245,8 +245,29 @@ def reply(kind,doc,request,spec=None):
             return [],False
     if kind in ("rpc1","rpc2","odata-batch"):
         if kind=="odata-batch":
-            check(spec is not None and spec.get("version")=="4.01"
-                  and isinstance(request,dict) and set(request)=={"requests"}
+            check(spec is not None and spec.get("version")=="4.01")
+            if isinstance(request,list) and isinstance(doc,list):
+                def members(parts, response=False):
+                    result=[]
+                    for part in parts:
+                        check(isinstance(part,dict) and set(part)=={"media","format","headers","value"}
+                              and part["media"]=="application/http" and part["format"]=="text"
+                              and set(part["headers"])=={"Content-ID"})
+                        identifier=part["headers"]["Content-ID"]
+                        if response:
+                            match=re.fullmatch(r"HTTP/1\\.1 ([1-5][0-9][0-9]) [^\\r\\n]+\\r\\n(?:Content-Type: application/json\\r\\n)?(?:Content-Length: [0-9]+\\r\\n)?\\r\\n(.*)",part["value"],re.S)
+                            check(match is not None)
+                            from .read_codec import strict_loads
+                            body=strict_loads(match.group(2).encode())
+                            result.append({"id":identifier,"status":int(match.group(1)),"body":body})
+                        else:
+                            match=re.fullmatch(r"GET ([^\\s]+) HTTP/1\\.1\\r\\nHost: [^\\r\\n]+\\r\\n\\r\\n",part["value"])
+                            check(match is not None)
+                            result.append({"id":identifier,"method":"GET","url":match.group(1)})
+                    return result
+                request={"requests":members(request)}
+                doc={"responses":members(doc,True)}
+            check(isinstance(request,dict) and set(request)=={"requests"}
                   and isinstance(doc,dict) and set(doc)=={"responses"})
             request=request["requests"]
             doc=doc["responses"]
