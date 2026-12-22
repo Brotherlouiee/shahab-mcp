@@ -1103,8 +1103,7 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
         protocol=(step["codec"] or {}).get("protocol")
         response_decoder=rule["result"].get("decoder") if i>=len(rule["steps"])-1 else None
         validator=None
-        if (incremental_consumer is not None and protocol and protocol.get("kind")=="graphql"
-                and response_decoder and response_decoder["format"]=="multipart"
+        if (incremental_consumer is not None and response_decoder and response_decoder["format"]=="multipart"
                 and response_decoder["options"].get("incremental")=="path-v2"
                 and response_decoder["options"].get("stream_mode")=="json-parts-v2"):
             from .read_protocol import IncrementalGraphQLConsumer
