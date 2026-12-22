@@ -161,7 +161,10 @@ class RPC(unittest.TestCase):
             self.assertEqual(json.loads(req.content),notification)
             return httpx.Response(204)
         with exercise(respond,change=setup) as (app,host,sent):
-            result=search(app)
+            try:
+                result=search(app)
+            except SourceError as exc:
+                self.fail(f"notification-only flow failed: {exc.code} {getattr(exc,'diagnostic',None)}")
             self.assertEqual(result.status,"not_found")
             self.assertEqual(result.data["items"],[])
             self.assertEqual(len(sent),1)
