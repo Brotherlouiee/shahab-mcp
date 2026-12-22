@@ -779,7 +779,7 @@ class SourceClient:
                         yield chunk
                 if stream_sink:
                     from .read_payload import records,stream_parts
-                    decoder,maximum,output=stream_sink
+                    decoder,maximum,output=stream_sink[:3]
                     fmt=decoder["format"]
                     if fmt=="multipart":
                         on_part=stream_sink[3] if len(stream_sink)>3 else None
@@ -794,7 +794,8 @@ class SourceClient:
                             if (message.get_content_type()!="multipart/mixed"
                                     or boundaries!=[decoder["options"]["boundary"]]):
                                 raise SourceError("unsupported_content_type")
-                        output.append(stream_parts(accounted(),decoder["options"],maximum,on_part=on_part))
+                        protocol=stream_sink[4] if len(stream_sink)>4 else None
+                        output.append(stream_parts(accounted(),decoder["options"],maximum,on_part=on_part,protocol=protocol))
                     else:
                         rows=[]
                         for item in records(fmt,accounted(),limit,decoder["options"].get("subscription",False),decoder["options"].get("resume_after"),decoder["options"].get("sse_mode")):
