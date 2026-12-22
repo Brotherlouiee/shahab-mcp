@@ -11,7 +11,8 @@ def graphql(request, approval):
     from graphql import parse, get_operation_ast, OperationType
     check(request.keys() <= {"query","variables","operationName","extensions"})
     query=request.get("query",approval["document"])
-    check(query==approval["document"] and isinstance(request.get("variables",{}),dict))
+    variables=request.get("variables",{})
+    check(query==approval["document"] and isinstance(variables,dict))
     ast=parse(query,max_tokens=8192)
     op=get_operation_ast(ast,request.get("operationName"))
     expected=OperationType.SUBSCRIPTION if approval.get("subscription") is True else OperationType.QUERY
@@ -19,6 +20,14 @@ def graphql(request, approval):
     check(all(getattr(d,"operation",None) in (None,expected) for d in ast.definitions))
     name=op.name.value if op.name else None
     check(name==approval["name"])
+    if "schema" in approval:
+        from graphql import build_schema, validate, get_variable_values
+        schema_source=approval["schema"]
+        check(isinstance(schema_source,str) and 0<len(schema_source)<=65536)
+        schema=build_schema(schema_source)
+        check(not validate(schema,ast))
+        coerced=get_variable_values(schema,op.variable_definitions,variables)
+        check(isinstance(coerced,dict))
     ext=request.get("extensions",{})
     check(set(ext)<= {"persistedQuery"})
     if ext or "query" not in request:
