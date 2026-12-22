@@ -1218,7 +1218,7 @@ def iter_json_parts(chunks,opts,maximum):
     buffer.close();part.close()
 
 
-def stream_parts(chunks,opts,maximum,on_part=None):
+def stream_parts(chunks,opts,maximum,on_part=None,protocol=None):
     if opts.get("stream_mode")=="json-parts-v2":
         parts=[]
         for item in iter_json_parts(chunks,opts,maximum):
@@ -1240,6 +1240,16 @@ def stream_parts(chunks,opts,maximum,on_part=None):
     check(0<len(leaves)<=min(maximum,4096) and all(not p.defects and len(p.get_all("Content-Type",[]))<=1
           and len(p.get_all("Content-ID",[]))<=1 for p in leaves))
     verify_xop([(p.get_content_type(),p.get("Content-ID"),p.get_payload(decode=True)) for p in leaves])
+    if protocol is not None and protocol.get("kind")=="odata-batch":
+        # Preserve the embedded HTTP response bytes for the OData validator,
+        # which correlates Content-ID and interprets each member status.
+        check(all(p.get_content_type()=="application/http" and
+                  len(p.get_all("Content-ID",[]))==1 and p.get_payload(decode=True) is not None
+                  for p in leaves))
+        return [dict(media="application/http",format="text",
+                     headers={"Content-ID":p["Content-ID"]},
+                     value=p.get_payload(decode=True).decode("utf-8","strict"))
+                for p in leaves]
     if "http_ids" in opts:
         return http_results(leaves,opts["http_ids"])
     if opts.get("incremental"):
