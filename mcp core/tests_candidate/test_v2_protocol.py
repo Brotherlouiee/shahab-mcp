@@ -162,17 +162,23 @@ class ProtocolV2(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     validate_request(text,spec)
         req=dict(requests=[dict(id=k,method="GET",url="Items") for k in ("a","b")])
-        spec=dict(kind="odata-batch",max_items=2,targets=["Items"])
+        spec=dict(kind="odata-batch",version="4.01",max_items=2,targets=["Items"])
         validate_request(req,spec)
         a,b=[dict(id=k,status=200,body=dict(name=k)) for k in ("a","b")]
-        self.assertEqual(reply("odata-batch",dict(responses=[b,a]),req),([a["body"],b["body"]],False))
-        self.assertEqual(reply("odata-batch",dict(responses=[b,dict(a,status=404)]),req),([b["body"]],True))
+        self.assertEqual(reply("odata-batch",dict(responses=[b,a]),req,spec),([a["body"],b["body"]],False))
+        self.assertEqual(reply("odata-batch",dict(responses=[b,dict(a,status=404)]),req,spec),([b["body"]],True))
         for bad in ([a,a],[b],[dict(b,id="other"),a]):
             with self.assertRaises(ValueError):
-                reply("odata-batch",dict(responses=bad),req)
+                reply("odata-batch",dict(responses=bad),req,spec)
         req["requests"][1]["method"]="DELETE"
         with self.assertRaises(ValueError):
             validate_request(req,spec)
+        for version in (None,"4.0","4.02"):
+            variant={k:v for k,v in spec.items() if k!="version"}
+            if version is not None:
+                variant["version"]=version
+            with self.subTest(version=version),self.assertRaises(ValueError):
+                validate_request(dict(requests=[dict(id="a",method="GET",url="Items")]),variant)
 
     def test_http_batch(self):
         from test_payload import payload_plan
