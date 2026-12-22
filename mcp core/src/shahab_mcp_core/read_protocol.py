@@ -389,6 +389,89 @@ def flight_rows(messages,max_rows):
     return rows
 
 
+
+class IncrementalGraphQLConsumer:
+    """Validate path-v2 multipart patches before exposing provisional events."""
+    def __init__(self, callback):
+        check(callable(callback))
+        self.callback=callback
+        self.data=None
+        self.errors=[]
+        self.pending={}
+        self.started=False
+        self.done=False
+        self.parts=0
+
+    def feed(self, part):
+        from copy import deepcopy
+        from .read_result import locate
+        check(not self.done and type(part) is dict)
+        if not self.started:
+            check(set(part)-{"errors","extensions"}=={"data","hasNext"}
+                  and type(part["data"]) is dict and type(part["hasNext"]) is bool)
+            self.data=deepcopy(part["data"])
+            self.started=True
+            self.parts=1
+            if "errors" in part:
+                graphql_errors(part["errors"]);self.errors.extend(deepcopy(part["errors"]))
+            self.callback({"type":"initial","data":deepcopy(self.data),"provisional":part["hasNext"]})
+            if not part["hasNext"]:
+                self.done=True
+                self.callback({"type":"partial" if self.errors else "complete",
+                               "data":deepcopy(self.data),"errors":deepcopy(self.errors)})
+            return
+        check(part.get("hasNext") is True or part.get("hasNext") is False)
+        check(set(part)<={"hasNext","incremental","errors"} and
+              ("incremental" in part or part["hasNext"] is False))
+        if "errors" in part:
+            graphql_errors(part["errors"]);self.errors.extend(deepcopy(part["errors"]))
+        patches=part.get("incremental",[])
+        check(type(patches) is list and (patches or not part["hasNext"]))
+        for patch in patches:
+            check(type(patch) is dict and set(patch)<={"path","data","items","errors","label"}
+                  and "path" in patch and ("data" in patch)!=( "items" in patch))
+            path=patch["path"]
+            check(type(path) is list and all(type(k) is str or type(k) is int and k>=0 for k in path))
+            if "label" in patch:check(type(patch["label"]) is str)
+            if "errors" in patch:
+                graphql_errors(patch["errors"]);self.errors.extend(deepcopy(patch["errors"]))
+            if "data" in patch:
+                target=locate(self.data,path) if path else self.data
+                check(type(target) is dict and type(patch["data"]) is dict
+                      and not (target.keys() & patch["data"].keys()))
+                target.update(deepcopy(patch["data"]))
+                self.callback({"type":"patch","path":deepcopy(path),"data":deepcopy(patch["data"]),"provisional":True})
+            else:
+                check(bool(path) and type(path[-1]) is int and type(patch["items"]) is list and bool(patch["items"]))
+                parent=locate(self.data,path[:-1])
+                check(type(parent) is list)
+                index=path[-1]
+                key=tuple(path[:-1])
+                queue=self.pending.setdefault(key,{})
+                check(index>=len(parent) and index not in queue)
+                queue[index]=deepcopy(patch["items"])
+                applied=[]
+                while len(parent) in queue:
+                    start=len(parent);items=queue.pop(start)
+                    parent.extend(items);applied.append((start,items))
+                if not queue:del self.pending[key]
+                for start,items in applied:
+                    self.callback({"type":"patch","path":[*deepcopy(path[:-1]),start],
+                                   "items":deepcopy(items),"provisional":True})
+        self.parts+=1
+        if not part["hasNext"]:
+            check(not self.pending)
+            self.done=True
+            self.callback({"type":"partial" if self.errors else "complete",
+                           "data":deepcopy(self.data),"errors":deepcopy(self.errors)})
+
+    def finish(self):
+        check(self.started and self.done)
+        result={"data":self.data}
+        if self.errors:result["errors"]=self.errors
+        return result
+
+
 def incremental_graphql(parts, profile=True):
     """Legacy append profile or explicitly selected path-based defer/stream."""
     if profile=="path-v2":
