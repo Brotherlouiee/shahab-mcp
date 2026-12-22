@@ -280,6 +280,13 @@ class ProtocolV2(unittest.TestCase):
             with exercise(lambda request:self.fail("unversioned OData batch reached transport"),
                           change=missing_version):
                 self.fail("unversioned OData batch passed Host validation")
+        change_set=dict(media="multipart/mixed",format="multipart",headers={},
+                        value=[part("a","GET /Items HTTP/1.1\\r\\nHost: alpha.example.test\\r\\n\\r\\n")],
+                        options=dict(boundary="ChangeBoundary"))
+        with self.assertRaises(ValueError):
+            with exercise(lambda request:self.fail("unsupported OData change set reached transport"),
+                          change=lambda p:odata_change(p,[change_set])):
+                self.fail("unsupported OData change set passed Host validation")
 
     def test_sparql(self):
         from test_payload import payload_plan
