@@ -46,6 +46,9 @@
 
 - Second targeted run: 10 of 12 cases passed. Cross-run resume failed before its third request with SourceError `blocked`; source tracing shows the fresh Host flow did not restore the committed parent-response binding. The nullable initial-cursor case failed validation (`invalid_read_flow`) because the fixture does not yet match the current schema/codec contract. Before the next correction, inspect the existing Host bind-step parent rule and `validate_plan`/`encode_step` handling; then update only those two paths/fixtures and rerun the same targeted suite.
 
+
+- Third targeted run: 11 of 12 cases passed, including the two-run continuation and optional valid cursor. The remaining negative test correctly failed during Host preflight (`validate_plan` rejects an integer initial cursor before entering the exercise body); the test incorrectly placed `assertRaises` around the later tool call. Adjust the test to assert the preflight rejection at context creation, then rerun the same suite once.
+
 ## Next checkpoint
 
 Implement the minimal internal Host/Provider checkpoint seam and explicit fresh-run resume authorization, add only targeted R28 tests with an independent sequence oracle, run targeted regressions and existing Linux/Windows CI where available, then update this ledger with exact commit/test evidence and any remaining GAP. No PR merge.
