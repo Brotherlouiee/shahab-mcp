@@ -274,11 +274,18 @@ class ProtocolV2(unittest.TestCase):
         rows,partial=reply("odata-batch",odata_response,odata_request,odata_spec)
         self.assertEqual(rows,[dict(name="a"),dict(name="b")])
         self.assertFalse(partial)
-        with exercise(odata_peer,change=odata_change) as (app,host,sent):
-            result=search(app)
-            self.assertEqual(result.status,"partial")
-            self.assertEqual(result.data["items"],[dict(name="a")])
-            self.assertEqual(len(sent),1)
+        from unittest.mock import patch
+        from shahab_mcp_core import read_protocol
+        original_validate=read_protocol.validate_request
+        def observed_validate(value,spec):
+            try:return original_validate(value,spec)
+            except Exception as exc:raise AssertionError(f"OData request validation value={value!r} spec={spec!r}") from exc
+        with patch.object(read_protocol,"validate_request",observed_validate):
+            with exercise(odata_peer,change=odata_change) as (app,host,sent):
+                result=search(app)
+                self.assertEqual(result.status,"partial")
+                self.assertEqual(result.data["items"],[dict(name="a")])
+                self.assertEqual(len(sent),1)
         def missing_version(p):
             odata_change(p)
             del p["reads"][0]["steps"][0]["headers"]["OData-Version"]
