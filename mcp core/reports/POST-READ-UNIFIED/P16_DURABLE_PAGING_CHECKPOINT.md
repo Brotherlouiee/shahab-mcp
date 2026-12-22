@@ -37,6 +37,9 @@
 
 - Decision before dependency install: target criterion is executable R28/P11 paging regression evidence; witness needed is the exact source and historical paging suite on this branch. Existing cache has no locked wheels, while the checked workflow’s dependency set is pinned and tested. Use one isolated temporary Python 3.12 environment with the existing four lock files and no package version substitutions; if unavailable, stop local retries and use CI/record the gap.
 
+
+- Installed the exact existing four-lock test environment into isolated `/tmp/shahab-p16-venv` with Python 3.12.16; installation completed successfully and includes `soupsieve==4.1.3`. No repository dependency or lock changed. This removes the prior local environment blocker; the next action is the targeted paging suite on the local tree matching code commit `184d90f808820542ec32e3575b5e81b7add34e3f`.
+
 ## Next checkpoint
 
 Implement the minimal internal Host/Provider checkpoint seam and explicit fresh-run resume authorization, add only targeted R28 tests with an independent sequence oracle, run targeted regressions and existing Linux/Windows CI where available, then update this ledger with exact commit/test evidence and any remaining GAP. No PR merge.
