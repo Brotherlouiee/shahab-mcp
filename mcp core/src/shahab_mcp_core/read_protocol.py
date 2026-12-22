@@ -261,7 +261,7 @@ def reply(kind,doc,request,spec=None):
                             body=strict_loads(match.group(2).encode())
                             result.append({"id":identifier,"status":int(match.group(1)),"body":body})
                         else:
-                match=re.fullmatch(r"GET ([^\s]+) HTTP/1\.1\r\nHost: ([^\r\n]+)\r\n\r\n",part["value"])
+                            match=re.fullmatch(r"GET ([^\s]+) HTTP/1\.1\r\nHost: ([^\r\n]+)\r\n\r\n",part["value"])
                             check(match is not None)
                             result.append({"id":identifier,"method":"GET","url":match.group(1)})
                     return result
