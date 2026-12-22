@@ -58,8 +58,8 @@ jobs:
             test_r17_protocol_stream.GraphQL.test_defer_and_reordered_stream \
             test_r17_protocol_stream.GraphQL.test_errors_and_terminal_marker \
             test_r17_protocol_stream.GraphQL.test_reject_overlap_gap_wrong_path_and_missing_terminal \
-            test_r17_protocol_stream.GraphQL.test_host_multipart_incremental \\
-            test_r17_protocol_stream.GraphQL.test_host_incremental_consumer_sees_patches_before_eof \\
+            test_r17_protocol_stream.GraphQL.test_host_multipart_incremental \
+            test_r17_protocol_stream.GraphQL.test_host_incremental_consumer_sees_patches_before_eof \
             test_r17_protocol_stream.GraphQL.test_host_incremental_consumer_never_signals_success_on_incomplete_stream \
             test_r17_protocol_stream.RPC.test_mixed_requests_notifications_and_correlation \
             test_r17_protocol_stream.RPC.test_no_implicit_notification_authority \
