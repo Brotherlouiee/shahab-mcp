@@ -609,6 +609,18 @@ class SourceClient:
                     for call in calls)
             except (ValueError,TypeError):
                 notification_only=False
+        notification_only = False
+        if method=="POST" and mime=="application/json" and payload:
+            try:
+                from .read_codec import strict_loads
+                calls=strict_loads(payload)
+                calls=calls if isinstance(calls,list) else [calls]
+                notification_only=bool(calls) and all(
+                    isinstance(call,dict) and call.get("jsonrpc")=="2.0"
+                    and isinstance(call.get("method"),str) and "id" not in call
+                    for call in calls)
+            except (ValueError,TypeError):
+                notification_only=False
         from .authorization import wire_digest
         effective = {k:sha256(request.headers[k].encode()).hexdigest() for k in headers}
         actual = wire_digest(request.method, str(request.url), request.headers.get("content-type"),
@@ -684,9 +696,11 @@ class SourceClient:
                     raise SourceError("unexpected_http_status",status_code=response.status_code)
                 handshake=extended and method in ("HEAD","OPTIONS")
                 no_body=bool(condition and condition["status"]!=206)
-                if not transition and not condition and response.status_code!=200 and not (handshake and response.status_code==204):
+                no_content_notification=(notification_only and method=="POST"
+                                         and response.status_code in (204,205))
+                if not transition and not condition and response.status_code!=200 and not (handshake and response.status_code==204) and not no_content_notification:
                     raise SourceError("http_error",f"HTTP {response.status_code}",status_code=response.status_code)
-                if grant and not transition and not handshake and not no_body and len(response.headers.get_list("content-type")) != 1:
+                if grant and not transition and not handshake and not no_body and not no_content_notification and len(response.headers.get_list("content-type")) != 1:
                     raise SourceError("unsupported_content_type")
                 if planned:
                     from .read_fields import charset
@@ -782,13 +796,14 @@ class SourceClient:
                 if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded")
                 r2=getattr(self,"_read_r2_budget",None)
                 body=r2.join_bytes(chunks) if r2 is not None else b"".join(chunks)
-                if no_body and body:raise SourceError("unexpected_body")
+                if (no_body or no_content_notification) and body:raise SourceError("unexpected_body")
                 empty_sequence = stream_sink and stream_sink[0]["format"] == "cbor-seq"
-                if not body and not handshake and not transition and not no_body and not empty_sequence:
+                if not body and not handshake and not transition and not no_body and not empty_sequence and not no_content_notification:
                     raise SourceError("empty_response")
-                ctype=response.headers.get("content-type","").split(";",1)[0].strip().lower()
+                ctype=("application/json" if no_content_notification else
+                       response.headers.get("content-type","").split(";",1)[0].strip().lower())
                 accepted={x.split(";",1)[0].strip().lower() for x in accept.split(",")}
-                if not transition and not no_body and not (handshake and not body) and (not ctype or ("*/*" not in accepted and ctype not in accepted)):raise SourceError("unsupported_content_type")
+                if not transition and not no_body and not no_content_notification and not (handshake and not body) and (not ctype or ("*/*" not in accepted and ctype not in accepted)):raise SourceError("unsupported_content_type")
                 now=self._clock().isoformat()
                 commitment=sha256()
                 if options.get("sensitive"):commitment.update(os.urandom(32))
