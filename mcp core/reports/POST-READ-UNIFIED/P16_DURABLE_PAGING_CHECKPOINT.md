@@ -71,3 +71,10 @@ Implement the minimal internal Host/Provider checkpoint seam and explicit fresh-
 - Static checks: `git diff --check` and `python -m py_compile` on changed Python modules/tests — PASS.
 - Code/test/workflow commit on mission branch: `dbb67492d4f99641054cb83cd0de2cfc59a100f4`. Linux/Windows workflow run queued at time of this entry; no cross-OS conclusion yet.
 - Status remains **PARTIAL**: production Host-process durable persistence/wiring is not present in the available repository; the test Host persists only in-process. Restore also deliberately denies multi-step plans because their transient prerequisite bindings are not checkpointed. These are explicit gaps, not criteria or scope changes.
+
+
+### Cross-platform CI and PR — final evidence
+
+- Workflow `P16 durable paging`, run **51121652892**, head `dbb67492d4f99641054cb83cd0de2cfc59a100f4`: Ubuntu and Windows jobs both completed successfully. Each ran the isolated R28 paging + Host flow suite: **29/29 PASS** (Ubuntu 4.701s; Windows 11.591s). Existing pinned dependency installation and `pip check` passed on both.
+- Draft PR **#37**, `mission/p16-durable-paging` → `mission/post-r17-valid-domain-implementation`, open and unmerged. PR22 was not modified.
+- Final disposition: **PARTIAL**. The test Host seam validates fresh explicit authorization and checkpoint integrity across separate Providers/runs, but production Host-process storage/wiring and restart durability are not evidenced. Multi-step continuation also remains fail-closed because prerequisite transient bindings are not serialized. No claim is made for full R28, production durability, or L3.
