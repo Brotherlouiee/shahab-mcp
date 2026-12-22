@@ -183,6 +183,12 @@ def execute(client, session, operation, filters, *, limit=1024, incremental_cons
     flow_outcome="failed"
     try:
         check((rule["operation"],rule["contract"],rule["filters"]) == (operation,contract,filters))
+        resume_checkpoint=opened.get("read_resume_v1")
+        if opened.get("read_resume_required") is True and resume_checkpoint is None:
+            raise SourceError("resume_authorization_required")
+        if resume_checkpoint is not None and (getattr(provider,"durable_read_checkpoint_v1",False) is not True
+                                               or not callable(getattr(provider,"commit_read_checkpoint",None))):
+            raise SourceError("resume_checkpoint_unavailable")
         from .read_resources import ResourceBudget, R2Budget, validate_resource_policy, resource_policy_digest
         policy=validate_resource_policy(rule)
         if policy is not None:
@@ -220,7 +226,8 @@ def execute(client, session, operation, filters, *, limit=1024, incremental_cons
         if "resources" in rule and policy is None:
             scoped._read_run_budget=ResourceBudget(rule.get("quota"))
             scoped._read_decode_budget=scoped._read_run_budget
-        result=_steps(scoped, session, run, rule, limit, incremental_consumer)
+        result=_steps(scoped, session, run, rule, limit, incremental_consumer,
+                      resume_checkpoint=resume_checkpoint)
         flow_outcome=result.status
         return result
     finally:
@@ -237,7 +244,7 @@ def execute(client, session, operation, filters, *, limit=1024, incremental_cons
             raise SourceError("request_budget_authority_error")
 
 
-def _steps(client, session, run, rule, limit, incremental_consumer=None):
+def _steps(client, session, run, rule, limit, incremental_consumer=None, *, resume_checkpoint=None):
     bank = client.profile.profile
     expires = min(datetime.fromisoformat(rule["expires"]).timestamp(),
                   client._clock().timestamp() + 300)
@@ -247,7 +254,9 @@ def _steps(client, session, run, rule, limit, incremental_consumer=None):
                       response_type=None, response_bytes=None, stopped=True,
                       received=0, accepted=0, ignored=0, rejected=0)
         try:
-            return run_plan(client, session, run, rule, expires, limit, detail, incremental_consumer=incremental_consumer)
+            return run_plan(client, session, run, rule, expires, limit, detail,
+                            incremental_consumer=incremental_consumer,
+                            resume_checkpoint=resume_checkpoint)
         except SourceError as exc:
             failure = SourceError(exc.code, status_code=exc.status_code, network_attempts=exc.network_attempts,
                                   response_body_bytes=exc.response_body_bytes)

@@ -183,6 +183,9 @@ class Host:
         self.end = time.monotonic() + min(seconds, policy["seconds"], expiry(policy["expires"]) - time.time())
         self.active, self.pending, self.sessions = {}, {}, {}
         self.flows = {}
+        # Private Host-owned continuation records. Never exported through MCP.
+        self.read_checkpoints = {}
+        self.resume_intents = set()
         self.spent = set()
         self.requests = self.used = self.reserved = 0
         self.stopped = threading.Event()
@@ -201,6 +204,18 @@ class Host:
 
     def remaining(self):
         return min(self.end-time.monotonic(), expiry(self.p["expires"])-time.time())
+
+    def request_read_resume(self, *, bank_id, session_id, operation, contract, filters):
+        """Record a fresh, explicit Host decision for one exact continuation context."""
+        key=(bank_id,session_id,operation,contract,hashlib.sha256(
+            json.dumps(filters,sort_keys=True,separators=(",",":")).encode()).hexdigest())
+        with self.lock:
+            envelope=self.read_checkpoints.get(key)
+            if not envelope:
+                return False
+            self.resume_intents.add(key)
+            self.spent.discard(contract)
+            return True
 
     def channel(self):
         # EV04 file IPC, private mailbox per worker with strictly ordered RPCs.
@@ -348,8 +363,58 @@ class Host:
                     self.flows[owner] = dict(rule=r, index=0, parent=None, phase="ready",
                                              until=min(expiry(r["expires"]), time.time()+r.get("ttl", 300)), times={},outbound=0,raw=0,streams=0)
                     if admission is not None:self.flows[owner]["resource_dispatches"]=[]
-                    return dict(rule=r,run=p["run_id"],**({"resource_admission":admission} if admission is not None else {}))
+                    key=(p["bank_id"],session,r["operation"],r["contract"],hashlib.sha256(
+                        json.dumps(r["filters"],sort_keys=True,separators=(",",":")).encode()).hexdigest())
+                    envelope=self.read_checkpoints.get(key)
+                    result=dict(rule=r,run=p["run_id"],
+                                **({"resource_admission":admission} if admission is not None else {}))
+                    if envelope is not None:
+                        if key not in self.resume_intents:
+                            result["read_resume_required"]=True
+                        else:
+                            from shahab_mcp_core.read_checkpoint import digest
+                            payload=envelope.get("payload",{})
+                            if envelope.get("digest")!=digest(payload):
+                                return False
+                            result["read_resume_v1"]={"explicit":True,"approved":True,
+                                "run":p["run_id"],"previous_run":payload.get("run"),
+                                "checkpoint":envelope}
+                            self.resume_intents.remove(key)
+                    return result
             return False
+        if method == "read_checkpoint":
+            if (not state or state["phase"] in ("active","resource_unresolved")
+                    or set(a)!={"session_id","run","contract","consumed_digest","checkpoint"}
+                    or a["session_id"]!=self.sessions.get(owner) or a["run"]!=p["run_id"]
+                    or a["contract"]!=state["rule"]["contract"]):
+                return False
+            rule=state["rule"]
+            key=(p["bank_id"],a["session_id"],rule["operation"],rule["contract"],hashlib.sha256(
+                json.dumps(rule["filters"],sort_keys=True,separators=(",",":")).encode()).hexdigest())
+            current=self.read_checkpoints.get(key)
+            current_digest=current.get("digest") if current else None
+            if a["consumed_digest"]!=current_digest:
+                return False
+            if a["checkpoint"] is None:
+                self.read_checkpoints.pop(key,None)
+                return True
+            envelope=a["checkpoint"]
+            from shahab_mcp_core.read_checkpoint import digest
+            if (type(envelope) is not dict or set(envelope)!={"payload","digest"}
+                    or envelope["digest"]!=digest(envelope["payload"])):
+                return False
+            payload=envelope["payload"]
+            if (payload.get("run")!=a["run"] or payload.get("session_id")!=a["session_id"]
+                    or payload.get("contract")!=a["contract"]
+                    or payload.get("operation")!=rule["operation"]
+                    or payload.get("bank_id")!=p["bank_id"]):
+                return False
+            from shahab_mcp_core.read_checkpoint import context as checkpoint_context
+            if (payload.get("context")!=checkpoint_context(bank_id=p["bank_id"],session_id=a["session_id"],rule=rule)
+                    or payload.get("rule_sha256")!=digest(rule)):
+                return False
+            self.read_checkpoints[key]=envelope
+            return True
         if method == "close_flow":
             if not state or state["phase"] in ("active","resource_unresolved"):
                 return False
@@ -659,6 +724,8 @@ class Host:
 
 
 class Provider(getattr(authorization, "ReadFlowProvider", ReadAuthorizationProvider)):
+    durable_read_checkpoint_v1 = True
+
     def __init__(self, path):
         self.path = Path(path)
         self.read_cancel_event = threading.Event()
@@ -689,6 +756,9 @@ class Provider(getattr(authorization, "ReadFlowProvider", ReadAuthorizationProvi
 
     def close_flow(self, **selection):
         return self.rpc("close_flow", **selection)
+
+    def commit_read_checkpoint(self, **checkpoint):
+        return self.rpc("read_checkpoint", **checkpoint) is True
 
     def bind_step(self, **identity):
         return self.rpc("bind_step", **identity)

@@ -1030,9 +1030,11 @@ def next_links(lines):
     return links
 
 
-def run_plan(client, session, run, rule, expires, limit, detail, incremental_consumer=None):
+def run_plan(client, session, run, rule, expires, limit, detail, incremental_consumer=None,
+             resume_checkpoint=None):
     from .read_flow import dispatch
     from .models import response
+    from . import read_checkpoint
 
     check(type(limit) is int and limit > 0)
     limit = min(limit, read_fields.limits(rule)["records"])
@@ -1049,15 +1051,44 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
     modern_paging = bool(paging and paging.get("version")==2)
     known={} if modern_paging else set()
     page = {"offset": 0, "page": 1, "cursor": None, "next_url":None,"keyset":paging.get("start")}[paging["kind"]] if paging else None
+    seen_pages=[]
     if modern_paging:
         page=paging["start"]
         if page is not None:
             seen.add(read_paging.marker(paging,page))
+            seen_pages.append(page)
             if paging["kind"]=="cursor":
                 secrets.add(page)
     if read_destination.enabled(rule):
         seen.add(read_destination.resolve(rule,rule["steps"][-1]["url"]))
     parent = None
+    committed_pages=0
+    prior_run=None
+    already_committed=0
+    resume_parent=None
+    active_checkpoint_digest=(resume_checkpoint["checkpoint"]["digest"]
+                              if resume_checkpoint is not None else None)
+    if resume_checkpoint is not None:
+        payload=read_checkpoint.restore(resume_checkpoint,bank_id=client.profile.profile.bank_id,
+                                        session_id=session,run=run,rule=rule,now=now())
+        check(modern_paging and payload["seen_pages"] and payload["page"]==payload["seen_pages"][-1]
+              and payload["parent"] is not None)
+        page=payload["page"]
+        seen_pages=payload["seen_pages"]
+        seen={read_paging.marker(paging,value) for value in seen_pages}
+        rows=payload["rows"]
+        sources=payload["sources"]
+        parent=payload["parent"]
+        resume_parent=payload["parent"]
+        committed_pages=payload["committed_pages"]
+        already_committed=len(rows)
+        prior_run=payload["run"]
+        for index,row in enumerate(rows):
+            identity=read_paging.identity_key(paging,row)
+            check(identity not in known)
+            known[identity]=index
+        if paging["kind"]=="cursor" and page is not None:
+            secrets.add(page)
     jar = client._http().cookies
     status = "partial"
     for i in range(count(rule)):
@@ -1301,18 +1332,35 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
         if modern_paging:
             next_value=read_paging.continuation(paging,page,items,next_value)
             read_paging.merge(paging,rows,known,items)
-            if len(rows)>limit or len(rows)==limit and next_value is not None:
-                status="partial"
-                break
             if next_value is None:
                 status="ok" if rows else status
+                if active_checkpoint_digest is not None:
+                    if not client.budget_authority.commit_read_checkpoint(
+                        session_id=session,run=run,contract=rule["contract"],
+                        consumed_digest=active_checkpoint_digest,checkpoint=None):
+                        raise SourceError("checkpoint_commit_denied")
                 break
             marker=read_paging.marker(paging,next_value)
             status="partial"
             if marker in seen:
                 break
+            if len(rows)>=limit:
+                break
+            if (getattr(client.budget_authority,"durable_read_checkpoint_v1",False) is True
+                    and callable(getattr(client.budget_authority,"commit_read_checkpoint",None))):
+                checkpoint=read_checkpoint.make(
+                    bank_id=client.profile.profile.bank_id,session_id=session,run=run,rule=rule,
+                    page=next_value,seen_pages=[*seen_pages,next_value],rows=rows,sources=sources,
+                    parent=parent,expires=expires,committed_pages=committed_pages+1)
+                if not client.budget_authority.commit_read_checkpoint(
+                        session_id=session,run=run,contract=rule["contract"],
+                        consumed_digest=active_checkpoint_digest,checkpoint=checkpoint):
+                    raise SourceError("checkpoint_commit_denied")
+                active_checkpoint_digest=checkpoint["digest"]
+            seen_pages.append(next_value)
             seen.add(marker)
             page=next_value
+            committed_pages+=1
             continue
         if paging and paging["kind"]=="keyset":
             previous=page
@@ -1382,7 +1430,15 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
             for value in row.values():
                 check(not any(v == str(value) or (len(v) >= 4 and v in str(value)) for v in secrets))
     warnings=["incomplete_read"] if status=="partial" else []
-    return response(status, {"items": rows[:limit]}, sources=sources, freshness="live",warnings=warnings)
+    if resume_checkpoint is not None:
+        for source in sources:
+            source.pop("continuation_v1",None)
+        if sources:
+            sources[-1]["continuation_v1"]={"previous_run":prior_run,
+                                             "committed_records":already_committed,
+                                             "continued_after_parent_sha256":resume_parent}
+    output_rows=rows[already_committed:] if resume_checkpoint is not None else rows
+    return response(status, {"items": output_rows[:limit]}, sources=sources, freshness="live",warnings=warnings)
 
 
 def verify_form(doc,origin,destination,spec):
