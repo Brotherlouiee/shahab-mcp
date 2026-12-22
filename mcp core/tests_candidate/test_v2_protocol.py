@@ -102,11 +102,10 @@ class ProtocolV2(unittest.TestCase):
         for invalid in (
                 [requests[0],dict(query="mutation Lookup { deleteItem }",operationName="Lookup")],
                 [requests[0],dict(query=doc,operationName="Lookup",variables={"limit":"2"})]):
-            with exercise(lambda req:self.fail("invalid GraphQL batch member was dispatched"),
-                          change=lambda p:setup(p,invalid)) as (app,host,sent):
-                with self.assertRaises(SourceError):
-                    search(app)
-                self.assertEqual(sent,[])
+            with self.assertRaises(ValueError):
+                with exercise(lambda req:self.fail("invalid GraphQL batch member was dispatched"),
+                              change=lambda p:setup(p,invalid)):
+                    self.fail("invalid GraphQL batch was admitted")
 
     def test_partial_search(self):
         for kind,bad in (("solr",dict(responseHeader=dict(status=0,partialResults=True),response=[])),
