@@ -147,7 +147,7 @@ def validate_request(value, spec):
                 check(isinstance(part,dict) and set(part)=={"media","format","headers","value"}
                       and part["media"]=="application/http" and part["format"]=="text"
                       and set(part["headers"])=={"Content-ID"})
-                match=re.fullmatch(r"GET ([^\\s]+) HTTP/1\\.1\\r\\nHost: ([^\\r\\n]+)\\r\\n\\r\\n",part["value"])
+                match=re.fullmatch(r"GET ([^\s]+) HTTP/1\.1\r\nHost: ([^\r\n]+)\r\n\r\n",part["value"])
                 check(match is not None)
                 converted.append({"id":part["headers"]["Content-ID"],"method":"GET","url":match.group(1)})
             value=converted
@@ -255,13 +255,13 @@ def reply(kind,doc,request,spec=None):
                               and set(part["headers"])=={"Content-ID"})
                         identifier=part["headers"]["Content-ID"]
                         if response:
-                            match=re.fullmatch(r"HTTP/1\\.1 ([1-5][0-9][0-9]) [^\\r\\n]+\\r\\n(?:Content-Type: application/json\\r\\n)?(?:Content-Length: [0-9]+\\r\\n)?\\r\\n(.*)",part["value"],re.S)
+                            match=re.fullmatch(r"HTTP/1\.1 ([1-5][0-9][0-9]) [^\r\n]+\r\n(?:Content-Type: application/json\r\n)?(?:Content-Length: [0-9]+\r\n)?\r\n(.*)",part["value"],re.S)
                             check(match is not None)
                             from .read_codec import strict_loads
                             body=strict_loads(match.group(2).encode())
                             result.append({"id":identifier,"status":int(match.group(1)),"body":body})
                         else:
-                            match=re.fullmatch(r"GET ([^\\s]+) HTTP/1\\.1\\r\\nHost: [^\\r\\n]+\\r\\n\\r\\n",part["value"])
+                match=re.fullmatch(r"GET ([^\s]+) HTTP/1\.1\r\nHost: ([^\r\n]+)\r\n\r\n",part["value"])
                             check(match is not None)
                             result.append({"id":identifier,"method":"GET","url":match.group(1)})
                     return result
