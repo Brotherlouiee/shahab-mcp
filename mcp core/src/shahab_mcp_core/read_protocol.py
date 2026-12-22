@@ -134,7 +134,7 @@ def validate_request(value, spec):
         check(params and all(k in ("$filter","$orderby","$select","$expand","$top","$skip") for k,v in params))
         return
     if kind=="odata-batch":
-        check(set(value)=={"requests"})
+        check(spec.get("version")=="4.01" and set(value)=={"requests"})
         value=value["requests"]
     batch=isinstance(value,list)
     if kind=="msearch":
@@ -230,6 +230,9 @@ def reply(kind,doc,request,spec=None):
             return [],False
     if kind in ("rpc1","rpc2","odata-batch"):
         if kind=="odata-batch":
+            check(spec is not None and spec.get("version")=="4.01"
+                  and isinstance(request,dict) and set(request)=={"requests"}
+                  and isinstance(doc,dict) and set(doc)=={"responses"})
             request=request["requests"]
             doc=doc["responses"]
         batch=isinstance(request,list)
