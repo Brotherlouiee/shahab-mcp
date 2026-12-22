@@ -948,6 +948,17 @@ def request_parts(rule, step, stored, page, expires, jar, request_limit=None, st
         paging=rule["paging"]
         if page is not None or paging["field"] in step["codec"]["schema"].get("required",[]):
             fields[paging["field"]]=page
+        elif paging["kind"]=="cursor":
+            # The existing contract permits a missing initial cursor when its
+            # field is optional. Remove only the direct JSON template member
+            # that binds that cursor; do not emit a guessed null value.
+            template=step["codec"].get("template")
+            check(type(template) is dict)
+            omitted=[name for name,value in template.items()
+                     if isinstance(value,dict) and value=={"$field":paging["field"]}]
+            check(len(omitted)==1)
+            step=dict(step)
+            step["codec"]=dict(step["codec"],template={k:v for k,v in template.items() if k!=omitted[0]})
     elif (rule["paging"] and rule["paging"]["source"]["kind"]=="page_info"
             and step["id"]==rule["steps"][-1]["id"]):
         fields[rule["paging"]["field"]] = page

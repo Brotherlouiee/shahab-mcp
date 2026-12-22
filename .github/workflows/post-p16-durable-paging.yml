@@ -1,0 +1,55 @@
+name: P16 durable paging
+
+on:
+  push:
+    branches: [mission/p16-durable-paging]
+    paths:
+      - '.github/workflows/post-p16-durable-paging.yml'
+      - 'mcp core/src/shahab_mcp_core/authorization.py'
+      - 'mcp core/src/shahab_mcp_core/read_checkpoint.py'
+      - 'mcp core/src/shahab_mcp_core/read_flow.py'
+      - 'mcp core/src/shahab_mcp_core/read_plan.py'
+      - 'mcp core/scripts/test_host_authority.py'
+      - 'mcp core/tests_candidate/test_r17_paging.py'
+      - 'mcp core/tests_candidate/test_read_flow.py'
+      - 'mcp core/requirements-0.2.7.dev13.lock'
+      - 'mcp core/scripts/requirements-post-optional-v2.lock'
+      - 'mcp core/scripts/requirements-post-legacy.lock'
+      - 'mcp core/scripts/requirements-post-formats.lock'
+
+permissions:
+  contents: read
+
+jobs:
+  durable-paging:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing pinned test dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          python -m pip check
+      - name: Run R28 paging and Host flow regressions
+        run: |
+          set -euo pipefail
+          python -I -B -c "import sys,unittest; sys.path[:0]=['src','scripts','tests_candidate']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_r17_paging','test_read_flow']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p16-source-tests.log"
+      - name: Preserve test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p16-durable-paging-${{ runner.os }}
+          path: ${{ runner.temp }}/p16-source-tests.log
+          if-no-files-found: warn

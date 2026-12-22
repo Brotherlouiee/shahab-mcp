@@ -379,6 +379,7 @@ class Host:
                             result["read_resume_v1"]={"explicit":True,"approved":True,
                                 "run":p["run_id"],"previous_run":payload.get("run"),
                                 "checkpoint":envelope}
+                            self.flows[owner]["parent"]=payload.get("parent")
                             self.resume_intents.remove(key)
                     return result
             return False
