@@ -892,9 +892,10 @@ def encode_step(rule,step,fields,request_limit=None,stage_budget=None):
         request=unpack(codec["format"],body,codec["options"])
         validate_request(request,codec["protocol"])
         if codec["protocol"].get("kind")=="odata-batch":
-            check(codec["format"]=="json" and mime=="application/json"
-                  and codec["protocol"].get("version")=="4.01"
-                  and step["headers"].get("OData-Version")=="4.01")
+            check(codec["protocol"].get("version")=="4.01"
+                  and step["headers"].get("OData-Version")=="4.01"
+                  and (codec["format"]=="json" and mime=="application/json"
+                       or codec["format"]=="multipart" and mime.startswith("multipart/mixed")))
     if "wsdl" in step:
         from .read_protocol import address_soap
         body=address_soap(body,step)
