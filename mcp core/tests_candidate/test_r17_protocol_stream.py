@@ -155,6 +155,7 @@ class RPC(unittest.TestCase):
         def setup(p):
             rule=payload_plan(p,"json","application/json",notification)
             rule["steps"][0]["codec"]["protocol"]=spec
+            rule["result"]["path"]=[]
             rule["result"]["fields"]={"name":"name"}
             rule["result"]["empty"]=True
         def respond(req):
