@@ -5,6 +5,7 @@ on:
     paths:
       - 'mcp core/src/shahab_mcp_core/read_protocol.py'
       - 'mcp core/src/shahab_mcp_core/read_payload.py'
+      - 'mcp core/src/shahab_mcp_core/read_plan.py'
       - 'mcp core/tests_candidate/test_v2_protocol.py'
       - 'mcp core/tests_candidate/test_r17_protocol_stream.py'
       - 'mcp core/scripts/requirements-post-legacy.lock'
@@ -58,13 +59,14 @@ jobs:
             test_r17_protocol_stream.GraphQL.test_host_multipart_incremental \
             test_r17_protocol_stream.RPC.test_mixed_requests_notifications_and_correlation \
             test_r17_protocol_stream.RPC.test_no_implicit_notification_authority \
+            test_r17_protocol_stream.RPC.test_host_notification_only_requires_real_no_content \
             test_r17_protocol_stream.RPC.test_host_mixed_batch_only_one_outer_dispatch \
             test_r17_protocol_stream.HttpMembers.test_exact_members_and_denied_variants \
             test_r17_protocol_stream.HttpMembers.test_host_batch_and_foreign_inner_denial
       - name: Write candidate evidence manifest
         if: success()
         run: |
-          python -c "import hashlib,json,os,pathlib,sys; wheel=next(pathlib.Path('dist').glob('*.whl')); report=pathlib.Path('reports/POST-READ-UNIFIED'); report.mkdir(parents=True,exist_ok=True); data={'mission':'P15','test_result':'PASS','source_commit':os.environ['GITHUB_SHA'],'workflow_run':os.environ['GITHUB_RUN_ID'],'runner_os':os.environ['RUNNER_OS'],'python':sys.version.split()[0],'wheel':wheel.name,'wheel_sha256':hashlib.sha256(wheel.read_bytes()).hexdigest(),'scope':['C02.1','C02.3','C02.4','C03.2','C05.2'],'tests':'12 existing targeted unittest cases'}; path=report/('P15-CANDIDATE-'+os.environ['RUNNER_OS']+'.json'); path.write_text(json.dumps(data,ensure_ascii=False,sort_keys=True,indent=2)+'\\n',encoding='utf-8'); print(path.read_text())"
+          python -c "import hashlib,json,os,pathlib,sys; wheel=next(pathlib.Path('dist').glob('*.whl')); report=pathlib.Path('reports/POST-READ-UNIFIED'); report.mkdir(parents=True,exist_ok=True); data={'mission':'P15','test_result':'PASS','source_commit':os.environ['GITHUB_SHA'],'workflow_run':os.environ['GITHUB_RUN_ID'],'runner_os':os.environ['RUNNER_OS'],'python':sys.version.split()[0],'wheel':wheel.name,'wheel_sha256':hashlib.sha256(wheel.read_bytes()).hexdigest(),'scope':['C02.1','C02.3','C02.4','C03.2','C05.2'],'tests':'13 targeted existing and P15 regression unittest cases'}; path=report/('P15-CANDIDATE-'+os.environ['RUNNER_OS']+'.json'); path.write_text(json.dumps(data,ensure_ascii=False,sort_keys=True,indent=2)+'\\n',encoding='utf-8'); print(path.read_text())"
       - name: Publish candidate wheel and platform receipt
         if: always()
         uses: actions/upload-artifact@v4
