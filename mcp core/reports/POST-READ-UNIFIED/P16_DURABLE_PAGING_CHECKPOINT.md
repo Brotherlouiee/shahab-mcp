@@ -40,6 +40,9 @@
 
 - Installed the exact existing four-lock test environment into isolated `/tmp/shahab-p16-venv` with Python 3.12.16; installation completed successfully and includes `soupsieve==4.1.3`. No repository dependency or lock changed. This removes the prior local environment blocker; the next action is the targeted paging suite on the local tree matching code commit `184d90f808820542ec32e3575b5e81b7add34e3f`.
 
+
+- First targeted suite result on the isolated locked environment: 12 tests discovered; 7 existing cases passed, while 5 new checks exposed test-fixture defects (wire rows used `code` instead of the configured source key `id`, default page count remained 3 in two cases, one assertion referenced an unimported `FILTERS`, and the optional-cursor fixture tried to remove a non-required schema property). No production source assertion failed in that run. Before retest, correct only these fixtures/assertions using the existing test contract; retain the exact existing regression cases.
+
 ## Next checkpoint
 
 Implement the minimal internal Host/Provider checkpoint seam and explicit fresh-run resume authorization, add only targeted R28 tests with an independent sequence oracle, run targeted regressions and existing Linux/Windows CI where available, then update this ledger with exact commit/test evidence and any remaining GAP. No PR merge.
