@@ -43,6 +43,9 @@
 
 - First targeted suite result on the isolated locked environment: 12 tests discovered; 7 existing cases passed, while 5 new checks exposed test-fixture defects (wire rows used `code` instead of the configured source key `id`, default page count remained 3 in two cases, one assertion referenced an unimported `FILTERS`, and the optional-cursor fixture tried to remove a non-required schema property). No production source assertion failed in that run. Before retest, correct only these fixtures/assertions using the existing test contract; retain the exact existing regression cases.
 
+
+- Second targeted run: 10 of 12 cases passed. Cross-run resume failed before its third request with SourceError `blocked`; source tracing shows the fresh Host flow did not restore the committed parent-response binding. The nullable initial-cursor case failed validation (`invalid_read_flow`) because the fixture does not yet match the current schema/codec contract. Before the next correction, inspect the existing Host bind-step parent rule and `validate_plan`/`encode_step` handling; then update only those two paths/fixtures and rerun the same targeted suite.
+
 ## Next checkpoint
 
 Implement the minimal internal Host/Provider checkpoint seam and explicit fresh-run resume authorization, add only targeted R28 tests with an independent sequence oracle, run targeted regressions and existing Linux/Windows CI where available, then update this ledger with exact commit/test evidence and any remaining GAP. No PR merge.
