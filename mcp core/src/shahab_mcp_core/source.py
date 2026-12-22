@@ -782,7 +782,19 @@ class SourceClient:
                     decoder,maximum,output=stream_sink
                     fmt=decoder["format"]
                     if fmt=="multipart":
-                        output.append(stream_parts(accounted(),decoder["options"],maximum))
+                        on_part=stream_sink[3] if len(stream_sink)>3 else None
+                        if on_part is not None:
+                            from email.message import Message
+                            values=response.headers.get_list("content-type")
+                            if len(values)!=1:
+                                raise SourceError("unsupported_content_type")
+                            message=Message();message["Content-Type"]=values[0]
+                            params=message.get_params()
+                            boundaries=[value for name,value in params[1:] if name=="boundary"]
+                            if (message.get_content_type()!="multipart/mixed"
+                                    or boundaries!=[decoder["options"]["boundary"]]):
+                                raise SourceError("unsupported_content_type")
+                        output.append(stream_parts(accounted(),decoder["options"],maximum,on_part=on_part))
                     else:
                         rows=[]
                         for item in records(fmt,accounted(),limit,decoder["options"].get("subscription",False),decoder["options"].get("resume_after"),decoder["options"].get("sse_mode")):
