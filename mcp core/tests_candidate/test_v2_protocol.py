@@ -208,7 +208,7 @@ class ProtocolV2(unittest.TestCase):
 
     def test_http_batch(self):
         from test_payload import payload_plan
-        from shahab_mcp_core.read_payload import pack
+        from shahab_mcp_core.read_payload import pack, unpack
         opts=dict(boundary="BatchBoundary",targets=[["alpha.example.test","/Items"]])
         mime="multipart/mixed; boundary=BatchBoundary"
         def part(identifier,content):
@@ -261,6 +261,7 @@ class ProtocolV2(unittest.TestCase):
             return httpx.Response(200,headers={"content-type":mime,"OData-Version":"4.01"},content=pack("multipart",responses,opts))
         odata_request=[part(i,"GET /Items HTTP/1.1\r\nHost: alpha.example.test\r\n\r\n") for i in ("a","b")]
         validate_request(odata_request,odata_spec)
+        self.assertEqual(unpack("multipart",pack("multipart",odata_request,opts),opts,protocol=odata_spec),odata_request)
         odata_response=[]
         for i in ("b","a"):
             body=json.dumps({"name":i})
