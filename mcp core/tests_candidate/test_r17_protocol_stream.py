@@ -156,7 +156,10 @@ class GraphQL(unittest.TestCase):
             def close(inner):pass
         def respond(req):return httpx.Response(200,headers={"Content-Type":mime},stream=GatedStream())
         with exercise(respond,change=setup) as (app,host,sent):
-            result=app._read_contract("branches",FILTERS,incremental_consumer=events.append)
+            try:
+                result=app._read_contract("branches",FILTERS,incremental_consumer=events.append)
+            except SourceError as exc:
+                self.fail(f"incremental consumer flow failed: {exc.code} {getattr(exc,'diagnostic',None)}")
             self.assertEqual(result.status,"ok")
             self.assertEqual([x["type"] for x in events],["initial","patch","patch","patch","complete"])
             self.assertEqual(events[-1]["data"]["catalog"],[{"name":x} for x in ("first","second","third")])
