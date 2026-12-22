@@ -237,6 +237,30 @@ class ProtocolV2(unittest.TestCase):
                         search(a)
                 self.assertEqual(h.requests,1)
 
+        # OData 4.01 multipart read-only batch uses the same HTTP members,
+        # but correlation and status semantics are checked by the OData protocol.
+        odata_spec=dict(kind="odata-batch",version="4.01",max_items=2,targets=["/Items"])
+        def odata_change(p):
+            req=[part(i,"GET /Items HTTP/1.1\\r\\nHost: alpha.example.test\\r\\n\\r\\n") for i in ("a","b")]
+            rule=payload_plan(p,"multipart",mime,req,opts,
+                              dict(format="multipart",media=mime,options=dict(boundary="BatchBoundary")))
+            rule["steps"][0]["url"]="https://alpha.example.test/$batch"
+            rule["steps"][0]["headers"]["OData-Version"]="4.01"
+            rule["steps"][0]["codec"]["protocol"]=odata_spec
+            rule["result"]["path"]=[]
+            rule["result"]["fields"]={"name":"name"}
+        def odata_peer(req):
+            self.assertEqual(req.headers.get("OData-Version"),"4.01")
+            responses=[]
+            for identifier in ("b","a"):
+                body=json.dumps({"name":identifier})
+                responses.append(part(identifier,
+                    f"HTTP/1.1 200 OK\\r\\nContent-Type: application/json\\r\\nContent-Length: {len(body)}\\r\\n\\r\\n{body}"))
+            return httpx.Response(200,headers={"content-type":mime},content=pack("multipart",responses,opts))
+        with exercise(odata_peer,change=odata_change) as (app,host,sent):
+            self.assertEqual(search(app).data["items"],[dict(name="a"),dict(name="b")])
+            self.assertEqual(len(sent),1)
+
     def test_sparql(self):
         from test_payload import payload_plan
         from urllib.parse import parse_qs
