@@ -273,7 +273,8 @@ class ProtocolV2(unittest.TestCase):
         self.assertEqual(rows,[dict(name="a"),dict(name="b")])
         self.assertFalse(partial)
         with exercise(odata_peer,change=odata_change) as (app,host,sent):
-            result=search(app)
+            try:result=search(app)
+            except SourceError as exc:self.fail(f"OData multipart host response failed: {exc.code} {getattr(exc,'diagnostic',None)}")
             self.assertEqual(result.status,"partial")
             self.assertEqual(result.data["items"],[dict(name="a")])
             self.assertEqual(len(sent),1)
