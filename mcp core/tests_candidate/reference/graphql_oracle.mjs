@@ -47,6 +47,6 @@ for(const part of parts.slice(1)) {
 assert.equal(pending.size,0);
 process.stdout.write(JSON.stringify({
   graph:{operation:"Lookup",variables:{limit:2},fragment:"Fields"},
-  batch:batchResult,
+  batchResponse:batch,\n  batch:batchResult,
   incremental:{data,patches}
 }));
