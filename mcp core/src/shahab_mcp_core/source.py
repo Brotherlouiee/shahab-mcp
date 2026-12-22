@@ -800,7 +800,7 @@ class SourceClient:
                 empty_sequence = stream_sink and stream_sink[0]["format"] == "cbor-seq"
                 if not body and not handshake and not transition and not no_body and not empty_sequence and not no_content_notification:
                     raise SourceError("empty_response")
-                ctype=("application/json" if no_content_notification else
+                ctype=("" if no_content_notification else
                        response.headers.get("content-type","").split(";",1)[0].strip().lower())
                 accepted={x.split(";",1)[0].strip().lower() for x in accept.split(",")}
                 if not transition and not no_body and not no_content_notification and not (handshake and not body) and (not ctype or ("*/*" not in accepted and ctype not in accepted)):raise SourceError("unsupported_content_type")
