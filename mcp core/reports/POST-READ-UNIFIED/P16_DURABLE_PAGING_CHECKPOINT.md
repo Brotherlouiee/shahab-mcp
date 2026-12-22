@@ -52,6 +52,14 @@
 
 - Existing Host/read-flow regression suite ran 16 tests: 15 passed, one failed because the suite was launched without Python isolated mode. The test deliberately patches isolated mode for one branch, then expects the real outer process to be isolated before checking a bad policy pin; the current command did not use `-I`. Source confirms this is an invocation mismatch. Run only that test under the project's required isolated mode; do not repeat the 15 passing cases.
 
+
+## Targeted test results (local Linux)
+
+- Isolated pinned environment `/tmp/shahab-p16-venv`, Python 3.12.16.
+- `test_r17_paging`: 12/12 passed, including independent-oracle two-run resume, no fresh Host approval, tampered checkpoint denial, and valid/invalid initial cursor.
+- `test_read_flow`: 15/16 passed when invoked without `-I`; its one isolation-policy case was then run alone with the mandated `python -I` mode and passed. Therefore all 16 read-flow tests have passing evidence across those two exact invocations.
+- Remaining required evidence is a repeatable Windows/Linux CI run tied to the final branch commit. Existing workflows do not trigger this branch/path for these tests; add one narrow P16-only workflow to run these two modules under the existing four dependency locks on Ubuntu and Windows.
+
 ## Next checkpoint
 
 Implement the minimal internal Host/Provider checkpoint seam and explicit fresh-run resume authorization, add only targeted R28 tests with an independent sequence oracle, run targeted regressions and existing Linux/Windows CI where available, then update this ledger with exact commit/test evidence and any remaining GAP. No PR merge.
