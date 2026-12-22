@@ -25,6 +25,15 @@
 
 - With the workflow path pattern, import advanced but targeted tests stopped on `ModuleNotFoundError: soupsieve`. This is a missing locked test dependency, not a code assertion. Before install/retry, check the selected Python environment and permitted cache/artifacts against the existing lock and workflow; do not install an unpinned package.
 
+## Implementation checkpoint (local commit b2e5acf; CI not yet run)
+
+- Added a Core checkpoint envelope bound to bank/session, operation, canonical filters, contract/rule digest, prior run, committed page/cursor sequence, dedup rows, source references, parent response digest and the existing run expiry. Resume is accepted only from a fresh Host grant marked explicit and approved; it is validated before dispatch. Invalid grant/checkpoint does not fall back to page one. The resumed result returns only newly collected rows; source evidence identifies the prior run, prior committed row count and parent response digest without exposing the cursor.
+- Added the internal ReadFlowProvider.commit_read_checkpoint seam and a reference Host/Provider implementation. The reference Host keeps checkpoint state private and requires explicit per-context resume intent; the test harness implementation is process-memory only, so persistence across a Host-process restart and production Host wiring remain unproven.
+- Resumption currently fails closed for multi-step plans because transient prerequisite bindings/cookies are not checkpointed. This is a deliberate recorded GAP; no secret state is serialized. Existing in-run and legacy behavior was not redesigned.
+- Added targeted cases for separate authorized runs with an independent literal record oracle, no unapproved resume, tampered checkpoint denial before dispatch, and valid/invalid initial optional cursor behavior. git diff --check and Python syntax compilation passed locally.
+- Runtime test attempt: the documented project source-runner command reached ModuleNotFoundError: soupsieve; the selected Python 3.12.16 environment lacks both soupsieve and beautifulsoup4, and its pip cache has no local wheel. Existing lock pins soupsieve==4.1.3; existing GitHub Actions workflows install the project lock and are the available Linux/Windows test route. No unpinned package was installed and no result is claimed for the tests yet.
+- The current patch has not received Linux/Windows CI or independent L3 review. Keep C09.2/F03.4 and R28 open; no acceptance statuses or denominator changed.
+
 ## Next checkpoint
 
 Implement the minimal internal Host/Provider checkpoint seam and explicit fresh-run resume authorization, add only targeted R28 tests with an independent sequence oracle, run targeted regressions and existing Linux/Windows CI where available, then update this ledger with exact commit/test evidence and any remaining GAP. No PR merge.
