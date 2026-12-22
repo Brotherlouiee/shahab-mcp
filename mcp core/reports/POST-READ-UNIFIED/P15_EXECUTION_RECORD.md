@@ -2,7 +2,7 @@
 
 ## نتیجه
 
-**PASS_WITHIN_SCOPE** — چهار شکاف اجرایی ثبت‌شده برای مسیرهای مشخص و Host-approved بسته شد. معیارها، هش‌های رسمی و denominator تغییر نکردند. این نتیجه پذیرش کلی معیارها یا ممیزی L3 را ادعا نمی‌کند.
+**PARTIAL** — مسیرهای مشخص Host-approved آزموده شده‌اند، اما چهار شکاف دامنه‌ای هنوز کامل بسته نشده‌اند: تحویل patch به مصرف‌کننده، پوشش OData multipart/dependency/change-set، و شاهد peer مستقل. آزمون‌های موفق موجود فقط زیرمجموعهٔ فعلی را ثابت می‌کنند.
 
 ## اصلاح‌های انجام‌شده
 
@@ -21,15 +21,22 @@
 - OData فقط JSON batch نسخهٔ 4.01 با اعضای GET پوشش داده شده است. OData multipart، dependency و atomicity/change-set ادعا نمی‌شوند.
 - این شواهد peer خارجی بانکی یا ممیزی مستقل L3 نیستند؛ هیچ ترافیک بانکی زنده‌ای ارسال نشد.
 
+## موارد هنوز باز
+
+1. رابط جست‌وجو patchهای incremental را به مصرف‌کننده تحویل نمی‌دهد؛ تنها parse زودهنگام و نتیجهٔ نهایی را ثابت کرده‌ایم.
+2. OData multipart و semantics مربوط به dependency و atomicity/change-set هنوز پیاده‌سازی و آزموده نشده‌اند.
+3. fixtureهای HTTP محلی، peer مستقل یا interoperability واقعی را ثابت نمی‌کنند.
+4. آزمون‌های منتخب جای پوشش کامل معیارهای رسمی و ممیزی L3 را نمی‌گیرند.
+
 ## معیارهای رسمی و وضعیت
 
 | معیار | نتیجهٔ این اجرا | وضعیت |
 |---|---|---|
-| C02.1 | schema/operation/fragment/typed-variable validation در مسیر مجاز | PASS_WITHIN_SCOPE |
-| C02.3 | correlation ترتیبی، partial member error و رد mutation/ورودی نامعتبر پیش از dispatch | PASS_WITHIN_SCOPE |
-| C02.4 | multipart incremental parsing و کنترل terminal/error روی Host | PASS_WITHIN_SCOPE |
-| C03.2 | notification-only بدون پاسخ، با HTTP no-content واقعی | PASS_WITHIN_SCOPE |
-| C05.2 | OData JSON batch با version pin و اعضای GET | PASS_WITHIN_SCOPE |
+| C02.1 | schema/operation/fragment/typed-variable validation در مسیر مجاز | PARTIAL |
+| C02.3 | correlation ترتیبی، partial member error و رد mutation/ورودی نامعتبر پیش از dispatch | PARTIAL |
+| C02.4 | multipart incremental parsing و کنترل terminal/error روی Host | PARTIAL |
+| C03.2 | notification-only بدون پاسخ، با HTTP no-content واقعی | PARTIAL |
+| C05.2 | OData JSON batch با version pin و اعضای GET | PARTIAL |
 
 مقادیر hash معیارهای رسمی در رجیستر بدون تغییر باقی مانده‌اند. برچسب‌های بالا نتیجهٔ دامنهٔ آزموده‌شده‌اند، نه تغییر متن معیار یا denominator.
 
