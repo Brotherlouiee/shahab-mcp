@@ -249,10 +249,11 @@ class ProtocolV2(unittest.TestCase):
             rule["steps"][0]["headers"]["OData-Version"]="4.01"
             rule["result"]["path"]=[]
             rule["result"]["fields"]={"name":"name"}
-            from shahab_mcp_core.read_plan import encode_step
+            from shahab_mcp_core.read_plan import representation_bytes
             step=rule["steps"][0]
-            body,_,_=encode_step(rule,step,{v:rule["filters"][k] for k,v in step["mapping"].items()})
-            self.assertEqual(unpack("multipart",body,opts,protocol=odata_spec),req)
+            body,_,_=representation_bytes(rule,step,{v:rule["filters"][k] for k,v in step["mapping"].items()})
+            decoded=unpack("multipart",body,opts,protocol=odata_spec)
+            self.assertEqual(decoded,req,repr(decoded))
         def odata_peer(req):
             self.assertEqual(req.headers.get("OData-Version"),"4.01")
             responses=[]
