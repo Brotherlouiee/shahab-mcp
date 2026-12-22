@@ -227,6 +227,8 @@ def public_value(value, kind):
 
 def application_headers(step):
     names=("Last-Event-ID","Origin","Referer","X-Requested-With","Accept-Language","Accept-Charset","X-API-Version")
+    if (step.get("codec") or {}).get("protocol",{}).get("kind")=="odata-batch":
+        names=(*names,"OData-Version")
     allowed={name.lower():name for name in names}
     schema = public_schema(step)
     check(not schema.keys() & allowed.keys())
@@ -443,7 +445,10 @@ def validate_plan(r, domains, limit):
                 0 < len(value) <= 512 or
                 key == "Origin" and value == "https://" + target.netloc or
                 key == "Referer" and endpoint(value, domains).netloc == target.netloc or
-                key == "X-Requested-With" and value == "XMLHttpRequest"))
+                key == "X-Requested-With" and value == "XMLHttpRequest" or
+                key == "OData-Version" and
+                (step.get("codec") or {}).get("protocol",{}).get("kind")=="odata-batch" and
+                value=="4.01"))
         fields = list(step["mapping"].values())
         check(step["mapping"].keys() <= r["filters"].keys())
         for binding in step["bindings"]:
@@ -880,6 +885,17 @@ def representation_bytes(rule, step, fields, request_limit=None, stage_budget=No
 def encode_step(rule,step,fields,request_limit=None,stage_budget=None):
     if stage_budget is not None and stage_budget.checkpoint:stage_budget.checkpoint()
     body,mime,extra=representation_bytes(rule,step,fields,request_limit,stage_budget)
+    codec=step["codec"] or {}
+    if "protocol" in codec:
+        from .read_payload import unpack
+        from .read_protocol import validate_request
+        request=unpack(codec["format"],body,codec["options"],protocol=codec["protocol"])
+        validate_request(request,codec["protocol"])
+        if codec["protocol"].get("kind")=="odata-batch":
+            check(codec["protocol"].get("version")=="4.01"
+                  and step["headers"].get("OData-Version")=="4.01"
+                  and (codec["format"]=="json" and mime=="application/json"
+                       or codec["format"]=="multipart" and mime.startswith("multipart/mixed")))
     if "wsdl" in step:
         from .read_protocol import address_soap
         body=address_soap(body,step)
@@ -1014,7 +1030,7 @@ def next_links(lines):
     return links
 
 
-def run_plan(client, session, run, rule, expires, limit, detail):
+def run_plan(client, session, run, rule, expires, limit, detail, incremental_consumer=None):
     from .read_flow import dispatch
     from .models import response
 
@@ -1084,8 +1100,19 @@ def run_plan(client, session, run, rule, expires, limit, detail):
                 secrets.add(value.split(" ")[-1])
             parts=body,mime,extra|supplied,until
         streamed=[]
+        protocol=(step["codec"] or {}).get("protocol")
+        response_decoder=rule["result"].get("decoder") if i>=len(rule["steps"])-1 else None
+        validator=None
+        if (incremental_consumer is not None and response_decoder and response_decoder["format"]=="multipart"
+                and response_decoder["options"].get("incremental")=="path-v2"
+                and response_decoder["options"].get("stream_mode")=="json-parts-v2"):
+            from .read_protocol import IncrementalGraphQLConsumer
+            validator=IncrementalGraphQLConsumer(incremental_consumer)
         detail.update(component="transport", attempts=i+1)
-        result, headers = dispatch(client, session, run, rule, i, parent, *parts,stream_output=streamed,destination=destination)
+        result, headers = dispatch(client, session, run, rule, i, parent, *parts,stream_output=streamed,
+                                   destination=destination,stream_consumer=validator.feed if validator else None)
+        if validator is not None:
+            validator.finish()
         detail.update(component="cookie", http_status=result.status_code, response_bytes=len(result.body),
                       response_type=result.content_type if result.content_type in MEDIA else None)
         check(now() < parts[-1])
@@ -1167,6 +1194,11 @@ def run_plan(client, session, run, rule, expires, limit, detail):
             if decoder["format"] in ("bytes","opaque"):
                 from .read_payload import attachment
                 doc=[attachment(doc,headers,decoder)]
+        elif (protocol and protocol["kind"]=="rpc2" and result.status_code in (204,205)
+              and result.body==b""):
+            check(i==len(rule["steps"])-1 and not paging and not decoder
+                  and rule["result"].get("empty") is True)
+            doc = []
         elif protocol and protocol["kind"] in ("rpc1","graphql") and result.content_type=="application/json":
             from .read_codec import strict_loads
             doc = strict_loads(result.body)
@@ -1185,7 +1217,11 @@ def run_plan(client, session, run, rule, expires, limit, detail):
             if "wire" in step:
                 from .read_wire import decode
                 request_body=decode(request_body,step["wire"]["request"],rule["max_request_bytes"],step["wire"]["ratio"])
-            request = unpack(step["codec"]["format"],request_body,step["codec"]["options"])
+            request = unpack(step["codec"]["format"],request_body,step["codec"]["options"],protocol=protocol)
+            if protocol["kind"]=="rpc2" and protocol.get("notification_only") is True:
+                requests = request if isinstance(request,list) else [request]
+                if requests and all(isinstance(item,dict) and "id" not in item for item in requests):
+                    check(result.status_code in (204,205) and result.body==b"")
             if protocol["kind"]=="sparql" and result.content_type in (
                     "application/sparql-results+xml","application/sparql-results+json"):
                 from .read_protocol import sparql_rows

@@ -26147,5 +26147,71 @@
     },
     "no_acceptance_promotion": true,
     "tested_head_after_documentation": "Documentation/register-only commits followed the tested code head; source, test suite and workflow are unchanged after 90a85beb870243875728fbc1e61adf5cb358a518."
-  }
+  },
+  "p15": {
+  "status": "PASS_WITHIN_SCOPE",
+  "scope": "Q26 P15: approved GraphQL incremental-consumer delivery, independent GraphQL validation, JSON-RPC notification-only, and OData 4.01 read-only multipart GET behavior. All P15 closure gaps in this bounded scope have final installed-wheel evidence. Official criterion hashes and denominator unchanged.",
+  "base_commit": "08bc869d0ae94cafaaba3897043dd8a2595105d1",
+  "branch": "mission/p15-graphql-batch-protocol",
+  "pull_request": 36,
+  "denominator_and_existing_criterion_hashes": "UNCHANGED",
+  "official_criteria": {
+    "C02.1": "5319b393c4e912f934ab58632e0ee346988e3d4e4470daedc8a9465120c5a05c",
+    "C02.3": "6cb2ba1a65a4158a042db435da5ad3fc479e1ec10205399aba895a90a6b50b8f",
+    "C02.4": "03bca0ee0785a0b491493b515ca23fb37c65045821aca80935b3d6bc88d5ae14",
+    "C03.2": "d201e3e0d2b085762fc197abc03558034fb813c621b3dc21c1648c421da88098",
+    "C05.2": "5ca219c6fb504fee462cd555169a14b958888b7bc52cb24dd582c2ee12b87742"
+  },
+  "crosswalk": {
+    "C02.1": {
+      "status": "PASS_WITHIN_SCOPE",
+      "evidence": "Installed-wheel GraphQL JSON query/batch validation covers schema, operation, fragments and typed variables. Pinned independent graphql-js 16.11.0 oracle and lockfile run in CI.",
+      "boundary": "Only the Host-approved read/query profile is claimed."
+    },
+    "C02.3": {
+      "status": "PASS_WITHIN_SCOPE",
+      "evidence": "Batch member correlation and partial member errors are verified. Invalid/mutation inputs are rejected before dispatch. Independent oracle and OASIS fixtures run as part of the final workflow.",
+      "boundary": "No generic support for third-party GraphQL batch extensions is claimed."
+    },
+    "C02.4": {
+      "status": "PASS_WITHIN_SCOPE",
+      "evidence": "Host path emits validated initial and patch events before EOF. Terminal completion is delayed until the stream ends cleanly; incomplete terminal, invalid path, transport failure and cancellation do not emit complete.",
+      "boundary": "Only the approved GraphQL incremental path is claimed."
+    },
+    "C03.2": {
+      "status": "PASS_WITHIN_SCOPE",
+      "evidence": "Approved notification-only path returns actual HTTP 204/205 with empty body and empty consumer result; fabricated content and unapproved notification inputs are rejected."
+    },
+    "C05.2": {
+      "status": "PASS_WITHIN_SCOPE",
+      "evidence": "OData 4.01 multipart independent GET requests and responses are checked for boundary, version header, unique Content-ID, order-independent correlation and partial member error. Nested change sets outside the safe read profile are rejected before dispatch.",
+      "boundary": "Read-only independent GET members only; change sets and modifying operations are explicitly unsupported and rejected."
+    }
+  },
+  "verification": {
+    "workflow": "post-p15-graphql-batch.yml",
+    "run_id": 51101084146,
+    "tested_commit": "a17465fc7368a2a50bd4232636be0a9ad341bb3a",
+    "python": "3.12",
+    "linux": {
+      "status": "success",
+      "tests": "16/16 selected P15 tests PASS",
+      "wheel_sha256": "7adb73d3f1c69c860a173ba60596cf73f3812dad2bd8b43c97f30250539cdd05",
+      "artifact_id": 17564866721,
+      "artifact_zip_sha256": "2654d6cd7d0198528e5c01c33001b99c25e56beead3b423b31b623603a3360c2"
+    },
+    "windows": {
+      "status": "success",
+      "tests": "16/16 selected P15 tests PASS",
+      "wheel_sha256": "e0f4022795edd06037ae2bc65648785da6db425f90a68ad4218b5d95d99ffcd4",
+      "artifact_id": 17564617158,
+      "artifact_zip_sha256": "7fea0d95c61be78d12238c8668f004b7ef717e2ce18abdf298c792884fc62bac"
+    },
+    "independent_reference": "Pinned graphql-js 16.11.0 oracle; npm ci and npm test PASS; OASIS OData 4.01 fixture checked.",
+    "no_live_bank_traffic": true,
+    "limitations": "P15 is PASS_WITHIN_SCOPE only. It does not promote the overall register to acceptance or claim L3 audit completion."
+  },
+  "report": "mcp core/reports/POST-READ-UNIFIED/P15_EXECUTION_RECORD.md",
+  "no_acceptance_promotion": true
+}
 }

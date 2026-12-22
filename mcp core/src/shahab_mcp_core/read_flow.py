@@ -165,7 +165,7 @@ def _cookie(rule, client, headers):
     return morsel.value
 
 
-def execute(client, session, operation, filters, *, limit=1024):
+def execute(client, session, operation, filters, *, limit=1024, incremental_consumer=None):
     bank = client.profile.profile
     provider = client.budget_authority
     if not hasattr(provider, "open_flow") or bank.runtime.replay_directory:
@@ -220,7 +220,7 @@ def execute(client, session, operation, filters, *, limit=1024):
         if "resources" in rule and policy is None:
             scoped._read_run_budget=ResourceBudget(rule.get("quota"))
             scoped._read_decode_budget=scoped._read_run_budget
-        result=_steps(scoped, session, run, rule, limit)
+        result=_steps(scoped, session, run, rule, limit, incremental_consumer)
         flow_outcome=result.status
         return result
     finally:
@@ -237,7 +237,7 @@ def execute(client, session, operation, filters, *, limit=1024):
             raise SourceError("request_budget_authority_error")
 
 
-def _steps(client, session, run, rule, limit):
+def _steps(client, session, run, rule, limit, incremental_consumer=None):
     bank = client.profile.profile
     expires = min(datetime.fromisoformat(rule["expires"]).timestamp(),
                   client._clock().timestamp() + 300)
@@ -247,7 +247,7 @@ def _steps(client, session, run, rule, limit):
                       response_type=None, response_bytes=None, stopped=True,
                       received=0, accepted=0, ignored=0, rejected=0)
         try:
-            return run_plan(client, session, run, rule, expires, limit, detail)
+            return run_plan(client, session, run, rule, expires, limit, detail, incremental_consumer=incremental_consumer)
         except SourceError as exc:
             failure = SourceError(exc.code, status_code=exc.status_code, network_attempts=exc.network_attempts,
                                   response_body_bytes=exc.response_body_bytes)
@@ -313,9 +313,14 @@ def _steps(client, session, run, rule, limit):
     return response(status, {"items": rows}, sources=sources, freshness="live")
 
 
-def dispatch(client, session, run, rule, index, parent, body, mime, extra, expires, *, stream_output=None, destination=None):
+def dispatch(client, session, run, rule, index, parent, body, mime, extra, expires, *, stream_output=None, stream_consumer=None, destination=None):
     bank = client.profile.profile
     method, url, accept = step_spec(rule, index, destination)
+    if "steps" in rule:
+        from .read_plan import at
+        step=at(rule,index,destination)
+    else:
+        step={}
     scope = scope_for(bank.bank_id, session, run, rule, index, parent, destination)
     body_hash = sha256(body or b"").hexdigest()
     protected = {k:sha256(v.encode()).hexdigest() for k,v in extra.items()}
@@ -328,6 +333,7 @@ def dispatch(client, session, run, rule, index, parent, body, mime, extra, expir
     if stream_output is not None and index>=len(rule["steps"])-1:
         decoder=rule["result"].get("decoder")
         if decoder and decoder["format"] in ("sse","json-seq","ndjson","multipart","cbor-seq"):
-            streaming["stream_sink"]=(decoder,rule["resources"]["records"],stream_output)
+            streaming["stream_sink"]=(decoder,rule["resources"]["records"],stream_output,
+                                 stream_consumer,(step.get("codec") or {}).get("protocol"))
     return client._send_read(url, rule["operation"], method, body, mime, accept,
         extra, rule["max_bytes"], identity, grant=grant, expires=expires, scope=scope, **streaming)

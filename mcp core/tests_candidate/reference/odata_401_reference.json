@@ -1,0 +1,64 @@
+{
+  "reference": "OASIS OData Version 4.01 Part 1, §§11.7.1, 11.7.2, 11.7.3, 11.7.7.1, 11.7.7.5",
+  "source": "https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html",
+  "version": "4.01",
+  "rules": {
+    "multipart_content_type": "multipart/mixed with a boundary parameter",
+    "response_matching": "one-to-one member structure; Content-ID correlation; response order is insignificant",
+    "change_sets": "nested multipart is used only for atomic change sets of data-modification/action operations"
+  },
+  "host_profile": {
+    "allowed_member_method": "GET",
+    "allowed_targets": [
+      "/Items"
+    ],
+    "change_sets": "rejected before dispatch because this read-only Host profile permits only independent GET members"
+  },
+  "request": [
+    {
+      "id": "a",
+      "method": "GET",
+      "url": "/Items"
+    },
+    {
+      "id": "b",
+      "method": "GET",
+      "url": "/Items"
+    }
+  ],
+  "response_out_of_order": [
+    {
+      "id": "b",
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "missing",
+          "message": "not found"
+        }
+      }
+    },
+    {
+      "id": "a",
+      "status": 200,
+      "body": {
+        "name": "first"
+      }
+    }
+  ],
+  "expected": {
+    "ordered_successes": [
+      {
+        "name": "first"
+      }
+    ],
+    "partial": true
+  },
+  "negative": {
+    "missing_id": [
+      "b"
+    ],
+    "foreign_id": "z",
+    "duplicate_id": "a",
+    "unsupported_nested_multipart": true
+  }
+}
