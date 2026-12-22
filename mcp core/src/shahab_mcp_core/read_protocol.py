@@ -195,7 +195,8 @@ def validate_request(value, spec):
             else:
                 check(not batch and set(item)=={"id","method","params"} and isinstance(item["params"],list))
         key=item["id"]
-        check(type(key) in (str,int) and key not in seen)
+        if type(key) not in (str,int) or key in seen:
+            raise ValueError(f"invalid correlation id: type={type(key).__name__}, duplicate={key in seen}")
         seen.add(key)
 
 
