@@ -83,6 +83,69 @@ class GraphQL(unittest.TestCase):
                 incremental_graphql(parts,"path-v2")
         with self.assertRaises(ValueError):
             incremental_graphql(self.parts()) # old profile unchanged
+    def test_host_incremental_consumer_sees_patches_before_eof(self):
+        query="query Rows { catalog @stream { name } meta { city } }"
+        mime="multipart/mixed; boundary=StreamBoundary"
+        options=dict(boundary="StreamBoundary",incremental="path-v2",
+                     stream_mode="json-parts-v2",part_bytes=8192)
+        decoder=dict(format="multipart",media=mime,options=options)
+        def setup(p):
+            rule=payload_plan(p,"json","application/json",dict(query=query),decoder=decoder)
+            rule["steps"][0]["codec"]["protocol"]=dict(kind="graphql",name="Rows",document=query,max_items=1)
+            rule["result"]["path"]=["catalog"]
+        wire=pack("multipart",[dict(format="json",media="application/json",value=x) for x in self.parts()],options)
+        marker=b"\r\n--StreamBoundary\r\n"
+        cut=wire.find(marker)
+        self.assertGreater(cut,0)
+        cut+=len(marker)
+        events=[]
+        class GatedStream(httpx.SyncByteStream):
+            def __iter__(inner):
+                yield wire[:cut]
+                self.assertTrue(any(event["type"]=="initial" for event in events),
+                                "consumer did not observe initial data before the next chunk")
+                yield wire[cut:]
+            def close(inner):pass
+        def respond(req):return httpx.Response(200,headers={"Content-Type":mime},stream=GatedStream())
+        with exercise(respond,change=setup) as (app,host,sent):
+            result=app._read_contract("branches",FILTERS,incremental_consumer=events.append)
+            self.assertEqual(result.status,"ok")
+            self.assertEqual([x["type"] for x in events],["initial","patch","patch","patch","complete"])
+            self.assertEqual(events[-1]["data"]["catalog"],[{"name":x} for x in ("first","second","third")])
+            self.assertEqual(len(sent),1)
+
+    def test_host_incremental_consumer_never_signals_success_on_incomplete_stream(self):
+        query="query Rows { catalog @stream { name } meta { city } }"
+        mime="multipart/mixed; boundary=StreamBoundary"
+        options=dict(boundary="StreamBoundary",incremental="path-v2",
+                     stream_mode="json-parts-v2",part_bytes=8192)
+        decoder=dict(format="multipart",media=mime,options=options)
+        def setup(p):
+            rule=payload_plan(p,"json","application/json",dict(query=query),decoder=decoder)
+            rule["steps"][0]["codec"]["protocol"]=dict(kind="graphql",name="Rows",document=query,max_items=1)
+            rule["result"]["path"]=["catalog"]
+        for mode in ("missing_terminal","bad_path","transport"):
+            with self.subTest(mode=mode):
+                parts=self.parts()
+                if mode=="bad_path":parts[1]["incremental"][1]["path"]=["absent"]
+                wire=pack("multipart",[dict(format="json",media="application/json",value=x) for x in parts],options)
+                if mode=="missing_terminal":
+                    wire=wire[:wire.rfind(b"--StreamBoundary--")]
+                boundary=b"\r\n--StreamBoundary\r\n"
+                cut=wire.find(boundary)+len(boundary)
+                events=[]
+                class BrokenStream(httpx.SyncByteStream):
+                    def __iter__(inner):
+                        yield wire[:cut]
+                        if mode=="transport":raise httpx.ReadError("controlled truncation")
+                        yield wire[cut:]
+                    def close(inner):pass
+                with exercise(lambda req:httpx.Response(200,headers={"Content-Type":mime},stream=BrokenStream()),
+                              change=setup) as (app,host,sent):
+                    with self.assertRaises((SourceError,ValueError)):
+                        app._read_contract("branches",FILTERS,incremental_consumer=events.append)
+                    self.assertTrue(any(event["type"]=="initial" for event in events))
+                    self.assertFalse(any(event["type"]=="complete" for event in events))
     def test_host_multipart_incremental(self):
         from unittest.mock import patch
         from shahab_mcp_core import read_payload
