@@ -179,11 +179,10 @@ class RPC(unittest.TestCase):
             rule["steps"][0]["codec"]["protocol"]=self.spec.copy()
             rule["result"]["fields"]={"name":"name"}
             rule["result"]["empty"]=True
-        with exercise(lambda req:self.fail("unapproved notification was dispatched"),
-                      change=unapproved_setup) as (app,host,sent):
-            with self.assertRaises(SourceError):
-                search(app)
-            self.assertEqual(sent,[])
+        with self.assertRaises(ValueError):
+            with exercise(lambda req:self.fail("unapproved notification was dispatched"),
+                          change=unapproved_setup):
+                self.fail("unapproved notification was admitted")
 
     def test_host_mixed_batch_only_one_outer_dispatch(self):
         def setup(p):
