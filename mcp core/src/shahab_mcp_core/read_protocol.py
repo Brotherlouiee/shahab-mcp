@@ -21,12 +21,15 @@ def graphql(request, approval):
     name=op.name.value if op.name else None
     check(name==approval["name"])
     if "schema" in approval:
-        from graphql import build_schema, validate, get_variable_values
+        from graphql import build_schema, validate, get_variable_values, GraphQLError
         schema_source=approval["schema"]
         check(isinstance(schema_source,str) and 0<len(schema_source)<=65536)
         schema=build_schema(schema_source)
         check(not validate(schema,ast))
-        coerced=get_variable_values(schema,op.variable_definitions,variables)
+        try:
+            coerced=get_variable_values(schema,op.variable_definitions,variables)
+        except GraphQLError:
+            check(False)
         check(not isinstance(coerced,list))
     ext=request.get("extensions",{})
     check(set(ext)<= {"persistedQuery"})
