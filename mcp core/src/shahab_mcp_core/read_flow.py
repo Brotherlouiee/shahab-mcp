@@ -316,6 +316,11 @@ def _steps(client, session, run, rule, limit, incremental_consumer=None):
 def dispatch(client, session, run, rule, index, parent, body, mime, extra, expires, *, stream_output=None, stream_consumer=None, destination=None):
     bank = client.profile.profile
     method, url, accept = step_spec(rule, index, destination)
+    if "steps" in rule:
+        from .read_plan import at
+        step=at(rule,index,destination)
+    else:
+        step={}
     scope = scope_for(bank.bank_id, session, run, rule, index, parent, destination)
     body_hash = sha256(body or b"").hexdigest()
     protected = {k:sha256(v.encode()).hexdigest() for k,v in extra.items()}
@@ -329,6 +334,6 @@ def dispatch(client, session, run, rule, index, parent, body, mime, extra, expir
         decoder=rule["result"].get("decoder")
         if decoder and decoder["format"] in ("sse","json-seq","ndjson","multipart","cbor-seq"):
             streaming["stream_sink"]=(decoder,rule["resources"]["records"],stream_output,
-                                 stream_consumer,(step["codec"] or {}).get("protocol"))
+                                 stream_consumer,(step.get("codec") or {}).get("protocol"))
     return client._send_read(url, rule["operation"], method, body, mime, accept,
         extra, rule["max_bytes"], identity, grant=grant, expires=expires, scope=scope, **streaming)
