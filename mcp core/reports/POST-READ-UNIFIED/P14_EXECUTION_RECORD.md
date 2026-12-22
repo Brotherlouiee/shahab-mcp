@@ -31,7 +31,19 @@
 
 ## اجرا و شواهد
 
-workflow اختصاصی P14 همان `test_post_v3_legacy` موجود را روی wheel نصب‌شده در Python 3.12، ویندوز و لینوکس اجرا می‌کند. آزمون شامل fixture byte equality، decode پاسخ، fault، رد ورودی نامجاز، محدودیت parser، مسیر wire و stdio است. آزمون یا معیار تازه‌ای اضافه نشده است. رسیدهای runner و wheel در artifactهای workflow ثبت می‌شوند و به commit اجرای همان workflow متصل‌اند.
+workflow اختصاصی P14 روی wheel نصب‌شده و Python 3.12، آزمون موجود `test_post_v3_legacy` را در هر دو سیستم‌عامل اجرا کرد:
+
+| runner | نتیجهٔ suite | SHA-256 wheel | artifact |
+|---|---:|---|---:|
+| Linux (Python 3.12.16) | 6/6 PASS | `13e68aeea437f26a9f1bce0e6045fa8538468999a35f9be299e5df60d6e89d6f` | `17523393817` |
+| Windows (Python 3.12.10) | 6/6 PASS | `5f4136afa12dfb57228ea6a65f745b303458eebd492e1e913eac849b5050b01b` | `17524224895` |
+
+- اجرای نهایی: workflow run `51006001541` روی commit آزموده‌شدهٔ `90a85beb870243875728fbc1e61adf5cb358a518`.
+- digest آرشیو artifact لینوکس: `sha256:de512ce0fb76b7e6dc35c64dcf892b45780775f5bd3fc1e92a380e05778610ff`.
+- digest آرشیو artifact ویندوز: `sha256:93e8b7fcdb0ea00e244ae564fde4fba89f7f343cc81a8076d6c9ab959ed2dc38`.
+- برای مصرف harness stdio، workflow یک receipt موقتِ test-only از wheel همان run ساخت؛ receipt در مخزن commit نمی‌شود و هیچ تأیید مالک یا اختیار اجرای بانک ایجاد نمی‌کند.
+- شکست‌های اولیه فقط ناشی از آماده‌سازی receipt موقت در workflow بود؛ ورودی را اصلاح کردیم و اجرای نهایی بالا سبز شد. سورس codec و تست‌های محصول تغییر نکردند.
+- suite شامل fixture byte equality، decode reply/fault، denials، invalid inputs، parser safety، wire و stdio است. آزمون یا معیار تازه‌ای اضافه نشده است.
 
 ## واگذاری GAP
 
