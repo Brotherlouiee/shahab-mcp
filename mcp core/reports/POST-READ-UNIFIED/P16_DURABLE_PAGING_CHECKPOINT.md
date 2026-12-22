@@ -34,6 +34,9 @@
 - Runtime test attempt: the documented project source-runner command reached ModuleNotFoundError: soupsieve; the selected Python 3.12.16 environment lacks both soupsieve and beautifulsoup4, and its pip cache has no local wheel. Existing lock pins soupsieve==4.1.3; existing GitHub Actions workflows install the project lock and are the available Linux/Windows test route. No unpinned package was installed and no result is claimed for the tests yet.
 - The current patch has not received Linux/Windows CI or independent L3 review. Keep C09.2/F03.4 and R28 open; no acceptance statuses or denominator changed.
 
+
+- Decision before dependency install: target criterion is executable R28/P11 paging regression evidence; witness needed is the exact source and historical paging suite on this branch. Existing cache has no locked wheels, while the checked workflow’s dependency set is pinned and tested. Use one isolated temporary Python 3.12 environment with the existing four lock files and no package version substitutions; if unavailable, stop local retries and use CI/record the gap.
+
 ## Next checkpoint
 
 Implement the minimal internal Host/Provider checkpoint seam and explicit fresh-run resume authorization, add only targeted R28 tests with an independent sequence oracle, run targeted regressions and existing Linux/Windows CI where available, then update this ledger with exact commit/test evidence and any remaining GAP. No PR merge.
