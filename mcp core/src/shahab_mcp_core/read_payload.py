@@ -600,7 +600,7 @@ def pack(kind,value,opts):
     raise ValueError("unapproved_payload")
 
 
-def unpack(kind,raw,opts):
+def unpack(kind,raw,opts,protocol=None):
     extended=read_extensions.dispatch("decode",kind,raw,opts)
     if read_extensions.is_selected(extended):
         return extended
@@ -636,7 +636,7 @@ def unpack(kind,raw,opts):
     if kind=="multipart":
         boundary=opts["boundary"]
         mime_boundary(boundary)
-        return stream_parts([raw],opts,4096)
+        return stream_parts([raw],opts,4096,protocol=protocol)
     if kind in ("csv","tsv","ini"):
         buf=io.StringIO(raw.decode(enc),newline="")
         if kind=="ini":
