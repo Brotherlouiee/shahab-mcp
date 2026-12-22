@@ -49,6 +49,9 @@
 
 - Third targeted run: 11 of 12 cases passed, including the two-run continuation and optional valid cursor. The remaining negative test correctly failed during Host preflight (`validate_plan` rejects an integer initial cursor before entering the exercise body); the test incorrectly placed `assertRaises` around the later tool call. Adjust the test to assert the preflight rejection at context creation, then rerun the same suite once.
 
+
+- Existing Host/read-flow regression suite ran 16 tests: 15 passed, one failed because the suite was launched without Python isolated mode. The test deliberately patches isolated mode for one branch, then expects the real outer process to be isolated before checking a bad policy pin; the current command did not use `-I`. Source confirms this is an invocation mismatch. Run only that test under the project's required isolated mode; do not repeat the 15 passing cases.
+
 ## Next checkpoint
 
 Implement the minimal internal Host/Provider checkpoint seam and explicit fresh-run resume authorization, add only targeted R28 tests with an independent sequence oracle, run targeted regressions and existing Linux/Windows CI where available, then update this ledger with exact commit/test evidence and any remaining GAP. No PR merge.
