@@ -26037,7 +26037,7 @@
     "scope": "Q26 P14: AMF/Hessian/Burlap and existing legacy consumer paths; independent reference evidence; preserve C07 blocked status.",
     "base_commit": "e14894695287eee0e7415c739b8611f0c76f73f9",
     "branch": "mission/p14-amf-hessian-burlap-legacy",
-    "pull_request": "PENDING",
+    "pull_request": 35,
     "denominator_and_existing_criterion_hashes": "UNCHANGED",
     "official_row_crosswalk": {
       "AMF0": {
