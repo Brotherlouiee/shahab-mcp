@@ -134,8 +134,23 @@ def validate_request(value, spec):
         check(params and all(k in ("$filter","$orderby","$select","$expand","$top","$skip") for k,v in params))
         return
     if kind=="odata-batch":
-        check(spec.get("version")=="4.01" and set(value)=={"requests"})
-        value=value["requests"]
+        check(spec.get("version")=="4.01")
+        if isinstance(value,dict):
+            check(set(value)=={"requests"})
+            value=value["requests"]
+        else:
+            # OData multipart subset: independent GET members only, each with
+            # one unique Content-ID and an exact origin-form request line.
+            check(type(value) is list)
+            converted=[]
+            for part in value:
+                check(isinstance(part,dict) and set(part)=={"media","format","headers","value"}
+                      and part["media"]=="application/http" and part["format"]=="text"
+                      and set(part["headers"])=={"Content-ID"})
+                match=re.fullmatch(r"GET ([^\\s]+) HTTP/1\\.1\\r\\nHost: ([^\\r\\n]+)\\r\\n\\r\\n",part["value"])
+                check(match is not None)
+                converted.append({"id":part["headers"]["Content-ID"],"method":"GET","url":match.group(1)})
+            value=converted
     batch=isinstance(value,list)
     if kind=="msearch":
         check(batch and len(value)%2==0 and len(value)>0)
