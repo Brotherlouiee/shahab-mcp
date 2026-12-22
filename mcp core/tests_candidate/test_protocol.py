@@ -14,7 +14,7 @@ def cases():
     yield "graphql",dict(document=DOC,name="Lookup"),dict(query=DOC),{"data":{"catalog":[ROW]}},["catalog"]
     yield "rpc2",dict(methods=["lookup"]),RPC,[dict(jsonrpc="2.0",id=i,result=ROW) for i in (1,3)],[]
     yield "rpc1",dict(methods=["lookup"]),dict(id=1,method="lookup",params=[]),dict(id=1,result=[ROW],error=None),[]
-    yield "odata-batch",dict(targets=["Items"]),dict(requests=[dict(id="a",method="GET",url="Items")]),dict(responses=[dict(id="a",status=200,body=ROW)]),[]
+    yield "odata-batch",dict(targets=["Items"],version="4.01"),dict(requests=[dict(id="a",method="GET",url="Items")]),dict(responses=[dict(id="a",status=200,body=ROW)]),[]
     yield "odata-query",dict(document="$select=name"),"$select=name",dict(value=[ROW]),["value"]
     yield "search",dict(queries=[{"match_all":{}}]),dict(query={"match_all":{}}),dict(hits=[ROW]),["hits"]
     yield "msearch",dict(indexes=["items"],queries=[{"match_all":{}}]),[dict(index="items"),dict(query={"match_all":{}})],dict(responses=[dict(hits=ROW)]),[]
