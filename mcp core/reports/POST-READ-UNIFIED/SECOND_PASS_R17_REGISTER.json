@@ -26147,5 +26147,70 @@
     },
     "no_acceptance_promotion": true,
     "tested_head_after_documentation": "Documentation/register-only commits followed the tested code head; source, test suite and workflow are unchanged after 90a85beb870243875728fbc1e61adf5cb358a518."
+  },
+  "p15": {
+    "status": "PARTIAL",
+    "scope": "Q26 P15: approved GraphQL operation/variables, GraphQL batch correlation, incremental GraphQL, JSON-RPC 2 notification-only and OData batch evidence. No criteria or denominator changes.",
+    "base_commit": "08bc869d0ae94cafaaba3897043dd8a2595105d1",
+    "branch": "mission/p15-graphql-batch-protocol",
+    "pull_request": "PENDING",
+    "denominator_and_existing_criterion_hashes": "UNCHANGED",
+    "official_criteria": {
+      "C02.1": "5319b393c4e912f934ab58632e0ee346988e3d4e4470daedc8a9465120c5a05c",
+      "C02.3": "6cb2ba1a65a4158a042db435da5ad3fc479e1ec10205399aba895a90a6b50b8f",
+      "C02.4": "03bca0ee0785a0b491493b515ca23fb37c65045821aca80935b3d6bc88d5ae14",
+      "C03.2": "d201e3e0d2b085762fc197abc03558034fb813c621b3dc21c1648c421da88098",
+      "C05.2": "5ca219c6fb504fee462cd555169a14b958888b7bc52cb24dd582c2ee12b87742"
+    },
+    "crosswalk": {
+      "C02.1": {
+        "status": "OPEN",
+        "evidence": "Current AST/persisted-query selected tests passed on installed wheels.",
+        "gap": "No version-pinned independent oracle for approved raw-media, typed-variable and fragment variants; no schema-based variable validation evidence."
+      },
+      "C02.3": {
+        "status": "OPEN",
+        "evidence": "Existing limited batch validation and response-shape tests passed.",
+        "gap": "No independent GraphQL batch peer/SDK evidence for correlation, varied member errors and mixed-write denial."
+      },
+      "C02.4": {
+        "status": "OPEN",
+        "evidence": "Existing path-v2/defer/stream and multipart tests passed.",
+        "gap": "Host multipart fixture buffers complete response; no end-to-end first-patch-before-EOF, cancellation and terminal/error evidence from independent GraphQL peer."
+      },
+      "C03.2": {
+        "status": "OPEN",
+        "evidence": "Mixed request/notification and ID correlation tests passed.",
+        "gap": "Notification-only is rejected by current path; no approved no-content request-to-Host-to-consumer behavior."
+      },
+      "C05.2": {
+        "status": "OPEN",
+        "evidence": "OData JSON batch and generic application/http member tests passed separately.",
+        "gap": "No pinned OData-version-specific independent JSON/multipart peer evidence for member correlation, cost, dependency/change-set and partial-error semantics."
+      }
+    },
+    "verification": {
+      "workflow": "post-p15-graphql-batch.yml",
+      "run_id": 51018684969,
+      "tested_commit": "3d62aeecf602b8a21a8d83b00d479b984b98c720",
+      "python": "3.12",
+      "linux": {
+        "status": "success",
+        "tests": "12/12 selected existing tests PASS",
+        "wheel_sha256": "e3ec7ae271c2d9d020714f5972a9cef7b07fdaaff947a4a2c09dcb7ce296b5a4",
+        "artifact_id": 17529858112,
+        "artifact_zip_sha256": "eedda0dcff89758e54898afa8eb2c36cea892399115bc6668edfa8770c5773f2"
+      },
+      "windows": {
+        "status": "success",
+        "tests": "12/12 selected existing tests PASS",
+        "wheel_sha256": "46485c1f76ff5ffec03d635100e87748367702f95527a1c48791454467489a3c",
+        "artifact_id": 17530486627,
+        "artifact_zip_sha256": "2cf7aecc41d598308bcda1620548a2cf8952d792598aed85e5d3fcd58a7f55d8"
+      },
+      "limitations": "Selected existing tests prove only their named exercised behavior. Workflow and report are not an independent L3 oracle; source/test product files unchanged; no live bank traffic."
+    },
+    "report": "mcp core/reports/POST-READ-UNIFIED/P15_EXECUTION_RECORD.md",
+    "no_acceptance_promotion": true
   }
 }
