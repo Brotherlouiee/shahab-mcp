@@ -138,10 +138,13 @@ def validate_request(value, spec):
         check(kind=="rpc2" and type(notifications) is list and
               all(type(m) is str and m in spec["methods"] for m in notifications)
               and len(notifications)==len(set(notifications)))
-        # Public read flows must return an actual response to at least one
-        # request. A standalone notification-only flow needs a separate
-        # no-content contract, never a fabricated result.
-        check(any(isinstance(x,dict) and "id" in x for x in items))
+        # Notification-only calls are an explicit no-content contract.
+        # They never receive or synthesize per-item results.
+        has_request = any(isinstance(x,dict) and "id" in x for x in items)
+        if not has_request:
+            check(kind=="rpc2" and spec.get("notification_only") is True
+                  and all(isinstance(x,dict) and "id" not in x
+                          and x.get("method") in notifications for x in items))
     for item in items:
         if kind=="graphql":
             graphql({"query":item} if isinstance(item,str) else item,spec)
@@ -207,6 +210,12 @@ def reply(kind,doc,request,spec=None):
         successes=[x["data"] for x in entries if isinstance(x.get("data"),dict)]
         check(successes)
         return (successes if batch else successes[0]),any("errors" in x for x in entries)
+    if kind=="rpc2" and spec is not None and spec.get("notification_only") is True:
+        validate_request(request,spec)
+        entries=request if isinstance(request,list) else [request]
+        if entries and all("id" not in x for x in entries):
+            check(doc==[])
+            return [],False
     if kind in ("rpc1","rpc2","odata-batch"):
         if kind=="odata-batch":
             request=request["requests"]
