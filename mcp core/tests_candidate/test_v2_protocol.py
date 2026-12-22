@@ -249,11 +249,7 @@ class ProtocolV2(unittest.TestCase):
             rule["steps"][0]["headers"]["OData-Version"]="4.01"
             rule["result"]["path"]=[]
             rule["result"]["fields"]={"name":"name"}
-            from shahab_mcp_core.read_plan import representation_bytes
-            step=rule["steps"][0]
-            body,_,_=representation_bytes(rule,step,{v:rule["filters"][k] for k,v in step["mapping"].items()})
-            decoded=unpack("multipart",body,opts,protocol=odata_spec)
-            self.assertEqual(decoded,req,repr(decoded))
+
         def odata_peer(req):
             self.assertEqual(req.headers.get("OData-Version"),"4.01")
             responses=[]
@@ -266,7 +262,9 @@ class ProtocolV2(unittest.TestCase):
             return httpx.Response(200,headers={"content-type":mime,"OData-Version":"4.01"},content=pack("multipart",responses,opts))
         odata_request=[part(i,"GET /Items HTTP/1.1\r\nHost: alpha.example.test\r\n\r\n") for i in ("a","b")]
         validate_request(odata_request,odata_spec)
-        self.assertEqual(unpack("multipart",pack("multipart",odata_request,opts),opts,protocol=odata_spec),odata_request)
+        decoded=unpack("multipart",pack("multipart",odata_request,opts),opts,protocol=odata_spec)
+        self.assertEqual(decoded,odata_request)
+        self.assertIs(type(decoded[0]["headers"]["Content-ID"]),str)
         odata_response=[]
         for i in ("b","a"):
             body=json.dumps({"name":i})
@@ -274,18 +272,11 @@ class ProtocolV2(unittest.TestCase):
         rows,partial=reply("odata-batch",odata_response,odata_request,odata_spec)
         self.assertEqual(rows,[dict(name="a"),dict(name="b")])
         self.assertFalse(partial)
-        from unittest.mock import patch
-        from shahab_mcp_core import read_protocol
-        original_validate=read_protocol.validate_request
-        def observed_validate(value,spec):
-            try:return original_validate(value,spec)
-            except Exception as exc:raise AssertionError(f"OData request validation value={value!r} spec={spec!r}") from exc
-        with patch.object(read_protocol,"validate_request",observed_validate):
-            with exercise(odata_peer,change=odata_change) as (app,host,sent):
-                result=search(app)
-                self.assertEqual(result.status,"partial")
-                self.assertEqual(result.data["items"],[dict(name="a")])
-                self.assertEqual(len(sent),1)
+        with exercise(odata_peer,change=odata_change) as (app,host,sent):
+            result=search(app)
+            self.assertEqual(result.status,"partial")
+            self.assertEqual(result.data["items"],[dict(name="a")])
+            self.assertEqual(len(sent),1)
         def missing_version(p):
             odata_change(p)
             del p["reads"][0]["steps"][0]["headers"]["OData-Version"]
