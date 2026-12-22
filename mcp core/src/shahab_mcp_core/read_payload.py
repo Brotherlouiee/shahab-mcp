@@ -1247,7 +1247,7 @@ def stream_parts(chunks,opts,maximum,on_part=None,protocol=None):
                   len(p.get_all("Content-ID",[]))==1 and p.get_payload(decode=True) is not None
                   for p in leaves))
         return [dict(media="application/http",format="text",
-                     headers={"Content-ID":p["Content-ID"]},
+                     headers={"Content-ID":str(p["Content-ID"])},
                      value=p.get_payload(decode=True).decode("utf-8","strict"))
                 for p in leaves]
     if "http_ids" in opts:
