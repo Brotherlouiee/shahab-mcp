@@ -155,6 +155,7 @@ class RPC(unittest.TestCase):
         def setup(p):
             rule=payload_plan(p,"json","application/json",notification)
             rule["steps"][0]["codec"]["protocol"]=spec
+            rule["result"]["fields"]={"name":"name"}
             rule["result"]["empty"]=True
         def respond(req):
             self.assertEqual(json.loads(req.content),notification)
@@ -172,6 +173,7 @@ class RPC(unittest.TestCase):
         def unapproved_setup(p):
             rule=payload_plan(p,"json","application/json",notification)
             rule["steps"][0]["codec"]["protocol"]=self.spec.copy()
+            rule["result"]["fields"]={"name":"name"}
             rule["result"]["empty"]=True
         with exercise(lambda req:self.fail("unapproved notification was dispatched"),
                       change=unapproved_setup) as (app,host,sent):
