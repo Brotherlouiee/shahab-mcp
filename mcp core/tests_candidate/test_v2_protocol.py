@@ -253,10 +253,12 @@ class ProtocolV2(unittest.TestCase):
             self.assertEqual(req.headers.get("OData-Version"),"4.01")
             responses=[]
             for identifier in ("b","a"):
-                body=json.dumps({"name":identifier})
+                body=(json.dumps({"error":{"code":"missing","message":"not found"}}) if identifier=="b"
+                      else json.dumps({"name":identifier}))
+                status="404 Error" if identifier=="b" else "200 OK"
                 responses.append(part(identifier,
-                    f"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {len(body)}\r\n\r\n{body}"))
-            return httpx.Response(200,headers={"content-type":mime},content=pack("multipart",responses,opts))
+                    f"HTTP/1.1 {status}\r\nContent-Type: application/json\r\nContent-Length: {len(body)}\r\n\r\n{body}"))
+            return httpx.Response(200,headers={"content-type":mime,"OData-Version":"4.01"},content=pack("multipart",responses,opts))
         odata_request=[part(i,"GET /Items HTTP/1.1\r\nHost: alpha.example.test\r\n\r\n") for i in ("a","b")]
         validate_request(odata_request,odata_spec)
         odata_response=[]
