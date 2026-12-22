@@ -22,6 +22,9 @@
 
 - Targeted command `python -m unittest tests_candidate.test_r17_paging -v` failed at test-module import (`ModuleNotFoundError: shahab_mcp_core`) because it omitted the source path. Read `.github/workflows/post-r17-implementation-probes.yml`: its supported source-runner pattern prepends `src`, `scripts`, and `tests_candidate` to `sys.path`. Use that exact project pattern for the targeted run; no dependency install is needed for this correction.
 
+
+- With the workflow path pattern, import advanced but targeted tests stopped on `ModuleNotFoundError: soupsieve`. This is a missing locked test dependency, not a code assertion. Before install/retry, check the selected Python environment and permitted cache/artifacts against the existing lock and workflow; do not install an unpinned package.
+
 ## Next checkpoint
 
 Implement the minimal internal Host/Provider checkpoint seam and explicit fresh-run resume authorization, add only targeted R28 tests with an independent sequence oracle, run targeted regressions and existing Linux/Windows CI where available, then update this ledger with exact commit/test evidence and any remaining GAP. No PR merge.
