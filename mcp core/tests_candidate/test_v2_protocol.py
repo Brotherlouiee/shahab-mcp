@@ -64,6 +64,17 @@ class ProtocolV2(unittest.TestCase):
         for bad in ([ok], [ok,dict(data=None)], [ok,dict(data=ROW,errors=[])], [ok,dict(errors=[{}])]):
             with self.assertRaises(ValueError):
                 reply("graphql",bad,req)
+        typed_doc=("query Lookup($limit: Int!) { catalog(limit: $limit) { ...Fields } } "
+                   "fragment Fields on Item { name }")
+        typed=dict(kind="graphql",max_items=2,name="Lookup",document=typed_doc,
+                   schema="type Query { catalog(limit: Int!): [Item!]! } type Item { name: String! }")
+        validate_request(dict(query=typed_doc,operationName="Lookup",variables={"limit":3}),typed)
+        for variables in ({"limit":"3"},{}):
+            with self.subTest(variables=variables),self.assertRaises(ValueError):
+                validate_request(dict(query=typed_doc,operationName="Lookup",variables=variables),typed)
+        with self.assertRaises(ValueError):
+            validate_request(dict(query="query Lookup($limit: Int!) { catalog(limit: $limit) { name } }",
+                                  operationName="Lookup",variables={"limit":3}),typed)
 
     def test_partial_search(self):
         for kind,bad in (("solr",dict(responseHeader=dict(status=0,partialResults=True),response=[])),
