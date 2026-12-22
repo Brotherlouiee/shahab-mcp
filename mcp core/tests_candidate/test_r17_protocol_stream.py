@@ -144,6 +144,15 @@ class RPC(unittest.TestCase):
         with exercise(invalid_response,change=setup) as (app,host,sent):
             with self.assertRaises(SourceError):
                 search(app)
+        def unapproved_setup(p):
+            rule=payload_plan(p,"json","application/json",notification)
+            rule["steps"][0]["codec"]["protocol"]=self.spec.copy()
+            rule["result"]["empty"]=True
+        with exercise(lambda req:self.fail("unapproved notification was dispatched"),
+                      change=unapproved_setup) as (app,host,sent):
+            with self.assertRaises(SourceError):
+                search(app)
+            self.assertEqual(sent,[])
 
     def test_host_mixed_batch_only_one_outer_dispatch(self):
         def setup(p):
