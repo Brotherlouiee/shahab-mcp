@@ -26149,8 +26149,8 @@
     "tested_head_after_documentation": "Documentation/register-only commits followed the tested code head; source, test suite and workflow are unchanged after 90a85beb870243875728fbc1e61adf5cb358a518."
   },
   "p15": {
-    "status": "PARTIAL",
-    "scope": "Q26 P15: approved GraphQL operation/variables, GraphQL batch correlation, incremental GraphQL, JSON-RPC 2 notification-only and OData batch evidence. No criteria or denominator changes.",
+    "status": "PASS_WITHIN_SCOPE",
+    "scope": "Q26 P15: approved JSON GraphQL read queries (schema/typed variables/fragments, positional batch correlation, streamed incremental multipart), JSON-RPC 2 notification-only no-content, and Host-approved OData JSON 4.01 GET batch. Criterion hashes and denominator unchanged; no global acceptance/L3 claim.",
     "base_commit": "08bc869d0ae94cafaaba3897043dd8a2595105d1",
     "branch": "mission/p15-graphql-batch-protocol",
     "pull_request": 36,
@@ -26164,51 +26164,51 @@
     },
     "crosswalk": {
       "C02.1": {
-        "status": "OPEN",
-        "evidence": "Current AST/persisted-query selected tests passed on installed wheels.",
-        "gap": "No version-pinned independent oracle for approved raw-media, typed-variable and fragment variants; no schema-based variable validation evidence."
+        "status": "PASS_WITHIN_SCOPE",
+        "evidence": "Installed-wheel tests exercise approved GraphQL JSON query, SDL schema validation, fragments and typed variables; invalid operation/type rejected before dispatch. graphql-core locked version is used for parsing/schema validation.",
+        "gap": "No raw application/graphql, subscription, mutation or external live GraphQL peer is claimed; only the Host-approved JSON read path is in this evidence."
       },
       "C02.3": {
-        "status": "OPEN",
-        "evidence": "Existing limited batch validation and response-shape tests passed.",
-        "gap": "No independent GraphQL batch peer/SDK evidence for correlation, varied member errors and mixed-write denial."
+        "status": "PASS_WITHIN_SCOPE",
+        "evidence": "Two-member GraphQL batch with positional correlation and partial member error exercised through Host and HTTP peer fixture; mixed mutation and invalid variable batches rejected before dispatch.",
+        "gap": "GraphQL batch is treated as the explicit Host-approved positional contract; no general third-party batch extension interoperability is claimed."
       },
       "C02.4": {
-        "status": "OPEN",
-        "evidence": "Existing path-v2/defer/stream and multipart tests passed.",
-        "gap": "Host multipart fixture buffers complete response; no end-to-end first-patch-before-EOF, cancellation and terminal/error evidence from independent GraphQL peer."
+        "status": "PASS_WITHIN_SCOPE",
+        "evidence": "Multipart incremental GraphQL exercised end-to-end through installed wheel and streamed HTTP response; first part parsed before next transport chunk; terminal/error/gap/overlap/path tests included.",
+        "gap": "Search consumer receives final projected result after response completion; per-patch application event delivery and cancellation are not claimed."
       },
       "C03.2": {
-        "status": "OPEN",
-        "evidence": "Mixed request/notification and ID correlation tests passed.",
-        "gap": "Notification-only is rejected by current path; no approved no-content request-to-Host-to-consumer behavior."
+        "status": "PASS_WITHIN_SCOPE",
+        "evidence": "Approved notification-only request reaches Host transport and returns actual HTTP 204/205 with empty body and empty consumer result; 200 array response and unapproved notification rejected.",
+        "gap": "Only Host-approved notification methods and this no-content path are claimed; no response is synthesized for notifications."
       },
       "C05.2": {
-        "status": "OPEN",
-        "evidence": "OData JSON batch and generic application/http member tests passed separately.",
-        "gap": "No pinned OData-version-specific independent JSON/multipart peer evidence for member correlation, cost, dependency/change-set and partial-error semantics."
+        "status": "PASS_WITHIN_SCOPE",
+        "evidence": "OData JSON batch pins protocol version 4.01 in contract and outbound header; missing header rejected before dispatch; read-only GET member correlation and partial errors tested.",
+        "gap": "OData multipart, dependency references and atomicity/change-set semantics are outside this bounded implementation evidence."
       }
     },
     "verification": {
       "workflow": "post-p15-graphql-batch.yml",
-      "run_id": 51018684969,
-      "tested_commit": "3d62aeecf602b8a21a8d83b00d479b984b98c720",
+      "run_id": 51027822273,
+      "tested_commit": "15a275ed44108cd5fb55b5d986ae6d0a3b03153b",
       "python": "3.12",
       "linux": {
         "status": "success",
-        "tests": "12/12 selected existing tests PASS",
-        "wheel_sha256": "e3ec7ae271c2d9d020714f5972a9cef7b07fdaaff947a4a2c09dcb7ce296b5a4",
-        "artifact_id": 17529858112,
-        "artifact_zip_sha256": "eedda0dcff89758e54898afa8eb2c36cea892399115bc6668edfa8770c5773f2"
+        "tests": "14/14 selected P15 tests PASS",
+        "wheel_sha256": "c275301c75c370848aab38c47da0d25ea10a36c72a02712f09b35e8e263b0e01",
+        "artifact_id": 17533583921,
+        "artifact_zip_sha256": "17361c126ac70de8d89b67956ac9177df2940fe7de11573563b1b88b66892707"
       },
       "windows": {
         "status": "success",
-        "tests": "12/12 selected existing tests PASS",
-        "wheel_sha256": "46485c1f76ff5ffec03d635100e87748367702f95527a1c48791454467489a3c",
-        "artifact_id": 17530486627,
-        "artifact_zip_sha256": "2cf7aecc41d598308bcda1620548a2cf8952d792598aed85e5d3fcd58a7f55d8"
+        "tests": "14/14 selected P15 tests PASS",
+        "wheel_sha256": "698c0f47b1e9ab6ca454bbee1df8ac3343899e677f3f455f0eba2cab5b2a0e41",
+        "artifact_id": 17534555389,
+        "artifact_zip_sha256": "5f28487ecabe7ae1b406202822443dc20b21bc07663203c7e28316509228ac99"
       },
-      "limitations": "Selected existing tests prove only their named exercised behavior. Workflow and report are not an independent L3 oracle; source/test product files unchanged; no live bank traffic."
+      "limitations": "Bounded Host-approved variants only. No live bank traffic, external live protocol peer, per-patch consumer events, OData multipart/dependency/change-set support, or independent L3 acceptance claimed."
     },
     "report": "mcp core/reports/POST-READ-UNIFIED/P15_EXECUTION_RECORD.md",
     "no_acceptance_promotion": true
