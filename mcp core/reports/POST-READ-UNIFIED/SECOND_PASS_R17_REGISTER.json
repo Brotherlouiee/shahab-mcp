@@ -26031,5 +26031,121 @@
       "documentation_correction_only": true,
       "no_live_bank_traffic": true
     }
+  },
+  "p14": {
+    "status": "PARTIAL",
+    "scope": "Q26 P14: AMF/Hessian/Burlap and existing legacy consumer paths; independent reference evidence; preserve C07 blocked status.",
+    "base_commit": "e14894695287eee0e7415c739b8611f0c76f73f9",
+    "branch": "mission/p14-amf-hessian-burlap-legacy",
+    "pull_request": 35,
+    "denominator_and_existing_criterion_hashes": "UNCHANGED",
+    "official_row_crosswalk": {
+      "AMF0": {
+        "status": "EVIDENCE_SLICE_REVIEWED",
+        "version": 0,
+        "mime": "application/x-amf",
+        "implementation": "read_legacy.py",
+        "consumer": "read_payload.pack/unpack -> read_plan",
+        "oracle_blobs": [
+          "50371d9781e2eb76a0f96080f6d3482729610d29",
+          "92292a6d27bd301c50957931840fdac068b3601c"
+        ],
+        "tests": [
+          "test_post_v3_legacy.Legacy.test_independent",
+          "test_post_v3_legacy.Legacy.test_denials",
+          "test_post_v3_legacy.Legacy.test_no_class_lookup",
+          "test_post_v3_legacy.Legacy.test_reject_invalid",
+          "test_post_v3_legacy.Legacy.test_wire",
+          "test_post_v3_legacy.LegacySDK.test_stdio"
+        ],
+        "limit": "Existing fixture and exercised behavior only; not whole-family acceptance."
+      },
+      "AMF3": {
+        "status": "EVIDENCE_SLICE_REVIEWED",
+        "version": 3,
+        "mime": "application/x-amf",
+        "implementation": "read_legacy.py",
+        "consumer": "read_payload.pack/unpack -> read_plan",
+        "oracle_blobs": [
+          "50371d9781e2eb76a0f96080f6d3482729610d29",
+          "92292a6d27bd301c50957931840fdac068b3601c"
+        ],
+        "tests": [
+          "test_post_v3_legacy.Legacy.test_independent",
+          "test_post_v3_legacy.Legacy.test_denials",
+          "test_post_v3_legacy.Legacy.test_no_class_lookup",
+          "test_post_v3_legacy.Legacy.test_reject_invalid",
+          "test_post_v3_legacy.Legacy.test_wire",
+          "test_post_v3_legacy.LegacySDK.test_stdio"
+        ],
+        "limit": "Existing fixture and exercised behavior only; not whole-family acceptance."
+      },
+      "C07.2": {
+        "status": "STATIC_SCOPE_GAP",
+        "criteria_sha256_initial": "9f2cc74d0bfb22ec6274c95181990073ef2fce69351b963d905371223abdba77",
+        "criteria_sha256_v3": "9f2cc74d0bfb22ec6274c95181990073ef2fce69351b963d905371223abdba77",
+        "production_contract": "Hessian1 only; ParserV1; Hessian2 absent",
+        "fixture_hessian_versions": [
+          "1",
+          "2"
+        ],
+        "residual": "Approved product version/scope and independent version-pinned reference provenance plus wider object/reference/fault/safety coverage are not established."
+      },
+      "C07.3": {
+        "status": "EVIDENCE_AND_SCOPE_OPEN",
+        "criteria_sha256_initial": "dcca0b0faf8b9914b49aa088a08e210669249fd20d476c9deb7d40b676879e38",
+        "criteria_sha256_v3": "dcca0b0faf8b9914b49aa088a08e210669249fd20d476c9deb7d40b676879e38",
+        "production_contract": "Burlap v1 data-only parser/encoder",
+        "fixture_versions": [
+          "1"
+        ],
+        "residual": "Independent approved versioned reference/peer and complete evidenced typed result/fault/namespace scope are unavailable."
+      },
+      "legacy-consumer": {
+        "status": "EXERCISED_EXISTING_PATH",
+        "consumer": "read_payload.pack/unpack -> read_plan; installed stdio test",
+        "test": "test_post_v3_legacy.LegacySDK.test_stdio",
+        "limit": "Consumer-path evidence does not imply full codec-family acceptance."
+      }
+    },
+    "reference_provenance": {
+      "java_source_blob": "50371d9781e2eb76a0f96080f6d3482729610d29",
+      "vector_fixture_blob": "92292a6d27bd301c50957931840fdac068b3601c",
+      "python_lock_blob": "4d01f41cb49e55b017ad3bd17769ba3862e062d2",
+      "limit": "Fixture and producer source exist, but producer JAR versions/hash and reproducible generation receipt are absent; retain C07 rows."
+    },
+    "verification": {
+      "workflow": ".github/workflows/post-p14-legacy-codecs.yml",
+      "run_id": 51006001541,
+      "tested_commit": "90a85beb870243875728fbc1e61adf5cb358a518",
+      "python": "3.12",
+      "linux": {
+        "status": "success",
+        "tests": "6/6 PASS",
+        "wheel_sha256": "13e68aeea437f26a9f1bce0e6045fa8538468999a35f9be299e5df60d6e89d6f",
+        "artifact_id": 17523393817,
+        "artifact_zip_sha256": "de512ce0fb76b7e6dc35c64dcf892b45780775f5bd3fc1e92a380e05778610ff"
+      },
+      "windows": {
+        "status": "success",
+        "tests": "6/6 PASS",
+        "wheel_sha256": "5f4136afa12dfb57228ea6a65f745b303458eebd492e1e913eac849b5050b01b",
+        "artifact_id": 17524224895,
+        "artifact_zip_sha256": "93e8b7fcdb0ea00e244ae564fde4fba89f7f343cc81a8076d6c9ab959ed2dc38"
+      },
+      "suite": [
+        "test_post_v3_legacy.Legacy.test_independent",
+        "test_post_v3_legacy.Legacy.test_denials",
+        "test_post_v3_legacy.Legacy.test_no_class_lookup",
+        "test_post_v3_legacy.Legacy.test_reject_invalid",
+        "test_post_v3_legacy.Legacy.test_wire",
+        "test_post_v3_legacy.LegacySDK.test_stdio"
+      ],
+      "oracle": "Checked-in independent Java producer source and exact legacy.hex vectors; no product-derived expected bytes.",
+      "harness_fixture": "Temporary candidate receipt generated during workflow for existing stdio harness only; never committed and not owner approval.",
+      "no_live_bank_traffic": true
+    },
+    "no_acceptance_promotion": true,
+    "tested_head_after_documentation": "Documentation/register-only commits followed the tested code head; source, test suite and workflow are unchanged after 90a85beb870243875728fbc1e61adf5cb358a518."
   }
 }
