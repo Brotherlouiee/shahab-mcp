@@ -143,16 +143,22 @@ class GraphQL(unittest.TestCase):
             rule["result"]["path"]=["catalog"]
         wire=pack("multipart",[dict(format="json",media="application/json",value=x) for x in self.parts()],options)
         marker=b"\r\n--StreamBoundary\r\n"
-        cut=wire.find(marker)
-        self.assertGreater(cut,0)
-        cut+=len(marker)
+        cut1=wire.find(marker)
+        self.assertGreater(cut1,0)
+        cut1+=len(marker)
+        cut2=wire.find(marker,cut1)
+        self.assertGreater(cut2,cut1)
+        cut2+=len(marker)
         events=[]
         class GatedStream(httpx.SyncByteStream):
             def __iter__(inner):
-                yield wire[:cut]
+                yield wire[:cut1]
                 self.assertTrue(any(event["type"]=="initial" for event in events),
                                 "consumer did not observe initial data before the next chunk")
-                yield wire[cut:]
+                yield wire[cut1:cut2]
+                self.assertTrue(any(event["type"]=="patch" for event in events),
+                                "consumer did not observe a validated patch before the terminal chunk")
+                yield wire[cut2:]
             def close(inner):pass
         def respond(req):return httpx.Response(200,headers={"Content-Type":mime},stream=GatedStream())
         with exercise(respond,change=setup) as (app,host,sent):
