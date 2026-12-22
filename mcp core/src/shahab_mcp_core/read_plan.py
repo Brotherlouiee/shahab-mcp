@@ -1167,6 +1167,11 @@ def run_plan(client, session, run, rule, expires, limit, detail):
             if decoder["format"] in ("bytes","opaque"):
                 from .read_payload import attachment
                 doc=[attachment(doc,headers,decoder)]
+        elif (protocol and protocol["kind"]=="rpc2" and result.status_code in (204,205)
+              and result.body==b""):
+            check(i==len(rule["steps"])-1 and not paging and not decoder
+                  and rule["result"].get("empty") is True)
+            doc = []
         elif protocol and protocol["kind"] in ("rpc1","graphql") and result.content_type=="application/json":
             from .read_codec import strict_loads
             doc = strict_loads(result.body)
