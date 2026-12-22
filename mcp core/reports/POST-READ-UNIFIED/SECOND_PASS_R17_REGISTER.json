@@ -26149,8 +26149,8 @@
     "tested_head_after_documentation": "Documentation/register-only commits followed the tested code head; source, test suite and workflow are unchanged after 90a85beb870243875728fbc1e61adf5cb358a518."
   },
   "p15": {
-    "status": "PASS_WITHIN_SCOPE",
-    "scope": "Q26 P15: approved JSON GraphQL read queries (schema/typed variables/fragments, positional batch correlation, streamed incremental multipart), JSON-RPC 2 notification-only no-content, and Host-approved OData JSON 4.01 GET batch. Criterion hashes and denominator unchanged; no global acceptance/L3 claim.",
+    "status": "PARTIAL",
+    "scope": "Q26 P15: bounded GraphQL, JSON-RPC notification-only, and OData JSON 4.01 GET batch changes are tested; remaining four P15 gaps are not closed. Official criterion hashes and denominator unchanged.",
     "base_commit": "08bc869d0ae94cafaaba3897043dd8a2595105d1",
     "branch": "mission/p15-graphql-batch-protocol",
     "pull_request": 36,
@@ -26164,27 +26164,27 @@
     },
     "crosswalk": {
       "C02.1": {
-        "status": "PASS_WITHIN_SCOPE",
+        "status": "PARTIAL",
         "evidence": "Installed-wheel tests exercise approved GraphQL JSON query, SDL schema validation, fragments and typed variables; invalid operation/type rejected before dispatch. graphql-core locked version is used for parsing/schema validation.",
         "gap": "No raw application/graphql, subscription, mutation or external live GraphQL peer is claimed; only the Host-approved JSON read path is in this evidence."
       },
       "C02.3": {
-        "status": "PASS_WITHIN_SCOPE",
+        "status": "PARTIAL",
         "evidence": "Two-member GraphQL batch with positional correlation and partial member error exercised through Host and HTTP peer fixture; mixed mutation and invalid variable batches rejected before dispatch.",
         "gap": "GraphQL batch is treated as the explicit Host-approved positional contract; no general third-party batch extension interoperability is claimed."
       },
       "C02.4": {
-        "status": "PASS_WITHIN_SCOPE",
+        "status": "PARTIAL",
         "evidence": "Multipart incremental GraphQL exercised end-to-end through installed wheel and streamed HTTP response; first part parsed before next transport chunk; terminal/error/gap/overlap/path tests included.",
         "gap": "Search consumer receives final projected result after response completion; per-patch application event delivery and cancellation are not claimed."
       },
       "C03.2": {
-        "status": "PASS_WITHIN_SCOPE",
+        "status": "PARTIAL",
         "evidence": "Approved notification-only request reaches Host transport and returns actual HTTP 204/205 with empty body and empty consumer result; 200 array response and unapproved notification rejected.",
         "gap": "Only Host-approved notification methods and this no-content path are claimed; no response is synthesized for notifications."
       },
       "C05.2": {
-        "status": "PASS_WITHIN_SCOPE",
+        "status": "PARTIAL",
         "evidence": "OData JSON batch pins protocol version 4.01 in contract and outbound header; missing header rejected before dispatch; read-only GET member correlation and partial errors tested.",
         "gap": "OData multipart, dependency references and atomicity/change-set semantics are outside this bounded implementation evidence."
       }
@@ -26208,7 +26208,7 @@
         "artifact_id": 17534555389,
         "artifact_zip_sha256": "5f28487ecabe7ae1b406202822443dc20b21bc07663203c7e28316509228ac99"
       },
-      "limitations": "Bounded Host-approved variants only. No live bank traffic, external live protocol peer, per-patch consumer events, OData multipart/dependency/change-set support, or independent L3 acceptance claimed."
+      "limitations": "Current evidence does not establish consumer-visible incremental patch delivery, OData multipart/dependency/change-set support, independent protocol-peer interoperability, or full criterion/L3 acceptance."
     },
     "report": "mcp core/reports/POST-READ-UNIFIED/P15_EXECUTION_RECORD.md",
     "no_acceptance_promotion": true
