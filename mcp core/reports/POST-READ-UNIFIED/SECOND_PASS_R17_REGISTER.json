@@ -26153,7 +26153,7 @@
     "scope": "Q26 P15: approved GraphQL operation/variables, GraphQL batch correlation, incremental GraphQL, JSON-RPC 2 notification-only and OData batch evidence. No criteria or denominator changes.",
     "base_commit": "08bc869d0ae94cafaaba3897043dd8a2595105d1",
     "branch": "mission/p15-graphql-batch-protocol",
-    "pull_request": "PENDING",
+    "pull_request": 36,
     "denominator_and_existing_criterion_hashes": "UNCHANGED",
     "official_criteria": {
       "C02.1": "5319b393c4e912f934ab58632e0ee346988e3d4e4470daedc8a9465120c5a05c",
