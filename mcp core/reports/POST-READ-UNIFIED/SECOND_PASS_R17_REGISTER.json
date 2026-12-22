@@ -26116,13 +26116,36 @@
     },
     "verification": {
       "workflow": ".github/workflows/post-p14-legacy-codecs.yml",
-      "run_id": "PENDING",
-      "tested_commit": "PENDING",
-      "linux": "PENDING",
-      "windows": "PENDING",
-      "artifact_ids": [],
+      "run_id": 51006001541,
+      "tested_commit": "90a85beb870243875728fbc1e61adf5cb358a518",
+      "python": "3.12",
+      "linux": {
+        "status": "success",
+        "tests": "6/6 PASS",
+        "wheel_sha256": "13e68aeea437f26a9f1bce0e6045fa8538468999a35f9be299e5df60d6e89d6f",
+        "artifact_id": 17523393817,
+        "artifact_zip_sha256": "de512ce0fb76b7e6dc35c64dcf892b45780775f5bd3fc1e92a380e05778610ff"
+      },
+      "windows": {
+        "status": "success",
+        "tests": "6/6 PASS",
+        "wheel_sha256": "5f4136afa12dfb57228ea6a65f745b303458eebd492e1e913eac849b5050b01b",
+        "artifact_id": 17524224895,
+        "artifact_zip_sha256": "93e8b7fcdb0ea00e244ae564fde4fba89f7f343cc81a8076d6c9ab959ed2dc38"
+      },
+      "suite": [
+        "test_post_v3_legacy.Legacy.test_independent",
+        "test_post_v3_legacy.Legacy.test_denials",
+        "test_post_v3_legacy.Legacy.test_no_class_lookup",
+        "test_post_v3_legacy.Legacy.test_reject_invalid",
+        "test_post_v3_legacy.Legacy.test_wire",
+        "test_post_v3_legacy.LegacySDK.test_stdio"
+      ],
+      "oracle": "Checked-in independent Java producer source and exact legacy.hex vectors; no product-derived expected bytes.",
+      "harness_fixture": "Temporary candidate receipt generated during workflow for existing stdio harness only; never committed and not owner approval.",
       "no_live_bank_traffic": true
     },
-    "no_acceptance_promotion": true
+    "no_acceptance_promotion": true,
+    "tested_head_after_documentation": "Documentation/register-only commits followed the tested code head; source, test suite and workflow are unchanged after 90a85beb870243875728fbc1e61adf5cb358a518."
   }
 }
