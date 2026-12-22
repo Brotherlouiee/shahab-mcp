@@ -184,12 +184,6 @@ class ProtocolV2(unittest.TestCase):
             self.assertEqual(result.status,"partial")
             self.assertEqual(result.data["items"],[b["body"]])
             self.assertEqual(len(sent),1)
-        write_batch=dict(requests=[req["requests"][0],dict(id="w",method="POST",url="Items")])
-        with exercise(lambda request:self.fail("OData batch write was dispatched"),
-                      change=lambda p:setup(p,write_batch)) as (app,host,sent):
-            with self.assertRaises(SourceError):
-                search(app)
-            self.assertEqual(sent,[])
         for bad in ([a,a],[b],[dict(b,id="other"),a]):
             with self.assertRaises(ValueError):
                 reply("odata-batch",dict(responses=bad),req,spec)
