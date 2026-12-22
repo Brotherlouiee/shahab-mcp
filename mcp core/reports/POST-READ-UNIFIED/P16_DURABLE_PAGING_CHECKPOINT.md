@@ -16,6 +16,9 @@
 - Current source inspection confirms the residual: `run_plan` keeps page, `seen`, `known`, `rows`, and parent response only in call-local memory. Existing pinned start/progression/cycle controls remain intact. Host provider currently exposes `open_flow`, `close_flow`, `bind_step`, and dispatch accounting; no durable paging checkpoint seam is present.
 - No code, tests, Q02 data, denominator, P08 artifacts, or PR22 files have been changed at this checkpoint.
 
+
+- A later `git fetch` updated the remote tracking ref but lazy blob hydration during `git reset --hard FETCH_HEAD` failed because `GIT_SSL_CAINFO` was scoped to `fetch` only, not the subsequent reset-triggered fetch. Root cause is confirmed command environment scope; next read-only retry will set the verified proxy CA for the entire compound command. No source or remote ref was altered by that failed reset.
+
 ## Next checkpoint
 
 Implement the minimal internal Host/Provider checkpoint seam and explicit fresh-run resume authorization, add only targeted R28 tests with an independent sequence oracle, run targeted regressions and existing Linux/Windows CI where available, then update this ledger with exact commit/test evidence and any remaining GAP. No PR merge.
