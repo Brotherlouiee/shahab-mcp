@@ -4,11 +4,15 @@ on:
     branches: [mission/p15-graphql-batch-protocol]
     paths:
       - 'mcp core/src/shahab_mcp_core/read_protocol.py'
+      - 'mcp core/src/shahab_mcp_core/adapter_base.py'
+      - 'mcp core/src/shahab_mcp_core/read_flow.py'
+      - 'mcp core/src/shahab_mcp_core/read_plan.py'
       - 'mcp core/src/shahab_mcp_core/source.py'
       - 'mcp core/src/shahab_mcp_core/read_payload.py'
       - 'mcp core/src/shahab_mcp_core/read_plan.py'
       - 'mcp core/tests_candidate/test_v2_protocol.py'
       - 'mcp core/tests_candidate/test_r17_protocol_stream.py'
+      - 'mcp core/tests_candidate/reference/**'
       - 'mcp core/scripts/requirements-post-legacy.lock'
       - '.github/workflows/post-p15-graphql-batch.yml'
   workflow_dispatch:
@@ -33,6 +37,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned independent GraphQL oracle
+        run: npm ci
+        working-directory: mcp core/tests_candidate/reference
+      - name: Verify independent GraphQL reference fixtures
+        run: npm test
+        working-directory: mcp core/tests_candidate/reference
       - name: Install existing locked dependencies
         run: |
           set -euo pipefail
