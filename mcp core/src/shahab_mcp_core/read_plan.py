@@ -227,6 +227,8 @@ def public_value(value, kind):
 
 def application_headers(step):
     names=("Last-Event-ID","Origin","Referer","X-Requested-With","Accept-Language","Accept-Charset","X-API-Version")
+    if (step.get("codec") or {}).get("protocol",{}).get("kind")=="odata-batch":
+        names=(*names,"OData-Version")
     allowed={name.lower():name for name in names}
     schema = public_schema(step)
     check(not schema.keys() & allowed.keys())
