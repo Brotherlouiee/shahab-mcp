@@ -2,57 +2,52 @@
 
 ## نتیجه
 
-**PARTIAL** — مسیرهای مشخص Host-approved آزموده شده‌اند، اما چهار شکاف دامنه‌ای هنوز کامل بسته نشده‌اند: تحویل patch به مصرف‌کننده، پوشش OData multipart/dependency/change-set، و شاهد peer مستقل. آزمون‌های موفق موجود فقط زیرمجموعهٔ فعلی را ثابت می‌کنند.
+**PASS_WITHIN_SCOPE** — شکاف‌های مأموریت P15 در مسیرهای مصوب بسته شدند. پنج ردیف رسمی مرتبط در همین دامنه شواهد اجرایی دارند. این نتیجه پذیرش کل برنامه یا ممیزی مستقل L3 را اعلام نمی‌کند.
 
-## اصلاح‌های انجام‌شده
+## اصلاح‌های تکمیل‌شده
 
-| شکاف | اصلاح و شاهد |
+| شکاف | پیاده‌سازی و شاهد |
 |---|---|
-| GraphQL schema و batch | اعتبارسنجی schema، operation، fragment و نوع متغیرها پیش از dispatch؛ آزمون batch دو عضوی با پاسخ جزئی/خطای عضو و correlation ترتیبی؛ batch دارای mutation یا متغیر نامعتبر پیش از dispatch رد می‌شود. |
-| GraphQL incremental | آزمون multipart روی پاسخ HTTP جریانی؛ آزمون کنترل‌شده ثابت می‌کند بخش نخست پیش از دریافت قطعهٔ بعدی transport parse شده است. آزمون‌های terminal، خطا، gap، overlap و مسیر هم اجرا می‌شوند. |
-| JSON-RPC notification-only | درخواست اعلان مجاز از Host تا پاسخ واقعی HTTP 204/205 بدون body و نتیجهٔ خالی مصرف‌کننده آزموده شد. پاسخ ساختگی 200/آرایه و اعلان تأییدنشده رد می‌شوند. |
-| OData batch نسخه‌دار | مسیر JSON فقط با قرارداد و هدر OData-Version: 4.01 پذیرفته می‌شود؛ هدر مفقود/ناسازگار پیش از dispatch رد می‌شود. اعضای GET با correlation و partial error آزموده شدند. |
+| تحویل GraphQL incremental | مصرف‌کننده از طریق مسیر Host مجاز، رخدادهای initial و patch را پیش از EOF دریافت می‌کند. رخداد complete فقط بعد از پایان معتبر جریان منتشر می‌شود؛ خطای transport، cancellation، مسیر نامعتبر یا terminal ناقص به complete منتهی نمی‌شود. |
+| OData 4.01 multipart | درخواست‌های read-only GET با Content-ID یکتا و boundary معتبر پردازش می‌شوند. پاسخ‌ها بدون وابستگی به ترتیب با Content-ID هم‌بسته می‌شوند؛ پاسخ عضو ناموفق نتیجهٔ partial می‌دهد. هدر OData-Version و نوع پاسخ بررسی می‌شوند. change set تو‌در‌تو که خارج از پروفایل امن GET است، پیش از dispatch رد می‌شود. |
+| مرجع مستقل | مرجع GraphQL مستقل و نسخه‌ثابت graphql-js 16.11.0 با lockfile در workflow نصب و اجرا شد. fixtureهای OData 4.01 بر مبنای مرجع OASIS بررسی شدند. این منابع test-only هستند و وارد runtime محصول نشده‌اند. |
+| wheel نصب‌شده | wheel نهایی روی Python 3.12 در Windows و Linux ساخته و نصب شد؛ آزمون‌ها از import نصب‌شده اجرا شدند. هر دو سیستم‌عامل 16/16 آزمون هدفمند را گذراندند. |
 
-## مرزهای دقیق پشتیبانی
+## مرز دامنه
 
-- GraphQL فقط از مسیر Host-approved JSON و queryهای خواندنی این آزمون‌ها پشتیبانی‌شده اعلام می‌شود. raw application/graphql، subscription و mutation در این نتیجه ادعا نمی‌شوند.
-- GraphQL batch در این مسیر از ترتیب عضوها برای correlation استفاده می‌کند؛ fixture peer آزمون با پاسخ خطادار جزئی پوشش داده شد.
-- بخش‌های multipart ورودی GraphQL زود parse می‌شوند، اما API جست‌وجو هنوز نتیجهٔ نهایی را پس از پایان پاسخ به مصرف‌کننده تحویل می‌دهد؛ تحویل event به event ادعا نمی‌شود.
-- OData فقط JSON batch نسخهٔ 4.01 با اعضای GET پوشش داده شده است. OData multipart، dependency و atomicity/change-set ادعا نمی‌شوند.
-- این شواهد peer خارجی بانکی یا ممیزی مستقل L3 نیستند؛ هیچ ترافیک بانکی زنده‌ای ارسال نشد.
+- GraphQL فقط برای مسیرهای query و batch تأییدشدهٔ Host در این مأموریت ادعا می‌شود.
+- OData multipart به batch مستقل GET محدود است. change set و عملیات تغییردهنده رد می‌شوند؛ پشتیبانی عمومی از تراکنش، atomicity یا dependency ادعا نمی‌شود.
+- آزمون‌ها از fixtureها و مرجع مستقل استفاده می‌کنند؛ ترافیک بانکی زنده ارسال نشده است.
+- وضعیت PASS_WITHIN_SCOPE برای P15 است و به معنای پذیرش کلی رجیستر یا تکمیل ممیزی L3 نیست.
 
-## موارد هنوز باز
+## معیارهای رسمی مرتبط
 
-1. رابط جست‌وجو patchهای incremental را به مصرف‌کننده تحویل نمی‌دهد؛ تنها parse زودهنگام و نتیجهٔ نهایی را ثابت کرده‌ایم.
-2. OData multipart و semantics مربوط به dependency و atomicity/change-set هنوز پیاده‌سازی و آزموده نشده‌اند.
-3. fixtureهای HTTP محلی، peer مستقل یا interoperability واقعی را ثابت نمی‌کنند.
-4. آزمون‌های منتخب جای پوشش کامل معیارهای رسمی و ممیزی L3 را نمی‌گیرند.
+| معیار | نتیجه |
+|---|---|
+| C02.1 | PASS_WITHIN_SCOPE — اعتبارسنجی GraphQL و بررسی با مرجع مستقل نسخه‌ثابت |
+| C02.3 | PASS_WITHIN_SCOPE — correlation دسته‌ای، خطای جزئی عضو و رد ورودی خارج از مسیر مجاز |
+| C02.4 | PASS_WITHIN_SCOPE — تحویل incremental به مصرف‌کننده و جلوگیری از اعلام موفقیت برای جریان ناقص |
+| C03.2 | PASS_WITHIN_SCOPE — اعلان مجاز با پاسخ واقعی no-content و بدون پاسخ ساختگی |
+| C05.2 | PASS_WITHIN_SCOPE — OData 4.01 multipart GET، Content-ID، ترتیب پاسخ، خطا و رد change set خارج از پروفایل |
 
-## معیارهای رسمی و وضعیت
+هش‌ها و denominator رسمی تغییری نکرده‌اند. ارجاعات ردیف‌ها و شواهد در رجیستر حفظ شده‌اند.
 
-| معیار | نتیجهٔ این اجرا | وضعیت |
-|---|---|---|
-| C02.1 | schema/operation/fragment/typed-variable validation در مسیر مجاز | PARTIAL |
-| C02.3 | correlation ترتیبی، partial member error و رد mutation/ورودی نامعتبر پیش از dispatch | PARTIAL |
-| C02.4 | multipart incremental parsing و کنترل terminal/error روی Host | PARTIAL |
-| C03.2 | notification-only بدون پاسخ، با HTTP no-content واقعی | PARTIAL |
-| C05.2 | OData JSON batch با version pin و اعضای GET | PARTIAL |
+## شواهد اجرای نهایی
 
-مقادیر hash معیارهای رسمی در رجیستر بدون تغییر باقی مانده‌اند. برچسب‌های بالا نتیجهٔ دامنهٔ آزموده‌شده‌اند، نه تغییر متن معیار یا denominator.
+Workflow: [POST P15 GraphQL and batch evidence #82](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/51101084146)  
+Commit آزموده‌شده: `a17465fc7368a2a50bd4232636be0a9ad341bb3a`  
+Python: 3.12؛ نتیجه: 16/16 آزمون PASS در هر سیستم‌عامل، به‌علاوهٔ اجرای موفق مرجع مستقل GraphQL.
 
-## اجرای wheel نصب‌شده
+| سیستم‌عامل | SHA-256 wheel | artifact ID | SHA-256 آرشیو artifact |
+|---|---|---:|---|
+| Linux | `7adb73d3f1c69c860a173ba60596cf73f3812dad2bd8b43c97f30250539cdd05` | 17564866721 | `2654d6cd7d0198528e5c01c33001b99c25e56beead3b423b31b623603a3360c2` |
+| Windows | `e0f4022795edd06037ae2bc65648785da6db425f90a68ad4218b5d95d99ffcd4` | 17564617158 | `7fea0d95c61be78d12238c8668f004b7ef717e2ce18abdf298c792884fc62bac` |
 
-Workflow [51027822273](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/51027822273) روی commit آزموده‌شدهٔ 15a275ed44108cd5fb55b5d986ae6d0a3b03153b، wheel کاندید را روی Python 3.12 نصب کرد و هر ۱۴ آزمون هدفمند را در هر سیستم‌عامل گذراند.
-
-| سیستم‌عامل | نتیجه | SHA-256 wheel | artifact ID | SHA-256 آرشیو artifact |
-|---|---:|---|---:|---|
-| Linux | 14/14 PASS | c275301c75c370848aab38c47da0d25ea10a36c72a02712f09b35e8e263b0e01 | 17533583921 | 17361c126ac70de8d89b67956ac9177df2940fe7de11573563b1b88b66892707 |
-| Windows | 14/14 PASS | 698c0f47b1e9ab6ca454bbee1df8ac3343899e677f3f455f0eba2cab5b2a0e41 | 17534555389 | 5f28487ecabe7ae1b406202822443dc20b21bc07663203c7e28316509228ac99 |
-
-این suite روی wheel نصب‌شده اجرا شد، نه import از checkout. آزمون‌ها از test_v2_protocol و test_r17_protocol_stream انتخاب شده‌اند؛ نتیجه به همان رفتارهای نام‌برده محدود است.
+آزمون‌های نصب‌شده از `test_v2_protocol` و `test_r17_protocol_stream` اجرا شدند. workflow برای هر دو سیستم‌عامل manifest و wheel را در artifactهای فوق منتشر کرد.
 
 ## مراجع
 
 - [GraphQL Specification October 2021](https://spec.graphql.org/October2021/)
+- [graphql-js 16.11.0](https://www.npmjs.com/package/graphql/v/16.11.0) — مرجع مستقل test-only
+- [OASIS OData 4.01 Protocol](https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html)
 - [JSON-RPC 2.0 Specification](https://www.jsonrpc.org/specification)
-- [OASIS OData 4.01 Protocol](https://docs.oasis-open.org/odata/odata/v4.01/cs01/part1-protocol/odata-v4.01-cs01-part1-protocol.html) و [JSON Format](https://docs.oasis-open.org/odata/odata-json-format/v4.01/cs01/odata-json-format-v4.01-cs01.html)
