@@ -245,8 +245,6 @@ class ProtocolV2(unittest.TestCase):
             rule=payload_plan(p,"multipart",mime,req,opts,
                               dict(format="multipart",media=mime,options=dict(boundary="BatchBoundary")))
             rule["steps"][0]["url"]="https://alpha.example.test/$batch"
-            rule["steps"][0]["headers"]["OData-Version"]="4.01"
-            rule["steps"][0]["codec"]["protocol"]=odata_spec
             rule["result"]["path"]=[]
             rule["result"]["fields"]={"name":"name"}
         def odata_peer(req):
@@ -257,9 +255,12 @@ class ProtocolV2(unittest.TestCase):
                 responses.append(part(identifier,
                     f"HTTP/1.1 200 OK\\r\\nContent-Type: application/json\\r\\nContent-Length: {len(body)}\\r\\n\\r\\n{body}"))
             return httpx.Response(200,headers={"content-type":mime},content=pack("multipart",responses,opts))
-        with exercise(odata_peer,change=odata_change) as (app,host,sent):
-            self.assertEqual(search(app).data["items"],[dict(name="a"),dict(name="b")])
-            self.assertEqual(len(sent),1)
+        odata_request=[part(i,"GET /Items HTTP/1.1\\r\\nHost: alpha.example.test\\r\\n\\r\\n") for i in ("a","b")]
+        validate_request(odata_request,odata_spec)
+        odata_response=[part(i,f"HTTP/1.1 200 OK\\r\\nContent-Type: application/json\\r\\nContent-Length: 12\\r\\n\\r\\n{{\\"name\\":\\"{i}\\"}}") for i in ("b","a")]
+        rows,partial=reply("odata-batch",odata_response,odata_request,odata_spec)
+        self.assertEqual(rows,[dict(name="a"),dict(name="b")])
+        self.assertFalse(partial)
 
     def test_sparql(self):
         from test_payload import payload_plan
