@@ -167,6 +167,27 @@ class ProtocolV2(unittest.TestCase):
         a,b=[dict(id=k,status=200,body=dict(name=k)) for k in ("a","b")]
         self.assertEqual(reply("odata-batch",dict(responses=[b,a]),req,spec),([a["body"],b["body"]],False))
         self.assertEqual(reply("odata-batch",dict(responses=[b,dict(a,status=404)]),req,spec),([b["body"]],True))
+        from test_read_flow import exercise, search, SourceError
+        from test_payload import payload_plan
+        peer_response=dict(responses=[dict(b),dict(a,status=404)])
+        def setup(p,items=req):
+            rule=payload_plan(p,"json","application/json",items)
+            rule["steps"][0]["codec"]["protocol"]=spec
+            rule["result"]["path"]=[]
+        def peer(request):
+            self.assertEqual(json.loads(request.content),req)
+            return httpx.Response(200,json=peer_response)
+        with exercise(peer,change=setup) as (app,host,sent):
+            result=search(app)
+            self.assertEqual(result.status,"partial")
+            self.assertEqual(result.data["items"],[b["body"]])
+            self.assertEqual(len(sent),1)
+        write_batch=dict(requests=[req["requests"][0],dict(id="w",method="POST",url="Items")])
+        with exercise(lambda request:self.fail("OData batch write was dispatched"),
+                      change=lambda p:setup(p,write_batch)) as (app,host,sent):
+            with self.assertRaises(SourceError):
+                search(app)
+            self.assertEqual(sent,[])
         for bad in ([a,a],[b],[dict(b,id="other"),a]):
             with self.assertRaises(ValueError):
                 reply("odata-batch",dict(responses=bad),req,spec)
