@@ -117,6 +117,34 @@ class RPC(unittest.TestCase):
                              ([*self.request,dict(jsonrpc="2.0",method="Write")],self.spec)):
             with self.subTest(request=request),self.assertRaises((ValueError,KeyError)):
                 validate_request(request,spec)
+        approved=dict(self.spec,notification_only=True)
+        notification=[dict(jsonrpc="2.0",method="Observe")]
+        validate_request(notification,approved)
+        self.assertEqual(reply("rpc2",[],notification,approved),([],False))
+        with self.assertRaises(ValueError):
+            reply("rpc2",[],self.request,approved)
+
+    def test_host_notification_only_requires_real_no_content(self):
+        notification=[dict(jsonrpc="2.0",method="Observe")]
+        spec=dict(self.spec,notification_only=True)
+        def setup(p):
+            rule=payload_plan(p,"json","application/json",notification)
+            rule["steps"][0]["codec"]["protocol"]=spec
+            rule["result"]["empty"]=True
+        def respond(req):
+            self.assertEqual(json.loads(req.content),notification)
+            return httpx.Response(204)
+        with exercise(respond,change=setup) as (app,host,sent):
+            result=search(app)
+            self.assertEqual(result.status,"not_found")
+            self.assertEqual(result.data["items"],[])
+            self.assertEqual(len(sent),1)
+        def invalid_response(req):
+            return httpx.Response(200,json=[])
+        with exercise(invalid_response,change=setup) as (app,host,sent):
+            with self.assertRaises(SourceError):
+                search(app)
+
     def test_host_mixed_batch_only_one_outer_dispatch(self):
         def setup(p):
             rule=payload_plan(p,"json","application/json",self.request)
