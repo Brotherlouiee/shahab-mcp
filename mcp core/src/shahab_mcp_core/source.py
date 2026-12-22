@@ -658,6 +658,8 @@ class SourceClient:
         if planned:
             from .read_plan import TOKEN_HEADERS
             allowed.update(TOKEN_HEADERS | {"Origin", "Referer", "X-Requested-With"})
+            if headers.get("OData-Version")=="4.01":
+                allowed.add("OData-Version")
         if (identity != actual or set(headers) - allowed
                 or ("authorization" in request.headers and "Authorization" not in allowed) or len(request.content) > (scope[10] if extended else 65536)
                 or (grant is not None and not scope)):
