@@ -87,6 +87,7 @@ class ProtocolV2(unittest.TestCase):
             rule=payload_plan(p,"json","application/json",items)
             rule["steps"][0]["codec"]["protocol"]=spec
             rule["result"]["path"]=["catalog"]
+            rule["result"]["fields"]={"name":"name"}
         def peer(req):
             self.assertEqual(json.loads(req.content),requests)
             return httpx.Response(200,json=[
@@ -174,6 +175,7 @@ class ProtocolV2(unittest.TestCase):
             rule=payload_plan(p,"json","application/json",items)
             rule["steps"][0]["codec"]["protocol"]=spec
             rule["result"]["path"]=[]
+            rule["result"]["fields"]={"name":"name"}
         def peer(request):
             self.assertEqual(json.loads(request.content),req)
             return httpx.Response(200,json=peer_response)
