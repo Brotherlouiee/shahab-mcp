@@ -1030,7 +1030,7 @@ def next_links(lines):
     return links
 
 
-def run_plan(client, session, run, rule, expires, limit, detail):
+def run_plan(client, session, run, rule, expires, limit, detail, incremental_consumer=None):
     from .read_flow import dispatch
     from .models import response
 
@@ -1100,8 +1100,20 @@ def run_plan(client, session, run, rule, expires, limit, detail):
                 secrets.add(value.split(" ")[-1])
             parts=body,mime,extra|supplied,until
         streamed=[]
+        protocol=(step["codec"] or {}).get("protocol")
+        response_decoder=rule["result"].get("decoder") if i>=len(rule["steps"])-1 else None
+        validator=None
+        if (incremental_consumer is not None and protocol and protocol.get("kind")=="graphql"
+                and response_decoder and response_decoder["format"]=="multipart"
+                and response_decoder["options"].get("incremental")=="path-v2"
+                and response_decoder["options"].get("stream_mode")=="json-parts-v2"):
+            from .read_protocol import IncrementalGraphQLConsumer
+            validator=IncrementalGraphQLConsumer(incremental_consumer)
         detail.update(component="transport", attempts=i+1)
-        result, headers = dispatch(client, session, run, rule, i, parent, *parts,stream_output=streamed,destination=destination)
+        result, headers = dispatch(client, session, run, rule, i, parent, *parts,stream_output=streamed,
+                                   destination=destination,stream_consumer=validator.feed if validator else None)
+        if validator is not None:
+            validator.finish()
         detail.update(component="cookie", http_status=result.status_code, response_bytes=len(result.body),
                       response_type=result.content_type if result.content_type in MEDIA else None)
         check(now() < parts[-1])
