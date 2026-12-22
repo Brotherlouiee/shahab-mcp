@@ -97,7 +97,7 @@ class GraphQL(unittest.TestCase):
             rule["result"]["path"]=["catalog"]
         wire=pack("multipart",[dict(format="json",media="application/json",value=x) for x in self.parts()],options)
         boundary=b"--StreamBoundary"
-        middle=wire.find(b"\\r\\n"+boundary+b"\\r\\n")
+        middle=wire.find(b"\r\n"+boundary+b"\r\n")
         self.assertGreater(middle,0)
         cut=middle+2+len(boundary)+2
         first_parsed=[False]
