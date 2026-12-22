@@ -1218,9 +1218,13 @@ def iter_json_parts(chunks,opts,maximum):
     buffer.close();part.close()
 
 
-def stream_parts(chunks,opts,maximum):
+def stream_parts(chunks,opts,maximum,on_part=None):
     if opts.get("stream_mode")=="json-parts-v2":
-        return list(iter_json_parts(chunks,opts,maximum))
+        parts=[]
+        for item in iter_json_parts(chunks,opts,maximum):
+            if on_part is not None:on_part(item)
+            parts.append(item)
+        return parts
     check("stream_mode" not in opts)
     from email.feedparser import BytesFeedParser
     boundary=opts["boundary"]
