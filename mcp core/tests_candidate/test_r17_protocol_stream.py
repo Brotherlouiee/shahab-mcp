@@ -84,17 +84,42 @@ class GraphQL(unittest.TestCase):
         with self.assertRaises(ValueError):
             incremental_graphql(self.parts()) # old profile unchanged
     def test_host_multipart_incremental(self):
+        from unittest.mock import patch
+        from shahab_mcp_core import read_payload
         query="query Rows { catalog @stream { name } meta { city } }"
         mime="multipart/mixed; boundary=StreamBoundary"
-        decoder=dict(format="multipart",media=mime,options=dict(boundary="StreamBoundary",incremental="path-v2"))
+        options=dict(boundary="StreamBoundary",incremental="path-v2",
+                     stream_mode="json-parts-v2",part_bytes=8192)
+        decoder=dict(format="multipart",media=mime,options=options)
         def setup(p):
             rule=payload_plan(p,"json","application/json",dict(query=query),decoder=decoder)
             rule["steps"][0]["codec"]["protocol"]=dict(kind="graphql",name="Rows",document=query,max_items=1)
             rule["result"]["path"]=["catalog"]
-        wire=pack("multipart",[dict(format="json",media="application/json",value=x) for x in self.parts()],decoder["options"])
-        with exercise(lambda req:httpx.Response(200,headers={"Content-Type":mime},content=wire),change=setup) as (app,host,sent):
-            self.assertEqual(search(app).data["items"],[{"name":x} for x in ("first","second","third")])
-            self.assertEqual(len(sent),1)
+        wire=pack("multipart",[dict(format="json",media="application/json",value=x) for x in self.parts()],options)
+        boundary=b"--StreamBoundary"
+        middle=wire.find(b"\\r\\n"+boundary+b"\\r\\n")
+        self.assertGreater(middle,0)
+        cut=middle+2+len(boundary)+2
+        first_parsed=[False]
+        original=read_payload.iter_json_parts
+        def observed(chunks,opts,maximum):
+            for part in original(chunks,opts,maximum):
+                first_parsed[0]=True
+                yield part
+        class GatedStream(httpx.SyncByteStream):
+            def __iter__(inner):
+                yield wire[:cut]
+                self.assertTrue(first_parsed[0],"first complete GraphQL part was not parsed before next transport chunk")
+                yield wire[cut:]
+            def close(inner):
+                pass
+        def respond(req):
+            return httpx.Response(200,headers={"Content-Type":mime},stream=GatedStream())
+        with patch.object(read_payload,"iter_json_parts",observed):
+            with exercise(respond,change=setup) as (app,host,sent):
+                self.assertEqual(search(app).data["items"],[{"name":x} for x in ("first","second","third")])
+                self.assertEqual(len(sent),1)
+        self.assertTrue(first_parsed[0])
 
 class RPC(unittest.TestCase):
     spec=dict(kind="rpc2",methods=["Lookup","Observe"],notifications=["Observe"],max_items=4)
