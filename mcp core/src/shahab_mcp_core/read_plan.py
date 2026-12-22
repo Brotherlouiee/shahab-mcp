@@ -889,7 +889,7 @@ def encode_step(rule,step,fields,request_limit=None,stage_budget=None):
     if "protocol" in codec:
         from .read_payload import unpack
         from .read_protocol import validate_request
-        request=unpack(codec["format"],body,codec["options"])
+        request=unpack(codec["format"],body,codec["options"],protocol=codec["protocol"])
         validate_request(request,codec["protocol"])
         if codec["protocol"].get("kind")=="odata-batch":
             check(codec["protocol"].get("version")=="4.01"
