@@ -186,6 +186,13 @@ class ProtocolV2(unittest.TestCase):
             self.assertEqual(result.status,"partial")
             self.assertEqual(result.data["items"],[b["body"]])
             self.assertEqual(len(sent),1)
+        def missing_version(p):
+            setup(p)
+            del p["plan"]["steps"][0]["headers"]["OData-Version"]
+        with self.assertRaises(ValueError):
+            with exercise(lambda request:self.fail("unversioned OData batch was dispatched"),
+                          change=missing_version):
+                self.fail("unversioned OData batch was admitted")
         for bad in ([a,a],[b],[dict(b,id="other"),a]):
             with self.assertRaises(ValueError):
                 reply("odata-batch",dict(responses=bad),req,spec)
