@@ -1191,6 +1191,10 @@ def run_plan(client, session, run, rule, expires, limit, detail):
                 from .read_wire import decode
                 request_body=decode(request_body,step["wire"]["request"],rule["max_request_bytes"],step["wire"]["ratio"])
             request = unpack(step["codec"]["format"],request_body,step["codec"]["options"])
+            if protocol["kind"]=="rpc2" and protocol.get("notification_only") is True:
+                requests = request if isinstance(request,list) else [request]
+                if requests and all(isinstance(item,dict) and "id" not in item for item in requests):
+                    check(result.status_code in (204,205) and result.body==b"")
             if protocol["kind"]=="sparql" and result.content_type in (
                     "application/sparql-results+xml","application/sparql-results+json"):
                 from .read_protocol import sparql_rows
