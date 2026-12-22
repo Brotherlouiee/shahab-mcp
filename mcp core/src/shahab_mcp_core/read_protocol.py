@@ -417,8 +417,6 @@ class IncrementalGraphQLConsumer:
             self.callback({"type":"initial","data":deepcopy(self.data),"provisional":part["hasNext"]})
             if not part["hasNext"]:
                 self.done=True
-                self.callback({"type":"partial" if self.errors else "complete",
-                               "data":deepcopy(self.data),"errors":deepcopy(self.errors)})
             return
         check(part.get("hasNext") is True or part.get("hasNext") is False)
         check(set(part)<={"hasNext","incremental","errors"} and
@@ -462,13 +460,14 @@ class IncrementalGraphQLConsumer:
         if not part["hasNext"]:
             check(not self.pending)
             self.done=True
-            self.callback({"type":"partial" if self.errors else "complete",
-                           "data":deepcopy(self.data),"errors":deepcopy(self.errors)})
 
     def finish(self):
+        from copy import deepcopy
         check(self.started and self.done)
-        result={"data":self.data}
-        if self.errors:result["errors"]=self.errors
+        result={"data":deepcopy(self.data)}
+        if self.errors:result["errors"]=deepcopy(self.errors)
+        self.callback({"type":"partial" if self.errors else "complete",
+                       "data":deepcopy(self.data),"errors":deepcopy(self.errors)})
         return result
 
 
