@@ -4,6 +4,7 @@ on:
     branches: [mission/p15-graphql-batch-protocol]
     paths:
       - 'mcp core/src/shahab_mcp_core/read_protocol.py'
+      - 'mcp core/src/shahab_mcp_core/source.py'
       - 'mcp core/src/shahab_mcp_core/read_payload.py'
       - 'mcp core/src/shahab_mcp_core/read_plan.py'
       - 'mcp core/tests_candidate/test_v2_protocol.py'
