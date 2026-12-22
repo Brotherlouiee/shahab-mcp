@@ -445,7 +445,10 @@ def validate_plan(r, domains, limit):
                 0 < len(value) <= 512 or
                 key == "Origin" and value == "https://" + target.netloc or
                 key == "Referer" and endpoint(value, domains).netloc == target.netloc or
-                key == "X-Requested-With" and value == "XMLHttpRequest"))
+                key == "X-Requested-With" and value == "XMLHttpRequest" or
+                key == "OData-Version" and
+                (step.get("codec") or {}).get("protocol",{}).get("kind")=="odata-batch" and
+                value=="4.01"))
         fields = list(step["mapping"].values())
         check(step["mapping"].keys() <= r["filters"].keys())
         for binding in step["bindings"]:
