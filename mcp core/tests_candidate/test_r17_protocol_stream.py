@@ -156,10 +156,20 @@ class GraphQL(unittest.TestCase):
             def close(inner):pass
         def respond(req):return httpx.Response(200,headers={"Content-Type":mime},stream=GatedStream())
         with exercise(respond,change=setup) as (app,host,sent):
-            try:
-                result=app._read_contract("branches",FILTERS,incremental_consumer=events.append)
-            except SourceError as exc:
-                self.fail(f"incremental consumer flow failed: {exc.code} {getattr(exc,'diagnostic',None)}")
+            from unittest.mock import patch
+            from shahab_mcp_core import read_plan
+            causes=[]
+            original=read_plan.run_plan
+            def observed(*args,**kwargs):
+                try:return original(*args,**kwargs)
+                except Exception as exc:
+                    causes.append((type(exc).__name__,str(exc)))
+                    raise
+            with patch.object(read_plan,"run_plan",observed):
+                try:
+                    result=app._read_contract("branches",FILTERS,incremental_consumer=events.append)
+                except SourceError as exc:
+                    self.fail(f"incremental consumer flow failed: {exc.code} {getattr(exc,'diagnostic',None)} cause={causes}")
             self.assertEqual(result.status,"ok")
             self.assertEqual([x["type"] for x in events],["initial","patch","patch","patch","complete"])
             self.assertEqual(events[-1]["data"]["catalog"],[{"name":x} for x in ("first","second","third")])
