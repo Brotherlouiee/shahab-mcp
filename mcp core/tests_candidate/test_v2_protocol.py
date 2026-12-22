@@ -174,9 +174,11 @@ class ProtocolV2(unittest.TestCase):
         def setup(p,items=req):
             rule=payload_plan(p,"json","application/json",items)
             rule["steps"][0]["codec"]["protocol"]=spec
+            rule["steps"][0]["headers"]["OData-Version"]="4.01"
             rule["result"]["path"]=[]
             rule["result"]["fields"]={"name":"name"}
         def peer(request):
+            self.assertEqual(request.headers.get("OData-Version"),"4.01")
             self.assertEqual(json.loads(request.content),req)
             return httpx.Response(200,json=peer_response)
         with exercise(peer,change=setup) as (app,host,sent):
