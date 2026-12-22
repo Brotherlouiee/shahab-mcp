@@ -240,8 +240,8 @@ class ProtocolV2(unittest.TestCase):
         # OData 4.01 multipart read-only batch uses the same HTTP members,
         # but correlation and status semantics are checked by the OData protocol.
         odata_spec=dict(kind="odata-batch",version="4.01",max_items=2,targets=["/Items"])
-        def odata_change(p):
-            req=[part(i,"GET /Items HTTP/1.1\r\nHost: alpha.example.test\r\n\r\n") for i in ("a","b")]
+        def odata_change(p,req=None):
+            req=req or [part(i,"GET /Items HTTP/1.1\r\nHost: alpha.example.test\r\n\r\n") for i in ("a","b")]
             rule=payload_plan(p,"multipart",mime,req,opts,
                               dict(format="multipart",media=mime,options=dict(boundary="BatchBoundary")))
             rule["steps"][0]["url"]="https://alpha.example.test/$batch"
@@ -281,7 +281,7 @@ class ProtocolV2(unittest.TestCase):
                           change=missing_version):
                 self.fail("unversioned OData batch passed Host validation")
         change_set=dict(media="multipart/mixed",format="multipart",headers={},
-                        value=[part("a","GET /Items HTTP/1.1\\r\\nHost: alpha.example.test\\r\\n\\r\\n")],
+                        value=[part("a","GET /Items HTTP/1.1\r\nHost: alpha.example.test\r\n\r\n")],
                         options=dict(boundary="ChangeBoundary"))
         with self.assertRaises(ValueError):
             with exercise(lambda request:self.fail("unsupported OData change set reached transport"),
