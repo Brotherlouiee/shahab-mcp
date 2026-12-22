@@ -27,7 +27,7 @@ def graphql(request, approval):
         schema=build_schema(schema_source)
         check(not validate(schema,ast))
         coerced=get_variable_values(schema,op.variable_definitions,variables)
-        check(isinstance(coerced,dict))
+        check(not isinstance(coerced,list))
     ext=request.get("extensions",{})
     check(set(ext)<= {"persistedQuery"})
     if ext or "query" not in request:
