@@ -63,3 +63,11 @@
 ## Next checkpoint
 
 Implement the minimal internal Host/Provider checkpoint seam and explicit fresh-run resume authorization, add only targeted R28 tests with an independent sequence oracle, run targeted regressions and existing Linux/Windows CI where available, then update this ledger with exact commit/test evidence and any remaining GAP. No PR merge.
+
+### Final scoped local regression — 2026-12-22
+
+- Exact workflow command (Linux, Python 3.12.16; pinned lock dependencies in isolated `/tmp/shahab-p16-venv`): `python -I -B -c "import sys,unittest; sys.path[:0]=['src','scripts','tests_candidate']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_r17_paging','test_read_flow']); result=unittest.TextTestRunner(verbosity=1).run(suite); sys.exit(not result.wasSuccessful())"` — **29/29 PASS** (4.667s).
+- Coverage includes two independent provider/run instances with independent literal oracle and exact combined order, explicit fresh Host resume, no implicit read/dispatch, digest tamper, expired checkpoint, session/operation/contract/context/rule mismatch, optional initial cursor and invalid cursor preflight. Existing test_read_flow regressions are included.
+- Static checks: `git diff --check` and `python -m py_compile` on changed Python modules/tests — PASS.
+- Code/test/workflow commit on mission branch: `dbb67492d4f99641054cb83cd0de2cfc59a100f4`. Linux/Windows workflow run queued at time of this entry; no cross-OS conclusion yet.
+- Status remains **PARTIAL**: production Host-process durable persistence/wiring is not present in the available repository; the test Host persists only in-process. Restore also deliberately denies multi-step plans because their transient prerequisite bindings are not checkpointed. These are explicit gaps, not criteria or scope changes.
