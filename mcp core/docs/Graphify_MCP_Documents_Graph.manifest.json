@@ -1,398 +1,121 @@
 {
-  "manifest_version": 3,
-  "status": "TECHNICAL_REVIEW_COMPLETE; OWNER_REVIEW_PENDING",
-  "graphify_version": "0.9.125",
+  "manifest_version": 4,
+  "status": "NATIVE_BUILD_AND_RETRIEVAL_PASS; OWNER_REVIEW_PENDING",
+  "graphify_version": "0.9.124",
   "graphify_executable": "graphify",
   "graphify_command": "graphify diagnose multigraph --graph Graphify_MCP_Documents_Graph.json --json --directed",
-  "generation_method": "Full-document semantic extraction by host agent per installed Graphify Codex skill/spec, followed by Graphify CLI cluster-only and diagnose; no API key or third-party backend was used.",
-  "baseline_graph": {
-    "sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
-    "nodes": 87,
-    "directed_edges": 82,
-    "hyperedges": 1
-  },
+  "source_commit": "6547b98deef6bce23d355d8e974d6199b35746ea",
+  "generation_method": "Revalidated source-backed prior extraction and host-agent semantic delta, actual native Graphify build and CLI",
   "inputs": {
-    "SHAHAB_MCP_ENGINEERING_LESSONS.md": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
-    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86"
-  },
-  "source_metadata": {
-    "SHAHAB_MCP_ENGINEERING_LESSONS.md": {
-      "sha256": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
-      "size_bytes": 74757,
-      "lines": 273,
-      "extracted_nodes": 37,
-      "extracted_edges": 26,
-      "extracted_hyperedges": 1
-    },
-    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": {
-      "sha256": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86",
-      "size_bytes": 56487,
-      "lines": 231,
-      "extracted_nodes": 79,
-      "extracted_edges": 51,
-      "extracted_hyperedges": 1
-    }
-  },
-  "extraction": {
-    "complete_source_lines": 504,
-    "documents": [
-      {
-        "source_file": "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md",
-        "sha256": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
-        "size_bytes": 74757,
-        "lines": 273,
-        "extracted_nodes": 37,
-        "extracted_edges": 26,
-        "extracted_hyperedges": 1
-      },
-      {
-        "source_file": "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-        "sha256": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86",
-        "size_bytes": 56487,
-        "lines": 231,
-        "extracted_nodes": 79,
-        "extracted_edges": 51,
-        "extracted_hyperedges": 1
-      }
-    ],
-    "node_count": 116,
-    "edge_count": 77,
-    "hyperedge_count": 2,
-    "source_line_audit": "graph-audit/source-line-proposition-audit.json",
-    "semantic_crosswalk": "graph-audit/complete-semantic-crosswalk.json"
-  },
-  "preservation": {
-    "baseline_graph_sha256": "6bd87a1c710302250070eb5b78be0b3bfbab52c08129d6109f556e85af7da6ee",
-    "candidate_graph_sha256": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
-    "baseline_counts": {
-      "nodes": 87,
-      "directed_links": 82,
-      "hyperedges": 1
-    },
-    "candidate_counts": {
-      "nodes": 170,
-      "directed_links": 200,
-      "hyperedges": 3,
-      "directed_unique_endpoint_pairs": 195,
-      "communities": 20,
-      "unassigned_nodes": 0
-    },
-    "all_87_baseline_node_ids_preserved": true,
-    "missing_baseline_node_ids": [],
-    "all_82_baseline_directed_relations_preserved": true,
-    "missing_baseline_relations": [],
-    "baseline_relation_direction_and_relation_type_preserved": true,
-    "baseline_relation_core_fields_preserved": true,
-    "baseline_relation_core_field_differences": [],
-    "baseline_hyperedge_preserved": true,
-    "missing_baseline_hyperedges": [],
-    "baseline_hyperedge_field_differences": [],
-    "self_loop_count": 0,
-    "missing_or_dangling_edge_endpoints": [],
-    "dangling_hyperedge_nodes": [],
-    "directed_endpoint_pair_unique": false,
-    "directed_unique_endpoint_pairs": 195,
-    "source_anchors_unchanged": 51,
-    "source_anchors_rebased": 237,
-    "unverified_source_anchors": [],
-    "baseline_node_identity_count": 87,
-    "current_read_scope_corrected": "سیاست خواندن عمومی جاری: GET پیش‌فرض؛ POST خواندنی فقط با مجوز دقیق SD-D02",
-    "historical_get_only_claim_preserved_as_history": true,
-    "source_files": [
-      "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md",
-      "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
-    ],
-    "parent_sources_sha256": {
-      "SHAHAB_MCP_ENGINEERING_LESSONS.md": "50be67fa94713df28c3d56b671434dd1a73b7b5f80d70110101d3bbb41d9a089",
-      "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "ed214c8e49ebc70182f27ca4ff8c0b1afafdbafc3d502c0b2b103fccf376aa86"
-    },
-    "graphify_post_build_edges": 195,
-    "same_endpoint_relation_variants": 5,
-    "semantic_support_review": "82/82 historical directed relations reconciled to approved current sources; 87/87 historical nodes and 1/1 historical hyperedge preserved; historical superseded claim retained with historical qualification."
-  },
-  "graph_counts": {
-    "nodes": 170,
-    "directed_edges": 200,
-    "hyperedges": 3,
-    "directed_unique_endpoint_pairs": 195,
-    "directed_endpoint_pair_unique": false,
-    "parallel_endpoint_groups": 5,
-    "assigned_communities": 20,
-    "unassigned_nodes": 0,
-    "isolated_nodes": 0,
-    "unverified_source_locators": 0,
-    "semantic_support_review": "All 170 nodes, 200 directed relations, and 3 hyperedges semantically reviewed; 263/263 source claim lines dispositioned; 239 structural lines and 2 metadata lines classified; owner review pending."
-  },
-  "relation_structure_diagnostic": {
-    "schema_version": 1,
-    "summary": {
-      "node_count": 170,
-      "unverified_node_count": 0,
-      "raw_edge_count": 200,
-      "non_object_edges": 0,
-      "missing_endpoint_edges": 0,
-      "dangling_endpoint_edges": 0,
-      "external_reference_edges": 0,
-      "self_loop_edges": 0,
-      "valid_candidate_edges": 200,
-      "exact_duplicate_edges": 0,
-      "directed_unique_endpoint_pairs": 195,
-      "directed_same_endpoint_collapsed_edges": 5,
-      "undirected_unique_endpoint_pairs": 192,
-      "undirected_same_endpoint_collapsed_edges": 8,
-      "same_endpoint_group_count": 5,
-      "relation_variant_groups": 5,
-      "source_file_variant_groups": 0,
-      "source_location_variant_groups": 0,
-      "context_variant_groups": 0,
-      "post_build_graph_type": "DiGraph",
-      "post_build_node_count": 170,
-      "post_build_edge_count": 195,
-      "post_build_error": "",
-      "input_path": "mcp core/docs/Graphify_MCP_Documents_Graph.json",
-      "effective_directed": true
-    },
-    "examples": [
-      {
-        "source": "docs_shahab_mcp_engineering_lessons_host_owned_budget",
-        "target": "docs_shahab_mcp_engineering_lessons_budget_dispatch_provenance",
-        "edge_count": 2,
-        "relations": [
-          "implements",
-          "records_dispatch_provenance"
-        ],
-        "source_files": [
-          "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
-        ],
-        "source_locations": [
-          "110-113,235-238",
-          "درس TK05 و PR11، خطوط 110–113، 235–238"
-        ],
-        "contexts": [
-          "budget",
-          "source-explicit-retrieval-control"
-        ]
-      },
-      {
-        "source": "docs_bank_public_mcp_development_playbook_knowledge_graph_is_retrieval_index",
-        "target": "docs_bank_public_mcp_development_playbook_manifest_for_graph",
-        "edge_count": 2,
-        "relations": [
-          "references",
-          "validates_with"
-        ],
-        "source_files": [
-          "docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md"
-        ],
-        "source_locations": [
-          "11,93",
-          "93"
-        ],
-        "contexts": [
-          "graph-retrieval",
-          "source-explicit-retrieval-control"
-        ]
-      },
-      {
-        "source": "docs_shahab_mcp_engineering_lessons_gate_distinctions",
-        "target": "docs_shahab_mcp_engineering_lessons_package_and_skill_gates",
-        "edge_count": 2,
-        "relations": [
-          "conceptually_related_to",
-          "distinguishes"
-        ],
-        "source_files": [
-          "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
-        ],
-        "source_locations": [
-          "249,254",
-          "بخش 9 و PR12–PR14، خطوط 247–253"
-        ],
-        "contexts": [
-          "source-explicit-retrieval-control",
-          "testing"
-        ]
-      },
-      {
-        "source": "docs_bank_public_mcp_development_playbook_dom_link_context",
-        "target": "docs_shahab_mcp_engineering_lessons_index_page_content_and_child_links",
-        "edge_count": 2,
-        "relations": [
-          "conceptually_related_to",
-          "qualifies"
-        ],
-        "source_files": [
-          "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
-        ],
-        "source_locations": [
-          "74-77",
-          "TK08/PR12, lines 74-77"
-        ],
-        "contexts": [
-          "content",
-          "source-explicit-retrieval-control"
-        ]
-      },
-      {
-        "source": "docs_shahab_mcp_engineering_lessons_transport_error_taxonomy",
-        "target": "docs_shahab_mcp_engineering_lessons_rea_vs_html_parser",
-        "edge_count": 2,
-        "relations": [
-          "conceptually_related_to",
-          "distinguishes"
-        ],
-        "source_files": [
-          "docs/SHAHAB_MCP_ENGINEERING_LESSONS.md"
-        ],
-        "source_locations": [
-          "62-69",
-          "درس PR7/PR11 و PR2، خطوط 62–69"
-        ],
-        "contexts": [
-          "network",
-          "source-explicit-semantics"
-        ]
-      }
-    ],
-    "producer_suppression": {
-      "path": "/workspace/.tools/graphify/tool-dir/graphifyy/lib/python3.12/site-packages/graphify/extract.py",
-      "total_sites": 12,
-      "sites": [
-        {
-          "line": 2087,
-          "name": "seen_ids",
-          "tuple_arity": 0,
-          "sample": "seen_ids = {n[\"id\"] for n in nodes}"
-        },
-        {
-          "line": 2785,
-          "name": "seen_ids",
-          "tuple_arity": 0,
-          "sample": "seen_ids = {n[\"id\"] for n in nodes}"
-        },
-        {
-          "line": 2787,
-          "name": "seen_doc_refs",
-          "tuple_arity": 0,
-          "sample": "seen_doc_refs: set[str] = set()"
-        },
-        {
-          "line": 3413,
-          "name": "seen_ids",
-          "tuple_arity": 0,
-          "sample": "seen_ids: set[str] = {n[\"id\"] for n in nodes}"
-        },
-        {
-          "line": 3560,
-          "name": "seen_ids",
-          "tuple_arity": 0,
-          "sample": "seen_ids = {n.get(\"id\") for n in nodes}"
-        },
-        {
-          "line": 6008,
-          "name": "seen_keys",
-          "tuple_arity": 0,
-          "sample": "seen_keys: set[tuple] = set()"
-        },
-        {
-          "line": 6194,
-          "name": "seen_keys",
-          "tuple_arity": 0,
-          "sample": "seen_keys: set[tuple] = set()"
-        },
-        {
-          "line": 11245,
-          "name": "seen_ids",
-          "tuple_arity": 0,
-          "sample": "seen_ids: set[str] = set()"
-        },
-        {
-          "line": 11353,
-          "name": "seen_ids",
-          "tuple_arity": 0,
-          "sample": "seen_ids: set[str] = set()"
-        },
-        {
-          "line": 11432,
-          "name": "seen_ids",
-          "tuple_arity": 0,
-          "sample": "seen_ids: set[str] = set()"
-        },
-        {
-          "line": 11957,
-          "name": "seen_ids",
-          "tuple_arity": 0,
-          "sample": "seen_ids: set[str] = set()"
-        },
-        {
-          "line": 11958,
-          "name": "seen_edges",
-          "tuple_arity": 4,
-          "sample": "seen_edges: set[tuple[str, str, str, str | None]] = set()"
-        }
-      ],
-      "error": ""
-    },
-    "notes": [
-      "Diagnostics are read-only.",
-      "A normal graph.json is already post-build and cannot recover raw producer edges.",
-      "Producer suppression sites are heuristic source-code evidence."
-    ]
+    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": "f2922d8924935d6dff0ba1a854461c15442ab55e65d6cbcd26169b153aca80e6",
+    "SHAHAB_MCP_ENGINEERING_LESSONS.md": "ee627c5bd164993a5099a23d76bfefe60839abfeff106fe7828a9d314f765bae"
   },
   "outputs": {
-    "Graphify_MCP_Documents_Graph.json": "42c514009eb5639837bcb3caf6f45fe0b29cfe8d713a017a6e22661bb7c53f7d",
-    "Graphify_MCP_Documents_Graph.md": "bb3b6bb8b4ee99e1eca7886367efff74846299c4742604dd1fb43e9fbabb884a"
+    "Graphify_MCP_Documents_Graph.json": "19cd5ca94eca05162a24acae02a553531220befb3a0623a86834b4063e235d5e",
+    "Graphify_MCP_Documents_Graph.md": "7561f93450a79a2c3a7c1e1f698a537262efc98c67f70b0733ef80a37dd5c494"
   },
-  "output_metadata": {
-    "Graphify_MCP_Documents_Graph.json": {
-      "sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
-      "size_bytes": 381717
+  "source_metadata": {
+    "BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md": {
+      "sha256": "f2922d8924935d6dff0ba1a854461c15442ab55e65d6cbcd26169b153aca80e6",
+      "lines": 318,
+      "size_bytes": 106985
     },
-    "Graphify_MCP_Documents_Graph.md": {
-      "sha256": "9a51326fadf65de0af5a687cf272c1d405f8582db11661bbabacb353402c06a3",
-      "size_bytes": 365667
+    "SHAHAB_MCP_ENGINEERING_LESSONS.md": {
+      "sha256": "ee627c5bd164993a5099a23d76bfefe60839abfeff106fe7828a9d314f765bae",
+      "lines": 305,
+      "size_bytes": 89392
     }
+  },
+  "graph_counts": {
+    "nodes": 250,
+    "directed_edges": 333,
+    "hyperedges": 3,
+    "directed_unique_endpoint_pairs": 328,
+    "unassigned_nodes": 0,
+    "assigned_communities": 20
+  },
+  "preservation": {
+    "all_previous_node_ids": true,
+    "all_previous_directed_relation_signatures": true,
+    "all_previous_hyperedge_members": true,
+    "all_previous_labels": true,
+    "prior_graph_used_as_extraction_input": false
+  },
+  "cohesion": {
+    "0": 0.11088709677419355,
+    "1": 0.07635467980295567,
+    "2": 0.10846560846560846,
+    "3": 0.08666666666666667,
+    "4": 0.12105263157894737,
+    "5": 0.11052631578947368,
+    "6": 0.10526315789473684,
+    "7": 0.13071895424836602,
+    "8": 0.14285714285714285,
+    "9": 0.2,
+    "10": 0.2857142857142857,
+    "11": 0.2857142857142857,
+    "12": 0.5,
+    "13": 0.6666666666666666,
+    "14": 0.6666666666666666,
+    "15": 1.0,
+    "16": 1.0,
+    "17": 1.0,
+    "18": 1.0,
+    "19": 1.0
   },
   "acceptance": {
-    "historical_87_82_1_preserved": "PASS: 87/87 baseline node IDs, 82/82 directed relation signatures/directions/core fields, and 1/1 historical hyperedge preserved.",
-    "approved_parent_sources": "PASS: both approved source SHA-256 values match unchanged source documents.",
-    "semantic_graph_review": "TECHNICAL_REVIEW_COMPLETE: 170/170 nodes, 200/200 directed relations, 3/3 hyperedges reviewed; owner review pending; all 61 node and 158 relation review witnesses reconciled individually.",
-    "source_line_claim_audit": "TECHNICAL_REVIEW_COMPLETE: 263/263 source claims supported with explicit graph-item references; 239 structural and 2 metadata lines classified; 0 open claims.",
-    "baseline_relation_reconciliation": "TECHNICAL_REVIEW_COMPLETE: 82/82 historical directed relations reconciled to current approved sources; no unsupported relation removed; superseded historical claim retained and qualified.",
-    "candidate_only_relations": "TECHNICAL_REVIEW_COMPLETE: 42/42 dispositioned (36 directly source-supported; 6 explicitly inferred with rationale).",
-    "current_s09_locator": "PASS: final-graph standard Graphify query found Lessons 89-90/107 and Playbook 129; frozen historical S09 unchanged; owner semantic acceptance pending.",
-    "parallel_relation_variants": "PASS: five same-endpoint relation-variant groups retained in JSON and diagnosed using directed multigraph semantics.",
-    "historical_optimizer_experiment": "HISTORICAL_ONLY; not an active acceptance gate. See acceptance.historical_optimizer_experiment and graph-audit/retrieval-suite-current-results.json.",
-    "owner_review": "PENDING: owner to review final graph, manifest, preservation matrix, semantic crosswalk/source audit, and Graphify retrieval evidence.",
-    "standard_graphify_retrieval": "7/7 selected queries are preserved as historical evidence on prior graph SHA 463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221; targeted final-graph S09 query is separately recorded in evidence.s09_final_graph_query."
+    "native_build": "PASS",
+    "cli_new_claim_queries": [
+      12,
+      12
+    ],
+    "prior_r17_cli_queries": [
+      17,
+      17
+    ],
+    "historical_retrieval_regression": [
+      46,
+      46
+    ],
+    "owner_review": "PENDING"
   },
-  "historical_optimizer_experiment": {
-    "status": "ARCHIVED_OUT_OF_SCOPE_NOT_ACCEPTANCE",
-    "report": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/retrieval-suite-current-results.json",
-    "coverage": "37/46 (historical run; failure, not PASS)",
-    "source_anchors": "30/40 (historical run; failure, not PASS)",
-    "essential_nodes": "52/52",
-    "max_graphify_calls_per_question": 2,
-    "measured_output_tokens_max": 1800,
-    "paraphrase_controls": "0/4 (historical run; failure, not PASS)",
-    "note": "These optimizer/benchmark goals are explicitly out of scope under the scope reset and do not determine P4-G3 semantic audit completion."
-  },
+  "evidence_root": "reports/PR21-GRAPH-SYNC/TEST-EVOLUTION",
   "evidence": {
-    "structural_validator": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/independent-graph-validator.json",
-    "graphify_multigraph_diagnosis": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/diagnose-multigraph.json",
-    "standard_graphify_retrieval": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/standard-graphify-retrieval.json",
-    "semantic_item_audit": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/graph-item-semantic-audit.json",
-    "source_line_audit": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/source-line-proposition-audit.json",
-    "preservation_audit": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/knowledge-preservation-matrix.json",
-    "semantic_correction_evidence": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/semantic-correction-evidence.json",
-    "approved_lookup_final_graph": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/lookup-knowledge-final-correction.json",
-    "s09_final_graph_query": "mcp core/reports/TASK-4.1-P4-REMAINING-STATUS/graph-audit/s09-final-graphify-retrieval.json"
-  },
-  "hash_history": [
-    {
-      "role": "pre-targeted-semantic-correction-current-graph",
-      "sha256": "463511176c7e3dd986b3d9958dbf542cdd37df1221a351a2605ce8f39cc8e221",
-      "replaced_by": "current outputs after N01-N03 semantic witness reconciliation"
-    }
-  ]
+    "semantic-extraction.json": "0843edc3b285f2978bc42361a71146f9bec1cf1987f64a31d021d521a6639a11",
+    "source-delta-audit.json": "70a9bf64ea0ea58059412f782ca7061fb720ad458c84503da205d768330513d4",
+    "graph.html": "c72e58b249a3387e855fc1c556cf95524e8fab533cd074a128bd71163f445c9b",
+    "logs/diagnose.json": "052204f624d2b322ed596328e6fbfa12ceca7c207e3db63a81e5f356f166058a",
+    "logs/export-html.txt": "7652f96170668eb869ce2a1b8e7aedbd203a36d71b8a7746d324038c9c6db7e1",
+    "logs/historical-retrieval.json": "ad171b983fa97507291ee7e319064199af24514d9c3174330a0ef2a7018eb10e",
+    "logs/prior-r17_bilateral_governance.txt": "9d845a178ca42dcaebdba9ae7543b77e37f9ad3d1aa18dcde3c94af7cc10ca05",
+    "logs/prior-r17_budget_capacity.txt": "b9c91e967a4cd67f606946fb25ba9c81432554df208ee47a4b94d4c74a852cff",
+    "logs/prior-r17_cookie_example.txt": "71105fd978298b35158d450f085e29537ec8d267417e6729faf43505a59531da",
+    "logs/prior-r17_criterion_validity.txt": "28888e067e2d26c4f3d56a1cb78b644c01519892d80faeebbc6f38cc53f068bf",
+    "logs/prior-r17_dev12_evidence.txt": "4d51f37e636a05503031b6256304bf4874945a89fbe4f642be691c01c88c084e",
+    "logs/prior-r17_equivalence.txt": "2a40d21441d6e3410909ddf1d86585bd3b139870816a0189fff8f759533b9d97",
+    "logs/prior-r17_fixture_fidelity.txt": "ac4f3b06b5f82fc7036f0e38a8711f859451beec213773f7d6ff147ecc3f1b82",
+    "logs/prior-r17_frozen_wrong_criterion.txt": "552e3aa898a8288f6690e78216656883c3d561172b480e952307a43ad7c9d4d4",
+    "logs/prior-r17_general_lesson.txt": "5dc57f2f639a111df0db1609ee92b65cd0f2e18c9293e3fa87b6b587782e07fe",
+    "logs/prior-r17_holistic_correction.txt": "9ee9e9f7ec060d17c92425ec5b4377c321159f208bab27f85637c891eaea3000",
+    "logs/prior-r17_invalid_direction.txt": "f888abbe1742d60c6d7e0edafe1ff1f0f3d79cec1ba93f77cf190496c6c2d150",
+    "logs/prior-r17_l3_axes.txt": "6cb21f3cc2f4af15ff59dc6745ff7d2e5f207148f69ee537342607ae55fe8aba",
+    "logs/prior-r17_lesson_boundary.txt": "9445e5643a6b6609c8555b73aaa104a5d954c415e8be16e3bdf2483e80102246",
+    "logs/prior-r17_mutation_both_directions.txt": "087cd933a62c3eccc7bd021ca877641815daee0f156d24233fef02e01fedc62a",
+    "logs/prior-r17_restriction_inventory.txt": "4e4cda9eb940976166f4e6cd235ba140e6cf672b40ac0f81c4742ffb6dcf49f9",
+    "logs/prior-r17_v4_gate.txt": "7ae8533951bcdd405f18e712c3a423e453216477f38c3a254f7874606935e4af",
+    "logs/prior-r17_valid_direction.txt": "8dd3ea8a048fa23cf7c3479e2d868cfb6ddcbaff098f2c7a484042007995f530",
+    "logs/query-test_accumulated_knowledge.txt": "dc4f71eeb7f5074ff8201d50b0fd3611822f98607de0c2265ded67156279f439",
+    "logs/query-test_behavior_coherence.txt": "502c5252a66a81615b5dbedeae42ab24986a93295552921817714aa68a0e7ca5",
+    "logs/query-test_evolution_purpose.txt": "72760dafa5cd871284d5d3c4798b31dfa94fc1e69faeaab6000608aa62cb23e1",
+    "logs/query-test_execution_lanes.txt": "202f4eee34f12ef93c062fac713a134eed82d78389dfee5d692557b87a3a2b8f",
+    "logs/query-test_lightweight_traceability.txt": "aede96ab155dbde6b0c24f9d537285d46146e13317321310e06cda372052dee0",
+    "logs/query-test_p03_boundary.txt": "9474d747cd5eb25d2bd9959a3e73596657b8b2ded5007e5a69ec535b1c165184",
+    "logs/query-test_p03_engineering_cause.txt": "37d9ed0828d850907a32ca535c580442ffa65abb996e18f871ae751490cc1a9d",
+    "logs/query-test_p03_general_lesson.txt": "52d7f02404d98b5e19678311be6932f5f0ec95c3620dd9c7099c22cef050b419",
+    "logs/query-test_p03_lesson_boundary.txt": "806983e5ea42f15784d376f0c2f899c0a22598c3ac739d48b9c9aff47988654f",
+    "logs/query-test_p03_static_evidence.txt": "a56db72e1c43ae7ac9f1c496a30490ac34cca317802d619125bc7d982defaab7",
+    "logs/query-test_sustainable_capacity.txt": "13647135b7da29f3021b527a654d2808903ccb489cab60679c24df868d65e5da",
+    "logs/query-test_valid_replacement.txt": "0f24bb24345776ad74a25645ef90db8f818fe53c81440b79aae92dbae2748140",
+    "logs/version.txt": "f7a93d3bcea1e83ca42be91dad443be1b88a7e596d0f65910a628f4b2f5c72f8"
+  }
 }

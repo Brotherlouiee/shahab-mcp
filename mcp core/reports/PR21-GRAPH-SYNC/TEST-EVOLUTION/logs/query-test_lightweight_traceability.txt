@@ -1,0 +1,64 @@
+Graph: native-result/Graphify_MCP_Documents_Graph.json (250 nodes) | Traversal: BFS depth=1 | Start: ['ردیابی سبک و بازنگری نظام آزمون — lean test traceability', 'آزمون ثابت ۲۰ سؤال با plan و run معتبر', 'وابستگی پروژهٔ مقصد به Wheel نسخه\u200cدار، نه کپی Core', 'Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability', 'مهندسی تکاملی آزمون\u200cها — test evolution scope'] | 27 nodes found
+
+[i] Complete answer over budget: all 27 nodes and 32 edges shown (~3288 tokens vs the requested ~3000-token budget). Edges are never dropped once every node fits, so this is already the full answer — raising --budget further will not shrink it. Use a smaller traversal depth or get_node for a specific symbol to reduce size instead.
+
+NODE ردیابی سبک و بازنگری نظام آزمون — lean test traceability [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=245 community=Community 2]
+NODE Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=144 community=Community 10]
+NODE آزمون ثابت ۲۰ سؤال با plan و run معتبر [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=249-267 community=Community 1]
+NODE مهندسی تکاملی آزمون‌ها — test evolution scope [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=235 community=Community 2]
+NODE وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=34-44 community=Community 12]
+NODE جانشینی و تجمیع معتبر آزمون — test supersession [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=239 community=Community 2]
+NODE پایداری اجرایی و اقتصادی آزمون — sustainable test capacity [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=241 community=Community 2]
+NODE انسجام معنایی و عدم تناقض آزمون‌ها — test coherence [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=237 community=Community 2]
+NODE دانش انباشتی آزمون‌ها — cumulative test knowledge [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=239 community=Community 2]
+NODE بازاستفاده آزمون امنیت فقط برای مسیر مشترک — shared test coverage [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=205 community=Community 10]
+NODE L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=148 community=Community 3]
+NODE تفکیک هدف و سطح اثبات آزمون — evidence-aware execution [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=243 community=Community 2]
+NODE Q07 تغییر رسمی معیار و استثنا — approved change control [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=150 community=Community 2]
+NODE طرح آزمون ۲۰سؤالی نیازمند تثبیت متن و پارامترهاست [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=264 community=Community 1]
+NODE هویت و deadline اجرای آزمون تاریخی [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=199 community=Community 1]
+NODE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=136 community=Community 2]
+NODE رگرسیون parser با assertion مستقل همه رفتارها — parser regression [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=206 community=Community 10]
+NODE فیلد تخصصی خدمت طبق قرارداد مصوب — required service fields [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=116 community=Community 10]
+NODE اختیاری صریح مصوب و فقدان منبع مستقل — optional capability [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=224 community=Community 10]
+NODE تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=183-191 community=Community 1]
+NODE شش گردش پذیرش واقعی MCP/STDIO — six STDIO user journeys [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=208 community=Community 10]
+NODE اثبات نسخه و منشأ Wheel مرجع [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=23-31 community=Community 12]
+NODE امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=253-267 community=Community 1]
+NODE جداسازی محیط مجازی، State و Evidence هر بانک [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=35-44 community=Community 12]
+NODE مراحل مستقل اصلاح پروژهٔ موجود [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=97 community=Community 1]
+NODE درس عمومی تکامل مجموعه فعال — regression suite engineering [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=303 community=Community 2]
+NODE همه آزمون‌های مصوب رفتار — positive negative boundary combination [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=190 community=Community 10]
+EDGE ردیابی سبک و بازنگری نظام آزمون — lean test traceability --supports [EXTRACTED]--> دانش انباشتی آزمون‌ها — cumulative test knowledge at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:245
+EDGE ردیابی سبک و بازنگری نظام آزمون — lean test traceability --supports [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:245
+EDGE تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold --conceptually_related_to [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:183-191
+EDGE امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو --references [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:253-267
+EDGE طرح آزمون ۲۰سؤالی نیازمند تثبیت متن و پارامترهاست --constrains [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:264
+EDGE هویت و deadline اجرای آزمون تاریخی --constrains [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:199
+EDGE مراحل مستقل اصلاح پروژهٔ موجود --requires_stage_evidence [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:97
+EDGE اثبات نسخه و منشأ Wheel مرجع --conceptually_related_to [EXTRACTED]--> وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:23-44
+EDGE وابستگی پروژهٔ مقصد به Wheel نسخه‌دار، نه کپی Core --conceptually_related_to [EXTRACTED]--> جداسازی محیط مجازی، State و Evidence هر بانک at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:34-44
+EDGE Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability --out_of_scope_requires [EXTRACTED]--> Q07 تغییر رسمی معیار و استثنا — approved change control at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:144
+EDGE Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability --requires [EXTRACTED]--> همه آزمون‌های مصوب رفتار — positive negative boundary combination at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:190
+EDGE Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability --requires [EXTRACTED]--> رگرسیون parser با assertion مستقل همه رفتارها — parser regression at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:206
+EDGE Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability --requires [EXTRACTED]--> بازاستفاده آزمون امنیت فقط برای مسیر مشترک — shared test coverage at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:205
+EDGE Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability --requires [EXTRACTED]--> فیلد تخصصی خدمت طبق قرارداد مصوب — required service fields at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:116
+EDGE Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability --qualifies [INFERRED]--> اختیاری صریح مصوب و فقدان منبع مستقل — optional capability at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:224
+EDGE شش گردش پذیرش واقعی MCP/STDIO — six STDIO user journeys --qualified_by [INFERRED]--> Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:208
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:144
+EDGE L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy --requires [EXTRACTED]--> Q04 جامعیت رفتار و ماتریس ردیابی — coverage traceability at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:148
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> مهندسی تکاملی آزمون‌ها — test evolution scope at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:235
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --defines [EXTRACTED]--> تفکیک هدف و سطح اثبات آزمون — evidence-aware execution at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:243
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --requires [EXTRACTED]--> انسجام معنایی و عدم تناقض آزمون‌ها — test coherence at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:237
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --requires [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:241
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --requires [EXTRACTED]--> جانشینی و تجمیع معتبر آزمون — test supersession at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:239
+EDGE درس عمومی تکامل مجموعه فعال — regression suite engineering --applies [EXTRACTED]--> مهندسی تکاملی آزمون‌ها — test evolution scope at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:303
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q07 تغییر رسمی معیار و استثنا — approved change control at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:150
+EDGE Q07 تغییر رسمی معیار و استثنا — approved change control --governs [EXTRACTED]--> انسجام معنایی و عدم تناقض آزمون‌ها — test coherence at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:237
+EDGE Q07 تغییر رسمی معیار و استثنا — approved change control --governs [EXTRACTED]--> جانشینی و تجمیع معتبر آزمون — test supersession at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:239
+EDGE جانشینی و تجمیع معتبر آزمون — test supersession --preserves [EXTRACTED]--> دانش انباشتی آزمون‌ها — cumulative test knowledge at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:239
+EDGE درس عمومی تکامل مجموعه فعال — regression suite engineering --applies [EXTRACTED]--> انسجام معنایی و عدم تناقض آزمون‌ها — test coherence at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:303
+EDGE تفکیک هدف و سطح اثبات آزمون — evidence-aware execution --supports [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:243
+EDGE درس عمومی تکامل مجموعه فعال — regression suite engineering --applies [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:303
+EDGE جانشینی و تجمیع معتبر آزمون — test supersession --supports [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:241
+

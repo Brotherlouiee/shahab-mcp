@@ -1,0 +1,40 @@
+Graph: /home/runner/work/_temp/r17-graph/Graphify_MCP_Documents_Graph.json (238 nodes) | Traversal: BFS depth=1 | Start: ['قرارداد ماشینی نسخه ۴ — validity_audit', 'نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring', 'قرارداد نسخه\u200cدار مقصد', 'کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check', 'هشت محور L3 در نسخه ۴ — criterion_validity and false_rejection', 'اعتبارسنجی خود معیار پیش از freeze — criterion validity'] | 18 nodes found
+
+NODE قرارداد ماشینی نسخه ۴ — validity_audit [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=302 community=Community 1]
+NODE هشت محور L3 در نسخه ۴ — criterion_validity and false_rejection [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=296 community=Community 1]
+NODE نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=37 community=Community 5]
+NODE کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=156 community=Community 1]
+NODE اعتبارسنجی خود معیار پیش از freeze — criterion validity [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=286 community=Community 1]
+NODE قرارداد نسخه‌دار مقصد [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=30-42 community=Community 7]
+NODE قرارداد نسخه ۲ mission gate و نسخه ۱ تاریخی — schema v2 [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=177 community=Community 9]
+NODE دفتر قیود مؤثر در قرارداد — restriction inventory [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=288 community=Community 1]
+NODE هش مستقل مالک و ثبات قرارداد — independent owner pins [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=140 community=Community 1]
+NODE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=136 community=Community 3]
+NODE L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=148 community=Community 2]
+NODE Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=140 community=Community 1]
+NODE تضمین کیفیت دوطرفه R17 — bidirectional quality governance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=284 community=Community 1]
+NODE Wheel، RECORD و provenance نصب [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=255-258 community=Community 5]
+NODE تحویل، checkpoint و شواهد قابل بازتولید [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=262-268 community=Community 1]
+NODE محیط مستقل، نصب Wheel و حفظ lock — independent installation and lock [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=28,35-36 community=Community 5]
+NODE freeze معیار معیوب — wrong criterion protected by green tests [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=291 community=Community 1]
+NODE کشف خدمت و رجیستر مسیر پایدار [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=28-43 community=Community 7]
+EDGE قرارداد ماشینی نسخه ۴ — validity_audit --requires [EXTRACTED]--> دفتر قیود مؤثر در قرارداد — restriction inventory at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:302
+EDGE محیط مستقل، نصب Wheel و حفظ lock — independent installation and lock --references [EXTRACTED]--> نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:28,35,37
+EDGE Wheel، RECORD و provenance نصب --corroborates [EXTRACTED]--> نسخه و SHA-256 Wheel و منع vendoring هسته — Wheel version/hash and no vendoring at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:23-31,183-191
+EDGE کشف خدمت و رجیستر مسیر پایدار --implements [EXTRACTED]--> قرارداد نسخه‌دار مقصد at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:31-42
+EDGE تحویل، checkpoint و شواهد قابل بازتولید --requires [INFERRED]--> کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:156
+EDGE کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check --enforces_structure_of [EXTRACTED]--> قرارداد نسخه ۲ mission gate و نسخه ۱ تاریخی — schema v2 at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:177
+EDGE کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check --requires [EXTRACTED]--> هش مستقل مالک و ثبات قرارداد — independent owner pins at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:156
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --uses [EXTRACTED]--> کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:156
+EDGE هشت محور L3 در نسخه ۴ — criterion_validity and false_rejection --requires [EXTRACTED]--> دفتر قیود مؤثر در قرارداد — restriction inventory at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:296
+EDGE L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy --requires [EXTRACTED]--> هشت محور L3 در نسخه ۴ — criterion_validity and false_rejection at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:296
+EDGE Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria --requires [EXTRACTED]--> اعتبارسنجی خود معیار پیش از freeze — criterion validity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:286
+EDGE تضمین کیفیت دوطرفه R17 — bidirectional quality governance --requires [EXTRACTED]--> اعتبارسنجی خود معیار پیش از freeze — criterion validity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:286
+EDGE freeze معیار معیوب — wrong criterion protected by green tests --addressed_by [EXTRACTED]--> اعتبارسنجی خود معیار پیش از freeze — criterion validity at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:293
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:140
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> تضمین کیفیت دوطرفه R17 — bidirectional quality governance at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:284
+EDGE Q02 تثبیت معیارهای پذیرش قبل از توسعه — frozen criteria --requires [EXTRACTED]--> هش مستقل مالک و ثبات قرارداد — independent owner pins at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:140
+EDGE کنترل ماشینی mission_gate.py و مرجع trusted — preflight review release-check --enforces_structure_of [EXTRACTED]--> قرارداد ماشینی نسخه ۴ — validity_audit at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:302
+EDGE هشت محور L3 در نسخه ۴ — criterion_validity and false_rejection --requires [EXTRACTED]--> اعتبارسنجی خود معیار پیش از freeze — criterion validity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:296
+EDGE قرارداد ماشینی نسخه ۴ — validity_audit --requires [EXTRACTED]--> هشت محور L3 در نسخه ۴ — criterion_validity and false_rejection at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:302
+

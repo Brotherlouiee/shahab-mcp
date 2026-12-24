@@ -2,6 +2,19 @@ name: Bank MCP acceptance harness
 
 on:
   workflow_dispatch:
+    inputs:
+      candidate_sha:
+        description: 'Full candidate commit (empty runs existing harness)'
+        required: false
+        type: string
+      contract_path:
+        description: 'Relative path to the owner-approved mission contract in that commit'
+        required: false
+        type: string
+      contract_sha256:
+        description: 'SHA-256 obtained independently from the owner, not candidate output'
+        required: false
+        type: string
   pull_request:
     paths:
       - 'mcp core/reports/G05-CORE-026-STABILIZATION/wheel-0.2.6-manifest.json'
@@ -28,8 +41,70 @@ on:
       - 'mcp core/acceptance/**'
       - '.github/workflows/acceptance-harness.yml'
 
+permissions:
+  contents: read
+
 jobs:
+  mission-governance-tests:
+    if: github.event_name != 'workflow_dispatch' || inputs.candidate_sha == ''
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exercise mission governance verifier without network or dependencies
+        run: python -B -m unittest discover -s "mcp core/acceptance" -p "test_mission_gate.py" -v
+
+  mission-contract-preflight:
+    if: github.event_name == 'workflow_dispatch' && inputs.candidate_sha != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require trusted workflow on main and complete explicit pins
+        shell: bash
+        env:
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+          CONTRACT_PATH: ${{ inputs.contract_path }}
+          CONTRACT_PIN: ${{ inputs.contract_sha256 }}
+        run: |
+          set -eu
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$CANDIDATE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$CONTRACT_PIN" =~ ^[0-9a-f]{64}$ ]]
+          test -n "$CONTRACT_PATH"
+      - name: Checkout the verifier from the workflow commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          path: trusted-verifier
+      - name: Checkout candidate for Git object inspection only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          persist-credentials: false
+          path: candidate
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check immutable contract and protected files; not acceptance
+        shell: bash
+        env:
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+          CONTRACT_PATH: ${{ inputs.contract_path }}
+          CONTRACT_PIN: ${{ inputs.contract_sha256 }}
+        run: |
+          set -eu
+          python -I -B "trusted-verifier/mcp core/acceptance/mission_gate.py" preflight --repo candidate --commit "$CANDIDATE_SHA" --contract "$CONTRACT_PATH" --contract-sha256 "$CONTRACT_PIN"
+
   harness:
+    if: github.event_name != 'workflow_dispatch' || inputs.candidate_sha == ''
     strategy:
       fail-fast: false
       matrix:

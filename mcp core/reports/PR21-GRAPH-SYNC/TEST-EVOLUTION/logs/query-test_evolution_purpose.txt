@@ -1,0 +1,50 @@
+Graph: native-result/Graphify_MCP_Documents_Graph.json (250 nodes) | Traversal: BFS depth=1 | Start: ['مهندسی تکاملی آزمون\u200cها — test evolution scope', 'آزمون ثابت ۲۰ سؤال با plan و run معتبر', 'استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review'] | 23 nodes found
+
+NODE مهندسی تکاملی آزمون‌ها — test evolution scope [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=235 community=Community 2]
+NODE آزمون ثابت ۲۰ سؤال با plan و run معتبر [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=249-267 community=Community 1]
+NODE استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=160 community=Community 3]
+NODE انسجام معنایی و عدم تناقض آزمون‌ها — test coherence [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=237 community=Community 2]
+NODE محور scope ممیزی L3 — scope coverage [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=166 community=Community 3]
+NODE جانشینی و تجمیع معتبر آزمون — test supersession [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=239 community=Community 2]
+NODE پایداری اجرایی و اقتصادی آزمون — sustainable test capacity [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=241 community=Community 2]
+NODE طرح آزمون ۲۰سؤالی نیازمند تثبیت متن و پارامترهاست [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=264 community=Community 1]
+NODE L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=148 community=Community 3]
+NODE تفکیک هدف و سطح اثبات آزمون — evidence-aware execution [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=243 community=Community 2]
+NODE محور effectiveness ممیزی L3 — test effectiveness [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=171 community=Community 3]
+NODE محور assertions ممیزی L3 — test conditions [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=168 community=Community 3]
+NODE هویت و deadline اجرای آزمون تاریخی [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=199 community=Community 1]
+NODE امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=253-267 community=Community 1]
+NODE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=136 community=Community 2]
+NODE شش حکم مستقل و شواهد ممیز — review evidence [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=173 community=Community 1]
+NODE تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=183-191 community=Community 1]
+NODE درس عمومی تکامل مجموعه فعال — regression suite engineering [src=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md loc=303 community=Community 2]
+NODE محور implementation ممیزی L3 — real implementation [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=167 community=Community 3]
+NODE محور limits_and_interactions ممیزی L3 — constraints and composition [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=170 community=Community 3]
+NODE محور oracle ممیزی L3 — oracle independence [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=169 community=Community 3]
+NODE شش حکم مستقل با شاهد همان commit — six review findings [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=162 community=Community 3]
+NODE مراحل مستقل اصلاح پروژهٔ موجود [src=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md loc=97 community=Community 1]
+EDGE حاکمیت کیفیت مأموریت و دامنه مصوب — Q01–Q09 mission quality governance --defines [EXTRACTED]--> مهندسی تکاملی آزمون‌ها — test evolution scope at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:235
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --defines [EXTRACTED]--> تفکیک هدف و سطح اثبات آزمون — evidence-aware execution at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:243
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --requires [EXTRACTED]--> انسجام معنایی و عدم تناقض آزمون‌ها — test coherence at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:237
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --requires [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:241
+EDGE مهندسی تکاملی آزمون‌ها — test evolution scope --requires [EXTRACTED]--> جانشینی و تجمیع معتبر آزمون — test supersession at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:239
+EDGE درس عمومی تکامل مجموعه فعال — regression suite engineering --applies [EXTRACTED]--> مهندسی تکاملی آزمون‌ها — test evolution scope at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:303
+EDGE تفکیک سطح شواهد: آفلاین، fixture، replay، STDIO، زنده و Gold --conceptually_related_to [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:183-191
+EDGE امتیازدهی پنج‌بعدی پاسخ‌ها از صفر تا دو --references [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:253-267
+EDGE طرح آزمون ۲۰سؤالی نیازمند تثبیت متن و پارامترهاست --constrains [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:264
+EDGE هویت و deadline اجرای آزمون تاریخی --constrains [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:199
+EDGE مراحل مستقل اصلاح پروژهٔ موجود --requires_stage_evidence [EXTRACTED]--> آزمون ثابت ۲۰ سؤال با plan و run معتبر at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:97
+EDGE L3 کفایت پیاده‌سازی و آزمون در کل دامنه — semantic adequacy --requires [EXTRACTED]--> استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:160
+EDGE استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review --requires [EXTRACTED]--> محور implementation ممیزی L3 — real implementation at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:167
+EDGE استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review --requires [EXTRACTED]--> محور assertions ممیزی L3 — test conditions at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:168
+EDGE استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review --requires [EXTRACTED]--> محور effectiveness ممیزی L3 — test effectiveness at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:171
+EDGE استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review --requires [EXTRACTED]--> محور limits_and_interactions ممیزی L3 — constraints and composition at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:170
+EDGE استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review --requires [EXTRACTED]--> محور oracle ممیزی L3 — oracle independence at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:169
+EDGE استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review --requires [EXTRACTED]--> شش حکم مستقل و شواهد ممیز — review evidence at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:173
+EDGE استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review --requires [EXTRACTED]--> محور scope ممیزی L3 — scope coverage at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:166
+EDGE استاندارد ممیزی مستقل تمام رفتارها — six-dimension L3 review --requires [EXTRACTED]--> شش حکم مستقل با شاهد همان commit — six review findings at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:162
+EDGE درس عمومی تکامل مجموعه فعال — regression suite engineering --applies [EXTRACTED]--> انسجام معنایی و عدم تناقض آزمون‌ها — test coherence at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:303
+EDGE تفکیک هدف و سطح اثبات آزمون — evidence-aware execution --supports [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:243
+EDGE درس عمومی تکامل مجموعه فعال — regression suite engineering --applies [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/SHAHAB_MCP_ENGINEERING_LESSONS.md:303
+EDGE جانشینی و تجمیع معتبر آزمون — test supersession --supports [EXTRACTED]--> پایداری اجرایی و اقتصادی آزمون — sustainable test capacity at=docs/BANK_PUBLIC_MCP_DEVELOPMENT_PLAYBOOK.md:241
+

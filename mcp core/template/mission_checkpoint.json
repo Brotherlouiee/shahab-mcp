@@ -20,6 +20,21 @@
     "plan_sha256": null,
     "profile_sha256": null
   },
+  "quality_governance": {
+    "status": "DRAFT_NOT_APPROVED",
+    "contract_schema_version": null,
+    "contract_path": null,
+    "owner_approved_contract_sha256": null,
+    "approval_reference": null,
+    "trusted_validator_commit": null,
+    "candidate_commit": null,
+    "test_implementation_status": "NOT_ASSESSED",
+    "validity_audit_status": "NOT_ASSESSED",
+    "unlisted_restrictions": [],
+    "independent_execution_sha256": null,
+    "independent_review_sha256": null,
+    "owner_decision_sha256": null
+  },
   "capabilities": [],
   "capability_record_fields": [
     "tool_suffix",
