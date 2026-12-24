@@ -76,7 +76,10 @@ def public_state_commitment(rule, stored):
 def make(*, bank_id, session_id, run, rule, page, seen_pages, rows, sources,
          parent, expires, committed_pages, rebuild=None, delivery=None):
     check(rule.get("paging") and rule["paging"].get("version") == 2)
-    check(type(committed_pages) is int and committed_pages > 0)
+    check(type(committed_pages) is int and committed_pages >= 0)
+    if committed_pages==0:
+        check(delivery is not None and not rows and not sources and parent is None and rebuild is None
+              and page==rule["paging"]["start"] and seen_pages==[page] and delivery.get("terminal") is False)
     payload = {
         "version": 1,
         "context": context(bank_id=bank_id, session_id=session_id, rule=rule),
@@ -155,9 +158,15 @@ def restore(grant, *, bank_id, session_id, run, rule, now):
     check(type(payload["expires"]) in (int, float) and now < payload["expires"])
     check(type(payload["seen_pages"]) is list
           and type(payload["rows"]) is list and type(payload["sources"]) is list
-          and type(payload["committed_pages"]) is int and payload["committed_pages"] > 0)
-    check(re.fullmatch(r"[0-9a-f]{64}",payload["parent"]) is not None and type(rule.get("steps")) is list)
-    if len(rule["steps"]) != 1:
+          and type(payload["committed_pages"]) is int and payload["committed_pages"] >= 0)
+    initial=payload["committed_pages"]==0
+    check(type(rule.get("steps")) is list)
+    if initial:
+        check("delivery_v1" in payload and not payload["rows"] and not payload["sources"] and payload["parent"] is None
+              and payload["page"]==rule["paging"]["start"] and payload["seen_pages"]==[payload["page"]]
+              and "rebuild_v1" not in payload and payload["delivery_v1"].get("terminal") is False)
+        if len(rule["steps"]) != 1:rebuild_plan(rule,grant.get("rebuild_steps"))
+    elif len(rule["steps"]) != 1:
         rebuilt = payload.get("rebuild_v1")
         check(type(rebuilt) is dict and set(rebuilt) == {"steps", "public_state_sha256"}
               and rebuilt["steps"] == rebuild_plan(rule, grant.get("rebuild_steps"))
@@ -165,6 +174,7 @@ def restore(grant, *, bank_id, session_id, run, rule, now):
               and re.fullmatch(r"[0-9a-f]{64}", rebuilt["public_state_sha256"]) is not None)
     else:
         check("rebuild_v1" not in payload and "rebuild_steps" not in grant)
+    if not initial:check(isinstance(payload["parent"],str) and re.fullmatch(r"[0-9a-f]{64}",payload["parent"]))
     check(payload["seen_pages"] and payload["page"]==payload["seen_pages"][-1])
     if "delivery_v1" in payload:
         delivery=payload["delivery_v1"]

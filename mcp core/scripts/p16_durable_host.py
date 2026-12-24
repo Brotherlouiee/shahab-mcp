@@ -20,6 +20,7 @@ class ContinuationBinding:
     previous_run: str | None = None
     rebuild_steps: tuple[str, ...] = ()
     delivered_through: int | None = None
+    recover_pending: bool = False
 
     def __post_init__(self):
         if not (self.actor and self.continuation and self.session):
@@ -28,6 +29,8 @@ class ContinuationBinding:
             raise ValueError("invalid fresh-session binding")
         if self.delivered_through is not None and (not self.previous_session or type(self.delivered_through) is not int or self.delivered_through<0):
             raise ValueError("invalid trusted delivery boundary")
+        if type(self.recover_pending) is not bool or self.recover_pending and not self.previous_session:
+            raise ValueError("invalid explicit pending recovery binding")
 
 
 class DurableHost(Host):
@@ -100,7 +103,11 @@ class DurableHost(Host):
                 lease = self.checkpoint_store.acquire(self._key(a, rule))
                 self._leases[owner] = lease
                 self._keys[owner] = key
-                record = lease.read_record()
+                pending_allowed=(self.binding.recover_pending and rule.get("effect")=="public_read_only"
+                    and bool(rule.get("evidence")) and (rule.get("paging") or {}).get("version")==2
+                    and "resource_policy_v1" not in rule
+                    and (len(rule["steps"])==1 or bool(approved_rebuild)))
+                record = lease.read_record(allow_pending=pending_allowed)
                 bound_resume = self.binding.previous_session is not None
                 if (record is not None) != bound_resume:
                     raise CheckpointDenied("fresh_resume_required")
@@ -110,7 +117,13 @@ class DurableHost(Host):
                 prior = dict(requests=0, bytes=0, request_limit=self.p["requests"], byte_limit=self.p["total_bytes"],
                              outbound=0, raw=0, streams=0, **{k+"_limit":quota[k] for k in ("outbound","raw","streams")})
                 if record is not None:
-                    envelope, saved = record["envelope"], record["accounting"]
+                    envelope=record["envelope"]
+                    if record["pending"]:
+                        if not pending_allowed:raise CheckpointDenied("pending_recovery_denied")
+                        saved=record["pending_accounting"]["charges"]
+                        self.log("p16_pending_recovery",kind=record["pending_accounting"]["kind"],
+                                 requests=saved["requests"],bytes=saved["bytes"],raw=saved["raw"])
+                    else:saved=record["accounting"]
                     if type(saved) is not dict or set(saved)!=set(prior) or any(type(v) is not int or v<0 for v in saved.values()):
                         raise CheckpointDenied("accounting_missing")
                     prior=saved
@@ -171,21 +184,16 @@ class DurableHost(Host):
                 except (ValueError,TypeError,KeyError):return False
                 rebuild = envelope.get("payload", {}).get("rebuild_v1")
                 if self.binding.rebuild_steps:
-                    if not isinstance(rebuild,dict) or rebuild.get("steps") != list(self.binding.rebuild_steps):
+                    if payload.get("committed_pages")==0:
+                        if rebuild is not None:return False
+                    elif not isinstance(rebuild,dict) or rebuild.get("steps") != list(self.binding.rebuild_steps):
                         return False
                 elif rebuild is not None:
                     return False
             # Reuse the complete existing IPC/context/provenance checks first.
             if not super()._flow(owner, method, a):
                 return False
-            prior = self._prior[owner]
-            accounting = dict(requests=prior["requests"]+self.requests, bytes=prior["bytes"]+self.used,
-                request_limit=min(prior["request_limit"],self.p["requests"]),
-                byte_limit=min(prior["byte_limit"],self.p["total_bytes"]))
-            quota=state["rule"].get("quota",dict(outbound=100_000_000,raw=100_000_000,streams=4096))
-            for k in ("outbound","raw","streams"):
-                accounting[k]=prior[k]+state[k]
-                accounting[k+"_limit"]=min(prior[k+"_limit"],quota[k])
+            accounting=self._accounting(owner,state)
             try:
                 lease.commit(a["consumed_digest"], envelope, accounting=accounting)
             except CheckpointDenied:
@@ -218,19 +226,29 @@ class DurableHost(Host):
             self._release(owner)
         return result
 
+    def _accounting(self,owner,state,*,reserved=False):
+        prior=self._prior[owner]
+        accounting=dict(requests=prior["requests"]+self.requests,bytes=prior["bytes"]+self.used+(self.reserved if reserved else 0),
+                        request_limit=min(prior["request_limit"],self.p["requests"]),byte_limit=min(prior["byte_limit"],self.p["total_bytes"]))
+        quota=state["rule"].get("quota",dict(outbound=100_000_000,raw=100_000_000,streams=4096))
+        for k in ("outbound","raw","streams"):
+            accounting[k]=prior[k]+state[k]+(state["raw_limit"] if reserved and k=="raw" and self.p["version"]==4 else 0)
+            accounting[k+"_limit"]=min(prior[k+"_limit"],quota[k])
+        return accounting
+
     def _handle(self, owner, method, a):
         result = super()._handle(owner, method, a)
-        if method == "reserve" and result:
-            # The existing Host has granted the reservation, but IPC has not
-            # returned it to the worker. Denied reservations do not fence a
-            # checkpoint. Persist the uncertainty before permitting dispatch.
-            key = self._keys.get(owner)
-            current = self.read_checkpoints.get(key)
+        if method in ("reserve","settle") and result:
+            # Persist an uncertainty ceiling before publishing a reservation.
+            # After independently validated settlement, refine to observed cost
+            # without clearing the fence; only an atomic page commit clears it.
+            key=self._keys.get(owner);current=self.read_checkpoints.get(key)
             if current is not None:
                 try:
-                    self._leases[owner].fence_dispatch(current["digest"])
+                    state=self.flows[owner]
+                    self._leases[owner].fence_dispatch(current["digest"],accounting=self._accounting(owner,state,reserved=method=="reserve"),settled=method=="settle")
                 except CheckpointDenied:
-                    self.failure = self.failure or "checkpoint_fence_denied"
+                    self.failure=self.failure or "checkpoint_fence_denied"
                     self.stopped.set()
                     return False
         return result

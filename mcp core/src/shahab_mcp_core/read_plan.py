@@ -1092,7 +1092,7 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
         payload=read_checkpoint.restore(resume_checkpoint,bank_id=client.profile.profile.bank_id,
                                         session_id=session,run=run,rule=rule,now=now())
         check(modern_paging and payload["seen_pages"] and payload["page"]==payload["seen_pages"][-1]
-              and payload["parent"] is not None)
+              and (payload["parent"] is not None or delivery_mode and payload["committed_pages"]==0))
         expires=min(expires,payload["expires"])
         if payload.get("rebuild_v1") is not None:
             check(rebuild_steps == payload["rebuild_v1"]["steps"])
@@ -1154,6 +1154,10 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
         else:
             persist(page,seen_pages,committed_pages,finished=terminal)
             status="ok" if terminal and len(rows)-already_committed<=limit else "partial"
+    if delivery_mode and not buffered:
+        # Bind the current generation and acknowledgement durably even before
+        # its first dispatch; a subsequent reservation must fence that record.
+        persist(page,seen_pages or [page],committed_pages)
     for i in range(0 if buffered else count(rule)):
         if rebuild_steps is not None and i==len(rule["steps"])-1:
             commitment=read_checkpoint.public_state_commitment(rule,stored)
@@ -1506,7 +1510,7 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
         rows=committed_snapshot
     verify_rows()
     warnings=["incomplete_read"] if status=="partial" else []
-    if resume_checkpoint is not None:
+    if resume_checkpoint is not None and resume_parent is not None:
         for source in sources:
             source.pop("continuation_v1",None)
         if sources:

@@ -71,9 +71,27 @@ def child(config_file, port, ca, mode):
                 config["first_session"] if mode != "no_resume" else None,
                 config["first_run"] if mode != "no_resume" else None,
                 tuple(config.get("rebuild_steps", ())) if mode != "missing_rebuild" else (),
-                config.get("delivered_through") if mode not in ("no_resume","missing_delivery") else None)
+                config.get("delivered_through") if mode not in ("no_resume","missing_delivery") else None,
+                recover_pending=bool(config.get("fault")) and mode=="resume")
         host_module.validate(policy, plan, loaded.profile, path, profile)
-        host = DurableHost(policy, root/"audit.jsonl", 60, loaded=loaded,
+        class FaultHost(DurableHost):
+            def _handle(self, owner, method, a):
+                fault=config.get('fault') if mode=='writer' else None
+                def pause(label):
+                    print(json.dumps(dict(fault=label,run=policy['run_id'],session=binding.session,requests=self.requests)),flush=True)
+                    threading.Event().wait()
+                if fault=='before_reserve' and method=='reserve' and self.requests==1:pause(fault)
+                if fault=='before_first_reserve' and method=='reserve' and self.requests==0:pause(fault)
+                if fault=='during_commit' and method=='read_checkpoint' and (a.get('checkpoint') or {}).get('payload',{}).get('committed_pages')==2:
+                    from sqlalchemy import event
+                    event.listen(self._leases[owner].conn,'commit',lambda conn:pause(fault),once=True)
+                result=super()._handle(owner,method,a)
+                if fault=='after_fence' and method=='reserve' and result and self.requests==2:pause(fault)
+                if fault=='after_dispatch' and method=='reserve' and result and self.requests==2:
+                    print(json.dumps(dict(fault=fault,run=policy['run_id'],session=binding.session,requests=self.requests)),flush=True)
+                if fault=='after_response' and method=='settle' and result and self.requests==2:pause(fault)
+                return result
+        host = (FaultHost if config.get('fault') else DurableHost)(policy, root/"audit.jsonl", 60, loaded=loaded,
                            checkpoint_store=make_store(), binding=binding)
         provider = host_module.Provider(host.channel())
         if mode in ("wrong_bank", "wrong_contract"):
@@ -356,6 +374,61 @@ class DurableActualHostTests(unittest.TestCase):
             res=subprocess.run(args+["resume"],check=True,capture_output=True,text=True,timeout=60);second=json.loads(res.stdout);print('V14_F01_RESUME',second,flush=True)
             self.assertEqual(first.get('rows',[])+second.get('rows',[]),oracle)
             self.assertEqual(len(received),3)
+    def _pending_probe(self, fault, *, budget_denied=False):
+        make_store().migrate();received=[];peer_entered=threading.Event();release_peer=threading.Event()
+        def peer(body):
+            page=json.loads(body)["after"];row=ORACLE[page-1]
+            if fault=='after_dispatch' and page==2 and not peer_entered.is_set():
+                peer_entered.set();release_peer.wait(timeout=30)
+            return json.dumps(dict(items=[dict(id=row["code"],name=row["name"])],next=page+1 if page<3 else None)).encode()
+        with tempfile.TemporaryDirectory(prefix="p16_v14_pending_") as td, server("1.0",received,peer) as (port,ca):
+            root=Path(td);policy,*_=fixture(root);rule=configure(policy)
+            if fault=='before_first_reserve':rule['pages']=3
+            cfg=dict(rule=rule,actor=uuid.uuid4().hex,continuation=uuid.uuid4().hex,first_session=uuid.uuid4().hex,second_session=uuid.uuid4().hex,fault=fault)
+            path=root/"binding.json";path.write_text(json.dumps(cfg));args=[sys.executable,str(Path(__file__).resolve()),"child",str(path),str(port),str(ca)]
+            with subprocess.Popen(args+["writer"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True) as proc:
+                try:
+                    ready=queue.Queue(maxsize=1);threading.Thread(target=lambda:ready.put(proc.stdout.readline()),daemon=True).start();line=ready.get(timeout=60)
+                    if not line:self.fail("writer failed: "+proc.stderr.read())
+                    mark=json.loads(line);self.assertEqual(mark.get('fault'),fault,mark)
+                    if fault=='after_dispatch':self.assertTrue(peer_entered.wait(timeout=15))
+                    self.assertEqual(len(received),0 if fault=='before_first_reserve' else 2 if fault in ('after_response','after_dispatch','during_commit') else 1)
+                    cfg['first_run']=mark['run'];cfg['delivered_through']=0;path.write_text(json.dumps(cfg));proc.kill();proc.wait(timeout=15)
+                finally:
+                    if proc.poll() is None:proc.kill();proc.wait(timeout=15)
+                    release_peer.set()
+            key=digest(dict(actor=cfg['actor'],continuation=cfg['continuation'],bank='alpha',operation=rule['operation'],contract=rule['contract'],filters=rule['filters'],rule=semantic_rule_digest(rule)))
+            with make_store().acquire(key) as lease:
+                rec=lease.read_record(allow_pending=True);self.assertIsNotNone(rec)
+                self.assertEqual(rec['pending'],fault not in ('before_reserve','before_first_reserve'))
+                if rec['pending']:
+                    charge=rec['pending_accounting'];self.assertEqual(charge['kind'],'reserved_ceiling' if fault in ('after_fence','after_dispatch') else 'settled')
+                    self.assertEqual(charge['charges']['requests'],2)
+                    if charge['kind']=='reserved_ceiling':self.assertGreaterEqual(charge['charges']['bytes'],rule['max_bytes'])
+            if fault not in ('before_reserve','before_first_reserve'):
+                denied=subprocess.run(args+["no_pending_approval"],check=True,capture_output=True,text=True,timeout=60)
+                self.assertEqual(json.loads(denied.stdout),dict(status='denied',requests=0))
+            if budget_denied:cfg['fresh_budget']=2;path.write_text(json.dumps(cfg))
+            previous_dispatches=len(received)
+            res=subprocess.run(args+["resume"],check=True,capture_output=True,text=True,timeout=60);out=json.loads(res.stdout);print('V14_F02',fault,mark,'resume',out,flush=True)
+            if budget_denied:
+                self.assertEqual(out,dict(status='denied',requests=0));self.assertEqual(len(received),previous_dispatches)
+                with make_store().acquire(key) as lease:self.assertEqual(lease.read_record()['accounting']['requests'],2)
+                return
+            self.assertEqual(out.get('rows'),ORACLE,out)
+            self.assertEqual(len(received),4 if fault in ('after_response','after_dispatch','during_commit') else 3)
+            with make_store().acquire(key) as lease:
+                rec=lease.read_record();self.assertEqual(rec['accounting']['requests'],4 if fault not in ('before_reserve','before_first_reserve') else 3)
+                self.assertFalse(rec['pending']);self.assertTrue(rec['envelope']['payload']['delivery_v1']['terminal'])
+                print('V14_F02_ACCOUNTING',fault,rec['accounting']['requests'],rec['accounting']['bytes'],flush=True)
+    def test_v14_pending_before_first_reserve(self): self._pending_probe('before_first_reserve')
+    def test_v14_pending_before_reserve(self): self._pending_probe('before_reserve')
+    def test_v14_pending_after_fence(self): self._pending_probe('after_fence')
+    def test_v14_pending_after_dispatch(self): self._pending_probe('after_dispatch')
+    def test_v14_pending_after_response(self): self._pending_probe('after_response')
+    def test_v14_pending_during_commit(self): self._pending_probe('during_commit')
+    def test_v14_pending_budget_no_reset(self): self._pending_probe('after_fence',budget_denied=True)
+
     def test_v14_limit_page_boundary(self): self._limit_probe()
     def test_v14_limit_mid_page(self): self._limit_probe(first_page_size=2)
     def test_v14_terminal_limit(self): self._limit_probe(first_page_size=2,limit=4,terminal=True)

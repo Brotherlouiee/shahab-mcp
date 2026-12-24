@@ -46,6 +46,15 @@ def _hex64(value: Any) -> bool:
     return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
 
 
+def _validate_accounting(accounting):
+    fields={"requests", "bytes", "request_limit", "byte_limit"}
+    wire={"outbound", "raw", "streams", "outbound_limit", "raw_limit", "streams_limit"}
+    _require(type(accounting) is dict and set(accounting) in (fields,fields|wire)
+             and all(type(v) is int and v>=0 for v in accounting.values())
+             and accounting["requests"]<=accounting["request_limit"] and accounting["bytes"]<=accounting["byte_limit"])
+    if wire <= accounting.keys():_require(all(accounting[k]<=accounting[k+"_limit"] for k in ("outbound","raw","streams")))
+
+
 class CheckpointStore:
     def __init__(self, engine: Engine, *, database: str, marker: str,
                  port: int, data_directory: str, encryption_key: bytes):
@@ -117,15 +126,20 @@ class CheckpointLease:
         # resume additionally requires an independently persisted accounting record.
         if set(record) == {"digest", "payload"}:
             record = dict(envelope=record, accounting=None, pending=False)
-        _require(set(record) == {"envelope", "accounting", "pending"}
-                 and type(record["pending"]) is bool)
+        fields={"envelope", "accounting", "pending"}
+        _require(set(record) in (fields,fields|{"pending_accounting"}) and type(record["pending"]) is bool)
+        if "pending_accounting" in record:
+            pending=record["pending_accounting"]
+            _require(record["pending"] and type(pending) is dict and set(pending)=={"charges","kind"}
+                     and pending["kind"] in ("reserved_ceiling","settled"))
+            _validate_accounting(pending["charges"])
         envelope = record["envelope"]
         _require(envelope.get("digest") == row["digest"]
                  and digest(envelope.get("payload")) == row["digest"]
                  and envelope["payload"]["expires"] == row["expires"])
         return record
 
-    def read_record(self, *, now: float | None = None) -> dict | None:
+    def read_record(self, *, now: float | None = None, allow_pending=False) -> dict | None:
         """Never recover after an uncommitted dispatch without independent proof."""
         try:
             row = self._row()
@@ -133,7 +147,7 @@ class CheckpointLease:
                 return None
             _require(not row["consumed"] and (time.time() if now is None else now) < row["expires"])
             record = self._decode(row)
-            _require(not record["pending"])
+            _require(not record["pending"] or (allow_pending is True and "pending_accounting" in record))
             return record
         finally:
             self.conn.rollback()
@@ -142,11 +156,12 @@ class CheckpointLease:
         record = self.read_record(now=now)
         return record["envelope"] if record is not None else None
 
-    def _seal(self, envelope, accounting, pending=False):
-        return self.store.cipher.encrypt(json.dumps(dict(envelope=envelope, accounting=accounting,
-            pending=pending), ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode())
+    def _seal(self, envelope, accounting, pending=False, pending_accounting=None):
+        record=dict(envelope=envelope,accounting=accounting,pending=pending)
+        if pending_accounting is not None:record["pending_accounting"]=pending_accounting
+        return self.store.cipher.encrypt(json.dumps(record,ensure_ascii=False,sort_keys=True,separators=(",", ":")).encode())
 
-    def fence_dispatch(self, expected_digest: str) -> None:
+    def fence_dispatch(self, expected_digest: str, *, accounting=None, settled=False) -> None:
         """Durably fence an uncertain next dispatch before releasing its reservation.
 
         Only the live holder can commit the next page or consume the checkpoint.
@@ -157,7 +172,23 @@ class CheckpointLease:
             _require(row is not None and not row["consumed"] and row["digest"] == expected_digest
                      and time.time() < row["expires"])
             record = self._decode(row)
-            if not record["pending"]:
+            if accounting is not None:
+                _validate_accounting(accounting)
+                prior=record["accounting"]
+                _validate_accounting(prior)
+                _require(set(prior)==set(accounting))
+                for k,v in prior.items():
+                    _require(accounting[k]<=v if k.endswith("_limit") else accounting[k]>=v)
+                if settled:
+                    old=record.get("pending_accounting")
+                    _require(record["pending"] and old is not None and old["kind"]=="reserved_ceiling")
+                    _require(all(accounting[k]==old["charges"][k] for k in ("requests","outbound","streams")))
+                    _require(all(accounting[k]<=old["charges"][k] for k in ("bytes","raw")))
+                pending=dict(charges=accounting,kind="settled" if settled else "reserved_ceiling")
+                self.conn.execute(update(checkpoints).where(checkpoints.c.context_key==self.key)
+                    .values(payload=self._seal(record["envelope"],prior,True,pending)))
+            elif not record["pending"]:
+                _require(not settled)
                 self.conn.execute(update(checkpoints).where(checkpoints.c.context_key == self.key)
                     .values(payload=self._seal(record["envelope"], record["accounting"], True)))
             self.conn.commit()
@@ -191,15 +222,7 @@ class CheckpointLease:
                 expires = payload.get("expires")
                 _require(type(expires) in (int, float) and math.isfinite(expires) and now < expires
                          and (row is None or expires <= row["expires"]))
-                if accounting is not None:
-                    fields={"requests", "bytes", "request_limit", "byte_limit"}
-                    wire_fields={"outbound", "raw", "streams", "outbound_limit", "raw_limit", "streams_limit"}
-                    _require(type(accounting) is dict and set(accounting) in (fields, fields|wire_fields)
-                             and all(type(v) is int and v >= 0 for v in accounting.values())
-                             and accounting["requests"] <= accounting["request_limit"]
-                             and accounting["bytes"] <= accounting["byte_limit"])
-                    if wire_fields <= accounting.keys():
-                        _require(all(accounting[k]<=accounting[k+"_limit"] for k in ("outbound","raw","streams")))
+                if accounting is not None:_validate_accounting(accounting)
                 values = dict(digest=envelope["digest"], payload=self._seal(envelope, accounting),
                               expires=expires, consumed=False)
                 if row is None:
