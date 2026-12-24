@@ -98,6 +98,79 @@ def _base_decode(kind,raw,opts):
     return decoded
 
 
+def _arrow_contract(opts):
+    """Use only the existing Arrow IPC SDK and a pinned, data-only schema."""
+    import pyarrow as pa
+    form=opts.get("ipc","stream")
+    batch_rows=opts.get("batch_rows")
+    check(form in ("stream","file") and (batch_rows is None or type(batch_rows) is int and batch_rows>0))
+    check(("schema" in opts)==("schema_sha256" in opts))
+    if "schema" not in opts:
+        check(form=="stream")
+        return form,None,batch_rows
+    raw=base64.b64decode(opts["schema"],validate=True)
+    check(base64.b64encode(raw).decode("ascii")==opts["schema"] and
+          hashlib.sha256(raw).hexdigest()==opts["schema_sha256"])
+    with pa.BufferReader(raw) as source:
+        schema=pa.ipc.read_schema(source)
+        check(source.tell()==len(raw))
+    def fields(items):
+        check(len({f.name for f in items})==len(items))
+        for field in items:
+            dtype=field.type
+            # No executable extension is introduced by an IPC schema.
+            check(not isinstance(dtype,pa.ExtensionType))
+            if pa.types.is_struct(dtype):
+                fields(list(dtype))
+    fields(list(schema))
+    return form,schema,batch_rows
+
+
+def _arrow_write(value,opts,limit=None):
+    import pyarrow as pa
+    form,schema,batch_rows=_arrow_contract(opts)
+    if schema is not None:
+        check(type(value) is list and all(type(row) is dict and row.keys()==set(schema.names) for row in value))
+    table=pa.Table.from_pylist(value,schema=schema)
+    table.validate(full=True)
+    if schema is not None:
+        check(all(field.nullable or column.null_count==0 for field,column in zip(schema,table.columns)))
+    writer_factory=pa.ipc.new_file if form=="file" else pa.ipc.new_stream
+    if limit is None:
+        sink=pa.BufferOutputStream()
+        with writer_factory(sink,table.schema) as writer:
+            writer.write_table(table,max_chunksize=batch_rows)
+        return sink.getvalue().to_pybytes()
+    # Existing managed sink enforces the authorized wire/representation
+    # budget as each native IPC chunk is written, not after buffering output.
+    from .read_resources import BoundedBytes
+    sink=BoundedBytes(limit)
+    class Sink(io.RawIOBase):
+        def writable(self):return True
+        def tell(self):return len(sink)
+        def write(self,chunk):return sink.write(chunk)
+    try:
+        with pa.PythonFile(Sink(),mode="w") as output:
+            with writer_factory(output,table.schema) as writer:
+                writer.write_table(table,max_chunksize=batch_rows)
+        return sink.finish()
+    finally:sink.close()
+
+
+def _arrow_read(raw,opts):
+    import pyarrow as pa
+    form,schema,_=_arrow_contract(opts)
+    with pa.BufferReader(raw) as source:
+        reader=(pa.ipc.open_file if form=="file" else pa.ipc.open_stream)(source)
+        if schema is not None:check(reader.schema.equals(schema,check_metadata=True))
+        table=reader.read_all()
+        if schema is not None:
+            table.validate(full=True)
+            check(all(field.nullable or column.null_count==0 for field,column in zip(schema,table.columns)))
+            if form=="stream":check(source.tell()==len(raw))
+        return table.to_pylist()
+
+
 def mime_boundary(value):
     """RFC 2046 bchars, including quoted punctuation and interior spaces."""
     check(type(value) is str and re.fullmatch(r"[0-9A-Za-z'()+_,./:=? -]{0,69}[0-9A-Za-z'()+_,./:=?-]",value))
@@ -208,6 +281,9 @@ def mime(spec):
         check(handler.format_name==kind)
     if kind in _BASE_ENCODINGS:
         _base_options(kind,opts)
+    if kind=="arrow" and ("ipc" in opts or "schema" in opts or "schema_sha256" in opts or "batch_rows" in opts):
+        form,_,_=_arrow_contract(opts)
+        check(typ=="application/vnd.apache.arrow."+form)
     if kind=="sse":
         sse_options(opts)
     if kind in ("der","ber","tlv") and "schema" in opts:
@@ -543,6 +619,8 @@ def pack_bounded(kind,value,opts,limit):
         return sink.finish()
     if kind=="multipart":
         return form_parts(value,opts,limit) if opts.get("form_data") else multipart(value,opts,limit)
+    if kind=="arrow":
+        return _arrow_write(value,opts,limit)
     raw=pack(kind,value,opts)
     check(len(raw)<=limit)
     return raw
@@ -662,12 +740,7 @@ def pack(kind,value,opts):
         fastavro.schemaless_writer(buf,opts["schema"],value,strict=True)
         return buf.getvalue()
     if kind=="arrow":
-        import pyarrow as pa
-        buf=pa.BufferOutputStream()
-        table=pa.Table.from_pylist(value)
-        with pa.ipc.new_stream(buf,table.schema) as writer:
-            writer.write_table(table)
-        return buf.getvalue().to_pybytes()
+        return _arrow_write(value,opts)
     raise ValueError("unapproved_payload")
 
 
@@ -797,9 +870,7 @@ def unpack(kind,raw,opts,protocol=None):
         check(not buf.read())
         return obj
     if kind=="arrow":
-        import pyarrow as pa
-        with pa.ipc.open_stream(raw) as reader:
-            return reader.read_all().to_pylist()
+        return _arrow_read(raw,opts)
     raise ValueError("unapproved_payload")
 
 
