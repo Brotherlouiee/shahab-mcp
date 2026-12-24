@@ -119,6 +119,8 @@ def scope_for(bank, session, run, rule, index, parent, destination=None):
         if "resources" in rule:
             step = at(rule,index,destination)
             options={key:step[key] for key in ("wire","on_status","provider","precondition") if key in step}
+            if "connect_rpc" in step:
+                options["connect_rpc"]=step["connect_rpc"]
             if "accept_ranges" in step:
                 options["expected_response_type"]=step["accept"]
             if destination is not None:

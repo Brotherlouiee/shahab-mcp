@@ -158,6 +158,12 @@ def metadata(step):
         if spec["status"]==206:
             extra["Range"]=f'bytes={spec["start"]}-{spec["end"]}'
     codec=step["codec"] or {}
+    if "connect_rpc" in step:
+        spec=step["connect_rpc"]
+        extra["Connect-Protocol-Version"]="1"
+        if spec["mode"]=="stream":
+            if codec["options"]["gzip"]:extra["Connect-Content-Encoding"]="gzip"
+            if spec["response_gzip"]:extra["Connect-Accept-Encoding"]="gzip"
     if codec.get("format")=="grpc":
         check(step["wire"]["version"]=="2" and mime=="application/grpc")
         extra["TE"]="trailers"
@@ -191,7 +197,7 @@ def public_schema(step):
         key = name.lower()
         check(re.fullmatch(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+", name)
               and key not in _RESERVED and key not in result
-              and not key.startswith(("proxy-", "sec-", "x-forwarded-", "grpc-"))
+              and not key.startswith(("proxy-", "sec-", "x-forwarded-", "grpc-", "connect-", "trailer-connect-"))
               and set(spec) == {"type", "url"} and spec["url"] == step["url"]
               and spec["type"] in ("string", "integer", "boolean", "list", "field-value"))
         result[key] = (name, spec["type"])
@@ -437,6 +443,26 @@ def validate_plan(r, domains, limit):
                   and step["accept"] in ("text/html","text/plain") and "decode" not in step
                   and not (i==len(steps)-1 and decoder))
             read_fields.charset(step["response_charset"])
+        if "connect_rpc" in step:
+            from .read_payload import media,mime
+            spec=step["connect_rpc"]
+            codec=step["codec"]
+            check("resources" in r and step["method"]=="POST" and codec["kind"]=="payload")
+            check(type(spec) is dict and spec.get("mode") in ("unary","stream"))
+            response_decoder=decoder if i==len(steps)-1 else step.get("decode")
+            if spec["mode"]=="unary":
+                check(set(spec)=={"mode"} and codec["format"] in ("json","protobuf"))
+                expected="application/json" if codec["format"]=="json" else "application/proto"
+                check(media(mime(codec))==expected and step["accept"]==expected)
+                check((codec["format"]=="json" and not response_decoder) or
+                      (response_decoder and response_decoder["format"]==codec["format"]))
+            else:
+                check(set(spec)=={"mode","response_gzip"} and type(spec["response_gzip"]) is bool
+                      and codec["format"]=="connect" and response_decoder and response_decoder["format"]=="connect")
+                expected="application/connect+"+("json" if codec["options"]["message"]=="json" else "proto")
+                check(media(mime(codec))==expected and step["accept"]==expected
+                      and response_decoder["options"]["message"]==codec["options"]["message"]
+                      and response_decoder["options"]["gzip"]==spec["response_gzip"])
         if "accept_ranges" in step:
             from .source import parse_accept
             check("resources" in r and "quality" not in step)
@@ -447,7 +473,7 @@ def validate_plan(r, domains, limit):
             check("resources" in r and re.fullmatch(r"0[.]\d{1,3}|1(?:[.]0{1,3})?",step["quality"],re.ASCII)
                   and float(step["quality"])>0)
         check("public_headers" not in step or "resources" in r)
-        check(set(step)-{"public_headers","wire","form_check","on_status","provider","decode","apq_fallback","quality","precondition","wsdl","response_charset","accept_ranges"} == set("id method url accept codec mapping headers bindings send set".split()))
+        check(set(step)-{"public_headers","wire","form_check","on_status","provider","decode","apq_fallback","quality","precondition","wsdl","response_charset","accept_ranges","connect_rpc"} == set("id method url accept codec mapping headers bindings send set".split()))
         target = endpoint(step["url"], domains)
         check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.hostname in origins
               and (step["accept"] in MEDIA or "decode" in step or decoder and i==len(steps)-1) and str(httpx.URL(step["url"])) == step["url"])
@@ -1315,7 +1341,19 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
                 message=Message()
                 message["Content-Type"]=headers["content-type"]
                 check([v for k,v in message.get_params() if k=="boundary"]==[decoder["options"]["boundary"]])
-            doc = streamed[0] if streamed else unpack(decoder["format"],result.body,decoder["options"])
+            decoder_options=decoder["options"]
+            if step.get("connect_rpc",{}).get("mode")=="stream":
+                encodings=headers.get_list("connect-content-encoding")
+                check(len(encodings)<=1)
+                encoding=encodings[0] if encodings else "identity"
+                check(encoding=="identity" or encoding=="gzip" and step["connect_rpc"]["response_gzip"])
+                decoder_options=dict(decoder_options,gzip=encoding=="gzip")
+            try:
+                doc = streamed[0] if streamed else unpack(decoder["format"],result.body,decoder_options)
+            except ValueError as exc:
+                if step.get("connect_rpc",{}).get("mode")=="stream" and str(exc)=="connect_stream_error":
+                    raise SourceError("connect_stream_error") from None
+                raise
             if decoder["format"].startswith("thrift-") and "schema" in decoder["options"]:
                 check(set(doc)=={"success"})
                 doc = doc["success"] if isinstance(doc["success"], list) else [doc["success"]]

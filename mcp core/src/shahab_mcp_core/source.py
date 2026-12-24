@@ -706,6 +706,10 @@ class SourceClient:
             request.extensions["read_cancel_event"]=cancel
         options=scope[11] if extended else {}
         allowed.update(options.get("public_headers", ()))
+        if "connect_rpc" in options:
+            allowed.add("Connect-Protocol-Version")
+            if options["connect_rpc"]["mode"]=="stream":
+                allowed.update({"Connect-Content-Encoding","Connect-Accept-Encoding"})
         if "provider" in options:
             from .authorization import provider_headers
             allowed.update(provider_headers(options["provider"]))
