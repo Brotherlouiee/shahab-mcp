@@ -134,8 +134,16 @@ class DurableHost(Host):
                         grant["rebuild_steps"] = approved_rebuild
                     if self.binding.delivered_through is not None:
                         grant["delivered_through"] = self.binding.delivered_through
-                    restore(grant, bank_id=a["bank_id"], session_id=a["session_id"], run=self.p["run_id"],
+                    payload=restore(grant, bank_id=a["bank_id"], session_id=a["session_id"], run=self.p["run_id"],
                             rule=rule, now=time.time())
+                    delivery=payload.get("delivery_v1",{})
+                    acknowledged=grant.get("delivered_through",len(payload["rows"]))
+                    # Reject a wholly exhausted network continuation before
+                    # rebinding its generation, so a denied attempt cannot
+                    # supersede another independently valid fresh admission.
+                    if (not delivery.get("terminal") and acknowledged==len(payload["rows"])
+                            and prior["requests"]>=min(prior["request_limit"],self.p["requests"])):
+                        raise CheckpointDenied("request_budget_exhausted")
                     self.read_checkpoints[key] = envelope
                     self.resume_intents.add(key)
                 self._prior[owner] = prior
