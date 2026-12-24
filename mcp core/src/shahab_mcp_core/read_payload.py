@@ -335,8 +335,22 @@ def protobuf(opts):
     raw=base64.b64decode(opts["descriptor"],validate=True)
     check(hashlib.sha256(raw).hexdigest()==opts["sha256"])
     pool=descriptor_pool.DescriptorPool()
+    # Resolve imports strictly within the approved FileDescriptorSet, even
+    # when valid descriptors are not serialized in dependency order.
+    from graphlib import TopologicalSorter
+    files={}
     for f in descriptor_pb2.FileDescriptorSet.FromString(raw).file:
-        pool.Add(f)
+        check(bool(f.name))
+        if f.name in files:
+            check(files[f.name]==f)
+        else:
+            files[f.name]=f
+    sorter=TopologicalSorter()
+    for name,f in files.items():
+        check(set(f.dependency)<=files.keys())
+        sorter.add(name,*f.dependency)
+    for name in sorter.static_order():
+        pool.Add(files[name])
     return message_factory.GetMessageClass(pool.FindMessageTypeByName(opts["message"]))
 
 
