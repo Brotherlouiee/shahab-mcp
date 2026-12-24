@@ -400,7 +400,7 @@ def validate_plan(r, domains, limit):
                     check(prior["method"]=="GET" and not prior["send"] and not prior["set"]
                           and not prior["bindings"] and not prior.keys() & {"precondition","provider","decode","on_status"}
                           and all(prior.get(k)==step.get(k) for k in
-                                  ("url","accept","quality","headers","public_headers","response_charset")))
+                                  ("url","accept","quality","headers","public_headers","response_charset","accept_ranges")))
             elif status==206:
                 check(step["method"] != "HEAD")
                 check(set(spec)=={"status","start","end","size","sha256"}
@@ -437,11 +437,17 @@ def validate_plan(r, domains, limit):
                   and step["accept"] in ("text/html","text/plain") and "decode" not in step
                   and not (i==len(steps)-1 and decoder))
             read_fields.charset(step["response_charset"])
+        if "accept_ranges" in step:
+            from .source import parse_accept
+            check("resources" in r and "quality" not in step)
+            major,minor=step["accept"].split("/")
+            ranges=parse_accept(step["accept_ranges"])
+            check(any(a in ("*",major) and b in ("*",minor) and q>0 for a,b,params,q in ranges))
         if "quality" in step:
             check("resources" in r and re.fullmatch(r"0[.]\d{1,3}|1(?:[.]0{1,3})?",step["quality"],re.ASCII)
                   and float(step["quality"])>0)
         check("public_headers" not in step or "resources" in r)
-        check(set(step)-{"public_headers","wire","form_check","on_status","provider","decode","apq_fallback","quality","precondition","wsdl","response_charset"} == set("id method url accept codec mapping headers bindings send set".split()))
+        check(set(step)-{"public_headers","wire","form_check","on_status","provider","decode","apq_fallback","quality","precondition","wsdl","response_charset","accept_ranges"} == set("id method url accept codec mapping headers bindings send set".split()))
         target = endpoint(step["url"], domains)
         check(ID.fullmatch(step["id"]) and step["id"] not in ids and target.hostname in origins
               and (step["accept"] in MEDIA or "decode" in step or decoder and i==len(steps)-1) and str(httpx.URL(step["url"])) == step["url"])
@@ -1244,6 +1250,10 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
         detail.update(component="transport", attempts=i+1)
         result, headers = dispatch(client, session, run, rule, i, parent, *parts,stream_output=streamed,
                                    destination=destination,stream_consumer=validator.feed if validator else None)
+        if "accept_ranges" in step and result.body:
+            # A negotiated alternative is not authority for an unapproved
+            # decoder: the selected response still has to match this step's type.
+            check(result.content_type==step["accept"])
         if validator is not None:
             validator.finish()
         detail.update(component="cookie", http_status=result.status_code, response_bytes=len(result.body),

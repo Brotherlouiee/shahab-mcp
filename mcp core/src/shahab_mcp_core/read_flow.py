@@ -105,7 +105,7 @@ def step_spec(rule, index, destination=None):
     if "steps" in rule:
         from .read_plan import at
         step = at(rule, index, destination)
-        return step["method"], step["url"], step["accept"]+(";q="+step["quality"] if "quality" in step else "")
+        return step["method"], step["url"], step.get("accept_ranges",step["accept"]+(";q="+step["quality"] if "quality" in step else ""))
     if index == 0 and rule["form"]:
         return "GET", rule["form"], "text/html"
     return "POST", rule["url"], rule["accept"]
@@ -119,6 +119,8 @@ def scope_for(bank, session, run, rule, index, parent, destination=None):
         if "resources" in rule:
             step = at(rule,index,destination)
             options={key:step[key] for key in ("wire","on_status","provider","precondition") if key in step}
+            if "accept_ranges" in step:
+                options["expected_response_type"]=step["accept"]
             if destination is not None:
                 options["destination_v1"] = step["url"]
             if step.get("public_headers"):

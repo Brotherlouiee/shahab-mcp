@@ -5,6 +5,7 @@ from hashlib import sha256
 import ipaddress
 import json
 import os
+import re
 import socket
 import ssl
 from pathlib import Path
@@ -20,6 +21,75 @@ import httpx
 from .profile import LoadedProfile, LoadedSiteProfile
 
 DEFAULT_ACCEPT = "text/html,application/xhtml+xml,application/xml,text/xml,application/json,application/ld+json,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain"
+
+
+_HTTP_TOKEN=re.compile(r"[!#$%&'*+.^_`|~0-9A-Za-z-]+")
+
+
+def _split_http_value(value, separator):
+    if not isinstance(value,str) or any(
+            c!="\t" and not (" "<=c<="~" or "\x80"<=c<="\xff") for c in value):
+        raise ValueError("invalid_media_header")
+    parts=[];start=0;quoted=escape=False
+    for i,c in enumerate(value):
+        if escape:escape=False
+        elif quoted and c=="\\":escape=True
+        elif c=='"':quoted=not quoted
+        elif c==separator and not quoted:
+            parts.append(value[start:i].strip(" \t"));start=i+1
+    if quoted or escape:raise ValueError("invalid_media_header")
+    parts.append(value[start:].strip(" \t"))
+    return parts
+
+
+def _media_range(value, *, accept):
+    parts=_split_http_value(value,";")
+    kind=parts[0].lower().split("/")
+    if len(kind)!=2 or not all(_HTTP_TOKEN.fullmatch(k) for k in kind):
+        raise ValueError("invalid_media_header")
+    major,minor=kind
+    if "*" in major+minor and (not accept or
+            ("*" in major and major!="*") or ("*" in minor and minor!="*") or
+            (major=="*" and minor!="*")):
+        raise ValueError("invalid_media_header")
+    params={};quality=1000;quality_seen=False
+    for part in parts[1:]:
+        name,eq,val=part.partition("=");name=name.strip().lower();val=val.strip()
+        if not eq or not _HTTP_TOKEN.fullmatch(name) or name in params or quality_seen:
+            raise ValueError("invalid_media_header")
+        if accept and name=="q":
+            if not re.fullmatch(r"0(?:[.]\d{0,3})?|1(?:[.]0{0,3})?",val):
+                raise ValueError("invalid_media_quality")
+            whole,_,fraction=val.partition(".")
+            quality=int(whole)*1000+int((fraction+"000")[:3]);quality_seen=True
+            continue
+        if re.fullmatch(r'"(?:[^"\\]|\\.)*"',val):
+            val=re.sub(r'\\(.)',r'\1',val[1:-1])
+        elif not _HTTP_TOKEN.fullmatch(val):
+            raise ValueError("invalid_media_parameter")
+        params[name]=val.casefold() if name=="charset" else val
+    return major,minor,params,quality
+
+
+def parse_accept(value):
+    ranges=[_media_range(item,accept=True) for item in _split_http_value(value,",") if item]
+    if not ranges:raise ValueError("empty_accept")
+    return ranges
+
+
+def accepts_media(accept, content_type):
+    """RFC 9110 specificity before q; q=0 cannot be revived by a wildcard."""
+    try:
+        major,minor,actual,_=_media_range(content_type,accept=False)
+        matches=[]
+        for a,b,params,q in parse_accept(accept):
+            if a in ("*",major) and b in ("*",minor) and all(actual.get(k)==v for k,v in params.items()):
+                matches.append(((int(a!="*")+int(b!="*"),len(params)),q))
+        if not matches:return False
+        specificity=max(x[0] for x in matches)
+        # Equal-precedence conflicting declarations are conservatively resolved.
+        return min(q for rank,q in matches if rank==specificity)>0
+    except ValueError:return False
 
 
 def _redact_url(url: str) -> str:
@@ -364,8 +434,7 @@ class SourceClient:
             raise SourceError("replay_metadata_mismatch")
         final=self.canonical_url(meta.get("url", meta.get("final_url", url))); self.validate_url(final)
         ctype=meta.get("content_type", "").split(";",1)[0].strip().lower()
-        accepted={x.split(";",1)[0].strip().lower() for x in accept.split(",")}
-        if ctype and "*/*" not in accepted and ctype not in accepted: raise SourceError("unsupported_content_type")
+        if ctype and not accepts_media(accept,meta.get("content_type","")):raise SourceError("unsupported_content_type")
         if meta.get("status_code") != 200 or not body: raise SourceError("replay_not_successful")
         return FetchResult(url, final, 200, ctype, meta.get("content_encoding"), body, digest,
                            observed or meta.get("observed_at", ""), "offline", len(body), 0.0,
@@ -502,8 +571,7 @@ class SourceClient:
                         body=b"".join(chunks)
                         if not body: raise SourceError("empty_response")
                         ctype=response.headers.get("content-type", "").split(";",1)[0].strip().lower()
-                        accepted={value.split(";",1)[0].strip().lower() for value in accept.split(",")}
-                        if not ctype or ("*/*" not in accepted and ctype not in accepted):
+                        if not ctype or not accepts_media(accept,response.headers.get("content-type","")):
                             raise SourceError("unsupported_content_type")
                     result=FetchResult(url, str(response.url), response.status_code, ctype,
                         response.headers.get("content-encoding"), body, sha256(body).hexdigest(),
@@ -704,6 +772,12 @@ class SourceClient:
                     raise SourceError("http_error",f"HTTP {response.status_code}",status_code=response.status_code)
                 if grant and not transition and not handshake and not no_body and not no_content_notification and len(response.headers.get_list("content-type")) != 1:
                     raise SourceError("unsupported_content_type")
+                if stream_sink and not transition and not no_body and not no_content_notification:
+                    actual=response.headers.get("content-type","")
+                    expected=options.get("expected_response_type")
+                    if not accepts_media(accept,actual) or expected and actual.split(";",1)[0].strip().lower()!=expected:
+                        # Never emit incremental data through an unapproved decoder.
+                        raise SourceError("unsupported_content_type")
                 if planned:
                     from .read_fields import charset
                     from email.message import Message
@@ -820,8 +894,7 @@ class SourceClient:
                     raise SourceError("empty_response")
                 ctype=("" if no_content_notification else
                        response.headers.get("content-type","").split(";",1)[0].strip().lower())
-                accepted={x.split(";",1)[0].strip().lower() for x in accept.split(",")}
-                if not transition and not no_body and not no_content_notification and not (handshake and not body) and (not ctype or ("*/*" not in accepted and ctype not in accepted)):raise SourceError("unsupported_content_type")
+                if not transition and not no_body and not no_content_notification and not (handshake and not body) and (not ctype or not accepts_media(accept,response.headers.get("content-type",""))):raise SourceError("unsupported_content_type")
                 now=self._clock().isoformat()
                 commitment=sha256()
                 if options.get("sensitive"):commitment.update(os.urandom(32))
