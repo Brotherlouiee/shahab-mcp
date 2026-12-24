@@ -50,6 +50,14 @@ jobs:
           set -euo pipefail
           python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock -r scripts/requirements-p16-postgres-test.lock setuptools==84.2.1
           python -m pip check
+      - name: Windows isolated PostgreSQL provisioning diagnostic
+        if: runner.os == 'Windows'
+        timeout-minutes: 6
+        env:
+          P16_ALLOW_ISOLATED_TEST: '1'
+        run: |
+          set -euo pipefail
+          python -B scripts/run_p16_postgres_tests.py --provision-only 2>&1 | tee "$RUNNER_TEMP/p16-postgres-provision.log"
       - name: Run real isolated PostgreSQL, actual Host continuation and targeted regressions
         env:
           P16_ALLOW_ISOLATED_TEST: '1'
@@ -61,5 +69,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: p16-durable-paging-${{ runner.os }}
-          path: ${{ runner.temp }}/p16-source-tests.log
+          path: |
+            ${{ runner.temp }}/p16-source-tests.log
+            ${{ runner.temp }}/p16-postgres-provision.log
           if-no-files-found: warn

@@ -36,6 +36,18 @@ def private_file(path, data):
     with os.fdopen(fd,"wb") as stream:stream.write(data)
 
 
+def control(command, env, log, label, timeout=60, check=True):
+    # On Windows a detached postgres inherits stdout/stderr handles. Waiting
+    # on capture_output pipes may wait for the lifetime of the server even
+    # after pg_ctl exits. Use private files, never a captured pipe.
+    print("P16_PROVISION_STAGE",label,"START",flush=True)
+    with Path(log).open("ab") as stream:
+        result=subprocess.run(command,env=env,stdout=stream,stderr=subprocess.STDOUT,
+                              check=check,timeout=timeout)
+    print("P16_PROVISION_STAGE",label,"EXIT",result.returncode,flush=True)
+    return result
+
+
 def main():
     if os.environ.get("P16_ALLOW_ISOLATED_TEST") != "1":
         raise RuntimeError("explicit isolated P16 test authorization required")
@@ -62,14 +74,14 @@ def main():
              "--auth=scram-sha-256","--no-locale","--encoding=UTF8"]
         if os.environ.get("P16_PG_SHARE"):
             cmd += ["-L",os.environ["P16_PG_SHARE"]]
-        subprocess.run(cmd,env=env,check=True,capture_output=True,timeout=60)
+        control(cmd,env,root/"initdb-control.log","INITDB",timeout=240)
         with (data/"postgresql.conf").open("a",encoding="utf8") as f:
             f.write(f"\nlisten_addresses = '127.0.0.1'\nport = {port}\nunix_socket_directories = ''\n"
                     "log_statement = 'none'\nlog_min_error_statement = 'panic'\n"
                     "log_parameter_max_length = 0\nlog_parameter_max_length_on_error = 0\n")
         started=False
         try:
-            subprocess.run([ctl,"-D",str(data),"-l",str(log),"-w","start"],env=env,check=True,capture_output=True,timeout=60)
+            control([ctl,"-D",str(data),"-l",str(log),"-w","start"],env,root/"pg-control.log","PG_START",timeout=60)
             started=True
             # Explicit host/port/user and newly generated password only.
             with psycopg.connect(host="127.0.0.1",port=port,user=OWNER,password=password,dbname="postgres",autocommit=True) as conn:
@@ -89,6 +101,10 @@ def main():
                        P16_TEST_KEY_FILE=str(root/"checkpoint.key"),P16_TEST_PG_BINDIR=str(Path(ctl).parent),
                        P16_TEST_PG_LOG=str(log),P16_TEST_RESTART_CLUSTER="1")
             print("P16_INDEPENDENT_DB_READY",version,"loopback-only",DATABASE,"distinct non-superuser role",flush=True)
+            if sys.argv[1:] == ["--provision-only"]:
+                return 0
+            if sys.argv[1:]:
+                raise RuntimeError("unsupported diagnostic argument")
             suites=["test_p16_durable_host","test_p16_postgres_store","test_r17_paging","test_read_flow",
                     "test_r17_destination","test_p08_resource_candidate","test_p08_payload_run_candidate",
                     "test_p08_r2_policy","test_p08_r2_reconcile","test_p08_managed_lifetime"]
@@ -106,8 +122,10 @@ def main():
             completed=subprocess.run([sys.executable,"-I","-B","-c",runner,*suites],cwd=core,env=env,timeout=600)
             return completed.returncode
         finally:
-            if started:
-                subprocess.run([ctl,"-D",str(data),"-w","stop","-m","fast"],env=env,check=True,capture_output=True,timeout=60)
+            # Even a start timeout may leave the new postmaster running.
+            status=control([ctl,"-D",str(data),"status"],env,root/"pg-control.log","PG_STATUS",timeout=20,check=False)
+            if started or status.returncode==0:
+                control([ctl,"-D",str(data),"-w","stop","-m","fast"],env,root/"pg-control.log","PG_STOP",timeout=60)
                 print("P16_INDEPENDENT_DB_STOPPED",flush=True)
 
 

@@ -52,6 +52,7 @@ class DevCluster:
         self.port=c["port"]
         require(type(self.port) is int and 1024<=self.port<=65535)
         self.env={k:v for k,v in os.environ.items() if not k.startswith(("PG","SHAHAB_"))}
+        self.env["LC_ALL"]="C"
         # psycopg/libpq also observes the current Python process environment.
         for k in list(os.environ):
             if k.startswith(("PG","SHAHAB_")):os.environ.pop(k)
@@ -61,8 +62,14 @@ class DevCluster:
         p=self.bin/(name+(".exe" if os.name=="nt" else ""));require(p.is_file());return str(p)
 
     def run(self,name,*args,check=True):
-        return subprocess.run([self.executable(name),*map(str,args)],env=self.env,check=check,
-                              capture_output=True,text=True,timeout=60)
+        cmd=[self.executable(name),*map(str,args)]
+        if name=="pg_ctl" and any(action in args for action in ("start","stop")):
+            # The postmaster may inherit standard handles on Windows; a private
+            # log file prevents the parent from waiting on a descendant pipe.
+            with self.log.with_name("phase2-control.log").open("ab") as stream:
+                return subprocess.run(cmd,env=self.env,check=check,stdout=stream,
+                                      stderr=subprocess.STDOUT,timeout=60)
+        return subprocess.run(cmd,env=self.env,check=check,capture_output=True,text=True,timeout=60)
 
     def offline_guard(self):
         info=self.run("pg_controldata",self.data).stdout
@@ -92,7 +99,7 @@ class DevCluster:
         if not self.is_running():
             with socket.socket() as sock:sock.bind(("127.0.0.1",self.port))
             self.run("pg_ctl","-D",self.data,"-l",self.log,"-o",
-                     f"-h 127.0.0.1 -p {self.port} -c unix_socket_directories='' -c log_statement=none -c log_min_error_statement=panic", "-w","start")
+                     f"-h 127.0.0.1 -p {self.port} -c unix_socket_directories= -c log_statement=none -c log_min_error_statement=panic", "-w","start")
         with self.connect(): pass
         print("PHASE2_DEV_READY")
 

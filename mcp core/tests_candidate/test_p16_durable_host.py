@@ -200,8 +200,12 @@ def restart_test_cluster():
     with store.engine.connect() as conn:
         store._guard(conn)
         before=conn.execute(text("SELECT pg_postmaster_start_time()")).scalar_one()
-    subprocess.run([str(binary),"-D",str(data),"-w","stop","-m","fast"],check=True,capture_output=True,timeout=30)
-    subprocess.run([str(binary),"-D",str(data),"-l",str(log),"-w","start"],check=True,capture_output=True,timeout=30)
+    # Do not capture pipes inherited by the detached Windows postmaster.
+    with (log.parent/"restart-control.log").open("ab") as control_log:
+        subprocess.run([str(binary),"-D",str(data),"-w","stop","-m","fast"],check=True,
+                       stdout=control_log,stderr=subprocess.STDOUT,timeout=45)
+        subprocess.run([str(binary),"-D",str(data),"-l",str(log),"-w","start"],check=True,
+                       stdout=control_log,stderr=subprocess.STDOUT,timeout=45)
     with store.engine.connect() as conn:
         store._guard(conn)
         after=conn.execute(text("SELECT pg_postmaster_start_time()")).scalar_one()
