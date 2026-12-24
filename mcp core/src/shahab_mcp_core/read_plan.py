@@ -289,11 +289,40 @@ def validate_relationships(rule):
         check([rule["filters"][pair["parent"]],rule["filters"][pair["child"]]] in pair["allowed"])
 
 
+def internal_filter_fields(rule):
+    """Explicit, pinned public-result equality filters, never wire parameters."""
+    internal=rule.get("internal_filters",{})
+    check(type(internal) is dict and internal.keys()<=rule["filters"].keys())
+    if not internal:return internal
+    from .read_fields import schema_validator
+    from .read_projection import _literal
+    result=rule["result"]
+    check("resources" in rule and result.get("version") in (1,2) and "schema" in result)
+    schema=result["schema"]
+    check(schema.get("type")=="object" and schema.get("additionalProperties") is False)
+    validator=schema_validator(schema)
+    for name,field in internal.items():
+        check(type(field) is str and field in result["fields"].values() and field in schema["properties"])
+        value=rule["filters"][name]
+        check(_literal(value) and validator.evolve(schema=schema["properties"][field]).is_valid(value))
+    return internal
+
+
+def select_internal_rows(rule,items):
+    internal=rule.get("internal_filters",{})
+    if not internal:return items
+    # Compare typed scalar values only after the existing public projection
+    # and schema validation. Raw page contents still drive cursor progression.
+    return [row for row in items if all(
+        type(row[field]) is type(rule["filters"][key]) and row[field]==rule["filters"][key]
+        for key,field in internal.items())]
+
+
 def validate_plan(r, domains, limit):
     from .read_resources import validate_resource_policy
     resource_policy=validate_resource_policy(r)
     cap = read_fields.limits(r)
-    check(set(r)-{"resources","origins","quota","relationship_budget","resource_policy_v1"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
+    check(set(r)-{"resources","origins","quota","relationship_budget","resource_policy_v1","internal_filters"} == set("operation contract effect evidence expires max_bytes max_request_bytes "
                         "filters steps pages paging cookies ttl result pairs".split()))
     check(ID.fullmatch(r["operation"]) and ID.fullmatch(r["contract"])
           and r["effect"] == "public_read_only" and r["evidence"].strip())
@@ -326,6 +355,8 @@ def validate_plan(r, domains, limit):
     ids, available = {}, set()
     classifications={}
     result = r["result"]
+    internal=internal_filter_fields(r)
+    wire_filters=r["filters"].keys()-internal.keys()
     decoder = result.get("decoder")
     if result.get("version")==2:
         # Explicit error evidence applies to original documents, not already
@@ -450,7 +481,7 @@ def validate_plan(r, domains, limit):
                 (step.get("codec") or {}).get("protocol",{}).get("kind")=="odata-batch" and
                 value=="4.01"))
         fields = list(step["mapping"].values())
-        check(step["mapping"].keys() <= r["filters"].keys())
+        check(step["mapping"].keys() <= wire_filters)
         for binding in step["bindings"]:
             if "class" in binding:
                 check("resources" in r and binding["class"] in ("PUBLIC","SECRET","INTERNAL"))
@@ -494,7 +525,7 @@ def validate_plan(r, domains, limit):
                       and not binding["optional"] and binding["schema"].get("enum") ==
                       [one(parse_qs(target.query, strict_parsing=True)[name])])
         if i == len(steps)-1:
-            check(step["mapping"].keys() == r["filters"].keys())
+            check(step["mapping"].keys() == wire_filters)
         if i == len(steps)-1 and r["paging"]:
             paging = r["paging"]
             if paging.get("version")==2:
@@ -1376,11 +1407,14 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
             raise ControlFailure("RESULT_SCHEMA")
         if status not in ("ok", "not_found"):
             break
+        selected_items=select_internal_rows(rule,items)
+        if rule.get("internal_filters") and not selected_items:
+            status="not_found"
         if partial or partial_range:
             if modern_paging:
-                read_paging.merge(paging,rows,known,items)
+                read_paging.merge(paging,rows,known,selected_items)
             else:
-                rows.extend(items)
+                rows.extend(selected_items)
             status = "partial"
             break
         next_value = None
@@ -1412,7 +1446,7 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
                 secrets.add(next_value)
         if modern_paging:
             next_value=read_paging.continuation(paging,page,items,next_value)
-            read_paging.merge(paging,rows,known,items)
+            read_paging.merge(paging,rows,known,selected_items)
             if delivery_mode:
                 if next_value is None:
                     persist(page,seen_pages or [page],committed_pages+1,finished=True)
@@ -1469,15 +1503,15 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
                 check(items and type(next_value) is int and next_value==previous)
         fresh=[]
         if paging:
-            for item in items:
+            for item in selected_items:
                 key=item[paging["key"]] if paging["kind"]=="next_url" else tuple(sorted(item.items()))
                 if key not in known:
                     known.add(key)
                     fresh.append(item)
-        if paging and rows and items and not fresh:
+        if paging and rows and selected_items and not fresh:
             status = "partial"
             break
-        rows.extend(fresh if paging else items)
+        rows.extend(fresh if paging else selected_items)
         if len(rows) > limit or len(rows) == limit and next_value is not None:
             status = "partial"
             break
