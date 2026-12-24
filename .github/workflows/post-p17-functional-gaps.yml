@@ -1,0 +1,102 @@
+name: P17 functional gaps (fixed source)
+on:
+  push:
+    branches: [mission/p17-functional-gaps]
+    paths:
+      - '.github/workflows/post-p17-functional-gaps.yml'
+      - 'mcp core/src/**'
+      - 'mcp core/tests_candidate/**'
+      - 'mcp core/tests/**'
+      - 'mcp core/scripts/**'
+      - 'mcp core/requirements-0.2.7.dev13.lock'
+permissions:
+  contents: read
+jobs:
+  fixed-source:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: mcp core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install existing pinned dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          python -m pip check
+      - name: Prove immutable candidate and source import for test children
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          git rev-parse HEAD HEAD:'mcp core/src' HEAD:'mcp core/tests_candidate'
+          python -c "import site; from pathlib import Path; root=Path.cwd(); p=Path(site.getsitepackages()[0])/'shahab_p17_candidate.pth'; assert not p.exists(); p.write_text('\n'.join(str(root/x) for x in ('src','scripts','tests_candidate','tests'))+'\n',encoding='utf-8')"
+          python -I -c "import shahab_mcp_core,pathlib; assert pathlib.Path(shahab_mcp_core.__file__).resolve().is_relative_to(pathlib.Path.cwd()/'src'); print(shahab_mcp_core.__file__)"
+      - name: P17 and directly affected source regressions
+        run: |
+          set -euo pipefail
+          python -I -B -m unittest -v \
+            test_p17_base_encoding test_p17_arrow_ipc test_p17_internal_filters test_p17_protobuf \
+            test_p17_negotiation test_p17_signing test_p17_connect test_p17_documents test_p17_projection_mime \
+            test_payload test_read_codec test_r17_codec_domain test_r17_projection test_r17_paging \
+            test_read_flow test_read_result test_rpc_stream test_v2_protocol test_v2_stream test_v2_transport \
+            test_r17_protocol_stream test_p13_trusted_extensions test_composition \
+            test_core test_core_r02 test_step02_content_documents_systems \
+            test_p08_resource_candidate test_p08_payload_run_candidate test_p08_r2_policy test_p08_r2_reconcile test_p08_managed_lifetime \
+            2>&1 | tee "$RUNNER_TEMP/p17-fixed-source.log"
+      - name: Prepare isolated existing P08 Linux native memory scope
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          parent="/sys/fs/cgroup/shahab-p17-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          grep -qw memory /sys/fs/cgroup/cgroup.controllers
+          echo +memory | sudo tee /sys/fs/cgroup/cgroup.subtree_control >/dev/null
+          sudo mkdir "$parent"
+          trap 'sudo rmdir "$parent" 2>/dev/null || true' ERR
+          echo +memory | sudo tee "$parent/cgroup.subtree_control" >/dev/null
+          available=$(awk '$1=="MemAvailable:" {print $2*1024}' /proc/meminfo)
+          test -n "$available" && test "$available" -gt 0
+          printf '%s' "$available" | sudo tee "$parent/memory.max" >/dev/null
+          printf '0' | sudo tee "$parent/memory.swap.max" >/dev/null
+          test -f "$parent/cgroup.kill" && test -f "$parent/memory.events"
+          echo "SHAHAB_R2_CGROUP_ROOT=$parent" >> "$GITHUB_ENV"
+      - name: Targeted real P08 native accounting gates
+        run: |
+          set -euo pipefail
+          tests=(test_p08_r2_e2e.GatedR2.test_guarded_processing_and_verified_settlement test_p08_r2_e2e.GatedR2.test_fields_capacity_diagnostic test_p08_r2_e2e.GatedR2.test_independent_representation_and_encode_limits test_p08_r2_e2e.GatedR2.test_interrupted_flow_has_no_unauthorized_dispatch)
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            python_exe=$(python -c 'import sys;print(sys.executable)')
+            sudo -n env SHAHAB_R2_CGROUP_ROOT="$SHAHAB_R2_CGROUP_ROOT" "$python_exe" -I -B -m unittest -v "${tests[@]}" 2>&1 | tee "$RUNNER_TEMP/p17-native.log"
+          else
+            python -I -B -m unittest -v "${tests[@]}" 2>&1 | tee "$RUNNER_TEMP/p17-native.log"
+          fi
+          if grep -E 'skipped=|skipped ' "$RUNNER_TEMP/p17-native.log"; then exit 1; fi
+      - name: Verify native scope cleaned up (Linux)
+        if: always() && runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          parent="${SHAHAB_R2_CGROUP_ROOT:-}"
+          if [[ -n "$parent" ]]; then
+            test "$parent" = "/sys/fs/cgroup/shahab-p17-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+            sudo rmdir "$parent"
+          fi
+      - name: Preserve raw source and native logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p17-fixed-source-${{ runner.os }}
+          path: |
+            ${{ runner.temp }}/p17-fixed-source.log
+            ${{ runner.temp }}/p17-native.log
+          if-no-files-found: warn
