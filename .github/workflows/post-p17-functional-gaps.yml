@@ -41,8 +41,17 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test -z "$(git status --porcelain)"
           git rev-parse HEAD HEAD:'mcp core/src' HEAD:'mcp core/tests_candidate'
-          python -c "import site; from pathlib import Path; root=Path.cwd(); p=Path(site.getsitepackages()[0])/'shahab_p17_candidate.pth'; assert not p.exists(); p.write_text('\n'.join(str(root/x) for x in ('src','scripts','tests_candidate','tests'))+'\n',encoding='utf-8')"
+          python -c "import site; from pathlib import Path; root=Path.cwd(); p=Path(site.getsitepackages()[0])/'shahab_p17_candidate.pth'; assert not p.exists(); p.write_text('\n'.join(str(root/x) for x in ('','src','scripts','tests_candidate','tests'))+'\n',encoding='utf-8')"
           python -I -c "import shahab_mcp_core,pathlib; assert pathlib.Path(shahab_mcp_core.__file__).resolve().is_relative_to(pathlib.Path.cwd()/'src'); print(shahab_mcp_core.__file__)"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install existing pinned independent GraphQL oracle
+        run: npm ci
+        working-directory: mcp core/tests_candidate/reference
+      - name: Verify existing independent GraphQL reference fixtures
+        run: npm test
+        working-directory: mcp core/tests_candidate/reference
       - name: P17 and directly affected source regressions
         run: |
           set -euo pipefail
