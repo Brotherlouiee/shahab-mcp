@@ -6,6 +6,11 @@ access to any bank or the operational Backend is made.
 from __future__ import annotations
 
 import json
+import http.server
+import http.client
+import socket
+import ssl
+from contextlib import contextmanager
 from pathlib import Path
 import queue
 import subprocess
@@ -24,7 +29,9 @@ import test_host_authority as host_module
 from test_p16_postgres_store import make_store
 from test_read_flow import fixture, search
 import test_r17_paging as paging_tests
-from test_wire import server, wire
+from test_wire import server, wire, certificate
+from shahab_mcp_core.read_checkpoint import digest
+from r01_fixture import binding as field_binding
 
 
 ORACLE = [dict(code="r1", name="one"), dict(code="r2", name="two"), dict(code="r3", name="three")]
@@ -48,18 +55,36 @@ def child(config_file, port, ca, mode):
         if mode == "budget_denied":
             policy["requests"] = 2
         if mode == "writer":
-            binding = ContinuationBinding(config["actor"], config["continuation"], config["first_session"])
+            binding = ContinuationBinding(config["actor"], config["continuation"], config["first_session"],
+                                          rebuild_steps=tuple(config.get("rebuild_steps", ())))
         else:
             binding = ContinuationBinding(config["actor"] if mode != "other_actor" else "other-actor-fixture",
                 config["continuation"], config["second_session"],
                 config["first_session"] if mode != "no_resume" else None,
-                config["first_run"] if mode != "no_resume" else None)
+                config["first_run"] if mode != "no_resume" else None,
+                tuple(config.get("rebuild_steps", ())) if mode != "missing_rebuild" else ())
         host_module.validate(policy, plan, loaded.profile, path, profile)
         host = DurableHost(policy, root/"audit.jsonl", 60, loaded=loaded,
                            checkpoint_store=make_store(), binding=binding)
         provider = host_module.Provider(host.channel())
         def local_peer(req):
-            return read_wire.perform(req, "127.0.0.1", int(port), Path(ca))
+            if "approved_wire" in req.extensions:
+                return read_wire.perform(req, "127.0.0.1", int(port), Path(ca))
+            # GET does not support POST-only wire contract. Connect only to the
+            # verified local TLS peer while keeping hostname verification.
+            if req.method != "GET" or req.url.host != "alpha.example.test":
+                raise RuntimeError("unexpected local test request")
+            tls=ssl.create_default_context(cafile=ca)
+            class LocalHTTPS(http.client.HTTPSConnection):
+                def connect(self):
+                    raw=socket.create_connection(("127.0.0.1",int(port)),timeout=4)
+                    self.sock=tls.wrap_socket(raw,server_hostname=self.host)
+            conn=LocalHTTPS(req.url.host,int(port),timeout=4,context=tls)
+            try:
+                conn.request("GET",req.url.raw_path.decode(),headers=dict(req.headers))
+                response=conn.getresponse()
+                return httpx.Response(response.status,headers=response.getheaders(),content=response.read())
+            finally:conn.close()
         client = SourceClient(loaded, transport=httpx.MockTransport(local_peer))
         adapter = GenericBankAdapter(loaded, client=client, authorization_provider=provider)
         adapter.session_id = binding.session
@@ -75,6 +100,14 @@ def child(config_file, port, ca, mode):
                           session=binding.session, requests=host.requests, used=host.used,
                           settled=not host.active and host.reserved==0,
                           continuation=[x.get("continuation_v1") for x in result.sources if x.get("continuation_v1")])
+        if config.get("sensitive_fixture"):
+            # Never include the raw synthetic nonce or cookie in private logs,
+            # receipt, output or retained evidence. Only examine test files.
+            forbidden=b"synthetic-private-nonce-"
+            if forbidden in json.dumps(result.model_dump(mode="json"),ensure_ascii=False).encode():
+                raise RuntimeError("sensitive value leaked in result")
+            if any(forbidden in f.read_bytes() for f in root.rglob("*") if f.is_file()):
+                raise RuntimeError("sensitive value leaked in evidence")
         if mode == "writer":
             print(json.dumps(result_doc), flush=True)
             # Parent forcibly terminates this actual Host process. Do not call
@@ -85,6 +118,67 @@ def child(config_file, port, ca, mode):
             if host.failure or provider.failed:
                 raise RuntimeError("actual Host settlement failed")
             print(json.dumps(result_doc), flush=True)
+
+
+@contextmanager
+def multi_peer(received, *, secret=False, changed_public=False):
+    with tempfile.TemporaryDirectory() as td:
+        ca,key=certificate(Path(td))
+        preparations=[]
+        class Handler(http.server.BaseHTTPRequestHandler):
+            protocol_version="HTTP/1.0"
+            def log_message(self,*a): pass
+            def send_json(self,doc,compress=True,cookie=None):
+                raw=json.dumps(doc).encode()
+                if compress:raw=read_wire.encode(raw,["deflate","gzip"])
+                self.send_response(200)
+                self.send_header("Content-Type","application/json")
+                if compress:self.send_header("Content-Encoding","deflate, gzip")
+                if cookie:self.send_header("Set-Cookie",f"sid={cookie}; Secure; Path=/")
+                self.send_header("Content-Length",str(len(raw)))
+                self.end_headers(); self.wfile.write(raw)
+            def do_GET(self):
+                if self.path!="/prepare": self.send_error(404); return
+                token=("synthetic-private-nonce-"+str(len(preparations)+1)) if secret else (
+                    "public-altered" if changed_public and preparations else "public-stable")
+                preparations.append(token); received.append(("prepare",None))
+                self.send_json(dict(key=token),compress=False,cookie=token if secret else None)
+            def do_POST(self):
+                if self.path!="/search": self.send_error(404); return
+                body=json.loads(read_wire.decode(self.rfile.read(int(self.headers["Content-Length"])),["gzip"],4096,100))
+                if (not preparations or body.get("nonce")!=preparations[-1]
+                    or (secret and self.headers.get("Cookie") != "sid="+preparations[-1])):
+                    self.send_error(403); return
+                page=body["after"]; row=ORACLE[page-1]; received.append(("page",page))
+                self.send_json(dict(items=[dict(id=row["code"],name=row["name"])],next=page+1 if page<3 else None))
+        srv=http.server.HTTPServer(("127.0.0.1",0),Handler)
+        context=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); context.load_cert_chain(ca,key)
+        srv.socket=context.wrap_socket(srv.socket,server_side=True)
+        thread=threading.Thread(target=srv.serve_forever,daemon=True);thread.start()
+        try: yield srv.server_port,ca,preparations
+        finally: srv.shutdown();srv.server_close();thread.join()
+
+
+def multi_configure(policy, *, secret):
+    rule=configure(policy)
+    last=rule["steps"][0]
+    last["codec"]["template"]["nonce"]={"$field":"nonce"}
+    last["codec"]["schema"]["properties"]["nonce"]=dict(type="string",maxLength=128)
+    last["codec"]["schema"]["required"].append("nonce")
+    bind=field_binding("prepare",dict(kind="json",path=["key"]),"nonce")
+    bind["class"]="SECRET" if secret else "PUBLIC"
+    if not secret:
+        bind["schema"]=dict(type="string",enum=["public-stable","public-altered"])
+        last["codec"]["schema"]["properties"]["nonce"]=bind["schema"].copy()
+    last["bindings"]=[bind]
+    prep=dict(id="prepare",method="GET",url="https://alpha.example.test/prepare",accept="application/json",
+              codec=None,mapping={},headers=last["headers"].copy(),bindings=[],send=[],set=[])
+    if secret:
+        rule["cookies"]={"sid":"/"}
+        prep["set"]=["sid"]
+        last["send"]=["sid"]
+    rule["steps"].insert(0,prep)
+    return rule
 
 
 class DurableActualHostTests(unittest.TestCase):
@@ -144,6 +238,50 @@ class DurableActualHostTests(unittest.TestCase):
             rejected=subprocess.run(args+["resume"],check=True,capture_output=True,text=True,timeout=20)
             self.assertEqual(json.loads(rejected.stdout),dict(status="denied",requests=0))
             self.assertEqual(len(received),3)
+
+
+    def multi_case(self, *, secret=False, changed_public=False):
+        make_store().migrate()
+        received=[]
+        with tempfile.TemporaryDirectory(prefix="p16_multi_parent_") as td, multi_peer(received,secret=secret,changed_public=changed_public) as (port,ca,preparations):
+            root=Path(td); policy,*_=fixture(root)
+            config=dict(rule=multi_configure(policy,secret=secret),actor=uuid.uuid4().hex,continuation=uuid.uuid4().hex,
+                        first_session=uuid.uuid4().hex,second_session=uuid.uuid4().hex,rebuild_steps=["prepare"],sensitive_fixture=secret)
+            path=root/"binding.json";path.write_text(json.dumps(config))
+            args=[sys.executable,str(Path(__file__).resolve()),"child",str(path),str(port),str(ca)]
+            with subprocess.Popen(args+["writer"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True) as proc:
+                try:
+                    ready=queue.Queue(maxsize=1);threading.Thread(target=lambda:ready.put(proc.stdout.readline()),daemon=True).start()
+                    line=ready.get(timeout=20)
+                    if not line:self.fail("writer failed: "+proc.stderr.read())
+                    first=json.loads(line);self.assertEqual(first["status"],"partial",first);self.assertEqual(first["rows"],ORACLE[:2])
+                    self.assertTrue(first["settled"]);self.assertEqual(first["requests"],3)
+                    config["first_run"]=first["run"];path.write_text(json.dumps(config));proc.kill();proc.wait(timeout=10)
+                finally:
+                    if proc.poll() is None:proc.kill();proc.wait(timeout=10)
+            self.assertEqual(received,[("prepare",None),("page",1),("page",2)])
+            rule=config["rule"]
+            key=digest(dict(actor=config["actor"],continuation=config["continuation"],bank="alpha",operation=rule["operation"],
+                            contract=rule["contract"],filters=rule["filters"],rule=digest(rule)))
+            with make_store().acquire(key) as lease:
+                record=lease.read_record();self.assertIn("rebuild_v1",record["envelope"]["payload"])
+                self.assertNotIn(preparations[0],json.dumps(record))
+            denied=subprocess.run(args+["missing_rebuild"],check=True,capture_output=True,text=True,timeout=20)
+            self.assertEqual(json.loads(denied.stdout),dict(status="denied",requests=0));self.assertEqual(len(received),3)
+            resumed=subprocess.run(args+["resume"],check=True,capture_output=True,text=True,timeout=20)
+            second=json.loads(resumed.stdout)
+            if changed_public:
+                self.assertNotEqual(second["status"],"ok",second)
+                self.assertEqual(received,[("prepare",None),("page",1),("page",2),("prepare",None)])
+            else:
+                self.assertEqual(second["status"],"ok",second);self.assertEqual(first["rows"]+second["rows"],ORACLE)
+                self.assertTrue(second["settled"]);self.assertEqual(second["requests"],2)
+                self.assertEqual(received,[("prepare",None),("page",1),("page",2),("prepare",None),("page",3)])
+                if secret:self.assertNotEqual(preparations[0],preparations[1])
+
+    def test_multi_public_reacquisition(self): self.multi_case()
+    def test_multi_secret_reacquisition_without_persistence(self): self.multi_case(secret=True)
+    def test_changed_public_precondition_denies_before_next_page(self): self.multi_case(changed_public=True)
 
 
 if __name__ == "__main__":

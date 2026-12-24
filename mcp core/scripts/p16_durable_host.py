@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import time
 
 from p16_checkpoint_store import CheckpointDenied
-from shahab_mcp_core.read_checkpoint import digest, restore
+from shahab_mcp_core.read_checkpoint import digest, restore, rebuild_plan
 from test_host_authority import Host, expiry
 
 
@@ -18,6 +18,7 @@ class ContinuationBinding:
     session: str
     previous_session: str | None = None
     previous_run: str | None = None
+    rebuild_steps: tuple[str, ...] = ()
 
     def __post_init__(self):
         if not (self.actor and self.continuation and self.session):
@@ -90,6 +91,9 @@ class DurableHost(Host):
                 return False
             key = self._memory_key(a)
             try:
+                approved_rebuild = list(self.binding.rebuild_steps)
+                if approved_rebuild:
+                    rebuild_plan(rule,approved_rebuild)
                 lease = self.checkpoint_store.acquire(self._key(a, rule))
                 self._leases[owner] = lease
                 self._keys[owner] = key
@@ -105,6 +109,8 @@ class DurableHost(Host):
                     grant = dict(explicit=True, approved=True, run=self.p["run_id"],
                         previous_run=self.binding.previous_run, previous_session=self.binding.previous_session,
                         session=self.binding.session, checkpoint=envelope)
+                    if approved_rebuild:
+                        grant["rebuild_steps"] = approved_rebuild
                     restore(grant, bank_id=a["bank_id"], session_id=a["session_id"], run=self.p["run_id"],
                             rule=rule, now=time.time())
                     self.read_checkpoints[key] = envelope
@@ -117,6 +123,10 @@ class DurableHost(Host):
                 if bound_resume:
                     result["read_resume_v1"].update(previous_session=self.binding.previous_session,
                                                     session=self.binding.session)
+                    if approved_rebuild:
+                        result["read_resume_v1"]["rebuild_steps"] = approved_rebuild
+                if approved_rebuild:
+                    result["read_rebuild_v1"] = approved_rebuild
                 return result
             except (CheckpointDenied, ValueError, KeyError, TypeError):
                 self._release(owner)
@@ -130,6 +140,13 @@ class DurableHost(Host):
             if (not state or self.active or self.reserved or
                 (envelope is not None and envelope.get("payload", {}).get("parent") != state.get("parent"))):
                 return False
+            if envelope is not None:
+                rebuild = envelope.get("payload", {}).get("rebuild_v1")
+                if self.binding.rebuild_steps:
+                    if not isinstance(rebuild,dict) or rebuild.get("steps") != list(self.binding.rebuild_steps):
+                        return False
+                elif rebuild is not None:
+                    return False
             # Reuse the complete existing IPC/context/provenance checks first.
             if not super()._flow(owner, method, a):
                 return False

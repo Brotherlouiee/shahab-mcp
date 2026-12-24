@@ -1042,7 +1042,7 @@ def next_links(lines):
 
 
 def run_plan(client, session, run, rule, expires, limit, detail, incremental_consumer=None,
-             resume_checkpoint=None):
+             resume_checkpoint=None, rebuild_steps=None):
     from .read_flow import dispatch
     from .models import response
     from . import read_checkpoint
@@ -1077,6 +1077,10 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
     prior_run=None
     already_committed=0
     resume_parent=None
+    rebuild = None
+    expected_public = None
+    if rebuild_steps is not None:
+        read_checkpoint.rebuild_plan(rule,rebuild_steps)
     active_checkpoint_digest=(resume_checkpoint["checkpoint"]["digest"]
                               if resume_checkpoint is not None else None)
     if resume_checkpoint is not None:
@@ -1085,6 +1089,9 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
         check(modern_paging and payload["seen_pages"] and payload["page"]==payload["seen_pages"][-1]
               and payload["parent"] is not None)
         expires=min(expires,payload["expires"])
+        if payload.get("rebuild_v1") is not None:
+            check(rebuild_steps == payload["rebuild_v1"]["steps"])
+            expected_public=payload["rebuild_v1"]["public_state_sha256"]
         page=payload["page"]
         seen_pages=payload["seen_pages"]
         seen={read_paging.marker(paging,value) for value in seen_pages}
@@ -1104,6 +1111,10 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
     jar = client._http().cookies
     status = "partial"
     for i in range(count(rule)):
+        if rebuild_steps is not None and i==len(rule["steps"])-1:
+            commitment=read_checkpoint.public_state_commitment(rule,stored)
+            check(expected_public is None or expected_public==commitment)
+            rebuild=dict(steps=rebuild_steps,public_state_sha256=commitment)
         destination=page if read_destination.pending(rule,i) else None
         step = at(rule, i, destination)
         detail.update(component="binding", step=step["id"], http_status=None, response_type=None,
@@ -1363,7 +1374,7 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
                 checkpoint=read_checkpoint.make(
                     bank_id=client.profile.profile.bank_id,session_id=session,run=run,rule=rule,
                     page=next_value,seen_pages=[*seen_pages,next_value],rows=rows,sources=sources,
-                    parent=parent,expires=expires,committed_pages=committed_pages+1)
+                    parent=parent,expires=expires,committed_pages=committed_pages+1,rebuild=rebuild)
                 if not client.budget_authority.commit_read_checkpoint(
                         session_id=session,run=run,contract=rule["contract"],
                         consumed_digest=active_checkpoint_digest,checkpoint=checkpoint):
