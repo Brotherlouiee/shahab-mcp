@@ -55,7 +55,14 @@ def make(*, bank_id, session_id, run, rule, page, seen_pages, rows, sources,
 
 def restore(grant, *, bank_id, session_id, run, rule, now):
     """Validate the fresh Host grant before any request can be dispatched."""
-    check(type(grant) is dict and set(grant) == {"explicit", "approved", "run", "previous_run", "checkpoint"})
+    fields = {"explicit", "approved", "run", "previous_run", "checkpoint"}
+    check(type(grant) is dict and set(grant) in (fields, fields | {"previous_session", "session"}))
+    previous_session = grant.get("previous_session", session_id)
+    if "previous_session" in grant:
+        # Only the trusted Host may supply this internal, freshly admitted
+        # session link. Public MCP inputs cannot supply a resume grant.
+        check(grant["session"] == session_id and isinstance(previous_session, str)
+              and bool(previous_session) and previous_session != session_id)
     check(grant["explicit"] is True and grant["approved"] is True and grant["run"] == run)
     envelope = grant["checkpoint"]
     check(type(envelope) is dict and set(envelope) == {"payload", "digest"})
@@ -66,10 +73,10 @@ def restore(grant, *, bank_id, session_id, run, rule, now):
                            "parent", "expires", "committed_pages"})
     check(payload["version"] == 1 and payload["run"] == grant["previous_run"]
           and payload["run"] != run)
-    check(payload["bank_id"] == bank_id and payload["session_id"] == session_id)
+    check(payload["bank_id"] == bank_id and payload["session_id"] == previous_session)
     check(payload["operation"] == rule["operation"] and payload["contract"] == rule["contract"])
     check(payload["rule_sha256"] == digest(rule)
-          and payload["context"] == context(bank_id=bank_id, session_id=session_id, rule=rule))
+          and payload["context"] == context(bank_id=bank_id, session_id=previous_session, rule=rule))
     check(type(payload["expires"]) in (int, float) and now < payload["expires"])
     check(type(payload["seen_pages"]) is list
           and type(payload["rows"]) is list and type(payload["sources"]) is list

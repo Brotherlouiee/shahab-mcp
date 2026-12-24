@@ -108,25 +108,65 @@ class CheckpointLease:
         return self.conn.execute(select(checkpoints).where(
             checkpoints.c.context_key == self.key).with_for_update()).mappings().one_or_none()
 
-    def read(self, *, now: float | None = None) -> dict | None:
-        """Read only an active checkpoint protected by the live lease."""
+    def _decode(self, row) -> dict:
+        try:
+            record = json.loads(self.store.cipher.decrypt(bytes(row["payload"])))
+        except (InvalidToken, ValueError, TypeError) as error:
+            raise CheckpointDenied("checkpoint_store_integrity") from error
+        # Stage-2 isolated store checkpoint format is still readable. Host
+        # resume additionally requires an independently persisted accounting record.
+        if set(record) == {"digest", "payload"}:
+            record = dict(envelope=record, accounting=None, pending=False)
+        _require(set(record) == {"envelope", "accounting", "pending"}
+                 and type(record["pending"]) is bool)
+        envelope = record["envelope"]
+        _require(envelope.get("digest") == row["digest"]
+                 and digest(envelope.get("payload")) == row["digest"]
+                 and envelope["payload"]["expires"] == row["expires"])
+        return record
+
+    def read_record(self, *, now: float | None = None) -> dict | None:
+        """Never recover after an uncommitted dispatch without independent proof."""
         try:
             row = self._row()
             if row is None:
                 return None
             _require(not row["consumed"] and (time.time() if now is None else now) < row["expires"])
-            try:
-                envelope = json.loads(self.store.cipher.decrypt(bytes(row["payload"])))
-            except (InvalidToken, ValueError, TypeError) as error:
-                raise CheckpointDenied("checkpoint_store_integrity") from error
-            _require(envelope.get("digest") == row["digest"]
-                     and digest(envelope.get("payload")) == row["digest"]
-                     and envelope["payload"]["expires"] == row["expires"])
-            return envelope
+            record = self._decode(row)
+            _require(not record["pending"])
+            return record
         finally:
             self.conn.rollback()
 
-    def commit(self, consumed_digest: str | None, envelope: dict | None, *, now: float | None = None) -> None:
+    def read(self, *, now: float | None = None) -> dict | None:
+        record = self.read_record(now=now)
+        return record["envelope"] if record is not None else None
+
+    def _seal(self, envelope, accounting, pending=False):
+        return self.store.cipher.encrypt(json.dumps(dict(envelope=envelope, accounting=accounting,
+            pending=pending), ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode())
+
+    def fence_dispatch(self, expected_digest: str) -> None:
+        """Durably fence an uncertain next dispatch before releasing its reservation.
+
+        Only the live holder can commit the next page or consume the checkpoint.
+        Losing that holder before commit leaves recovery fail-closed.
+        """
+        try:
+            row = self._row()
+            _require(row is not None and not row["consumed"] and row["digest"] == expected_digest
+                     and time.time() < row["expires"])
+            record = self._decode(row)
+            if not record["pending"]:
+                self.conn.execute(update(checkpoints).where(checkpoints.c.context_key == self.key)
+                    .values(payload=self._seal(record["envelope"], record["accounting"], True)))
+            self.conn.commit()
+        except BaseException:
+            self.conn.rollback()
+            raise
+
+    def commit(self, consumed_digest: str | None, envelope: dict | None, *, now: float | None = None,
+               accounting: dict | None = None) -> None:
         """Atomic compare-and-swap at the committed page boundary.
 
         Deletion is a consumed tombstone rather than permission to replay; its
@@ -151,9 +191,12 @@ class CheckpointLease:
                 expires = payload.get("expires")
                 _require(type(expires) in (int, float) and math.isfinite(expires) and now < expires
                          and (row is None or expires <= row["expires"]))
-                encoded = json.dumps(envelope, ensure_ascii=False, sort_keys=True,
-                                     separators=(",", ":")).encode("utf-8")
-                values = dict(digest=envelope["digest"], payload=self.store.cipher.encrypt(encoded),
+                if accounting is not None:
+                    _require(type(accounting) is dict and set(accounting) == {"requests", "bytes", "request_limit", "byte_limit"}
+                             and all(type(v) is int and v >= 0 for v in accounting.values())
+                             and accounting["requests"] <= accounting["request_limit"]
+                             and accounting["bytes"] <= accounting["byte_limit"])
+                values = dict(digest=envelope["digest"], payload=self._seal(envelope, accounting),
                               expires=expires, consumed=False)
                 if row is None:
                     self.conn.execute(insert(checkpoints).values(context_key=self.key, **values))

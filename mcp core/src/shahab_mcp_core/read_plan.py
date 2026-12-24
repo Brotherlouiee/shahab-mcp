@@ -1084,6 +1084,7 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
                                         session_id=session,run=run,rule=rule,now=now())
         check(modern_paging and payload["seen_pages"] and payload["page"]==payload["seen_pages"][-1]
               and payload["parent"] is not None)
+        expires=min(expires,payload["expires"])
         page=payload["page"]
         seen_pages=payload["seen_pages"]
         seen={read_paging.marker(paging,value) for value in seen_pages}

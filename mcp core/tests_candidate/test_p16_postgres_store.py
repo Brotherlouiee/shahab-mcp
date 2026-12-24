@@ -101,6 +101,15 @@ class PostgreSQLStoreTests(unittest.TestCase):
             with self.assertRaises(CheckpointDenied):
                 lease.commit(None, item)
 
+    def test_durable_fence_denies_ambiguous_continuation(self):
+        item = envelope(self.expiry, "first")
+        with self.store.acquire(self.key) as lease:
+            lease.commit(None, item)
+            lease.fence_dispatch(item["digest"])
+        with self.store.acquire(self.key) as lease:
+            with self.assertRaises(CheckpointDenied):
+                lease.read()
+
     def test_wrong_target_denies_before_schema_work(self):
         with self.assertRaises(CheckpointDenied):
             make_store(marker="intentionally_wrong_target").migrate()
