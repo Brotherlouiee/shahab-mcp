@@ -487,7 +487,19 @@ class SourceClient:
                 reservation=self._reserve_dispatch(operation=operation,url=current,method="GET",request_bytes=0,
                     max_response_bytes=limit,deadline_seconds=remaining)
                 attempts+=1
-                attempt_started_bytes=total_response_bytes;attempt_outcome="transport_error"
+                attempt_accounted=0;attempt_outcome="transport_error"
+                def account_chunk(chunk):
+                    # Match the existing bounded POST settlement: charge the
+                    # authorized decoded-byte ceiling, reject excess before
+                    # retaining/decoding it, and keep the observed count for diagnostics.
+                    nonlocal total_response_bytes,attempt_accounted
+                    charged=min(len(chunk),max(0,limit-total_response_bytes))
+                    total_response_bytes+=len(chunk)
+                    if charged:
+                        self._account_dispatch_bytes(reservation,charged)
+                        attempt_accounted+=charged
+                    if charged<len(chunk):
+                        raise SourceError("response_too_large",redirect_chain=redirect_chain)
                 try:
                   with client.stream("GET", current, headers={"Accept": accept},timeout=request_timeout) as response, _close_at_deadline(response,remaining) as deadline_expired:
                     if response.status_code in (301,302,303,307,308):
@@ -527,18 +539,14 @@ class SourceClient:
                             "reason":None if authorized else "redirect_unauthorized"})
                         if not authorized:raise SourceError("redirect_unauthorized",redirect_chain=redirect_chain)
                         for chunk in response.iter_bytes(64*1024):
-                            total_response_bytes+=len(chunk)
-                            self._account_dispatch_bytes(reservation,len(chunk))
-                            if total_response_bytes>limit:raise SourceError("response_too_large",redirect_chain=redirect_chain)
+                            account_chunk(chunk)
                             if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                         if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                         attempt_outcome="redirect"
                         current=target;visited.add(target);redirects+=1;continue
                     if response.status_code in (502,503,504) and not retried:
                         for chunk in response.iter_bytes(64*1024):
-                            total_response_bytes+=len(chunk)
-                            self._account_dispatch_bytes(reservation,len(chunk))
-                            if total_response_bytes>limit:raise SourceError("response_too_large",redirect_chain=redirect_chain)
+                            account_chunk(chunk)
                             if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                         if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                         attempt_outcome="retry"
@@ -547,9 +555,7 @@ class SourceClient:
                         if not notification_only:
                             raise SourceError("http_error", f"HTTP {response.status_code}", status_code=response.status_code)
                         for chunk in response.iter_bytes(64*1024):
-                            total_response_bytes+=len(chunk)
-                            self._account_dispatch_bytes(reservation,len(chunk))
-                            if total_response_bytes>limit:raise SourceError("response_too_large",redirect_chain=redirect_chain)
+                            account_chunk(chunk)
                             if chunk:raise SourceError("http_error", "No-content response carried a body",
                                                      status_code=response.status_code)
                             if deadline_expired.is_set() or self._monotonic()>=deadline:
@@ -562,9 +568,7 @@ class SourceClient:
                         chunks=[]; size=0
                         for chunk in response.iter_bytes(64*1024):
                             size+=len(chunk)
-                            total_response_bytes+=len(chunk)
-                            self._account_dispatch_bytes(reservation,len(chunk))
-                            if total_response_bytes>limit: raise SourceError("response_too_large",redirect_chain=redirect_chain)
+                            account_chunk(chunk)
                             if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
                             chunks.append(chunk)
                         if deadline_expired.is_set() or self._monotonic()>=deadline:raise SourceError("deadline_exceeded",redirect_chain=redirect_chain)
@@ -588,7 +592,7 @@ class SourceClient:
                     attempt_outcome="response"
                     return result
                 finally:
-                    self._settle_dispatch(reservation,response_bytes=total_response_bytes-attempt_started_bytes,outcome=attempt_outcome)
+                    self._settle_dispatch(reservation,response_bytes=attempt_accounted,outcome=attempt_outcome)
         except SourceError as exc:
             exc.network_attempts=attempts;exc.response_body_bytes=total_response_bytes
             raise
