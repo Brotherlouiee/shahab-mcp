@@ -69,7 +69,7 @@ def validate(profile,mime,caps):
         for selector in profile["path"]:
             _selector(selector)
         for desc in ex.values():
-            check(type(desc) is dict and set(desc)=={"selector","value"} and desc["value"]=="text")
+            check(type(desc) is dict and set(desc)=={"selector","value"} and desc["value"] in ("text","href","title"))
             _selector(desc["selector"])
         check(type(error) is dict and set(error)=={"failures","notices"} and
               type(error["failures"]) is list and bool(error["failures"]) and type(error["notices"]) is list)
@@ -80,8 +80,14 @@ def validate(profile,mime,caps):
             _selector(notice["selector"])
     else:
         _path(profile["path"],caps)
-        for path in ex.values():
-            _path(path,caps)
+        for src, path in ex.items():
+            if type(path) is dict:
+                # Explicit one-level JSON array expansion, not a path expression.
+                check(mime=="application/json" and set(path)=={"path","wildcard"} and path["wildcard"] is True)
+                _path(path["path"],caps)
+                check(path["path"].count("*")==1 and schema["properties"][fields[src]]["type"]=="array")
+            else:
+                _path(path,caps)
         check(type(error) is dict and set(error)=={"success","failures","data_paths"}
               and type(error["failures"]) is list and bool(error["failures"])
               and type(error["data_paths"]) is list)
@@ -179,6 +185,7 @@ def project(doc,profile,mime,caps):
         return ("not_found" if profile["empty"] else "partial"),[]
     validator=schema_validator(profile["schema"])
     mapped=[]
+    expanded=0
     for row in rows:
         values={}
         for src,dest in profile["fields"].items():
@@ -187,7 +194,26 @@ def project(doc,profile,mime,caps):
                 tag=one(row.select(selector["selector"]))
                 # Do not include hidden script/style/template content in public text.
                 check(tag.name not in ("script","style","template") and not tag.select_one("script,style,template"))
-                value=tag.get_text(" ",strip=True)
+                if selector["value"]=="text":
+                    value=tag.get_text(" ",strip=True)
+                elif selector["value"]=="title":
+                    value=tag.get("title")
+                    check(type(value) is str)
+                else:
+                    # Public link data only; never authorize or fetch its destination.
+                    from urllib.parse import urlsplit,parse_qsl
+                    from .parsers import safe_link
+                    check(tag.name=="a" and type(tag.get("href")) is str and type(doc._read_origin) is str)
+                    value=safe_link(doc._read_origin,tag["href"],{urlsplit(doc._read_origin).hostname})
+                    check(value is not None)
+                    # The existing public-source secret names cannot be projected in a URL.
+                    check(not any(k.casefold() in {"password","token","authorization","cookie","secret","access_token","refresh_token"}
+                                  for k,v in parse_qsl(urlsplit(value).query,keep_blank_values=True)))
+            elif type(selector) is dict:
+                path=selector["path"];index=path.index("*")
+                values_at_path=locate(row,path[:index]);check(type(values_at_path) is list)
+                expanded+=len(values_at_path);check(expanded<=caps["records"])
+                value=[locate(item,path[index+1:]) for item in values_at_path]
             else:
                 value=locate(row,selector)
                 if mime in XML_MEDIA:
@@ -216,5 +242,11 @@ def check_no_secrets(value,secrets):
             check(_literal(item))
             text=str(item)
             check(not any(v==text or len(v)>=4 and v in text for v in secrets))
+            if type(item) is str and item.startswith("https://"):
+                # URL representation is not a new secret classification boundary.
+                from urllib.parse import unquote,unquote_plus,urlsplit
+                parsed=urlsplit(item)
+                for decoded in (unquote(item),unquote_plus(parsed.query)):
+                    check(not any(v==decoded or len(v)>=4 and v in decoded for v in secrets))
     text=json.dumps(value,ensure_ascii=False,separators=(",",":"),allow_nan=False)
     check(not any(len(v)>=4 and v in text for v in secrets))

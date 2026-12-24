@@ -143,6 +143,7 @@ def document(result, profile=None):
         raw = _document_text(result)
         dom = BeautifulSoup(raw, "html.parser")
         dom._read_exact = raw
+        dom._read_origin = getattr(result,"final_url",None)
         return dom
     if mime == "text/plain":
         return _document_text(result).strip()
