@@ -228,7 +228,8 @@ def execute(client, session, operation, filters, *, limit=1024, incremental_cons
             scoped._read_run_budget=ResourceBudget(rule.get("quota"))
             scoped._read_decode_budget=scoped._read_run_budget
         result=_steps(scoped, session, run, rule, limit, incremental_consumer,
-                      resume_checkpoint=resume_checkpoint, rebuild_steps=rebuild_steps)
+                      resume_checkpoint=resume_checkpoint, rebuild_steps=rebuild_steps,
+                      delivery_mode=opened.get("read_delivery_v1") is True)
         flow_outcome=result.status
         return result
     finally:
@@ -245,7 +246,7 @@ def execute(client, session, operation, filters, *, limit=1024, incremental_cons
             raise SourceError("request_budget_authority_error")
 
 
-def _steps(client, session, run, rule, limit, incremental_consumer=None, *, resume_checkpoint=None, rebuild_steps=None):
+def _steps(client, session, run, rule, limit, incremental_consumer=None, *, resume_checkpoint=None, rebuild_steps=None, delivery_mode=False):
     bank = client.profile.profile
     expires = min(datetime.fromisoformat(rule["expires"]).timestamp(),
                   client._clock().timestamp() + 300)
@@ -257,7 +258,8 @@ def _steps(client, session, run, rule, limit, incremental_consumer=None, *, resu
         try:
             return run_plan(client, session, run, rule, expires, limit, detail,
                             incremental_consumer=incremental_consumer,
-                            resume_checkpoint=resume_checkpoint, rebuild_steps=rebuild_steps)
+                            resume_checkpoint=resume_checkpoint, rebuild_steps=rebuild_steps,
+                            delivery_mode=delivery_mode)
         except SourceError as exc:
             failure = SourceError(exc.code, status_code=exc.status_code, network_attempts=exc.network_attempts,
                                   response_body_bytes=exc.response_body_bytes)

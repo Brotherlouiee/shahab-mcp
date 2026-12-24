@@ -48,12 +48,12 @@ def child(config,mode):
         rule=cfg['rule'];policy['reads']=[rule]
         if mode=='resume':rule['expires']=cfg['fresh_expiry']
         host_module.validate(policy,plan,loaded.profile,path,profile)
-        binding=ContinuationBinding(cfg['actor'],cfg['continuation'],cfg['first_session'] if mode=='writer' else cfg['second_session'],cfg.get('first_session') if mode=='resume' else None,cfg.get('first_run') if mode=='resume' else None)
+        binding=ContinuationBinding(cfg['actor'],cfg['continuation'],cfg['first_session'] if mode=='writer' else cfg['second_session'],cfg.get('first_session') if mode=='resume' else None,cfg.get('first_run') if mode=='resume' else None,delivered_through=cfg.get('delivered_through') if mode=='resume' else None)
         host=DurableHost(policy,root/'audit.jsonl',60,loaded=loaded,checkpoint_store=make_store(),binding=binding)
         provider=host_module.Provider(host.channel()); source=SourceClient(loaded)
         adapter=GenericBankAdapter(loaded,client=source,authorization_provider=provider);adapter.session_id=binding.session
         try:
-            result=adapter._read_contract('public_search',{})
+            result=adapter._read_contract('public_search',{},limit=cfg['limit'] if mode=='writer' else 1024)
             info=dict(status=result.status,rows=[x['code'] for x in result.data['items']],run=policy['run_id'],session=binding.session,requests=host.requests,used=host.used,settled=not host.active and host.reserved==0,freshness=result.freshness,
                 sources=[{k:v for k,v in x.items() if k in ('http_status','status_code','status','response_body_bytes','freshness','continued_after_parent_sha256','continuation_v1')} for x in result.sources])
             print(json.dumps(info),flush=True)
@@ -77,15 +77,15 @@ def main():
     assert oracle==[str(x) for x in range(1,52)]
     with tempfile.TemporaryDirectory(prefix='p16_l1_parent_') as td:
         root=Path(td);_,_,_,_,_,rule=setup(root)
-        cfg=dict(rule=rule,actor=uuid.uuid4().hex,continuation=uuid.uuid4().hex,first_session=uuid.uuid4().hex,second_session=uuid.uuid4().hex,fresh_expiry=(datetime.fromisoformat(rule['expires'])-timedelta(seconds=5)).isoformat())
+        cfg=dict(rule=rule,limit=21,actor=uuid.uuid4().hex,continuation=uuid.uuid4().hex,first_session=uuid.uuid4().hex,second_session=uuid.uuid4().hex,fresh_expiry=(datetime.fromisoformat(rule['expires'])-timedelta(seconds=5)).isoformat())
         p=root/'binding.json';p.write_text(json.dumps(cfg));args=[sys.executable,str(Path(__file__).resolve()),'child',str(p)]
         with subprocess.Popen(args+['writer'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True) as proc:
             try:
                 ready=queue.Queue(maxsize=1);threading.Thread(target=lambda:ready.put(proc.stdout.readline()),daemon=True).start();line=ready.get(timeout=60)
                 if not line:raise RuntimeError('writer failed: '+proc.stderr.read())
                 first=json.loads(line);print('L1_FIRST',json.dumps(first),flush=True)
-                assert first['status']=='partial' and first['rows']==oracle[:40] and first['settled'] and first['requests']==2 and first['freshness']=='live'
-                cfg['first_run']=first['run'];p.write_text(json.dumps(cfg));proc.kill();proc.wait(timeout=15)
+                assert first['status']=='partial' and first['rows']==oracle[:cfg['limit']] and first['settled'] and first['requests']==2 and first['freshness']=='live'
+                cfg['first_run']=first['run'];cfg['delivered_through']=len(first['rows']);p.write_text(json.dumps(cfg));proc.kill();proc.wait(timeout=15)
             finally:
                 if proc.poll() is None:proc.kill();proc.wait(timeout=15)
         proc=subprocess.run(args+['resume'],capture_output=True,text=True,timeout=60)
@@ -93,7 +93,7 @@ def main():
         second=json.loads(proc.stdout);print('L1_RESUME',json.dumps(second),flush=True)
         assert proc.returncode==0 and second['status']=='ok' and first['rows']+second['rows']==oracle and second['requests']==1 and second['settled'] and second['freshness']=='live'
         assert first['run']!=second['run'] and first['session']!=second['session']
-        print('P16_L1_F03_PASS_51_RECORDS_3_DISPATCHES',flush=True)
+        print('P16_L1_F01_F03_PASS_51_RECORDS_3_DISPATCHES',flush=True)
 
 
 if __name__=='__main__':

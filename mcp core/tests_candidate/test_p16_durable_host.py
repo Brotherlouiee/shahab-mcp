@@ -54,15 +54,15 @@ def child(config_file, port, ca, mode):
         policy, plan, loaded, path, profile = fixture(root)
         policy["version"] = 4
         policy["reads"] = [config["rule"]]
-        if mode != "writer" and config.get("fresh_expiry"):
+        if mode not in ("writer","writer_unpublished") and config.get("fresh_expiry"):
             config["rule"]["expires"] = config["fresh_expiry"]
-        if mode != "writer" and config.get("fresh_budget") is not None:
+        if mode not in ("writer","writer_unpublished") and config.get("fresh_budget") is not None:
             policy["requests"] = config["fresh_budget"]
-        if mode != "writer" and config.get("incompatible_rule"):
+        if mode not in ("writer","writer_unpublished") and config.get("incompatible_rule"):
             config["rule"]["pages"] += 1
         if mode == "budget_denied":
             policy["requests"] = 2
-        if mode == "writer":
+        if mode in ("writer","writer_unpublished"):
             binding = ContinuationBinding(config["actor"], config["continuation"], config["first_session"],
                                           rebuild_steps=tuple(config.get("rebuild_steps", ())))
         else:
@@ -70,7 +70,8 @@ def child(config_file, port, ca, mode):
                 config["continuation"], config["second_session"],
                 config["first_session"] if mode != "no_resume" else None,
                 config["first_run"] if mode != "no_resume" else None,
-                tuple(config.get("rebuild_steps", ())) if mode != "missing_rebuild" else ())
+                tuple(config.get("rebuild_steps", ())) if mode != "missing_rebuild" else (),
+                config.get("delivered_through") if mode not in ("no_resume","missing_delivery") else None)
         host_module.validate(policy, plan, loaded.profile, path, profile)
         host = DurableHost(policy, root/"audit.jsonl", 60, loaded=loaded,
                            checkpoint_store=make_store(), binding=binding)
@@ -105,9 +106,14 @@ def child(config_file, port, ca, mode):
         adapter = GenericBankAdapter(loaded, client=client, authorization_provider=provider)
         adapter.session_id = binding.session
         try:
-            result = search(adapter)
-        except SourceError:
-            print(json.dumps({"status":"denied", "requests":host.requests}), flush=True)
+            if "limit" in config:
+                result = adapter._read_contract("branches", paging_tests.FILTERS, limit=config["limit"])
+            else:
+                result = search(adapter)
+        except SourceError as e:
+            denied={"status":"denied", "requests":host.requests}
+            if mode=="writer":denied.update(code=e.code,diagnostic=getattr(e,"diagnostic",None))
+            print(json.dumps(denied), flush=True)
             if mode != "writer":
                 host.close()
                 return
@@ -124,8 +130,11 @@ def child(config_file, port, ca, mode):
                 raise RuntimeError("sensitive value leaked in result")
             if any(forbidden in f.read_bytes() for f in root.rglob("*") if f.is_file()):
                 raise RuntimeError("sensitive value leaked in evidence")
-        if mode == "writer":
-            print(json.dumps(result_doc), flush=True)
+        if mode in ("writer","writer_unpublished"):
+            if mode=="writer_unpublished":
+                # Witness completed Core/Host settlement, do not deliver rows to consumer.
+                print(json.dumps(dict(run=policy["run_id"],session=binding.session,requests=host.requests,settled=result_doc["settled"],committed_not_delivered=True)),flush=True)
+            else:print(json.dumps(result_doc), flush=True)
             # Parent forcibly terminates this actual Host process. Do not call
             # shutdown or copy state to the next process.
             sys.stdin.read()
@@ -250,7 +259,7 @@ class DurableActualHostTests(unittest.TestCase):
                     self.assertEqual(first["rows"],ORACLE[:2])
                     self.assertTrue(first["settled"])
                     self.assertEqual(first["requests"],2)
-                    config["first_run"]=first["run"]
+                    config["first_run"]=first["run"];config["delivered_through"]=len(first["rows"])
                     path.write_text(json.dumps(config))
                     proc.kill()
                     proc.wait(timeout=10)
@@ -263,7 +272,7 @@ class DurableActualHostTests(unittest.TestCase):
             if os.environ.get("P16_TEST_RESTART_CLUSTER") == "1":
                 restart_test_cluster()
                 print("P16_HOST_CHECKPOINT_POSTGRES_RESTART_OBSERVED",flush=True)
-            for denial in ("no_resume","other_actor","wrong_bank","wrong_contract","budget_denied"):
+            for denial in ("no_resume","other_actor","wrong_bank","wrong_contract","budget_denied","missing_delivery"):
                 rejected=subprocess.run(args+[denial],check=True,capture_output=True,text=True,timeout=20)
                 self.assertEqual(json.loads(rejected.stdout),dict(status="denied",requests=0),rejected.stderr)
                 self.assertEqual(len(received),2)
@@ -309,7 +318,7 @@ class DurableActualHostTests(unittest.TestCase):
                     line=ready.get(timeout=60)
                     if not line:self.fail("writer failed: "+proc.stderr.read())
                     first=json.loads(line);self.assertEqual(first["rows"],ORACLE[:2])
-                    self.assertTrue(first["settled"]);config["first_run"]=first["run"];path.write_text(json.dumps(config))
+                    self.assertTrue(first["settled"]);config["first_run"]=first["run"];config["delivered_through"]=len(first["rows"]);path.write_text(json.dumps(config))
                     proc.kill();proc.wait(timeout=15)
                 finally:
                     if proc.poll() is None:proc.kill();proc.wait(timeout=15)
@@ -322,6 +331,36 @@ class DurableActualHostTests(unittest.TestCase):
                 self.assertNotEqual(resumed["status"],"denied",resumed)
                 self.assertEqual(first["rows"]+resumed["rows"],ORACLE)
                 self.assertEqual(len(received),3)
+    def _limit_probe(self, *, first_page_size=1, limit=1, terminal=False, unpublished=False):
+        make_store().migrate();received=[]
+        oracle=[dict(code=str(i),name='row'+str(i)) for i in range(1,first_page_size+3)]
+        def peer(body):
+            page=json.loads(body)["after"]
+            rows=oracle[:first_page_size] if page==1 else oracle[first_page_size+page-2:first_page_size+page-1]
+            return json.dumps(dict(items=[dict(id=x['code'],name=x['name']) for x in rows],next=page+1 if page<3 else None)).encode()
+        with tempfile.TemporaryDirectory(prefix="p16_v14_limit_") as td, server("1.0",received,peer) as (port,ca):
+            root=Path(td);policy,*_=fixture(root);rule=configure(policy)
+            if terminal:rule["pages"]=3
+            cfg=dict(rule=rule,actor=uuid.uuid4().hex,continuation=uuid.uuid4().hex,first_session=uuid.uuid4().hex,second_session=uuid.uuid4().hex,limit=limit)
+            path=root/"binding.json";path.write_text(json.dumps(cfg));args=[sys.executable,str(Path(__file__).resolve()),"child",str(path),str(port),str(ca)]
+            with subprocess.Popen(args+["writer_unpublished" if unpublished else "writer"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True) as proc:
+                try:
+                    ready=queue.Queue(maxsize=1);threading.Thread(target=lambda:ready.put(proc.stdout.readline()),daemon=True).start();line=ready.get(timeout=60)
+                    if not line:self.fail("writer failed: "+proc.stderr.read())
+                    first=json.loads(line);print('V14_F01_FIRST',first,flush=True)
+                    if unpublished:self.assertTrue(first.get('committed_not_delivered'));self.assertNotIn('rows',first)
+                    else:self.assertEqual(first.get('rows'),oracle[:limit],first)
+                    self.assertTrue(first['settled']);cfg['first_run']=first['run'];cfg['delivered_through']=len(first.get('rows',[]));cfg.pop('limit');path.write_text(json.dumps(cfg));proc.kill();proc.wait(timeout=15)
+                finally:
+                    if proc.poll() is None:proc.kill();proc.wait(timeout=15)
+            res=subprocess.run(args+["resume"],check=True,capture_output=True,text=True,timeout=60);second=json.loads(res.stdout);print('V14_F01_RESUME',second,flush=True)
+            self.assertEqual(first.get('rows',[])+second.get('rows',[]),oracle)
+            self.assertEqual(len(received),3)
+    def test_v14_limit_page_boundary(self): self._limit_probe()
+    def test_v14_limit_mid_page(self): self._limit_probe(first_page_size=2)
+    def test_v14_terminal_limit(self): self._limit_probe(first_page_size=2,limit=4,terminal=True)
+    def test_v14_committed_not_delivered(self): self._limit_probe(limit=3,terminal=True,unpublished=True)
+
     def test_v14_fresh_expiry(self): self._fresh_rule_probe(fresh_expiry=True)
     def test_v14_reduced_budget(self): self._fresh_rule_probe(fresh_budget=3)
     def test_v14_incompatible_rule(self): self._fresh_rule_probe(incompatible_rule=True)
@@ -345,7 +384,7 @@ class DurableActualHostTests(unittest.TestCase):
                     if not line:self.fail("writer failed: "+proc.stderr.read())
                     first=json.loads(line);self.assertEqual(first["status"],"partial",first);self.assertEqual(first["rows"],ORACLE[:2])
                     self.assertTrue(first["settled"]);self.assertEqual(first["requests"],3)
-                    config["first_run"]=first["run"];path.write_text(json.dumps(config));proc.kill();proc.wait(timeout=10)
+                    config["first_run"]=first["run"];config["delivered_through"]=len(first["rows"]);path.write_text(json.dumps(config));proc.kill();proc.wait(timeout=10)
                 finally:
                     if proc.poll() is None:proc.kill();proc.wait(timeout=10)
             self.assertEqual(received,[("prepare",None),("page",1),("page",2)])

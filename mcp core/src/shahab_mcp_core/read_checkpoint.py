@@ -74,7 +74,7 @@ def public_state_commitment(rule, stored):
 
 
 def make(*, bank_id, session_id, run, rule, page, seen_pages, rows, sources,
-         parent, expires, committed_pages, rebuild=None):
+         parent, expires, committed_pages, rebuild=None, delivery=None):
     check(rule.get("paging") and rule["paging"].get("version") == 2)
     check(type(committed_pages) is int and committed_pages > 0)
     payload = {
@@ -95,6 +95,9 @@ def make(*, bank_id, session_id, run, rule, page, seen_pages, rows, sources,
         "expires": expires,
         "committed_pages": committed_pages,
     }
+    if delivery is not None:
+        check_delivery(delivery, rows)
+        payload["delivery_v1"] = delivery
     if rebuild is not None:
         check(set(rebuild) == {"steps", "public_state_sha256"})
         rebuild_plan(rule, rebuild["steps"])
@@ -102,11 +105,22 @@ def make(*, bank_id, session_id, run, rule, page, seen_pages, rows, sources,
     return {"payload": payload, "digest": digest(payload)}
 
 
+def check_delivery(delivery, rows):
+    """Record the possible delivery boundary, not a claim of delivery."""
+    check(type(delivery) is dict and set(delivery) == {"acknowledged", "offered", "terminal"}
+          and type(delivery["acknowledged"]) is int and type(delivery["offered"]) is int
+          and 0 <= delivery["acknowledged"] <= delivery["offered"] <= len(rows)
+          and type(delivery["terminal"]) is bool)
+
+
 def restore(grant, *, bank_id, session_id, run, rule, now):
     """Validate the fresh Host grant before any request can be dispatched."""
     fields = {"explicit", "approved", "run", "previous_run", "checkpoint"}
-    check(type(grant) is dict and set(grant) in (fields, fields | {"previous_session", "session"},
-          fields | {"previous_session", "session", "rebuild_steps"}))
+    check(type(grant) is dict)
+    grant_fields=set(grant)
+    extras=grant_fields-fields
+    check(fields <= grant_fields and (not extras or
+          {"previous_session", "session"} <= extras <= {"previous_session", "session", "rebuild_steps", "delivered_through"}))
     previous_session = grant.get("previous_session", session_id)
     if "previous_session" in grant:
         # Only the trusted Host may supply this internal, freshly admitted
@@ -123,9 +137,7 @@ def restore(grant, *, bank_id, session_id, run, rule, now):
                       "parent", "expires", "committed_pages"}
     # Legacy envelopes keep exact rule identity. The optional semantic field
     # belongs to the Host-owned payload, not the public resume arguments.
-    check(set(payload) in (payload_fields, payload_fields | {"rebuild_v1"},
-                           payload_fields | {"semantic_rule_sha256"},
-                           payload_fields | {"semantic_rule_sha256", "rebuild_v1"}))
+    check(payload_fields <= set(payload) <= payload_fields | {"rebuild_v1", "semantic_rule_sha256", "delivery_v1"})
     check(payload["version"] == 1 and payload["run"] == grant["previous_run"]
           and payload["run"] != run)
     check(payload["bank_id"] == bank_id and payload["session_id"] == previous_session)
@@ -154,4 +166,13 @@ def restore(grant, *, bank_id, session_id, run, rule, now):
     else:
         check("rebuild_v1" not in payload and "rebuild_steps" not in grant)
     check(payload["seen_pages"] and payload["page"]==payload["seen_pages"][-1])
+    if "delivery_v1" in payload:
+        delivery=payload["delivery_v1"]
+        check_delivery(delivery,payload["rows"])
+        count=grant.get("delivered_through")
+        # The trusted fresh Host must know what the consumer actually observed.
+        # Ambiguous delivery must not be interpreted as acknowledged progress.
+        check(type(count) is int and delivery["acknowledged"] <= count <= delivery["offered"])
+    else:
+        check("delivered_through" not in grant)
     return payload

@@ -1042,7 +1042,7 @@ def next_links(lines):
 
 
 def run_plan(client, session, run, rule, expires, limit, detail, incremental_consumer=None,
-             resume_checkpoint=None, rebuild_steps=None):
+             resume_checkpoint=None, rebuild_steps=None, delivery_mode=False):
     from .read_flow import dispatch
     from .models import response
     from . import read_checkpoint
@@ -1060,6 +1060,7 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
     rows, sources = [], []
     paging = rule["paging"]
     modern_paging = bool(paging and paging.get("version")==2)
+    delivery_mode = delivery_mode and modern_paging
     known={} if modern_paging else set()
     page = {"offset": 0, "page": 1, "cursor": None, "next_url":None,"keyset":paging.get("start")}[paging["kind"]] if paging else None
     seen_pages=[]
@@ -1076,9 +1077,13 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
     committed_pages=0
     prior_run=None
     already_committed=0
+    prior_committed_count=0
     resume_parent=None
     rebuild = None
     expected_public = None
+    terminal = False
+    delivered_prefix = []
+    committed_snapshot = []
     if rebuild_steps is not None:
         read_checkpoint.rebuild_plan(rule,rebuild_steps)
     active_checkpoint_digest=(resume_checkpoint["checkpoint"]["digest"]
@@ -1100,7 +1105,14 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
         parent=payload["parent"]
         resume_parent=payload["parent"]
         committed_pages=payload["committed_pages"]
-        already_committed=len(rows)
+        prior_committed_count=len(rows)
+        already_committed=(resume_checkpoint["delivered_through"] if "delivery_v1" in payload else len(rows))
+        if delivery_mode:
+            check("delivery_v1" in payload)
+            terminal=payload["delivery_v1"]["terminal"]
+            rebuild=payload.get("rebuild_v1")
+            delivered_prefix=[row.copy() for row in rows[:already_committed]]
+            committed_snapshot=[row.copy() for row in rows]
         prior_run=payload["run"]
         for index,row in enumerate(rows):
             identity=read_paging.identity_key(paging,row)
@@ -1108,9 +1120,41 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
             known[identity]=index
         if paging["kind"]=="cursor" and page is not None:
             secrets.add(page)
+    def verify_rows():
+        if rule["result"].get("version")==2:
+            from .read_projection import check_no_secrets
+            check_no_secrets(rows,secrets)
+        else:
+            for row in rows:
+                for value in row.values():
+                    check(not any(v == str(value) or (len(v) >= 4 and v in str(value)) for v in secrets))
+
+    def persist(position, positions, pages, *, finished=False):
+        nonlocal active_checkpoint_digest, committed_snapshot
+        verify_rows()
+        check(rows[:already_committed]==delivered_prefix)
+        checkpoint=read_checkpoint.make(bank_id=client.profile.profile.bank_id,session_id=session,run=run,rule=rule,
+            page=position,seen_pages=positions,rows=rows,sources=sources,parent=parent,expires=expires,
+            committed_pages=pages,rebuild=rebuild,delivery=dict(acknowledged=already_committed,
+                offered=min(len(rows),already_committed+limit),terminal=finished))
+        if not client.budget_authority.commit_read_checkpoint(session_id=session,run=run,contract=rule["contract"],
+                consumed_digest=active_checkpoint_digest,checkpoint=checkpoint):
+            raise SourceError("checkpoint_commit_denied")
+        active_checkpoint_digest=checkpoint["digest"]
+        committed_snapshot=[row.copy() for row in rows]
+
     jar = client._http().cookies
     status = "partial"
-    for i in range(count(rule)):
+    buffered = delivery_mode and resume_checkpoint is not None and (terminal or len(rows)-already_committed>=limit)
+    if buffered:
+        if terminal and already_committed==len(rows):
+            if not client.budget_authority.commit_read_checkpoint(session_id=session,run=run,contract=rule["contract"],
+                    consumed_digest=active_checkpoint_digest,checkpoint=None):raise SourceError("checkpoint_commit_denied")
+            status="ok"
+        else:
+            persist(page,seen_pages,committed_pages,finished=terminal)
+            status="ok" if terminal and len(rows)-already_committed<=limit else "partial"
+    for i in range(0 if buffered else count(rule)):
         if rebuild_steps is not None and i==len(rule["steps"])-1:
             commitment=read_checkpoint.public_state_commitment(rule,stored)
             check(expected_public is None or expected_public==commitment)
@@ -1355,6 +1399,18 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
         if modern_paging:
             next_value=read_paging.continuation(paging,page,items,next_value)
             read_paging.merge(paging,rows,known,items)
+            if delivery_mode:
+                if next_value is None:
+                    persist(page,seen_pages or [page],committed_pages+1,finished=True)
+                    status="partial" if len(rows)-already_committed>limit else ("ok" if rows else status)
+                    break
+                marker=read_paging.marker(paging,next_value)
+                status="partial"
+                if marker in seen:break
+                persist(next_value,[*seen_pages,next_value],committed_pages+1)
+                if len(rows)-already_committed>=limit:break
+                seen_pages.append(next_value);seen.add(marker);page=next_value;committed_pages+=1
+                continue
             if next_value is None:
                 status="ok" if rows else status
                 if active_checkpoint_digest is not None:
@@ -1445,20 +1501,17 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
         seen.add(next_value)
         page = next_value
     check(now() < expires)
-    if rule["result"].get("version")==2:
-        from .read_projection import check_no_secrets
-        check_no_secrets(rows,secrets)
-    else:
-        for row in rows:
-            for value in row.values():
-                check(not any(v == str(value) or (len(v) >= 4 and v in str(value)) for v in secrets))
+    if delivery_mode:
+        # Never offer an uncommitted page's rows on an interrupted path.
+        rows=committed_snapshot
+    verify_rows()
     warnings=["incomplete_read"] if status=="partial" else []
     if resume_checkpoint is not None:
         for source in sources:
             source.pop("continuation_v1",None)
         if sources:
             sources[-1]["continuation_v1"]={"previous_run":prior_run,
-                                             "committed_records":already_committed,
+                                             "committed_records":prior_committed_count,
                                              "continued_after_parent_sha256":resume_parent}
     output_rows=rows[already_committed:] if resume_checkpoint is not None else rows
     return response(status, {"items": output_rows[:limit]}, sources=sources, freshness="live",warnings=warnings)

@@ -19,12 +19,15 @@ class ContinuationBinding:
     previous_session: str | None = None
     previous_run: str | None = None
     rebuild_steps: tuple[str, ...] = ()
+    delivered_through: int | None = None
 
     def __post_init__(self):
         if not (self.actor and self.continuation and self.session):
             raise ValueError("missing trusted binding")
         if bool(self.previous_session) != bool(self.previous_run) or self.previous_session == self.session:
             raise ValueError("invalid fresh-session binding")
+        if self.delivered_through is not None and (not self.previous_session or type(self.delivered_through) is not int or self.delivered_through<0):
+            raise ValueError("invalid trusted delivery boundary")
 
 
 class DurableHost(Host):
@@ -116,6 +119,8 @@ class DurableHost(Host):
                         session=self.binding.session, checkpoint=envelope)
                     if approved_rebuild:
                         grant["rebuild_steps"] = approved_rebuild
+                    if self.binding.delivered_through is not None:
+                        grant["delivered_through"] = self.binding.delivered_through
                     restore(grant, bank_id=a["bank_id"], session_id=a["session_id"], run=self.p["run_id"],
                             rule=rule, now=time.time())
                     self.read_checkpoints[key] = envelope
@@ -125,7 +130,10 @@ class DurableHost(Host):
                 if not result:
                     self._release(owner)
                     return False
+                result["read_delivery_v1"] = True
                 if bound_resume:
+                    if self.binding.delivered_through is not None:
+                        result["read_resume_v1"]["delivered_through"] = self.binding.delivered_through
                     result["read_resume_v1"].update(previous_session=self.binding.previous_session,
                                                     session=self.binding.session)
                     if approved_rebuild:
@@ -145,9 +153,22 @@ class DurableHost(Host):
             if (not state or self.active or self.reserved or
                 (envelope is not None and envelope.get("payload", {}).get("parent") != state.get("parent"))):
                 return False
+            if envelope is None:
+                current=self.read_checkpoints.get(self._keys.get(owner),{}).get("payload",{})
+                delivery=current.get("delivery_v1",{})
+                # A terminal checkpoint is not a delivered result. Consume only
+                # after the trusted fresh binding independently acknowledges all rows.
+                if (delivery.get("terminal") is not True or self.binding.delivered_through is None
+                        or self.binding.delivered_through!=len(current.get("rows",[]))):return False
             if envelope is not None:
-                if envelope.get("payload", {}).get("semantic_rule_sha256") != semantic_rule_digest(state["rule"]):
+                payload=envelope.get("payload", {})
+                if payload.get("semantic_rule_sha256") != semantic_rule_digest(state["rule"]):
                     return False
+                from shahab_mcp_core.read_checkpoint import check_delivery
+                try:
+                    check_delivery(payload.get("delivery_v1"),payload["rows"])
+                    if payload["delivery_v1"]["acknowledged"] != (self.binding.delivered_through or 0):return False
+                except (ValueError,TypeError,KeyError):return False
                 rebuild = envelope.get("payload", {}).get("rebuild_v1")
                 if self.binding.rebuild_steps:
                     if not isinstance(rebuild,dict) or rebuild.get("steps") != list(self.binding.rebuild_steps):
