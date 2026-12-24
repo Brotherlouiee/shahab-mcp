@@ -251,3 +251,73 @@ Direct Windows native positive: three independent Host/workers, actual TLS, comp
 Online L1 native: real documented GraphQL API read-only metadata query, explicit gzip response observed on HTTP/1.1. Actual SourceClient (no mock), 3 independent gated Host/worker generations, 3 HTTP 200 / live / settled, exact 51 public IDs. Verified persistent aggregate codec input 2903, output 17456, 3 native generations, managed peak 15449, Job native peak 64438272 and no orphan. Marker P16_L1_NATIVE_R2_PASS, private log v14-f05-native-public-l1.log. No bank profile, product Backend or tunnel touched. L10/L12 scoped online evidence; final version repeat required. F04 L07 and L08 real sensitive cursor/credential portability and L09 natural transport failure still not established; L2 blocked by different published runtime/GET candidate in official main startup reference blob 7d9c768911f50c5b1f7b230da5ef1dd3eaff1194, policy SHAHAB-STARTUP-M02-T09-R1. Activating P16 there would require excluded integration/owner approval.
 
 Native CI uses the existing P08 cgroup pattern solely in GitHub Linux runner and actual native test worker lane; the independent PostgreSQL service remains non-root. Windows executes the same native test module under Job Objects. No local host-wide services or privileges changed. Final acceptance awaits exact-source local and CI results and remaining explicitly blocked scenarios; do not promote partial to full P16 acceptance.
+
+## v1.4 - fixed-source acceptance evidence and remaining decisions
+
+**Disposition: PARTIAL; experimental candidate ready for owner review, not final P16 acceptance or product activation.** Tested code commit `55ad9b5a9686d55bc1f7b230da5ef1dd3eaff1194`, exact tree `a3d14da05f65dc1709d2fb56b3817d57d00bb68a`. Final documentation update only. P16 v1.3 original denominator 165 REQUIRED / 3 N/A and Q02 remain unchanged; no blanket status promotion. No merge, release, version activation, bank-profile modifications or Phase-1 use. Official main startup reference blob `7d9c768911f50c5b1f7b230da5ef1dd3eaff1194`, policy SHAHAB-STARTUP-M02-T09-R1, pins a different GET runtime candidate, not P16. L2 BLOCKED by excluded product integration/admission; no direct Launcher substitution or tunnel action.
+
+### Fixed version execution evidence
+
+| Environment | Result | Exact witness |
+|---|---|---|
+| Linux CI | 112/112 PASS | Run 51659520445, job 159685042345; 109 ordinary in 78.685s + 3 actual native cgroup in 19.361s; clean exact SHA, independent PG restart and stop |
+| Windows CI | 112/112 PASS | Same run, job 159685041957; 109 ordinary in 107.764s + 3 actual native Job Object in 24.296s; clean exact SHA, independent PG restart and stop |
+| Windows retained E local | first 110/112, two targeted retries 2/2 PASS; all 112 distinct cases passed on the same fixed tree across runs, not a clean single-run 112/112 | `v14-final-fixed.log`: 586.647s, 1 error + 1 failure. `v14-final-local-two-retry.log`: 46.526s, both PASS, identical tree, no source changes |
+
+Initial local failures preserved: test_r17_destination.DynamicDestination.test_host_denies_forged_scope_body_or_reserve subcase missing raised real Host IPC TimeoutError (3s mailbox policy). Native cumulative cap test first generation had one reservation, zero received bytes, incomplete receipt (11/31 codec encode only), native settlement rejected; no false successful settlement. With same exact tree both targeted retries passed; CI both passed. Earlier measured available memory ~634 MiB, retry 994672 KiB. Cause of both local interruptions is not conclusively established; timing/resource pressure is plausible but not promoted to confirmed causality. No operational timeout, TTL, capacity, or test assertions relaxed. All earlier CI/fixture failures remain historical evidence. Private local runner accidentally emptied by invalid newline while preparing extras; restored independently, already running interpreter and Git tree were unaffected. No database or operational file was lost.
+
+### Final online and independent probes (same fixed runtime tree)
+
+- Final public GraphQL numeric paging/limit test: `v14-final-online-fixed-limit.log`, marker P16_L1_F01_F03_PASS_51_RECORDS_3_DISPATCHES. 21 delivered out of 40 committed, fresh session/expiry, 19 buffered + 11 new, exact 51 IDs, three HTTP 200 and settled.
+- Final pending online: `v14-final-online-fixed-pending.log`, P16_L1_F02_PENDING_PASS. Controlled kill after fence before second dispatch; accurate conservative reservation retained; 51 IDs, three actual dispatches/four charged reservations, independently observed pending and final accounting. Do not equate charged capacity with actual bytes.
+- Final native online: `v14-final-online-fixed-native.log`, P16_L1_NATIVE_R2_PASS. Real gzip public API, three gated Windows native generations: codec input 2903, output 17456, managed peak 15449, native Job peak 64888832 bytes, complete reconciled receipts and exact 51 IDs.
+- T19 independent actual Host revocation: `v14-final-online-fixed-revocation.log` and test driver `private/p16-v14-revocation.py` SHA256 `3445305A493906DFD42FD8D4B4712D990090B8D3D5BF15A7269329813E128459`. Revoked after one resumed TLS dispatch settled; subsequent reserve decision false, actual requests unchanged, checkpoint retained two rows and cumulative two requests. Marker P16_T19_CANDIDATE_HOST_REVOCATION_NO_FURTHER_DISPATCH. This is the candidate Host cancellation/revocation gate, not evidence of product C02 integration.
+- L04/L06 online multi-step: `v14-final-online-fixed-multistep.log` and driver `private/p16-v14-live-multistep.py` SHA256 `56E9718D8D4890EF41CE490F91E3726BFA76C427ECF7DE18F3DDA008F34CADDF`. Actual public GET character metadata returns species Human; exact approved PUBLIC binding used in actual GraphQL POST filter for public IDs. Three independent Hosts, 3+3+2 real HTTP 200 calls, fresh precondition re-read in each; killed first Host then independent PostgreSQL stop/start, marker P16_L1_INDEPENDENT_POSTGRES_RESTART_OBSERVED. All 86 independent oracle IDs in exact order, no duplicates/omissions, 3378+3391+2876 observed bytes, all settled/live. Marker P16_L1_MULTISTEP_PUBLIC_PASS_86_IDS_8_REQUESTS. Tests are private external drivers only, actual Core/Host runtime tree remained exactly a3d14da0 and clean; runtime source was not modified to obtain the results.
+
+Source reference for online read-only test contract: https://rickandmortyapi.com/documentation . CI raw logs/artifacts: https://github.com/Brotherlouiee/shahab-mcp/actions/runs/51659520445 . Retained private raw logs live in the E-drive development root; credentials and raw private state never in Git. Final observed postmaster PID file absent and cluster stopped with data retained.
+
+### Findings and source review index
+
+| Finding | Final candidate result | Final source location at 55ad9b5 |
+|---|---|---|
+| F01 | PASS scoped | read_plan.py 1044, 1123-1157, 1406, 1508; read_checkpoint.py 92,128,136; bounded delivery/terminal acknowledgment and secret-before-persist |
+| F02 | PASS scoped | p16_checkpoint_store.py 156,179,214; p16_durable_host.py 95,110,168,301,311; exact authorization, uncertainty accounting, fail-closed unresolved native |
+| F03 | PASS scoped | read_checkpoint.py 21,38,136; Host 95-168; stable semantic identity, independent ceiling check, prior expiry/limits maintained |
+| F04 | PARTIAL | read_checkpoint.py 57; read_plan.py 1123; public opaque and synthetic PUBLIC/SECRET/INTERNAL reconstruction evidenced, no assumption of sensitive cursor portability or unsafe replays; online opaque/sensitive not established |
+| F05 | PASS scoped | read_flow.py 219-228; p16_checkpoint_store.py 262; p16_durable_host.py native close and 297; resource_reconcile.py 6; test_host_authority.py 442. Exact native receipt, cumulative codec and wire accounting, no synthetic success after loss |
+
+Initial 15 PR37 file set was retrieved, changed sections and relevant execution/error/cleanup contracts reviewed: workflow, existing ledger, store, candidate Host, dev-cluster helper, dependency lock, runner, base Host/Provider, authorization, read_checkpoint, read_flow, read_plan, durable Host test, PG store test, R17 paging test. Additional files introduced in v1.4: public L1 driver, native R2 test and narrowly extended resource_reconcile. Source-path check and behavioral evidence cover the changed mechanisms; no claim of an independently completed exhaustive line-by-line review of unrelated unchanged legacy lines. Static dev helper at phase2_dev_postgres.py:130-149 has an untested partial provisioning failure path (role/password creation before database marker); normal independent create/reset/drop/restart exercised earlier, fault-injected recovery of partial role creation UNKNOWN. No speculative new infrastructure development or control relaxation.
+
+### Acceptance matrix on fixed runtime
+
+| Criterion | Result | Witness / limitation |
+|---|---|---|
+| T01/T02 | PASS | Real boundary and mid-page resume, exact local/online IDs and limit |
+| T03/T04/T05/T06 | PASS | Real Host cuts after response, fence, dispatch and SQL commit; explicit permission and conservative/settled accounting, no unauthorized retry |
+| T07 | PASS scoped | Known-not-delivered after commit recovered from terminal checkpoint with zero dispatch; ambiguous consumer delivery without trusted acknowledgement remains denied |
+| T08/T09/T10 | PASS | Fresh expiry, reduced outer/codec limits, incompatible rule/increase denial |
+| T11 | PASS offline | Independent public opaque cursor crosses real Host processes at genuine local TLS peer |
+| T12 | BLOCKED positive | Sensitive/session-bound opaque cursor without per-contract secure portability/rederivation policy correctly denied; no unsafe restoration claim |
+| T13/T14 | PASS scoped | Actual PUBLIC, SECRET/Cookie and INTERNAL synthetic reconstruction, reflected secret denied before persistence, missing reconstruction authority denied |
+| T15/T16 | PASS | Three native generations with verified cumulative codec 422/412 both OS, cap reduction, loss and zero-work terminal acknowledgement; online native receipts actual |
+| T17/T18/T19 | PASS scoped | Actual lease/replay, PostgreSQL restarts, actual candidate Host revocation before further reserve; not production C02 |
+| T20 | PASS CI; local instability documented | 112/112 Linux and Windows CI, local 110/112 initial + 2/2 same-source focused rechecks |
+
+AC01-AC05, AC06-AC08 (approved reconstruction shapes), AC09-AC12, AC13 (native verified candidate incl. resource ceilings/provenance/settlement), AC14 (tested secret values), AC15-AC18: supporting direct candidate evidence retained in v1.3 and v1.4 test records above; no elevation to production R28, C09.2/F03.4 or L3. AC16/18 exact cross-platform CI fixed version and local source identity. The broader T12 and L2 gaps prevent complete P16 claim; local initial run not represented as a clean full pass.
+
+| Online criterion | L1 state | Direct final evidence / remaining gap |
+|---|---|---|
+| L01 | PASS | 51/86 real paged IDs |
+| L02 | PASS | Controlled Host termination and actual continuation |
+| L03 | PASS | Fresh independent sessions/expiry/admission, no reuse of prior permission |
+| L04 | PASS | Real independent PostgreSQL restart between online Host generations |
+| L05 | PASS | Limit 21 of 40 committed, exact continuation to 51 |
+| L06 | PASS | Actual public GET-derived species, re-read each new session, 86 IDs and 8 real requests |
+| L07 | BLOCKED | No compatible verified public opaque cursor L1 source yet; Europe PMC form POST, Earth Search geo+json, SWAPI ConnectError, GitLab 403 source checks are not L1 execution |
+| L08 | BLOCKED | No verified real-service sensitive Cookie/Token continuation with compatible paging and approved fresh reconstruction; synthetic safe case only |
+| L09 | UNKNOWN | Controlled fault recovery online witnessed; no natural online transport failure under an active compatible candidate plan witnessed; source preflight HTTP403 is distinct |
+| L10 | PASS | Three actual public generations, native and multi-step engines |
+| L11 | PASS | Independent direct oracle of 51 and 86 IDs; exact order/no omissions or duplicate |
+| L12 | PASS scoped | Actual native resource receipts and cumulative cap, explicit pending charge; no authorization/budget reset |
+
+9/12 online criteria have direct evidence. Required owner decisions/remaining gates: (1) choose and explicitly approve per-contract session-bound opaque cursor secure rederivation under fresh read-only authority and existing resource budget, or verified non-credential portable cursor classification where real source evidence supports it; no raw sensitive cursor persistence or assumed portability; (2) real compatible online cursor and sensitive Cookie/Token source for L07/L08, no expansion of codec/media contract purely to pass test without approval; (3) witness natural online transport failure with candidate (or formally decide L09 disposition); (4) L2 only after separate approved product integration, not in this mission. User must accept PARTIAL or approve further bounded work; no further changes/merge performed. No sensitive raw artifact was committed; private probe scripts and result logs retained in E-drive independent environment with hashes above.
