@@ -10,6 +10,12 @@ on:
       - 'mcp core/src/shahab_mcp_core/read_flow.py'
       - 'mcp core/src/shahab_mcp_core/read_plan.py'
       - 'mcp core/scripts/test_host_authority.py'
+      - 'mcp core/scripts/p16_checkpoint_store.py'
+      - 'mcp core/scripts/p16_durable_host.py'
+      - 'mcp core/scripts/run_p16_postgres_tests.py'
+      - 'mcp core/scripts/requirements-p16-postgres-test.lock'
+      - 'mcp core/tests_candidate/test_p16_postgres_store.py'
+      - 'mcp core/tests_candidate/test_p16_durable_host.py'
       - 'mcp core/tests_candidate/test_r17_paging.py'
       - 'mcp core/tests_candidate/test_read_flow.py'
       - 'mcp core/requirements-0.2.7.dev13.lock'
@@ -34,18 +40,22 @@ jobs:
         working-directory: mcp core
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install existing pinned test dependencies
         run: |
           set -euo pipefail
-          python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock setuptools==84.2.1
+          python -m pip install -r requirements-0.2.7.dev13.lock -r scripts/requirements-post-optional-v2.lock -r scripts/requirements-post-legacy.lock -r scripts/requirements-post-formats.lock -r scripts/requirements-p16-postgres-test.lock setuptools==84.2.1
           python -m pip check
-      - name: Run R28 paging and Host flow regressions
+      - name: Run real isolated PostgreSQL, actual Host continuation and targeted regressions
+        env:
+          P16_ALLOW_ISOLATED_TEST: '1'
         run: |
           set -euo pipefail
-          python -I -B -c "import sys,unittest; sys.path[:0]=['src','scripts','tests_candidate']; suite=unittest.defaultTestLoader.loadTestsFromNames(['test_r17_paging','test_read_flow']); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())" 2>&1 | tee "$RUNNER_TEMP/p16-source-tests.log"
+          python -B scripts/run_p16_postgres_tests.py 2>&1 | tee "$RUNNER_TEMP/p16-source-tests.log"
       - name: Preserve test output
         if: always()
         uses: actions/upload-artifact@v4

@@ -15,7 +15,7 @@ import threading
 import unittest
 import uuid
 
-from sqlalchemy import create_engine, select, update
+from sqlalchemy import create_engine, event, select, update
 from sqlalchemy.engine import URL
 from sqlalchemy.pool import NullPool
 
@@ -53,6 +53,18 @@ def child(key, expiry):
         print("P16_CHILD_COMMITTED", flush=True)
         # Held lock must be released by process termination, not a clean close.
         sys.stdin.read()
+
+
+def atomic_child(key, expiry, action):
+    with make_store().acquire(key) as lease:
+        item=lease.read()
+        @event.listens_for(lease.conn, "commit")
+        def stop_before_commit(conn):
+            # This callback occurs after the real transactional UPDATE, but
+            # before database commit. Parent cuts this worker at that boundary.
+            print("P16_ATOMIC_COMMIT_BOUNDARY",flush=True)
+            sys.stdin.read()
+        lease.commit(item["digest"], envelope(float(expiry), "next") if action=="write" else None)
 
 
 class PostgreSQLStoreTests(unittest.TestCase):
@@ -110,6 +122,23 @@ class PostgreSQLStoreTests(unittest.TestCase):
             with self.assertRaises(CheckpointDenied):
                 lease.read()
 
+    def test_kill_during_update_and_consumption_rolls_back(self):
+        for action in ("write", "consume"):
+            with self.subTest(action=action):
+                key=digest(uuid.uuid4().hex)
+                prior=envelope(self.expiry,"before")
+                with self.store.acquire(key) as lease:lease.commit(None,prior)
+                cmd=[sys.executable,str(pathlib.Path(__file__).resolve()),"atomic",key,str(self.expiry),action]
+                with subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True) as proc:
+                    try:
+                        ready=queue.Queue(maxsize=1)
+                        reader=threading.Thread(target=lambda:ready.put(proc.stdout.readline().strip()),daemon=True)
+                        reader.start();self.assertEqual(ready.get(timeout=10),"P16_ATOMIC_COMMIT_BOUNDARY")
+                        proc.kill();proc.wait(timeout=10);self.assertNotEqual(proc.returncode,0)
+                    finally:
+                        if proc.poll() is None:proc.kill();proc.wait(timeout=10)
+                with self.store.acquire(key) as lease:self.assertEqual(lease.read(),prior)
+
     def test_wrong_target_denies_before_schema_work(self):
         with self.assertRaises(CheckpointDenied):
             make_store(marker="intentionally_wrong_target").migrate()
@@ -134,5 +163,7 @@ class PostgreSQLStoreTests(unittest.TestCase):
 if __name__ == "__main__":
     if len(sys.argv) == 4 and sys.argv[1] == "child":
         child(sys.argv[2], sys.argv[3])
+    elif len(sys.argv)==5 and sys.argv[1]=="atomic":
+        atomic_child(*sys.argv[2:])
     else:
         unittest.main()

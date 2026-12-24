@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import http.server
+import os
 import http.client
 import socket
 import ssl
@@ -27,6 +28,7 @@ from shahab_mcp_core.source import SourceClient, SourceError
 from shahab_mcp_core import read_wire
 import test_host_authority as host_module
 from test_p16_postgres_store import make_store
+from sqlalchemy import text
 from test_read_flow import fixture, search
 import test_r17_paging as paging_tests
 from test_wire import server, wire, certificate
@@ -181,6 +183,23 @@ def multi_configure(policy, *, secret):
     return rule
 
 
+def restart_test_cluster():
+    """Only the independently initialized and guarded P16 test cluster."""
+    store=make_store()
+    data=Path(os.environ["P16_TEST_DATA_DIRECTORY"]).resolve()
+    binary=Path(os.environ["P16_TEST_PG_BINDIR"])/("pg_ctl.exe" if os.name=="nt" else "pg_ctl")
+    log=Path(os.environ["P16_TEST_PG_LOG"])
+    with store.engine.connect() as conn:
+        store._guard(conn)
+        before=conn.execute(text("SELECT pg_postmaster_start_time()")).scalar_one()
+    subprocess.run([str(binary),"-D",str(data),"-w","stop","-m","fast"],check=True,capture_output=True,timeout=30)
+    subprocess.run([str(binary),"-D",str(data),"-l",str(log),"-w","start"],check=True,capture_output=True,timeout=30)
+    with store.engine.connect() as conn:
+        store._guard(conn)
+        after=conn.execute(text("SELECT pg_postmaster_start_time()")).scalar_one()
+    if after <= before:raise AssertionError("independent PostgreSQL restart not observed")
+
+
 class DurableActualHostTests(unittest.TestCase):
     def test_two_independent_hosts_real_peer_and_fresh_session(self):
         make_store().migrate()
@@ -220,6 +239,10 @@ class DurableActualHostTests(unittest.TestCase):
                     if proc.poll() is None:
                         proc.kill()
                         proc.wait(timeout=10)
+            # Required in the isolated CI harness; never restart an ambient server.
+            if os.environ.get("P16_TEST_RESTART_CLUSTER") == "1":
+                restart_test_cluster()
+                print("P16_HOST_CHECKPOINT_POSTGRES_RESTART_OBSERVED",flush=True)
             for denial in ("no_resume","other_actor","budget_denied"):
                 rejected=subprocess.run(args+[denial],check=True,capture_output=True,text=True,timeout=20)
                 self.assertEqual(json.loads(rejected.stdout),dict(status="denied",requests=0),rejected.stderr)
