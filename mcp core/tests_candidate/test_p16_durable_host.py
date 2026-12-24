@@ -164,7 +164,7 @@ def child(config_file, port, ca, mode):
 
 
 @contextmanager
-def multi_peer(received, *, secret=False, changed_public=False):
+def multi_peer(received, *, secret=False, changed_public=False, reflect_secret=False):
     with tempfile.TemporaryDirectory() as td:
         ca,key=certificate(Path(td))
         preparations=[]
@@ -193,7 +193,7 @@ def multi_peer(received, *, secret=False, changed_public=False):
                     or (secret and self.headers.get("Cookie") != "sid="+preparations[-1])):
                     self.send_error(403); return
                 page=body["after"]; row=ORACLE[page-1]; received.append(("page",page))
-                self.send_json(dict(items=[dict(id=row["code"],name=row["name"])],next=page+1 if page<3 else None))
+                self.send_json(dict(items=[dict(id=row["code"],name=preparations[-1] if reflect_secret else row["name"])],next=page+1 if page<3 else None))
         srv=http.server.HTTPServer(("127.0.0.1",0),Handler)
         context=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); context.load_cert_chain(ca,key)
         srv.socket=context.wrap_socket(srv.socket,server_side=True)
@@ -429,6 +429,81 @@ class DurableActualHostTests(unittest.TestCase):
     def test_v14_pending_during_commit(self): self._pending_probe('during_commit')
     def test_v14_pending_budget_no_reset(self): self._pending_probe('after_fence',budget_denied=True)
 
+    def _opaque_cursor_probe(self, *, sensitive=False):
+        make_store().migrate();received=[]
+        cursors=['public:position-1','public:position-2','public:position-3']
+        def peer(body):
+            at=cursors.index(json.loads(body)['after']);row=ORACLE[at]
+            return json.dumps(dict(items=[dict(id=row['code'],name=row['name'])],next=cursors[at+1] if at<2 else None)).encode()
+        with tempfile.TemporaryDirectory(prefix='p16_v14_cursor_') as td, server('1.0',received,peer) as (port,ca):
+            root=Path(td);policy,*_=fixture(root)
+            rule=multi_configure(policy,secret=True) if sensitive else configure(policy)
+            rule['paging'].update(kind='cursor',start=cursors[0])
+            rule['steps'][-1]['codec']['schema']['properties']['position']=dict(type='string')
+            cfg=dict(rule=rule,actor=uuid.uuid4().hex,continuation=uuid.uuid4().hex,first_session=uuid.uuid4().hex,second_session=uuid.uuid4().hex)
+            if sensitive:cfg['rebuild_steps']=['prepare']
+            path=root/'binding.json';path.write_text(json.dumps(cfg));args=[sys.executable,str(Path(__file__).resolve()),'child',str(path),str(port),str(ca)]
+            if sensitive:
+                res=subprocess.run(args+['writer'],capture_output=True,text=True,timeout=60)
+                out=json.loads(res.stdout);self.assertEqual(out['status'],'denied');self.assertEqual(out['requests'],0);self.assertEqual(received,[])
+                print('V14_F04_SENSITIVE_CURSOR_DENIED_ZERO_DISPATCH',flush=True);return
+            with subprocess.Popen(args+['writer'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True) as proc:
+                try:
+                    ready=queue.Queue(maxsize=1);threading.Thread(target=lambda:ready.put(proc.stdout.readline()),daemon=True).start();line=ready.get(timeout=60)
+                    if not line:self.fail('writer failed: '+proc.stderr.read())
+                    first=json.loads(line);self.assertEqual(first['rows'],ORACLE[:2]);self.assertTrue(first['settled']);cfg['first_run']=first['run'];cfg['delivered_through']=len(first['rows']);path.write_text(json.dumps(cfg));proc.kill();proc.wait(timeout=15)
+                finally:
+                    if proc.poll() is None:proc.kill();proc.wait(timeout=15)
+            res=subprocess.run(args+['resume'],check=True,capture_output=True,text=True,timeout=60);second=json.loads(res.stdout)
+            self.assertEqual(first['rows']+second['rows'],ORACLE);self.assertTrue(second['settled']);self.assertEqual([json.loads(body)['after'] for _,body in received],cursors)
+            self.assertNotEqual(first['session'],second['session']);print('V14_F04_INDEPENDENT_OPAQUE_CURSOR_PASS',flush=True)
+    def test_v14_independent_opaque_cursor(self): self._opaque_cursor_probe()
+    def test_v14_unapproved_sensitive_cursor(self): self._opaque_cursor_probe(sensitive=True)
+    def test_v14_reflected_secret_not_committed(self):
+        make_store().migrate();received=[]
+        with tempfile.TemporaryDirectory(prefix='p16_v14_reflect_') as td,multi_peer(received,secret=True,reflect_secret=True) as (port,ca,preparations):
+            root=Path(td);policy,*_=fixture(root);rule=multi_configure(policy,secret=True)
+            cfg=dict(rule=rule,actor=uuid.uuid4().hex,continuation=uuid.uuid4().hex,first_session=uuid.uuid4().hex,second_session=uuid.uuid4().hex,rebuild_steps=['prepare'],sensitive_fixture=True)
+            path=root/'binding.json';path.write_text(json.dumps(cfg));args=[sys.executable,str(Path(__file__).resolve()),'child',str(path),str(port),str(ca),'writer']
+            res=subprocess.run(args,capture_output=True,text=True,timeout=60);out=json.loads(res.stdout)
+            self.assertEqual(out['status'],'denied');self.assertEqual(out['requests'],2)
+            key=digest(dict(actor=cfg['actor'],continuation=cfg['continuation'],bank='alpha',operation=rule['operation'],contract=rule['contract'],filters=rule['filters'],rule=semantic_rule_digest(rule)))
+            with make_store().acquire(key) as lease:
+                rec=lease.read_record(allow_pending=True);self.assertEqual(rec['envelope']['payload']['rows'],[])
+                self.assertNotIn(preparations[0],json.dumps(rec));self.assertTrue(rec['pending'])
+            self.assertNotIn(preparations[0],res.stdout+res.stderr);print('V14_F04_SECRET_REFLECTION_BLOCKED_BEFORE_CHECKPOINT',flush=True)
+
+    def test_v14_expired_cursor_denies_without_reset(self):
+        make_store().migrate();received=[];expired=threading.Event()
+        tokens=['position-first','position-second','position-third']
+        with tempfile.TemporaryDirectory(prefix='p16_v14_expired_') as td:
+            root=Path(td);ca,keyfile=certificate(root)
+            class Handler(http.server.BaseHTTPRequestHandler):
+                protocol_version='HTTP/1.0'
+                def log_message(self,*a):pass
+                def do_POST(self):
+                    body=json.loads(read_wire.decode(self.rfile.read(int(self.headers['Content-Length'])),['gzip'],4096,100));token=body['after'];received.append(token)
+                    if expired.is_set():self.send_error(410);return
+                    at=tokens.index(token);row=ORACLE[at];raw=read_wire.encode(json.dumps(dict(items=[dict(id=row['code'],name=row['name'])],next=tokens[at+1] if at<2 else None)).encode(),['deflate','gzip'])
+                    self.send_response(200);self.send_header('Content-Type','application/json');self.send_header('Content-Encoding','deflate, gzip');self.send_header('Content-Length',str(len(raw)));self.end_headers();self.wfile.write(raw)
+            srv=http.server.HTTPServer(('127.0.0.1',0),Handler);tls=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);tls.load_cert_chain(ca,keyfile);srv.socket=tls.wrap_socket(srv.socket,server_side=True)
+            thread=threading.Thread(target=srv.serve_forever,daemon=True);thread.start()
+            try:
+                policy,*_=fixture(root);rule=configure(policy);rule['paging'].update(kind='cursor',start=tokens[0]);rule['steps'][0]['codec']['schema']['properties']['position']=dict(type='string')
+                cfg=dict(rule=rule,actor=uuid.uuid4().hex,continuation=uuid.uuid4().hex,first_session=uuid.uuid4().hex,second_session=uuid.uuid4().hex)
+                path=root/'binding.json';path.write_text(json.dumps(cfg));args=[sys.executable,str(Path(__file__).resolve()),'child',str(path),str(srv.server_port),str(ca)]
+                with subprocess.Popen(args+['writer'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True) as proc:
+                    try:
+                        ready=queue.Queue(maxsize=1);threading.Thread(target=lambda:ready.put(proc.stdout.readline()),daemon=True).start();line=ready.get(timeout=60)
+                        if not line:self.fail('writer failed: '+proc.stderr.read())
+                        first=json.loads(line);self.assertEqual(first['rows'],ORACLE[:2]);self.assertTrue(first['settled']);cfg['first_run']=first['run'];cfg['delivered_through']=2;path.write_text(json.dumps(cfg));proc.kill();proc.wait(timeout=15)
+                    finally:
+                        if proc.poll() is None:proc.kill();proc.wait(timeout=15)
+                expired.set();res=subprocess.run(args+['resume'],check=True,capture_output=True,text=True,timeout=60);out=json.loads(res.stdout)
+                self.assertEqual(out['status'],'denied');self.assertEqual(received,tokens);print('V14_F04_EXPIRED_CURSOR_HTTP410_NO_START_REPLAY',flush=True)
+            finally:srv.shutdown();srv.server_close();thread.join()
+
+
     def test_v14_limit_page_boundary(self): self._limit_probe()
     def test_v14_limit_mid_page(self): self._limit_probe(first_page_size=2)
     def test_v14_terminal_limit(self): self._limit_probe(first_page_size=2,limit=4,terminal=True)
@@ -441,13 +516,14 @@ class DurableActualHostTests(unittest.TestCase):
     def test_two_independent_hosts_real_peer_and_fresh_session(self): self.single_case()
     def test_cumulative_wire_quota_is_not_reset_by_resume(self): self.single_case(quota_exhausted=True)
 
-    def multi_case(self, *, secret=False, changed_public=False):
+    def multi_case(self, *, secret=False, changed_public=False, internal=False):
         make_store().migrate()
         received=[]
         with tempfile.TemporaryDirectory(prefix="p16_multi_parent_") as td, multi_peer(received,secret=secret,changed_public=changed_public) as (port,ca,preparations):
             root=Path(td); policy,*_=fixture(root)
             config=dict(rule=multi_configure(policy,secret=secret),actor=uuid.uuid4().hex,continuation=uuid.uuid4().hex,
                         first_session=uuid.uuid4().hex,second_session=uuid.uuid4().hex,rebuild_steps=["prepare"],sensitive_fixture=secret)
+            if internal:config['rule']['steps'][-1]['bindings'][0]['class']='INTERNAL'
             path=root/"binding.json";path.write_text(json.dumps(config))
             args=[sys.executable,str(Path(__file__).resolve()),"child",str(path),str(port),str(ca)]
             with subprocess.Popen(args+["writer"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True) as proc:
@@ -482,6 +558,7 @@ class DurableActualHostTests(unittest.TestCase):
 
     def test_multi_public_reacquisition(self): self.multi_case()
     def test_multi_secret_reacquisition_without_persistence(self): self.multi_case(secret=True)
+    def test_v14_internal_reacquisition_without_persistence(self): self.multi_case(secret=True,internal=True)
     def test_changed_public_precondition_denies_before_next_page(self): self.multi_case(changed_public=True)
 
 
