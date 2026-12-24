@@ -21,10 +21,26 @@ def digest(value):
 def semantic_rule_digest(rule):
     """The authorized rule's operation semantics, excluding only fresh expiry.
 
-    All other rule fields, including quotas, limits, filters, state and steps,
-    remain exact. Outer Host request/byte budgets are independently reconciled.
+    Existing cumulative quota ceilings and R2 codec ceilings are also separated
+    from semantics; the durable Host independently enforces monotone reductions.
+    All other rule fields, limits, filters, state and steps remain exact.
     """
-    return digest({k: v for k, v in rule.items() if k != "expires"})
+    identity={k:v for k,v in rule.items() if k!="expires"}
+    # Only existing cumulative ceilings may decrease under a newly admitted
+    # Host policy. All step/memory/shape/identity constraints remain exact.
+    if "quota" in identity:identity["quota"]={k:"ceiling" for k in identity["quota"]}
+    if "resource_policy_v1" in identity:
+        identity["resource_policy_v1"]={k:v for k,v in identity["resource_policy_v1"].items()
+                                      if k not in ("codec_input_bytes_total","codec_output_bytes_total")}
+    return digest(identity)
+
+
+def cumulative_ceilings(rule):
+    value={}
+    if "quota" in rule:value.update({"wire_"+k:v for k,v in rule["quota"].items()})
+    if "resource_policy_v1" in rule:
+        value.update({k:rule["resource_policy_v1"][k] for k in ("codec_input_bytes_total","codec_output_bytes_total")})
+    return value
 
 
 def context(*, bank_id, session_id, rule, rule_sha256=None):
@@ -90,6 +106,7 @@ def make(*, bank_id, session_id, run, rule, page, seen_pages, rows, sources,
         "contract": rule["contract"],
         "rule_sha256": digest(rule),
         "semantic_rule_sha256": semantic_rule_digest(rule),
+        "cumulative_ceilings_v1": cumulative_ceilings(rule),
         "page": page,
         "seen_pages": list(seen_pages),
         "rows": rows,
@@ -140,7 +157,7 @@ def restore(grant, *, bank_id, session_id, run, rule, now):
                       "parent", "expires", "committed_pages"}
     # Legacy envelopes keep exact rule identity. The optional semantic field
     # belongs to the Host-owned payload, not the public resume arguments.
-    check(payload_fields <= set(payload) <= payload_fields | {"rebuild_v1", "semantic_rule_sha256", "delivery_v1"})
+    check(payload_fields <= set(payload) <= payload_fields | {"rebuild_v1", "semantic_rule_sha256", "delivery_v1", "cumulative_ceilings_v1"})
     check(payload["version"] == 1 and payload["run"] == grant["previous_run"]
           and payload["run"] != run)
     check(payload["bank_id"] == bank_id and payload["session_id"] == previous_session)
@@ -149,6 +166,12 @@ def restore(grant, *, bank_id, session_id, run, rule, now):
     check(isinstance(previous_sha, str) and re.fullmatch(r"[0-9a-f]{64}", previous_sha))
     if "semantic_rule_sha256" in payload:
         check(payload["semantic_rule_sha256"] == semantic_rule_digest(rule))
+        if "cumulative_ceilings_v1" in payload:
+            saved=payload["cumulative_ceilings_v1"];fresh=cumulative_ceilings(rule)
+            check(type(saved) is dict and set(saved)==set(fresh) and all(type(saved[k]) is int and 0<=fresh[k]<=saved[k] for k in fresh))
+        else:
+            # Older experimental envelopes lack proof for ceiling changes.
+            check(previous_sha==digest(rule))
         # Only a newly admitted distinct session can use a changed expiry.
         check(previous_sha == digest(rule) or "previous_session" in grant)
     else:

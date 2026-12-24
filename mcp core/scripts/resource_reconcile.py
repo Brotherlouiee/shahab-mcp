@@ -3,11 +3,11 @@
 Numerical consistency is not native allocation proof. An incomplete
 managed receipt cannot become accepted through this function.
 """
-def reconcile_completed(policy, receipt, dispatches):
+def reconcile_completed(policy, receipt, dispatches, *, allow_empty=False):
     if type(receipt) is not dict or receipt.get("outcome") not in ("ok","not_found","partial"):
         return False
     rows=receipt.get("stage_records")
-    if type(rows) is not list or type(dispatches) is not list or not dispatches:
+    if type(rows) is not list or type(dispatches) is not list or (not dispatches and allow_empty is not True):
         return False
     if any(type(x) is not dict for x in rows):return False
     if any(x.get("outcome")!="response" for x in dispatches):return False

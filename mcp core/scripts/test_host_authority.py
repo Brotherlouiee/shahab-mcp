@@ -439,7 +439,7 @@ class Host:
                 self.log("resource_receipt",contract=expected["contract"],receipt=receipt)
                 if self.resource_runtime is None:return False
                 from resource_reconcile import reconcile_completed
-                consistent=reconcile_completed(policy,receipt,state["resource_dispatches"])
+                consistent=reconcile_completed(policy,receipt,state["resource_dispatches"],allow_empty=state.get("p16_verified_local_delivery") is True)
                 self.log("resource_receipt_reconciliation",contract=expected["contract"],consistent=consistent)
                 # No release on a claimed-complete but contradictory receipt.
                 # Incomplete receipts still obtain native diagnostic evidence.

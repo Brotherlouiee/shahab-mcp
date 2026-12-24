@@ -15,6 +15,8 @@ on:
       - 'mcp core/scripts/run_p16_postgres_tests.py'
       - 'mcp core/scripts/requirements-p16-postgres-test.lock'
       - 'mcp core/tests_candidate/test_p16_postgres_store.py'
+      - 'mcp core/tests_candidate/test_p16_native_r2.py'
+      - 'mcp core/src/shahab_mcp_core/read_resources.py'
       - 'mcp core/tests_candidate/test_p16_durable_host.py'
       - 'mcp core/tests_candidate/test_r17_paging.py'
       - 'mcp core/tests_candidate/test_read_flow.py'
@@ -58,12 +60,38 @@ jobs:
         run: |
           set -euo pipefail
           python -B scripts/run_p16_postgres_tests.py --provision-only 2>&1 | tee "$RUNNER_TEMP/p16-postgres-provision.log"
+      - name: Prepare isolated Linux native R2 scope (existing P08 pattern)
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          parent="/sys/fs/cgroup/shahab-p16-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          grep -qw memory /sys/fs/cgroup/cgroup.controllers
+          echo +memory | sudo tee /sys/fs/cgroup/cgroup.subtree_control >/dev/null
+          sudo mkdir "$parent"
+          trap 'sudo rmdir "$parent" 2>/dev/null || true' ERR
+          echo +memory | sudo tee "$parent/cgroup.subtree_control" >/dev/null
+          available=$(awk '$1=="MemAvailable:" {print $2*1024}' /proc/meminfo)
+          test -n "$available" && test "$available" -gt 0
+          printf '%s' "$available" | sudo tee "$parent/memory.max" >/dev/null
+          printf '0' | sudo tee "$parent/memory.swap.max" >/dev/null
+          test -f "$parent/cgroup.kill" && test -f "$parent/memory.events"
+          echo "P16_NATIVE_CGROUP_PARENT=$parent" >> "$GITHUB_ENV"
       - name: Run real isolated PostgreSQL, actual Host continuation and targeted regressions
         env:
           P16_ALLOW_ISOLATED_TEST: '1'
         run: |
           set -euo pipefail
           python -B scripts/run_p16_postgres_tests.py 2>&1 | tee "$RUNNER_TEMP/p16-source-tests.log"
+      - name: Verify native scope cleaned up
+        if: always() && runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          parent="${P16_NATIVE_CGROUP_PARENT:-}"
+          if [[ -n "$parent" ]]; then
+            expected="/sys/fs/cgroup/shahab-p16-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+            test "$parent" = "$expected"
+            sudo rmdir "$parent"
+          fi
       - name: Preserve test output
         if: always()
         uses: actions/upload-artifact@v4

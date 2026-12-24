@@ -120,7 +120,25 @@ def main():
                     "suite=unittest.defaultTestLoader.loadTestsFromNames(sys.argv[1:]); "
                     "result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())")
             completed=subprocess.run([sys.executable,"-I","-B","-c",runner,*suites],cwd=core,env=env,timeout=600)
-            return completed.returncode
+            if completed.returncode:return completed.returncode
+            native_args=[sys.executable,"-I","-B","-c",runner,"test_p16_native_r2"]
+            if sys.platform.startswith("linux"):
+                parent=env.get("P16_NATIVE_CGROUP_PARENT")
+                if not parent:
+                    print("P16_NATIVE_LINUX_BLOCKED_NO_CGROUP",flush=True)
+                    return 1
+                parent_path=Path(parent).resolve(strict=True)
+                if parent_path.parent!=Path("/sys/fs/cgroup") or not parent_path.name.startswith("shahab-p16-"):
+                    raise RuntimeError("unexpected P16 native cgroup parent")
+                # Reuse the P08 native lane's controlled elevated cgroup worker.
+                # DB server remains unprivileged; only explicit test parameters
+                # cross sudo. No passwords or external runtime settings passed.
+                selected={k:v for k,v in env.items() if k.startswith("P16_TEST_") or k in ("PGPASSFILE","P16_NATIVE_CGROUP_PARENT","PYTHONPATH","PYTHONDONTWRITEBYTECODE")}
+                native_args=["sudo","-n","env",*[k+"="+v for k,v in selected.items()],*native_args]
+            print("P16_NATIVE_R2_LANE_START",flush=True)
+            native=subprocess.run(native_args,cwd=core,env=env,timeout=600)
+            print("P16_NATIVE_R2_LANE_EXIT",native.returncode,flush=True)
+            return native.returncode
         finally:
             # Even a start timeout may leave the new postmaster running.
             status=control([ctl,"-D",str(data),"status"],env,root/"pg-control.log","PG_STATUS",timeout=20,check=False)

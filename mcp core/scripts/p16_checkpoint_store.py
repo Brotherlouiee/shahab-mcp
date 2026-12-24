@@ -55,6 +55,19 @@ def _validate_accounting(accounting):
     if wire <= accounting.keys():_require(all(accounting[k]<=accounting[k+"_limit"] for k in ("outbound","raw","streams")))
 
 
+def _validate_native(accounting):
+    fields={"policy_sha256","backend","codec_input","codec_output","codec_input_limit","codec_output_limit",
+            "managed_peak","managed_limit","native_peak","native_limit","generations","complete"}
+    _require(type(accounting) is dict and set(accounting)==fields and _hex64(accounting["policy_sha256"])
+             and accounting["backend"] in ("windows_job_commit","linux_cgroup_v2") and type(accounting["complete"]) is bool)
+    numeric=fields-{"policy_sha256","backend","complete","native_peak"}
+    _require(all(type(accounting[k]) is int and accounting[k]>=0 for k in numeric)
+             and accounting["native_limit"]>0 and (accounting["native_peak"] is None or
+                type(accounting["native_peak"]) is int and accounting["native_peak"]>=0)
+             and accounting["codec_input"]<=accounting["codec_input_limit"] and accounting["codec_output"]<=accounting["codec_output_limit"]
+             and accounting["managed_peak"]<=accounting["managed_limit"])
+
+
 class CheckpointStore:
     def __init__(self, engine: Engine, *, database: str, marker: str,
                  port: int, data_directory: str, encryption_key: bytes):
@@ -127,7 +140,8 @@ class CheckpointLease:
         if set(record) == {"digest", "payload"}:
             record = dict(envelope=record, accounting=None, pending=False)
         fields={"envelope", "accounting", "pending"}
-        _require(set(record) in (fields,fields|{"pending_accounting"}) and type(record["pending"]) is bool)
+        _require(fields<=set(record)<=fields|{"pending_accounting","native_accounting"} and type(record["pending"]) is bool)
+        if "native_accounting" in record:_validate_native(record["native_accounting"])
         if "pending_accounting" in record:
             pending=record["pending_accounting"]
             _require(record["pending"] and type(pending) is dict and set(pending)=={"charges","kind"}
@@ -156,9 +170,10 @@ class CheckpointLease:
         record = self.read_record(now=now)
         return record["envelope"] if record is not None else None
 
-    def _seal(self, envelope, accounting, pending=False, pending_accounting=None):
+    def _seal(self, envelope, accounting, pending=False, pending_accounting=None, native_accounting=None):
         record=dict(envelope=envelope,accounting=accounting,pending=pending)
         if pending_accounting is not None:record["pending_accounting"]=pending_accounting
+        if native_accounting is not None:record["native_accounting"]=native_accounting
         return self.store.cipher.encrypt(json.dumps(record,ensure_ascii=False,sort_keys=True,separators=(",", ":")).encode())
 
     def fence_dispatch(self, expected_digest: str, *, accounting=None, settled=False) -> None:
@@ -186,18 +201,18 @@ class CheckpointLease:
                     _require(all(accounting[k]<=old["charges"][k] for k in ("bytes","raw")))
                 pending=dict(charges=accounting,kind="settled" if settled else "reserved_ceiling")
                 self.conn.execute(update(checkpoints).where(checkpoints.c.context_key==self.key)
-                    .values(payload=self._seal(record["envelope"],prior,True,pending)))
+                    .values(payload=self._seal(record["envelope"],prior,True,pending,record.get("native_accounting"))))
             elif not record["pending"]:
                 _require(not settled)
                 self.conn.execute(update(checkpoints).where(checkpoints.c.context_key == self.key)
-                    .values(payload=self._seal(record["envelope"], record["accounting"], True)))
+                    .values(payload=self._seal(record["envelope"], record["accounting"], True,native_accounting=record.get("native_accounting"))))
             self.conn.commit()
         except BaseException:
             self.conn.rollback()
             raise
 
     def commit(self, consumed_digest: str | None, envelope: dict | None, *, now: float | None = None,
-               accounting: dict | None = None) -> None:
+               accounting: dict | None = None, native_accounting: dict | None = None) -> None:
         """Atomic compare-and-swap at the committed page boundary.
 
         Deletion is a consumed tombstone rather than permission to replay; its
@@ -223,7 +238,16 @@ class CheckpointLease:
                 _require(type(expires) in (int, float) and math.isfinite(expires) and now < expires
                          and (row is None or expires <= row["expires"]))
                 if accounting is not None:_validate_accounting(accounting)
-                values = dict(digest=envelope["digest"], payload=self._seal(envelope, accounting),
+                old_native=self._decode(row).get("native_accounting") if row is not None else None
+                if native_accounting is not None:
+                    _validate_native(native_accounting);_require(not native_accounting["complete"])
+                    if old_native is not None:
+                        variable={"complete","policy_sha256","codec_input_limit","codec_output_limit"}
+                        _require({k:v for k,v in old_native.items() if k not in variable}=={k:v for k,v in native_accounting.items() if k not in variable})
+                        _require(all(native_accounting[k]<=old_native[k] for k in ("codec_input_limit","codec_output_limit")))
+                        if not old_native["complete"]:_require(all(native_accounting[k]==old_native[k] for k in variable-{"complete"}))
+                else:_require(old_native is None)
+                values = dict(digest=envelope["digest"], payload=self._seal(envelope, accounting,native_accounting=native_accounting),
                               expires=expires, consumed=False)
                 if row is None:
                     self.conn.execute(insert(checkpoints).values(context_key=self.key, **values))
@@ -234,6 +258,22 @@ class CheckpointLease:
         except BaseException:
             self.conn.rollback()
             raise
+
+    def settle_native(self, expected_digest, accounting):
+        """Record only the independently reconciled close-flow native receipt."""
+        try:
+            _validate_native(accounting);_require(accounting["complete"])
+            row=self._row();_require(row is not None and not row["consumed"] and row["digest"]==expected_digest and time.time()<row["expires"])
+            record=self._decode(row);prior=record.get("native_accounting");_validate_native(prior)
+            _require(not record["pending"] and not prior["complete"] and accounting["generations"]==prior["generations"]+1)
+            for k in ("policy_sha256","backend","codec_input_limit","codec_output_limit","managed_limit","native_limit"):_require(accounting[k]==prior[k])
+            for k in ("codec_input","codec_output","managed_peak"):_require(accounting[k]>=prior[k])
+            if prior["native_peak"] is not None:_require(accounting["native_peak"] is not None and accounting["native_peak"]>=prior["native_peak"])
+            self.conn.execute(update(checkpoints).where(checkpoints.c.context_key==self.key).values(
+                payload=self._seal(record["envelope"],record["accounting"],native_accounting=accounting)))
+            self.conn.commit()
+        except BaseException:
+            self.conn.rollback();raise
 
     def close(self) -> None:
         if self.closed:

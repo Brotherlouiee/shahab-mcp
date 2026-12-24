@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import time
 
 from p16_checkpoint_store import CheckpointDenied
-from shahab_mcp_core.read_checkpoint import digest, restore, rebuild_plan, semantic_rule_digest
+from shahab_mcp_core.read_checkpoint import digest, restore, rebuild_plan, semantic_rule_digest, cumulative_ceilings
 from test_host_authority import Host, expiry
 
 
@@ -48,6 +48,8 @@ class DurableHost(Host):
         self._leases = {}
         self._prior = {}
         self._keys = {}
+        self._native_prior = {}
+        self._deferred_consumption = {}
 
     def _matched_rule(self, a):
         if a.get("session_id") != self.binding.session or a.get("bank_id") != self.p["bank_id"]:
@@ -76,6 +78,8 @@ class DurableHost(Host):
         if lease is not None:
             lease.close()
         self._prior.pop(owner, None)
+        self._native_prior.pop(owner,None)
+        self._deferred_consumption.pop(owner,None)
         key = self._keys.pop(owner, None)
         if key is not None:
             self.read_checkpoints.pop(key, None)
@@ -116,6 +120,22 @@ class DurableHost(Host):
                 quota=rule.get("quota",dict(outbound=100_000_000,raw=100_000_000,streams=4096))
                 prior = dict(requests=0, bytes=0, request_limit=self.p["requests"], byte_limit=self.p["total_bytes"],
                              outbound=0, raw=0, streams=0, **{k+"_limit":quota[k] for k in ("outbound","raw","streams")})
+                resource_policy=rule.get("resource_policy_v1") if (rule.get("paging") or {}).get("version")==2 else None
+                if resource_policy is not None:
+                    from shahab_mcp_core.read_resources import resource_policy_digest
+                    spec=resource_policy["runtime_memory"]
+                    native=dict(policy_sha256=resource_policy_digest(resource_policy),backend=spec["backend"],codec_input=0,codec_output=0,
+                        codec_input_limit=resource_policy["codec_input_bytes_total"],codec_output_limit=resource_policy["codec_output_bytes_total"],
+                        managed_peak=0,managed_limit=resource_policy["managed_live_bytes"],native_peak=0,
+                        native_limit=spec.get("job_commit_bytes",spec.get("memory_max_bytes")),generations=0,complete=True)
+                    if record is not None:
+                        saved_native=record.get("native_accounting")
+                        if not isinstance(saved_native,dict) or not saved_native.get("complete") or any(saved_native[k]!=native[k] for k in ("backend","managed_limit","native_limit")):
+                            raise CheckpointDenied("native_accounting_unresolved")
+                        if any(not saved_native[k]<=native[k+"_limit"]<=saved_native[k+"_limit"] for k in ("codec_input","codec_output")):
+                            raise CheckpointDenied("native_budget_changed")
+                        native=dict(saved_native,policy_sha256=native["policy_sha256"],codec_input_limit=native["codec_input_limit"],codec_output_limit=native["codec_output_limit"])
+                    self._native_prior[owner]=native
                 if record is not None:
                     envelope=record["envelope"]
                     if record["pending"]:
@@ -127,6 +147,8 @@ class DurableHost(Host):
                     if type(saved) is not dict or set(saved)!=set(prior) or any(type(v) is not int or v<0 for v in saved.values()):
                         raise CheckpointDenied("accounting_missing")
                     prior=saved
+                    if any(not prior[k]<=quota[k]<=prior[k+"_limit"] for k in ("outbound","raw","streams")):
+                        raise CheckpointDenied("wire_budget_changed")
                     grant = dict(explicit=True, approved=True, run=self.p["run_id"],
                         previous_run=self.binding.previous_run, previous_session=self.binding.previous_session,
                         session=self.binding.session, checkpoint=envelope)
@@ -152,6 +174,9 @@ class DurableHost(Host):
                     self._release(owner)
                     return False
                 result["read_delivery_v1"] = True
+                if owner in self._native_prior:
+                    native=self._native_prior[owner]
+                    result["read_resource_carry_v1"]={k:native[k] for k in ("policy_sha256","codec_input","codec_output")}
                 if bound_resume:
                     if self.binding.delivered_through is not None:
                         result["read_resume_v1"]["delivered_through"] = self.binding.delivered_through
@@ -181,15 +206,30 @@ class DurableHost(Host):
                 # after the trusted fresh binding independently acknowledges all rows.
                 if (delivery.get("terminal") is not True or self.binding.delivered_through is None
                         or self.binding.delivered_through!=len(current.get("rows",[]))):return False
+                if owner in self._native_prior:
+                    # No data or codec work remains. Keep the terminal record
+                    # until the existing native gate/reconciler verifies the
+                    # actual zero-dispatch close receipt; only then consume.
+                    if self.requests or state.get("resource_dispatches") or a["consumed_digest"]!=self.read_checkpoints[self._keys[owner]]["digest"]:return False
+                    if a.get("session_id")!=self.binding.session or a.get("run")!=self.p["run_id"] or a.get("contract")!=state["rule"]["contract"] or set(a)!={"session_id","run","contract","consumed_digest","checkpoint"}:return False
+                    state["p16_verified_local_delivery"]=True
+                    self._deferred_consumption[owner]=a["consumed_digest"]
+                    return True
             if envelope is not None:
                 payload=envelope.get("payload", {})
-                if payload.get("semantic_rule_sha256") != semantic_rule_digest(state["rule"]):
+                if (payload.get("semantic_rule_sha256") != semantic_rule_digest(state["rule"])
+                        or payload.get("cumulative_ceilings_v1") != cumulative_ceilings(state["rule"])):
                     return False
                 from shahab_mcp_core.read_checkpoint import check_delivery
                 try:
                     check_delivery(payload.get("delivery_v1"),payload["rows"])
                     if payload["delivery_v1"]["acknowledged"] != (self.binding.delivered_through or 0):return False
                 except (ValueError,TypeError,KeyError):return False
+                if owner in self._native_prior and not self.requests and self.binding.previous_session:
+                    last=self.read_checkpoints.get(self._keys.get(owner),{}).get("payload",{})
+                    d=payload["delivery_v1"]
+                    if last.get("rows")==payload["rows"] and last.get("parent")==payload["parent"] and d["offered"]>d["acknowledged"]:
+                        state["p16_verified_local_delivery"]=True
                 rebuild = envelope.get("payload", {}).get("rebuild_v1")
                 if self.binding.rebuild_steps:
                     if payload.get("committed_pages")==0:
@@ -203,7 +243,9 @@ class DurableHost(Host):
                 return False
             accounting=self._accounting(owner,state)
             try:
-                lease.commit(a["consumed_digest"], envelope, accounting=accounting)
+                native=self._native_prior.get(owner)
+                lease.commit(a["consumed_digest"], envelope, accounting=accounting,
+                             native_accounting=None if native is None else dict(native,complete=False))
             except CheckpointDenied:
                 self.failure = self.failure or "checkpoint_commit_denied"
                 self.stopped.set()
@@ -231,6 +273,28 @@ class DurableHost(Host):
                 if any(prior[k]+state[k]+charge[k]>min(prior[k+"_limit"],quota[k]) for k in charge):return False
         result = super()._flow(owner, method, a)
         if method == "close_flow" and result:
+            native=self._native_prior.get(owner)
+            if native is not None:
+                # The inherited Host already reconciled stage/dispatch counts
+                # and the actual native controller accepted this exact receipt.
+                receipt=a.get("resource_receipt_v1",{})
+                evidence=self.resource_runtime.last_flow_evidence
+                peak=evidence.get("historical_peak_bytes",evidence.get("peak_bytes"))
+                current=self.read_checkpoints.get(self._keys.get(owner))
+                try:
+                    if current is None:raise CheckpointDenied("native_checkpoint_missing")
+                    totals=dict(native,codec_input=native["codec_input"]+receipt["codec_input_bytes_total"],
+                                codec_output=native["codec_output"]+receipt["codec_output_bytes_total"],
+                                managed_peak=max(native["managed_peak"],receipt["managed_peak_bytes"]),
+                                native_peak=max(native["native_peak"],peak) if native["native_peak"] is not None and peak is not None else None,
+                                generations=native["generations"]+1,complete=True)
+                    if owner in self._deferred_consumption:
+                        if receipt["codec_input_bytes_total"] or receipt["codec_output_bytes_total"] or self.requests:raise CheckpointDenied("native_local_ack_not_empty")
+                        self._leases[owner].commit(self._deferred_consumption[owner],None)
+                    else:self._leases[owner].settle_native(current["digest"],totals)
+                    self.log("p16_native_cumulative_settled",generations=totals["generations"],codec_input=totals["codec_input"],codec_output=totals["codec_output"],managed_peak=totals["managed_peak"],native_peak=totals["native_peak"])
+                except (CheckpointDenied,KeyError,TypeError,ValueError):
+                    self.failure=self.failure or "native_checkpoint_settlement_denied";self.stopped.set();return False
             self._release(owner)
         return result
 
