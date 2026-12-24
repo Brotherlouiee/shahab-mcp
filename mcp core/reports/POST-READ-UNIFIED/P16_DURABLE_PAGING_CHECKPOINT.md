@@ -154,3 +154,38 @@ Actual reuse test: create an independent throwaway mission DB, insert a syntheti
 - Direct real Windows evidence: explicit cluster identity and marker validated, stopped with data retained. The corrected file-redirection helper started and stopped it; independent `phase2_dev_p16` role/database created and retained. A disposable second mission was created, P16 cross-DB connection denied, own synthetic record recovered after restart, wrong reset confirmation rejected, own database reset and dropped. Only that synthetic probe was deleted. Dedicated E environment is the preferred retained development/test environment; previous cloud manifest is historical, not a current startup reference. The existing runbook remains parameter-based; use the verified E-root private manifest via the `--manifest` parameter. No product design claim.
 - GitHub Windows jobs 159634358478 and 159636404579 both cancelled at job timeout after dependency installation succeeded, before the first DB-ready marker or any test result. In an independent local Windows reproduction pg_ctl logged `server started`, its process exited and the expected PID listened on loopback, but the parent command returned only after the detached PostgreSQL server was stopped. Direct Python subprocess with actual file handles returned start in 1.906s and stop in 2.313s. This establishes the local process-control defect; exact hosted CI cause remains to be verified by a passing diagnostic. Corrected only test and development process execution: redirect pg_ctl output to a private file, separately log provisioning stages, bounded calls, preserve cleanup of the newly created target; added Windows-only provision diagnostic step. Also fixed Windows quoting of the empty Unix socket option after actual log showed the literal two quotes interpreted as a directory; no existing Core/Host behavior or product limit changed.
 - Local Windows retained-cluster P16 run is underway on related candidate source; do not promote Windows final acceptance before actual results. Linux clean-source CI for prior `d1cb4bf`: 90/90, PostgreSQL 18.7, exact source checked, actual independent postmaster restart and cleanup. New harness-only changes require renewed validation.
+
+## Final evidence - P16 v1.3 and retained Phase-2 development/test PostgreSQL
+
+The executed source commit is `5973e4ec0fa8f9ed8f1034cdca0cbc0aff9e8b92`, tree `17c5dde4b3be4ff172b79b53cad43faa213adc0b`. This final ledger update is documentation only; earlier failures remain in the history. The E-drive retained environment uses PostgreSQL 17.12, dedicated loopback 25437, separate private manifest/keys, a dedicated P16 DB and non-superuser role. It is stopped, not deleted. Reuse isolation, restart and mission-specific reset/drop of a synthetic DB were directly witnessed. No product database topology or Phase-1 access was used.
+
+| Evidence | Actual result |
+|---|---|
+| Windows local retained cluster | 90/90, 211.424s, source imports verified, two PostgreSQL restart witnesses, normal independent stop and data retained |
+| CI 51649851636 / Ubuntu job 159652836559 | 90/90, 32.410s, PostgreSQL 18.7, exact source commit and clean worktree, two restart witnesses, independent DB stopped |
+| CI 51649851636 / Windows job 159652836228 | 90/90, 51.593s, PostgreSQL 17.12, exact source commit and clean worktree, provision-only step succeeded, two restart witnesses, independent DB stopped |
+
+CI URL: https://github.com/Brotherlouiee/shahab-mcp/actions/runs/51649851636 . The corrected Windows file-handle runner now completes both provisioning and tests. The earlier CI cancellations remain cancellations, not historical passes.
+
+| v1.3 criterion | Candidate-level disposition and direct witness |
+|---|---|
+| AC01 | PASS - actual Host/Provider IPC and real PostgreSQL checkpoint, test_two_independent_hosts_real_peer_and_fresh_session |
+| AC02 | PASS - first Host killed, independent second Host/run/session and PostgreSQL restart, same test |
+| AC03 | PASS - no_resume denied with zero dispatch, fresh bound admission accepted; production C02 binding not claimed |
+| AC04 | PASS - literal independent ORACLE and ordered peer requests 1,2,3 |
+| AC05 | PASS - exact combined records equal oracle, replay denied with zero dispatch |
+| AC06 | PASS - test_multi_public_reacquisition; changed PUBLIC value denies next page |
+| AC07 | PASS within approved test shape - test_multi_secret_reacquisition_without_persistence; fresh synthetic token and secure Cookie, not generic opaque sensitive-state portability |
+| AC08 | PASS - missing_rebuild denial before network in multi_case |
+| AC09 | PASS - test_expiry_tamper_and_no_extension and test_tampered_checkpoint_denies_before_dispatch |
+| AC10 | PASS - other_actor, wrong_bank, wrong_contract actual IPC denials, zero network dispatch |
+| AC11 | PASS - test_durable_fence_denies_ambiguous_continuation; competing acquisition and replay denied |
+| AC12 | PASS - test_kill_during_update_and_consumption_rolls_back and independent writer kill/lease release |
+| AC13 | PASS for tested candidate - 2+1 requests, settled receipts, previous_run provenance, cumulative wire quota denial; native production R2 cross-generation accounting remains unverified |
+| AC14 | PASS for synthetic tested sensitive values - decrypted checkpoint and retained fixture output/files inspected, no raw token/Cookie retained |
+| AC15 | PASS - targeted 90-test P08/P11/P16 suite |
+| AC16 | PASS - exact source CI Linux and Windows |
+| AC17 | PASS - actual subclass of existing Host/Provider through real IPC and local TLS peer, not mock persistence |
+| AC18 | PASS - exact clean CI source SHA and verified imports on both platforms |
+
+Scoped P16 v1.3 experimental candidate is ready for owner review. Full production acceptance of R28, C09.2/F03.4 and L3 is not asserted: real candidate durable recovery and approved read-only multi-step shapes are evidenced, but operational Backend/C02 admission, product-managed secret/key/retention policy, native R2 multi-generation acceptance and opaque sensitive-state portability remain unverified where applicable. Q02 and the 165 REQUIRED / 3 N/A denominator are not changed; no blanket acceptance promotion. PR37 remains draft and unmerged. Candidate Host changes are contained in the existing Host/Provider source and P16 scripts of this repository; no separate Backend source change or PR was needed for the isolated candidate. PR22 and PR269 were checked: original heads `9580b30e83538d68298df96346471c43fe69b472` and `94b58b575aff563308e169fc1e2e6b3ee559c5ee`, respectively, both open and unmerged. No activation, tunnel/bank test or product integration was performed.
