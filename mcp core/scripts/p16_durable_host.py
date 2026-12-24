@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import time
 
 from p16_checkpoint_store import CheckpointDenied
-from shahab_mcp_core.read_checkpoint import digest, restore, rebuild_plan
+from shahab_mcp_core.read_checkpoint import digest, restore, rebuild_plan, semantic_rule_digest
 from test_host_authority import Host, expiry
 
 
@@ -56,7 +56,7 @@ class DurableHost(Host):
     def _key(self, a, rule):
         return digest(dict(actor=self.binding.actor, continuation=self.binding.continuation,
                            bank=a["bank_id"], operation=a["operation"], contract=a["contract"],
-                           filters=a["filters"], rule=digest(rule)))
+                           filters=a["filters"], rule=semantic_rule_digest(rule)))
 
     @staticmethod
     def _memory_key(a):
@@ -146,6 +146,8 @@ class DurableHost(Host):
                 (envelope is not None and envelope.get("payload", {}).get("parent") != state.get("parent"))):
                 return False
             if envelope is not None:
+                if envelope.get("payload", {}).get("semantic_rule_sha256") != semantic_rule_digest(state["rule"]):
+                    return False
                 rebuild = envelope.get("payload", {}).get("rebuild_v1")
                 if self.binding.rebuild_steps:
                     if not isinstance(rebuild,dict) or rebuild.get("steps") != list(self.binding.rebuild_steps):

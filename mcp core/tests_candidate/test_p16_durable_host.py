@@ -32,7 +32,7 @@ from sqlalchemy import text
 from test_read_flow import fixture, search
 import test_r17_paging as paging_tests
 from test_wire import server, wire, certificate
-from shahab_mcp_core.read_checkpoint import digest
+from shahab_mcp_core.read_checkpoint import digest, semantic_rule_digest
 from r01_fixture import binding as field_binding
 
 
@@ -54,6 +54,12 @@ def child(config_file, port, ca, mode):
         policy, plan, loaded, path, profile = fixture(root)
         policy["version"] = 4
         policy["reads"] = [config["rule"]]
+        if mode != "writer" and config.get("fresh_expiry"):
+            config["rule"]["expires"] = config["fresh_expiry"]
+        if mode != "writer" and config.get("fresh_budget") is not None:
+            policy["requests"] = config["fresh_budget"]
+        if mode != "writer" and config.get("incompatible_rule"):
+            config["rule"]["pages"] += 1
         if mode == "budget_denied":
             policy["requests"] = 2
         if mode == "writer":
@@ -281,6 +287,45 @@ class DurableActualHostTests(unittest.TestCase):
             self.assertEqual(len(received),3)
 
 
+    def _fresh_rule_probe(self, *, fresh_expiry=False, fresh_budget=None, incompatible_rule=False):
+        from datetime import datetime, timedelta
+        make_store().migrate()
+        received=[]
+        def oracle(body):
+            page=json.loads(body)["after"]
+            row=ORACLE[page-1]
+            return json.dumps(dict(items=[dict(id=row["code"],name=row["name"])],next=page+1 if page<3 else None)).encode()
+        with tempfile.TemporaryDirectory(prefix="p16_v14_probe_") as td, server("1.0",received,oracle) as (port,ca):
+            root=Path(td);policy,*_=fixture(root)
+            rule=configure(policy)
+            config=dict(rule=rule,actor=uuid.uuid4().hex,continuation=uuid.uuid4().hex,first_session=uuid.uuid4().hex,second_session=uuid.uuid4().hex)
+            config.update(fresh_budget=fresh_budget,incompatible_rule=incompatible_rule)
+            if fresh_expiry:config["fresh_expiry"]=(datetime.fromisoformat(rule["expires"])-timedelta(seconds=5)).isoformat()
+            path=root/"binding.json";path.write_text(json.dumps(config))
+            args=[sys.executable,str(Path(__file__).resolve()),"child",str(path),str(port),str(ca)]
+            with subprocess.Popen(args+["writer"],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True) as proc:
+                try:
+                    ready=queue.Queue(maxsize=1);threading.Thread(target=lambda:ready.put(proc.stdout.readline()),daemon=True).start()
+                    line=ready.get(timeout=60)
+                    if not line:self.fail("writer failed: "+proc.stderr.read())
+                    first=json.loads(line);self.assertEqual(first["rows"],ORACLE[:2])
+                    self.assertTrue(first["settled"]);config["first_run"]=first["run"];path.write_text(json.dumps(config))
+                    proc.kill();proc.wait(timeout=15)
+                finally:
+                    if proc.poll() is None:proc.kill();proc.wait(timeout=15)
+            result=subprocess.run(args+["resume"],check=True,capture_output=True,text=True,timeout=60)
+            resumed=json.loads(result.stdout)
+            print("P16_V14_F03", "first",first["status"],"next",resumed["status"],"dispatches",len(received),flush=True)
+            if incompatible_rule:
+                self.assertEqual(resumed,dict(status="denied",requests=0));self.assertEqual(len(received),2)
+            else:
+                self.assertNotEqual(resumed["status"],"denied",resumed)
+                self.assertEqual(first["rows"]+resumed["rows"],ORACLE)
+                self.assertEqual(len(received),3)
+    def test_v14_fresh_expiry(self): self._fresh_rule_probe(fresh_expiry=True)
+    def test_v14_reduced_budget(self): self._fresh_rule_probe(fresh_budget=3)
+    def test_v14_incompatible_rule(self): self._fresh_rule_probe(incompatible_rule=True)
+
     def test_two_independent_hosts_real_peer_and_fresh_session(self): self.single_case()
     def test_cumulative_wire_quota_is_not_reset_by_resume(self): self.single_case(quota_exhausted=True)
 
@@ -306,7 +351,7 @@ class DurableActualHostTests(unittest.TestCase):
             self.assertEqual(received,[("prepare",None),("page",1),("page",2)])
             rule=config["rule"]
             key=digest(dict(actor=config["actor"],continuation=config["continuation"],bank="alpha",operation=rule["operation"],
-                            contract=rule["contract"],filters=rule["filters"],rule=digest(rule)))
+                            contract=rule["contract"],filters=rule["filters"],rule=semantic_rule_digest(rule)))
             with make_store().acquire(key) as lease:
                 record=lease.read_record();self.assertIn("rebuild_v1",record["envelope"]["payload"])
                 self.assertNotIn(preparations[0],json.dumps(record))

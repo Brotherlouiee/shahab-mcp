@@ -18,14 +18,23 @@ def digest(value):
     return sha256(canonical(value).encode("utf-8")).hexdigest()
 
 
-def context(*, bank_id, session_id, rule):
+def semantic_rule_digest(rule):
+    """The authorized rule's operation semantics, excluding only fresh expiry.
+
+    All other rule fields, including quotas, limits, filters, state and steps,
+    remain exact. Outer Host request/byte budgets are independently reconciled.
+    """
+    return digest({k: v for k, v in rule.items() if k != "expires"})
+
+
+def context(*, bank_id, session_id, rule, rule_sha256=None):
     return digest({
         "bank_id": bank_id,
         "session_id": session_id,
         "operation": rule["operation"],
         "contract": rule["contract"],
         "filters": rule["filters"],
-        "rule": digest(rule),
+        "rule": digest(rule) if rule_sha256 is None else rule_sha256,
     })
 
 
@@ -77,6 +86,7 @@ def make(*, bank_id, session_id, run, rule, page, seen_pages, rows, sources,
         "operation": rule["operation"],
         "contract": rule["contract"],
         "rule_sha256": digest(rule),
+        "semantic_rule_sha256": semantic_rule_digest(rule),
         "page": page,
         "seen_pages": list(seen_pages),
         "rows": rows,
@@ -111,13 +121,25 @@ def restore(grant, *, bank_id, session_id, run, rule, now):
     payload_fields = {"version", "context", "bank_id", "session_id", "run", "operation",
                       "contract", "rule_sha256", "page", "seen_pages", "rows", "sources",
                       "parent", "expires", "committed_pages"}
-    check(set(payload) in (payload_fields, payload_fields | {"rebuild_v1"}))
+    # Legacy envelopes keep exact rule identity. The optional semantic field
+    # belongs to the Host-owned payload, not the public resume arguments.
+    check(set(payload) in (payload_fields, payload_fields | {"rebuild_v1"},
+                           payload_fields | {"semantic_rule_sha256"},
+                           payload_fields | {"semantic_rule_sha256", "rebuild_v1"}))
     check(payload["version"] == 1 and payload["run"] == grant["previous_run"]
           and payload["run"] != run)
     check(payload["bank_id"] == bank_id and payload["session_id"] == previous_session)
     check(payload["operation"] == rule["operation"] and payload["contract"] == rule["contract"])
-    check(payload["rule_sha256"] == digest(rule)
-          and payload["context"] == context(bank_id=bank_id, session_id=previous_session, rule=rule))
+    previous_sha = payload["rule_sha256"]
+    check(isinstance(previous_sha, str) and re.fullmatch(r"[0-9a-f]{64}", previous_sha))
+    if "semantic_rule_sha256" in payload:
+        check(payload["semantic_rule_sha256"] == semantic_rule_digest(rule))
+        # Only a newly admitted distinct session can use a changed expiry.
+        check(previous_sha == digest(rule) or "previous_session" in grant)
+    else:
+        check(previous_sha == digest(rule))
+    check(payload["context"] == context(bank_id=bank_id, session_id=previous_session,
+                                        rule=rule, rule_sha256=previous_sha))
     check(type(payload["expires"]) in (int, float) and now < payload["expires"])
     check(type(payload["seen_pages"]) is list
           and type(payload["rows"]) is list and type(payload["sources"]) is list
