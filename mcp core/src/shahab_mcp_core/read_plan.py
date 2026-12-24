@@ -1291,7 +1291,17 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
                     entries = dom.select(decoder["options"]["selector"])
                     check(entries)
                     doc = [{"text":entry.get_text()} for entry in entries]
-            if not protocol and isinstance(doc,str) and decoder["format"] in ("text","html","xhtml","decimal","hex","base64","base64url","tlv"):
+            if decoder["format"] in ("hex","base16","base32","base64","base64url") and decoder["options"].get("binary"):
+                # The public JSON representation is base64. Check the original
+                # decoded octets before projection/checkpoint, so an observed
+                # secret cannot evade the existing literal-secret control merely
+                # by crossing this representation boundary.
+                import base64
+                decoded=base64.b64decode(doc,validate=True)
+                for secret in secrets:
+                    marker=secret.encode("utf-8")
+                    check(not (marker==decoded or len(secret)>=4 and marker in decoded))
+            if not protocol and isinstance(doc,str) and decoder["format"] in ("text","html","xhtml","decimal","hex","base16","base32","base64","base64url","tlv"):
                 doc=[{"text":doc}]
             if decoder["format"] in ("bytes","opaque"):
                 from .read_payload import attachment

@@ -22,7 +22,80 @@ TOKEN = r"[A-Za-z0-9!#$&^_.+-]+"
 TEXT = {"sparql-form","text","html","xhtml","graphql","sql","sparql"}
 FORMATS = read_binary.FORMATS | set(read_legacy.MEDIA) | FRAMED | TEXT | set("rdf empty absent opaque bytes key-value json decimal json-seq ndjson sse csv tsv toml ini yaml "
                      "xml multipart cbor cbor-seq msgpack bson protobuf der ber tlv avro arrow fixed "
-                     "framed base64 base64url hex".split())
+                     "framed base16 base32 base64 base64url hex".split())
+
+
+_BASE_ENCODINGS = {"base16", "base32", "base64", "base64url", "hex"}
+
+
+def _base_options(kind, opts):
+    binary=opts.get("binary",False)
+    padding=opts.get("padding","required")
+    check(type(binary) is bool and padding in ("required","omit"))
+    return binary,padding
+
+
+def _base_wire(kind,data,padding):
+    encoded={"base16":base64.b16encode,"base32":base64.b32encode,
+             "base64":base64.b64encode,"base64url":base64.urlsafe_b64encode,
+             "hex":lambda b:b.hex().encode()}[kind](data)
+    return encoded.rstrip(b"=") if padding=="omit" else encoded
+
+
+def _base_input(value,binary,enc,maximum=None):
+    if not binary:
+        from .read_resources import encoded_text
+        return value.encode(enc) if maximum is None else encoded_text((value,),enc,maximum)
+    # Match the existing JSON binary-value convention; never decode an
+    # unbounded input just to discover that the approved byte budget is exceeded.
+    check(type(value) is str and value.isascii())
+    if maximum is not None:
+        check(len(value)<=4*((maximum+2)//3))
+    data=base64.b64decode(value,validate=True)
+    check((maximum is None or len(data)<=maximum) and base64.b64encode(data).decode("ascii")==value)
+    return data
+
+
+def _base_encode(kind,value,opts,limit=None):
+    binary,padding=_base_options(kind,opts)
+    enc=charset(opts.get("charset","utf-8"))
+    maximum=None
+    if limit is not None:
+        if kind in ("base16","hex"):
+            maximum=limit//2
+        elif kind=="base32":
+            maximum=(limit//8)*5 if padding=="required" else limit*5//8
+        else:
+            maximum=(limit//4)*3 if padding=="required" else limit*3//4
+    data=_base_input(value,binary,enc,maximum)
+    result=_base_wire(kind,data,padding)
+    check(limit is None or len(result)<=limit)
+    return result
+
+
+def _base_decode(kind,raw,opts):
+    binary,padding=_base_options(kind,opts)
+    padded=raw
+    if padding=="omit" and kind not in ("base16","hex"):
+        check(b"=" not in raw)
+        width=8 if kind=="base32" else 4
+        padded=raw+b"="*((-len(raw))%width)
+    if kind=="base16":
+        data=base64.b16decode(padded)
+    elif kind=="hex":
+        data=bytes.fromhex(raw.decode("ascii"))
+    elif kind=="base32":
+        data=base64.b32decode(padded)
+    else:
+        data=base64.b64decode(padded,altchars=b"-_" if kind=="base64url" else None,validate=True)
+    # Reject alternate alphabets, non-zero pad bits, extra padding and
+    # noncanonical spellings. Legacy lowercase hex remains unchanged.
+    check(_base_wire(kind,data,padding)==raw)
+    if binary:return base64.b64encode(data).decode("ascii")
+    enc=charset(opts.get("charset","utf-8"))
+    decoded=data.decode(enc)
+    check(decoded.encode(enc)==data)
+    return decoded
 
 
 def mime_boundary(value):
@@ -133,6 +206,8 @@ def mime(spec):
         check(opts.get("media_type")==typ)
         handler=read_extensions.resolve(opts.get("extension_manifest"), opts.get("extension_id"), typ)
         check(handler.format_name==kind)
+    if kind in _BASE_ENCODINGS:
+        _base_options(kind,opts)
     if kind=="sse":
         sse_options(opts)
     if kind in ("der","ber","tlv") and "schema" in opts:
@@ -410,11 +485,8 @@ def pack_bounded(kind,value,opts,limit):
         while n and value[n-1]==pad:
             n-=1
         check(n*6//8<=limit)
-    if kind in ("base64","base64url","hex"):
-        data=encoded_text((value,),enc,limit//2 if kind=="hex" else (limit//4)*3)
-        raw={"base64":base64.b64encode,"base64url":base64.urlsafe_b64encode,"hex":lambda b:b.hex().encode()}[kind](data)
-        check(len(raw)<=limit)
-        return raw
+    if kind in _BASE_ENCODINGS:
+        return _base_encode(kind,value,opts,limit)
     if kind in ("ndjson","json-seq","sse"):
         prefix={"ndjson":"","json-seq":"\x1e","sse":"data: "}[kind]
         def parts():
@@ -559,9 +631,8 @@ def pack(kind,value,opts):
     if kind=="fixed":
         fmt=fixed_format(opts)
         return b"".join(fmt.pack(*v) for v in value)
-    if kind in ("base64","base64url","hex"):
-        data=value.encode(enc)
-        return {"base64":base64.b64encode,"base64url":base64.urlsafe_b64encode,"hex":lambda b:b.hex().encode()}[kind](data)
+    if kind in _BASE_ENCODINGS:
+        return _base_encode(kind,value,opts)
     if kind in ("cbor","cbor-seq"):
         import cbor2
         check(kind != "cbor-seq" or isinstance(value, list))
@@ -680,12 +751,8 @@ def unpack(kind,raw,opts,protocol=None):
         return frame_rows(cfg,out,"response")
     if kind=="fixed":
         return list(map(list,fixed_format(opts).iter_unpack(raw)))
-    if kind in ("base64","base64url","hex"):
-        data=bytes.fromhex(raw.decode()) if kind=="hex" else base64.b64decode(
-            raw,altchars=b"-_" if kind=="base64url" else None,validate=True)
-        decoded=data.decode(enc)
-        check(pack(kind,decoded,opts)==raw)
-        return decoded
+    if kind in _BASE_ENCODINGS:
+        return _base_decode(kind,raw,opts)
     if kind in ("cbor","cbor-seq"):
         import cbor2
         data=io.BytesIO(raw)
