@@ -183,6 +183,13 @@ def execute(client, session, operation, filters, *, limit=1024, incremental_cons
     flow_outcome="failed"
     try:
         check((rule["operation"],rule["contract"],rule["filters"]) == (operation,contract,filters))
+        resume_checkpoint=opened.get("read_resume_v1")
+        rebuild_steps=opened.get("read_rebuild_v1")
+        if opened.get("read_resume_required") is True and resume_checkpoint is None:
+            raise SourceError("resume_authorization_required")
+        if resume_checkpoint is not None and (getattr(provider,"durable_read_checkpoint_v1",False) is not True
+                                               or not callable(getattr(provider,"commit_read_checkpoint",None))):
+            raise SourceError("resume_checkpoint_unavailable")
         from .read_resources import ResourceBudget, R2Budget, validate_resource_policy, resource_policy_digest
         policy=validate_resource_policy(rule)
         if policy is not None:
@@ -209,6 +216,19 @@ def execute(client, session, operation, filters, *, limit=1024, incremental_cons
                 if client._monotonic()>=deadline:raise SourceError("deadline_exceeded")
             scoped._read_r2_budget=R2Budget(policy,rule.get("quota"),checkpoint,
                                               admitted_envelope=expected)
+            carry=opened.get("read_resource_carry_v1")
+            if opened.get("read_delivery_v1") is True and resume_checkpoint is not None and carry is None:
+                raise SourceError("resource_carry_denied")
+            if carry is not None:
+                if (type(carry) is not dict or set(carry)!={"policy_sha256","codec_input","codec_output"}
+                        or carry["policy_sha256"]!=expected["policy_sha256"]):
+                    raise SourceError("resource_carry_denied")
+                for name in ("codec_input","codec_output"):
+                    key=name+"_bytes_total";prior=carry[name]
+                    if type(prior) is not int or not 0<=prior<=policy[key]:raise SourceError("resource_carry_denied")
+                    # Per-generation receipts keep their original policy digest;
+                    # actual stage work is constrained to the remaining cap.
+                    scoped._read_r2_budget.limits[key]=policy[key]-prior
             scoped._read_run_budget=scoped._read_decode_budget=scoped._read_r2_budget
             # Native scratch, parser objects and transport backing stay
             # within the independently admitted worker envelope; explicit
@@ -220,7 +240,9 @@ def execute(client, session, operation, filters, *, limit=1024, incremental_cons
         if "resources" in rule and policy is None:
             scoped._read_run_budget=ResourceBudget(rule.get("quota"))
             scoped._read_decode_budget=scoped._read_run_budget
-        result=_steps(scoped, session, run, rule, limit, incremental_consumer)
+        result=_steps(scoped, session, run, rule, limit, incremental_consumer,
+                      resume_checkpoint=resume_checkpoint, rebuild_steps=rebuild_steps,
+                      delivery_mode=opened.get("read_delivery_v1") is True)
         flow_outcome=result.status
         return result
     finally:
@@ -237,7 +259,7 @@ def execute(client, session, operation, filters, *, limit=1024, incremental_cons
             raise SourceError("request_budget_authority_error")
 
 
-def _steps(client, session, run, rule, limit, incremental_consumer=None):
+def _steps(client, session, run, rule, limit, incremental_consumer=None, *, resume_checkpoint=None, rebuild_steps=None, delivery_mode=False):
     bank = client.profile.profile
     expires = min(datetime.fromisoformat(rule["expires"]).timestamp(),
                   client._clock().timestamp() + 300)
@@ -247,7 +269,10 @@ def _steps(client, session, run, rule, limit, incremental_consumer=None):
                       response_type=None, response_bytes=None, stopped=True,
                       received=0, accepted=0, ignored=0, rejected=0)
         try:
-            return run_plan(client, session, run, rule, expires, limit, detail, incremental_consumer=incremental_consumer)
+            return run_plan(client, session, run, rule, expires, limit, detail,
+                            incremental_consumer=incremental_consumer,
+                            resume_checkpoint=resume_checkpoint, rebuild_steps=rebuild_steps,
+                            delivery_mode=delivery_mode)
         except SourceError as exc:
             failure = SourceError(exc.code, status_code=exc.status_code, network_attempts=exc.network_attempts,
                                   response_body_bytes=exc.response_body_bytes)

@@ -1,0 +1,5 @@
+# Isolated P16 PostgreSQL adapter/Host test dependencies only.
+# No Core runtime or product deployment dependency change.
+SQLAlchemy==2.1.10
+psycopg==3.3.11
+psycopg-binary==3.3.11

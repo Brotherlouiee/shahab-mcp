@@ -3,9 +3,12 @@ import json
 import unittest
 from unittest.mock import patch
 import httpx
+from shahab_mcp_core.adapter import GenericBankAdapter
+from shahab_mcp_core.source import SourceClient
 from shahab_mcp_core.read_fields import validate_schema,schema_validator
 from shahab_mcp_core.read_paging import typed
 from test_wire import exercise,search,SourceError,payload_plan
+from test_read_flow import FILTERS
 
 class Paging(unittest.TestCase):
     def config(self,p,kind,start,**extra):
@@ -119,6 +122,135 @@ class Paging(unittest.TestCase):
             self.assertEqual(len(sent),2)
             self.assertNotIn("opaque:start",str(result)+host.audit.read_text())
             self.assertNotIn("cursor/second!",str(result)+host.audit.read_text())
+
+    def test_explicit_durable_resume_across_fresh_provider_and_run(self):
+        def setup(p):
+            r=self.config(p,"page",1)
+            r["pages"]=2
+            r["steps"][0]["codec"]["schema"]["properties"]["position"]=dict(type="integer")
+        oracle=[dict(code="r1",name="one"),dict(code="r2",name="two"),dict(code="r3",name="three")]
+        def respond(req):
+            page=json.loads(req.content)["after"]
+            return httpx.Response(200,json=dict(items=[dict(id=oracle[page-1]["code"],name=oracle[page-1]["name"])],
+                                                  next=page+1 if page<3 else None))
+        with exercise(respond,change=setup) as (app,host,sent):
+            first=search(app)
+            self.assertEqual(first.status,"partial")
+            self.assertEqual(first.data["items"],oracle[:2])
+            self.assertEqual(len(host.read_checkpoints),1)
+            old_run=host.p["run_id"]
+            saved=next(iter(host.read_checkpoints.values()))["payload"]
+            parent_sha256=saved["parent"]
+
+            self.assertTrue(host.request_read_resume(bank_id="alpha",session_id=app.session_id,
+                operation="branches",contract="search",filters=FILTERS))
+            host.p["run_id"]="fixture_run_resume"
+            provider=__import__("test_read_flow").host.Provider(host.channel())
+            client=SourceClient(app.client.profile,transport=app.client._transport,
+                clock=app.client._clock,monotonic_clock=app.client._monotonic,budget_authority=provider)
+            resumed=GenericBankAdapter(app.client.profile,client=client,authorization_provider=provider)
+            resumed.session_id=app.session_id
+            second=search(resumed)
+            self.assertEqual(second.status,"ok")
+            self.assertEqual(second.data["items"],[oracle[2]])
+            self.assertEqual([*first.data["items"],*second.data["items"]],oracle)
+            self.assertEqual(len(sent),3)
+            evidence=[s.get("continuation_v1") for s in second.sources if s.get("continuation_v1")]
+            self.assertEqual(evidence,[{"previous_run":old_run,"committed_records":2,
+                                         "continued_after_parent_sha256":parent_sha256}])
+            self.assertFalse(host.read_checkpoints)
+
+    def test_checkpoint_never_resumes_without_fresh_host_approval(self):
+        def setup(p):
+            r=self.config(p,"page",1)
+            r["pages"]=1
+            r["steps"][0]["codec"]["schema"]["properties"]["position"]=dict(type="integer")
+        def respond(req):
+            page=json.loads(req.content)["after"]
+            return httpx.Response(200,json=dict(items=[dict(id=str(page),name="row")],next=page+1))
+        with exercise(respond,change=setup) as (app,host,sent):
+            search(app)
+            self.assertEqual(len(host.read_checkpoints),1)
+            with self.assertRaises(SourceError):
+                search(app)
+            self.assertEqual(len(sent),1)
+            self.assertEqual(len(host.read_checkpoints),1)
+
+    def test_tampered_checkpoint_denies_before_dispatch(self):
+        def setup(p):
+            r=self.config(p,"page",1)
+            r["pages"]=1
+            r["steps"][0]["codec"]["schema"]["properties"]["position"]=dict(type="integer")
+        def respond(req):
+            page=json.loads(req.content)["after"]
+            return httpx.Response(200,json=dict(items=[dict(id=str(page),name="row")],next=page+1))
+        with exercise(respond,change=setup) as (app,host,sent):
+            search(app)
+            key=next(iter(host.read_checkpoints))
+            host.read_checkpoints[key]["payload"]["parent"]="0"*64
+            self.assertTrue(host.request_read_resume(bank_id="alpha",session_id=app.session_id,
+                operation="branches",contract="search",filters=FILTERS))
+            host.p["run_id"]="fixture_run_tampered"
+            with self.assertRaises(SourceError):
+                search(app)
+            self.assertEqual(len(sent),1)
+
+    def test_expired_or_context_mismatched_checkpoint_denies_before_dispatch(self):
+        from shahab_mcp_core.read_checkpoint import digest
+        mutations=(
+            ("expired",lambda payload: payload.update(expires=0)),
+            ("session",lambda payload: payload.update(session_id="another-user-session")),
+            ("operation",lambda payload: payload.update(operation="another-operation")),
+            ("contract",lambda payload: payload.update(contract="another-contract")),
+            ("context",lambda payload: payload.update(context="0"*64)),
+            ("rule",lambda payload: payload.update(rule_sha256="0"*64)),
+        )
+        for label,mutate in mutations:
+            def setup(p):
+                r=self.config(p,"page",1)
+                r["pages"]=1
+                r["steps"][0]["codec"]["schema"]["properties"]["position"]=dict(type="integer")
+            def respond(req):
+                page=json.loads(req.content)["after"]
+                return httpx.Response(200,json=dict(items=[dict(id=str(page),name="row")],next=page+1))
+            with self.subTest(case=label),exercise(respond,change=setup) as (app,host,sent):
+                search(app)
+                key=next(iter(host.read_checkpoints))
+                envelope=host.read_checkpoints[key]
+                mutate(envelope["payload"])
+                envelope["digest"]=digest(envelope["payload"])
+                self.assertTrue(host.request_read_resume(bank_id="alpha",session_id=app.session_id,
+                    operation="branches",contract="search",filters=FILTERS))
+                host.p["run_id"]="fixture_run_invalid_checkpoint"
+                with self.assertRaises(SourceError):
+                    search(app)
+                self.assertEqual(len(sent),1)
+
+    def test_optional_initial_cursor_uses_only_existing_contract(self):
+        def setup(p):
+            r=self.config(p,"cursor",None)
+            r["steps"][0]["codec"]["schema"]["properties"]["position"]=dict(type="string")
+            r["steps"][0]["codec"]["schema"]["required"]=[
+                name for name in r["steps"][0]["codec"]["schema"].get("required",[]) if name!="position"]
+        def respond(req):
+            body=json.loads(req.content)
+            if len(sent)==1:
+                self.assertNotIn("after",body)
+                return httpx.Response(200,json=dict(items=[dict(id="a",name="first")],next="opaque-next"))
+            self.assertEqual(body["after"],"opaque-next")
+            return httpx.Response(200,json=dict(items=[dict(id="b",name="second")],next=None))
+        with exercise(respond,change=setup) as (app,host,sent):
+            result=search(app)
+            self.assertEqual(result.status,"ok")
+            self.assertEqual([row["code"] for row in result.data["items"]],["a","b"])
+            self.assertEqual(len(sent),2)
+
+        def invalid_setup(p):
+            r=self.config(p,"cursor",7)
+            r["steps"][0]["codec"]["schema"]["properties"]["position"]=dict(type="string")
+        with self.assertRaises(ValueError):
+            with exercise(lambda req:httpx.Response(200,json=dict(items=[],next=None)),change=invalid_setup):
+                self.fail("invalid initial cursor passed Host preflight")
     def test_offset_unapproved_stride_stops_before_followup(self):
         def setup(p):
             r=self.config(p,"offset",0,stride=5)

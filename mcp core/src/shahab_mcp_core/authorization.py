@@ -142,6 +142,10 @@ class ReadFlowProvider(ReadAuthorizationProvider):
     def close_flow(self, **selection):
         raise NotImplementedError
 
+    def commit_read_checkpoint(self, **checkpoint):
+        """Persist one Host-owned page boundary; implementations default to denial."""
+        return False
+
 
 def provider_headers(kind):
     """Names only. The optional trusted provider never obtains credentials from MCP."""
