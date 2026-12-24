@@ -192,10 +192,14 @@ class CheckpointLease:
                 _require(type(expires) in (int, float) and math.isfinite(expires) and now < expires
                          and (row is None or expires <= row["expires"]))
                 if accounting is not None:
-                    _require(type(accounting) is dict and set(accounting) == {"requests", "bytes", "request_limit", "byte_limit"}
+                    fields={"requests", "bytes", "request_limit", "byte_limit"}
+                    wire_fields={"outbound", "raw", "streams", "outbound_limit", "raw_limit", "streams_limit"}
+                    _require(type(accounting) is dict and set(accounting) in (fields, fields|wire_fields)
                              and all(type(v) is int and v >= 0 for v in accounting.values())
                              and accounting["requests"] <= accounting["request_limit"]
                              and accounting["bytes"] <= accounting["byte_limit"])
+                    if wire_fields <= accounting.keys():
+                        _require(all(accounting[k]<=accounting[k+"_limit"] for k in ("outbound","raw","streams")))
                 values = dict(digest=envelope["digest"], payload=self._seal(envelope, accounting),
                               expires=expires, consumed=False)
                 if row is None:

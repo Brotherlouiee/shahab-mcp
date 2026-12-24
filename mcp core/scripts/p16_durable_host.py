@@ -101,11 +101,16 @@ class DurableHost(Host):
                 bound_resume = self.binding.previous_session is not None
                 if (record is not None) != bound_resume:
                     raise CheckpointDenied("fresh_resume_required")
-                prior = dict(requests=0, bytes=0, request_limit=self.p["requests"], byte_limit=self.p["total_bytes"])
+                # Persist the existing Host wire quota as well as dispatch/decoded
+                # counters. A new technical generation is not a new budget.
+                quota=rule.get("quota",dict(outbound=100_000_000,raw=100_000_000,streams=4096))
+                prior = dict(requests=0, bytes=0, request_limit=self.p["requests"], byte_limit=self.p["total_bytes"],
+                             outbound=0, raw=0, streams=0, **{k+"_limit":quota[k] for k in ("outbound","raw","streams")})
                 if record is not None:
-                    envelope, prior = record["envelope"], record["accounting"]
-                    if type(prior) is not dict:
+                    envelope, saved = record["envelope"], record["accounting"]
+                    if type(saved) is not dict or set(saved)!=set(prior) or any(type(v) is not int or v<0 for v in saved.values()):
                         raise CheckpointDenied("accounting_missing")
+                    prior=saved
                     grant = dict(explicit=True, approved=True, run=self.p["run_id"],
                         previous_run=self.binding.previous_run, previous_session=self.binding.previous_session,
                         session=self.binding.session, checkpoint=envelope)
@@ -154,6 +159,10 @@ class DurableHost(Host):
             accounting = dict(requests=prior["requests"]+self.requests, bytes=prior["bytes"]+self.used,
                 request_limit=min(prior["request_limit"],self.p["requests"]),
                 byte_limit=min(prior["byte_limit"],self.p["total_bytes"]))
+            quota=state["rule"].get("quota",dict(outbound=100_000_000,raw=100_000_000,streams=4096))
+            for k in ("outbound","raw","streams"):
+                accounting[k]=prior[k]+state[k]
+                accounting[k+"_limit"]=min(prior[k+"_limit"],quota[k])
             try:
                 lease.commit(a["consumed_digest"], envelope, accounting=accounting)
             except CheckpointDenied:
@@ -171,6 +180,16 @@ class DurableHost(Host):
                     or prior["requests"] + self.requests >= min(prior["request_limit"],self.p["requests"])
                     or prior["bytes"] + self.used + self.reserved + limit > min(prior["byte_limit"],self.p["total_bytes"])):
                 return False
+            state=self.flows.get(owner)
+            if self.p["version"]==4:
+                if not state or state["phase"]!="held":return False
+                from shahab_mcp_core.read_plan import at,count
+                rule=state["rule"]
+                if state["index"]>=count(rule):return False
+                step=at(rule,state["index"],state.get("resolved_destination"))
+                quota=rule.get("quota",dict(outbound=100_000_000,raw=100_000_000,streams=4096))
+                charge=dict(outbound=state["size"],raw=step.get("wire",{}).get("raw_limit",rule["max_bytes"]),streams=1)
+                if any(prior[k]+state[k]+charge[k]>min(prior[k+"_limit"],quota[k]) for k in charge):return False
         result = super()._flow(owner, method, a)
         if method == "close_flow" and result:
             self._release(owner)

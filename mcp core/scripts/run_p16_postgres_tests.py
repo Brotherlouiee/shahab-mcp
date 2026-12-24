@@ -92,7 +92,15 @@ def main():
             suites=["test_p16_durable_host","test_p16_postgres_store","test_r17_paging","test_read_flow",
                     "test_r17_destination","test_p08_resource_candidate","test_p08_payload_run_candidate",
                     "test_p08_r2_policy","test_p08_r2_reconcile","test_p08_managed_lifetime"]
-            runner=("import sys,unittest; sys.path[:0]=['src','scripts','tests_candidate']; "
+            head=subprocess.check_output(["git","rev-parse","HEAD"],cwd=core,env=env,text=True).strip()
+            dirty=bool(subprocess.check_output(["git","status","--porcelain"],cwd=core,env=env,text=True).strip())
+            if os.environ.get("GITHUB_ACTIONS")=="true" and dirty:
+                raise RuntimeError("CI checkout differs from committed source")
+            print("P16_SOURCE_COMMIT",head,"WORKTREE",("DIRTY_LOCAL_CANDIDATE" if dirty else "CLEAN"),flush=True)
+            runner=("import sys,unittest; from pathlib import Path; sys.path[:0]=['src','scripts','tests_candidate']; "
+                    "import shahab_mcp_core.read_checkpoint as cp, shahab_mcp_core.read_plan as rp, p16_durable_host as h; "
+                    "assert all(Path(m.__file__).resolve().is_relative_to(Path('src').resolve()) for m in (cp,rp)); "
+                    "assert Path(h.__file__).resolve().is_relative_to(Path('scripts').resolve()); print('P16_SOURCE_IMPORTS_VERIFIED',flush=True); "
                     "suite=unittest.defaultTestLoader.loadTestsFromNames(sys.argv[1:]); "
                     "result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())")
             completed=subprocess.run([sys.executable,"-I","-B","-c",runner,*suites],cwd=core,env=env,timeout=600)

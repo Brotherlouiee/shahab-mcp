@@ -69,6 +69,14 @@ def child(config_file, port, ca, mode):
         host = DurableHost(policy, root/"audit.jsonl", 60, loaded=loaded,
                            checkpoint_store=make_store(), binding=binding)
         provider = host_module.Provider(host.channel())
+        if mode in ("wrong_bank", "wrong_contract"):
+            reply=provider.open_flow(bank_id="other" if mode=="wrong_bank" else policy["bank_id"],
+                session_id=binding.session,operation=config["rule"]["operation"],
+                contract="other" if mode=="wrong_contract" else config["rule"]["contract"],filters=config["rule"]["filters"])
+            if reply:raise RuntimeError("cross-context flow was accepted")
+            host.close()
+            print(json.dumps({"status":"denied","requests":host.requests}),flush=True)
+            return
         def local_peer(req):
             if "approved_wire" in req.extensions:
                 return read_wire.perform(req, "127.0.0.1", int(port), Path(ca))
@@ -201,7 +209,7 @@ def restart_test_cluster():
 
 
 class DurableActualHostTests(unittest.TestCase):
-    def test_two_independent_hosts_real_peer_and_fresh_session(self):
+    def single_case(self, *, quota_exhausted=False):
         make_store().migrate()
         received = []
         def oracle(body):
@@ -214,6 +222,8 @@ class DurableActualHostTests(unittest.TestCase):
             policy, *_ = fixture(root)
             config = dict(rule=configure(policy), actor=uuid.uuid4().hex, continuation=uuid.uuid4().hex,
                           first_session=uuid.uuid4().hex, second_session=uuid.uuid4().hex)
+            if quota_exhausted:
+                config["rule"]["quota"]=dict(outbound=65536,raw=8192,streams=2)
             path = root/"binding.json"
             path.write_text(json.dumps(config))
             args = [sys.executable, str(Path(__file__).resolve()), "child", str(path), str(port), str(ca)]
@@ -243,12 +253,16 @@ class DurableActualHostTests(unittest.TestCase):
             if os.environ.get("P16_TEST_RESTART_CLUSTER") == "1":
                 restart_test_cluster()
                 print("P16_HOST_CHECKPOINT_POSTGRES_RESTART_OBSERVED",flush=True)
-            for denial in ("no_resume","other_actor","budget_denied"):
+            for denial in ("no_resume","other_actor","wrong_bank","wrong_contract","budget_denied"):
                 rejected=subprocess.run(args+[denial],check=True,capture_output=True,text=True,timeout=20)
                 self.assertEqual(json.loads(rejected.stdout),dict(status="denied",requests=0),rejected.stderr)
                 self.assertEqual(len(received),2)
             resumed=subprocess.run(args+["resume"],check=True,capture_output=True,text=True,timeout=20)
             second=json.loads(resumed.stdout)
+            if quota_exhausted:
+                self.assertEqual(second,dict(status="denied",requests=0))
+                self.assertEqual(len(received),2)
+                return
             self.assertEqual(second["status"],"ok",second)
             self.assertEqual(second["rows"],ORACLE[2:])
             self.assertEqual(first["rows"]+second["rows"],ORACLE)
@@ -262,6 +276,9 @@ class DurableActualHostTests(unittest.TestCase):
             self.assertEqual(json.loads(rejected.stdout),dict(status="denied",requests=0))
             self.assertEqual(len(received),3)
 
+
+    def test_two_independent_hosts_real_peer_and_fresh_session(self): self.single_case()
+    def test_cumulative_wire_quota_is_not_reset_by_resume(self): self.single_case(quota_exhausted=True)
 
     def multi_case(self, *, secret=False, changed_public=False):
         make_store().migrate()
