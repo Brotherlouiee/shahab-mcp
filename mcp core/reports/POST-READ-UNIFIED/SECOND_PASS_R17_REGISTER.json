@@ -26213,5 +26213,391 @@
   },
   "report": "mcp core/reports/POST-READ-UNIFIED/P15_EXECUTION_RECORD.md",
   "no_acceptance_promotion": true
-}
+},
+  "p17": {
+    "status": "PARTIAL_READY_FOR_OWNER_REVIEW",
+    "base_commit": "1912445289cef2b6785fc87f44a7abcc6a758744",
+    "branch": "mission/p17-functional-gaps",
+    "pull_request": 39,
+    "scope": "P17 v1.1 only; no PR29 merge, P16 gate reopen, P18-P21/T22, production, tunnel or skill changes.",
+    "official_criteria": {
+      "A03.1": "e93eae246a485c38033067a40ae7fea2ef34e62bfe2cec7c3894861bf55d79d3",
+      "A03.2": "e2e09a2cf34d8e8d1665a7c90a9c96b6674163a6e5abb88f2a4737e441d5798d",
+      "B01.2": "e4f5bed056c734c5d948ba672f044b676b1dd001b05faf904a91d0bca3967364",
+      "B07.4": "30a85f26322e049b6aaf7d348c8143dd6758f020fd887ecb89cb617bfe8d6732",
+      "B07.10": "522bac4a8e5d753acaa4640dec9918a0aa2d8a296af20bd1d56c20600fc51305",
+      "B07.13": "d890b8ebc5f8750dc5ba27a82443573763be3a9b517c4a4a8060287498b03b10",
+      "B08.1": "514400b864ef14867add3f5261fc9364bc9d876d97962ea7315d08adc68511df",
+      "B08.2": "31c51f634668c1868889691be808b9d585a922438bb5c8401dc6d2eedd6bedcc",
+      "B08.3": "5e9f4e52ad3a76eb5137ac53377b2ae0a30d2f3c913f0d42318f3894ff1c29a0",
+      "C04.3": "e4cbaf0e7ff86b9b63c0eca6ca64aa3e5c66ada0773d21fdadb7d9713ac3f2cd",
+      "D02.3": "078aec0dabb112035211207b6e7b44f7474bcf0d21395f81aa1712c3af1aacc8",
+      "E04.3": "a6aa91ff4a047b89242f1e2a6d86a252a64be03257cfd35617490426fbe91d0f",
+      "F01.1": "a722750da39fc1a88c590afda32b333c6def1e92302f8b567e2997569d2bf977",
+      "F02.1": "3ab150fe64f346048b3893aaf098493d48d939df254ad94092211600fb4e8784",
+      "U07": null
+    },
+    "crosswalk": {
+      "A03.1": {
+        "status": "PARTIAL",
+        "commit": "aca0563",
+        "controlled": "27/27 targeted; actual peer custom typed names, list and language/charset",
+        "online": "2x HTTP200, 1726 bytes",
+        "residual": "Distinct repeated physical non-combinable fields and header-specific fixed caps require reviewed multimap / wire-digest and budget contract; no allowlist expansion."
+      },
+      "A03.2": {
+        "status": "PASS_WITHIN_SCOPE",
+        "commit": "aca0563",
+        "controlled": "27/27; explicit q=0 specificity, exact selected representation",
+        "online": "2x HTTP200; exact ranked Accept and params",
+        "residual": "No global acceptance or alternate unapproved decoder."
+      },
+      "B01.2": {
+        "status": "PARTIAL",
+        "commit": "145d24c",
+        "controlled": "P13 exact outbound; TLS document hash and byte settlement 26/26",
+        "online": "PDF/XLSX GET HTTP200, hashes and extracted contents",
+        "residual": "Approved POST binary consumer binding not established; no arbitrary raw exposure."
+      },
+      "B07.4": {
+        "status": "PASS_WITHIN_SCOPE",
+        "commit": "d5fbe2d",
+        "controlled": "32/32; independent protobuf SDK vectors and dependency order",
+        "online": "2x HTTP200/1280 bytes exact golden wire digest",
+        "residual": "Pinned schema and no external import; native final gates below."
+      },
+      "B07.10": {
+        "status": "PASS_WITHIN_SCOPE",
+        "commit": "67b0b08",
+        "controlled": "19/19 + 4/4; independent Arrow file and stream schema/batches",
+        "online": "2x HTTP200/3668 bytes exact candidate wire and SDK fields",
+        "residual": "Existing native OS and bounded writer retained."
+      },
+      "B07.13": {
+        "status": "PASS_WITHIN_SCOPE",
+        "commit": "02e211f",
+        "controlled": "33/33; independent RFC4648 and non-UTF8 vectors, secret denial",
+        "online": "2x HTTP200/1720 bytes",
+        "residual": "Legacy text and canonical padding retained."
+      },
+      "B08.1": {
+        "status": "PARTIAL",
+        "commit": "145d24c",
+        "controlled": "26/26; PDF existing parser actual TLS exact text",
+        "online": "W3C HTTP200/13264 bytes exact text",
+        "residual": "Existing GET path proven; approved POST binding absent."
+      },
+      "B08.2": {
+        "status": "PARTIAL",
+        "commit": "145d24c",
+        "controlled": "26/26; XLSX existing parser exact typed cells/null",
+        "online": "Microsoft HTTP200/83418 bytes exact sheet/header",
+        "residual": "Existing XLSX GET proven, DOCX/POST consumer not approved."
+      },
+      "B08.3": {
+        "status": "BLOCKED",
+        "commit": "145d24c",
+        "controlled": "Existing parser inventory: no approved image-content consumer",
+        "online": "No compatible approved image consumer",
+        "residual": "New image/OCR engine or dependency explicitly excluded."
+      },
+      "C04.3": {
+        "status": "PARTIAL",
+        "commit": "1f9ecd1",
+        "controlled": "19/19; real TLS unary JSON/Protobuf and finite compressed streaming/terminal errors",
+        "online": "BLOCKED: public demo HTTP403, settled; origin of refusal unknown",
+        "residual": "Live compatible source/witness required."
+      },
+      "D02.3": {
+        "status": "PASS_WITHIN_SCOPE",
+        "commit": "f5f9627",
+        "controlled": "31/31; wire excludes internal filter, empty selected page progresses; PostgreSQL 2/2",
+        "online": "3x HTTP200/2424 bytes, exact Pilot result",
+        "residual": "P16 positive L07/L08/T12 untouched."
+      },
+      "E04.3": {
+        "status": "PARTIAL",
+        "commit": "44eb751",
+        "controlled": "3/3 actual TLS signer, method/URL/header/body HMAC, signature components",
+        "online": "BLOCKED: no approved scoped live signer",
+        "residual": "RFC9421 Content-Digest provider extension requires authorization."
+      },
+      "F01.1": {
+        "status": "PARTIAL",
+        "commit": "aca0563,e1bddaf",
+        "controlled": "37/37; final 11/11; vendor+json and BOM, exact MIME mismatch denial",
+        "online": "HTTP200 public negotiated MIME and nested data; GET PDF/XLSX",
+        "residual": "Independent all-family MIME consumer differential remains P18."
+      },
+      "F02.1": {
+        "status": "PARTIAL",
+        "commit": "e1bddaf",
+        "controlled": "37/37 + 11/11; explicit nested wildcard and anchor/title, encoded-secret rejection",
+        "online": "HTTP200/1267 bytes, exact nested result",
+        "residual": "Remaining wider XML/external attribute aggregation contract / P10 not merged; independent SDK coverage."
+      },
+      "U07": {
+        "status": "PARTIAL",
+        "commit": "f5f9627,e1bddaf",
+        "controlled": "31/31, PG 2/2; 37/37 + 11/11 exact typed projection and paging",
+        "online": "GraphQL 3x HTTP200/2424 bytes; public echo 200/1267",
+        "residual": "Full independent SDK/combination and mutation oracle remains P18. No reopen P16."
+      }
+    },
+    "family_dispositions": {
+      "R01": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R02": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R03": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R04": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R05": {
+        "linked_p17_ids": [],
+        "disposition": "P17_RELATED_GUARD_OR_EVIDENCE_NO_FAMILY_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R06": {
+        "linked_p17_ids": [
+          "F01.1"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R07": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R08": {
+        "linked_p17_ids": [],
+        "disposition": "P17_RELATED_GUARD_OR_EVIDENCE_NO_FAMILY_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R09": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R10": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R11": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R12": {
+        "linked_p17_ids": [
+          "U07"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R13": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R14": {
+        "linked_p17_ids": [],
+        "disposition": "P17_RELATED_GUARD_OR_EVIDENCE_NO_FAMILY_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R15": {
+        "linked_p17_ids": [],
+        "disposition": "P10_PR29_OPEN_NOT_MERGED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R16": {
+        "linked_p17_ids": [],
+        "disposition": "P17_RELATED_GUARD_OR_EVIDENCE_NO_FAMILY_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R17": {
+        "linked_p17_ids": [
+          "U07"
+        ],
+        "disposition": "P11_P16_PRIOR_SCOPE_PRESERVED_P17_RELATED_REGRESSION_ONLY",
+        "prior_status": "P11_SCOPED_SOURCE_AND_INSTALLED_EVIDENCE_COMPLETE; INDEPENDENT_L3_PENDING"
+      },
+      "R18": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R19": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R20": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R21": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R22": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R23": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R24": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R25": {
+        "linked_p17_ids": [],
+        "disposition": "P17_RELATED_GUARD_OR_EVIDENCE_NO_FAMILY_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R26": {
+        "linked_p17_ids": [
+          "F02.1",
+          "U07"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R27": {
+        "linked_p17_ids": [
+          "U07"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R28": {
+        "linked_p17_ids": [
+          "U07"
+        ],
+        "disposition": "P11_P16_PRIOR_SCOPE_PRESERVED_P17_RELATED_REGRESSION_ONLY",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R29": {
+        "linked_p17_ids": [
+          "A03.1",
+          "A03.2"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R30": {
+        "linked_p17_ids": [
+          "B07.4"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R31": {
+        "linked_p17_ids": [
+          "F02.1",
+          "U07"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R32": {
+        "linked_p17_ids": [],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R33": {
+        "linked_p17_ids": [
+          "F01.1"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R34": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R35": {
+        "linked_p17_ids": [],
+        "disposition": "OUTSIDE_P17_PRIOR_STATUS_RETAINED",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      },
+      "R36": {
+        "linked_p17_ids": [
+          "U07"
+        ],
+        "disposition": "P17_SCOPED_EVIDENCE_SEE_CROSSWALK_NOT_GLOBAL_CLOSURE",
+        "prior_status": "OPEN_PENDING_DETAILED_REVIEW"
+      }
+    },
+    "verification": {
+      "tested_commit": "911d67439625421e0ed7c78b05b5080b1b917e46",
+      "source_tree": "cfe1adb3f42f13ed8e9818f6894240b731500ba7",
+      "candidate_tests_tree": "567cf45f1bf2f9f1e5b8881f6f6cf5140d3749f1",
+      "prior_tests_tree": "39d37c53e8fe2a7e78cf252b047739a8f08efde7",
+      "run_id": 51673854616,
+      "initial_failed_run": 51673349320,
+      "initial_failure": "Both lanes 224 test executions including two harness errors; missing locked Node GraphQL oracle and root import path; no source/test change",
+      "linux": {
+        "job": 159732541480,
+        "passed": 234,
+        "source": 230,
+        "native": 4,
+        "artifact_id": 17803966559,
+        "artifact_zip_sha256": "6ac50173a66464cdb469ab1b983cdeb89d4a0c2e79929713b5d9673e1355957c"
+      },
+      "windows": {
+        "job": 159732541075,
+        "passed": 234,
+        "source": 230,
+        "native": 4,
+        "artifact_id": 17804540320,
+        "artifact_zip_sha256": "3d55a777f339a573dc2310a9d6a23b586977585e4110a4133fb2a75194f64154"
+      },
+      "postgresql": "2/2 Windows isolated P17/P16 targeted witness prior slice; final cross-platform matrix did not reopen P16 DB suite."
+    },
+    "acceptance": {
+      "AC01": "PASS: exact merged baseline, PR22 only",
+      "AC02": "PASS: all 15 historical criteria dispositioned",
+      "AC03": "PASS: all 36 family cross-references; prior states retained",
+      "AC04": "PARTIAL: demonstrated separable defects corrected; approved POST-document/image consumer, header multimap and signer contract decisions remain",
+      "AC05": "PASS: reused native codecs, Host, parsers, paging and existing controls",
+      "AC06": "PARTIAL: q=0, wildcard and known bounds corrected; header-specific caps require reviewed resource/wire contract",
+      "AC07": "PASS_WITHIN_SCOPE: local reference Host, negative and native gate tests, no policy or authority expansion",
+      "AC08": "PASS_WITHIN_SCOPE: both native test lanes 4/4 plus managed and policy regressions; no full recertification of every native codec",
+      "AC09": "PASS: fixed source independent controlled tests 230/230 on each OS",
+      "AC10": "PASS_WITH_LIMITATIONS: compatible L1 sources exercised; C04.3 HTTP403, E04.3 no signer, B08.3 no approved consumer",
+      "AC11": "PASS: live evidence separated from controlled and historical",
+      "AC12": "PASS: final same-head targeted regression source 230 and native 4 on each OS",
+      "AC13": "PASS: verified fixed source and tests on Windows and Linux; no deployed wheel or production claim",
+      "AC14": "PASS: limitations and dependencies stated",
+      "AC15": "PASS: 168 rows, 165 required + 3 N/A, official criterion hashes unchanged",
+      "AC16": "PASS: PR39 only, source/toolbox tests/CI/report; no product/backend/tunnel/phase1/skill changes",
+      "AC17": "PASS: commits, exact trees, artifact IDs and raw logs mapped; live separate",
+      "AC18": "PASS: this report and register updated; no global acceptance promotion"
+    },
+    "no_acceptance_promotion": true,
+    "report": "mcp core/reports/POST-READ-UNIFIED/P17_EXECUTION_RECORD.md"
+  }
 }

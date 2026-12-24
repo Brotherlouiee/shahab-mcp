@@ -1,6 +1,6 @@
 # P17 — Remaining functional gaps closure (v1.1)
 
-**State: IN_PROGRESS — initial source triage, no requirement-level acceptance.**
+**State: PARTIAL_READY_FOR_OWNER_REVIEW — fixed-source verification complete; no requirement-level/global acceptance promotion.**
 
 ## Baseline and scope
 
@@ -101,3 +101,66 @@ Initial source triage only. Subsequent independent offline reproduction, narrow 
 - New test reproduced percent-encoded observed-secret escape in HTTPS URL projection, fixed by checking standard URI-decoded representation and query using existing observed-secret rule. No new authorization policy or arbitrary attribute extraction. Multiple wildcard and overflow rejected. Original MIME remains unchanged; vendor JSON codec and UTF-16 BOM ahead of approved UTF-8 header verified by actual TLS, malformed body and MIME mismatch fail.
 - Local Windows: **37/37** targeted projection, paging, filters, negotiation and extension tests; then **11/11** final projection tests including encoded-secret/cardinality negative and existing nested SECRET cases. Actual TLS peer verifies exact fields, not just count; reference Host settlement. Public synthetic POST diagnostic [HTTPBin](https://httpbin.org/) 1 HTTP200 / 1267 bytes, exact nested object/array and wildcard order, no internal field, settled. Existing actual GraphQL internal filter/three-page and local durable PostgreSQL evidence retained. No P16 gates reopened.
 - F01.1 vendor/BOM/negative MIME scoped evidence and existing P13 codec registry verified; full heterogeneous matrix remains for independent P18. F02.1 scoped typed nesting, arrays, one wildcard, selected public anchor/title, and secret protection verified; other attributes/external-link classification and XML complex projection remain partial under unmerged P10 schema contract. U07 exact projection & paging behavior tested; independent comprehensive SDK matrix and all compositions remain P18, not falsely accepted by counts alone.
+
+## Final P17 disposition (supersedes preliminary triage table)
+
+| Criterion | Status | Corrected commit(s) | Controlled evidence | Online evidence | Residual / boundary |
+|---|---|---|---|---|---|
+| A03.1 | PARTIAL | aca0563 | 27/27 targeted; actual peer custom typed names, list and language/charset | 2x HTTP200, 1726 bytes | Distinct repeated physical non-combinable fields and header-specific fixed caps require reviewed multimap / wire-digest and budget contract; no allowlist expansion. |
+| A03.2 | PASS_WITHIN_SCOPE | aca0563 | 27/27; explicit q=0 specificity, exact selected representation | 2x HTTP200; exact ranked Accept and params | No global acceptance or alternate unapproved decoder. |
+| B01.2 | PARTIAL | 145d24c | P13 exact outbound; TLS document hash and byte settlement 26/26 | PDF/XLSX GET HTTP200, hashes and extracted contents | Approved POST binary consumer binding not established; no arbitrary raw exposure. |
+| B07.4 | PASS_WITHIN_SCOPE | d5fbe2d | 32/32; independent protobuf SDK vectors and dependency order | 2x HTTP200/1280 bytes exact golden wire digest | Pinned schema and no external import; native final gates below. |
+| B07.10 | PASS_WITHIN_SCOPE | 67b0b08 | 19/19 + 4/4; independent Arrow file and stream schema/batches | 2x HTTP200/3668 bytes exact candidate wire and SDK fields | Existing native OS and bounded writer retained. |
+| B07.13 | PASS_WITHIN_SCOPE | 02e211f | 33/33; independent RFC4648 and non-UTF8 vectors, secret denial | 2x HTTP200/1720 bytes | Legacy text and canonical padding retained. |
+| B08.1 | PARTIAL | 145d24c | 26/26; PDF existing parser actual TLS exact text | W3C HTTP200/13264 bytes exact text | Existing GET path proven; approved POST binding absent. |
+| B08.2 | PARTIAL | 145d24c | 26/26; XLSX existing parser exact typed cells/null | Microsoft HTTP200/83418 bytes exact sheet/header | Existing XLSX GET proven, DOCX/POST consumer not approved. |
+| B08.3 | BLOCKED | 145d24c | Existing parser inventory: no approved image-content consumer | No compatible approved image consumer | New image/OCR engine or dependency explicitly excluded. |
+| C04.3 | PARTIAL | 1f9ecd1 | 19/19; real TLS unary JSON/Protobuf and finite compressed streaming/terminal errors | BLOCKED: public demo HTTP403, settled; origin of refusal unknown | Live compatible source/witness required. |
+| D02.3 | PASS_WITHIN_SCOPE | f5f9627 | 31/31; wire excludes internal filter, empty selected page progresses; PostgreSQL 2/2 | 3x HTTP200/2424 bytes, exact Pilot result | P16 positive L07/L08/T12 untouched. |
+| E04.3 | PARTIAL | 44eb751 | 3/3 actual TLS signer, method/URL/header/body HMAC, signature components | BLOCKED: no approved scoped live signer | RFC9421 Content-Digest provider extension requires authorization. |
+| F01.1 | PARTIAL | aca0563,e1bddaf | 37/37; final 11/11; vendor+json and BOM, exact MIME mismatch denial | HTTP200 public negotiated MIME and nested data; GET PDF/XLSX | Independent all-family MIME consumer differential remains P18. |
+| F02.1 | PARTIAL | e1bddaf | 37/37 + 11/11; explicit nested wildcard and anchor/title, encoded-secret rejection | HTTP200/1267 bytes, exact nested result | Remaining wider XML/external attribute aggregation contract / P10 not merged; independent SDK coverage. |
+| U07 | PARTIAL | f5f9627,e1bddaf | 31/31, PG 2/2; 37/37 + 11/11 exact typed projection and paging | GraphQL 3x HTTP200/2424 bytes; public echo 200/1267 | Full independent SDK/combination and mutation oracle remains P18. No reopen P16. |
+
+**15 criteria:** PARTIAL=9, PASS_WITHIN_SCOPE=5, BLOCKED=1. Scoped PASS is not global V3 acceptance. All 36 historical family dispositions and original criterion hashes are recorded in the existing register; all preceding register data and 168-row ledger remain untouched. P10 PR29 remains draft/open; P16 L07/L08/T12 remain open as decided.
+
+## Final fixed-source verification
+
+- Candidate 911d67439625421e0ed7c78b05b5080b1b917e46; source tree cfe1adb3f42f13ed8e9818f6894240b731500ba7; candidate-tests tree 567cf45f1bf2f9f1e5b8881f6f6cf5140d3749f1. Earlier author metadata correction preserved every commit tree; current commit attribution verified as Brotherlouiee.
+- First CI [51673349320](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/51673349320): 224 executions per OS, 222 successful; two harness errors each (GraphQL Node reference package not provisioned; legacy tests package import root missing). Corrected only CI from existing P15 lock; no runtime or test case changes.
+- Final CI [51673854616](https://github.com/Brotherlouiee/shahab-mcp/actions/runs/51673854616): **Windows 234/234, Linux 234/234**, 230 source/targeted regression + 4 actual native P08 gates per OS; no skips; no production traffic. Native and raw test logs retained in artifacts 17804540320 and 17803966559. SHA256 and job IDs in register.
+- Independent GraphQL npm oracle pinned lock installed and verified on both lanes. Actual PostgreSQL D02.3 fresh-session targeted regression previously 2/2 on Windows isolated P17 account; no second full P16 suite. Final candidate source tested directly, not the pre-existing frozen Wheel; no operational upgrade.
+- Source/CI commits limited to PR39, no main or PR22 merge. The disposition commit changes only this report and existing register, not tested code/test trees.
+
+## Mission acceptance crosswalk
+
+| AC | Disposition |
+|---|---|
+| AC01 | PASS: exact merged baseline, PR22 only |
+| AC02 | PASS: all 15 historical criteria dispositioned |
+| AC03 | PASS: all 36 family cross-references; prior states retained |
+| AC04 | PARTIAL: demonstrated separable defects corrected; approved POST-document/image consumer, header multimap and signer contract decisions remain |
+| AC05 | PASS: reused native codecs, Host, parsers, paging and existing controls |
+| AC06 | PARTIAL: q=0, wildcard and known bounds corrected; header-specific caps require reviewed resource/wire contract |
+| AC07 | PASS_WITHIN_SCOPE: local reference Host, negative and native gate tests, no policy or authority expansion |
+| AC08 | PASS_WITHIN_SCOPE: both native test lanes 4/4 plus managed and policy regressions; no full recertification of every native codec |
+| AC09 | PASS: fixed source independent controlled tests 230/230 on each OS |
+| AC10 | PASS_WITH_LIMITATIONS: compatible L1 sources exercised; C04.3 HTTP403, E04.3 no signer, B08.3 no approved consumer |
+| AC11 | PASS: live evidence separated from controlled and historical |
+| AC12 | PASS: final same-head targeted regression source 230 and native 4 on each OS |
+| AC13 | PASS: verified fixed source and tests on Windows and Linux; no deployed wheel or production claim |
+| AC14 | PASS: limitations and dependencies stated |
+| AC15 | PASS: 168 rows, 165 required + 3 N/A, official criterion hashes unchanged |
+| AC16 | PASS: PR39 only, source/toolbox tests/CI/report; no product/backend/tunnel/phase1/skill changes |
+| AC17 | PASS: commits, exact trees, artifact IDs and raw logs mapped; live separate |
+| AC18 | PASS: this report and register updated; no global acceptance promotion |
+
+## Owner decisions / remaining boundaries
+
+1. A03.1 distinct physical multi-value headers and bounds: review exact header representation/digest/accounting, not a bypass of existing reserved fields.
+2. E04.3 full request-body RFC9421 Content-Digest provider extension and compatible authorized live source.
+3. B01.2/B08.1/B08.2 POST consumer binding and B08.3 approved image dimensions/content consumer; DOCX only when approved. No OCR/new dependency or generic raw bytes exposure.
+4. C04.3 public online source rejected HTTP403; seek compatible authorized source when available.
+5. F01.1/F02.1/U07 independent wider combinations/SDK oracle in P18 and existing P10 decisions; no reopening P16.
+
+**Recommendation:** owner review of conditional P17 closure, with residuals traceable and no automatic merge. Do not equate 234/234 cross-platform tests with 15/15 online or product acceptance.
