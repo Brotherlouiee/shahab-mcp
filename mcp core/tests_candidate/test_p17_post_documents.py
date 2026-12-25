@@ -153,6 +153,19 @@ class DocumentParserDiagnostics(unittest.TestCase):
             parse_document(pdf_bytes(),url='',content_type=PDF,claimed_type='pdf',
                            max_chars=1,strict_consumer=True)
 
+    def test_xlsx_without_dimension_hint(self):
+        # Real streaming exporters may omit worksheet dimension metadata.
+        from shahab_mcp_core.parsers import parse_document
+        output=BytesIO()
+        with zipfile.ZipFile(BytesIO(workbook())) as source,zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as target:
+            for name in source.namelist():
+                raw=source.read(name)
+                if name=='xl/worksheets/sheet1.xml':raw=raw.replace(b'<dimension ref="A1:B2"/>',b'')
+                target.writestr(name,raw)
+        opts=dict(url='',content_type=XLSX,claimed_type='xlsx',sheet='Public',max_rows=2,max_columns=2,max_expanded_bytes=4096,strict_consumer=True)
+        self.assertEqual(parse_document(output.getvalue(),**opts)['rows'],[['Public',4],[True,None]])
+        with self.assertRaises(ValueError):
+            parse_document(output.getvalue(),**(opts|{'max_rows':1}))
     def test_existing_xlsx_typed_consumer(self):
         from shahab_mcp_core.parsers import parse_document
         out=parse_document(workbook(),url='',content_type=XLSX,claimed_type='xlsx',

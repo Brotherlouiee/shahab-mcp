@@ -1000,8 +1000,10 @@ def parse_document(raw: bytes, *, url: str, content_type: str, page_range: str |
             rows=[]
             if strict_consumer:
                 import math
-                if (type(ws.max_row) is not int or type(ws.max_column) is not int or
-                        max_columns is None or ws.max_row>max_rows or ws.max_column>max_columns):
+                if (max_columns is None or
+                        ws.max_row is not None and (type(ws.max_row) is not int or ws.max_row>max_rows) or
+                        ws.max_column is not None and (type(ws.max_column) is not int or ws.max_column>max_columns)):
+                    # Streaming OpenXML producers can legitimately omit the dimension hint.
                     raise ValueError("xlsx_consumer_limits_exceeded")
                 # Ignore unreliable dimension hints; independently parse the
                 # worksheet with the same SDK while limiting materialized rows
