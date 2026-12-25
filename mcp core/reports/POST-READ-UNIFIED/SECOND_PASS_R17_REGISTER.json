@@ -26801,7 +26801,72 @@
       },
       "no_acceptance_promotion": true,
       "prior_status": "PARTIAL_READY_FOR_OWNER_REVIEW",
-      "prior_scope": "P17 v1.1 only; no PR29 merge, P16 gate reopen, P18-P21/T22, production, tunnel or skill changes."
+      "prior_scope": "P17 v1.1 only; no PR29 merge, P16 gate reopen, P18-P21/T22, production, tunnel or skill changes.",
+      "domestic_live_attempt": {
+        "date": "2026-12-25",
+        "owner_scope": "Iranian banks only; direct public read; no mock or test-only authority",
+        "source_discovery": {
+          "total_candidate_addresses": 26,
+          "public_page_observed": 12,
+          "connection_or_parse_error": 11,
+          "unverified_redirect": 2,
+          "http_error": 1,
+          "cbi_directory": "request rejected; candidate directory not certification of licenses",
+          "sha256": "cbee11ebdfa4bd06cb6cde8247aafb26894f295a1c80d3c82f5e9bf181d22575",
+          "targeted_source_discovery_sha256": "b6385050502a48fe4366e76d54c6ff32a2f9122e35dacf25014d0f028eb4bc28"
+        },
+        "bank": "Tejarat Bank",
+        "source_form": "https://www.tejaratbank.ir/web_directory/2336-Contract-Forms.html",
+        "endpoint": "https://www.tejaratbank.ir/index.php",
+        "method": "POST",
+        "public_query": "تسهیلات",
+        "independent_reference": {
+          "http": 200,
+          "bytes": 105132,
+          "total_results": 857,
+          "category_counts": [
+            1,
+            7,
+            1,
+            830,
+            2,
+            1,
+            12,
+            3
+          ],
+          "body_sha256": "3c7a2415ab7f73b403ad31ea2f85a9981bb42d749f2b0659afed458649db40e2",
+          "reference_sha256": "c246728afd5d3f21710dc050bccd11d028c860e76747ca49371019b5771375ab",
+          "status": "DISCOVERY_ONLY_NOT_P17_ACCEPTANCE"
+        },
+        "exact_approval_sha256": "12b899e1af3546fff33c89f36396035f9498887b0bd3c5e1649ee789aeeb94d8",
+        "policy_sha256": "b0a9e1234373b1b4402052606897dfd273c577c6cbed236f9b4049a3193c12e8",
+        "candidate_wheel_sha256": "2435f9c2723ab88130e50a133c84a391415de5da03739bdaeac1d112132605d4",
+        "execution": {
+          "readiness": "READY_FOR_APPROVED_LIVE",
+          "status": "BLOCKED",
+          "requests_reserved": 1,
+          "outbound_bytes": 119,
+          "encoded_response_bytes": 0,
+          "decoded_response_bytes": 0,
+          "transport_settlement": "transport_error",
+          "resource_receipt_outcome": "failed",
+          "evidence_complete": false,
+          "reconciliation_consistent": false,
+          "close_flow": "denied",
+          "unsettled_request_reservations": 0,
+          "active_processes_after_close": 0,
+          "public_error": "request_budget_authority_error",
+          "audit_sha256": "0e07d7b3fb77cc47a046a4e83f0444f7e744fcd48178fc85b221760bb0b45add",
+          "live_log_sha256": "39458405124a1ad74c815341ab9140a62f57c7231285d783cafd1e1bd9e47f64"
+        },
+        "diagnosis": {
+          "transport_cause": "UNKNOWN; original failure detail replaced by close_flow rejection; same-source GET succeeded with both default and P17 protected public transport, no proxy detected, public DNS answer",
+          "masked_error_mechanism": "CONFIRMED from audit and source: read_flow.py:262-263 raises SourceError after failed resource receipt; test_host_authority.py:442-451 rejects incomplete or inconsistent evidence. Fail-closed remains mandatory. No POST replay or code change.",
+          "scope": "private one-use L1 bank profile and preselected public search contract; native Host/RuntimeController and MCP SDK, not Backend/Launcher product flow; no autonomous selection or automatic response structure discovery; not complete P17 acceptance"
+        },
+        "pending": "Domestic sources only; Saman/BSI forms PDF and XLSX public GET links are not POST evidence. No verified compatible bank service for remaining binary POST, signature or Connect/Arrow yet. No promotion, no new code, no further dispatch.",
+        "no_acceptance_promotion": true
+      }
     }
   }
 }
