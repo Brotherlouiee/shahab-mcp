@@ -27691,6 +27691,79 @@
           "reconciled": false
         },
         "scope": "Real isolated MCP L1 POST via existing Host and native worker; not production Backend or agent path, no bank-specific code, no claim of remaining P17 acceptance; Arrow schemas explicit and digest-pinned; stateless terminal-only incidental cookies discarded without retention/resend or secret disclosure. Word uses public Dotic article via third-party real document conversion. DOCX archive metadata differs; exact six ordered text paragraphs match independent reference. No promotion of untested other Base-N formats."
+      },
+      "real_host_deadline_negotiation_pdf": {
+        "status": "VERIFIED_LIVE_PROOF_P17_OPEN",
+        "base_commit": "ccbaa7e41659f4e5cbac85cc4ad9da8dbe0459da",
+        "wheel_sha256": "4eb0364334cf0c2175b3810f67413d8590fcf28b2719f2a6aeaf96284aa2390b",
+        "manifest_sha256": "df24829728941d33304fa2e9663c2e748872189bc2785719d5471678cb80e432",
+        "only_manifest_input_changed": "mcp core/scripts/test_host_authority.py",
+        "prior_live_failures": {
+          "dbpedia-json": {
+            "dispatches": 0,
+            "raw_audit_sha256": "199929f627df9c8cb8d283dcc4d60875000a1229bf3ae1147d138354ad8614c6",
+            "live_sha256": "2edf8d25404e4a3e0c7c21dbda27072ba2662f6b23f8b75ac745be47841c34d8"
+          },
+          "dbpedia-xml": {
+            "dispatches": 0,
+            "raw_audit_sha256": "b3c56e0d469b96a901d9e1bd261f1c8a0a4fd2b6365d49f797cf6f2ec9e45279",
+            "live_sha256": "2edf8d25404e4a3e0c7c21dbda27072ba2662f6b23f8b75ac745be47841c34d8"
+          }
+        },
+        "root_cause": "The isolated Host Provider hard-coded 3 seconds per IPC call. Both actual SPARQL binds exceeded the local channel time before any network dispatch; standalone guarded verifier measured 3.000 and 2.688 seconds. Host deadline metadata uses already approved absolute run deadline; Host independently rejects forged longer horizon, enforces expiry before and after handle, no new authority or replay. Existing dispatch, resource, cookie, expiry, cancellation and settlement semantics retained.",
+        "controlled": {
+          "mailbox_pass": 4,
+          "protocol_regression_pass": 18,
+          "initial_loader_error": "ProtocolTests class name incorrect; correct ProtocolV2 ran 18/18 with related codecs",
+          "initial_log_sha256": "a516785416663c3b5da0639e2f0974d91eb2c918a926ca27c2d423f233fb9d64",
+          "regression_log_sha256": "185b7fbc27fa3fc66ada1a6cf893445e008d5c1318bdd2e8ac34a9f53b3da73b",
+          "verifier_timing_sha256": "e56ea79b4a68e2fa3906bf2cf364be84ebe3b31b23cfdfa83ebb04dcd681ca9f"
+        },
+        "live": {
+          "dbpedia-json": {
+            "approval_sha256": "20ca9420996e24d14780e47051b63004c8e91f830e152bb39d46dd8a545df5d5",
+            "source_sha256": "a1ae754c4d32e66e64d427aba32181685f5b62d2c0dd85938399f1d05f9d096e",
+            "media": "application/sparql-results+json",
+            "http": 200,
+            "tls": "verified",
+            "records": 1,
+            "bytes": 189,
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "a59f61db41d5f7e72f20c0d7943b220ce9ca5944814cd6574e7ce39e8e94392b",
+            "live_sha256": "39a105f3408b8edd6437d13b4e4ff532615fd1d4c5be7890d8449634d5d41a42"
+          },
+          "dbpedia-xml": {
+            "approval_sha256": "cfafe0d056a9f9ab7c37ef63da8492ff4eb73c4204003862eba5c5e2bf99261e",
+            "source_sha256": "c7898d44339f8c1c93551d51fa41229c86748035493975a2c44906351ec21698",
+            "media": "application/sparql-results+xml",
+            "http": 200,
+            "tls": "verified",
+            "records": 1,
+            "bytes": 389,
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "94df238f11e9d2ab71398222ef1cd4b9f37abf00f92939a699c83774af4fea63",
+            "live_sha256": "8bb7ca639991a47034cd4be228db7687e50c102e1497088600b9868bfa8b87cd"
+          },
+          "bsi-branch-report-pdf": {
+            "approval_sha256": "e3a3583d5d164b6c4dbfec26e0dabda22f1e0a047f28cea5a93057c0cdb86bae",
+            "source_sha256": "e5411bdf0395c6f1ea683ba7e3c4ee0b6bdfa855921f40647c8d069645f03fb8",
+            "media": "application/pdf",
+            "http": 200,
+            "tls": "verified",
+            "records": 1,
+            "bytes": 16113,
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "099d2067f7f558fd19350dc529e89d6ea567abf11227bc150b93f8c064e60166",
+            "live_sha256": "83ba3227087976fc448dea53d2a795557e260987ae7abd7ab66c5f79718af2bb"
+          }
+        },
+        "scope": "A03.2 actual q preference JSON and XML same query/record; B01.2/B08.1 direct real PDF POST using actual public BSI branch data converted by actual PDF export service, exact all 11 counts and full text. F01.1/F02.1 broader combinations scoped separately. Persian PDF text order on Dotic diagnostic remains a separate semantic concern; no claim it was corrected. No production Host/Launcher/tunnel/Backend changes. Protobuf actual ClickHouse service refuses inline schema in read-only session; no bypass. P17 remains OPEN for unobserved/wider criteria."
       }
     }
   }

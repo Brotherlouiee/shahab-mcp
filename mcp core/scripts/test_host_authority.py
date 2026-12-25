@@ -228,6 +228,9 @@ class Host:
         folder = tempfile.TemporaryDirectory(prefix="mcp-host-")
         path = Path(folder.name)
         owner=uuid4().hex
+        # The private worker channel inherits this Host's existing approved
+        # deadline. It is not a new grant, independent timeout or resource cap.
+        publish(path/"host.deadline.json", {"until": self.end}, self.end)
         if self.resource_runtime is not None:
             self.resource_runtime.prepare(owner,path)
         thread = threading.Thread(target=self.serve, args=(path, owner,), daemon=True)
@@ -279,17 +282,21 @@ class Host:
                 if not request.exists():
                     continue
                 message = json.loads(mailbox_io(request.read_bytes, self.end))
-                mailbox_io(request.unlink, message["until"])
+                require(number(message["until"]) and message["until"] <= self.end, "invalid channel deadline")
+                until = min(message["until"], time.monotonic() + self.remaining())
+                require(time.monotonic() < until, "channel expired")
+                mailbox_io(request.unlink, until)
                 seq += 1
-                require(message["seq"] == seq and time.monotonic() < message["until"])
+                require(message["seq"] == seq and time.monotonic() < until)
                 with self.lock:
                     require(not self.stopped.is_set())
                     require(all(digest(f) == pin for f,pin in self.pins.items()), "input changed")
-                    require(self.remaining() > 0)
+                    require(self.remaining() > 0 and time.monotonic() < until, "channel expired")
                     value = self.handle(owner, message["method"], message["args"])
                     self.log(message["method"] if value else "denied", action=message["method"],
                              worker=owner, sequence=seq)
-                    publish(path/"response.json", dict(seq=seq, value=value), message["until"])
+                    require(self.remaining() > 0 and time.monotonic() < until, "channel expired")
+                    publish(path/"response.json", dict(seq=seq, value=value), until)
         except Exception as e:
             self.failure = type(e).__name__
             self.ipc_state = (seq, e.__traceback__.tb_lineno, getattr(e, "winerror", None),
@@ -771,6 +778,10 @@ class Provider(getattr(authorization, "ReadFlowProvider", ReadAuthorizationProvi
 
     def __init__(self, path):
         self.path = Path(path)
+        grant = json.loads((self.path/"host.deadline.json").read_text(encoding="utf-8"))
+        require(set(grant)=={"until"} and number(grant["until"])
+                and time.monotonic()<grant["until"], "invalid or expired channel deadline")
+        self.deadline = grant["until"]
         self.read_cancel_event = threading.Event()
         self.seq = 0
         self.lock = threading.Lock()
@@ -781,10 +792,11 @@ class Provider(getattr(authorization, "ReadFlowProvider", ReadAuthorizationProvi
             require(not self.failed, "host channel closed")
             self.failed = True
             self.seq += 1
-            end = time.monotonic()+3
+            end = self.deadline
+            require(time.monotonic() < end, "channel expired")
             publish(self.path/"request.json", dict(seq=self.seq, until=end, method=action, args=args), end)
             reply = self.path/"response.json"
-            while time.monotonic() < end:
+            while time.monotonic() < end and self.path.is_dir():
                 if reply.exists():
                     result = json.loads(mailbox_io(reply.read_bytes, end))
                     mailbox_io(reply.unlink, end)
