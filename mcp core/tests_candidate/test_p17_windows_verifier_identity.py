@@ -59,6 +59,31 @@ class VerifierIdentity(unittest.TestCase):
                 for h in handles:controller.native.close_handle(h)
                 controller.close()
 
+    def test_wrong_direct_interpreter_identity_never_admitted(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);policy,_=prepare(root);rule=policy["reads"][0]
+            controller=RuntimeController(native_spec(),"identity-wrong-prefix",sys.executable,time.monotonic()+60)
+            original_prepare=controller.prepare_owned_launch;original_spawn=subprocess.Popen
+            processes=[]
+            def wrong_identity(folder,identity):
+                original_prepare(folder,dict(identity,prefix=str(root)))
+            def capture(*args,**kwargs):
+                process=original_spawn(*args,**kwargs);processes.append(process);return process
+            try:
+                with patch.object(controller,"prepare_owned_launch",side_effect=wrong_identity),\
+                     patch.object(subprocess,"Popen",side_effect=capture):
+                    with self.assertRaisesRegex(RuntimeUnavailable,"verifier startup failed"):
+                        controller.verify_static(rule,rule["steps"][0])
+                self.assertEqual(len(processes),1)
+                self.assertNotEqual(processes[0].returncode,0)
+                self.assertIsNotNone(processes[0].returncode)
+                self.assertEqual(controller.native.snapshot()["active_processes"],0)
+                self.assertFalse(controller.gates)
+                print("WRONG_DIRECT_ORIGIN_DENIED",json.dumps(dict(pid=processes[0].pid,
+                      returncode=processes[0].returncode,active=0)),flush=True)
+            finally:controller.close()
+
     def test_native_verifier_pid_identity(self):
         self.run_gate()
 

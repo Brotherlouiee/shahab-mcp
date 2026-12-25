@@ -9,6 +9,18 @@ import time
 folder=Path(sys.argv[1])
 target=Path(sys.argv[2]).resolve(strict=True)
 challenge=json.loads((folder/"runtime.challenge.json").read_text(encoding="utf-8"))
+identity=challenge.get("python_identity")
+if identity is not None:
+    import sysconfig
+    from importlib.util import find_spec
+    # Locate the top-level module without importing product code before admission.
+    spec=find_spec("shahab_mcp_core")
+    if spec is None or spec.origin is None:raise SystemExit("runtime Core identity missing")
+    actual=dict(executable=sys.executable,base=sys._base_executable,prefix=sys.prefix,
+                purelib=sysconfig.get_paths()["purelib"],package_origin=spec.origin)
+    if (sys.platform!="win32" or set(identity)!=set(actual) or
+            not all(os.path.samefile(actual[k],identity[k]) for k in actual)):
+        raise SystemExit("runtime interpreter identity mismatch")
 ready=dict(nonce=challenge["nonce"],pid=os.getpid())
 tmp=folder/"runtime.ready.tmp"
 tmp.write_text(json.dumps(ready),encoding="utf-8")

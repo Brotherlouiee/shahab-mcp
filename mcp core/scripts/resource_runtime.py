@@ -37,6 +37,38 @@ def write_atomic(path, value):
     os.replace(tmp,path)
 
 
+def native_python_launch(python,args,env=None):
+    """Use CPython's own Windows venv child convention for guarded children.
+
+    This is the mechanism used by CPython multiprocessing.spawn. The ordinary
+    venv redirector creates its own Windows Job; entering a second independent
+    native Job then fails. Keep the exact venv, without the redirector process,
+    and keep inherited OS containment plus the existing native startup gate.
+    Other interpreters and Linux retain their existing command/environment.
+    """
+    command=[str(python),*args]
+    if (sys.platform!="win32" or sys.prefix==sys.base_prefix or
+            not os.path.samefile(python,sys.executable)):
+        return command,env,None
+    require(sys.implementation.name=="cpython","unsupported native interpreter")
+    import sysconfig
+    from importlib.util import find_spec
+    executable=Path(sys.executable).resolve(strict=True)
+    base=Path(sys._base_executable).resolve(strict=True)
+    prefix=Path(sys.prefix).resolve(strict=True)
+    require(executable.parent.parent==prefix and (prefix/"pyvenv.cfg").is_file()
+            and base.parent==Path(sys.base_prefix).resolve(strict=True)
+            and not os.path.samefile(executable,base),"invalid venv identity")
+    selected=dict(os.environ if env is None else env)
+    selected["__PYVENV_LAUNCHER__"]=str(executable)
+    spec=find_spec("shahab_mcp_core")
+    require(spec is not None and spec.origin is not None,"missing Core identity")
+    identity=dict(executable=str(executable),base=str(base),prefix=str(prefix),
+                  purelib=str(Path(sysconfig.get_paths()["purelib"]).resolve(strict=True)),
+                  package_origin=str(Path(spec.origin).resolve(strict=True)))
+    return [str(base),*args],selected,identity
+
+
 class LinuxEnvelope:
     def __init__(self, spec, parent):
         require(sys.platform.startswith("linux"),"Linux backend unavailable")
@@ -166,6 +198,19 @@ class WindowsEnvelope:
         buf=self.C.create_unicode_buffer(32768);size=self.W.DWORD(len(buf))
         self.ok(self.process_image(ph,0,buf,self.C.byref(size)))
         return buf.value
+
+    def attach_owned(self,pid,image):
+        # The launch PID comes from Popen/anyio, never the readiness JSON alone.
+        # OS image and direct parent are verified on the handle we assign.
+        child=self.openproc(0x100|0x1|0x400|0x1000|0x100000,False,pid);self.ok(child)
+        try:
+            info=self.ProcessBasic()
+            require(self.process_basic(child,0,self.C.byref(info),self.C.sizeof(info),None)==0
+                    and info.pid==pid and info.parent_pid==os.getpid()
+                    and self.wait_process(child,0)==258
+                    and os.path.samefile(self._image(child),image),"invalid bootstrap identity")
+            self._attach_handle(child)
+        finally:self.close_handle(child)
 
     def attach_redirected(self,pid,expected_pid,python):
         # CPython Windows venv launcher may remain the Popen process while a
@@ -412,6 +457,22 @@ class RuntimeController:
             self.gates[owner]=dict(folder=folder,nonce=nonce,pid=None)
             return folder
 
+    def prepare_owned_launch(self,folder,identity):
+        with self.lock:
+            state,=[s for s in self.gates.values() if s["folder"]==Path(folder)]
+            require(self.spec["backend"]=="windows_job_commit" and not self.closed
+                    and state["pid"] is None and "owned_pid" not in state,"invalid owned launch")
+            state.update(owned_pid=None,python_identity=identity)
+            write_atomic(state["folder"]/"runtime.challenge.json",
+                dict(nonce=state["nonce"],deadline=self.deadline,python_identity=identity))
+
+    def record_owned_launch(self,folder,pid):
+        with self.lock:
+            state,=[s for s in self.gates.values() if s["folder"]==Path(folder)]
+            require("owned_pid" in state and state["owned_pid"] is None and state["pid"] is None
+                    and type(pid) is int and pid>0,"invalid owned launch PID")
+            state["owned_pid"]=pid
+
     def attach_ready(self,owner,*,expected_pid=None):
         with self.lock:
             state=self.gates[owner];folder=state["folder"]
@@ -423,7 +484,13 @@ class RuntimeController:
             require(set(response)=={"nonce","pid"} and response["nonce"]==state["nonce"]
                     and type(response["pid"]) is int and response["pid"]>0,"invalid bootstrap identity")
             pid=response["pid"]
-            if expected_pid is not None and pid!=expected_pid:
+            if "owned_pid" in state:
+                reported=state["owned_pid"]
+                if reported is None:return False
+                require(pid==reported and (expected_pid is None or expected_pid==reported),
+                        "invalid bootstrap identity")
+                self.native.attach_owned(pid,state["python_identity"]["base"])
+            elif expected_pid is not None and pid!=expected_pid:
                 require(self.spec["backend"]=="windows_job_commit","invalid bootstrap identity")
                 self.native.attach_redirected(pid,expected_pid,self.python)
             else:self.native.attach(pid)
@@ -460,10 +527,14 @@ class RuntimeController:
             write_atomic(request,dict(rule=rule,step=step,run=self.run))
             gate=Path(__file__).with_name("resource_gate.py")
             verifier=Path(__file__).with_name("resource_verify.py")
-            proc=subprocess.Popen([self.python,"-I","-B",str(gate),str(folder),str(verifier),
-                                   str(request),str(result)],stdin=subprocess.DEVNULL,
-                                   stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            proc=None
             try:
+                command,env,identity=native_python_launch(self.python,
+                    ["-I","-B",str(gate),str(folder),str(verifier),str(request),str(result)])
+                if identity is not None:self.prepare_owned_launch(folder,identity)
+                proc=subprocess.Popen(command,env=env,stdin=subprocess.DEVNULL,
+                                      stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                if identity is not None:self.record_owned_launch(folder,proc.pid)
                 while not self.attach_ready(owner,expected_pid=proc.pid):
                     require(proc.poll() is None and time.monotonic()<self.deadline,"verifier startup failed")
                     time.sleep(.003)
@@ -475,7 +546,7 @@ class RuntimeController:
                         and len(output["sha256"])==64,"invalid verifier result")
                 return output
             finally:
-                if proc.poll() is None:
+                if proc is not None and proc.poll() is None:
                     # Terminate entire dedicated envelope on unresolved native work.
                     with self.lock:
                         self.failure="verification_unresolved";self.native.terminate()

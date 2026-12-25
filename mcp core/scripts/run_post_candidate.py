@@ -1,6 +1,7 @@
 """One isolated candidate call per approval. The stable runner never imports this file."""
 import argparse
 import asyncio
+from contextlib import asynccontextmanager, suppress
 import importlib.metadata as md
 import json
 import os
@@ -223,6 +224,101 @@ def owner_result(result, evidence):
     return evidence
 
 
+@asynccontextmanager
+async def guarded_stdio(params, runtime, channel, close_host):
+    """SDK typed stdio transport for the existing gate-owned native process.
+
+    The native controller already owns the worker and independent verifier.
+    Starting the worker in a second SDK Job creates incompatible Job nesting
+    on Windows. The SDK Client still handles JSON-RPC, protocol negotiation,
+    tools and session lifecycle; only pipe ownership is bound to the existing
+    resource gate instead of the SDK's subprocess launcher.
+    """
+    import anyio
+    import mcp_types
+    import subprocess
+    from anyio.streams.text import TextReceiveStream
+    from mcp.client.stdio import get_default_environment, PROCESS_TERMINATION_TIMEOUT
+    from mcp.shared.message import SessionMessage
+
+    from resource_runtime import native_python_launch
+    options=dict(creationflags=subprocess.CREATE_NO_WINDOW)
+    command,env,identity=native_python_launch(params.command,params.args,
+                                             get_default_environment() | (params.env or {}))
+    if identity is not None:runtime.prepare_owned_launch(channel,identity)
+    # No extra Job or process group authority: the existing gate is the only
+    # path to product imports. Anyio owns pipes; Host.close owns native cleanup.
+    process=None
+    incoming,read_stream=anyio.create_memory_object_stream(0)
+    write_stream,outgoing=anyio.create_memory_object_stream(0)
+    writer_done=anyio.Event()
+    pipe_errors=(anyio.EndOfStream,anyio.BrokenResourceError,anyio.ClosedResourceError,OSError)
+
+    async def stdout_reader():
+        buffer="";discard=False
+        try:
+            async with incoming:
+                async for chunk in TextReceiveStream(process.stdout,encoding=params.encoding,
+                                                       errors=params.encoding_error_handler):
+                    if discard:continue # drain until EOF during shutdown
+                    lines=(buffer+chunk).split("\n");buffer=lines.pop()
+                    for line in lines:
+                        try:message=SessionMessage(mcp_types.jsonrpc_message_adapter.validate_json(line,by_name=False))
+                        except ValueError as exc:message=exc
+                        try:await incoming.send(message)
+                        except (anyio.ClosedResourceError,anyio.BrokenResourceError):
+                            discard=True;buffer="";break
+        except pipe_errors:pass
+
+    async def stdin_writer():
+        try:
+            async with outgoing:
+                async for message in outgoing:
+                    wire=message.message.model_dump_json(by_alias=True,exclude_unset=True)+"\n"
+                    await process.stdin.send(wire.encode(params.encoding))
+        except pipe_errors:
+            await incoming.aclose()
+        finally:writer_done.set()
+
+    async def close_pipe(stream):
+        with suppress(*pipe_errors):await stream.aclose()
+
+    async def shutdown():
+        read_stream.close();write_stream.close()
+        # Reuse the SDK's existing shutdown grace, bounded further by the
+        # already approved runtime deadline. Never extend the read authority.
+        with anyio.move_on_after(min(PROCESS_TERMINATION_TIMEOUT,max(0,runtime.deadline-time.monotonic()))):
+            await writer_done.wait()
+            await close_pipe(process.stdin)
+            while process.returncode is None:await anyio.sleep(.01)
+        await close_pipe(process.stdin)
+        try:
+            # Closes private gate(s) even if startup was refused, terminates
+            # the native envelope, and records the existing accounting result.
+            await anyio.to_thread.run_sync(close_host)
+        finally:
+            await close_pipe(process.stdout)
+            with anyio.fail_after(PROCESS_TERMINATION_TIMEOUT):
+                await process.wait()
+                await process.aclose()
+        proof=runtime.final_evidence
+        require(process.returncode is not None and proof is not None and
+                proof.get("active_processes",len(proof.get("members",[])))==0,
+                "native stdio cleanup not verified")
+
+    async with anyio.create_task_group() as tasks:
+        try:
+            with anyio.CancelScope(shield=True):
+                process=await anyio.open_process(command,cwd=params.cwd,env=env,stderr=sys.stderr,**options)
+                if identity is not None:runtime.record_owned_launch(channel,process.pid)
+            tasks.start_soon(stdout_reader);tasks.start_soon(stdin_writer)
+            yield read_stream,write_stream
+        finally:
+            with anyio.CancelScope(shield=True):
+                try:
+                    if process is not None:await shutdown()
+                finally:tasks.cancel_scope.cancel()
+
 async def run(folder, work, policy, artifact, *, live=False, ready=False, approval_pin=None, scenario="", expected_rows=None):
     from mcp import Client
     from mcp.client.stdio import StdioServerParameters
@@ -272,6 +368,12 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
         raise
     h.pins=pins
     failure=None
+    host_closed=False
+    def close_host():
+        nonlocal host_closed
+        if not host_closed:
+            host_closed=True
+            h.close()
     try:
         channel=h.channel()
         worker_args=[str(HERE),"--worker",str(HERE.parent),str(channel),str(profile),
@@ -279,7 +381,9 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
         if runtime is not None:
             worker_args=[str(HERE.parent/"resource_gate.py"),str(channel),*worker_args]
         params=StdioServerParameters(command=sys.executable,cwd=str(work),args=["-I","-B",*worker_args])
-        async with asyncio.timeout(max(0,deadline-time.monotonic())), Client(params,read_timeout_seconds=policy["seconds"]) as client:
+        transport=(guarded_stdio(params,runtime,channel,close_host)
+                   if runtime is not None and sys.platform=="win32" else params)
+        async with asyncio.timeout(max(0,deadline-time.monotonic())), Client(transport,read_timeout_seconds=policy["seconds"]) as client:
             require(len((await client.list_tools()).tools)==15)
             result = (await client.call_tool(loaded.profile.tool_prefix+"_"+rule["operation"],args)).structured_content
             if live and result["status"] not in ("ok","not_found","partial"):
@@ -288,7 +392,7 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
             else:
                 require(result["status"] in ("ok","not_found") or live and result["status"]=="partial")
     finally:
-        h.close()
+        close_host()
     if failure is not None:raise failure
     require(not h.failure and not h.active and not h.flows and h.reserved==0 and h.requests==len(result["sources"])>0)
     rows = result["data"]["items"]

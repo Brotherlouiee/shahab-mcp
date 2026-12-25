@@ -109,7 +109,7 @@ jobs:
           if [[ "$RUNNER_OS" == Linux ]]; then
             sudo -n env SHAHAB_R2_CGROUP_ROOT="$SHAHAB_R2_CGROUP_ROOT" "$PY" -I -B -c "$TEST" "$NATIVE" "$LEGACY" 2>&1 | tee "$RUNNER_TEMP/p17-installed-native.log"
           else
-            "$PY" -I -B -c "$TEST" "$NATIVE" "$LEGACY" test_p17_windows_verifier_identity 2>&1 | tee "$RUNNER_TEMP/p17-installed-native.log"
+            "$PY" -I -B -c "$TEST" "$NATIVE" "$LEGACY" test_p17_candidate_runtime.CandidateRuntime.test_native_candidate_cancel_before_admission test_p17_candidate_runtime.CandidateRuntime.test_native_candidate_cancel_before_dispatch test_p17_windows_verifier_identity 2>&1 | tee "$RUNNER_TEMP/p17-installed-native.log"
           fi
       - name: Verify native scope cleaned up (Linux)
         if: always() && runner.os == 'Linux'
