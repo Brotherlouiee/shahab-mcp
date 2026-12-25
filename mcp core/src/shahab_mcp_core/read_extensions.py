@@ -149,7 +149,17 @@ DOCUMENT_MEDIA = {
     "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     "png": "image/png",
     "jpeg": "image/jpeg",
+    "zip": "application/zip",
+    "rar": "application/vnd.rar",
 }
+
+_ARCHIVE_MEDIA={"zip":frozenset({"application/zip","application/x-zip-compressed"}),
+                "rar":frozenset({"application/vnd.rar","application/x-rar-compressed","application/x-rar"})}
+_ARCHIVE_OPTIONS={"max_expanded_bytes","max_records","max_depth","max_chars","max_rows","max_columns","max_pixels"}
+
+def document_media_types(kind):
+    return _ARCHIVE_MEDIA.get(kind,frozenset({DOCUMENT_MEDIA[kind]}))
+
 
 
 def validate_document_options(kind, options):
@@ -160,9 +170,10 @@ def validate_document_options(kind, options):
         "docx": {"max_chars", "max_records", "max_expanded_bytes"},
         "png": {"max_pixels"},
         "jpeg": {"max_pixels"},
+        "zip": _ARCHIVE_OPTIONS, "rar": _ARCHIVE_OPTIONS,
     }.get(kind, set())
     if (kind not in DOCUMENT_MEDIA or set(options) != common | fields or
-            options["media_type"] != DOCUMENT_MEDIA[kind] or
+            options["media_type"] not in document_media_types(kind) or
             any(type(options[k]) is not int or options[k] <= 0
                 for k in fields - {"sheet"}) or
             ("sheet" in fields and (type(options["sheet"]) is not str or not options["sheet"]))):
@@ -181,6 +192,9 @@ def _document_decode(kind, raw, options):
     if budget is None or budget.admitted_envelope is None or budget.checkpoint is None:
         raise ValueError("resource_runtime_unverified")
     budget.checkpoint()
+    if kind in ("zip","rar"):
+        from .read_archive import decode_archive
+        return decode_archive(raw,kind,options,budget)
     from .parsers import parse_document
     digest = hashlib.sha256(raw).hexdigest()
     common = {"url": "", "claimed_type": kind, "content_type": DOCUMENT_MEDIA[kind],
@@ -230,6 +244,14 @@ def _jpeg_decode(raw, options):
     return _document_decode("jpeg", raw, options)
 
 
+def _zip_decode(raw, options):
+    return _document_decode("zip", raw, options)
+
+
+def _rar_decode(raw, options):
+    return _document_decode("rar", raw, options)
+
+
 @dataclass(frozen=True)
 class _Builtin:
     kind: str
@@ -257,6 +279,10 @@ _INSTALLED = {
                                      frozenset({"decode"}), None, _png_decode),
     "builtin.codec.jpeg.v1": _Builtin("codec", "jpeg", frozenset({DOCUMENT_MEDIA["jpeg"]}),
                                       frozenset({"decode"}), None, _jpeg_decode),
+    "builtin.codec.zip.v1": _Builtin("codec", "zip", document_media_types("zip"),
+                                    frozenset({"decode"}), None, _zip_decode),
+    "builtin.codec.rar.v1": _Builtin("codec", "rar", document_media_types("rar"),
+                                    frozenset({"decode"}), None, _rar_decode),
 }
 
 

@@ -282,7 +282,7 @@ def mime(spec):
         check(handler.format_name==kind)
     if kind in read_extensions.DOCUMENT_MEDIA:
         read_extensions.validate_document_options(kind,opts)
-        check(value==read_extensions.DOCUMENT_MEDIA[kind])
+        check(value in read_extensions.document_media_types(kind))
         check(handler is not None and handler.capabilities==frozenset({"decode"}))
     if kind in _BASE_ENCODINGS:
         _base_options(kind,opts)

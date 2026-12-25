@@ -3,3 +3,4 @@ jsonpath-rfc9535==2.2.0
 regex==2026.12.10
 python-docx==1.2.0
 Pillow==13.0.0
+rarfile==4.5

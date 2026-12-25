@@ -27295,6 +27295,73 @@
         },
         "limitations": "GET PNG strict pixel decode/metadata; no OCR or semantic content or POST image acceptance; P17 remains OPEN. No source change.",
         "p17_status": "OPEN"
+      },
+      "generic_archive_zip_rar_owner_extension": {
+        "status": "ZIP_PASS_REAL_L1_TECHNICAL_RAR_CONTROLLED_ONLY",
+        "scope": "Owner-approved additional generic ZIP/RAR consumer, beyond original P17 online POST-specific witnesses. Reuses closed extension manifest, strict GET/POST document path, native R2 resource gate and existing parsers. No new public tool, no bank-special-case, no filesystem extraction or execution of members. Archive tree identities, aggregate expansion/record/depth resources, exact sizes, unsafe path/symlink/duplicate/password/multivolume rejection; raw unsupported member bytes represented explicitly; nested archives supported within authorized resource scope.",
+        "wheel_sha256": "5120bdd22d13cf0bc77104c2630fd41d5336bde9a6491d5f16b91182a5564770",
+        "manifest_sha256": "4c180131235830d572cc6fee5cec0fb1adf73b473329353459542db7ae364122",
+        "build_inputs_exact": 50,
+        "dependency": {
+          "rarfile_version": "4.5",
+          "official_pypi_wheel_sha256": "c74341f4b9a3a3ebb35ef396d59daf059eb028f34995a7162950a41d97b84de9",
+          "existing_windows_unrar_sha256": "0056a0660d6befb56f0179ff843efcce923f6f8e4c9836db1142aad55a8f8ce4",
+          "signature": "Valid, win.rar GmbH",
+          "engine_discovery": "Trusted absolute directories of runtime PATH; no archive/model supplied executable, no fallback. Compressed archive may require a temporary input archive managed by rarfile; the trusted decompressor emits only stdout and is contained by existing native Job/cgroup. No archive member extracted to disk."
+        },
+        "controlled_regressions": {
+          "distinct_final": 93,
+          "initial_batch": "92/93; one existing identity-marker denial had IPC channel failure during concurrent build, then exact test 1/1 after build. Initial archive direct fixture backslash normalised by Windows zipfile; corrected physical archive fixture passed; no production security weakening.",
+          "native_archive": "ZIP, RAR5 stored, RAR5 compressed Windows installed UnRAR all passed, complete exact fixture, settled; controlled only. RAR compressed engine not provisioned on other OS in this scope."
+        },
+        "live_zip": {
+          "source_url": "https://refah-bank.rkb24.ir/Upload/Modules/Contents/asset0/infographic.zip",
+          "source_sha256": "1aa38d753e5ce4f58b5b06b91d249be59e3a2649ab01240f320b5368f18512c0",
+          "bytes": 365206,
+          "members": [
+            {
+              "name": "2.jpg",
+              "sha256": "de19e43afae42cfa4bafe004ffa26f9ec996d718d70aace14387d238560bafcc",
+              "size": 118979,
+              "width": 843,
+              "height": 596
+            },
+            {
+              "name": "3.jpg",
+              "sha256": "d7bc8fe5915b03155aa1881e0b8280a8f6da072f5a00238470251bafc850b397",
+              "size": 124040,
+              "width": 1024,
+              "height": 724
+            },
+            {
+              "name": "4.jpg",
+              "sha256": "848bb74475079cdf3ababa6e371dd6d228aa8034d4b89c4246a138cc4c55ff94",
+              "size": 84597,
+              "width": 1024,
+              "height": 724
+            },
+            {
+              "name": "1.jpg",
+              "sha256": "e8f02962075efc8c33eebe1f247fb96d0ad7585af8b7fab4bec2990cdcf6dd3c",
+              "size": 77522,
+              "width": 1024,
+              "height": 724
+            }
+          ],
+          "expanded_bytes": 405138,
+          "all_members_exact_independent_zipfile_pillow": true,
+          "http": 200,
+          "tls": "verified",
+          "freshness": "live",
+          "requests": 1,
+          "reconciled": true,
+          "unsettled": 0,
+          "approval_sha256": "3e356c35c7ab5bce63445cc1024dbda613a25e2d5288b350df3ba4c42e702522",
+          "audit_sha256": "dbef8c557b965a9f54f7aa7235fb6fbf479bcbbe45de88ed38b27c92f99e78fe",
+          "live_log_sha256": "419ccedf8b2d23175fae7aafa8c83e81afff3bb29ab9778847b1e451dced9a3f"
+        },
+        "rar_live": "OPEN; no real domestic bank RAR source observed during bounded public source discovery; no synthetic fixture claimed as live evidence.",
+        "p17_status": "OPEN"
       }
     }
   }
