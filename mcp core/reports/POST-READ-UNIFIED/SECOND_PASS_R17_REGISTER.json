@@ -28189,6 +28189,64 @@
           "unsettled": 0
         },
         "scope": "Actual independent Ed25519 credential via existing local provider interface and complete live Storeware read-only GET. Native Host/Runtime/STDIO, no purchases, no test lane, no operational profile changes. Actual empty-body Content-Digest and signature accepted; HMAC and signed nonempty POST remain controlled evidence, not claimed real service acceptance. Two generic fixes: stateless terminal GET and explicit singleton JSON projection (v1 and v2). No secrets or key directory locator committed."
+      },
+      "real_artos_signed_post": {
+        "criteria": [
+          "E04.3"
+        ],
+        "source": "https://api.artos.sh/catalog/search",
+        "contract_evidence": "https://docs.artos.sh/catalog | https://docs.artos.sh/auth",
+        "independent_product_reference": "https://merch.sui.io/products/blue-unisex-hoodie-copy",
+        "baseline": "782b414f42f627e62f7d9fffc0ffce1003a97d54",
+        "owner_approval_sha256": "44a659e1a755ae2dfd76a315c579b1b6a6c097e57f52acfdae44419225c8d8a1",
+        "candidate": {
+          "version": "0.2.7.dev13",
+          "wheel": "3ad52c86310049946db34fbe4fd9e3f0d8604fee4bb50c98ebf692a55ce0b8af",
+          "manifest": "cfe302ad2cb80a092958c85418a2a382998fd5e59340b4f280e8a6d7dff955fd",
+          "lock": "dbe003e01a350732848cc184c06368a637a966ad5458bb7c6c7e097d3498d2df"
+        },
+        "runner_sha256": "27cbebda5fa72b5fd27a0f3bd215031865969b17a62f647032d674de94510eb2",
+        "signer_binding_sha256": "1aaba0bff994591df7ce2e89a91562862c2fe087ff8a95688df6e9f6ff089246",
+        "controlled": {
+          "tests": 15,
+          "passed": 15,
+          "new_methods": 2,
+          "raw_fixed_width_p256_signature_verified": true,
+          "exact_nonempty_body_verified": true,
+          "wrong_algorithm_scope_key_and_body_rejected": true,
+          "previous_ed25519_unchanged": true
+        },
+        "direct_diagnostic": {
+          "valid_es256_http": 200,
+          "tampered_es256_signature_http": 401,
+          "tampered_es256_body_digest_http": 401,
+          "invalid_ed25519_http": 401,
+          "invalid_signature_http": 401,
+          "response_full_equality_with_native": true,
+          "not_native_acceptance": true
+        },
+        "live": {
+          "method": "POST",
+          "http": 200,
+          "tls": "verified",
+          "freshness": "live",
+          "algorithm": "ecdsa-p256-sha256",
+          "outbound_body_bytes": 34,
+          "network_response_bytes": 5254,
+          "records": 1,
+          "products": 1,
+          "variants": 5,
+          "complete_top_level_fields": 4,
+          "pagination_complete": true,
+          "native_complete": true,
+          "source_sha256": "4abbac3b132d8b0b9c8e887bb2d45fe37a45ae7b2296ed6f94e7a6e2d8b192dc",
+          "audit_sha256": "1bfe387f37695b01e00fa54a23716fe47c5d62596649e344baaab06fc3f25f0e",
+          "live_sha256": "494ff1bc702fdf9fb277c8fe4dde956e18f193a44b7bd5c3a6dd0b1eb31a2740",
+          "reconciled": true,
+          "unsettled": 0,
+          "requests": 1
+        },
+        "scope": "Actual independent P-256 HTTP Message Signature and RFC9530 digest over a nonempty public catalog search through existing Native Host/Runtime/STDIO. Full response exactly equals direct independently signed response. Product title, description and five sizes corroborated by official merchant page; displayed price differs from official merchant, so no price/business acceptance is claimed. Other three Artos sellers explicitly use sample catalog and were excluded. No checkout, transaction, bank profile, production or Core Wheel change. HMAC remote acceptance still open."
       }
     }
   }

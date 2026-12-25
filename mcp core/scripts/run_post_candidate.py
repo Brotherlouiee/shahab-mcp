@@ -243,28 +243,34 @@ def signing_binding(folder, rule):
         return None
     require(path.is_file() and sys.platform=="win32","credential provider unavailable")
     cfg=strict_loads(path.read_bytes())
-    require(set(cfg)=={"kind","key_file","key_sha256","public_x","keyid","steps"}
-            and cfg["kind"]=="windows-dpapi-ed25519")
+    algorithms={"windows-dpapi-ed25519":("ed25519",{"crv":"Ed25519","kty":"OKP"},("x",)),
+                "windows-dpapi-ecdsa-p256":("ecdsa-p256-sha256",{"crv":"P-256","kty":"EC"},("x","y"))}
+    require(cfg.get("kind") in algorithms)
+    algorithm,jwk,coordinates=algorithms[cfg["kind"]]
+    require(set(cfg)=={"kind","key_file","key_sha256","keyid","steps"}|{"public_"+c for c in coordinates})
     key=Path(cfg["key_file"])
     require(key.is_absolute() and key.resolve(strict=True)==key and digest(key)==cfg["key_sha256"])
     require(cfg["steps"]==[{"id":step["id"],"method":step["method"],"url":step["url"],"spec":step["provider"]} for step in steps])
     require(all(type(step["provider"]) is dict and
-                step["provider"].get("parameters",{}).get("alg")=='"ed25519"' and
+                step["provider"].get("parameters",{}).get("alg")==json.dumps(algorithm) and
                 step["provider"].get("parameters",{}).get("keyid")==json.dumps(cfg["keyid"])
                 for step in steps),"signing identity mismatch")
     # The current provider uses this one existing OS-protected key only; no
     # credential values enter plan, policy, MCP arguments, IPC or audit.
-    raw=base64.urlsafe_b64decode(cfg["public_x"]+"="*(-len(cfg["public_x"])%4))
-    require(len(raw)==32 and base64.urlsafe_b64encode(raw).decode().rstrip("=")==cfg["public_x"])
-    thumb=hashlib.sha256(json.dumps({"crv":"Ed25519","kty":"OKP","x":cfg["public_x"]},sort_keys=True,separators=(",",":")).encode()).digest()
+    for coordinate in coordinates:
+        value=cfg["public_"+coordinate]
+        raw=base64.urlsafe_b64decode(value+"="*(-len(value)%4))
+        require(len(raw)==32 and base64.urlsafe_b64encode(raw).decode().rstrip("=")==value)
+        jwk[coordinate]=value
+    thumb=hashlib.sha256(json.dumps(jwk,sort_keys=True,separators=(",",":")).encode()).digest()
     require(base64.urlsafe_b64encode(thumb).decode().rstrip("=")==cfg["keyid"])
     require(re.fullmatch(r"[a-f0-9]{64}",cfg["key_sha256"]) is not None)
     cfg["key_file"]=key
     return cfg
 
 
-def ed25519_headers(key, spec, method, url, raw_headers, body, expires):
-    """Serialize the components supported by this local Ed25519 provider.
+def message_signature_headers(key, spec, method, url, raw_headers, body, expires):
+    """Serialize components once for the supported OS-protected local keys.
 
     Unsupported forms fail closed; this does not restrict Core's signature
     contract or alternative trusted providers. All selected fields come from
@@ -306,25 +312,54 @@ def ed25519_headers(key, spec, method, url, raw_headers, body, expires):
     values={"created":str(created),"expires":str(expires),**params,"nonce":json.dumps(secrets.token_urlsafe(16))}
     signature_params="("+" ".join(spec["components"])+")"+"".join(";"+k+"="+v for k,v in values.items())
     lines.append('"@signature-params": '+signature_params)
-    signature=base64.b64encode(key.sign("\n".join(lines).encode("ascii"))).decode("ascii")
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
+    from cryptography.hazmat.primitives import hashes
+    data="\n".join(lines).encode("ascii")
+    if isinstance(key,Ed25519PrivateKey):
+        require(params.get("alg",'"ed25519"')=='"ed25519"',"signing algorithm mismatch")
+        raw_signature=key.sign(data)
+    else:
+        require(isinstance(key,ec.EllipticCurvePrivateKey) and isinstance(key.curve,ec.SECP256R1)
+                and params.get("alg")=='"ecdsa-p256-sha256"',"signing algorithm mismatch")
+        r,s=decode_dss_signature(key.sign(data,ec.ECDSA(hashes.SHA256())))
+        raw_signature=r.to_bytes(32,"big")+s.to_bytes(32,"big")
+    signature=base64.b64encode(raw_signature).decode("ascii")
     label=spec["label"]
     return {"Signature-Input":label+"="+signature_params,"Signature":label+"=:"+signature+":"}
+
+
+def ed25519_headers(key, spec, method, url, raw_headers, body, expires):
+    # Preserve the existing caller contract while sharing serialization.
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    require(isinstance(key,Ed25519PrivateKey),"signing algorithm mismatch")
+    return message_signature_headers(key,spec,method,url,raw_headers,body,expires)
 
 
 def bind_signer(provider, binding, rule):
     import base64, win32crypt
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from cryptography.hazmat.primitives.asymmetric import ec
     from cryptography.hazmat.primitives import serialization
     require(digest(binding["key_file"])==binding["key_sha256"])
-    private=Ed25519PrivateKey.from_private_bytes(win32crypt.CryptUnprotectData(binding["key_file"].read_bytes(),None,None,None,0)[1])
-    public=base64.urlsafe_b64encode(private.public_key().public_bytes(serialization.Encoding.Raw,serialization.PublicFormat.Raw)).decode().rstrip("=")
-    require(public==binding["public_x"],"credential key mismatch")
+    raw=win32crypt.CryptUnprotectData(binding["key_file"].read_bytes(),None,None,None,0)[1]
+    b64=lambda value:base64.urlsafe_b64encode(value).decode().rstrip("=")
+    if binding["kind"]=="windows-dpapi-ed25519":
+        private=Ed25519PrivateKey.from_private_bytes(raw)
+        require(b64(private.public_key().public_bytes(serialization.Encoding.Raw,serialization.PublicFormat.Raw))==binding["public_x"],"credential key mismatch")
+    else:
+        require(binding["kind"]=="windows-dpapi-ecdsa-p256")
+        private=serialization.load_der_private_key(raw,password=None)
+        require(isinstance(private,ec.EllipticCurvePrivateKey) and isinstance(private.curve,ec.SECP256R1),"credential algorithm mismatch")
+        point=private.public_key().public_numbers()
+        require(b64(point.x.to_bytes(32,"big"))==binding["public_x"] and b64(point.y.to_bytes(32,"big"))==binding["public_y"],"credential key mismatch")
     def inject(*,kind,session,run,method,url,body,mime,step_id,signature_spec,headers):
         require(kind=="Message-Signature" and bool(session) and bool(run))
         require(dict(id=step_id,method=method,url=url,spec=signature_spec) in binding["steps"],"credential scope mismatch")
         # Never outlive the currently authorized rule or the Host deadline.
         expires=int(min(host.expiry(rule["expires"]), time.time()+rule["ttl"],time.time()+provider.deadline-time.monotonic()))
-        return ed25519_headers(private,signature_spec,method,url,headers,body,expires)
+        return message_signature_headers(private,signature_spec,method,url,headers,body,expires)
     provider.local_read_headers=inject
 
 

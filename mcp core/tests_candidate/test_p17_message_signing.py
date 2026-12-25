@@ -306,4 +306,65 @@ class StatelessSignedRead(unittest.TestCase):
             with self.assertRaises(ValueError):validate_plan(rule,p["domains"],p["response_bytes"])
 
 
+class P256LocalSigning(unittest.TestCase):
+    def test_signed_nonempty_post_independent_verification(self):
+        import time
+        from cryptography.hazmat.primitives import hashes
+        from cryptography.hazmat.primitives.asymmetric import ec
+        from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
+        from cryptography.exceptions import InvalidSignature
+        from run_post_candidate import message_signature_headers
+        key=ec.generate_private_key(ec.SECP256R1())
+        chosen=dict(kind="Message-Signature",label="sig1",digest_algorithms=["sha-256"],
+            components=['"@method"','"@authority"','"@path"','"content-digest"','"content-type"'],
+            parameters={"keyid":'"fixture"',"alg":'"ecdsa-p256-sha256"'})
+        def setup(p):
+            rule=payload_plan(p,"json","application/json",{"q":{"$field":"q"}})
+            rule["steps"][0]["provider"]=chosen
+        def inject(self,**scope):
+            return message_signature_headers(key,scope["signature_spec"],scope["method"],scope["url"],scope["headers"],scope["body"],int(time.time())+30)
+        def peer(req):
+            self.assertEqual(req.method,"POST"); self.assertTrue(req.content and req.content!=b"{}")
+            digest="sha-256=:"+base64.b64encode(hashlib.sha256(req.content).digest()).decode()+":"
+            self.assertEqual(req.headers["content-digest"],digest)
+            params=req.headers["signature-input"].split("=",1)[1]
+            base=('"@method": POST\n"@authority": alpha.example.test\n"@path": /search\n"content-digest": '+digest+'\n"content-type": '+req.headers["content-type"]+'\n"@signature-params": '+params).encode("ascii")
+            sig=base64.b64decode(req.headers["signature"].split("=:",1)[1][:-1]); self.assertEqual(len(sig),64)
+            der=encode_dss_signature(int.from_bytes(sig[:32],"big"),int.from_bytes(sig[32:],"big")); key.public_key().verify(der,base,ec.ECDSA(hashes.SHA256()))
+            with self.assertRaises(InvalidSignature):key.public_key().verify(der,base.replace(digest.encode(),b"tampered"),ec.ECDSA(hashes.SHA256()))
+            return httpx.Response(200,headers={"Content-Type":"application/json"},content=DATA)
+        with exercise(peer,change=setup) as (app,h,sent):
+            with patch.object(host.Provider,"local_read_headers",inject,create=True):
+                out=search(app); self.assertEqual(out.status,"ok")
+            self.assertEqual(len(sent),1); self.assertEqual(h.reserved,0); self.assertFalse(h.flows)
+        with self.assertRaises(ValueError):
+            message_signature_headers(ec.generate_private_key(ec.SECP384R1()),chosen,"POST","https://alpha.example.test/search",[("content-type","application/json"),("content-digest",content_digest(b"{}",["sha-256"]))],b"{}",int(time.time())+30)
+
+    @unittest.skipUnless(__import__("sys").platform=="win32","Windows-bound independent credential")
+    def test_p256_binding_scope_key_and_algorithm(self):
+        import json,time,win32crypt
+        from types import SimpleNamespace
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric import ec
+        from run_post_candidate import signing_binding,bind_signer
+        key=ec.generate_private_key(ec.SECP256R1()); n=key.public_key().public_numbers()
+        b64=lambda a:base64.urlsafe_b64encode(a).decode().rstrip("=")
+        x,y=b64(n.x.to_bytes(32,"big")),b64(n.y.to_bytes(32,"big"))
+        kid=b64(hashlib.sha256(json.dumps({"crv":"P-256","kty":"EC","x":x,"y":y},sort_keys=True,separators=(",",":")).encode()).digest())
+        url="https://alpha.example.test/search"; body=b'{"q":"real-shaped input"}'
+        chosen=dict(kind="Message-Signature",label="sig1",digest_algorithms=["sha-256"],components=['"@method"','"@authority"','"@path"','"content-digest"','"content-type"'],parameters={"keyid":json.dumps(kid),"alg":'"ecdsa-p256-sha256"'})
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td).resolve(); name=root/"key.dpapi"; raw=key.private_bytes(serialization.Encoding.DER,serialization.PrivateFormat.PKCS8,serialization.NoEncryption()); name.write_bytes(win32crypt.CryptProtectData(raw,"test",None,None,None,0))
+            step=dict(id="lookup",method="POST",url=url,provider=chosen); rule=dict(steps=[step],expires="2099-01-01T00:00:00+00:00",ttl=60)
+            cfg=dict(kind="windows-dpapi-ecdsa-p256",key_file=str(name),key_sha256=hashlib.sha256(name.read_bytes()).hexdigest(),public_x=x,public_y=y,keyid=kid,steps=[dict(id="lookup",method="POST",url=url,spec=chosen)])
+            path=root/"signing.json"; path.write_text(json.dumps(cfg)); binding=signing_binding(root,rule); provider=SimpleNamespace(deadline=time.monotonic()+60); bind_signer(provider,binding,rule)
+            req=dict(kind="Message-Signature",session="s",run="r",method="POST",url=url,body=body,mime="application/json",step_id="lookup",signature_spec=chosen,headers=[("content-type","application/json"),("content-digest",content_digest(body,["sha-256"]))]); self.assertIn("Signature",provider.local_read_headers(**req))
+            for change in (dict(method="GET"),dict(url="https://other.example.test/search"),dict(body=b"modified")):
+                with self.assertRaises(ValueError):provider.local_read_headers(**dict(req,**change))
+            path.write_text(json.dumps(dict(cfg,public_y="A"*43)))
+            with self.assertRaises(ValueError):signing_binding(root,rule)
+            path.write_text(json.dumps(cfg)); chosen["parameters"]["alg"]='"ed25519"'
+            with self.assertRaises(ValueError):signing_binding(root,rule)
+
+
 if __name__=="__main__":unittest.main()
