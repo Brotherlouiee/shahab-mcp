@@ -27436,6 +27436,54 @@
           "P16": "L07/L08/T12 untouched; no general acceptance of fault recovery or operational agent integration."
         },
         "p17_status": "OPEN"
+      },
+      "domestic_real_docx_get": {
+        "status": "PASS_REAL_DOMESTIC_L1_DOCX_GET",
+        "scope": "Two real public Word OOXML main-document body texts/tables, existing generic strict decoder and native authority path. No code change. Does not claim DOC binary format, OCR, full rendered layout, Word POST, or production Backend autonomy.",
+        "wheel_sha256": "5120bdd22d13cf0bc77104c2630fd41d5336bde9a6491d5f16b91182a5564770",
+        "manifest_sha256": "993073780e97e1760c1b69c3eaa5a8f9b179cdbde65b574554217a51d8fe62bd",
+        "live": [
+          {
+            "bank": "karafarin",
+            "source": "https://www.karafarinbnk.ir/Content/media/image/2024/03/16401_orig.docx",
+            "source_sha256": "be3069b4fadf9817f74197a337b21fbfac305456f1cb5b50a21811427b59a80f",
+            "bytes": 678517,
+            "records": 309,
+            "paragraphs": 18,
+            "cell_paragraphs": 291,
+            "characters": 9959,
+            "all_blocks_exact": true,
+            "source_http": 200,
+            "tls": "verified",
+            "settled": true,
+            "audit_sha256": "06b9644ccb02f122ce35ac43cf4c317c03f2bdbbf61f9d073a41582283e28aff",
+            "live_sha256": "33136fe68228b98623115a1c30c484b39c40b4ab52c310bc56881b2b8a37c185",
+            "approval_sha256": "f15463cdf93b39618f1c470a7160fc9c5a7251d29fec0880b592bfbb1ef9aae9"
+          },
+          {
+            "bank": "sepah",
+            "source": "https://sphbank.ir/Upload/Modules/Contents/asset0/documents/Research/Proposal_Form99.docx",
+            "source_sha256": "b5e79bf115e8f684c02f141780b53ee9347eec072c6005f569ede6a64f04e1f4",
+            "bytes": 59954,
+            "records": 528,
+            "paragraphs": 86,
+            "cell_paragraphs": 442,
+            "characters": 2800,
+            "all_blocks_exact": true,
+            "source_http": 200,
+            "tls": "verified",
+            "settled": true,
+            "audit_sha256": "acf2d7cb16823cf9ee80f33b4e9a26aada3487c7c1f146ea74adce438281fb10",
+            "live_sha256": "00e12b12b476b53f491dde84625f9cbf9be5a60dac60c06672da2c548319880a",
+            "approval_sha256": "594c103e34ddd28fe710231691b87a2e17eca59dfe964e024df2f296f7246025"
+          }
+        ],
+        "criteria": {
+          "B08.2": "Actual domestic Word/DOCX GET consumer and body records demonstrated; binary POST-specific witness not promoted.",
+          "F02.1": "Additional exact typed document evidence; broader combos not promoted."
+        },
+        "rar": "No verified actual bank RAR source yet; controlled RAR only. Separate bounded discovery: 357 page observations across 30 bank seed groups plus 157 page observations in deeper RAR-specific search across 4 banks; distinct observed links include two DOCX. Do not equate inaccessible/unobserved with absent.",
+        "p17_status": "OPEN"
       }
     }
   }
