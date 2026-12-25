@@ -177,6 +177,10 @@ def validate_profile(profile, mime, caps=None):
         validate_schema(schema,caps["depth"])
         public=set(schema["properties"])
     options = set()
+    if "cardinality" in profile:
+        if mime!="application/json" or not caps or profile.get("version")!=1 or "schema" not in profile or profile["cardinality"]!="one":
+            raise ValueError("invalid_cardinality")
+        options.add("cardinality")
     if caps and "unique" in profile:
         options.add("unique")
         keys = profile["unique"]
@@ -221,6 +225,10 @@ def project(doc, profile, mime, caps=None):
     rows = []
     if mime == "application/json":
         rows = locate(doc, path)
+        if profile.get("cardinality")=="one":
+            if type(rows) is not dict:
+                return "error", []
+            rows=[rows]
     elif mime == "text/plain":
         rows = [{"text": doc}] if doc else []
     elif mime == "text/html":

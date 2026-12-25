@@ -37,8 +37,13 @@ def _worker():
     loaded=load_profile(profile)
     from shahab_mcp_core.models import response
     from shahab_mcp_core.source import SourceError
-    from run_post_candidate import selection, full_record_limit
+    from run_post_candidate import selection, full_record_limit, signing_binding, bind_signer
     rule=json.loads((Path(profile).parent/"policy.json").read_bytes())["reads"][0]
+    if any("provider" in step for step in rule["steps"]):
+        binding=signing_binding(Path(profile).parent,rule)
+        if mode!="approved" or str(Path(profile).parent/"signing.json") not in json.loads(pins) or str(binding["key_file"]) not in json.loads(pins):
+            raise ValueError("unapproved credential binding")
+        bind_signer(provider,binding,rule)
     durable_path=Path(profile).parent/"durable.json"
     durable=json.loads(durable_path.read_bytes()) if str(durable_path) in json.loads(pins) else None
     expected=selection(rule, None if durable is None else durable["delivery_limit"])
@@ -136,6 +141,7 @@ def approved(folder, pin, artifact):
         authorization_ref=policy["approval_ref"],policy_sha256=digest(folder/"policy.json"),
         runner_sha256=digest(HERE))
     if (folder/"durable.json").is_file():expected["durable_sha256"]=digest(folder/"durable.json")
+    if (folder/"signing.json").is_file():expected["signing_sha256"]=digest(folder/"signing.json")
     require(approval == expected)
     require(policy["approval_ref"].strip() and policy["approval_ref"] != "fixture-only")
     return policy
@@ -225,6 +231,103 @@ def legacy_lock(rule):
         return HERE.parent/"requirements-post-legacy.lock"
 
 
+def signing_binding(folder, rule):
+    """Owner-pinned local credential binding, not a new authorization route."""
+    import base64
+    import hashlib
+    import re
+    steps=[step for step in rule["steps"] if "provider" in step]
+    path=folder/"signing.json"
+    if not steps:
+        require(not path.exists(),"unused credential binding")
+        return None
+    require(path.is_file() and sys.platform=="win32","credential provider unavailable")
+    cfg=strict_loads(path.read_bytes())
+    require(set(cfg)=={"kind","key_file","key_sha256","public_x","keyid","steps"}
+            and cfg["kind"]=="windows-dpapi-ed25519")
+    key=Path(cfg["key_file"])
+    require(key.is_absolute() and key.resolve(strict=True)==key and digest(key)==cfg["key_sha256"])
+    require(cfg["steps"]==[{"id":step["id"],"method":step["method"],"url":step["url"],"spec":step["provider"]} for step in steps])
+    require(all(type(step["provider"]) is dict and
+                step["provider"].get("parameters",{}).get("alg")=='"ed25519"' and
+                step["provider"].get("parameters",{}).get("keyid")==json.dumps(cfg["keyid"])
+                for step in steps),"signing identity mismatch")
+    # The current provider uses this one existing OS-protected key only; no
+    # credential values enter plan, policy, MCP arguments, IPC or audit.
+    raw=base64.urlsafe_b64decode(cfg["public_x"]+"="*(-len(cfg["public_x"])%4))
+    require(len(raw)==32 and base64.urlsafe_b64encode(raw).decode().rstrip("=")==cfg["public_x"])
+    thumb=hashlib.sha256(json.dumps({"crv":"Ed25519","kty":"OKP","x":cfg["public_x"]},sort_keys=True,separators=(",",":")).encode()).digest()
+    require(base64.urlsafe_b64encode(thumb).decode().rstrip("=")==cfg["keyid"])
+    require(re.fullmatch(r"[a-f0-9]{64}",cfg["key_sha256"]) is not None)
+    cfg["key_file"]=key
+    return cfg
+
+
+def ed25519_headers(key, spec, method, url, raw_headers, body, expires):
+    """Serialize the components supported by this local Ed25519 provider.
+
+    Unsupported forms fail closed; this does not restrict Core's signature
+    contract or alternative trusted providers. All selected fields come from
+    Core's actual request. No headers or request body are rewritten here.
+    """
+    import base64, re, secrets
+    from urllib.parse import urlsplit
+    from httpx import Headers
+    from shahab_mcp_core.read_signing import _component, _STRING, _KEY, content_digest, validate_spec
+    validate_spec(spec)
+    hdr=Headers(raw_headers); parsed=urlsplit(url)
+    require(hdr.get_list("content-digest")==[content_digest(body or b"",spec["digest_algorithms"])])
+    values={"@method":method,"@target-uri":url,"@authority":parsed.netloc,"@scheme":parsed.scheme,
+        "@path":parsed.path or "/","@query":"?"+parsed.query,"@request-target":(parsed.path or "/")+("?"+parsed.query if "?" in url else "")}
+    lines=[]
+    for component in spec["components"]:
+        name,params,end=_component(component)
+        require(end==len(component))
+        if name.startswith("@"):
+            require(not params and name in values); out=values[name]
+        else:
+            raw=hdr.get_list(name);require(bool(raw))
+            value=", ".join(part.strip(" \t") for part in raw)
+            if not params:out=value
+            elif set(params)=={"key"}:
+                # Structured string dictionary members, including quoted commas.
+                match=re.compile(r"\s*("+_KEY+r")=("+_STRING+r")\s*(,|$)")
+                pos=0; members={}
+                while pos<len(value):
+                    m=match.match(value,pos);require(m is not None and m.group(1) not in members)
+                    members[m.group(1)]=m.group(2);pos=m.end()
+                    if not m.group(3):break
+                require(pos==len(value));out=members[json.loads(params["key"])]
+            else:raise ValueError("local signer component unavailable")
+        require(out.isascii() and all(32<=ord(c)<=126 for c in out));lines.append(component+": "+out)
+    created=int(time.time()); require(created<expires)
+    params=dict(spec.get("parameters",{}))
+    require(not set(params)&{"created","expires","nonce"})
+    values={"created":str(created),"expires":str(expires),**params,"nonce":json.dumps(secrets.token_urlsafe(16))}
+    signature_params="("+" ".join(spec["components"])+")"+"".join(";"+k+"="+v for k,v in values.items())
+    lines.append('"@signature-params": '+signature_params)
+    signature=base64.b64encode(key.sign("\n".join(lines).encode("ascii"))).decode("ascii")
+    label=spec["label"]
+    return {"Signature-Input":label+"="+signature_params,"Signature":label+"=:"+signature+":"}
+
+
+def bind_signer(provider, binding, rule):
+    import base64, win32crypt
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from cryptography.hazmat.primitives import serialization
+    require(digest(binding["key_file"])==binding["key_sha256"])
+    private=Ed25519PrivateKey.from_private_bytes(win32crypt.CryptUnprotectData(binding["key_file"].read_bytes(),None,None,None,0)[1])
+    public=base64.urlsafe_b64encode(private.public_key().public_bytes(serialization.Encoding.Raw,serialization.PublicFormat.Raw)).decode().rstrip("=")
+    require(public==binding["public_x"],"credential key mismatch")
+    def inject(*,kind,session,run,method,url,body,mime,step_id,signature_spec,headers):
+        require(kind=="Message-Signature" and bool(session) and bool(run))
+        require(dict(id=step_id,method=method,url=url,spec=signature_spec) in binding["steps"],"credential scope mismatch")
+        # Never outlive the currently authorized rule or the Host deadline.
+        expires=int(min(host.expiry(rule["expires"]), time.time()+rule["ttl"],time.time()+provider.deadline-time.monotonic()))
+        return ed25519_headers(private,signature_spec,method,url,headers,body,expires)
+    provider.local_read_headers=inject
+
+
 def inputs(folder, policy, wheel):
     plan_path, profile = folder/"plan.json", folder/"bank.json"
     plan = strict_loads(plan_path.read_bytes())
@@ -251,7 +354,7 @@ def inputs(folder, policy, wheel):
             key, version = line.split("==")
             require(md.version(key) == version)
         require(not plan.get("unresolved"))
-        require(not any("provider" in step for step in rule["steps"]), "credential provider unavailable")
+        signing_binding(folder,rule)
         require(not any("network" in step.get("wire",{}) for step in rule["steps"]), "network profile unavailable")
         require(sum(step.get("wire",{}).get("raw_limit",0) for step in rule["steps"])*rule["pages"]
                 <= policy["total_bytes"])
@@ -429,6 +532,10 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
     require(strict_loads((folder/"policy.json").read_bytes()) == policy
             and pins[profile] == policy["profile_sha256"] and pins[folder/"plan.json"] == policy["plan_sha256"]
             and pins[HERE] == policy["bank_sha256"] and pins[Path(host.__file__)] == policy["launcher_sha256"])
+    binding=signing_binding(folder,rule) if policy["version"]==4 else None
+    if binding is not None:
+        pins[folder/"signing.json"]=digest(folder/"signing.json")
+        pins[binding["key_file"]]=binding["key_sha256"]
     if durable is not None:
         pins[folder/"durable.json"]=digest(folder/"durable.json")
         require(strict_loads((folder/"durable.json").read_bytes())==durable)
@@ -439,6 +546,8 @@ async def run(folder, work, policy, artifact, *, live=False, ready=False, approv
         require(pins[folder/"approval.json"]==approval_pin and approved(folder,approval_pin,artifact)==policy)
         if durable is not None:
             require(strict_loads((folder/"approval.json").read_bytes())["durable_sha256"]==pins[folder/"durable.json"])
+        if binding is not None:
+            require(strict_loads((folder/"approval.json").read_bytes())["signing_sha256"]==pins[folder/"signing.json"])
         require(rule["evidence"]!="synthetic-search-reviewed" and
                 all(not d.endswith(".test") for d in policy["domains"]))
         require(not (folder/"dispatch.started").exists() and not (folder/"audit.jsonl").exists() and not scenario)

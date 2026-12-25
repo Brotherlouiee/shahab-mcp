@@ -48,7 +48,9 @@ def _predicate(rule,caps):
 def validate(profile,mime,caps):
     from .read_fields import validate_schema
     check(bool(caps) and profile.get("version")==2 and mime in ({"application/json","text/html"}|XML_MEDIA))
-    check(set(profile)=={"version","path","fields","empty","schema","extractors","public_evidence","error_policy"})
+    check(set(profile)-{"cardinality"}=={"version","path","fields","empty","schema","extractors","public_evidence","error_policy"})
+    if "cardinality" in profile:
+        check(mime=="application/json" and profile["cardinality"]=="one")
     fields=profile["fields"]
     check(type(fields) is dict and bool(fields) and len(fields)<=caps["fields"]
           and all(type(k) is str and type(v) is str and bool(v) for k,v in fields.items())
@@ -170,6 +172,9 @@ def project(doc,profile,mime,caps):
     _error_gate(doc,profile,mime)
     if mime=="application/json":
         rows=locate(doc,profile["path"])
+        if profile.get("cardinality")=="one":
+            check(type(rows) is dict)
+            rows=[rows]
         check(type(rows) is list)
     elif mime=="text/html":
         container=one(doc.select(profile["path"][0]))

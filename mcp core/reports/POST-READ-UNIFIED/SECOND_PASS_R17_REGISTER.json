@@ -28136,6 +28136,59 @@
           "reason": "Actual form button builds a GET query in site JavaScript, not a literal POST submit. Earlier POST result did not prove search. The direct corrected GET returned relevant banking law links; not claimed MCP acceptance. qavanin.ir direct still returns transfer interstitial."
         },
         "scope": "Actual anonymous public GitService/GetBlob on Ermite at fixed revision with published official ermite-api schema, gzip compressed data and terminal Protobuf stream; exact full file and independent wire bytes verified. No software changes, no arbitrary caps. C04.3 real compressed binary server streaming in addition to JSON streaming and both unary variants. Other composition broad scope remains distinct; no P17 full closure."
+      },
+      "real_storeware_signed_get": {
+        "criteria": [
+          "E04.3",
+          "F02.1"
+        ],
+        "source": "https://api.storeware.ai/api/agent-standing/self",
+        "contract_evidence": "https://storeware.ai/docs/agents/standing",
+        "baseline": "d8a4f05664b9cc75ad0318cfe6497d141d878560",
+        "owner_approval_sha256": "ebd429baf2908c8f5a272e56dce82da98c5ac92b2e11701726b93ba3c75edb6c",
+        "candidate": {
+          "version": "0.2.7.dev13",
+          "wheel": "3ad52c86310049946db34fbe4fd9e3f0d8604fee4bb50c98ebf692a55ce0b8af",
+          "manifest": "19f26f21bfd4d1b4aaf74bcb4248334d538dc587d62bf3027f1321ac118ed2c8",
+          "lock": "dbe003e01a350732848cc184c06368a637a966ad5458bb7c6c7e097d3498d2df"
+        },
+        "runner_sha256": "c5047916416b230e8d91f286a3fd6d9d27eea5a022edd94efe7071a4c1551cac",
+        "signer_binding_sha256": "9b3ba5b953a81a3a2c84f4fbbcb9d8f3b8559a9f13045c9334511b9e40961b43",
+        "controlled": {
+          "tests": 45,
+          "passed": 45,
+          "six_new_methods": true,
+          "wrong_scope_wrong_key_digest_and_shape_denied": true
+        },
+        "direct_diagnostic": {
+          "http": 200,
+          "server_jws_verified": true,
+          "response_sha256": "5bd774ff1ca62ee7dc7d347a8ca526c5d9699d79ca8405cef1a458c2b6e53cde",
+          "not_native_acceptance": true
+        },
+        "live": {
+          "is_live_mode": true,
+          "method": "GET",
+          "http": 200,
+          "tls": "verified",
+          "actual_signature_algorithm": "ed25519",
+          "content_digest": "sha-256 over empty GET body, included in actual signed components",
+          "server_jws_verified": true,
+          "full_statement_matches_jws": true,
+          "identity_matches": true,
+          "result_state": "too_new",
+          "complete_top_level_fields": 3,
+          "complete_statement_fields": 10,
+          "requests": 1,
+          "records": 1,
+          "wire_bytes": 1176,
+          "source_sha256": "f092c40643efd32d0a443f105ec9d9625064638c0c1caa4127c8b1c0ecee82b8",
+          "audit_sha256": "4a65ec6666065ba0c47f8225bc9ff86e918c8a079f0f3d637a0d1770396fd0e0",
+          "live_sha256": "b439f137e105ef89eeb761bdde887219c874e6861b257bd27eb394c4fdd12b91",
+          "reconciled": true,
+          "unsettled": 0
+        },
+        "scope": "Actual independent Ed25519 credential via existing local provider interface and complete live Storeware read-only GET. Native Host/Runtime/STDIO, no purchases, no test lane, no operational profile changes. Actual empty-body Content-Digest and signature accepted; HMAC and signed nonempty POST remain controlled evidence, not claimed real service acceptance. Two generic fixes: stateless terminal GET and explicit singleton JSON projection (v1 and v2). No secrets or key directory locator committed."
       }
     }
   }

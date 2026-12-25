@@ -729,7 +729,9 @@ def validate_plan(r, domains, limit):
                 check(len(encoded[0]) <= r["max_request_bytes"])
         ids[step["id"]] = i
         available.update(k for k in step["set"] if read_cookies.mode(read_cookies.slot(r,k)) != "ignore")
-    check(steps[-1]["method"] == "POST" or read_paging.get_page_enabled(r) or document_get(r))
+    check(steps[-1]["method"] == "POST" or read_paging.get_page_enabled(r) or document_get(r)
+          or ("resources" in r and steps[-1]["method"]=="GET"
+              and stateless_read_terminal(r,steps[-1],len(steps)-1)))
     if decoder and "resume_after" in decoder["options"]:
         check("Last-Event-ID" in application_headers(steps[-1]) and not r["paging"])
     if not r["paging"]:

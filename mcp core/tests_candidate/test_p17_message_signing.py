@@ -186,4 +186,124 @@ class MessageSigning(unittest.TestCase):
             finally:peer.shutdown();peer.server_close();th.join()
 
 
+class StatelessSignedRead(unittest.TestCase):
+    URL="https://alpha.example.test/search"
+    COMPONENTS=['"@method"','"@target-uri"','"@authority"','"signature-agent";key="sig1"','"content-digest"']
+    def rule(self,p,signed=False):
+        rule=payload_plan(p,"json","application/json",{})
+        rule.update(filters={},pairs=[])
+        step=rule["steps"][0]
+        step.update(method="GET",codec=None,mapping={},headers={})
+        rule["result"]=dict(version=1,path=["record"],fields={"title":"title"},empty=False,cardinality="one",
+            schema=dict(type="object",additionalProperties=False,properties={"title":{"type":"string"}},required=["title"]))
+        if signed:
+            step.update(headers={"Signature-Agent":'sig1="https://alpha.example.test/key.json"'},
+                public_headers={"Signature-Agent":{"type":"string","url":self.URL}},
+                provider=dict(kind="Message-Signature",label="sig1",digest_algorithms=["sha-256"],components=self.COMPONENTS,
+                              parameters={"keyid":'"fixture"',"alg":'"ed25519"',"tag":'"web-bot-auth"'}))
+        return rule
+
+    def test_exact_terminal_get_singleton_and_host_settlement(self):
+        def peer(req):
+            self.assertEqual((req.method,str(req.url),req.content),("GET",self.URL,b""))
+            return httpx.Response(200,json={"record":{"title":"A public object","excluded":"not selected"}})
+        with exercise(peer,change=self.rule) as (app,h,sent):
+            out=app._read_contract("branches",{})
+            self.assertEqual((out.status,out.data["items"],len(sent)),("ok",[{"title":"A public object"}],1))
+            self.assertEqual(h.reserved,0);self.assertFalse(h.flows)
+            with self.assertRaises(SourceError):app._read_contract("branches",{"query":"wrong"})
+            self.assertEqual(len(sent),1)
+
+    def test_signed_get_existing_provider_boundary(self):
+        import time
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+        from run_post_candidate import ed25519_headers
+        key=Ed25519PrivateKey.generate(); chosen={}
+        def setup(p):chosen.update(self.rule(p,signed=True)["steps"][0]["provider"])
+        def inject(self,**scope):
+            return ed25519_headers(key,scope["signature_spec"],scope["method"],scope["url"],scope["headers"],scope["body"],int(time.time())+30)
+        def peer(req):
+            self.assertEqual((req.method,str(req.url),req.content),("GET",self.URL,b""))
+            digest="sha-256=:"+base64.b64encode(hashlib.sha256(b"").digest()).decode()+":"
+            self.assertEqual(req.headers["content-digest"],digest)
+            params=req.headers["signature-input"].split("=",1)[1]
+            base='"@method": GET\n"@target-uri": '+self.URL+'\n"@authority": alpha.example.test\n"signature-agent";key="sig1": "https://alpha.example.test/key.json"\n"content-digest": '+digest+'\n"@signature-params": '+params
+            key.public_key().verify(base64.b64decode(req.headers["signature"].split("=:",1)[1][:-1]),base.encode())
+            return httpx.Response(200,json={"record":{"title":"Signed data"}})
+        with exercise(peer,change=setup) as (app,h,sent):
+            with patch.object(host.Provider,"local_read_headers",inject,create=True):
+                out=app._read_contract("branches",{})
+                self.assertEqual(out.data["items"],[{"title":"Signed data"}]);self.assertEqual(len(sent),1)
+        with exercise(lambda req:self.fail("missing signer dispatched"),change=setup) as (app,h,sent):
+            with self.assertRaises(SourceError):app._read_contract("branches",{})
+            self.assertEqual(sent,[])
+
+    def test_singleton_explicit_shape_and_v2_error_gate(self):
+        from shahab_mcp_core.read_fields import DEFAULT
+        from shahab_mcp_core.read_result import project,validate_profile
+        from test_r17_projection import json_profile,json_data
+        from copy import deepcopy
+        p=json_profile(); d=json_data(); expected=project(d,p,"application/json",DEFAULT)
+        single=deepcopy(d); single["items"]=single["items"][0]
+        with self.assertRaises(ValueError):project(single,p,"application/json",DEFAULT)
+        p["cardinality"]="one";validate_profile(p,"application/json",DEFAULT)
+        self.assertEqual(project(single,p,"application/json",DEFAULT),expected)
+        with self.assertRaises(ValueError):project(d,p,"application/json",DEFAULT)
+        single["status"]="failed"
+        with self.assertRaises(ValueError):project(single,p,"application/json",DEFAULT)
+
+    def test_singleton_v1_legacy_array_unchanged(self):
+        from shahab_mcp_core.read_fields import DEFAULT
+        from shahab_mcp_core.read_result import project,validate_profile
+        from test_read_flow import fixture
+        with tempfile.TemporaryDirectory() as td:
+            p,*_=fixture(Path(td)); spec=self.rule(p)["result"]
+        data={"record":{"title":"one"}}
+        validate_profile(spec,"application/json",DEFAULT)
+        self.assertEqual(project(data,spec,"application/json",DEFAULT),("ok",[{"title":"one"}]))
+        self.assertEqual(project({"record":[data["record"]]},spec,"application/json",DEFAULT),("error",[]))
+        del spec["cardinality"]
+        self.assertEqual(project(data,spec,"application/json",DEFAULT),("error",[]))
+        self.assertEqual(project({"record":[data["record"]]},spec,"application/json",DEFAULT),("ok",[{"title":"one"}]))
+
+    @unittest.skipUnless(__import__("sys").platform=="win32","Windows-bound independent credential")
+    def test_local_binding_pins_exact_scope_and_public_key(self):
+        import json,time,win32crypt
+        from types import SimpleNamespace
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+        from cryptography.hazmat.primitives import serialization
+        from run_post_candidate import signing_binding,bind_signer
+        from test_read_flow import fixture
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td).resolve();p,*_=fixture(root);rule=self.rule(p,signed=True)
+            key=Ed25519PrivateKey.generate();raw=key.private_bytes(serialization.Encoding.Raw,serialization.PrivateFormat.Raw,serialization.NoEncryption())
+            x=base64.urlsafe_b64encode(key.public_key().public_bytes(serialization.Encoding.Raw,serialization.PublicFormat.Raw)).decode().rstrip("=")
+            kid=base64.urlsafe_b64encode(hashlib.sha256(json.dumps({"crv":"Ed25519","kty":"OKP","x":x},sort_keys=True,separators=(",",":")).encode()).digest()).decode().rstrip("=")
+            spec=rule["steps"][0]["provider"];spec["parameters"]["keyid"]=json.dumps(kid)
+            name=root/"key.dpapi";name.write_bytes(win32crypt.CryptProtectData(raw,"test",None,None,None,0))
+            step=rule["steps"][0];cfg=dict(kind="windows-dpapi-ed25519",key_file=str(name),key_sha256=hashlib.sha256(name.read_bytes()).hexdigest(),public_x=x,keyid=kid,steps=[dict(id=step["id"],method=step["method"],url=step["url"],spec=spec)])
+            path=root/"signing.json";path.write_text(json.dumps(cfg))
+            binding=signing_binding(root,rule); provider=SimpleNamespace(deadline=time.monotonic()+60);bind_signer(provider,binding,rule)
+            request=dict(kind="Message-Signature",session="s",run="r",method="GET",url=self.URL,body=None,mime=None,step_id=step["id"],signature_spec=spec,headers=[(b"signature-agent",b'sig1="https://alpha.example.test/key.json"'),(b"content-digest",content_digest(b"",["sha-256"]).encode())])
+            self.assertIn("Signature",provider.local_read_headers(**request))
+            with self.assertRaises((ValueError,AssertionError)):provider.local_read_headers(**dict(request,url="https://other.example.test/search"))
+            with self.assertRaises((ValueError,AssertionError)):provider.local_read_headers(**dict(request,method="POST"))
+            bad=dict(cfg,key_sha256="0"*64);path.write_text(json.dumps(bad))
+            with self.assertRaises((ValueError,AssertionError)):signing_binding(root,rule)
+
+    def test_signed_get_wrong_scope_and_digest_fail_closed(self):
+        from run_post_candidate import ed25519_headers
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+        key=Ed25519PrivateKey.generate()
+        chosen=dict(kind="Message-Signature",digest_algorithms=["sha-256"],label="sig1",components=self.COMPONENTS)
+        headers=[(b"signature-agent",b'sig1="https://alpha.example.test/key.json"'),(b"content-digest",b"wrong")]
+        with self.assertRaises(ValueError):ed25519_headers(key,chosen,"GET",self.URL,headers,b"",2000000000)
+        # A non-terminal/cookie-bearing GET must not be accepted by the new terminal condition.
+        from shahab_mcp_core.read_plan import validate_plan
+        from test_read_flow import fixture
+        with tempfile.TemporaryDirectory() as td:
+            p,*_=fixture(Path(td));rule=self.rule(p);rule["steps"][0]["method"]="HEAD"
+            with self.assertRaises(ValueError):validate_plan(rule,p["domains"],p["response_bytes"])
+
+
 if __name__=="__main__":unittest.main()
