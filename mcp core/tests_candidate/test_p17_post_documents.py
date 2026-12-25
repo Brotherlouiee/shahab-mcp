@@ -42,7 +42,8 @@ def setup(p,kind,*,approved=True,options=None):
             {'row':{'type':'integer'},'column':{'type':'integer'},'value':{'type':['string','integer','number','boolean','null']},'sha256':{'type':'string'},'size':{'type':'integer'}})
     rule['result'].update(version=1,fields={k:k for k in fields},schema={'type':'object','additionalProperties':False,'properties':fields,'required':list(fields)})
     step=rule['steps'][0]
-    step['wire']=dict(version='1.1',request=[],response=[],ratio=10,raw_limit=4096)
+    # BaseHTTPRequestHandler responds with HTTP/1.0; bind its actual protocol.
+    step['wire']=dict(version='1.0',request=[],response=[],ratio=10,raw_limit=4096)
     rule['resource_policy_v1']=dict(version=1,step_limits={step['id']:dict(representation_bytes=65536,encode_intermediate_bytes=[],decode_intermediate_bytes=[])},codec_input_bytes_total=0,codec_output_bytes_total=0,managed_live_bytes=1024*1024,runtime_memory=native_spec())
     return rule
 
@@ -107,6 +108,9 @@ class PostDocuments(unittest.TestCase):
                         self.assertEqual(host.reserved,0)
                     else:
                         self.assertIn('error',result)
+                        self.assertEqual(host.requests,1)
+                        if mime in (PDF,XLSX) and len(raw)<=4096:
+                            self.assertEqual(host.used,len(raw))
                     self.assertEqual(len(received),1)
                     logs=[json.loads(line) for line in audit.read_text(encoding='utf-8').splitlines()]
                     if expected:
