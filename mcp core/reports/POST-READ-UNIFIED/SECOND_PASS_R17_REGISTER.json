@@ -26902,6 +26902,67 @@
           "scope": "Isolated native L1, not product Backend/Launcher autonomy or semantic acceptance."
         },
         "no_acceptance_promotion": true
+      },
+      "tourism_real_branch_chain": {
+        "status": "PASS_REAL_L1_TECHNICAL_PENDING_OWNER_REVIEW",
+        "source_commit": "e42416d21c8f7271ee726af12d5532006aeac0a5",
+        "candidate_version": "0.2.7.dev13",
+        "wheel_sha256": "29b0459dd84610beb0cc25aaf82fdbbd7340b32112d876589587fa76ddd7f99e",
+        "manifest_sha256": "a4885af874e64fb19178573c5a5c358944d1d09f550494c4400f60719e0fb4c5",
+        "owner_approval_sha256": "bd1423648b9606145be509a8f3bf26923fd4230794840762e00099250e3fc0b3",
+        "policy_sha256": "b8eb1452569f57797e5142dbaa0de2c0b66f2ac84428c7591d14a8d1452de1aa",
+        "bank_profile_unchanged": true,
+        "source": "https://www.tourismbank.ir/fa/page/100550.html",
+        "chain": [
+          {
+            "method": "GET",
+            "http": 200,
+            "bytes": 231799,
+            "tls": "verified",
+            "freshness": "live",
+            "origin": "network"
+          },
+          {
+            "method": "GET",
+            "http": 200,
+            "bytes": 128,
+            "tls": "verified",
+            "freshness": "live",
+            "origin": "network"
+          },
+          {
+            "method": "POST",
+            "http": 200,
+            "bytes": 282363,
+            "tls": "verified",
+            "freshness": "live",
+            "origin": "network"
+          }
+        ],
+        "requests": 3,
+        "decoded_bytes": 514290,
+        "records": 20,
+        "unique_numbers": 20,
+        "unique_titles": 20,
+        "unique_center_codes": 20,
+        "canonical_rows_sha256": "bf07a5d9689f3f996d4063ad19f4fe9ce7116e6af648a8d7b1edebfc39bc99c8",
+        "previous_owner_rows_exact_match": true,
+        "audit_sha256": "fdd2a74a65d5b956e3d776c0855fd1b23ac2a3307ee2ed1d236d0759e31230c5",
+        "live_log_sha256": "e93a2c4734d62a052c62b4dbf5e22880ad7ae9a626d3e414bbb6d8f7729225e7",
+        "receipt_evidence_complete": true,
+        "resource_reconciliation_consistent": true,
+        "unsettled": 0,
+        "active_processes_after_close": 0,
+        "close_failure": null,
+        "scope": "Real installed P17 candidate / existing native RuntimeController / Host / MCP SDK, existing branch profile and approved form contract; real GET, token acquisition, POST and typed HTML row projection. Not product Backend/Launcher autonomy, paging continuation, repeat-header wire proof, binary POST or signing acceptance.",
+        "criteria": {
+          "F01.1": "additional live HTML representation evidence; broader criterion remains PARTIAL",
+          "F02.1": "additional live typed HTML branch evidence; broader criterion remains PARTIAL",
+          "U07": "real three-step form chain with complete resource reconciliation; composed paging criterion remains OPEN",
+          "D02.3": "not a durable page-token continuation witness"
+        },
+        "remaining_source_order": "Tourism and Saman first, other Iranian banks for unsupported capabilities; no synthetic acceptance or unrelated changes",
+        "p17_status": "OPEN"
       }
     }
   }
