@@ -27831,6 +27831,102 @@
           }
         },
         "scope": "Actual source-derived 467-byte public bank branch report; actual independent external decoder verified outbound codec and returned complete original bytes through typed projection. Prior real Base64 response success separately recorded. B07.13 additional actual request-format coverage; no claim that all response formats, combinations or production route are accepted. No code change."
+      },
+      "real_valhalla_tehran_protobuf_response": {
+        "status": "PASS_REAL_PROTOBUF_RESPONSE_TECHNICAL_WITHIN_SCOPE",
+        "base_commit": "8a7fcc785187dbccbf04efc383a6418d2bfdb1da",
+        "wheel_sha256": "4eb0364334cf0c2175b3810f67413d8590fcf28b2719f2a6aeaf96284aa2390b",
+        "manifest_sha256": "df24829728941d33304fa2e9663c2e748872189bc2785719d5471678cb80e432",
+        "official_source_commit": "478164b660488d81d4e1dfbe6dbbbd9bcb06a09b",
+        "service_version": "3.9.3-478164b",
+        "source": "https://valhalla1.openstreetmap.de/route",
+        "schema": {
+          "tree": "478164b660488d81d4e1dfbe6dbbbd9bcb06a09b",
+          "commit": "478164b",
+          "sources": [
+            {
+              "path": "proto/descriptors/api.proto",
+              "sha256": "f1156ccbf937610838aa396678663dcd17555a6ea819ef3e8fde4c076bb50326"
+            },
+            {
+              "path": "proto/descriptors/common.proto",
+              "sha256": "a7a9f09685575d0b1f5ee1b70d625c0d8651ac9f63c0867eea2c9d2ebabd49ed"
+            },
+            {
+              "path": "proto/descriptors/directions.proto",
+              "sha256": "94fe1152f4424c37242607a034468701b8b8c4820db2cd0928dd55f62bc3adcd"
+            },
+            {
+              "path": "proto/descriptors/expansion.proto",
+              "sha256": "ad7c1391b174b314124935d22f695a01598e7cdd4866140255c49fcaba4886e9"
+            },
+            {
+              "path": "proto/descriptors/incidents.proto",
+              "sha256": "5499efae398aed2257b3e646ae8c0f9f13b93db8c92e4dd235780c39cbe8628e"
+            },
+            {
+              "path": "proto/descriptors/info.proto",
+              "sha256": "2eedcb5d59cccf433cebcf44aef358b5c2764467a8ee484d2f7daa9724442780"
+            },
+            {
+              "path": "proto/descriptors/isochrone.proto",
+              "sha256": "ddbe7070ead996a8b6f78d3fc213884a4852904da5ab55044c23fcedd359f1c2"
+            },
+            {
+              "path": "proto/descriptors/matrix.proto",
+              "sha256": "12d8d53275b0170051cc68d75d338e59664f21b3de79158c8bf9f41e1f3706ea"
+            },
+            {
+              "path": "proto/descriptors/options.proto",
+              "sha256": "9ec7ac2afc857af730daba28351eba442ec7baa02133f30610c312db6b30a113"
+            },
+            {
+              "path": "proto/descriptors/sign.proto",
+              "sha256": "3ff7823334953d7d9386d6d60b8cc4ca02be0cbf94298ffef415901f28a66fdc"
+            },
+            {
+              "path": "proto/descriptors/status.proto",
+              "sha256": "f651baaeef7b0e032febc3e7d9c07c8d41c763880a07d02e02afdf1d0e9f1f31"
+            },
+            {
+              "path": "proto/descriptors/transit.proto",
+              "sha256": "41849f9f3f59dfd58aaa0cd7a1837687e8f5e4b85571c741c942dbdbeda72480"
+            },
+            {
+              "path": "proto/descriptors/transit_fetch.proto",
+              "sha256": "e099382d521669686163c4d5f562b0ae46685716b3f000db28a2ff725c4f0148"
+            },
+            {
+              "path": "proto/descriptors/trip.proto",
+              "sha256": "08a1671ef924025d15230b68da51e55db2602ce1018a2e91a078a06005b45cac"
+            }
+          ]
+        },
+        "compiler": {
+          "asset": "protoc-37.0-win64.zip",
+          "asset_sha256": "52c6d9c7e3172f1b4fdd4fe4701f6f743acd95a0cb8cbc8d780cf540ce98ec54",
+          "exe_sha256": "a742f5800c7fc6f5ee5b3581b12767ca8ad8bb610ba83b7e88e7d29bb90e682f",
+          "descriptor_sha256": "b32803045dcb713143303c1ff336522e77bd25ae9f63d7e140c8983c3af38bfb"
+        },
+        "descriptor_sha256": "b32803045dcb713143303c1ff336522e77bd25ae9f63d7e140c8983c3af38bfb",
+        "independent_reference_sha256": "056059b782b935cd340badaece04b137c589dcf4eba2c13af63cf7ca38325cdd",
+        "independent_full_parse_exact": true,
+        "live": {
+          "approval_sha256": "22ea27504de9f399cc55703f9f40d36e8ee31933acc8abdd39b6b8690c1a1e7d",
+          "source_sha256": "135d8051844974f90f21826e9a6b18ccbed0b989c4245f1cd7a24b6bb54f1fd7",
+          "reference_wire_digest_equal": false,
+          "media": "application/json",
+          "records": 12,
+          "bytes": 4271,
+          "http": 200,
+          "tls": "verified",
+          "exact_projected_rows": true,
+          "reconciled": true,
+          "unsettled": 0,
+          "audit_sha256": "6ef678358822b17635a0c840eb123db3abdf58c4edb9698bf39ffe4a3750788b",
+          "live_sha256": "a8e651be7a11ec9b36f23bc03b55135e756c37ded8be665e70ace4947dd7dee0"
+        },
+        "scope": "Actual public routing on OpenStreetMap Tehran data, official read-only POST with format pbf; service advertises application/json despite binary protobuf body. Exact official compiled descriptor and strict decoder make interpretation unambiguous. All twelve maneuver type/instruction records match independent SDK reference; raw digest varies across regeneration, no claim of byte-identical complete live binary. Reference has relaxed restriction warning; technical codec witness, not route safety or recommendation. B07.4 real response format within detailed scope, no source changes or product Backend acceptance; P17 remains OPEN."
       }
     }
   }
