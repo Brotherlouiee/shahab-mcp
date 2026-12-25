@@ -27205,6 +27205,39 @@
         },
         "previous_commit_ci": "1c6c9ec parent run 51795814806 successful.",
         "p17_status": "OPEN"
+      },
+      "maskan_real_jpeg_get": {
+        "status": "PASS_REAL_L1_TECHNICAL_JPEG_GET",
+        "source": "Bank Maskan official public financing banner",
+        "source_url": "https://www.bank-maskan.ir/documents/10184/15480915/_74RN0cjQ.jpg/805a637e-f2bc-41d1-8d85-411fed719f89?version=1.0&t=1793076896038",
+        "image": {
+          "width": 2000,
+          "height": 600,
+          "frames": 1,
+          "format": "JPEG",
+          "sha256": "6675da743a4e8f27858ed903f25ff24b45419e5ba9510f5d2f771292313738c5",
+          "size": 152988
+        },
+        "http": 200,
+        "tls": "verified",
+        "requests": 1,
+        "freshness": "live",
+        "bytes": 152988,
+        "independent_pillow_full_load_format_dimensions_hash_exact": true,
+        "resource_reconciliation_consistent": true,
+        "unsettled": 0,
+        "approval_sha256": "c1342a41732775713a8afe4786b1ea2469308c9f7626110c492f6fc8b8d63dce",
+        "audit_sha256": "61bb2e9080e7019666efa094a997196fe172a8013390dcfb402c7de1c812d80a",
+        "live_log_sha256": "60947c96127aaa9a6111f2c76d82bae9fd38e742729dc3c0145a99a761456c91",
+        "wheel_sha256": "1f5ff96366601bd85f6069b9834a883ffacdb0e1256aee71531f6d0ce22260aa",
+        "manifest_sha256": "a5054e91febe496c3c6504beff1021f4fb1b456b431f99a13731c9a909dd45ac",
+        "qmb_png": {
+          "status": "OPEN_UNSAFE_DESTINATION",
+          "primary": "ConnectError",
+          "diagnosis": "Exact live source refused at connection. Independent diagnostic DNS returned two global and one non-public 10.x address; standard direct header diagnostic 200, existing guarded transport reproducibly refused destination_resolves_to_non_public_address. Intended fail-closed control unchanged; no attempt to bypass, no PNG failure attributed to parser."
+        },
+        "limitations": "GET JPEG strict full pixel decode/metadata; no OCR, independent semantic image content, POST or general P17 acceptance. No code change.",
+        "p17_status": "OPEN"
       }
     }
   }
