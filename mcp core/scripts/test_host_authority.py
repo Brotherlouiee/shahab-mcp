@@ -546,6 +546,20 @@ class Host:
                     from shahab_mcp_core.authorization import provider_headers
                     for key in provider_headers(step["provider"]):
                         protected[key]=a["headers"].get(key)
+                    if isinstance(step["provider"],dict):
+                        from shahab_mcp_core.read_signing import content_digest
+                        algorithms=step["provider"]["digest_algorithms"]
+                        if expected is not None:
+                            digest=content_digest(expected,algorithms)
+                        elif algorithms==["sha-256"]:
+                            import base64
+                            digest="sha-256=:"+base64.b64encode(bytes.fromhex(a["body_hash"])).decode()+":"
+                        else:
+                            digest=None
+                        # Static content checked independently by Host;
+                        # dynamic content checked again at actual transport.
+                        if digest is not None and protected["Content-Digest"]!=hashlib.sha256(digest.encode()).hexdigest():
+                            return False
                 for binding in step["bindings"]:
                     if binding["to"] == "header":
                         name = binding["name"]

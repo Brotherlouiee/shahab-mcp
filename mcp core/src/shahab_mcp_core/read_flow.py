@@ -342,7 +342,7 @@ def _steps(client, session, run, rule, limit, incremental_consumer=None, *, resu
     return response(status, {"items": rows}, sources=sources, freshness="live")
 
 
-def dispatch(client, session, run, rule, index, parent, body, mime, extra, expires, *, stream_output=None, stream_consumer=None, destination=None):
+def dispatch(client, session, run, rule, index, parent, body, mime, extra, expires, *, stream_output=None, stream_consumer=None, destination=None, signature_commitment=None):
     bank = client.profile.profile
     method, url, accept = step_spec(rule, index, destination)
     if "steps" in rule:
@@ -364,5 +364,6 @@ def dispatch(client, session, run, rule, index, parent, body, mime, extra, expir
         if decoder and decoder["format"] in ("sse","json-seq","ndjson","multipart","cbor-seq"):
             streaming["stream_sink"]=(decoder,rule["resources"]["records"],stream_output,
                                  stream_consumer,(step.get("codec") or {}).get("protocol"))
+    if signature_commitment is not None:streaming["signature_commitment"]=signature_commitment
     return client._send_read(url, rule["operation"], method, body, mime, accept,
         extra, rule["max_bytes"], identity, grant=grant, expires=expires, scope=scope, **streaming)

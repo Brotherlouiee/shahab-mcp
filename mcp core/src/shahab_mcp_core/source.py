@@ -384,6 +384,17 @@ class SourceClient:
                 limits=httpx.Limits(max_connections=6, max_keepalive_connections=3), transport=transport)
         return self._client
 
+    def _read_request(self,method,url,payload,mime,accept,headers,**kwargs):
+        fields={"Accept":accept,"Accept-Encoding":"identity",**headers}
+        if mime:fields["Content-Type"]=mime
+        # Same ordered representation used by the final transport. Repeated
+        # physical fields stay separate, including in the signer's input.
+        request=self._http().build_request(method,url,content=payload,
+            headers=[(name,line) for name,value in fields.items()
+                     for line in ([value] if isinstance(value,str) else value)],**kwargs)
+        if "Cookie" not in fields:request.headers.pop("Cookie",None)
+        return request
+
     def close(self) -> None:
         for handle in self._read_handles.values():
             handle.close()
@@ -645,7 +656,7 @@ class SourceClient:
                                {}, limit, identity)
 
     def _send_read(self, url, operation, method, payload, mime, accept, headers, limit,
-                   identity, *, grant=None, expires=None, scope=None, stream_sink=None):
+                   identity, *, grant=None, expires=None, scope=None, stream_sink=None, signature_commitment=None):
         """One dispatch for both legacy grants and host-bound v2 steps."""
         self.validate_url(url)
         if self.budget_authority is None or not 0 < limit <= 20_000_000:
@@ -664,11 +675,8 @@ class SourceClient:
             fields["Content-Type"] = mime
         def values(value):
             return [value] if isinstance(value, str) else list(value)
-        request = client.build_request(method, url, content=payload,
-            headers=[(name, line) for name, value in fields.items() for line in values(value)],
+        request = self._read_request(method,url,payload,mime,accept,headers,
             timeout=httpx.Timeout(remaining, connect=min(cfg.connect_timeout_seconds, remaining)))
-        if "Cookie" not in fields:
-            request.headers.pop("Cookie", None)
         if (str(request.url) != url or request.content != (payload or b"")
                 or any(request.headers.get_list(k) != values(v) for k,v in fields.items())):
             raise SourceError("read_wire_mismatch")
@@ -721,6 +729,14 @@ class SourceClient:
         if "provider" in options:
             from .authorization import provider_headers
             allowed.update(provider_headers(options["provider"]))
+            if isinstance(options["provider"],dict):
+                from .read_signing import validate_fields, header_commitment
+                try:
+                    validate_fields(options["provider"],request.headers,request.content,
+                                    url=request.url,now=self._clock().timestamp())
+                    if signature_commitment!=header_commitment(options["provider"],request.headers):
+                        raise ValueError("signed_header_changed")
+                except ValueError:raise SourceError("read_wire_mismatch") from None
         condition=options.get("precondition")
         if condition:
             allowed.update({"If-None-Match","Range"})

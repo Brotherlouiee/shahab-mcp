@@ -166,6 +166,10 @@ class ReadFlowProvider(ReadAuthorizationProvider):
 
 def provider_headers(kind):
     """Names only. The optional trusted provider never obtains credentials from MCP."""
+    if isinstance(kind, dict):
+        from .read_signing import validate_spec
+        validate_spec(kind)
+        return ("Signature-Input", "Signature", "Content-Digest")
     return {"Basic":("Authorization",),"Digest":("Authorization",),"Bearer":("Authorization",),
             "API-Key":("X-API-Key",),"HMAC":("Authorization",),
             "Message-Signature":("Signature-Input","Signature")}[kind]

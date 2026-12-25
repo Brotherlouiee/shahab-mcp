@@ -1266,17 +1266,35 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
         if stage_budget is not None:stage_budget.begin_step(i,step["id"])
         parts = request_parts(rule, step, stored, position, expires, jar, request_limit, stage_budget)
         check(now() < parts[-1])
+        signature_commitment=None
         if "provider" in step:
             from .authorization import provider_headers
             body,mime,extra,until=parts
             kind=step["provider"]
             inject=getattr(client.budget_authority,"local_read_headers",None)
             check(callable(inject))
-            supplied=inject(kind=kind,session=session,run=run,method=step["method"],
-                            url=step["url"],body=body,mime=mime,step_id=step["id"])
+            scope=dict(session=session,run=run,method=step["method"],url=step["url"],
+                       body=body,mime=mime,step_id=step["id"])
+            if isinstance(kind,dict):
+                from .read_signing import content_digest, validate_fields, header_commitment
+                digest=content_digest(body or b"",kind["digest_algorithms"])
+                accept=step.get("accept_ranges",step["accept"]+(";q="+step["quality"] if "quality" in step else ""))
+                signed_extra=extra|{"Content-Digest":digest}
+                request=client._read_request(step["method"],step["url"],body,mime,accept,signed_extra)
+                signature_commitment=header_commitment(kind,request.headers)
+                # Raw ordered fields preserve repeated-header semantics. The
+                # trusted provider canonicalizes selected RFC components.
+                supplied=inject(kind=kind["kind"],**scope,signature_spec=kind,
+                                headers=tuple(request.headers.raw))
+                check(type(supplied) is dict and set(supplied)=={"Signature-Input","Signature"})
+                supplied=dict(supplied,**{"Content-Digest":digest})
+                for key,value in supplied.items():request.headers[key]=value
+                validate_fields(kind,request.headers,request.content,url=request.url,now=now())
+            else:
+                supplied=inject(kind=kind,**scope)
             check(set(supplied)==set(provider_headers(kind)))
             for key,value in supplied.items():
-                check(value.isascii() and value.isprintable() and 0<len(value)<=4096)
+                check(type(value) is str and value.isascii() and value.isprintable() and bool(value))
                 if key=="Authorization":
                     check(value.startswith(kind+" "))
                 secrets.add(value)
@@ -1293,7 +1311,8 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
             validator=IncrementalGraphQLConsumer(incremental_consumer)
         detail.update(component="transport", attempts=i+1)
         result, headers = dispatch(client, session, run, rule, i, parent, *parts,stream_output=streamed,
-                                   destination=destination,stream_consumer=validator.feed if validator else None)
+                                   destination=destination,stream_consumer=validator.feed if validator else None,
+                                   signature_commitment=signature_commitment)
         if "accept_ranges" in step and result.body:
             # A negotiated alternative is not authority for an unapproved
             # decoder: the selected response still has to match this step's type.
