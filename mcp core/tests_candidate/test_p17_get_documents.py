@@ -56,20 +56,24 @@ class GetDocumentPolicy(unittest.TestCase):
                 with self.assertRaises((ValueError,KeyError,TypeError)):validate(p,plan,loaded.profile,path,profile)
 
 class TerminalCookieScope(unittest.TestCase):
-    def test_only_cookie_independent_terminal_document_get(self):
+    def test_only_cookie_independent_terminal_public_read(self):
         from copy import deepcopy
-        from shahab_mcp_core.read_plan import stateless_document_terminal
+        from shahab_mcp_core.read_plan import stateless_read_terminal
         with tempfile.TemporaryDirectory() as td:
             p,_,_,_,_=fixture(Path(td)); rule=get_setup(p,"pdf"); step=rule["steps"][0]
-            self.assertTrue(stateless_document_terminal(rule,step,0))
-            for field,value in (("cookies",{"sid":"/"}),("paging",{"kind":"page"})):
+            self.assertTrue(stateless_read_terminal(rule,step,0))
+            post=deepcopy(rule);post["steps"][0]["method"]="POST"
+            self.assertTrue(stateless_read_terminal(post,post["steps"][0],0))
+            post["result"]={"decoder":{"format":"base64"}}
+            self.assertTrue(stateless_read_terminal(post,post["steps"][0],0))
+            for field,value in (("cookies",{"sid":"/"}),("paging",{"kind":"page"}),("effect","not_public_read")):
                 altered=deepcopy(rule);altered[field]=value
-                self.assertFalse(stateless_document_terminal(altered,altered["steps"][0],0))
-            for field,value in (("method","POST"),("send",["sid"]),("set",["sid"]),("on_status",{}),("precondition",{})):
+                self.assertFalse(stateless_read_terminal(altered,altered["steps"][0],0))
+            for field,value in (("method","PUT"),("send",["sid"]),("set",["sid"]),("on_status",{}),("precondition",{}),("form_check",{})):
                 altered=deepcopy(rule);altered["steps"][0][field]=value
-                self.assertFalse(stateless_document_terminal(altered,altered["steps"][0],0))
+                self.assertFalse(stateless_read_terminal(altered,altered["steps"][0],0))
             altered=deepcopy(rule);altered["steps"].append(deepcopy(step))
-            self.assertFalse(stateless_document_terminal(altered,altered["steps"][0],0))
+            self.assertFalse(stateless_read_terminal(altered,altered["steps"][0],0))
     def test_physical_repetition_discards_all_without_accepting_or_retaining(self):
         import httpx
         from shahab_mcp_core.read_cookies import discard_terminal
@@ -81,14 +85,15 @@ class TerminalCookieScope(unittest.TestCase):
         self.assertEqual(detail,dict(received=2,accepted=0,ignored=2,rejected=0))
         self.assertEqual(secrets,{"earlier-value","last-value"})
 
-    def test_existing_post_cookie_policy_still_rejects_unsolicited_cookie(self):
+    def test_existing_cookie_dependent_post_policy_still_rejects_unsolicited_cookie(self):
         import httpx
         from shahab_mcp_core.read_cookies import receive
         from shahab_mcp_core.read_flow import ControlFailure
-        from shahab_mcp_core.read_plan import stateless_document_terminal
+        from shahab_mcp_core.read_plan import stateless_read_terminal
         with tempfile.TemporaryDirectory() as td:
             p,_,_,_,_=fixture(Path(td));rule=post_setup(p,"pdf");step=rule["steps"][0]
-            self.assertFalse(stateless_document_terminal(rule,step,0))
+            rule["cookies"]={"sid":"/"}
+            self.assertFalse(stateless_read_terminal(rule,step,0))
             detail={};jar=httpx.Cookies()
             with self.assertRaises(ControlFailure) as error:
                 receive(rule,step,jar,httpx.Headers([("Set-Cookie","incidental=unrelated-token; Path=/; Secure")]),detail)
@@ -106,6 +111,13 @@ class NativeGetDocuments(unittest.TestCase):
                 ("Set-Cookie","incidental=unrelated-token-two; Path=/; Secure; HttpOnly"),
                 ("Set-Cookie","another=unrelated-token-three; Path=/"))
         PostDocuments().actual("pdf",pdf_bytes(),PDF,setup_rule=get_setup,method="GET",response_headers=fields)
+    def test_terminal_read_only_post_repeated_incidental_cookies_are_discarded(self):
+        fields=(("Set-Cookie","incidental=unrelated-token-one; Path=/"),
+                ("Set-Cookie","incidental=unrelated-token-two; Path=/; Secure"))
+        PostDocuments().actual("pdf",pdf_bytes(),PDF,method="POST",response_headers=fields)
+    def test_terminal_read_only_post_discarded_cookie_cannot_escape_in_document(self):
+        PostDocuments().actual("pdf",pdf_bytes(),PDF,method="POST",expected=False,
+            response_headers=(("Set-Cookie","incidental=fixture; Path=/; Secure"),))
     def test_discarded_cookie_cannot_escape_in_document(self):
         PostDocuments().actual("pdf",pdf_bytes(),PDF,setup_rule=get_setup,method="GET",expected=False,
             response_headers=(("Set-Cookie","incidental=fixture; Path=/; Secure"),))

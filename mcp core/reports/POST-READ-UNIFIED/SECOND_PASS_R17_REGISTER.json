@@ -27570,6 +27570,127 @@
         },
         "scope": "Actual bank data; only province_name/page present on wire, city mapped locally after existing typed projection. Exact six prior independent reference rows and all six response hashes equal prior real full data. No software or authority changes. Independent successful persistent continuation already documented; live combined internal-filter plus cross-session continuation not claimed.",
         "p17_status": "OPEN"
+      },
+      "real_post_arrow_cookie_and_documents": {
+        "status": "LIVE_WITNESSES_VERIFIED_P17_OPEN",
+        "base_commit": "adc115e182c4788d760b67789af3d113cbe03a39",
+        "wheel_sha256": "4eb0364334cf0c2175b3810f67413d8590fcf28b2719f2a6aeaf96284aa2390b",
+        "manifest_sha256": "62d88ad91af19e5567f23cf9b4b3a8fff8818debceee55add6e637f06376b57d",
+        "lock_sha256": "dbe003e01a350732848cc184c06368a637a966ad5458bb7c6c7e097d3498d2df",
+        "source_changes": [
+          "src/shahab_mcp_core/read_cookies.py",
+          "src/shahab_mcp_core/read_payload.py",
+          "src/shahab_mcp_core/read_plan.py",
+          "tests_candidate/test_p17_arrow_ipc.py",
+          "tests_candidate/test_p17_get_documents.py"
+        ],
+        "controlled": {
+          "initial_tests": 57,
+          "initial_pass": 56,
+          "initial_failure": "XLSX corrupt-data negative subtest host channel closed before dispatch",
+          "standalone_initial_identity_mismatch": "source-first imports caused guarded verifier startup failure; no authority bypass",
+          "pinned_wheel_targeted_rerun": "PASS all 3 negative subcases",
+          "log_hashes": {
+            "targeted-regression-final.log": "02faf19a305f7ce1ddf4899343c4469b1ead6313d79cc85e5e1d1074ba835956",
+            "regression-corrupt-document-retry.log": "2e473a7cf3281d077bb21c653d5cf4c82e394777c374f3161a8f89d7781bb580",
+            "regression-runtime-diagnostic.log": "4e30fb68dc1ea7e3d1d5f86bf0d321e2845a3bd5a6815d3710d4dbaf66045a40",
+            "regression-pinned-wheel-corruption.log": "3a710828446d3fd3bf702f69b730ce863776ec5b1a82b50d0fc24d0664595d82"
+          }
+        },
+        "live": {
+          "quickchart-png": {
+            "approval_sha256": "f673914cb604f679bdedbbfde42e1f99052d5b5078aa4b7035799c4fe3b5d6de",
+            "source_sha256": "be4569647771ce79e58b6c9926b2140b63f83710d0c82f3e6d93379f3b52c61b",
+            "bytes": 18603,
+            "records": 1,
+            "http": 200,
+            "tls": "verified",
+            "source": "live",
+            "independent_exact": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "ac996c640f91ac57f471887df5ca2a029b38966360192e889d4bc6a58e42a568",
+            "live_sha256": "12a3cfb9a99eeaac6f37e505830109f3550bd8dd1c9b8a27c507b54bce14fbbb"
+          },
+          "quickchart-jpg": {
+            "approval_sha256": "e52d4b4980f4010326c895f1975b9e569207f4d2d36e847c376891165f99a23f",
+            "source_sha256": "f07b405c3d2408c4d0e0f24d44d987b81e63c367cef4781d1014796df6d9af00",
+            "bytes": 19885,
+            "records": 1,
+            "http": 200,
+            "tls": "verified",
+            "source": "live",
+            "independent_exact": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "b7bb442e2067836577a4ad6221f89a09e18207078019e7121248910dbd785f7d",
+            "live_sha256": "30aa1ddfba9dae0a4fe80bb42ba312a6291c10990cff2a2df20686ddb3f66e6d"
+          },
+          "quickchart-base64-typed": {
+            "approval_sha256": "320f01c2432c8756f4218210f1e7b1affeb0849a20bdb417b8a3ad165520a8cf",
+            "source_sha256": "5329aa7ffec26a9f07cc4c14a1a72dad19d1651eb10b15dbdcadd293ee263c74",
+            "bytes": 24804,
+            "records": 1,
+            "http": 200,
+            "tls": "verified",
+            "source": "live",
+            "independent_exact": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "35513849e319ed003b09f57162d0fc40a797e10a701435fbdc2ac3fe1187b3cf",
+            "live_sha256": "3687cb85e5caed218e4e30ec8d44a295eaf89206210a1dc60e484bcfc21a5077"
+          },
+          "clickhouse-arrowstream": {
+            "approval_sha256": "1f915e685810fdf15cef5f7bc307ca15dd713bd6447f1f502a6fcfff197b2d09",
+            "source_sha256": "e89888a239496c62a87a60eec2a724a5b4ac903c648a4a529edc578d36636792",
+            "bytes": 664,
+            "records": 9,
+            "http": 200,
+            "tls": "verified",
+            "source": "live",
+            "independent_exact": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "af0165abfcf3e6656495ea457fd40526071fda26027301f5a409607e6bbf82d6",
+            "live_sha256": "07075e499dd30ca58334746a22b62268586208421a19f85f4d499acab83c5001"
+          },
+          "clickhouse-arrow": {
+            "approval_sha256": "f1bb431b8e67b7c03aeb3858dd028341dda28ba8237d7ba53edbd8f663dc6d35",
+            "source_sha256": "21e1e005c62494c33089f36ae0c405d60a390c2c152629b3de72c703a07da0eb",
+            "bytes": 890,
+            "records": 9,
+            "http": 200,
+            "tls": "verified",
+            "source": "live",
+            "independent_exact": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "5b756db4de0976cbe133b78d3188e8c5a60d4777def557cb1c9129fc79341488",
+            "live_sha256": "77df8f7251d05b7de540148dc46c9f0f4216039082599434e52921ffac0edf5e"
+          },
+          "dotic-docx-v2": {
+            "approval_sha256": "819e1b2251beba36abbbf81fa8002ab64b323004d2d66162f77fde7b68d511ef",
+            "source_sha256": "41f972ce0d2218f2657a1f5e36f0286f73cf4795fadb2758ef3102e56ca4b4bf",
+            "bytes": 9329,
+            "records": 6,
+            "http": 200,
+            "tls": "verified",
+            "source": "live",
+            "independent_exact": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "74f9a583f135c96a56e97d73013a5089e0dec99d1e3ee40fdc73dcc2d1821554",
+            "live_sha256": "16e43fc8f1fcc65a1f2a293fa318a7aba7033e2307fe3509b2b38a3b4b180be1"
+          }
+        },
+        "base64_preceding_failure": {
+          "reason": "legacy untyped projection 8192-byte string cap, reproduced on exact response bytes; typed projection accepted whole exact string; no source or resource changes",
+          "raw_response_sha256": "5329aa7ffec26a9f07cc4c14a1a72dad19d1651eb10b15dbdcadd293ee263c74",
+          "audit_sha256": "77e4e16a6dfbd25cb3646e1c435c0d7cf8fa8d8b54248d0e66243b3b601e4e10",
+          "live_sha256": "cb16905b48b4c87218f051403a919070e7066573beb871f7f85e24f5c2769cb3",
+          "reconciled": false
+        },
+        "scope": "Real isolated MCP L1 POST via existing Host and native worker; not production Backend or agent path, no bank-specific code, no claim of remaining P17 acceptance; Arrow schemas explicit and digest-pinned; stateless terminal-only incidental cookies discarded without retention/resend or secret disclosure. Word uses public Dotic article via third-party real document conversion. DOCX archive metadata differs; exact six ordered text paragraphs match independent reference. No promotion of untested other Base-N formats."
       }
     }
   }

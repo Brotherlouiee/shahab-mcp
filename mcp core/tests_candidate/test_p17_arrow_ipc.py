@@ -49,6 +49,29 @@ class ArrowIPC(unittest.TestCase):
             with self.assertRaises(Exception):unpack("arrow",raw,dict(opts,schema_sha256="0"*64))
             with self.assertRaises(Exception):unpack("arrow",raw,options(form,pa.schema([("id",pa.int64())])))
             with self.assertRaises(Exception):pack("arrow",[dict(ROWS[0],unexpected="discarded?")],opts)
+    def test_explicit_arrow_octet_stream_mime_requires_schema_and_variant(self):
+        from shahab_mcp_core.read_payload import mime
+        for form in ("file","stream"):
+            opts=options(form)
+            self.assertEqual(mime(dict(format="arrow",media="application/octet-stream",options=opts)),
+                             "application/octet-stream")
+            self.assertEqual(mime(dict(format="arrow",media="application/vnd.apache.arrow."+form,options=opts)),
+                             "application/vnd.apache.arrow."+form)
+            for invalid in (dict(ipc=form),dict(opts,ipc="invalid"),dict(opts,schema_sha256="0"*64)):
+                with self.assertRaises((ValueError,TypeError)):
+                    mime(dict(format="arrow",media="application/octet-stream",options=invalid))
+            no_variant={k:v for k,v in opts.items() if k!="ipc"}
+            with self.assertRaises((ValueError,TypeError)):
+                mime(dict(format="arrow",media="application/octet-stream",options=no_variant))
+            other="stream" if form=="file" else "file"
+            with self.assertRaises((ValueError,TypeError)):
+                mime(dict(format="arrow",media="application/vnd.apache.arrow."+other,options=opts))
+            with self.assertRaises((ValueError,TypeError)):
+                mime(dict(format="arrow",media="image/png",options=opts))
+            self.assertEqual(unpack("arrow",independently_written(form),opts),ROWS)
+            with self.assertRaises(Exception):
+                unpack("arrow",b"not an Arrow payload",opts)
+
     def test_actual_tls_file_response_and_projection(self):
         import gzip,zlib,http.server,ssl,tempfile,threading
         from pathlib import Path
@@ -56,8 +79,9 @@ class ArrowIPC(unittest.TestCase):
         from test_payload import payload_plan
         from test_read_flow import exercise,search,SourceError
         from shahab_mcp_core import read_wire as w
-        for broken in (False,True):
-            with self.subTest(broken=broken),tempfile.TemporaryDirectory() as td:
+        for broken,media in ((False,"application/vnd.apache.arrow.file"),(True,"application/vnd.apache.arrow.file"),
+                             (False,"application/octet-stream"),(True,"application/octet-stream")):
+            with self.subTest(broken=broken,media=media),tempfile.TemporaryDirectory() as td:
                 ca,key=certificate(Path(td))
                 raw=independently_written("file")
                 if broken:raw=raw[:len(raw)//2]
@@ -68,7 +92,7 @@ class ArrowIPC(unittest.TestCase):
                         seen.append(gzip.decompress(self.rfile.read(int(self.headers["Content-Length"]))))
                         out=gzip.compress(zlib.compress(raw))
                         self.send_response(200)
-                        self.send_header("Content-Type","application/vnd.apache.arrow.file")
+                        self.send_header("Content-Type",media)
                         self.send_header("Content-Encoding","deflate, gzip")
                         self.send_header("Content-Length",str(len(out)))
                         self.end_headers();self.wfile.write(out)
@@ -78,7 +102,7 @@ class ArrowIPC(unittest.TestCase):
                 thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
                 def setup(p):
                     rule=payload_plan(p,"json","application/json",{"q":{"$field":"q"}},
-                        decoder=dict(format="arrow",media="application/vnd.apache.arrow.file",options=options("file")))
+                        decoder=dict(format="arrow",media=media,options=options("file")))
                     props={"id":{"type":"integer"},"category":{"type":["string","null"]},
                            "value":{"type":["number","null"]},"flag":{"type":["boolean","null"]}}
                     rule["result"].update(version=1,fields={k:k for k in props},

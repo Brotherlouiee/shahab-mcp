@@ -287,8 +287,12 @@ def mime(spec):
     if kind in _BASE_ENCODINGS:
         _base_options(kind,opts)
     if kind=="arrow" and ("ipc" in opts or "schema" in opts or "schema_sha256" in opts or "batch_rows" in opts):
-        form,_,_=_arrow_contract(opts)
-        check(typ=="application/vnd.apache.arrow."+form)
+        form,schema,_=_arrow_contract(opts)
+        # Some actual Arrow exporters advertise generic binary MIME. Admit
+        # only an explicitly selected IPC variant and authenticated schema;
+        # the strict decoder must still verify the complete IPC and schema.
+        check(typ=="application/vnd.apache.arrow."+form or
+              (typ=="application/octet-stream" and "ipc" in opts and schema is not None))
     if kind=="sse":
         sse_options(opts)
     if kind in ("der","ber","tlv") and "schema" in opts:

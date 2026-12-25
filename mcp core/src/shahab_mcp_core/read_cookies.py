@@ -155,7 +155,7 @@ def discard_terminal(jar,headers,detail,secrets):
     """Discard response-only cookies; guard their values against output disclosure.
 
     This is not a cookie slot, authorization or state transition. The caller
-    proves a stateless terminal document GET before invoking it. Physical
+    proves a stateless terminal explicitly read-only step before invoking it. Physical
     repetition is harmless because no value is accepted or replayed.
     """
     values=headers.get_list("set-cookie")

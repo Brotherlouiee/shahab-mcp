@@ -343,12 +343,13 @@ def document_get(rule):
             and decoder.get("format") in DOCUMENT_MEDIA)
 
 
-def stateless_document_terminal(rule,step,index):
-    """Only a final strict document GET with no cookie or continuation authority."""
-    return (document_get(rule) and index==len(rule["steps"])-1
-            and step["method"]=="GET" and not rule["cookies"] and not rule["paging"]
+def stateless_read_terminal(rule,step,index):
+    """Only a final explicitly read-only step without cookie or continuation authority."""
+    return (rule.get("effect")=="public_read_only" and index==len(rule["steps"])-1
+            and step["method"] in ("GET","POST") and not rule["cookies"] and not rule["paging"]
             and not step["send"] and not step["set"]
-            and "on_status" not in step and "precondition" not in step)
+            and "on_status" not in step and "precondition" not in step
+            and "form_check" not in step)
 
 
 def validate_plan(r, domains, limit):
@@ -1375,7 +1376,7 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
                 for dest in rule["steps"] for b in dest["bindings"]):
             ref["digest_mode"]="ephemeral_salted_commitment"
         sources.append(ref)
-        if stateless_document_terminal(rule,step,i):
+        if stateless_read_terminal(rule,step,i):
             # The response is the last operation; incidental Set-Cookie lines
             # confer no authority. HTTPX has no automatic redirects here.
             changed = read_cookies.discard_terminal(jar,headers,detail,secrets)
