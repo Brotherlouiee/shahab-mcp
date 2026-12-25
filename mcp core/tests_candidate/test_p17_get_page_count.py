@@ -37,6 +37,34 @@ def rows(req, total=3, wrong=False):
     return httpx.Response(200,json={"data":[{"branch_code":page,"branch_name":FILTERS["query"] if page>1 else "excluded"}],
         "pagination":{"current_page":page+1 if wrong else page,"total_pages":total}})
 
+def encoded_rows(req,values):
+    real=rows(req)
+    headers=list(real.headers.multi_items())+[("Content-Encoding",v) for v in values]
+    return httpx.Response(200,headers=headers,stream=httpx.ByteStream(real.content))
+
+class IdentityMarker(unittest.TestCase):
+    def test_single_none_on_raw_get_preserves_exact_paging(self):
+        with exercise(lambda req:encoded_rows(req,["none"]),change=rule_for) as (app,host,sent):
+            out=search(app)
+            self.assertEqual(out.status,"ok")
+            self.assertEqual(out.data["items"],[{"code":2,"name":FILTERS["query"]},{"code":3,"name":FILTERS["query"]}])
+            self.assertEqual(host.requests,3);self.assertEqual(host.reserved,0)
+            self.assertTrue(all(r.headers["Accept-Encoding"]=="identity" for r in sent))
+    def test_unknown_combined_or_repeated_encoding_still_denied(self):
+        for fields in (["gzip"],["unknown"],["none, gzip"],["none","none"],["none","identity"]):
+            with self.subTest(fields=fields),exercise(lambda req:encoded_rows(req,fields),change=rule_for) as (app,host,sent):
+                with self.assertRaises(SourceError) as found:search(app)
+                self.assertEqual(found.exception.code,"unsupported_content_encoding")
+                self.assertEqual(host.requests,1);self.assertEqual(host.used,0);self.assertEqual(host.reserved,0)
+    def test_post_no_wire_still_rejects_none(self):
+        from test_read_flow import records
+        def respond(req):
+            real=records();return httpx.Response(200,headers=list(real.headers.multi_items())+[("Content-Encoding","none")],stream=httpx.ByteStream(real.content))
+        with exercise(respond) as (app,host,sent):
+            with self.assertRaises(SourceError) as found:search(app)
+            self.assertEqual(found.exception.code,"unsupported_content_encoding")
+            self.assertEqual(host.requests,1);self.assertEqual(host.used,0);self.assertEqual(host.reserved,0)
+
 class GetPageCount(unittest.TestCase):
     def test_real_contract_shape_selects_and_advances(self):
         with exercise(rows,change=rule_for) as (app,host,sent):

@@ -69,7 +69,7 @@ def worker(channel,profile,out,port,cert,method="POST"):
         try:
             conn.request("GET",req.url.raw_path.decode(),headers=dict(req.headers))
             response=conn.getresponse()
-            return httpx.Response(response.status,headers=response.getheaders(),content=response.read())
+            return httpx.Response(response.status,headers=response.getheaders(),stream=httpx.ByteStream(response.read()))
         finally:conn.close()
     client=SourceClient(loaded,transport=httpx.MockTransport(peer))
     adapter=GenericBankAdapter(loaded,client=client,authorization_provider=provider)

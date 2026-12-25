@@ -109,6 +109,16 @@ class NativeGetDocuments(unittest.TestCase):
     def test_discarded_cookie_cannot_escape_in_document(self):
         PostDocuments().actual("pdf",pdf_bytes(),PDF,setup_rule=get_setup,method="GET",expected=False,
             response_headers=(("Set-Cookie","incidental=fixture; Path=/; Secure"),))
+    def test_none_marker_with_incidental_cookie_on_pdf(self):
+        PostDocuments().actual("pdf",pdf_bytes(),PDF,setup_rule=get_setup,method="GET",
+            response_headers=(("Content-Encoding","none"),("Set-Cookie","incidental=unrelated-token; Path=/; Secure")))
+    def test_none_marker_cannot_hide_actual_compression(self):
+        import gzip
+        PostDocuments().actual("pdf",gzip.compress(pdf_bytes()),PDF,setup_rule=get_setup,method="GET",expected=False,
+            response_headers=(("Content-Encoding","none"),))
+    def test_none_marker_does_not_bypass_media_validation(self):
+        PostDocuments().actual("pdf",pdf_bytes(),"text/html",setup_rule=get_setup,method="GET",expected=False,
+            response_headers=(("Content-Encoding","none"),))
     def test_wrong_mime(self):
         PostDocuments().actual("pdf",pdf_bytes(),"text/html",setup_rule=get_setup,method="GET",expected=False)
 

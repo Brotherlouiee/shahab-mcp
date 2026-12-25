@@ -832,10 +832,18 @@ class SourceClient:
                     expected_charset=options.get("charset","utf-8")
                     if actual_charset and charset(actual_charset)!=charset(expected_charset):
                         raise SourceError("unsupported_charset")
-                if grant and not wire and response.headers.get("content-encoding","identity").lower() != "identity":
+                # Some public GET servers use the nonstandard singleton
+                # marker "none" for an unencoded entity. Do not normalize an
+                # encoding chain, repeated fields, or an explicit wire policy.
+                # Consume the actual raw bytes; the normal media, schema,
+                # decoder, deadline and Host byte accounting gates still apply.
+                raw_none=(bool(grant) and not wire and method=="GET" and
+                          [v.strip(" \t").lower() for v in response.headers.get_list("content-encoding")]==["none"])
+                if grant and not wire and not raw_none and response.headers.get("content-encoding","identity").lower() != "identity":
                     raise SourceError("unsupported_content_encoding")
                 chunks=[]
-                stream=response.iter_bytes(None if stream_sink else 64*1024)
+                chunk_size=None if stream_sink else 64*1024
+                stream=response.iter_raw(chunk_size) if raw_none else response.iter_bytes(chunk_size)
                 if wire:
                     from .read_wire import decode,coding
                     if response.http_version!="HTTP/"+wire["version"]:

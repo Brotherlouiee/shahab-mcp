@@ -27168,6 +27168,43 @@
           "resource_evidence_complete": false
         },
         "p17_status": "OPEN"
+      },
+      "tourism_real_pdf_identity_marker": {
+        "status": "PASS_REAL_L1_TECHNICAL_PUBLIC_PDF_GET",
+        "scope": "Generic singleton nonstandard Content-Encoding: none on authorized GET without explicit wire encoding policy; uses raw stream, preserves all existing authorization, MIME, schema, deadline and byte accounting. Other markers, repeated/composite fields, POST, explicit wire policy unchanged. No bank or URL specialization.",
+        "root_cause": "Prior real Tourism transport blocked with unsupported_content_encoding before body. Independent GET using same honest UA, Accept and identity encoding returned HTTP 200 Content-Encoding: none; independent raw stream PDF signature and exact 5898513 bytes with source SHA verified. Controlled GET paging reproducer failed before patch and passed after.",
+        "wheel_sha256": "1f5ff96366601bd85f6069b9834a883ffacdb0e1256aee71531f6d0ce22260aa",
+        "manifest_sha256": "a5054e91febe496c3c6504beff1021f4fb1b456b431f99a13731c9a909dd45ac",
+        "approval_sha256": "634f862b9bb066399af3bc58ad892b513102483fda5349607acbd8376d855268",
+        "build_inputs_exact": 49,
+        "source_url": "https://www.tourismbank.ir/fa/cdk/func/getFile/file_ctp_id/602/file_id/31/file_field/cnt_file/file/%D9%81%D8%B1%D9%85+%D9%82%D8%B1%D8%A7%D8%B1%D8%AF%D8%A7%D8%AF+%D9%82%D8%B1%D8%B6+%D8%A7%D9%84%D8%AD%D8%B3%D9%86%D9%87.pdf/",
+        "source_sha256": "3aa7ac35dad8e59f50d9ccac24e52ee688cc09a474bfa64d9e8fafec0a1d8433",
+        "bytes": 5898513,
+        "http": 200,
+        "tls": "verified",
+        "network_dispatches": 1,
+        "pages": 4,
+        "page_chars": [
+          6155,
+          4273,
+          5648,
+          4809
+        ],
+        "text_chars": 20888,
+        "pagewise_same_strict_consumer_exact": true,
+        "prior_reference_strict_text_sha256": "b4cd3ab4b8e26f0387f1e467e623a93bdcc14ddc8dda8b594caaa1dc56d04d1e",
+        "independent_semantic_fidelity": "OPEN: independent direct PDFium original page lengths 6091/4193/5581/4711 differed; original font/glyph repairs are used in strict consumer. Exact raw file and no truncation within existing strict output are established, not independent semantic text equivalence.",
+        "resource_reconciliation_consistent": true,
+        "unsettled": 0,
+        "audit_sha256": "acff64767d31349399e6468d360032c5699ab00a1eea7da458c033f19938273f",
+        "live_log_sha256": "a2265d10b4bbc04aa0e670c7d30f3f4d0fee8b9343dac98ee6783e082546cb47",
+        "tests": {
+          "distinct_final": 67,
+          "initial": "65/66; isolation test used non-isolated Python invocation, then 1/1 with required -I; separate 1/1 raw-compression negative test. No remaining regression failure.",
+          "coverage": "ordinary GET JSON paging and PDF, cookie isolation, strict MIME, actual gzip disguised as none denied, unknown/composite/repeated markers denied, POST unsupported marker denied, transport/authorization/paging regression."
+        },
+        "previous_commit_ci": "1c6c9ec parent run 51795814806 successful.",
+        "p17_status": "OPEN"
       }
     }
   }
