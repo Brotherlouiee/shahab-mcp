@@ -26963,6 +26963,108 @@
         },
         "remaining_source_order": "Tourism and Saman first, other Iranian banks for unsupported capabilities; no synthetic acceptance or unrelated changes",
         "p17_status": "OPEN"
+      },
+      "bsi_real_page_count_complete": {
+        "status": "PASS_REAL_L1_TECHNICAL_PENDING_OWNER_REVIEW",
+        "base_commit": "a2e99f76a87b63b84a83b50e99e9bdaff0ceff1a",
+        "owner_decisions": [
+          "generic GET page-count paging approved",
+          "remove implicit test result limits; do not introduce new contract or authorization limits"
+        ],
+        "candidate_version": "0.2.7.dev13",
+        "wheel_sha256": "1dad38004d47d869e8766629331591d260560bc9e464a8baca1a042bb3e6c5b1",
+        "manifest_sha256": "73c40c8fe18727e4d3ea5994fc7230f1e2d998b2757d830b98c8e1cb8fd0a723",
+        "approval_sha256": "0fb51c3fc74e91484c51e85c30e85e15be080b43b6779b88863503b3cc4ca851",
+        "policy_sha256": "adea3fa090cb116c1e21b073c59ed227cd1f783c8140c0eace802c5c1166e129",
+        "source_form": "https://www.bsi.ir/branchsearch/index.aspx",
+        "endpoint": "https://apps.bsi.ir/api-shift/get_info",
+        "scope": "province Tehran; public GET; existing native RuntimeController, concrete Host and MCP SDK installed L1, not production Backend/Launcher autonomy",
+        "requests": 6,
+        "decoded_bytes": 149212,
+        "records": 288,
+        "unique_ids": 288,
+        "unique_branch_codes": 288,
+        "pages": [
+          {
+            "page": 1,
+            "http": 200,
+            "bytes": 25833,
+            "body_sha256": "44b8257dfb121c237685c7c7d011c2f99a03163f7bcded209c8a557ea1fb5c11",
+            "tls": "verified",
+            "freshness": "live"
+          },
+          {
+            "page": 2,
+            "http": 200,
+            "bytes": 25482,
+            "body_sha256": "1abeda0f4a676befda52ef44f839f83b10ac227dff4a86d8ba58a50268f60f3a",
+            "tls": "verified",
+            "freshness": "live"
+          },
+          {
+            "page": 3,
+            "http": 200,
+            "bytes": 26052,
+            "body_sha256": "5872d6249274b5f1e90d7634aa9239a181698e0a6b5ce2b2ddb9a73bd622cda3",
+            "tls": "verified",
+            "freshness": "live"
+          },
+          {
+            "page": 4,
+            "http": 200,
+            "bytes": 26141,
+            "body_sha256": "99ef64c1bf5424f08cb7ccc267fbdfbe3b35027223cac5d15308e7eabcb38713",
+            "tls": "verified",
+            "freshness": "live"
+          },
+          {
+            "page": 5,
+            "http": 200,
+            "bytes": 26132,
+            "body_sha256": "c7b6240ab196224bcc1a49a01897edce3dc10fdbc06d48465c48d987b7940062",
+            "tls": "verified",
+            "freshness": "live"
+          },
+          {
+            "page": 6,
+            "http": 200,
+            "bytes": 19572,
+            "body_sha256": "b3876620d42af16b4cd01bdde7dee687648273645c4e0917495daed6281be17c",
+            "tls": "verified",
+            "freshness": "live"
+          }
+        ],
+        "reference_sha256": "89c0236499494cb2f47e703f2d7d94a920d8de02ee6a40c9c31f864f8c67a60c",
+        "all_rows_exact_match": true,
+        "all_source_digests_exact_match": true,
+        "canonical_rows_sha256": "2e29ebad5121f6dfeca936e29e5b6a4367e4d60205ffe7ab7231575915551da6",
+        "audit_sha256": "39e6c41f2ac4e9a60fc2fd426151dd85499976cbf496a6cb8a571587038f453e",
+        "live_log_sha256": "f0b0eeca8604296a7ae4198b2169c00f97f2274a87c06b63a280ca9722561726",
+        "resource_evidence_complete": true,
+        "resource_reconciliation_consistent": true,
+        "unsettled": 0,
+        "active_processes_after_close": 0,
+        "diagnosis": {
+          "get_count_contract": "direct source returns current_page/total_pages; old validator assumed payload POST and rejected GET before dispatch; controlled reproduction",
+          "negotiation": "same transparent UA, guarded TLS transport, URI and identity encoding; Accept application/json yielded HTTP 200 text/html 111 bytes, public title unauthorized address; published fetch's natural Accept */* yielded application/json 25833 bytes and original first page. Existing accept_ranges preserves expected application/json; no spoofing, bypass or automatic replay.",
+          "default_limit": "actual successful first page stopped at 50 SDK default; runner selection did not specify full authorized record count, and MCP schema and handler additionally capped limit at 200. Runner derives existing authorized record count; read-contract MCP schema/handler remove fixed upper cap only; no new limits, no policy/filter fields, explicit caller choice and existing authority/resource limits preserved."
+        },
+        "controlled_tests": {
+          "initial_paging_regression": "93/93 before later runner/schema correction",
+          "final_direct_and_regression": "85/85 distinct (78 passed in 79-entry run, one test module import due local path then 7/7 correctly loaded; no assertion regressions)",
+          "new_direct_tests": 12,
+          "media_regression": "13/13 before runner/schema correction"
+        },
+        "source_identity": "49 manifest inputs checked; 46 byte-exact, three committed LF-only normalizations of previously successful Windows artifact (run_post_candidate.py, contracts.py, server.py); byte equality after LF conversion and AST equality verified. Live wheel/manifests refer to exact tested artifact; normalized source CI is separate.",
+        "criteria": {
+          "GET_page_count": "PASS_REAL_L1_TECHNICAL",
+          "A03.2": "real natural Accept and expected representation demonstrated; q and broader acceptance remain OPEN",
+          "F01.1": "additional exact real JSON MIME evidence; broader criterion remains PARTIAL",
+          "F02.1": "288 typed rows exact; broader criterion remains PARTIAL",
+          "U07": "six actual page composition; broader combinations remain OPEN",
+          "D02.3": "in-run page advancement real and fresh approved continuation controlled; real cross-session persistent continuation remains OPEN"
+        },
+        "p17_status": "OPEN"
       }
     }
   }

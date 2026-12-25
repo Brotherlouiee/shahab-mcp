@@ -13,6 +13,7 @@ INTEGER_LIMITS={"limit":(1,200),"max_chars":(1,40000),"max_rows":(1,1000)}
 
 def _handler_for(adapter, spec):
     tool_name, fields = spec.name, spec.fields
+    read_contract=tool_name in (getattr(adapter.bank,"read_contracts",{}) or {})
     async def handler(**kwargs):
         import asyncio
         return await asyncio.to_thread(adapter.call,tool_name,kwargs)
@@ -22,7 +23,11 @@ def _handler_for(adapter, spec):
     for name,kind,default,description in fields:
         actual=kind if isinstance(kind,type) else str
         if actual is int and name in INTEGER_LIMITS:
-            low,high=INTEGER_LIMITS[name]; actual=Annotated[int,Field(ge=low,le=high,description=description)]
+            low,high=INTEGER_LIMITS[name]
+            if read_contract and name=="limit":
+                actual=Annotated[int,Field(ge=low,description=description)]
+            else:
+                actual=Annotated[int,Field(ge=low,le=high,description=description)]
         elif actual is bool:
             actual=Annotated[bool,Field(description=description)]
         elif actual is str:

@@ -37,7 +37,7 @@ def _worker():
     loaded=load_profile(profile)
     from shahab_mcp_core.models import response
     from shahab_mcp_core.source import SourceError
-    from run_post_candidate import selection
+    from run_post_candidate import selection, full_record_limit
     rule=json.loads((Path(profile).parent/"policy.json").read_bytes())["reads"][0]
     expected=selection(rule)
     class Sample(GenericBankAdapter):
@@ -49,7 +49,7 @@ def _worker():
             if (defaults|arguments)!=(defaults|expected):
                 return response("blocked")
             try:
-                return self._read_contract(tool_name,rule["filters"],limit=arguments.get("limit",1024))
+                return self._read_contract(tool_name,rule["filters"],limit=arguments.get("limit",full_record_limit(rule)))
             except SourceError as exc:
                 error={"code":exc.code,"message":"read rejected","diagnostic_json":json.dumps(getattr(exc,"diagnostic",{}))}
                 if type(exc.status_code) is int:error["http_status"]=str(exc.status_code)
@@ -135,16 +135,24 @@ def approved(folder, pin, artifact):
     return policy
 
 
+def full_record_limit(rule):
+    """Use the existing authorized record budget, not an experiment-only limit."""
+    from shahab_mcp_core.read_fields import limits
+    return limits(rule)["records"]
+
+
 def selection(rule):
     from shahab_mcp_core.contracts import TOOLS
     from jsonschema import Draft202012Validator
     spec, = [spec for spec in TOOLS if spec.name==rule["operation"]]
-    schema=spec.json_schema()
+    schema=spec.json_schema(read_contract=True)
     supplied={k:v for k,v in rule["filters"].items() if k in schema["properties"]}
+    if "limit" in schema["properties"] and "limit" not in supplied:
+        supplied["limit"]=full_record_limit(rule)
     require(Draft202012Validator(schema).is_valid(supplied))
     require(supplied.get("page_token") is None)
     if "limit" in supplied:
-        require(type(supplied["limit"]) is int and 1<=supplied["limit"]<=200)
+        require(type(supplied["limit"]) is int and 1<=supplied["limit"]<=full_record_limit(rule))
     return supplied
 
 

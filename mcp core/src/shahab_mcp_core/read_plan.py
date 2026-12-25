@@ -49,6 +49,10 @@ def at(rule, index, destination=None):
     step=rule["steps"][min(index,len(rule["steps"])-1)]
     if read_destination.pending(rule,index):
         return dict(step,url=read_destination.resolve(rule,destination))
+    if read_paging.get_page_enabled(rule) and index>=len(rule["steps"])-1:
+        if destination is None:
+            destination=read_paging.get_page_url(rule,rule["paging"]["start"]+index-len(rule["steps"])+1)
+        return dict(step,url=read_paging.validate_get_destination(rule,destination))
     check(destination is None)
     if index>=len(rule["steps"]) and rule["paging"]["kind"]=="next_url":
         return dict(step,url=rule["paging"]["approved"][index-len(rule["steps"])+1])
@@ -584,8 +588,9 @@ def validate_plan(r, domains, limit):
                 read_paging.validate(paging,r,result,step)
                 if paging["source"]["kind"]=="page_info":
                     check(paging["kind"]=="cursor")
-                validate_source(paging["source"],step)
-                fields.append(paging["field"])
+                if not read_paging.get_page_enabled(r):
+                    validate_source(paging["source"],step)
+                    fields.append(paging["field"])
             elif read_destination.enabled(r):
                 read_destination.validate(r,step,domains)
                 if paging["source"]!={"kind":"http_link"}:
@@ -618,7 +623,11 @@ def validate_plan(r, domains, limit):
             check("resources" in r and codec is None and not fields and not step["bindings"]
                   and not step["set"] and not step["send"])
         elif step["method"] == "GET":
-            check(codec is None and not fields)
+            if i==len(steps)-1 and read_paging.get_page_enabled(r):
+                check(codec is None and fields==list(step["mapping"].values())
+                      and not any(b["to"] in ("query","body") for b in step["bindings"]))
+            else:
+                check(codec is None and not fields)
         else:
             check(step["method"] == "POST" and codec and len(set(fields)) == len(fields))
             schema = codec["schema"]
@@ -691,7 +700,7 @@ def validate_plan(r, domains, limit):
                 check(len(encoded[0]) <= r["max_request_bytes"])
         ids[step["id"]] = i
         available.update(k for k in step["set"] if read_cookies.mode(read_cookies.slot(r,k)) != "ignore")
-    check(steps[-1]["method"] == "POST")
+    check(steps[-1]["method"] == "POST" or read_paging.get_page_enabled(r))
     if decoder and "resume_after" in decoder["options"]:
         check("Last-Event-ID" in application_headers(steps[-1]) and not r["paging"])
     if not r["paging"]:
@@ -1247,6 +1256,8 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
             check(expected_public is None or expected_public==commitment)
             rebuild=dict(steps=rebuild_steps,public_state_sha256=commitment)
         destination=page if read_destination.pending(rule,i) else None
+        if read_paging.get_page_enabled(rule) and i>=len(rule["steps"])-1:
+            destination=read_paging.get_page_url(rule,page)
         step = at(rule, i, destination)
         detail.update(component="binding", step=step["id"], http_status=None, response_type=None,
                       response_bytes=None, received=0, accepted=0, ignored=0, rejected=0)
@@ -1509,6 +1520,8 @@ def run_plan(client, session, run, rule, expires, limit, detail, incremental_con
             source = paging["source"]
             if source["kind"]=="http_link":
                 values = next_links(headers.get_list("link"))
+            elif source["kind"]=="page_count":
+                values=[read_paging.page_count_next(source,doc,page,items)]
             elif source["kind"]=="page_info":
                 info = locate(doc, source["path"])
                 if (not isinstance(info,dict) or type(info.get("hasNextPage")) is not bool

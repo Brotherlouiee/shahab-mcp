@@ -34,9 +34,109 @@ def row_key(paging,row):
     keys=paging["key"]
     return [row[k] for k in keys] if type(keys) is list else row[keys]
 
+
+def get_page_enabled(rule):
+    """Opt-in versioned page-count contract on an actual final GET URL."""
+    paging=rule.get("paging") or {}
+    return (paging.get("version")==2 and paging.get("kind")=="page"
+            and (paging.get("source") or {}).get("kind")=="page_count"
+            and rule["steps"][-1]["method"]=="GET")
+
+
+def _page_query(rule):
+    from urllib.parse import urlsplit, parse_qsl
+    step=rule["steps"][-1]
+    paging=rule["paging"]; field=paging["field"]
+    check(isinstance(field,str) and re.fullmatch(r"[A-Za-z0-9_.~-]+",field))
+    url=step["url"]; parsed=urlsplit(url)
+    check(not parsed.fragment and bool(parsed.query))
+    raw=parsed.query.split("&")
+    pairs=parse_qsl(parsed.query,keep_blank_values=True,strict_parsing=True,errors="strict")
+    check(len(raw)==len(pairs))
+    indexes=[i for i,(name,_) in enumerate(pairs) if name==field]
+    check(len(indexes)==1)
+    i=indexes[0]
+    check(raw[i]==field+"="+str(paging["start"]))
+    return url.split("?",1)[0],raw,pairs,i
+
+
+def get_page_url(rule,page):
+    """Only the pinned numerical page parameter varies; preserve all other bytes."""
+    check(get_page_enabled(rule))
+    start=rule["paging"]["start"]
+    # pages is a per-generation cap; the existing Host owns the cumulative
+    # request budget. A fresh approved continuation can extend the position.
+    check(type(page) is int and start<=page)
+    base,raw,_,i=_page_query(rule)
+    raw[i]=rule["paging"]["field"]+"="+str(page)
+    return base+"?"+"&".join(raw)
+
+
+def validate_get_destination(rule,destination):
+    from urllib.parse import urlsplit,parse_qsl
+    check(type(destination) is str)
+    field=rule["paging"]["field"]
+    values=[v for k,v in parse_qsl(urlsplit(destination).query,keep_blank_values=True,strict_parsing=True,errors="strict") if k==field]
+    check(len(values)==1 and re.fullmatch(r"[1-9][0-9]*",values[0],re.ASCII))
+    check(destination==get_page_url(rule,int(values[0])))
+    return destination
+
+
+def _validate_get_page(rule,step,paging):
+    check(get_page_enabled(rule) and step["codec"] is None
+          and step["accept"]=="application/json"
+          and not step.keys() & {"on_status","provider","precondition","apq_fallback"})
+    source=paging["source"]
+    check(set(source)=={"kind","current_path","total_path"})
+    for key in ("current_path","total_path"):
+        path=source[key]
+        check(type(path) is list and bool(path) and len(path)<=12 and all(
+            isinstance(k,str) and 0<len(k)<=256 or type(k) is int and 0<=k<1024 for k in path))
+    check(source["current_path"]!=source["total_path"])
+    _,_,pairs,_=_page_query(rule)
+    mapping=step["mapping"]
+    check(len(mapping)==len(set(mapping.values())) and paging["field"] not in mapping.values())
+    for key,name in mapping.items():
+        value=rule["filters"][key]
+        check(type(value) in (str,int,bool))
+        expected=str(value).lower() if type(value) is bool else str(value)
+        check([v for k,v in pairs if k==name]==[expected])
+    # URL is frozen by the Host rule, not assembled from untrusted response data.
+    from .read_plan import wire_url
+    check(wire_url(step["url"])==step["url"])
+
+
+def page_count_next(source,doc,page,items):
+    from .read_result import locate
+    current=locate(doc,source["current_path"])
+    total=locate(doc,source["total_path"])
+    check(type(current) is int and type(total) is int and current==page and total>=0)
+    if total==0:
+        check(not items and page==1)
+        return None
+    check(current<=total)
+    return current+1 if current<total else None
+
+
+def validate_get_checkpoint(rule,payload):
+    """A continuation position cannot skip or replay a committed GET page."""
+    if not get_page_enabled(rule):
+        return
+    start=rule["paging"]["start"]
+    n=payload["committed_pages"]
+    terminal=(payload.get("delivery_v1") or {}).get("terminal") is True
+    check(type(n) is int and n>=0 and (not terminal or n>0))
+    expected=start+n-int(terminal)
+    seen=payload["seen_pages"]
+    check(type(payload["page"]) is int and payload["page"]==expected
+          and type(seen) is list and len(seen)==expected-start+1
+          and all(type(value) is int and value==start+i for i,value in enumerate(seen)))
+
+
 def validate(paging,rule,result,step):
+    get_query=get_page_enabled(rule)
     check("resources" in rule and paging["version"]==2
-          and step["codec"]["kind"]=="payload")
+          and (get_query or (step.get("codec") or {}).get("kind")=="payload"))
     kind=paging["kind"]
     check(kind in ("keyset","offset","page","cursor"))
     required={"version","kind","field","source","start","identity","duplicates"}
@@ -64,6 +164,9 @@ def validate(paging,rule,result,step):
             check(type(paging["stride"]) is int and paging["stride"]>0)
     else:
         check(paging["start"] is None or type(paging["start"]) is str and bool(paging["start"]))
+    if get_query:
+        _validate_get_page(rule,step,paging)
+        return
     schema=step["codec"]["schema"]
     from .read_fields import schema_validator
     check(schema_validator(schema).evolve(schema=schema["properties"][paging["field"]]).is_valid(paging["start"])

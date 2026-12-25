@@ -362,6 +362,9 @@ class Host:
                     self.spent.add(r["contract"])
                     self.flows[owner] = dict(rule=r, index=0, parent=None, phase="ready",
                                              until=min(expiry(r["expires"]), time.time()+r.get("ttl", 300)), times={},outbound=0,raw=0,streams=0)
+                    from shahab_mcp_core.read_paging import get_page_enabled
+                    if get_page_enabled(r):
+                        self.flows[owner].update(get_page_start=r["paging"]["start"],get_prior_pages=0)
                     if admission is not None:self.flows[owner]["resource_dispatches"]=[]
                     key=(p["bank_id"],session,r["operation"],r["contract"],hashlib.sha256(
                         json.dumps(r["filters"],sort_keys=True,separators=(",",":")).encode()).hexdigest())
@@ -380,6 +383,11 @@ class Host:
                                 "run":p["run_id"],"previous_run":payload.get("run"),
                                 "checkpoint":envelope}
                             self.flows[owner]["parent"]=payload.get("parent")
+                            if get_page_enabled(r):
+                                from shahab_mcp_core.read_paging import validate_get_checkpoint
+                                try:validate_get_checkpoint(r,payload)
+                                except (ValueError,TypeError,KeyError):return False
+                                self.flows[owner].update(get_page_start=payload["page"],get_prior_pages=payload["committed_pages"])
                             self.resume_intents.remove(key)
                     return result
             return False
@@ -414,6 +422,13 @@ class Host:
             if (payload.get("context")!=checkpoint_context(bank_id=p["bank_id"],session_id=a["session_id"],rule=rule)
                     or payload.get("rule_sha256")!=digest(rule)):
                 return False
+            from shahab_mcp_core.read_paging import get_page_enabled,validate_get_checkpoint
+            if get_page_enabled(rule):
+                try:validate_get_checkpoint(rule,payload)
+                except (ValueError,TypeError,KeyError):return False
+                settled_pages=max(0,state["index"]-len(rule["steps"])+1)
+                if payload["committed_pages"]!=state["get_prior_pages"]+settled_pages:
+                    return False
             self.read_checkpoints[key]=envelope
             return True
         if method == "close_flow":
@@ -463,6 +478,7 @@ class Host:
         v3 = p["version"] in (3, 4)
         destination=None
         dynamic=False
+        get_query=False
         if v3:
             from shahab_mcp_core.read_plan import count, at, metadata
             if i >= count(rule):
@@ -487,6 +503,12 @@ class Host:
                     destination=state.get("resolved_destination")
                     if destination is None:
                         return False
+            from shahab_mcp_core.read_paging import get_page_enabled,get_page_url
+            get_query=get_page_enabled(rule) and i>=len(rule["steps"])-1
+            if get_query:
+                try:
+                    destination=get_page_url(rule,state["get_page_start"]+i-len(rule["steps"])+1)
+                except (ValueError,TypeError,KeyError):return False
             step = at(rule, i, destination)
             for b in step["bindings"]:
                 if time.time() >= state["times"][b["from"]] + b["ttl"]:
@@ -578,9 +600,9 @@ class Host:
                 return False
             grant = uuid4().hex
             state.update(phase="held", grant=grant, identity=a["identity"], size=a["size"])
-            if dynamic:
+            if dynamic or get_query:
                 state["resolved_destination"]=destination
-                state.setdefault("destinations",set()).add(destination)
+                if dynamic:state.setdefault("destinations",set()).add(destination)
             return grant
         if (method != "reserve" or state["phase"] != "held"
                 or set(a) != set("bank_id operation exact_url method request_bytes max_response_bytes deadline_seconds grant identity".split())
