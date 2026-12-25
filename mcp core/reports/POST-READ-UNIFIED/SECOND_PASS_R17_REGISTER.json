@@ -27484,6 +27484,55 @@
         },
         "rar": "No verified actual bank RAR source yet; controlled RAR only. Separate bounded discovery: 357 page observations across 30 bank seed groups plus 157 page observations in deeper RAR-specific search across 4 banks; distinct observed links include two DOCX. Do not equate inaccessible/unobserved with absent.",
         "p17_status": "OPEN"
+      },
+      "iranian_nonbank_real_rar_get": {
+        "status": "PASS_REAL_IRANIAN_NONBANK_L1_COMPRESSED_RAR_GET",
+        "source_domain_class": "Iranian nonbank professional document repository; explicitly owner-approved after 514 bank-page observations without verified RAR",
+        "scope": "Actual compressed RAR5 with PDF and HTML, existing generic native archive consumer, signed previously pinned UnRAR. No Core, product Backend/Launcher, authority, profile, or tunnel change; no bank-source RAR claim.",
+        "wheel_sha256": "5120bdd22d13cf0bc77104c2630fd41d5336bde9a6491d5f16b91182a5564770",
+        "manifest_sha256": "993073780e97e1760c1b69c3eaa5a8f9b179cdbde65b574554217a51d8fe62bd",
+        "approval_sha256": "5fc1a936629101db954f94bc7e3ad5e34ea2de740e90af45d4e3bc9a1566c532",
+        "unrar_sha256": "0056a0660d6befb56f0179ff843efcce923f6f8e4c9836db1142aad55a8f8ce4",
+        "live": {
+          "source": "https://www.saeedasgarii.ir/downloads/02-Zavabete-Sazman-barnameh/04-Sal1405/Downloads.rar",
+          "source_sha256": "b025be51eeacedc2b01e9ade301052df66d02955b83b1994ef03ab37d7daaafc",
+          "bytes": 305449,
+          "members": [
+            {
+              "member": "Namotanaseb-final.html",
+              "format": "html",
+              "size": 29016,
+              "sha256": "7c7d06f9ca8a9d0b534804ec191d20182d7bf078a6a1c985cd18cdbb692af37f",
+              "exact_bytes": true,
+              "characters": 26973,
+              "exact_content": true
+            },
+            {
+              "member": "1405-225438-14050511.pdf",
+              "format": "pdf",
+              "size": 335707,
+              "sha256": "9c1766d6009c15b684f15afd0bac940e7795899b3d01585674e38618cec73004",
+              "exact_bytes": true,
+              "pages": 5,
+              "characters": 7063,
+              "independent_pypdf_exact": true,
+              "independent_pypdf_characters": 7063,
+              "exact_content": true
+            }
+          ],
+          "expanded_bytes": 364723,
+          "http": 200,
+          "tls": "verified",
+          "live": true,
+          "reconciled": true,
+          "unsettled": 0,
+          "native_remaining": 0,
+          "audit_sha256": "771536b423a06005ca9555a37b60c216c00c8d36e70181843a74dcdaece197aa",
+          "live_sha256": "9c4fc47b2523221281607c18525fd37f43298f313eb9a301e0ce56816f2fabd1"
+        },
+        "verification": "Independent archive bytes and member digests, exact HTML decoded string; all 5 PDF pages and extracted text exactly match independent strict pypdf. No members written to disk or executed. One real GET, all reconciled.",
+        "document_format_scope": "ZIP (Refah), RAR (owner-approved nonbank), DOCX (Karafarin and Sepah), PDF, XLSX, JPEG, PNG real L1 technical witnesses recorded. Legacy binary DOC and unrelated protocol criteria not promoted.",
+        "p17_status": "OPEN_PENDING_FINAL_CRITERIA_ADJUDICATION"
       }
     }
   }
