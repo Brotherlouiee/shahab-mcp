@@ -28066,6 +28066,76 @@
           "live_sha256": "ac84cab75384d51907b0a97febb72406194327c8967e51633ba6cf72f586bd2f"
         },
         "scope": "Actual anonymous public GitService/GetBlob on Erm ite source at fixed revision, one complete data frame and clean terminal frame; all 7134 Git file bytes recovered byte-for-byte, exact source wire hash and Git blob identity. Version1 typed projection preserves full Base64 chunk; initial draft version2 nested projection plus decoder rejected statically, no live dispatch and no new combination contract. Existing resource budgets supply frame limits; no added caps or source change. C04.3 real finite JSON server-stream witness, previous unary JSON/protobuf actual; other stream codecs/gzip combinations remain controlled, not promoted."
+      },
+      "real_ermite_connect_gzip_protobuf_stream": {
+        "status": "PASS_REAL_CONNECT_SERVER_STREAM_PROTOBUF_GZIP",
+        "base_commit": "082642b90f4ba178bd3c7bb415f760d885b62dc2",
+        "wheel_sha256": "8f1f7c3f2e9746983c08e1c5ff9b0bcebbf4f423347bce80458adde882b320d8",
+        "manifest_sha256": "f3e9c119a589cbcfb7704b61103a230650d8c66b8b70c4a54e90b3df6a0911a5",
+        "source": "https://git.bnema.dev/-/api/ermite.GitService/GetBlob",
+        "request": {
+          "repo": "ermite",
+          "revision": "59aea6e",
+          "path": "skills/ermite/API.md"
+        },
+        "schema_sources": {
+          "revision": "111f789fc9e5e01087256226e024493d93a2c74a",
+          "files": [
+            {
+              "name": "ermite/git.proto",
+              "sha256": "918190aba8a6777c0e36620021befd5aeac6b57f306aac746e7c29cd0496d890",
+              "source": "https://git.bnema.dev/-/api/ermite.GitService/GetBlob"
+            },
+            {
+              "name": "ermite/types.proto",
+              "sha256": "381e3a61a7493dfbe9872b68dca20cd5681e6ba3e4e86d26aa2e17f924bc09e9",
+              "source": "https://git.bnema.dev/-/api/ermite.GitService/GetBlob"
+            },
+            {
+              "name": "ermite/signature.proto",
+              "sha256": "9f601b69642998a0ff177900a3fc60f8c901615338e637bc7352630ca0b3f640",
+              "source": "https://git.bnema.dev/-/api/ermite.GitService/GetBlob"
+            },
+            {
+              "name": "google/protobuf/timestamp.proto",
+              "sha256": "fa6c44dca2c90a2aaf3a1e4776cef2e9177f70fba365f236269f0f41ac166c96",
+              "source": "https://raw.githubusercontent.com/protocolbuffers/protobuf/v37.0/src/google/protobuf/timestamp.proto"
+            }
+          ]
+        },
+        "descriptor_sha256": "76a5bbdbaa02c836701592225db82b957a440d034c39e550f9f9f084669bf3a7",
+        "live": {
+          "approval_sha256": "baa98a7cbb91ababf2ab5e2b53e469cecb7890bcf4d098ab2a9116c8608ad601",
+          "source_sha256": "f2a7b4bebb7cf7f37213558702980001e982e8dded781fa541c105e129b9034b",
+          "media": "application/connect+proto",
+          "frames": 1,
+          "compressed_data_and_end_flags": [
+            1,
+            3
+          ],
+          "end_stream_verified": true,
+          "file_bytes": 7134,
+          "git_blob_sha1": "03db0a34a3c6b9fafb9a4164d0c37b0071640ebc",
+          "file_sha256": "f47cd6809611d12cb3667b2388938eca027c4859c5ec818e5e077267707cc77b",
+          "wire_bytes": 3117,
+          "http": 200,
+          "tls": "verified",
+          "exact_independent": true,
+          "reconciled": true,
+          "unsettled": 0,
+          "audit_sha256": "1fa3445ba840f961cf3bb1caa2f38c07b7eaccd3e1376299c8a1ef68708791ee",
+          "live_sha256": "0b1901fa5dcd61637f01a9c1e2a11bf2b8a8c14a7271a27b4db809d2793067c0"
+        },
+        "dotic_recheck": {
+          "status": "DIRECT_PUBLIC_DISCOVERY_ONLY",
+          "source": "https://dotic.ir/new-search?query=%D8%A8%D8%A7%D9%86%DA%A9+%D9%85%D8%B1%DA%A9%D8%B2%DB%8C&text=1",
+          "http": 200,
+          "records_first_page": 15,
+          "page_count_observed": 137,
+          "source_sha256": "88eb41fdc502db93a02a42af12936d16e81683a81151f49157a43cc2ee330ae9",
+          "reason": "Actual form button builds a GET query in site JavaScript, not a literal POST submit. Earlier POST result did not prove search. The direct corrected GET returned relevant banking law links; not claimed MCP acceptance. qavanin.ir direct still returns transfer interstitial."
+        },
+        "scope": "Actual anonymous public GitService/GetBlob on Ermite at fixed revision with published official ermite-api schema, gzip compressed data and terminal Protobuf stream; exact full file and independent wire bytes verified. No software changes, no arbitrary caps. C04.3 real compressed binary server streaming in addition to JSON streaming and both unary variants. Other composition broad scope remains distinct; no P17 full closure."
       }
     }
   }
