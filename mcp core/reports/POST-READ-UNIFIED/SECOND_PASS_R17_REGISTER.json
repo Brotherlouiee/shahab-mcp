@@ -27927,6 +27927,77 @@
           "live_sha256": "a8e651be7a11ec9b36f23bc03b55135e756c37ded8be665e70ace4947dd7dee0"
         },
         "scope": "Actual public routing on OpenStreetMap Tehran data, official read-only POST with format pbf; service advertises application/json despite binary protobuf body. Exact official compiled descriptor and strict decoder make interpretation unambiguous. All twelve maneuver type/instruction records match independent SDK reference; raw digest varies across regeneration, no claim of byte-identical complete live binary. Reference has relaxed restriction warning; technical codec witness, not route safety or recommendation. B07.4 real response format within detailed scope, no source changes or product Backend acceptance; P17 remains OPEN."
+      },
+      "real_connect_normal_http_metadata": {
+        "status": "PASS_REAL_CONNECT_UNARY_JSON_PROTOBUF_WITHIN_SCOPE",
+        "base_commit": "0c143aa863401013ad87802bb8a84c11beea337f",
+        "wheel_sha256": "8f1f7c3f2e9746983c08e1c5ff9b0bcebbf4f423347bce80458adde882b320d8",
+        "manifest_sha256": "f3e9c119a589cbcfb7704b61103a230650d8c66b8b70c4a54e90b3df6a0911a5",
+        "build_log_sha256": "97e4336853608f778fc46d85011dcc3c4ba0f61beef7fc7af349f98374d6fea7",
+        "build_twice_identical": true,
+        "root_cause": "encode_step only added generated metadata for conditional or explicit wire profiles; ordinary HTTP Connect worker omitted Connect-Protocol-Version while actual independent Host required it. Both exact pre-correction plans reproduced omission and bind denied before network. Existing metadata helper now used for Connect even without wire profile; no Host relaxation or special test configuration.",
+        "changed": [
+          "src/shahab_mcp_core/read_plan.py",
+          "tests_candidate/test_p17_connect.py"
+        ],
+        "controlled": {
+          "tests": 21,
+          "passed": 21,
+          "normal_path_subcases": [
+            "unary JSON",
+            "unary protobuf",
+            "stream JSON",
+            "stream protobuf"
+          ],
+          "log": "050e7ff3e877207dbcc943d09827688e148e24edd90c86e55fe31b117435e381"
+        },
+        "prior": {
+          "json": {
+            "dispatches": 0,
+            "audit_sha256": "01369c2032dc003e24cf5033c4a9b7f3b63f45b16e146339e451bb350e257ab3",
+            "live_sha256": "c769df4b4c8dc3aad93f8246849852539a0c4ec77c8a52054a51959462453ff6"
+          },
+          "proto": {
+            "dispatches": 0,
+            "audit_sha256": "db6e672e0117d22f2096938138349564f82c22d4e903664ad85f363aec6fb254",
+            "live_sha256": "c769df4b4c8dc3aad93f8246849852539a0c4ec77c8a52054a51959462453ff6"
+          }
+        },
+        "service": "https://graalvm.elide.dev/elide.graal.v1.DashboardService/ListRecords",
+        "schema_sha256": "63212f4475012d05f7ce31fa3c771487598b298fd66acd1045db1dd5ca557988",
+        "official_schema_sha256": "cffa91198e031f4078a8200c0e7825518fe5e3df4f4fdf59fb1b8d7d75810d4e",
+        "generation": "58d285fece45da4011a6ce9b28adc2db6c75c24bf013b182057831b5016a131b",
+        "live": {
+          "json": {
+            "approval_sha256": "872a86a1d6ac25e37b9f0f7dc0a0d3c2ddf87b9aee9f4412fb6fff4c703b8d76",
+            "source_sha256": "63323a9309fd1941c0a6845dbafea9eac5dcbc855fa223893954c9f424e86603",
+            "media": "application/json",
+            "records": 6,
+            "bytes": 2993,
+            "http": 200,
+            "tls": "verified",
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "4d3a02f382ea70edb847bb59279faaba7c67de0ee11fdd29b8fb1ee87c52ff95",
+            "live_sha256": "322b9b4cc652b2aa875440f2a049178372c20b82041632fb58ab685769be93d5"
+          },
+          "proto": {
+            "approval_sha256": "cad92a428aaed34af3d52f0f8fbb685dc01d2b40e5346fa6ac894cf7f7a0694a",
+            "source_sha256": "c59801b1a814902482f6f097cabfab2a0f7b79675505f6192f529e328fdc7ed3",
+            "media": "application/proto",
+            "records": 6,
+            "bytes": 3153,
+            "http": 200,
+            "tls": "verified",
+            "exact_independent": true,
+            "reconciled": true,
+            "unsettled": 0,
+            "audit_sha256": "29eca72ce62809dff7222c0b74418a38c0ca452d054fc8987e1653d599085aae",
+            "live_sha256": "e7d1bc57ed0524e02d5d8b4f9c06f5a30a6033163b46b99469993fbe2a7b79f0"
+          }
+        },
+        "scope": "Actual same pinned generation returned all six public repository records; nine requested public inventory fields per row match independent JSON and protobuf direct references, actual metadata generates standard Connect header, both no explicit wire profile. C04.3 real unary JSON/protobuf; server streaming remains controlled and requires compatible live service if required by owner. No operational Backend/Launcher/tunnel changes; no full P17 closure."
       }
     }
   }

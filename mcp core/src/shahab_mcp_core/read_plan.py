@@ -1025,7 +1025,9 @@ def encode_step(rule,step,fields,request_limit=None,stage_budget=None):
         check(len(body)<=policy["representation_bytes"])
         stage_budget.observe_returned(body,"request representation")
         if stage_budget.checkpoint:stage_budget.checkpoint()
-    if "precondition" in step:
+    if "precondition" in step or "connect_rpc" in step:
+        # Protocol metadata is required even on the ordinary HTTP transport.
+        # The Host computes these same fields independently.
         extra.update(metadata(step)[1])
     if "wire" in step:
         from .read_wire import encode
